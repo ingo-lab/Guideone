@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { useRouter } from 'expo-router';
 import {
   AlertCircle,
   Bell,
@@ -80,6 +80,7 @@ function SectionLabel({ children }: { children: string }) {
 }
 
 export default function ProfileScreen() {
+  const router = useRouter();
   const user = useAuthStore((s) => s.user);
   const signOut = useAuthStore((s) => s.signOut);
   const lang = useSettingsStore((s) => s.lang);

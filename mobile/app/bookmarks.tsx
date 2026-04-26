@@ -1,4 +1,4 @@
-import { Stack, router } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import { Bookmark, ChevronLeft, ChevronRight, Star } from 'lucide-react-native';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -13,6 +13,7 @@ const REC_DOT: Record<string, string> = {
 };
 
 export default function BookmarksScreen() {
+  const router = useRouter();
   const items = useBookmarksStore((s) => s.list());
   const toggle = useBookmarksStore((s) => s.toggle);
 

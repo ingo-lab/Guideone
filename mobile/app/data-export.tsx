@@ -1,9 +1,10 @@
-import { Stack, router } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import { ChevronLeft, Download, ShieldCheck } from 'lucide-react-native';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function DataExportScreen() {
+  const router = useRouter();
   return (
     <View className="flex-1 bg-bg-primary">
       <Stack.Screen options={{ headerShown: false }} />

@@ -1,4 +1,4 @@
-import { Stack, router } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import { Apple, ChevronLeft, MessageCircle } from 'lucide-react-native';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuthStore } from '@/stores/auth';
 
 export default function AuthScreen() {
+  const router = useRouter();
   const signInMock = useAuthStore((s) => s.signInMock);
 
   function mockSignIn() {

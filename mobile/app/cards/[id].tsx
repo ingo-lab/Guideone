@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
   AlertTriangle,
   Bookmark,
@@ -239,6 +239,7 @@ function renderSection(s: CardSection, lang: Lang, key: number) {
 // ───── Screen ─────
 
 export default function CardDetailScreen() {
+  const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const settingsLang = useSettingsStore((s) => s.lang);
   const [bodyLang, setBodyLang] = useState<Lang>(settingsLang);

@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Stack, router } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import {
   Bookmark,
   ChevronLeft,
@@ -40,6 +40,7 @@ const REC_TONES: Record<string, { dot: string; text: string }> = {
 };
 
 export default function SearchScreen() {
+  const router = useRouter();
   const [q, setQ] = useState('');
   const [filter, setFilter] = useState<DocFilter>('all');
   const deferredQ = useDeferredValue(q);

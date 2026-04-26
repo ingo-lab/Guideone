@@ -1,4 +1,4 @@
-import { Stack, router, useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { ChevronLeft } from 'lucide-react-native';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -43,6 +43,7 @@ const CONTENT: Record<string, { title: string; updated: string; body: string[] }
 };
 
 export default function LegalScreen() {
+  const router = useRouter();
   const { type } = useLocalSearchParams<{ type: string }>();
   const data = CONTENT[type] ?? CONTENT.disclaimer;
 

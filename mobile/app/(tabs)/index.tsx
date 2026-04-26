@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { useRouter } from 'expo-router';
 import {
   Activity,
   Bell,
@@ -54,6 +54,7 @@ const PEER_TRENDING = [
 ] as const;
 
 export default function HomeScreen() {
+  const router = useRouter();
   const { hello, sub } = useGreeting();
   const health = useBackendHealth();
 
