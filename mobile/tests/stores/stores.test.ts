@@ -4,12 +4,12 @@ import { useSettingsStore } from '@/stores/settings';
 
 describe('settingsStore', () => {
   beforeEach(() => {
-    useSettingsStore.setState({ lang: 'ko', theme: 'dark', fontScale: 1.0 });
+    useSettingsStore.setState({ lang: 'ko', theme: 'light', fontScale: 1.0 });
   });
 
-  it('default lang is ko, theme is dark', () => {
+  it('default lang is ko, theme is light', () => {
     expect(useSettingsStore.getState().lang).toBe('ko');
-    expect(useSettingsStore.getState().theme).toBe('dark');
+    expect(useSettingsStore.getState().theme).toBe('light');
     expect(useSettingsStore.getState().fontScale).toBe(1.0);
   });
 
@@ -19,8 +19,8 @@ describe('settingsStore', () => {
   });
 
   it('setTheme updates theme', () => {
-    useSettingsStore.getState().setTheme('light');
-    expect(useSettingsStore.getState().theme).toBe('light');
+    useSettingsStore.getState().setTheme('dark');
+    expect(useSettingsStore.getState().theme).toBe('dark');
   });
 
   it('setFontScale clamps externally — accepts any number passed in', () => {

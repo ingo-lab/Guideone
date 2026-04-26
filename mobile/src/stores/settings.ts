@@ -18,7 +18,7 @@ export const useSettingsStore = create<SettingsState>()(
   persist(
     (set) => ({
       lang: 'ko',
-      theme: 'dark',
+      theme: 'light',
       fontScale: 1.0,
       setLang: (lang) => set({ lang }),
       setTheme: (theme) => set({ theme }),

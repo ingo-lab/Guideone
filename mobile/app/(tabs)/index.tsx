@@ -1,98 +1,249 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import {
+  Activity,
+  Bell,
+  ChevronRight,
+  Clock,
+  Eye,
+  Mic,
+  Search,
+  Sparkles,
+} from 'lucide-react-native';
+import { useMemo } from 'react';
+import { Pressable, ScrollView, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+/**
+ * Toss/배민 스타일 GuideOne Home
+ *
+ * 디자인 메모:
+ * - Continuation-first: 어제 보던 카드를 가장 눈에 띄는 자리에.
+ * - Conversational greeting: 시간대 인지로 "당직 중이세요?" 같은 말걸기.
+ * - Peer discovery: 외로운 새벽 당직의 동료감.
+ * - Brand teal stats: Toss 잔액 카드 패턴, 학습 동기.
+ *
+ * 데이터는 inline mock — Phase 2 에서 RepoProvider 로 교체.
+ */
 
-export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
-
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
-  );
+// 시간대 인지 인사말
+function useGreeting() {
+  return useMemo(() => {
+    const h = new Date().getHours();
+    if (h >= 23 || h < 6) return { hello: '당직 잘 보내고 계세요?', sub: '흉통부터 빠르게 볼까요?' };
+    if (h < 12) return { hello: '오늘도 좋은 진료 되세요', sub: '오늘 18개 카드가 새로 검수됐어요.' };
+    if (h < 18) return { hello: '오후에도 화이팅이에요', sub: '잠깐 본 카드 마저 살펴볼까요?' };
+    return { hello: '오늘 하루 수고 많으셨어요', sub: '내일 회진 전에 짧게 정리하실래요?' };
+  }, []);
 }
 
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
+const QUICK_ACTIONS = [
+  { emoji: '🩺', label: '증상으로', sub: '흉통·호흡곤란' },
+  { emoji: '💊', label: '약 + 보험', sub: 'EDI·KDC' },
+  { emoji: '📊', label: '점수 계산', sub: 'Wells·qSOFA' },
+  { emoji: '🩻', label: '과별 보기', sub: '심장·내과' },
+] as const;
+
+const PEER_TRENDING = [
+  { rank: 1, title: 'STEMI 재관류 결정', count: 142, society: 'ESC 2023', tag: 'Class I' },
+  { rank: 2, title: '흉통 환자 초기 평가', count: 98, society: '대한심장학회 2024', tag: 'Class I' },
+  { rank: 3, title: 'qSOFA · 패혈증 선별', count: 76, society: 'SCCM 2021', tag: 'Class IIa' },
+  { rank: 4, title: 'Wells score · DVT', count: 64, society: 'AHA 2020', tag: '점수' },
+] as const;
+
+export default function HomeScreen() {
+  const { hello, sub } = useGreeting();
+
+  return (
+    <View className="flex-1 bg-bg-primary">
+      <SafeAreaView edges={['top']} className="bg-bg-primary">
+        <ScrollView
+          contentContainerClassName="pb-24"
+          showsVerticalScrollIndicator={false}
+        >
+          {/* Top row: DEMO badge + bell */}
+          <View className="px-5 pt-3 pb-1 flex-row items-center justify-between">
+            <View className="bg-accent-50 border border-accent-100 px-2.5 py-1 rounded-full flex-row items-center">
+              <View className="w-1.5 h-1.5 rounded-full bg-accent-500 mr-1.5" />
+              <Text className="text-accent-700 text-2xs font-bold tracking-wide">
+                DEMO · 로컬 데이터
+              </Text>
+            </View>
+            <Pressable className="active:opacity-60">
+              <Bell size={22} color="#4E5968" strokeWidth={1.8} />
+            </Pressable>
+          </View>
+
+          {/* Greeting */}
+          <View className="px-5 pt-6 pb-2">
+            <Text className="text-fg-primary text-3xl font-extrabold tracking-tight">
+              안녕하세요, Darren님
+            </Text>
+            <Text className="text-fg-secondary text-base mt-1.5">
+              {hello}
+            </Text>
+            <Text className="text-fg-tertiary text-sm mt-0.5">{sub}</Text>
+          </View>
+
+          {/* Big search trigger */}
+          <Pressable className="mx-5 mt-5 bg-white border border-bg-tertiary rounded-2xl px-5 py-4 flex-row items-center active:bg-bg-secondary shadow-sm">
+            <Search size={22} color="#0F7575" strokeWidth={2.2} />
+            <Text className="text-fg-secondary text-base ml-3 flex-1">
+              어떤 환자를 보고 계세요?
+            </Text>
+            <View className="w-px h-4 bg-bg-tertiary mx-3" />
+            <Mic size={20} color="#10B981" strokeWidth={2} />
+          </Pressable>
+
+          {/* Quick actions */}
+          <View className="mt-8 px-5">
+            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
+              빠른 진입
+            </Text>
+            <View className="flex-row gap-3">
+              {QUICK_ACTIONS.map((q) => (
+                <Pressable
+                  key={q.label}
+                  className="flex-1 bg-white border border-bg-tertiary rounded-2xl py-4 px-2 items-center active:bg-bg-secondary shadow-sm"
+                >
+                  <Text className="text-3xl mb-1.5">{q.emoji}</Text>
+                  <Text className="text-fg-primary text-xs font-bold">{q.label}</Text>
+                  <Text className="text-fg-tertiary text-2xs mt-0.5">{q.sub}</Text>
+                </Pressable>
+              ))}
+            </View>
+          </View>
+
+          {/* Continuation card */}
+          <View className="mt-8 px-5">
+            <View className="flex-row items-baseline justify-between mb-3">
+              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase">
+                어제 보던 카드
+              </Text>
+              <Text className="text-fg-tertiary text-2xs">3분 분량</Text>
+            </View>
+            <Pressable className="bg-white border border-bg-tertiary rounded-2xl p-5 active:bg-bg-secondary shadow-sm">
+              <View className="flex-row items-center mb-3">
+                <View className="bg-rec-classI/10 px-2 py-1 rounded-md flex-row items-center">
+                  <View className="w-1.5 h-1.5 rounded-full bg-rec-classI mr-1.5" />
+                  <Text className="text-rec-classI text-2xs font-extrabold tracking-wide">
+                    CLASS I · 권고
+                  </Text>
+                </View>
+                <Text className="text-fg-tertiary text-xs ml-2">대한심장학회 2024</Text>
+              </View>
+
+              <Text className="text-fg-primary text-xl font-bold leading-7">
+                STEMI 응급실 도착 즉시 처치
+              </Text>
+              <Text className="text-fg-secondary text-sm mt-2 leading-5">
+                Aspirin 162-325 mg · P2Y12 inhibitor · Anticoagulation · 통증 조절
+              </Text>
+
+              <View className="h-px bg-bg-tertiary my-4" />
+
+              <View className="flex-row items-center">
+                <Clock size={14} color="#8B95A1" strokeWidth={2} />
+                <Text className="text-fg-tertiary text-xs ml-1.5">검수 2026-04-15</Text>
+                <Text className="text-fg-tertiary text-xs mx-2">·</Text>
+                <Eye size={14} color="#8B95A1" strokeWidth={2} />
+                <Text className="text-fg-tertiary text-xs ml-1.5">142명이 봤어요</Text>
+                <View className="flex-1" />
+                <View className="bg-accent-50 px-2.5 py-1 rounded-full flex-row items-center">
+                  <Text className="text-accent-700 text-xs font-extrabold">이어보기</Text>
+                  <ChevronRight size={14} color="#047857" strokeWidth={2.6} />
+                </View>
+              </View>
+            </Pressable>
+          </View>
+
+          {/* Peer trending */}
+          <View className="mt-8 px-5">
+            <View className="flex-row items-center justify-between mb-3">
+              <View className="flex-row items-center">
+                <Sparkles size={14} color="#7A8497" strokeWidth={2} />
+                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                  이번 주 인턴이 많이 본
+                </Text>
+              </View>
+              <Pressable className="active:opacity-60">
+                <Text className="text-accent-600 text-2xs font-bold">더보기</Text>
+              </Pressable>
+            </View>
+
+            <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+              {PEER_TRENDING.map((item, i) => (
+                <Pressable
+                  key={item.rank}
+                  className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary ${
+                    i < PEER_TRENDING.length - 1 ? 'border-b border-bg-tertiary' : ''
+                  }`}
+                >
+                  <Text className="text-accent-600 text-base font-extrabold w-7">
+                    {item.rank}
+                  </Text>
+                  <View className="flex-1 mr-2">
+                    <Text className="text-fg-primary text-base font-semibold" numberOfLines={1}>
+                      {item.title}
+                    </Text>
+                    <Text className="text-fg-tertiary text-2xs mt-0.5">
+                      {item.society} · {item.tag}
+                    </Text>
+                  </View>
+                  <View className="flex-row items-center">
+                    <Eye size={12} color="#8B95A1" strokeWidth={2} />
+                    <Text className="text-fg-tertiary text-xs ml-1 tabular-nums">
+                      {item.count}
+                    </Text>
+                  </View>
+                </Pressable>
+              ))}
+            </View>
+          </View>
+
+          {/* Personal stats card (Toss 잔액 카드 패턴) — Hero accent */}
+          <View className="mt-8 px-5">
+            <View className="bg-accent-500 rounded-3xl p-6 overflow-hidden">
+              {/* Decorative blob */}
+              <View className="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-accent-400 opacity-50" />
+              <View className="absolute -right-2 -bottom-10 w-24 h-24 rounded-full bg-accent-600 opacity-30" />
+
+              <View className="flex-row items-center mb-1">
+                <Activity size={14} color="#ECFDF5" strokeWidth={2.4} />
+                <Text className="text-accent-50 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                  이번 주 GuideOne
+                </Text>
+              </View>
+              <Text className="text-white text-sm mt-1 font-semibold">
+                꾸준히 쓰고 계세요. 다음 주도 가요.
+              </Text>
+
+              <View className="flex-row mt-6">
+                <View className="flex-1">
+                  <Text className="text-white text-3xl font-extrabold tabular-nums">23</Text>
+                  <Text className="text-accent-50 text-2xs mt-1 font-semibold">검색</Text>
+                </View>
+                <View className="flex-1">
+                  <Text className="text-white text-3xl font-extrabold tabular-nums">8</Text>
+                  <Text className="text-accent-50 text-2xs mt-1 font-semibold">즐겨찾기</Text>
+                </View>
+                <View className="flex-1">
+                  <Text className="text-white text-3xl font-extrabold tabular-nums">2</Text>
+                  <Text className="text-accent-50 text-2xs mt-1 font-semibold">점수 계산</Text>
+                </View>
+              </View>
+            </View>
+          </View>
+
+          {/* Tail breathing space */}
+          <View className="h-8" />
+        </ScrollView>
+      </SafeAreaView>
+
+      {/* Sticky disclaimer (F120) */}
+      <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
+        <Text className="text-fg-tertiary text-2xs text-center leading-4">
+          교육·참고용 · 진료 판단은 의료진의 책임입니다
+        </Text>
+      </View>
+    </View>
+  );
+}

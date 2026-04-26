@@ -11,17 +11,32 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Light theme default (Toss-aligned tokens, AA contrast on Korean text).
+        // Dark variants live under `bg-d-*` / `fg-d-*` for Phase 2 toggle.
         bg: {
-          primary: '#0B0F19',
-          secondary: '#151B28',
-          tertiary: '#1F2735',
-          elevated: '#252E3F',
+          primary: '#FFFFFF',
+          secondary: '#F2F4F6',   // section / card on white
+          tertiary: '#E5E8EB',    // borders, dividers
+          elevated: '#FFFFFF',    // modal / sheet
+          // Dark variants (kept for future dark mode toggle)
+          d: {
+            primary: '#0B0F19',
+            secondary: '#151B28',
+            tertiary: '#1F2735',
+            elevated: '#252E3F',
+          },
         },
         fg: {
-          primary: '#F4F6FA',
-          secondary: '#B8C0CE',
-          tertiary: '#7A8497',
-          inverse: '#0B0F19',
+          primary: '#191F28',     // near-black, slight blue tint
+          secondary: '#4E5968',   // body secondary
+          tertiary: '#8B95A1',    // meta, hints
+          inverse: '#FFFFFF',
+          d: {
+            primary: '#F4F6FA',
+            secondary: '#B8C0CE',
+            tertiary: '#7A8497',
+            inverse: '#0B0F19',
+          },
         },
         brand: {
           50: '#E6F4F4',
@@ -35,13 +50,28 @@ const config: Config = {
           800: '#053535',
           900: '#022222',
         },
+        // Bright "vital" emerald — used as Hero accent (stats card, primary CTA,
+        // active badges). Distinct hue from rec.classI so Class I 권고 색이 임상 의미
+        // 와 충돌하지 않음.
+        accent: {
+          50: '#ECFDF5',
+          100: '#D1FAE5',
+          200: '#A7F3D0',
+          300: '#6EE7B7',
+          400: '#34D399',
+          500: '#10B981',
+          600: '#059669',
+          700: '#047857',
+          800: '#065F46',
+          900: '#064E3B',
+        },
         rec: {
-          classI: '#22C55E',
-          classIIa: '#A3E635',
+          classI: '#16A34A',     // 살짝 깊은 그린 — accent 와 분리
+          classIIa: '#84CC16',
           classIIb: '#F59E0B',
-          classIII: '#EF4444',
-          levelA: '#3B82F6',
-          levelB: '#8B5CF6',
+          classIII: '#DC2626',
+          levelA: '#2563EB',
+          levelB: '#7C3AED',
           levelC: '#A78BFA',
         },
         ins: {
