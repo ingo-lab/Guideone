@@ -40,10 +40,10 @@ function useGreeting() {
 }
 
 const QUICK_ACTIONS = [
-  { emoji: '🩺', label: '증상으로', sub: '흉통·호흡곤란' },
-  { emoji: '💊', label: '약 + 보험', sub: 'EDI·KDC' },
-  { emoji: '📊', label: '점수 계산', sub: 'Wells·qSOFA' },
-  { emoji: '🩻', label: '과별 보기', sub: '심장·내과' },
+  { emoji: '🩺', label: '증상으로', sub: '흉통·호흡곤란', href: '/search?q=%ED%9D%89%ED%86%B5' }, // 흉통
+  { emoji: '💊', label: '약 + 보험', sub: 'EDI·KDC', href: '/search?docType=insurance' },
+  { emoji: '📊', label: '점수 계산', sub: 'Wells·qSOFA', href: '/scores' },
+  { emoji: '🩻', label: '과별 보기', sub: '심장·내과', href: '/search?q=%EC%8B%AC%EC%9E%A5' }, // 심장
 ] as const;
 
 const PEER_TRENDING = [
@@ -144,7 +144,7 @@ export default function HomeScreen() {
             </Text>
             <View className="flex-row gap-3">
               {QUICK_ACTIONS.map((q) => (
-                <Link key={q.label} href="/search" asChild>
+                <Link key={q.label} href={q.href as any} asChild>
                   <Pressable className="flex-1 bg-white border border-bg-tertiary rounded-2xl py-4 px-2 items-center active:bg-bg-secondary shadow-sm">
                     <Text className="text-3xl mb-1.5">{q.emoji}</Text>
                     <Text className="text-fg-primary text-xs font-bold">{q.label}</Text>

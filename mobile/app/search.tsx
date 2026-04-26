@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Stack, useRouter } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import {
   Bookmark,
   ChevronLeft,
@@ -41,8 +41,13 @@ const REC_TONES: Record<string, { dot: string; text: string }> = {
 
 export default function SearchScreen() {
   const router = useRouter();
-  const [q, setQ] = useState('');
-  const [filter, setFilter] = useState<DocFilter>('all');
+  const params = useLocalSearchParams<{ q?: string; docType?: string }>();
+  const [q, setQ] = useState(params.q ?? '');
+  const [filter, setFilter] = useState<DocFilter>(
+    (params.docType as DocFilter) === 'card' || (params.docType as DocFilter) === 'insurance'
+      ? (params.docType as DocFilter)
+      : 'all',
+  );
   const deferredQ = useDeferredValue(q);
   const recents = useRecentSearchesStore((s) => s.queries);
   const addRecent = useRecentSearchesStore((s) => s.add);
