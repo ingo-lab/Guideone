@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
 import {
   Activity,
   Bell,
@@ -125,18 +125,17 @@ export default function HomeScreen() {
             <Text className="text-fg-tertiary text-sm mt-0.5">{sub}</Text>
           </View>
 
-          {/* Big search trigger */}
-          <Pressable
-            onPress={() => router.push('/search')}
-            className="mx-5 mt-5 bg-white border border-bg-tertiary rounded-2xl px-5 py-4 flex-row items-center active:bg-bg-secondary shadow-sm"
-          >
-            <Search size={22} color="#0F7575" strokeWidth={2.2} />
-            <Text className="text-fg-secondary text-base ml-3 flex-1">
-              어떤 환자를 보고 계세요?
-            </Text>
-            <View className="w-px h-4 bg-bg-tertiary mx-3" />
-            <Mic size={20} color="#10B981" strokeWidth={2} />
-          </Pressable>
+          {/* Big search trigger — Link wrapper for max web compatibility */}
+          <Link href="/search" asChild>
+            <Pressable className="mx-5 mt-5 bg-white border border-bg-tertiary rounded-2xl px-5 py-4 flex-row items-center active:bg-bg-secondary shadow-sm">
+              <Search size={22} color="#0F7575" strokeWidth={2.2} />
+              <Text className="text-fg-secondary text-base ml-3 flex-1">
+                어떤 환자를 보고 계세요?
+              </Text>
+              <View className="w-px h-4 bg-bg-tertiary mx-3" />
+              <Mic size={20} color="#10B981" strokeWidth={2} />
+            </Pressable>
+          </Link>
 
           {/* Quick actions */}
           <View className="mt-8 px-5">
@@ -145,15 +144,13 @@ export default function HomeScreen() {
             </Text>
             <View className="flex-row gap-3">
               {QUICK_ACTIONS.map((q) => (
-                <Pressable
-                  key={q.label}
-                  onPress={() => router.push('/search')}
-                  className="flex-1 bg-white border border-bg-tertiary rounded-2xl py-4 px-2 items-center active:bg-bg-secondary shadow-sm"
-                >
-                  <Text className="text-3xl mb-1.5">{q.emoji}</Text>
-                  <Text className="text-fg-primary text-xs font-bold">{q.label}</Text>
-                  <Text className="text-fg-tertiary text-2xs mt-0.5">{q.sub}</Text>
-                </Pressable>
+                <Link key={q.label} href="/search" asChild>
+                  <Pressable className="flex-1 bg-white border border-bg-tertiary rounded-2xl py-4 px-2 items-center active:bg-bg-secondary shadow-sm">
+                    <Text className="text-3xl mb-1.5">{q.emoji}</Text>
+                    <Text className="text-fg-primary text-xs font-bold">{q.label}</Text>
+                    <Text className="text-fg-tertiary text-2xs mt-0.5">{q.sub}</Text>
+                  </Pressable>
+                </Link>
               ))}
             </View>
           </View>
@@ -166,10 +163,8 @@ export default function HomeScreen() {
               </Text>
               <Text className="text-fg-tertiary text-2xs">3분 분량</Text>
             </View>
-            <Pressable
-              onPress={() => router.push('/cards/card_stemi_initial_tx')}
-              className="bg-white border border-bg-tertiary rounded-2xl p-5 active:bg-bg-secondary shadow-sm"
-            >
+            <Link href="/cards/card_stemi_initial_tx" asChild>
+              <Pressable className="bg-white border border-bg-tertiary rounded-2xl p-5 active:bg-bg-secondary shadow-sm">
               <View className="flex-row items-center mb-3">
                 <View className="bg-rec-classI/10 px-2 py-1 rounded-md flex-row items-center">
                   <View className="w-1.5 h-1.5 rounded-full bg-rec-classI mr-1.5" />
@@ -201,7 +196,8 @@ export default function HomeScreen() {
                   <ChevronRight size={14} color="#047857" strokeWidth={2.6} />
                 </View>
               </View>
-            </Pressable>
+              </Pressable>
+            </Link>
           </View>
 
           {/* Peer trending */}

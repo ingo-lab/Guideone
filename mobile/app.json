@@ -42,7 +42,8 @@
     ],
     "experiments": {
       "typedRoutes": true,
-      "reactCompiler": true
-    }
+      "reactCompiler": false
+    },
+    "name_GuideOne_TODO": "rename slug + name to 'guideone' post-exam (currently expo-template default 'mobile')"
   }
 }
