@@ -126,7 +126,7 @@ export default function HomeScreen() {
 
           {/* Big search trigger */}
           <Pressable
-            onPress={() => Alert.alert('검색', '검색 화면은 다음 task (T25) 에서 활성됩니다.')}
+            onPress={() => router.push('/search')}
             className="mx-5 mt-5 bg-white border border-bg-tertiary rounded-2xl px-5 py-4 flex-row items-center active:bg-bg-secondary shadow-sm"
           >
             <Search size={22} color="#0F7575" strokeWidth={2.2} />
@@ -146,7 +146,7 @@ export default function HomeScreen() {
               {QUICK_ACTIONS.map((q) => (
                 <Pressable
                   key={q.label}
-                  onPress={() => Alert.alert(q.label, '진입 화면은 다음 task 에서 활성됩니다.')}
+                  onPress={() => router.push('/search')}
                   className="flex-1 bg-white border border-bg-tertiary rounded-2xl py-4 px-2 items-center active:bg-bg-secondary shadow-sm"
                 >
                   <Text className="text-3xl mb-1.5">{q.emoji}</Text>

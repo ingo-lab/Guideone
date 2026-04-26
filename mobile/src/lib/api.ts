@@ -130,3 +130,7 @@ export async function fetchCards(): Promise<CardsResponse> {
 export async function fetchInsurance(code: string): Promise<{ insurance_card: InsuranceDto }> {
   return request<{ insurance_card: InsuranceDto }>(`/insurance/${encodeURIComponent(code)}`);
 }
+
+export async function fetchInsuranceList(): Promise<{ insurance_cards: InsuranceDto[] }> {
+  return request<{ insurance_cards: InsuranceDto[] }>('/insurance');
+}
