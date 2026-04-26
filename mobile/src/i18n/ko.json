@@ -1,0 +1,181 @@
+{
+  "app": {
+    "name": "GuideOne",
+    "demo_badge": "DEMO · 로컬 데이터",
+    "tagline": "가이드라인 한 곳에서 검색·추적·학습·토론."
+  },
+  "common": {
+    "back": "뒤로",
+    "close": "닫기",
+    "save": "저장",
+    "cancel": "취소",
+    "delete": "삭제",
+    "edit": "편집",
+    "loading": "불러오는 중…",
+    "error_generic": "잠시 후 다시 시도해주세요",
+    "retry": "다시 시도",
+    "ok": "확인"
+  },
+  "onboarding": {
+    "title": "시작하기 전에",
+    "intro": "본 앱은 학회 가이드라인을 학습·참고용으로 요약·인용하는 도구입니다.",
+    "consent_disclaimer_title": "본 앱은",
+    "consent_disclaimer_items": [
+      "의료기기가 아닙니다",
+      "진단·치료 결정 도구가 아닙니다",
+      "모든 진료 판단은 의료진의 책임입니다"
+    ],
+    "consent_use_title": "사용 시 주의",
+    "consent_use_items": [
+      "환자 정보 입력 시 자동 익명화 처리되나 개인정보 입력은 권장하지 않습니다",
+      "가이드라인은 자주 변경됩니다. 카드 하단의 검수일 확인 필요",
+      "보험 정보는 참고용이며, 정확한 처리는 원무과/심평원 확인"
+    ],
+    "agree_disclaimer": "위 내용을 이해했습니다",
+    "agree_privacy": "Privacy Policy 에 동의합니다",
+    "agree_terms": "Terms of Service 에 동의합니다",
+    "segment_label": "본인 segment 를 선택해주세요",
+    "agree_button": "동의하고 시작",
+    "segments": {
+      "student": "본과생",
+      "intern": "인턴",
+      "r1": "R1",
+      "r2": "R2",
+      "r3": "R3",
+      "r4": "R4",
+      "fellow": "Fellow",
+      "attending": "전문의/교수",
+      "researcher": "연구자"
+    }
+  },
+  "tabs": {
+    "home": "홈",
+    "search": "검색",
+    "scores": "점수",
+    "bookmarks": "즐겨찾기",
+    "profile": "내 정보",
+    "learn": "학습"
+  },
+  "home": {
+    "greeting": "안녕하세요, {{name}}님",
+    "quick_entry": "빠른 진입",
+    "recent_cards": "최근 본 카드",
+    "empty_recent": "검색해서 가이드라인을 찾아보세요",
+    "categories": {
+      "symptom": "증상",
+      "drug": "약",
+      "score": "점수",
+      "specialty": "과별"
+    }
+  },
+  "search": {
+    "placeholder": "가이드라인·약·점수 검색",
+    "no_results": "검색 결과 없음",
+    "no_results_hint": "다른 키워드로 검색해보세요",
+    "suggestions": "추천 검색어",
+    "recent": "최근 검색",
+    "clear_all": "모두 지우기",
+    "results_count": "{{count}}건",
+    "filter": {
+      "all": "전체",
+      "society": "학회",
+      "year": "연도",
+      "doc_type": "유형",
+      "card": "가이드라인",
+      "insurance": "보험",
+      "score": "점수"
+    }
+  },
+  "card": {
+    "lang_toggle_ko": "한국어",
+    "lang_toggle_en": "English",
+    "bookmark": "즐겨찾기",
+    "bookmarked": "저장됨",
+    "diagnosis": "진단",
+    "treatment": "치료",
+    "drug": "약",
+    "caution": "주의",
+    "related_scores": "관련 점수",
+    "related_drugs": "약 (탭하면 보험 카드)",
+    "source": "출처",
+    "reviewed": "검수",
+    "reviewer": "검수자"
+  },
+  "insurance": {
+    "edi_code": "EDI 코드",
+    "kdc_code": "KDC 코드",
+    "coverage_class": "급여 분류",
+    "copay": "자기부담률",
+    "copay_outpatient": "외래",
+    "copay_inpatient": "입원",
+    "copay_special": "산정특례",
+    "indications": "인정기준",
+    "indications_approved": "인정",
+    "indications_excluded": "제외",
+    "warnings": "주의 (DUR 등)",
+    "notice": "고시",
+    "renewal_warning_90": "갱신 review 진행 중 (90일+ 미갱신)",
+    "renewal_warning_180": "오래된 정보 — insurance-data-curator 검토 중 (180일+ 미갱신)"
+  },
+  "score": {
+    "wells_dvt_title": "Wells Score (DVT)",
+    "total": "총 점수",
+    "interpretation": "해석",
+    "recommendation": "권고",
+    "tier_low": "낮음",
+    "tier_medium": "중간",
+    "tier_high": "높음",
+    "probability": "확률 {{pct}}%",
+    "related_guideline": "관련 가이드라인 보기"
+  },
+  "bookmarks": {
+    "empty_title": "아직 즐겨찾기가 없어요",
+    "empty_hint": "검색에서 ⭐ 눌러 추가하세요",
+    "sort_recent": "최신순",
+    "sort_reviewed": "검수일순",
+    "search_placeholder": "즐겨찾기 검색"
+  },
+  "profile": {
+    "language": "언어",
+    "theme": "테마",
+    "theme_dark": "다크",
+    "theme_light": "라이트",
+    "theme_system": "시스템 따라가기",
+    "font_size": "글자 크기",
+    "segment": "Segment",
+    "login": "로그인",
+    "logout": "로그아웃",
+    "legal": "약관·면책",
+    "data_export": "데이터 내보내기",
+    "delete_account": "계정 탈퇴"
+  },
+  "auth": {
+    "title": "로그인",
+    "demo_banner": "DEMO 모드 — 실제 인증 없음. 시험 후 Supabase 연결 예정.",
+    "email": "이메일",
+    "password": "패스워드",
+    "sign_in": "로그인",
+    "sign_up": "회원가입",
+    "kakao_start": "카카오로 시작",
+    "apple_start": "Apple 로 시작",
+    "or": "또는"
+  },
+  "legal": {
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "disclaimer": "의료 면책",
+    "last_updated": "마지막 개정"
+  },
+  "disclaimer": {
+    "card_footer": "본 정보는 학회 가이드라인 인용·요약이며, 교육·참고용입니다. 진료 판단은 의료진의 책임입니다.",
+    "insurance_footer": "본 정보는 HIRA 고시·학회 가이드라인 참고용이며, 정확한 보험 처리는 원무과 또는 건강보험심사평가원 확인이 필요합니다.",
+    "score_footer": "교육·참고용. 진료 판단은 의료진 책임."
+  },
+  "errors": {
+    "card_not_found": "카드를 찾을 수 없어요",
+    "insurance_not_found": "보험 카드를 찾을 수 없어요",
+    "navigate_search": "검색으로 이동",
+    "network_offline": "오프라인입니다. 즐겨찾기는 볼 수 있어요",
+    "session_expired": "세션이 만료됐어요. 다시 로그인해주세요"
+  }
+}
