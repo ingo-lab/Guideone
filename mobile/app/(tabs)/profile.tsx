@@ -117,7 +117,7 @@ export default function ProfileScreen() {
 
   return (
     <View className="flex-1 bg-bg-primary">
-      <SafeAreaView edges={['top']} className="bg-bg-primary">
+      <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
         <ScrollView
           contentContainerClassName="pb-32"
           showsVerticalScrollIndicator={false}
