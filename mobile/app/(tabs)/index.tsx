@@ -166,7 +166,7 @@ export default function HomeScreen() {
               <Text className="text-fg-tertiary text-2xs">3분 분량</Text>
             </View>
             <Pressable
-              onPress={() => Alert.alert('STEMI 카드', '카드 detail 화면은 다음 task (T26) 에서 활성됩니다.')}
+              onPress={() => router.push('/cards/card_stemi_initial_tx')}
               className="bg-white border border-bg-tertiary rounded-2xl p-5 active:bg-bg-secondary shadow-sm"
             >
               <View className="flex-row items-center mb-3">
