@@ -1,0 +1,236 @@
+{
+  "_comment": "v0 sample card. content-curator 의 첫 패스. 출시 전 medical-content-reviewer (CNU 심장내과 교수/전공의 1인) 사인오프 필수.",
+  "_status": "draft",
+  "_reviewed_at": null,
+  "_reviewed_by": null,
+  "_created_at": "2026-04-26",
+  "_warnings": [
+    "본 sample 은 ESC 2023 + 대한심장학회 STEMI 가이드라인 2024 의 공개 정보를 GuideOne schema 로 구조화한 것이며, 실제 출시 전 학회 reviewer 검수 필수.",
+    "권고 등급·약 용량은 출시 시점 가이드라인 최신본으로 재검수.",
+    "보험 코드·자기부담률은 매 분기 HIRA 고시로 재검수."
+  ],
+
+  "guideline": {
+    "id": "gl_stemi_ksc_2024",
+    "society": {
+      "code": "ksc",
+      "name_ko": "대한심장학회",
+      "name_en": "Korean Society of Cardiology",
+      "region": "kr"
+    },
+    "title_ko": "ST분절상승 심근경색 진료지침",
+    "title_en": "STEMI Clinical Practice Guideline",
+    "topic_code": "stemi",
+    "version": "2024",
+    "published_at": "2024-03-01",
+    "source_url": "https://www.kosc.or.kr/...",
+    "language_primary": "ko"
+  },
+
+  "cards": [
+    {
+      "id": "card_stemi_dx",
+      "card_type": "diagnosis",
+      "order_idx": 1,
+      "recommendation": "Class I",
+      "evidence_level": "Level B",
+      "title_ko": "STEMI 진단 기준",
+      "title_en": "STEMI Diagnostic Criteria",
+      "body_ko": {
+        "sections": [
+          {
+            "type": "criteria_list",
+            "heading": "다음 중 하나 이상",
+            "items": [
+              "30분 이상 지속되는 흉통 (또는 동등 증상)",
+              "ST elevation ≥ 1 mm in ≥ 2 contiguous leads (V2-V3 leads에서는 ≥ 2 mm 남, ≥ 1.5 mm 여)",
+              "새로 발생한 LBBB (left bundle branch block)"
+            ]
+          },
+          {
+            "type": "note",
+            "heading": "확인 검사",
+            "text": "Troponin 상승 (반드시 동반되어야 함, 단 진단·치료 시작은 ECG 만으로 가능)"
+          }
+        ]
+      },
+      "body_en": {
+        "sections": [
+          {
+            "type": "criteria_list",
+            "heading": "Any of the following",
+            "items": [
+              "Chest pain ≥ 30 min (or equivalent symptoms)",
+              "ST elevation ≥ 1 mm in ≥ 2 contiguous leads (V2-V3: ≥ 2 mm in men, ≥ 1.5 mm in women)",
+              "New-onset LBBB"
+            ]
+          }
+        ]
+      },
+      "linked_scores": ["timi_stemi", "grace", "killip"],
+      "linked_insurance_codes": []
+    },
+
+    {
+      "id": "card_stemi_initial_tx",
+      "card_type": "treatment",
+      "order_idx": 2,
+      "recommendation": "Class I",
+      "evidence_level": "Level A",
+      "title_ko": "응급실 도착 즉시 처치",
+      "title_en": "Emergency Department Initial Management",
+      "body_ko": {
+        "sections": [
+          {
+            "type": "algorithm",
+            "steps": [
+              {
+                "step": 1,
+                "label": "Aspirin",
+                "detail": "162-325 mg loading dose, chewable",
+                "rec": "Class I"
+              },
+              {
+                "step": 2,
+                "label": "P2Y12 inhibitor",
+                "detail": "Ticagrelor 180 mg loading 또는 Clopidogrel 600 mg loading (출혈 위험 따라 선택)",
+                "rec": "Class I"
+              },
+              {
+                "step": 3,
+                "label": "Anticoagulation",
+                "detail": "UFH bolus 70-100 IU/kg 또는 Enoxaparin 1 mg/kg SC (필요 시 IV bolus)",
+                "rec": "Class I"
+              },
+              {
+                "step": 4,
+                "label": "Pain control / oxygen",
+                "detail": "지속적인 흉통 시 morphine 2-4 mg IV. SpO2 < 90% 시 산소 (그 외 routine O2 권장 X)",
+                "rec": "Class IIa"
+              }
+            ]
+          }
+        ]
+      },
+      "linked_drugs": ["asa", "ticagrelor", "clopidogrel", "ufh", "enoxaparin"],
+      "linked_insurance_codes": ["KDC_ASA", "KDC_TICA", "KDC_CLOP", "KDC_UFH", "KDC_ENOX"]
+    },
+
+    {
+      "id": "card_stemi_reperfusion",
+      "card_type": "treatment",
+      "order_idx": 3,
+      "recommendation": "Class I",
+      "evidence_level": "Level A",
+      "title_ko": "재관류 결정 (12시간 이내)",
+      "title_en": "Reperfusion Decision (within 12 hours)",
+      "body_ko": {
+        "sections": [
+          {
+            "type": "decision_tree",
+            "branches": [
+              {
+                "condition": "Primary PCI 가능 (FMC ~ device < 90분, 수송 < 120분)",
+                "action": "Primary PCI",
+                "rec": "Class I",
+                "note": "최선의 선택. 가능하면 무조건 PCI"
+              },
+              {
+                "condition": "PCI 불가 (FMC ~ device > 120분)",
+                "action": "Fibrinolytic (alteplase 또는 tenecteplase) → 이후 PCI capable 센터로 이송",
+                "rec": "Class I",
+                "note": "발병 12시간 이내, 출혈 금기 없을 때"
+              },
+              {
+                "condition": "발병 12시간 이후",
+                "action": "ongoing ischemia / hemodynamic instability 시 PCI 고려",
+                "rec": "Class IIa"
+              }
+            ]
+          }
+        ]
+      },
+      "linked_drugs": ["alteplase", "tenecteplase"],
+      "linked_insurance_codes": ["EDI_M6571", "KDC_ALTE", "KDC_TENE"]
+    },
+
+    {
+      "id": "card_stemi_post_reperfusion",
+      "card_type": "treatment",
+      "order_idx": 4,
+      "recommendation": "Class I",
+      "evidence_level": "Level A",
+      "title_ko": "재관류 후 약물 치료",
+      "title_en": "Post-Reperfusion Pharmacotherapy",
+      "body_ko": {
+        "sections": [
+          {
+            "type": "drug_list",
+            "items": [
+              {
+                "drug": "DAPT (aspirin + P2Y12)",
+                "duration": "12개월 (출혈 위험 따라 단축 가능)",
+                "rec": "Class I"
+              },
+              {
+                "drug": "Beta-blocker",
+                "indication": "수축기 EF ≤ 40% 또는 HF, 명백한 금기 없을 때",
+                "rec": "Class I"
+              },
+              {
+                "drug": "ACEi 또는 ARB",
+                "indication": "EF ≤ 40%, HF, HTN, DM",
+                "rec": "Class I"
+              },
+              {
+                "drug": "Statin (high-intensity)",
+                "indication": "모든 환자",
+                "rec": "Class I"
+              },
+              {
+                "drug": "Mineralocorticoid antagonist",
+                "indication": "EF ≤ 40% + HF/DM, 신기능 + K 정상",
+                "rec": "Class I"
+              }
+            ]
+          }
+        ]
+      },
+      "linked_insurance_codes": ["KDC_BB", "KDC_ACEI", "KDC_STATIN", "KDC_MRA"]
+    },
+
+    {
+      "id": "card_stemi_caution",
+      "card_type": "caution",
+      "order_idx": 5,
+      "recommendation": null,
+      "title_ko": "주의사항",
+      "body_ko": {
+        "sections": [
+          {
+            "type": "warning_list",
+            "items": [
+              "Right ventricular infarction 의심 시 nitrate · diuretic 회피",
+              "Cardiogenic shock 시 IABP 보조 고려 (Class IIa)",
+              "Cocaine-induced STEMI 는 beta-blocker 피하고 benzodiazepine 우선",
+              "Bleeding 위험 높은 환자는 P2Y12 선택 시 clopidogrel 우선 검토"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+
+  "_provenance": {
+    "primary_source": "대한심장학회 STEMI 진료지침 2024",
+    "secondary_sources": [
+      "ESC STEMI Guidelines 2023",
+      "AHA/ACC STEMI Focused Update 2022"
+    ],
+    "license": "fair use - 사실 정보 (진단 기준·약 용량) 인용 + 학회 출처 표기",
+    "review_status": "DRAFT - reviewer 사인오프 전",
+    "next_review_due": "2026-09-01"
+  },
+
+  "_disclaimer": "본 카드는 학회 가이드라인 인용·요약이며 교육·참고용입니다. 진료 판단은 의료진의 책임입니다."
+}

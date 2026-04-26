@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Read(**)", "Grep(**)", "Glob(**)",
+      "Bash(npm:*)", "Bash(npx:*)", "Bash(pnpm:*)", "Bash(yarn:*)",
+      "Bash(pip:*)", "Bash(python:*)", "Bash(pytest:*)", "Bash(uv:*)",
+      "Bash(node:*)", "Bash(tsc:*)", "Bash(eslint:*)", "Bash(prettier:*)",
+      "Bash(git status)", "Bash(git diff:*)", "Bash(git log:*)",
+      "Bash(git branch:*)", "Bash(git add:*)", "Bash(git commit:*)",
+      "Bash(gh pr:*)", "Bash(gh issue:*)",
+      "Bash(eas:*)", "Bash(expo:*)",
+      "Bash(supabase:*)",
+      "Bash(fly:*)"
+    ],
+    "deny": [
+      "Bash(rm -rf:*)", "Bash(sudo:*)",
+      "Bash(curl * | sh)", "Bash(wget * | sh)",
+      "Bash(git push --force:*)", "Bash(git reset --hard:*)",
+      "Write(.env*)", "Write(**/secrets/**)", "Write(**/credentials.json)",
+      "Write(**/*.p12)", "Write(**/*.p8)", "Write(**/*.keystore)",
+      "Write(**/google-services.json)", "Write(**/GoogleService-Info.plist)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [{
+      "hooks": [{
+        "type": "command",
+        "command": "[ -f claude-progress.txt ] && head -30 claude-progress.txt || echo 'GuideOne — 첫 세션이면 /new-app GuideOne 실행 또는 progress-keeper 호출'"
+      }]
+    }]
+  }
+}
