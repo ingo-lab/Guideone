@@ -10,43 +10,49 @@ import {
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { WELLS_DVT_META } from '@/features/score/wellsDvt';
+import { ALL_SCORE_DEFS } from '@/features/score/registry';
+import type { ScoreDef } from '@/features/score/types';
 
 interface ScoreEntry {
   code: string;
   nameKo: string;
-  nameEn: string;
   desc: string;
   category: string;
   status: 'live' | 'soon';
 }
 
-const SCORES: Record<string, ScoreEntry[]> = {
-  심혈관: [
-    {
-      code: WELLS_DVT_META.code,
-      nameKo: WELLS_DVT_META.nameKo,
-      nameEn: WELLS_DVT_META.nameEn,
-      desc: WELLS_DVT_META.description,
-      category: WELLS_DVT_META.categoryKo,
-      status: 'live',
-    },
-    { code: 'chads-vasc', nameKo: 'CHA₂DS₂-VASc', nameEn: 'CHA₂DS₂-VASc', desc: '심방세동 뇌졸중 위험', category: '심혈관', status: 'soon' },
-    { code: 'has-bled', nameKo: 'HAS-BLED', nameEn: 'HAS-BLED', desc: '항응고제 출혈 위험', category: '심혈관', status: 'soon' },
-    { code: 'timi-stemi', nameKo: 'TIMI Risk (STEMI)', nameEn: 'TIMI Risk for STEMI', desc: 'STEMI 30일 사망 위험', category: '심혈관', status: 'soon' },
-    { code: 'grace', nameKo: 'GRACE', nameEn: 'GRACE', desc: 'ACS 사망·MI 위험', category: '심혈관', status: 'soon' },
-    { code: 'killip', nameKo: 'Killip class', nameEn: 'Killip class', desc: 'STEMI 심부전 분류', category: '심혈관', status: 'soon' },
-  ],
-  '호흡·중환자': [
-    { code: 'qsofa', nameKo: 'qSOFA', nameEn: 'qSOFA', desc: '패혈증 ICU 외 선별', category: '호흡·중환자', status: 'soon' },
-    { code: 'curb-65', nameKo: 'CURB-65', nameEn: 'CURB-65', desc: '폐렴 중증도 평가', category: '호흡·중환자', status: 'soon' },
-    { code: 'apache-ii', nameKo: 'APACHE II', nameEn: 'APACHE II', desc: 'ICU 중증도 점수', category: '호흡·중환자', status: 'soon' },
-  ],
-  신경: [
-    { code: 'gcs', nameKo: 'GCS', nameEn: 'Glasgow Coma Scale', desc: '의식 수준 평가', category: '신경', status: 'soon' },
-    { code: 'nihss', nameKo: 'NIHSS', nameEn: 'NIH Stroke Scale', desc: '뇌졸중 중증도 평가', category: '신경', status: 'soon' },
-  ],
-};
+// Live entries from registry
+const LIVE_ENTRIES: ScoreEntry[] = ALL_SCORE_DEFS.map((d) => ({
+  code: d.code,
+  nameKo: d.nameKo,
+  desc: d.description,
+  category: d.categoryKo,
+  status: 'live',
+}));
+
+// Hand-curated upcoming list (one row per planned score)
+const SOON_ENTRIES: ScoreEntry[] = [
+  { code: 'chads-vasc', nameKo: 'CHA₂DS₂-VASc', desc: '심방세동 뇌졸중 위험', category: '심혈관', status: 'soon' },
+  { code: 'has-bled', nameKo: 'HAS-BLED', desc: '항응고제 출혈 위험', category: '심혈관', status: 'soon' },
+  { code: 'timi-stemi', nameKo: 'TIMI Risk (STEMI)', desc: 'STEMI 30일 사망 위험', category: '심혈관', status: 'soon' },
+  { code: 'grace', nameKo: 'GRACE', desc: 'ACS 사망·MI 위험', category: '심혈관', status: 'soon' },
+  { code: 'killip', nameKo: 'Killip class', desc: 'STEMI 심부전 분류', category: '심혈관', status: 'soon' },
+  { code: 'apache-ii', nameKo: 'APACHE II', desc: 'ICU 중증도 점수', category: '호흡·중환자', status: 'soon' },
+  { code: 'gcs', nameKo: 'GCS', desc: '의식 수준 평가', category: '신경', status: 'soon' },
+  { code: 'nihss', nameKo: 'NIHSS', desc: '뇌졸중 중증도 평가', category: '신경', status: 'soon' },
+];
+
+const ALL = [...LIVE_ENTRIES, ...SOON_ENTRIES];
+
+// Group by category preserving order
+const SCORES: Record<string, ScoreEntry[]> = (() => {
+  const groups: Record<string, ScoreEntry[]> = {};
+  for (const e of ALL) {
+    if (!groups[e.category]) groups[e.category] = [];
+    groups[e.category].push(e);
+  }
+  return groups;
+})();
 
 const CATEGORY_ICON: Record<string, React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>> = {
   심혈관: HeartPulse,
@@ -54,11 +60,10 @@ const CATEGORY_ICON: Record<string, React.ComponentType<{ size?: number; color?:
   신경: Activity,
 };
 
-const ALL = Object.values(SCORES).flat();
-const LIVE_COUNT = ALL.filter((s) => s.status === 'live').length;
-
 export default function ScoresIndexScreen() {
   const router = useRouter();
+  const liveCount = LIVE_ENTRIES.length;
+
   return (
     <View className="flex-1 bg-bg-primary">
       <Stack.Screen options={{ headerShown: false, animation: 'slide_from_right' }} />
@@ -82,7 +87,7 @@ export default function ScoresIndexScreen() {
               임상 점수를{'\n'}손가락 두 번에.
             </Text>
             <Text className="text-fg-secondary text-base mt-3 leading-6">
-              {ALL.length}개 점수 · {LIVE_COUNT}개 활성. Wells (DVT) 부터 시작했어요.
+              {ALL.length}개 점수 · {liveCount}개 활성. Wells (DVT) · qSOFA · CURB-65 부터.
             </Text>
           </View>
 
@@ -110,9 +115,8 @@ export default function ScoresIndexScreen() {
             );
           })}
 
-          {/* footer text */}
           <Text className="text-fg-tertiary text-2xs mt-6 px-6 text-center leading-5">
-            나머지 점수들은 시험 후 추가됩니다.{'\n'}순서·우선순위는 Darren 의 임상 빈도 기반.
+            나머지 점수들은 시험 후 추가됩니다.
           </Text>
         </ScrollView>
       </SafeAreaView>

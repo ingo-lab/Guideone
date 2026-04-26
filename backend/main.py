@@ -83,7 +83,14 @@ async def list_insurance() -> dict[str, Any]:
 
 @app.get("/api/v1/insurance/{code}")
 async def insurance_by_code(code: str) -> dict[str, Any]:
+    # Card linkages use namespaced codes ('EDI_M6571' / 'KDC_ASA') while the
+    # raw seed stores 'M6571' for EDI and 'KDC_ASA' for KDC. Try direct match
+    # first, then strip the EDI_ namespace if present.
+    candidates = [code]
+    if code.startswith("EDI_"):
+        candidates.append(code[4:])
     for ic in INSURANCE["insurance_cards"]:
-        if ic.get("edi_code") == code or ic.get("kdc_code") == code:
-            return {"insurance_card": ic}
+        for c in candidates:
+            if ic.get("edi_code") == c or ic.get("kdc_code") == c:
+                return {"insurance_card": ic}
     raise HTTPException(status_code=404, detail="insurance card not found")

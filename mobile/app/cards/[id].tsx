@@ -434,13 +434,11 @@ export default function CardDetailScreen() {
                 {card.linked_insurance_codes.map((code) => (
                   <Pressable
                     key={code}
-                    onPress={() =>
-                      Alert.alert(code, '보험 카드 detail 은 다음 task 에서 활성됩니다.')
-                    }
+                    onPress={() => router.push({ pathname: '/insurance/[code]', params: { code } })}
                     className="bg-white border border-bg-tertiary rounded-full px-3.5 py-2 active:bg-bg-secondary shadow-sm flex-row items-center"
                   >
-                    <Text className="text-fg-primary text-xs font-bold">{code}</Text>
-                    <ChevronRight size={14} color="#8B95A1" strokeWidth={2.2} />
+                    <Text className="text-fg-primary text-xs font-bold font-mono">{code}</Text>
+                    <ChevronRight size={14} color="#059669" strokeWidth={2.4} />
                   </Pressable>
                 ))}
               </View>

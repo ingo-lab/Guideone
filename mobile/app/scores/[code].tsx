@@ -4,25 +4,22 @@ import { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import {
-  calculateWellsDvt,
-  WELLS_DVT_ITEMS,
-  WELLS_DVT_META,
-  type WellsInputs,
-} from '@/features/score/wellsDvt';
+import { calculate } from '@/features/score/calculate';
+import { getScore } from '@/features/score/registry';
+import type { ScoreDef, ScoreInputs, Severity } from '@/features/score/types';
 
-const SEVERITY_TONE: Record<string, { bg: string; text: string; dot: string; ringBg: string }> = {
-  low: { bg: 'bg-rec-classI/10', text: 'text-rec-classI', dot: 'bg-rec-classI', ringBg: 'bg-rec-classI' },
-  medium: { bg: 'bg-warning/10', text: 'text-warning', dot: 'bg-warning', ringBg: 'bg-warning' },
-  high: { bg: 'bg-rec-classIII/10', text: 'text-rec-classIII', dot: 'bg-rec-classIII', ringBg: 'bg-rec-classIII' },
+const SEVERITY_TONE: Record<Severity, { bg: string; text: string; dot: string }> = {
+  low: { bg: 'bg-rec-classI/10', text: 'text-rec-classI', dot: 'bg-rec-classI' },
+  medium: { bg: 'bg-warning/10', text: 'text-warning', dot: 'bg-warning' },
+  high: { bg: 'bg-rec-classIII/10', text: 'text-rec-classIII', dot: 'bg-rec-classIII' },
 };
 
 export default function ScoreDetailScreen() {
   const router = useRouter();
   const { code } = useLocalSearchParams<{ code: string }>();
+  const def = code ? getScore(code) : null;
 
-  // For now we only have wells-dvt — anything else falls back to a "준비 중"
-  if (code !== WELLS_DVT_META.code) {
+  if (!def) {
     return (
       <View className="flex-1 bg-bg-primary">
         <Stack.Screen options={{ headerShown: false }} />
@@ -40,7 +37,7 @@ export default function ScoreDetailScreen() {
               곧 추가됩니다
             </Text>
             <Text className="text-fg-secondary text-sm mt-2 text-center leading-5">
-              이 점수 계산기는 시험 후 활성됩니다. {'\n'}현재는 Wells (DVT) 만 작동.
+              이 점수 계산기는 시험 후 활성됩니다.
             </Text>
           </View>
         </SafeAreaView>
@@ -48,13 +45,13 @@ export default function ScoreDetailScreen() {
     );
   }
 
-  return <WellsDvtCalculator />;
+  return <GenericScoreCalculator def={def} />;
 }
 
-function WellsDvtCalculator() {
+function GenericScoreCalculator({ def }: { def: ScoreDef }) {
   const router = useRouter();
-  const [inputs, setInputs] = useState<WellsInputs>({});
-  const result = calculateWellsDvt(inputs);
+  const [inputs, setInputs] = useState<ScoreInputs>({});
+  const result = calculate(def, inputs);
   const tone = SEVERITY_TONE[result.severity];
   const anySelected = Object.values(inputs).some(Boolean);
 
@@ -65,6 +62,10 @@ function WellsDvtCalculator() {
   function reset() {
     setInputs({});
   }
+
+  // Score range for tier table display
+  const minScore = def.items.reduce((s, it) => s + (it.weight < 0 ? it.weight : 0), 0);
+  const maxScore = def.items.reduce((s, it) => s + (it.weight > 0 ? it.weight : 0), 0);
 
   return (
     <View className="flex-1 bg-bg-primary">
@@ -90,17 +91,17 @@ function WellsDvtCalculator() {
           <View className="px-5 pt-2">
             <View className="bg-brand-50 self-start px-2 py-0.5 rounded-md mb-3">
               <Text className="text-brand-700 text-2xs font-extrabold tracking-wide">
-                심혈관 · 점수
+                {def.categoryKo} · 점수
               </Text>
             </View>
             <Text className="text-fg-primary text-3xl font-extrabold tracking-tight">
-              {WELLS_DVT_META.nameKo}
+              {def.nameKo}
             </Text>
             <Text className="text-fg-secondary text-base mt-2 leading-6">
-              {WELLS_DVT_META.description}. 9 항목 · 점수 -2 ~ +9.
+              {def.description}. {def.items.length} 항목 · 점수 {minScore} ~ +{maxScore}.
             </Text>
             <Text className="text-fg-tertiary text-2xs mt-3 leading-4">
-              draft · {WELLS_DVT_META.source} · 출시 전 검수 필요
+              draft · {def.source} · 출시 전 검수 필요
             </Text>
           </View>
 
@@ -110,9 +111,9 @@ function WellsDvtCalculator() {
               해당하는 항목 선택
             </Text>
             <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-              {WELLS_DVT_ITEMS.map((item, i) => {
+              {def.items.map((item, i) => {
                 const checked = Boolean(inputs[item.key]);
-                const isLast = i === WELLS_DVT_ITEMS.length - 1;
+                const isLast = i === def.items.length - 1;
                 const negative = item.weight < 0;
                 return (
                   <Pressable
@@ -169,9 +170,11 @@ function WellsDvtCalculator() {
                 </Text>
                 <Text className="text-fg-secondary text-base ml-2">점</Text>
                 <View className="flex-1" />
-                <Text className={`${tone.text} text-3xl font-extrabold tabular-nums`}>
-                  {result.probabilityPct}%
-                </Text>
+                {typeof result.probabilityPct === 'number' ? (
+                  <Text className={`${tone.text} text-3xl font-extrabold tabular-nums`}>
+                    {result.probabilityPct}%
+                  </Text>
+                ) : null}
               </View>
               <Text className="text-fg-secondary text-sm mt-3 leading-5">
                 {result.recommendationKo}
@@ -185,26 +188,25 @@ function WellsDvtCalculator() {
               해석 기준
             </Text>
             <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-              {[
-                { label: '낮음 (5%)', range: '0점 이하', sev: 'low' },
-                { label: '중간 (17%)', range: '1 ~ 2점', sev: 'medium' },
-                { label: '높음 (53%)', range: '3점 이상', sev: 'high' },
-              ].map((t, i) => {
-                const active = result.severity === t.sev;
+              {def.tiers.map((t, i) => {
+                const active = result.severity === t.severity;
+                const tToneColor = SEVERITY_TONE[t.severity].dot;
+                const lo = t.range[0] === -Infinity ? minScore : t.range[0];
+                const hi = t.range[1] === Infinity ? maxScore : t.range[1];
+                const rangeText = lo === hi ? `${lo}점` : `${lo} ~ ${hi}점`;
                 return (
                   <View
-                    key={t.sev}
-                    className={`px-4 py-3 flex-row items-center ${i < 2 ? 'border-b border-bg-tertiary' : ''} ${active ? 'bg-bg-secondary' : ''}`}
+                    key={t.severity + i}
+                    className={`px-4 py-3 flex-row items-center ${i < def.tiers.length - 1 ? 'border-b border-bg-tertiary' : ''} ${active ? 'bg-bg-secondary' : ''}`}
                   >
-                    <View
-                      className={`w-2 h-2 rounded-full ${SEVERITY_TONE[t.sev].dot} mr-3`}
-                    />
+                    <View className={`w-2 h-2 rounded-full ${tToneColor} mr-3`} />
                     <Text
                       className={`text-sm flex-1 ${active ? 'text-fg-primary font-extrabold' : 'text-fg-secondary'}`}
                     >
-                      {t.label}
+                      {t.labelKo}
+                      {typeof t.probabilityPct === 'number' ? ` (${t.probabilityPct}%)` : ''}
                     </Text>
-                    <Text className="text-fg-tertiary text-xs">{t.range}</Text>
+                    <Text className="text-fg-tertiary text-xs">{rangeText}</Text>
                     {active ? (
                       <Text className="text-accent-600 text-2xs font-extrabold ml-2">현재</Text>
                     ) : null}
@@ -214,14 +216,12 @@ function WellsDvtCalculator() {
             </View>
           </View>
 
-          {/* Related guideline */}
+          {/* Source */}
           <View className="mt-7 mx-5 bg-bg-secondary rounded-2xl p-5">
             <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
-              관련 가이드라인
+              출처
             </Text>
-            <Text className="text-fg-primary text-sm leading-6">
-              AHA/ASA Venous Thromboembolism Guideline 2020
-            </Text>
+            <Text className="text-fg-primary text-sm leading-6">{def.source}</Text>
             <Text className="text-fg-tertiary text-xs mt-1">
               가이드라인 카드 연결은 시험 후 콘텐츠 작업 단계에서 활성됩니다.
             </Text>

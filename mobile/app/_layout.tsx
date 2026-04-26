@@ -62,6 +62,10 @@ export default function RootLayout() {
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
           <Stack.Screen
+            name="insurance/[code]"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
             name="scores/index"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
