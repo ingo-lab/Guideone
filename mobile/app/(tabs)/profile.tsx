@@ -1,0 +1,303 @@
+import { router } from 'expo-router';
+import {
+  AlertCircle,
+  Bell,
+  BookmarkPlus,
+  ChevronRight,
+  Clock,
+  Download,
+  FileText,
+  Globe,
+  LogIn,
+  LogOut,
+  Moon,
+  Star,
+  Type,
+  UserMinus,
+} from 'lucide-react-native';
+import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { useAuthStore } from '@/stores/auth';
+import { useSettingsStore } from '@/stores/settings';
+
+/**
+ * 내 정보 — Profile / MyPage
+ *
+ * 첫 슬라이스 단계 — settingsStore (T05) 와 화면이 처음 만나는 자리.
+ * 시험 후 Auth 화면 연결되면 user.email/segment 가 mock 이 아니게 됨.
+ */
+
+const SEGMENT_LABEL: Record<string, string> = {
+  student: '본과생', intern: '인턴',
+  r1: 'R1 전공의', r2: 'R2 전공의', r3: 'R3 전공의', r4: 'R4 전공의',
+  fellow: 'Fellow', attending: '전문의/교수', researcher: '연구자',
+};
+
+const LANG_LABEL: Record<string, string> = { ko: '한국어', en: 'English' };
+const THEME_LABEL: Record<string, string> = { light: '라이트', dark: '다크', system: '시스템 따라가기' };
+
+interface SettingRowProps {
+  icon: React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>;
+  label: string;
+  value?: string;
+  chevron?: boolean;
+  destructive?: boolean;
+  isLast?: boolean;
+  onPress?: () => void;
+}
+
+function SettingRow({ icon: Icon, label, value, chevron = true, destructive = false, isLast = false, onPress }: SettingRowProps) {
+  return (
+    <Pressable
+      onPress={onPress}
+      className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary ${
+        !isLast ? 'border-b border-bg-tertiary' : ''
+      }`}
+    >
+      <View className="w-9 h-9 rounded-full bg-bg-secondary items-center justify-center mr-3">
+        <Icon size={16} color={destructive ? '#DC2626' : '#4E5968'} strokeWidth={2} />
+      </View>
+      <Text className={`text-base font-semibold flex-1 ${destructive ? 'text-danger' : 'text-fg-primary'}`}>
+        {label}
+      </Text>
+      {value ? (
+        <Text className="text-fg-tertiary text-sm mr-1">{value}</Text>
+      ) : null}
+      {chevron ? (
+        <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+      ) : null}
+    </Pressable>
+  );
+}
+
+function SectionLabel({ children }: { children: string }) {
+  return (
+    <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2.5 px-1">
+      {children}
+    </Text>
+  );
+}
+
+export default function ProfileScreen() {
+  const user = useAuthStore((s) => s.user);
+  const signOut = useAuthStore((s) => s.signOut);
+  const lang = useSettingsStore((s) => s.lang);
+  const theme = useSettingsStore((s) => s.theme);
+  const fontScale = useSettingsStore((s) => s.fontScale);
+  const setLang = useSettingsStore((s) => s.setLang);
+  const setTheme = useSettingsStore((s) => s.setTheme);
+
+  // Demo user fallback
+  const displayName = user?.displayName ?? 'Darren';
+  const segmentLabel = user ? SEGMENT_LABEL[user.segment] : '본과생';
+  const university = user?.university ?? 'CNU';
+  const email = user?.email ?? 'demo@local';
+
+  function toggleLang() {
+    setLang(lang === 'ko' ? 'en' : 'ko');
+  }
+
+  function cycleTheme() {
+    const next = theme === 'light' ? 'dark' : theme === 'dark' ? 'system' : 'light';
+    setTheme(next);
+  }
+
+  function confirmSignOut() {
+    Alert.alert('로그아웃', '데모 사용자에서 로그아웃할까요?', [
+      { text: '취소', style: 'cancel' },
+      { text: '로그아웃', style: 'destructive', onPress: signOut },
+    ]);
+  }
+
+  function comingSoon(feature: string) {
+    Alert.alert(feature, '시험 후 활성됩니다.');
+  }
+
+  return (
+    <View className="flex-1 bg-bg-primary">
+      <SafeAreaView edges={['top']} className="bg-bg-primary">
+        <ScrollView
+          contentContainerClassName="pb-32"
+          showsVerticalScrollIndicator={false}
+        >
+          {/* Top row: DEMO badge + bell */}
+          <View className="px-5 pt-3 pb-2 flex-row items-center justify-between">
+            <View className="bg-accent-50 border border-accent-100 px-2.5 py-1 rounded-full flex-row items-center">
+              <View className="w-1.5 h-1.5 rounded-full bg-accent-500 mr-1.5" />
+              <Text className="text-accent-700 text-2xs font-bold tracking-wide">
+                DEMO · 로컬 데이터
+              </Text>
+            </View>
+            <Pressable className="active:opacity-60">
+              <Bell size={22} color="#4E5968" strokeWidth={1.8} />
+            </Pressable>
+          </View>
+
+          {/* User identity card */}
+          <View className="px-5 pt-4 pb-1">
+            <View className="flex-row items-center">
+              <View className="w-16 h-16 rounded-full bg-brand-100 items-center justify-center mr-4">
+                <Text className="text-brand-700 text-3xl font-extrabold">
+                  {displayName[0]}
+                </Text>
+              </View>
+              <View className="flex-1">
+                <Text className="text-fg-primary text-2xl font-extrabold tracking-tight">
+                  {displayName}님
+                </Text>
+                <Text className="text-fg-secondary text-sm mt-1">
+                  {segmentLabel} · {university}
+                </Text>
+                <Text className="text-fg-tertiary text-xs mt-0.5">{email}</Text>
+              </View>
+            </View>
+          </View>
+
+          {/* Hero — 누적 활동 (accent stats card, mirror of Home but cumulative) */}
+          <View className="mt-6 px-5">
+            <View className="bg-accent-500 rounded-3xl p-6 overflow-hidden">
+              <View className="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-accent-400 opacity-50" />
+              <View className="absolute -right-2 -bottom-10 w-24 h-24 rounded-full bg-accent-600 opacity-30" />
+
+              <Text className="text-accent-50 text-2xs font-extrabold tracking-widest uppercase">
+                누적 활동
+              </Text>
+              <Text className="text-white text-sm mt-1 font-semibold">
+                지금까지 이만큼 봤어요
+              </Text>
+
+              <View className="flex-row mt-6">
+                <View className="flex-1">
+                  <Text className="text-white text-3xl font-extrabold tabular-nums">47</Text>
+                  <Text className="text-accent-50 text-2xs mt-1 font-semibold">검색</Text>
+                </View>
+                <View className="flex-1">
+                  <Text className="text-white text-3xl font-extrabold tabular-nums">23</Text>
+                  <Text className="text-accent-50 text-2xs mt-1 font-semibold">카드 열람</Text>
+                </View>
+                <View className="flex-1">
+                  <Text className="text-white text-3xl font-extrabold tabular-nums">8</Text>
+                  <Text className="text-accent-50 text-2xs mt-1 font-semibold">즐겨찾기</Text>
+                </View>
+              </View>
+            </View>
+          </View>
+
+          {/* 계정 */}
+          <View className="mt-7 px-5">
+            <SectionLabel>계정</SectionLabel>
+            <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+              <SettingRow
+                icon={LogIn}
+                label={user ? '계정 정보' : '로그인 · 회원가입'}
+                value={user ? undefined : '데모 모드'}
+                isLast
+                onPress={() => router.push('/auth')}
+              />
+            </View>
+            {!user ? (
+              <Text className="text-fg-tertiary text-2xs mt-2 px-1">
+                지금은 로컬 데모 — Supabase 연결은 시험 후.
+              </Text>
+            ) : null}
+          </View>
+
+          {/* 앱 설정 */}
+          <View className="mt-6 px-5">
+            <SectionLabel>앱 설정</SectionLabel>
+            <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+              <SettingRow icon={Globe} label="언어" value={LANG_LABEL[lang]} onPress={toggleLang} />
+              <SettingRow icon={Moon} label="테마" value={THEME_LABEL[theme]} onPress={cycleTheme} />
+              <SettingRow
+                icon={Type}
+                label="글자 크기"
+                value={`${fontScale.toFixed(1)}x`}
+                isLast
+                onPress={() => comingSoon('글자 크기 슬라이더')}
+              />
+            </View>
+            <Text className="text-fg-tertiary text-2xs mt-2 px-1">
+              언어 / 테마 탭 → 토글. 진짜 변경됨 (settingsStore).
+            </Text>
+          </View>
+
+          {/* 데이터 */}
+          <View className="mt-6 px-5">
+            <SectionLabel>데이터</SectionLabel>
+            <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+              <SettingRow icon={Star} label="즐겨찾기" value="0개" onPress={() => router.push('/bookmarks')} />
+              <SettingRow icon={Clock} label="최근 본 카드" value="0개" onPress={() => comingSoon('최근 본 카드')} />
+              <SettingRow icon={BookmarkPlus} label="검색 history" onPress={() => comingSoon('검색 history')} />
+              <SettingRow icon={Download} label="데이터 내보내기 (PIPA)" isLast onPress={() => router.push('/data-export')} />
+            </View>
+          </View>
+
+          {/* 알림 */}
+          <View className="mt-6 px-5">
+            <SectionLabel>알림</SectionLabel>
+            <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+              <SettingRow icon={Bell} label="가이드라인 개정 알림" value="끔" isLast onPress={() => comingSoon('알림 구독')} />
+            </View>
+            <Text className="text-fg-tertiary text-2xs mt-2 px-1">
+              segment 별 broadcast — Phase 2 활성.
+            </Text>
+          </View>
+
+          {/* 약관 · 면책 */}
+          <View className="mt-6 px-5">
+            <SectionLabel>약관 · 면책</SectionLabel>
+            <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+              <SettingRow icon={FileText} label="Privacy Policy" onPress={() => router.push('/legal/privacy')} />
+              <SettingRow icon={FileText} label="Terms of Service" onPress={() => router.push('/legal/terms')} />
+              <SettingRow icon={AlertCircle} label="의료 면책" isLast onPress={() => router.push('/legal/disclaimer')} />
+            </View>
+          </View>
+
+          {/* 위험 영역 — user 가 있을 때만 노출 */}
+          {user ? (
+            <View className="mt-6 px-5">
+              <SectionLabel>위험 영역</SectionLabel>
+              <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <SettingRow icon={LogOut} label="로그아웃" destructive onPress={confirmSignOut} />
+                <SettingRow icon={UserMinus} label="계정 탈퇴 (PIPA)" destructive isLast onPress={() => comingSoon('계정 탈퇴')} />
+              </View>
+            </View>
+          ) : null}
+
+          {/* Version footer */}
+          <View className="mt-8 px-5">
+            <View className="items-center">
+              <Text className="text-fg-tertiary text-2xs font-bold tracking-wide">
+                GuideOne · v0.1.0
+              </Text>
+              <Text className="text-fg-tertiary text-2xs mt-1">
+                Phase 0 · 시험 후 v1 출시 예정
+              </Text>
+              <View className="flex-row gap-3 mt-3">
+                <Pressable>
+                  <Text className="text-accent-600 text-2xs font-bold">변경 내역</Text>
+                </Pressable>
+                <Text className="text-bg-tertiary">·</Text>
+                <Pressable>
+                  <Text className="text-accent-600 text-2xs font-bold">소스 코드</Text>
+                </Pressable>
+                <Text className="text-bg-tertiary">·</Text>
+                <Pressable>
+                  <Text className="text-accent-600 text-2xs font-bold">피드백 보내기</Text>
+                </Pressable>
+              </View>
+            </View>
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+
+      {/* Sticky disclaimer (F120) */}
+      <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
+        <Text className="text-fg-tertiary text-2xs text-center leading-4">
+          교육·참고용 · 진료 판단은 의료진의 책임입니다
+        </Text>
+      </View>
+    </View>
+  );
+}

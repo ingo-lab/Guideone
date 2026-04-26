@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import {
   Activity,
   Bell,
@@ -9,8 +10,11 @@ import {
   Sparkles,
 } from 'lucide-react-native';
 import { useMemo } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { API_URL } from '@/lib/api';
+import { useBackendHealth } from '@/lib/useBackendHealth';
 
 /**
  * Toss/배민 스타일 GuideOne Home
@@ -51,6 +55,37 @@ const PEER_TRENDING = [
 
 export default function HomeScreen() {
   const { hello, sub } = useGreeting();
+  const health = useBackendHealth();
+
+  function showBackendDetails() {
+    const lines = [
+      `URL: ${API_URL}`,
+      `상태: ${
+        health.status === 'ok'
+          ? '연결됨 (' + (health.data?.version ?? '?') + ')'
+          : health.status === 'offline'
+          ? '응답 없음'
+          : '확인 중…'
+      }`,
+      health.data
+        ? `Seed: ${health.data.seed.cards}개 카드 · ${health.data.seed.insurance_cards}개 보험`
+        : '',
+      health.lastCheckedAt
+        ? `마지막 확인: ${health.lastCheckedAt.toLocaleTimeString('ko-KR')}`
+        : '',
+    ].filter(Boolean);
+    Alert.alert('GuideOne API', lines.join('\n'), [
+      { text: '다시 확인', onPress: health.refresh },
+      { text: '닫기', style: 'cancel' },
+    ]);
+  }
+
+  const pillTone =
+    health.status === 'ok'
+      ? { bg: 'bg-accent-50', border: 'border-accent-100', dot: 'bg-accent-500', text: 'text-accent-700', label: 'Backend OK' }
+      : health.status === 'offline'
+      ? { bg: 'bg-bg-secondary', border: 'border-bg-tertiary', dot: 'bg-fg-tertiary', text: 'text-fg-secondary', label: 'Backend OFF' }
+      : { bg: 'bg-bg-secondary', border: 'border-bg-tertiary', dot: 'bg-warning', text: 'text-fg-secondary', label: '확인 중…' };
 
   return (
     <View className="flex-1 bg-bg-primary">
@@ -59,15 +94,21 @@ export default function HomeScreen() {
           contentContainerClassName="pb-24"
           showsVerticalScrollIndicator={false}
         >
-          {/* Top row: DEMO badge + bell */}
+          {/* Top row: backend health pill + bell */}
           <View className="px-5 pt-3 pb-1 flex-row items-center justify-between">
-            <View className="bg-accent-50 border border-accent-100 px-2.5 py-1 rounded-full flex-row items-center">
-              <View className="w-1.5 h-1.5 rounded-full bg-accent-500 mr-1.5" />
-              <Text className="text-accent-700 text-2xs font-bold tracking-wide">
-                DEMO · 로컬 데이터
+            <Pressable
+              onPress={showBackendDetails}
+              className={`${pillTone.bg} border ${pillTone.border} px-2.5 py-1 rounded-full flex-row items-center active:opacity-70`}
+            >
+              <View className={`w-1.5 h-1.5 rounded-full ${pillTone.dot} mr-1.5`} />
+              <Text className={`${pillTone.text} text-2xs font-bold tracking-wide`}>
+                {pillTone.label}
               </Text>
-            </View>
-            <Pressable className="active:opacity-60">
+            </Pressable>
+            <Pressable
+              onPress={() => router.push('/(tabs)/profile')}
+              className="active:opacity-60"
+            >
               <Bell size={22} color="#4E5968" strokeWidth={1.8} />
             </Pressable>
           </View>
@@ -84,7 +125,10 @@ export default function HomeScreen() {
           </View>
 
           {/* Big search trigger */}
-          <Pressable className="mx-5 mt-5 bg-white border border-bg-tertiary rounded-2xl px-5 py-4 flex-row items-center active:bg-bg-secondary shadow-sm">
+          <Pressable
+            onPress={() => Alert.alert('검색', '검색 화면은 다음 task (T25) 에서 활성됩니다.')}
+            className="mx-5 mt-5 bg-white border border-bg-tertiary rounded-2xl px-5 py-4 flex-row items-center active:bg-bg-secondary shadow-sm"
+          >
             <Search size={22} color="#0F7575" strokeWidth={2.2} />
             <Text className="text-fg-secondary text-base ml-3 flex-1">
               어떤 환자를 보고 계세요?
@@ -102,6 +146,7 @@ export default function HomeScreen() {
               {QUICK_ACTIONS.map((q) => (
                 <Pressable
                   key={q.label}
+                  onPress={() => Alert.alert(q.label, '진입 화면은 다음 task 에서 활성됩니다.')}
                   className="flex-1 bg-white border border-bg-tertiary rounded-2xl py-4 px-2 items-center active:bg-bg-secondary shadow-sm"
                 >
                   <Text className="text-3xl mb-1.5">{q.emoji}</Text>
@@ -120,7 +165,10 @@ export default function HomeScreen() {
               </Text>
               <Text className="text-fg-tertiary text-2xs">3분 분량</Text>
             </View>
-            <Pressable className="bg-white border border-bg-tertiary rounded-2xl p-5 active:bg-bg-secondary shadow-sm">
+            <Pressable
+              onPress={() => Alert.alert('STEMI 카드', '카드 detail 화면은 다음 task (T26) 에서 활성됩니다.')}
+              className="bg-white border border-bg-tertiary rounded-2xl p-5 active:bg-bg-secondary shadow-sm"
+            >
               <View className="flex-row items-center mb-3">
                 <View className="bg-rec-classI/10 px-2 py-1 rounded-md flex-row items-center">
                   <View className="w-1.5 h-1.5 rounded-full bg-rec-classI mr-1.5" />
