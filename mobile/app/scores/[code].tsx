@@ -115,10 +115,15 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
                 const checked = Boolean(inputs[item.key]);
                 const isLast = i === def.items.length - 1;
                 const negative = item.weight < 0;
+                const weightLabel = item.weight > 0 ? `+${item.weight}점` : `${item.weight}점`;
                 return (
                   <Pressable
                     key={item.key}
                     onPress={() => toggle(item.key)}
+                    accessibilityRole="checkbox"
+                    accessibilityLabel={`${item.labelKo}, ${weightLabel}`}
+                    accessibilityHint={item.detailKo}
+                    accessibilityState={{ checked }}
                     className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary ${!isLast ? 'border-b border-bg-tertiary' : ''}`}
                   >
                     <View

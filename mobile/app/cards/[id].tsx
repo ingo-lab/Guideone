@@ -374,10 +374,17 @@ export default function CardDetailScreen() {
               {title}
             </Text>
 
-            {/* Lang toggle */}
-            <View className="flex-row mt-4 bg-bg-secondary rounded-full p-0.5 self-start">
+            {/* Lang toggle — radio group for screen readers */}
+            <View
+              accessibilityRole="radiogroup"
+              accessibilityLabel="카드 본문 언어 선택"
+              className="flex-row mt-4 bg-bg-secondary rounded-full p-0.5 self-start"
+            >
               <Pressable
                 onPress={() => setBodyLang('ko')}
+                accessibilityRole="radio"
+                accessibilityLabel="한국어"
+                accessibilityState={{ selected: bodyLang === 'ko' }}
                 className={`px-4 py-1.5 rounded-full ${bodyLang === 'ko' ? 'bg-white shadow-sm' : ''}`}
               >
                 <Text className={`text-xs font-bold ${bodyLang === 'ko' ? 'text-fg-primary' : 'text-fg-tertiary'}`}>
@@ -387,6 +394,9 @@ export default function CardDetailScreen() {
               <Pressable
                 onPress={() => setBodyLang('en')}
                 disabled={!card.body_en}
+                accessibilityRole="radio"
+                accessibilityLabel="English"
+                accessibilityState={{ selected: bodyLang === 'en', disabled: !card.body_en }}
                 className={`px-4 py-1.5 rounded-full ${bodyLang === 'en' ? 'bg-white shadow-sm' : ''} ${!card.body_en ? 'opacity-40' : ''}`}
               >
                 <Text className={`text-xs font-bold ${bodyLang === 'en' ? 'text-fg-primary' : 'text-fg-tertiary'}`}>

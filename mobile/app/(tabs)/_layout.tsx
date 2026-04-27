@@ -1,10 +1,14 @@
 import { Tabs } from 'expo-router';
-import { Compass, Home, UserRound } from 'lucide-react-native';
+import { BookOpen, Compass, Home, UserRound } from 'lucide-react-native';
 import React from 'react';
 
 import { HapticTab } from '@/components/haptic-tab';
+import { useAuthStore } from '@/stores/auth';
 
 export default function TabLayout() {
+  const segment = useAuthStore((s) => s.user?.segment ?? null);
+  const isStudent = segment === 'student';
+
   return (
     <Tabs
       screenOptions={{
@@ -39,6 +43,17 @@ export default function TabLayout() {
           title: '둘러보기',
           tabBarIcon: ({ color, focused }) => (
             <Compass size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
+          ),
+        }}
+      />
+      {/* Learn tab — student segment only (F-030 / UQ-2) */}
+      <Tabs.Screen
+        name="learn"
+        options={{
+          title: '학습',
+          href: isStudent ? undefined : null,
+          tabBarIcon: ({ color, focused }) => (
+            <BookOpen size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
         }}
       />

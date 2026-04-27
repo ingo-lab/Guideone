@@ -28,6 +28,13 @@
         "type": "command",
         "command": "[ -f claude-progress.txt ] && head -30 claude-progress.txt || echo 'GuideOne — 첫 세션이면 /new-app GuideOne 실행 또는 progress-keeper 호출'"
       }]
+    }],
+    "PostToolUse": [{
+      "matcher": "Edit|Write",
+      "hooks": [{
+        "type": "command",
+        "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/validate-disclaimer.sh"
+      }]
     }]
   }
 }
