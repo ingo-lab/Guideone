@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { CheckSquare, Square } from 'lucide-react-native';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -166,13 +166,25 @@ function ProgressDots({ step }: ProgressDotsProps) {
 interface CheckRowProps {
   checked: boolean;
   onToggle: () => void;
+  /** Text shown before the inline link (e.g. empty for Korean honorific-trailing layout). */
   label: string;
+  /** Text shown after the inline link (e.g. "에 동의합니다"). */
+  trailingLabel?: string;
   linkHref?: '/legal/privacy' | '/legal/terms';
   linkLabel?: string;
 }
 
-function CheckRow({ checked, onToggle, label, linkHref, linkLabel }: CheckRowProps) {
+function CheckRow({
+  checked,
+  onToggle,
+  label,
+  trailingLabel,
+  linkHref,
+  linkLabel,
+}: CheckRowProps) {
   const router = useRouter();
+  const a11yLabel =
+    [label, linkLabel, trailingLabel].filter(Boolean).join(' ').trim();
 
   return (
     <Pressable
@@ -180,7 +192,7 @@ function CheckRow({ checked, onToggle, label, linkHref, linkLabel }: CheckRowPro
       className="flex-row items-start gap-3 py-2 active:opacity-70"
       accessibilityRole="checkbox"
       accessibilityState={{ checked }}
-      accessibilityLabel={label}
+      accessibilityLabel={a11yLabel}
     >
       <View className="mt-0.5">
         {checked ? (
@@ -190,9 +202,11 @@ function CheckRow({ checked, onToggle, label, linkHref, linkLabel }: CheckRowPro
         )}
       </View>
       <View className="flex-1 flex-row flex-wrap items-center">
-        <Text className="text-fg-primary text-sm font-semibold leading-6">
-          {label}
-        </Text>
+        {label ? (
+          <Text className="text-fg-primary text-sm font-semibold leading-6">
+            {label}
+          </Text>
+        ) : null}
         {linkHref && linkLabel ? (
           <Pressable
             onPress={(e) => {
@@ -206,10 +220,15 @@ function CheckRow({ checked, onToggle, label, linkHref, linkLabel }: CheckRowPro
             accessibilityRole="link"
             accessibilityLabel={linkLabel + ' 전체 내용 보기'}
           >
-            <Text className="text-accent-600 text-sm font-bold underline ml-1">
+            <Text className={`text-accent-600 text-sm font-bold underline ${label ? 'ml-1' : ''}`}>
               {linkLabel}
             </Text>
           </Pressable>
+        ) : null}
+        {trailingLabel ? (
+          <Text className="text-fg-primary text-sm font-semibold leading-6 ml-1">
+            {trailingLabel}
+          </Text>
         ) : null}
       </View>
     </Pressable>
@@ -355,17 +374,19 @@ function Step1Disclaimer({ lang, onToggleLang, consent, onToggle, onNext }: Step
           <CheckRow
             checked={consent.privacy}
             onToggle={() => onToggle('privacy')}
-            label={lang === 'ko' ? 'Privacy Policy' : t.privacyLabel}
+            label={lang === 'en' ? t.agreePrivacy : ''}
+            trailingLabel={lang === 'ko' ? t.agreePrivacy : ''}
             linkHref="/legal/privacy"
-            linkLabel={lang === 'ko' ? 'Privacy Policy' : t.privacyLabel}
+            linkLabel={t.privacyLabel}
           />
           <View className="h-px bg-bg-tertiary my-1" />
           <CheckRow
             checked={consent.terms}
             onToggle={() => onToggle('terms')}
-            label={lang === 'ko' ? 'Terms of Service' : t.termsLabel}
+            label={lang === 'en' ? t.agreeTerms : ''}
+            trailingLabel={lang === 'ko' ? t.agreeTerms : ''}
             linkHref="/legal/terms"
-            linkLabel={lang === 'ko' ? 'Terms of Service' : t.termsLabel}
+            linkLabel={t.termsLabel}
           />
         </View>
       </ScrollView>
@@ -569,11 +590,17 @@ function Step3Welcome({ lang, segment, onFinish }: Step3Props) {
 
 export default function OnboardingScreen() {
   const router = useRouter();
+  const onboardedAt = useOnboardingStore((s) => s.onboardedAt);
   const markOnboarded = useOnboardingStore((s) => s.markOnboarded);
   const signInMock = useAuthStore((s) => s.signInMock);
-  const lang = useSettingsStore((s) => s.lang);
-  const setLang = useSettingsStore((s) => s.setLang);
+  const persistLang = useSettingsStore((s) => s.setLang);
 
+  // Local lang state — toggling on this screen no longer mutates the global
+  // settingsStore mid-flow (would permanently flip app language if the user
+  // abandons onboarding). Persisted only on Step 3 finish.
+  const [lang, setLang] = useState<'ko' | 'en'>(
+    () => useSettingsStore.getState().lang,
+  );
   const [step, setStep] = useState<Step>(1);
   const [consent, setConsent] = useState({
     disclaimer: false,
@@ -581,6 +608,14 @@ export default function OnboardingScreen() {
     terms: false,
   });
   const [selectedSegment, setSelectedSegment] = useState<Segment | null>(null);
+
+  // Re-onboarding guard — if the user lands on /onboarding via direct URL
+  // after completion, bounce them to (tabs) instead of letting them re-consent.
+  useEffect(() => {
+    if (onboardedAt) {
+      router.replace('/(tabs)');
+    }
+  }, [onboardedAt, router]);
 
   function toggleConsent(key: 'disclaimer' | 'privacy' | 'terms') {
     setConsent((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -595,9 +630,21 @@ export default function OnboardingScreen() {
   }
 
   function handleFinish() {
-    const segment = selectedSegment ?? 'student';
+    if (!selectedSegment) {
+      // Should be unreachable — Step 3 only renders when selectedSegment != null.
+      // Surface explicitly rather than silently default.
+      if (__DEV__) {
+        throw new Error('handleFinish called without selectedSegment');
+      }
+      return;
+    }
+    // Order matters: persist all state BEFORE navigating, so the index gate
+    // sees the new onboardedAt on the next render. Zustand setters are sync
+    // but persist middleware writes to AsyncStorage async — that's fine since
+    // the index gate now waits for hydration.
+    persistLang(lang); // commit chosen language to global settingsStore
     markOnboarded();
-    signInMock({ email: 'demo@local', segment });
+    signInMock({ email: 'demo@local', segment: selectedSegment });
     router.replace('/(tabs)');
   }
 

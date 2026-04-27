@@ -1,21 +1,30 @@
 import { Redirect } from 'expo-router';
+import { ActivityIndicator, View } from 'react-native';
 
 import { useOnboardingStore } from '@/stores/onboarding';
 
 /**
  * Root gate — runs on every cold-start.
  *
- * If onboarding has NOT been completed, redirect to /onboarding (fullscreen modal, no back gesture).
- * If onboarding IS complete, redirect to the main tab navigator.
+ * Waits for AsyncStorage rehydration before routing, otherwise onboarded
+ * users flash the onboarding modal because `onboardedAt` is null on the
+ * first synchronous render.
  *
- * This file intentionally renders nothing visible itself — it's a routing decision node.
+ * After hydration:
+ *   - onboardedAt null → /onboarding (fullscreen modal, no back gesture)
+ *   - else            → /(tabs) main navigator
  */
 export default function Index() {
+  const hasHydrated = useOnboardingStore((s) => s._hasHydrated);
   const onboardedAt = useOnboardingStore((s) => s.onboardedAt);
 
-  if (!onboardedAt) {
-    return <Redirect href="/onboarding" />;
+  if (!hasHydrated) {
+    return (
+      <View className="flex-1 bg-bg-primary items-center justify-center">
+        <ActivityIndicator color="#10B981" />
+      </View>
+    );
   }
 
-  return <Redirect href="/(tabs)" />;
+  return <Redirect href={onboardedAt ? '/(tabs)' : '/onboarding'} />;
 }

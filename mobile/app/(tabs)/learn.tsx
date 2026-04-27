@@ -1,6 +1,9 @@
+import { Redirect } from 'expo-router';
 import { BookOpen } from 'lucide-react-native';
 import { Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { useAuthStore } from '@/stores/auth';
 
 /**
  * 학습 탭 stub — student segment 전용 (F-030).
@@ -11,8 +14,19 @@ import { SafeAreaView } from 'react-native-safe-area-context';
  *   - KMLE 출제 빈도
  *
  * 이 탭은 (tabs)/_layout.tsx 에서 segment === 'student' 일 때만 노출.
+ * 단, `href: null` 은 탭 표시만 숨길 뿐 직접 URL `/learn` 으로는 진입 가능 →
+ * 컴포넌트 단에서 segment 가드 추가 (UQ-2 from review).
  */
 export default function LearnScreen() {
+  const segment = useAuthStore((s) => s.user?.segment);
+  const hasHydrated = useAuthStore((s) => s._hasHydrated);
+
+  // Wait for auth rehydration before deciding — otherwise student users get
+  // a flash redirect on cold start.
+  if (hasHydrated && segment !== 'student') {
+    return <Redirect href="/(tabs)" />;
+  }
+
   return (
     <View className="flex-1 bg-bg-primary">
       <SafeAreaView edges={['top']} className="flex-1 items-center justify-center px-8">

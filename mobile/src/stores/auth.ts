@@ -28,6 +28,14 @@ export interface DemoUser {
 
 export interface AuthState {
   user: DemoUser | null;
+  /**
+   * False until secure-store rehydrates the persisted user. Tab visibility
+   * gates that read `user?.segment` (e.g. (tabs)/_layout.tsx for the Learn
+   * tab) MUST wait for this before deciding — otherwise the tab flickers
+   * on every cold start for student-segment users.
+   */
+  _hasHydrated: boolean;
+  setHasHydrated: (v: boolean) => void;
   signInMock: (input: {
     email: string;
     segment: Segment;
@@ -42,6 +50,8 @@ export const useAuthStore = create<AuthState>()(
   persist(
     (set, get) => ({
       user: null,
+      _hasHydrated: false,
+      setHasHydrated: (v) => set({ _hasHydrated: v }),
       signInMock: (input) =>
         set({ user: { kind: 'demo', ...input } }),
       signOut: () => set({ user: null }),
@@ -54,6 +64,9 @@ export const useAuthStore = create<AuthState>()(
       name: 'go.auth',
       storage: createJSONStorage(() => secureStorage),
       version: 1,
+      onRehydrateStorage: () => (state) => {
+        state?.setHasHydrated(true);
+      },
     },
   ),
 );
