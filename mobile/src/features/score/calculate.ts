@@ -13,6 +13,6 @@ export function calculate(def: ScoreDef, inputs: ScoreInputs): ScoreResult {
     severity: tier.severity,
     probabilityPct: tier.probabilityPct,
     labelKo: tier.labelKo,
-    recommendationKo: tier.recommendationKo,
+    references: def.references,
   };
 }

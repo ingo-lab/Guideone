@@ -1,16 +1,21 @@
-# GuideOne
+# GuideOne (= INGO Clinical 의 1차 구현)
 
-> **한 줄로**: 한국·글로벌 학회 임상 가이드라인을 substrate 로, 의대생·임상의·연구자가 segment 별 view 로 사용하는 모바일 앱.
+> **한 줄로**: 한국 임상진료지침을 **링크 기반으로 인덱싱**하고, **저작권 안전한 임상 도구 (점수 계산기·약물 계산기·진단 기준)** 를 제공하는 의대생·전공의·임상의용 모바일/데스크톱 앱.
 
 본 파일은 Claude Code 가 매 세션 시작 시 자동 로드하는 프로젝트 brief. 이거 한 장만 보면 어떤 Claude 세션이든 즉시 작업 시작 가능.
 
+> **⚠️ 작업 시작 전 필독**: [`docs/LEGAL.md`](./docs/LEGAL.md) — 저작권·의료기기·면책 가드. 코드/콘텐츠 PR 마다 §5 체크리스트 적용.
+
 ---
 
-## 현재 상태 (2026-04-26)
+## 현재 상태 (2026-04-28)
 
-- **Phase**: 0 (사전) — Darren 시험 중. user input 없이 작업 가능한 deliverable 일괄 생산 완료.
-- **다음**: 시험 끝나고 (~5월 초) → Apple Developer + Google Play 등록 + Supabase + API keys → `/new-app GuideOne` 발사
-- **Repo**: https://github.com/ingo-lab/Guideone (시험 후 첫 push 예정)
+- **Phase**: 0 demo (web export → surge 배포 중). INGO Clinical 스펙 v0.1 채택 시점 (2026-04-28).
+- **GuideOne ≡ INGO Clinical 구현체**: 같은 코드베이스, 같은 GitHub repo. 이름은 GuideOne 유지, 스펙은 ingo_clinical 따름.
+- **저작권 회피 핵심 전략**: 가이드라인 본문은 절대 DB·코드·시드에 저장 X. 메타데이터 + 학회 사이트 deep link 만 보유.
+- **의료기기 회피 핵심 전략**: 점수 계산기 = 점수만 출력. "권고/시행/처방" 등 액션 단어 컴파일 단계에서 거부 (`ScoreTier.recommendationKo: never`).
+- **다음**: 시험 끝나고 (~5월 초) → Apple Developer + Google Play 등록 + Supabase + API keys → 본격 베타.
+- **Repo**: https://github.com/ingo-lab/Guideone (Phase 0 demo live, 30+ commits)
 
 ---
 

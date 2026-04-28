@@ -22,8 +22,14 @@ export interface ScoreTier {
   severity: Severity;
   /** Optional probability percentage (Wells DVT has it; qSOFA does not). */
   probabilityPct?: number;
+  /** Tier label only — no action verbs (의료기기 회피 per ingo_clinical spec §2.2). */
   labelKo: string;
-  recommendationKo: string;
+  /**
+   * @deprecated Removed for medical-device avoidance. Action recommendations
+   * (e.g. "권고", "시행", "처방") classify the app as software-medical-device.
+   * Use `ScoreDef.references` to point users to the original guideline instead.
+   */
+  recommendationKo?: never;
 }
 
 export interface ScoreDef {
@@ -40,6 +46,18 @@ export interface ScoreDef {
   reviewedAt: string | null;
   items: readonly ScoreItem[];
   tiers: readonly ScoreTier[];
+  /**
+   * Citation strings shown verbatim to the user. The score result UI MUST
+   * render these — they are the only acceptable substitute for the removed
+   * `recommendationKo` action text. Format: 'AuthorYY journal volume(issue):pages'.
+   */
+  references: readonly string[];
+  /**
+   * Optional URL pointing the user to a related guideline page so they can
+   * read the actionable interpretation in context. Spec §2.2 explicitly
+   * permits "[관련 가이드라인 보기 →]" but forbids us authoring the action.
+   */
+  relatedGuidelineUrl?: string;
 }
 
 export interface ScoreResult {
@@ -47,7 +65,8 @@ export interface ScoreResult {
   severity: Severity;
   probabilityPct?: number;
   labelKo: string;
-  recommendationKo: string;
+  /** Mirrored from ScoreDef.references for convenience. */
+  references: readonly string[];
 }
 
 export type ScoreInputs = Record<string, boolean>;

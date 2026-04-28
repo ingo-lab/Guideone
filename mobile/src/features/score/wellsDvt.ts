@@ -4,7 +4,12 @@ import type { ScoreDef } from './types';
  * Wells Score for DVT.
  * Wells PS et al., Lancet 1997 / 2003 simplification.
  *
- * ★ DRAFT — 출시 전 Darren 의학 검수 필요.
+ * Public domain — safe per ingo_clinical spec §5.2.1.
+ *
+ * NOTE: Tier labels are descriptive ONLY (낮음 / 중간 / 높음 + probability%).
+ * No action verbs (권고, 시행, 처방) — medical-device avoidance per spec §2.2.
+ * Users wanting actionable next steps follow `references` to the original paper
+ * or `relatedGuidelineUrl` to the AHA/ASA VTE guideline.
  */
 export const WELLS_DVT_DEF: ScoreDef = {
   code: 'wells-dvt',
@@ -15,6 +20,10 @@ export const WELLS_DVT_DEF: ScoreDef = {
   description: '심부정맥혈전증 사전 확률 평가',
   source: 'Wells PS et al., Lancet 1997 (2003 simplification)',
   reviewedAt: null,
+  references: [
+    'Wells PS, Anderson DR, Bormanis J, et al. Value of assessment of pretest probability of deep-vein thrombosis in clinical management. Lancet. 1997;350(9094):1795-1798.',
+    'Wells PS, Anderson DR, Rodger M, et al. Evaluation of D-dimer in the diagnosis of suspected deep-vein thrombosis. N Engl J Med. 2003;349(13):1227-1235.',
+  ],
   items: [
     {
       key: 'active_cancer',
@@ -44,21 +53,18 @@ export const WELLS_DVT_DEF: ScoreDef = {
       severity: 'low',
       probabilityPct: 5,
       labelKo: '낮음',
-      recommendationKo: 'D-dimer 음성 시 DVT 배제 가능. 필요 시 follow-up.',
     },
     {
       range: [1, 2],
       severity: 'medium',
       probabilityPct: 17,
       labelKo: '중간',
-      recommendationKo: '고감도 D-dimer 또는 compression ultrasound 권고.',
     },
     {
       range: [3, Infinity],
       severity: 'high',
       probabilityPct: 53,
       labelKo: '높음',
-      recommendationKo: 'Compression ultrasound 곧장 시행 권고.',
     },
   ],
 };

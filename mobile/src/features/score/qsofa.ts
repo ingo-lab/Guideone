@@ -4,9 +4,10 @@ import type { ScoreDef } from './types';
  * qSOFA — quick Sepsis-related Organ Failure Assessment.
  * Singer M et al., JAMA 2016 (Sepsis-3 definitions).
  *
- * 3 항목, 각 +1. ICU 외 환경에서 패혈증 사망 위험 빠르게 선별.
+ * Public domain — safe per ingo_clinical spec §5.2.1.
  *
- * ★ DRAFT — Darren 의학 검수 필요.
+ * NOTE: Tier labels are descriptive ONLY (음성 / 양성). No action text
+ * (lactate / 항생제 / 시작 etc.) per spec §2.2 medical-device avoidance.
  */
 export const QSOFA_DEF: ScoreDef = {
   code: 'qsofa',
@@ -17,6 +18,10 @@ export const QSOFA_DEF: ScoreDef = {
   description: 'ICU 외 환경 패혈증 빠른 선별',
   source: 'Singer M et al., JAMA 2016 (Sepsis-3)',
   reviewedAt: null,
+  references: [
+    'Singer M, Deutschman CS, Seymour CW, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA. 2016;315(8):801-810.',
+    'Seymour CW, Liu VX, Iwashyna TJ, et al. Assessment of Clinical Criteria for Sepsis. JAMA. 2016;315(8):762-774.',
+  ],
   items: [
     {
       key: 'rr_22',
@@ -42,14 +47,12 @@ export const QSOFA_DEF: ScoreDef = {
     {
       range: [0, 1],
       severity: 'low',
-      labelKo: '낮음',
-      recommendationKo: 'qSOFA 음성. 그러나 임상적 의심 있으면 SOFA / lactate 추가 평가.',
+      labelKo: '음성',
     },
     {
       range: [2, 3],
       severity: 'high',
-      labelKo: '높음',
-      recommendationKo: 'qSOFA 양성 — 패혈증 의심. lactate · 혈액배양 · 광범위 항생제 1시간 내 시작.',
+      labelKo: '양성',
     },
   ],
 };

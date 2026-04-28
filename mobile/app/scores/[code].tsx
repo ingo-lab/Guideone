@@ -160,13 +160,15 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
             </View>
           </View>
 
-          {/* Result strip */}
+          {/* Result strip — score + tier label only.
+              No action recommendation text per ingo_clinical spec §2.2 (의료기기 회피).
+              Users follow `references` below for actionable interpretation. */}
           <View className="mt-6 px-5">
             <View className={`${tone.bg} rounded-3xl p-5`}>
               <View className="flex-row items-center mb-2">
                 <View className={`w-1.5 h-1.5 rounded-full ${tone.dot} mr-1.5`} />
                 <Text className={`${tone.text} text-2xs font-extrabold tracking-widest uppercase`}>
-                  사전 확률 {result.labelKo}
+                  결과: {result.labelKo}
                 </Text>
               </View>
               <View className="flex-row items-baseline">
@@ -176,13 +178,17 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
                 <Text className="text-fg-secondary text-base ml-2">점</Text>
                 <View className="flex-1" />
                 {typeof result.probabilityPct === 'number' ? (
-                  <Text className={`${tone.text} text-3xl font-extrabold tabular-nums`}>
-                    {result.probabilityPct}%
-                  </Text>
+                  <View className="items-end">
+                    <Text className="text-fg-tertiary text-2xs font-bold">확률</Text>
+                    <Text className={`${tone.text} text-3xl font-extrabold tabular-nums`}>
+                      {result.probabilityPct}%
+                    </Text>
+                  </View>
                 ) : null}
               </View>
-              <Text className="text-fg-secondary text-sm mt-3 leading-5">
-                {result.recommendationKo}
+              <Text className="text-fg-tertiary text-2xs mt-3 leading-4">
+                해석·다음 단계는 아래 출처 또는 관련 가이드라인을 참고하세요.
+                본 앱은 임상 권고를 제공하지 않습니다.
               </Text>
             </View>
           </View>
@@ -221,14 +227,44 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
             </View>
           </View>
 
-          {/* Source */}
+          {/* References — required per ingo_clinical spec §5.2.3 (출처 항상 표기) */}
           <View className="mt-7 mx-5 bg-bg-secondary rounded-2xl p-5">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
-              출처
+            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
+              출처 · References
             </Text>
-            <Text className="text-fg-primary text-sm leading-6">{def.source}</Text>
-            <Text className="text-fg-tertiary text-xs mt-1">
-              가이드라인 카드 연결은 시험 후 콘텐츠 작업 단계에서 활성됩니다.
+            {def.references.map((ref, i) => (
+              <View
+                key={i}
+                className={`flex-row ${i > 0 ? 'mt-2.5 pt-2.5 border-t border-bg-tertiary' : ''}`}
+              >
+                <Text className="text-fg-tertiary text-xs font-bold w-5">[{i + 1}]</Text>
+                <Text className="text-fg-primary text-xs leading-5 flex-1">{ref}</Text>
+              </View>
+            ))}
+          </View>
+
+          {/* 관련 가이드라인 보기 — spec §2.2 explicitly OK ("[관련 가이드라인 보기 →]"). */}
+          {def.relatedGuidelineUrl ? (
+            <View className="mt-3 mx-5">
+              <Pressable
+                onPress={() => {
+                  // External browser open in next round (Linking.openURL)
+                }}
+                className="bg-white border border-bg-tertiary rounded-2xl px-4 py-3.5 flex-row items-center justify-between active:bg-bg-secondary shadow-sm"
+              >
+                <Text className="text-fg-primary text-sm font-bold">
+                  관련 가이드라인 보기
+                </Text>
+                <Text className="text-accent-600 text-sm font-extrabold">→</Text>
+              </Pressable>
+            </View>
+          ) : null}
+
+          {/* Medical-device avoidance disclaimer */}
+          <View className="mt-5 mx-5 bg-warning/5 border border-warning/30 rounded-2xl px-4 py-3">
+            <Text className="text-fg-secondary text-2xs leading-5">
+              본 계산기는 점수 산출만 제공합니다. 임상 권고·치료 결정은 환자 상황에 맞춰
+              의료인이 직접 판단해야 합니다 (의료기기 회피 — ingo_clinical spec §2.2).
             </Text>
           </View>
         </ScrollView>

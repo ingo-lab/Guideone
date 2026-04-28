@@ -4,9 +4,11 @@ import type { ScoreDef } from './types';
  * CURB-65 — community-acquired pneumonia severity score.
  * Lim WS et al., Thorax 2003.
  *
- * 5 항목, 각 +1. 외래·입원·ICU 결정에 사용.
+ * Public domain — safe per ingo_clinical spec §5.2.1.
  *
- * ★ DRAFT — Darren 의학 검수 필요.
+ * NOTE: Tier labels are descriptive ONLY (낮음 / 중간 / 높음 + 30-day 사망률%).
+ * No "외래 치료 고려" / "입원" / "ICU" etc per spec §2.2 — those are for
+ * the original paper and the institution's clinical pathway to specify.
  */
 export const CURB65_DEF: ScoreDef = {
   code: 'curb-65',
@@ -17,6 +19,9 @@ export const CURB65_DEF: ScoreDef = {
   description: '지역사회 폐렴 중증도 평가',
   source: 'Lim WS et al., Thorax 2003',
   reviewedAt: null,
+  references: [
+    'Lim WS, van der Eerden MM, Laing R, et al. Defining community acquired pneumonia severity on presentation to hospital: an international derivation and validation study. Thorax. 2003;58(5):377-382.',
+  ],
   items: [
     {
       key: 'confusion',
@@ -56,21 +61,18 @@ export const CURB65_DEF: ScoreDef = {
       severity: 'low',
       probabilityPct: 1.5,
       labelKo: '낮음',
-      recommendationKo: '외래 치료 고려. 30일 사망률 낮음 (~1.5%).',
     },
     {
       range: [2, 2],
       severity: 'medium',
       probabilityPct: 9,
       labelKo: '중간',
-      recommendationKo: '입원 고려 (~9% 사망률). 단기 경과관찰 가능.',
     },
     {
       range: [3, 5],
       severity: 'high',
       probabilityPct: 22,
       labelKo: '높음',
-      recommendationKo: '입원 + ICU 평가 권고 (~22% 사망률).',
     },
   ],
 };
