@@ -1,17 +1,19 @@
 import { useQuery } from '@tanstack/react-query';
+import * as Linking from 'expo-linking';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import {
   AlertTriangle,
   Bookmark,
-  CheckCircle2,
   ChevronLeft,
+  ChevronRight,
   Clock,
+  ExternalLink,
+  FileText,
   Receipt,
-  ShieldAlert,
-  XCircle,
 } from 'lucide-react-native';
 import {
   ActivityIndicator,
+  Alert as RNAlert,
   Pressable,
   ScrollView,
   Text,
@@ -20,6 +22,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { fetchInsurance, type InsuranceDto } from '@/lib/api';
+import { LicenseBadge } from '@/ui/molecules/LicenseBadge';
 
 const COVERAGE_TONES: Record<string, { bg: string; text: string; label: string; dot: string }> = {
   급여: { bg: 'bg-ins-covered/10', text: 'text-ins-covered', label: '급여', dot: 'bg-ins-covered' },
@@ -209,84 +212,60 @@ export default function InsuranceDetailScreen() {
             </View>
           ) : null}
 
-          {/* Indications */}
+          {/* Indication body removed per spec §2.1 — link out to HIRA instead */}
           <View className="mt-6 px-5">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
-              인정 기준
-            </Text>
-            <View className="bg-white border border-bg-tertiary rounded-2xl p-5 shadow-sm">
-              <View className="flex-row items-center mb-3">
-                <CheckCircle2 size={14} color="#16A34A" strokeWidth={2.4} />
-                <Text className="text-rec-classI text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                  인정
+            <View className="bg-bg-secondary border border-bg-tertiary rounded-2xl p-5">
+              <View className="flex-row items-start mb-2">
+                <FileText size={16} color="#4E5968" strokeWidth={2} />
+                <Text className="text-fg-secondary text-2xs font-extrabold tracking-widest uppercase ml-1.5 mt-0.5">
+                  인정 기준 · 주의 (DUR) — HIRA 원문 확인
                 </Text>
               </View>
-              <View className="gap-2.5">
-                {ins.indications.approved.map((s, i) => (
-                  <View key={i} className="flex-row">
-                    <View className="w-5 mt-1">
-                      <View className="w-1.5 h-1.5 rounded-full bg-rec-classI" />
-                    </View>
-                    <Text className="text-fg-primary text-sm leading-6 flex-1">{s}</Text>
-                  </View>
-                ))}
-              </View>
-
-              {ins.indications.exclusions && ins.indications.exclusions.length > 0 ? (
-                <>
-                  <View className="h-px bg-bg-tertiary my-4" />
-                  <View className="flex-row items-center mb-3">
-                    <XCircle size={14} color="#DC2626" strokeWidth={2.4} />
-                    <Text className="text-rec-classIII text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                      제외
-                    </Text>
-                  </View>
-                  <View className="gap-2.5">
-                    {ins.indications.exclusions.map((s, i) => (
-                      <View key={i} className="flex-row">
-                        <View className="w-5 mt-1">
-                          <View className="w-1.5 h-1.5 rounded-full bg-rec-classIII" />
-                        </View>
-                        <Text className="text-fg-primary text-sm leading-6 flex-1">{s}</Text>
-                      </View>
-                    ))}
-                  </View>
-                </>
-              ) : null}
+              <Text className="text-fg-primary text-sm leading-6">
+                인정기준 · 제외 · DUR 경고는 HIRA 고시 원문에서 직접 확인합니다.
+                본 앱은 코드·분류·자기부담률 등 사실 정보만 표시합니다.
+              </Text>
+              <Pressable
+                onPress={async () => {
+                  const url = ins.source_url ?? 'https://www.hira.or.kr/';
+                  if (await Linking.canOpenURL(url)) {
+                    await Linking.openURL(url);
+                  } else {
+                    RNAlert.alert('열 수 없음', `브라우저에서 열어주세요:\n${url}`);
+                  }
+                }}
+                className="bg-brand-500 rounded-2xl px-5 py-4 mt-4 flex-row items-center justify-between active:opacity-90 shadow-sm"
+                accessibilityRole="link"
+                accessibilityLabel="HIRA 또는 학회에서 인정기준 확인"
+              >
+                <View className="flex-row items-center flex-1">
+                  <ExternalLink size={18} color="#FFFFFF" strokeWidth={2.4} />
+                  <Text className="text-white text-sm font-extrabold ml-2.5">
+                    HIRA 에서 인정기준 보기
+                  </Text>
+                </View>
+                <ChevronRight size={18} color="#FFFFFF" strokeWidth={2.4} />
+              </Pressable>
             </View>
           </View>
 
-          {/* DUR / warnings */}
-          {ins.warnings && ins.warnings.length > 0 ? (
-            <View className="mt-6 px-5">
-              <View className="bg-warning/5 border border-warning/30 rounded-2xl p-5">
-                <View className="flex-row items-center mb-3">
-                  <ShieldAlert size={14} color="#F59E0B" strokeWidth={2.4} />
-                  <Text className="text-warning text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                    주의 (DUR)
-                  </Text>
-                </View>
-                <View className="gap-2.5">
-                  {ins.warnings.map((w, i) => (
-                    <View key={i} className="flex-row">
-                      <Text className="text-warning text-sm font-extrabold mr-2">!</Text>
-                      <Text className="text-fg-primary text-sm leading-6 flex-1">{w}</Text>
-                    </View>
-                  ))}
-                </View>
-              </View>
-            </View>
-          ) : null}
-
           {/* Notice provenance */}
           <View className="mt-7 mx-5 bg-bg-secondary rounded-2xl p-5">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
-              출처 · 고시
-            </Text>
+            <View className="flex-row items-center justify-between mb-2 flex-wrap gap-2">
+              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase">
+                출처 · 고시
+              </Text>
+              <LicenseBadge license={ins.license_type} compact />
+            </View>
             <Text className="text-fg-primary text-sm leading-6">{ins.notice_id}</Text>
             <Text className="text-fg-tertiary text-xs mt-1">
               마지막 갱신 {ins.notice_date.slice(0, 10)}
             </Text>
+            {ins.license_notes ? (
+              <Text className="text-fg-tertiary text-2xs mt-2 leading-5">
+                {ins.license_notes}
+              </Text>
+            ) : null}
           </View>
         </ScrollView>
       </SafeAreaView>

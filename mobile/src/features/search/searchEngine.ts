@@ -33,53 +33,36 @@ let mini: MiniSearch<IndexedDoc> | null = null;
 let docCount = 0;
 let signature = '';
 
+/**
+ * Build the searchable string for a card from METADATA only.
+ * Body content is intentionally NOT indexed per ingo_clinical spec §1.1
+ * (proprietary guideline body must not be stored or processed).
+ *
+ * Searchable surface:
+ *   - card_type label ('진단' / '치료' / etc)
+ *   - linked drug ids (factual codes)
+ *   - linked insurance codes (factual)
+ *   - linked score ids
+ */
 function flattenCardBody(card: CardDto): string {
   const parts: string[] = [];
-  for (const lang of ['body_ko', 'body_en'] as const) {
-    const b = card[lang];
-    if (!b?.sections) continue;
-    for (const s of b.sections) {
-      switch (s.type) {
-        case 'criteria_list':
-          if (s.heading) parts.push(s.heading);
-          parts.push(...s.items);
-          break;
-        case 'note':
-          if (s.heading) parts.push(s.heading);
-          parts.push(s.text);
-          break;
-        case 'algorithm':
-          for (const st of s.steps) {
-            parts.push(`${st.label} ${st.detail}`);
-          }
-          break;
-        case 'decision_tree':
-          for (const br of s.branches) {
-            parts.push(`${br.condition} ${br.action} ${br.note ?? ''}`);
-          }
-          break;
-        case 'drug_list':
-          for (const d of s.items) {
-            parts.push([d.drug, d.duration, d.indication].filter(Boolean).join(' '));
-          }
-          break;
-        case 'warning_list':
-          parts.push(...s.items);
-          break;
-      }
-    }
-  }
+  parts.push(card.card_type);
+  if (card.linked_drugs) parts.push(...card.linked_drugs);
+  if (card.linked_insurance_codes) parts.push(...card.linked_insurance_codes);
+  if (card.linked_scores) parts.push(...card.linked_scores);
   return parts.join(' ');
 }
 
+/**
+ * Build the searchable string for an insurance card from METADATA only.
+ * Indication / DUR body content is NOT indexed (paraphrased from HIRA
+ * notice text; users follow source_url for the full text).
+ */
 function flattenInsuranceBody(ic: InsuranceDto): string {
   const parts: string[] = [
     ic.coverage_class,
     ic.item_type,
     ic.notice_id ?? '',
-    ...(ic.indications.approved ?? []),
-    ...(ic.indications.exclusions ?? []),
-    ...(ic.warnings ?? []),
   ];
   if (ic.edi_code) parts.push(ic.edi_code);
   if (ic.kdc_code) parts.push(ic.kdc_code);

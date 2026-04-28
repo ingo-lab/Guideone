@@ -49,6 +49,13 @@ export async function fetchHealth(timeoutMs = 3000): Promise<HealthResponse> {
   }
 }
 
+/**
+ * Card body sections — DEPRECATED per ingo_clinical spec §2.1.
+ * Cards no longer carry body content; this type stays only for legacy
+ * code paths until they're fully ripped out.
+ *
+ * @deprecated Will be removed once all readers migrate to metadata-only.
+ */
 export type CardSection =
   | { type: 'criteria_list'; heading?: string; items: string[] }
   | { type: 'note'; heading?: string; text: string }
@@ -66,6 +73,16 @@ export type CardSection =
     }
   | { type: 'warning_list'; items: string[] };
 
+export type LicenseType =
+  | 'PUBLIC_NURI'
+  | 'PUBLIC_NURI_CANDIDATE'
+  | 'CC_BY'
+  | 'CC_BY_ND'
+  | 'CC_BY_NC'
+  | 'CC_BY_NC_ND'
+  | 'PROPRIETARY'
+  | 'UNKNOWN';
+
 export interface CardDto {
   id: string;
   card_type: 'diagnosis' | 'treatment' | 'drug' | 'score' | 'caution';
@@ -74,7 +91,9 @@ export interface CardDto {
   evidence_level?: string | null;
   title_ko: string;
   title_en?: string;
-  body_ko: { sections: CardSection[] };
+  /** @deprecated body content removed per spec §2.1 — kept optional for legacy seed compat */
+  body_ko?: { sections: CardSection[] };
+  /** @deprecated as above */
   body_en?: { sections: CardSection[] };
   linked_scores?: string[];
   linked_drugs?: string[];
@@ -91,6 +110,9 @@ export interface GuidelineDto {
   published_at: string;
   source_url?: string;
   language_primary?: string;
+  license_type?: LicenseType;
+  license_verified_date?: string | null;
+  license_notes?: string;
 }
 
 export interface CardResponse {
@@ -112,11 +134,16 @@ export interface InsuranceDto {
   name_en?: string;
   coverage_class: string;
   patient_share_pct: Record<string, number>;
-  indications: { approved: string[]; exclusions?: string[] };
+  /** @deprecated indication body removed per spec §2.1; users follow source_url to HIRA */
+  indications?: { approved: string[]; exclusions?: string[] };
   notice_id: string;
   notice_date: string;
+  /** @deprecated DUR warning text removed; users check 식약처 / HIRA */
   warnings?: string[];
   linked_card_ids?: string[];
+  source_url?: string;
+  license_type?: LicenseType;
+  license_notes?: string;
 }
 
 export async function fetchCard(cardId: string): Promise<CardResponse> {

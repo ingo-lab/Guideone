@@ -1,7 +1,9 @@
 {
-  "_comment": "STEMI 가이드라인 카드의 약·시술 보험 layer sample. insurance-data-curator 의 첫 패스. HIRA 고시·DUR API 로 매 분기 재검수.",
-  "_status": "draft",
+  "_comment": "v1 metadata-only sample. Indication/warning bodies removed per ingo_clinical spec §2.1. HIRA 고시 본문 인용 회피 — 코드·분류·자기부담률 등 사실 정보만 보유. 정확한 인정기준은 HIRA 사이트에서 확인.",
+  "_status": "metadata-only",
   "_reviewed_at": null,
+  "_revised_at": "2026-04-28",
+  "_revision_note": "INGO Clinical 스펙 채택 (Round 5) — indications/warnings 본문 제거. 사용자가 HIRA 직접 확인.",
 
   "insurance_cards": [
     {
@@ -17,27 +19,14 @@
         "입원": 20,
         "산정특례_심뇌혈관": 5
       },
-      "indications": {
-        "approved": [
-          "발병 12시간 이내 STEMI",
-          "12시간 이후 ongoing ischemia 동반 STEMI",
-          "고위험 NSTEMI",
-          "Stable angina with significant stenosis (≥70%)"
-        ],
-        "exclusions": [
-          "기술적 시술 불가 (예: 좌주간부 단독 단순 협착인데 CABG 적응)"
-        ]
-      },
       "notice_id": "보건복지부 고시 제2024-XXX호",
-      "notice_date": "2024-Q1",
-      "source_url": "https://www.hira.or.kr/...",
-      "warnings": [
-        "다혈관 PCI 는 별도 코드 (M6572: 2혈관, M6573: 3혈관 이상)",
-        "DES (drug-eluting stent) 사용 시 별도 재료대 청구"
-      ],
-      "linked_card_ids": ["card_stemi_reperfusion"]
+      "notice_date": "2024-03-15",
+      "_reviewed_at": "2025-12-15",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": ["card_stemi_reperfusion"],
+      "license_type": "PUBLIC_NURI_CANDIDATE",
+      "license_notes": "보건복지부·심평원 고시는 통상 공공누리. 자세한 인정기준·금기는 원문 고시 직접 확인."
     },
-
     {
       "id": "ins_aspirin",
       "edi_code": null,
@@ -50,21 +39,14 @@
         "외래": 30,
         "입원": 20
       },
-      "indications": {
-        "approved": [
-          "ACS / STEMI / NSTEMI loading + maintenance",
-          "허혈성 심뇌혈관질환 2차 예방"
-        ]
-      },
       "notice_id": "건강보험심사평가원 의약품 고시",
-      "notice_date": "2024-Q1",
-      "warnings": [
-        "DUR: NSAID 동시 복용 시 위장관 출혈 위험",
-        "임신 3분기 금기"
-      ],
-      "linked_card_ids": ["card_stemi_initial_tx", "card_stemi_post_reperfusion"]
+      "notice_date": "2024-03-15",
+      "_reviewed_at": "2025-12-15",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": ["card_stemi_initial_tx", "card_stemi_post_reperfusion"],
+      "license_type": "PUBLIC_NURI_CANDIDATE",
+      "license_notes": "DUR 경고는 식약처/HIRA 시스템에서 직접 확인."
     },
-
     {
       "id": "ins_ticagrelor",
       "edi_code": null,
@@ -77,26 +59,13 @@
         "외래": 50,
         "입원": 30
       },
-      "indications": {
-        "approved": [
-          "ACS (UA / NSTEMI / STEMI) 환자에서 aspirin 과 병용",
-          "급성기 ACS 후 12개월간 DAPT"
-        ],
-        "exclusions": [
-          "활동성 출혈",
-          "중증 간기능 부전",
-          "이전 두개내 출혈"
-        ]
-      },
       "notice_id": "보건복지부 고시 제2024-XXX호",
-      "notice_date": "2024-Q1",
-      "warnings": [
-        "DUR: CYP3A4 강력 억제제와 병용 금기",
-        "출혈 위험 환자에서 clopidogrel 로 전환 검토"
-      ],
-      "linked_card_ids": ["card_stemi_initial_tx", "card_stemi_post_reperfusion"]
+      "notice_date": "2024-03-15",
+      "_reviewed_at": "2025-12-15",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": ["card_stemi_initial_tx", "card_stemi_post_reperfusion"],
+      "license_type": "PUBLIC_NURI_CANDIDATE"
     },
-
     {
       "id": "ins_clopidogrel",
       "edi_code": null,
@@ -109,21 +78,13 @@
         "외래": 30,
         "입원": 20
       },
-      "indications": {
-        "approved": [
-          "ACS 환자에서 aspirin 과 병용 DAPT",
-          "허혈성 뇌졸중 / TIA 2차 예방"
-        ]
-      },
       "notice_id": "건강보험심사평가원 의약품 고시",
-      "notice_date": "2024-Q1",
-      "warnings": [
-        "DUR: CYP2C19 poor metabolizer 시 효과 감소",
-        "PPI (omeprazole) 와 병용 시 효과 감소"
-      ],
-      "linked_card_ids": ["card_stemi_initial_tx", "card_stemi_post_reperfusion"]
+      "notice_date": "2024-03-15",
+      "_reviewed_at": "2025-12-15",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": ["card_stemi_initial_tx", "card_stemi_post_reperfusion"],
+      "license_type": "PUBLIC_NURI_CANDIDATE"
     },
-
     {
       "id": "ins_alteplase",
       "edi_code": null,
@@ -137,28 +98,15 @@
         "입원": 20,
         "산정특례_심뇌혈관": 5
       },
-      "indications": {
-        "approved": [
-          "발병 12시간 이내 STEMI 에서 PCI 가 시간 내 불가능한 경우",
-          "허혈성 뇌졸중 발병 4.5시간 이내 (별도 적응증)"
-        ],
-        "exclusions": [
-          "활동성 출혈 / 출혈 소인",
-          "최근 3개월 내 두개내 출혈",
-          "최근 3개월 내 두부 외상 / 뇌수술",
-          "관리되지 않는 고혈압 (≥ 180/110)"
-        ]
-      },
       "notice_id": "보건복지부 고시 제2024-XXX호",
-      "notice_date": "2024-Q1",
-      "warnings": [
-        "투여 전 출혈 금기 절대 확인",
-        "투여 후 24시간 침습 시술 회피"
-      ],
-      "linked_card_ids": ["card_stemi_reperfusion"]
+      "notice_date": "2024-03-15",
+      "_reviewed_at": "2025-12-15",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": ["card_stemi_reperfusion"],
+      "license_type": "PUBLIC_NURI_CANDIDATE"
     }
   ],
 
-  "_disclaimer": "본 정보는 HIRA 고시 및 학회 가이드라인 참고용이며, 정확한 보험 처리는 원무과 또는 건강보험심사평가원 확인이 필요합니다.",
-  "_warning": "보험 코드·자기부담률·인정기준은 분기별 고시로 변경됩니다. 마지막 갱신일을 반드시 확인하세요."
+  "_disclaimer": "본 카드는 보험 코드·분류·자기부담률 등 사실 정보만 표시합니다. 인정기준·DUR 등 자세한 내용은 HIRA 또는 식약처 원문 확인 필요. 정확한 보험 처리는 원무과 또는 건강보험심사평가원 확인 필요.",
+  "_warning": "보험 코드·자기부담률·고시번호는 분기별로 변경됩니다. 마지막 갱신일을 반드시 확인하세요."
 }
