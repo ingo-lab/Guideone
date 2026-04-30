@@ -32,8 +32,6 @@ import { fetchCards, fetchGuidelinesIndex, fetchInsuranceList } from '@/lib/api'
 import { useRecentSearchesStore } from '@/stores/recentSearches';
 import { LicenseBadge } from '@/ui/molecules/LicenseBadge';
 
-type DocFilter = 'all' | 'card' | 'insurance' | 'guideline';
-
 const SUGGESTIONS = ['고혈압', '당뇨병', '결핵', 'STEMI', '폐렴', '심방세동', '갑상선', '예방접종'];
 
 const REC_TONES: Record<string, { dot: string; text: string }> = {
@@ -45,13 +43,8 @@ const REC_TONES: Record<string, { dot: string; text: string }> = {
 
 export default function SearchScreen() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ q?: string; docType?: string }>();
+  const params = useLocalSearchParams<{ q?: string }>();
   const [q, setQ] = useState(params.q ?? '');
-  const [filter, setFilter] = useState<DocFilter>(
-    (params.docType as DocFilter) === 'card' || (params.docType as DocFilter) === 'insurance'
-      ? (params.docType as DocFilter)
-      : 'all',
-  );
   const deferredQ = useDeferredValue(q);
   const recents = useRecentSearchesStore((s) => s.queries);
   const addRecent = useRecentSearchesStore((s) => s.add);
@@ -78,10 +71,8 @@ export default function SearchScreen() {
 
   const results: SearchResult[] = useMemo(() => {
     if (!indexReady) return [];
-    const all = searchAll(deferredQ);
-    if (filter === 'all') return all;
-    return all.filter((r) => r.docType === filter);
-  }, [deferredQ, indexReady, filter]);
+    return searchAll(deferredQ);
+  }, [deferredQ, indexReady]);
 
   const showResults = q.trim().length > 0;
 
@@ -141,43 +132,10 @@ export default function SearchScreen() {
           </View>
         </View>
 
-        {/* Filter row (only when there's a query) */}
-        {showResults ? (
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerClassName="px-5 pb-2 gap-2"
-          >
-            {(['all', 'guideline', 'card', 'insurance'] as DocFilter[]).map((f) => {
-              const label =
-                f === 'all'
-                  ? '전체'
-                  : f === 'guideline'
-                  ? '가이드라인 (전체)'
-                  : f === 'card'
-                  ? 'STEMI 카드'
-                  : '보험';
-              const active = filter === f;
-              return (
-                <Pressable
-                  key={f}
-                  onPress={() => setFilter(f)}
-                  className={`px-3.5 py-1.5 rounded-full active:opacity-80 ${
-                    active
-                      ? 'bg-fg-primary'
-                      : 'bg-white border border-bg-tertiary'
-                  }`}
-                >
-                  <Text
-                    className={`text-xs font-bold ${active ? 'text-white' : 'text-fg-secondary'}`}
-                  >
-                    {label}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </ScrollView>
-        ) : null}
+        {/* Filter row removed in 2026-04-30 IA redesign — sub-tab navigation
+            now lives inside dedicated 가이드라인 / 카드 / 보험 tabs. Search
+            stays a unified result list; users browse via tabs for filtered
+            views. */}
 
         <ScrollView contentContainerClassName="pb-24" showsVerticalScrollIndicator={false}>
           {/* Empty state — show recents + suggestions */}

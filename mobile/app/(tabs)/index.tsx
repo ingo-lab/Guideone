@@ -43,7 +43,7 @@ const QUICK_ACTIONS = [
   { emoji: '🩺', label: '증상으로', sub: '흉통·호흡곤란', href: '/search?q=%ED%9D%89%ED%86%B5' }, // 흉통
   { emoji: '💊', label: '약 + 보험', sub: 'EDI·KDC', href: '/search?docType=insurance' },
   { emoji: '📊', label: '점수 계산', sub: 'Wells·qSOFA', href: '/scores' },
-  { emoji: '🩻', label: '분과별 가이드라인', sub: '25개 catalog', href: '/guidelines' },
+  { emoji: '🩻', label: '분과별 가이드라인', sub: '25개 catalog', href: '/(tabs)/guidelines' },
 ] as const;
 
 const PEER_TRENDING = [

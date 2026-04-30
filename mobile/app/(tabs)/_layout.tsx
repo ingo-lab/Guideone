@@ -1,5 +1,12 @@
 import { Tabs } from 'expo-router';
-import { BookOpen, Compass, Home, UserRound } from 'lucide-react-native';
+import {
+  BookOpen,
+  Home,
+  Library,
+  Pill,
+  Stethoscope,
+  UserRound,
+} from 'lucide-react-native';
 import React from 'react';
 
 import { HapticTab } from '@/components/haptic-tab';
@@ -38,22 +45,29 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="guidelines"
         options={{
-          title: '둘러보기',
+          title: '가이드라인',
           tabBarIcon: ({ color, focused }) => (
-            <Compass size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
+            <Library size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
         }}
       />
-      {/* Learn tab — student segment only (F-030 / UQ-2) */}
       <Tabs.Screen
-        name="learn"
+        name="cards"
         options={{
-          title: '학습',
-          href: isStudent ? undefined : null,
+          title: '카드',
           tabBarIcon: ({ color, focused }) => (
-            <BookOpen size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
+            <Stethoscope size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="insurance"
+        options={{
+          title: '보험',
+          tabBarIcon: ({ color, focused }) => (
+            <Pill size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
         }}
       />
@@ -64,6 +78,29 @@ export default function TabLayout() {
           tabBarIcon: ({ color, focused }) => (
             <UserRound size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
+        }}
+      />
+
+      {/* Learn tab — student segment only. Hidden by default; route file
+          guards direct URL access. (F-030 / UQ-2) */}
+      <Tabs.Screen
+        name="learn"
+        options={{
+          title: '학습',
+          href: isStudent ? undefined : null,
+          tabBarIcon: ({ color, focused }) => (
+            <BookOpen size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
+          ),
+        }}
+      />
+
+      {/* Hidden: explore tab is being phased out. Keep file in tree to
+          avoid build break, hide from tab bar with href: null. */}
+      <Tabs.Screen
+        name="explore"
+        options={{
+          title: '둘러보기',
+          href: null,
         }}
       />
     </Tabs>
