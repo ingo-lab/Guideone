@@ -203,19 +203,29 @@ export default function HomeScreen() {
             </Link>
           </View>
 
-          {/* Clinical calculators — BSA / BMI / eGFR (Round 9 wiring, Round 13 entry) */}
+          {/* Clinical calculators — featured 3 + 전체 보기 (Round 13/14) */}
           <View className="mt-8 px-5">
-            <View className="flex-row items-center mb-3">
-              <Calculator size={14} color="#7A8497" strokeWidth={2} />
-              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                임상 계산기
-              </Text>
+            <View className="flex-row items-center justify-between mb-3">
+              <View className="flex-row items-center">
+                <Calculator size={14} color="#7A8497" strokeWidth={2} />
+                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                  임상 계산기
+                </Text>
+              </View>
+              <Pressable
+                onPress={() => router.push('/calc')}
+                accessibilityRole="link"
+                className="active:opacity-60 flex-row items-center"
+              >
+                <Text className="text-accent-600 text-2xs font-bold">전체 13개</Text>
+                <ChevronRight size={12} color="#059669" strokeWidth={2.6} />
+              </Pressable>
             </View>
             <View className="flex-row gap-2">
               {[
-                { code: 'bsa', emoji: '🧮', label: 'BSA', sub: 'Mosteller', Icon: Ruler },
-                { code: 'bmi', emoji: '⚖️', label: 'BMI', sub: 'KSSO 2018', Icon: Scale },
-                { code: 'egfr', emoji: '🫘', label: 'eGFR', sub: 'CKD-EPI 2021', Icon: Activity },
+                { code: 'bsa-mosteller', emoji: '🧮', label: 'BSA', sub: 'Mosteller', Icon: Ruler },
+                { code: 'crcl_cg', emoji: '💊', label: 'CrCl', sub: 'Cockcroft-Gault', Icon: Activity },
+                { code: 'meld_na', emoji: '🩸', label: 'MELD-Na', sub: '간이식 우선순위', Icon: Scale },
               ].map((c) => (
                 <Pressable
                   key={c.code}

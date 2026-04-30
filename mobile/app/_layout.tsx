@@ -71,6 +71,10 @@ export default function RootLayout() {
             options={{ headerShown: false, presentation: 'modal', animation: 'slide_from_bottom' }}
           />
           <Stack.Screen
+            name="calc/index"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
             name="calc/[code]"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
