@@ -1,7 +1,8 @@
+import * as Linking from 'expo-linking';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { AlertTriangle, Check, ChevronLeft, RotateCcw } from 'lucide-react-native';
+import { AlertTriangle, Check, ChevronLeft, ExternalLink, RotateCcw } from 'lucide-react-native';
 import { useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { calculate } from '@/features/score/calculate';
@@ -243,20 +244,34 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
             ))}
           </View>
 
-          {/* 관련 가이드라인 보기 — spec §2.2 explicitly OK ("[관련 가이드라인 보기 →]"). */}
+          {/* 관련 가이드라인 보기 — spec §2.2 explicitly OK ("[관련 가이드라인 보기 →]").
+              Linking.openURL → external browser. URL is curated per ScoreDef.relatedGuidelineUrl. */}
           {def.relatedGuidelineUrl ? (
             <View className="mt-3 mx-5">
               <Pressable
-                onPress={() => {
-                  // External browser open in next round (Linking.openURL)
+                onPress={async () => {
+                  const url = def.relatedGuidelineUrl!;
+                  if (await Linking.canOpenURL(url)) {
+                    await Linking.openURL(url);
+                  } else {
+                    Alert.alert('열 수 없음', `브라우저에서 열어주세요:\n${url}`);
+                  }
                 }}
                 className="bg-white border border-bg-tertiary rounded-2xl px-4 py-3.5 flex-row items-center justify-between active:bg-bg-secondary shadow-sm"
+                accessibilityRole="link"
+                accessibilityLabel="관련 가이드라인 외부 페이지에서 보기"
               >
-                <Text className="text-fg-primary text-sm font-bold">
-                  관련 가이드라인 보기
-                </Text>
+                <View className="flex-row items-center flex-1">
+                  <ExternalLink size={16} color="#059669" strokeWidth={2.4} />
+                  <Text className="text-fg-primary text-sm font-bold ml-2">
+                    관련 가이드라인 보기
+                  </Text>
+                </View>
                 <Text className="text-accent-600 text-sm font-extrabold">→</Text>
               </Pressable>
+              <Text className="text-fg-tertiary text-2xs mt-1.5 px-1" numberOfLines={1}>
+                {def.relatedGuidelineUrl}
+              </Text>
             </View>
           ) : null}
 

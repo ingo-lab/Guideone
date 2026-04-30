@@ -20,6 +20,14 @@ export const WELLS_DVT_DEF: ScoreDef = {
   description: '심부정맥혈전증 사전 확률 평가',
   source: 'Wells PS et al., Lancet 1997 (2003 simplification)',
   reviewedAt: null,
+  // ★ DARREN CONTRIBUTION (5-10 sec, clinical judgment): pick the URL that best
+  //    serves a Korean medical resident on call. Uncomment ONE line below or
+  //    paste your own. Leaving relatedGuidelineUrl undefined hides the link button.
+  //
+  //    Candidates (rank by Korean clinical relevance + accessibility):
+  // relatedGuidelineUrl: 'https://www.ahajournals.org/doi/10.1161/CIR.0000000000000707', // AHA VTE 2020 (영문, 공개)
+  // relatedGuidelineUrl: 'https://www.kosth.or.kr/',                                       // 대한혈전지혈학회 (한국, deep link 미확인)
+  // relatedGuidelineUrl: 'https://www.acpjournals.org/doi/10.7326/M16-2862',              // ACP DVT diagnosis 2017 (영문, 공개)
   references: [
     'Wells PS, Anderson DR, Bormanis J, et al. Value of assessment of pretest probability of deep-vein thrombosis in clinical management. Lancet. 1997;350(9094):1795-1798.',
     'Wells PS, Anderson DR, Rodger M, et al. Evaluation of D-dimer in the diagnosis of suspected deep-vein thrombosis. N Engl J Med. 2003;349(13):1227-1235.',

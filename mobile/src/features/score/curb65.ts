@@ -19,6 +19,11 @@ export const CURB65_DEF: ScoreDef = {
   description: '지역사회 폐렴 중증도 평가',
   source: 'Lim WS et al., Thorax 2003',
   reviewedAt: null,
+  // ★ DARREN CONTRIBUTION: pick ONE URL — uncomment or replace.
+  //    Candidates:
+  // relatedGuidelineUrl: 'https://www.lungkorea.org/',                              // 대한결핵및호흡기학회 (한국, 폐렴 진료지침 owner)
+  // relatedGuidelineUrl: 'https://www.thoracic.org/statements/cap.php',             // ATS/IDSA CAP 2019 (international)
+  // relatedGuidelineUrl: 'https://www.kdca.go.kr/',                                 // 질병관리청 (PUBLIC_NURI 후보)
   references: [
     'Lim WS, van der Eerden MM, Laing R, et al. Defining community acquired pneumonia severity on presentation to hospital: an international derivation and validation study. Thorax. 2003;58(5):377-382.',
   ],
