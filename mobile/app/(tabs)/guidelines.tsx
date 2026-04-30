@@ -6,6 +6,7 @@ import {
   AlertCircle,
   BookOpen,
   ExternalLink,
+  Globe,
   HeartPulse,
   ShieldCheck,
   Wind,
@@ -22,26 +23,93 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { fetchGuidelinesIndex, type GuidelineIndexEntry } from '@/lib/api';
+import { useSettingsStore } from '@/stores/settings';
 import { LicenseBadge } from '@/ui/molecules/LicenseBadge';
 import { SubTabBar, type SubTab } from '@/ui/molecules/SubTabBar';
 
 interface SpecialtyMeta {
   key: string;
   labelKo: string;
+  labelEn: string;
   Icon: React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>;
 }
 
 const SPECIALTIES: SpecialtyMeta[] = [
-  { key: 'cardiology', labelKo: '순환기', Icon: HeartPulse },
-  { key: 'endocrinology', labelKo: '내분비', Icon: Activity },
-  { key: 'infectious_disease', labelKo: '감염', Icon: ShieldCheck },
-  { key: 'pulmonology', labelKo: '호흡기', Icon: Wind },
-  { key: 'critical_care', labelKo: '중환자', Icon: AlertCircle },
+  { key: 'cardiology', labelKo: '순환기', labelEn: 'Cardiology', Icon: HeartPulse },
+  { key: 'endocrinology', labelKo: '내분비', labelEn: 'Endocrinology', Icon: Activity },
+  { key: 'infectious_disease', labelKo: '감염', labelEn: 'Infection', Icon: ShieldCheck },
+  { key: 'pulmonology', labelKo: '호흡기', labelEn: 'Pulmonology', Icon: Wind },
+  { key: 'critical_care', labelKo: '중환자', labelEn: 'Critical care', Icon: AlertCircle },
 ];
+
+type RegionKey = 'all' | 'kr' | 'intl';
+
+interface RegionMeta {
+  key: RegionKey;
+  labelKo: string;
+  labelEn: string;
+}
+
+const REGIONS: RegionMeta[] = [
+  { key: 'all', labelKo: '전체', labelEn: 'All' },
+  { key: 'kr', labelKo: '한국', labelEn: 'Korea' },
+  { key: 'intl', labelKo: '해외', labelEn: 'International' },
+];
+
+const COPY = {
+  ko: {
+    eyebrow: '가이드라인',
+    heroPrefix: '임상 가이드라인',
+    heroSuffix: '개',
+    subtitle: '학회 공식 페이지로 직진. 본문 X · 메타데이터 + 링크 (spec §1.1).',
+    loading: '불러오는 중…',
+    errorTitle: '불러오지 못함',
+    errorBody: "Backend 응답 없음. 홈 좌상단 'Backend OK' pill 확인.",
+    retry: '다시 시도',
+    emptyTitle: '표시할 가이드라인 없음',
+    emptyBody: '다른 분과 또는 지역 필터로 시도해보세요.',
+    noUrlAlertTitle: '링크 없음',
+    noUrlAlertBody: '학회 공식 URL 이 등록되지 않았어요.',
+    cantOpenAlertTitle: '열 수 없음',
+    cantOpenAlertBody: '브라우저에서 열어주세요',
+    countSuffix: '개',
+    licenseTitle: '저작권 · 본문 정책',
+    licenseBody:
+      '본 카탈로그는 가이드라인의 메타데이터와 학회 공식 URL 만 표시. 본문은 학회 사이트에서 직접 열람 (spec §1.1 link-only).',
+    disclaimer: '교육·참고용 · 진료 판단은 의료진의 책임입니다',
+  },
+  en: {
+    eyebrow: 'Guidelines',
+    heroPrefix: 'Clinical guidelines',
+    heroSuffix: '',
+    subtitle: 'Direct links to society pages. Metadata + link only (spec §1.1).',
+    loading: 'Loading…',
+    errorTitle: 'Could not load',
+    errorBody: "Backend not responding. Check the 'Backend OK' pill on Home.",
+    retry: 'Retry',
+    emptyTitle: 'No guidelines to show',
+    emptyBody: 'Try a different specialty or region filter.',
+    noUrlAlertTitle: 'No link',
+    noUrlAlertBody: 'No official society URL registered.',
+    cantOpenAlertTitle: "Can't open",
+    cantOpenAlertBody: 'Please open in a browser',
+    countSuffix: '',
+    licenseTitle: 'Copyright · body policy',
+    licenseBody:
+      'This catalog shows only metadata and the society URL. Read the full text on the society site (spec §1.1 link-only).',
+    disclaimer: 'Educational reference · clinical judgment remains with the clinician',
+  },
+} as const;
 
 export default function GuidelinesTab() {
   const router = useRouter();
-  const [active, setActive] = useState<string>('all');
+  const lang = useSettingsStore((s) => s.lang);
+  const isEn = lang === 'en';
+  const t = isEn ? COPY.en : COPY.ko;
+
+  const [activeRegion, setActiveRegion] = useState<RegionKey>('all');
+  const [activeSpecialty, setActiveSpecialty] = useState<string>('all');
+
   const guidelinesQ = useQuery({
     queryKey: ['guidelines-index'],
     queryFn: fetchGuidelinesIndex,
@@ -49,21 +117,41 @@ export default function GuidelinesTab() {
 
   const all = guidelinesQ.data?.guidelines ?? [];
 
-  const counts = useMemo(() => {
-    const c: Record<string, number> = { all: all.length };
-    for (const g of all) c[g.specialty] = (c[g.specialty] ?? 0) + 1;
+  // ── Region-filtered base set (everything below honors this) ────────
+  const regionFiltered = useMemo(() => {
+    if (activeRegion === 'all') return all;
+    return all.filter((g) => (g.region ?? 'kr') === activeRegion);
+  }, [all, activeRegion]);
+
+  // ── Counts ────────────────────────────────────────────────────────
+  const regionCounts = useMemo(() => {
+    const c = { all: all.length, kr: 0, intl: 0 } as Record<RegionKey, number>;
+    for (const g of all) {
+      const r = (g.region ?? 'kr') as RegionKey;
+      if (r === 'kr' || r === 'intl') c[r] += 1;
+    }
     return c;
   }, [all]);
 
+  const specialtyCounts = useMemo(() => {
+    const c: Record<string, number> = { all: regionFiltered.length };
+    for (const g of regionFiltered) c[g.specialty] = (c[g.specialty] ?? 0) + 1;
+    return c;
+  }, [regionFiltered]);
+
   const subTabs: SubTab[] = [
-    { key: 'all', labelKo: '전체', count: counts.all },
-    ...SPECIALTIES.map((s) => ({ key: s.key, labelKo: s.labelKo, count: counts[s.key] ?? 0 })),
+    { key: 'all', labelKo: isEn ? 'All' : '전체', count: specialtyCounts.all },
+    ...SPECIALTIES.map((s) => ({
+      key: s.key,
+      labelKo: isEn ? s.labelEn : s.labelKo,
+      count: specialtyCounts[s.key] ?? 0,
+    })),
   ];
 
   const filtered = useMemo(() => {
-    if (active === 'all') return all;
-    return all.filter((g) => g.specialty === active);
-  }, [all, active]);
+    if (activeSpecialty === 'all') return regionFiltered;
+    return regionFiltered.filter((g) => g.specialty === activeSpecialty);
+  }, [regionFiltered, activeSpecialty]);
 
   // Within each specialty, sort: priority desc → year desc
   const sortedFiltered = useMemo(() => {
@@ -74,57 +162,92 @@ export default function GuidelinesTab() {
     });
   }, [filtered]);
 
-  // When showing all, group by specialty for visual structure
+  // When showing 'all' specialty, group by specialty for visual structure
   const groupedAll = useMemo(() => {
-    if (active !== 'all') return null;
+    if (activeSpecialty !== 'all') return null;
     const groups = new Map<string, GuidelineIndexEntry[]>();
     for (const g of sortedFiltered) {
       if (!groups.has(g.specialty)) groups.set(g.specialty, []);
       groups.get(g.specialty)!.push(g);
     }
     return groups;
-  }, [active, sortedFiltered]);
+  }, [activeSpecialty, sortedFiltered]);
+
+  function titleOf(g: GuidelineIndexEntry): string {
+    if (isEn) return g.title_en ?? g.title_ko;
+    return g.title_ko;
+  }
+
+  function societyOf(g: GuidelineIndexEntry): string {
+    if (isEn) return g.society.name_en || g.society.name_ko;
+    return g.society.name_ko;
+  }
+
+  function specialtyLabelOf(spec: SpecialtyMeta): string {
+    return isEn ? spec.labelEn : spec.labelKo;
+  }
 
   async function openOfficial(g: GuidelineIndexEntry) {
     if (!g.official_url) {
-      Alert.alert('링크 없음', '학회 공식 URL 이 등록되지 않았어요.');
+      Alert.alert(t.noUrlAlertTitle, t.noUrlAlertBody);
       return;
     }
     if (await Linking.canOpenURL(g.official_url)) {
       await Linking.openURL(g.official_url);
     } else {
-      Alert.alert('열 수 없음', `브라우저에서 열어주세요:\n${g.official_url}`);
+      Alert.alert(t.cantOpenAlertTitle, `${t.cantOpenAlertBody}:\n${g.official_url}`);
     }
   }
 
   function renderRow(g: GuidelineIndexEntry, isLast: boolean) {
+    const title = titleOf(g);
+    const society = societyOf(g);
+    const isIntl = (g.region ?? 'kr') === 'intl';
+
     return (
       <Pressable
         key={g.id}
         onPress={() => openOfficial(g)}
         accessibilityRole="link"
-        accessibilityLabel={`${g.title_ko}, ${g.society.name_ko} ${g.publication_year}, 외부 학회 페이지`}
+        accessibilityLabel={`${title}, ${society} ${g.publication_year}`}
         className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary ${
           !isLast ? 'border-b border-bg-tertiary' : ''
         }`}
       >
-        <View className="w-9 h-9 rounded-full bg-brand-50 items-center justify-center mr-3 mt-0.5">
-          <BookOpen size={16} color="#0F7575" strokeWidth={2.2} />
+        <View
+          className={`w-9 h-9 rounded-full items-center justify-center mr-3 mt-0.5 ${
+            isIntl ? 'bg-accent-50' : 'bg-brand-50'
+          }`}
+        >
+          {isIntl ? (
+            <Globe size={16} color="#059669" strokeWidth={2.2} />
+          ) : (
+            <BookOpen size={16} color="#0F7575" strokeWidth={2.2} />
+          )}
         </View>
         <View className="flex-1 mr-2">
           <View className="flex-row items-center mb-1 gap-2 flex-wrap">
-            <View className="bg-brand-50 px-2 py-0.5 rounded-md">
-              <Text className="text-brand-700 text-2xs font-extrabold">
-                {g.society.name_ko}
+            <View className={`px-2 py-0.5 rounded-md ${isIntl ? 'bg-accent-50' : 'bg-brand-50'}`}>
+              <Text
+                className={`text-2xs font-extrabold ${isIntl ? 'text-accent-700' : 'text-brand-700'}`}
+              >
+                {society}
               </Text>
             </View>
+            {isIntl && g.region_label_ko ? (
+              <View className="bg-bg-secondary px-1.5 py-0.5 rounded-md">
+                <Text className="text-fg-tertiary text-2xs font-bold">
+                  {isEn ? 'Intl' : g.region_label_ko}
+                </Text>
+              </View>
+            ) : null}
             <Text className="text-fg-tertiary text-2xs font-bold tabular-nums">
               {g.publication_year}
             </Text>
             {g.license_type ? <LicenseBadge license={g.license_type} compact /> : null}
           </View>
           <Text className="text-fg-primary text-base font-semibold" numberOfLines={2}>
-            {g.title_ko}
+            {title}
           </Text>
           {g.keywords_ko && g.keywords_ko.length > 0 ? (
             <Text className="text-fg-tertiary text-2xs mt-1" numberOfLines={1}>
@@ -132,7 +255,7 @@ export default function GuidelinesTab() {
             </Text>
           ) : null}
         </View>
-        <ExternalLink size={16} color="#0F7575" strokeWidth={2.2} />
+        <ExternalLink size={16} color={isIntl ? '#059669' : '#0F7575'} strokeWidth={2.2} />
       </Pressable>
     );
   }
@@ -145,42 +268,85 @@ export default function GuidelinesTab() {
           <View className="px-5 pt-4 pb-2">
             <View className="bg-brand-50 self-start px-2.5 py-1 rounded-full mb-3">
               <Text className="text-brand-700 text-2xs font-extrabold tracking-widest uppercase">
-                가이드라인
+                {t.eyebrow}
               </Text>
             </View>
             <Text className="text-fg-primary text-3xl font-extrabold tracking-tight leading-9">
-              한국 임상 가이드라인 <Text className="text-accent-600 tabular-nums">{counts.all || '…'}</Text>개
+              {t.heroPrefix}{' '}
+              <Text className="text-accent-600 tabular-nums">{regionCounts.all || '…'}</Text>
+              {t.heroSuffix}
             </Text>
-            <Text className="text-fg-secondary text-sm mt-2 leading-5">
-              학회 공식 페이지로 직진. 본문 X · 메타데이터 + 링크 (spec §1.1).
-            </Text>
+            <Text className="text-fg-secondary text-sm mt-2 leading-5">{t.subtitle}</Text>
           </View>
 
-          {/* Sub-tabs */}
+          {/* Region pill row (primary axis) */}
+          <View className="pt-3 pb-1 flex-row px-5 gap-2">
+            {REGIONS.map((r) => {
+              const isActive = activeRegion === r.key;
+              const count =
+                r.key === 'all' ? regionCounts.all : r.key === 'kr' ? regionCounts.kr : regionCounts.intl;
+              return (
+                <Pressable
+                  key={r.key}
+                  onPress={() => {
+                    setActiveRegion(r.key);
+                    setActiveSpecialty('all');
+                  }}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: isActive }}
+                  className={`px-3.5 py-1.5 rounded-full flex-row items-center active:opacity-80 ${
+                    isActive ? 'bg-accent-600' : 'bg-white border border-bg-tertiary'
+                  }`}
+                >
+                  <Text
+                    className={`text-xs font-extrabold ${
+                      isActive ? 'text-white' : 'text-fg-secondary'
+                    }`}
+                  >
+                    {isEn ? r.labelEn : r.labelKo}
+                  </Text>
+                  <Text
+                    className={`text-2xs font-bold ml-1.5 tabular-nums ${
+                      isActive ? 'text-white/80' : 'text-fg-tertiary'
+                    }`}
+                  >
+                    {count}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+
+          {/* Specialty sub-tabs (secondary axis) */}
           <View className="pt-3 pb-1">
-            <SubTabBar tabs={subTabs} active={active} onChange={setActive} hideZeroCounts />
+            <SubTabBar
+              tabs={subTabs}
+              active={activeSpecialty}
+              onChange={setActiveSpecialty}
+              hideZeroCounts
+            />
           </View>
 
           {/* Loading */}
           {guidelinesQ.isLoading ? (
             <View className="items-center pt-12">
               <ActivityIndicator color="#10B981" />
-              <Text className="text-fg-tertiary text-xs mt-3">불러오는 중…</Text>
+              <Text className="text-fg-tertiary text-xs mt-3">{t.loading}</Text>
             </View>
           ) : null}
 
           {/* Error */}
           {guidelinesQ.isError ? (
             <View className="items-center pt-12 px-8">
-              <Text className="text-fg-primary text-base font-extrabold">불러오지 못함</Text>
+              <Text className="text-fg-primary text-base font-extrabold">{t.errorTitle}</Text>
               <Text className="text-fg-secondary text-sm mt-2 text-center leading-5">
-                Backend 응답 없음. 홈 좌상단 'Backend OK' pill 확인.
+                {t.errorBody}
               </Text>
               <Pressable
                 onPress={() => guidelinesQ.refetch()}
                 className="bg-accent-500 rounded-full px-5 py-3 mt-5 active:opacity-90"
               >
-                <Text className="text-white text-sm font-extrabold">다시 시도</Text>
+                <Text className="text-white text-sm font-extrabold">{t.retry}</Text>
               </Pressable>
             </View>
           ) : null}
@@ -188,9 +354,9 @@ export default function GuidelinesTab() {
           {/* Empty */}
           {guidelinesQ.data && filtered.length === 0 ? (
             <View className="items-center pt-12 px-8">
-              <Text className="text-fg-primary text-base font-extrabold">표시할 가이드라인 없음</Text>
+              <Text className="text-fg-primary text-base font-extrabold">{t.emptyTitle}</Text>
               <Text className="text-fg-secondary text-sm mt-2 text-center leading-5">
-                다른 분과 sub-tab 으로 시도해보세요.
+                {t.emptyBody}
               </Text>
             </View>
           ) : null}
@@ -205,10 +371,13 @@ export default function GuidelinesTab() {
                   <View className="flex-row items-center mb-3">
                     <spec.Icon size={14} color="#8B95A1" strokeWidth={2.2} />
                     <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                      {spec.labelKo}
+                      {specialtyLabelOf(spec)}
                     </Text>
                     <Text className="text-fg-tertiary text-2xs ml-2">·</Text>
-                    <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">{list.length}개</Text>
+                    <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">
+                      {list.length}
+                      {t.countSuffix}
+                    </Text>
                   </View>
                   <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
                     {list.map((g, i) => renderRow(g, i === list.length - 1))}
@@ -228,21 +397,16 @@ export default function GuidelinesTab() {
           {/* Spec compliance footer */}
           <View className="mt-7 mx-5 bg-bg-secondary rounded-2xl p-5">
             <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
-              저작권 · 본문 정책
+              {t.licenseTitle}
             </Text>
-            <Text className="text-fg-secondary text-sm leading-6">
-              본 카탈로그는 가이드라인의 메타데이터와 학회 공식 URL 만 표시.
-              본문은 학회 사이트에서 직접 열람 (spec §1.1 link-only).
-            </Text>
+            <Text className="text-fg-secondary text-sm leading-6">{t.licenseBody}</Text>
           </View>
         </ScrollView>
       </SafeAreaView>
 
       {/* Sticky disclaimer */}
       <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
-        <Text className="text-fg-tertiary text-2xs text-center leading-4">
-          교육·참고용 · 진료 판단은 의료진의 책임입니다
-        </Text>
+        <Text className="text-fg-tertiary text-2xs text-center leading-4">{t.disclaimer}</Text>
       </View>
     </View>
   );

@@ -11,10 +11,30 @@ import React from 'react';
 
 import { HapticTab } from '@/components/haptic-tab';
 import { useAuthStore } from '@/stores/auth';
+import { useSettingsStore } from '@/stores/settings';
+
+const LABELS_KO = {
+  home: '홈',
+  guidelines: '가이드라인',
+  cards: '카드',
+  insurance: '보험',
+  profile: '내 정보',
+  learn: '학습',
+};
+const LABELS_EN = {
+  home: 'Home',
+  guidelines: 'Guidelines',
+  cards: 'Cards',
+  insurance: 'Insurance',
+  profile: 'Profile',
+  learn: 'Learn',
+};
 
 export default function TabLayout() {
   const segment = useAuthStore((s) => s.user?.segment ?? null);
   const isStudent = segment === 'student';
+  const lang = useSettingsStore((s) => s.lang);
+  const L = lang === 'en' ? LABELS_EN : LABELS_KO;
 
   return (
     <Tabs
@@ -38,7 +58,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: '홈',
+          title: L.home,
           tabBarIcon: ({ color, focused }) => (
             <Home size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
@@ -47,7 +67,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="guidelines"
         options={{
-          title: '가이드라인',
+          title: L.guidelines,
           tabBarIcon: ({ color, focused }) => (
             <Library size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
@@ -56,7 +76,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="cards"
         options={{
-          title: '카드',
+          title: L.cards,
           tabBarIcon: ({ color, focused }) => (
             <Stethoscope size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
@@ -65,7 +85,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="insurance"
         options={{
-          title: '보험',
+          title: L.insurance,
           tabBarIcon: ({ color, focused }) => (
             <Pill size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
@@ -74,7 +94,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="profile"
         options={{
-          title: '내 정보',
+          title: L.profile,
           tabBarIcon: ({ color, focused }) => (
             <UserRound size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
@@ -86,7 +106,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="learn"
         options={{
-          title: '학습',
+          title: L.learn,
           href: isStudent ? undefined : null,
           tabBarIcon: ({ color, focused }) => (
             <BookOpen size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
