@@ -262,7 +262,7 @@ export default function CardDetailScreen() {
                   return (
                     <Pressable
                       key={c.id}
-                      onPress={() => isCurrent ? null : router.push(`/cards/${c.id}`)}
+                      onPress={() => isCurrent ? null : router.push(`/(tabs)/cards/${c.id}`)}
                       disabled={isCurrent}
                       className={`px-4 py-3.5 flex-row items-center ${i < arr.length - 1 ? 'border-b border-bg-tertiary' : ''} ${isCurrent ? 'bg-bg-secondary' : 'active:bg-bg-secondary'}`}
                     >
@@ -321,7 +321,7 @@ export default function CardDetailScreen() {
                 {card.linked_insurance_codes.map((code) => (
                   <Pressable
                     key={code}
-                    onPress={() => router.push({ pathname: '/insurance/[code]', params: { code } })}
+                    onPress={() => router.push({ pathname: '/(tabs)/insurance/[code]', params: { code } })}
                     className="bg-white border border-bg-tertiary rounded-full px-3.5 py-2 active:bg-bg-secondary shadow-sm flex-row items-center"
                   >
                     <Text className="text-fg-primary text-xs font-bold font-mono">{code}</Text>

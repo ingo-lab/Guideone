@@ -34,6 +34,7 @@ import {
 } from '@/lib/research';
 import { useSettingsStore } from '@/stores/settings';
 import { LicenseBadge } from '@/ui/molecules/LicenseBadge';
+import { PubMedList } from '@/ui/molecules/PubMedList';
 
 const COPY = {
   ko: {
@@ -50,8 +51,14 @@ const COPY = {
     sectionVisualizationPlaceholder:
       '이 가이드라인의 단계별 시각화 카드는 준비 중입니다. 임상 검수 후 카드 탭에 등재됩니다.',
     sectionVisualizationCta: 'STEMI 카드 예시 보기',
-    sectionResearch: '관련 임상 연구 찾기',
-    sectionResearchDesc: '키워드를 자동으로 채워 외부 논문·임상시험 검색 사이트로 이동',
+    sectionResearch: '관련 임상 연구',
+    sectionResearchDesc: 'PubMed 최근 5년 논문 (Impact Factor 표시) + 외부 DB 바로가기',
+    sectionPubmedInline: '최신 논문 (PubMed)',
+    pubmedSeeMore: 'PubMed 에서 더 보기',
+    pubmedLoading: 'PubMed 에서 검색 중…',
+    pubmedError: 'PubMed 에 닿지 못했어요',
+    pubmedEmpty: '관련 논문이 없습니다',
+    impactFactor: 'IF',
     pubmed: 'PubMed (NCBI)',
     pubmedDesc: '최근 5년 우선',
     ctgov: 'ClinicalTrials.gov',
@@ -89,9 +96,15 @@ const COPY = {
     sectionVisualizationPlaceholder:
       'A step-by-step visual card for this guideline is in progress. Once peer-reviewed it will appear in the Cards tab.',
     sectionVisualizationCta: 'See STEMI card example',
-    sectionResearch: 'Find related clinical research',
+    sectionResearch: 'Related clinical research',
     sectionResearchDesc:
-      'Hands off to external paper / trial databases with the search query pre-filled',
+      'Recent PubMed papers (with impact factor) + external DB shortcuts',
+    sectionPubmedInline: 'Latest papers (PubMed)',
+    pubmedSeeMore: 'See more on PubMed',
+    pubmedLoading: 'Searching PubMed…',
+    pubmedError: "Couldn't reach PubMed",
+    pubmedEmpty: 'No related papers',
+    impactFactor: 'IF',
     pubmed: 'PubMed (NCBI)',
     pubmedDesc: 'Last 5 years prioritized',
     ctgov: 'ClinicalTrials.gov',
@@ -330,6 +343,31 @@ export default function GuidelineDetailScreen() {
             <Text className="text-fg-secondary text-xs leading-5 mb-3">
               {t.sectionResearchDesc}
             </Text>
+
+            {/* Inline PubMed result list (easyPubMedicine-style w/ impact factor) */}
+            <Text className="text-fg-secondary text-2xs font-extrabold tracking-widest uppercase mb-2">
+              {t.sectionPubmedInline}
+            </Text>
+            <View className="mb-4">
+              <PubMedList
+                query={researchQuery}
+                retmax={6}
+                recentYears={5}
+                pubmedSearchHref={pubmedSearchUrl({
+                  query: researchQuery,
+                  keywords: researchKeywords,
+                  recentYears: 5,
+                })}
+                copy={{
+                  loading: t.pubmedLoading,
+                  error: t.pubmedError,
+                  empty: t.pubmedEmpty,
+                  seeMore: t.pubmedSeeMore,
+                  impactFactor: t.impactFactor,
+                }}
+              />
+            </View>
+
             <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden">
               {[
                 {

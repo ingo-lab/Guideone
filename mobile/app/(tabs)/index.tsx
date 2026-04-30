@@ -2,10 +2,13 @@ import { Link, useRouter } from 'expo-router';
 import {
   Activity,
   Bell,
+  Calculator,
   ChevronRight,
   Clock,
   Eye,
   Mic,
+  Ruler,
+  Scale,
   Search,
   Sparkles,
 } from 'lucide-react-native';
@@ -163,7 +166,7 @@ export default function HomeScreen() {
               </Text>
               <Text className="text-fg-tertiary text-2xs">3분 분량</Text>
             </View>
-            <Link href="/cards/card_stemi_initial_tx" asChild>
+            <Link href="/(tabs)/cards/card_stemi_initial_tx" asChild>
               <Pressable className="bg-white border border-bg-tertiary rounded-2xl p-5 active:bg-bg-secondary shadow-sm">
               <View className="flex-row items-center mb-3">
                 <View className="bg-rec-classI/10 px-2 py-1 rounded-md flex-row items-center">
@@ -198,6 +201,42 @@ export default function HomeScreen() {
               </View>
               </Pressable>
             </Link>
+          </View>
+
+          {/* Clinical calculators — BSA / BMI / eGFR (Round 9 wiring, Round 13 entry) */}
+          <View className="mt-8 px-5">
+            <View className="flex-row items-center mb-3">
+              <Calculator size={14} color="#7A8497" strokeWidth={2} />
+              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                임상 계산기
+              </Text>
+            </View>
+            <View className="flex-row gap-2">
+              {[
+                { code: 'bsa', emoji: '🧮', label: 'BSA', sub: 'Mosteller', Icon: Ruler },
+                { code: 'bmi', emoji: '⚖️', label: 'BMI', sub: 'KSSO 2018', Icon: Scale },
+                { code: 'egfr', emoji: '🫘', label: 'eGFR', sub: 'CKD-EPI 2021', Icon: Activity },
+              ].map((c) => (
+                <Pressable
+                  key={c.code}
+                  onPress={() => router.push(`/calc/${c.code}`)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${c.label} 계산기, ${c.sub}`}
+                  className="flex-1 bg-white border border-bg-tertiary rounded-2xl p-4 active:bg-bg-secondary shadow-sm"
+                >
+                  <View className="flex-row items-center justify-between mb-2">
+                    <Text className="text-2xl">{c.emoji}</Text>
+                    <c.Icon size={14} color="#8B95A1" strokeWidth={2.2} />
+                  </View>
+                  <Text className="text-fg-primary text-base font-extrabold tracking-tight">
+                    {c.label}
+                  </Text>
+                  <Text className="text-fg-tertiary text-2xs mt-0.5" numberOfLines={1}>
+                    {c.sub}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
           </View>
 
           {/* Peer trending */}

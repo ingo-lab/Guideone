@@ -89,7 +89,7 @@ export default function InsuranceTab() {
     return (
       <Pressable
         key={ic.id}
-        onPress={() => router.push({ pathname: '/insurance/[code]', params: { code } })}
+        onPress={() => router.push({ pathname: '/(tabs)/insurance/[code]', params: { code } })}
         accessibilityRole="button"
         accessibilityLabel={`${ic.name_ko}, ${ic.coverage_class}, ${codePrefix} ${code}`}
         className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary ${

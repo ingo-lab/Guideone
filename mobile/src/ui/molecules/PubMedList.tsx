@@ -1,0 +1,167 @@
+import { useQuery } from '@tanstack/react-query';
+import * as Linking from 'expo-linking';
+import { ExternalLink, Microscope, Sparkles, TrendingUp } from 'lucide-react-native';
+import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+
+import { searchPubMed, type PubMedPaper } from '@/lib/pubmed';
+
+interface Props {
+  /** Search expression — typically guideline title_en + key terms */
+  query: string;
+  /** Limit results — default 8 (compact list inside detail page) */
+  retmax?: number;
+  /** Filter to last N years — default 5 */
+  recentYears?: number;
+  /** Show "PubMed에서 더 보기" link to NCBI search results */
+  pubmedSearchHref?: string;
+  /** Localized strings — passed in to keep component lang-agnostic */
+  copy?: {
+    loading: string;
+    error: string;
+    empty: string;
+    seeMore: string;
+    impactFactor: string;
+  };
+}
+
+/**
+ * Renders a compact list of PubMed papers with title / authors / journal /
+ * year / approximate impact factor. Tap a row → opens the article on
+ * PubMed (NCBI). easyPubMedicine-style affordances:
+ *
+ *   • Each row shows the journal IF if we have a snapshot for it
+ *   • IF >= 20 gets a "highlight" tint to surface high-impact papers
+ *   • Recency-first sort (NCBI `sort=pub_date`)
+ *   • Caps results to keep the detail page from becoming a paper firehose
+ */
+export function PubMedList({
+  query,
+  retmax = 8,
+  recentYears = 5,
+  pubmedSearchHref,
+  copy = {
+    loading: 'PubMed 에서 검색 중…',
+    error: 'PubMed 에 닿지 못했어요. 잠시 후 다시 시도해주세요.',
+    empty: '관련 논문이 없습니다',
+    seeMore: 'PubMed 에서 더 보기',
+    impactFactor: 'IF',
+  },
+}: Props) {
+  const q = useQuery({
+    queryKey: ['pubmed', query, retmax, recentYears],
+    queryFn: ({ signal }) => searchPubMed({ term: query, retmax, recentYears }, signal),
+    staleTime: 5 * 60_000, // results stay valid 5 min
+    enabled: query.length > 0,
+    retry: 1,
+  });
+
+  if (q.isLoading) {
+    return (
+      <View className="bg-white border border-bg-tertiary rounded-2xl p-5 flex-row items-center">
+        <ActivityIndicator color="#10B981" />
+        <Text className="text-fg-tertiary text-xs ml-3">{copy.loading}</Text>
+      </View>
+    );
+  }
+
+  if (q.isError) {
+    return (
+      <View className="bg-white border border-bg-tertiary rounded-2xl p-4">
+        <Text className="text-fg-tertiary text-sm">{copy.error}</Text>
+      </View>
+    );
+  }
+
+  const papers = q.data ?? [];
+  if (papers.length === 0) {
+    return (
+      <View className="bg-bg-secondary rounded-2xl p-5">
+        <Text className="text-fg-tertiary text-sm">{copy.empty}</Text>
+      </View>
+    );
+  }
+
+  return (
+    <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden">
+      {papers.map((p, i) => (
+        <PaperRow
+          key={p.pmid}
+          paper={p}
+          isLast={i === papers.length - 1}
+          impactLabel={copy.impactFactor}
+        />
+      ))}
+      {pubmedSearchHref ? (
+        <Pressable
+          onPress={() => Linking.openURL(pubmedSearchHref)}
+          accessibilityRole="link"
+          className="px-4 py-3 flex-row items-center justify-center bg-bg-secondary active:opacity-80"
+        >
+          <Microscope size={13} color="#0F7575" strokeWidth={2.4} />
+          <Text className="text-brand-700 text-xs font-extrabold ml-1.5">{copy.seeMore}</Text>
+          <ExternalLink size={12} color="#0F7575" strokeWidth={2.4} />
+        </Pressable>
+      ) : null}
+    </View>
+  );
+}
+
+function PaperRow({
+  paper,
+  isLast,
+  impactLabel,
+}: {
+  paper: PubMedPaper;
+  isLast: boolean;
+  impactLabel: string;
+}) {
+  const high = (paper.impactFactor ?? 0) >= 20;
+
+  return (
+    <Pressable
+      onPress={() => Linking.openURL(paper.pubmedUrl)}
+      accessibilityRole="link"
+      accessibilityLabel={`${paper.title}, ${paper.journal} ${paper.year ?? ''}`}
+      className={`px-4 py-3 active:bg-bg-secondary ${
+        !isLast ? 'border-b border-bg-tertiary' : ''
+      }`}
+    >
+      <View className="flex-row items-center gap-1.5 flex-wrap mb-1">
+        {paper.journal ? (
+          <Text className="text-brand-700 text-2xs font-extrabold">{paper.journal}</Text>
+        ) : null}
+        {paper.year ? (
+          <Text className="text-fg-tertiary text-2xs font-bold tabular-nums">
+            · {paper.year}
+          </Text>
+        ) : null}
+        {paper.impactFactor != null ? (
+          <View
+            className={`flex-row items-center px-1.5 py-0.5 rounded-md ${
+              high ? 'bg-accent-50' : 'bg-bg-secondary'
+            }`}
+          >
+            {high ? (
+              <Sparkles size={9} color="#059669" strokeWidth={2.6} />
+            ) : (
+              <TrendingUp size={9} color="#4E5968" strokeWidth={2.4} />
+            )}
+            <Text
+              className={`text-2xs font-extrabold ml-0.5 tabular-nums ${
+                high ? 'text-accent-700' : 'text-fg-secondary'
+              }`}
+            >
+              {impactLabel} {paper.impactFactor.toFixed(1)}
+            </Text>
+          </View>
+        ) : null}
+      </View>
+      <Text className="text-fg-primary text-sm font-semibold leading-5" numberOfLines={3}>
+        {paper.title}
+      </Text>
+      <Text className="text-fg-tertiary text-2xs mt-1" numberOfLines={1}>
+        {paper.authors}
+      </Text>
+    </Pressable>
+  );
+}

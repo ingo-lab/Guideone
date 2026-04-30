@@ -79,9 +79,9 @@ export default function SearchScreen() {
   async function onResultPress(r: SearchResult) {
     addRecent(q.trim());
     if (r.docType === 'card') {
-      router.push(`/cards/${r.id}`);
+      router.push(`/(tabs)/cards/${r.id}`);
     } else if (r.docType === 'insurance') {
-      router.push({ pathname: '/insurance/[code]', params: { code: r.id } });
+      router.push({ pathname: '/(tabs)/insurance/[code]', params: { code: r.id } });
     } else {
       // guideline — link-only mode per spec §1.1, open the society site externally
       const url = r.officialUrl;

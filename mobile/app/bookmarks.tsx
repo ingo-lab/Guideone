@@ -61,7 +61,7 @@ export default function BookmarksScreen() {
                   return (
                     <Pressable
                       key={item.cardId}
-                      onPress={() => router.push(`/cards/${item.cardId}`)}
+                      onPress={() => router.push(`/(tabs)/cards/${item.cardId}`)}
                       className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary ${
                         i < items.length - 1 ? 'border-b border-bg-tertiary' : ''
                       }`}

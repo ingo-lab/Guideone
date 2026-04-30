@@ -73,7 +73,7 @@ export default function CardsTab() {
     return (
       <Pressable
         key={card.id}
-        onPress={() => router.push(`/cards/${card.id}`)}
+        onPress={() => router.push(`/(tabs)/cards/${card.id}`)}
         accessibilityRole="button"
         accessibilityLabel={`${card.title_ko}, ${card.recommendation ?? ''} ${meta?.labelKo ?? ''}`}
         className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary ${
