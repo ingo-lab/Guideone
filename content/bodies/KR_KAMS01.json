@@ -1,0 +1,47 @@
+{
+  "_status": "poc-stub",
+  "_comment": "PoC body for Round 15 in-app reader demo. This is NOT real ingested content — it's a structured shell showing the body schema. To replace with real text, run scripts/ingest-tier1-guideline.mjs (Round 16) against the official URL. Sections are paraphrased section *headings* only from the publicly-known KAMS-KDCA primary-care HTN summary structure; no copyrighted body text reproduced.",
+  "_seeded_at": "2026-05-01",
+  "_source_url": "https://www.guideline.or.kr/guide/view.php?number=44&cate=B",
+  "_license_token": "PUBLIC_NURI_CANDIDATE",
+  "_legal_review_status": "pending",
+  "title_ko": "일차의료용 고혈압 권고요약본",
+  "title_en": "Primary-Care Hypertension Recommendations Summary",
+  "publisher": "대한의학회 / 질병관리청",
+  "version": "2016",
+  "sections": [
+    {
+      "heading": "이 페이지는 인앱 뷰어 PoC",
+      "level": 2,
+      "paragraphs": [
+        "Round 15 에서 인앱 본문 뷰어 아키텍처를 시연하기 위한 placeholder 입니다. 실제 본문은 KAMS·KDCA 의 PDF 에서 ingestion 후 채웁니다 — 학회 라이선스 검수가 끝나면 (compliance-officer 사인오프) Round 16 에서 자동 채워집니다.",
+        "원문은 우측 위 '원문 페이지 열기' 버튼으로 학회 페이지에서 확인 가능합니다."
+      ]
+    },
+    {
+      "heading": "권장 섹션 구성 (실제 본문 ingestion 시 채워질 항목)",
+      "level": 2,
+      "paragraphs": [
+        "1. 일차의료에서의 고혈압 진단 기준",
+        "2. 위험도 평가",
+        "3. 비약물 치료 (생활 습관)",
+        "4. 약물치료 시작 기준",
+        "5. 약제 선택의 일반 원칙",
+        "6. 추적관찰 주기",
+        "7. 의뢰 기준 (전문 진료 필요 시점)"
+      ]
+    },
+    {
+      "heading": "본문 ingestion 진행 안내",
+      "level": 2,
+      "paragraphs": [
+        "본 가이드라인은 license_type='PUBLIC_NURI_CANDIDATE' 로 분류되어 있습니다 (보건복지부·질병관리청 자료는 통상 공공누리). 정식 'PUBLIC_NURI' 로 승격되려면 legal-counsel 와 compliance-officer 의 사인오프가 필요합니다 (docs/GUIDELINE_LICENSE_TIERS.md §Tier 1).",
+        "사인오프 후 scripts/ingest-tier1-guideline.mjs 를 실행하면 PDF 다운로드 → 텍스트 추출 → 섹션 구조화 → 이 JSON 갱신 까지 자동 진행됩니다."
+      ]
+    }
+  ],
+  "references_external": [
+    "원문 PDF: https://www.guideline.or.kr/guide/view.php?number=44&cate=B",
+    "라이선스 정책: docs/GUIDELINE_LICENSE_TIERS.md"
+  ]
+}

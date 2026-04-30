@@ -33,6 +33,7 @@ import {
   scholarUrl,
 } from '@/lib/research';
 import { useSettingsStore } from '@/stores/settings';
+import { GuidelineReader } from '@/ui/molecules/GuidelineReader';
 import { LicenseBadge } from '@/ui/molecules/LicenseBadge';
 import { PubMedList } from '@/ui/molecules/PubMedList';
 
@@ -43,10 +44,18 @@ const COPY = {
     back: '돌아가기',
     metaBadgeIntl: '해외',
     metaBadgeKr: '한국',
-    sectionOriginal: '원문 보기',
-    sectionOriginalDesc: '학회 공식 페이지 또는 PDF 로 이동합니다 (외부 링크)',
+    sectionOriginal: '원문 (앱 내 뷰어)',
+    sectionOriginalDesc: '본문이 라이선스 허용된 경우 인앱 표시, 그 외엔 학회 페이지 임베드 시도',
     openOfficial: '학회 공식 페이지 열기',
     openOfficialPdf: 'PDF 열기',
+    readerLoadingBody: '본문 가져오는 중…',
+    readerBodySource: '본문 출처',
+    readerPocBadge: 'PoC',
+    readerSectionPending: '본문 ingestion 대기 중 — 학회 페이지를 임베드합니다',
+    readerSectionForbidden: '학회 저작권상 인앱 본문 X — 학회 페이지를 임베드합니다',
+    readerIframeFallback: '임베드가 차단되면 우측 버튼으로 새 창에서 열기',
+    readerShowInapp: '앱 안에서 보기',
+    readerShowExternal: '외부에서 보기',
     sectionVisualization: '치료 단계 시각화',
     sectionVisualizationPlaceholder:
       '이 가이드라인의 단계별 시각화 카드는 준비 중입니다. 임상 검수 후 카드 탭에 등재됩니다.',
@@ -88,10 +97,19 @@ const COPY = {
     back: 'Back',
     metaBadgeIntl: 'Intl',
     metaBadgeKr: 'Korea',
-    sectionOriginal: 'View original',
-    sectionOriginalDesc: 'Opens the official society page or PDF (external link)',
+    sectionOriginal: 'In-app viewer',
+    sectionOriginalDesc:
+      'Inline body if license permits, otherwise embeds the society page',
     openOfficial: 'Open society page',
     openOfficialPdf: 'Open PDF',
+    readerLoadingBody: 'Fetching body…',
+    readerBodySource: 'Body source',
+    readerPocBadge: 'PoC',
+    readerSectionPending: 'Body ingestion pending — embedding society page',
+    readerSectionForbidden: 'License restricts in-app body — embedding society page',
+    readerIframeFallback: "If the embed is blocked, open in a new tab from the button",
+    readerShowInapp: 'Show in-app',
+    readerShowExternal: 'Show external',
     sectionVisualization: 'Treatment-step visualization',
     sectionVisualizationPlaceholder:
       'A step-by-step visual card for this guideline is in progress. Once peer-reviewed it will appear in the Cards tab.',
@@ -267,7 +285,7 @@ export default function GuidelineDetailScreen() {
             <Text className="text-fg-secondary text-sm leading-5">{society}</Text>
           </View>
 
-          {/* Section 1: Original (학회 공식 페이지) */}
+          {/* Section 1: In-app viewer (Tier 1 body or iframe of society page) */}
           <View className="mx-5 mb-5">
             <View className="flex-row items-center mb-2">
               <FileText size={14} color="#8B95A1" strokeWidth={2.4} />
@@ -278,28 +296,21 @@ export default function GuidelineDetailScreen() {
             <Text className="text-fg-secondary text-xs leading-5 mb-3">
               {t.sectionOriginalDesc}
             </Text>
-            <Pressable
-              onPress={() => openExternal(guideline.official_url)}
-              accessibilityRole="link"
-              className="bg-fg-primary rounded-2xl p-4 flex-row items-center active:opacity-90"
-            >
-              <View className="w-10 h-10 rounded-xl bg-white/10 items-center justify-center mr-3">
-                {isPdf ? (
-                  <FileText size={18} color="#FFFFFF" strokeWidth={2.2} />
-                ) : (
-                  <ExternalLink size={18} color="#FFFFFF" strokeWidth={2.2} />
-                )}
-              </View>
-              <View className="flex-1 mr-2">
-                <Text className="text-white text-base font-extrabold">
-                  {isPdf ? t.openOfficialPdf : t.openOfficial}
-                </Text>
-                <Text className="text-white/60 text-xs mt-0.5" numberOfLines={1}>
-                  {guideline.official_url.replace(/^https?:\/\//, '').slice(0, 60)}
-                </Text>
-              </View>
-              <ExternalLink size={16} color="#FFFFFF" strokeWidth={2.2} />
-            </Pressable>
+            <GuidelineReader
+              guidelineId={guideline.id}
+              fallbackUrl={guideline.official_url}
+              copy={{
+                loadingBody: t.readerLoadingBody,
+                bodySource: t.readerBodySource,
+                pocBadge: t.readerPocBadge,
+                sectionPending: t.readerSectionPending,
+                sectionForbidden: t.readerSectionForbidden,
+                iframeFallback: t.readerIframeFallback,
+                openExternal: isPdf ? t.openOfficialPdf : t.openOfficial,
+                showInapp: t.readerShowInapp,
+                showExternal: t.readerShowExternal,
+              }}
+            />
           </View>
 
           {/* Section 2: Treatment-step visualization (placeholder) */}

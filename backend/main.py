@@ -70,6 +70,62 @@ async def guideline_by_id(guideline_id: str) -> dict[str, Any]:
     return {"guideline": STEMI["guideline"], "cards": STEMI["cards"]}
 
 
+# License tokens that allow in-app body storage + display per Tier 1 in
+# docs/GUIDELINE_LICENSE_TIERS.md
+_TIER1_LICENSES = {"PUBLIC_NURI", "PUBLIC_NURI_CANDIDATE", "CC_BY", "CC_BY_ND"}
+_BODIES_DIR = ROOT / "content" / "bodies"
+
+
+@app.get("/api/v1/guidelines/{guideline_id}/body")
+async def guideline_body(guideline_id: str) -> dict[str, Any]:
+    """Return the stored body for a Tier 1 guideline.
+
+    Returns 404 if no body has been ingested yet, 451 (Unavailable for Legal
+    Reasons) if the entry's license is Tier 2/3 (link-only), or the body
+    JSON when license is Tier 1 *and* `content/bodies/<id>.json` exists.
+    """
+    # Find the catalog entry to check license tier
+    entry = next(
+        (g for g in GUIDELINES_INDEX["guidelines"] if g["id"] == guideline_id),
+        None,
+    )
+    if entry is None:
+        raise HTTPException(status_code=404, detail="guideline not in catalog")
+
+    license_type = entry.get("license_type", "UNKNOWN")
+    if license_type not in _TIER1_LICENSES:
+        # 451 — license forbids in-app body storage
+        raise HTTPException(
+            status_code=451,
+            detail={
+                "reason": "license-not-tier-1",
+                "license_type": license_type,
+                "message": "이 가이드라인은 학회 저작권 정책상 인앱 본문 표시가 불가합니다. 외부 링크를 이용해주세요.",
+                "official_url": entry.get("official_url"),
+            },
+        )
+
+    body_path = _BODIES_DIR / f"{guideline_id}.json"
+    if not body_path.exists():
+        raise HTTPException(
+            status_code=404,
+            detail={
+                "reason": "body-not-ingested",
+                "license_type": license_type,
+                "message": "본문이 아직 ingestion 안 됨. scripts/ingest-tier1-guideline.mjs 실행 필요.",
+                "official_url": entry.get("official_url"),
+            },
+        )
+
+    body = json.loads(body_path.read_text(encoding="utf-8"))
+    return {
+        "guideline_id": guideline_id,
+        "license_type": license_type,
+        "official_url": entry.get("official_url"),
+        "body": body,
+    }
+
+
 @app.get("/api/v1/cards")
 async def list_cards() -> dict[str, Any]:
     return {
