@@ -1,4 +1,4 @@
-import { Redirect } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Platform, Text, View } from 'react-native';
 
@@ -7,22 +7,20 @@ import { useOnboardingStore } from '@/stores/onboarding';
 /**
  * Root gate — first thing users see while the JS bundle finishes parsing.
  *
- * The shape of this file is dictated by React hydration rules:
+ * **Web path** (the one that's been giving us trouble):
+ *   1. Both SSR and the very first client render return <Splash/> so React
+ *      hydrates without a markup mismatch.
+ *   2. After mount, useEffect fires, reads `window.localStorage` synchronously,
+ *      and calls `router.replace()` imperatively. Imperative replace is more
+ *      reliable than the declarative `<Redirect/>` here because expo-router's
+ *      navigation state is guaranteed to be ready by the time useEffect runs.
+ *   3. We don't subscribe to the zustand onboarding store on web (we read
+ *      localStorage directly) — avoids extra re-renders that could keep the
+ *      Splash mounted while we're trying to navigate away.
  *
- *   - SSR (Expo's static rendering on the server, no `window`) and the very
- *     first client render MUST produce identical HTML, otherwise React
- *     bails on hydration and the redirect that should fire afterwards
- *     never gets queued.
- *
- *   - That's why we render <Splash/> from BOTH passes. Only after a
- *     `useEffect` fires (which is client-only) do we know we're past
- *     hydration and safe to swap to <Redirect/>.
- *
- *   - On web, once mounted, we read `window.localStorage` synchronously
- *     and redirect immediately — bypassing zustand persist's async
- *     hydration entirely. On native there's no localStorage so we fall
- *     back to the persist `_hasHydrated` flag (with a 250 ms safety
- *     timeout in case the rehydrate callback never fires).
+ * **Native path**: persist hydration with a 250 ms safety timeout (since
+ * there's no localStorage and AsyncStorage's `onRehydrateStorage` callback
+ * timing varies by platform).
  */
 
 function readOnboardedAtSync(): string | null {
@@ -65,20 +63,14 @@ function Splash() {
   );
 }
 
-export default function Index() {
-  const isWeb = Platform.OS === 'web';
+function NativeIndex() {
+  const router = useRouter();
   const hasHydrated = useOnboardingStore((s) => s._hasHydrated);
   const setHasHydrated = useOnboardingStore((s) => s.setHasHydrated);
   const onboardedAt = useOnboardingStore((s) => s.onboardedAt);
-
-  // Identical first render on SSR + client (avoids React hydration mismatch).
-  // After mount, the client knows it's safe to make a redirect decision.
-  const [mounted, setMounted] = useState(false);
   const [forceReady, setForceReady] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-    if (isWeb) return; // sync path — no timeout needed
     const t = setTimeout(() => {
       if (!useOnboardingStore.getState()._hasHydrated) {
         setHasHydrated(true);
@@ -86,22 +78,35 @@ export default function Index() {
       setForceReady(true);
     }, 250);
     return () => clearTimeout(t);
-  }, [isWeb, setHasHydrated]);
+  }, [setHasHydrated]);
 
-  // SSR pass and first client render — show Splash so React can hydrate cleanly.
-  if (!mounted) {
-    return <Splash />;
-  }
+  useEffect(() => {
+    if (hasHydrated || forceReady) {
+      router.replace(onboardedAt ? '/(tabs)' : '/onboarding');
+    }
+  }, [hasHydrated, forceReady, onboardedAt, router]);
 
-  // After mount: decide where to go.
-  if (isWeb) {
-    const syncOnboardedAt = readOnboardedAtSync();
-    return <Redirect href={syncOnboardedAt ? '/(tabs)' : '/onboarding'} />;
-  }
+  return <Splash />;
+}
 
-  // Native: wait for persist hydration (or 250 ms force).
-  if (!hasHydrated && !forceReady) {
-    return <Splash />;
+function WebIndex() {
+  const router = useRouter();
+
+  useEffect(() => {
+    // Run on next tick to guarantee the navigation state is fully mounted.
+    const t = setTimeout(() => {
+      const onboardedAt = readOnboardedAtSync();
+      router.replace(onboardedAt ? '/(tabs)' : '/onboarding');
+    }, 0);
+    return () => clearTimeout(t);
+  }, [router]);
+
+  return <Splash />;
+}
+
+export default function Index() {
+  if (Platform.OS === 'web') {
+    return <WebIndex />;
   }
-  return <Redirect href={onboardedAt ? '/(tabs)' : '/onboarding'} />;
+  return <NativeIndex />;
 }
