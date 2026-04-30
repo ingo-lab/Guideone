@@ -2,6 +2,7 @@ import { Lock, Shield, ShieldCheck } from 'lucide-react-native';
 import { Text, View } from 'react-native';
 
 import type { LicenseType } from '@/lib/api';
+import { useSettingsStore } from '@/stores/settings';
 
 /**
  * License badge — renders a colored pill indicating whether the guideline /
@@ -22,6 +23,7 @@ interface LicenseTone {
   iconColor: string;
   Icon: React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>;
   labelKo: string;
+  labelEn: string;
 }
 
 const TONES: Record<LicenseType, LicenseTone> = {
@@ -31,6 +33,7 @@ const TONES: Record<LicenseType, LicenseTone> = {
     iconColor: '#16A34A',
     Icon: ShieldCheck,
     labelKo: '공공누리',
+    labelEn: 'KOGL (gov public)',
   },
   PUBLIC_NURI_CANDIDATE: {
     bg: 'bg-accent-50',
@@ -38,6 +41,7 @@ const TONES: Record<LicenseType, LicenseTone> = {
     iconColor: '#059669',
     Icon: Shield,
     labelKo: '공공누리 (확인 대기)',
+    labelEn: 'KOGL · pending',
   },
   CC_BY: {
     bg: 'bg-rec-classI/10',
@@ -45,6 +49,7 @@ const TONES: Record<LicenseType, LicenseTone> = {
     iconColor: '#16A34A',
     Icon: ShieldCheck,
     labelKo: 'CC BY',
+    labelEn: 'CC BY',
   },
   CC_BY_ND: {
     bg: 'bg-info/10',
@@ -52,6 +57,7 @@ const TONES: Record<LicenseType, LicenseTone> = {
     iconColor: '#2563EB',
     Icon: Shield,
     labelKo: 'CC BY-ND',
+    labelEn: 'CC BY-ND',
   },
   CC_BY_NC: {
     bg: 'bg-warning/10',
@@ -59,6 +65,7 @@ const TONES: Record<LicenseType, LicenseTone> = {
     iconColor: '#F59E0B',
     Icon: Lock,
     labelKo: 'CC BY-NC · 링크만',
+    labelEn: 'CC BY-NC · link only',
   },
   CC_BY_NC_ND: {
     bg: 'bg-warning/10',
@@ -66,6 +73,7 @@ const TONES: Record<LicenseType, LicenseTone> = {
     iconColor: '#F59E0B',
     Icon: Lock,
     labelKo: 'CC BY-NC-ND · 링크만',
+    labelEn: 'CC BY-NC-ND · link only',
   },
   PROPRIETARY: {
     bg: 'bg-bg-secondary',
@@ -73,6 +81,7 @@ const TONES: Record<LicenseType, LicenseTone> = {
     iconColor: '#4E5968',
     Icon: Lock,
     labelKo: '학회 저작권 · 링크만',
+    labelEn: 'Society © · link only',
   },
   UNKNOWN: {
     bg: 'bg-bg-secondary',
@@ -80,6 +89,7 @@ const TONES: Record<LicenseType, LicenseTone> = {
     iconColor: '#8B95A1',
     Icon: Lock,
     labelKo: '라이선스 미확인 · 링크만',
+    labelEn: 'License unverified · link only',
   },
 };
 

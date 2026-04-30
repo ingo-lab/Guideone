@@ -1,25 +1,17 @@
 import { useQuery } from '@tanstack/react-query';
-import * as Linking from 'expo-linking';
 import { useRouter } from 'expo-router';
 import {
   Activity,
   AlertCircle,
   BookOpen,
-  ExternalLink,
+  ChevronRight,
   Globe,
   HeartPulse,
   ShieldCheck,
   Wind,
 } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { fetchGuidelinesIndex, type GuidelineIndexEntry } from '@/lib/api';
@@ -187,16 +179,9 @@ export default function GuidelinesTab() {
     return isEn ? spec.labelEn : spec.labelKo;
   }
 
-  async function openOfficial(g: GuidelineIndexEntry) {
-    if (!g.official_url) {
-      Alert.alert(t.noUrlAlertTitle, t.noUrlAlertBody);
-      return;
-    }
-    if (await Linking.canOpenURL(g.official_url)) {
-      await Linking.openURL(g.official_url);
-    } else {
-      Alert.alert(t.cantOpenAlertTitle, `${t.cantOpenAlertBody}:\n${g.official_url}`);
-    }
+  function openDetail(g: GuidelineIndexEntry) {
+    // Push to nested stack — keeps the bottom tab bar visible during transition.
+    router.push(`/(tabs)/guidelines/${g.id}`);
   }
 
   function renderRow(g: GuidelineIndexEntry, isLast: boolean) {
@@ -207,7 +192,7 @@ export default function GuidelinesTab() {
     return (
       <Pressable
         key={g.id}
-        onPress={() => openOfficial(g)}
+        onPress={() => openDetail(g)}
         accessibilityRole="link"
         accessibilityLabel={`${title}, ${society} ${g.publication_year}`}
         className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary ${

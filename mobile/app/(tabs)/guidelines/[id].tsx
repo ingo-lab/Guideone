@@ -1,0 +1,481 @@
+import { useQuery } from '@tanstack/react-query';
+import * as Linking from 'expo-linking';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import {
+  AlertTriangle,
+  BookOpen,
+  ChevronLeft,
+  ExternalLink,
+  FileText,
+  Globe,
+  GraduationCap,
+  Microscope,
+  Search,
+  Stethoscope,
+  Workflow,
+} from 'lucide-react-native';
+import { useMemo } from 'react';
+import {
+  ActivityIndicator,
+  Alert,
+  Pressable,
+  ScrollView,
+  Text,
+  View,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { fetchGuidelinesIndex, type GuidelineIndexEntry } from '@/lib/api';
+import {
+  clinicalTrialsUrl,
+  koreaMedUrl,
+  pubmedSearchUrl,
+  scholarUrl,
+} from '@/lib/research';
+import { useSettingsStore } from '@/stores/settings';
+import { LicenseBadge } from '@/ui/molecules/LicenseBadge';
+
+const COPY = {
+  ko: {
+    notFoundTitle: '가이드라인을 찾지 못했어요',
+    notFoundBody: '다른 가이드라인을 선택해보세요.',
+    back: '돌아가기',
+    metaBadgeIntl: '해외',
+    metaBadgeKr: '한국',
+    sectionOriginal: '원문 보기',
+    sectionOriginalDesc: '학회 공식 페이지 또는 PDF 로 이동합니다 (외부 링크)',
+    openOfficial: '학회 공식 페이지 열기',
+    openOfficialPdf: 'PDF 열기',
+    sectionVisualization: '치료 단계 시각화',
+    sectionVisualizationPlaceholder:
+      '이 가이드라인의 단계별 시각화 카드는 준비 중입니다. 임상 검수 후 카드 탭에 등재됩니다.',
+    sectionVisualizationCta: 'STEMI 카드 예시 보기',
+    sectionResearch: '관련 임상 연구 찾기',
+    sectionResearchDesc: '키워드를 자동으로 채워 외부 논문·임상시험 검색 사이트로 이동',
+    pubmed: 'PubMed (NCBI)',
+    pubmedDesc: '최근 5년 우선',
+    ctgov: 'ClinicalTrials.gov',
+    ctgovDesc: '진행/등록 중 임상시험',
+    koreamed: 'KMbase / KoreaMed',
+    koreamedDesc: '한국 의학 논문 DB',
+    scholar: 'Google Scholar',
+    scholarDesc: '광범위 검색',
+    sectionMeta: '가이드라인 정보',
+    metaSpecialty: '분과',
+    metaPubYear: '발행 연도',
+    metaVersion: '버전',
+    metaSociety: '발행 학회',
+    metaIcd: '관련 ICD-10 코드',
+    metaKeywords: '키워드',
+    sectionLicense: '저작권 안내',
+    licenseBody:
+      '본 앱은 spec §1.1 link-only 모드 — 가이드라인 본문은 저장하지 않으며, 학회 공식 페이지에서 열람합니다. 라이선스가 공공누리/CC BY 로 확정된 가이드라인만 본문 임베드를 검토합니다.',
+    cantOpenAlertTitle: '열 수 없음',
+    cantOpenAlertBody: '브라우저에서 열어주세요',
+    loading: '불러오는 중…',
+    disclaimer: '교육·참고용 · 진료 판단은 의료진의 책임입니다',
+  },
+  en: {
+    notFoundTitle: 'Guideline not found',
+    notFoundBody: 'Try a different guideline.',
+    back: 'Back',
+    metaBadgeIntl: 'Intl',
+    metaBadgeKr: 'Korea',
+    sectionOriginal: 'View original',
+    sectionOriginalDesc: 'Opens the official society page or PDF (external link)',
+    openOfficial: 'Open society page',
+    openOfficialPdf: 'Open PDF',
+    sectionVisualization: 'Treatment-step visualization',
+    sectionVisualizationPlaceholder:
+      'A step-by-step visual card for this guideline is in progress. Once peer-reviewed it will appear in the Cards tab.',
+    sectionVisualizationCta: 'See STEMI card example',
+    sectionResearch: 'Find related clinical research',
+    sectionResearchDesc:
+      'Hands off to external paper / trial databases with the search query pre-filled',
+    pubmed: 'PubMed (NCBI)',
+    pubmedDesc: 'Last 5 years prioritized',
+    ctgov: 'ClinicalTrials.gov',
+    ctgovDesc: 'Recruiting / active trials',
+    koreamed: 'KMbase / KoreaMed',
+    koreamedDesc: 'Korean medical literature DB',
+    scholar: 'Google Scholar',
+    scholarDesc: 'Broad search',
+    sectionMeta: 'Guideline metadata',
+    metaSpecialty: 'Specialty',
+    metaPubYear: 'Published',
+    metaVersion: 'Version',
+    metaSociety: 'Society',
+    metaIcd: 'Related ICD-10',
+    metaKeywords: 'Keywords',
+    sectionLicense: 'Copyright notice',
+    licenseBody:
+      'This app runs in spec §1.1 link-only mode — guideline bodies are not stored. We embed the body only after a license is verified as KOGL or CC BY.',
+    cantOpenAlertTitle: "Can't open",
+    cantOpenAlertBody: 'Please open in a browser',
+    loading: 'Loading…',
+    disclaimer: 'Educational reference · clinical judgment remains with the clinician',
+  },
+} as const;
+
+export default function GuidelineDetailScreen() {
+  const router = useRouter();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const lang = useSettingsStore((s) => s.lang);
+  const isEn = lang === 'en';
+  const t = isEn ? COPY.en : COPY.ko;
+
+  const guidelinesQ = useQuery({
+    queryKey: ['guidelines-index'],
+    queryFn: fetchGuidelinesIndex,
+  });
+
+  const guideline: GuidelineIndexEntry | undefined = useMemo(() => {
+    if (!guidelinesQ.data) return undefined;
+    return guidelinesQ.data.guidelines.find((g) => g.id === id);
+  }, [guidelinesQ.data, id]);
+
+  const isPdf = guideline?.official_url?.toLowerCase().endsWith('.pdf') ?? false;
+  const isIntl = (guideline?.region ?? 'kr') === 'intl';
+
+  function titleOf(g: GuidelineIndexEntry): string {
+    return isEn ? g.title_en ?? g.title_ko : g.title_ko;
+  }
+  function societyOf(g: GuidelineIndexEntry): string {
+    return isEn ? g.society.name_en || g.society.name_ko : g.society.name_ko;
+  }
+
+  async function openExternal(url: string) {
+    if (await Linking.canOpenURL(url)) {
+      await Linking.openURL(url);
+    } else {
+      Alert.alert(t.cantOpenAlertTitle, `${t.cantOpenAlertBody}:\n${url}`);
+    }
+  }
+
+  // Loading
+  if (guidelinesQ.isLoading) {
+    return (
+      <View className="flex-1 bg-bg-primary items-center justify-center">
+        <ActivityIndicator color="#10B981" />
+        <Text className="text-fg-tertiary text-sm mt-3">{t.loading}</Text>
+      </View>
+    );
+  }
+
+  // Not found / error
+  if (!guideline) {
+    return (
+      <View className="flex-1 bg-bg-primary">
+        <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+          <View className="flex-row items-center px-2 pt-1 pb-3">
+            <Pressable
+              onPress={() => router.back()}
+              accessibilityRole="button"
+              accessibilityLabel={t.back}
+              className="p-3 active:opacity-60"
+            >
+              <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
+            </Pressable>
+          </View>
+          <View className="px-5 pt-12 items-center">
+            <View className="w-16 h-16 rounded-full bg-warning/10 items-center justify-center mb-5">
+              <AlertTriangle size={28} color="#F59E0B" strokeWidth={2} />
+            </View>
+            <Text className="text-fg-primary text-xl font-extrabold tracking-tight text-center">
+              {t.notFoundTitle}
+            </Text>
+            <Text className="text-fg-secondary text-sm mt-2 text-center leading-5">
+              {t.notFoundBody}
+            </Text>
+          </View>
+        </SafeAreaView>
+      </View>
+    );
+  }
+
+  const title = titleOf(guideline);
+  const society = societyOf(guideline);
+  const researchQuery = guideline.title_en ?? guideline.title_ko;
+  const researchKeywords = guideline.keywords_ko ?? [];
+
+  return (
+    <View className="flex-1 bg-bg-primary">
+      <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+        <ScrollView
+          contentContainerClassName="pb-32"
+          showsVerticalScrollIndicator={false}
+        >
+          {/* Back button */}
+          <View className="flex-row items-center px-2 pt-1 pb-2">
+            <Pressable
+              onPress={() => router.back()}
+              accessibilityRole="button"
+              accessibilityLabel={t.back}
+              className="p-3 active:opacity-60"
+            >
+              <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
+            </Pressable>
+          </View>
+
+          {/* Hero */}
+          <View className="px-5 pt-2 pb-6">
+            <View className="flex-row items-center gap-2 flex-wrap mb-3">
+              <View
+                className={`px-2.5 py-1 rounded-full flex-row items-center ${
+                  isIntl ? 'bg-accent-50' : 'bg-brand-50'
+                }`}
+              >
+                {isIntl ? (
+                  <Globe size={11} color="#059669" strokeWidth={2.6} />
+                ) : (
+                  <BookOpen size={11} color="#0F7575" strokeWidth={2.6} />
+                )}
+                <Text
+                  className={`text-2xs font-extrabold tracking-widest uppercase ml-1 ${
+                    isIntl ? 'text-accent-700' : 'text-brand-700'
+                  }`}
+                >
+                  {isIntl ? t.metaBadgeIntl : t.metaBadgeKr}
+                  {isIntl && guideline.region_label_ko && !isEn
+                    ? ` · ${guideline.region_label_ko}`
+                    : ''}
+                </Text>
+              </View>
+              <Text className="text-fg-tertiary text-2xs font-bold tabular-nums">
+                {guideline.publication_year}
+              </Text>
+              {guideline.license_type ? (
+                <LicenseBadge license={guideline.license_type} compact />
+              ) : null}
+            </View>
+            <Text className="text-fg-primary text-2xl font-extrabold tracking-tight leading-8 mb-2">
+              {title}
+            </Text>
+            <Text className="text-fg-secondary text-sm leading-5">{society}</Text>
+          </View>
+
+          {/* Section 1: Original (학회 공식 페이지) */}
+          <View className="mx-5 mb-5">
+            <View className="flex-row items-center mb-2">
+              <FileText size={14} color="#8B95A1" strokeWidth={2.4} />
+              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                {t.sectionOriginal}
+              </Text>
+            </View>
+            <Text className="text-fg-secondary text-xs leading-5 mb-3">
+              {t.sectionOriginalDesc}
+            </Text>
+            <Pressable
+              onPress={() => openExternal(guideline.official_url)}
+              accessibilityRole="link"
+              className="bg-fg-primary rounded-2xl p-4 flex-row items-center active:opacity-90"
+            >
+              <View className="w-10 h-10 rounded-xl bg-white/10 items-center justify-center mr-3">
+                {isPdf ? (
+                  <FileText size={18} color="#FFFFFF" strokeWidth={2.2} />
+                ) : (
+                  <ExternalLink size={18} color="#FFFFFF" strokeWidth={2.2} />
+                )}
+              </View>
+              <View className="flex-1 mr-2">
+                <Text className="text-white text-base font-extrabold">
+                  {isPdf ? t.openOfficialPdf : t.openOfficial}
+                </Text>
+                <Text className="text-white/60 text-xs mt-0.5" numberOfLines={1}>
+                  {guideline.official_url.replace(/^https?:\/\//, '').slice(0, 60)}
+                </Text>
+              </View>
+              <ExternalLink size={16} color="#FFFFFF" strokeWidth={2.2} />
+            </Pressable>
+          </View>
+
+          {/* Section 2: Treatment-step visualization (placeholder) */}
+          <View className="mx-5 mb-5">
+            <View className="flex-row items-center mb-2">
+              <Workflow size={14} color="#8B95A1" strokeWidth={2.4} />
+              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                {t.sectionVisualization}
+              </Text>
+            </View>
+            <View className="bg-bg-secondary rounded-2xl p-5 border border-bg-tertiary">
+              <View className="flex-row items-start">
+                <View className="w-9 h-9 rounded-full bg-brand-50 items-center justify-center mr-3 mt-0.5">
+                  <Stethoscope size={16} color="#0F7575" strokeWidth={2.2} />
+                </View>
+                <View className="flex-1">
+                  <Text className="text-fg-primary text-sm font-bold leading-5">
+                    {t.sectionVisualizationPlaceholder}
+                  </Text>
+                  <Pressable
+                    onPress={() => router.push('/(tabs)/cards')}
+                    className="self-start mt-3 px-3 py-1.5 rounded-full bg-white border border-bg-tertiary active:opacity-80"
+                  >
+                    <Text className="text-fg-secondary text-xs font-bold">
+                      {t.sectionVisualizationCta}
+                    </Text>
+                  </Pressable>
+                </View>
+              </View>
+            </View>
+          </View>
+
+          {/* Section 3: Related clinical research */}
+          <View className="mx-5 mb-5">
+            <View className="flex-row items-center mb-2">
+              <Microscope size={14} color="#8B95A1" strokeWidth={2.4} />
+              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                {t.sectionResearch}
+              </Text>
+            </View>
+            <Text className="text-fg-secondary text-xs leading-5 mb-3">
+              {t.sectionResearchDesc}
+            </Text>
+            <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden">
+              {[
+                {
+                  key: 'pubmed',
+                  label: t.pubmed,
+                  desc: t.pubmedDesc,
+                  Icon: Search,
+                  iconBg: 'bg-info/10',
+                  iconColor: '#2563EB',
+                  url: pubmedSearchUrl({
+                    query: researchQuery,
+                    keywords: researchKeywords,
+                    recentYears: 5,
+                  }),
+                },
+                {
+                  key: 'ctgov',
+                  label: t.ctgov,
+                  desc: t.ctgovDesc,
+                  Icon: Microscope,
+                  iconBg: 'bg-rec-classI/10',
+                  iconColor: '#16A34A',
+                  url: clinicalTrialsUrl({
+                    query: researchQuery,
+                    keywords: researchKeywords,
+                  }),
+                },
+                {
+                  key: 'koreamed',
+                  label: t.koreamed,
+                  desc: t.koreamedDesc,
+                  Icon: GraduationCap,
+                  iconBg: 'bg-brand-50',
+                  iconColor: '#0F7575',
+                  url: koreaMedUrl({
+                    query: guideline.title_ko,
+                    keywords: researchKeywords,
+                  }),
+                },
+                {
+                  key: 'scholar',
+                  label: t.scholar,
+                  desc: t.scholarDesc,
+                  Icon: BookOpen,
+                  iconBg: 'bg-bg-secondary',
+                  iconColor: '#4E5968',
+                  url: scholarUrl({
+                    query: researchQuery,
+                    keywords: researchKeywords,
+                  }),
+                },
+              ].map((item, i, arr) => (
+                <Pressable
+                  key={item.key}
+                  onPress={() => openExternal(item.url)}
+                  accessibilityRole="link"
+                  className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary ${
+                    i !== arr.length - 1 ? 'border-b border-bg-tertiary' : ''
+                  }`}
+                >
+                  <View
+                    className={`w-9 h-9 rounded-full items-center justify-center mr-3 ${item.iconBg}`}
+                  >
+                    <item.Icon size={16} color={item.iconColor} strokeWidth={2.2} />
+                  </View>
+                  <View className="flex-1 mr-2">
+                    <Text className="text-fg-primary text-sm font-bold">{item.label}</Text>
+                    <Text className="text-fg-tertiary text-2xs mt-0.5">{item.desc}</Text>
+                  </View>
+                  <ExternalLink size={14} color="#8B95A1" strokeWidth={2.2} />
+                </Pressable>
+              ))}
+            </View>
+          </View>
+
+          {/* Section 4: Metadata facts */}
+          <View className="mx-5 mb-5">
+            <View className="flex-row items-center mb-2">
+              <BookOpen size={14} color="#8B95A1" strokeWidth={2.4} />
+              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                {t.sectionMeta}
+              </Text>
+            </View>
+            <View className="bg-white border border-bg-tertiary rounded-2xl p-4">
+              <MetaRow label={t.metaSociety} value={society} />
+              <MetaRow
+                label={t.metaSpecialty}
+                value={isEn ? guideline.specialty : guideline.specialty_ko}
+              />
+              <MetaRow label={t.metaPubYear} value={String(guideline.publication_year)} />
+              <MetaRow label={t.metaVersion} value={guideline.version} />
+              {guideline.icd10_codes && guideline.icd10_codes.length > 0 ? (
+                <MetaRow label={t.metaIcd} value={guideline.icd10_codes.join(' · ')} />
+              ) : null}
+              {guideline.keywords_ko && guideline.keywords_ko.length > 0 ? (
+                <MetaRow
+                  label={t.metaKeywords}
+                  value={guideline.keywords_ko.slice(0, 8).join(' · ')}
+                  isLast
+                />
+              ) : null}
+            </View>
+          </View>
+
+          {/* Section 5: License notice */}
+          <View className="mx-5 mb-3">
+            <View className="bg-bg-secondary rounded-2xl p-5">
+              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
+                {t.sectionLicense}
+              </Text>
+              <Text className="text-fg-secondary text-sm leading-6">{t.licenseBody}</Text>
+              {guideline.license_notes ? (
+                <Text className="text-fg-tertiary text-xs leading-5 mt-2 italic">
+                  {guideline.license_notes}
+                </Text>
+              ) : null}
+            </View>
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+
+      {/* Sticky disclaimer */}
+      <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
+        <Text className="text-fg-tertiary text-2xs text-center leading-4">{t.disclaimer}</Text>
+      </View>
+    </View>
+  );
+}
+
+function MetaRow({
+  label,
+  value,
+  isLast = false,
+}: {
+  label: string;
+  value: string;
+  isLast?: boolean;
+}) {
+  return (
+    <View
+      className={`flex-row items-start py-2 ${
+        !isLast ? 'border-b border-bg-tertiary' : ''
+      }`}
+    >
+      <Text className="text-fg-tertiary text-xs font-bold w-24">{label}</Text>
+      <Text className="text-fg-primary text-sm flex-1 leading-5">{value}</Text>
+    </View>
+  );
+}

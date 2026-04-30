@@ -117,8 +117,8 @@ export default function SearchScreen() {
             <TextInput
               value={q}
               onChangeText={setQ}
-              placeholder="가이드라인·약·점수 검색"
-              placeholderTextColor="#8B95A1"
+              placeholder="검색어를 입력해주세요"
+              placeholderTextColor="#B0B8C1"
               autoFocus
               className="flex-1 text-fg-primary text-base ml-2 py-0"
               onSubmitEditing={() => addRecent(q.trim())}
