@@ -1,9 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
+import * as Linking from 'expo-linking';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import {
-  Bookmark,
+  BookOpen,
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
   Pill,
   Search as SearchIcon,
   Stethoscope,
@@ -12,6 +14,7 @@ import {
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
+  Alert,
   Pressable,
   ScrollView,
   Text,
@@ -25,12 +28,13 @@ import {
   searchAll,
   type SearchResult,
 } from '@/features/search/searchEngine';
-import { fetchCards, fetchInsuranceList } from '@/lib/api';
+import { fetchCards, fetchGuidelinesIndex, fetchInsuranceList } from '@/lib/api';
 import { useRecentSearchesStore } from '@/stores/recentSearches';
+import { LicenseBadge } from '@/ui/molecules/LicenseBadge';
 
-type DocFilter = 'all' | 'card' | 'insurance';
+type DocFilter = 'all' | 'card' | 'insurance' | 'guideline';
 
-const SUGGESTIONS = ['STEMI', '흉통', 'PCI', 'aspirin', 'Wells', '재관류'];
+const SUGGESTIONS = ['고혈압', '당뇨병', '결핵', 'STEMI', '폐렴', '심방세동', '갑상선', '예방접종'];
 
 const REC_TONES: Record<string, { dot: string; text: string }> = {
   'Class I': { dot: 'bg-rec-classI', text: 'text-rec-classI' },
@@ -56,6 +60,7 @@ export default function SearchScreen() {
 
   const cardsQ = useQuery({ queryKey: ['cards'], queryFn: fetchCards });
   const insQ = useQuery({ queryKey: ['insurance'], queryFn: fetchInsuranceList });
+  const guidelinesQ = useQuery({ queryKey: ['guidelines-index'], queryFn: fetchGuidelinesIndex });
 
   // Build index whenever data lands
   useEffect(() => {
@@ -64,9 +69,10 @@ export default function SearchScreen() {
         cards: cardsQ.data.cards,
         guideline: cardsQ.data.guideline,
         insurance: insQ.data.insurance_cards,
+        guidelinesIndex: guidelinesQ.data?.guidelines,
       });
     }
-  }, [cardsQ.data, insQ.data]);
+  }, [cardsQ.data, insQ.data, guidelinesQ.data]);
 
   const indexReady = Boolean(cardsQ.data && insQ.data);
 
@@ -79,13 +85,24 @@ export default function SearchScreen() {
 
   const showResults = q.trim().length > 0;
 
-  function onResultPress(r: SearchResult) {
+  async function onResultPress(r: SearchResult) {
     addRecent(q.trim());
     if (r.docType === 'card') {
       router.push(`/cards/${r.id}`);
+    } else if (r.docType === 'insurance') {
+      router.push({ pathname: '/insurance/[code]', params: { code: r.id } });
     } else {
-      // insurance detail screen lands in next iteration — for now just navigate to card with linked code
-      router.push(`/cards/card_stemi_initial_tx`);
+      // guideline — link-only mode per spec §1.1, open the society site externally
+      const url = r.officialUrl;
+      if (!url) {
+        Alert.alert('링크 없음', '학회 공식 페이지 URL 이 등록되지 않았어요.');
+        return;
+      }
+      if (await Linking.canOpenURL(url)) {
+        await Linking.openURL(url);
+      } else {
+        Alert.alert('열 수 없음', `브라우저에서 열어주세요:\n${url}`);
+      }
     }
   }
 
@@ -126,9 +143,20 @@ export default function SearchScreen() {
 
         {/* Filter row (only when there's a query) */}
         {showResults ? (
-          <View className="px-5 pb-2 flex-row gap-2">
-            {(['all', 'card', 'insurance'] as DocFilter[]).map((f) => {
-              const label = f === 'all' ? '전체' : f === 'card' ? '가이드라인' : '보험';
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerClassName="px-5 pb-2 gap-2"
+          >
+            {(['all', 'guideline', 'card', 'insurance'] as DocFilter[]).map((f) => {
+              const label =
+                f === 'all'
+                  ? '전체'
+                  : f === 'guideline'
+                  ? '가이드라인 (전체)'
+                  : f === 'card'
+                  ? 'STEMI 카드'
+                  : '보험';
               const active = filter === f;
               return (
                 <Pressable
@@ -148,7 +176,7 @@ export default function SearchScreen() {
                 </Pressable>
               );
             })}
-          </View>
+          </ScrollView>
         ) : null}
 
         <ScrollView contentContainerClassName="pb-24" showsVerticalScrollIndicator={false}>
@@ -227,7 +255,7 @@ export default function SearchScreen() {
             <View className="items-center pt-12 px-8">
               <Text className="text-fg-primary text-base font-extrabold">검색 결과 없음</Text>
               <Text className="text-fg-secondary text-sm mt-2 text-center leading-5">
-                다른 키워드로 시도해보세요.{'\n'}STEMI seed 5 카드 + 보험 5 카드만 인덱싱됨 (Phase 0).
+                다른 키워드로 시도해보세요.{'\n'}현재 인덱스: {guidelinesQ.data?.guidelines.length ?? 0} 가이드라인 + STEMI 5 카드 + 보험 5 카드.
               </Text>
             </View>
           ) : null}
@@ -240,36 +268,57 @@ export default function SearchScreen() {
               </Text>
               <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
                 {results.map((r, i) => {
-                  const isCard = r.docType === 'card';
                   const tone = r.recommendation ? REC_TONES[r.recommendation] : null;
+                  const Icon =
+                    r.docType === 'card'
+                      ? Stethoscope
+                      : r.docType === 'insurance'
+                      ? Pill
+                      : BookOpen;
+                  const iconColor = r.docType === 'guideline' ? '#0F7575' : '#4E5968';
+                  const isExternal = r.docType === 'guideline';
                   return (
                     <Pressable
-                      key={r.id}
+                      key={`${r.docType}:${r.id}`}
                       onPress={() => onResultPress(r)}
                       className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary ${
                         i < results.length - 1 ? 'border-b border-bg-tertiary' : ''
                       }`}
+                      accessibilityRole={isExternal ? 'link' : 'button'}
+                      accessibilityLabel={`${r.titleKo}, ${r.subtitle}${isExternal ? ', 외부 학회 페이지' : ''}`}
                     >
-                      <View className="w-9 h-9 rounded-full bg-bg-secondary items-center justify-center mr-3 mt-0.5">
-                        {isCard ? (
-                          <Stethoscope size={16} color="#4E5968" strokeWidth={2} />
-                        ) : (
-                          <Pill size={16} color="#4E5968" strokeWidth={2} />
-                        )}
+                      <View
+                        className={`w-9 h-9 rounded-full items-center justify-center mr-3 mt-0.5 ${
+                          r.docType === 'guideline' ? 'bg-brand-50' : 'bg-bg-secondary'
+                        }`}
+                      >
+                        <Icon size={16} color={iconColor} strokeWidth={2} />
                       </View>
                       <View className="flex-1 mr-2">
                         <View className="flex-row items-center mb-1 gap-2 flex-wrap">
                           {tone ? (
-                            <View className={`flex-row items-center`}>
+                            <View className="flex-row items-center">
                               <View className={`w-1.5 h-1.5 rounded-full ${tone.dot} mr-1.5`} />
                               <Text className={`${tone.text} text-2xs font-extrabold tracking-wide`}>
                                 {r.recommendation}
                               </Text>
                             </View>
                           ) : (
-                            <View className="bg-bg-secondary px-2 py-0.5 rounded-md">
-                              <Text className="text-fg-secondary text-2xs font-bold">
-                                {isCard ? '가이드라인' : '보험'}
+                            <View
+                              className={`px-2 py-0.5 rounded-md ${
+                                r.docType === 'guideline' ? 'bg-brand-50' : 'bg-bg-secondary'
+                              }`}
+                            >
+                              <Text
+                                className={`text-2xs font-bold ${
+                                  r.docType === 'guideline' ? 'text-brand-700' : 'text-fg-secondary'
+                                }`}
+                              >
+                                {r.docType === 'guideline'
+                                  ? '가이드라인'
+                                  : r.docType === 'card'
+                                  ? 'STEMI'
+                                  : '보험'}
                               </Text>
                             </View>
                           )}
@@ -280,6 +329,9 @@ export default function SearchScreen() {
                               </Text>
                             </View>
                           ) : null}
+                          {r.docType === 'guideline' && r.licenseType ? (
+                            <LicenseBadge license={r.licenseType as never} compact />
+                          ) : null}
                         </View>
                         <Text className="text-fg-primary text-base font-semibold" numberOfLines={1}>
                           {r.titleKo}
@@ -288,7 +340,11 @@ export default function SearchScreen() {
                           {r.subtitle}
                         </Text>
                       </View>
-                      <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+                      {isExternal ? (
+                        <ExternalLink size={16} color="#0F7575" strokeWidth={2.2} />
+                      ) : (
+                        <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+                      )}
                     </Pressable>
                   );
                 })}

@@ -161,3 +161,28 @@ export async function fetchInsurance(code: string): Promise<{ insurance_card: In
 export async function fetchInsuranceList(): Promise<{ insurance_cards: InsuranceDto[] }> {
   return request<{ insurance_cards: InsuranceDto[] }>('/insurance');
 }
+
+/**
+ * Compact metadata describing a guideline catalog entry. Spec §1.1 link-only —
+ * no body content, the user follows official_url for full text.
+ */
+export interface GuidelineIndexEntry {
+  id: string;
+  title_ko: string;
+  title_en?: string;
+  society: { code: string; name_ko: string; name_en: string };
+  specialty: string;
+  specialty_ko: string;
+  publication_year: number;
+  version: string;
+  official_url: string;
+  license_type?: LicenseType;
+  license_notes?: string;
+  priority?: number;
+  icd10_codes?: string[];
+  keywords_ko?: string[];
+}
+
+export async function fetchGuidelinesIndex(): Promise<{ guidelines: GuidelineIndexEntry[] }> {
+  return request<{ guidelines: GuidelineIndexEntry[] }>('/guidelines');
+}

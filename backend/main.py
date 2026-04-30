@@ -16,13 +16,16 @@ ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = ROOT / "content" / "samples"
 
 
-def _load_seed() -> tuple[dict[str, Any], dict[str, Any]]:
+def _load_seed() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     stemi = json.loads((SAMPLES / "stemi-card.json").read_text(encoding="utf-8"))
     insurance = json.loads((SAMPLES / "stemi-insurance-cards.json").read_text(encoding="utf-8"))
-    return stemi, insurance
+    guidelines_index = json.loads(
+        (SAMPLES / "guidelines-index.json").read_text(encoding="utf-8")
+    )
+    return stemi, insurance, guidelines_index
 
 
-STEMI, INSURANCE = _load_seed()
+STEMI, INSURANCE, GUIDELINES_INDEX = _load_seed()
 
 app = FastAPI(
     title="GuideOne API",
@@ -49,8 +52,15 @@ async def health() -> dict[str, Any]:
             "guideline": STEMI["guideline"]["topic_code"],
             "cards": len(STEMI["cards"]),
             "insurance_cards": len(INSURANCE["insurance_cards"]),
+            "guidelines_indexed": len(GUIDELINES_INDEX["guidelines"]),
         },
     }
+
+
+@app.get("/api/v1/guidelines")
+async def list_guidelines() -> dict[str, Any]:
+    """Catalog of guideline metadata (link-only, no body content per spec §1.1)."""
+    return {"guidelines": GUIDELINES_INDEX["guidelines"]}
 
 
 @app.get("/api/v1/guidelines/{guideline_id}")

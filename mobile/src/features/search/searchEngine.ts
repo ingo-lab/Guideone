@@ -1,32 +1,43 @@
 import MiniSearch from 'minisearch';
 
-import type { CardDto, GuidelineDto, InsuranceDto } from '@/lib/api';
+import type { CardDto, GuidelineDto, GuidelineIndexEntry, InsuranceDto } from '@/lib/api';
 
 import { synonymExpand } from './synonyms';
 
 interface IndexedDoc {
   id: string;
-  docType: 'card' | 'insurance';
+  docType: 'card' | 'insurance' | 'guideline';
   titleKo: string;
   titleEn: string;
   body: string;
   recommendation?: string | null;
   guidelineTitleKo?: string;
   societyCode?: string;
+  societyNameKo?: string;
   cardType?: string;
   coverageClass?: string;
   reviewedAt?: string | null;
+  /** Guideline-only — external URL the search result row should open. */
+  officialUrl?: string;
+  /** Guideline-only — society + year for the subtitle. */
+  publicationYear?: number;
+  specialtyKo?: string;
+  licenseType?: string;
 }
 
 export interface SearchResult {
   id: string;
-  docType: 'card' | 'insurance';
+  docType: 'card' | 'insurance' | 'guideline';
   titleKo: string;
   subtitle: string;
   score: number;
   recommendation?: string | null;
   cardType?: string;
   coverageClass?: string;
+  officialUrl?: string;
+  societyNameKo?: string;
+  licenseType?: string;
+  publicationYear?: number;
 }
 
 let mini: MiniSearch<IndexedDoc> | null = null;
@@ -73,8 +84,10 @@ export function buildSearchIndex(input: {
   cards: CardDto[];
   guideline: GuidelineDto;
   insurance: InsuranceDto[];
+  /** Optional catalog of guideline metadata — adds 'guideline' doc rows. */
+  guidelinesIndex?: GuidelineIndexEntry[];
 }) {
-  const sig = `${input.cards.length}:${input.insurance.length}:${input.guideline.id}`;
+  const sig = `${input.cards.length}:${input.insurance.length}:${input.guideline.id}:${input.guidelinesIndex?.length ?? 0}`;
   if (sig === signature && mini) return;
 
   const docs: IndexedDoc[] = [];
@@ -102,12 +115,34 @@ export function buildSearchIndex(input: {
       coverageClass: ic.coverage_class,
     });
   }
+  for (const g of input.guidelinesIndex ?? []) {
+    docs.push({
+      id: g.id,
+      docType: 'guideline',
+      titleKo: g.title_ko,
+      titleEn: g.title_en ?? '',
+      body: [
+        g.specialty_ko,
+        g.society.name_ko,
+        ...(g.keywords_ko ?? []),
+        ...(g.icd10_codes ?? []),
+      ].join(' '),
+      societyCode: g.society.code,
+      societyNameKo: g.society.name_ko,
+      officialUrl: g.official_url,
+      publicationYear: g.publication_year,
+      specialtyKo: g.specialty_ko,
+      licenseType: g.license_type,
+    });
+  }
 
   mini = new MiniSearch<IndexedDoc>({
     fields: ['titleKo', 'titleEn', 'body'],
     storeFields: [
       'titleKo', 'titleEn', 'docType', 'recommendation',
-      'guidelineTitleKo', 'societyCode', 'cardType', 'coverageClass',
+      'guidelineTitleKo', 'societyCode', 'societyNameKo',
+      'cardType', 'coverageClass', 'officialUrl', 'publicationYear',
+      'specialtyKo', 'licenseType',
     ],
     searchOptions: {
       boost: { titleKo: 3, titleEn: 3, body: 1 },
@@ -140,19 +175,32 @@ export function searchAll(
     combineWith: 'OR',
   });
 
-  const out: SearchResult[] = hits.map((h) => ({
-    id: h.id as string,
-    docType: h.docType as 'card' | 'insurance',
-    titleKo: h.titleKo as string,
-    subtitle:
-      h.docType === 'card'
-        ? `${h.guidelineTitleKo ?? ''}${h.cardType ? ' · ' + h.cardType : ''}`
-        : `${h.coverageClass ?? ''} · ${h.id}`,
-    score: h.score,
-    recommendation: (h.recommendation as string) ?? null,
-    cardType: h.cardType as string | undefined,
-    coverageClass: h.coverageClass as string | undefined,
-  }));
+  const out: SearchResult[] = hits.map((h) => {
+    const docType = h.docType as SearchResult['docType'];
+    let subtitle = '';
+    if (docType === 'card') {
+      subtitle = `${h.guidelineTitleKo ?? ''}${h.cardType ? ' · ' + h.cardType : ''}`;
+    } else if (docType === 'insurance') {
+      subtitle = `${h.coverageClass ?? ''} · ${h.id}`;
+    } else {
+      // guideline
+      subtitle = `${h.societyNameKo ?? ''}${h.publicationYear ? ' · ' + h.publicationYear : ''}${h.specialtyKo ? ' · ' + h.specialtyKo : ''}`;
+    }
+    return {
+      id: h.id as string,
+      docType,
+      titleKo: h.titleKo as string,
+      subtitle,
+      score: h.score,
+      recommendation: (h.recommendation as string) ?? null,
+      cardType: h.cardType as string | undefined,
+      coverageClass: h.coverageClass as string | undefined,
+      officialUrl: h.officialUrl as string | undefined,
+      societyNameKo: h.societyNameKo as string | undefined,
+      licenseType: h.licenseType as string | undefined,
+      publicationYear: h.publicationYear as number | undefined,
+    };
+  });
 
   return opts.docType ? out.filter((r) => r.docType === opts.docType) : out;
 }
