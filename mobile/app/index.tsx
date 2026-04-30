@@ -7,21 +7,22 @@ import { useOnboardingStore } from '@/stores/onboarding';
 /**
  * Root gate — first thing users see while the JS bundle finishes parsing.
  *
- * Two behaviors stacked:
+ * The shape of this file is dictated by React hydration rules:
  *
- * 1. **Sync localStorage read on web** — `window.localStorage` is synchronous
- *    even though zustand's `AsyncStorage` adapter awaits it. Reading directly
- *    on the very first render gives us `onboardedAt` with no waiting, so the
- *    Redirect resolves immediately when the user is already onboarded.
+ *   - SSR (Expo's static rendering on the server, no `window`) and the very
+ *     first client render MUST produce identical HTML, otherwise React
+ *     bails on hydration and the redirect that should fire afterwards
+ *     never gets queued.
  *
- * 2. **Branded splash for the JS-parse window** — When the user is brand new
- *    (no localStorage entry), we briefly render a GuideOne splash before the
- *    redirect. Same visual is what Expo's static-rendered HTML serves while
- *    the bundle downloads + parses, so the user sees the brand mark instead
- *    of a bare spinner during those few seconds.
+ *   - That's why we render <Splash/> from BOTH passes. Only after a
+ *     `useEffect` fires (which is client-only) do we know we're past
+ *     hydration and safe to swap to <Redirect/>.
  *
- * Native (iOS / Android) keeps the async hydration path with the 250 ms safety
- * timeout — there's no localStorage there, so we wait on persist properly.
+ *   - On web, once mounted, we read `window.localStorage` synchronously
+ *     and redirect immediately — bypassing zustand persist's async
+ *     hydration entirely. On native there's no localStorage so we fall
+ *     back to the persist `_hasHydrated` flag (with a 250 ms safety
+ *     timeout in case the rehydrate callback never fires).
  */
 
 function readOnboardedAtSync(): string | null {
@@ -51,7 +52,7 @@ function Splash() {
           한국 임상 가이드라인 · 점수 · 보험
         </Text>
         <View className="mt-8 flex-row items-center">
-          <View className="w-1.5 h-1.5 rounded-full bg-accent-500 mr-1.5 animate-pulse" />
+          <View className="w-1.5 h-1.5 rounded-full bg-accent-500 mr-1.5" />
           <Text className="text-fg-tertiary text-xs">잠시만 기다려주세요…</Text>
         </View>
       </View>
@@ -65,14 +66,18 @@ function Splash() {
 }
 
 export default function Index() {
-  // Native path: async persist hydration with safety timeout
   const isWeb = Platform.OS === 'web';
   const hasHydrated = useOnboardingStore((s) => s._hasHydrated);
   const setHasHydrated = useOnboardingStore((s) => s.setHasHydrated);
   const onboardedAt = useOnboardingStore((s) => s.onboardedAt);
+
+  // Identical first render on SSR + client (avoids React hydration mismatch).
+  // After mount, the client knows it's safe to make a redirect decision.
+  const [mounted, setMounted] = useState(false);
   const [forceReady, setForceReady] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     if (isWeb) return; // sync path — no timeout needed
     const t = setTimeout(() => {
       if (!useOnboardingStore.getState()._hasHydrated) {
@@ -83,18 +88,18 @@ export default function Index() {
     return () => clearTimeout(t);
   }, [isWeb, setHasHydrated]);
 
+  // SSR pass and first client render — show Splash so React can hydrate cleanly.
+  if (!mounted) {
+    return <Splash />;
+  }
+
+  // After mount: decide where to go.
   if (isWeb) {
-    // Sync read of localStorage — instant decision on every web visit.
-    // SSR'd HTML for `/` renders <Splash/> by default; once JS hydrates and
-    // localStorage is readable, Redirect fires synchronously with the real value.
     const syncOnboardedAt = readOnboardedAtSync();
-    if (typeof window === 'undefined') {
-      return <Splash />;
-    }
     return <Redirect href={syncOnboardedAt ? '/(tabs)' : '/onboarding'} />;
   }
 
-  // Native: wait for hydration (or force after 250 ms)
+  // Native: wait for persist hydration (or 250 ms force).
   if (!hasHydrated && !forceReady) {
     return <Splash />;
   }
