@@ -71,6 +71,10 @@ export default function RootLayout() {
             options={{ headerShown: false, presentation: 'modal', animation: 'slide_from_bottom' }}
           />
           <Stack.Screen
+            name="guidelines"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
             name="cards/[id]"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />

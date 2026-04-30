@@ -3,6 +3,7 @@ import {
   AlertCircle,
   Bell,
   BookmarkPlus,
+  BookOpen,
   ChevronRight,
   Clock,
   Download,
@@ -223,10 +224,11 @@ export default function ProfileScreen() {
             </Text>
           </View>
 
-          {/* 데이터 */}
+          {/* 콘텐츠 */}
           <View className="mt-6 px-5">
-            <SectionLabel>데이터</SectionLabel>
+            <SectionLabel>콘텐츠</SectionLabel>
             <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+              <SettingRow icon={BookOpen} label="전체 가이드라인 보기" value="25개" onPress={() => router.push('/guidelines')} />
               <SettingRow icon={Star} label="즐겨찾기" value="0개" onPress={() => router.push('/bookmarks')} />
               <SettingRow icon={Clock} label="최근 본 카드" value="0개" onPress={() => comingSoon('최근 본 카드')} />
               <SettingRow icon={BookmarkPlus} label="검색 history" onPress={() => comingSoon('검색 history')} />
