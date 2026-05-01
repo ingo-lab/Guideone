@@ -85,6 +85,8 @@ export type LicenseType =
 
 export interface CardDto {
   id: string;
+  /** Backend supplies this for multi-guideline cards (Round 21+). */
+  guideline_id?: string;
   card_type: 'diagnosis' | 'treatment' | 'drug' | 'score' | 'caution';
   order_idx: number;
   recommendation: string | null;
@@ -121,7 +123,11 @@ export interface CardResponse {
 }
 
 export interface CardsResponse {
+  /** Legacy: kept for backwards compat — first guideline (STEMI). */
   guideline: GuidelineDto;
+  /** All guidelines that have cards. New in Round 21. */
+  guidelines?: GuidelineDto[];
+  /** Cards across all guidelines. Each carries `guideline_id` since R21. */
   cards: CardDto[];
 }
 

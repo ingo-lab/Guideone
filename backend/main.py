@@ -16,16 +16,71 @@ ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = ROOT / "content" / "samples"
 
 
-def _load_seed() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+def _load_seed() -> tuple[
+    dict[str, Any],
+    dict[str, Any],
+    dict[str, Any],
+    dict[str, Any],
+    dict[str, Any],
+]:
+    """Load all seeds. Round 21 expansion:
+    - cards-multi.json: 8 가이드라인 + 30+ 카드 (다중 분과)
+    - insurance-multi.json: 28 보험 entries (항생제/항응고제/심혈관/당뇨/...)
+    Legacy STEMI / INSURANCE 5장 seed 도 함께 로드 → merge.
+    """
     stemi = json.loads((SAMPLES / "stemi-card.json").read_text(encoding="utf-8"))
     insurance = json.loads((SAMPLES / "stemi-insurance-cards.json").read_text(encoding="utf-8"))
     guidelines_index = json.loads(
         (SAMPLES / "guidelines-index.json").read_text(encoding="utf-8")
     )
-    return stemi, insurance, guidelines_index
+    cards_multi_path = SAMPLES / "cards-multi.json"
+    insurance_multi_path = SAMPLES / "insurance-multi.json"
+    cards_multi = (
+        json.loads(cards_multi_path.read_text(encoding="utf-8"))
+        if cards_multi_path.exists()
+        else {"guidelines": [], "cards": []}
+    )
+    insurance_multi = (
+        json.loads(insurance_multi_path.read_text(encoding="utf-8"))
+        if insurance_multi_path.exists()
+        else {"insurance_cards": []}
+    )
+    return stemi, insurance, guidelines_index, cards_multi, insurance_multi
 
 
-STEMI, INSURANCE, GUIDELINES_INDEX = _load_seed()
+STEMI, INSURANCE, GUIDELINES_INDEX, CARDS_MULTI, INSURANCE_MULTI = _load_seed()
+
+
+def _all_card_guidelines() -> list[dict[str, Any]]:
+    """Union of STEMI guideline + cards-multi guidelines."""
+    out: list[dict[str, Any]] = [STEMI["guideline"]]
+    for g in CARDS_MULTI.get("guidelines", []):
+        if g["id"] != STEMI["guideline"]["id"]:
+            out.append(g)
+    return out
+
+
+def _all_cards() -> list[dict[str, Any]]:
+    """Union of STEMI cards + cards-multi cards. STEMI cards get a guideline_id
+    backfill so frontend can group uniformly."""
+    out: list[dict[str, Any]] = []
+    stemi_gid = STEMI["guideline"]["id"]
+    for c in STEMI["cards"]:
+        out.append({**c, "guideline_id": c.get("guideline_id", stemi_gid)})
+    for c in CARDS_MULTI.get("cards", []):
+        out.append(c)
+    return out
+
+
+def _all_insurance() -> list[dict[str, Any]]:
+    """Union of insurance entries — legacy STEMI + multi expansion."""
+    out: list[dict[str, Any]] = list(INSURANCE.get("insurance_cards", []))
+    seen = {ic.get("id") for ic in out}
+    for ic in INSURANCE_MULTI.get("insurance_cards", []):
+        if ic.get("id") not in seen:
+            out.append(ic)
+            seen.add(ic.get("id"))
+    return out
 
 app = FastAPI(
     title="GuideOne API",
@@ -46,12 +101,13 @@ async def health() -> dict[str, Any]:
     """Health probe — mobile app uses this for the 'Backend OK' pill."""
     return {
         "status": "ok",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "phase": "scaffold",
         "seed": {
             "guideline": STEMI["guideline"]["topic_code"],
-            "cards": len(STEMI["cards"]),
-            "insurance_cards": len(INSURANCE["insurance_cards"]),
+            "cards": len(_all_cards()),
+            "card_guidelines": len(_all_card_guidelines()),
+            "insurance_cards": len(_all_insurance()),
             "guidelines_indexed": len(GUIDELINES_INDEX["guidelines"]),
         },
     }
@@ -128,34 +184,46 @@ async def guideline_body(guideline_id: str) -> dict[str, Any]:
 
 @app.get("/api/v1/cards")
 async def list_cards() -> dict[str, Any]:
+    """All cards across all guidelines. Each card carries `guideline_id`;
+    `guidelines` array gives metadata for grouping. STEMI is preserved as
+    `guideline` (legacy single-guideline shape) for backwards compat."""
     return {
         "guideline": STEMI["guideline"],
-        "cards": STEMI["cards"],
+        "guidelines": _all_card_guidelines(),
+        "cards": _all_cards(),
     }
 
 
 @app.get("/api/v1/cards/{card_id}")
 async def card_by_id(card_id: str) -> dict[str, Any]:
-    for c in STEMI["cards"]:
+    for c in _all_cards():
         if c["id"] == card_id:
-            return {"card": c, "guideline": STEMI["guideline"]}
+            gid = c.get("guideline_id", STEMI["guideline"]["id"])
+            guideline = next(
+                (g for g in _all_card_guidelines() if g["id"] == gid),
+                STEMI["guideline"],
+            )
+            return {"card": c, "guideline": guideline}
     raise HTTPException(status_code=404, detail="card not found")
 
 
 @app.get("/api/v1/insurance")
 async def list_insurance() -> dict[str, Any]:
-    return {"insurance_cards": INSURANCE["insurance_cards"]}
+    return {"insurance_cards": _all_insurance()}
 
 
 @app.get("/api/v1/insurance/{code}")
 async def insurance_by_code(code: str) -> dict[str, Any]:
     # Card linkages use namespaced codes ('EDI_M6571' / 'KDC_ASA') while the
     # raw seed stores 'M6571' for EDI and 'KDC_ASA' for KDC. Try direct match
-    # first, then strip the EDI_ namespace if present.
+    # first, then strip the EDI_ namespace if present. Also try matching
+    # by entry id (e.g. 'ins_apixaban') for direct linking from cards.
     candidates = [code]
     if code.startswith("EDI_"):
         candidates.append(code[4:])
-    for ic in INSURANCE["insurance_cards"]:
+    for ic in _all_insurance():
+        if ic.get("id") == code:
+            return {"insurance_card": ic}
         for c in candidates:
             if ic.get("edi_code") == c or ic.get("kdc_code") == c:
                 return {"insurance_card": ic}

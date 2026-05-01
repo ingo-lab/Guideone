@@ -17,7 +17,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { fetchCards, type CardDto } from '@/lib/api';
+import { fetchCards, type CardDto, type GuidelineDto } from '@/lib/api';
 import { SubTabBar, type SubTab } from '@/ui/molecules/SubTabBar';
 
 const REC_TONES: Record<string, { dot: string; text: string; bg: string; label: string }> = {
@@ -40,7 +40,12 @@ export default function CardsTab() {
   const cardsQ = useQuery({ queryKey: ['cards'], queryFn: fetchCards });
 
   const all = cardsQ.data?.cards ?? [];
-  const guideline = cardsQ.data?.guideline;
+  const guidelines: GuidelineDto[] = cardsQ.data?.guidelines ?? (cardsQ.data?.guideline ? [cardsQ.data.guideline] : []);
+  const guidelineById = useMemo(() => {
+    const m = new Map<string, GuidelineDto>();
+    for (const g of guidelines) m.set(g.id, g);
+    return m;
+  }, [guidelines]);
 
   const counts = useMemo(() => {
     const c: Record<string, number> = { all: all.length };
@@ -65,6 +70,17 @@ export default function CardsTab() {
   const sorted = useMemo(() => {
     return [...filtered].sort((a, b) => a.order_idx - b.order_idx);
   }, [filtered]);
+
+  /** Group filtered+sorted cards by guideline for display. */
+  const groupedByGuideline = useMemo(() => {
+    const groups = new Map<string, CardDto[]>();
+    for (const card of sorted) {
+      const gid = card.guideline_id ?? guidelines[0]?.id ?? '__unknown__';
+      if (!groups.has(gid)) groups.set(gid, []);
+      groups.get(gid)!.push(card);
+    }
+    return groups;
+  }, [sorted, guidelines]);
 
   function renderRow(card: CardDto, isLast: boolean) {
     const tone = card.recommendation ? REC_TONES[card.recommendation] : null;
@@ -132,7 +148,9 @@ export default function CardsTab() {
               가이드라인 카드 <Text className="text-accent-600 tabular-nums">{counts.all || '…'}</Text>개
             </Text>
             <Text className="text-fg-secondary text-sm mt-2 leading-5">
-              {guideline ? `현재: ${guideline.title_ko} (${guideline.society.name_ko} ${guideline.version})` : '가이드라인 별로 정리된 임상 카드'}
+              {guidelines.length > 0
+                ? `${guidelines.length}개 가이드라인 · STEMI / 패혈증 / CAP / 당뇨 / 고혈압 / AF / PE / COPD / 뇌졸중`
+                : '가이드라인 별로 정리된 임상 카드'}
             </Text>
           </View>
 
@@ -175,33 +193,35 @@ export default function CardsTab() {
             </View>
           ) : null}
 
-          {/* Cards list — group by guideline (currently only STEMI; future-proof shape) */}
-          {sorted.length > 0 && guideline ? (
-            <View className="mt-4 px-5">
-              <View className="flex-row items-center mb-3">
-                <Stethoscope size={14} color="#8B95A1" strokeWidth={2.2} />
-                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                  {guideline.society.name_ko} · {guideline.version}
-                </Text>
-                <Text className="text-fg-tertiary text-2xs ml-2">·</Text>
-                <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">{sorted.length}장</Text>
-              </View>
-              <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-                {sorted.map((c, i) => renderRow(c, i === sorted.length - 1))}
-              </View>
+          {/* Cards list — grouped by guideline */}
+          {sorted.length > 0 ? (
+            <View className="mt-2">
+              {[...groupedByGuideline.entries()].map(([gid, cards]) => {
+                const g = guidelineById.get(gid);
+                if (!g) return null;
+                return (
+                  <View key={gid} className="mt-5 px-5">
+                    <View className="flex-row items-center mb-3">
+                      <Stethoscope size={14} color="#8B95A1" strokeWidth={2.2} />
+                      <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5" numberOfLines={1}>
+                        {g.society.name_ko} · {g.version}
+                      </Text>
+                      <Text className="text-fg-tertiary text-2xs ml-2">·</Text>
+                      <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">
+                        {cards.length}장
+                      </Text>
+                    </View>
+                    <Text className="text-fg-primary text-sm font-bold mb-2.5" numberOfLines={2}>
+                      {g.title_ko}
+                    </Text>
+                    <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                      {cards.map((c, i) => renderRow(c, i === cards.length - 1))}
+                    </View>
+                  </View>
+                );
+              })}
             </View>
           ) : null}
-
-          {/* Future expansion note */}
-          <View className="mt-7 mx-5 bg-bg-secondary rounded-2xl p-5">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
-              카드 확장 예정
-            </Text>
-            <Text className="text-fg-secondary text-sm leading-6">
-              현재 STEMI 5장 (대한심장학회 2024). 시험 후 다른 가이드라인의 카드 추가
-              시 같은 sub-tab 구조 그대로 유지.
-            </Text>
-          </View>
         </ScrollView>
       </SafeAreaView>
 
