@@ -7,6 +7,7 @@ import {
   Pill,
   Stethoscope,
   UserRound,
+  Users,
 } from 'lucide-react-native';
 import React from 'react';
 
@@ -19,6 +20,7 @@ const LABELS_KO = {
   guidelines: '가이드라인',
   cards: '카드',
   insurance: '보험',
+  community: '커뮤니티',
   explore: '발견',
   profile: '내 정보',
   learn: '학습',
@@ -28,6 +30,7 @@ const LABELS_EN = {
   guidelines: 'Guidelines',
   cards: 'Cards',
   insurance: 'Insurance',
+  community: 'Community',
   explore: 'Discover',
   profile: 'Profile',
   learn: 'Learn',
@@ -85,13 +88,23 @@ export default function TabLayout() {
           ),
         }}
       />
-      {/* 보험 — 학생 segment 에서는 학습 탭 자리 양보 (UQ-3 6탭 한도). 학생도
-          /insurance 직접 URL 또는 검색·카드 상세에서 진입은 가능. */}
+      {/* 커뮤니티 — Round 26 IA 변경. 보험 탭 자리 차지. 보험은 발견 탭 +
+          검색 + 카드 상세에서 진입 가능. */}
+      <Tabs.Screen
+        name="community"
+        options={{
+          title: L.community,
+          tabBarIcon: ({ color, focused }) => (
+            <Users size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
+          ),
+        }}
+      />
+      {/* 보험 — 탭 바에서는 hide, 라우트는 살아있어 직접 URL 진입 가능. */}
       <Tabs.Screen
         name="insurance"
         options={{
           title: L.insurance,
-          href: isStudent ? null : undefined,
+          href: null,
           tabBarIcon: ({ color, focused }) => (
             <Pill size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
