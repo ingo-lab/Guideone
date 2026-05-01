@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import * as Linking from 'expo-linking';
-import { ExternalLink, Microscope, Sparkles, TrendingUp } from 'lucide-react-native';
+import { useRouter } from 'expo-router';
+import { ChevronRight, ExternalLink, Microscope, Sparkles, TrendingUp } from 'lucide-react-native';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 
 import { searchPubMed, type PubMedPaper } from '@/lib/pubmed';
@@ -10,8 +11,12 @@ interface Props {
   query: string;
   /** Limit results — default 8 (compact list inside detail page) */
   retmax?: number;
-  /** Filter to last N years — default 5 */
+  /** Filter to last N years — default 5. Ignored when `from`/`to` provided. */
   recentYears?: number;
+  /** Year range filter — start year inclusive (overrides recentYears). */
+  from?: number;
+  /** Year range filter — end year inclusive (overrides recentYears). */
+  to?: number;
   /** PubMed server sort. 'pub_date' (default) or 'relevance'. */
   serverSort?: 'pub_date' | 'relevance';
   /** Show "PubMed에서 더 보기" link to NCBI search results */
@@ -51,6 +56,8 @@ export function PubMedList({
   query,
   retmax = 8,
   recentYears = 5,
+  from,
+  to,
   serverSort = 'pub_date',
   pubmedSearchHref,
   clientSort = 'pub_date',
@@ -64,14 +71,23 @@ export function PubMedList({
     impactFactor: 'IF',
   },
 }: Props) {
+  // Year range overrides recentYears when provided
+  const useRange = typeof from === 'number' || typeof to === 'number';
   const q = useQuery({
-    queryKey: ['pubmed', query, retmax, recentYears, serverSort],
+    queryKey: ['pubmed', query, retmax, useRange ? `${from}-${to}` : `last-${recentYears}`, serverSort],
     queryFn: ({ signal }) =>
-      searchPubMed({ term: query, retmax, recentYears, sort: serverSort }, signal),
+      searchPubMed(
+        useRange
+          ? { term: query, retmax, from, to, sort: serverSort }
+          : { term: query, retmax, recentYears, sort: serverSort },
+        signal,
+      ),
     staleTime: 5 * 60_000, // results stay valid 5 min
     enabled: query.length > 0,
     retry: 1,
   });
+
+  const router = useRouter();
 
   if (q.isLoading) {
     return (
@@ -121,6 +137,7 @@ export function PubMedList({
           paper={p}
           isLast={i === papers.length - 1}
           impactLabel={copy.impactFactor}
+          onPress={() => router.push({ pathname: '/paper/[pmid]', params: { pmid: p.pmid } })}
         />
       ))}
       {pubmedSearchHref ? (
@@ -142,17 +159,19 @@ function PaperRow({
   paper,
   isLast,
   impactLabel,
+  onPress,
 }: {
   paper: PubMedPaper;
   isLast: boolean;
   impactLabel: string;
+  onPress: () => void;
 }) {
   const high = (paper.impactFactor ?? 0) >= 20;
 
   return (
     <Pressable
-      onPress={() => Linking.openURL(paper.pubmedUrl)}
-      accessibilityRole="link"
+      onPress={onPress}
+      accessibilityRole="button"
       accessibilityLabel={`${paper.title}, ${paper.journal} ${paper.year ?? ''}`}
       className={`px-4 py-3 active:bg-bg-secondary ${
         !isLast ? 'border-b border-bg-tertiary' : ''

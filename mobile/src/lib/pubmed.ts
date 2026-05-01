@@ -19,14 +19,19 @@ import { JOURNAL_IF } from './journal-if';
 
 const ESEARCH = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi';
 const ESUMMARY = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi';
+const EFETCH = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi';
 
 export interface PubMedSearchParams {
   /** Full search expression — e.g. "atrial fibrillation 2024[dp]" */
   term: string;
   /** Limit results — default 20 */
   retmax?: number;
-  /** Filter to last N years */
+  /** Filter to last N years (mutually exclusive with `from`/`to`) */
   recentYears?: number;
+  /** Year range filter — start year inclusive */
+  from?: number;
+  /** Year range filter — end year inclusive */
+  to?: number;
   /** Sort by — "pub_date" (default), "relevance", "Author" */
   sort?: 'pub_date' | 'relevance' | 'Author';
 }
@@ -82,10 +87,24 @@ async function request<T>(url: string, signal?: AbortSignal): Promise<T> {
   return (await res.json()) as T;
 }
 
+async function requestText(url: string, signal?: AbortSignal): Promise<string> {
+  const res = await fetch(url, { signal });
+  if (!res.ok) throw new Error(`NCBI ${res.status} ${res.statusText}`);
+  return res.text();
+}
+
 /** Apply date filter via PubMed `[dp]` field tag for portability with E-utilities. */
 function buildTerm(p: PubMedSearchParams): string {
   let t = p.term.trim();
-  if (p.recentYears && p.recentYears > 0) {
+  // Explicit range takes precedence over `recentYears`
+  if (typeof p.from === 'number' || typeof p.to === 'number') {
+    const now = new Date().getFullYear();
+    const from = p.from ?? 1900;
+    const to = p.to ?? now;
+    if (from <= to) {
+      t = `(${t}) AND (${from}:${to}[dp])`;
+    }
+  } else if (p.recentYears && p.recentYears > 0) {
     const now = new Date().getFullYear();
     const start = now - p.recentYears + 1;
     t = `(${t}) AND (${start}:${now}[dp])`;
