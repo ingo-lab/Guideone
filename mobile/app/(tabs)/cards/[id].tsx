@@ -96,8 +96,13 @@ export default function CardDetailScreen() {
   const tone = card.recommendation ? REC_TONES[card.recommendation] : null;
   const cardTypeLabel = CARD_TYPE_LABEL_KO[card.card_type] ?? card.card_type;
   const sourceUrl = guideline.source_url;
-  const siblings =
-    allQ.data?.cards.filter((c) => c.id !== card.id).sort((a, b) => a.order_idx - b.order_idx) ?? [];
+  // Round 28 fix: Round 21 expansion made allQ.data.cards span ALL guidelines.
+  // Filter to current guideline so the "이 가이드라인의 섹션" list stays focused.
+  const sameGuidelineCards =
+    allQ.data?.cards.filter((c) => (c.guideline_id ?? guideline.id) === guideline.id) ?? [];
+  const siblings = sameGuidelineCards
+    .filter((c) => c.id !== card.id)
+    .sort((a, b) => a.order_idx - b.order_idx);
 
   function onBookmark() {
     const becameBookmarked = toggleBookmark({
@@ -220,13 +225,13 @@ export default function CardDetailScreen() {
           </View>
 
           {/* Section index — descriptive titles only, no body content */}
-          {allQ.data?.cards && allQ.data.cards.length > 0 ? (
+          {sameGuidelineCards.length > 0 ? (
             <View className="mt-7 px-5">
               <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
                 이 가이드라인의 섹션
               </Text>
               <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-                {allQ.data.cards.map((c, i, arr) => {
+                {sameGuidelineCards.sort((a, b) => a.order_idx - b.order_idx).map((c, i, arr) => {
                   const isCurrent = c.id === card.id;
                   const ct = REC_TONES[c.recommendation ?? ''];
                   return (

@@ -1,6 +1,15 @@
 import { useQuery } from '@tanstack/react-query';
 import * as Linking from 'expo-linking';
-import { AlertTriangle, BookOpen, ExternalLink, FileText, Globe } from 'lucide-react-native';
+import {
+  AlertTriangle,
+  BookOpen,
+  ChevronDown,
+  ChevronRight,
+  ExternalLink,
+  FileText,
+  Globe,
+  List,
+} from 'lucide-react-native';
 import { createElement, useState } from 'react';
 import { ActivityIndicator, Platform, Pressable, Text, View } from 'react-native';
 
@@ -138,23 +147,105 @@ function BodyHeader({
   );
 }
 
+/**
+ * Collapsible body sections — Round 28 fix.
+ *
+ * 사용자 요청: "큰 주제 - 소주제 - 어떤 파트" 폴더 구조처럼 보이게.
+ * 짧은 가이드라인 (< 4 sections) 은 모두 펼침, 길면 접힘 + TOC 우선.
+ */
 function BodySections({ body }: { body: GuidelineBodyDoc }) {
+  const sectionCount = body.sections.length;
+  const isLong = sectionCount >= 4;
+  const [openIdx, setOpenIdx] = useState<Set<number>>(() => {
+    if (!isLong) return new Set(body.sections.map((_, i) => i));
+    return new Set([0]); // 긴 가이드라인은 첫 섹션만 열어둠
+  });
+
+  function toggle(i: number) {
+    setOpenIdx((prev) => {
+      const next = new Set(prev);
+      if (next.has(i)) next.delete(i);
+      else next.add(i);
+      return next;
+    });
+  }
+  function expandAll() {
+    setOpenIdx(new Set(body.sections.map((_, i) => i)));
+  }
+  function collapseAll() {
+    setOpenIdx(new Set());
+  }
+
+  const allOpen = openIdx.size === sectionCount;
+  const noneOpen = openIdx.size === 0;
+
   return (
-    <View className="bg-white border border-bg-tertiary rounded-2xl p-5">
-      {body.sections.map((s, i) => (
-        <View key={i} className={i > 0 ? 'mt-5' : ''}>
-          <Text className="text-fg-primary text-base font-extrabold tracking-tight leading-6 mb-2">
-            {s.heading}
-          </Text>
-          {s.paragraphs.map((p, j) => (
-            <Text key={j} className="text-fg-secondary text-sm leading-6 mb-1.5">
-              {p}
+    <View>
+      {/* TOC header (long guidelines only) */}
+      {isLong ? (
+        <View className="bg-bg-secondary rounded-2xl px-4 py-3 mb-3 flex-row items-center justify-between">
+          <View className="flex-row items-center">
+            <List size={12} color="#7A8497" strokeWidth={2.4} />
+            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+              목차 · {sectionCount} 섹션
             </Text>
-          ))}
+          </View>
+          <Pressable
+            onPress={allOpen ? collapseAll : expandAll}
+            className="px-2 py-0.5 active:opacity-60"
+          >
+            <Text className="text-accent-600 text-2xs font-extrabold">
+              {allOpen ? '모두 접기' : '모두 펴기'}
+            </Text>
+          </Pressable>
         </View>
-      ))}
+      ) : null}
+
+      {/* Sections — collapsible accordion */}
+      <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden">
+        {body.sections.map((s, i) => {
+          const open = openIdx.has(i);
+          const isLast = i === sectionCount - 1;
+          return (
+            <View key={i} className={!isLast ? 'border-b border-bg-tertiary' : ''}>
+              <Pressable
+                onPress={() => toggle(i)}
+                className="px-4 py-3 flex-row items-start active:bg-bg-secondary"
+                accessibilityRole="button"
+                accessibilityState={{ expanded: open }}
+                accessibilityLabel={`${s.heading} ${open ? '접기' : '펼치기'}`}
+              >
+                <Text className="text-accent-600 text-2xs font-extrabold w-7 mt-0.5 tabular-nums">
+                  {String(i + 1).padStart(2, '0')}
+                </Text>
+                <Text className="flex-1 text-fg-primary text-sm font-extrabold leading-5">
+                  {s.heading}
+                </Text>
+                <View className="ml-2 mt-0.5">
+                  {open ? (
+                    <ChevronDown size={14} color="#8B95A1" strokeWidth={2.4} />
+                  ) : (
+                    <ChevronRight size={14} color="#8B95A1" strokeWidth={2.4} />
+                  )}
+                </View>
+              </Pressable>
+              {open ? (
+                <View className="px-4 pb-4 pl-11">
+                  {s.paragraphs.map((p, j) => (
+                    <Text key={j} className="text-fg-secondary text-sm leading-6 mb-1.5">
+                      {p}
+                    </Text>
+                  ))}
+                </View>
+              ) : null}
+            </View>
+          );
+        })}
+      </View>
+
+      {/* External references */}
       {body.references_external && body.references_external.length > 0 ? (
-        <View className="mt-6 pt-4 border-t border-bg-tertiary">
+        <View className="mt-4 px-4">
           <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
             참고
           </Text>
