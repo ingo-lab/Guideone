@@ -1,15 +1,17 @@
 /**
- * 의국 노하우 layer — Round 25.
+ * 의국 노하우 layer — Round 25 / Round 27 갱신.
  *
- * Phase 0: 로컬 demo notes — 학회 권고와 한국 임상 현실의 갭을 채우는
- * 인턴/R1/Fellow/Attending 팁. 병원 카테고리 별 (Big5 / 대학병원 /
- * 종합병원 / 권역응급 / 전문병원) 그룹핑 가능.
+ * Phase 0: 로컬 demo notes (시드) + 사용자 작성 노트 (caseNotes 류 store).
+ * 병원 카테고리 4종 (대학병원 / 종합병원 / 권역응급 / 전문병원).
  *
- * Phase 1 (M5): Supabase 백엔드 + 의사 면허 인증 + 작성 권한.
- * Phase 2 (M8): 댓글 + 즐겨찾기 collection 공유.
+ * Phase 1 (M5): Supabase 백엔드 (TLS 1.3, AES-256 at rest, row-level
+ *   security), 의사 면허 인증, 작성 권한. 댓글/대댓글 spam filter.
+ * Phase 2 (M8): 즐겨찾기 collection 공유 + push 멘션.
  *
- * 노트는 카드 ID 또는 가이드라인 ID 에 attach. UI 는 카드/가이드라인
- * detail 화면 + 전용 /community 화면 + 홈 peek 으로 노출.
+ * 보안 정책 (Phase 0):
+ *  - 모든 사용자 데이터는 device-only (expo-secure-store / AsyncStorage)
+ *  - PHI 입력 비권장 + 휴리스틱 감지 (looksLikePhi)
+ *  - 시드 demo 데이터는 익명 + 병원 식별 정보 X
  */
 
 export interface CommunityNote {
@@ -18,7 +20,7 @@ export interface CommunityNote {
   guidelineId?: string;
   segment: 'r1' | 'r2' | 'r3' | 'r4' | 'fellow' | 'attending';
   hospitalAlias: string;
-  hospitalCategory: 'big5' | 'university' | 'general' | 'er' | 'specialty';
+  hospitalCategory: 'university' | 'general' | 'er' | 'specialty';
   /** Specialty department alias for filter — 순환기/감염/응급 etc */
   department?: string;
   bodyKo: string;
@@ -28,8 +30,7 @@ export interface CommunityNote {
 }
 
 export const HOSPITAL_CATEGORIES = {
-  big5: { labelKo: 'Big5', emoji: '🏥', desc: '서울아산·삼성·서울대·세브란스·서울성모' },
-  university: { labelKo: '대학병원', emoji: '🏫', desc: '수련병원' },
+  university: { labelKo: '대학병원', emoji: '🏫', desc: '수련병원 (3차 종합)' },
   general: { labelKo: '종합병원', emoji: '🏨', desc: '300병상 이상' },
   er: { labelKo: '권역응급', emoji: '🚑', desc: 'EMS centre' },
   specialty: { labelKo: '전문병원', emoji: '🩺', desc: '단일 분야' },
@@ -57,8 +58,8 @@ export const COMMUNITY_NOTES: CommunityNote[] = [
     id: 'note_stemi_door_to_balloon',
     cardId: 'card_stemi_reperfusion',
     segment: 'r3',
-    hospitalAlias: '서울 Big5 A',
-    hospitalCategory: 'big5',
+    hospitalAlias: '서울 대학병원',
+    hospitalCategory: 'university',
     department: '순환기',
     kind: 'protocol',
     bodyKo: '실제 D2B 90분 맞추려면 ER 도착 즉시 cath lab 콜이 핵심. STEMI alert 띄우고 동시에 ASA/P2Y12 loading 받으면 평균 70분에 들어감. 심전도-콜 사이 5분 이내 목표.',
@@ -107,8 +108,8 @@ export const COMMUNITY_NOTES: CommunityNote[] = [
     id: 'note_sepsis_abx_timing',
     cardId: 'card_sepsis_empiric_abx',
     segment: 'r3',
-    hospitalAlias: '서울 Big5 D',
-    hospitalCategory: 'big5',
+    hospitalAlias: '서울 대학병원',
+    hospitalCategory: 'university',
     department: '감염',
     kind: 'tip',
     bodyKo: '항생제 1시간 룰 — 우리는 ER 도착 시점이 아니라 sepsis "인지" 시점부터 카운트. blood culture 2 sets 먼저 빼고 즉시 broad spectrum.',
@@ -209,8 +210,8 @@ export const COMMUNITY_NOTES: CommunityNote[] = [
     id: 'note_htn_resistant_practical',
     cardId: 'card_htn_resistant',
     segment: 'fellow',
-    hospitalAlias: '서울 Big5 M',
-    hospitalCategory: 'big5',
+    hospitalAlias: '서울 대학병원',
+    hospitalCategory: 'university',
     department: '순환기',
     kind: 'experience',
     bodyKo: 'Spironolactone 25 mg 추가 전에 처방 순응도 / 식이 / 알코올 체크 필수. 진짜 저항성은 5-10%. PA screening (aldo/renin ratio) 한번씩.',
@@ -235,8 +236,8 @@ export const COMMUNITY_NOTES: CommunityNote[] = [
     id: 'note_af_rate_control',
     cardId: 'card_af_rate_rhythm',
     segment: 'attending',
-    hospitalAlias: '서울 Big5 O',
-    hospitalCategory: 'big5',
+    hospitalAlias: '서울 대학병원',
+    hospitalCategory: 'university',
     department: '순환기',
     kind: 'tip',
     bodyKo: 'Rate control 우선 시도 (HR < 110). symptom 지속 또는 LV dysfunction 있으면 rhythm. 첫 발견 AF는 4주 anticoag 후 cardioversion 고려.',
@@ -301,8 +302,8 @@ export const COMMUNITY_NOTES: CommunityNote[] = [
     id: 'note_stroke_tnk',
     cardId: 'card_stroke_tpa',
     segment: 'fellow',
-    hospitalAlias: '서울 Big5 T',
-    hospitalCategory: 'big5',
+    hospitalAlias: '서울 대학병원',
+    hospitalCategory: 'university',
     department: '신경과',
     kind: 'experience',
     bodyKo: 'Tenecteplase (TNK) 가 alteplase 보다 bolus 1회로 끝나서 transfer 가는 시간 절약됨. 대형병원 있는 권역응급의료센터부터 도입 중.',

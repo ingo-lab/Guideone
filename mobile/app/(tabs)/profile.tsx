@@ -4,11 +4,13 @@ import {
   Bell,
   BookmarkPlus,
   BookOpen,
+  Building2,
   ChevronRight,
   Clock,
   Download,
   FileText,
   Globe,
+  HeartPulse,
   LogIn,
   LogOut,
   Moon,
@@ -203,6 +205,29 @@ export default function ProfileScreen() {
                 지금은 로컬 데모 — Supabase 연결은 시험 후.
               </Text>
             ) : null}
+          </View>
+
+          {/* 내 분과 / 병원 (Round 27) — 가이드라인 우선순위 + 커뮤니티 기본 필터 */}
+          <View className="mt-6 px-5">
+            <SectionLabel>내 분과 · 병원</SectionLabel>
+            <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+              <SettingRow
+                icon={HeartPulse}
+                label="관심 분과"
+                value={user?.specialty || '미설정'}
+                onPress={() => router.push('/profile/specialty')}
+              />
+              <SettingRow
+                icon={Building2}
+                label="소속 병원 카테고리"
+                value={user?.hospital || '미설정'}
+                isLast
+                onPress={() => router.push('/profile/hospital')}
+              />
+            </View>
+            <Text className="text-fg-tertiary text-2xs mt-2 px-1">
+              설정 시 가이드라인 / 커뮤니티 화면에 내 분과 · 병원 노트가 우선 노출됩니다.
+            </Text>
           </View>
 
           {/* 앱 설정 */}

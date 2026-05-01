@@ -181,6 +181,41 @@ export default function ExploreScreen() {
             </Text>
           </View>
 
+          {/* (Round 27 reorder) — 빠른 진입 카드/보험 here, scenario after */}
+          <View className="mt-7 px-5">
+            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
+              빠른 진입
+            </Text>
+            <View className="flex-row gap-3">
+              <Pressable
+                onPress={() => router.push('/(tabs)/cards' as never)}
+                className="flex-1 bg-white border border-bg-tertiary rounded-2xl p-4 active:bg-bg-secondary shadow-sm"
+              >
+                <View className="flex-row items-center justify-between mb-2">
+                  <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center">
+                    <Stethoscope size={18} color="#059669" strokeWidth={2.2} />
+                  </View>
+                  <ChevronRight size={14} color="#8B95A1" strokeWidth={2.2} />
+                </View>
+                <Text className="text-fg-primary text-sm font-extrabold">임상 카드</Text>
+                <Text className="text-fg-tertiary text-2xs mt-0.5">9 가이드라인 · 34장</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => router.push('/(tabs)/insurance' as never)}
+                className="flex-1 bg-white border border-bg-tertiary rounded-2xl p-4 active:bg-bg-secondary shadow-sm"
+              >
+                <View className="flex-row items-center justify-between mb-2">
+                  <View className="w-10 h-10 rounded-full bg-amber-50 items-center justify-center">
+                    <Pill size={18} color="#D97706" strokeWidth={2.2} />
+                  </View>
+                  <ChevronRight size={14} color="#8B95A1" strokeWidth={2.2} />
+                </View>
+                <Text className="text-fg-primary text-sm font-extrabold">보험·급여</Text>
+                <Text className="text-fg-tertiary text-2xs mt-0.5">EDI·KDC · 138 entries</Text>
+              </Pressable>
+            </View>
+          </View>
+
           {/* Today's scenario */}
           <View className="mt-7 px-5">
             <View className="flex-row items-center mb-3">
@@ -219,41 +254,6 @@ export default function ExploreScreen() {
                   </Pressable>
                 ))}
               </View>
-            </View>
-          </View>
-
-          {/* 카드 + 보험 quick entry (Round 26 IA — 보험 탭 → 커뮤니티 swap) */}
-          <View className="mt-8 px-5">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
-              빠른 진입
-            </Text>
-            <View className="flex-row gap-3">
-              <Pressable
-                onPress={() => router.push('/(tabs)/cards' as never)}
-                className="flex-1 bg-white border border-bg-tertiary rounded-2xl p-4 active:bg-bg-secondary shadow-sm"
-              >
-                <View className="flex-row items-center justify-between mb-2">
-                  <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center">
-                    <Stethoscope size={18} color="#059669" strokeWidth={2.2} />
-                  </View>
-                  <ChevronRight size={14} color="#8B95A1" strokeWidth={2.2} />
-                </View>
-                <Text className="text-fg-primary text-sm font-extrabold">임상 카드</Text>
-                <Text className="text-fg-tertiary text-2xs mt-0.5">9 가이드라인 · 34장</Text>
-              </Pressable>
-              <Pressable
-                onPress={() => router.push('/(tabs)/insurance' as never)}
-                className="flex-1 bg-white border border-bg-tertiary rounded-2xl p-4 active:bg-bg-secondary shadow-sm"
-              >
-                <View className="flex-row items-center justify-between mb-2">
-                  <View className="w-10 h-10 rounded-full bg-amber-50 items-center justify-center">
-                    <Pill size={18} color="#D97706" strokeWidth={2.2} />
-                  </View>
-                  <ChevronRight size={14} color="#8B95A1" strokeWidth={2.2} />
-                </View>
-                <Text className="text-fg-primary text-sm font-extrabold">보험·급여</Text>
-                <Text className="text-fg-tertiary text-2xs mt-0.5">EDI·KDC · 138 entries</Text>
-              </Pressable>
             </View>
           </View>
 

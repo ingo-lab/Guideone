@@ -4,6 +4,7 @@ import {
   Compass,
   Home,
   Library,
+  NotebookPen,
   Pill,
   Stethoscope,
   UserRound,
@@ -19,6 +20,7 @@ const LABELS_KO = {
   home: '홈',
   guidelines: '가이드라인',
   cards: '카드',
+  notes: '메모',
   insurance: '보험',
   community: '커뮤니티',
   explore: '발견',
@@ -29,6 +31,7 @@ const LABELS_EN = {
   home: 'Home',
   guidelines: 'Guidelines',
   cards: 'Cards',
+  notes: 'Notes',
   insurance: 'Insurance',
   community: 'Community',
   explore: 'Discover',
@@ -79,10 +82,21 @@ export default function TabLayout() {
           ),
         }}
       />
+      {/* Round 27: 카드 탭 → 메모 탭 swap. 카드는 발견 빠른 진입 + 검색에서. */}
+      <Tabs.Screen
+        name="notes"
+        options={{
+          title: L.notes,
+          tabBarIcon: ({ color, focused }) => (
+            <NotebookPen size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
+          ),
+        }}
+      />
       <Tabs.Screen
         name="cards"
         options={{
           title: L.cards,
+          href: null,
           tabBarIcon: ({ color, focused }) => (
             <Stethoscope size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),

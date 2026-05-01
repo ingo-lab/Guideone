@@ -24,6 +24,11 @@ export interface DemoUser {
   segment: Segment;
   university?: string;
   displayName?: string;
+  /** User's specialty preference — guidelines/cards in this specialty surface
+   * higher in lists. Empty = no preference (show all). Round 26+. */
+  specialty?: string;
+  /** Hospital alias (free text) — community filter default */
+  hospital?: string;
 }
 
 export interface AuthState {
@@ -41,9 +46,13 @@ export interface AuthState {
     segment: Segment;
     university?: string;
     displayName?: string;
+    specialty?: string;
+    hospital?: string;
   }) => void;
   signOut: () => void;
   setSegment: (segment: Segment) => void;
+  setSpecialty: (specialty: string | undefined) => void;
+  setHospital: (hospital: string | undefined) => void;
 }
 
 export const useAuthStore = create<AuthState>()(
@@ -58,6 +67,14 @@ export const useAuthStore = create<AuthState>()(
       setSegment: (segment) => {
         const u = get().user;
         if (u) set({ user: { ...u, segment } });
+      },
+      setSpecialty: (specialty) => {
+        const u = get().user;
+        if (u) set({ user: { ...u, specialty } });
+      },
+      setHospital: (hospital) => {
+        const u = get().user;
+        if (u) set({ user: { ...u, hospital } });
       },
     }),
     {

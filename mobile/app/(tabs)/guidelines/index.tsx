@@ -16,6 +16,7 @@ import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-nati
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { fetchGuidelinesIndex, type GuidelineIndexEntry } from '@/lib/api';
+import { useAuthStore } from '@/stores/auth';
 import { useSettingsStore } from '@/stores/settings';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 import { SubTabBar, type SubTab } from '@/ui/molecules/SubTabBar';
@@ -170,14 +171,27 @@ export default function GuidelinesTab() {
     return regionFiltered.filter((g) => g.specialty === activeSpecialty);
   }, [regionFiltered, activeSpecialty]);
 
-  // Within each specialty, sort: priority desc → year desc
+  // User's preferred specialty (Round 27) — used to surface those
+  // guidelines first when 'all' specialty is selected.
+  const userSpecialty = useAuthStore((s) => s.user?.specialty || '');
+
+  // Within each specialty, sort: user-specialty match → priority desc → year desc
   const sortedFiltered = useMemo(() => {
     return [...filtered].sort((a, b) => {
+      const aMine = userSpecialty && a.specialty === userSpecialty ? 1 : 0;
+      const bMine = userSpecialty && b.specialty === userSpecialty ? 1 : 0;
+      if (aMine !== bMine) return bMine - aMine;
       const p = (b.priority ?? 0) - (a.priority ?? 0);
       if (p !== 0) return p;
       return b.publication_year - a.publication_year;
     });
-  }, [filtered]);
+  }, [filtered, userSpecialty]);
+
+  // Split out user's specialty for a dedicated top section in 'all' view
+  const myGuidelines = useMemo(() => {
+    if (!userSpecialty || activeSpecialty !== 'all') return [];
+    return sortedFiltered.filter((g) => g.specialty === userSpecialty);
+  }, [sortedFiltered, userSpecialty, activeSpecialty]);
 
   // When showing 'all' specialty, group by specialty for visual structure
   const groupedAll = useMemo(() => {
