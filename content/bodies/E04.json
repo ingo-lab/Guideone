@@ -1,0 +1,29 @@
+{
+  "_status": "stub-auto",
+  "_comment": "Round 22 자동 생성 stub. 본문은 Round 23+ ingest 에서 PDF/HTML 자동 추출 예정. 그 전까지는 메타데이터만 표시 — 실제 학습은 카드/보험/연구 탭으로.",
+  "_generated_at": "2026-05-01",
+  "title_ko": "갑상선결절 및 분화 갑상선암 진료권고안",
+  "title_en": "Thyroid Nodule and Differentiated Thyroid Cancer Guideline",
+  "publisher": "대한갑상선학회",
+  "version": "2024",
+  "sections": [
+    {
+      "heading": "한 줄 요약",
+      "level": 2,
+      "paragraphs": [
+        "대한갑상선학회 · 2024 · 2024",
+        "Thyroid Nodule and Differentiated Thyroid Cancer Guideline",
+        "키워드: 갑상선결절, 갑상선암, thyroid nodule, thyroid cancer, Bethesda, 초음파, K-TIRADS, FNA"
+      ]
+    },
+    {
+      "heading": "본문 추가 예정",
+      "level": 2,
+      "paragraphs": [
+        "이 가이드라인 본문은 아직 ingest 되지 않았습니다.",
+        "본문 추출 라운드 (Round 23+) 에서 PDF / HTML 에서 권고 등급, 알고리즘, 약물 용량을 구조화해서 채울 예정입니다."
+      ]
+    }
+  ],
+  "references_external": []
+}

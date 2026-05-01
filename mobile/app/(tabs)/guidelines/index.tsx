@@ -17,7 +17,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { fetchGuidelinesIndex, type GuidelineIndexEntry } from '@/lib/api';
 import { useSettingsStore } from '@/stores/settings';
-import { LicenseBadge } from '@/ui/molecules/LicenseBadge';
+import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 import { SubTabBar, type SubTab } from '@/ui/molecules/SubTabBar';
 
 interface SpecialtyMeta {
@@ -54,7 +54,7 @@ const COPY = {
     eyebrow: '가이드라인',
     heroPrefix: '임상 가이드라인',
     heroSuffix: '개',
-    subtitle: '학회 공식 페이지로 직진. 본문 X · 메타데이터 + 링크 (spec §1.1).',
+    subtitle: '한국·해외 271개 가이드라인 — 분과/지역/검색으로 빠르게.',
     loading: '불러오는 중…',
     errorTitle: '불러오지 못함',
     errorBody: "Backend 응답 없음. 홈 좌상단 'Backend OK' pill 확인.",
@@ -75,7 +75,7 @@ const COPY = {
     eyebrow: 'Guidelines',
     heroPrefix: 'Clinical guidelines',
     heroSuffix: '',
-    subtitle: 'Direct links to society pages. Metadata + link only (spec §1.1).',
+    subtitle: '271 guidelines — filter by specialty, region, search.',
     loading: 'Loading…',
     errorTitle: 'Could not load',
     errorBody: "Backend not responding. Check the 'Backend OK' pill on Home.",
@@ -102,13 +102,37 @@ export default function GuidelinesTab() {
 
   const [activeRegion, setActiveRegion] = useState<RegionKey>('all');
   const [activeSpecialty, setActiveSpecialty] = useState<string>('all');
+  const [query, setQuery] = useState<string>('');
 
   const guidelinesQ = useQuery({
     queryKey: ['guidelines-index'],
     queryFn: fetchGuidelinesIndex,
   });
 
-  const all = guidelinesQ.data?.guidelines ?? [];
+  const allRaw = guidelinesQ.data?.guidelines ?? [];
+
+  // Search filter applied first — title (ko/en) + society + keywords + ICD
+  const all = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return allRaw;
+    return allRaw.filter((g) => {
+      const haystack = [
+        g.title_ko,
+        g.title_en,
+        g.society?.name_ko,
+        g.society?.name_en,
+        g.specialty,
+        g.specialty_ko,
+        ...(g.keywords_ko ?? []),
+        ...(g.icd10_codes ?? []),
+        String(g.publication_year ?? ''),
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [allRaw, query]);
 
   // ── Region-filtered base set (everything below honors this) ────────
   const regionFiltered = useMemo(() => {
@@ -230,7 +254,7 @@ export default function GuidelinesTab() {
             <Text className="text-fg-tertiary text-2xs font-bold tabular-nums">
               {g.publication_year}
             </Text>
-            {g.license_type ? <LicenseBadge license={g.license_type} compact /> : null}
+            {/* license badge removed Round 22 — open-mode personal app */}
           </View>
           <Text className="text-fg-primary text-base font-semibold" numberOfLines={2}>
             {title}
@@ -263,6 +287,16 @@ export default function GuidelinesTab() {
               {t.heroSuffix}
             </Text>
             <Text className="text-fg-secondary text-sm mt-2 leading-5">{t.subtitle}</Text>
+          </View>
+
+          {/* Inline search bar */}
+          <View className="px-5 pt-3">
+            <InlineSearchBar
+              value={query}
+              onChange={setQuery}
+              placeholder="가이드라인 / 학회 / 키워드 / ICD-10 검색"
+              accessibilityLabel="가이드라인 검색"
+            />
           </View>
 
           {/* Region pill row (primary axis) */}
@@ -380,13 +414,6 @@ export default function GuidelinesTab() {
             </View>
           ) : null}
 
-          {/* Spec compliance footer */}
-          <View className="mt-7 mx-5 bg-bg-secondary rounded-2xl p-5">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
-              {t.licenseTitle}
-            </Text>
-            <Text className="text-fg-secondary text-sm leading-6">{t.licenseBody}</Text>
-          </View>
         </ScrollView>
       </SafeAreaView>
 

@@ -1,0 +1,29 @@
+{
+  "_status": "stub-auto",
+  "_comment": "Round 22 자동 생성 stub. 본문은 Round 23+ ingest 에서 PDF/HTML 자동 추출 예정. 그 전까지는 메타데이터만 표시 — 실제 학습은 카드/보험/연구 탭으로.",
+  "_generated_at": "2026-05-01",
+  "title_ko": "WHO mhGAP 정신건강 가이드 v2.0",
+  "title_en": "WHO mhGAP Intervention Guide v2.0",
+  "publisher": "WHO (세계보건기구)",
+  "version": "2.0",
+  "sections": [
+    {
+      "heading": "한 줄 요약",
+      "level": 2,
+      "paragraphs": [
+        "WHO (세계보건기구) · 2016 · 2.0",
+        "WHO mhGAP Intervention Guide v2.0",
+        "키워드: mhGAP, depression, psychosis, suicide"
+      ]
+    },
+    {
+      "heading": "본문 추가 예정",
+      "level": 2,
+      "paragraphs": [
+        "이 가이드라인 본문은 아직 ingest 되지 않았습니다.",
+        "본문 추출 라운드 (Round 23+) 에서 PDF / HTML 에서 권고 등급, 알고리즘, 약물 용량을 구조화해서 채울 예정입니다."
+      ]
+    }
+  ],
+  "references_external": []
+}

@@ -1,0 +1,29 @@
+{
+  "_status": "stub-auto",
+  "_comment": "Round 22 자동 생성 stub. 본문은 Round 23+ ingest 에서 PDF/HTML 자동 추출 예정. 그 전까지는 메타데이터만 표시 — 실제 학습은 카드/보험/연구 탭으로.",
+  "_generated_at": "2026-05-01",
+  "title_ko": "한국형 우울장애 약물치료 알고리듬 KMAP-DD 2025",
+  "title_en": "KMAP-DD 2025",
+  "publisher": "대한정신약물학회/대한우울조울병학회",
+  "version": "5th rev",
+  "sections": [
+    {
+      "heading": "한 줄 요약",
+      "level": 2,
+      "paragraphs": [
+        "대한정신약물학회/대한우울조울병학회 · 2025 · 5th rev",
+        "KMAP-DD 2025",
+        "키워드: KMAP-DD, 2025"
+      ]
+    },
+    {
+      "heading": "본문 추가 예정",
+      "level": 2,
+      "paragraphs": [
+        "이 가이드라인 본문은 아직 ingest 되지 않았습니다.",
+        "본문 추출 라운드 (Round 23+) 에서 PDF / HTML 에서 권고 등급, 알고리즘, 약물 용량을 구조화해서 채울 예정입니다."
+      ]
+    }
+  ],
+  "references_external": []
+}

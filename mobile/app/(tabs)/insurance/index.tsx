@@ -18,6 +18,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { fetchInsuranceList, type InsuranceDto } from '@/lib/api';
+import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 import { SubTabBar, type SubTab } from '@/ui/molecules/SubTabBar';
 
 const ITEM_TYPE_META: Record<string, { labelKo: string; Icon: React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }> }> = {
@@ -39,9 +40,31 @@ const COVERAGE_ORDER = ['급여', '선별급여', '비급여', '100/100'];
 export default function InsuranceTab() {
   const router = useRouter();
   const [active, setActive] = useState<string>('all');
+  const [query, setQuery] = useState<string>('');
   const insQ = useQuery({ queryKey: ['insurance'], queryFn: fetchInsuranceList });
 
-  const all = insQ.data?.insurance_cards ?? [];
+  const allRaw = insQ.data?.insurance_cards ?? [];
+
+  // Apply search filter first, then sub-tab + coverage grouping.
+  const all = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return allRaw;
+    return allRaw.filter((ic) => {
+      const haystack = [
+        ic.name_ko,
+        ic.name_en,
+        ic.edi_code,
+        ic.kdc_code,
+        ic.coverage_class,
+        // @ts-expect-error optional category_ko added in seed extension
+        ic.category_ko,
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [allRaw, query]);
 
   const counts = useMemo(() => {
     const c: Record<string, number> = { all: all.length };
@@ -149,6 +172,16 @@ export default function InsuranceTab() {
             <Text className="text-fg-secondary text-sm mt-2 leading-5">
               EDI · KDC 코드 · 자기부담률 · 분류. 인정기준은 HIRA 원문 직접 확인.
             </Text>
+          </View>
+
+          {/* Inline search bar */}
+          <View className="px-5 pt-3">
+            <InlineSearchBar
+              value={query}
+              onChange={setQuery}
+              placeholder="약 / EDI / KDC / 분류 검색"
+              accessibilityLabel="보험 카드 검색"
+            />
           </View>
 
           {/* Sub-tabs by item_type */}

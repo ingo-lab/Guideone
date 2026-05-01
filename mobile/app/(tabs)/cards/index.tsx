@@ -18,6 +18,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { fetchCards, type CardDto, type GuidelineDto } from '@/lib/api';
+import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 import { SubTabBar, type SubTab } from '@/ui/molecules/SubTabBar';
 
 const REC_TONES: Record<string, { dot: string; text: string; bg: string; label: string }> = {
@@ -37,9 +38,29 @@ const CARD_TYPE_META: Record<string, { labelKo: string; Icon: React.ComponentTyp
 export default function CardsTab() {
   const router = useRouter();
   const [active, setActive] = useState<string>('all');
+  const [query, setQuery] = useState<string>('');
   const cardsQ = useQuery({ queryKey: ['cards'], queryFn: fetchCards });
 
-  const all = cardsQ.data?.cards ?? [];
+  const allRaw = cardsQ.data?.cards ?? [];
+  // Apply search across title (ko/en) + linked drugs/scores + recommendation
+  const all = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return allRaw;
+    return allRaw.filter((c) => {
+      const haystack = [
+        c.title_ko,
+        c.title_en,
+        c.recommendation,
+        c.evidence_level,
+        ...(c.linked_drugs ?? []),
+        ...(c.linked_scores ?? []),
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [allRaw, query]);
   const guidelines: GuidelineDto[] = cardsQ.data?.guidelines ?? (cardsQ.data?.guideline ? [cardsQ.data.guideline] : []);
   const guidelineById = useMemo(() => {
     const m = new Map<string, GuidelineDto>();
@@ -152,6 +173,16 @@ export default function CardsTab() {
                 ? `${guidelines.length}개 가이드라인 · STEMI / 패혈증 / CAP / 당뇨 / 고혈압 / AF / PE / COPD / 뇌졸중`
                 : '가이드라인 별로 정리된 임상 카드'}
             </Text>
+          </View>
+
+          {/* Inline search bar */}
+          <View className="px-5 pt-3">
+            <InlineSearchBar
+              value={query}
+              onChange={setQuery}
+              placeholder="카드 / 권고 / 약 / 점수 검색"
+              accessibilityLabel="카드 검색"
+            />
           </View>
 
           {/* Sub-tabs by card_type */}

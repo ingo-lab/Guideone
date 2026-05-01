@@ -30,7 +30,6 @@ import {
 } from '@/features/search/searchEngine';
 import { fetchCards, fetchGuidelinesIndex, fetchInsuranceList } from '@/lib/api';
 import { useRecentSearchesStore } from '@/stores/recentSearches';
-import { LicenseBadge } from '@/ui/molecules/LicenseBadge';
 
 const SUGGESTIONS = ['고혈압', '당뇨병', '결핵', 'STEMI', '폐렴', '심방세동', '갑상선', '예방접종'];
 
@@ -287,9 +286,7 @@ export default function SearchScreen() {
                               </Text>
                             </View>
                           ) : null}
-                          {r.docType === 'guideline' && r.licenseType ? (
-                            <LicenseBadge license={r.licenseType as never} compact />
-                          ) : null}
+                          {/* license badge removed — open-mode personal app */}
                         </View>
                         <Text className="text-fg-primary text-base font-semibold" numberOfLines={1}>
                           {r.titleKo}

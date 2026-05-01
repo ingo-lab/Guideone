@@ -37,7 +37,6 @@ import {
 import { useNotificationsStore } from '@/stores/notifications';
 import { useSettingsStore } from '@/stores/settings';
 import { GuidelineReader } from '@/ui/molecules/GuidelineReader';
-import { LicenseBadge } from '@/ui/molecules/LicenseBadge';
 import { PubMedList } from '@/ui/molecules/PubMedList';
 
 const COPY = {
@@ -48,14 +47,14 @@ const COPY = {
     metaBadgeIntl: '해외',
     metaBadgeKr: '한국',
     sectionOriginal: '원문 (앱 내 뷰어)',
-    sectionOriginalDesc: '본문이 라이선스 허용된 경우 인앱 표시, 그 외엔 학회 페이지 임베드 시도',
+    sectionOriginalDesc: '메타데이터 + 한 줄 요약 + 본문 stub. 본문은 ingest 라운드에서 채워집니다.',
     openOfficial: '학회 공식 페이지 열기',
     openOfficialPdf: 'PDF 열기',
     readerLoadingBody: '본문 가져오는 중…',
     readerBodySource: '본문 출처',
     readerPocBadge: 'PoC',
     readerSectionPending: '본문 ingestion 대기 중 — 학회 페이지를 임베드합니다',
-    readerSectionForbidden: '학회 저작권상 인앱 본문 X — 학회 페이지를 임베드합니다',
+    readerSectionForbidden: '본문 ingest 대기 — 메타데이터만 표시',
     readerIframeFallback: '임베드가 차단되면 우측 버튼으로 새 창에서 열기',
     readerShowInapp: '앱 안에서 보기',
     readerShowExternal: '외부에서 보기',
@@ -102,7 +101,7 @@ const COPY = {
     metaBadgeKr: 'Korea',
     sectionOriginal: 'In-app viewer',
     sectionOriginalDesc:
-      'Inline body if license permits, otherwise embeds the society page',
+      'Metadata + one-line summary + body stub. Real body filled in by ingest rounds.',
     openOfficial: 'Open society page',
     openOfficialPdf: 'Open PDF',
     readerLoadingBody: 'Fetching body…',
@@ -304,9 +303,6 @@ export default function GuidelineDetailScreen() {
               <Text className="text-fg-tertiary text-2xs font-bold tabular-nums">
                 {guideline.publication_year}
               </Text>
-              {guideline.license_type ? (
-                <LicenseBadge license={guideline.license_type} compact />
-              ) : null}
             </View>
             <Text className="text-fg-primary text-2xl font-extrabold tracking-tight leading-8 mb-2">
               {title}
@@ -512,20 +508,7 @@ export default function GuidelineDetailScreen() {
             </View>
           </View>
 
-          {/* Section 5: License notice */}
-          <View className="mx-5 mb-3">
-            <View className="bg-bg-secondary rounded-2xl p-5">
-              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
-                {t.sectionLicense}
-              </Text>
-              <Text className="text-fg-secondary text-sm leading-6">{t.licenseBody}</Text>
-              {guideline.license_notes ? (
-                <Text className="text-fg-tertiary text-xs leading-5 mt-2 italic">
-                  {guideline.license_notes}
-                </Text>
-              ) : null}
-            </View>
-          </View>
+          {/* Round 22: Copyright notice section removed — open-mode personal app. */}
         </ScrollView>
       </SafeAreaView>
 
