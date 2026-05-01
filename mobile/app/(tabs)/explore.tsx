@@ -9,6 +9,7 @@ import {
   Compass,
   Globe,
   HeartPulse,
+  Microscope,
   Sparkles,
   Stethoscope,
   TrendingUp,
@@ -18,6 +19,7 @@ import { useMemo } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { RESEARCH_CATEGORIES } from '@/data/researchTopics';
 import { ALL_CALC_DEFS } from '@/features/calc/registry';
 import { ALL_SCORE_DEFS } from '@/features/score/registry';
 import { fetchGuidelinesIndex, type GuidelineIndexEntry } from '@/lib/api';
@@ -349,6 +351,58 @@ export default function ExploreScreen() {
                     </Text>
                   </View>
                   <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+                </Pressable>
+              ))}
+            </View>
+          </View>
+
+          {/* 임상 연구 (Round 18) — easyPubMedicine 패턴 진입점 */}
+          <View className="mt-8 px-5">
+            <View className="flex-row items-center justify-between mb-3">
+              <View className="flex-row items-center">
+                <Microscope size={12} color="#7A8497" strokeWidth={2} />
+                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                  임상 연구
+                </Text>
+              </View>
+              <Pressable
+                onPress={() => router.push('/research' as never)}
+                className="active:opacity-60 flex-row items-center"
+              >
+                <Text className="text-accent-600 text-2xs font-bold">PubMed 검색</Text>
+                <ChevronRight size={12} color="#059669" strokeWidth={2.6} />
+              </Pressable>
+            </View>
+
+            <Pressable
+              onPress={() => router.push('/research' as never)}
+              className="bg-white border border-bg-tertiary rounded-2xl p-4 mb-3 flex-row items-center active:bg-bg-secondary shadow-sm"
+            >
+              <View className="w-10 h-10 rounded-full bg-brand-50 items-center justify-center mr-3">
+                <Microscope size={18} color="#0F7575" strokeWidth={2.2} />
+              </View>
+              <View className="flex-1">
+                <Text className="text-fg-primary text-sm font-extrabold">
+                  분과별 최신 논문 둘러보기
+                </Text>
+                <Text className="text-fg-tertiary text-2xs mt-0.5">
+                  8 분과 · 30+ 인기 토픽 · IF 표시
+                </Text>
+              </View>
+              <ChevronRight size={14} color="#8B95A1" strokeWidth={2.4} />
+            </Pressable>
+
+            <View className="flex-row flex-wrap gap-2">
+              {RESEARCH_CATEGORIES.slice(0, 8).map((c) => (
+                <Pressable
+                  key={c.key}
+                  onPress={() =>
+                    router.push({ pathname: '/research', params: { cat: c.key } } as never)
+                  }
+                  className="bg-white border border-bg-tertiary rounded-full px-3 py-1.5 flex-row items-center active:opacity-80 shadow-sm"
+                >
+                  <Text className="text-base mr-1">{c.emoji}</Text>
+                  <Text className="text-fg-primary text-2xs font-extrabold">{c.labelKo}</Text>
                 </Pressable>
               ))}
             </View>
