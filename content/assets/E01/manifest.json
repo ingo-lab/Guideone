@@ -1,15 +1,52 @@
 {
   "guideline_id": "E01",
   "official_url": "https://www.diabetes.or.kr/bbs/?code=guide",
-  "fetched_at": "2026-05-01T06:32:10Z",
+  "fetched_at": "2026-05-01T07:18:09Z",
   "html_status": "ok",
+  "subpages_followed": 4,
+  "leaf_pages_resolved": 2,
   "items": [
     {
       "url": "https://www.diabetes.or.kr/bbs/?code=fact_sheet",
       "text": "Diabetes Fact Sheet",
       "category": "factsheet",
       "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
       "status": "link-only"
+    },
+    {
+      "url": "https://diabetes.or.kr/bbs/download.php?code=archive&number=2917",
+      "text": "당뇨병 심혈관질환 FACT SHEET 2024 · 당뇨병심혈관질환FS_페이지.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.diabetes.or.kr/bbs/?code=archive&mode=view&number=2766&page=1&code=archive",
+      "from_leaf": true,
+      "filename": "download.php.pdf",
+      "size_bytes": 12415261,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://diabetes.or.kr/bbs/download.php?code=archive&number=2914",
+      "text": "당뇨병신장질환 FACTSHEET 2023 (국문) · 당뇨병신장질환FS_웹용_0508.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.diabetes.or.kr/bbs/?code=archive&mode=view&number=2764&page=1&code=archive",
+      "from_leaf": true,
+      "filename": "download.php.pdf",
+      "size_bytes": 12415261,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://diabetes.or.kr/bbs/download.php?code=archive&number=2915",
+      "text": "당뇨병신장질환 FACTSHEET 2023 (국문) · 당뇨병신장질환FS_ppt-1.pptx",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.diabetes.or.kr/bbs/?code=archive&mode=view&number=2764&page=1&code=archive",
+      "from_leaf": true,
+      "filename": "download.php.pdf",
+      "size_bytes": 12415261,
+      "status": "already-cached"
     }
   ]
 }

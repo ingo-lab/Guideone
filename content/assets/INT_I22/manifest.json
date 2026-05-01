@@ -1,0 +1,21 @@
+{
+  "guideline_id": "INT_I22",
+  "official_url": "https://www.idsociety.org/practice-guideline/prevention-and-treatment-of-opportunistic-infections-among-adults-and-adolescents/",
+  "fetched_at": "2026-05-01T07:28:36Z",
+  "html_status": "ok",
+  "subpages_followed": 5,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://www.idsociety.org/contentassets/7ab3d1e72a9d4868be6d6c2c2553818e/adult_oi.pdf",
+      "text": "Download",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "adult_oi.pdf",
+      "size_bytes": 3558981,
+      "status": "already-cached"
+    }
+  ]
+}

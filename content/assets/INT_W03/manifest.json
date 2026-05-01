@@ -1,0 +1,28 @@
+{
+  "guideline_id": "INT_W03",
+  "official_url": "https://www.who.int/publications/i/item/9789240119468",
+  "fetched_at": "2026-05-01T07:48:19Z",
+  "html_status": "ok",
+  "subpages_followed": 5,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://www.who.int/mega-menu/health-topics/resources/fact-sheets",
+      "text": "Fact sheets",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://www.who.int/news-room/fact-sheets",
+      "text": "Fact sheets\r\n\r\n                        \r\n                    \r\n                    \r\n                            \r\n                         ",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://www.who.int/mega-menu/health-topics/resources",
+      "from_leaf": false,
+      "status": "link-only"
+    }
+  ]
+}

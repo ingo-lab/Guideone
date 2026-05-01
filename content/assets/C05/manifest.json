@@ -1,17 +1,43 @@
 {
   "guideline_id": "C05",
   "official_url": "https://www.kshf.or.kr/news/news_01.php?boardid=ksnotice&mode=view&idx=55",
-  "fetched_at": "2026-05-01T06:31:54Z",
+  "fetched_at": "2026-05-01T07:17:43Z",
   "html_status": "ok",
+  "subpages_followed": 4,
+  "leaf_pages_resolved": 1,
   "items": [
     {
       "url": "https://www.kshf.or.kr/uploaded/board/ksnotice/_48a0e6e928eeac0985de3bb89c43ba5b1.pdf",
       "text": "(대한심부전학회) 2022 심부전 진료지침 전면 개정판_수정본.pdf",
       "category": "pdf",
       "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
       "filename": "_48a0e6e928eeac0985de3bb89c43ba5b1.pdf",
       "size_bytes": 2469655,
       "status": "already-cached"
+    },
+    {
+      "url": "https://www.kshf.or.kr/uploaded/board/ksnotice/_22c9a42f0cdb878c1c3562ec040347211.pdf",
+      "text": "Korean Heart Failure Fact Sheet 2025 국문판 & 영문판 발간 및 배포 · 대한심부전학회 심부전 팩트시트 2025 (국문판).pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.kshf.or.kr/news/news_01.php?boardid=ksnotice&mode=view&idx=183&sk=&sw=&offset=&category=",
+      "from_leaf": true,
+      "filename": "_22c9a42f0cdb878c1c3562ec040347211.pdf",
+      "size_bytes": 7769309,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.kshf.or.kr/uploaded/board/ksnotice/_210a4af27e661b5d0f375d4387494fbf1.pdf",
+      "text": "Korean Heart Failure Fact Sheet 2025 국문판 & 영문판 발간 및 배포 · Korean Heart Failure Fact Sheet 2025 (영문판)_최종.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.kshf.or.kr/news/news_01.php?boardid=ksnotice&mode=view&idx=183&sk=&sw=&offset=&category=",
+      "from_leaf": true,
+      "filename": "_210a4af27e661b5d0f375d4387494fbf1.pdf",
+      "size_bytes": 9674229,
+      "status": "downloaded"
     }
   ]
 }

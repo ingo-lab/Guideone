@@ -1,0 +1,120 @@
+{
+  "guideline_id": "KR_NS-IM05",
+  "official_url": "https://ksn.or.kr/bbs/?code=guideline_k",
+  "fetched_at": "2026-05-01T07:59:35Z",
+  "html_status": "ok",
+  "subpages_followed": 4,
+  "leaf_pages_resolved": 1,
+  "items": [
+    {
+      "url": "https://ksn.or.kr/bbs/skin/publication/download.php?code=Factsheet&number=2189",
+      "text": "Factsheet · PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://ksn.or.kr/bbs/index.php?code=Factsheet",
+      "from_leaf": true,
+      "filename": "download.php.pdf",
+      "size_bytes": 1775340,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://ksn.or.kr/bbs/skin/publication/download.php?code=Factsheet&number=2175",
+      "text": "Factsheet · PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://ksn.or.kr/bbs/index.php?code=Factsheet",
+      "from_leaf": true,
+      "filename": "download.php.pdf",
+      "size_bytes": 1775340,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://ksn.or.kr/bbs/skin/publication/download.php?code=Factsheet&number=2174",
+      "text": "Factsheet · PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://ksn.or.kr/bbs/index.php?code=Factsheet",
+      "from_leaf": true,
+      "filename": "download.php.pdf",
+      "size_bytes": 1775340,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://ksn.or.kr/bbs/skin/publication/download.php?code=Factsheet&number=1703",
+      "text": "Factsheet · PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://ksn.or.kr/bbs/index.php?code=Factsheet",
+      "from_leaf": true,
+      "filename": "download.php.pdf",
+      "size_bytes": 1775340,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://ksn.or.kr/bbs/skin/publication/download.php?code=Factsheet&number=1685",
+      "text": "Factsheet · PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://ksn.or.kr/bbs/index.php?code=Factsheet",
+      "from_leaf": true,
+      "filename": "download.php.pdf",
+      "size_bytes": 1775340,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://ksn.or.kr/bbs/skin/publication/download.php?code=Factsheet&number=2015",
+      "text": "Factsheet · PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://ksn.or.kr/bbs/index.php?code=Factsheet",
+      "from_leaf": true,
+      "filename": "download.php.pdf",
+      "size_bytes": 1775340,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://ksn.or.kr/bbs/skin/publication/download.php?code=Factsheet&number=1661",
+      "text": "Factsheet · PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://ksn.or.kr/bbs/index.php?code=Factsheet",
+      "from_leaf": true,
+      "filename": "download.php.pdf",
+      "size_bytes": 1775340,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://ksn.or.kr/bbs/skin/publication/download.php?code=Factsheet&number=1618",
+      "text": "Factsheet · PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://ksn.or.kr/bbs/index.php?code=Factsheet",
+      "from_leaf": true,
+      "filename": "download.php.pdf",
+      "size_bytes": 1775340,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://ksn.or.kr/bbs/skin/publication/download.php?code=Factsheet&number=1609",
+      "text": "Factsheet · PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://ksn.or.kr/bbs/index.php?code=Factsheet",
+      "from_leaf": true,
+      "filename": "download.php.pdf",
+      "size_bytes": 1775340,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://ksn.or.kr/bbs/skin/publication/download.php?code=Factsheet&number=1591",
+      "text": "Factsheet · PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://ksn.or.kr/bbs/index.php?code=Factsheet",
+      "from_leaf": true,
+      "filename": "download.php.pdf",
+      "size_bytes": 1775340,
+      "status": "already-cached"
+    }
+  ]
+}

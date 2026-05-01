@@ -1,0 +1,46 @@
+{
+  "guideline_id": "KR_KAMS03",
+  "official_url": "https://www.guideline.or.kr/guide/view.php?number=57&cate=B",
+  "fetched_at": "2026-05-01T08:12:45Z",
+  "html_status": "ok",
+  "subpages_followed": 5,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://www.guideline.or.kr/func/download_renew.php?number=127",
+      "text": "일차 의료용 근거기반 이상지질혈증 권고 요약본(2022 개정).pdf.pdf",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://www.guideline.or.kr/guide/view.php?number=57&cate=B",
+      "text": "일차의료용 이상지질혈증 권고요약본",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://www.guideline.or.kr/guide/index.php?sub_depth=1",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://www.guideline.or.kr/guide/view.php?number=44&cate=B",
+      "text": "일차의료용 고혈압 권고요약본",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://www.guideline.or.kr/guide/index.php?sub_depth=1",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://www.guideline.or.kr/guide/view.php?number=47&cate=B",
+      "text": "일차의료용 당뇨병 권고요약본",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://www.guideline.or.kr/guide/index.php?sub_depth=1",
+      "from_leaf": false,
+      "status": "link-only"
+    }
+  ]
+}

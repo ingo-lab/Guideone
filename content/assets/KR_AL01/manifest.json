@@ -1,0 +1,282 @@
+{
+  "guideline_id": "KR_AL01",
+  "official_url": "https://e-aair.org/DOIx.php?id=10.4168/aair.2023.15.1.19",
+  "fetched_at": "2026-05-01T08:00:27Z",
+  "html_status": "ok",
+  "subpages_followed": 3,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=15873&code=9999AAIR",
+      "text": "v.15(1);&nbsp;Jan 2023",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://www.allergy.or.kr/content/member/file/allergic2015.pdf",
+      "text": "https://www.allergy.or.kr/content/member/file/allergic2015.pdf",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: got-html-not-pdf"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=18_1&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=18_2&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=18_3&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=18_4&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=18_5&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=18_6&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=17_1&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=17_2&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=17_3&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=17_4&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=17_5&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=17_6&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=16_1&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=16_2&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=16_3&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=16_4&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=16_5&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=16_6&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=15_1&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=15_2&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=15_3&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=15_4&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=15_5&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=15_6&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=14_1&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=14_2&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=14_3&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=14_4&code=9999AAIR&type=TYPE2",
+      "text": "",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://e-aair.org/index.php?body=archive",
+      "from_leaf": false,
+      "status": "link-only"
+    }
+  ]
+}

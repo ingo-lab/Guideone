@@ -1,0 +1,43 @@
+{
+  "guideline_id": "KR_NM01",
+  "official_url": "https://www.ksnm.or.kr/",
+  "fetched_at": "2026-05-01T08:09:45Z",
+  "html_status": "ok",
+  "subpages_followed": 5,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://www.ksnm.or.kr/info/contents/KSNM_F-18_FDG_PET-CT__2013-12-02.pdf",
+      "text": "F-18 FDG PET/CT 절차 지침",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "KSNM_F-18_FDG_PET-CT__2013-12-02.pdf",
+      "size_bytes": 488372,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.ksnm.or.kr/info/contents/book_20131008.pdf",
+      "text": "방사능 무섭니?",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "book_20131008.pdf",
+      "size_bytes": 3459393,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.ksnm.or.kr/journal/content/nmmi_file.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "nmmi_file.pdf",
+      "size_bytes": 540394,
+      "status": "downloaded"
+    }
+  ]
+}

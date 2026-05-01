@@ -1,0 +1,142 @@
+{
+  "guideline_id": "KR_PED01",
+  "official_url": "https://www.chikd.org/journal/view.php?number=625",
+  "fetched_at": "2026-05-01T08:06:53Z",
+  "html_status": "ok",
+  "subpages_followed": 1,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "http://www.chikd.org/upload/ckd_v30n1_full.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.chikd.org/articles/archive.php",
+      "from_leaf": false,
+      "filename": "ckd_v30n1_full.pdf",
+      "size_bytes": 4163726,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.chikd.org/upload/ckd_v30n1_full.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.chikd.org/articles/archive.php",
+      "from_leaf": false,
+      "filename": "ckd_v30n1_full.pdf",
+      "size_bytes": 4163726,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.chikd.org/upload/ckd_v29n1_full.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.chikd.org/articles/archive.php",
+      "from_leaf": false,
+      "filename": "ckd_v29n1_full.pdf",
+      "size_bytes": 6479766,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.chikd.org/upload/ckd_v29n2_full.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.chikd.org/articles/archive.php",
+      "from_leaf": false,
+      "filename": "ckd_v29n2_full.pdf",
+      "size_bytes": 5895386,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.chikd.org/upload/ckd_v29n3_full.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.chikd.org/articles/archive.php",
+      "from_leaf": false,
+      "filename": "ckd_v29n3_full.pdf",
+      "size_bytes": 6763700,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.chikd.org/upload/ckd_v28n1_full.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.chikd.org/articles/archive.php",
+      "from_leaf": false,
+      "filename": "ckd_v28n1_full.pdf",
+      "size_bytes": 5726595,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.chikd.org/upload/ckd_v28n2_full.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.chikd.org/articles/archive.php",
+      "from_leaf": false,
+      "filename": "ckd_v28n2_full.pdf",
+      "size_bytes": 5331815,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.chikd.org/upload/ckd_v28n3_full.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.chikd.org/articles/archive.php",
+      "from_leaf": false,
+      "filename": "ckd_v28n3_full.pdf",
+      "size_bytes": 5342311,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.chikd.org/upload/ckd_v27n1_full.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.chikd.org/articles/archive.php",
+      "from_leaf": false,
+      "filename": "ckd_v27n1_full.pdf",
+      "size_bytes": 7822913,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.chikd.org/upload/ckd_v27n2_full.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.chikd.org/articles/archive.php",
+      "from_leaf": false,
+      "filename": "ckd_v27n2_full.pdf",
+      "size_bytes": 8145983,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.chikd.org/upload/ckd_v26n1_full.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.chikd.org/articles/archive.php",
+      "from_leaf": false,
+      "filename": "ckd_v26n1_full.pdf",
+      "size_bytes": 3650930,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.chikd.org/upload/ckd_v26n2_full.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.chikd.org/articles/archive.php",
+      "from_leaf": false,
+      "filename": "ckd_v26n2_full.pdf",
+      "size_bytes": 17400475,
+      "status": "downloaded"
+    }
+  ]
+}

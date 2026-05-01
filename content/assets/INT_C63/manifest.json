@@ -1,0 +1,107 @@
+{
+  "guideline_id": "INT_C63",
+  "official_url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/focused-update-padis-guideline",
+  "fetched_at": "2026-05-01T07:52:51Z",
+  "html_status": "ok",
+  "subpages_followed": 5,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://journals.lww.com/ccmjournal/fulltext/2025/03000/executive_summary_of_a_focused_update_to_the.16.aspx",
+      "text": "Executive Summary: Prevention and Management of Pain, Anxiety, Agitation/Sedation, Delirium, Immobility, and Sleep Disruption in Adult Patie",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://sccm.org/SCCM/media/SCCM/PDFs/PADIS-VisualAbstract.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "PADIS-VisualAbstract.pdf",
+      "size_bytes": 443770,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.sccm.org/SCCM/media/SCCM/PDFs/Critical-Care-Quick-Study-Award-Scoring-Rubric.pdf",
+      "text": "scoring rubric",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.sccm.org/clinical-resources/critical-care-quick-study",
+      "from_leaf": false,
+      "filename": "Critical-Care-Quick-Study-Award-Scoring-Rubric.pdf",
+      "size_bytes": 291202,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.sccm.org/getmedia/38a922fb-9690-44af-8a85-a32698c2db33/SCCM-Scoring-Rubric-for-Abstracts-and-Case-Reports.pdf",
+      "text": "Scoring Rubric for Abstracts and Case Reports",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.sccm.org/annual-congress/abstracts-and-case-reports",
+      "from_leaf": false,
+      "filename": "SCCM-Scoring-Rubric-for-Abstracts-and-Case-Reports.pdf",
+      "size_bytes": 168381,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.sccm.org/getmedia/a32824e7-3252-476c-847e-90992e6106d6/2025-Critical-Care-Congress-Pocket-Pal.pdf",
+      "text": "Pocket Pal",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.sccm.org/annual-congress/past-congress-resources",
+      "from_leaf": false,
+      "filename": "2025-Critical-Care-Congress-Pocket-Pal.pdf",
+      "size_bytes": 1110688,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.sccm.org/SCCM/media/SCCM/PDFs/2024-Critical-Care-Congress-Pocket-Pal.pdf",
+      "text": "Pocket Pal",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.sccm.org/annual-congress/past-congress-resources",
+      "from_leaf": false,
+      "filename": "2024-Critical-Care-Congress-Pocket-Pal.pdf",
+      "size_bytes": 461565,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.sccm.org/SCCM/media/SCCM/PDFs/CON23-Pocket-Pal.pdf",
+      "text": "Pocket Pal",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.sccm.org/annual-congress/past-congress-resources",
+      "from_leaf": false,
+      "filename": "CON23-Pocket-Pal.pdf",
+      "size_bytes": 2230914,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.sccm.org/SCCM/media/SCCM/PDFs/CON20-Onsite-Program.pdf",
+      "text": "On-Site Program",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.sccm.org/annual-congress/past-congress-resources",
+      "from_leaf": false,
+      "filename": "CON20-Onsite-Program.pdf",
+      "size_bytes": 7606247,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.sccm.org/SCCM/media/SCCM/PDFs/CON19-Onsite-Program.pdf",
+      "text": "On-Site Program",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.sccm.org/annual-congress/past-congress-resources",
+      "from_leaf": false,
+      "filename": "CON19-Onsite-Program.pdf",
+      "size_bytes": 15425509,
+      "status": "downloaded"
+    }
+  ]
+}

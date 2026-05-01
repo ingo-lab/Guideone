@@ -1,0 +1,87 @@
+{
+  "guideline_id": "INT_H08",
+  "official_url": "https://www.hematology.org/education/clinicians/guidelines-and-quality-care/clinical-practice-guidelines/immune-thrombocytopenia-guidelines",
+  "fetched_at": "2026-05-01T07:42:26Z",
+  "html_status": "ok",
+  "subpages_followed": 4,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/education/clinicians/guidelines-quality/documents/itp-guideline-infographic_about-the-itp-guidelines_.pdf",
+      "text": "Download the PDF.",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "itp-guideline-infographic_about-the-itp-guidelines_.pdf",
+      "size_bytes": 386254,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/education/clinicians/guidelines-quality/documents/itp-guideline-infographic_understanding-itp_.pdf",
+      "text": "Download the PDF.",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "itp-guideline-infographic_understanding-itp_.pdf",
+      "size_bytes": 1036726,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/education/clinicians/guidelines-quality/documents/watermarked-pocket-guides/watermark-ash-itp-pocket-guide.pdf",
+      "text": "Management of Immune Thrombocytopenia (ITP)",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "watermark-ash-itp-pocket-guide.pdf",
+      "size_bytes": 2043408,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/education/clinicians/guidelines-quality/documents/watermarked-pocket-guides/watermark-thrombocytopenia-pocket-guide.pdf",
+      "text": "Thrombocytopenia in Pregnancy",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "watermark-thrombocytopenia-pocket-guide.pdf",
+      "size_bytes": 958770,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/education/clinicians/guidelines-quality/documents/ash-itp-pocket-guide-for-web-1204.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "ash-itp-pocket-guide-for-web-1204.pdf",
+      "size_bytes": 1471445,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/ash-guidelines-teaching-slide-setitppdffinal71923.pdf",
+      "text": "PDF&nbsp;",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "ash-guidelines-teaching-slide-setitppdffinal71923.pdf",
+      "size_bytes": 2559595,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/about/request-for-proposals--mixedmethods-guideline-impact-research-extended-deadline-1.pdf",
+      "text": "View Request",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.hematology.org/education/clinicians/guidelines-and-quality-care",
+      "from_leaf": false,
+      "filename": "request-for-proposals--mixedmethods-guideline-impact-research-extended-deadline-1.pdf",
+      "size_bytes": 205499,
+      "status": "downloaded"
+    }
+  ]
+}

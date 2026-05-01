@@ -1,187 +1,339 @@
 {
   "guideline_id": "KR_GI12",
   "official_url": "https://www.helicojournal.org/journal/view.php?number=838",
-  "fetched_at": "2026-05-01T06:34:46Z",
+  "fetched_at": "2026-05-01T07:58:10Z",
   "html_status": "ok",
+  "subpages_followed": 3,
+  "leaf_pages_resolved": 0,
   "items": [
     {
       "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Material-1.pdf",
       "text": "kjhugr-2024-0013-Supplementary-Material-1.pdf",
       "category": "pdf",
       "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
       "filename": "kjhugr-2024-0013-Supplementary-Material-1.pdf",
       "size_bytes": 937131,
-      "status": "downloaded"
+      "status": "already-cached"
     },
     {
       "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Table-1.pdf",
       "text": "kjhugr-2024-0013-Supplementary-Table-1.pdf",
       "category": "pdf",
       "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
       "filename": "kjhugr-2024-0013-Supplementary-Table-1.pdf",
       "size_bytes": 78081,
-      "status": "downloaded"
+      "status": "already-cached"
     },
     {
       "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Table-2.pdf",
       "text": "kjhugr-2024-0013-Supplementary-Table-2.pdf",
       "category": "pdf",
       "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
       "filename": "kjhugr-2024-0013-Supplementary-Table-2.pdf",
       "size_bytes": 76468,
-      "status": "downloaded"
+      "status": "already-cached"
     },
     {
       "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Table-3.pdf",
       "text": "kjhugr-2024-0013-Supplementary-Table-3.pdf",
       "category": "pdf",
       "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
       "filename": "kjhugr-2024-0013-Supplementary-Table-3.pdf",
       "size_bytes": 76654,
-      "status": "downloaded"
+      "status": "already-cached"
     },
     {
       "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Table-4.pdf",
       "text": "kjhugr-2024-0013-Supplementary-Table-4.pdf",
       "category": "pdf",
       "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
       "filename": "kjhugr-2024-0013-Supplementary-Table-4.pdf",
       "size_bytes": 75780,
-      "status": "downloaded"
+      "status": "already-cached"
     },
     {
       "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Table-5.pdf",
       "text": "kjhugr-2024-0013-Supplementary-Table-5.pdf",
       "category": "pdf",
       "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
       "filename": "kjhugr-2024-0013-Supplementary-Table-5.pdf",
       "size_bytes": 76342,
-      "status": "downloaded"
+      "status": "already-cached"
     },
     {
       "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Table-6.pdf",
       "text": "kjhugr-2024-0013-Supplementary-Table-6.pdf",
       "category": "pdf",
       "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
       "filename": "kjhugr-2024-0013-Supplementary-Table-6.pdf",
       "size_bytes": 76000,
-      "status": "downloaded"
+      "status": "already-cached"
     },
     {
       "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Table-7.pdf",
       "text": "kjhugr-2024-0013-Supplementary-Table-7.pdf",
       "category": "pdf",
       "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
       "filename": "kjhugr-2024-0013-Supplementary-Table-7.pdf",
       "size_bytes": 75943,
-      "status": "downloaded"
+      "status": "already-cached"
     },
     {
       "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Table-8.pdf",
       "text": "kjhugr-2024-0013-Supplementary-Table-8.pdf",
       "category": "pdf",
       "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
       "filename": "kjhugr-2024-0013-Supplementary-Table-8.pdf",
       "size_bytes": 76118,
-      "status": "downloaded"
+      "status": "already-cached"
     },
     {
       "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Table-9.pdf",
       "text": "kjhugr-2024-0013-Supplementary-Table-9.pdf",
       "category": "pdf",
       "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
       "filename": "kjhugr-2024-0013-Supplementary-Table-9.pdf",
       "size_bytes": 77722,
-      "status": "downloaded"
+      "status": "already-cached"
     },
     {
       "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Table-10.pdf",
       "text": "kjhugr-2024-0013-Supplementary-Table-10.pdf",
       "category": "pdf",
       "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
       "filename": "kjhugr-2024-0013-Supplementary-Table-10.pdf",
       "size_bytes": 77833,
-      "status": "downloaded"
+      "status": "already-cached"
     },
     {
       "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Table-11.pdf",
       "text": "kjhugr-2024-0013-Supplementary-Table-11.pdf",
       "category": "pdf",
       "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
       "filename": "kjhugr-2024-0013-Supplementary-Table-11.pdf",
       "size_bytes": 76120,
-      "status": "downloaded"
+      "status": "already-cached"
     },
     {
       "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Fig-1.pdf",
       "text": "kjhugr-2024-0013-Supplementary-Fig-1.pdf",
       "category": "pdf",
       "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
       "filename": "kjhugr-2024-0013-Supplementary-Fig-1.pdf",
       "size_bytes": 95641,
-      "status": "downloaded"
+      "status": "already-cached"
     },
     {
       "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Fig-2.pdf",
       "text": "kjhugr-2024-0013-Supplementary-Fig-2.pdf",
       "category": "pdf",
       "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
       "filename": "kjhugr-2024-0013-Supplementary-Fig-2.pdf",
       "size_bytes": 395627,
-      "status": "downloaded"
+      "status": "already-cached"
     },
     {
       "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Fig-3.pdf",
       "text": "kjhugr-2024-0013-Supplementary-Fig-3.pdf",
       "category": "pdf",
       "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
       "filename": "kjhugr-2024-0013-Supplementary-Fig-3.pdf",
       "size_bytes": 1638253,
-      "status": "downloaded"
+      "status": "already-cached"
     },
     {
       "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Fig-4.pdf",
       "text": "kjhugr-2024-0013-Supplementary-Fig-4.pdf",
       "category": "pdf",
       "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
       "filename": "kjhugr-2024-0013-Supplementary-Fig-4.pdf",
       "size_bytes": 1633839,
-      "status": "downloaded"
+      "status": "already-cached"
     },
     {
       "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Fig-5.pdf",
       "text": "kjhugr-2024-0013-Supplementary-Fig-5.pdf",
       "category": "pdf",
       "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
       "filename": "kjhugr-2024-0013-Supplementary-Fig-5.pdf",
       "size_bytes": 1523107,
-      "status": "downloaded"
+      "status": "already-cached"
     },
     {
       "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Fig-6.pdf",
       "text": "kjhugr-2024-0013-Supplementary-Fig-6.pdf",
       "category": "pdf",
       "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
       "filename": "kjhugr-2024-0013-Supplementary-Fig-6.pdf",
       "size_bytes": 520789,
-      "status": "downloaded"
+      "status": "already-cached"
     },
     {
       "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Fig-7.pdf",
       "text": "kjhugr-2024-0013-Supplementary-Fig-7.pdf",
       "category": "pdf",
       "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
       "filename": "kjhugr-2024-0013-Supplementary-Fig-7.pdf",
       "size_bytes": 473578,
-      "status": "downloaded"
+      "status": "already-cached"
     },
     {
       "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Fig-8.pdf",
       "text": "kjhugr-2024-0013-Supplementary-Fig-8.pdf",
       "category": "pdf",
       "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
       "filename": "kjhugr-2024-0013-Supplementary-Fig-8.pdf",
       "size_bytes": 626031,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Fig-9.pdf",
+      "text": "kjhugr-2024-0013-Supplementary-Fig-9.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "kjhugr-2024-0013-Supplementary-Fig-9.pdf",
+      "size_bytes": 507830,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Fig-10.pdf",
+      "text": "kjhugr-2024-0013-Supplementary-Fig-10.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "kjhugr-2024-0013-Supplementary-Fig-10.pdf",
+      "size_bytes": 530048,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Fig-11.pdf",
+      "text": "kjhugr-2024-0013-Supplementary-Fig-11.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "kjhugr-2024-0013-Supplementary-Fig-11.pdf",
+      "size_bytes": 474896,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Fig-12.pdf",
+      "text": "kjhugr-2024-0013-Supplementary-Fig-12.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "kjhugr-2024-0013-Supplementary-Fig-12.pdf",
+      "size_bytes": 454421,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Fig-13.pdf",
+      "text": "kjhugr-2024-0013-Supplementary-Fig-13.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "kjhugr-2024-0013-Supplementary-Fig-13.pdf",
+      "size_bytes": 66813,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Fig-14.pdf",
+      "text": "kjhugr-2024-0013-Supplementary-Fig-14.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "kjhugr-2024-0013-Supplementary-Fig-14.pdf",
+      "size_bytes": 826475,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Fig-15.pdf",
+      "text": "kjhugr-2024-0013-Supplementary-Fig-15.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "kjhugr-2024-0013-Supplementary-Fig-15.pdf",
+      "size_bytes": 782751,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Fig-16.pdf",
+      "text": "kjhugr-2024-0013-Supplementary-Fig-16.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "kjhugr-2024-0013-Supplementary-Fig-16.pdf",
+      "size_bytes": 599888,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Fig-17.pdf",
+      "text": "kjhugr-2024-0013-Supplementary-Fig-17.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "kjhugr-2024-0013-Supplementary-Fig-17.pdf",
+      "size_bytes": 1431166,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.helicojournal.org/upload/media/kjhugr-2024-0013-Supplementary-Fig-18.pdf",
+      "text": "kjhugr-2024-0013-Supplementary-Fig-18.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "kjhugr-2024-0013-Supplementary-Fig-18.pdf",
+      "size_bytes": 1397438,
       "status": "downloaded"
     }
   ]

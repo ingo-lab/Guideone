@@ -1,0 +1,94 @@
+{
+  "guideline_id": "INT_W06",
+  "official_url": "https://www.who.int/publications/i/item/9789241549790",
+  "fetched_at": "2026-05-01T07:48:59Z",
+  "html_status": "ok",
+  "subpages_followed": 5,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://www.who.int/mega-menu/health-topics/resources/fact-sheets",
+      "text": "Fact sheets",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://cdn.who.int/media/docs/default-source/brain-health/mhgap_ig_v4_0(08032022).pdf?sfvrsn=696f27df_23",
+      "text": "Valproic acid (sodium valproate) in women and adolescent girls of reproductive age",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "mhgap_ig_v4_0_08032022_.pdf",
+      "size_bytes": 206796,
+      "status": "downloaded"
+    },
+    {
+      "url": "http://applications.emro.who.int/docs/EMROPUB_2019_2606_AR.pdf?ua=1",
+      "text": "Arabic",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "EMROPUB_2019_2606_AR.pdf",
+      "size_bytes": 4665768,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://apps.who.int/iris/bitstream/handle/10665/274363/9789242549799-fre.pdf?ua=1",
+      "text": "French",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: got-html-not-pdf"
+    },
+    {
+      "url": "https://apps.who.int/iris/bitstream/handle/10665/250239/9789241549790-ita.pdf",
+      "text": "Italian",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: got-html-not-pdf"
+    },
+    {
+      "url": "https://apps.who.int/iris/bitstream/handle/10665/250239/9789241549790-mar.pdf?ua=1",
+      "text": "Marathi",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: got-html-not-pdf"
+    },
+    {
+      "url": "https://apps.who.int/iris/bitstream/handle/10665/250239/9786161144500-tha.pdf",
+      "text": "Thai",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: got-html-not-pdf"
+    },
+    {
+      "url": "https://www.who.int/news-room/fact-sheets",
+      "text": "Fact sheets\r\n\r\n                        \r\n                    \r\n                    \r\n                            \r\n                         ",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://www.who.int/mega-menu/health-topics/resources",
+      "from_leaf": false,
+      "status": "link-only"
+    }
+  ]
+}

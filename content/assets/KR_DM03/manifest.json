@@ -1,14 +1,18 @@
 {
   "guideline_id": "KR_DM03",
   "official_url": "https://www.derma.or.kr/",
-  "fetched_at": "2026-05-01T06:33:34Z",
+  "fetched_at": "2026-05-01T07:55:02Z",
   "html_status": "ok",
+  "subpages_followed": 5,
+  "leaf_pages_resolved": 0,
   "items": [
     {
       "url": "https://www.derma.or.kr/new/news/notice_kda.php?uid=25668&mod=document",
       "text": "[공통] \t2026년 제3차 4차 상임이사회 회의록 요약본",
       "category": "factsheet",
       "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
       "status": "link-only"
     },
     {
@@ -16,6 +20,8 @@
       "text": "[총무] 2026년 제1차 2차 상임이사회 회의록 요약본",
       "category": "factsheet",
       "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
       "status": "link-only"
     }
   ]

@@ -1,14 +1,18 @@
 {
   "guideline_id": "KR_GI04",
   "official_url": "https://www.kasl.org/bbs/?number=5350&mode=view&code=guide",
-  "fetched_at": "2026-05-01T06:33:39Z",
+  "fetched_at": "2026-05-01T07:55:41Z",
   "html_status": "ok",
+  "subpages_followed": 3,
+  "leaf_pages_resolved": 0,
   "items": [
     {
       "url": "https://www.kasl.org/bbs/index.html?code=factsheet",
       "text": "Factsheet",
       "category": "factsheet",
       "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
       "status": "link-only"
     }
   ]

@@ -1,0 +1,76 @@
+{
+  "guideline_id": "I03",
+  "official_url": "https://www.lungkorea.org/bbs/index.html?code=guide&number=13250&mode=view",
+  "fetched_at": "2026-05-01T07:18:49Z",
+  "html_status": "ok",
+  "subpages_followed": 5,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://www.lungkorea.org/file/glossary_pdf_2017.pdf",
+      "text": "PDF 다운로드",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.lungkorea.org/glossary/",
+      "from_leaf": false,
+      "filename": "glossary_pdf_2017.pdf",
+      "size_bytes": 1029878,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.lungkorea.org/file/glossary_info_2017.pdf",
+      "text": "안내",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.lungkorea.org/glossary/",
+      "from_leaf": false,
+      "filename": "glossary_info_2017.pdf",
+      "size_bytes": 56263,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.lungkorea.org/file/glossary_pdf_2018.pdf",
+      "text": "PDF 다운로드",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.lungkorea.org/glossary/",
+      "from_leaf": false,
+      "filename": "glossary_pdf_2018.pdf",
+      "size_bytes": 485062,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.lungkorea.org/file/glossary_info_2018.pdf",
+      "text": "안내",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.lungkorea.org/glossary/",
+      "from_leaf": false,
+      "filename": "glossary_info_2018.pdf",
+      "size_bytes": 50297,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.lungkorea.org/file/glossary_pdf_2024.pdf",
+      "text": "PDF 다운로드",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.lungkorea.org/glossary/",
+      "from_leaf": false,
+      "filename": "glossary_pdf_2024.pdf",
+      "size_bytes": 1408741,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.lungkorea.org/file/glossary_info_2024.pdf",
+      "text": "안내",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.lungkorea.org/glossary/",
+      "from_leaf": false,
+      "filename": "glossary_info_2024.pdf",
+      "size_bytes": 63525,
+      "status": "already-cached"
+    }
+  ]
+}

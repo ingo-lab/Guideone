@@ -24,6 +24,25 @@ maintained by: progress-keeper (manual updates 환영)
   직접 호출 (백엔드 프록시 X). IF 는 우리 자체 snapshot ~120개 학술지
   매핑 — JCR 은 paywalled, 매년 수동 갱신 필요.
 
+### 2026-05-01 — Round 23 v3: deep-leaf 크롤러 (학회 자료실 추적)
+- scripts/fetch-guideline-assets.py 3-pass 진화:
+  pass 1: official_url 의 직접 링크
+  pass 2: 공지사항/자료실/notice/archive 같은 sub-page 5개 따라가서 candidates 확장
+  pass 3: factsheet/algorithm 카테고리지만 PDF/Drive 직링크 아닌 leaf 페이지
+    (게시글 viewer 등) 12개 fetch → 안의 진짜 PDF/Drive 추출 → 원래 leaf
+    candidate 와 swap.
+- Drive direct-download: drive.google.com/file/d/{ID}/view → uc?export=download&id={ID}
+  변환 + Content-Type "html" reject + %PDF magic byte 검증. KSHS 5.4MB +
+  fact sheet 6장 (2020-2024 국문/영문, 14.6MB+1.4MB+2.1MB+2.0+1.9+2.9MB)
+  자동 다운로드 검증.
+- 271 catalog 전체 크롤 결과:
+  · 156 manifest 저장 (candidates 0개 entry 는 manifest 안 씀)
+  · 810 PDF 다운로드 (~ 2.0 GB)
+  · 209 사이트 ok / 62 fetch-failed (SSL / 인증 / 다운)
+  · 861 sub-pages followed, 1475 candidates 총 추출, 879 다운로드 완료
+- PDF 는 .gitignore 유지 (bulk content). manifest JSON 만 git 추적.
+  재현 명령: python3 scripts/fetch-guideline-assets.py [--kr-only] [--id X]
+
 ### 2026-05-01 — Round 18: 임상 연구 (PubMed) 발견 통합
 - src/data/researchTopics.ts — 8 분과 × 3-4 hot topics = 30+ topic 카탈로그
 - app/research.tsx — 전용 화면. 카테고리 strip + 토픽 chips + 자유 검색바 +

@@ -1,0 +1,65 @@
+{
+  "guideline_id": "KR_RH02",
+  "official_url": "https://ekjm.org/journal/view.php?number=25790",
+  "fetched_at": "2026-05-01T07:59:41Z",
+  "html_status": "ok",
+  "subpages_followed": 4,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://ekjm.org/upload/media/kjm-96-3-225-suppl1.pdf",
+      "text": "kjm-96-3-225-suppl1.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://ekjm.org/journal/view.php?number=25746",
+      "from_leaf": false,
+      "filename": "kjm-96-3-225-suppl1.pdf",
+      "size_bytes": 148601,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://ekjm.org/upload/media/kjm-96-3-225-suppl2.pdf",
+      "text": "kjm-96-3-225-suppl2.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://ekjm.org/journal/view.php?number=25746",
+      "from_leaf": false,
+      "filename": "kjm-96-3-225-suppl2.pdf",
+      "size_bytes": 80277,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://ekjm.org/upload/media/kjm-96-3-225-suppl3.pdf",
+      "text": "kjm-96-3-225-suppl3.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://ekjm.org/journal/view.php?number=25746",
+      "from_leaf": false,
+      "filename": "kjm-96-3-225-suppl3.pdf",
+      "size_bytes": 79410,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://ekjm.org/upload/media/kjm-96-3-225-suppl4.pdf",
+      "text": "kjm-96-3-225-suppl4.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://ekjm.org/journal/view.php?number=25746",
+      "from_leaf": false,
+      "filename": "kjm-96-3-225-suppl4.pdf",
+      "size_bytes": 168118,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://magazine.medlineplus.gov/pdf/MedlinePlusSummer_web.pdf",
+      "text": "https://magazine.medlineplus.gov/pdf/MedlinePlusSummer_web.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://ekjm.org/journal/view.php?number=25746",
+      "from_leaf": false,
+      "filename": "MedlinePlusSummer_web.pdf",
+      "size_bytes": 3153230,
+      "status": "downloaded"
+    }
+  ]
+}

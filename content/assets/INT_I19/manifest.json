@@ -1,0 +1,21 @@
+{
+  "guideline_id": "INT_I19",
+  "official_url": "https://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/treatment-of-drug-resistant-and-drug-susceptible-tb-2025-update/",
+  "fetched_at": "2026-05-01T07:28:17Z",
+  "html_status": "ok",
+  "subpages_followed": 5,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://www.atsjournals.org/doi/suppl/10.1164/rccm.202410-2096ST/suppl_file/saukkonen_data_supplement.pdf",
+      "text": "Supplemental Material (PDF)",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError"
+    }
+  ]
+}

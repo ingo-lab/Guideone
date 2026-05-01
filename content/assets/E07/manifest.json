@@ -1,14 +1,18 @@
 {
   "guideline_id": "E07",
   "official_url": "https://www.endocrinology.or.kr/bbs/?code=guide_pds&category=3",
-  "fetched_at": "2026-05-01T06:32:12Z",
+  "fetched_at": "2026-05-01T07:18:32Z",
   "html_status": "ok",
+  "subpages_followed": 4,
+  "leaf_pages_resolved": 0,
   "items": [
     {
       "url": "https://www.endocrinology.or.kr/guide_pds/",
       "text": "진료지침 및 Fact Sheet",
       "category": "factsheet",
       "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
       "status": "link-only"
     }
   ]
