@@ -288,23 +288,32 @@ export default function GuidelinesTab() {
     <View className="flex-1 bg-bg-primary">
       <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
         <ScrollView contentContainerClassName="pb-24" showsVerticalScrollIndicator={false}>
-          {/* Hero */}
-          <View className="px-5 pt-4 pb-2">
-            <View className="bg-brand-50 self-start px-2.5 py-1 rounded-full mb-3">
+          {/* Compact breadcrumb header — Round 28: hero 제거, 공간 절약 */}
+          <View className="px-5 pt-3 pb-2 flex-row items-center justify-between">
+            <View className="flex-row items-center flex-wrap">
               <Text className="text-brand-700 text-2xs font-extrabold tracking-widest uppercase">
                 {t.eyebrow}
               </Text>
+              <Text className="text-fg-tertiary text-2xs mx-1.5">›</Text>
+              <Text className="text-fg-secondary text-2xs font-bold">
+                {activeRegion === 'all' ? '전체' : activeRegion === 'kr' ? '한국' : '해외'}
+              </Text>
+              {activeSpecialty !== 'all' ? (
+                <>
+                  <Text className="text-fg-tertiary text-2xs mx-1.5">›</Text>
+                  <Text className="text-fg-secondary text-2xs font-bold">
+                    {SPECIALTIES.find((s) => s.key === activeSpecialty)?.labelKo ?? activeSpecialty}
+                  </Text>
+                </>
+              ) : null}
             </View>
-            <Text className="text-fg-primary text-3xl font-extrabold tracking-tight leading-9">
-              {t.heroPrefix}{' '}
-              <Text className="text-accent-600 tabular-nums">{regionCounts.all || '…'}</Text>
-              {t.heroSuffix}
+            <Text className="text-accent-600 text-2xs font-extrabold tabular-nums">
+              {sortedFiltered.length}건
             </Text>
-            <Text className="text-fg-secondary text-sm mt-2 leading-5">{t.subtitle}</Text>
           </View>
 
           {/* Inline search bar */}
-          <View className="px-5 pt-3">
+          <View className="px-5">
             <InlineSearchBar
               value={query}
               onChange={setQuery}

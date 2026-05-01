@@ -9,34 +9,76 @@ import {
   Droplet,
   HeartPulse,
   PillBottle,
+  Sigma,
   Wind,
 } from 'lucide-react-native';
+import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
+  ALL_CALC_DEFS,
   CALC_GROUPS,
   type CalcCategoryGroup,
   getCalc,
 } from '@/features/calc/registry';
+import { ALL_SCORE_DEFS } from '@/features/score/registry';
+import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 
 const GROUP_ICON: Record<string, React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>> = {
   drug_dosing: PillBottle,
   nephrology: Droplet,
   electrolytes: Beaker,
   pulmonary: Wind,
+  cardiology: HeartPulse,
   hepatology: Activity,
   neurology: Brain,
   pediatrics: HeartPulse,
+  critical_care: HeartPulse,
+  anesthesia: Sigma,
 };
 
 /**
- * Index of all clinical calculators, grouped by category.
- * Lives at /calc — entry from home tile + scores tab side button.
+ * /calc — 점수 + 계산기 통합 인덱스 (Round 28).
+ *
+ * 사용자 요청: "점수 계산기 모든 임상 관련 계산기에서 찾을 수 있도록".
+ * 검색바 → 점수 + 계산기 동시 필터.
  */
 export default function CalcIndexScreen() {
   const router = useRouter();
-  const total = CALC_GROUPS.reduce((acc, g) => acc + g.codes.length, 0);
+  const [query, setQuery] = useState('');
+
+  const totalCalcs = ALL_CALC_DEFS.length;
+  const totalScores = ALL_SCORE_DEFS.length;
+
+  const q = query.trim().toLowerCase();
+
+  const filteredScores = useMemo(() => {
+    if (!q) return ALL_SCORE_DEFS;
+    return ALL_SCORE_DEFS.filter((s) => {
+      const hay = [s.nameKo, s.nameEn, s.code].filter(Boolean).join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+  }, [q]);
+
+  const filteredCalcGroups = useMemo(() => {
+    if (!q) return CALC_GROUPS;
+    return CALC_GROUPS.map((g) => ({
+      ...g,
+      codes: g.codes.filter((c) => {
+        const def = getCalc(c);
+        if (!def) return false;
+        const hay = [def.nameKo, def.nameEn, def.description, def.formulaKo]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        return hay.includes(q);
+      }),
+    })).filter((g) => g.codes.length > 0);
+  }, [q]);
+
+  const showScoresSection = filteredScores.length > 0;
+  const showCalcGroups = filteredCalcGroups.length > 0;
 
   return (
     <View className="flex-1 bg-bg-primary">
@@ -54,36 +96,85 @@ export default function CalcIndexScreen() {
             </Pressable>
           </View>
 
-          {/* Hero */}
-          <View className="px-5 pt-2 pb-2">
-            <View className="bg-brand-50 self-start px-2.5 py-1 rounded-full mb-3 flex-row items-center">
+          {/* Compact header */}
+          <View className="px-5 pt-1 pb-2 flex-row items-center justify-between">
+            <View className="flex-row items-center">
               <Calculator size={11} color="#0F7575" strokeWidth={2.6} />
               <Text className="text-brand-700 text-2xs font-extrabold tracking-widest uppercase ml-1">
-                임상 계산기
+                점수 · 계산기
               </Text>
             </View>
-            <Text className="text-fg-primary text-3xl font-extrabold tracking-tight leading-9">
-              임상 계산기 <Text className="text-accent-600 tabular-nums">{total}</Text>개
-            </Text>
-            <Text className="text-fg-secondary text-sm mt-2 leading-5">
-              결과 = 숫자만. 권고/지시 문구는 표시하지 않습니다 (의료기기 회피 · spec §2.2).
+            <Text className="text-fg-tertiary text-2xs tabular-nums">
+              점수 {totalScores} · 계산기 {totalCalcs}
             </Text>
           </View>
 
-          {/* Groups */}
-          {CALC_GROUPS.map((group) => (
+          {/* Search */}
+          <View className="px-5 mt-2">
+            <InlineSearchBar
+              value={query}
+              onChange={setQuery}
+              placeholder="이름 / 약어 / 약물 / 공식 (Wells, qSOFA, CHA2DS2-VASc, BSA…)"
+              accessibilityLabel="점수 / 계산기 검색"
+            />
+          </View>
+
+          {/* 점수 (Round 28 — 통합) */}
+          {showScoresSection ? (
+            <View className="mt-5 px-5">
+              <View className="flex-row items-center mb-3">
+                <Sigma size={14} color="#8B95A1" strokeWidth={2.2} />
+                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                  임상 점수
+                </Text>
+                <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">
+                  · {filteredScores.length}개
+                </Text>
+              </View>
+              <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                {filteredScores.map((def, i) => (
+                  <Pressable
+                    key={def.code}
+                    onPress={() => router.push(`/scores/${def.code}`)}
+                    className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary ${
+                      i !== filteredScores.length - 1 ? 'border-b border-bg-tertiary' : ''
+                    }`}
+                  >
+                    <View className="flex-1 mr-2">
+                      <Text className="text-fg-primary text-base font-bold mb-0.5" numberOfLines={1}>
+                        {def.nameKo}
+                      </Text>
+                      <Text className="text-fg-tertiary text-2xs" numberOfLines={1}>
+                        {def.nameEn}
+                      </Text>
+                    </View>
+                    <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+                  </Pressable>
+                ))}
+              </View>
+            </View>
+          ) : null}
+
+          {/* Calculator groups */}
+          {filteredCalcGroups.map((group) => (
             <CalcGroup key={group.key} group={group} router={router} />
           ))}
 
+          {!showScoresSection && !showCalcGroups ? (
+            <View className="mx-5 mt-8 bg-bg-secondary rounded-2xl p-8 items-center">
+              <Text className="text-fg-tertiary text-sm">검색 결과 없음</Text>
+              <Text className="text-fg-tertiary text-2xs mt-2 text-center">
+                다른 키워드로 시도해보세요. 영문 약어 (Wells, qSOFA) 도 매칭.
+              </Text>
+            </View>
+          ) : null}
+
           {/* Disclaimer */}
-          <View className="mt-6 mx-5 bg-bg-secondary rounded-2xl p-5">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
-              사용 안내
-            </Text>
-            <Text className="text-fg-secondary text-sm leading-6">
-              모든 계산기는 교육·참고용. 실제 진료 판단은 임상의의 책임이며, 약물 처방·용량
-              조정 시 환자 상태(간기능·심부전·고령 등) 와 동시 복용 약을 반드시 고려해야
-              합니다. 점수형 위험도 평가(Wells, qSOFA, CURB-65 등)는 점수 탭(/scores)에서.
+          <View className="mt-6 mx-5 bg-bg-secondary rounded-2xl p-4">
+            <Text className="text-fg-tertiary text-2xs leading-5">
+              결과 = 숫자만. 모든 계산은 교육·참고용. 임상 판단은 환자 상태 (간/심/고령) 와 동시
+              복용 약 고려해야 함. 점수와 계산기 모두 출처 가이드라인 link 가 detail 화면에
+              있음.
             </Text>
           </View>
         </ScrollView>

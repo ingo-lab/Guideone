@@ -64,11 +64,8 @@ export default function CommunityScreen() {
   }, []);
 
   function onNotePress(n: CommunityNote) {
-    if (n.cardId) {
-      router.push(`/(tabs)/cards/${n.cardId}`);
-    } else if (n.guidelineId) {
-      router.push({ pathname: '/(tabs)/guidelines/[id]', params: { id: n.guidelineId } });
-    }
+    // Navigate to community detail (replies + linked card/guideline shortcut)
+    router.push({ pathname: '/(tabs)/community/[id]', params: { id: n.id } });
   }
 
   return (
@@ -285,6 +282,16 @@ export default function CommunityScreen() {
           </View>
         </ScrollView>
       </SafeAreaView>
+
+      {/* FAB — 글 작성 (Round 28) */}
+      <Pressable
+        onPress={() => router.push('/(tabs)/community/compose')}
+        className="absolute right-5 bottom-20 bg-accent-500 rounded-full w-14 h-14 items-center justify-center shadow-lg active:bg-accent-600"
+        accessibilityRole="button"
+        accessibilityLabel="새 노트 작성"
+      >
+        <Text className="text-white text-3xl font-extrabold leading-none">+</Text>
+      </Pressable>
 
       <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
         <Text className="text-fg-tertiary text-2xs text-center leading-4">

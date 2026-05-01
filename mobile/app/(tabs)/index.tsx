@@ -47,8 +47,8 @@ function useGreeting() {
 const QUICK_ACTIONS = [
   { emoji: '🩺', label: '증상으로', sub: '검색어 입력', href: '/search' },
   { emoji: '💊', label: '약 + 보험', sub: 'EDI·KDC', href: '/(tabs)/insurance' },
-  { emoji: '📊', label: '점수 계산', sub: 'Wells·qSOFA', href: '/scores' },
-  { emoji: '🧮', label: '계산기', sub: '27개', href: '/calc' },
+  { emoji: '🧮', label: '점수·계산기', sub: '27 + 점수', href: '/calc' },
+  { emoji: '🎓', label: '분과 준비', sub: '체크리스트', href: '/prepare' },
   { emoji: '📝', label: '케이스 메모', sub: '내 환자 기록', href: '/(tabs)/notes' },
   { emoji: '👥', label: '의국 노하우', sub: '병원별 팁', href: '/(tabs)/community' },
 ] as const;
