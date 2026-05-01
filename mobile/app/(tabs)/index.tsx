@@ -46,9 +46,11 @@ function useGreeting() {
 
 const QUICK_ACTIONS = [
   { emoji: '🩺', label: '증상으로', sub: '검색어 입력', href: '/search' },
-  { emoji: '💊', label: '약 + 보험', sub: 'EDI·KDC', href: '/search?docType=insurance' },
+  { emoji: '💊', label: '약 + 보험', sub: 'EDI·KDC', href: '/(tabs)/insurance' },
   { emoji: '📊', label: '점수 계산', sub: 'Wells·qSOFA', href: '/scores' },
-  { emoji: '🩻', label: '분과별 가이드라인', sub: '25개 catalog', href: '/(tabs)/guidelines' },
+  { emoji: '🧮', label: '계산기', sub: '27개', href: '/calc' },
+  { emoji: '📝', label: '케이스 메모', sub: '내 환자 기록', href: '/notes' },
+  { emoji: '👥', label: '의국 노하우', sub: '병원별 팁', href: '/community' },
 ] as const;
 
 const PEER_TRENDING = [
@@ -159,13 +161,13 @@ export default function HomeScreen() {
             <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
               빠른 진입
             </Text>
-            <View className="flex-row gap-3">
+            <View className="flex-row flex-wrap gap-2.5">
               {QUICK_ACTIONS.map((q) => (
                 <Link key={q.label} href={q.href as any} asChild>
-                  <Pressable className="flex-1 bg-white border border-bg-tertiary rounded-2xl py-4 px-2 items-center active:bg-bg-secondary shadow-sm">
-                    <Text className="text-3xl mb-1.5">{q.emoji}</Text>
-                    <Text className="text-fg-primary text-xs font-bold">{q.label}</Text>
-                    <Text className="text-fg-tertiary text-2xs mt-0.5">{q.sub}</Text>
+                  <Pressable className="bg-white border border-bg-tertiary rounded-2xl py-3.5 px-2 items-center active:bg-bg-secondary shadow-sm" style={{ flexBasis: '31%', flexGrow: 1 }}>
+                    <Text className="text-2xl mb-1">{q.emoji}</Text>
+                    <Text className="text-fg-primary text-xs font-bold" numberOfLines={1}>{q.label}</Text>
+                    <Text className="text-fg-tertiary text-2xs mt-0.5" numberOfLines={1}>{q.sub}</Text>
                   </Pressable>
                 </Link>
               ))}

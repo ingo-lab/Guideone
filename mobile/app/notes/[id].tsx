@@ -1,0 +1,283 @@
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import {
+  AlertCircle,
+  ChevronLeft,
+  Link2,
+  Save,
+  Trash2,
+} from 'lucide-react-native';
+import { useEffect, useMemo, useState } from 'react';
+import {
+  Alert,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { looksLikePhi, useCaseNotesStore, type CaseLink } from '@/stores/caseNotes';
+
+const SPECIALTY_OPTS = [
+  '내과', '순환기', '호흡기', '신장', '내분비', '감염', '소화기', '혈액종양',
+  '신경과', '응급', '중환자', '소아', '외과', '정신건강', '재활',
+];
+
+export default function NoteDetailScreen() {
+  const router = useRouter();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const note = useCaseNotesStore((s) => (id ? s.byId[id] : undefined));
+  const upsert = useCaseNotesStore((s) => s.upsert);
+  const remove = useCaseNotesStore((s) => s.remove);
+
+  const [title, setTitle] = useState('');
+  const [caseAlias, setCaseAlias] = useState('');
+  const [specialty, setSpecialty] = useState('');
+  const [body, setBody] = useState('');
+  const [dirty, setDirty] = useState(false);
+
+  useEffect(() => {
+    if (note) {
+      setTitle(note.title);
+      setCaseAlias(note.caseAlias ?? '');
+      setSpecialty(note.specialty ?? '');
+      setBody(note.body);
+    }
+  }, [note?.id]);
+
+  const phiRisk = useMemo(
+    () => looksLikePhi(`${caseAlias} ${body}`),
+    [caseAlias, body],
+  );
+
+  if (!id || !note) {
+    return (
+      <View className="flex-1 bg-bg-primary items-center justify-center">
+        <Text className="text-fg-tertiary">메모 없음</Text>
+        <Pressable onPress={() => router.back()} className="mt-4">
+          <Text className="text-accent-600">돌아가기</Text>
+        </Pressable>
+      </View>
+    );
+  }
+
+  function save() {
+    if (!id) return;
+    upsert({
+      id,
+      title: title.trim() || '제목 없음',
+      body,
+      caseAlias: caseAlias.trim() || undefined,
+      specialty: specialty.trim() || undefined,
+      links: note?.links ?? [],
+    });
+    setDirty(false);
+  }
+
+  function onChange<T>(setter: (v: T) => void) {
+    return (v: T) => {
+      setter(v);
+      setDirty(true);
+    };
+  }
+
+  function confirmDelete() {
+    Alert.alert('메모 삭제', '되돌릴 수 없어요. 정말 삭제할까요?', [
+      { text: '취소', style: 'cancel' },
+      {
+        text: '삭제',
+        style: 'destructive',
+        onPress: () => {
+          remove(id!);
+          router.back();
+        },
+      },
+    ]);
+  }
+
+  return (
+    <View className="flex-1 bg-bg-primary">
+      <Stack.Screen options={{ headerShown: false }} />
+      <SafeAreaView edges={['top']} className="flex-1">
+        <ScrollView contentContainerClassName="pb-32" showsVerticalScrollIndicator={false}>
+          {/* Header */}
+          <View className="flex-row items-center px-2 pt-1 pb-2">
+            <Pressable
+              onPress={() => {
+                if (dirty) save();
+                router.back();
+              }}
+              className="p-3 active:opacity-60"
+            >
+              <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
+            </Pressable>
+            <View className="flex-1" />
+            <Pressable
+              onPress={save}
+              disabled={!dirty}
+              className={`px-3 py-1.5 rounded-full mr-1 active:opacity-70 flex-row items-center ${
+                dirty ? 'bg-accent-500' : 'bg-bg-secondary'
+              }`}
+            >
+              <Save size={12} color={dirty ? '#FFFFFF' : '#8B95A1'} strokeWidth={2.4} />
+              <Text
+                className={`text-2xs font-extrabold ml-1 ${
+                  dirty ? 'text-white' : 'text-fg-tertiary'
+                }`}
+              >
+                {dirty ? '저장' : '저장됨'}
+              </Text>
+            </Pressable>
+            <Pressable onPress={confirmDelete} className="p-3 active:opacity-60">
+              <Trash2 size={18} color="#E11D48" strokeWidth={2.2} />
+            </Pressable>
+          </View>
+
+          {/* PHI warning */}
+          {phiRisk ? (
+            <View className="mx-5 mb-3 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 flex-row items-start">
+              <AlertCircle size={12} color="#E11D48" strokeWidth={2.4} className="mt-0.5" />
+              <Text className="text-rose-900 text-2xs leading-4 ml-1.5 flex-1">
+                개인정보 패턴 감지 — 이름/주민번호/병록번호 같은 식별자는 지워주세요.
+              </Text>
+            </View>
+          ) : null}
+
+          {/* Title */}
+          <View className="px-5">
+            <TextInput
+              value={title}
+              onChangeText={onChange(setTitle)}
+              placeholder="제목"
+              placeholderTextColor="#B0B8C1"
+              className="text-fg-primary text-2xl font-extrabold py-2"
+            />
+          </View>
+
+          {/* Case alias */}
+          <View className="px-5 mt-2">
+            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-1.5">
+              케이스 alias (식별자 X)
+            </Text>
+            <TextInput
+              value={caseAlias}
+              onChangeText={onChange(setCaseAlias)}
+              placeholder="예: M/61, 흉통 30분, ER"
+              placeholderTextColor="#B0B8C1"
+              className="bg-white border border-bg-tertiary rounded-xl px-3 py-2.5 text-fg-primary text-sm"
+            />
+          </View>
+
+          {/* Specialty */}
+          <View className="px-5 mt-3">
+            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-1.5">
+              분과
+            </Text>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerClassName="gap-2"
+            >
+              {SPECIALTY_OPTS.map((s) => {
+                const active = specialty === s;
+                return (
+                  <Pressable
+                    key={s}
+                    onPress={() => onChange(setSpecialty)(active ? '' : s)}
+                    className={`px-3 py-1.5 rounded-full active:opacity-80 ${
+                      active ? 'bg-fg-primary' : 'bg-white border border-bg-tertiary'
+                    }`}
+                  >
+                    <Text
+                      className={`text-2xs font-extrabold ${
+                        active ? 'text-white' : 'text-fg-secondary'
+                      }`}
+                    >
+                      {s}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </ScrollView>
+          </View>
+
+          {/* Body */}
+          <View className="px-5 mt-4">
+            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-1.5">
+              메모
+            </Text>
+            <TextInput
+              value={body}
+              onChangeText={onChange(setBody)}
+              placeholder={`자유 메모...
+
+V/S: ...
+주요 검사: ...
+DDx: ...
+Plan: ...
+
+(이름/주민번호 등 PHI 입력 금지)`}
+              placeholderTextColor="#B0B8C1"
+              multiline
+              textAlignVertical="top"
+              className="bg-white border border-bg-tertiary rounded-2xl px-4 py-3 text-fg-primary text-sm leading-6 min-h-[260px]"
+            />
+          </View>
+
+          {/* Linked items */}
+          {note.links.length > 0 ? (
+            <View className="mt-5 px-5">
+              <View className="flex-row items-center mb-2">
+                <Link2 size={12} color="#7A8497" strokeWidth={2.2} />
+                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                  연결 ({note.links.length})
+                </Text>
+              </View>
+              <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                {note.links.map((l, i) => (
+                  <Pressable
+                    key={`${l.kind}-${l.id}`}
+                    onPress={() => navigateToLink(router, l)}
+                    className={`px-4 py-3 active:bg-bg-secondary ${
+                      i < note.links.length - 1 ? 'border-b border-bg-tertiary' : ''
+                    }`}
+                  >
+                    <Text className="text-fg-tertiary text-2xs font-bold">
+                      {kindLabel(l.kind)}
+                    </Text>
+                    <Text className="text-fg-primary text-sm font-semibold mt-0.5">
+                      {l.label}
+                    </Text>
+                  </Pressable>
+                ))}
+              </View>
+            </View>
+          ) : null}
+
+          <Text className="text-fg-tertiary text-2xs text-center mt-6 px-8 leading-4">
+            메모는 디바이스에만 저장됩니다. Phase 2 에서 클라우드 동기화 (옵션) 추가 예정.
+          </Text>
+        </ScrollView>
+      </SafeAreaView>
+
+      <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
+        <Text className="text-fg-tertiary text-2xs text-center leading-4">
+          교육·참고용 · 진료 판단은 의료진의 책임입니다
+        </Text>
+      </View>
+    </View>
+  );
+}
+
+function kindLabel(k: CaseLink['kind']): string {
+  return { card: '카드', guideline: '가이드라인', score: '점수', calc: '계산기' }[k];
+}
+
+function navigateToLink(router: ReturnType<typeof useRouter>, l: CaseLink) {
+  if (l.kind === 'card') router.push(`/(tabs)/cards/${l.id}`);
+  else if (l.kind === 'guideline')
+    router.push({ pathname: '/(tabs)/guidelines/[id]', params: { id: l.id } });
+  else if (l.kind === 'score') router.push(`/scores/${l.id}`);
+  else if (l.kind === 'calc') router.push(`/calc/${l.id}`);
+}

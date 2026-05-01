@@ -22,6 +22,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { fetchCard, fetchCards } from '@/lib/api';
 import { useBookmarksStore } from '@/stores/bookmarks';
+import { CommunityNotes } from '@/ui/molecules/CommunityNotes';
 
 const REC_TONES: Record<string, { bg: string; text: string; dot: string; label: string }> = {
   'Class I': { bg: 'bg-rec-classI/10', text: 'text-rec-classI', dot: 'bg-rec-classI', label: 'CLASS I · 권고 등급' },
@@ -212,6 +213,11 @@ export default function CardDetailScreen() {
               </Pressable>
             </View>
           ) : null}
+
+          {/* Community notes (Round 25) — 의국 노하우 layer */}
+          <View className="mt-7 px-5">
+            <CommunityNotes cardId={card.id} />
+          </View>
 
           {/* Section index — descriptive titles only, no body content */}
           {allQ.data?.cards && allQ.data.cards.length > 0 ? (

@@ -1,0 +1,371 @@
+/**
+ * 의국 노하우 layer — Round 25.
+ *
+ * Phase 0: 로컬 demo notes — 학회 권고와 한국 임상 현실의 갭을 채우는
+ * 인턴/R1/Fellow/Attending 팁. 병원 카테고리 별 (Big5 / 대학병원 /
+ * 종합병원 / 권역응급 / 전문병원) 그룹핑 가능.
+ *
+ * Phase 1 (M5): Supabase 백엔드 + 의사 면허 인증 + 작성 권한.
+ * Phase 2 (M8): 댓글 + 즐겨찾기 collection 공유.
+ *
+ * 노트는 카드 ID 또는 가이드라인 ID 에 attach. UI 는 카드/가이드라인
+ * detail 화면 + 전용 /community 화면 + 홈 peek 으로 노출.
+ */
+
+export interface CommunityNote {
+  id: string;
+  cardId?: string;
+  guidelineId?: string;
+  segment: 'r1' | 'r2' | 'r3' | 'r4' | 'fellow' | 'attending';
+  hospitalAlias: string;
+  hospitalCategory: 'big5' | 'university' | 'general' | 'er' | 'specialty';
+  /** Specialty department alias for filter — 순환기/감염/응급 etc */
+  department?: string;
+  bodyKo: string;
+  upvotes: number;
+  createdAt: string;
+  kind: 'tip' | 'warning' | 'experience' | 'protocol';
+}
+
+export const HOSPITAL_CATEGORIES = {
+  big5: { labelKo: 'Big5', emoji: '🏥', desc: '서울아산·삼성·서울대·세브란스·서울성모' },
+  university: { labelKo: '대학병원', emoji: '🏫', desc: '수련병원' },
+  general: { labelKo: '종합병원', emoji: '🏨', desc: '300병상 이상' },
+  er: { labelKo: '권역응급', emoji: '🚑', desc: 'EMS centre' },
+  specialty: { labelKo: '전문병원', emoji: '🩺', desc: '단일 분야' },
+} as const;
+
+export const KIND_META = {
+  tip: { labelKo: '노하우', emoji: '💡', tone: 'bg-amber-50 text-amber-700' },
+  warning: { labelKo: '주의', emoji: '⚠️', tone: 'bg-rose-50 text-rose-700' },
+  experience: { labelKo: '사례', emoji: '📋', tone: 'bg-blue-50 text-blue-700' },
+  protocol: { labelKo: '프로토콜', emoji: '📐', tone: 'bg-violet-50 text-violet-700' },
+} as const;
+
+export const SEGMENT_LABELS: Record<CommunityNote['segment'], string> = {
+  r1: 'R1',
+  r2: 'R2',
+  r3: 'R3',
+  r4: 'R4',
+  fellow: 'Fellow',
+  attending: '전문의',
+};
+
+export const COMMUNITY_NOTES: CommunityNote[] = [
+  // ─────── STEMI / 순환기 ───────
+  {
+    id: 'note_stemi_door_to_balloon',
+    cardId: 'card_stemi_reperfusion',
+    segment: 'r3',
+    hospitalAlias: '서울 Big5 A',
+    hospitalCategory: 'big5',
+    department: '순환기',
+    kind: 'protocol',
+    bodyKo: '실제 D2B 90분 맞추려면 ER 도착 즉시 cath lab 콜이 핵심. STEMI alert 띄우고 동시에 ASA/P2Y12 loading 받으면 평균 70분에 들어감. 심전도-콜 사이 5분 이내 목표.',
+    upvotes: 42,
+    createdAt: '2026-04-25T10:00:00Z',
+  },
+  {
+    id: 'note_stemi_transfer',
+    cardId: 'card_stemi_reperfusion',
+    segment: 'attending',
+    hospitalAlias: '권역응급의료센터 G',
+    hospitalCategory: 'er',
+    department: '응급의학',
+    kind: 'tip',
+    bodyKo: 'PCI capable 병원까지 이송 120분 초과시 fibrinolytic 우선. heli vs ambulance 결정은 traffic + 거리. 전화로 cath lab 미리 콜 + EKG 사진 단톡 전송이 lifesaver.',
+    upvotes: 35,
+    createdAt: '2026-04-24T09:00:00Z',
+  },
+  {
+    id: 'note_stemi_initial',
+    cardId: 'card_stemi_initial_tx',
+    segment: 'r2',
+    hospitalAlias: '대학병원 B',
+    hospitalCategory: 'university',
+    department: '순환기',
+    kind: 'tip',
+    bodyKo: 'Aspirin 162-325 mg chewable 우선 (씹어 먹기). P2Y12는 ticagrelor 180 mg loading 이 mortality benefit. cath lab 갈 때 GI bleeding 과거력 확인 필수.',
+    upvotes: 19,
+    createdAt: '2026-04-22T11:00:00Z',
+  },
+
+  // ─────── Sepsis / 중환자 ───────
+  {
+    id: 'note_sepsis_lactate_recheck',
+    cardId: 'card_sepsis_initial_resus',
+    segment: 'r2',
+    hospitalAlias: '대학병원 C ICU',
+    hospitalCategory: 'university',
+    department: '중환자',
+    kind: 'protocol',
+    bodyKo: 'Lactate 4 이상이면 30 mL/kg 빨리 들어가도 재측정 2시간 후 필수. 우리 의국은 ABGA q2h + lactate trend 보면서 inotrope 시작 timing 잡음.',
+    upvotes: 28,
+    createdAt: '2026-04-20T14:30:00Z',
+  },
+  {
+    id: 'note_sepsis_abx_timing',
+    cardId: 'card_sepsis_empiric_abx',
+    segment: 'r3',
+    hospitalAlias: '서울 Big5 D',
+    hospitalCategory: 'big5',
+    department: '감염',
+    kind: 'tip',
+    bodyKo: '항생제 1시간 룰 — 우리는 ER 도착 시점이 아니라 sepsis "인지" 시점부터 카운트. blood culture 2 sets 먼저 빼고 즉시 broad spectrum.',
+    upvotes: 31,
+    createdAt: '2026-04-19T13:00:00Z',
+  },
+  {
+    id: 'note_sepsis_steroid_decision',
+    cardId: 'card_sepsis_caution_steroid',
+    segment: 'fellow',
+    hospitalAlias: '대학병원 E',
+    hospitalCategory: 'university',
+    department: '중환자',
+    kind: 'experience',
+    bodyKo: 'Hydrocortisone 200 mg/day는 Norepi > 0.25 mcg/kg/min 도달 후 고려. 너무 빨리 쓰면 hyperglycemia + 2차 감염 risk. ADRENAL trial 결과 기준.',
+    upvotes: 16,
+    createdAt: '2026-04-18T16:00:00Z',
+  },
+
+  // ─────── CAP / 호흡기 ───────
+  {
+    id: 'note_cap_curb65_judgment',
+    cardId: 'card_cap_severity',
+    segment: 'attending',
+    hospitalAlias: '지방 종합병원 F',
+    hospitalCategory: 'general',
+    department: '호흡기',
+    kind: 'experience',
+    bodyKo: 'CURB-65 점수만 보지 말고 노쇠 노인은 CURB-1 도 입원 고려. 최근 케이스 — 점수 0이었는데 식사 거부 + 와상으로 외래 보냈다가 48시간 만에 ARDS 로 옴. 환자 baseline 평가 + 가족 supervisor 여부 같이 봐야 함.',
+    upvotes: 51,
+    createdAt: '2026-04-18T09:15:00Z',
+  },
+  {
+    id: 'note_cap_atypical',
+    cardId: 'card_cap_inpatient_abx',
+    segment: 'r4',
+    hospitalAlias: '대학병원 H',
+    hospitalCategory: 'university',
+    department: '감염',
+    kind: 'tip',
+    bodyKo: 'Cefri + azithromycin이 전형. 단, atypical 의심 (Mycoplasma/Legionella) 시 단독 levofloxacin 가능. 우리 병원은 Legionella urine antigen 함께 돌림.',
+    upvotes: 22,
+    createdAt: '2026-04-17T10:00:00Z',
+  },
+
+  // ─────── T2DM / 내분비 ───────
+  {
+    id: 'note_t2dm_sglt2_dehydration',
+    cardId: 'card_t2dm_sglt2',
+    segment: 'fellow',
+    hospitalAlias: '내분비 전문병원 I',
+    hospitalCategory: 'specialty',
+    department: '내분비',
+    kind: 'warning',
+    bodyKo: 'SGLT2 시작 첫 1주 내 탈수/요로감염 증상 체크 강조. 노인은 처방시 가족분께 수분 섭취 강조 안 하면 1-2주 내 입원함. 우리 의국은 처방시 환자 phone consultation 1주 후 follow.',
+    upvotes: 38,
+    createdAt: '2026-04-15T11:00:00Z',
+  },
+  {
+    id: 'note_t2dm_glp1_titration',
+    cardId: 'card_t2dm_glp1',
+    segment: 'attending',
+    hospitalAlias: '대학병원 J',
+    hospitalCategory: 'university',
+    department: '내분비',
+    kind: 'protocol',
+    bodyKo: 'Semaglutide 0.25 → 0.5 → 1.0 mg 4주 간격 titration. nausea 심하면 다음 step skip 하지 말고 같은 용량 유지. 약 80% 환자가 GI 적응됨.',
+    upvotes: 24,
+    createdAt: '2026-04-14T12:00:00Z',
+  },
+  {
+    id: 'note_t2dm_initial',
+    cardId: 'card_t2dm_initial_tx',
+    segment: 'r1',
+    hospitalAlias: '대학병원 K',
+    hospitalCategory: 'university',
+    department: '내과',
+    kind: 'tip',
+    bodyKo: 'Metformin 500 mg bid 부터 시작 후 2주마다 증량. eGFR < 30 금기, 30-45 는 1000 mg/day 이하. CT 조영제 전후 48h hold.',
+    upvotes: 15,
+    createdAt: '2026-04-13T15:00:00Z',
+  },
+
+  // ─────── HTN / 고혈압 ───────
+  {
+    id: 'note_htn_morning_surge',
+    cardId: 'card_htn_target',
+    segment: 'r3',
+    hospitalAlias: '대학병원 L',
+    hospitalCategory: 'university',
+    department: '내과',
+    kind: 'tip',
+    bodyKo: '진료실 혈압만 믿지 말고 ABPM 한 번 해보기. 가면고혈압/백의고혈압 자주 발견됨. 24h 평균 < 130/80 목표. 노인은 너무 낮추면 fall risk.',
+    upvotes: 33,
+    createdAt: '2026-03-30T10:10:00Z',
+  },
+  {
+    id: 'note_htn_resistant_practical',
+    cardId: 'card_htn_resistant',
+    segment: 'fellow',
+    hospitalAlias: '서울 Big5 M',
+    hospitalCategory: 'big5',
+    department: '순환기',
+    kind: 'experience',
+    bodyKo: 'Spironolactone 25 mg 추가 전에 처방 순응도 / 식이 / 알코올 체크 필수. 진짜 저항성은 5-10%. PA screening (aldo/renin ratio) 한번씩.',
+    upvotes: 27,
+    createdAt: '2026-03-28T11:30:00Z',
+  },
+
+  // ─────── AF / 부정맥 ───────
+  {
+    id: 'note_af_doac_renal',
+    cardId: 'card_af_anticoag',
+    segment: 'r4',
+    hospitalAlias: '대학병원 N',
+    hospitalCategory: 'university',
+    department: '순환기',
+    kind: 'protocol',
+    bodyKo: 'CrCl < 30 일 때 Apixaban 2.5 mg bid 로 감량. Edoxaban 은 CrCl 15-50 에서 30 mg qd. 외래 처방시 신기능 매번 체크해야 보험 조정 안 걸림.',
+    upvotes: 31,
+    createdAt: '2026-04-12T16:45:00Z',
+  },
+  {
+    id: 'note_af_rate_control',
+    cardId: 'card_af_rate_rhythm',
+    segment: 'attending',
+    hospitalAlias: '서울 Big5 O',
+    hospitalCategory: 'big5',
+    department: '순환기',
+    kind: 'tip',
+    bodyKo: 'Rate control 우선 시도 (HR < 110). symptom 지속 또는 LV dysfunction 있으면 rhythm. 첫 발견 AF는 4주 anticoag 후 cardioversion 고려.',
+    upvotes: 19,
+    createdAt: '2026-04-11T14:00:00Z',
+  },
+
+  // ─────── PE ───────
+  {
+    id: 'note_pe_wells_practical',
+    cardId: 'card_pe_pretest',
+    segment: 'r2',
+    hospitalAlias: '권역응급의료센터 P',
+    hospitalCategory: 'er',
+    department: '응급의학',
+    kind: 'tip',
+    bodyKo: 'Wells score 4점 이상이면 D-dimer 무시하고 바로 CTPA. 점수 0-1 + age-adjusted D-dimer 음성 = PE rule out 가능 (PERC 만족 시).',
+    upvotes: 28,
+    createdAt: '2026-04-10T08:30:00Z',
+  },
+  {
+    id: 'note_pe_doac_choice',
+    cardId: 'card_pe_anticoag',
+    segment: 'fellow',
+    hospitalAlias: '대학병원 Q',
+    hospitalCategory: 'university',
+    department: '순환기',
+    kind: 'tip',
+    bodyKo: 'Apixaban or rivaroxaban 가 standard. 첫 7-21일은 high-dose lead-in (apix 10mg bid x 7d, riva 15mg bid x 21d). 그 후 standard dose.',
+    upvotes: 21,
+    createdAt: '2026-04-09T13:00:00Z',
+  },
+
+  // ─────── COPD ───────
+  {
+    id: 'note_copd_steroid_taper',
+    cardId: 'card_copd_aecopd_steroid',
+    segment: 'attending',
+    hospitalAlias: '대학병원 R',
+    hospitalCategory: 'university',
+    department: '호흡기',
+    kind: 'experience',
+    bodyKo: 'Prednisolone 40 mg × 5일 추천이지만 과거 long-term steroid 환자는 10일 + taper 가 안전. 발작 재발률 다름.',
+    upvotes: 18,
+    createdAt: '2026-04-05T13:20:00Z',
+  },
+  {
+    id: 'note_copd_oxygen_target',
+    cardId: 'card_copd_aecopd_o2',
+    segment: 'r2',
+    hospitalAlias: '권역응급의료센터 S',
+    hospitalCategory: 'er',
+    department: '응급의학',
+    kind: 'warning',
+    bodyKo: 'COPD AECOPD에 O2 100% 풀 주면 CO2 retention. 88-92% target nasal 2L 정도. NIPPV (BiPAP) 적극 고려.',
+    upvotes: 25,
+    createdAt: '2026-04-04T11:00:00Z',
+  },
+
+  // ─────── Stroke ───────
+  {
+    id: 'note_stroke_tnk',
+    cardId: 'card_stroke_tpa',
+    segment: 'fellow',
+    hospitalAlias: '서울 Big5 T',
+    hospitalCategory: 'big5',
+    department: '신경과',
+    kind: 'experience',
+    bodyKo: 'Tenecteplase (TNK) 가 alteplase 보다 bolus 1회로 끝나서 transfer 가는 시간 절약됨. 대형병원 있는 권역응급의료센터부터 도입 중.',
+    upvotes: 22,
+    createdAt: '2026-04-02T19:00:00Z',
+  },
+  {
+    id: 'note_stroke_window',
+    cardId: 'card_stroke_window',
+    segment: 'r3',
+    hospitalAlias: '대학병원 U',
+    hospitalCategory: 'university',
+    department: '신경과',
+    kind: 'tip',
+    bodyKo: 'Last known well — 환자 본인 불가능하면 가족/목격자 확인. wake-up stroke는 MRI DWI/FLAIR mismatch로 5h 까지 IV thrombolysis 가능 (WAKE-UP trial).',
+    upvotes: 17,
+    createdAt: '2026-04-01T10:00:00Z',
+  },
+
+  // ─────── 가이드라인 attached (specialty notes) ───────
+  {
+    id: 'note_gl_kshs_practical',
+    guidelineId: 'C01',
+    segment: 'attending',
+    hospitalAlias: '대한고혈압학회 회원',
+    hospitalCategory: 'specialty',
+    department: '순환기',
+    kind: 'tip',
+    bodyKo: 'KSHS 2022는 ACC/AHA 보다 conservative — < 140/90 1차. 65세 이상 frail 노인은 SBP 130-140 권장. 가이드라인 표 4.2 참고.',
+    upvotes: 14,
+    createdAt: '2026-04-26T09:00:00Z',
+  },
+  {
+    id: 'note_gl_dm_practical',
+    guidelineId: 'gl_t2dm_kda_2023',
+    segment: 'fellow',
+    hospitalAlias: '대학병원 J',
+    hospitalCategory: 'university',
+    department: '내분비',
+    kind: 'tip',
+    bodyKo: 'KDA 2023은 metformin first지만 ASCVD 또는 HF 동반시 SGLT2/GLP-1 우선 권장. 보험 급여는 metformin 사용 후 고려.',
+    upvotes: 11,
+    createdAt: '2026-04-23T15:00:00Z',
+  },
+];
+
+export function notesForCard(cardId: string): CommunityNote[] {
+  return COMMUNITY_NOTES.filter((n) => n.cardId === cardId).sort(
+    (a, b) => b.upvotes - a.upvotes,
+  );
+}
+
+export function notesForGuideline(guidelineId: string): CommunityNote[] {
+  return COMMUNITY_NOTES.filter((n) => n.guidelineId === guidelineId).sort(
+    (a, b) => b.upvotes - a.upvotes,
+  );
+}
+
+export function notesByHospitalCategory(
+  cat: CommunityNote['hospitalCategory'] | 'all',
+): CommunityNote[] {
+  if (cat === 'all') return [...COMMUNITY_NOTES].sort((a, b) => b.upvotes - a.upvotes);
+  return COMMUNITY_NOTES.filter((n) => n.hospitalCategory === cat).sort(
+    (a, b) => b.upvotes - a.upvotes,
+  );
+}

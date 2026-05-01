@@ -13,6 +13,7 @@ import {
   Sparkles,
   Stethoscope,
   TrendingUp,
+  Users,
   Wind,
 } from 'lucide-react-native';
 import { useMemo } from 'react';
@@ -354,6 +355,42 @@ export default function ExploreScreen() {
                 </Pressable>
               ))}
             </View>
+          </View>
+
+          {/* 의국 노하우 (Round 25) — community 진입점 */}
+          <View className="mt-8 px-5">
+            <View className="flex-row items-center justify-between mb-3">
+              <View className="flex-row items-center">
+                <Users size={12} color="#7A8497" strokeWidth={2} />
+                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                  의국 노하우
+                </Text>
+              </View>
+              <Pressable
+                onPress={() => router.push('/community' as never)}
+                className="active:opacity-60 flex-row items-center"
+              >
+                <Text className="text-accent-600 text-2xs font-bold">전체 보기</Text>
+                <ChevronRight size={12} color="#059669" strokeWidth={2.6} />
+              </Pressable>
+            </View>
+            <Pressable
+              onPress={() => router.push('/community' as never)}
+              className="bg-white border border-bg-tertiary rounded-2xl p-4 flex-row items-center active:bg-bg-secondary shadow-sm"
+            >
+              <View className="w-10 h-10 rounded-full bg-amber-50 items-center justify-center mr-3">
+                <Users size={18} color="#D97706" strokeWidth={2.2} />
+              </View>
+              <View className="flex-1">
+                <Text className="text-fg-primary text-sm font-extrabold">
+                  학회 권고 + 한국 임상 노하우
+                </Text>
+                <Text className="text-fg-tertiary text-2xs mt-0.5">
+                  Big5 / 대학병원 / 권역응급 — 병원별 필터
+                </Text>
+              </View>
+              <ChevronRight size={14} color="#8B95A1" strokeWidth={2.4} />
+            </Pressable>
           </View>
 
           {/* 임상 연구 (Round 18) — easyPubMedicine 패턴 진입점 */}

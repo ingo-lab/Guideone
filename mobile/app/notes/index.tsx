@@ -1,0 +1,213 @@
+import { Stack, useRouter } from 'expo-router';
+import {
+  ChevronLeft,
+  ChevronRight,
+  FileText,
+  NotebookPen,
+  Plus,
+  Sparkles,
+} from 'lucide-react-native';
+import { useMemo } from 'react';
+import { Pressable, ScrollView, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { newCaseNoteId, useCaseNotesStore, type CaseNote } from '@/stores/caseNotes';
+
+/**
+ * /notes — 환자 케이스 메모/필기 list screen.
+ *
+ * 디바이스 로컬 저장. 케이스 alias + 자유 텍스트 + 카드/가이드라인 link.
+ * Phase 2 에서 손글씨 (canvas) 추가 예정.
+ */
+
+function shortDate(iso: string): string {
+  const d = new Date(iso);
+  const now = new Date();
+  const sameDay =
+    d.getFullYear() === now.getFullYear() &&
+    d.getMonth() === now.getMonth() &&
+    d.getDate() === now.getDate();
+  if (sameDay) {
+    return `오늘 ${d.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}`;
+  }
+  const diffDays = Math.floor((now.getTime() - d.getTime()) / 86400000);
+  if (diffDays < 7) return `${diffDays}일 전`;
+  return d.toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' });
+}
+
+export default function NotesIndexScreen() {
+  const router = useRouter();
+  // Subscribe to the byId map (stable ref) and derive the sorted list in
+  // the component — selectors that return new arrays on every call cause
+  // infinite re-render under Zustand (React error #185).
+  const byId = useCaseNotesStore((s) => s.byId);
+  const upsert = useCaseNotesStore((s) => s.upsert);
+  const notes = useMemo(
+    () =>
+      Object.values(byId).sort(
+        (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
+      ),
+    [byId],
+  );
+
+  function createBlank() {
+    const id = newCaseNoteId();
+    upsert({
+      id,
+      title: '새 메모',
+      body: '',
+      links: [],
+    });
+    router.push(`/notes/${id}`);
+  }
+
+  return (
+    <View className="flex-1 bg-bg-primary">
+      <Stack.Screen options={{ headerShown: false }} />
+      <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+        <ScrollView contentContainerClassName="pb-32" showsVerticalScrollIndicator={false}>
+          {/* Header */}
+          <View className="flex-row items-center px-2 pt-1 pb-3">
+            <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
+              <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
+            </Pressable>
+            <Text className="text-fg-primary text-base font-extrabold ml-1">케이스 메모</Text>
+            <View className="flex-1" />
+          </View>
+
+          {/* Hero */}
+          <View className="px-5 pb-2">
+            <View className="flex-row items-center mb-3">
+              <NotebookPen size={12} color="#0F7575" strokeWidth={2.4} />
+              <Text className="text-brand-700 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                디바이스 로컬 저장
+              </Text>
+            </View>
+            <Text className="text-fg-primary text-2xl font-extrabold tracking-tight leading-8">
+              만난 케이스를 메모로
+            </Text>
+            <Text className="text-fg-secondary text-sm mt-1.5 leading-5">
+              자유 텍스트 + 카드/가이드라인/계산기 링크. PHI(이름·주민번호 등)는 입력 X.
+            </Text>
+          </View>
+
+          {/* Create button */}
+          <View className="px-5 mt-4">
+            <Pressable
+              onPress={createBlank}
+              className="bg-accent-500 rounded-2xl px-5 py-4 flex-row items-center justify-center active:opacity-90 shadow-sm"
+              accessibilityRole="button"
+              accessibilityLabel="새 메모 작성"
+            >
+              <Plus size={16} color="#FFFFFF" strokeWidth={2.4} />
+              <Text className="text-white text-sm font-extrabold ml-2">새 메모 작성</Text>
+            </Pressable>
+          </View>
+
+          {/* Notes list */}
+          <View className="mt-5 px-5">
+            <View className="flex-row items-center justify-between mb-3">
+              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase">
+                내 메모 {notes.length}건
+              </Text>
+              {notes.length > 0 ? (
+                <View className="flex-row items-center">
+                  <Sparkles size={10} color="#7A8497" strokeWidth={2} />
+                  <Text className="text-fg-tertiary text-2xs ml-1">최근 수정 순</Text>
+                </View>
+              ) : null}
+            </View>
+
+            {notes.length === 0 ? (
+              <View className="bg-bg-secondary rounded-2xl p-8 items-center">
+                <View className="w-12 h-12 rounded-full bg-white items-center justify-center mb-3">
+                  <FileText size={20} color="#8B95A1" strokeWidth={2} />
+                </View>
+                <Text className="text-fg-primary text-sm font-extrabold">아직 메모가 없어요</Text>
+                <Text className="text-fg-tertiary text-2xs mt-1.5 text-center leading-5">
+                  처음 만난 케이스 — alias / V/S / 진단 / Plan 을{'\n'}
+                  자유롭게 적어보세요.
+                </Text>
+              </View>
+            ) : (
+              <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                {notes.map((note, i) => (
+                  <NoteRow
+                    key={note.id}
+                    note={note}
+                    isLast={i === notes.length - 1}
+                    onPress={() => router.push(`/notes/${note.id}`)}
+                  />
+                ))}
+              </View>
+            )}
+          </View>
+
+          {/* Privacy note */}
+          <View className="mt-6 mx-5 bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3">
+            <Text className="text-amber-900 text-2xs font-bold mb-1">
+              PHI(개인정보) 입력 비권장
+            </Text>
+            <Text className="text-amber-800 text-2xs leading-5">
+              이름·주민번호·병록번호·날짜 등은 적지 마세요. 케이스 alias (예: M/61, 흉통)
+              형식으로만 작성하세요. 메모는 디바이스에만 저장됩니다.
+            </Text>
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+
+      <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
+        <Text className="text-fg-tertiary text-2xs text-center leading-4">
+          교육·참고용 · 진료 판단은 의료진의 책임입니다
+        </Text>
+      </View>
+    </View>
+  );
+}
+
+function NoteRow({
+  note,
+  isLast,
+  onPress,
+}: {
+  note: CaseNote;
+  isLast: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      onPress={onPress}
+      className={`px-4 py-3.5 active:bg-bg-secondary ${
+        !isLast ? 'border-b border-bg-tertiary' : ''
+      }`}
+    >
+      <View className="flex-row items-center mb-1 gap-2 flex-wrap">
+        {note.caseAlias ? (
+          <View className="bg-bg-secondary px-2 py-0.5 rounded-md">
+            <Text className="text-fg-secondary text-2xs font-bold">{note.caseAlias}</Text>
+          </View>
+        ) : null}
+        {note.specialty ? (
+          <Text className="text-brand-700 text-2xs font-extrabold">{note.specialty}</Text>
+        ) : null}
+        <Text className="text-fg-tertiary text-2xs">{shortDate(note.updatedAt)}</Text>
+      </View>
+      <Text className="text-fg-primary text-base font-bold leading-5" numberOfLines={1}>
+        {note.title || '제목 없음'}
+      </Text>
+      {note.body ? (
+        <Text className="text-fg-tertiary text-xs mt-1 leading-5" numberOfLines={2}>
+          {note.body}
+        </Text>
+      ) : null}
+      {note.links.length > 0 ? (
+        <View className="flex-row items-center mt-1.5 gap-1.5">
+          <Text className="text-accent-600 text-2xs font-bold">🔗 {note.links.length}건 연결</Text>
+        </View>
+      ) : null}
+      <View className="absolute right-3 top-1/2 -mt-2">
+        <ChevronRight size={14} color="#8B95A1" strokeWidth={2.2} />
+      </View>
+    </Pressable>
+  );
+}

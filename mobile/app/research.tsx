@@ -50,7 +50,7 @@ export default function ResearchScreen() {
   const params = useLocalSearchParams<{ cat?: string; topic?: string; q?: string }>();
 
   const initialCat = params.cat || 'cardiology';
-  const initialTopic = params.topic ? getTopic(params.topic) : null;
+  const initialTopic = params.topic ? (getTopic(params.topic) ?? null) : null;
 
   const [activeCat, setActiveCat] = useState<string>(initialCat);
   const [activeTopic, setActiveTopic] = useState<ResearchTopic | null>(initialTopic);

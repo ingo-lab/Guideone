@@ -15,6 +15,7 @@ import {
   Paperclip,
   Search,
   Stethoscope,
+  Users,
   Workflow,
 } from 'lucide-react-native';
 import { useMemo } from 'react';
@@ -37,6 +38,7 @@ import {
 } from '@/lib/research';
 import { useNotificationsStore } from '@/stores/notifications';
 import { useSettingsStore } from '@/stores/settings';
+import { CommunityNotes } from '@/ui/molecules/CommunityNotes';
 import { GuidelineAssets } from '@/ui/molecules/GuidelineAssets';
 import { GuidelineReader } from '@/ui/molecules/GuidelineReader';
 import { PubMedList } from '@/ui/molecules/PubMedList';
@@ -368,6 +370,17 @@ export default function GuidelineDetailScreen() {
                 </View>
               </View>
             </View>
+          </View>
+
+          {/* Section 2.4: 의국 노하우 (Round 25) */}
+          <View className="mx-5 mb-5">
+            <View className="flex-row items-center mb-2">
+              <Users size={14} color="#8B95A1" strokeWidth={2.4} />
+              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                의국 노하우
+              </Text>
+            </View>
+            <CommunityNotes guidelineId={guideline.id} />
           </View>
 
           {/* Section 2.5: 관련 자료 (Round 23) — PDF / fact sheet / drive */}

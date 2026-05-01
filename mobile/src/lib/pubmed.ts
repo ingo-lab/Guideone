@@ -63,22 +63,22 @@ interface ESearchResponse {
   };
 }
 
+interface ESummaryEntry {
+  uid?: string;
+  pubdate?: string;
+  epubdate?: string;
+  source?: string;
+  authors?: { name: string }[];
+  title?: string;
+  volume?: string;
+  issue?: string;
+  pages?: string;
+  articleids?: { idtype: string; value: string }[];
+}
+
+// Separate the index-signature dict from the meta `uids` to keep TS strict happy
 interface ESummaryResult {
-  result: {
-    [pmid: string]: {
-      uid?: string;
-      pubdate?: string;
-      epubdate?: string;
-      source?: string;
-      authors?: { name: string }[];
-      title?: string;
-      volume?: string;
-      issue?: string;
-      pages?: string;
-      articleids?: { idtype: string; value: string }[];
-    };
-    uids?: string[];
-  };
+  result: { [pmid: string]: ESummaryEntry } & { uids?: string[] };
 }
 
 async function request<T>(url: string, signal?: AbortSignal): Promise<T> {
