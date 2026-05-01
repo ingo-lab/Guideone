@@ -40,12 +40,40 @@ MIN_PAGE_CHARS = 50
 MAX_PAGES = 200  # cap for very large PDFs (text extraction can be slow)
 MAX_SECTION_CHARS = 8000
 
-# Heading patterns — Korean clinical guidelines are heterogeneous; match
-# broadly: numeric chapter "1.", "1장", "Chapter 1", "Section 2" plus
-# capitalised standalone short lines.
+# Round 28: stricter heading patterns — drop reference/author/citation noise.
+# Only match lines that look like clinical guideline section markers.
 HEADING_PATTERNS = [
-    re.compile(r"^\s*(?:[제]?\s*\d{1,2}\s*[\.\)장]|Chapter\s+\d+|Section\s+\d+)\s+(.{2,80})$"),
-    re.compile(r"^\s*([제]?\s*\d{1,2}[\.\)\-]\s*[가-힣A-Za-z][\w\s\-,()/]{2,80})$"),
+    # 제 1 장 / 제 1 절 / 제 1 부
+    re.compile(r"^\s*제\s*\d{1,2}\s*[장절부편]\s+(.{2,80})$"),
+    # 1. / 1) / 1.1 / 1.1.1 numbered headings
+    re.compile(r"^\s*\d{1,2}(?:\.\d{1,2}){0,2}[\.\)]\s+([가-힣A-Z][^.,;]{2,80})$"),
+    # Chapter N / Section N / Part N
+    re.compile(r"^\s*(?:Chapter|Section|Part|Appendix)\s+\d+[\.\:\-\s]\s*(.{2,80})$", re.IGNORECASE),
+    # Korean standalone clinical-section keywords
+    re.compile(
+        r"^\s*((?:서론|머리말|개요|배경|진단|치료|예방|관리|평가|권고|"
+        r"권고요약|핵심권고|알고리즘|약물요법|비약물요법|추적관찰|"
+        r"합병증|특수상황|결론|요약|부록|참고문헌)[^.,;]{0,60})\s*$"
+    ),
+]
+
+# Negative filter — line that LOOKS like a reference or author entry.
+# Drop these even if they pass HEADING_PATTERNS.
+REFERENCE_NOISE = [
+    # "Lee J, Kim DY, ..." citation author list
+    re.compile(r"^[A-Z][a-z]+\s+[A-Z]{1,3}(?:,\s*[A-Z][a-z]+\s+[A-Z]{1,3}){1,}"),
+    # "한글이름 Initials, ..." mixed Korean-English citation
+    re.compile(r"^[가-힣]{2,4}\s+[A-Z]{1,3},"),
+    # Journal cite: "J Clin Med. 2024;48(2):123-130"
+    re.compile(r"\b\d{4};\d+\(\d+\)"),
+    re.compile(r"\bdoi:\s*10\.\d+", re.IGNORECASE),
+    # "Vol. N, No. M" or "p.NN-NN"
+    re.compile(r"\bVol\.?\s*\d+", re.IGNORECASE),
+    re.compile(r"\bpp?\.\s*\d+\-\d+", re.IGNORECASE),
+    # ISSN / ISBN
+    re.compile(r"\b(?:e?ISSN|ISBN)\s*\d", re.IGNORECASE),
+    # Lines that are >70% lowercase (citation body) — reject if contains et al
+    re.compile(r"\bet al\.?", re.IGNORECASE),
 ]
 
 
@@ -104,15 +132,30 @@ def clean_line(s: str) -> str:
 
 
 def is_heading_line(line: str) -> str | None:
-    """Return the heading text (without numeric prefix) if line looks like one."""
+    """Return the heading text (without numeric prefix) if line looks like one.
+
+    Stricter than before — rejects lines that match reference/citation patterns
+    even if they syntactically pass the heading regex (Round 28).
+    """
     if len(line) < 3 or len(line) > 120:
         return None
     if line.endswith(".") or line.endswith(","):
         return None
+    # Reject obvious citation noise
+    for noise in REFERENCE_NOISE:
+        if noise.search(line):
+            return None
     for pat in HEADING_PATTERNS:
         m = pat.match(line)
         if m:
-            return m.group(1).strip()
+            head = m.group(1).strip()
+            # Final check: heading shouldn't be > 50% lowercase letters (citation body)
+            letters = [c for c in head if c.isalpha()]
+            if letters:
+                lower_pct = sum(1 for c in letters if c.islower()) / len(letters)
+                if lower_pct > 0.7 and len(head) > 25:
+                    return None
+            return head
     return None
 
 

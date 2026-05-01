@@ -9,11 +9,18 @@ import {
   FileText,
   Globe,
   List,
+  Search as SearchIcon,
+  X,
 } from 'lucide-react-native';
-import { createElement, useState } from 'react';
-import { ActivityIndicator, Platform, Pressable, Text, View } from 'react-native';
+import { createElement, useMemo, useState } from 'react';
+import { ActivityIndicator, Platform, Pressable, Text, TextInput, View } from 'react-native';
 
 import { fetchGuidelineBody, type GuidelineBodyDoc } from '@/lib/guidelineBody';
+import {
+  assetAbsoluteUrl,
+  fetchGuidelineAssets,
+  type GuidelineAssetItem,
+} from '@/lib/api';
 
 interface Props {
   guidelineId: string;
@@ -82,27 +89,12 @@ export function GuidelineReader({ guidelineId, fallbackUrl, copy }: Props) {
 
   if (data.kind === 'body') {
     return (
-      <View>
-        <BodyHeader
-          status={data.body._status}
-          source={data.official_url}
-          publisher={data.body.publisher}
-          copy={copy}
-        />
-        <BodySections body={data.body} />
-        {data.official_url ? (
-          <Pressable
-            onPress={() => Linking.openURL(data.official_url!)}
-            className="mt-3 bg-bg-secondary rounded-xl px-4 py-3 flex-row items-center justify-center active:opacity-80"
-          >
-            <Globe size={13} color="#0F7575" strokeWidth={2.4} />
-            <Text className="text-brand-700 text-xs font-extrabold ml-1.5">
-              {copy.openExternal}
-            </Text>
-            <ExternalLink size={11} color="#0F7575" strokeWidth={2.4} />
-          </Pressable>
-        ) : null}
-      </View>
+      <BodyShell
+        body={data.body}
+        guidelineId={guidelineId}
+        officialUrl={data.official_url}
+        copy={copy}
+      />
     );
   }
 
@@ -148,18 +140,190 @@ function BodyHeader({
 }
 
 /**
+ * BodyShell — Round 28: PDF 토글 + 본문 검색 wrapper.
+ *
+ * View modes:
+ *  - 'sections' (default): collapsible accordion
+ *  - 'pdf': 다운로드된 원본 PDF (web iframe; native = open external)
+ *
+ * 검색어 입력 시 sections를 필터해 매치된 섹션만 펼침.
+ */
+function BodyShell({
+  body,
+  guidelineId,
+  officialUrl,
+  copy,
+}: {
+  body: GuidelineBodyDoc;
+  guidelineId: string;
+  officialUrl?: string;
+  copy: Props['copy'];
+}) {
+  const [view, setView] = useState<'sections' | 'pdf'>('sections');
+  const [query, setQuery] = useState('');
+
+  const assetsQ = useQuery({
+    queryKey: ['guideline-assets', guidelineId],
+    queryFn: () => fetchGuidelineAssets(guidelineId),
+    staleTime: 10 * 60_000,
+    retry: 1,
+  });
+
+  // Pick first downloaded PDF as the "원본"
+  const mainPdf: GuidelineAssetItem | undefined = useMemo(() => {
+    const items = assetsQ.data?.items ?? [];
+    return items.find((i) => i.downloaded && i.local_url);
+  }, [assetsQ.data]);
+
+  const pdfUrl = mainPdf?.local_url ? assetAbsoluteUrl(mainPdf.local_url) : null;
+
+  return (
+    <View>
+      {/* Toolbar — view toggle + search */}
+      <View className="flex-row items-center gap-2 mb-3">
+        <View className="flex-row bg-bg-secondary rounded-full p-0.5">
+          <Pressable
+            onPress={() => setView('sections')}
+            className={`px-3 py-1.5 rounded-full ${
+              view === 'sections' ? 'bg-white shadow-sm' : ''
+            }`}
+            accessibilityRole="button"
+            accessibilityState={{ selected: view === 'sections' }}
+          >
+            <Text
+              className={`text-2xs font-extrabold ${
+                view === 'sections' ? 'text-fg-primary' : 'text-fg-tertiary'
+              }`}
+            >
+              섹션
+            </Text>
+          </Pressable>
+          <Pressable
+            onPress={() => pdfUrl && setView('pdf')}
+            disabled={!pdfUrl}
+            className={`px-3 py-1.5 rounded-full ${
+              view === 'pdf' ? 'bg-white shadow-sm' : ''
+            } ${!pdfUrl ? 'opacity-40' : ''}`}
+            accessibilityRole="button"
+            accessibilityState={{ selected: view === 'pdf', disabled: !pdfUrl }}
+          >
+            <Text
+              className={`text-2xs font-extrabold ${
+                view === 'pdf' ? 'text-fg-primary' : 'text-fg-tertiary'
+              }`}
+            >
+              원본 PDF
+            </Text>
+          </Pressable>
+        </View>
+        {view === 'sections' ? (
+          <View className="flex-1 bg-white border border-bg-tertiary rounded-full px-3 py-1.5 flex-row items-center">
+            <SearchIcon size={12} color="#8B95A1" strokeWidth={2.2} />
+            <TextInput
+              value={query}
+              onChangeText={setQuery}
+              placeholder="본문 검색"
+              placeholderTextColor="#B0B8C1"
+              className="flex-1 text-fg-primary text-xs ml-1.5 py-0"
+              accessibilityLabel="가이드라인 본문 검색"
+            />
+            {query ? (
+              <Pressable onPress={() => setQuery('')} className="active:opacity-60">
+                <X size={11} color="#8B95A1" strokeWidth={2.2} />
+              </Pressable>
+            ) : null}
+          </View>
+        ) : null}
+      </View>
+
+      <BodyHeader
+        status={body._status}
+        source={officialUrl}
+        publisher={body.publisher}
+        copy={copy}
+      />
+
+      {view === 'pdf' && pdfUrl ? (
+        <PdfView url={pdfUrl} fallback={officialUrl} />
+      ) : (
+        <BodySections body={body} query={query} />
+      )}
+
+      {officialUrl ? (
+        <Pressable
+          onPress={() => Linking.openURL(officialUrl)}
+          className="mt-3 bg-bg-secondary rounded-xl px-4 py-3 flex-row items-center justify-center active:opacity-80"
+        >
+          <Globe size={13} color="#0F7575" strokeWidth={2.4} />
+          <Text className="text-brand-700 text-xs font-extrabold ml-1.5">
+            {copy.openExternal}
+          </Text>
+          <ExternalLink size={11} color="#0F7575" strokeWidth={2.4} />
+        </Pressable>
+      ) : null}
+    </View>
+  );
+}
+
+function PdfView({ url, fallback }: { url: string; fallback?: string }) {
+  if (Platform.OS === 'web') {
+    return (
+      <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden" style={{ height: 600 }}>
+        {createElement('iframe', {
+          src: url,
+          style: { width: '100%', height: '100%', border: 'none' },
+          title: 'Guideline PDF',
+        })}
+      </View>
+    );
+  }
+  // Native: tap to open in system PDF viewer (avoid bundling react-native-pdf)
+  return (
+    <Pressable
+      onPress={() => Linking.openURL(url)}
+      className="bg-white border border-bg-tertiary rounded-2xl p-6 items-center active:opacity-80"
+    >
+      <FileText size={28} color="#0F7575" strokeWidth={2.2} />
+      <Text className="text-fg-primary text-sm font-extrabold mt-3">PDF 열기</Text>
+      <Text className="text-fg-tertiary text-2xs mt-1.5">
+        시스템 PDF 뷰어에서 열립니다
+      </Text>
+    </Pressable>
+  );
+}
+
+/**
  * Collapsible body sections — Round 28 fix.
  *
  * 사용자 요청: "큰 주제 - 소주제 - 어떤 파트" 폴더 구조처럼 보이게.
  * 짧은 가이드라인 (< 4 sections) 은 모두 펼침, 길면 접힘 + TOC 우선.
  */
-function BodySections({ body }: { body: GuidelineBodyDoc }) {
-  const sectionCount = body.sections.length;
+function BodySections({ body, query = '' }: { body: GuidelineBodyDoc; query?: string }) {
+  const q = query.trim().toLowerCase();
+
+  // Filter sections by query — match against heading + paragraphs
+  const filteredSections = useMemo(() => {
+    if (!q) return body.sections.map((s, i) => ({ s, originalIdx: i }));
+    return body.sections
+      .map((s, i) => ({ s, originalIdx: i }))
+      .filter(({ s }) => {
+        if (s.heading.toLowerCase().includes(q)) return true;
+        return s.paragraphs.some((p) => p.toLowerCase().includes(q));
+      });
+  }, [body.sections, q]);
+
+  const sectionCount = filteredSections.length;
   const isLong = sectionCount >= 4;
   const [openIdx, setOpenIdx] = useState<Set<number>>(() => {
     if (!isLong) return new Set(body.sections.map((_, i) => i));
-    return new Set([0]); // 긴 가이드라인은 첫 섹션만 열어둠
+    return new Set([0]);
   });
+
+  // When a query is active, auto-expand all matching sections
+  const effectiveOpen = useMemo(() => {
+    if (!q) return openIdx;
+    return new Set(filteredSections.map(({ originalIdx }) => originalIdx));
+  }, [q, openIdx, filteredSections]);
 
   function toggle(i: number) {
     setOpenIdx((prev) => {
@@ -201,22 +365,30 @@ function BodySections({ body }: { body: GuidelineBodyDoc }) {
         </View>
       ) : null}
 
-      {/* Sections — collapsible accordion */}
+      {/* Search empty state */}
+      {q && filteredSections.length === 0 ? (
+        <View className="bg-bg-secondary rounded-2xl p-6 items-center">
+          <Text className="text-fg-tertiary text-sm">"{q}" 매칭 없음</Text>
+          <Text className="text-fg-tertiary text-2xs mt-1.5">다른 키워드로 시도해보세요.</Text>
+        </View>
+      ) : null}
+
+      {/* Sections — collapsible accordion (filtered by query) */}
       <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden">
-        {body.sections.map((s, i) => {
-          const open = openIdx.has(i);
-          const isLast = i === sectionCount - 1;
+        {filteredSections.map(({ s, originalIdx }, i) => {
+          const open = effectiveOpen.has(originalIdx);
+          const isLast = i === filteredSections.length - 1;
           return (
-            <View key={i} className={!isLast ? 'border-b border-bg-tertiary' : ''}>
+            <View key={originalIdx} className={!isLast ? 'border-b border-bg-tertiary' : ''}>
               <Pressable
-                onPress={() => toggle(i)}
+                onPress={() => toggle(originalIdx)}
                 className="px-4 py-3 flex-row items-start active:bg-bg-secondary"
                 accessibilityRole="button"
                 accessibilityState={{ expanded: open }}
                 accessibilityLabel={`${s.heading} ${open ? '접기' : '펼치기'}`}
               >
                 <Text className="text-accent-600 text-2xs font-extrabold w-7 mt-0.5 tabular-nums">
-                  {String(i + 1).padStart(2, '0')}
+                  {String(originalIdx + 1).padStart(2, '0')}
                 </Text>
                 <Text className="flex-1 text-fg-primary text-sm font-extrabold leading-5">
                   {s.heading}

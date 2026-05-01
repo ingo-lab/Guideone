@@ -22,61 +22,78 @@
         "Disclosure and Management of Potential Conflicts of Interests\nAll members of the expert panel complied with the IDSA policy on conflict of interest (COI), which\nrequires disclosure of any financial, intellectual, or other interest that might be construed as constituting\nan actual, potential, or apparent conflict. Evaluation of such relationships as potential conflicts of\ninterest was determined by a review process which included assessment by the Standards and Practice\nGuideline Subcommittee (SPGS) Chair, and if necessary, the Executive Committee of the Board. This\nassessment of disclosed relationships for possible COI was based on the relative weight of the financial\nrelationship (i.e., monetary amount) and the relevance of the relationship (i.e., the degree to which an\nindependent observer might reasonably interpret an association as related to the topic or\nrecommendation of consideration). The reader of these guidelines should be mindful of this when the\nlist of disclosures is reviewed. See the Notes section at the end of this guideline for the disclosures\nreported to IDSA.",
         "Practice Recommendations\nClinical Practice Guidelines are statements that include recommendations intended to optimize patient\ncare by assisting practitioners and patients in making shared decisions about appropriate health care for\nspecific clinical circumstances. These are informed by a systematic review of evidence and an\nassessment of the benefits and harms of alternative care options [IOM 2011]. The “IDSA Handbook on\nClinical Practice Guideline Development” provides more detailed information on the processes followed\nthroughout the development of this guideline [IDSA Handbook].",
         "Review and Approval Process\nFeedback was obtained from three external individual peer expert reviewers as well as endorsing\norganizations. The IDSA Standards and Practice Guidelines Subcommittee (SPGS) and Board of Directors\nreviewed and approved the guideline prior to publication.\nProcess for Updating\nIDSA guidelines are regularly reviewed for currency. The need for updates to the guideline is determined\nby a scan of current literature and the likelihood that any new data would impact the recommendations.\nAny changes to the guideline will be submitted for review and approval to the appropriate Committees\nand Board of IDSA.",
-        "SYSTEMATIC REVIEW PROCESS\nClinical Questions\nEach clinical question was formatted according to the PICO style: Patient/Population (P), Intervention (I),\nComparator/Control (C), Outcome (O). For each PICO question, outcomes of interest were identified a\npriori and rated as critical, important, or not important, according to their relative importance for\ndecision-making.\nLiterature Search\nA medical librarian designed the literature searches and MeSH terms for PubMed, Scopus and Cochrane.\nSearches were limited to studies published in English. The initial formal literature search was performed\nin April 2023 and then updated in April 2024 and March 2025. To supplement the electronic searches,\nreference lists of related articles and guidelines were reviewed for relevance.\nPUBMED"
+        "SYSTEMATIC REVIEW PROCESS\nClinical Questions\nEach clinical question was formatted according to the PICO style: Patient/Population (P), Intervention (I),\nComparator/Control (C), Outcome (O). For each PICO question, outcomes of interest were identified a\npriori and rated as critical, important, or not important, according to their relative importance for\ndecision-making.\nLiterature Search\nA medical librarian designed the literature searches and MeSH terms for PubMed, Scopus and Cochrane.\nSearches were limited to studies published in English. The initial formal literature search was performed\nin April 2023 and then updated in April 2024 and March 2025. To supplement the electronic searches,\nreference lists of related articles and guidelines were reviewed for relevance.\nPUBMED\n1. “streptococcal infections” [Mesh]\n2. “streptococcus” [Mesh]\n3. streptococcus[tiab]\n4. streptococci[tiab]\n5. streptococcal[tiab]\n6. 1 OR 2 OR 3 OR 4 OR 5\n7. “pharyngitis” [Mesh]\n8. pharyngitis[tiab]\n9. 7 OR 8\n10. 6 AND 9\n11. “streptococcus pyogenes” [Mesh]\n12. “streptococcal pharyngitis”[tiab]\n13. “group A beta-hemolytic streptococc*”[tiab]"
       ]
     },
     {
-      "heading": "20 OR 21 OR 22 OR 23 OR 24 OR 25 OR 26 OR 27 OR 28 OR 29 OR 30 OR 31 OR 32 OR 33",
+      "heading": "GABHS[tiab]",
       "level": 2,
       "paragraphs": [
-        "OR 34 OR 35 OR 36 OR 37 OR 38 OR 39 OR 40 OR 41 OR 42 OR 43 OR 44"
+        "15. “sore throat”[tiab]\n16. “streptococcal polysaccharide group A\" [Supplementary Concept]\n17. “group A strep*”[tiab]\n18. 11 OR 12 OR 13 OR 14 OR 15 OR 16 OR 17\n19. 10 OR 18\n20. \"clinical screen*\"[tiab]\n21. “screening tool*\"[tiab]\n22. \"scoring card*\"[tiab]\n23. \"score card*\"[tiab]\n24. scorecard[tiab]\n25. \"scoring system*\"[tiab]\n26. \"clinical scor*\"[tiab]\n27. \"clinical prediction\"[tiab]\n28. \"clinical features\"[tiab]\n29. \"predictive model*\"[tiab]\n30. \"prediction model*\"[tiab]\n31. \"clinical decision\"[tiab]\n32. \"clinical finding*\"[tiab]\n33. \"clinical assessment\"[tiab]\n34. \"clinical judgment\"[tiab]\n35. \"clinical inquir*\"[tiab]\n36. \"clinical data\"[tiab]\n37. \"clinical algorithm*\"[tiab]\n38. physical examination [Mesh]\n39. “physical exam*”[tiab]\n40. medical history taking [Mesh]\n41. “medical history”[tiab]\n42. “clinical examination”[tiab]\n43. “usual care”[tiab]\n44. “clinical diagnosis”[tiab]\n45. 20 OR 21 OR 22 OR 23 OR 24 OR 25 OR 26 OR 27 OR 28 OR 29 OR 30 OR 31 OR 32 OR 33\nOR 34 OR 35 OR 36 OR 37 OR 38 OR 39 OR 40 OR 41 OR 42 OR 43 OR 44\n46. 19 AND 45",
+        "SCOPUS\n1. TITLE-ABS (\"streptococcal infections\")"
       ]
     },
     {
-      "heading": "19 AND 45",
+      "heading": "TITLE-ABS (streptococcal)",
       "level": 2,
       "paragraphs": [
-        "SCOPUS"
+        "5. #1 OR #2 OR #3 OR #4"
       ]
     },
     {
-      "heading": "#16 OR #17 OR #18 OR #19 OR #20 OR #21 OR #22 OR #23 OR #24 OR #25 OR #26 OR",
+      "heading": "TITLE-ABS (pharyngitis)",
       "level": 2,
       "paragraphs": [
-        "#27 OR #28 OR #29 OR #30 OR #31 OR #32 OR #33 OR #34 OR #35 OR #36 OR #37"
+        "7. #5 AND #6\n8. TITLE-ABS (\"streptococcus pyogenes\")\n9. TITLE-ABS (\"streptococcal pharyngitis\")\n10. TITLE-ABS (\"group A beta-hemolytic streptococc*\")"
       ]
     },
     {
-      "heading": "#15 AND #38",
+      "heading": "TITLE-ABS (\"sore throat\")",
       "level": 2,
       "paragraphs": [
-        "COCHRANE"
+        "13. TITLE-ABS (\"streptococcal polysaccharide group A\")"
       ]
     },
     {
-      "heading": "#16 OR #17 OR #18 OR #19 OR #20 OR #21 OR #22 OR #23 OR #24 OR #25 OR #26 OR",
+      "heading": "TITLE-ABS (\"group A strep*\")",
       "level": 2,
       "paragraphs": [
-        "#27 OR #28 OR #29 OR #30 OR #31 OR #32 OR #33 OR #34 OR #35 OR #36 OR #37 OR #38 OR\n#39 OR #40"
+        "15. #7 OR #8 OR #9 OR #10 OR #11 OR #12 OR #13 OR #14"
       ]
     },
     {
-      "heading": "#15 AND #41",
+      "heading": "TITLE-ABS (“medical history”)",
       "level": 2,
       "paragraphs": [
+        "35. TITLE-ABS (“clinical examination”)"
+      ]
+    },
+    {
+      "heading": "TITLE-ABS (“clinical diagnosis”)",
+      "level": 2,
+      "paragraphs": [
+        "38. #16 OR #17 OR #18 OR #19 OR #20 OR #21 OR #22 OR #23 OR #24 OR #25 OR #26 OR\n#27 OR #28 OR #29 OR #30 OR #31 OR #32 OR #33 OR #34 OR #35 OR #36 OR #37\n39. #15 AND #38",
+        "COCHRANE\n1. MeSH descriptor: [Streptococcal Infections] explode all trees\n2. MeSH descriptor: [Streptococcus] explode all trees\n3. streptococcus OR streptococci OR streptococcal\n4. #1 OR #2 OR #3\n5. MeSH descriptor: [Pharyngitis] explode all trees\n6. pharyngitis\n7. #5 OR #6\n8. #4 AND #7\n9. MeSH descriptor: [Streptococcus pyogenes] explode all trees\n10. “streptococcal pharyngitis”\n11. “group A beta-hemolytic streptococc*”"
+      ]
+    },
+    {
+      "heading": "GABHS OR \"sore throat”",
+      "level": 2,
+      "paragraphs": [
+        "13. \"group A strep*”\n14. #9 OR #10 OR #11 OR #12 OR #13\n15. #8 OR #14\n16. \"clinical screen*\"\n17. \"screening tool*\"\n18. \"scoring card*\"\n19. \"score card\"\n20. scorecard\n21. \"scoring system*\"\n22. \"clinical scor*\"\n23. \"clinical prediction\"\n24. \"clinical features\"\n25. \"predictive model\"\n26. \"prediction model\"\n27. \"clinical decision\"\n28. \"clinical finding\"\n29. \"clinical assessment\"\n30. \"clinical judgement\"\n31. \"clinical inquir*\"\n32. \"clinical data\"\n33. \"clinical algorithm\"\n34. MeSH descriptor: [Physical Examination] explode all trees\n35. MeSH descriptor: [Medical History Taking] explode all trees\n36. “physical exam*\"\n37. “medical history”\n38. “clinical examination”\n39. “usual care”\n40. \"clinical diagnosis”\n41. #16 OR #17 OR #18 OR #19 OR #20 OR #21 OR #22 OR #23 OR #24 OR #25 OR #26 OR\n#27 OR #28 OR #29 OR #30 OR #31 OR #32 OR #33 OR #34 OR #35 OR #36 OR #37 OR #38 OR\n#39 OR #40\n42. #15 AND #41",
         "Study Selection\nGuideline methodologist screened titles and excluded articles that were clearly irrelevant to the overall\ntopic of Group-A Streptococcal Pharyngitis. Titles and abstracts of articles included from the previous\nstep were screened in duplicates by the panel, and all potentially relevant citations were reviewed in full\ntext; Covidence was used to facilitate screening [Covidence]. Predefined inclusion and exclusion criteria\ntailored to meet the specific population, intervention, and comparator of each question were applied\nduring the screening process. The steps of the literature selection process were supervised and\nreviewed by a guideline methodologist for the final selection of the relevant articles. Details of this\nselection process are reported via PRISMA (Preferred Reporting Items for Systematic Reviews and Meta-\nAnalyses) diagrams.\nThe following eligibility criteria were used:\nInclusion criteria:\n• Patient population – Children or adults with pharyngitis\n• Intervention – Use of clinical scoring system\n• Comparator – Clinical evaluation or physical examination without using a scoring system\n• Reference standard – Throat culture\n• Outcomes – Diagnostic accuracy (sensitivity, specificity, Positive predictive value, negative\npredictive value), unnecessary testing (defined as testing yielding negative results for GAS),\nmissed diagnosis of GAS Pharyngitis\n• Study design – randomized and non-randomized studies that compared use of a clinical scoring\nsystem to physician judgement alone in deciding who should be tested for GAS pharyngitis,\nArticles published in English\nExclusion criteria:\n• Studies not comparing both arms (use of clinical score vs. Clinician judgement)\n• Studies focusing on the use of scoring systems to guide antibiotic prescriptions rather than\ntesting\n• Studies not comparing against reference standards of throat culture or RADT\n• Raw data needed to calculate sensitivities and specificities not reported\n• Articles in non-English language\n• Animal studies\n• Abstracts and conference proceedings, letters to the editors, editorials",
         "Data extraction and analysis\nA guideline methodologist in conjunction with panelists extracted data for each pre-determined patient-\nimportant outcome. Data were descriptively summarized and presented as forest plots using RevMan\nWeb [RevMan Web]. Separate analyses were conducted for children (<18 years), adults (≥18 years) as\nwell as combined population in studies where the participants were not separated by age.\nEvidence to decision\nGuideline methodologist prepared the evidence summaries and assessed the risk of bias and the\ncertainty of evidence. Risk of bias was assessed using the QUADAS-C assessment [Yang 2021] and table\nwas created using ROBVIS web app [McGuiness 2021]. The certainty of evidence was determined first\nfor each critical and important outcome and then for each recommendation using the GRADE approach\nfor rating the confidence in the evidence [Guyatt 2008, GRADE Handbook]. Evidence profiles were\ndeveloped using the GRADEpro Guideline Development Tool [GRADEpro GDT] and reviewed by panel\nmembers responsible for each PICO.\nThe Evidence to Decision framework [GRADEpro] was used to translate the evidence summaries into\npractice recommendations. All recommendations are labeled as either “strong” or “conditional”\naccording to the GRADE approach [IDSA CPG Handbook]. \"The panel recommends” indicates strong\nrecommendations and “The panel suggests” indicates conditional recommendations. Supplementary\nFigure 1 provides the suggested interpretation of strong and conditional recommendations for patients,\nclinicians, and healthcare policymakers.\nAll members of the panel participated in the preparation of the draft guideline and approved the\nrecommendations.",
         "TABLES AND FIGURES\nSupplementary Figure 1. Approach and implications to rating the quality of evidence and strength of\nrecommendations using GRADE methodology (unrestricted use of figure granted by the U.S. GRADE\nNetwork)",
         "Supplementary Figure 2: PRISMA Flow diagram",
         "Supplementary Figure 3: Risk of Bias assessment of included studies",
-        "Supplementary Table 1. Characteristics of included studies\nAuthor,\nyear of\npublication\nLocation, years\nof data\ncollection\nStudy\ndesign\nNumber of\npatients,\ndiagnosis, and\nmean age (range)\n/ Prevalence\nPopulation included Index test Comparator Reference\nstandard Scoring system\nBreese\n1977\nUSA\n1973 and\nintermittently\nthroughout 1974\nand early 1975\nProspective\ncohort study\n670 patients\nMean age: not\nmentioned\nPrevalence: 54%\nNot mentioned Nine-factor scoring\nsystem\nPhysician’s\npredictions\nThroat\ncultures"
+        "Supplementary Table 1. Characteristics of included studies\nAuthor,\nyear of\npublication\nLocation, years\nof data\ncollection\nStudy\ndesign\nNumber of\npatients,\ndiagnosis, and\nmean age (range)\n/ Prevalence\nPopulation included Index test Comparator Reference\nstandard Scoring system\nBreese\n1977\nUSA\n1973 and\nintermittently\nthroughout 1974\nand early 1975\nProspective\ncohort study\n670 patients\nMean age: not\nmentioned\nPrevalence: 54%\nNot mentioned Nine-factor scoring\nsystem\nPhysician’s\npredictions\nThroat\ncultures\n9-factor scoring system\n1. Month in which patient is seen"
       ]
     },
     {
-      "heading": "Abnormal cervical lymph nodes",
+      "heading": "Abnormal pharynx",
       "level": 2,
       "paragraphs": [
-        "Funamura\n1983\nUSA\nApril 1980 – April\n1981\nRetrospective\nreview\n892 patients\nMean age: not\nmentioned\nPatients under the age of\n16 years who had a throat\nculture taken for suspected\nstreptococcal pharyngitis\nNine-factor scoring\nsystem (Breese)\nClinical\nimpression\nThroat\ncultures"
+        "9. Abnormal cervical lymph nodes\nFunamura\n1983\nUSA\nApril 1980 – April\n1981\nRetrospective\nreview\n892 patients\nMean age: not\nmentioned\nPatients under the age of\n16 years who had a throat\nculture taken for suspected\nstreptococcal pharyngitis\nNine-factor scoring\nsystem (Breese)\nClinical\nimpression\nThroat\ncultures\n9-factor scoring system\n1. Month in which patient is seen"
       ]
     },
     {
@@ -87,24 +104,24 @@
       ]
     },
     {
-      "heading": "Abnormal cervical lymph nodes",
+      "heading": "Abnormal pharynx",
       "level": 2,
       "paragraphs": [
-        "Fujikawa\n1985\nTokyo\nJan 1982-Dec\n1983\nProspective\ncohort study\n271 patients\nMean age: not\nmentioned\nPrevalence: 67%\nChildren with signs and\nsymptoms of acute upper\nrespiratory tract infection,\nincluding fever (over 37.5\nC), sore throat and others,\nand were suspected of\nbeing infected by some\nbacteria\nTentative diagnosis at\nfirst visit\nDiagnosis by\nnew score\nsystem\nThroat\ncultures\n10 factors"
+        "9. Abnormal cervical lymph nodes\nFujikawa\n1985\nTokyo\nJan 1982-Dec\n1983\nProspective\ncohort study\n271 patients\nMean age: not\nmentioned\nPrevalence: 67%\nChildren with signs and\nsymptoms of acute upper\nrespiratory tract infection,\nincluding fever (over 37.5\nC), sore throat and others,\nand were suspected of\nbeing infected by some\nbacteria\nTentative diagnosis at\nfirst visit\nDiagnosis by\nnew score\nsystem\nThroat\ncultures\n10 factors\n1. Fever over 37.5 C"
       ]
     },
     {
-      "heading": "Rash (scarlet fever-like, erythema or",
+      "heading": "Anorexia",
       "level": 2,
       "paragraphs": [
-        "urticaria)"
+        "5. Absence of cough and/or rhinorrhea\n6. Pharynx; dark red or petechiae"
       ]
     },
     {
-      "heading": "Strawberry tongue or marked papillae",
+      "heading": "Cervical lymph node",
       "level": 2,
       "paragraphs": [
-        "McIsaac\n1998\nCanada\nDecember 1995\n– February 1997\nProspective\ncohort study\n521 patients (94\nwere children)\nMean age: not\nmentioned\nPrevalence: 13.8%\nin total population\nand 36.2% in\nchildren aged 3-14\nyears\nPatients 3 years of age and\nabove who presented with\na new infection of the\nupper respiratory tract\nClinical score-based\nmanagement\nUsual\nphysician\ncare\nThroat\nswabs\n- Temperature > 38 C\n- No cough\n- Tender anterior cervical adenopathy\n- Tonsillar swelling or exudate\n- Age (3-14 yr, 15-44 yr or ≥45 yr)",
+        "8. Tonsils; exudate (white spotty)\n9. Rash (scarlet fever-like, erythema or\nurticaria)\n10. Strawberry tongue or marked papillae\nMcIsaac\n1998\nCanada\nDecember 1995\n– February 1997\nProspective\ncohort study\n521 patients (94\nwere children)\nMean age: not\nmentioned\nPrevalence: 13.8%\nin total population\nand 36.2% in\nchildren aged 3-14\nyears\nPatients 3 years of age and\nabove who presented with\na new infection of the\nupper respiratory tract\nClinical score-based\nmanagement\nUsual\nphysician\ncare\nThroat\nswabs\n- Temperature > 38 C\n- No cough\n- Tender anterior cervical adenopathy\n- Tonsillar swelling or exudate\n- Age (3-14 yr, 15-44 yr or ≥45 yr)",
         "Attia 2001\nUSA\nApril, 1999 –\nMarch 2000\nProspective\ncohort study\n545 patients\n(64 patients\nMean ± SD: 6.8\n±3.8 years\nPrevalence: 37%\nChildren with signs and\nsymptoms of acute\npharyngitis\nPredictive scoring\nmodel\nSubjective\nassessment\nby clinicians,\nRADT\nThroat\ncultures\n0-5 scale\n- No Coryza\n- Tonsillar swelling\n- Cervical lymphadenopathy\n- Scarlatiniform rash\nCentor\n1981\nUSA\nFeb 15, 1980 –\nApril 15, 1980\nProspective\ncohort study\n286 adults\nMean age: not\nmentioned\nPrevalence: 17%\nAdults aged >15 years\npresenting with complaints\nof sore throat\nProbability of positive\nculture with 3 models:\n- Individual signs\nand symptoms;\nand resident’s\nguess\n- 4 variables with\npositive throat\nculture\n- 3 variables\nincluding\nresident’s guess\nwith positive\nthroat culture\nThroat\nculture\nProbability\nof GAS\nCentor score\nPredictive model included four variables:\n- tonsillar exudates (exudtons)\n- swollen tender anterior cervical nodes\n(swolacn)\n- lack of a cough - (cough)\n- fever history (fevhist)",
         "Supplementary Table 2: GRADE Evidence Profile: Comparing use of clinical scoring system vs. No clinical\nscoring system to determine who should be tested for GAS Pharyngitis in children",
         "Clinical scoring system No clinical scoring system\nSensitivity 0.83 to 0.97 Sensitivity 0.71 to 0.87\nSpecificity 0.60 to 0.72 Specificity 0.60 to 0.92",
@@ -123,7 +140,8 @@
         "1.3 Adults",
         "References\nIOM (Institute of Medicine). Clinical Practice Guidelines We Can Trust. Washington, DC: The National\nAcademies Press, 2011.\nInfectious Diseases Society of America. IDSA Handbook on Clinical Practice Guideline Development.\nAvailable at: https://www.idsociety.org/practice-guideline/clinical-practice-guidelines-development-\ntraining-and-resources/. Accessed May 1, 2021.\nCovidence systematic review software, Veritas Health Innovation, Melbourne, Australia. Available at\nwww.covidence.org.",
         "Review Manager (RevMan). Version 8.10.0. The Cochrane Collaboration, 2024. Available\nat revman.cochrane.org\nYang B, Mallett S, Takwoingi Y, et al. QUADAS-C: A Tool for Assessing Risk of Bias in Comparative\nDiagnostic Accuracy Studies. Ann Intern Med. 2021;174(11):1592-1599. doi:10.7326/M21-2234.\nMcGuinness, L.A. and J.P. Higgins, Risk‐of‐bias VISualization (robvis): an R package and Shiny web app\nfor visualizing risk‐of‐bias assessments. Research synthesis methods, 2021. 12(1): p. 55-61.",
-        "GRADEpro GDT: GRADEpro Guideline Development Tool [Software]. McMaster University and Evidence\nPrime, 2024. Available at: https://gradepro.org/. Accessed 24 March 2025.\nGuyatt GH, Oxman AD, Vist GE, et al. GRADE: an emerging consensus on rating quality of evidence and\nstrength of recommendations. BMJ 2008; 336(7650): 924-926.\nSchünemann H, Brożek J, Guyatt GH, Oxman A. Introduction to GRADE Handbook. Available at: GRADE\nhandbook https://gdt.gradepro.org/app/handbook/handbook.html. Accessed 2 December 2024."
+        "GRADEpro GDT: GRADEpro Guideline Development Tool [Software]. McMaster University and Evidence\nPrime, 2024. Available at: https://gradepro.org/. Accessed 24 March 2025.\nGuyatt GH, Oxman AD, Vist GE, et al. GRADE: an emerging consensus on rating quality of evidence and\nstrength of recommendations. BMJ 2008; 336(7650): 924-926.\nSchünemann H, Brożek J, Guyatt GH, Oxman A. Introduction ",
+        "…(생략)"
       ]
     }
   ],

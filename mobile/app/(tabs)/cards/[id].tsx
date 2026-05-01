@@ -227,9 +227,19 @@ export default function CardDetailScreen() {
           {/* Section index — descriptive titles only, no body content */}
           {sameGuidelineCards.length > 0 ? (
             <View className="mt-7 px-5">
-              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
-                이 가이드라인의 섹션
-              </Text>
+              <View className="flex-row items-center justify-between mb-3">
+                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase">
+                  이 가이드라인의 섹션
+                </Text>
+                <Pressable
+                  onPress={() => router.push('/(tabs)/guidelines' as never)}
+                  className="active:opacity-60 flex-row items-center"
+                  accessibilityRole="link"
+                >
+                  <Text className="text-accent-600 text-2xs font-extrabold">전체 가이드라인</Text>
+                  <ChevronRight size={11} color="#059669" strokeWidth={2.6} />
+                </Pressable>
+              </View>
               <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
                 {sameGuidelineCards.sort((a, b) => a.order_idx - b.order_idx).map((c, i, arr) => {
                   const isCurrent = c.id === card.id;
