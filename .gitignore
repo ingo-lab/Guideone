@@ -86,3 +86,6 @@ DECISIONS.md
 .claude/scheduled_tasks.lock
 .claude/sessions/
 .claude/cache/
+
+# Round 23 — crawled PDFs are bulk content; re-fetch with scripts/fetch-guideline-assets.py
+content/assets/**/*.pdf

@@ -1,0 +1,15 @@
+{
+  "guideline_id": "KR_GI03",
+  "official_url": "https://www.kasl.org/bbs/?number=6193&mode=view&code=guide",
+  "fetched_at": "2026-05-01T06:33:38Z",
+  "html_status": "ok",
+  "items": [
+    {
+      "url": "https://www.kasl.org/bbs/index.html?code=factsheet",
+      "text": "Factsheet",
+      "category": "factsheet",
+      "downloaded": false,
+      "status": "link-only"
+    }
+  ]
+}

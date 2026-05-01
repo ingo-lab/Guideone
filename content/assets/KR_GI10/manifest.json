@@ -1,0 +1,22 @@
+{
+  "guideline_id": "KR_GI10",
+  "official_url": "https://www.kasid.org/academic/education/guide/01",
+  "fetched_at": "2026-05-01T06:34:19Z",
+  "html_status": "ok",
+  "items": [
+    {
+      "url": "https://www.kasid.org/academic/algorithm/01",
+      "text": "알고리즘",
+      "category": "algorithm",
+      "downloaded": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://www.kasid.org/academic/ibd",
+      "text": "IBD Fact Sheet",
+      "category": "factsheet",
+      "downloaded": false,
+      "status": "link-only"
+    }
+  ]
+}

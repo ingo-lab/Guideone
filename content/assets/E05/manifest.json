@@ -1,0 +1,15 @@
+{
+  "guideline_id": "E05",
+  "official_url": "https://www.ksbmr.org/bbs/?number=1672&mode=view&code=notice",
+  "fetched_at": "2026-05-01T06:32:11Z",
+  "html_status": "ok",
+  "items": [
+    {
+      "url": "https://www.ksbmr.org/bbs/?code=fact",
+      "text": "골다공증 Fact Sheet",
+      "category": "factsheet",
+      "downloaded": false,
+      "status": "link-only"
+    }
+  ]
+}

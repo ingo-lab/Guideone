@@ -1,0 +1,22 @@
+{
+  "guideline_id": "C02",
+  "official_url": "https://www.lipid.or.kr/reference/guideline.php",
+  "fetched_at": "2026-05-01T06:31:54Z",
+  "html_status": "ok",
+  "items": [
+    {
+      "url": "https://www.lipid.or.kr/reference/factsheets.php",
+      "text": "Fact sheets",
+      "category": "factsheet",
+      "downloaded": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&mode=view&idx=655&sk=&sw=&offset=&category=",
+      "text": "이상지질혈증 치료지침 제3판 (요약본)",
+      "category": "factsheet",
+      "downloaded": false,
+      "status": "link-only"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "guideline_id": "KR_GI08",
+  "official_url": "https://www.irjournal.org/journal/view.php?doi=10.5217/ir.2022.00007",
+  "fetched_at": "2026-05-01T06:33:45Z",
+  "html_status": "ok",
+  "items": [
+    {
+      "url": "https://www.irjournal.org/upload/media/ir-2022-00007-Supplementary-Table-1.pdf",
+      "text": "ir-2022-00007-Supplementary-Table-1.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "ir-2022-00007-Supplementary-Table-1.pdf",
+      "size_bytes": 82130,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.irjournal.org/upload/media/ir-2022-00007-Supplementary-Table-2.pdf",
+      "text": "ir-2022-00007-Supplementary-Table-2.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "ir-2022-00007-Supplementary-Table-2.pdf",
+      "size_bytes": 47273,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.irjournal.org/upload/media/ir-2022-00007-Supplementary-Table-3.pdf",
+      "text": "ir-2022-00007-Supplementary-Table-3.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "ir-2022-00007-Supplementary-Table-3.pdf",
+      "size_bytes": 71422,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.irjournal.org/upload/media/ir-2022-00007-Supplementary-Table-4.pdf",
+      "text": "ir-2022-00007-Supplementary-Table-4.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "ir-2022-00007-Supplementary-Table-4.pdf",
+      "size_bytes": 45975,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.irjournal.org/upload/media/ir-2022-00007-Supplementary-1.pdf",
+      "text": "ir-2022-00007-Supplementary-1.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "ir-2022-00007-Supplementary-1.pdf",
+      "size_bytes": 62436,
+      "status": "downloaded"
+    },
+    {
+      "url": "http://academic.oup.com/ecco-jcc/article-pdf/13/11/1410/30316154/jjz081.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "http://www.nature.com/articles/ajg2010392.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://www.guideline.or.kr/evaluation/file/K-AGREE%20II%20_01.pdf",
+      "text": "https://www.guideline.or.kr/evaluation/file/K-AGREE%20II%20_01.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "K-AGREE_20II_20_01.pdf",
+      "size_bytes": 690790,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://academic.oup.com/ecco-jcc/article-pdf/11/7/769/45500603/ecco-jcc_11_7_769.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://academic.oup.com/ecco-jcc/article-pdf/11/6/649/45500588/ecco-jcc_11_6_649.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "http://www.nature.com/articles/ajg201170.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "url": "http://www.nature.com/articles/ajg200888.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "url": "http://www.nature.com/articles/ajg201160.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://academic.oup.com/rheumatology/article-pdf/61/1/121/41928950/keab294.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "http://link.springer.com/content/pdf/10.1007/s00535-013-0922-y.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "s00535-013-0922-y.pdf",
+      "size_bytes": 353378,
+      "status": "downloaded"
+    },
+    {
+      "url": "http://academic.oup.com/ecco-jcc/article-pdf/15/7/1236/38864858/jjaa260.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "http://academic.oup.com/ibdjournal/article-pdf/25/12/1896/33132382/izz059.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "http://www.nature.com/articles/s41395-018-0144-2.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "url": "http://www.nature.com/articles/ajg2012363.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "url": "http://www.nature.com/articles/ajg20109.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError: HTTP Error 404: Not Found"
+    }
+  ]
+}

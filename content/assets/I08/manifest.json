@@ -1,0 +1,188 @@
+{
+  "guideline_id": "I08",
+  "official_url": "https://www.accjournal.org/journal/view.php?number=1561",
+  "fetched_at": "2026-05-01T06:32:21Z",
+  "html_status": "ok",
+  "items": [
+    {
+      "url": "http://ceemjournal.org/upload/pdf/ceem-23-005.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "ceem-23-005.pdf",
+      "size_bytes": 1816917,
+      "status": "downloaded"
+    },
+    {
+      "url": "http://accjournal.org/upload/pdf/acc-2019-00514.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "acc-2019-00514.pdf",
+      "size_bytes": 2327764,
+      "status": "downloaded"
+    },
+    {
+      "url": "http://link.springer.com/content/pdf/10.1186/s13054-017-1617-1.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "s13054-017-1617-1.pdf",
+      "size_bytes": 510870,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.nature.com/articles/s41598-023-33227-7.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "s41598-023-33227-7.pdf",
+      "size_bytes": 1826983,
+      "status": "downloaded"
+    },
+    {
+      "url": "http://link.springer.com/content/pdf/10.1186/s13613-020-00767-4.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "s13613-020-00767-4.pdf",
+      "size_bytes": 873349,
+      "status": "downloaded"
+    },
+    {
+      "url": "http://link.springer.com/content/pdf/10.1007/s00134-016-4675-y.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "s00134-016-4675-y.pdf",
+      "size_bytes": 349294,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://link.springer.com/content/pdf/10.1007/s00134-023-07264-9.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "s00134-023-07264-9.pdf",
+      "size_bytes": 328840,
+      "status": "downloaded"
+    },
+    {
+      "url": "http://link.springer.com/content/pdf/10.1007/s00134-016-4237-3.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "s00134-016-4237-3.pdf",
+      "size_bytes": 375281,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://link.springer.com/content/pdf/10.1186/s13054-014-0734-3.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "s13054-014-0734-3.pdf",
+      "size_bytes": 1903178,
+      "status": "downloaded"
+    },
+    {
+      "url": "http://academic.oup.com/cid/article-pdf/66/10/1631/31191026/cix997.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "http://link.springer.com/content/pdf/10.1007/s00134-018-5085-0.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "s00134-018-5085-0.pdf",
+      "size_bytes": 1025441,
+      "status": "downloaded"
+    },
+    {
+      "url": "http://academic.oup.com/cid/article-pdf/72/4/541/38575590/ciaa059.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "http://downloads.hindawi.com/journals/ipid/2012/765205.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://link.springer.com/content/pdf/10.1186/cc13755.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "cc13755.pdf",
+      "size_bytes": 385113,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://link.springer.com/content/pdf/10.1186/s40560-020-00472-1.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "s40560-020-00472-1.pdf",
+      "size_bytes": 454643,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://link.springer.com/content/pdf/10.1186/cc9008.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "cc9008.pdf",
+      "size_bytes": 930391,
+      "status": "downloaded"
+    },
+    {
+      "url": "http://link.springer.com/content/pdf/10.1007/s00520-017-3754-0.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "s00520-017-3754-0.pdf",
+      "size_bytes": 312807,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://link.springer.com/content/pdf/10.1186/s13054-020-03204-x.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "s13054-020-03204-x.pdf",
+      "size_bytes": 1548649,
+      "status": "downloaded"
+    },
+    {
+      "url": "http://link.springer.com/content/pdf/10.1007/s00134-018-5433-0.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "s00134-018-5433-0.pdf",
+      "size_bytes": 379871,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://link.springer.com/content/pdf/10.1186/s13054-014-0532-y.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "s13054-014-0532-y.pdf",
+      "size_bytes": 568303,
+      "status": "downloaded"
+    }
+  ]
+}

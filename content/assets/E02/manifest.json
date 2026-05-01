@@ -1,0 +1,17 @@
+{
+  "guideline_id": "E02",
+  "official_url": "https://www.ijthyroid.org/journal/view.html?doi=10.11106/ijt.2023.16.1.51",
+  "fetched_at": "2026-05-01T06:32:10Z",
+  "html_status": "ok",
+  "items": [
+    {
+      "url": "http://pdf.medrang.co.kr/IJT/2023/016/ijt-16-1-51-supple.pdf",
+      "text": "Supplementary Table 1",
+      "category": "pdf",
+      "downloaded": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError: HTTP Error 404: Not Found"
+    }
+  ]
+}

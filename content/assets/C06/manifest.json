@@ -1,0 +1,125 @@
+{
+  "guideline_id": "C06",
+  "official_url": "https://k-hrs.org/expert/guide/atrial",
+  "fetched_at": "2026-05-01T06:31:55Z",
+  "html_status": "ok",
+  "items": [
+    {
+      "url": "https://k-hrs.org/assets/file/01_2024_Korean_Arrhythmia_Society_General_Guidelines.pdf",
+      "text": "Download",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "01_2024_Korean_Arrhythmia_Society_General_Guidelines.pdf",
+      "size_bytes": 4251190,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://k-hrs.org/assets/file/02_2024_Korean_Arrhythmia_Society_surgical_Guidelines.pdf",
+      "text": "Download",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "02_2024_Korean_Arrhythmia_Society_surgical_Guidelines.pdf",
+      "size_bytes": 3087513,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://k-hrs.org/assets/file/03_2024_Korean_Arrhythmia_Society_NOAC_Guidelines.pdf",
+      "text": "Download",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "03_2024_Korean_Arrhythmia_Society_NOAC_Guidelines.pdf",
+      "size_bytes": 2780621,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://k-hrs.org/assets/file/2022_Korean_Arrhythmia_Society_NOAC_Guidelines.pdf",
+      "text": "Download",
+      "category": "pdf",
+      "downloaded": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: size > 31457280 bytes"
+    },
+    {
+      "url": "https://k-hrs.org/assets/file/Board_2021_대한부정맥학회_심방세동_진료지침.pdf",
+      "text": "Download",
+      "category": "pdf",
+      "downloaded": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: UnicodeEncodeError: 'ascii' codec can't encode characters in position 28-34: ordinal not in range(128)"
+    },
+    {
+      "url": "https://k-hrs.org/assets/file/Board_심방세동_치료_가이드라인.pdf",
+      "text": "Download",
+      "category": "pdf",
+      "downloaded": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: UnicodeEncodeError: 'ascii' codec can't encode characters in position 23-26: ordinal not in range(128)"
+    },
+    {
+      "url": "https://ekjm.org/upload/kjm-2018-93-4-324.pdf",
+      "text": "Download",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "kjm-2018-93-4-324.pdf",
+      "size_bytes": 800966,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://ekjm.org/upload/kjm-2018-93-4-336.pdf",
+      "text": "Download",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "kjm-2018-93-4-336.pdf",
+      "size_bytes": 922895,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.ekjm.org/upload/kjm-2018-93-2-87.pdf",
+      "text": "Download",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "kjm-2018-93-2-87.pdf",
+      "size_bytes": 927214,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://ekjm.org/upload/kjm-2018-93-2-110.pdf",
+      "text": "Download",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "kjm-2018-93-2-110.pdf",
+      "size_bytes": 544585,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://ekjm.org/upload/kjm-2018-93-2-133.pdf",
+      "text": "Download",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "kjm-2018-93-2-133.pdf",
+      "size_bytes": 452859,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://ekjm.org/upload/kjm-2018-93-2-140.pdf",
+      "text": "Download",
+      "category": "pdf",
+      "downloaded": true,
+      "filename": "kjm-2018-93-2-140.pdf",
+      "size_bytes": 578852,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://k-hrs.org/assets/file/2018년_대한부정맥학회_심방세동 환자에서_비타민K_비의존성_경구항응고제_사용_지침.pdf",
+      "text": "Download",
+      "category": "pdf",
+      "downloaded": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: InvalidURL: URL can't contain control characters. '/assets/file/2018년_대한부정맥학회_심방세동 환자에서_비타민K_비의존성_경구항응고제_사용_지침.pdf' (found at least "
+    }
+  ]
+}
