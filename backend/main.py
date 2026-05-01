@@ -11,6 +11,7 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = ROOT / "content" / "samples"
@@ -127,6 +128,39 @@ async def guideline_by_id(guideline_id: str) -> dict[str, Any]:
 
 
 _BODIES_DIR = ROOT / "content" / "bodies"
+_ASSETS_DIR = ROOT / "content" / "assets"
+
+# Static-mount assets dir so downloaded PDFs are served at /static/assets/<id>/<file>.pdf
+_ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+app.mount("/static/assets", StaticFiles(directory=str(_ASSETS_DIR)), name="assets")
+
+
+@app.get("/api/v1/guidelines/{guideline_id}/assets")
+async def guideline_assets(guideline_id: str) -> dict[str, Any]:
+    """Round 23 — assets manifest for a guideline.
+
+    Items have:
+      - url:       original href on the society site
+      - text:      anchor label (truncated)
+      - category:  pdf | drive | factsheet | algorithm
+      - downloaded: true/false (PDFs only)
+      - filename:  if downloaded, available at /static/assets/<id>/<filename>
+      - size_bytes
+      - status:    downloaded | already-cached | link-only | failed: ...
+    """
+    manifest_path = _ASSETS_DIR / guideline_id / "manifest.json"
+    if not manifest_path.exists():
+        return {
+            "guideline_id": guideline_id,
+            "html_status": "not-crawled",
+            "items": [],
+        }
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    # Add local download URLs for items that have a filename
+    for item in manifest.get("items", []):
+        if item.get("downloaded") and item.get("filename"):
+            item["local_url"] = f"/static/assets/{guideline_id}/{item['filename']}"
+    return manifest
 
 
 @app.get("/api/v1/guidelines/{guideline_id}/body")

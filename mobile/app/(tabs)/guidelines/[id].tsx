@@ -12,6 +12,7 @@ import {
   Globe,
   GraduationCap,
   Microscope,
+  Paperclip,
   Search,
   Stethoscope,
   Workflow,
@@ -36,6 +37,7 @@ import {
 } from '@/lib/research';
 import { useNotificationsStore } from '@/stores/notifications';
 import { useSettingsStore } from '@/stores/settings';
+import { GuidelineAssets } from '@/ui/molecules/GuidelineAssets';
 import { GuidelineReader } from '@/ui/molecules/GuidelineReader';
 import { PubMedList } from '@/ui/molecules/PubMedList';
 
@@ -366,6 +368,20 @@ export default function GuidelineDetailScreen() {
                 </View>
               </View>
             </View>
+          </View>
+
+          {/* Section 2.5: 관련 자료 (Round 23) — PDF / fact sheet / drive */}
+          <View className="mx-5 mb-5">
+            <View className="flex-row items-center mb-2">
+              <Paperclip size={14} color="#8B95A1" strokeWidth={2.4} />
+              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                관련 자료
+              </Text>
+            </View>
+            <Text className="text-fg-secondary text-xs leading-5 mb-3">
+              학회 페이지에서 자동 수집된 PDF · fact sheet · 알고리즘 · 드라이브 링크.
+            </Text>
+            <GuidelineAssets guidelineId={guideline.id} />
           </View>
 
           {/* Section 3: Related clinical research */}

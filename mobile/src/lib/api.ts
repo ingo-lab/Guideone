@@ -164,6 +164,42 @@ export async function fetchInsurance(code: string): Promise<{ insurance_card: In
   return request<{ insurance_card: InsuranceDto }>(`/insurance/${encodeURIComponent(code)}`);
 }
 
+// ─── Round 23: guideline assets (PDF / fact sheet / drive links) ──────
+
+export interface GuidelineAssetItem {
+  url: string;
+  text: string;
+  category: 'pdf' | 'drive' | 'factsheet' | 'algorithm';
+  downloaded: boolean;
+  filename?: string;
+  size_bytes?: number;
+  status?: string;
+  local_url?: string;
+}
+
+export interface GuidelineAssetsResponse {
+  guideline_id: string;
+  official_url?: string;
+  fetched_at?: string;
+  html_status: 'ok' | 'fetch-failed' | 'no-url' | 'not-crawled' | 'skipped';
+  items: GuidelineAssetItem[];
+}
+
+export async function fetchGuidelineAssets(
+  guidelineId: string,
+): Promise<GuidelineAssetsResponse> {
+  return request<GuidelineAssetsResponse>(
+    `/guidelines/${encodeURIComponent(guidelineId)}/assets`,
+  );
+}
+
+/** Returns absolute URL for a downloaded asset's local_url */
+export function assetAbsoluteUrl(localUrl: string): string {
+  // strip /api/v1 from API_URL since assets are at root /static/assets/...
+  const base = API_URL.replace(/\/api\/v1\/?$/, '');
+  return `${base}${localUrl}`;
+}
+
 export async function fetchInsuranceList(): Promise<{ insurance_cards: InsuranceDto[] }> {
   return request<{ insurance_cards: InsuranceDto[] }>('/insurance');
 }
