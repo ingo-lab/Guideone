@@ -85,10 +85,13 @@ export default function TabLayout() {
           ),
         }}
       />
+      {/* 보험 — 학생 segment 에서는 학습 탭 자리 양보 (UQ-3 6탭 한도). 학생도
+          /insurance 직접 URL 또는 검색·카드 상세에서 진입은 가능. */}
       <Tabs.Screen
         name="insurance"
         options={{
           title: L.insurance,
+          href: isStudent ? null : undefined,
           tabBarIcon: ({ color, focused }) => (
             <Pill size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),

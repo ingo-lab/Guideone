@@ -3,6 +3,8 @@ import * as Linking from 'expo-linking';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
   AlertTriangle,
+  Bell,
+  BellOff,
   BookOpen,
   ChevronLeft,
   ExternalLink,
@@ -32,6 +34,7 @@ import {
   pubmedSearchUrl,
   scholarUrl,
 } from '@/lib/research';
+import { useNotificationsStore } from '@/stores/notifications';
 import { useSettingsStore } from '@/stores/settings';
 import { GuidelineReader } from '@/ui/molecules/GuidelineReader';
 import { LicenseBadge } from '@/ui/molecules/LicenseBadge';
@@ -160,6 +163,9 @@ export default function GuidelineDetailScreen() {
     queryFn: fetchGuidelinesIndex,
   });
 
+  const isSubscribed = useNotificationsStore((s) => (id ? s.isSubscribed(id) : false));
+  const toggleSubscription = useNotificationsStore((s) => s.toggle);
+
   const guideline: GuidelineIndexEntry | undefined = useMemo(() => {
     if (!guidelinesQ.data) return undefined;
     return guidelinesQ.data.guidelines.find((g) => g.id === id);
@@ -236,7 +242,7 @@ export default function GuidelineDetailScreen() {
           contentContainerClassName="pb-32"
           showsVerticalScrollIndicator={false}
         >
-          {/* Back button */}
+          {/* Back button + subscribe toggle */}
           <View className="flex-row items-center px-2 pt-1 pb-2">
             <Pressable
               onPress={() => router.back()}
@@ -245,6 +251,29 @@ export default function GuidelineDetailScreen() {
               className="p-3 active:opacity-60"
             >
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
+            </Pressable>
+            <View className="flex-1" />
+            <Pressable
+              onPress={() => id && toggleSubscription(id)}
+              accessibilityRole="switch"
+              accessibilityState={{ checked: isSubscribed }}
+              accessibilityLabel={isSubscribed ? '개정 알림 켜짐' : '개정 알림 받기'}
+              className={`mr-2 px-3 py-1.5 rounded-full flex-row items-center active:opacity-70 ${
+                isSubscribed ? 'bg-brand-50 border border-brand-100' : 'bg-bg-secondary border border-bg-tertiary'
+              }`}
+            >
+              {isSubscribed ? (
+                <Bell size={14} color="#0F7575" strokeWidth={2.4} fill="#0F7575" />
+              ) : (
+                <BellOff size={14} color="#4E5968" strokeWidth={2.2} />
+              )}
+              <Text
+                className={`text-2xs font-extrabold ml-1.5 ${
+                  isSubscribed ? 'text-brand-700' : 'text-fg-secondary'
+                }`}
+              >
+                {isSubscribed ? '알림 켜짐' : '알림 받기'}
+              </Text>
             </Pressable>
           </View>
 

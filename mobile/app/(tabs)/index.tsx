@@ -16,8 +16,10 @@ import { useMemo } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { GUIDELINE_UPDATES } from '@/data/guidelineUpdates';
 import { API_URL } from '@/lib/api';
 import { useBackendHealth } from '@/lib/useBackendHealth';
+import { useNotificationsStore } from '@/stores/notifications';
 
 /**
  * Toss/배민 스타일 GuideOne Home
@@ -60,6 +62,7 @@ export default function HomeScreen() {
   const router = useRouter();
   const { hello, sub } = useGreeting();
   const health = useBackendHealth();
+  const unreadUpdates = useNotificationsStore((s) => s.unreadCount(GUIDELINE_UPDATES));
 
   function showBackendDetails() {
     const lines = [
@@ -110,10 +113,21 @@ export default function HomeScreen() {
               </Text>
             </Pressable>
             <Pressable
-              onPress={() => router.push('/(tabs)/profile')}
-              className="active:opacity-60"
+              onPress={() => router.push('/updates' as never)}
+              className="active:opacity-60 p-1 -m-1"
+              accessibilityRole="button"
+              accessibilityLabel={`개정 알림${unreadUpdates > 0 ? `, ${unreadUpdates}건 읽지 않음` : ''}`}
             >
-              <Bell size={22} color="#4E5968" strokeWidth={1.8} />
+              <View>
+                <Bell size={22} color="#4E5968" strokeWidth={1.8} />
+                {unreadUpdates > 0 ? (
+                  <View className="absolute -right-1 -top-1 min-w-[16px] h-[16px] px-1 rounded-full bg-rose-500 items-center justify-center">
+                    <Text className="text-white text-[10px] font-extrabold tabular-nums leading-[16px]">
+                      {unreadUpdates > 9 ? '9+' : unreadUpdates}
+                    </Text>
+                  </View>
+                ) : null}
+              </View>
             </Pressable>
           </View>
 
