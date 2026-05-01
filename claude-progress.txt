@@ -9,6 +9,21 @@ maintained by: progress-keeper (manual updates 환영)
 
 ## 최근 라운드 요약
 
+### 2026-05-01 — Round 19: PubMed Impact Factor 필터/정렬
+- ui/molecules/PubMedList.tsx — 신규 props: `serverSort` (PubMed 서버측
+  pub_date/relevance), `clientSort` (pub_date/impact_factor 클라이언트
+  재정렬), `minImpactFactor` + `includeUnknownIf` (IF 임계 필터, 미상
+  학술지 포함 옵션). PubMed 는 IF 정렬 미지원 → 자체 snapshot 으로 후처리.
+- app/research.tsx — 정렬: 최신순/관련도/IF 높은 순 (3 toggle), IF 필터:
+  전체/IF≥5/IF≥10/IF≥20 (4 tier), 발행 연도: 3/5/10년. IF 정렬 또는
+  필터 활성 시 retmax 20→40 으로 늘려 후처리 풀 확장.
+- 검증: /research?cat=cardiology 에서 IF 높은 순 + IF≥20 동시 적용 시
+  안내 텍스트 + 학술지 IF 미상 paper 도 함께 노출 (includeUnknownIf
+  default true). 콘솔 클린.
+- 사용자 질문 응답: PubMed 결과 = NCBI E-utilities (esearch + esummary)
+  직접 호출 (백엔드 프록시 X). IF 는 우리 자체 snapshot ~120개 학술지
+  매핑 — JCR 은 paywalled, 매년 수동 갱신 필요.
+
 ### 2026-05-01 — Round 18: 임상 연구 (PubMed) 발견 통합
 - src/data/researchTopics.ts — 8 분과 × 3-4 hot topics = 30+ topic 카탈로그
 - app/research.tsx — 전용 화면. 카테고리 strip + 토픽 chips + 자유 검색바 +

@@ -3,6 +3,7 @@ import {
   ArrowDownAZ,
   CalendarDays,
   ChevronLeft,
+  Filter,
   Microscope,
   Search as SearchIcon,
   Sparkles,
@@ -36,7 +37,15 @@ import { PubMedList } from '@/ui/molecules/PubMedList';
  *             ?q=xxx           → 자유 검색
  */
 
-type SortKey = 'pub_date' | 'relevance';
+/**
+ * Sort key combines NCBI server sort (pub_date / relevance) with our own
+ * client-side IF re-ordering. 'impact_factor' triggers a wider fetch and
+ * client sort so high-IF papers float to top regardless of recency.
+ */
+type SortKey = 'pub_date' | 'relevance' | 'impact_factor';
+
+/** IF threshold tiers — null = no filter */
+type IfTier = null | 5 | 10 | 20;
 
 export default function ResearchScreen() {
   const router = useRouter();
@@ -50,6 +59,17 @@ export default function ResearchScreen() {
   const [q, setQ] = useState<string>(params.q || '');
   const [sort, setSort] = useState<SortKey>('pub_date');
   const [years, setYears] = useState<number>(5);
+  const [ifTier, setIfTier] = useState<IfTier>(null);
+
+  // PubMed-side server sort: only 'pub_date' or 'relevance' are valid.
+  // 'impact_factor' is handled in client (PubMedList re-sorts by IF desc).
+  const serverSort: 'pub_date' | 'relevance' =
+    sort === 'impact_factor' ? 'pub_date' : sort;
+  const clientSortMode: 'pub_date' | 'impact_factor' =
+    sort === 'impact_factor' ? 'impact_factor' : 'pub_date';
+
+  // When IF sort/filter is active, fetch wider so IF-boost has data to work with
+  const retmax = sort === 'impact_factor' || ifTier ? 40 : 20;
 
   // If user changes category, reset topic
   useEffect(() => {
@@ -212,52 +232,141 @@ export default function ResearchScreen() {
             </View>
           ) : null}
 
-          {/* Filters: sort + year */}
-          <View className="mt-5 px-5 flex-row items-center gap-2">
-            <Pressable
-              onPress={() => setSort(sort === 'pub_date' ? 'relevance' : 'pub_date')}
-              className="bg-white border border-bg-tertiary rounded-full px-3 py-1.5 flex-row items-center active:bg-bg-secondary"
-            >
-              {sort === 'pub_date' ? (
-                <CalendarDays size={11} color="#4E5968" strokeWidth={2.4} />
-              ) : (
-                <ArrowDownAZ size={11} color="#4E5968" strokeWidth={2.4} />
-              )}
-              <Text className="text-fg-secondary text-2xs font-extrabold ml-1.5">
-                {sort === 'pub_date' ? '최신순' : '관련도'}
-              </Text>
-            </Pressable>
+          {/* Filters: sort */}
+          <View className="mt-5 px-5">
+            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2.5">
+              정렬
+            </Text>
+            <View className="flex-row gap-2">
+              {(
+                [
+                  { key: 'pub_date', labelKo: '최신순', Icon: CalendarDays },
+                  { key: 'relevance', labelKo: '관련도', Icon: ArrowDownAZ },
+                  { key: 'impact_factor', labelKo: 'IF 높은 순', Icon: Sparkles },
+                ] as const
+              ).map((s) => {
+                const isActive = sort === s.key;
+                return (
+                  <Pressable
+                    key={s.key}
+                    onPress={() => setSort(s.key)}
+                    className={`rounded-full px-3 py-1.5 flex-row items-center active:opacity-80 ${
+                      isActive
+                        ? 'bg-fg-primary'
+                        : 'bg-white border border-bg-tertiary'
+                    }`}
+                  >
+                    <s.Icon
+                      size={11}
+                      color={isActive ? '#FFFFFF' : '#4E5968'}
+                      strokeWidth={2.4}
+                    />
+                    <Text
+                      className={`text-2xs font-extrabold ml-1.5 ${
+                        isActive ? 'text-white' : 'text-fg-secondary'
+                      }`}
+                    >
+                      {s.labelKo}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
 
-            {[3, 5, 10].map((y) => (
-              <Pressable
-                key={y}
-                onPress={() => setYears(y)}
-                className={`rounded-full px-3 py-1.5 active:opacity-80 ${
-                  years === y
-                    ? 'bg-accent-50 border border-accent-200'
-                    : 'bg-white border border-bg-tertiary'
-                }`}
-              >
-                <Text
-                  className={`text-2xs font-extrabold ${
-                    years === y ? 'text-accent-700' : 'text-fg-secondary'
+          {/* Filters: IF threshold */}
+          <View className="mt-4 px-5">
+            <View className="flex-row items-center mb-2.5">
+              <Filter size={11} color="#7A8497" strokeWidth={2.2} />
+              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                Impact Factor 필터
+              </Text>
+            </View>
+            <View className="flex-row flex-wrap gap-2">
+              {(
+                [
+                  { tier: null as IfTier, labelKo: '전체' },
+                  { tier: 5 as IfTier, labelKo: 'IF ≥ 5' },
+                  { tier: 10 as IfTier, labelKo: 'IF ≥ 10' },
+                  { tier: 20 as IfTier, labelKo: 'IF ≥ 20', highlight: true },
+                ] as const
+              ).map((f) => {
+                const isActive = ifTier === f.tier;
+                const isHighlight = 'highlight' in f && f.highlight;
+                return (
+                  <Pressable
+                    key={String(f.tier)}
+                    onPress={() => setIfTier(f.tier)}
+                    className={`rounded-full px-3 py-1.5 active:opacity-80 ${
+                      isActive
+                        ? isHighlight
+                          ? 'bg-accent-600'
+                          : 'bg-accent-50 border border-accent-200'
+                        : 'bg-white border border-bg-tertiary'
+                    }`}
+                  >
+                    <Text
+                      className={`text-2xs font-extrabold ${
+                        isActive
+                          ? isHighlight
+                            ? 'text-white'
+                            : 'text-accent-700'
+                          : 'text-fg-secondary'
+                      }`}
+                    >
+                      {f.labelKo}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+            {ifTier ? (
+              <Text className="text-fg-tertiary text-2xs mt-2 leading-4">
+                IF ≥ {ifTier} 학술지 + IF 미상 학술지 표시. JCR 외 학술지는 자체 snapshot 기반.
+              </Text>
+            ) : null}
+          </View>
+
+          {/* Filters: year */}
+          <View className="mt-4 px-5">
+            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2.5">
+              발행 연도
+            </Text>
+            <View className="flex-row gap-2">
+              {[3, 5, 10].map((y) => (
+                <Pressable
+                  key={y}
+                  onPress={() => setYears(y)}
+                  className={`rounded-full px-3 py-1.5 active:opacity-80 ${
+                    years === y
+                      ? 'bg-accent-50 border border-accent-200'
+                      : 'bg-white border border-bg-tertiary'
                   }`}
                 >
-                  최근 {y}년
-                </Text>
-              </Pressable>
-            ))}
+                  <Text
+                    className={`text-2xs font-extrabold ${
+                      years === y ? 'text-accent-700' : 'text-fg-secondary'
+                    }`}
+                  >
+                    최근 {y}년
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
           </View>
 
           {/* Results */}
           <View className="mt-5 px-5">
-            {/* Use a stable key so sort/year/topic changes refresh the query */}
+            {/* Use a stable key so sort/year/topic/IF changes refresh the query */}
             <PubMedList
-              key={`${finalQuery}|${sort}|${years}`}
+              key={`${finalQuery}|${serverSort}|${years}|${retmax}|${ifTier}`}
               query={finalQuery}
-              retmax={20}
+              retmax={retmax}
               recentYears={years}
+              serverSort={serverSort}
               pubmedSearchHref={pubmedSearchHref}
+              clientSort={clientSortMode}
+              minImpactFactor={ifTier}
             />
           </View>
 

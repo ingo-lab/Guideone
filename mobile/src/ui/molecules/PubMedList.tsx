@@ -12,8 +12,21 @@ interface Props {
   retmax?: number;
   /** Filter to last N years — default 5 */
   recentYears?: number;
+  /** PubMed server sort. 'pub_date' (default) or 'relevance'. */
+  serverSort?: 'pub_date' | 'relevance';
   /** Show "PubMed에서 더 보기" link to NCBI search results */
   pubmedSearchHref?: string;
+  /**
+   * Client-side post-sort applied AFTER PubMed returns results.
+   *  - 'pub_date'      = leave as PubMed-returned (NCBI sort)
+   *  - 'impact_factor' = our own JCR snapshot, descending
+   * Default: 'pub_date'
+   */
+  clientSort?: 'pub_date' | 'impact_factor';
+  /** Drop papers with IF below this threshold. null/0 = no filter. */
+  minImpactFactor?: number | null;
+  /** When IF filter is active, show "missing IF" papers as well? Default true (IF unknown shouldn't disappear). */
+  includeUnknownIf?: boolean;
   /** Localized strings — passed in to keep component lang-agnostic */
   copy?: {
     loading: string;
@@ -38,7 +51,11 @@ export function PubMedList({
   query,
   retmax = 8,
   recentYears = 5,
+  serverSort = 'pub_date',
   pubmedSearchHref,
+  clientSort = 'pub_date',
+  minImpactFactor = null,
+  includeUnknownIf = true,
   copy = {
     loading: 'PubMed 에서 검색 중…',
     error: 'PubMed 에 닿지 못했어요. 잠시 후 다시 시도해주세요.',
@@ -48,8 +65,9 @@ export function PubMedList({
   },
 }: Props) {
   const q = useQuery({
-    queryKey: ['pubmed', query, retmax, recentYears],
-    queryFn: ({ signal }) => searchPubMed({ term: query, retmax, recentYears }, signal),
+    queryKey: ['pubmed', query, retmax, recentYears, serverSort],
+    queryFn: ({ signal }) =>
+      searchPubMed({ term: query, retmax, recentYears, sort: serverSort }, signal),
     staleTime: 5 * 60_000, // results stay valid 5 min
     enabled: query.length > 0,
     retry: 1,
@@ -72,7 +90,21 @@ export function PubMedList({
     );
   }
 
-  const papers = q.data ?? [];
+  const rawPapers = q.data ?? [];
+
+  // Client-side filter (IF threshold) + sort (IF desc when requested).
+  // PubMed E-utilities can't sort by IF — that's our own JCR snapshot field.
+  let papers = rawPapers;
+  if (typeof minImpactFactor === 'number' && minImpactFactor > 0) {
+    papers = papers.filter((p) => {
+      if (p.impactFactor == null) return includeUnknownIf;
+      return p.impactFactor >= minImpactFactor;
+    });
+  }
+  if (clientSort === 'impact_factor') {
+    papers = [...papers].sort((a, b) => (b.impactFactor ?? -1) - (a.impactFactor ?? -1));
+  }
+
   if (papers.length === 0) {
     return (
       <View className="bg-bg-secondary rounded-2xl p-5">
