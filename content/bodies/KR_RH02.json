@@ -1,27 +1,144 @@
 {
-  "_status": "stub-auto",
-  "_comment": "Round 22 자동 생성 stub. 본문은 Round 23+ ingest 에서 PDF/HTML 자동 추출 예정. 그 전까지는 메타데이터만 표시 — 실제 학습은 카드/보험/연구 탭으로.",
+  "_status": "ingested-pdf",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
   "_generated_at": "2026-05-01",
+  "_source_pdf": "MedlinePlusSummer_web.pdf",
+  "_source_pdf_bytes": 3153230,
+  "_pages_extracted": 200,
   "title_ko": "대한류마티스학회 류마티스관절염 치료지침",
   "title_en": "Korean RA Treatment Guidelines",
   "publisher": "대한류마티스학회",
   "version": "update",
   "sections": [
     {
-      "heading": "한 줄 요약",
+      "heading": "본문",
       "level": 2,
       "paragraphs": [
-        "대한류마티스학회 · 2024 · update",
-        "Korean RA Treatment Guidelines",
-        "키워드: Korean, RA, Treatment, Guidelines"
+        "Skin Cancer\nCan Strike\nAnyone\nNIH\nMedlinePlus\n®\nSUMMER 2013\nthe magazine\nTrusted Health Information\nfrom the National\nInstitutes of Health\nA publication of the NatioNal iNstitutes of Heal tH and the f rieNds of the NatioNal library of MediciNe\nt aking Medicines s afely\nHow to make sure you & your\nfamily take their meds the\nright way 22",
+        "Genetics 101 – What you\nNeed to Know\n10th anniversary of the Human\nGenome Project completion 11\nunderstanding Memory\nand f orgetfulness\nKnowing when to ask for help 16\nThis summer, protect yourself\nand your loved ones from the\ndangers of skin cancer.\nFormer presidents\nGeorge W. Bush and\nBill Clinton are just two\namong millions\nof Americans who have\nfaced skin cancer.\nTrusted medical information\non your mobile phone.\nhttp://m.medlineplus.gov\nand in Spanish at\nhttp://m.medlineplus.gov/spanish\nMobile MedlinePlus!Help Out for Health: Be a Friend\nBe part of the Friends’ mission to help educate the public and\nthe health and corporate communities about NIH’s many vital\nresearch initiatives.\nIf you or your company can help support and expand the\npublication and distribution of NIH MedlinePlus magazine,\nthousands and thousands more people will gain valuable, free\naccess to the world’s best online medical library,\nwww.medlineplus.gov.\nFor more information, please visit www.fnlm.org or call\n(202) 679-9930. Or, write to FNLM, 7900 Wisconsin Avenue,\nSuite 200, Bethesda, MD 20814.\nThe FNLM is classified as a 501(c)(3) nonprofit organization\nfor federal tax purposes. Web site: www.fnlm.org",
+        "t une in: NiH radio\nFree podcast audio reports\non your computer or\npersonal audio player\nwww.nih.gov/news/radio/nihpodcast.htm\nFor more information, call (301) 276-3384.\nNATIONAL LIBRARY OF MEDICINE\nMentoring in Medicine\nGiving Students a Vision of Healthcare Careers\nResearch has shown that many\nstudents are unaware of healthcare\ncareers other than those of nurse\nand doctor, and of the need to\nincrease the diversity of students\npursuing those careers.\nTo help remedy that, a New York-\nbased healthcare careers education\nprogram for underrepresented",
+        "minority students recently expand -\ned its pilot program efforts to urban\nWashington, D.C., and rural Hardin,\nMontana. Mentoring in Medicine\n(MIM), Inc. is a nonprofit organiza -\ntion that works with students in\ndisadvantaged areas from 3rd grade\nthrough health professional schools.\nMIM is sponsored by the National\nLibrary of Medicine (NLM) and the\nFriends of the National Library of\nMedicine (FNLM).\nMore than 400 students—many\nof them American Indians—came\nto Hardin High School in mid-May\nfor a three-day Healthy Living\nWeek series of exhibits, hands-on\ndemonstrations, and lectures about\nhealthcare topics and\ncareer opportunities. At\nthe same time, more than\n500 students—many of\nthem African Ameri\n-\ncan or Hispanic—from\na number of D.C.-\narea schools attended a\nsimilar series of presen -\ntations at the National\nInstitutes of Health in\nBethesda, Maryland,",
+        "according to MIM presi -\ndent Lynne Holden, MD.\n“Mentoring in Medicine\nis a unique educational\nprogram that helps interest under -\nrepresented students in healthcare\ncareers, ” says Donald A.B. Lindberg,\nMD, NLM director . “We are delight\n-\ned to help promote this pioneering\neffort to bring more diversity into\nthe healthcare professions. ”\nAmong the presentations at\nHardin High School was an iPad\nversion of “Native Voices: Native\nPeoples Concepts of Health and\nIllness, ” an interactive exhibit from\nthe National Library of Medicine.\nStudents at the NIH visited the",
+        "actual exhibit in the National\nLibrary of Medicine display area.\nMentoring in Medicine plans to\ncontinue its efforts in other venues\nin the future. For more information,\nvisit medicalmentor .org.\npStudents in Hardin, Montana, got hands-on healthcare\nexperience through Mentoring in Medicine (MIM).\nAt front is Andrew Morrison, MIM vice president\nof marketing. Photo: National Library of Medicine\nNATIONAL LIBRARY OF MEDICINE\nat the NATIONAL INSTITUTES OF HEALTH\n8600 Rockville Pike • Bethesda, MD 20894\nwww.nlm.nih.gov\nwww.medlineplus.gov\ndonald a.b . lindberg, M.d .\nDirector, NLM\nbetsy l. Humphreys, M.l.s., a.H.i.P .\nDeputy Director, NLM\nKathleen c ravedi\nDirector, Office of Communications\nand Public Liaison, NLM\nNaomi Miller, M.l.s.\nManager of Consumer Health Information, NLM\nPatricia c arson\nSpecial Assistant to the Director, NLM\nelliot siegel, Ph.d .\nOutreach Consultant, NLM\nc hristopher Klose\nContributing Editor\nPeter reinecke\nStrategic Advisor\nf riends of the NlM\n(202) 679-9930\n7900 Wisconsin Avenue, Suite 200,\nBethesda, MD 20814\ndonations and sponsorships\nIf you are interested in providing a sponsorship or other\ncharitable donation to support and extend the reach of\nthis publication, please contact the FNLM office at\n(202) 679-9930.\nfNlM o fficers\nGlen P . Campbell, Chairman\nBarbara Redman, PhD, FAAN, RN, President\nH. Kenneth Walker, MD,\nExecutive Committee Chairman\nJoseph Perpich, MD, JD, Vice President\nNaomi C. Broering, MLS, MA, Secretary\nDennis Cryer, MD, Treasurer\ns elby bateman, Managing Editor\nlinda f . l owe, Senior Designer\nJan Mcl ean, Creative Director\nt raci Marsh, Production Director\nNIH MedlinePlus the Magazine is published by\nKrames StayWell\n407 Norwalk St.\nGreensboro, NC 27407\n(336) 547-8970\nWilliam G. Moore, President\ns haron b. tesh, Senior Staff Accountant\nArticles in this publication are written by professional\njournalists. All scientific and medical information is\nreviewed for accuracy by representatives\nof the National Institutes of Health. However, personal\ndecisions regarding health, finance, exercise, and other\nmatters should be made only after consultation with the\nreader’s physician or professional advisor. Opinions\nexpressed herein are not necessarily those of the\nNational Library of Medicine.\nMedlinePlus\n®\nthe magazine\nVolume 8 Number 2 Summer 2013contents\nFollow us on\n@medlineplus\nThe National Institutes of Health (NIH)—the Nation’s\nMedical Research Agency—includes 27 Institutes and\nCenters and is a component of the U.S. Department of\nHealth and Human Services. It is the primary federal\nagency for conducting and supporting basic, clinical, and\ntranslational medical research, and it investigates the causes,\ntreatments, and cures for both common and rare diseases.\nFor more information about NIH and its programs, visit\nwww.nih.gov.\nGet a Free Subscription!\nTo receive your free subscription to this magazine,"
       ]
     },
     {
-      "heading": "본문 추가 예정",
+      "heading": "email your name, address, city, state, Zip code",
       "level": 2,
       "paragraphs": [
-        "이 가이드라인 본문은 아직 ingest 되지 않았습니다.",
-        "본문 추출 라운드 (Round 23+) 에서 PDF / HTML 에서 권고 등급, 알고리즘, 약물 용량을 구조화해서 채울 예정입니다."
+        "to tmarsh@kramesstaywell.com.\n2 From the Director:\nUnlocking the Brain\n4 Skin Cancer Can Strike\nAnyone. Protect yourself\nand your loved ones.\nInside\nFront\nCover\nMentoring In Medicine:\nStudents and Healthcare\nCareers\n11 Genetics 101—What You\nNeed to Know\n16 Understanding Memory:\nKnowing When to Ask\nfor Help\n22 Taking Medicines\nSafely: Make Sure You\nUnderstand\n28 Health Lines: Research\nNews You Can Use",
+        "29 Info to Know\nA doctor’s physical exam of Dr. Edward Long\n(center) turned up an early-stage melanoma.\nWhen does minor forgetfulness turn into\nsomething more serious? And how can we\ntell?\nRockville, Maryland, science teacher Kathryn\nSander uses the GeneEd Web as part of her\nlessons on genetics.\n11\n4\n16\nPhotos: (Cover) Corbis, (Top) Dr. Edward Long, (Center)\nShana Potash, NLM, (Bottom) ThinkStock\nwww.medlineplus.gov Summer 2013 1\nFeature: Oral HealtH\nNIH Research:\nNIH Director Dr . Francis S. Collins\nUnlocking the Brain\nThe National Institutes of Health is leading a bold new project to\nrevolutionize understanding of the human brain. It is called the\nBRAIN Initiative—short for Brain Research through Advancing\nInnovative Neurotechnologies. NIH Director Dr . Francis S. Collins\nrecently outlined the challenge—and its potential benefits—for\nNIH MedlinePlus magazine.\nPhoto: Official White House photo by Chuck Kennedy\nHow difficult will it be to understand\nhow the brain works?\nGiven that a typical human brain contains 86 billion\nneurons, each with thousands of connections, it sounds\nlike an impossible task.\nSo what even makes such a challenge\npossible?\nNew advances in computer science, math,\nnanotechnology, imaging, and data visualization are\nempowering us to study simpler neural systems, and\nultimately the living brain as an entire organ. Like the\nheart, for example, and at a level of detail not\npreviously imagined.\nBy accelerating development and application of\ninnovative technologies, researchers will be able to\nproduce a picture of neural systems that, for the first\ntime, shows how individual cells and complex nerve\ncircuits interact in both time and space.\nSo, what is the payoff to this?\nBy exploring exactly how the brain enables the human\nbody to record, process, utilize, store, and retrieve vast\nquantities of information, all at the speed of thought,\nresearchers will be able to develop new ways to treat,\ncure, and even prevent brain disorders.\nWhy is the BRAIN Initiative needed?\nThe human brain remains one of science’s greatest\nmysteries and one of the greatest challenges in\nmedicine. Alzheimer’s disease, Parkinson’s disease,\nautism, epilepsy, schizophrenia, depression, traumatic\nbrain injury, and other neurological and psychological\ndisorders exact a tremendous toll on us as individuals,\nour families, and society at large. Despite the many\nrecent advances, the underlying causes of these\nconditions remain largely unknown.\nIf we are to develop effective ways of helping people\nsuffering from them, researchers need a more complete\narray of tools and better understanding of how the brain\nfunctions in both sickness and in health.\nWhat is the rush?\nFive years ago, a project like this would have been\nconsidered impossible. Five years from now will be too\nlate. While the goals are profoundly ambitious, the time\nis right to inspire a new generation of scientists to take\non the most groundbreaking approach ever\ncontemplated to finding out how the brain works and\nhow disease occurs.\nt President Barack Obama and Dr. Francis Collins, Director, National Institutes of Health,\nat the BRAIN Initiative event in the East Room of the White House, April 2, 2013.\n2 Summer 2013 NIH MedlinePlus\nMP\nCould you describe some of the\nspecific research opportunities\nyou see?\nIn the last decade alone, there have been a\nnumber of landmark discoveries that make\nunlocking the brain possible. We have\nsequenced the human genome, developed new\ntools for mapping neuronal connections,\nincreased the resolution of imaging\ntechnologies, and witnessed the explosion of\nnanoscience. Integration across these and more\nscientific fields has become a reality.\nFor instance, by combining advanced genetic\nand optical techniques, scientists can now\ndetermine how specific cell activities within the\nmouse brain affect behavior. Through the\nintegration of neuroscience and physics,\nresearchers can use high-resolution imaging\ntechnologies to observe how the brain is structurally and\nfunctionally connected in living humans.\nWhat do such advances mean for\nthe future?\nWhile these innovations have expanded our knowledge\nof the brain, significant breakthroughs in how we treat\nneurological and psychiatric disease will require\nresearchers to record signals from brain cells in much\ngreater numbers and at even faster speeds. We can’t do\nthis now but great promise for doing so lies at the\nintersection of nanoscience, imaging, engineering,\ninformatics, and other rapidly emerging areas of science.\nHow will the BRAIN Initiative work?\nGiven the ambitious scope, it is vital that a wide range\nof expertise and experience inform the initiative.\nTherefore, NIH is establishing a high-level working\ngroup, co-chaired by Dr. Cornelia (“Cori”) Bargmann, of\nThe Rockefeller University, and Dr. William Newsome,\nfrom Stanford University, to work out the scientific goals\nand develop a multi-year plan for achieving them,\nincluding timetables, milestones, and cost estimates.\nAs part of the planning process, the working group will\nseek broad input from the scientific community, patient\nadvocates, and the general public. By this fall, the group\nis supposed to make specific recommendations on\nhigh-priority investments for 2014.\nHow will the BRAIN Initiative\nbe supported?\nNIH intends to allocate $40 million for the project in\n2014. Given the crosscutting nature, we will need the\nideas of the best scientists and engineers across many\ndiverse disciplines and sectors. Therefore, NIH is\ncollaborating closely with the Defense Advanced\nResearch Projects Agency (DARPA) and the National\nScience Foundation (NSF).",
+        "There also is strong interest from several private\nfoundations, including the Howard Hughes Medical\nInstitute, the Allen Institute for Brain Science, The Kavli\nFoundation, and the Salk Institute for Biological Studies.\nMany private companies are also interested in\nparticipating in this groundbreaking effort.\npImage showing individual neurons in the brain using fluorescent colors.\nPhoto: National Institutes of Health\nAlzheimer’s disease, Parkinson’s\ndisease, autism, epilepsy, schizo-\nphrenia, depression, traumatic\nbrain injury and other neurological\nand psychological disorders exact a\ntremendous toll on us, our families,\nand society at large.\nwww.medlineplus.gov Summer 2013 3\nIn the U.S., skin cancer is the most common cancer. Melanoma, the most\ndangerous type of skin cancer, is still on the rise.\nMore than 2 million people are treated each year for\nthe most common forms of skin cancer—basal cell\nand squamous cell. Basal cell skin cancer is several\ntimes more common than squamous cell skin cancer .\nEach year, more than 68,000 Americans are diagnosed\nwith melanoma, and another 48,000 are diagnosed\nwith an early form of the disease that involves only the\ntop layer of skin.\nMelanoma is less common than the others, but far\nmore dangerous — even deadly. It involves the cells\nthat produce the skin pigment melanin, which is\nresponsible for skin and hair color . Melanoma can\nspread very rapidly, and the incidence of melanoma in\nthe United States is steadily increasing. It is the lead\n-\ning cause of death from skin disease.\nThe development of melanoma is related to sun\nexposure, particularly to sunburns during childhood.\nIt is most common among people with fair skin, blue\nor green eyes, and red or blond hair .\nSkin Cancer\nStrike\nAnyone\nPresidents George W. Bush and\nBill Clinton both had basal cell\ncarcinomas removed. That is\nthe most common form of skin\ncancer and not as dangerous\nas melanoma.\nSenator John McCain of Arizona\nhas had several melanomas re",
+        "…(생략)"
+      ]
+    },
+    {
+      "heading": "A is the correct answer. Skin cancer is the most",
+      "level": 2,
+      "paragraphs": [
+        "common type of cancer in the U.S. It occurs in more\nthan a million people each year, including many\nolder people."
+      ]
+    },
+    {
+      "heading": "A is the correct answer. There are three main types",
+      "level": 2,
+      "paragraphs": [
+        "of skin cancer: basal cell carcinoma, squamous cell\ncarcinoma, and melanoma. They can develop from\nthe uncontrolled growth of three different types\nof skin cells: basal cells, squamous cells, and\nmelanocytes, respectively."
+      ]
+    },
+    {
+      "heading": "A is the correct answer. The most",
+      "level": 2,
+      "paragraphs": [
+        "dangerous form of skin cancer is melanoma.\nIt is the most serious and most aggressive\n(fastest growing) of the three main skin\ncancers. If identified early, it is almost\ntotally curable."
+      ]
+    },
+    {
+      "heading": "C is the correct answer. 90% of",
+      "level": 2,
+      "paragraphs": [
+        "skin cancer in the United States is\nbasal cell carcinoma.\n5. C is the correct answer.\nMen tend to develop\nmelanoma more often on\nthe trunk (the area from\nthe shoulders to the\nhips) or the head and\nneck. Women more\noften develop\nmelanoma on the\nextremities (arms\nand legs)."
+      ]
+    },
+    {
+      "heading": "A is the correct answer. The",
+      "level": 2,
+      "paragraphs": [
+        "most common sign of skin\ncancer is a change on the skin.\nThis may be a new growth, a\nsore that doesn’t heal, or a\nchange in an old growth. Not all\nskin cancers look the same.\nSometimes skin cancer is painful,\nbut usually it is not."
+      ]
+    },
+    {
+      "heading": "C is the correct answer. Surgery to",
+      "level": 2,
+      "paragraphs": [
+        "remove the suspicious area of skin is usually\nthe first step in skin cancer treatment and may\nhave already occurred in the process of diagnosis.\nHowever, chemotherapy or radiation therapy may be\nrecommended first if\nthe cancer has already metastasized at the time\nof diagnosis."
+      ]
+    },
+    {
+      "heading": "C is the correct answer. Cancer vaccines are similar",
+      "level": 2,
+      "paragraphs": [
+        "to traditional vaccines, like those that prevent polio,\nbut cancer vaccines are given as treatment to a person\nwho already has cancer, rather than preventatively\ngiven before the onset of disease. These vaccines work\nby stimulating the body’s immune system to fight\nagainst melanoma.\nTest Your Skin Cancer IQ"
+      ]
+    },
+    {
+      "heading": "Skin cancer is",
+      "level": 2,
+      "paragraphs": [
+        "A. the most common form of\ncancer in the United States.\nB. the second most common form\nof cancer in the United States.\nC. the rarest form of cancer in the\nUnited States."
+      ]
+    },
+    {
+      "heading": "There are",
+      "level": 2,
+      "paragraphs": [
+        "A. three main types of skin cancer.\nB. two main types of skin cancer.\nC. four main types of skin cancer."
+      ]
+    },
+    {
+      "heading": "The most dangerous form",
+      "level": 2,
+      "paragraphs": [
+        "of skin cancer is\nA. melanoma.\nB. squamous cell carcinoma.\nC. basal cell carcinoma."
+      ]
+    },
+    {
+      "heading": "The most common type of",
+      "level": 2,
+      "paragraphs": [
+        "skin cancer is\nA. melanoma\nB. squamous cell carcinoma\nC. basal cell carcinoma"
+      ]
+    },
+    {
+      "heading": "Men tend to develop",
+      "level": 2,
+      "paragraphs": [
+        "melanoma more often\nA. on the toes.\nB. on the arms and legs.\nC. on the trunk."
+      ]
+    },
+    {
+      "heading": "The most common sign of",
+      "level": 2,
+      "paragraphs": [
+        "skin cancer is\nA. a change on the skin.\nB. hives.\nC. itching."
+      ]
+    },
+    {
+      "heading": "If the cancer hasn’t",
+      "level": 2,
+      "paragraphs": [
+        "spread, the first choice for\ntherapy is usually\nA. immunotherapy.\nB. radiation therapy.\nC. surgery."
+      ]
+    },
+    {
+      "heading": "Someday, cancer vaccines",
+      "level": 2,
+      "paragraphs": [
+        "might be used to\nA. prevent melanoma.\nB. prevent polio.\nC. treat melanoma.\nANSWERS\nThinkStock\nMP\nFeature : skin cancer\n10 Summer 2013 NIH MedlinePlus\nGenetics 101\nGenetics is the study of heredity, the process in which parents pass certain genes onto\ntheir children. A gene is a short piece of DNA—deoxyribonucleic acid , the hereditary\nmaterial in humans and almost all other organisms. There are about 30,000 genes in\neach cell of the human body. Together, these genes make up the blueprint for the hu\n-\nman body and how it works.\npDNA is a double helix\nformed by base pairs\nattached to a sugar-\nphosphate backbone.\nBase pairs\nAdenine Thymine\nCytosineGuanine\nSugar Phosphate\nbackbone\nThe Hereditary\nMaterial of Life\nA person’s appearance—height, hair color, skin color,\nand eye color—is determined by genes. Other charac -\nteristics affected by heredity include the likelihood of\ngetting certain diseases, mental abilities, and natural\ntalents.\nAn abnormal genetic trait passed down through fami -\nlies (inherited) may:\n■■ Have no effect on your health or well being—for example, it\nmay just involve a white patch of hair or an extended earlobe\n■■ Be of minor consequence—for example, color blindness\n■■ Have a dramatic effect on your quality or length of life\nFor most genetic disorders, genetic counseling is\nadvised. Many people may also want to seek prena -\ntal diagnosis if they plan to have children. The terms\nanomaly, abnormality, disorder, defect, disease, and\nsyndrome are not used consistently, and do not have\nprecise definitions.\nThinkStock\nFEATuRE : gENETICS 101\nwww.medlineplus.gov Summer 2013 11\nWhat is DNA?\nDNA, or deoxyribonucleic acid, is the hereditary mate -\nrial in humans and almost all other organisms. Nearly\nevery cell in a person’s body has the same DNA. Most\nDNA is located in the cell nucleus (where it is called\nnuclear DNA), but a small amount of DNA can also be\nfound in the mitochondria (where it is called mito\n-\nchondrial DNA or mtDNA).\nThe information in DNA is stored as a code made\nup of four chemical bases: adenine (A), guanine (G),\ncytosine (C), and thymine (T). Human DNA consists\nof about 3 billion bases, and more than 99 percent of\nthose bases are the same in all people. The order, or\nsequence, of these bases determines the information\navailable for building and maintaining an organism,\nsimilar to the way in which letters of the alphabet ap\n-\npear in a certain order to form words and sentences.\nDNA bases pair up with each other, A with T and C\nwith G, to form units called base pairs. Each base is\nalso attached to a sugar molecule and a phosphate\nmolecule. Together, a base, sugar, and phosphate are\ncalled a nucleotide. Nucleotides are arranged in two\nlong strands that form a spiral called a double helix.\nThe structure of the double helix is somewhat like a\nladder, with the base pairs forming the ladder’s rungs\nand the sugar and phosphate molecules forming the\nvertical sidepieces of the ladder .\nAn important property of DNA is that it can replicate,\nor make copies of itself. Each strand of DNA in the\ndouble helix can serve as a pattern for duplicating the\nsequence of bases. This is critical when cells divide\nbecause each new cell needs to have an exact copy of\nthe DNA present in the old cell.\nWhat is a gene?\nA gene is the basic physical and functional unit of\nheredity. Genes, which are made up of DNA, act as\ninstructions to make molecules called proteins. In\nhumans, genes vary in size from a few hundred DNA\nbases to more than 2 million bases. The Human Ge\n-\nWhat is gene therapy?\nGene therapy is an experimental technique that uses\ngenes to treat or prevent disease. In the future, this\ntechnique may allow doctors to treat a disorder by\ninserting a gene into a patient’s cells instead of using\ndrugs or surgery. Researchers are testing several",
+        "approaches to gene therapy, including:\n■■ Replacing a mutated gene that causes disease with a healthy\ncopy of the gene.\n■■ Inactivating, or “knocking out,” a mutated gene that is\nfunctioning improperly.\n■■ Introducing a new gene into the body to help fight a disease.\nAlthough gene therapy is a promising treatment\noption for a number of diseases (including inherited\ndisorders, some types of cancer, and certain viral infec -\ntions), the technique remains risky and is still under\nstudy to make sure that it will be safe and effective.\nGene therapy is currently only being tested for the\ntreatment of diseases that have no other cures.\nnome Project has estimated that humans have",
+        "between 20,000 and 25,000 genes.\nEvery person has two copies of each gene, one\ninherited from each parent. Most genes are the same\nin all people, but a small number of genes (less than\n1 percent of the total) are slightly different between\npeople. Alleles are forms of the same gene with small\ndifferences in their sequence of DNA bases. These\nsmall differences contribute to each person’s unique\nphysical features.\nThinkStock\nFeature: genetics 101\n12 Summer 2013 NIH MedlinePlus\nA recently developed educational\nwebsite about genetics—GeneEd.\nnlm.nih.gov—is helping teachers\ninform their students about genetic\ntopics in ways that are more inter\n-\nactive, up-to-date, and engaging.\nFor Kathryn Sander, a science\nteacher at Thomas S. Wootton\nHigh School in Rockville, Maryland,\nteaching her students about genet\n-\nics has always had its challenges.\n“With genetics, one of the dif -\nficulties is that it’s very abstract\nfor a lot of students, ” she says.\n“You can see organisms and\nbody systems, but when you are\ntalking about genetics, present\n-\ning it to students in a way that’s\nmore visual is some\n-\nthing they really need. ”\nThat’s one of the\nreasons that Sander\nis teaching genetics using\nGeneEd Web, a website\nthat helps educators teach\ngenetics topics more ef\n-\nfectively. The Division of\nSpecialized Information\nServices (SIS) of the Na\n-\ntional Library of Medicine,\nin collaboration with the\nNational Human Genome\nResearch Institute (NHGRI),\nteachers, and experts\nin genetics and genetic\ncounseling released the\nwebsite",
+        "in 2012.\nGeneEd is a safe and\nuseful resource for\nstudents and teachers\nin grades 9-12 to learn\ngenetics. Topics include\ncell biology, DNA, genes,\nchromosomes, and much\nmore. GeneEd also pro\n-\nvides lesson plans, genetic\neducational materials,\nprintable activity sheets,\nand other teaching\nresources for educators\nseeking to increase genetic and\ngenomic literacy.\n“When I first looked at GeneEd,\none of the things that struck me\nwas how up-to-date the informa\n-\ntion was, ” says Sander . “ A lot of the\ntopics we cover, there’s not a lot of\ninformation because it’s so new.\nThe fact that GeneEd had that\ninformation and had it in a way\nthe kids could understand really\nimpressed me. ”\nTeachers can use the site to intro\n-\nduce topics, supplement existing\nmaterials, and provide as a reliable\nsource to students conducting re\n-\nsearch. The site links to categories\nsuch as research articles, anima -\ntion, games, videos, interactive\ntutorials, and labs and experiments.\n3D images, illustrations, and text\nfrom the NHGRI Talking Glossary\n(www.genome.gov/glossary/index.\ncfm) help to enrich the user experi\n-\nence by providing vivid imagery to\nreinforce genetic concepts.\nGeneEd—A Genetics Educational Resource\npScience teacher Kathryn Sander often\nuses the GeneEd Web website as part of\nher lessons on genetics.\npStudent uses the GeneEd Web website\nas part of her lessons on genetics.\nPhotos: Shana Potash, National Library of Medicine\nKaren Gutzman, National Library of Medicine,\ncontributed to the article.\nwww.medlineplus.gov Summer 2013 13\nFind Out More\n✔✔ Genetics Home Reference: http://ghr.nlm.nih.gov/\n✔✔ GeneEd Web: http://geneed.nlm.nih.gov/\n✔✔ MedlinePlus offers a list of links to information about\ngenes and gene therapy. (www.nlm.nih.gov/medlineplus/\ngenesandgenetherapy.html)\n✔✔ The fact sheet Gene Therapy from the U.S. Department of\nEnergy Office of Science offers an overview of this topic.\n(http://genomics.energy.gov)\nWhat Is Genetic\nCounseling?\nGeneti",
+        "…(생략)"
       ]
     }
   ],

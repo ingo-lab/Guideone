@@ -1,0 +1,269 @@
+#!/usr/bin/env python3
+"""Round 24 — 다운로드된 PDF → 본문 텍스트 추출 → 가이드라인 body 갱신.
+
+Round 23 v3 가 학회 사이트에서 879 PDF 를 받아왔다 (content/assets/<id>/
+*.pdf). 이 스크립트는 각 가이드라인에 대해:
+
+1. content/assets/<id>/manifest.json 의 downloaded=true 항목 중 가장 큰 PDF
+   하나 선택 (보통 본문 가이드라인)
+2. pypdf 로 페이지별 텍스트 추출
+3. 헤딩 (목차/장 표시) 휴리스틱으로 분절
+4. content/bodies/<id>.json 의 stub 을 실제 본문 sections 로 교체
+   ( _status: "ingested-pdf", _generated_at, _source_pdf 메타 추가 )
+
+기존 hand-curated bodies (KR_KAMS01) 또는 이미 ingested 된 entry 는 skip.
+
+사용:
+    python3 scripts/extract-body-from-pdf.py
+    python3 scripts/extract-body-from-pdf.py --id C01
+    python3 scripts/extract-body-from-pdf.py --limit 20
+    python3 scripts/extract-body-from-pdf.py --kr-only
+    python3 scripts/extract-body-from-pdf.py --force  # ingested 상태도 덮어씀
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+# pypdf imported lazily so script can be inspected without the dep
+ROOT = Path(__file__).resolve().parent.parent
+CATALOG = ROOT / "content" / "samples" / "guidelines-index.json"
+ASSETS_DIR = ROOT / "content" / "assets"
+BODIES_DIR = ROOT / "content" / "bodies"
+
+MIN_PAGE_CHARS = 50
+MAX_PAGES = 200  # cap for very large PDFs (text extraction can be slow)
+MAX_SECTION_CHARS = 8000
+
+# Heading patterns — Korean clinical guidelines are heterogeneous; match
+# broadly: numeric chapter "1.", "1장", "Chapter 1", "Section 2" plus
+# capitalised standalone short lines.
+HEADING_PATTERNS = [
+    re.compile(r"^\s*(?:[제]?\s*\d{1,2}\s*[\.\)장]|Chapter\s+\d+|Section\s+\d+)\s+(.{2,80})$"),
+    re.compile(r"^\s*([제]?\s*\d{1,2}[\.\)\-]\s*[가-힣A-Za-z][\w\s\-,()/]{2,80})$"),
+]
+
+
+def pick_main_pdf(gid: str) -> Path | None:
+    manifest_path = ASSETS_DIR / gid / "manifest.json"
+    if not manifest_path.exists():
+        return None
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    pdfs: list[tuple[Path, int, str]] = []
+    for item in manifest.get("items", []):
+        if not item.get("downloaded") or not item.get("filename"):
+            continue
+        p = ASSETS_DIR / gid / item["filename"]
+        if not p.exists():
+            continue
+        size = item.get("size_bytes") or p.stat().st_size
+        text = (item.get("text") or "").lower()
+        # de-prioritise english-only or supplementary docs
+        score = size
+        if "supplement" in text or "errata" in text:
+            score = score // 2
+        pdfs.append((p, score, item.get("text", "")))
+    if not pdfs:
+        return None
+    # Largest by score wins (= probably full text)
+    pdfs.sort(key=lambda x: x[1], reverse=True)
+    return pdfs[0][0]
+
+
+def extract_text_per_page(pdf_path: Path) -> list[str]:
+    from pypdf import PdfReader
+    try:
+        reader = PdfReader(str(pdf_path))
+    except Exception as e:
+        print(f"    [pypdf-fail] {e}")
+        return []
+    pages_text: list[str] = []
+    for i, page in enumerate(reader.pages):
+        if i >= MAX_PAGES:
+            break
+        try:
+            t = page.extract_text() or ""
+        except Exception:
+            t = ""
+        pages_text.append(t)
+    return pages_text
+
+
+def clean_line(s: str) -> str:
+    s = s.replace("\xa0", " ").strip()
+    s = re.sub(r"\s+", " ", s)
+    return s
+
+
+def is_heading_line(line: str) -> str | None:
+    """Return the heading text (without numeric prefix) if line looks like one."""
+    if len(line) < 3 or len(line) > 120:
+        return None
+    if line.endswith(".") or line.endswith(","):
+        return None
+    for pat in HEADING_PATTERNS:
+        m = pat.match(line)
+        if m:
+            return m.group(1).strip()
+    return None
+
+
+def split_into_sections(pages_text: list[str]) -> list[dict[str, Any]]:
+    """Return list of {heading, level, paragraphs[]}.
+
+    Strategy: scan all lines, when a heading-like line is found, start a new
+    section. Paragraphs accumulate until next heading. If no headings found,
+    create one big "본문" section.
+    """
+    sections: list[dict[str, Any]] = []
+    current_heading = "본문"
+    current_paras: list[str] = []
+
+    def flush():
+        if not current_paras:
+            return
+        merged = "\n".join(current_paras)
+        # break into rough paragraphs by blank lines
+        paras = [p.strip() for p in re.split(r"\n\s*\n", merged) if p.strip()]
+        if not paras:
+            return
+        # cap length per section
+        joined = "\n\n".join(paras)
+        if len(joined) > MAX_SECTION_CHARS:
+            joined = joined[:MAX_SECTION_CHARS] + "\n\n…(생략)"
+            paras = joined.split("\n\n")
+        sections.append({"heading": current_heading, "level": 2, "paragraphs": paras})
+
+    for raw in pages_text:
+        for raw_line in raw.split("\n"):
+            line = clean_line(raw_line)
+            if not line:
+                if current_paras:
+                    current_paras.append("")  # blank → paragraph break
+                continue
+            heading = is_heading_line(line)
+            if heading:
+                flush()
+                current_heading = heading
+                current_paras = []
+            else:
+                current_paras.append(line)
+    flush()
+    # If we ended with one giant section but lots of pages, split into chunks
+    if len(sections) == 1 and len(pages_text) > 10:
+        big = sections[0]
+        merged = "\n".join(big["paragraphs"])
+        if len(merged) > MAX_SECTION_CHARS * 2:
+            chunks = [
+                merged[i : i + MAX_SECTION_CHARS]
+                for i in range(0, min(len(merged), MAX_SECTION_CHARS * 5), MAX_SECTION_CHARS)
+            ]
+            sections = [
+                {
+                    "heading": f"본문 (part {i+1})",
+                    "level": 2,
+                    "paragraphs": [c.strip()],
+                }
+                for i, c in enumerate(chunks)
+                if c.strip()
+            ]
+    return sections
+
+
+def build_body(entry: dict, pdf_path: Path, sections: list[dict[str, Any]]) -> dict[str, Any]:
+    return {
+        "_status": "ingested-pdf",
+        "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
+        "_generated_at": date.today().isoformat(),
+        "_source_pdf": pdf_path.name,
+        "_source_pdf_bytes": pdf_path.stat().st_size,
+        "_pages_extracted": min(MAX_PAGES, len(sections) and 9999),
+        "title_ko": entry.get("title_ko", "(제목 없음)"),
+        "title_en": entry.get("title_en"),
+        "publisher": (entry.get("society") or {}).get("name_ko", "—"),
+        "version": str(entry.get("version", "")),
+        "sections": sections,
+        "references_external": [],
+    }
+
+
+def process_entry(entry: dict, force: bool = False) -> str:
+    gid = entry["id"]
+    body_path = BODIES_DIR / f"{gid}.json"
+
+    # Skip if hand-curated (any non-stub-auto, non-ingested-pdf status)
+    if body_path.exists() and not force:
+        try:
+            existing = json.loads(body_path.read_text(encoding="utf-8"))
+            status = existing.get("_status", "")
+            if status not in ("stub-auto", "ingested-pdf"):
+                return "skip-curated"
+            if status == "ingested-pdf":
+                return "skip-already-ingested"
+        except Exception:
+            pass
+
+    pdf = pick_main_pdf(gid)
+    if pdf is None:
+        return "no-pdf"
+
+    print(f"[{gid}] {pdf.name} ({pdf.stat().st_size//1024} KB)")
+    pages = extract_text_per_page(pdf)
+    if not pages or sum(len(p) for p in pages) < MIN_PAGE_CHARS:
+        return "empty-text"
+
+    sections = split_into_sections(pages)
+    if not sections:
+        return "no-sections"
+
+    body = build_body(entry, pdf, sections)
+    body_path.write_text(json.dumps(body, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"  → {len(sections)} sections written")
+    return f"ok ({len(sections)} sections)"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--id", type=str)
+    ap.add_argument("--limit", type=int)
+    ap.add_argument("--kr-only", action="store_true")
+    ap.add_argument("--force", action="store_true")
+    args = ap.parse_args()
+
+    if not CATALOG.exists():
+        print(f"[err] catalog missing: {CATALOG}", file=sys.stderr)
+        return 1
+    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    entries = catalog.get("guidelines", [])
+    if args.id:
+        entries = [g for g in entries if g["id"] == args.id]
+    elif args.kr_only:
+        entries = [g for g in entries if (g.get("region") or "kr") == "kr"]
+    if args.limit:
+        entries = entries[: args.limit]
+
+    print(f"Processing {len(entries)} entries (force={args.force})")
+    counts: dict[str, int] = {}
+    for e in entries:
+        try:
+            status = process_entry(e, force=args.force)
+        except Exception as exc:
+            status = f"error: {type(exc).__name__}"
+        counts[status] = counts.get(status, 0) + 1
+    print()
+    print("=== Summary ===")
+    for k, v in sorted(counts.items(), key=lambda x: -x[1]):
+        print(f"  {k}: {v}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

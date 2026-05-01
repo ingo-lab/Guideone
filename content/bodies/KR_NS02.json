@@ -1,27 +1,20 @@
 {
-  "_status": "stub-auto",
-  "_comment": "Round 22 자동 생성 stub. 본문은 Round 23+ ingest 에서 PDF/HTML 자동 추출 예정. 그 전까지는 메타데이터만 표시 — 실제 학습은 카드/보험/연구 탭으로.",
+  "_status": "ingested-pdf",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
   "_generated_at": "2026-05-01",
+  "_source_pdf": "vision2021.pdf",
+  "_source_pdf_bytes": 1207391,
+  "_pages_extracted": 200,
   "title_ko": "비외상성 자발성 뇌출혈 진료지침",
   "title_en": "Spontaneous ICH Guideline",
   "publisher": "대한신경외과학회",
   "version": "v1",
   "sections": [
     {
-      "heading": "한 줄 요약",
+      "heading": "본문",
       "level": 2,
       "paragraphs": [
-        "대한신경외과학회 · 2022 · v1",
-        "Spontaneous ICH Guideline",
-        "키워드: Spontaneous, ICH, Guideline"
-      ]
-    },
-    {
-      "heading": "본문 추가 예정",
-      "level": 2,
-      "paragraphs": [
-        "이 가이드라인 본문은 아직 ingest 되지 않았습니다.",
-        "본문 추출 라운드 (Round 23+) 에서 PDF / HTML 에서 권고 등급, 알고리즘, 약물 용량을 구조화해서 채울 예정입니다."
+        "New Start! New Neurological Surgery! 미래를 창조하는 대한신경외과학회\nVision\n2021\n대한신경외과학회\n세계로\n!\n미래로\n!\n대한신경외과학회\n미션\n창조적\n도전과\n열정으로\n신경외과학의\n미래를\n선도하며\n,\n소통과\n협\n력으로\n인류\n건강증진과\n행복한\n사회구현에\n이바지한다\n.\n핵심\n가치\n•\n역할\n정립\n/\n역량\n강화\n(\nC\norrection\nof\nRoles\n/\nC\napability)\n•\n소통\n증진\n/\n협업\n증대\n(\nC\nommunication /\nC\nollaboration)\n•\n미래\n창조\n(\nC\nreation of\nFuture\n)\n•\n사회\n공헌\n(\nC\nontribution)\n4\n대\n전략\n목표\n•\n시대요구에\n맞는\n신경외과의사\n상\n확립\n(\n교육\n)\n•\n협력하고\n소통하며\n,\n적극\n참여하는\n열린\n학회\n(\n참여\n)\n•\n미래\n의료를\n선도하는\n연구하는\n학회\n(\n연구\n)\n•\n건강한\n사회\n구현\n및\n인류\n건강증진에\n기여\n(\n진료\n및\n봉사\n)\n시대요구에\n맞는\n신경외과의사\n상\n확립\n✓\n이상적인\n신경외과의사상\n확립\n/\n전문영역의\n확대\n✓\n회원의\n교육\n강화\n(\n전문\n,\n보험\n,\n세무\n,\n법규\n,\n윤리\n,\n인문학\n등\n)\n✓\n체계적\n,\n실질적\n수련교육제도\n개선\n협력하고\n소통하며\n적극\n참여하는\n열린\n학회\n✓\n보험\n및\n의료\n정책\n참여\n확대\n✓\n회원간\n및\n유관학회와\n소통\n/\n협업\n강화\n/\n홍보활동\n강화\n✓\n학회\n참여율\n증대\n/\n학회\n조직\n및\n사무국\n운영의\n선진화\n미래\n의료를\n선도하는\n학회\n✓\n신기술\n개발\n/\n미래\n변화에\n능동적\n대처\n✓\n연구지원시스템의\n체계화\n✓\n국제적\n위상\n제고\n(\n학술지\n,\n학술대회\n)\n✓\n신뢰받는\n의료\n(\n투명한\n진료\n/\n검증된\n진료\n/\n양심적\n진료\n)\n✓\n치료에서\n케어로\n/\n진료\n네트워크\n구축\n✓\n봉사\n확대\n(\n무료수술\n/\n건강강좌\n/\n의료후진국\n연수교육\n)\n건강한\n사회\n구현\n및\n인류\n건강증진에\n기여\n12\n대\n중점\n추진과제"
       ]
     }
   ],

@@ -1,27 +1,163 @@
 {
-  "_status": "stub-auto",
-  "_comment": "Round 22 자동 생성 stub. 본문은 Round 23+ ingest 에서 PDF/HTML 자동 추출 예정. 그 전까지는 메타데이터만 표시 — 실제 학습은 카드/보험/연구 탭으로.",
+  "_status": "ingested-pdf",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
   "_generated_at": "2026-05-01",
+  "_source_pdf": "acc-2019-00514.pdf",
+  "_source_pdf_bytes": 2327764,
+  "_pages_extracted": 200,
   "title_ko": "한국 성인 패혈증 임상진료지침",
   "title_en": "Korean Adult Sepsis CPG",
   "publisher": "대한중환자의학회",
   "version": "1st",
   "sections": [
     {
-      "heading": "한 줄 요약",
+      "heading": "본문",
       "level": 2,
       "paragraphs": [
-        "대한중환자의학회 · 2024 · 1st",
-        "Korean Adult Sepsis CPG",
-        "키워드: Korean, Adult, Sepsis, CPG"
+        "https://www.accjournal.org 179\nBackground: Mortality rates associated with sepsis have increased progressively in Korea, but\ndomestic epidemiologic data remain limited. The objective of this study was to investigate\nthe characteristics, management and clinical outcomes of sepsis patients in Korea.\nMethods: This study is a multicenter retrospective cohort study. A total of 64,021 adult pa-\ntients who visited an emergency department (ED) within one of the 19 participating hospitals\nduring a 1-month period were screened for eligibility. Among these, patients diagnosed with\nsepsis based on the third International Consensus Definitions for Sepsis and Septic Shock\n(Sepsis-3) were included in the study.\nResults: Using the Sepsis-3 criteria, 977 sepsis patients were identified, among which 36.5%\npresented with septic shock. The respiratory system (61.8%) was the most common site of in-\nfection. The pathogen involved was identified in 444 patients (45.5%) and multi-drug resis-\ntance (MDR) pathogens were isolated in 171 patients. Empiric antibiotic therapy was appro-\npriate in 68.6% of patients, but the appropriateness was significantly reduced in infections\nassociated with MDR pathogens as compared with non-MDR pathogens (58.8% vs. 76.0%,\nP <0.001). Hospital mortality was 43.2% and 18.5% in sepsis patients with and without\nshock, respectively. Of the 703 patients who survived to discharge, 61.5% were discharged to\nhome and 38.6% were transferred to other hospitals or facilities.\nConclusions: This study found the prevalence of sepsis in adult patients visiting an ED in Ko-\nrea was 1.5% (15.2/1,000 patients). Patients with sepsis, especially septic shock, had a high\nmortality and were often referred to step-down centers after acute and critical care.\nKey Words: epidemiology; Korea; mortality; prevalence; sepsis; septic shock\nKyeongman Jeon1, Soo Jin Na1, Dong Kyu Oh2, Sunghoon Park3, Eun Young Choi4, Seok Chan Kim5,\nGil Myeong Seong6, Jeongwon Heo7, Youjin Chang8, Won Gun Kwack9, Byung Ju Kang10, Won-Il Choi11,\nKyung Chan Kim12, So Young Park13*, Sang Hyun Kwak14, Yoon Mi Shin15, Heung Bum Lee16, So Hee Park17,\nJae Hwa Cho18, Beongki Kim19, Chae-Man Lim2; Korean Sepsis Alliance (KSA) study group\n1Department of Critical Care Medicine, Samsung Medical Center, Sungkyunkwan University School of Medicine, Seoul; 2Department of Pulmonary and\nCritical Care Medicine, Asan Medical Center, University of Ulsan College of Medicine, Seoul; 3Department of Pulmonary, Allergy and Critical Care Medicine,\nHallym University Sacred Heart Hospital, Anyang; 4Division of Respiratory and Critical Care Medicine, Department of Internal Medicine, Yeungnam University\nMedical Center, Daegu; 5Division of Pulmonary and Critical Care Medicine, Department of Medicine, Seoul St. Mary’s Hospital, College of Medicine, The\nCatholic University of Korea, Seoul; 6Department of Internal Medicine, Jeju National University Hospital, Jeju National University School of Medicine, Jeju;\n7Department of Internal Medicine, Kangwon National University Hospital, Chuncheon; 8Division of Pulmonary and Critical Care Medicine, Department of\nInternal Medicine, Inje University Sanggye Paik Hospital, Seoul; 9Division of Pulmonary, Allergy and Critical Care Medicine, Department of Internal Medicine,\nKyung Hee University Hospital, Seoul; 10Department of Internal Medicine, Ulsan University Hospital, University of Ulsan College of Medicine, Ulsan; 11Department\nof Medicine, Keimyung University Dongsan Medical Center, Daegu; 12Department of Internal Medicine, Daegu Catholic University Medical Center, Daegu\nCatholic University College of Medicine, Daegu; 13Division of Pulmonary and Critical Care Medicine, Department of Internal Medicine, Chungnam National\nUniversity Hospital, Daejeon; 14Department of Anesthesiology, Chonnam National University Hospital, Gwangju; 15Division of Pulmonary and Critical Care\nMedicine, Department of Internal Medicine, Chungbuk National University Hospital, Cheongju; 16Department of Internal Medicine, Research Center for\nPulmonary Disorders, Chonbuk National University Medical School, Jeonju; 17Division of Pulmonary and Critical Care Medicine, Department of Internal\nMedicine, Inje University Ilsan Paik Hospital, Inje University College of Medicine, Goyang; 18Division of Pulmonology, Department of Internal Medicine, Gang-\nnam Severance Hospital, Yonsei University College of Medicine, Seoul; 19Division of Pulmonology, Department of Internal Medicine, Korea University Ansan\nHospital, Ansan, Korea\nCharacteristics, management and clinical outcomes of\npatients with sepsis: a multicenter cohort study in Korea\nOriginal Article\nReceived: April 19, 2019\nRevised: May 21, 2019\nAccepted: May 30, 2019\nCorresponding author\nChae-Man Lim\nDepartment of Pulmonary and Critical\nCare Medicine, Asan Medical Center,\nUniversity of Ulsan College of Medicine,\n88 Olympic-ro 43-gil, Songpa-gu, Seoul\n05505, Korea\nTel: +82-2-3010-4710\nFax: +82-2-2045-4039\nE-mail: cmlim@amc.seoul.kr\n* Current affiliation: Division of Pulmonary\nand Critical Care Medicine, Department\nof Internal Medicine, Ewha Womans\nUniversity Seoul Hospital, Seoul, Korea\nCopyright © 2019 The Korean Society of\nCritical Care Medicine\nThis is an Open Access article distributed\nunder the terms of Creative Attributions\nNon-Commercial License (http://\ncreativecommons.org/li-censes/by-nc/4.0/)\nwhich permits unrestricted noncommercial\nuse, distribution, and reproduction in any\nmedium, provided the original work is\nproperly cited.\nAcute and Critical Care 2019 August 34(3):179-191\nhttps://doi.org/10.4266/acc.2019.00514\n| pISSN 2586-6052 | eISSN 2586-6060\nAcute and Critical Care",
+        "Jeon K, et al. Epidemiology of sepsis in Korea\n180 https://www.accjournal.org Acute and Critical Care 2019 August 34(3):179-191\nINTRODUCTION\nSepsis is an important global health concern. A recent sys -\ntematic review of study data from high-income countries\nyielded estimates of 31.5 million sepsis cases and 5.3 million\ndeaths worldwide each year [1]. In addition, many patients\nwho survive sepsis subsequently suffer from substantial cog-\nnitive impairment and functional disability [2]. To reduce the\nburden of sepsis, the World Health Organization has recom-\nmended implementing epidemiologic surveillance systems\nand monitoring the incidence and outcomes from sepsis, to-\ngether with concerted efforts to reduce antimicrobial resis-\ntance [3]. Given the incidence, etiology, treatment and out-\ncomes of sepsis vary by geographical region and change over\ntime, national data must be continually updated to guide each\ncountry’s healthcare policy and to allocate appropriate health-\ncare resources to manage sepsis [4-6].\nThe mortality rates associated with sepsis have increased\nprogressively in Korea [7]. But domestic epidemiologic data,\nespecially regarding sepsis cases that are recognized outside\nthe intensive care unit (ICU) remain limited. This study aimed\nto investigate the incidence, characteristics, treatment and\noutcomes of sepsis in Korea.\nMATERIALS AND METHODS\nStudy Design and Population\nThis was a nationwide multicenter retrospective cohort study\nconducted by the Korean Sepsis Alliance. Nineteen tertiary or\nuniversity-affiliated hospitals in Korea agreed to participate in\nthe study. The steering committee developed the study proto-\ncol, periodically reviewed the progress, and provided overall\nsupervision of the study. The present study was approved by\nthe Institutional Review Boards of each participating hospital,\nand the requirement for informed consent was waived be -\ncause of the non-interventional observational nature of the\nstudy.\nWe screened all consecutive patients who presented to the\nemergency department (ED) in one of the participating hos-\npitals during a 1-month period (from January 1 through Janu-\nary 31, 2018) for eligibility. Patients who were over 19 years of\nage and had sepsis as defined by clinical criteria from the third\nInternational Consensus Definitions for Sepsis and Septic\nSh",
+        "…(생략)"
       ]
     },
     {
-      "heading": "본문 추가 예정",
+      "heading": "1-Hour bundle",
       "level": 2,
       "paragraphs": [
-        "이 가이드라인 본문은 아직 ingest 되지 않았습니다.",
-        "본문 추출 라운드 (Round 23+) 에서 PDF / HTML 에서 권고 등급, 알고리즘, 약물 용량을 구조화해서 채울 예정입니다."
+        "Measure lactate level 551 (78.6) 230 (86.1) 0.008\nObtain blood cultures 643 (91.7) 245 (91.8) 0.986\nBroad spectrum antibiotics 472 (67.7) 203 (76.3) 0.009\nCrystalloid fluid 243 (34.7) 136 (50.9) <0.001\nApply vasopressors 205 (29.4) 133 (49.8) <0.001\nRemeasure lactate 191 (63.3) 117 (68.0) 0.294\nValues are presented as median (interquartile range) or number (%).\nSOFA: Sequential Organ Failure Assessment; AST: aspartate aminotransferase; ALT: alanine aminotransferase; INR: international normalized ratio;\nPaCO2: partial pressure of carbon dioxide in arterial blood; PaO2: partial pressure of oxygen in arterial blood; BNP: brain natriuretic peptide.\nTable 4. Continued\nClinical Outcomes\nOverall, 267 patients (27.5%) died in the hospital, and hospital\nmortality was significantly greater in patients with septic shock\nthan in patients without shock (43.2% vs. 18.5%, P < 0.001). Pa-\ntients who died in the hospital were older and had a higher\nproportion of solid malignant tumor than survivors (Table 4).\nIn addition, non-survivors were more frequently associated\nwith organ dysfunction at the time of visit to the ED and respi-\nratory tract infection. However, there was no significant differ-\nence in the proportion of MDR pathogen, appropriateness of\ninitial antibiotics, and source control measures. In a multivari-\nable analysis, age, initial SOFA scores, solid or hematological\nmalignancies, and site of infection were significant prognostic\npredictors for hospital mortality (Table 5).\nJeon K, et al. Epidemiology of sepsis in Korea\n188 https://www.accjournal.org Acute and Critical Care 2019 August 34(3):179-191\nOf the patients who survived to discharge from hospital,\n61.5% were discharged to home and 38.6% were transferred to\nhospitals or facilities (Table 6). Most of the referral cases were\ntransferred to step-down care. Patients with septic shock were\nmore likely to be referred than sepsis patients without shock\n(48.3% vs. 34.7%, P = 0.002). Patients with septic shock had\nmore frequent limitation of life–sustaining treatments (52.0%\nvs. 23.6%, P < 0.001).\nDISCUSSION\nIn the present study, we described the clinical and microbio-\nlogical characteristics and outcomes of patients with sepsis\nwho visited an ED in Korea. We found that sepsis accounted\nfor 1.5% (15.2/1,000 patients) of the population of adult pa-\ntients visiting the ED during a 1-month period, and 36.5% of\nthe sepsis patients presented with septic shock. The reported\nincidence of sepsis varies widely in different studies [12], al-\nthough direct comparison is difficult because of differences in\nscreening methods and criteria for defining sepsis between\nstudies. Our study showed comparable results when com -\npared with reported incidence of severe sepsis (by Sepsis-2\ncriteria) or sepsis (by Sepsis-3 criteria) from neighboring coun-\ntries or high-income countries. Recent observational studies\nTable 5. Multivariable logistic regression analysis for probability of hospital mortality in patients with sepsis who were admitted to hospi-\ntals through emergency departments in Korea\nVariable\nUnivariable Multivariable\nOR (95% CI) P-value Adjusted OR (95% CI) P-value\nAge (yr) 1.01 (1.00–1.02) 0.061 1.02 (1.01–1.03) 0.004\nInitial SOFA score 1.17 (1.13–1.22) <0.001 1.14 (1.08–1.19) <0.001\nSeptic shock 3.35 (2.50–4.49) <0.001 2.56 (1.80–3.62) <0.001\nSolid or hematological malignancy 1.34 (1.00–1.80) 0.054 1.84 (1.31–2.58) <0.001\nSite of infectiona\nAbdominal 0.78 (0.53–1.16) 0.221 0.66 (0.43–1.02) 0.060\nUrinary 0.34 (0.19–0.58) <0.001 0.30 (0.17–0.54) <0.001\nOthersb 0.62 (0.37–1.05) 0.078 0.37 (0.20–0.67) 0.001\nMeasure lactate level 1.69 (1.14–2.50) 0.008 1.11 (0.72–1.71) 0.649\nObtain blood cultures 1.00 (0.60–1.68) 0.986 0.89 (0.50–1.57) 0.677\nBroad spectrum antibiotics 1.54 (1.11–2.12) 0.009 1.17 (0.81–1.69) 0.413\nCrystalloid fluid 1.95 (1.47–2.60) <0.001 1.02 (0.71–1.46) 0.905\nOR: odds ratio; CI: confidence interval; SOFA: Sequential Organ Failure Assessment.\naThe reference group is pulmonary infection; bOthers include skin/soft tissue, catheter-related, neurological, and systemic infections refer to infections\nwithout a clear primary site of infection.\nTable 6. Clinical outcomes of patients with sepsis who were admitted to hospitals through emergency departments in Korea\nVariable Overall (n=977) Sepsis (n=620) Septic shock (n=357) P-value\nHospital mortality 267 (27.5) 114 (18.5) 153 (43.2) <0.001\nDischarge destination\nHome 432 (61.5) 328 (65.3) 104 (51.7) 0.001\nTransfer 271 (38.6) 174 (34.7) 97 (48.3) 0.002\nStep-down referral 227 (83.8) 146 (83.9) 81 (83.5)\nStep-up referral 18 (6.6) 6 (3.5) 12 (12.4)\nUnknown 26 (9.6) 22 (12.6) 4 (4.1)\nHospital length of stay (day) 9 (3–19) 10 (4–19) 8 (2–19) 0.013\nLimitation of life–sustaining treatments at any time during\nthe current admission\n330 (33.9) 146 (23.6) 184 (52.0) <0.001\nValues are presented as number (%) or median (interquartile range).\nJeon K, et al. Epidemiology of sepsis in Korea\nhttps://www.accjournal.org 189Acute and Critical Care 2019 August 34(3):179-191\nfrom East Asian countries demonstrated an incidence of\n0.4%–1.2% or 461–639 cases/100,000 person-years, and Fleis-\nchmann et al. [1] estimated the worldwide incidence of sepsis\nto be 437 cases per 100,000 person-years [13,14].\nThe mortality rate was also similar to that reported in stud-\nies of sepsis patients with organ dysfunction [1]. In our study,\npatients with sepsis showed a high mortality rate: one quarter\nof sepsis patients—and more than 40% of patients with septic\nshock—died in the hospital. The patients in our cohort were\nolder than sepsis patients in studies from Western countries,\nreflecting the rapidly aging Korean population. Increasing age\nhas been suggested to be an independent factor associated\nwith poor outcomes in sepsis [15,16]. Hospital mortality among\nthe patients in our study was consistent with reported mortal-\nity for sepsis patients, but approximately 40% of our patients\nwere transferred to step-down care facilities after recovery\nfrom sepsis. The high rates of underlying comorbidities and\nlimitation of life-sustaining treatment in elderly patients may\nhave influenced these outcomes. A recent study from Japan\nalso showed that elderly patients with various comorbidities\nwere major population of patients receiving ICU treatment\ndue to sepsis and only one-third of sepsis patients were dis-\ncharged home [16].\nThe respiratory system was the most common route of in-\nfection, similar to other studies [15,17,18]. In addition, the pro-\nportion of infections of respiratory system in our study was\ngreater than in other studies, including that from another study\nfrom Korea [19]. Increasing age is considered a risk factor for\ncommunity-acquired pneumonia in high-income countries,\nand death rates due to pneumonia in elderly patients have in-\ncreased over the past 30 years in Korea, in association with so-\ncioeconomic improvements and aging of the population [20].\nIn addition to the relatively older population, having collected\npatient data during the winter may be also a reason for the\nhigher proportion of respiratory system infections in our study\n[21]. Among the infections where the causative microorgan-\nism was identified as the cause of sepsis, 38% were associated\nwith MDR pathogens, which was greater than in the Extended\nPrevalence of Infection in Intensive Care (EPIC II) study de-\nscribing the prevalence of infections in ICUs in Western coun-\ntries [6]. MDR is associated with initially inappropriate antibi-\notic therapy, and it results in an increased risk of in-hospital\nmortality [22]. While consistent with prior studies, a recent\nretrospective observational study from India shows that high-\ner odds for mortality of MDR infection in the non-ICU popu-\nlation, but this relationship was not statistically significant in\nthe ICU population [23]. In our study, the inappropriate anti-\nbiotic therapy in infections associated with MDR pathogens\nwas high, but did not affect mortality. This result might",
+        "…(생략)"
+      ]
+    },
+    {
+      "heading": "Fleischmann C, Scherag A, Adhikari NK, Hartog CS, Tsaganos",
+      "level": 2,
+      "paragraphs": [
+        "T , Schlattmann P , et al. Assessment of global incidence and\nmortality of hospital-treated sepsis: current estimates and\nlimitations. Am J Respir Crit Care Med 2016;193:259-72."
+      ]
+    },
+    {
+      "heading": "Iwashyna TJ, Ely EW, Smith DM, Langa KM. Long-term cog-",
+      "level": 2,
+      "paragraphs": [
+        "nitive impairment and functional disability among survivors\nof severe sepsis. JAMA 2010;304:1787-94."
+      ]
+    },
+    {
+      "heading": "Reinhart K, Daniels R, Kissoon N, Machado FR, Schachter",
+      "level": 2,
+      "paragraphs": [
+        "RD, Finfer S. Recognizing sepsis as a global health priority: a\nWHO resolution. N Engl J Med 2017;377:414-7."
+      ]
+    },
+    {
+      "heading": "Vincent JL, Marshall JC, Namendys-Silva SA, François B, Mar-",
+      "level": 2,
+      "paragraphs": [
+        "tin-Loeches I, Lipman J, et al. Assessment of the worldwide\nburden of critical illness: the intensive care over nations (ICON)\naudit. Lancet Respir Med 2014;2:380-6."
+      ]
+    },
+    {
+      "heading": "Kaukonen KM, Bailey M, Suzuki S, Pilcher D, Bellomo R. Mor-",
+      "level": 2,
+      "paragraphs": [
+        "tality related to severe sepsis and septic shock among critical-\nly ill patients in Australia and New Zealand, 2000-2012. JAMA\n2014;311:1308-16.\n6. Vincent JL, Rello J, Marshall J, Silva E, Anzueto A, Martin CD,\net al. International study of the prevalence and outcomes of\ninfection in intensive care units. JAMA 2009;302:2323-9."
+      ]
+    },
+    {
+      "heading": "Choe YJ, Choe SA, Cho SI. Trends in infectious disease mor-",
+      "level": 2,
+      "paragraphs": [
+        "tality, South Korea, 1983-2015. Emerg Infect Dis 2018;24:320-7.\n8. Singer M, Deutschman CS, Seymour CW, Shankar-Hari M,\nAnnane D, Bauer M, et al. The third international consensus\ndefinitions for sepsis and septic shock (Sepsis-3). JAMA 2016;\nJeon K, et al. Epidemiology of sepsis in Korea\nhttps://www.accjournal.org 191Acute and Critical Care 2019 August 34(3):179-191\n315:801-10."
+      ]
+    },
+    {
+      "heading": "Magiorakos AP , Srinivasan A, Carey RB, Carmeli Y, Falagas",
+      "level": 2,
+      "paragraphs": [
+        "ME, Giske CG, et al. Multidrug-resistant, extensively drug-re-\nsistant and pandrug-resistant bacteria: an international ex-\npert proposal for interim standard definitions for acquired\nresistance. Clin Microbiol Infect 2012;18:268-81.\n10. Rhodes A, Evans LE, Alhazzani W, Levy MM, Antonelli M,\nFerrer R, et al. Surviving sepsis campaign: international guide-\nlines for management of sepsis and septic shock: 2016. Inten-\nsive Care Med 2017;43:304-77."
+      ]
+    },
+    {
+      "heading": "Levy MM, Evans LE, Rhodes A. The Surviving Sepsis Campaign",
+      "level": 2,
+      "paragraphs": [
+        "Bundle: 2018 update. Intensive Care Med 2018;44:925-8."
+      ]
+    },
+    {
+      "heading": "Sakr Y, Jaschinski U, Wittebole X, Szakmany T , Lipman J, Ña-",
+      "level": 2,
+      "paragraphs": [
+        "mendys-Silva SA, et al. Sepsis in intensive care unit patients:\nworldwide data from the intensive care over nations audit.\nOpen Forum Infect Dis 2018;5:ofy313."
+      ]
+    },
+    {
+      "heading": "Lee CC, Yo CH, Lee MG, Tsai KC, Lee SH, Chen YS, et al. Adult",
+      "level": 2,
+      "paragraphs": [
+        "sepsis: a nationwide study of trends and outcomes in a popu-\nlation of 23 million people. J Infect 2017;75:409-19."
+      ]
+    },
+    {
+      "heading": "Zhou J, Tian H, Du X, Xi X, An Y, Duan M, et al. Population-",
+      "level": 2,
+      "paragraphs": [
+        "based epidemiology of sepsis in a subdistrict of Beijing. Crit\nCare Med 2017;45:1168-76."
+      ]
+    },
+    {
+      "heading": "Angus DC, Linde-Zwirble WT , Lidicker J, Clermont G, Carcillo",
+      "level": 2,
+      "paragraphs": [
+        "J, Pinsky MR. Epidemiology of severe sepsis in the United\nStates: analysis of incidence, outcome, and associated costs\nof care. Crit Care Med 2001;29:1303-10."
+      ]
+    },
+    {
+      "heading": "Abe T , Ogura H, Shiraishi A, Kushimoto S, Saitoh D, Fujishima",
+      "level": 2,
+      "paragraphs": [
+        "S, et al. Characteristics, management, and in-hospital mortal-\nity among patients with severe sepsis in intensive care units\nin Japan: the FORECAST study. Crit Care 2018;22:322."
+      ]
+    },
+    {
+      "heading": "Wang HE, Jones AR, Donnelly JP . Revised national estimates",
+      "level": 2,
+      "paragraphs": [
+        "of emergency department visits for sepsis in the United States.\nCrit Care Med 2017;45:1443-9."
+      ]
+    },
+    {
+      "heading": "Phua J, Koh Y, Du B, Tang YQ, Divatia JV , Tan CC, et al. Man-",
+      "level": 2,
+      "paragraphs": [
+        "agement of severe sepsis in patients admitted to Asian inten-\nsive care units: prospective cohort study. BMJ 2011;342:d3245.\n19. Park DW, Chun BC, Kim JM, Sohn JW, Peck KR, Kim YS, et al.\nEpidemiological and clinical characteristics of community-\nacquired severe sepsis and septic shock: a prospective obser-\nvational study in 12 university hospitals in Korea. J Korean\nMed Sci 2012;27:1308-14."
+      ]
+    },
+    {
+      "heading": "Lee JY, Yoo CG, Kim HJ, Jung KS, Yoo KH. Disease burden of",
+      "level": 2,
+      "paragraphs": [
+        "pneumonia in Korean adults aged over 50 years stratified by\nage and underlying diseases. Korean J Intern Med 2014;29:\n764-73."
+      ]
+    },
+    {
+      "heading": "Kim HJ, Choi SM, Lee J, Park YS, Lee CH, Yim JJ, et al. Respira-",
+      "level": 2,
+      "paragraphs": [
+        "tory virus of severe pneumonia in South Korea: prevalence\nand clinical implications. PLoS One 2018;13:e0198902."
+      ]
+    },
+    {
+      "heading": "Zilberberg MD, Shorr AF , Micek ST , Vazquez-Guillamet C, Kollef",
+      "level": 2,
+      "paragraphs": [
+        "MH. Multi-drug resistance, inappropriate initial antibiotic\ntherapy and mortality in Gram-negative severe sepsis and\nseptic shock: a retrospective cohort study. Crit Care 2014;18:\n596."
+      ]
+    },
+    {
+      "heading": "Gandra S, Tseng KK, Arora A, Bhowmik B, Robinson ML, Pani-",
+      "level": 2,
+      "paragraphs": [
+        "grahi B, et al. The mortality burden of multidrug-resistant\npathogens in India: a retrospective, observational study. Clin\nInfect Dis 2019;69:563-70."
       ]
     }
   ],

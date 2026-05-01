@@ -1,27 +1,212 @@
 {
-  "_status": "stub-auto",
-  "_comment": "Round 22 자동 생성 stub. 본문은 Round 23+ ingest 에서 PDF/HTML 자동 추출 예정. 그 전까지는 메타데이터만 표시 — 실제 학습은 카드/보험/연구 탭으로.",
+  "_status": "ingested-pdf",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
   "_generated_at": "2026-05-01",
+  "_source_pdf": "GOLD-REPORT-2026-v1.3-8Dec2025_WMV2.pdf",
+  "_source_pdf_bytes": 20005544,
+  "_pages_extracted": 200,
   "title_ko": "2025 GOLD COPD 보고서",
   "title_en": "2025 GOLD COPD Report",
   "publisher": "GOLD (국제)",
   "version": "2025",
   "sections": [
     {
-      "heading": "한 줄 요약",
+      "heading": "본문",
       "level": 2,
       "paragraphs": [
-        "GOLD (국제) · 2025 · 2025",
-        "2025 GOLD COPD Report",
-        "키워드: COPD, GOLD, LABA, LAMA"
+        "2026\nREPORT\nGlobal Strategy for the Diagnosis, Management, and\nPrevention of Chronic Obstructive Pulmonary Disease\nGlobal Initiative for\nChronic Obstructive\nLung Disease\nGlobal Strategy for the Diagnosis, Management, and\nPr\nevention of Chronic Obstructive Pulmonary Disease\nCOPYRIGHT MATERIAL - DO NOT COPY OR DISTRIBUTE\nBe sure to read and understand the paragraph entitled Important Purpose & Liability Disclaimer i",
+        "GLOBAL INITIATIVE FOR\nCHRONIC OBSTRUCTIVE LUNG\nDISEASE",
+        "GLOBAL STRATEGY FOR THE DIAGNOSIS, MANAGEMENT, AND PREVENTION\nOF CHRONIC OBSTRUCTIVE PULMONARY DISEASE\n(2026 REPORT)",
+        "© 2025, 2026 Global Initiative for Chronic Obstructive Lung Disease, Inc.",
+        "Important Purpose & Liability Disclaimer",
+        "The information provided by Global Initiative for Chronic Obstructive Lung Disease (“GOLD”) for inclusion in its materials,\nwebsite, and applications (including but not limited to web based or digital applications) is provided for the convenience of\nusers to help them understand the conclusions of GOLD as of the date of the specific information’s approval by GOLD. That\ninformation’s relevance to, and/or application to, a particular patient or case must be carefully assessed, evaluated, and\ndetermined by a qualified healthcare professional treating that patient or case. Users need to be aware of the fact that only\nthe English language version of GOLD’s information has been reviewed and approved by GOLD, and that users must ensure\nthat they have the most current version of GOLD’s information since GOLD’s information may have been updated or changed\nafter its original release. Especially in light of the above, GOLD expressly disclaims any liability arising out of any use or misuse\nof the information it provides.",
+        "COPYRIGHT MATERIAL - DO NOT COPY OR DISTRIBUTE\nBe sure to read and understand the paragraph entitled Important Purpose & Liability Disclaimer ii",
+        "GOLD BOARD OF DIRECTORS\n(2025)\nGOLD SCIENCE COMMITTEE*\n(2025)\nAlvar Agusti, MD, Chair\nRespiratory Institute\nHospital Clinic, IDIBAPS\nUniv. Barcelona and Ciberes\nBarcelona, Spain",
+        "Bartolome R. Celli, MD\nHarvard Medical School\nBoston, Massachusetts, USA",
+        "Gerard Criner, MD\nTemple University School of Medicine\nPhiladelphia, Pennsylvania, USA",
+        "David Halpin, MD\nUniversity of Exeter Medical School\nCollege of Medicine and Health\nUniversity of Exeter, Exeter\nDevon, UK",
+        "Maria Montes de Oca, MD\nHospital Universitario de Caracas\nUniversidad Central de Venezuela\nCentro Médico de Caracas\nCaracas, Venezuela\nObianuju B. Ozoh, MD\nUniversity of Lagos\nLagos, Nigeria",
+        "Sundeep Salvi, MD\nPulmocare Research and Education\n(PURE) Foundation\nPune, India",
+        "Claus Vogelmeier, MD\nUniversity of Marburg\nMarburg, Germany\nJinping Zheng, MD\nGuangzhou Institute of Respiratory\nHealth, First Affiliated Hospital of\nGuangzhou Medical University,\nGuangzhou, China",
+        "Claus Vogelmeier, MD, Chair\nUniversity of Marburg\nMarburg, Germany",
+        "Shawn Aaron, MD\nUniversity of Ottawa\nOttawa, Canada",
+        "Alvar Agusti, MD\nRespiratory Institute\nHospital Clinic, IDIBAPS\nUniv. Barcelona and Ciberes\nBarcelona, Spain",
+        "Antonio Anzueto, MD\nSouth Texas Veterans Health Care\nSystem,\nUniversity of Texas, Health\nSan Antonio, Texas, USA",
+        "Jean Bourbeau, MD\nMcGill University Health Centre\nMcGill University\nMontreal, Canada",
+        "Gerard Criner, MD\nTemple University School of Medicine\nPhiladelphia, Pennsylvania, USA",
+        "David Halpin, MD\nUniversity of Exeter Medical School\nCollege of Medicine and Health\nUniversity of Exeter, Exeter\nDevon, UK",
+        "MeiLan K. Han, MD MS\nUniversity of Michigan\nAnn Arbor, MI, USA",
+        "Fernando J. Martinez, MD MS\nUniversity of Massachusetts Chan\nMedical School\nWorcester, MA, USA",
+        "Maria Montes de Oca, MD\nHospital Universitario de Caracas\nUniversidad Central de Venezuela\nCentro Médico de Caracas\nCaracas, Venezuela",
+        "Obianuju B. Ozoh, MD\nUniversity of Lagos\nLagos, Nigeria",
+        "Alberto Papi, MD\nUniversity of Ferrara\nFerrara, Italy",
+        "Ian Pavord, DM FMedSci\nRespiratory Medicine Unit and Oxford\nRespiratory NIHR Biomedical Research\nCentre, Nuffield Department of Medicine\nUniversity of Oxford\nOxford, UK",
+        "Nicolas Roche, MD\nPneumologie, Hôpital Cochin\nAP-HP Centre – Université Paris Cité\nUMR 1016\nInstitut Cochin\nParis, France",
+        "Don D. Sin, MD\nSt. Paul’s Hospital\nUniversity of British Columbia\nVancouver, Canada",
+        "Dave Singh, MD\nUniversity of Manchester\nManchester, UK",
+        "Thierry Troosters\nResearch Group for Rehabilitation in\nInternal Disorders\nLaboratory of Respiratory Diseases and\nThoracic Surgery (BREATHE)\nLeuven, Belgium",
+        "Jadwiga A. Wedzicha, MD\nNational Heart & Lung Institute\nImperial College London\nLondon, UK",
+        "Jinping Zheng, MD\nGuangzhou Institute of Respiratory\nHealth,\nFirst Affiliated Hospital of Guangzhou\nMedical University\nGuangzhou, China",
+        "GOLD EXECUTIVE DIRECTOR LITERATURE RESEARCH &\nEDITORIAL COORDINATION\nACKNOWLEDGEMENTS\nKatie Langefeld, BS\nIllinois, USA",
+        "EDITORIAL ASSISTANCE\nDavid Young, BPharm\nHorsham, UK\nRuth Hadfield, PhD\nMacquarie University AIHI\nSydney, Australia",
+        "ADMIN ASSISTANCE\nAshley Dear",
+        "Contributors: Leo Fabbri contributed to\nChapter 5; Pulmonary hypertension text\nwritten by Gabor Kovacs, Steven D.\nNathan, Oksana A. Shlobin, Marc Humbert;\nEd Portillo for Figure A3.1 assistance.",
+        "*Disclosure forms for GOLD Committees are posted on the GOLD Website, www.goldcopd.org\nCOPYRIGHT MATERIAL - DO NOT COPY OR DISTRIBUTE\nBe sure to read and understand the paragraph entitled Important Purpose & Liability Disclaimer iii",
+        "GLOBAL STRATEGY FOR THE DIAGNOSIS, MANAGEMENT, AND PREVENTION OF COPD\n(2026)",
+        "GOLD ASSEMBLY",
+        "The GOLD National Leaders are individuals from around the world with an interest in promoting the goals of GOLD\nwithin their home country. The group meets periodically to share information about programs of health education,\nCOPD management, and prevention.\nARGENTINA\nAndrés Echazarreta, MD PhD\nHead of Pneumonology Service\nSan Juan de Dios de La Plata, Argentina\nBANGLADESH\nDr Kazi S. Bennoor\nDhaka, Bangladesh\nProf Md Mostafizur Rahman\nDhaka, Bangladesh\nBELGIUM\nProf Wim Janssens\nLeuven, Belgium\nBULGARIA\nDr Yavor Ivanov\nPleven, Bulgaria\nCHINA\nFu-Qiang Wen, MD, PhD\nChengdu, China\nCOLOMBIA\nAlejandro Casas, MD\nGeneral Director of the Fundación\nNeumológica Colombiana\nCROATIA\nNeven Miculinic, MD\nZagreb, Croatia\nCZECH REPUBLIC\nStanislav Kos, MD, PhD., FCCP\nMirosov, Czech Republic\nEGYPT\nHisham Tarraf, MD\nCairo, Egypt\nFINLAND\nMazur Witold MD, PhD\nHelsinki, Finland\nFRANCE\nProf Gaetan Deslée\nReims, France\nGEORGIA\nMaia Gotua, MD, PhD\nTbilisi, Georgia\nGERMANY\nDaiana Stolz MD MPH\nUniversity Medical Center Freiburg\nFreiburg, Germany\nGREECE\nProf Konstantinos Kostikas\nIoannina, Greece\nHONG KONG CHINA\nDavid S.C. Hui, MD\nShatin, N.T. Hong Kong\nICELAND\nDr Gunnar Gudmundsson\nReykjavik, Iceland\nINDIA\nDr R. Narasimhan, MD\nChennai, India\nDr Kshitij Agarwal, MD\nNew Delhi, India\nINDONESIA\nProf Faisal Yunus\nJakarta, Indonesia\nIRAN\nDr Masjedi Mohammad Reza\nTehran, Iran\nMohammad Ashkan Moslehi, MD\nShiraz, Iran\nIRELAND\nSarah O'Beirne, MD PhD\nDublin, Ireland\nDr. Breda Cushen, MD PhD\nBeaumont Hospital\nDublin, Ireland\nISRAEL\nZvi G. Fridlender, MD, MSc\nJerusalem, Israel\nITALY\nProf. Antonio Spanevello, MD, FERS\nVarese, Italy\nJAPAN\nTakahide Nagase, MD\nTokyo, Japan\nKAZAKHSTAN\nTair Nurpeissov\nKOREA\nYeon-Mok Oh, MD\nSeoul, South Korea\nKUWAIT\nProfessor Mousa Khadadah\nKuwait University\nKYRGYZSTAN\nTalant Sooronbaev, MD\nBishkek, Kyrgyzstan\nLEBANON\nMirna Waked, MD, FCCP\nBalamand University, Lebanon\nLITHUANIA\nProf Kestutis Malakauskas, MD, PhD\nKaunas, Lithuania\nMALTA\nProf Joseph M Cacciotolo\nPieta, Malta\nMALAYSIA\nMat Zuki Mat Jaeb, MD\nKelantan, Malaysia\nMEXICO\nAna Sofía Ramírez-García Luna, MD\nMexico City, Mexico\nMOLDOVA\nAlexandru Corlateanu, MD, PhD\nERS National Delegate\nRepublic of Moldova\nNEPAL\nNavin Kumar Mishra MD\nKathmandu Medical College\nNepal, Asia\nPAKISTAN\nProf Javaid Khan\nKarachi, Pakistan\nDr Jamil Ur Rehman Tahir\nKammanwala, Sialkot Cantt, Pakistan\nDr Mohammad Osman Yusuf\nIslamabad, Pakistan\nPOLAND\nPawel Sliwinski, MD, PhD\nWarsaw, Poland\nROMANIA\nFlorin Mihaltan, MD\nRuxandra Ulmeanu, MD\nBucharest, Romania\nRUSSIA",
+        "…(생략)"
       ]
     },
     {
-      "heading": "본문 추가 예정",
+      "heading": "Start the call by",
       "level": 2,
       "paragraphs": [
-        "이 가이드라인 본문은 아직 ingest 되지 않았습니다.",
-        "본문 추출 라운드 (Round 23+) 에서 PDF / HTML 에서 권고 등급, 알고리즘, 약물 용량을 구조화해서 채울 예정입니다."
+        "a. Introducing yourself and, if necessary, any other healthcare professional(s) who may be with you (e.g.,\ncase manager, student, resident, etc.);\nb. Verifying who you are speaking with (patient name and date of birth), and patient consent to receive\nremote follow-up;\nc. If applicable, informing patient that the speakerphone is on;"
+      ]
+    },
+    {
+      "heading": "Welcome the patient to the call",
+      "level": 2,
+      "paragraphs": [
+        "a. Verify technical issues;\nb. Ask the patient if (s)he can hear you well;\nc. Describe what to do if the connection fails;"
+      ]
+    },
+    {
+      "heading": "Explain that this is a remote visit and give the reason why;",
+      "level": 2,
+      "paragraphs": [
+        "4. Check if there are others listening to the conversation, and if patient consents to all those present;"
+      ]
+    },
+    {
+      "heading": "Set the agenda (agree on elements to be discussed, time allotted, etc.);",
+      "level": 2,
+      "paragraphs": [
+        "6. Conduct the follow -up visit using the instructions below in the COPD Follow -up Checklist and remember to\nkeep the focus on the main issues raised by the patient;"
+      ]
+    },
+    {
+      "heading": "End and summarize the visit",
+      "level": 2,
+      "paragraphs": [
+        "a. Ask the patient to summarize what the discussion and main issues have been, reinforce any action\nplan or intervention you have agreed upon (if any homework);\nb. Set up a date for follow-up;\nc. Agree upon ending the meeting.",
+        "COPYRIGHT MATERIAL - DO NOT COPY OR DISTRIBUTE\nBe sure to read and understand the paragraph entitled Important Purpose & Liability Disclaimer 137",
+        "DELIVERY OF PULMONARY REHABILITATION: IN-PERSON\nVERSUS VIRTUAL\nThe COVID-19 pandemic and resulting need for social distancing forced the healthcare system to implement remote\nsolutions and telehealth to ensure delivery of appropriate care. However, the use and acceptance of telehealth\nsolutions in the post-pandemic context is still being elucidated. To date the most studied telehealth modalities in COPD\nare pulmonary rehabilitation and self-management interventions.",
+        "Pulmonary rehabilitation has the highest quality studies in the COPD -telehealth field with well-defined and reported\nexercise training programs, and comparing telerehabilitation with usual care and/or center-based rehabilitation, which\nwas established as the gold -standard in a 2021 Cochrane review. (1436) A clinical practice guideline reported that\ntelerehabilitation can achieve similar clinical outcomes as face -to-face, center-based pulmonary rehabilitation, and\nrecommended that adults with stable chronic respiratory disease, particularly COPD, should be offered the choice of\na center -based pulmonary rehabilitation or telerehabilitation (strong recommendation, moderate quality\nevidence).(736)",
+        "Key to the delivery of an effective pulmonary rehabilitation program, with demonstrated proven benefits for COPD, is\nthe inclusion of lower extremity endurance exercise training. For most people telerehabilitation still involves a face -\nto-face, center-based assessment to complete a comprehensive pre-rehabilitation evaluation. Telerehabilitation does\ncreate a means to provide pulmonary rehabilitation services and, like center -based rehabilitation, it requires\nappropriately trained staff and adequate infrastr ucture. However, considering issues such as lack of trained medical\npersonnel, and the appeal of technology, there is a need to ensure that telehealth pulmonary rehabilitation is not\nmisused.\nDELIVERY OF SELF-MANAGEMENT: IN-PERSON VERSUS\nVIRTUAL\nA 2022 Cochrane review reported that a self -management intervention both improved quality of life and reduced\nhospital admissions. (1437) Tele-education and self -management using information communication technology could\nhave the potential to ease the working life of health practitioners and transform the way patients are monitored, and\nhealthcare is delivered.",
+        "Despite the many advances in self -management, delivering self -management at a distance using digital technology\nstill raises many unanswered questions and important limitations. No studies to date have been designed to\ndemonstrate whether there is any additional benefit of telehealth -supported self -management compared to self -\nmanagement interventions not using information communication technologies.(1438)",
+        "COPYRIGHT MATERIAL - DO NOT COPY OR DISTRIBUTE\nBe sure to read and understand the paragraph entitled Important Purpose & Liability Disclaimer 138",
+        "APPENDICES\nAPPENDIX 1 - ABBREVIATIONS\n6MWD, 6-minute walking distance\nAATD, α-1 antitrypsin deficiency\nABG, arterial blood gas\nACE, angiotensin converting enzyme\nAI, artificial intelligence\nATS, American Thoracic Society\nBAI, breath-actuated metered-dose inhaler\nBD, bronchodilator\nBMI, body mass index\nBODE, Body mass index, Obstruction, Dyspnea, and\nExercise\nBOLD, Burden of Obstructive Lung Diseases\nCAT™, COPD Assessment Test\nCAAT™, Chronic Airways Assessment Test\nCAPTURE, COPD Assessment in Primary Care to\nIdentify Undiagnosed Respiratory Disease and\nExacerbation Risk\nCCQ©, Clinical COPD Questionnaire\nCDC, US Centers for Disease Control\nCDQ, COPD Diagnostic Questionnaire\nCI, confidence interval\nCISNET, Cancer Intervention and Surveillance\nModeling Network\nCOPD, chronic obstructive pulmonary disease\nCOPD-PS, COPD Population Screener\nCOVID-19, coronavirus disease 2019\nCPAP, continuous positive airway pressure\nCRP, C-reactive protein\nCRQ, Chronic Respiratory Questionnaire\nCT, computed tomography\nCVD, cardiovascular disease\nDALY, disability-adjusted life years\nDLco, carbon monoxide diffusing capacity of the lungs\nDM, diabetes mellitus\nDNA, deoxyribonucleic acid\nDPI, dry powder inhaler\nED, emergency department\nEBV, endobronchial one-way valves\nECG, electrocardiogram\nEHR, electronic health record\nELVR, endoscopic lung volume reduction\nERS, European Respiratory Society\nESC, European Society of Cardiology\nEU, European Union\nEVALI, e-cigarette or vaping product use-associated\nlung injury\nFDA, US Food and Drug Administration\nFEV1, forced expiratory volume in 1 second\nFiO2, fraction of inspired oxygen\nFVC, forced vital capacity\nGBD, Global Burden of Disease\nGERD, gastroesophageal reflux disease\nGETomics, gene(G)-environment(E) interactions\noccurring over the lifetime(T) of the individual\nGFR, glomerular filtration rate\nGLI, Global Lung Initiative\nGOLD, Global Initiative for Chronic Obstructive Lung\nDisease\nHADS, Hospital Anxiety and Depression Scale\nHFNT, high-flow nasal therapy\nHFpEF, heart failure with preserved ejection fraction\nHICs, high-income countries\nHIV, human immunodeficiency virus\nHMICs, high- and middle-income countries\nHRCT, high-resolution computed tomography\nICD, International Statistical Classification of Diseases\nand Related Health Problems\nICS, inhaled corticosteroid\nICU, intensive care unit\nILA, interstitial lung abnormalities\nILD, interstitial lung disease\nIg, immunoglobulin\nIL, interleukin\nIRR, incidence rate ratio\nLABA, long-acting beta2-agonist\nLABD, long-acting bronchodilator\nLAMA, long-acting muscarinic antagonist\nLAS, lung allocation severity\nLDCT, low-dose computed tomography\nLFQ, Lung Function Questionnaire\nLICs, low-income countries\nLLN, lower limit of normal\nLMICs, low- and middle-income countries\nLTOT, long-term oxygen therapy\nLVRS, lung volume reduction surgery\nmMRC scale, modified Medical Research Council\nCOPYRIGHT MATERIAL - DO NOT COPY OR DISTRIBUTE\nBe sure to read and understand the paragraph entitled Important Purpose & Liability Disclaimer 139",
+        "dyspnea scale\nMOLT, multiple organ loss of tissue\nmPAP, mean pulmonary arterial pressure\nNAFLD, non-alcoholic fatty liver disease\nNETT, National Emphysema Treatment Trial\nNHLBI, National Heart, Lung, and Blood Institute\nNIH, National Institutes of Health\nNIV, noninvasive ventilation\nNPPV, noninvasive positive pressure ventilation\nNS, not statistically significant\nOSA, obstructive sleep apnea\nPaCO2 partial pressure of carbon dioxide\nPAD, peripheral artery disease\nPAH, pulmonary arterial hypertension\nPaO2 partial pressure of oxygen\nPCV, pneumococcal conjugate vaccine\nPDE, phosphodiesterase\nPEF, peak expiratory flow\nPH, pulmonary hypertension\nPLATINO, Project for the Investigation of Obstructive\nLung Disease\nPM2.5 or PM10, particulate matter of 2.5 or 10 µm or\nless in diameter\npMDI, pressurized metered-dose inhaler\nPPSV, pneumococcal polysaccharide vaccine\nPRIME-MD, Primary Care Evaluation of Mental\nDisorders\nPRISm, preserved ratio impaired spirometry\nPROs, patient reported outcomes\nPUMA, PUMA COPD questionnaire\nRCT, randomized controlled trial\nRPM, remote patient monitoring\nRSV, respiratory syncytial virus\nSABA, short-acting beta2-agonist\nSABD, short acting bronchodilator\nSaO2, oxygen saturation of arterial blood\nSARS-CoV-2, severe acute respiratory syndrome\ncoronavirus 2\nSE, standard error\nSGRQ, St. George’s Respiratory Questionnaire\nSMI, soft mist inhaler\nT2, type 2 (referring to inflammation)\nTB, pulmonary tuberculosis\nTDI, Translational Dyspnea Index\nUK, United Kingdom\nUSPSTF, United States Preventative Service Task Force\nUS, United States of America\nVAS, visual analog scale\nVA/Q, ventilation-perfusion\nVHC, valved holding chamber\nWHO, World Health Organization",
+        "COPYRIGHT MATERIAL - DO NOT COPY",
+        "…(생략)"
+      ]
+    },
+    {
+      "heading": "BASELINE SYMPTOMS – Breathlessness on a regular day: mMRC /4",
+      "level": 2,
+      "paragraphs": [
+        "Daily sputum production: □ no □ yes, color: Regular cough □ no □ yes\nRecent change in symptoms □ no □ yes\nIf yes, since when:\nMaintenance medication and adherence:",
+        "□ Sputum color: □ Sputum volume ↑ = ↓\n□ Dyspnea ↑ = ↓ □ Fatigue ↑ = ↓\n□ SABA □ LABA+LAMA\n□ LABA □ LABA+ICS\n□ LAMA □ LABA+LAMA+ICS\n□Other:\n□ Cough ↑ = ↓ □ Other\n□ Signs of hypercapnia CAAT™: /40\nNon pharmacological Rx:\nO2: CPAP: BIPAP :\n2. AIRBORNE VIRUS – If patient is feeling unwell, check other symptoms: □ Fever____ □ Sore throat □ Anosmia □\nOthers________\nContact with someone positive for airborne virus? □ no □ yes Tested for airborne virus? □ no □ yes If yes □ positive □\nnegative"
+      ]
+    },
+    {
+      "heading": "WRITTEN ACTION PLAN – no □ yes □",
+      "level": 2,
+      "paragraphs": [
+        "Instruction and any additional treatment: __________________________________\nLast time it has been used (date):"
+      ]
+    },
+    {
+      "heading": "RECENT ADMISSIONS AND EMERGENCY VISITS Comments:",
+      "level": 2,
+      "paragraphs": [
+        "Hospital/ED Where Date Length Reason (Dx)\n5. COPD Self-management (healthy behaviors) – Integrated (patient has used it in their daily life)?\nSmoke-free environment yes no cannot tell\nMedication adherence yes no cannot tell\nPrevention/management of exacerbations yes no cannot tell\nBreathing control yes no cannot tell\nStress management yes no cannot tell\nPhysical activity and exercise yes no cannot tell\nOther _____________ yes no\nComments and what patient should prioritize based on his/her needs:"
+      ]
+    },
+    {
+      "heading": "MAIN ISSUES",
+      "level": 2,
+      "paragraphs": [
+        "1. 2. 3."
+      ]
+    },
+    {
+      "heading": "SUMMARY, INTERVENTIONS & PLAN",
+      "level": 2,
+      "paragraphs": [
+        "(healthcare professional name & signature)\nCOPYRIGHT MATERIAL - DO NOT COPY OR DISTRIBUTE\nBe sure to read and understand the paragraph entitled Important Purpose & Liability Disclaimer 141",
+        "Instructions for using the COPD follow-up checklist"
+      ]
+    },
+    {
+      "heading": "Introduction",
+      "level": 2,
+      "paragraphs": [
+        "a. Identify dates, Dx and whether this follow-up is being done in-person, by phone or remotely."
+      ]
+    },
+    {
+      "heading": "Section 1 – Baseline symptoms",
+      "level": 2,
+      "paragraphs": [
+        "a. Go over the patient symptoms and whether there have been changes in dyspnea, cough, sputum\nvolume and color (from least to most purulent: mucus; mucopurulent; purulent).\nb. Identify maintenance pharmacological and non-pharmacological treatment and whether the patient\nis observing treatment as prescribed."
+      ]
+    },
+    {
+      "heading": "Section 2 – Airborne virus",
+      "level": 2,
+      "paragraphs": [
+        "a. Assess whether the patient has any symptoms of airborne virus infection and would need to be\ntested. Have at hand local numbers where the patient can be referred to for testing and treatment.\nb. If the patient has already been tested identify when the results will be obtained, or whether the\nresult was positive or negative. If positive, is there a follow-up test planned, and dates.\nc. Verify patient is practicing precautions (face masks, hand washing, social distancing, or shielding if\nnecessary)."
+      ]
+    },
+    {
+      "heading": "Section 3 – Action plan",
+      "level": 2,
+      "paragraphs": [
+        "a. Describe if the patient already has a written action plan. See example of an action plan from the\nLiving well with COPD program.(1434) Describe if the education for this action plan has already been\ndone. Describe if the written action plan includes a prescription to be self-administered at home or\nwhether the patient need to call his contact person / physician to obtain the prescription. Describe\nwhen it was used the last time and if used appropriately."
+      ]
+    },
+    {
+      "heading": "Section 4 – Recent admissions and ED visits",
+      "level": 2,
+      "paragraphs": [
+        "a. Write down recent admissions and ED visits, dates and where they took place."
+      ]
+    },
+    {
+      "heading": "Section 5 – COPD self-management behaviors",
+      "level": 2,
+      "paragraphs": [
+        "a. Go over each of the self-management behaviors described in the list. You should cover what is\npertinent to the patient treatable traits (dyspnea and/or exacerbation). Describe whether the\npatient has integrated these strategies in their daily life (yes), not at all (e.g., it has not been\ndiscussed or not applicable), and whether the patient is unsure “cannot tell”."
+      ]
+    },
+    {
+      "heading": "Section 6 – Main issues",
+      "level": 2,
+      "paragraphs": [
+        "a. Identify with the patient the main issues of the call. Up to a maximum of 3 items that can be covered\nfor the duration of the call. Avoid covering too many issues in one visit."
+      ]
+    },
+    {
+      "heading": "Section 7 – Summary, intervention and plan",
+      "level": 2,
+      "paragraphs": [
+        "a. Finalize by describing the interventions done during the remote visit, the ones to be put in place, and\nagreed by the patient, the plan, including whether the patient needs to be referred to other services,\nhealthcare professionals, etc. and when the next follow-up will take place (describe whether will it\nbe in-person or remote).",
+        "COPYRIGHT MATERIAL - DO NOT COPY OR DISTRIBUTE\nBe sure to read and understand the paragraph entitled Important Purpose & Liability Disclaimer 142",
+        "APPENDIX 3 – OVERVIEW OF THE EVIDENCE:\nPHARMACOTHERAPY\nPharmacotherapies for smoking cessation\nPharmacological treatments for smoking cessation include controller medications aimed at achieving long -term\nabstinence (nicotine patch, bupropion, and varenicline) and those that rapidly relieve acute withdrawal symptoms\n(short-acting nicotine).",
+        "Nicotine replacement products\nNicotine replacement therapy (nicotine gum, inhaler, nasal spray, transdermal patch, sublingual tablet, or lozenge)\nreliably increases long-term smoking abstinence rates(571,573,575,1439,1440) and is significantly more effective than placebo.\nNicotine replacement therapy often causes irritation at the site through which it is administered, and can cause non -\nischemic chest pain and palpitations, therefore medical contraindications to nicotine rep lacement therapy include\nrecent myocardial infarction or stroke. (575,1441,1442) The contraindication to nicotine replacement therapy after acute\ncoronary syndrome remains unclear and the evidence suggests that this treatment can and should be started > 2\nweeks after a cardiovascular event.(1443) Continuous chewing of nicotine gum produces secretions that are swallowed\nrather than absorbed through the buccal mucosa resulting in little absorption and potentially causing nausea.",
+        "Vaping/E-cigarettes\nThere is a perception that vaping with electronic cigarettes (e -cigarettes, vapes) is safer than smoking and therefore\nan effective nicotine replacement therapy for smoking cessation. The efficacy of vaping with regard to smoking\ncessation remains controversial.(1444-1448) E-cigarettes provide a vaporized and doseable method of nicotine inhalation\nand have increased in usage as an alternative to cigarettes for those wishing to quit, but also as a rising trend in\nyounger individuals who have never smoked. E-cigarettes may contain not only nicotine but also other chemicals, such\nas vegetable glycine, propylene glycol, various flavoring agents, volatile carbonyls, diacetyl, reactive oxygen species,\nfurones and metals. The long -term health effects in general smokers, but more im portantly in high -risk populations\nsuch as COPD, are largely unknown although preliminary evidence suggests that e-cigarette use could be associated\nwith COPD.(1449,1450)",
+        "What is known has been reported mainly as individual, or series ’ of, case reports of the acute effects of e -cigarettes,\nincluding vaping -associated lung injury. Severe acute lung injury, eosinophilic pneumonia, alveolar hemorrhage,\nrespiratory bronchiolitis and other forms of lung abnormalities have been reportedly linked to e-cigarette use, and\noccasionally death. (1451-1454) A review of studies on the pulmonary effects of e -cigarettes reported that e -cigarette\naerosol is cytotoxic to pulmonary cells, induces acute and chronic inflammation, impairs immune responses against\nviral and bacterial pathogens, impairs mucociliary cle arance, induces oxidative stress, causes DNA damage and\nincreases airway hyperresponsiveness in vitro and in vivo . Adding nicotine to the e -liquid increased mucociliary\ndysfunction, oxidative stress, emphysema and airway hyperreactivity.(1455)",
+        "The CDC and FDA investigated an outbreak of EVALI. Laboratory data showed that vitamin E acetate, an additive in\nsome THC -containing e -cigarettes, was strongly linked to the EVALI outbreak. (1456) Following the identification of\nvitamin E acetate as a primary cause of EVALI there was a decline in new cases.",
+        "Neutrophilic inflammation of the airways, airways irritability, ciliary paresis and increased mucus hypersecretion are\nseen in animal models and in vitro human airway studies and are similar to changes induced by cigarette smoke and\nrecognized features of COPD.(1457-1461) These data are summarized in a review by Gotts and colleagues,(1462) although it\nCOPYRIGHT MATERIAL - DO NOT COPY OR DISTRIBUTE\nBe sure to read and understand the paragraph entitled Important Purpose & Liability Disclaimer 143",
+        "is likely to be many years before the long -term risks of vaping, including risks of cancer, are clarified, particularly in\npeople with COPD and/or whether vaping is an independent risk factor for developing COPD. (1451-1454) In a large\nprospective cohort study, an increased risk of respiratory disease among former and current e -cigarette users was\nobserved even when adjusted for cigarette and other combustible tobacco product use, demographic characteristics,\nand chronic health conditions.(1463) There is additional evidence that in older adults at risk of or with COPD, e-cigarette\nusers have greater nicotine dependence, poorer lung -related health outcomes (more chronic bronchitis and\nexacerbations), and are less likely to reduce or quit smoking conventional cigarettes.(1464)",
+        "A meta-analysis of five RCTs has suggested that e-cigarettes are superior to nicotine replacement therapy for achieving\n6 months continuous abstinence from smoking tobacco. (1465) Nevertheless, based on the available evidence and the\nlack of knowledge about the long -term effects of e-cigarettes on respiratory health, it is not possible to recommend\nthis intervention for smoking cessation in patients with COPD.(1466)",
+        "Pharmacological products\nResults of a meta-analysis comparing simple controller pharmacotherapy (nicotine replacement therapy, bupropion,\nnortriptyline and varenicline) with placebo in smokers with COPD showed that all pharmacotherapy groups (except\nnortriptyline) increased the chances of smoking cessation compared with placebo. (565) Prolonged abstinence rates in\nthe pharmacotherapy groups ranged from 14% to 27%, and in the placebo group from 5% to 9%.(565)",
+        "A study in patients with COPD showed higher continuous abstinence rates during weeks 9 to 24 with varenicline\n(58.3%) and bupropion (55.6%) compared with nicotine patch (38.2%).(1467) Varenicline and bupropion showed similar\nefficacy, however, the group receiving varenicline compared with bupropion smoked more cigarettes per day.(1467)\nMaintenance therapy for stable COPD\nPharmacotherapy for COPD is currently focused on symptoms and exacerbations. FEV1 decline has been considered a\nsurrogate for the natural course of the disease. In this context, studies have been performed to evaluate if\npharmacotherapy may have an impact on the change of FEV1 over time. Individual clinical trials have not been\nsufficiently conclusive to show that pharmacotherapy can reduce the rate of FEV1 decline. (931,1468-1471) However, a\nsystematic review combining data from nine studies demonstrated a reduction in the rate of FEV1 decline of 5.0\nmL/year in active treatment arms compared with placebo arms. (1472) The difference between long -acting\nbronchodilator containing treatment arms and placebo arms was 4.9 mL/year. The difference between ICS containing\ntreatment arms and placebo arms was 7.3 mL/year. Although we need to be aware of the potential benefit of\npharmacotherapy in reducing the rate of lung function decline, further research is needed to know which patients are\nlikely to benefit.",
+        "The classes of medications commonly used to treat COPD are shown in Figure A3.1. The choice within each class\ndepends on the availability and cost of medication, and the clinical response balanced against side effects. Each\ntreatment regimen needs to be individualized as the relationship between severity of symptoms, airflow obstruction,\nand severity of exacerbations can differ between patients. The WHO has defined a minimum set of interventions for\nthe",
+        "…(생략)"
       ]
     }
   ],

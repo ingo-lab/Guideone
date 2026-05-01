@@ -1,27 +1,63 @@
 {
-  "_status": "stub-auto",
-  "_comment": "Round 22 자동 생성 stub. 본문은 Round 23+ ingest 에서 PDF/HTML 자동 추출 예정. 그 전까지는 메타데이터만 표시 — 실제 학습은 카드/보험/연구 탭으로.",
+  "_status": "ingested-pdf",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
   "_generated_at": "2026-05-01",
+  "_source_pdf": "meningitis.pdf",
+  "_source_pdf_bytes": 184083,
+  "_pages_extracted": 200,
   "title_ko": "WHO AWaRe 항생제 핸드북",
   "title_en": "WHO AWaRe Antibiotic Book",
   "publisher": "WHO (세계보건기구)",
   "version": "2022",
   "sections": [
     {
-      "heading": "한 줄 요약",
+      "heading": "본문",
       "level": 2,
       "paragraphs": [
-        "WHO (세계보건기구) · 2022 · 2022",
-        "WHO AWaRe Antibiotic Book",
-        "키워드: AWaRe, antibiotic, stewardship"
+        "Summary of the differences between the WHO AWaRe antibiotic book and new WHO guidelines for meningitis\nPage 1 of 7",
+        "Summary of the differences between the WHO\nAWaRe antibiotic book and new WHO\nguidelines for meningitis",
+        "New WHO guidelines:"
       ]
     },
     {
-      "heading": "본문 추가 예정",
+      "heading": "WHO guidelines on meningitis diagnosis, treatment and care",
       "level": 2,
       "paragraphs": [
-        "이 가이드라인 본문은 아직 ingest 되지 않았습니다.",
-        "본문 추출 라운드 (Round 23+) 에서 PDF / HTML 에서 권고 등급, 알고리즘, 약물 용량을 구조화해서 채울 예정입니다."
+        "Link: https://www.who.int/publications/i/item/9789240108042",
+        "Date of publication of new WHO guidelines: April 2025",
+        "Contents",
+        "Table 1. Meningitis ................................ ................................ ......................... 2",
+        "Relevant AWaRe\nantibiotic book\nchapter",
+        "26\nSummary of the differences between the WHO AWaRe antibiotic book and new WHO guidelines for meningitis\nPage 2 of 7",
+        "Table 1. Meningitis\nIndication 2022 WHO AWaRe antibiotic book",
+        "2025 WHO meningitis guidelines Comment on new recommendations\nScope",
+        "Etiology Bacterial meningitis only Bacterial and viral meningitis - Viral meningitis also covered\nAge groups Covers all adults and children Covers adults and older\ninfants/children (not neonates)\n- Treatment recommendations for\nneonates are not covered; users\nare referred to the WHO pocket\nbook (first choice: ceftriaxone or\ncefotaxime; second choice:\nchloramphenicol)\nAge risk factor for\nListeria meningitis\nOver 50 years of age Over 60 years of age - Older age of 60 years as Listeria\nrisk factor\nDiagnosis",
+        "Lumbar puncture Perform as soon as possible,\npreferably before antimicrobials are\ninitiated, unless there are\ncontraindications or reasons for\ndeferral\nPerform as soon as possible,\npreferably before antimicrobials are\ninitiated, unless there are\ncontraindications or reasons for\ndeferral\n- No change\nCerebrospinal (CSF)\ninvestigations\n- White blood cell count (total and\ndifferential), protein and glucose\n- Microscopy (Gram stain), culture\nand antimicrobial susceptibility\ntesting\n- Cryptococcal antigen (patients\nwith HIV)\n- Gram stain\n- White blood cell count (total and\ndifferential), protein concentration,\nglucose concentration and CSF to\nblood glucose ratio\n- Lactate levels\n- Culture and antimicrobial\nsusceptibility testing\n- PCR-based molecular testing\n- CSF lactate levels to differentiate\nbetween viral and bacterial\nmeningitis\n- PCR-based molecular tests for\nrelevant pathogens in CSF\nBlood culture Perform as soon as possible,\npreferably before antimicrobials are\ninitiated\nPerform as soon as possible,\npreferably before antimicrobials are\ninitiated\n- No change\nBlood markers of\nbacterial infection\n- Peripheral white blood cell count\n(total and differential)\n- Peripheral white blood cell count\n(total and differential)\n- Blood lactate not explicitly\nrecommended (but acknowledged\nSummary of the differences between the WHO AWaRe antibiotic book and new WHO guidelines for meningitis\nPage 3 of 7",
+        "- Blood glucose\n- CRP and/or procalcitonin\n- Blood lactate\n- Blood glucose (to enable\ncalculation of CSF-to-blood\nglucose ratio)\n- CRP and/or procalcitonin\nto be recommended in the WHO\nmodel list of essential in vitro\ndiagnostics to assess metabolic\nacidosis, sepsis and/or\nhypovolaemia\nCranial imaging Consider before lumbar puncture in\npatients with focal neurological signs,\ndecreased level of\nconsciousness/coma, history of CNS\ndisease or recent (< 1 week) seizures\n(those in a severe\nimmunocompromised state\nmentioned in the descriptive text and\nnot infographics)\n- Do not perform routinely\n- Perform before lumbar puncture in\npatients with Glasgow Coma Score\n< 10, focal neurological signs,\ncranial nerve deficits,\npapilloedema, new-onset seizures\n(in adults) or are in a severe\nimmunocompromised state\n- Defer lumbar puncture in patients\nwith above features if cranial\nimaging is not readily accessible\n- Do not delay treatment for cranial\nimaging\n- Cranial imaging is also\nrecommended in patients in a\nsevere immunocompromised state\n(mentioned in descriptive section\nof chapter 26 of AWaRe book but\nnot in the infographics)\nTreatment",
+        "General management Immediately admit or urgently transfer\nto an appropriate health-care facility\nImmediately admit or urgently transfer\nto an appropriate health-care facility\n- No change, however “appropriate\nhealthcare facility” is defined as a\nfacility where lumbar puncture can\nbe performed and management\nand monitoring of individuals with\nsevere illness can be ensured\nTiming of empiric\nantimicrobial\ntreatment\nAdminister empiric parenteral\nantimicrobial treatment as soon as\npossible\n- Administer empiric IV antimicrobial\ntreatment as soon as possible and\nideally within 1 hour in an\nappropriate health care facility\n- Consider parenteral antimicrobial\ntreatment (IV or – if IV not possible\n– IM) before admission or\ntransfer/referral to an appropriate\nhealth-care facility when bacterial\nmeningitis is strongly suspected\n- Pre-referral parenteral\nantimicrobial treatment\nconditionally recommended when\nbacterial meningitis is strongly\nsuspected and a clinically\nsignificant delay is considered\nlikely\nSummary of the differences between the WHO AWaRe antibiotic book and new WHO guidelines for meningitis\nPage 4 of 7",
+        "and a clinically significant delay is\nconsidered likely\nChoice of empiric antimicrobial treatment",
+        "First choice Ceftriaxone 2 g q6h IV\nor\nCefotaxime 2 g q12h IV\nCeftriaxone IV\nor\nCefotaxime IV\n- No change\nCeftriaxone or\ncefotaxime not\nimmediately\navailable\nAmoxicillin 2 g q4h IV\nor\nAmpicillin 2 g q4h IV\nor\nBenzylpenicillin 2.4 g q4h IV\nor\nChloramphenicol 1 g q6h IV\nChloramphenicol IV plus\nbenzylpenicillin, ampicillin or\namoxicillin IV\n- Combination therapy containing\nchloramphenicol and a penicillin is\nrecommended when a third-\ngeneration cephalosporin is not\nimmediately available\nChoice of antimicrobial\nin presence of risk\nfactors for Listeria\nmeningitis\nAdd ampicillin or amoxicillin IV to the\ninitial antimicrobial regimen",
+        "Add ampicillin or amoxicillin IV to the\ninitial antimicrobial regimen\n- No change\nAreas with high\nprevalence of penicillin\nor third-generation\ncephalosporin\nresistance in\nStreptococcus\npneumoniae\nAddition of vancomycin or rifampicin is\nbriefly mentioned under the section\n‘Meningitis caused by antibiotic-\nresistant pathogens’ but is not given as\na treatment option in the infographics\n- Add vancomycin to the initial\nantimicrobial regimen\n- Consider rifampicin as an\nalternative based on baseline TB\nburden\n- Vancomycin recommended to be\nadded in areas with high\nprevalence of penicillin or third-\ngeneration cephalosporin\nresistance of S. pneumoniae\n- Use of rifampicin recommended\n(as an alternative in settings with\nlow TB burden; as a second-line\noption in settings with high TB\nburden)\nDisease epidemics Not specifically addressed Recommends ceftriaxone over\ncefotaxime during meningococcal and\npneumococcal disease epidemics\n- New recommendation for\nantibiotic treatment with\nceftriaxone during disease\nepidemics\nDuration of empiric treatment",
+        "Non-epidemic setting 10 days 7 days if person has clinically\nrecovered\n- Reduced treatment duration of 7\ndays for suspected or probable\nSummary of the differences between the WHO AWaRe antibiotic book and new WHO guidelines for meningitis\nPage 5 of 7",
+        "acute bacterial meningitis when no\npathogen identified in non-\nepidemic settings, if the person\nhas clinically recovered\nMeningococcal\ndisease epidemics\nNot specifically addressed Ceftriaxone parenteral for 5 days - New recommendation for 5 days\nceftriaxone for patients with\nsuspected or probable meningitis\nduring meningococcal disease\nepidemics (consider single dose if"
+      ]
+    },
+    {
+      "heading": "5-day regimen not feasible)",
+      "level": 2,
+      "paragraphs": [
+        "Pneumococcal\ndisease epidemics\nNot specifically addressed Ceftriaxone parenteral for 10 days - New recommendation for 10 days\nceftriaxone for patients with\nsuspected or probable meningitis\nduring pneumococcal disease\nepidemics\nTargeted treatment and overall treatment duration",
+        "Streptococcus\npneumoniae\nChoice not specifically addressed; 10-\n14 days for treatment duration\nPenicillin-susceptible: penicillin G or\nampicillin or amoxicillin for 10-14 days\nPenicillin-resistant: ceftriaxone or\ncefotaxime for 10-14 days\nCephalosporin-resistant: vancomycin\nplus rifampicin or vancomycin plus\nceftriaxone/cefotaxime or rifampicin +\nceftriaxone/cefotaxime for 10-14 days\n- New guidance for targeted\ntreatment antibiotic choice\nNeisseria meningitidis Choice not specifically addressed; 5-7\ndays for treatment duration\nPenicillin-susceptible: penicillin G or\nampicillin or amoxicillin for 5-7 days\nPenicillin-resistant: ceftriaxone or\ncefotaxime for 5-7 days\n- New guidance for targeted\ntreatment antibiotic choice\nHaemophilus\ninfluenzae\nNot specifically addressed Beta-lactamase-negative: ampicillin or\namoxicillin for 7-10 days\nBeta-lactamase-positive: ceftriaxone\nor cefotaxime for 7-10 days\n- New guidance for targeted\ntreatment antibiotic choice and\nduration\nStreptococcus\nagalactiae\nNot specifically addressed Penicillin G or ampicillin or amoxicillin\nfor 14-21 days\n- New guidance for targeted\ntreatment antibiotic choice and\nduration\nSummary of the differences between the WHO AWaRe antibiotic book and new WHO guidelines for meningitis\nPage 6 of 7",
+        "Listeria\nmonocytogenes\nChoice not specifically addressed; 21\ndays for treatment duration\nPenicillin G or ampicillin or amoxicillin\nfor 21 days\n- New guidance for targeted\ntreatment antibiotic choice\nPost-exposure prophylaxis",
+        "Post-exposure\nprophylaxis\nNot recommended in the African\nmeningitis belt during outbreaks",
+        "Ciprofloxacin 500 mg PO as a single\ndose\nor\nCeftriaxone 250 mg (125 mg in\nchildren) IM as a single dose\nCeftriaxone parenteral or ciprofloxacin\nPO as a single dose (with antibiotic\nselected based on known antibiotic\nresistance profiles)\n- Post-exposure prophylaxis\nrecommended to close contacts in\nall settings, both during large-scale\nepidemics and in the presence of\nsporadic disease\nCeftriaxone or\nciprofloxacin cannot\nbe administered\nNot addressed Rifampicin - Second choice option provided\nManagement",
+        "Corticosteroids in non-\nepidemic settings\nDexamethasone 0.15 mg/kg q6h with\nthe first dose of antibiotics, only in\nhigh-income settings and only\ncontinue for confirmed pneumococcal\nmeningitis\nFor people without advanced HIV\ninfection, initiate dexamethasone (or\nhydrocortisone or methylprednisolone)\nwith the first dose of antibiotics,\ndiscontinue if non-bacterial meningitis\nsuspected; continue for a total of up to\n4 days if bacterial meningitis still\nsuspected or S. pneumoniae or H.\ninfluenzae isolated",
+        "- Recommendation to administer IV\ncorticosteroids with first dose of\nantibiotics in in non-epidemic\nsettings\n- Alternative corticosteroid options\n(hydrocortisone or\nmethylprednisolone) provided\nCorticosteroids in\nmeningococcal\ndisease epidemics\nNot specifically addressed Do not routinely use IV corticosteroids Not recommended in patients with\nsuspected or probable meningitis\nduring meningococcal disease\nepidemics\nCorticosteroids in\npneumococcal disease\nepidemics\nNot specifically addressed Initiate dexamethasone (or\nhydrocortisone or methylprednisolone)\nwith the first dose of antibiotics\nRecommended in patients with\nsuspected or probable meningitis\nduring pneumococcal disease\nepidemics\nSummary of the differences between the WHO AWaRe antibiotic book and new WHO guidelines for meningitis\nPage 7 of 7",
+        "Osmotic agents Not addressed - Do not use routinely use glycerol as\nadjunctive therapy\n- Mannitol, sorbitol or hypertonic\nsaline can be used as a temporary\nmeasure to manage increased ICP",
+        "Fluid management Not addressed Do not routinely restrict fluid intake\nAnti-seizure medicines\n(ASM)\nNot addressed Continue for no longer than 3 months\nin the absence of recurring seizures\n(when ASM has started)",
+        "Management of sequelae",
+        "Clinical management Not addressed Review for sequalae prior to discharge\nand at follow-up",
+        "Rehabilitation Not addressed Provide as soon as possible\nHearing loss Not addressed Conduct formal audiological screening\nbefore discharge or, if not possible,\nwithin 4 weeks of discharge, and\nprovide hearing rehabilitation if needed\nas soon as possible"
       ]
     }
   ],

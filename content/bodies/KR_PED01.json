@@ -1,27 +1,1240 @@
 {
-  "_status": "stub-auto",
-  "_comment": "Round 22 자동 생성 stub. 본문은 Round 23+ ingest 에서 PDF/HTML 자동 추출 예정. 그 전까지는 메타데이터만 표시 — 실제 학습은 카드/보험/연구 탭으로.",
+  "_status": "ingested-pdf",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
   "_generated_at": "2026-05-01",
+  "_source_pdf": "ckd_v26n2_full.pdf",
+  "_source_pdf_bytes": 17400475,
+  "_pages_extracted": 200,
   "title_ko": "소아 요로감염 임상진료지침 (2차 개정)",
   "title_en": "Korean Pediatric UTI CPG 2nd rev",
   "publisher": "대한소아신장학회/소아감염학회",
   "version": "2nd rev",
   "sections": [
     {
-      "heading": "한 줄 요약",
+      "heading": "본문",
       "level": 2,
       "paragraphs": [
-        "대한소아신장학회/소아감염학회 · 2021 · 2nd rev",
-        "Korean Pediatric UTI CPG 2nd rev",
-        "키워드: Korean, Pediatric, UTI, CPG"
+        "www.chikd.org\nVol. 26 No. 2, December 2022\nVol. 26 No. 2, December 2022pages 69-118\nplSSN 2384-0242\nelSSN 2384-0250\n[제품명] 솔리리스®주 [조성] 1바이알(30mL)중 에쿨리주맙 300mg [효능·효과] 1) 발작성 야간 혈색소뇨증(PNH : Paroxysmal Nocturnal Hemoglobinuria) 용혈을 감소시키기 위한 발작성 야간 혈색소뇨증(PNH : Paroxysmal Nocturnal Hemoglobinuria) 환자의 치료. 수혈 이력과 관계없이, 높은 질병 활성을 의미하\n는 임상 증상이 있는 환자의 용혈에 임상적 이익이 확립되었다. 2) 비정형 용혈성 요독 증후군(aHUS : atypical Hemolytic Uremic Syndrome) 보체 매개성 혈전성 미세혈관병증을 억제하기 위한 비정형 용혈성 요독 증후군(aHUS : atypical Hemolytic Uremic Syndrome) 환자의 치료 · 사용제한 : 시가(Shiga) 톡신 생\n성 대장균에 의한 용혈성 요독 증후군(STEC-HUS) 환자 대상의 적용을 권장하지 않는다. 3) 전신 중증 근무력증(Generalized Myasthenia Gravis) 항아세틸콜린 수용체 항체 양성인 환자의 불응성 전신 중증 근무력증(Refractory gMG: Refractory Generalized Myasthenia Gravis)의 치료 4) 시신경 척수염 범주 질환\nKR.ECU.21.03.16\n(Neuromyelitis optica spectrum disorder) 항아쿠아포린-4(AQP-4) 항체 양성인 환자의 시신경 척수염 범주 질환(NMOSD: Neuromyelitis optica spectrum disorder)의 치료 [용법·용량] 심각한 감염에 대한 위험을 줄이기 위해서 환자들은 최신의 백신 접종 지침(Advisory Committee on Immunization Practices(ACIP)\nrecommendations)에 따라 백신 접종을 해야 한다.(사용상의 주의사항 1. 경고 항 참고) 이 약은 정맥투여되어야 하며 급속정맥투여(IV push) 또는 일시정맥투여(IV bolus)로 투여해서는 안된다. <성인> 1) 발작성 야간 혈색소뇨증(PNH) : 첫 4주간은 매 7일마다 600 mg, 네 번째 용량 투여 7일 후에 다섯 번째 용량으로 900\nmg을 투여하고, 그 후부터는 매 14일마다 900 mg을 투여한다. 이 약은 권장 투여량과 일정에 맞게 투여, 혹은 예정된 일정의 2일 전/후로 투여 되어야 한다. 2) 비정형 용혈성 요독 증후군(aHUS) 및 불응성 전신 중증 근무력증(Refractory gMG) 및 시신경 척수염 범주질환(NMOSD) : 첫 4주간은 매 7일마다 900 mg, 네 번\n째 용량 투여 7일 후에 다섯 번째 용량으로 1200 mg을 투여하고, 그 후부터는 매 14일마다 1200 mg을 투여한다. <소아> 1) 비정형 용혈성 요독증후군(aHUS) 만 18세 미만의 aHUS 환자일 경우, 체중에 따라 권장 일정으로 투여한다. (제품정보 원문 용법·용량 [표 1] 만 18세 미만 환자에서의 권장투여법 참고) 이 약은 권장\n투여량과 일정에 맞게 투여, 혹은 예정된 일정의 2일 전/후로 투여되어야 한다. <혈장교환요법 및 신선 동결혈장투여시> 성인 및 소아 비정형 요독증후군, 성인 불응성 전신 중증 근무력증 및 시신경 척수염 범주질환 환자에 대해 PE/PI(혈장 교환 요법(plasma exchange 또는 plasmapheresis), 또는 신선 동결 혈장 투여\n(fresh frozen plasma infusion))와 같은 부수적 시술을 받는 경우 추가 용량 투여가 필요하다. (제품정보 원문 용법·용량 [표 2] PE/PI 이후 이 약의 추가적 투여법 참고) [사용상의 주의사항] 1. 경고 중대한 수막구균 감염 작용기전으로 인하여 이 약의 사용은 중대한 수막구균 감염(패혈증 그리고/또는 뇌수막염)에 대한\n환자의 감수성을 증가시킨다. 이 약의 투여 환자에게서 치명적이고 생명을 위협하는 수막구균 감염이 발생하였다. 수막구균 감염은 어느 혈청군에 의해서도 발생할 수 있지만, 이 약의 투여 환자들은 흔하지 않은 혈청군(X 등)에 의한 질환이 발생할 수 있다. 감염의 위험성을 낮추기 위하여, 이 약의 치료가 지연됨으로 인\n한 위험성이 수막구균 감염 발생의 위험성보다 큰 경우를 제외하고는 모든 환자들은 반드시 이 약의 투여 시작 최소한 2주 전에 수막구균 백신을 투여 받아야 한다. 만약 접종 받지 않은 환자가 긴급히 이 약의 치료를 받아야 하면, 최대한 빨리 수막구균 백신을 투여 받도록 한다. 수막구균 백신 접종 이후 2주 이내 이 약을\n투여할 경우, 4가 수막구균 백신 접종 이후 2주 동안 적절한 예방적 항생요법으로 치료 받아야 한다. 흔한 병원성 수막구균 혈청군을 예방하기 위하여 가능하다면 혈청군 A, C, Y, W135, B에 대한 백신이 권장된다. 환자들은 백신 사용을 위한 최신의 백신 접종 지침(Advisory Committee on Immunization Practices(ACIP)\nrecommendations)에 따라 백신을 접종 혹은 재접종 받아야 한다. 백신 접종은 보체를 더욱 활성화시킬 수 있다. 결과적으로, PNH, aHUS, 불응성 gMG 및 NMOSD를 포함한 보체 매개 질환을 가진 환자들은 용혈(PNH의 경우)이나 혈전성 미세혈관병증(TMA; aHUS의 경우) 또는 중증 근무력증의 악화(불응성 gMG의\n경우) 또는 재발(NMOSD의 경우)과 같은 그들의 기저 질환의 징후 및 증상이 증가하는 경험을 할 수 있다. 따라서, 지침에 따른 백신 접종 이후 질환의 증상에 대해 면밀히 관찰되어야 한다. 백신 접종은 수막구균 감염 위험을 줄일 수 있지만, 완전히 없애지는 않는다. 적절한 항생제 사용에 대한 공식 지침(예: 국내 성인\n세균성 수막염의 임상진료지침 권고안 등)을 고려하여야 한다. 수막구균 감염의 초기 징후나 증상이 나타나는지 면밀히 관찰하고, 감염이 의심되면 즉시 검사받아야 한다. 환자는 이러한 징후와 증상 및 즉시 치료를 받는 절차에 대해 안내 받아야 하며, 담당 의사는 반드시 환자와 이 약의 치료의 위험과 이익을 상의하\n여야 한다. 수막구균 감염은 초기에 발견하고 치료하지 않으면 급격히 치명적이고 생명을 위협하게 될 수 있다. 중대한 수막구균 감염을 치료받는 환자는 이 약의 투여를 중지하도록 한다. 2. 다음 환자에는 투여하지 말 것 1) 이 약의 주성분, 뮤린 단백질 또는 기타 구성성분에 과민반응이 있는 환자 2) 치료되지 않은 중대\n한 수막구균(Neisseria meningitidis) 감염 환자 3) 수막구균(Neisseria meningitidis) 백신을 현재 접종하지 않은 환자 또는 백신 접종 이후 2주 동안 적절한 예방적 항생요법으로 치료를 받지 않은 환자(이 약의 치료를 늦추는 것이 수막구균 감염을 일으키는 것보다 중대하지 않은 경우) 3. 다음 환자에는 신중히 투여할 것\n1) 기타 전신 감염: 작용기전으로 인하여 이 약의 치료는 활성 전신 감염이 있는 환자들에게 주의하여 투여하여야 한다. 이 약은 말단 보체 활성을 차단하므로 환자들은 감염, 특히 Neisseria균 및 피낭성 세균(encapsulated bacteria) 감염에 대한 감수성이 증가할 수 있다. 파종성 임균 감염을 포함하는 N. meningitidis 외\n의 Neisseria 종에 의한 중대한 감염이 보고되었다. 잠재적인 중대한 감염과 그 증상 및 징후에 대한 인식을 높이기 위하여 환자용 정보 안내서의 정보를 환자에게 제공해야 한다. 임질 예방에 관해 환자에게 조언해야 하고 위험성이 있는 환자는 정기적인 검사를 권고한다. 더욱이, 면역력이 약화된 환자와 호중구 감소 환\n자에서 아스페르길루스 감염이 발생하였다. 이 약을 투여 받는 소아는 폐렴연쇄상구균(Streptococcus pneumonia)과 인플루엔자 간균 B형(Haemophilus influenza type b(Hib))에 의해 중대한 감염을 일으킬 위험이 증가할 수 있다. 폐렴연쇄상구균(Streptococcus pneumonia)과 인플루엔자 간균 B형(Haemophilus\ninfluenza type b(Hib))에 의한 감염을 예방하기 위해 최신의 백신 접종 지침에 따라 백신 접종을 받도록 한다. 전신 감염이 있는 환자에게 이 약을 투여할 때는 주의하도록 한다. 에쿨리주맙에 안정되고 유지 요법을 받는 환자에게 추가적인 백신 접종이 필요한 경우, 이 약 투여에 따른 백신 접종 시기를 신중히 고려해야\n한다. 2) 실험실적 검사 결과 모니터링: PNH 환자는 LDH 수치를 확인하여 혈관 내 용혈을 관찰, aHUS 환자는 혈소판 수, 혈청 LDH, 혈청 크레아티닌을 측정하여 미세혈관병증 여부를 관찰하여야 하며, 유지기간 동안 권장 투여일정(14±2일)내에서 용법·용량 조정이 필요할 수 있다(매 12일까지). 4. 약물이상반응 시\n판 후 보고 및 완료된 임상시험에서 보고된 약물이상반응(발생률 1% 이상 발췌): 매우 흔하게(≥1/10) – 두통, 흔하게(≥1/100 ~ <1/10) - 폐렴, 상기도감염, 비인두염, 기관지염, 요로 감염, 구강 헤르페스, 백혈구감소증, 빈혈, 불면, 현기증, 미각이상, 고혈압, 기침, 입인두통, 설사, 구토, 구역, 복부통증, 발진, 탈모, 소\n양증, 관절통, 근육통, 열, 피로감, 인플루엔자 유사질환모든 임상시험에서, 가장 중대한 이상반응은 수막구균 패혈증이었고, 이는 이 약으로 치료받은 환자에서 수막구균 감염증의 흔한 증상이었다. 수막구균 패혈증의 징후와 증상에 대해 환자에게 알리고 즉시 의료 조치 받을 것을 환자에게 권고해야 한다. Neisseria\ngonorrhoeae, Neisseria sicca / subflava, Neisseria spp unspecified로 인한 패혈증을 포함하여 Neisseria 종의 다른 사례들이 보고되었다. [제조원] 알렉시온 [수입판매원] (주)한독 [최종개정일] 2021-02-18 *보다 자세한 정보는 제품 설명서를 참조하시기 바랍니다.",
+        "Vol. 26 No. 2, December 2022\nhttps:/ /www.chikd.org\nplSSN 2384-0242\nelSSN 2384-0250\nAims & Scope\nChildhood Kidney Diseases (Child Kidney Dis, ChiKD; formerly Journal of the Korean Society of Pediatric Nephrology;\nISSN 1226-5292, launched in 1997), the official journal of the Korean Society of Pediatric Nephrology, is a local\npeer-reviewed journal. It aims to improve kidney health in children and adolescent by covering clinical, and\nresearch works relevant to all aspects of pediatric nephrology. Its expected readers are clinicians and researchers\naround the world, although it has a particular focus on pediatric patients in Asia. Its publication types include\nreviews, original articles, case reports, editorials, and letters to the editor. The journal aims to serve pediatricians\nthrough the prompt publication of significant advances in pediatric nephrology and to rapidly disseminate\nrecently updated knowledge to the public. Additionally, it will initiate dynamic, international, academic\ndiscussions concerning the major topics related to pediatric nephrology.\nReadership\nIt is primarily for scientists and clinicians active or interested in the field of pediatric nephrology, but its readership can be\nexpanded to other positions: researchers, clinicians, professors, medical health students, allied health professionals, and\npolicy makers in the field of pediatrics, neonatology, nephrology, urology, pathology, endocrinology, cardiology, neurology,\ngastroenterology, gynecology/obstetrics, epidemiology, pharmacology, biochemistry, and molecular & cell biology.\nOpen Access\nChiKD is an open access journal at free of charge. Articles are distributed under the terms of the Creative Commons\nAttribution Non-Commercial License available from: http://creativecommons.org/licenses/by-nc/4.0/. For any\ncommercial use of material from the open access version of the journal, permission must be obtained from the\nChiKD.",
+        "Publisher: Korean Society of Pediatric Nephrology\nEditor-in-Chief:\nHyung Eun Yim Department of Pediatrics, Korea University, Republic of Korea\nEditorial Office\nKorean Society of Pediatric Nephrology\n240, Gimpohangang 1-ro, Gimpo 10078, Republic of Korea\nTel: +82-10-4391-0788 E-mail: chikd@chikd.org\nPrinting Office\nM2PI\n8th FL, DreamTower, 66 Seongsui-ro, Seongdong-gu, Seoul 04784, Republic of Korea\nTel: +82-2-6966-4930 Fax: +82-2-6966-4945 E-mail: support@m2-pi.com\nPublished on 31 December 2022\n© 2022 Korean Society of Pediatric Nephrology\nThis paper meets the requirements of KS X ISO 9706, ISO 9706-1994 & ANSI/NISO Z39.48-1992 (Permanence of Paper).\nhttps:/ /www.chikd.org\nplSSN 2384-0242 elSSN 2384-0250\nEditor-in-Chief\nHyung Eun Yim Department of Pediatrics, Korea University, Republic of Korea\nDeputy Editor\nJin Soon Suh Department of Pediatrics, Catholic University, Republic of Korea\nAssociate Editors\nKeum Hwa Lee Department of Pediatrics, Yonsei University, Republic of Korea\nSe Jin Park Department of Pediatrics, Eulji University, Republic of Korea\nEun Mi Yang Departm",
+        "…(생략)"
       ]
     },
     {
-      "heading": "본문 추가 예정",
+      "heading": "24-Hour urinary protein excretion method",
       "level": 2,
       "paragraphs": [
-        "이 가이드라인 본문은 아직 ingest 되지 않았습니다.",
-        "본문 추출 라운드 (Round 23+) 에서 PDF / HTML 에서 권고 등급, 알고리즘, 약물 용량을 구조화해서 채울 예정입니다."
+        "The gold standard method for the assessment of proteinuria\nis to measure the amount of protein in a 24-hour urine collec-\ntion [10]. This is consistent with the diagnostic criteria unit of\nproteinuria, the amount of urinary protein per day. Variations\nwere quantified using the body surface area. In children over\n6 months of age, proteinuria is defined as >4 mg/m\n2\n/hr or 150\nmg/day [7]. In children under 6 months of age, it is defined as >8\nmg/m\n2\n/hr [11]. Protein excretion >40 mg/m\n2\n/hr is indicative of\nnephrotic-range proteinuria [11].\nHowever, this is inconvenient, time-consuming, and cum-\nbersome. This is especially difficult for young children who are\nincontinent and may be unfeasible. Its accuracy depends on the\ncorrect collection. Patients were required to empty the bladder\nand collect all urine for the next 24 hours. At the end of this pe-\nriod, they empty the bladders and save them. It can start at any\ntime; however, it is common to start collection immediately af-\nter waking up because the bladder is emptied at a certain time.\nAll the urine samples were stored in a refrigerator. Poor storage\nresults in the growth of alkalizing bacteria in urine samples,\nwhich can interfere with the protein evaluation method [11]. To\ndetermine whether the specimen was collected for 24 hours\nproperly, the amount of urine creatinine was measured simul-\ntaneously. The amount of urine creatinine was estimated as\nfollows: males, 20–25 mg/kg/day; females, 15–20 mg/kg/day [7].\nThe spot urine protein-to-creatinine ratio (UPCR) described\nbelow has largely replaced the 24-hour urinary protein excre-\ntion method. However, the 24-hour urinary protein excretion\nmethod is still recommended for assessing proteinuria in\ndoubtful situations. It averages any changes in proteinuria ac-\ncording to the circadian rhythm, physical activity, and posture\n[12].\nUrine protein-to-creatinine ratio\nUPCR is a fast and simple method for quantitative evaluation\nof urinary protein excretion. It is useful to screen for children\nat high risk of proteinuria and to monitor urinary protein lev-\nels over time [3]. It is obtained by dividing the urinary protein\nconcentration by the urine creatinine concentration in a spot\nurine sample. There is no need to consider body surface area in\nthe diagnostic criteria for proteinuria in children because urine\ncreatinine is related to body size [13]. A ratio of <0.2 (mg/ mg), the\nsame criteria as adults, is referred to as normal urinary protein\nexcretion in children >2 years of age. Children under the age of\n2 years are more likely to lose urinary protein owing to reduced\nproximal tubule reabsorption [11]. In children 6 to 24 months\nof age, a ratio of <0.5 is referred to as normal [7]. For infants less\nthan 6 months of age, the normal UPCR is not clearly defined,\nalthough a ratio ≥0.8–1.0 is generally considered abnormal [14].\nA UPCR of >2 suggests nephrotic-range proteinuria.\nExcellent reliability, as well as convenience, makes UPCR an\nalternative to the 24-hour urinary protein excretion method,\nwhich is the gold standard method. It is closely correlated with\nthe amount of protein in 24-hour urine collection in children\n[15,16]. The log regression analysis of UPCR and the amount of\nprotein in 24-hour urine collection is highly significant from the\nCho. Measurement of proteinuria\nwww.chikd.org 71https://doi.org/10.3339/ckd.22.030\nnormal range to nephrotic-range proteinuria [15,16]. Huang\net al. [16] showed that a UPCR 0.18 mg/mg, which is close to\nthe cutoff value of 0.2, had high sensitivity and specificity rel-\native to the amount of protein in 24-hour urine collection at\n100 mg/m\n2\n/day.\nHowever, the UPCR has several limitations. UPCR may not\nalways reflect the 24-hour urinary protein excretion method\nbecause protein excretion changes with the time of the day, de-\ngree of exercise, and stress level [5]. In addition, it does not con-\nsider the deviation of inter-individual differences in daily creat-\ninine excretion. The muscle mass of an individual significantly\naffects test results. The amount of proteinuria is underesti-\nmated in children with high urinary creatinine concentrations,\nsuch as athletes. In contrast, it may be overestimated for chil-\ndren with low urinary creatinine concentrations, such as those\nwith muscular dystrophy or severe malnutrition. The degree of\ndilution also affects UPCR results [17]. It is more likely to overes-\ntimate the actual urinary protein excretion in a low-urine-spe-\ncific gravity sample. Conversely, the UPCR of concentrated\nurine is likely to be underestimated [17]. The results should be\ninterpreted with caution in newborns and children with poly-\nuria whose urine is not concentrated. If creatinine excretion is\nnot constant, such as in acute kidney injury, UPCR is not useful\nfor estimating the 24-hour excretion rate [18].\nMeasurement of urinary albumin\nAlbuminuria is urinary leakage of the specific serum protein,\nalbumin. Only a small fraction of albumin can get filtered in a\nhealthy glomerulus, and most filtered albumin is reabsorbed\nby the proximal tubules [19]. The compromised integrity of the\nglomerular filtration barrier is an important etiology of albu-\nminuria [20]. It is independently associated with a higher risk\nof chronic kidney disease (CKD) progression, cardiovascular\nevents, and death in adults, including diabetes [21]. Many inter-\nnational guidelines now recommend measuring albumin rath-\ner than total protein in adults with CKD [22,23].\nThe measurement of urinary albumin levels has many sim-\nilarities with urinary protein measurement. Quantification of\nurinary albumin can be performed using either timed or spot\nurine collection. The 24-hour urine collection is considered the\ngold standard method for urinary albumin measurement [24];\nhowever, it is cumbersome, especially in children. Urine albu-\nmin-to-creatinine ratio (ACR) is a good alternative. The ACR is\nconsistent with the 24-hour timed urine albumin collection in\nthe pediatric population [25]. Generally, the normal range of\nalbuminuria in children is <30 mg of albumin in the urine per\nday, or ACR of <30 mg/g in a first-morning urine collection.\nModerately increased albuminuria (urinary albumin excretion\nrate of 30–300 mg/day in 24-hour urine collection, or ACR of\n30–300 mg/g in a first-morning urine collection) is usually\ntermed microalbuminuria [26]. Microalbuminuria is defined\nas an albumin level above the normal level in urine; however,\nit is below the detectable range in conventional urine dipstick\nmethods [7]. Severely increased albuminuria (urinary albumin\nexcretion rate of >300 mg in a 24-hour urine collection, or\nACR >300 mg/g in a first-morning urine collection) is usually\ntermed macroalbuminuria.\nIn children, proteinuria, rather than albuminuria, is com-\nmonly used as a screening tool. However, albuminuria has\nalso been used in some diseases. These include type I diabe-\ntes, some parts of Alport syndrome, and autosomal dominant\npolycystic kidney disease. Pediatric type I diabetes guidelines\nrecommend assessment of albuminuria for CKD screening\n[27]. In children with Alport syndrome, the onset of microalbu-\nminuria is recommended as a starting treatment for females\nwith X -linked Alport syndrome and for males and females\nwith autosomal dominant Alport syndrome [28]. Children with\nautosomal dominant polycystic kidney disease and those at\nrisk should be monitored for albuminuria [29]. Some studies\nhave shown that albuminuria in childhood is associated with\nCKD [30,31]. The 2021 National Institute for Health and Care\nExcellence guidelines recommend the use of ACR rather than\nUPCR in children with CKD because ACR has greater sensitivity\nfor low levels of proteinuria than UPCR [22]. Albuminuria mea-\nsurement is likely to be used more frequently in children.\nThe timing of the urine sample collection\nMost proteinuria in children is transient [7]. Several factors are\nresponsible for transient proteinuria. These include fever, ex-\nercise, dehydra",
+        "…(생략)"
+      ]
+    },
+    {
+      "heading": "Currie G, Delles C. Proteinuria and its relation to cardiovascular dis-",
+      "level": 2,
+      "paragraphs": [
+        "ease. Int J Nephrol Renovasc Dis 2013;7:13-24.\n2. White SL, Yu R, Craig JC, Polkinghorne KR, Atkins RC, Chadban SJ.\nDiagnostic accuracy of urine dipsticks for detection of albuminuria\nin the general community. Am J Kidney Dis 2011;58:19-28.\n3. Ariceta G. Clinical practice: proteinuria. Eur J Pediatr 2011;170:15-20."
+      ]
+    },
+    {
+      "heading": "Aukland K, Lygren T. Albustix for testing proteinuria a comparison",
+      "level": 2,
+      "paragraphs": [
+        "with Heller’s test judged by quantitative determination of protein.\nScand J Clin Lab Invest 1959;11:172-6."
+      ]
+    },
+    {
+      "heading": "Lamb EJ, MacKenzie F, Stevens PE. How should proteinuria be de-",
+      "level": 2,
+      "paragraphs": [
+        "tected and measured? Ann Clin Biochem 2009;46(Pt 3):205-17."
+      ]
+    },
+    {
+      "heading": "Larkins NG, Teixeira-Pinto A, Craig JC. A narrative review of protein-",
+      "level": 2,
+      "paragraphs": [
+        "uria and albuminuria as clinical biomarkers in children. J Paediatr\nChild Health 2019;55:136-42.\n7. Kliegman RM, St. Geme JW, Blum NJ, Shah SS, Tasker RC, Wilson KM,\net al. Nelson textbook of pediatrics. 2nd ed. Philadelphia: Elsevier;\n2020."
+      ]
+    },
+    {
+      "heading": "Simerville JA, Maxted WC, Pahira JJ. Urinalysis: a comprehensive re-",
+      "level": 2,
+      "paragraphs": [
+        "view. Am Fam Physician 2005;71:1153-62."
+      ]
+    },
+    {
+      "heading": "Utsch B, Klaus G. Urinalysis in children and adolescents. Dtsch Arz-",
+      "level": 2,
+      "paragraphs": [
+        "tebl Int 2014;111:617-26."
+      ]
+    },
+    {
+      "heading": "Filler G, Huang SS. Spot urine protein to creatinine ratio. Pediatr",
+      "level": 2,
+      "paragraphs": [
+        "Table 1. Thresholds to define proteinuria or albuminuria in children\nMeasurement methods Age Normal range\nUrine dipstick test - Negative if the specific gravity is <1.010\nNegative or trace if the specific gravity is >1.015\n24-hr urinary protein excretion method ≥6 mo ≤4 mg/m\n2\n/hr or 150 mg/day\n<6 mo ≤8 mg/m\n2\n/hr\nUrine protein-to-creatinine ratio >2 yr <0.2 mg/mg\n6–24 mo <0.5 mg/mg\n<6 mo <0.8–1.0 mg/mg\n24-hr urinary albumin excretion method - <30 mg/day\nUrine albumin-to-creatinine ratio - <30 mg/g\nTable 2. Advantages and disadvantages among urinary protein measurements in children\nMeasurement method Advantage Disadvantage\nUrine dipstick test Simple, rapid, inexpensive, and instrument-freeInaccurate\n24-hr urinary protein excretion method Accurate Difficult to collect properly, and time consumed\nUrine protein-to-creatinine ratio Simple, rapid, and quite accurate Results may vary depending on the collection\ntime\nCho. Measurement of proteinuria\nwww.chikd.org 73https://doi.org/10.3339/ckd.22.030\nNephrol 2017;32:917-9."
+      ]
+    },
+    {
+      "heading": "Kaminska J, Dymicka-Piekarska V, Tomaszewska J, Matowicka-Karna",
+      "level": 2,
+      "paragraphs": [
+        "J, Koper-Lenkiewicz OM. Diagnostic utility of protein to creatinine\nratio (P/C ratio) in spot urine sample within routine clinical practice.\nCrit Rev Clin Lab Sci 2020;57:345-64."
+      ]
+    },
+    {
+      "heading": "Kidney Disease: Improving Global Outcomes (KDIGO) Glomerular",
+      "level": 2,
+      "paragraphs": [
+        "Diseases Work Group. KDIGO 2021 clinical practice guideline for the\nmanagement of glomerular diseases. Kidney Int 2021;100(4S):S1-\n276."
+      ]
+    },
+    {
+      "heading": "Ginsberg JM, Chang BS, Matarese RA, Garella S. Use of single voided",
+      "level": 2,
+      "paragraphs": [
+        "urine samples to estimate quantitative proteinuria. N Engl J Med\n1983;309:1543-6.\n14. Jang KM, Cho MH. Clinical approach to children with proteinuria.\nChild Kidney Dis 2017;21:53-60."
+      ]
+    },
+    {
+      "heading": "Abitbol C, Zilleruelo G, Freundlich M, Strauss J. Quantitation of pro-",
+      "level": 2,
+      "paragraphs": [
+        "teinuria with urinary protein/creatinine ratios and random testing\nwith dipsticks in nephrotic children. J Pediatr 1990;116:243-7."
+      ]
+    },
+    {
+      "heading": "Huang Y, Yang X, Zhang Y, Yue S, Mei X, Bi L, et al. Correlation of urine",
+      "level": 2,
+      "paragraphs": [
+        "protein/creatinine ratios to 24-h urinary protein for quantitating\nproteinuria in children. Pediatr Nephrol 2020;35:463-8."
+      ]
+    },
+    {
+      "heading": "Yang CY, Chen FA, Chen CF, Liu WS, Shih CJ, Ou SM, et al. Diagnostic",
+      "level": 2,
+      "paragraphs": [
+        "accuracy of urine protein/creatinine ratio is influenced by urine\nconcentration. PLoS One 2015;10:e0137460."
+      ]
+    },
+    {
+      "heading": "Viswanathan G, Upadhyay A. Assessment of proteinuria. Adv Chron-",
+      "level": 2,
+      "paragraphs": [
+        "ic Kidney Dis 2011;18:243-8."
+      ]
+    },
+    {
+      "heading": "Yaribeygi H, Atkin SL, Katsiki N, Sahebkar A. Narrative review of",
+      "level": 2,
+      "paragraphs": [
+        "the effects of antidiabetic drugs on albuminuria. J Cell Physiol\n2019;234:5786-97."
+      ]
+    },
+    {
+      "heading": "Castrop H, Schießl IM. Novel routes of albumin passage across the",
+      "level": 2,
+      "paragraphs": [
+        "glomerular filtration barrier. Acta Physiol (Oxf) 2017;219:544-53."
+      ]
+    },
+    {
+      "heading": "Stephen R, Jolly SE, Nally JV Jr, Navaneethan SD. Albuminuria: when",
+      "level": 2,
+      "paragraphs": [
+        "urine predicts kidney and cardiovascular disease. Cleve Clin J Med\n2014;81:41-50."
+      ]
+    },
+    {
+      "heading": "National Institute for Health and Care Excellence (NICE). Chronic",
+      "level": 2,
+      "paragraphs": [
+        "kidney disease: assessment and management [Internet]. London:\nNICE; c2021 [cited 2022 Sep 29]. Available from: https://www.nice.\norg.uk/guidance/ng203."
+      ]
+    },
+    {
+      "heading": "Levin A, Stevens PE, Bilous RW, Coresh J, De Francisco AL, De Jong",
+      "level": 2,
+      "paragraphs": [
+        "PE, et al. Kidney Disease: Improving Global Outcomes (KDIGO) CKD\nWork Group. KDIGO 2012 clinical practice guideline for the evalua-\ntion and management of chronic kidney disease. Kidney Int Suppl\n[Internet]. 2013 [cited 2022 Sep 29];3:1-150. Available from: https://\njhu.pure.elsevier.com/en/publications/kidney-disease-improving-\nglobal-outcomes-kdigo-ckd-work-group-kdi-4."
+      ]
+    },
+    {
+      "heading": "van den Belt SM, Gracchi V, de Zeeuw D, Heerspink HJ. How to",
+      "level": 2,
+      "paragraphs": [
+        "measure and monitor albuminuria in healthy toddlers? PLoS One\n2018;13:e0199309."
+      ]
+    },
+    {
+      "heading": "Chae HW, Shin JI, Kwon AR, Kim HS, Kim DH. Spot urine albumin to",
+      "level": 2,
+      "paragraphs": [
+        "creatinine ratio and serum cystatin C are effective for detection of\ndiabetic nephropathy in childhood diabetic patients. J Korean Med\nSci 2012;27:784-7.\n26. Tsioufis C, Mazaraki A, Dimitriadis K, Stefanidis CJ, Stefanadis C.\nMicroalbuminuria in the paediatric age: current knowledge and\nemerging questions. Acta Paediatr 2011;100:1180-4."
+      ]
+    },
+    {
+      "heading": "Chiang JL, Maahs DM, Garvey KC, Hood KK, Laffel LM, Weinzimer",
+      "level": 2,
+      "paragraphs": [
+        "SA, et al. Type 1 diabetes in children and adolescents: a position\nstatement by the American Diabetes Association. Diabetes Care\n2018;41:2026-44."
+      ]
+    },
+    {
+      "heading": "Kashtan CE, Gross O. Clinical practice recommendations for the",
+      "level": 2,
+      "paragraphs": [
+        "diagnosis and management of Alport syndrome in children, ad-\nolescents, and young adults: an update for 2020. Pediatr Nephrol\n2021;36:711-9."
+      ]
+    },
+    {
+      "heading": "Gimpel C, Bergmann C, Bockenhauer D, Breysem L, Cadnapaphorn-",
+      "level": 2,
+      "paragraphs": [
+        "chai MA, Cetiner M, et al. International consensus statement on\nthe diagnosis and management of autosomal dominant polycystic\nkidney disease in children and youn g people. Nat Rev Nephrol\n2019;15:713-26.\n30. Fuhrman DY, Schneider MF, Dell KM, Blydt-Hansen TD, Mak R,\nSaland JM, et al. Albuminuria, proteinuria, and renal disease pro-\ngression in children with CKD. Clin J Am Soc Nephrol 2017;12:912-20."
+      ]
+    },
+    {
+      "heading": "Lin CY, Huang SM. Childhood albuminuria and chronic kidney dis-",
+      "level": 2,
+      "paragraphs": [
+        "ease is associated with mortality and end-stage renal disease. Pedi-\natr Neonatol 2016;57:280-7.\n32. el Hag AI, el Seed AM, Mustafa MD. Proteinuria in Sudanese children.\nAnn Trop Paediatr 1984;4:99-102.\nwww.chikd.org 74 https://doi.org/10.3339/ckd.22.035\nIntroduction\nSince its first outbreak in 2019, coronavirus disease 2019\n(COVID-19) has spread rapidly worldwide, affecting millions of\npeople differently. South Korea has also been heavily affect-\ned by COVID-19, with 23.6 million confirmed cases and 27,149\ndeaths reported as of September 5, 2022. Among the total\nChild Kidney Dis 2022;26(2):74-79\npISSN 2384-0242 · eISSN 2384-0250\nhttps://doi.org/10.3339/ckd.22.035\nImpact of COVID-19 on the clinical course of nephrotic\nsyndrome in children: a single-center study\nMin Ji Park1 , Jung Kwan Eun1 , Hee Sun Baek2 , Min Hyun Cho1\n1Department of Pediatrics, School of Medicine, Kyungpook National University, Daegu, Republic of Korea\n2Department of Pediatrics, Yeungnam University College of Medicine, Daegu, Republic of Korea\nPurpose: Children with nephrotic syndrome may experience disease relapse or aggravation triggered by various viral infections.\nLimited studies on the clinical implications of the coronavirus disease 2019 (COVID-19) pandemic in children with nephrotic syn-\ndrome have been published worldwide. Therefore, this study aimed to investigate the effects of COVID-19 on the clinical course\nof nephrotic syndrome in children.\nMethods: The medical records of 59 patients with idiopathic nephrotic syndrome who visited our hospital between February and\nJune 2022 were retrospectively analyzed.\nResults: Twenty of the total 59 patients with nephrotic syndrome were diagnosed with COVID-19 during the study period. The\nmean age at the time of the diagnosis of nephrotic syndrome and COVID-19 in all 20 patients was 4.6±3.5 and 8.9±3.9 years, re-\nspectively. Three patients (15%) were diagnosed with nephrotic syndrome relapse during COVID-19 and the relapse rate was\nsimilar to them without COVID-19 (20.5%, 8/39 patients). At the time of the COVID-19 diagnosis, fever (85%) and cough (40%) were\nthe most common symptoms. After the diagnosis of COVID-19, all patients showed improvement with symptomatic treatment,\nincluding antipyretic analgesics and cold medicine. None of the critical patients required hospitalization or oral antiviral medi-\ncations.\nConclusions: Despite the use of immunosuppressants, the clinical manifestations of COVID-19 in children with nephrotic syn-\ndrome were not severe and are expected to be similar to that in the general population. The relapse rate of nephrotic syndrome\nin children with COVID-19 was also not different from them without COVID-19.\nKeywords: Child; COVID-19; Nephrotic syndrome; Recurrence\nOriginal Article\nReceived: September 16, 2022; Revised: October 29, 2022; Accepted: October 31, 2022\nCorrespondence to\nMin Hyun Cho\nDepartment of Pediatrics, Kyungpook National University Hospital, School of\nMedicine, Kyungpook National University, 130 Dongdeok-ro, Jung-gu, Daegu\n41944, Republic of Korea\nE-mail: chomh@knu.ac.kr\n© 2022 Korean Society of Pediatric Nephrology\nThis is an Open Access article distributed under the terms of the Creative Commons\nAttribution Non-Commercial License (http://creativecommons.org/licenses/by-nc/4.0) which\npermits unrestricted non commercial use, distribution, and reproduction in any medium,\nprovided the original work is properly cited.\nnumber of confirmed cases, 5.67 million cases were reported in\nchildren aged <19 years, accounting for 24% of the total cases,\nwith 46 deaths, indicating that the severity of COVID-19 in pedi-\natric patients was significantly lower than that in adults [1]. Sev-\neral reports have described de novo kidney involvement and\naggravation of underlying renal diseases due to COVID-19 or\nvaccination in adult patients [2-6]. Recently, cases of renal com-\nPark et al. Impact of COVID-19 on pediatric nephrotic syndrome\nwww.chikd.org 75https://doi.org/10.3339/ckd.22.035\nplications due to COVID-19 or vaccination have been reported\nin pediatric patients [7-9]; however, the clinical significance of\nCOVID-19 in pediatric patients with kidney disease is unclear.\nIn addition, although nephrotic syndrome relapse is closely\nrelated to various viral infections, there are limited studies on\nthe clinical implications of the COVID-19 pandemic in pediatric\npatients with nephrotic syndrome. Therefore, this study aimed\nto investigate the effect of COVID-19 on the clinical course of\nnephrotic syndrome in children.\nMethods\nThe medical records of pediatric patients with idiopathic ne-\nphrotic syndrome who visited our hospital between February\nand June 2022 were retrospectively analyzed. Patients aged <1\nyear and >19 years and those with inadequate medical records\nwere excluded. Finally, total 59 patients (20 pediatric patients\ndiagnosed with COVID-19 and 39 pediatric patients who did not\nhave COVID-19) were included in the study. Relapse of the ne-\nphrotic syndrome within 2 weeks of COVID-19 was defined as\na relapse caused by COVID-19. The diagnosis of COVID-19 was\nconfirmed using real-time polymerase chain reaction or rapid\nantigen testing performed at a public health center hospital.\nStudent t-test was performed to evaluate continuous variables.\nStatistical significance was set at a P-value of <0.05. All statisti-\ncal analyses were conducted using the R software, version 3.4.3\n(R Foundation for Statistical Computing, Vienna, Austria).\nResults\nThe baseline characteristics of 59 nephrotic syndrome patients\nwho visited our hospital during the study period are as follows:\nmean age at the study period, 9.3±3.7 years; mean age at diag-\nnosis of nephrotic syndrome, 4.8±3.1 years; male, 79.7%; ste-\nroid-sensitive nephrotic syndrome, 81.4% (Table 1).\nComparison of the group with and without COVID-19\nTwenty of the total 59 patients with nephrotic syndrome were\ndiagnosed with COVID-19 during the study period (Table 2). The\nmean age at the time of the diagnosis of nephrotic syndrome\nof 20 patients confirmed with COVID-19 during the study pe-\nriod was 4.6±3.5 years. Their mean age at the time of COVID-19\ndiagnosis was 8.9±3.9 years, and the mean period from the\ndiagnosis of nephrotic syndrome to that of COVID-19 was 4.6\nyears. In study population, most COVID-19 cases occurred in\nApril 2022, similar to the general trend of COVID-19 cases in\nSouth Korea (Fig. 1). The ratio of patients with steroid-sensitive\nnephrotic syndrome to those with steroid-resistant nephrotic\nsyndrome was 14:6. All patients visited the hospital for regular\nfollow-up within a month before contracting COVID-19, and the\nurinalysis results at that time showed no proteinuria. The drugs\nused for the treatment of nephrotic syndrome during COVID-19\nincluded patients receiving corticosteroid therapy alone (n=5),\ncyclosporine therapy alone (n=4), corticosteroid and cyclospo-\nrine combination therapy (n=3), rituximab therapy within 1 year\n(n=3), tacrolimus therapy alone (n=1), and corticosteroid and\ntacrolimus combination therapy (n=1). The mean daily dose for\npatients receiving steroids was 0.7±0.6 mg/kg. The mean dose\nof tacrolimus was 0.05±0.01 mg/kg/day, while that of cyclospo-\nrine was 5.3±0.4 mg/kg/day. The rate of immunosuppressant\nuse was significantly lower in patients without COVID-19 than\nin patients with COVID-19 (P<0.01). However, the other baseline\ncharacteristics were similar between the groups. At the time\nof COVID-19 diagnosis, fever (85%) and cough (40%) were the\nmost common symptoms. Other symptoms, such as abdomi-\nnal pain, diarrhea, and headache were also present. Two of the\n20 patients (10%) diagnosed with COVID-19 were vaccinated\nbefore diagnosis. Three of the 20 patients with COVID-19 were\ntreated with CD20 monoclonal antibody (rituximab) within 1\nyear before being diagnosed with COVID-19. In all of them, the\nadministration effect was confirmed by measuring complete\ndepletion of B cells (<1% of lymphocytes) immediately after\nCD20 mon",
+        "…(생략)"
+      ]
+    },
+    {
+      "heading": "Korea Disease Control and Prevention Agency. Coronavirus",
+      "level": 2,
+      "paragraphs": [
+        "(COVID-19) [Internet]. Cheongju: Korea Disease Control and Preven-\ntion Agency; c2022 [cited 2022 Sep 5]. Available from: http://ncov.\nmohw.go.kr/en/."
+      ]
+    },
+    {
+      "heading": "Lebedev L, Sapojnikov M, Wechsler A, Varadi-Levi R, Zamir D, Tobar",
+      "level": 2,
+      "paragraphs": [
+        "Park et al. Impact of COVID-19 on pediatric nephrotic syndrome\nwww.chikd.org 79https://doi.org/10.3339/ckd.22.035\nA, et al. Minimal change disease following the Pfizer-BioNTech\nCOVID-19 vaccine. Am J Kidney Dis 2021;78:142-5.\n3. Klomjit N, Alexander MP, Fervenza FC, Zoghby Z, Garg A, Hogan MC,\net al. COVID-19 vaccination and glomerulonephritis. Kidney Int Rep\n2021;6:2969-78."
+      ]
+    },
+    {
+      "heading": "Kudose S, Batal I, Santoriello D, Xu K, Barasch J, Peleg Y, et al. Kid-",
+      "level": 2,
+      "paragraphs": [
+        "ney biopsy findings in patients with COVID-19. J Am Soc Nephrol\n2020;31:1959-68."
+      ]
+    },
+    {
+      "heading": "Batlle D, Soler MJ, Sparks MA, Hiremath S, South AM, Welling PA, et",
+      "level": 2,
+      "paragraphs": [
+        "al. Acute kidney injury in COVID-19: emerging evidence of a distinct\npathophysiology. J Am Soc Nephrol 2020;31:1380-3."
+      ]
+    },
+    {
+      "heading": "Bomback AS, Kudose S, D’Agati VD. De novo and relapsing glomer-",
+      "level": 2,
+      "paragraphs": [
+        "ular diseases after COVID-19 vaccination: what do we know so far?\nAm J Kidney Dis 2021;78:477-80.\n7. Bjornstad EC, Krallman KA, Askenazi D, Zappitelli M, Goldstein SL,\nBasu RK, et al. Preliminary assessment of acute kidney injury in\ncritically ill children associated with SARS-CoV-2 infection: a multi-\ncenter cross-sectional analysis. Clin J Am Soc Nephrol 2021;16:446-\n8."
+      ]
+    },
+    {
+      "heading": "Serafinelli J, Mastrangelo A, Morello W, Cerioni VF, Salim A, Nebu-",
+      "level": 2,
+      "paragraphs": [
+        "loni M, et al. Kidney involvement and histological findings in two\npediatric COVID-19 patients. Pediatr Nephrol 2021;36:3789-93."
+      ]
+    },
+    {
+      "heading": "Hanna C, Herrera Hernandez LP, Bu L, Kizilbash S, Najera L, Rheault",
+      "level": 2,
+      "paragraphs": [
+        "MN, et al. IgA nephropathy presenting as macroscopic hematuria\nin 2 pediatric patients after receiving the Pfizer COVID-19 vaccine.\nKidney Int 2021;100:705-6."
+      ]
+    },
+    {
+      "heading": "Kim L, Whitaker M, O’Halloran A, Kambhampati A, Chai SJ, Reingold",
+      "level": 2,
+      "paragraphs": [
+        "A, et al. Hospitalization rates and characteristics of children aged\n<18 years hospitalized with laboratory-confirmed COVID-19: COVID-\nNET, 14 States, March 1-July 25, 2020. MMWR Morb Mortal Wkly Rep\n2020;69:1081-8."
+      ]
+    },
+    {
+      "heading": "de Souza TH, Nadal JA, Nogueira RJ, Pereira RM, Brandao MB. Clinical",
+      "level": 2,
+      "paragraphs": [
+        "manifestations of children with COVID-19: a systematic review. Pe-\ndiatr Pulmonol 2020;55:1892-9."
+      ]
+    },
+    {
+      "heading": "Badal S, Thapa Bajgain K, Badal S, Thapa R, Bajgain BB, Santana",
+      "level": 2,
+      "paragraphs": [
+        "MJ. Prevalence, clinical characteristics, and outcomes of pediat-\nric COVID-19: a systematic review and meta-analysis. J Clin Virol\n2021;135:104715."
+      ]
+    },
+    {
+      "heading": "Parcha V, Booker KS, Kalra R, Kuranz S, Berra L, Arora G, et al. A ret-",
+      "level": 2,
+      "paragraphs": [
+        "rospective cohort study of 12,306 pediatric COVID-19 patients in the\nUnited States. Sci Rep 2021;11:10231."
+      ]
+    },
+    {
+      "heading": "Valverde I, Singh Y, Sanchez-de-Toledo J, Theocharis P, Chikermane",
+      "level": 2,
+      "paragraphs": [
+        "A, Di Filippo S, et al. Acute cardiovascular manifestations in 286\nchildren with multisystem inflammatory syndrome associated with\nCOVID-19 infection in Europe. Circulation 2021;143:21-32."
+      ]
+    },
+    {
+      "heading": "Gupta A, Madhavan MV, Sehgal K, Nair N, Mahajan S, Sehrawat",
+      "level": 2,
+      "paragraphs": [
+        "TS, et al. Extrapulmonary manifestations of COVID-19. Nat Med\n2020;26:1017-32."
+      ]
+    },
+    {
+      "heading": "Basalely A, Gurusinghe S, Schneider J, Shah SS, Siegel LB, Pollack",
+      "level": 2,
+      "paragraphs": [
+        "G, et al. Acute kidney injury in pediatric patients hospitalized with\nacute COVID-19 and multisystem inflammatory syndrome in chil-\ndren associated with COVID-19. Kidney Int 2021;100:138-45."
+      ]
+    },
+    {
+      "heading": "Shah SA, Carter HP. New-onset nephrotic syndrome in a child asso-",
+      "level": 2,
+      "paragraphs": [
+        "ciated with COVID-19 infection. Front Pediatr 2020;8:471."
+      ]
+    },
+    {
+      "heading": "Alvarado A, Franceschi G, Resplandor E, Sumba J, Orta N. COVID-19",
+      "level": 2,
+      "paragraphs": [
+        "associated with onset nephrotic syndrome in a pediatric patient:\ncoincidence or related conditions? Pediatr Nephrol 2021;36:205-7."
+      ]
+    },
+    {
+      "heading": "MacDonald NE, Wolfish N, McLaine P, Phipps P, Rossier E. Role of re-",
+      "level": 2,
+      "paragraphs": [
+        "spiratory viruses in exacerbations of primary nephrotic syndrome. J\nPediatr 1986;108:378-82."
+      ]
+    },
+    {
+      "heading": "Uwaezuoke SN. Steroid-sensitive nephrotic syndrome in children:",
+      "level": 2,
+      "paragraphs": [
+        "triggers of relapse and evolving hypotheses on pathogenesis. Ital J\nPediatr 2015;41:19."
+      ]
+    },
+    {
+      "heading": "Zhang H, Wang Z, Dong L, Guo Y, Wu J, Zhai S. New insight into the",
+      "level": 2,
+      "paragraphs": [
+        "pathogenesis of minimal change nephrotic syndrome: role of the\npersistence of respiratory tract virus in immune disorders. Autoim-\nmun Rev 2016;15:632-7."
+      ]
+    },
+    {
+      "heading": "Crane C, Bakhoum C, Ingulli E. Rates of idiopathic childhood ne-",
+      "level": 2,
+      "paragraphs": [
+        "phrotic syndrome relapse are lower during the COVID-19 pandemic.\nPediatr Nephrol 2022;37:2679-85.\n23. Morello W, Vianello FA, Proverbio E, Peruzzi L, Pasini A, Montini G.\nCOVID-19 and idiopathic nephrotic syndrome in children: system-\natic review of the literature and recommendations from a highly\naffected area. Pediatr Nephrol 2022;37:757-64.\n24. Angeletti A, Drovandi S, Sanguineri F, Santaniello M, Ferrando G,\nForno R, et al. COVID-19 in children with nephrotic syndrome on\nanti-CD20 chronic immunosuppression. Clin J Am Soc Nephrol\n2020;15:1494-5."
+      ]
+    },
+    {
+      "heading": "Marlais M, Wlodkowski T, Al-Akash S, Ananin P, Bandi VK, Baudou-",
+      "level": 2,
+      "paragraphs": [
+        "in V, et al. COVID-19 in children treated with immunosuppressive\nmedication for kidney diseases. Arch Dis Child 2020;106:798-801."
+      ]
+    },
+    {
+      "heading": "Sinha R, Marlais M, Sarkar S, Obukhova V, Lucchetti L, Vasudevan",
+      "level": 2,
+      "paragraphs": [
+        "A, et al. Impact of COVID-19 pandemic on use of rituximab among\nchildren with difficult nephrotic syndrome. Pediatr Res 2022;92:3-5."
+      ]
+    },
+    {
+      "heading": "Angeletti A, Bruschi M, Bigatti C, Palmeri S, Lugani F, Verrina E, et",
+      "level": 2,
+      "paragraphs": [
+        "al. An update on COVID-19 in paediatric and young adults with ne-\nphrotic syndrome, receiving chronic immunosuppression during\nthe Omicron pandemic. J Nephrol 2022;35:1775-6.\nwww.chikd.org 80 https://doi.org/10.3339/ckd.22.036\nIntroduction\nAlagille syndrome (ALGS) is an autosomal dominant cholestat-\nic liver disease involving multiple organs. Classic diagnosis of\nALGS has been made clinically with at least three of the follow-\ning features: (1) cholestatic liver disease secondary to intrahe-\npatic bile duct paucity; (2) cardiac anomalies (pulmonary artery\nstenosis or hypoplasia); (3) skeletal involvements (butterfly\nvertebrae); (4) ocular disorders (posterior embryotoxon); and\nChild Kidney Dis 2022;26(2):80-85\npISSN 2384-0242 · eISSN 2384-0250\nhttps://doi.org/10.3339/ckd.22.036\nDiverse renal manifestations of Alagille syndrome in\nKorean children\nJinwoon Joung1 , Mi Jin Kim1 , Heeyeon Cho1\n1Department of Pediatrics, Samsung Medical Center, Sungkyunkwan University School of Medicine, Seoul, Republic of Korea\nPurpose: To determine the prevalence, clinical manifestations, and outcomes of renal involvements in pediatric Alagille syn-\ndrome (ALGS).\nMethods: A total of 21 patients diagnosed with ALGS at age under 18 years who visited Samsung Medical Center from March 1999\nto March 2022 were enrolled. ALGS was diagnosed either by clinical manifestations, targeted JAG1 sequencing, and/or liver biop-\nsy. Medical records including sex, age, renal manifestations, urinalysis, serum creatinine, JAG1 sequencing, and ultrasonography\nwere retrospectively reviewed.\nResults: The male to female ratio was 9:12. The mean age of patients at confirmative diagnosis of ALGS was 18.4 months. Sanger\nsequencing was performed for 17 patients. Sixteen of 21 patients (76.1%) showed JAG1 mutations. Renal involvement was found in\n10 patients (47.6%). The most common type of anomaly was renal dysplasia (40%). One patient having renal dysplasia was patho-\nlogically confirmed with glomerular lipid deposition. Two patients (20%) manifested nephrocalcinosis/nephrolithiasis. Among\neight renal-involved patients who survived, four (50%) progressed to chronic kidney disease stage 3. Two of these chronic kidney\ndisease patients were diagnosed with hepatorenal syndrome. The other four patients had renal functions preserved, including\ntwo without any interventions and two who underwent urological interventions.\nConclusions: The current study revealed a high prevalence of renal involvement in Korean pediatric ALGS with diverse pheno-\ntypes.\nKeywords: Alagille syndrome; Child; Nephrocalcinosis; Renal insufficiency, chronic\nOriginal Article\nReceived: September 29, 2022; Revised: October 31, 2022; Accepted: October 31, 2022\nCorrespondence to\nHeeyeon Cho\nDepartment of pediatrics, Samsung Medical Center, Sungkyunkwan University\nSchool of Medicine, 81 Irwon-ro, Gangnam-gu, Seoul 06351, Republic of Korea\nE-mail: choheeyeon@gmail.com\n© 2022 Korean Society of Pediatric Nephrology\nThis is an Open Access article distributed under the terms of the Creative Commons\nAttribution Non-Commercial License (http://creativecommons.org/licenses/by-nc/4.0) which\npermits unrestricted non commercial use, distribution, and reproduction in any medium,\nprovided the original work is properly cited.\n(5) characteristic facial features (prominent forehead, deep-set\neyes with hypertelorism, pointed chin) [1-4]. Reported preva-\nlence of ALGS ranges from 1:70,000 to 1:100,000 of live births [5].\nALGS is known to be caused by mutations in either JAG1 or\nNOTCH2 gene (accounting for 94% or 2%, respectively) [3,6-9].\nJAG1 and NOTCH2 genes play a crucial role in cell signaling of\nthe Notch signaling pathway (NSP) during embryonic develop-\nment of several organs including the liver and kidney [6,10,11].\nCrosnier et al. [11] presented that JAG1 expression is a contrib-\nJoung et al. Renal manifestations of Alagille syndrome\nwww.chikd.org 81https://doi.org/10.3339/ckd.22.036\nuting factor to normal development of organs affected in ALGS\nincluding kidney. McCright [12] described that NSP is funda-\nmental for kidney development. Several studies have demon-\nstrated the role of NSP especially in differentiation of nephron\nstructures [13,14]. The NSP mediates epithelial specification\nand vascularization, eventually resulting in the formation of\nrenal collecting system, mature glomerulus, and tubules [3].\nAlthough the classic clinical criteria of ALGS do not comprise\nrenal phenotypes, the role of signaling pathway supports the\nstructural and functional renal involvement prevalent in ALGS.\nFurthermore, Kamath et al. [3] correlated renal dysplasia and\nproteinuria owing to abnormal expressions of both JAG1 and\nNOTCH2 in proximal nephrons and renal tubular acidosis (RTA)\ndue to anomalous JAG1 expression in collecting duct.\nPreviously, renal involvements encompassing structural ab-\nnormalities and impaired function have been documented in\nalmost 40% of ALGS patients with JAG1 mutations [3,4]. Variable\nrenal manifestations have been observed. The most prevalent\nrenal finding is renal dysplasia with or without cysts followed by\nRTA and vesicoureteral reflux (VUR) [3,4]. However, only a few\nstudies have characterized and described renal phenotypes.\nThe objective of this study was to determine the prevalence,\nclinical manifestations, and outcomes of renal involvement in\npediatric ALGS.\nMethods\nStudy population\nA total of 21 patients diagnosed with ALGS at age under 18\nyears who visited Samsung Medical Center from March 1999 to\nMarch 2022 were enrolled. ALGS was diagnosed either by clini-\ncal manifestations, targeted sequencing of JAG1, and/or liver bi-\nopsy. A retrospective review of medical records was performed.\nClinical data included sex, age, renal manifestations, laboratory\nfindings such as urinalysis, serum creatinine, JAG1 sequencing,\nultrasonography and/or computed tomography of kidney, and\noperation history of liver transplantation.\nDefinitions\nRenal dysplasia is a histological diagnosis. It generally refers to\nan abnormal differentiation or organization of renal structure,\nwith or without the presence of renal cysts, ectopic tissue and\nimpaired function [4,15]. In this study, renal dysplasia was de-\nfined by increased echogenicity on ultrasound with or without\nrenal cysts and decreased kidney size [4,15]. VUR was diagnosed\nusing voiding cystourethrogram (VCUG), a gold standard for\ndiagnosis [16]. Glomerular filtration rate (GFR) was estimated\nusing the Schwartz equation [17]. Chronic kidney disease (CKD)\nwas classified according to the 2012 Kidney Disease: Improving\nGlobal Outcomes CKD guideline [18]. Hepatorenal syndrome\n(HRS) is a kind of pre-renal failure due to significant decrease\nof renal perfusion occurring in patients with persistent portal\nhypertension [19]. New definition categorizes HRS into three\ngroups: HRS-acute kidney injury (AKI), HRS-acute kidney dis-\nease (AKD), and HRS-CKD [20]. HRS-AKD and HRS-CKD are\ngrouped together as HRS-non-AKI. HRS-CKD indicates pa-\ntients with cirrhosis and estimated GFR <60 mL/min/1.73 m\n2\nfor\nmore than 3 months.\nGenetic tests\nSanger sequencing for JAG1 mutations was utilized as a confir-\nmative diagnostic tool of ALGS from 2006 in this center. Four\npatients who visited the center in the early 2000s were diag-\nnosed with ALGS based on clinical manifestations and patho-\nlogic findings of liver without genetic study.\nResults\nDemographic data\nA total of 21 patients diagnosed with ALGS at age under 18\nyears who visited Samsung Medical Center from March 1999 to\nMarch 2022 were included in this analysis. Male to female ratio\nwas 9:12. Confirmative diagnosis of ALGS was made at a mean\nage of 18.4 months (Table 1).\nSanger sequencing for JAG1\nSanger sequencing was done for 17 patients. Sixteen of 21 pa-\ntients (76.1%) were found to have JAG1 mutations while one\nTable 1. Demographics and clinical data\nCharacteristic Value\nSex (male:female) 9:12\nAge at diagnosis of Alagille syndrome (mo) 18.4 (0.3–46.2)\nConfir",
+        "…(생략)"
+      ]
+    },
+    {
+      "heading": "Alagille D, Odievre M, Gautier M, Dommergues JP. Hepatic ductular",
+      "level": 2,
+      "paragraphs": [
+        "hypoplasia associated with characteristic facies, vertebral malfor-\nmations, retarded physical, mental, and sexual development, and\ncardiac murmur. J Pediatr 1975;86:63-71."
+      ]
+    },
+    {
+      "heading": "Kohut TJ, Gilbert MA, Loomes KM. Alagille syndrome: a focused re-",
+      "level": 2,
+      "paragraphs": [
+        "view on clinical features, genetics, and treatment. Semin Liver Dis\n2021;41:525-37."
+      ]
+    },
+    {
+      "heading": "Kamath BM, Spinner NB, Rosenblum ND. Renal involvement and",
+      "level": 2,
+      "paragraphs": [
+        "the role of Notch signalling in Alagille syndrome. Nat Rev Nephrol\n2013;9:409-18.\n4. Kamath BM, Podkameni G, Hutchinson AL, Leonard LD, Gerfen J,\nKrantz ID, et al. Renal anomalies in Alagille syndrome: a disease-de-\nfining feature. Am J Med Genet A 2012;158A:85-9."
+      ]
+    },
+    {
+      "heading": "Danks DM, Campbell PE, Jack I, Rogers J, Smith AL. Studies of the",
+      "level": 2,
+      "paragraphs": [
+        "aetiology of neonatal hepatitis and biliary atresia. Arch Dis Child\n1977;52:360-7."
+      ]
+    },
+    {
+      "heading": "Li L, Krantz ID, Deng Y, Genin A, Banta AB, Collins CC, et al. Alagille",
+      "level": 2,
+      "paragraphs": [
+        "syndrome is caused by mutations in human Jagged1, which encodes\na ligand for Notch1. Nat Genet 1997;16:243-51."
+      ]
+    },
+    {
+      "heading": "McDaniell R, Warthen DM, Sanchez-Lara PA, Pai A, Krantz ID, Piccoli",
+      "level": 2,
+      "paragraphs": [
+        "DA, et al. NOTCH2 mutations cause Alagille syndrome, a heteroge-\nneous disorder of the notch signaling pathway. Am J Hum Genet\n2006;79:169-73.\n8. Oda T, Elkahloun AG, Pike BL, Okajima K, Krantz ID, Genin A, et al.\nMutations in the human Jagged1 gene are responsible for Alagille\nsyndrome. Nat Genet 1997;16:235-42."
+      ]
+    },
+    {
+      "heading": "Gilbert MA, Bauer RC, Rajagopalan R, Grochowski CM, Chao G, McEl-",
+      "level": 2,
+      "paragraphs": [
+        "drew D, et al. Alagille syndrome mutation update: comprehensive\noverview of JAG1 and NOTCH2 mutation frequencies and insight\ninto missense variant classification. Hum Mutat 2019;40:2197-220."
+      ]
+    },
+    {
+      "heading": "Bissonnette ML, Lane JC, Chang A. Extreme renal pathology in",
+      "level": 2,
+      "paragraphs": [
+        "Joung et al. Renal manifestations of Alagille syndrome\nwww.chikd.org 85https://doi.org/10.3339/ckd.22.036\nAlagille syndrome. Kidney Int Rep 2016;2:493-7.\n11. Crosnier C, Attie-Bitach T, Encha-Razavi F, Audollent S, Soudy F,\nHadchouel M, et al. JAGGED1 gene expression during human em-\nbryogenesis elucidates the wide phenotypic spectrum of Alagille\nsyndrome. Hepatology 2000;32:574-81."
+      ]
+    },
+    {
+      "heading": "McCright B. Notch signaling in kidney development. Curr Opin",
+      "level": 2,
+      "paragraphs": [
+        "Nephrol Hypertens 2003;12:5-10."
+      ]
+    },
+    {
+      "heading": "Cheng HT, Kim M, Valerius MT, Surendran K, Schuster-Gossler",
+      "level": 2,
+      "paragraphs": [
+        "K, Gossler A, et al. Notch2, but not Notch1, is required for proxi-\nmal fate acquisition in the mammalian nephron. Development\n2007;134:801-11."
+      ]
+    },
+    {
+      "heading": "Surendran K, Boyle S, Barak H, Kim M, Stomberski C, McCright B, et",
+      "level": 2,
+      "paragraphs": [
+        "al. The contribution of Notch1 to nephron segmentation in the de-\nveloping kidney is revealed in a sensitized Notch2 background and\ncan be augmented by reducing Mint dosage. Dev Biol 2010;337:386-\n95."
+      ]
+    },
+    {
+      "heading": "Goodyer P, Gupta IR. Renal dysplasia/hypoplasia. In: Avner E, Har-",
+      "level": 2,
+      "paragraphs": [
+        "mon WE, Niaudet P, Yoshikawa N, Emma F, Goldstein SL, editors.\nPediatric nephrology. 7th ed. Berlin: Springer; 2016. p. 115-34."
+      ]
+    },
+    {
+      "heading": "Mattoo TK, Mathews R, Gupta IR. Vesicoureteral reflux and renal",
+      "level": 2,
+      "paragraphs": [
+        "scarring in children. In: Avner E, Harmon WE, Niaudet P, Yoshikawa\nN, Emma F, Goldstein SL, editors. Pediatric nephrology. 7th ed. Ber-\nlin: Springer; 2017. p. 1715-48."
+      ]
+    },
+    {
+      "heading": "Schwartz GJ, Haycock GB, Edelmann CM Jr, Spitzer A. A simple es-",
+      "level": 2,
+      "paragraphs": [
+        "timate of glomerular filtration rate in children derived from body\nlength and plasma creatinine. Pediatrics 1976;58:259-63."
+      ]
+    },
+    {
+      "heading": "CKD Work Group. KDIGO 2012 clinical practice guideline for the",
+      "level": 2,
+      "paragraphs": [
+        "evalua tion and management of chronic kidney disease. Kidney Int\nSuppl [Internet]. 2013 [cited 2022 Oct 31];3:1-150. Available from:\nhttps://kdigo.org/wp-content/uploads/2017/02/KDIGO_2012_CKD_\nGL.pdf."
+      ]
+    },
+    {
+      "heading": "Liu PM, de Carvalho ST, Fradico PF, Cazumba ML, Campos RG, Simoes",
+      "level": 2,
+      "paragraphs": [
+        "E Silva AC. Hepatorenal syndrome in children: a review. Pediatr\nNephrol 2021;36:2203-15."
+      ]
+    },
+    {
+      "heading": "Angeli P, Garcia-Tsao G, Nadim MK, Parikh CR. News in pathophysi-",
+      "level": 2,
+      "paragraphs": [
+        "ology, definition and classification of hepatorenal syndrome: a step\nbeyond the International Club of Ascites (ICA) consensus document.\nJ Hepatol 2019;71:811-22."
+      ]
+    },
+    {
+      "heading": "Alagille D, Estrada A, Hadchouel M, Gautier M, Odievre M, Dom-",
+      "level": 2,
+      "paragraphs": [
+        "mergues JP. Syndromic paucity of interlobular bile ducts (Alagille\nsyndrome or arteriohepatic dysplasia): review of 80 cases. J Pediatr\n1987;110:195-200."
+      ]
+    },
+    {
+      "heading": "Hoffenberg EJ, Narkewicz MR, Sondheimer JM, Smith DJ, Silverman",
+      "level": 2,
+      "paragraphs": [
+        "A, Sokol RJ. Outcome of syndromic paucity of interlobular bile ducts\n(Alagille syndrome) with onset of cholestasis in infancy. J Pediatr\n1995;127:220-4.\n23. Quiros-Tejeira RE, Ament ME, Heyman MB, Martin MG, Rosenthal P,\nHall TR, et al. Variable morbidity in alagille syndrome: a review of 43\ncases. J Pediatr Gastroenterol Nutr 1999;29:431-7."
+      ]
+    },
+    {
+      "heading": "Di Pinto D, Adragna M. Renal manifestations in children with Alagille",
+      "level": 2,
+      "paragraphs": [
+        "syndrome. Arch Argent Pediatr 2018;116:149-53."
+      ]
+    },
+    {
+      "heading": "Habib R, Dommergues JP, Gubler MC, Hadchouel M, Gautier M, Odi-",
+      "level": 2,
+      "paragraphs": [
+        "evre M, et al. Glomerular mesangiolipidosis in Alagille syndrome\n(arteriohepatic dysplasia). Pediatr Nephrol 1987;1:455-64."
+      ]
+    },
+    {
+      "heading": "Russo PA, Ellis D, Hashida Y. Renal histopathology in Alagille’s syn-",
+      "level": 2,
+      "paragraphs": [
+        "drome. Pediatr Pathol 1987;7:557-68."
+      ]
+    },
+    {
+      "heading": "Nishiura JL, Neves RF, Eloi SR, Cintra SM, Ajzen SA, Heilberg IP. Eval-",
+      "level": 2,
+      "paragraphs": [
+        "uation of nephrolithiasis in autosomal dominant polycystic kidney\ndisease patients. Clin J Am Soc Nephrol 2009;4:838-44.\n28. Garcia-Nieto V, Negrete-Pedraza F, Lopez-Garcia M, Luis-Yanes MI.\nAre simple renal cysts in childhood associated with kidney stones?\nNephrourol Mon 2012;4:596-8."
+      ]
+    },
+    {
+      "heading": "Torres VE, Wilson DM, Hattery RR, Segura JW. Renal stone disease",
+      "level": 2,
+      "paragraphs": [
+        "in autosomal dominant polycystic kidney disease. Am J Kidney Dis\n1993;22:513-9.\nwww.chikd.org 86 https://doi.org/10.3339/ckd.22.031\nIntroduction\nRapidly progressive glomerulonephritis (RPGN) is a clinical\nsyndrome with progressive loss of kidney function that occurs\nwithin days to a few months [1], a rare disorder in children. The\nhistopathological diagnosis of RPGN is crescentic glomeru-\nlonephritis [1], characterized by epithelial crescents involving\n50% or more glomeruli, which clinically manifests as hema-\nturia, variable degrees of proteinuria, oliguria, hypertension,\nand edema, and glomerular filtration rate (GFR) is decreased\nat diagnosis in almost all cases. The extensive glomerular cres-\ncent formation may lead to kidney failure or death [2]. Prompt\nand precise diagnosis of antineutrophil cytoplasmic antibody\nChild Kidney Dis 2022;26(2):86-90\npISSN 2384-0242 · eISSN 2384-0250\nhttps://doi.org/10.3339/ckd.22.031\nTwo pediatric cases with hematuria, normal renal\nfunction and positive antineutrophil cytoplasmic\nantibodies\nJi Hyeon Lim1 , Ji Won Jung1 , Heoun Jeong Go2 , Joo Hoon Lee1 , Young Seo Park1\n1Department of Pediatrics, Asan Medical Center Children’s Hospital, University of Ulsan College of Medicine, Seoul, Republic of Korea\n2Department of Pathology, Asan Medical Center Children’s Hospital, University of Ulsan College of Medicine, Seoul, Republic of Korea\nAntineutrophil cytoplasmic antibody (ANCA)-associated glomerulonephritis requires prompt diagnosis and treatment, since\nrenal function at the time of diagnosis is significantly associated with renal outcomes. Here, we report two pediatric patients\nwith ANCA-positive glomerulonephritis initially presenting with hematuria, mild proteinuria, and normal renal function. The\nfirst patient with a high myeloperoxidase-ANCA titer (>134 IU/mL) was diagnosed with rapidly progressive glomerulonephritis\nbased on renal biopsy and treated with immunosuppressive therapy after 10 months of follow-up. The second patient with a low\nmyeloperoxidase-ANCA titer (11 IU/mL) maintained normal kidney function without medication. Two cases showed different\nclinical course according to ANCA titer.\nKeywords: Antineutrophil cytoplasmic antibody; Case reports; Glomerulonephritis; Vasculitis\nCase Report\nReceived: July 4, 2022; Revised: October 14, 2022; Accepted: October 18, 2022\nCorrespondence to\nJoo Hoon Lee\nDepartment of Pediatrics, Asan Medical Center Children’s Hospital, University\nof Ulsan College of Medicine, 88 Olympic-ro 43-gil, Songpa-gu, Seoul 05505,\nRepublic of Korea\nE-mail: pedkid@gmail.com\n© 2022 Korean Society of Pediatric Nephrology\nThis is an Open Access article distributed under the terms of the Creative Commons\nAttribution Non-Commercial License (http://creativecommons.org/licenses/by-nc/4.0) which\npermits unrestricted non commercial use, distribution, and reproduction in any medium,\nprovided the original work is properly cited.\n(ANCA)-associated glomerulonephritis is necessary for imme-\ndiate initiation of appropriate treatment because renal function\nat the time of biopsy is a strong predictor of renal outcomes [1,3].\nAlthough numerous studies have suggested that serum ANCA\ntiters may aid in the prediction of relapse [2,4,5], no study has\nreported whether serum ANCA titers may have utility in early\ndiagnosis and determination of treatment. Here, we report\ntwo pediatric patients who presented with hematuria, varying\ndegrees of proteinuria, and normal renal function; the disease\ncourse was different between the two patients who were AN-\nCA-positive.\nLim et al. Two pediatric cases with positive ANCA titers\nwww.chikd.org 87https://doi.org/10.3339/ckd.22.031\nCase report\nCase 1\nAn 11-year-old boy presented with asymptomatic micro -\nscopic hematuria and mild proteinuria, which were detected\nin a school screening program. He had no specific medical\nor family history of kidney disease. His blood pressure was\n107/74 mmHg, the estimated GFR (eGFR) was 103 mL/min/1.73\nm\n2\nbased on the Schwartz equation in children, and the my-\neloperoxidase (MPO)-ANCA titer was >134 IU/mL (reference\nrange: <3.5 IU/mL). Other laboratory and ultrasonographic\nfindings were nonspecific. There were 11 to 20 red blood cells\nper high-power field (RBC/HPF) in urinalysis, and the urine\nprotein-to-creatinine ratio (UPCR) was 0.34. During regular fol-\nlow-up, proteinuria gradually worsened. Ten months later, he\nwas hospitalized with worsening proteinuria, hematuria, and\nnewly developed rash on both legs during regular follow-up. His\nblood pressure was 116/71 mmHg, eGFR was 86 mL/min/1.73 m\n2\n,\nand the MPO-ANCA titer was >134 IU/mL. Urinalysis indicated\nmany RBC/HPF, and the UPCR was 1.72. Renal biopsy examina-\ntion revealed focal extracapillary proliferative glomerulone-\nphritis and necrotizing glomerulonephritis, with cellular cres-\ncents in 34 of the 104 glomeruli (Fig. 1). Immunofluorescence\nand electron microscopy did not show immune deposits. He\nwas treated with methylprednisolone (1,000 mg/day for 3 con-\nsecutive days), azathioprine (50 mg/day), and an angiotensin re-\nceptor blocker. After 17 days of azathioprine, urinalysis showed\nincreased proteinuria (UPCR, 2.13). Azathioprine was changed\nto mycophenolate mofetil (500 mg/day), which was maintained\nover 3 years. One month after using azathioprine, the eGFR and\nproteinuria normalized, the MPO-ANCA titer decreased to <30\nIU/mL, and hematuria disappeared.\nCase 2\nA 13-year-old girl presented with asymptomatic microscopic\nhematuria. She had no specific medical history. Her mother\nhad a history of hematuria due to a renal stone. Her blood pres-\nsure was 98/65 mmHg, eGFR was 151 mL/min/1.73 m\n2\n, and the\nMPO-ANCA titer was 11 IU/mL (reference range: <3.5 IU/mL).\nUrinalysis showed 6 to 10 RBC/HPF, and the UPCR was 0.12. The\nurine calcium-to-creatinine ratio was 0.045. Other laborato-\nry and ultrasonographic findings were nonspecific. She has\nbeen on routine follow-up without medication for 3 years with\nisolated microscopic hematuria and normal renal function.\nHer MPO-ANCA titer was not negative but has persistently re-\nmained low below 20 IU/mL.\nFig. 1. Pathological findings. (A) A glomerulus with segmental cellular crescent and thin and delicate glomerular capillary walls (periodic acid-\nSchiff stain, ×400). (B) Mild interstitial inflammatory cell infiltration and fibrosis (hematoxylin & eosin stain, ×400).\nAA BB50 µm 50 µm\nLim et al. Two pediatric cases with positive ANCA titers\n88 www.chikd.org https://doi.org/10.3339/ckd.22.031\nDiscussion\nIn this study, the MPO-ANCA titer measured during the initial\nworkup differed between the two pediatric patients, both of\nwhom presented with hematuria. The initial evaluation of pedi-\natric patients with asymptomatic hematuria includes medical\nhistory, physical examination, urinalysis, blood tests, and renal\nultrasonography [6]. Renal biopsy is performed in patients with\npersistent glomerular hematuria accompanied by significant\nproteinuria or deteriorating renal function [6]. ANCA-associat-\ned glomerulonephritis is rare, and measuring ANCA titers may\nbe optional for the initial workup. In our hospitals, there are two\ntypes of ANCA titer test: indirect immunofluorescence, a quali-\ntative test that can confirm perinuclear ANCA and cytoplasmic\nANCA, and fluoroenzyme immunoassay, which can confirm\nanti-proteinase 3 and anti-MPO, a quantitative test. Both pa-\ntients were tested with fluoroenzyme immunoassay. If a high\nANCA titer is measured along with proteinuria, ANCA-associat-\ned glomerulonephritis should be considered. Differential diag-\nnosis for positive ANCA includes other immune diseases such\nas inflammatory bowel disease, rheumatoid arthritis, infection,\nand connective disease [7]. Therefore, clinical correlation is\nnecessary when interpreting the results. If there is a possibil-\nity of ANCA-associated glomerulonephritis, the prognosis of\npauci-immune RPGN can be very poor, and early diagnosis and\nintensive treatment are crucial to prevent pro",
+        "…(생략)"
+      ]
+    },
+    {
+      "heading": "Jennette JC. Rapidly progressive crescentic glomerulonephritis. Kid-",
+      "level": 2,
+      "paragraphs": [
+        "ney Int 2003;63:1164-77.\n2. Hauer HA, Bajema IM, Van Houwelingen HC, Ferrario F, Noel LH,\nWaldherr R, et al. Determinants of outcome in ANCA-associated\nglomerulonephritis: a prospective clinico-histopathological analy-\nsis of 96 patients. Kidney Int 2002;62:1732-42."
+      ]
+    },
+    {
+      "heading": "Vergunst CE, van Gurp E, Hagen EC, van Houwelingen HC, Hauer",
+      "level": 2,
+      "paragraphs": [
+        "HA, Noel LH, et al. An index for renal outcome in ANCA-associated\nglomerulonephritis. Am J Kidney Dis 2003;41:532-8.\n4. Booth AD, Almond MK, Burns A, Ellis P, Gaskin G, Neild GH, et al.\nOutcome of ANCA-associated renal vasculitis: a 5-year retrospec-\ntive study. Am J Kidney Dis 2003;41:776-84.\n5. Fussner LA, Hummel AM, Schroeder DR, Silva F, Cartin-Ceba R,\nSnyder MR, et al. Factors determining the clinical utility of serial\nmeasurements of antineutrophil cytoplasmic antibodies targeting\nproteinase 3. Arthritis Rheumatol 2016;68:1700-10."
+      ]
+    },
+    {
+      "heading": "Cohen RA, Brown RS. Microscopic hematuria. N Engl J Med",
+      "level": 2,
+      "paragraphs": [
+        "2003;348:2330-8."
+      ]
+    },
+    {
+      "heading": "Guchelaar NAD, Waling MM, Adhin AA, van Daele PLA, Schreurs",
+      "level": 2,
+      "paragraphs": [
+        "MWJ, Rombach SM. The value of anti-neutrophil cytoplasmic\nantibodies (ANCA) testing for the diagnosis of ANCA-associated\nvasculitis, a systematic review and meta-analysis. Autoimmun Rev\n2021;20:102716.\n8. Gaffo AL. Diagnostic approach to ANCA-associated vasculitides.\nRheum Dis Clin North Am 2010;36:491-506.\n9. Hagen EC, Daha MR, Hermans J, Andrassy K, Csernok E, Gaskin G,\nLim et al. Two pediatric cases with positive ANCA titers\n90 www.chikd.org https://doi.org/10.3339/ckd.22.031\net al. Diagnostic value of standardized assays for anti-neutrophil\ncytoplasmic antibodies in idiopathic systemic vasculitis. Kidney Int\n1998;53:743-53.\n10. Houben E, Bax WA, van Dam B, Slieker WAT, Verhave G, Frerichs FCP,\net al. Diagnosing ANCA-associated vasculitis in ANCA positive pa-\ntients: a retrospective analysis on the role of clinical symptoms and\nthe ANCA titre. Medicine (Baltimore) 2016;95:e5096.\n11. Kerr GS, Fleisher TA, Hallahan CW, Leavitt RY, Fauci AS, Hoffman GS.\nLimited prognostic value of changes in antineutrophil cytoplasmic\nantibody titer in patients with Wegener's granulomatosis. Arthritis\nRheum 1993;36:365-71.\n12. Baskin E, Bakkaloglu A, Besbas N, Hascelik G, Saatci U, Gok F, et al.\nCeruloplasmin levels in antineutrophil cytoplasmic antibody-posi-\ntive patients. Pediatr Nephrol 2002;17:917-9.\n13. Jennette JC, Nachman PH. ANCA glomerulonephritis and vasculitis.\nClin J Am Soc Nephrol 2017;12:1680-91."
+      ]
+    },
+    {
+      "heading": "Jayne DR, Gaskin G, Rasmussen N, Abramowicz D, Ferrario F, Guil-",
+      "level": 2,
+      "paragraphs": [
+        "levin L, et al. Randomized trial of plasma exchange or high-dosage\nmethylprednisolone as adjunctive therapy for severe renal vasculi-\ntis. J Am Soc Nephrol 2007;18:2180-8."
+      ]
+    },
+    {
+      "heading": "Smith RM, Jones RB, Jayne DR. Progress in treatment of ANCA-asso-",
+      "level": 2,
+      "paragraphs": [
+        "ciated vasculitis. Arthritis Res Ther 2012;14:210.\nwww.chikd.org 91\nhttps://doi.org/10.3339/ckd.22.033\nIntroduction\nImmunoglobulin A (IgA) nephropathy (IgAN) is the most com-\nmon type of glomerulonephritis in children globally, especially\nin Asian and European countries [1]. The coronavirus disease\n2019 (COVID-19) is a global health problem that has spread from\nWuhan city in China to places around the world since Decem-\nber 2019. The pathogen responsible for this, severe acute respi-\nratory syndrome coronavirus 2 (SARS-CoV-2), can damage the\nkidney and result in acute kidney injury (AKI) or acute tubular\nnecrosis as well as a respiratory compromise [2]. After the U.S.\nFood and Drug Administration approved the use of the Pfizer\nCOVID-19 vaccine for children in 2021, a few cases of IgAN flare\nup or IgAN newly diagnosed after vaccination have been re-\nChild Kidney Dis 2022;26(2):91-96\npISSN 2384-0242 · eISSN 2384-0250\nhttps://doi.org/10.3339/ckd.22.033\nNewly diagnosed pediatric immunoglobulin A\nnephropathy after vaccination against SARS-CoV-2:\na case report\nDo Young Kim1 , Hyung Eun Yim1 , Min Hwa Son1 , Kee Hwan Yoo2\n1Department of Pediatrics, Korea University Ansan Hospital, Ansan, Republic of Korea\n2Department of Pediatrics, Korea University Guro Hospital, Seoul, Republic of Korea\nThe messenger RNA-based vaccine for the coronavirus disease 2019 (COVID-19) may induce glomerulonephritis, including\nimmunoglobulin A nephropathy (IgAN). New-onset IgAN triggered by vaccination against COVID-19 has been reported rarely,\nespecially in children. Herein, we report a pediatric case of newly diagnosed IgAN after administration of the Pfizer vaccine for\nCOVID-19. A 12-year-old girl was referred to our hospital for evaluation of gross hematuria after inoculation with the second\ndose of Pfizer’s COVID-19 vaccine; she had no adverse effects after the first dose. At the time of admission, she showed heavy\nproteinuria and persistent hematuria. Kidney biopsy revealed an IgAN, and she was treated with an oral steroid and an angioten-\nsin-converting enzyme inhibitor. Four months after discharge, the proteinuria and hematuria resolved completely.\nKeywords: BNT162 vaccine; Case reports; Glomerulonephritis, IGA; SARS-CoV-2\nCase Report\nReceived: September 8, 2022; Revised: October 24, 2022; Accepted: October 31, 2022\nCorrespondence to\nHyung Eun Yim\nDepartment of Pediatrics, Korea University Ansan Hospital, 123 Jeokgeum-ro,\nDanwon-gu, Ansan 15355, Republic of Korea\nE-mail: he-yim@hanmail.net\n© 2022 Korean Society of Pediatric Nephrology\nThis is an Open Access article distributed under the terms of the Creative Commons\nAttribution Non-Commercial License (http://creativecommons.org/licenses/by-nc/4.0) which\npermits unrestricted non commercial use, distribution, and reproduction in any medium,\nprovided the original work is properly cited.\nported [3]. However, most of the newly diagnosed IgAN cases\nhave been reported in adults [3]. Herein, we report a rare case of\na pediatric patient with gross hematuria and newly diagnosed\nIgAN after administration of the Pfizer vaccine.\nCase report\nA 12-year-old girl was referred to our emergency department\nwith gross hematuria and heavy proteinuria (random urine\nprotein-to-creatinine ratio [PCR] of 4.94 g/g, normal <0.2 g/g)\nafter the second dose of the messenger RNA (mRNA)-based\nCOVID-19 vaccine (Pfizer). She had no hematuria after the first\ndose but developed dark-brown-to-red hematuria several\nhours after administration of the second dose of the vaccine\nKim et al. IgA nephropathy and COVID-19 vaccine\n92 www.chikd.org https://doi.org/10.3339/ckd.22.033\n2 days prior to admission. The gross hematuria disappeared\nthe next day; the patient had no fever or urinary symptoms ex-\ncept for hematuria, abdominal pain, and symptoms of upper\nrespiratory infection over the previous 4 weeks. She denied\nperforming strenuous exercise or experiencing recent trau-\nma. Her initial vital signs were as follows: blood pressure of\n137/80 mmHg (systolic >95th percentile +12 mmHg, diastolic\n>95th percentile), pulse rate of 90 beats/min, respiratory rate\nof 16 breaths/min, body temperature of 37.2°C, and oxygen\nsaturation of 99% for room air. Her body weight was 55.2 kg\n(86th percentile) and her height was 150.1 cm (29th percentile),\nwith a body mass index of 24.5 kg/m\n2\n(95th percentile). Physical\nexamination revealed no specific findings, and pretibial pit-\nting edema was not obvious. Initial urinalysis showed severe\nmicroscopic hematuria (>60 red blood cells/high power field\n[RBCs/HPF]) and heavy proteinuria (urine PCR 2.9 g/g). Her 24-\nhour urine protein level was 2,455 mg/day (71.8 mg/m\n2\n/hr). The\ndysmorphic RBC content in the urine was 43% of the total RBC.\nThe urine myoglobin level was mildly elevated at 91.7 ng/mL\n(reference: 0–25 ng/mL). The initial blood test results were as\nfollows: blood urea nitrogen=15.5 mg/dL, creatinine=0.8 mg/\ndL, aspartate aminotransferase=20 U/L, alanine aminotrans-\nferase=9 U/L, protein=7.2 g/dL, albumin=4.4 g/dL, total choles-\nterol=246 mg/dL, myoglobin <21 ng/mL (reference: 25–72 ng/\nmL), C-reactive protein=0.49 mg/dL, procalcitonin=0.14 ng/mL\n(reference: <0.15 ng/mL), IgA=357 mg/dL (reference: 42–295 mg/\ndL), C3=149 mg/dL (normal: 75–175 mg/dL), and C4=17.6 mg/dL\n(normal: 14–40 mg/dL). On the 3rd day of hospitalization, her\nserum protein and albumin levels decreased (6.2 and 3.5 g/dL,\nrespectively), and the cholesterol level remained persistently\nhigh (218 mg/dL). The creatine phosphokinase (CPK) level was\n257 U/L (reference: 26–192 U/L), and urine myoglobin was nor-\nmalized (<21 ng/mL). We started steroid (deflazacort) therapy at\na dose of 1 mg/kg/day and an angiotensin-converting enzyme\n(ACE) inhibitor (enalapril) at 0.1 mg/kg/day owing to suspicion\nof acute glomerulonephritis. We then conducted a kidney\nbiopsy to confirm the diagnosis on the 6th day of admission.\nMicroscopic findings from the kidney biopsy revealed IgAN\nFig. 1. Microscopic findings from the kidney biopsy. (A) Mesangial cell proliferation (black arrows). (B) Interstitial fibrosis (black arrow). (C)\nImmunoglobulin A deposits. (D) Electron dense deposits (white arrows) in the mesangial area (A and B: hematoxylin and eosin stain, ×40 and ×20;\nC: immunofluorescence staining, ×20; D: electron microscopy, ×6,000).\nAA\nCC\nBB\nDD\nKim et al. IgA nephropathy and COVID-19 vaccine\nwww.chikd.org 93https://doi.org/10.3339/ckd.22.033\nas shown in Fig. 1; there were hypercellular glomeruli (<50%)\ninvolving mesangial cells (hematoxylin and eosin staining) and\nmoderate amounts of mesangial deposits (electron microscopy\nfinding). Cellular crescents were found in five glomeruli (21%),\nand the epithelial cells showed slight focal effacement of the\nfoot processes. The tubules showed moderate focal atrophy and\nloss with infiltration of mononuclear cells, together with mild\ninterstitial fibrosis. Immunofluorescence microscopy showed\nmesangial staining of predominant IgA (3+), C3 (1+), and kappa\n(2–3+). Therefore, we confirmed our diagnosis of IgAN grade\nII (H.S. Lee's glomerular grading system). On the 10th day of\nadmission, the serum creatinine and urine PCR levels were\nreduced to 0.61 mg/dL and 0.52 g/g, respectively; she was then\ndischarged from the hospital. While the microscopic hematuria\npersisted, the urine PCR continued to decrease, with a value of\n0.34 g/g approximately 1 month after discharge; the total cho-\nlesterol level at this time was 237 mg/dL. She had no hematuria\nor proteinuria (urine PCR 0.1 g/g) at 4 months after discharge\nfrom the hospital, and the total cholesterol level had decreased\nto 211 mg/dL. We gradually tapered off the steroid dose (0.4 mg/\nkg/day). The clinical course is presented in Fig. 2.\nDiscussion\nThis is a case report of pediatric IgAN presenting with gross\nhematuria and heavy proteinuria related to administration of\nthe second dose of the mRNA-based COVID-19 vaccine. To the\nbest of our knowledge, this is the first pediatric case report in\nKorea. ",
+        "…(생략)"
+      ]
+    },
+    {
+      "heading": "Punj S, Eng E, Shetty AA. Coronavirus disease 2019 and kidney inju-",
+      "level": 2,
+      "paragraphs": [
+        "ry. Curr Opin Nephrol Hypertens 2021;30:444-9."
+      ]
+    },
+    {
+      "heading": "Park JS, Lee EY. Renal side effects of COVID-19 vaccines in patients",
+      "level": 2,
+      "paragraphs": [
+        "with immunoglobulin A nephropathy. Kidney Res Clin Pract\n2022;41:124-7."
+      ]
+    },
+    {
+      "heading": "Serafinelli J, Mastrangelo A, Morello W, Cerioni VF, Salim A, Nebu-",
+      "level": 2,
+      "paragraphs": [
+        "loni M, et al. Kidney involvement and histological findings in two\npediatric COVID-19 patients. Pediatr Nephrol 2021;36:3789-93.\n5. Horino T, Sawamura D, Inotani S, Ishihara M, Komori M, Ichii O.\nNewly diagnosed IgA nephropathy with gross haematuria following\nCOVID-19 vaccination. QJM 2022;115:28-9.\n6. Klomjit N, Alexander MP, Fervenza FC, Zoghby Z, Garg A, Hogan MC,\net al. COVID-19 vaccination and glomerulonephritis. Kidney Int Rep\n2021;6:2969-78.\n7. Paranhos RM, De Souza Figueiredo GA, De Abreu GR, Ferreira GC,\nFonseca GG, Simoes E Silva AC. Immunoglobulin A nephropathy in\npaediatrics: an up-to-date. Nephrology (Carlton) 2022;27:307-17."
+      ]
+    },
+    {
+      "heading": "Bitencourt L, Pedrosa AL, de Brito SB, Froes AC, de Carvalho ST, Fon-",
+      "level": 2,
+      "paragraphs": [
+        "seca GG, et al. COVID-19 and renal diseases: an update. Curr Drug\nTargets 2021;22:52-67."
+      ]
+    },
+    {
+      "heading": "Wisnewski AV, Campillo Luna J, Redlich CA. Human IgG and IgA re-",
+      "level": 2,
+      "paragraphs": [
+        "Kim et al. IgA nephropathy and COVID-19 vaccine\n96 www.chikd.org https://doi.org/10.3339/ckd.22.033\nsponses to COVID-19 mRNA vaccines. PLoS One 2021;16:e024949.\n10. Agrati C, Castilletti C, Goletti D, Meschi S, Sacchi A, Matusali G, et al.\nCoordinate induction of humoral and spike specific T-cell response\nin a cohort of Italian health care workers receiving BNT162b2 mRNA\nvaccine. Microorganisms 2021;9:1315."
+      ]
+    },
+    {
+      "heading": "Udagawa T, Motoyoshi Y. Macroscopic hematuria in two children",
+      "level": 2,
+      "paragraphs": [
+        "with IgA nephropathy remission following Pfizer COVID-19 vacci-\nnation. Pediatr Nephrol 2022;37:1693-4."
+      ]
+    },
+    {
+      "heading": "Kudose S, Friedmann P, Albajrami O, D'Agati VD. Histologic cor-",
+      "level": 2,
+      "paragraphs": [
+        "relates of gross hematuria following Moderna COVID-19 vaccine in\npatients with IgA nephropathy. Kidney Int 2021;100:468-9."
+      ]
+    },
+    {
+      "heading": "Abdel-Qader DH, Hazza Alkhatatbeh I, Hayajneh W, Annab H, Al",
+      "level": 2,
+      "paragraphs": [
+        "Meslamani AZ, Elmusa RA. IgA nephropathy in a pediatric patient\nafter receiving the first dose of Pfizer-BioNTech COVID-19 vaccine.\nVaccine 2022;40:2528-30.\n14. Nassar M, Chung H, Dhayaparan Y, Nyein A, Acevedo BJ, Chicos C,\net al. COVID-19 vaccine induced rhabdomyolysis: case report with\nliterature review. Diabetes Metab Syndr 2021;15:102170."
+      ]
+    },
+    {
+      "heading": "Morisawa K, Honda M. Two patients presenting IgA nephropathy",
+      "level": 2,
+      "paragraphs": [
+        "after COVID-19 vaccination during a follow-up for asymptomatic\nhematuria. Pediatr Nephrol 2022;37:1695-6.\nwww.chikd.org 97\nhttps://doi.org/10.3339/ckd.22.034\nIntroduction\nCoronavirus disease 2019 (COVID-19) is a major public health\nissue worldwide. Vaccines are considered the best strategy to\nprevent the spread of the virus and reduce its severity. More\nthan 80% of people were vaccinated in Korea. Vaccination was\nalso approved for adolescents and children. However, the re-\ncord speed of the development and approval of these vaccines,\nas well as high vaccination rates have raised concerns regard-\ning their safety. We present two adolescent cases that devel-\noped a hypertensive crisis following NT162b2 (Pfizer-BioNTech)\nmRNA COVID-19 vaccination.\nChild Kidney Dis 2022;26(2):97-100\npISSN 2384-0242 · eISSN 2384-0250\nhttps://doi.org/10.3339/ckd.22.034\nHypertensive crisis following mRNA COVID-19 vaccination\nin adolescents: two case reports\nMyung Hyun Cho1 , Hae Il Cheong1\n1Department of Pediatrics, Hallym University Sacred Heart Hospital, Anyang, Republic of Korea\nIn response to the global coronavirus disease 2019 (COVID-19) pandemic, vaccines were developed and approved quickly. Howev-\ner, numerous cardiovascular adverse events have been reported. We present two adolescent cases who developed a hypertensive\ncrisis following NT162b2 mRNA COVID-19 vaccination. Patient 1 was an 18-year-old male and his systolic blood pressure was 230\nmmHg one day after the second vaccine. He was obese. No secondary cause of hypertension other than the vaccine was identi-\nfied. Patient 2 was an 18-year-old male who complained with palpitation after the first vaccine. His blood pressure was 178/109\nmmHg. He had autosomal dominant polycystic kidney disease. Both were treated with continuous infusion of labetalol followed\nby losartan, and blood pressure was controlled. Patient 2 received second vaccination and his blood pressure did not rise. It is\nwarranted to measure blood pressure in adolescents at high risk of hypertension after NT162b2 mRNA COVID-19 vaccination.\nKeywords: Adolescent; Blood pressure; COVID-19 vaccines; Hypertension; Messenger RNA\nCase Report\nReceived: September 15, 2022; Revised: October 24, 2022; Accepted: October 30, 2022\nCorrespondence to\nHae Il Cheong\nDepartment of Pediatrics, Hallym University Sacred Heart Hospital 22\nGwanpyeong-ro 170beon-gil, Dongan-gu, Anyang 14068, Republic of Korea\nE-mail: cheonghi@snu.ac.kr\n© 2022 Korean Society of Pediatric Nephrology\nThis is an Open Access article distributed under the terms of the Creative Commons\nAttribution Non-Commercial License (http://creativecommons.org/licenses/by-nc/4.0) which\npermits unrestricted non commercial use, distribution, and reproduction in any medium,\nprovided the original work is properly cited.\nCases report\nCase 1\nPatient 1 was an 18-year-old male who complained of fever\ndiscovered a day after the second NT162b2 mRNA COVID-19\nvaccine. His systolic blood pressure measured at a local hos-\npital was 230 mmHg. Four days later, the patient visited our\nhospital with persistent hypertension. His initial blood pressure\nwas 190/125 mmHg, but he was asymptomatic. He denied the\nrelevant past medical history. He remembered that his systolic\nblood pressure was 130 mmHg a year prior. He did not com-\nplain of any symptoms after the first vaccine. His father had\nhypertension. His height and weight were 185 cm and 100 kg,\nrespectively (body mass index, 29.2 kg/m\n2\n). Renal and thyroid\nfunction test results were all within the normal ranges. Plasma\nCho et al. Hypertensive crisis following COVID-19 vaccination\n98 www.chikd.org https://doi.org/10.3339/ckd.22.034\nrenin activity and aldosterone levels were 0.18 ng/mL/hr (refer-\nence range, 0.17–5.38 ng/mL/hr) and 6.4 ng/dL (reference range,\n2.5–39.2 ng/dL), respectively. The aspartate aminotransferase\nand alanine aminotransferase levels were 48 IU/L and 80 IU/\nL, respectively. The creatine kinase-MB, troponin I, brain natri-\nuretic peptide levels were all within the normal ranges. Urinal-\nysis and urinary metanephrines results were normal. Doppler\nultrasonography revealed no evidence of renal artery stenosis\nbut showed diffusely increased hepatic parenchymal echoge-\nnicity, consistent with nonalcoholic steatohepatitis. His blood\npressure subsequently normalized after initiation of labetalol\ncontinuous infusion therapy at a rate of 0.5 mg/min and then\nswitched to 100 mg daily oral losartan. Echocardiography re-\nvealed no left ventricular hypertrophy but showed mild diastol-\nic abnormality due to obesity. Fundus examination results were\nnormal. After 5 months, his blood pressure was maintained at\n135/81 mmHg with 100 mg of daily losartan.\nCase 2\nPatient 2 was an 18-year-old male who complained of pal -\npitation and dyspnea 3 hours after the first NT162b2 mRNA\nCOVID-19 vaccine. His vital signs included a blood pressure of\n178/109 mmHg, a heart rate of 75 beats/min, and a respiratory\nrate of 20 breaths/min. His mother and grandmother had auto-\nsomal dominant polycystic kidney disease (ADPKD). At the age\nof 4 years, he had a splenic rupture in a car accident and bilat-\nerally enlarged kidneys were confirmed. However, he was not\nfollowed up. He remembered that his systolic blood pressure\nwas 140 mmHg at a routine school checkup 3 years ago. His\nheight and weight were 185 cm and 78 kg, respectively. Blood\nand urine tests, including evaluation of hormone levels, were\nall normal. Plasma renin activity and aldosterone levels were\n0.19 ng/mL/hr and 10.3 ng/dL, respectively. Kidney ultrasonog-\nraphy revealed enlarged kidneys with numerous variable-sized\ncysts, which were compatible with ADPKD. Echocardiography\nrevealed a small amount of pericardial effusion, consistent with\nmild acute pericarditis, which improved a week later. No left\nventricular hypertrophy was observed. A labetalol continuous\ninfusion at a rate of 0.5 mg/min was started and the blood pres-\nsure decreased. The patient was switched to losartan therapy.\nFundoscopy and brain magnetic resonance imaging revealed\nno abnormalities. Four months later, the patient received a\nsecond NT162b2 mRNA vaccination without a hypertensive\nepisode. His blood pressure was 137/85 mmHg with 100 mg of\nlosartan daily in the outpatient clinic after 5 months.\nDiscussion\nA hypertensive crisis is an acute episode of severe elevation in\nblood pressure with the potential for end-organ damage [1]. It is\na clinical diagnosis and there are no specific cutoffs in pediatric\npatients [1]. Hypertensive crisis in pediatric patients is mainly\ndue to secondary causes and medications are one of them [1].\nMeylan et al. [2] reported nine adult cases of hypertensive crisis\nfollowing mRNA COVID-19 vaccination. Eight patients received\nNT162b2 vaccine and one did mRNA-1273 (Moderna) vaccine\n[2]. Eight patients had a medical history of hypertension [2]. A\nhypertensive crisis was documented within minutes of vacci-\nnation [2]. It was even reported that an elderly female without\na past history of hypertension passed away of intracranial\nhemorrhage due to hypertensive crisis (blood pressure 210/110\nmmHg) after mRNA-1273 COVID-19 vaccination [3]. According\nto VigiBase, the global database of individual case safety re-\nports, there were more cardiovascular adverse events following\nimmunization with mRNA COVID-19 than other vaccines [4].\nCompared to influenza vaccination, mRNA COVID-19 vaccines\nshowed a higher risk for hypertensive crisis (adjusted reporting\nodds ratio, 12.7; 95% confidence interval, 2.47–65.5) [4].\nWe hypothesized that NT162b2 mRNA COVID-19 vaccina-\ntion provoked a hypertensive crisis in our cases. Patient 1 had\nobesity and patient 2 had ADPKD as a risk factor for high blood\npressure. However, considering the usual blood pressure they\nremembered, there was a factor that raised blood pressure\nrapidly. We examined in detail the causes. They were vacci-\nnated just before their blood pressure was measured high and\nno other suspects were found. ",
+        "…(생략)"
+      ]
+    },
+    {
+      "heading": "Athyros VG, Doumas M. A possible case of hypertensive crisis with",
+      "level": 2,
+      "paragraphs": [
+        "intracranial haemorrhage after an mRNA anti-COVID-19 vaccine.\nAngiology 2022;73:87.\n4. Kim MS, Jung SY, Ahn JG, Park SJ, Shoenfeld Y, Kronbichler A, et al.\nComparative safety of mRNA COVID-19 vaccines to influenza vac-\ncines: a pharmacovigilance analysis using WHO international data-\nbase. J Med Virol 2022;94:1085-95."
+      ]
+    },
+    {
+      "heading": "Connors M, Graham BS, Lane HC, Fauci AS. SARS-CoV-2 vaccines:",
+      "level": 2,
+      "paragraphs": [
+        "much accomplished, much to learn. Ann Intern Med 2021;174:687-\n90."
+      ]
+    },
+    {
+      "heading": "Pucci F, Annoni F, Dos Santos RA, Taccone FS, Rooman M. Quan-",
+      "level": 2,
+      "paragraphs": [
+        "tifying renin-angiotensin-system alterations in COVID-19. Cells\n2021;10:2755."
+      ]
+    },
+    {
+      "heading": "Mizuiri S, Ohashi Y. ACE and ACE2 in kidney disease. World J Nephrol",
+      "level": 2,
+      "paragraphs": [
+        "Table 1. Patients characteristics\nCharacteristic Patient 1 Patient 2\nAge (yr) 18 18\nSex Male Male\nBlood pressure at diagnosis (mmHg) Systolic blood pressure 230 178/109\nTime of diagnosis 1 day after vaccination 3 hr after vaccination\nVaccine NT162b2 NT162b2\nDose Second First\nRisk factors for hypertension Obesity, family history of hypertension (father) Autosomal dominant polycystic kidney disease\nCho et al. Hypertensive crisis following COVID-19 vaccination\n100 www.chikd.org https://doi.org/10.3339/ckd.22.034\n2015;4:74-82."
+      ]
+    },
+    {
+      "heading": "Schrier RW. Decade in review--polycystic kidney disease: slowing",
+      "level": 2,
+      "paragraphs": [
+        "progression of autosomal dominant polycystic kidney disease. Nat\nRev Nephrol 2015;11:638-9."
+      ]
+    },
+    {
+      "heading": "Hall JE, do Carmo JM, da Silva AA, Wang Z, Hall ME. Obesity, kidney",
+      "level": 2,
+      "paragraphs": [
+        "dysfunction and hypertension: mechanistic links. Nat Rev Nephrol\n2019;15:367-85."
+      ]
+    },
+    {
+      "heading": "Khani E, Entezari-Maleki T. Hypertensive crisis following COVID-19",
+      "level": 2,
+      "paragraphs": [
+        "vaccination. J Clin Pharmacol 2022;62:1047-8.\nwww.chikd.org 101\nhttps://doi.org/10.3339/ckd.22.041\nIntroduction\nIdiopathic nephrotic syndrome (NS), clinically characterized by\nmassive proteinuria, hypoalbuminemia, hyperlipidemia, and\ngeneralized edema, is a hypercoagulable state in which children\nare at risk of venous thromboembolism [1]. Although the differ-\nence in incidence between children and adults is still to be elu-\ncidated, the risk of thromboembolic phenomenon is estimated\nChild Kidney Dis 2022;26(2):101-106\npISSN 2384-0242 · eISSN 2384-0250\nhttps://doi.org/10.3339/ckd.22.041\nAcute dural venous sinus thrombosis in a child with\nidiopathic steroid-dependent nephrotic syndrome: a case\nreport\nSe Jin Park1 , Haing-Woon Baik2 , Myung Hyun Cho3 , Ju Hyung Kang1\n1Department of Pediatrics, Daejeon Eulji Medical Center, Eulji University School of Medicine, Daejeon, Republic of Korea\n2Department of Biochemistry, Eulji University School of Medicine, Daejeon, Republic of Korea\n3Department of Pediatrics, Hallym University Sacred Heart Hospital, Anyang, Republic of Korea\nNephrotic syndrome (NS) is a hypercoagulable state in which children are at risk of venous thromboembolism. A higher risk has\nbeen reported in children with steroid-resistant NS than in those with steroid-sensitive NS. The mortality rate of cerebral venous\nsinus thrombosis (CVST) is approximately 10% and generally results from cerebral herniation in the acute phase and an underly-\ning disorder in the chronic phase. Our patient initially manifested as a child with massive proteinuria and generalized edema. He\nwas treated with albumin replacement and diuretics, angiotensin-converting enzyme inhibitor, and deflazacort. Non-contrast\ncomputed tomography showed areas of hyperattenuation in the superior sagittal sinus when he complained of severe headache\nand vomiting. Subsequent magnetic resonance imaging revealed empty delta signs in the superior sagittal, lateral transverse,\nand sigmoid sinuses, suggesting acute CVST. Immediate anticoagulation therapy was started with unfractionated heparin, an-\ntithrombin III replacement, and continuous antiproteinuric treatment. The current report describes a life-threatening CVST\nin a child with steroid-dependent NS, initially diagnosed by contrast non-enhanced computed tomography and subsequently\nconfirmed by contrast-enhanced magnetic resonance imaging, followed by magnetic resonance venography for recanalization,\naddressing successful treatment.\nKeywords: Anticoagulants; Case reports; Magnetic resonance angiography; Nephrotic syndrome; Thrombosis\nCase Report\nReceived: November 14, 2022; Revised December 15, 2022; Accepted December 15, 2022\nCorrespondence to\nJu Hyung Kang\nDepartment of Pediatrics, Daejeon Eulji Medical Center, Eulji University School of\nMedicine, 95 Dunsanseo-ro, Seo-gu, Daejeon 35233, Republic of Korea\nE-mail: kjh@eulji.ac.kr\n© 2022 Korean Society of Pediatric Nephrology\nThis is an Open Access article distributed under the terms of the Creative Commons\nAttribution Non-Commercial License (http://creativecommons.org/licenses/by-nc/4.0) which\npermits unrestricted non commercial use, distribution, and reproduction in any medium,\nprovided the original work is properly cited.\nto be 1.8%–5% in children with NS [2], whereas its incidence\nin adult patients is approximately 25% [1]. Patients with severe\nproteinuria have a 3.4-fold higher risk of thromboembolism [3].\nNotably, a higher risk has also been reported in children with\nsteroid-resistant NS than in those with steroid-sensitive NS [4].\nIn the 19th century, renal vein thrombosis was recognized for\nthe first time to be associated with NS [1]. This observation was\npolished with the association between NS and venous throm-\nPark et al. Acute dural venous sinus thrombosis in nephrotic syndrome\n102 www.chikd.org https://doi.org/10.3339/ckd.22.041\nbosis, as reported by Derow et al. in 1939 [5]. Since that time, it\nhas been realized that thromboembolism may arise in patients\nwith NS and form in either arteries or veins, including pulmo-\nnary embolism, renal vein thrombosis, and cerebral venous\nsinus thrombosis (CVST).\nHowever, the majority of thrombotic events result from a ve-\nnous origin. The occurrence of inferior vena cava thrombosis,\nrenal vein thrombosis, or pulmonary embolism, is frequent,\nwhile CVST is less common [6]. Although CVST is very rare in\nchildren, it has been reported most commonly in the cerebral\nsagittal sinus [7]. The mortality rate of CVST is approximately\n10% and generally results from cerebral herniation in the acute\nphase and an underlying disorder in the chronic phase [8].\nMoreover, 6% to 10% of patients who survive have severe re-\nsidual neurological sequelae despite therapeutic intervention\n[9]. As CVST is one of the major life-threatening complications\nin NS, understanding CVST, immediate anticoagulation, and\ntreatment is critical in children with NS with thrombogenic\npredisposition. Here, we present a pediatric patient with ste-\nroid-dependent NS (SDNS) and acute CVST with a favorable\noutcome.\nCase report\nA 3-year and 6-month-old boy visited the emergency depart-\nment because of generalized edema and abdominal pain.\nHe had swelling on both eyelids and poor oral intake and was\nlethargic for 3 days, followed by the appearance and worsen-\ning of whole body edema and abdominal pain before he was\nadmitted. He had a family history of paternal diabetes mellitus\nand hypothyroidism. He also had a past medical history of NS\ntreated at another hospital before he came to our hospital. He\nwas suspected of having subclinical hypothyroidism and was\nfollowed up without medication. On physical examination,\npretibial pitting edema on both legs and abdominal distention\nwere observed.\nLaboratory investigation revealed massive proteinuria (spot\nurinary protein-to-creatinine ratio [UPCR] of 26 g/g, normal\n<0.2 g/g), low serum albumin level (1.6 g/dL), and hypercholes-\nterolemia (369 mg/dL). His renal function was within normal\nlimits. The thyroid function test revealed an elevated serum\nthyroid-stimulating hormone level (32.3 μIU/mL) and normal\nT3 (1.01 ng/mL) and free T4 (1.08 ng/dL) levels. Twenty-four-hour\nurine protein and creatinine excretion were measured as 3,683\nmg and 180 mg, respectively, with a total urinary volume of 540\nmL/day. The UPCR gradually increased to 30.7 g/g in spot urine.\nLevels of complement components C3 and C4 were all within\nthe normal ranges (98 mg/dL and 23.2 mg/dL, respectively). The\nantistreptolysin O titer was 85 IU/mL (reference range, 0-200\nIU/mL). The serologic tests for antinuclear antibodies, antineu-\ntrophil cytoplasmic antibodies, and anti-double-stranded DNA\nwere all negative. He was then treated with deflazacort (2 mg/\nkg/day), albumin replacement and diuretics, and an angioten-\nsin-converting enzyme inhibitor. The UPCR decreased to 7.7 g/g\nduring the 2-week treatment period before he was discharged\nwith oral medication, which was still a high amount of protein\nin the urine.\nAfter 5 days of discharge, the boy presented to our emergen-\ncy room with a 3-day history of aggravating headaches and a\nfour-time history of vomiting after eating. On the day of pre-\nsentation, he was not able to stand and even speak but had no\nfever or history of seizures. His vital signs were as follows: high\nblood pressure, 98/64 mmHg; pulse rate, 135 beats/min (tachy-\ncardia); and a slightly decreased respiratory rate of 20 breaths/\nmin. Physical examination showed an acute ill-looking appear-\nance, drowsy mental status, and pretibial pitting edema on both\nof his lower legs, gaining body weight from 15.6 to 17.0 kg.\nThe initial coagulation function test revealed an elevated se-\nrum fibrinogen level of 468 mg/dL (reference value, 200–400\nmg/dL), increased D-dimer level of 1.1 μg/mL (fibrinogen equiv-\nalent units, 0–0.5 μg/mL), and decreased antithrombin III (AT-\nIII) level of 55% (80%–120%). The levels of fibrinogen, D-dimer,\nand AT-III were changed to 680 mg/dL, 10.1 μg/",
+        "…(생략)"
+      ]
+    },
+    {
+      "heading": "Kerlin BA, Ayoob R, Smoyer WE. Epidemiology and pathophysiology",
+      "level": 2,
+      "paragraphs": [
+        "of nephrotic syndrome-associated thromboembolic disease. Clin J\nAm Soc Nephrol 2012;7:513-20."
+      ]
+    },
+    {
+      "heading": "Kara A, Gurgoze MK, Serin HM, Aydin M. Cerebral arterial thrombosis",
+      "level": 2,
+      "paragraphs": [
+        "in a child with nephrotic syndrome. Niger J Clin Pract 2018;21:945-8.\n3. Kato S, Chernyavsky S, Tokita JE, Shimada YJ, Homel P, Rosen H, et al.\nRelationship between proteinuria and venous thromboembolism. J\nThromb Thrombolysis 2010;30:281-5.\n4. Ulinski T, Guigonis V, Baudet-Bonneville V, Auber F, Garcette K,\nBensman A. Mesenteric thrombosis causing short bowel syndrome\nin nephrotic syndrome. Pediatr Nephrol 2003;18:1295-7."
+      ]
+    },
+    {
+      "heading": "Derow HA, Schlesinger MJ, Savitz HA. Chronic progressive occlusion",
+      "level": 2,
+      "paragraphs": [
+        "of the inferior vena cava and the renal and portal veins. Arch intern\nMed 1939;63:626-47.\n6. Mahmoodi BK, ten Kate MK, Waanders F, Veeger NJ, Brouwer JL,\nVogt L, et al. High absolute risks and predictors of venous and\narterial thromboembolic events in patients with nephrotic syn-\ndrome: results from a large retrospective cohort study. Circulation\n2008;117:224-30."
+      ]
+    },
+    {
+      "heading": "Gera DN, Yadav DK, Kute VB, Patil SB, Trivedi HL. Cerebral venous",
+      "level": 2,
+      "paragraphs": [
+        "sinus thrombosis in children with nephrotic syndrome. Indian J\nNephrol 2012;22:455-8."
+      ]
+    },
+    {
+      "heading": "Coutinho JM, Zuurbier SM, Stam J. Declining mortality in cerebral",
+      "level": 2,
+      "paragraphs": [
+        "venous thrombosis: a systematic review. Stroke 2014;45:1338-41."
+      ]
+    },
+    {
+      "heading": "Ferro JM, Canhao P, Stam J, Bousser MG, Barinagarrementeria F;",
+      "level": 2,
+      "paragraphs": [
+        "ISCVT Investigators. Prognosis of cerebral vein and dural sinus\nthrombosis: results of the International Study on Cerebral Vein and\nDural Sinus Thrombosis (ISCVT). Stroke 2004;35:664-70."
+      ]
+    },
+    {
+      "heading": "Loscalzo J. Venous thrombosis in the nephrotic syndrome. N Engl J",
+      "level": 2,
+      "paragraphs": [
+        "Med 2013;368:956-8."
+      ]
+    },
+    {
+      "heading": "Singhal R, Brimble KS. Thromboembolic complications in the ne-",
+      "level": 2,
+      "paragraphs": [
+        "phrotic syndrome: pathophysiology and clinical management.\nThromb Res 2006;118:397-407."
+      ]
+    },
+    {
+      "heading": "Psuja P, Zozulinska M, Turowiecka Z, Cieslikowski W, Vinazzer H, Za-",
+      "level": 2,
+      "paragraphs": [
+        "wilska K. Plasma markers of hypercoagulability in patients with se-\nrious infections and risk of septic shock. Clin Appl Thromb Hemost\n2002;8:225-30."
+      ]
+    },
+    {
+      "heading": "Leach JL, Fortuna RB, Jones BV, Gaskill-Shipley MF. Imaging of cere-",
+      "level": 2,
+      "paragraphs": [
+        "bral venous thrombosis: current techniques, spectrum of findings,\nand diagnostic pitfalls. Radiographics 2006;26 Suppl 1:S19-41."
+      ]
+    },
+    {
+      "heading": "Alvis-Miranda HR, Milena Castellar-Leones S, Alcala-Cerra G, Rafael",
+      "level": 2,
+      "paragraphs": [
+        "Moscote-Salazar L. Cerebral sinus venous thrombosis. J Neurosci\nRural Pract 2013;4:427-38.\n15. Nakayama T, Mitsuno R, Torimitsu T, Yoshimoto N, Kanda T,\nTokuyama H, et al. Difficulty in managing nephrotic syndrome-as-\nsociated cerebral venous thrombosis. CEN Case Rep 2021;10:132-8.\nwww.chikd.org 107\nhttps://doi.org/10.3339/ckd.22.038\nIntroduction\nNephrogenic diabetes insipidus (NDI), a decrease in the ability\nto concentrate urine, results from refractory to the action of\nantidiuretic hormone (ADH) [1]. Most patients with NDI harbor\nthe X -linked recessive mode of inheritance (XL-NDI) resulting\nfrom loss-of-function mutations in the AVPR2 gene, encoding\narginine vasopressin V2 receptor. Therefore, most of severe\neffects are observed in male XL-NDI patients with a hemizy-\ngous AVPR2 mutation, while cases involving less symptomatic\nfemale carriers, resulting from skewed X inactivation, have also\nChild Kidney Dis 2022;26(2):107-110\npISSN 2384-0242 · eISSN 2384-0250\nhttps://doi.org/10.3339/ckd.22.038\nDesmopressin responding female nephrogenic diabetes\ninsipidus: a case report\nJuyeon Lee1 , Hae Il Cheong2 , Jung Won Lee3 , Ki Soo Pai1\n1Department of Pediatrics, Ajou University School of Medicine, Suwon, Republic of Korea\n2Department of Pediatrics, Hallym University Sacred Heart Hospital, Anyang, Republic of Korea\n3Department of Pediatrics, Ewha Womans University College of Medicine, Seoul, Republic of Korea\nNephrogenic diabetes insipidus, decreased ability to concentrate urine, with production of large amounts of urine, is caused by\nthe refractory response of renal tubules to the action of antidiuretic hormone. This rare disorder, known as X -linked nephrogenic\ndiabetes insipidus, is caused by a mutation in the AVPR2 gene. Because it is hereditary, most patients are male. This report high-\nlights a case of nephrogenic diabetes insipidus in a 3-year 5-month-old female; upon presentation to the hospital, her symptoms\nincluded frequent urination and consumption of a significant amount of water, which had begun 2 years ago. The results of blood\ntests showed increased levels of serum antidiuretic hormone, and sellar magnetic resonance imaging showed no abnormality.\nThe results of the water restriction test and the desmopressin administration test confirmed the diagnosis of nephrogenic di-\nabetes insipidus showing a partial response to desmopressin. The results of genetic testing indicated the presence of an AVPR2\nmutation, a heterozygous missense mutation (p.Val88Met), suggesting inheritance of X -linked nephrogenic diabetes insipidus.\nThis report describes a significant case of symptomatic X -linked nephrogenic diabetes insipidus in a female patient who showed\na partial response to desmopressin.\nKeywords: Case reports; Fever of unknown origin; Nephrogenic diabetes insipidus; Polydipsia\nCase Report\nReceived: October 7, 2022; Revised: November 8, 2022; Accepted: November 8,\n2022\nCorrespondence to\nKi Soo Pai\nDepartment of Pediatrics, Ajou University School of Medicine, 206 World cup-ro,\nYeongtong-gu, Suwon 16499, Korea\nE-mail: kisoopai@naver.com\n© 2022 Korean Society of Pediatric Nephrology\nThis is an Open Access article distributed under the terms of the Creative Commons\nAttribution Non-Commercial License (http://creativecommons.org/licenses/by-nc/4.0) which\npermits unrestricted non commercial use, distribution, and reproduction in any medium,\nprovided the original work is properly cited.\nbeen reported [2]. We report on a case of a 3-year 5-month-old\nfemale patient with a heterozygous AVPR2 mutation. The pa-\ntient was diagnosed with polyuria, and showed a partial urinary\nconcentrating response to treatment with desmopressin (1-de-\nsamino-8-D-arginine vasopressin).\nCase report\nA 3-year 5-month-old female presented with symptoms that\nincluded prolonged fever and polydipsia. The patient’s height\nwas 97 cm (25th–50th percentile), weight; 18.1 kg (95th–97th\nLee et al. Desmopressin responding female NDI\n108 www.chikd.org https://doi.org/10.3339/ckd.22.038\npercentile), water intake; 1.5–1.8 L/day, urination frequency;\n7 times/day, voiding amounts; 1,000 mL/day (55 mL/kg/day).\nThe patient's history included recurrent fevers that began at 7\nmonths of age, however, an evaluation conducted in the hospi-\ntal found no source of infection. Thus, she was transferred from\nhospital to hospital. She presented to our hospital at the age of\n1 year and 6 months for evaluation of her persistent fever; her\nmother said that she had been consuming a significant amount\nof water. Testing of the urinary system was performed. A kid-\nney and bladder ultrasound and renal dimercaptosuccinic acid\nscan showed no abnormal findings, however, results from re-\npeated testing showed elevated levels of serum ADH, as shown\nin Fig. 1. Blood glucose and electrolytes including serum sodium\nwere in the normal range. The symptoms of polydipsia were not\nsevere, therefore, the patient’s ADH level was assessed every 6\nmonths. The results of testing showed consistently high levels of\nADH, and genetic testing indicated that she carried a heterozy-\ngous Val88Met mutation in the AVPR2 gene; and an additional\narginine vasopressin (AVP) gene test did not detect the presence\nof a pathogenic mutation on the AVP gene (Fig. 2). No abnormal\nFig. 2. Result of DNA sequencing of the AVPR2 gene (REFSEQ:\nNM_000054.6) reveals a heterozygous mutation in exon 2 [p.Val\n(GTG)88Met(ATG)].\nfinding was detected on sellar X -ray and magnetic resonance\nimaging performed in the hospital. As shown in Table 1, the re-\nsults of the water restriction test showed an increase in urine\nosmolality from 115 to 261 mOsm/kg at 6 hours post-restriction;\nthe urine osmolality had doubled to 579 mOsm/kg at 2 hours\nafter administration of desmopressin (Minirin tab 0.2 mg, per\noral). The results of the water restriction test showed that urine\nosmolality was higher than plasma osmolarity in response to\ndesmopressin, however, based on an increase to less than 800\nmOsm/kg and the result of genetic testing, the patient was di-\nagnosed with partial NDI. Genetic analysis was not performed\non the parents because there was no symptoms of NDI and no\nplan for another child.\nAt discharge the patient received desmopressin 0.1 mg (twice\nTable 1. Result of water restriction test\nVariable Measurement time\n09:55 10:19 11:13 12:07 13:23 14:08 15:22 16:12 16:28 17:25\nUrine Na\n+\n(mmol/L) <20 <20 21 46 73 87 62\nSerum Na\n+\n(mmol/L) 142 143 142 143 143 144 141 143 142\nUrine osmolality (mOsm/kg) 115 166 176 249 207 261 266 475 528 579\nSerum osmolality (mOsm/kg) 296 295 297 294 297 295 297 298 296 296\nUrine specific gravity 1.004 1.006 1.006 1.008 1.007 1.008 1.009 1.015 1.017 1.019\nThe patient took desmopressin 0.2 mg (per oral) at 15:00 o’clock.\nNa, sodium.\nFig. 1. Serial test results of serum antidiuretic hormone (ADH) levels\nwith the decreasing tendency (ADH reference range : 0–14.0 pg/mL).\n60\n50\n40\n30\n20\n10\n0\n2019.09 (1.5 yr) 2020.08 (2.4 yr)\nSerum ADH level (pg/mL)\n2021.02 (2.9 yr)\n20.7\n23.7\n50.9\nLee et al. Desmopressin responding female NDI\nwww.chikd.org 109https://doi.org/10.3339/ckd.22.038\na day) as oral medication to be taken during the daytime and\nunderwent follow-up in the outpatient department. Immedi-\nately after discharge from the hospital she was transferred to a\nhospital in her hometown. The effect of desmopressin was not\nsatisfactory, therefore, hydrochlorothiazide was added 2 weeks\nafter discharge.\nThe patient is currently 4 years and 6 months old; her height\nis 108.1 cm (75th–90th percentile) and her weight is 20.7 kg\n(90th–97th percentile); no abnormal developmental problems\nhave been detected. Her intake is approximately 1.5 L with uri-\nnation 5 to 6 times per day. Although her daily life has not been\ndisrupted, including her attendance in kindergarten, she often\nurinates in diapers while sleeping without having taken des-\nmopressin.\nDiscussion\nMost cases of congenital NDI, a rare, inherited disorder, are\ncaused by an X -linked recessive AVPR2 genetic m",
+        "…(생략)"
+      ]
+    },
+    {
+      "heading": "Kim MJ, Cho JY, Park JS, Park ES, Seo JH, Lim JY, et al. A case of",
+      "level": 2,
+      "paragraphs": [
+        "nephrogenic diabetes insipidus with a rare x-linked recessive\nmutation in an infant with developmental and growth retardation\ntracked by the Korean National Health Screening Program. Child\nKidney Dis 2020;24:131-7."
+      ]
+    },
+    {
+      "heading": "Arthus MF, Lonergan M, Crumley MJ, Naumova AK, Morin D, De",
+      "level": 2,
+      "paragraphs": [
+        "Marco LA, et al. Report of 33 novel AVPR2 mutations and analysis of\n117 families with X -linked nephrogenic diabetes insipidus. J Am Soc\nNephrol 2000;11:1044-54."
+      ]
+    },
+    {
+      "heading": "Spanakis E, Milord E, Gragnoli C. AVPR2 variants and mutations in",
+      "level": 2,
+      "paragraphs": [
+        "nephrogenic diabetes insipidus: review and missense mutation sig-\nnificance. J Cell Physiol 2008;217:605-17."
+      ]
+    },
+    {
+      "heading": "Ding C, Beetz R, Rittner G, Bartsch O. A female with X -linked nephro-",
+      "level": 2,
+      "paragraphs": [
+        "genic diabetes insipidus in a family with inherited central diabetes\ninsipidus: case report and review of the literature. Am J Med Genet\nA 2020;182:1032-40.\n5. Rege T, Polsani S, Jim B. A rare case of congenital diabetes insipidus.\nFront Med (Lausanne) 2015;2:43.\n6. Bockenhauer D, Carpentier E, Rochdi D, van't Hoff W, Breton B,\nBernier V, et al. Vasopressin type 2 receptor V88M mutation: molec-\nular basis of partial and complete nephrogenic diabetes insipidus.\nNephron Physiol 2010;114:1-10.\n7. Ishida A, Mizuno H, Aoyama K, Sasaki S, Negishi Y, Arakawa T, et al.\nPartial nephrogenic diabetes insipidus with a novel arginine vaso-\npressin receptor 2 gene variant. Clin Pediatr Endocrinol 2022;31:44-\n9."
+      ]
+    },
+    {
+      "heading": "Kim WK, Lee JS, Ha TS. A familial case of nephrogenic diabetes in-",
+      "level": 2,
+      "paragraphs": [
+        "sipidus associated with a mutation of the AVPR2 gene. J Korean Soc\nPediatr Nephrol 2011;15:172-8.\n9. Garcia Castano A, Perez de Nanclares G, Madariaga L, Aguirre M,\nChocron S, Madrid A, et al. Novel mutations associated with nephro-\ngenic diabetes insipidus: a clinical-genetic study. Eur J Pediatr\n2015;174:1373-85.\nwww.chikd.org 111\nhttps://doi.org/10.3339/ckd.22.039\nIntroduction\nKleefstra syndrome (KS) is a rare genetic disease characterized\nby distinctive facial features, intellectual disability, congenital\nheart defects, epilepsy, recurrent infections, and renal abnor-\nmalities. Vesicoureteral reflux (VUR) and renal cysts are the\nprimary renal complications, which may be accompanied by\nchronic renal insufficiency and severe constipation in addition\nto hydronephrosis [1,2]. Herein, we present a case of KS in a pa-\ntient born with ambiguous genitalia and an imperforated anus\nafter being diagnosed with VUR and rectourethral fistula. This\ncase report highlights the importance of a multidisciplinary ap-\nChild Kidney Dis 2022;26(2):111-115\npISSN 2384-0242 · eISSN 2384-0250\nhttps://doi.org/10.3339/ckd.22.039\nKleefstra syndrome combined with vesicoureteral reflux\nand rectourethral fistulae: a case report and literature\nreview\nChae Won Lee\n1\n, Min Ji Park\n1\n, Eun Joo Lee\n1\n, Sangyoon Lee\n1\n, Jinyoung Park\n2\n, Jun Nyung Lee\n3\n,\nSo Mi Lee\n4\n, Shin Young Jeong\n5\n, Min Hyun Cho\n1",
+        "1Department of Pediatrics, School of Medicine, Kyungpook National University, Daegu, Republic of Korea\n2Department of Pediatric Surgery, School of Medicine, Kyungpook National University, Daegu, Republic of Korea\n3Department of Urology, School of Medicine, Kyungpook National University, Daegu, Republic of Korea\n4Department of Radiology, School of Medicine, Kyungpook National University, Daegu, Republic of Korea\n5Department of Nuclear Medicine, School of Medicine, Kyungpook National University, Daegu, Republic of Korea\nKleefstra syndrome is a rare genetic disease characterized by mental retardation, hypotonia, and a characteristic facial appear-\nance. Furthermore, in some cases, Kleefstra syndrome is associated with various anorectal and genitourinary complications,\nincluding imperforated anus, vesicoureteral reflux, hydronephrosis, and chronic kidney disease. Herein, we present a case of\nKleefstra syndrome with recurrent urinary tract infections associated with vesicoureteral reflux and rectourethral fistula, which\nwas treated by a multidisciplinary approach.\nKeywords: Case reports; Kleefstra syndrome; Urinary tract infections; Vesico-ureteral reflux\nCase Report\nReceived: October 26, 2022; Revised December 12, 2022; Accepted December 15, 2022\nCorrespondence to\nMin Hyun Cho\nDepartment of Pediatrics, Kyungpook National University Hospital, School of\nMedicine, Kyungpook National University, 130 Dongdeok-ro, Jung-gu, Daegu 41944,\nRepublic of Korea\nE-mail: chomh@knu.ac.kr\n© 2022 Korean Society of Pediatric Nephrology\nThis is an Open Access article distributed under the terms of the Creative Commons\nAttribution Non-Commercial License (http://creativecommons.org/licenses/by-nc/4.0) which\npermits unrestricted non commercial use, distribution, and reproduction in any medium,\nprovided the original work is properly cited.\nproach to manage the frequent structural and functional prob-\nlems in patients with anorectal or genitourinary anomalies and\nassociated recurrent urinary tract infections (UTI).\nCase report\nA 1-day-old boy with ambiguous genitalia (Fig. 1) and an im-\nperforated anus was transferred to the neonatal intensive care\nunit (NICU) of our hospital. He was born at 38 weeks and 5 days\nof gestation by normal spontaneous vaginal delivery, before\nwhich he showed no special findings on prenatal examinations.\nAt birth, his weight was 2,870 g (14 percentile), height 50 cm (51\nLee et al. Kleefstra syndrome with vesicoureteral reflux\n112 www.chikd.org https://doi.org/10.3339/ckd.22.039\npercentile), and head circumference 31 cm (1 percentile) com-\npatible with microcephaly. He had no specific family history;\nhowever, physical examination showed facial hypertelorism,\narched eyebrows, midface hypoplasia, short nose with up -\nturned nares, protruding tongue with everted lower lip, and\ndownturned corners of the mouth. On the 3rd day of hospital-\nization, colostomy was performed by a pediatric surgeon. Ge-\nnetic studies were further performed for multiple anomalies,\nincluding dysmorphic face, micropenis, and imperforated anus.\nThe karyotype (46, XY) was nonspecific; however, the microar-\nray test showed a microdeletion in 9q34.3, which is compatible\nwith KS (Fig. 2). The patient experienced urosepsis on the 12th\nday of life. At that time, Enterococcus faecium was identified\nin his urine and blood cultures, and he was treated with anti-\nbiotics. Renal ultrasonography for UTI examination showed\nsevere hydronephrosis (grade 4, based on the grading system\nof the society for fetal urology) in the left kidney, while\n99m\nTc-di-\nmercaptosuccinic acid renal scan revealed diffuse decreased\nuptake and atrophic changes in the left kidney. Approximately\n3 weeks after the first episode of UTI, a second episode oc -\ncurred, and antibiotic prophylaxis was initiated. On loopogram\nexamination performed on the 53rd day after birth, high or\nintermediate-type imperforated anus with rectourethral fistula\nwas confirmed (Fig. 3A). Despite antibiotic prophylaxis, the third\nepisode of UTI occurred 40 days after the second episode. Void-\ning cystourethrography revealed bilateral VUR with grade 2 on\nright, grade 5 on left, and rectourethral fistula (Fig. 3B). The pa-\ntient was discharged from the NICU while continuing antibiotic\nprophylaxis at 3 months of age. However, he was subsequently\nreadmitted to our hospital because of a fourth episode of UTI\non the 102nd day after birth.\nAt approximately 6 months of age, he was admitted to the\ndepartment of pediatric surgery, and anorectoplasty com -\nbined with repair of rectourethral fistula was performed. Three\nmonths later, the patient underwent colostomy repair to com-\nplete the correction of the imperforate anus. Despite the com-\npletion of surgical treatment for anorectal anomalies, episodes\nof UTI recurred several times. To discontinue these recurrent\nepisodes of UTI, we referred to the urology department for\nsurgery for VUR. The pediatric urologist replied that the patient\nwas likely to develop several critical complications of open sur-\nFig. 1. The patient showed ambiguous genitalia at birth.\nFig. 2. Microarray test revealing a microdeletion in 9q34.3 which\ninvolves part of the euchromatic histone lysine methyltransferase 1\n(EHMT1) gene known to be associated with Kleefstra syndrome.\nChromosome 9\nMicrodeletion in 9q34.3\nLee et al. Kleefstra syndrome with vesicoureteral reflux\nwww.chikd.org 113https://doi.org/10.3339/ckd.22.039\ngery for VUR due to the previous operation. So endoscopic Dex-\nol injection was performed on the left VUR at around 11 months\nof age, in accordance with the opinion of the pediatric urologist.\nHowever, despite the endoscopic Dexol injection, his UTI re-\ncurred, and high-grade VUR in the left kidney was maintained.\nOn consultation with a pediatric urologist, we thought that\nincreased bladder pressure associated with constipation and\nthe initiation of defecation through the anus was presumed\nto be another possible cause of UTI. Therefore, we conducted\na urodynamic study and confirmed hyperactive detrusor and\nexternal sphincter findings. We decided to administer anticho-\nlinergic drugs and begin clean intermittent catheterization (CIC)\nthree to four times a day. Thus far, he is continuing CIC and\nthere has been no recurrence of UTI during regular follow-ups\nwith this management in spite of the existence of high-grade\nVUR.\nDiscussion\nKS is a rare genetic disease with an autosomal dominant\ninheritance [1]. The major phenotypic characteristics result\nfrom defects in the euchromatic histone lysine methyltrans-\nferase 1 (EHMT1) gene, which is caused by a point ",
+        "…(생략)"
+      ]
+    },
+    {
+      "heading": "Stewart DR, Kleefstra T. The chromosome 9q subtelomere deletion",
+      "level": 2,
+      "paragraphs": [
+        "syndrome. Am J Med Genet C Semin Med Genet 2007;145C:383-9."
+      ]
+    },
+    {
+      "heading": "Byeon JH, Shin E, Kim GH, Lee K, Hong YS, Lee JW, et al. Application",
+      "level": 2,
+      "paragraphs": [
+        "of array-based comparative genomic hybridization to pediatric\nneurologic diseases. Yonsei Med J 2014;55:30-6."
+      ]
+    },
+    {
+      "heading": "Lee J, Park JE, Lee C, Kim AR, Kim BJ, Park WY, et al. Genomic analysis",
+      "level": 2,
+      "paragraphs": [
+        "of Korean patient with microcephaly. Front Genet 2021;11:543528."
+      ]
+    },
+    {
+      "heading": "Lee JS, Hwang H, Kim SY, Kim KJ, Choi JS, Woo MJ, et al. Chromosom-",
+      "level": 2,
+      "paragraphs": [
+        "al microarray with clinical diagnostic utility in children with devel-\nopmental delay or intellectual disability. Ann Lab Med 2018;38:473-\nLee et al. Kleefstra syndrome with vesicoureteral reflux\nwww.chikd.org 115https://doi.org/10.3339/ckd.22.039\n80."
+      ]
+    },
+    {
+      "heading": "Sanchez S, Ricca R, Joyner B, Waldhausen JH. Vesicoureteral reflux",
+      "level": 2,
+      "paragraphs": [
+        "and febrile urinary tract infections in anorectal malformations: a\nretrospective review. J Pediatr Surg 2014;49:91-4."
+      ]
+    },
+    {
+      "heading": "van der Steeg HJ, Botden SM, Sloots CE, van der Steeg AF, Broens",
+      "level": 2,
+      "paragraphs": [
+        "PM, van Heurn LW, et al. Outcome in anorectal malformation type\nrectovesical fistula: a nationwide cohort study in The Netherlands. J\nPediatr Surg 2016;51:1229-33.\nwww.chikd.org 116 https://doi.org/10.3339/ckd.22.040\nDear Editor,\nUrinary tract infection is one of the most common bacterial\ninfections among infants and young children [1,2]. Nearly two-\nthirds of children with febrile urinary tract infection have acute\npyelonephritis (APN) [3]. The incidence of renal scarring after\nAPN ranges from 26.5% to 57.0% [2]. Therefore, in the manage-\nment of pediatric APN, prompt and effective antibiotic treat-\nment is very important to prevent long-term complications\nsuch as renal scar, hypertension, and renal failure [4]. Some\nchildren with APN need adjuvant steroids along with appro-\npriate antibiotics (Table 1) [1-4]. This is because renal scarring\nis thought to be caused by an excessive immune response to\nthe uropathogen (i.e., infectious inflammation) rather than the\ndirect invasion of the uropathogen into the renal parenchyma\n[1,5]. In other words, immune defense during APN can be a\ndouble-edged sword [6]. The same immune cells and mole-\ncules involved in this protective process may also be involved in\ndeleterious inflammation, including kidney damage [5,6]. Here,\nwe wish to make some comments on infectious inflammation\nin children with APN by presenting our own experience.\nA 5-year-old boy was hospitalized with fever and abdominal\npain. He was previously healthy with no specific prenatal, past,\nand family history, including cardiac and renal problems. The\npatient showed periumbilical pain and nonprojectile vomiting,\nbut did not complain of urinary symptoms such as dysuria,\nfrequency, and hematuria. His height was 115 cm (50th per-\ncentile) and his weight was 23.9 kg (75th–90th percentile). Vital\nsigns were as follows: blood pressure, 110/70 mmHg; heart\nChild Kidney Dis 2022;26(2):116-118\npISSN 2384-0242 · eISSN 2384-0250\nhttps://doi.org/10.3339/ckd.22.040\nInfectious inflammation in children with acute\npyelonephritis\nHayoon Kim1 , Jin-Soon Suh1 , Joong Hyun Bin1 , Soo-Young Lee1\n1Department of Pediatrics, Bucheon St. Mary’s Hospital, College of Medicine, The Catholic University of Korea, Seoul, Republic of Korea\nCorrespondence\nReceived: November 3, 2022; Revised: November 30, 2022; Accepted: December 1, 2022\nCorrespondence to\nSoo-Young Lee\nDepartment of Pediatrics, Bucheon St. Mary’s Hospital, College of Medicine, The\nCatholic University of Korea, 327 Sosa-ro, Wonmi-gu, Bucheon 14647, Republic of\nKorea\nE-mail: sylee@catholic.ac.kr\n© 2022 Korean Society of Pediatric Nephrology\nThis is an Open Access article distributed under the terms of the Creative Commons\nAttribution Non-Commercial License (http://creativecommons.org/licenses/by-nc/4.0) which\npermits unrestricted non commercial use, distribution, and reproduction in any medium,\nprovided the original work is properly cited.\nrate, 134 beats/min; respiratory rate, 26 breaths/min; and body\ntemperature, 39.7°C. On physical examination, there were no\nabnormalities except for tenderness in the lower abdomen.\nThe blood test results on the day of admission were as follows:\nhemoglobin, 12.1 g/dL; hematocrit, 35.4%; white blood cell (WBC)\ncount, 15,250/μL (neutrophil 87.5%); platelet count, 147,000/μL;\nerythrocyte sedimentation rate (ESR), 72 mm/hr; C-reactive\nprotein (CRP), 10.2 mg/dL; blood urea nitrogen, 12.2 mg/dL; and\ncreatinine, 0.42 mg/dL. Urinalysis results were as follows: pH,\n5.5; WBC, 30–49/high-power field (HPF); red blood cell, 10–19/\nHPF; protein, +; nitrite, +; specific gravity, 1.022. Renal ultraso-\nnography on hospital day 2 showed increased parenchymal\nechogenicity in both kidneys without hydronephrosis. Techne-\ntium-99m dimercaptosuccinic acid (DMSA) scan on hospital\nday 3 confirmed left APN with lower pole defect (differential\nrenal function, 45.2%) (Fig. 1A). Empiric antibiotics (cefotaxime)\nwere administered from the day of hospitalization, but his fever\nremained uncontrolled on the 3rd day of hospitalization. Ami-\nkacin was added to antibiotic treatment based on regional data\nthat almost 20% of uropathogens are resistant to cefotaxime\n[7]. The next day, Escherichia coli >10\n5\ncolony forming units per\nmilliliter was isolated from the first and second urine cultures\nas the causative pathogen. Urine samples were collected via\nmidstream clean-catch specimens. The pathogen was sensitive\nto both cefotaxime and amikacin, and the 3rd, 4th, and 5th cul-\ntures were sterilized with antibiotic treatment. Follow-up urine\ntests were also normalized. There were no other pathogens\nisolated from bacterial and viral studies, including blood cul-\nKim et al. Infectious inflammation in acute pyelonephritis\nwww.chikd.org 117https://doi.org/10.3339/ckd.22.040\nture and respiratory virus polymerase chain reaction. However,\ndespite appropriate antibiotics and microbiological improve-\nment, the patient showed persistent fever through the 7th day\nof hospitalization. No organ dysfunction such as shock, oliguria,\nor seizure was observed, but he appeared lethargic and refused\nfood. The body temperature was 36.5°C to 39.5°C, and antipyret-\nics were needed more than twice a day. Abdominal computed\ntomography was performed on hospital day 7 to rule out renal\nabscess formation, and there were no specific findings other\nthan left APN. In the follow-up blood test, WBC count (7,380/μL)\nwas normal, but ESR (56 mm/hr) and CRP (6.4 mg/dL) were still\nelevated. Considering the possibility of an excessive immune\nresponse to uropathogens, short courses of oral steroids (pred-\nnisolone 1 mg/kg/day for 5 days) were added as adjuvant thera-\npy. His fever resolved the next day after addition of steroid. No\nserious adverse events were observed during treatment with\nsteroids. Three months after discharge, DMSA scan performed\nat the outpatient clinic showed no cortical abnormalities in ei-\nther kidney (Fig. 1B).\nFor the management of allergic diseases, clinicians control\nthe allergen and the exaggerated immune response to the al-\nlergen (allergic inflammation). Similarly, for the management\nof infectious diseases, clinicians may need to control both the\npathogen and excessive immune response to the pathogen\n(infectious inflammation) [6,8]. We do not believe that adjuvant\nsteroids are routinely recommended for the management of\npediatric APN. However, some children with APN may require\nadjuvant steroids along with antibiotic treatment [1]. Huang et\nal. [2] reported that the most important risk factor for renal scar\nformation was the initial inflammatory volume on DMSA. In-\ncreased WBC count and CRP levels in blood tests and duration\nof fever after initiation of antibiotic treatment may be risk fac-\ntors for renal complications [3,4]. In clinical and experimental\nstudies, adjuvant steroids have been shown to reduce proin-\nflammatory cytokine levels [1,2]. Because these cytokines have\nboth systemic and renal effects, adjuvant steroids can control\ninfectious inflammation and prevent kidney damage [5]. Fortu-\nnately, most infectious inflammation is self-limiting once the\npathogen is eliminated with appropriate antibiotic treatment\n[1,6]. However, if the immune response becomes out of control,\nit can cause serious deterioration in the host [8,9]. For example,\ndespite the elimination of the offending pathogen, a septic pa-\ntient may develop shock and multi-organ dysfunction [10].\nThe application of adjuvant steroid therapy to control the\nuntoward immune response during infectious episodes is not\nnovel [5]. Adjuvant steroids have been reported to be effective\nand safe to treat a number of infectious diseases, such as bac-\nterial meningitis, tuberculous pericarditis, infectious mono-\nnucleosis, and macrolide-refractory mycoplasma pneumonia\n[2,10]. However, many clinicians hesitate to prescribe steroids\nfor active infection because of their immunosuppressive ef-\nfects and potential long-term complications [10]. We were also\nconcerned about the side ",
+        "…(생략)"
+      ]
+    },
+    {
+      "heading": "Huang YY, Chen MJ, Chiu NT, Chou HH, Lin KY, Chiou YY. Adjunctive",
+      "level": 2,
+      "paragraphs": [
+        "oral methylprednisolone in pediatric acute pyelonephritis alleviates\nrenal scarring. Pediatrics 2011;128:e496-504."
+      ]
+    },
+    {
+      "heading": "Shaikh N, Shope TR, Hoberman A, Muniz GB, Bhatnagar S, Nowalk",
+      "level": 2,
+      "paragraphs": [
+        "A, et al. Corticosteroids to prevent kidney scarring in children with\na febrile urinary tract infection: a randomized trial. Pediatr Nephrol\n2020;35:2113-20.\n4. Da Dalt L, Bressan S, Scozzola F, Vidal E, Gennari M, La Scola C, et al.\nOral steroids for reducing kidney scarring in young children with\nfebrile urinary tract infections: the contribution of Bayesian analysis\nto a randomized trial not reaching its intended sample size. Pediatr\nNephrol 2021;36:3681-92."
+      ]
+    },
+    {
+      "heading": "Meena J, Kumar J. Adjuvant corticosteroids for prevention of kidney",
+      "level": 2,
+      "paragraphs": [
+        "scarring in children with acute pyelonephritis: a systematic review\nand meta-analysis. Arch Dis Child 2021;106:1081-6."
+      ]
+    },
+    {
+      "heading": "Si-Tahar M, Touqui L, Chignard M. Innate immunity and inflamma-",
+      "level": 2,
+      "paragraphs": [
+        "tion: two facets of the same anti-infectious reaction. Clin Exp Im-\nmunol 2009;156:194-8."
+      ]
+    },
+    {
+      "heading": "Han SB, Lee SC, Lee SY, Jeong DC, Kang JH. Aminoglycoside therapy",
+      "level": 2,
+      "paragraphs": [
+        "for childhood urinary tract infection due to extended-spectrum\nβ-lactamase-producing Escherichia coli or Klebsiella pneumoniae.\nBMC Infect Dis 2015;15:414."
+      ]
+    },
+    {
+      "heading": "Abraham P, Marin G, Filleron A, Michon AL, Marchandin H, Godreuil",
+      "level": 2,
+      "paragraphs": [
+        "S, et al. Evaluation of post-infectious inflammatory reactions in a\nretrospective study of 3 common invasive bacterial infections in\npediatrics. Medicine (Baltimore) 2022;101:e30506.\n9 Korean Academy of Pediatric Allergy and Respiratory Disease; Ko-\nrean Society of Pediatric Infectious Disease. 2019 Guidelines for\nmacrolide-refractory severe mycoplasma pneumonia in children\n[Internet]. Seoul: Korean Medical Guideline Information Center;\nc2019 [cited 2022 Nov 22]. Available from: https://www.guideline.\nor.kr/guide/view.php?number=1095&cate=A."
+      ]
+    },
+    {
+      "heading": "Pereira JM, Lisboa T, Paiva JA. Adjuvant therapies in critical care: ste-",
+      "level": 2,
+      "paragraphs": [
+        "roids to treat infectious diseases. Intensive Care Med 2018;44:1306-9.\nGENERAL INFORMATION\nChildhood Kidney Diseases ( Child Kidney Dis, ChiKD ) is a\npeer-reviewed open-access journal of medicine published\nin English. The Journal is published twice per year (the last\nday of June and December). It is the official publication of the\nKorean Society of Pediatric Nephrology (KSPN). ChiKD covers\nclinical and research works relevant to all aspects of pediatric\nnephrology. The journal aims to serve researchers engaged\nin pediatrics, nephrology, urology, genetics and laboratory\nmedicine, and related fields through the prompt publication\nof significant advances in pediatric nephrology and to rap -\nidly disseminate recently updated knowledge to the public.\nAdditionally, it will initiate dynamic, international, academic\ndiscussions concerning the major topics related to pediatric\nnephrology.\nManuscripts submitted to ChiKD should be prepared accord-\ning to the following instructions. For issues not addressed in\nthese instructions, authors are referred to “Recommendations\nfor the Conduct, Reporting, Editing and Publication of Scholar-\nly Work in Medical Journals” from the International Commit-\ntee of Medical Journal Editors (ICMJE; http://www.icmje.org).\nIt also adheres completely to the “Principles of Transparency\nand Best Practice in Scholarly Publishing” from Committee on\nPublication Ethics (COPE), the Directory of Open Access Jour-\nnals (DOAJ), the World Association of Medical Editors (WAME),\nand the Open Access Scholarly Publishers Association (OASPA)\n(http://doaj.org/bestpractice) if not otherwise described below.\nRESEARCH AND PUBLICATION ETHICS\nThe journal adheres to the ethical guidelines for research and\npublication described in the Guidelines on Good Publication\n(http://publicationethics.org/resources/guidelines) and the IC-\nMJE Guidelines (http://www.icmje.org)."
+      ]
+    },
+    {
+      "heading": "Authorship",
+      "level": 2,
+      "paragraphs": [
+        "An author is considered as an individual who has made sub-\nstantive intellectual contributions to a published study and\nwhose authorship continues to have important academic,\nsocial, and financial implications. The ICMJE has recommend-\ned the following criteria for authorship: (1) substantial contri-\nbutions to conception and design, acquisition, analysis, and\ninterpretation of data; (2) drafting the article or revising it criti-\ncally for important intellectual content; (3) final approval of the\nversion to be published; and (4) agreement to be accountable\nfor all aspects of the work in ensuring that questions related\nto the accuracy or integrity of any part of the work are appro-\npriately investigated and resolved. If any persons do not meet\nthe above four criteria, they may be listed as contributors in\nthe Acknowledgments section. After the initial submission of\na manuscript, any changes whatsoever in authorship (adding\nauthor(s), deleting author(s), or re-arranging the order of au-\nthors) must be explained by a letter to the editorial office (or\neditor-in-chief) from the authors concerned. This letter must\nbe signed by all authors of the paper. Copyright assignment\nmust also be completed by every author."
+      ]
+    },
+    {
+      "heading": "Originality, plagiarism, and duplicate publication",
+      "level": 2,
+      "paragraphs": [
+        "Submitted manuscripts should be original and should not be\nunder consideration by other scientific journals for publica-\ntion. No part of an accepted manuscript should be duplicated\nin any other scientific journal without the permission of the\nEditorial Board, although the figures and tables can be used\nfreely if the original source is acknowledged according to the\nCreative Commons Attribution License. It is mandatory for all\nauthors to resolve any copyright issues when citing a figure or\ntable from another journal that is not open-access. The cover\nletter must include the corresponding author’s name, address,\ntelephone number, and e-mail address, and state that the\nmanuscript is not under consideration for publication and\nhas not been published elsewhere. Similarity Check is used\nto screen submitted manuscripts for possible plagiarism or\nduplicate publication upon arrival. If plagiarism or duplicate\npublication is detected, the manuscript will be rejected, the\nauthors will be announced in the journal, and their institu -\ntions will be informed. There will also be penalties for the au-\nthors. If the author(s) wishes to obtain a duplicate or second-\nary publication for various other reasons, such as for readers\nof a different language, he/she should obtain approval from\nthe editors-in-chief of both the first and second journals."
+      ]
+    },
+    {
+      "heading": "Conflict of interest statement",
+      "level": 2,
+      "paragraphs": [
+        "A conflict of interest exists when an author (or the author’s\ninstitution), reviewer, or editor has financial or personal rela-\nInstructions For Authors\nwww.chikd.org i",
+        "ii www.chikd.org\ntionships that inappropriately influence his/her actions (such\nrelationships are also known as dual commitments, compet-\ning interests, or competing loyalties). All authors should dis-\nclose their conflicts of interest, such as (1) financial relation-\nships (such as employment, consultancies, stock ownership,\nhonoraria, paid expert testimony), (2) personal relationships,\n(3) academic competition, and (4) intellectual beliefs. We de-\nfine “people with personal connections” as minors (age under"
+      ]
+    },
+    {
+      "heading": "or researchers’ family members (spouse, offspring, rela-",
+      "level": 2,
+      "paragraphs": [
+        "tives, and so on). These conflicts of interest must be included\nafter the discussion section. Each author should certify the\ndisclosure of any conflict of interest with his/her signature. If\nno conflict exists, please state that “The author(s) declare(s)\nthat there is no conflict of interest.”"
+      ]
+    },
+    {
+      "heading": "Statement of privacy, confidentiality, and written",
+      "level": 2,
+      "paragraphs": [
+        "informed consent\nThe ICMJE has recommended the following statement for the\nprotection of privacy, confidentiality, and written informed\nconsent: The rights of patients should not be infringed without\nwritten informed consent. Identifying details should not be\npublished in written descriptions, photographs, and pedigrees\nunless it is essential for scientific purposes and the patient\n(or his/her parents or guardian) provides written informed\nconsent for publication. However, complete patient anonym-\nity is difficult to achieve; therefore, informed consent should\nbe obtained in the event that anonymity of the patient is not\nassured. For example, masking the eye region of patients in\nphotographs is not adequate to ensure anonymity. If identify-\ning characteristics are changed to protect anonymity, authors\nshould provide assurance that alterations do not distort sci-\nentific meaning and editors should take note of this. When\ninformed consent has been obtained, it should be indicated in\nthe published article."
+      ]
+    },
+    {
+      "heading": "Statement of human and animal rights",
+      "level": 2,
+      "paragraphs": [
+        "While reporting experiments that involve human subjects,\nit should be stated that the study was performed accord -\ning to the Declaration of Helsinki ( https://www.wma.net/\npolicies-post/wma-declaration-of-helsinki-ethical-prin -\nciples-for-medical-research-involving-human-subjects/ )\nand approved by the Research Ethics Committee (REC) or the\nInstitutional Review Board (IRB) of the institution where the\nexperiment was performed. Written informed consent should\nbe obtained from all subjects. In animal studies, a statement\nshould be provided indicating that the experimental process,\nsuch as the breeding and the use of laboratory animals, was\napproved by the REC of the institution where the experiment\nwas performed or that it did not violate the rules of the REC of\nthe institution or the National Institutes of Health (NIH) Guide\nfor the Care and Use of Laboratory Animals (https://grants.nih.\ngov/grants/olaw/guide-for-the-care-and-use-of-laboratory-\nanimals.pdf). The authors should preserve raw experimental\nstudy data for at least 1 year after the publication of the paper\nand should present this data if required by the Editorial Board."
+      ]
+    },
+    {
+      "heading": "Registration of clinical research",
+      "level": 2,
+      "paragraphs": [
+        "Any research that deals with a clinical trial should be regis -\ntered with the primary national clinical trial registration site,\nsuch as http://cris.nih.go.kr/cris/index.jsp, https://clinicaltrials.\ngov/ or other sites accredited by World Health Organization\n(https://www.who.int/clinical-trials-registry-platform)."
+      ]
+    },
+    {
+      "heading": "Process for managing research and publication mis-",
+      "level": 2,
+      "paragraphs": [
+        "conduct\nWhen the journal faces suspected cases of research and publi-\ncation misconduct such as redundant (duplicate) publication,\nplagiarism, fraudulent or fabricated data, changes in author-\nship, an undisclosed conflict of interest, ethical problems with\na submitted manuscript, a reviewer who has appropriated an\nauthor’s idea or data, complaints against editors, and so on,\nthe resolution process will follow the flowchart provided by\nthe COPE (http://publicationethics.org/resources/flowcharts).\nThe REC of ChiKD will carry out the discussion and decision for\nsuspected cases. We will not hesitate to publish errata, corri-\ngenda, clarifications, retractions, and apologies when needed."
+      ]
+    },
+    {
+      "heading": "Complaints and appeals policy",
+      "level": 2,
+      "paragraphs": [
+        "The policies of ChiKD are principally intended to protect the\nauthors, reviewers, editors, and the publisher of the journal.\nThe process of handling complaints and appeals follows the\nguidelines of the COPE (https://publicationethics.org/guidance/\nGuidelines)."
+      ]
+    },
+    {
+      "heading": "Editorial responsibilities",
+      "level": 2,
+      "paragraphs": [
+        "The Editorial Board will continuously work to monitor and\nwww.chikd.org iii\nsafeguard publication ethics, including guidelines for retract-\ning articles; maintenance of the integrity of the academic\nrecord; preclusion of business needs from compromising\nintellectual and ethical standards; publishing corrections,\nclarifications, retractions, and apologies when needed; and ex-\ncluding plagiarism and fraudulent data. The editors maintain\nthe following responsibilities: responsibility and authority to\nreject and accept articles; avoiding any conflict of interest with\nrespect to articles they reject or accept; promoting publication\nof corrections or retractions when errors are found; and pres-\nervation of the anonymity of reviewers.\nCOPYRIGHT, OPEN ACCESS POLICY, AND\nCLINICAL DATA SHARING POLICY"
+      ]
+    },
+    {
+      "heading": "Copyright",
+      "level": 2,
+      "paragraphs": [
+        "All published papers become the permanent property of\nChiKD. The copyrights of all published materials are owned by\nChiKD. Every author should sign the authorship responsibility\nand copyright transfer agreement form, attesting that he or\nshe fulfills the authorship criteria."
+      ]
+    },
+    {
+      "heading": "Open access",
+      "level": 2,
+      "paragraphs": [
+        "ChiKD is an open-access journal that is free of charge. Articles\nare distributed under the terms of the Creative Commons\nAttribution Non-Commercial License (available from: http://\ncreativecommons.org/licenses/by-nc/4.0/). For any commer-\ncial use of material from this open-access journal, permission\nmust be obtained from ChiKD."
+      ]
+    },
+    {
+      "heading": "Archiving",
+      "level": 2,
+      "paragraphs": [
+        "The full-text of ChiKD is archived in the Korea Citation Index\n(KCI; https://www.kci.go.kr/kciportal/main.kci), and the Nation-\nal Library of Korea (NLK; https://seoji.nl.go.kr/archive). ChiKD\nprovides an electronic backup and preservation of access to\nthe journal content in the event the journal is no longer pub-\nlished by archiving in KCI and NLK."
+      ]
+    },
+    {
+      "heading": "Data sharing policy",
+      "level": 2,
+      "paragraphs": [
+        "Open data policy: ChiKD does not mandate data sharing. In the\ninterest of transparency and in support of FAIR data principles\n(https://www.go-fair.org/fair-principles/), however, authors are\nrequested to provide the data and other artefacts supporting\nthe results in the paper by archiving them in an appropriate\npublic repository. Authors may provide a data availability\nstatement, including a link to the repository they have used,\nin order that this statement can be published in their paper.\nShared data should be cited.\nClinical data sharing policy: ChiKD accepts the ICMJE Rec-\nommendations for a data sharing statement policy ( http://\nicmje.org/icmjerecommendations.pdf). Authors may refer to\nthe editorial, “Data Sharing Statements for Clinical Trials: A Re-\nquirement of the International Committee of Medical Journal\nEditors,” in JKMS vol. 32, no. 7:1051-1053 (https://doi.org/10.3346/\njkms.2017.32.7.1051).\nMANUSCRIPT SUBMISSION AND PEER\nREVIEW PROCESS"
+      ]
+    },
+    {
+      "heading": "Online submission",
+      "level": 2,
+      "paragraphs": [
+        "All manuscripts should be submitted via the e-submission\nsystem available at http://submit.chikd.org/ . Manuscripts\nshould be submitted by the corresponding author, who should\nindicate the address, phone number, and e-mail address for\ncorrespondence on the title page of the manuscript. The re-\nvised manuscript is to be submitted through the same web\nsystem under the same identification numbers. Once an au-\nthor has registered and logged into your account, the online\nsystem will lead the user through the steps of the submission\nprocess in order. All articles submitted to the journal must\ncomply with these instructions. Failure to do so will result in\nthe return of the manuscript and possible delay in publication.\nFor assistance, please contact us via e-mail (chikd@chikd.org)\nor telephone (+82-10-4391-0788)."
+      ]
+    },
+    {
+      "heading": "Online submission",
+      "level": 2,
+      "paragraphs": [
+        "ChiKD reviews all received materials. All papers are evaluated\nby a double-blind, peer-review process. Manuscripts are sent\nto the two (or more) most relevant investigators, who review\nthe content. The acceptance criteria for all papers are based\non the quality and originality of the research and its clinical\nand scientific significance. An initial decision will normally\nbe made within 2 weeks after the reviewers agree to review a\nmanuscript, and the reviewers’ comments will then be sent to\nthe corresponding authors. Revised manuscripts must be sub-\nmitted online by the corresponding author. Failure to resubmit\niv www.chikd.org\nthe revised manuscript within 4 weeks of the editorial decision\nis regarded as a withdrawal. The editorial office should be no-\ntified if additional time is needed or if an author chooses not\nto submit a revision. The editorial committee makes decisions\nconcerning editing, revision, and acceptance or rejection, and\nediting may include shortening an article, reducing the num-\nber of illustrations or tables, or changing the paper’s format or\nthe order of the manuscript. The editor selects referees, and\nthe results of reviews will be classified as follows:\n• Accepted: The manuscript will be forwarded to the publisher with-\nout further corrections.\n• Minor revision: The author should address the comments from\nthe reviewers, which will be confirmed by the reviewers.\n• Major revision: The author should address the comments from\nthe reviewers and make the appropriate corrections for review by\nthe reviewers.\n• Rejection: When one out of the two (or more) reviewers rejects the\nmanuscript, the final decision is made by the editorial committee."
+      ]
+    },
+    {
+      "heading": "Peer review process for handling submissions from",
+      "level": 2,
+      "paragraphs": [
+        "editors, employees, or members of the editorial board\nAll manuscripts from editors, employees, or members of the\neditorial board are processed in the same way as other unso-\nlicited manuscripts. During the review process, submitters will\nnot engage in the selection of reviewers or the decision pro-\ncess. Editors will not handle their own manuscripts even if the\nmanuscripts are commissioned."
+      ]
+    },
+    {
+      "heading": "Conditions of publication",
+      "level": 2,
+      "paragraphs": [
+        "All authors are required to affirm the following statements\nprior to their manuscript being considered:\n(1) If the manuscript does not have a new result or conclu -\nsion, then it should not have the same title as a previously\npublished article.\n(2) Once a case has been published in an original paper, it\nmay not be reproduced as a case report. However, the\nEditorial Board may consider making an exception and\naccepting a report in circumstances in which a novel di-\nagnostic method, a novel therapeutic trial, or a previously\nunknown accompanying condition is found.\n(3) Clinical trials on drugs with commercial implications will\nbe evaluated by the proper subcommittee before being\nreviewed for publication.\n(4) Case reports of previously published cases will not be ac-\ncepted. The editorial board will make an exception only\nif the case is very rare. The index of ChiKD should be re-\nviewed before submitting a case report.\n(5) Rejected manuscripts may not be resubmitted.\n(6) If the author does not address the comments made by the\nreviewer or if the manuscript does not follow the guide-\nlines provided, it will be rejected.\nMANUSCRIPT PREPARATION\nThe details of manuscript preparation differ according to the\npublication type, including reviews, original articles, case re-\nports, editorials, and correspondence. Other types can be dis-\ncussed with the Editorial Board."
+      ]
+    },
+    {
+      "heading": "Publication type",
+      "level": 2,
+      "paragraphs": [
+        "ChiKD publishes review articles, original articles, case reports,\neditorial, and correspondence."
+      ]
+    },
+    {
+      "heading": "Reviews: This type of article offers concise reviews of im-",
+      "level": 2,
+      "paragraphs": [
+        "portant topics in pediatric nephrology. Review articles are\naccepted after peer review. They should have the follow-\ning structure: title page, unstructured abstract of no more\nthan 200 words and keywords, main text (introduction,\nbody text, conclusion), references, tables, figures, and fig-\nure legends. The length of the text excluding references,\ntables, and figures should not exceed 5,000 words. The\nnumber of references is limited to 100."
+      ]
+    },
+    {
+      "heading": "Original articles: These are papers containing the re -",
+      "level": 2,
+      "paragraphs": [
+        "sults of clinical or laboratory investigations, which are\nsufficiently well documented to be acceptable to critical\nreaders. The original articles should be organized in the\nfollowing order: title page, structured abstract of no more\nthan 250 words and keywords, main text (introduction,\nmethods, results, discussion), references, tables, figures,\nand figure legends. Maximum length: 4,000 words of text\n(not including the abstract, tables, figures, and referenc-\nes). A maximum of 6 tables or 6 figures is allowed. The\nnumber of references should not exceed 40."
+      ]
+    },
+    {
+      "heading": "Case reports: Case reports should be organized in the fol-",
+      "level": 2,
+      "paragraphs": [
+        "lowing order: title page, unstructured abstract of no more\nthan 200 words) and keywords, main text (introduction,\ncase report, discussion), references, tables, figures, and\nfigure legends. The length of the text, excluding referenc-\nwww.chikd.org v\nes, tables, and figures, should not exceed 2,500 words. A\nmaximum total of 6 tables and figures may be included.\nThe number of references is limited to 15."
+      ]
+    },
+    {
+      "heading": "Editorials: Editorials should be commentaries on articles",
+      "level": 2,
+      "paragraphs": [
+        "published recently in the journal. Editorial topics could\ninclude active areas of research, fresh insights, and de-\nbates. The order of the submitted manuscript should\ninclude a title page, discussion, conflict of interest, ac -\nknowledgments (if applicable) and references. The text\nshould be limited to 1,500 words and 10 references. A\nmaximum total of 2 tables and figures may be included."
+      ]
+    },
+    {
+      "heading": "Correspondence: Correspondence (letters to the editor)",
+      "level": 2,
+      "paragraphs": [
+        "may be in response to a published article, or a short,\nfree-standing piece expressing an opinion. A brief case\nreport can be published as a letter to the editor. Corre -\nspondence should be no longer than 1,000 words of text\nand 10 references. Letters can be edited by the Editorial\nBoard. Responses by the author of the subject paper may\nbe provided in the same issue or next issue of the journal.\nReplies by authors should not exceed 500 words of text\nand 5 references. A maximum total of 2 tables and figures\nmay be included.\nTable shows the recommended maximums of manuscripts\naccording to publication type.\nTable 1. Recommended maximums for articles submitted to ChiKD\nType of article Abstract\n(words)\nText\n(words) References Tables & figures\nReview 200 5,000 100 No limits\nOriginal article 250 4,000 40 6 tables, 6 figures\nCase report 200 2,500 15 Total 6\nEditorials No 1,500 10 Total 2\nCorrespondence No 1,000 10 Total 2\nIn reply - 500 5 Total 2"
+      ]
+    },
+    {
+      "heading": "General guidelines",
+      "level": 2,
+      "paragraphs": [
+        "• Manuscripts must be written in English. Authors (partic-\nularly non-native English speakers) who submit a manu-\nscript should have it checked by a professional editing ser-\nvice prior to submission and must submit proof of English\nediting.\n• The manuscript must be submitted in MS Word format (doc\nor docx).\n• The text of the manuscript, including tables and their foot-\nnotes and figure legends, must be double-spaced and in\nstandard 12-point font on an A4 size page. All pages should\nbe numbered consecutively starting with the title page.\n• Drug and chemical names should be stated in standard\nchemical or generic nomenclature. For medicine, use ge-\nneric names. If a brand name should be used, insert it in\nparentheses after the generic name.\n• Units of measure should be presented according to the In-\nternational System (SI) of units. All units must be preceded\nby one space except percentage (%) and temperature (°C).\n• Descriptions of genes or related structures in a manuscript\nshould include the names and official symbols provided\nby the US National Center for Biotechnology Information\n(NCBI) or the HUGO Gene Nomenclature Committee.\n• The terms sex (when reporting biological factors) and gen-\nder (identity, psychosocial or cultural factors) should be\ncorrectly used. The sex and/or gender of study participants\nand the sex of animals or cells should be reported, and the\nmethods used to determine sex and gender should be de-\nscribed. If the study was done involving an exclusive pop-\nulation, for example in only one sex, authors should justify\nwhy, except in obvious cases (e.g., ovarian cancer).\n• Statistical expression: mean and standard deviation should\nbe described as mean±SD, and mean and standard error\nas mean±SE. P-values should be described as P<0.05 or\nP=0.003."
+      ]
+    },
+    {
+      "heading": "Reporting guidelines for specific study designs",
+      "level": 2,
+      "paragraphs": [
+        "For specific study designs, such as randomized controlled stud-\nies, studies of diagnostic accuracy, meta-analyses, observation-\nal studies, and nonrandomized studies, authors are encouraged\nto also consult the reporting guidelines relevant to their specific\nresearch design. A good source of reporting guidelines is the\nEQUATOR Network (https://www.equator-network.org/) and the\nNational Library of Medicine (https://www.nlm.nih.gov/services/\nresearch_report_guide.html).\nFORMAT OF MANUSCRIPTS\nWe recommend using the template provided at http://www.\nchikd.org/authors/authors.php to format the manuscript."
+      ]
+    },
+    {
+      "heading": "Title page",
+      "level": 2,
+      "paragraphs": [
+        "The title page should include: (1) the concise and informative\ntitle of the article; (2) the full name(s) of the author(s); (3) the in-\nvi www.chikd.org\nstitutional affiliation(s) of the author(s); (4) the running title, of\n10 words or less; (5) the e-mail address, telephone number of\nthe corresponding author; and (6) notes. If several authors and\ninstitutions are listed, it should be made clear with which de-\npartment and institution each author is affiliated. For a mul-\nticenter study, each individual’s affiliation should be indicated\nusing a superscript Arabic number 1,2,3.... The corresponding\nauthor or first author should be clearly designated. In a sepa-\nrate paragraph, an address for correspondence including the\nname of the corresponding author and his/her degree, address\n(institutional affiliation, city, zip code, and country), telephone\nnumbers, and e-mail address should be given. The running ti-\ntle should not be a declarative or interrogative sentence. Notes\n(disclaimers) include ethics approval and consent to partici-\npate, conflict of interest, funding, authors’ contributions, addi-\ntional contributions, and ORCID of all authors. All contributors\nwho do not meet the criteria for authorship as defined above\nshould be listed in an additional contribution section. Exam-\nples of those who might be acknowledged include a person\nwho provided purely technical help, writing assistance, or a\ndepartment chair who provided only general support. Authors\nshould disclose whether they had any writing assistance and\nidentify the entity that paid for this assistance."
+      ]
+    },
+    {
+      "heading": "Abstract: Original articles provide a structured abstract of",
+      "level": 2,
+      "paragraphs": [
+        "less than 250 words, which should be divided into the fol -\nlowing sections:\n• Purpose: A single sentence describing why the study was\ndone and the type of study carried out. Clinical studies\nshould include the setting (e.g., practice or hospital).\n• Methods: The total number of species of animals or sub -\njects, with (where relevant) the method of selection. For in\nvitro studies, specify the cell and tissue used, the assays or\nassessments carried out, and the statistical tests applied.\n• Results: The main results obtained, providing means (±SD\nor SE) or medians (with ranges) and significance levels,\nwhere necessary. Clinical data should include any with -\ndrawals.\n• Conclusions: Implications based on the methods and re-\nsults presented.\nAbbreviations, if needed, should be kept to an absolute min-\nimum, and given with proper identifications."
+      ]
+    },
+    {
+      "heading": "Keywords: Authors should provide, and identify as such, up",
+      "level": 2,
+      "paragraphs": [
+        "to 5 keywords or short phrases that will assist indexers in\ncross-indexing the article and can be published with the ab-\nstract. Use terms from the Medical Subject Headings (MeSH)\nlist of Index Medicus; if suitable MeSH terms are not yet\navailable for recently introduced terms, present terms may\nbe used. The first letter of a keyword should be capitalized\n(e.g., Nephrotic syndrome; Hematuria)."
+      ]
+    },
+    {
+      "heading": "Introduction: The introduction should contain enough",
+      "level": 2,
+      "paragraphs": [
+        "references to the most pertinent papers to inform readers\nand describe others’ relevant findings. It also includes the\nspecific question driving the authors’ particular investiga-\ntion."
+      ]
+    },
+    {
+      "heading": "Methods: We endorse the principles articulated in the",
+      "level": 2,
+      "paragraphs": [
+        "Declaration of Helsinki and expect that all investigations\ninvolving human materials have been performed in ac-\ncordance with these principles. Animal experiments must\nbe reviewed and approved by an appropriate committee\n(Institutional Animal Care and Use Committee) for the\ncare and use of animals. Studies involving pathogens re-\nquiring a high degree of biosafety should pass the review\nof a relevant Institutional Biosafety Committee. The ap-\nproval of the experimental protocol should be described in\nthe Methods section. An explanation of the experimental\nmethods should be concise and sufficient for repetition by\nother qualified investigators. Procedures that have been\npublished previously should not be described in detail;\nhowever, new or significant modifications of previously\npublished procedures need full descriptions. The sourc-\nes of special chemicals or preparations should be given\n(i.e., name of company, city and state, and country). The\nmethods of statistical analyses and the criteria used to de-\ntermine statistical significance (i.e., the significance level)\nshould be described. Case reports, case histories, or case\ndescriptions do not contain separate Methods or Results\nsections.\n3) Results: This part should be presented logically using text,\ntables, and illustrations. Excessive textual repetition of ta-\nble or figure content should be avoided."
+      ]
+    },
+    {
+      "heading": "Discussion: The data should be interpreted concisely with-",
+      "level": 2,
+      "paragraphs": [
+        "out repeating materials already presented in the Results\nsection. Speculation is permitted, but it must be support-\ned by the authors’ presented data and be well-founded.\nwww.chikd.org vii"
+      ]
+    },
+    {
+      "heading": "References",
+      "level": 2,
+      "paragraphs": [
+        "In the text, references should be cited with Arabic numerals in\nbrackets, numbered in the order cited. In the references sec-\ntion, the references should be numbered and listed in order\nof appearance in the text. Authors are responsible for the ac-\ncuracy and completeness of their references and correct text\ncitations.\n• List all authors up to six in number. If there are more than\nsix authors, list the first six and add “et al.” to the last au-\nthor’s name.\n• Papers in press may be listed among the references with\nthe journal name and tentative year of publication.\n• Unpublished data or personal communications can be list-\ned only with the author’s written permission.\n• Other types of references not described below should fol-\nlow the Recommendations of ICMJE (https://www.nlm.nih.\ngov/bsd/uniform_requirements.html).\nJournal article:"
+      ]
+    },
+    {
+      "heading": "Choe JY, Jang KM, Hwang YJ, Choi BS, Park JK, Yoon YR, et",
+      "level": 2,
+      "paragraphs": [
+        "al. Effects of age and sex on the pharmacokinetics of tac-\nrolimus during pediatric kidney transplantation: a single\ncenter study. Child Kidney Dis 2014;18:18-23."
+      ]
+    },
+    {
+      "heading": "Aier A, Pais P, Raman V. Psychosocial aspects of chil -",
+      "level": 2,
+      "paragraphs": [
+        "dren with chronic kidney disease and their families. Clin\nExp Pediatr 2021 Nov 10 [Epub]. https://doi.org/10.3345/\ncep.2021.01004.\nBook or book chapter:"
+      ]
+    },
+    {
+      "heading": "Volpe JJ. Neurology of the newborn. 5th ed. Philadelphia:",
+      "level": 2,
+      "paragraphs": [
+        "Saunders/Elsevier; 2008."
+      ]
+    },
+    {
+      "heading": "Hong CE. Textbook of pediatrics. 9th ed. Seoul: Korea Text-",
+      "level": 2,
+      "paragraphs": [
+        "book Publishing Co.; 2008."
+      ]
+    },
+    {
+      "heading": "Pan ES, Cole FS, Weinttrub PS. Viral infections of the fetus",
+      "level": 2,
+      "paragraphs": [
+        "and newborn. In: Taeusch HW, Ballard RA, Gleason CA,\neditors. Avery’s diseases of the newborn. 8th ed. Philadel-\nphia: Elsevier Saunders; 2005. p. 495–529.\nWebsite"
+      ]
+    },
+    {
+      "heading": "International Committee of Medical Journal Editors. Read",
+      "level": 2,
+      "paragraphs": [
+        "the Recommendations for the Conduct, Reporting, Ed -\niting, and Publication of Scholarly work in Medical Jour-\nnals[Internet]. Philadelphia: International Committee of\nMedical Journal Editors; 2021 [cited 2022 Jan 10]. Available\nfrom: http://www.icmje.org/recommendations/."
+      ]
+    },
+    {
+      "heading": "Table(s)",
+      "level": 2,
+      "paragraphs": [
+        "Tables should be typed double-spaced on separate pages\nwithin the manuscript, and they should be titled and num -\nbered in Arabic numerals in the order of their first citation in\nthe text. Each column should be given a short heading. Only\nthe first letter of the first word in each row and column should\nbe capital letters. If numerical measurements are given, the\nunit of measurement should be included in the each heading.\nThe statistical significance of observed differences in the data\nshould be indicated by the appropriate statistical analysis. All\nabbreviations should be defined in footnotes. For special re-\nmarks, superscripts a), b), c)... should be used. No more than 6\ntables are needed. Tables should follow the references on sep-\narate pages."
+      ]
+    },
+    {
+      "heading": "Figure(s)",
+      "level": 2,
+      "paragraphs": [
+        "The author is responsible for submitting prints that are of\nsufficient quality to permit accurate reproduction, and for\napproving the final color galley proof. ChiKD assumes no re-\nsponsibility for the quality of the photography as it appears in\nthe journal. Symbols, arrows, or letters used in photographs\nshould contrast with the background. A legend for each light\nmicroscopic photograph should include name of the stain and\nmagnification (i.e., H&E, ×400); electron microscopic photog-\nraphy should have an internal scale marker. All kinds of fig-\nures may be reduced, enlarged, or trimmed for publication by\nthe editor. No more than 6 figures are needed. All legends for\nfigures should be double-spaced. Figure legends should fol-\nlow tables on separate pages. Do not use a separate sheet for\neach legend. Figure legends should describe briefly the data\nshown and explain any abbreviations or reference points in\nthe photograph. The figures should be numbered in the form\nFig. 1, Fig. 2, and Fig. 3. Related figures should be combined into\none figure, with each subfigure denoted by the letters, A, B, C,\nand so on, following the Arabic number of the main figure (i.e.,\nFig. 1A; Fig. 1B, C; Fig. 1A–C). Figures should be submitted in the\nTIFF or EPS file formats. If the only possible file format is JPEG,\nit must be in the highest quality with minimum compression.\nIt is recommended to size original figure widths to 4 inches\nwide. The minimum requirements for digital resolution are:\n• 900 DPI/PPI for black and white images, such as line draw-\nings or graphs.\n• 300 DPI/PPI for picture-only photographs.\nviii www.chikd.org\n• 600 DPI/PPI for photographs containing pictures and line el-\nements, i.e., text labels, thin lines, arrows.\nMANUSCRIPT PROCESSING AFTER\nACCEPTANCE"
+      ]
+    },
+    {
+      "heading": "Final version",
+      "level": 2,
+      "paragraphs": [
+        "After a paper has been accepted for publication, the author(s)\nshould submit the final version of the manuscript. The names\nand affiliations of authors should be double-checked, and if\nthe originally submitted image files were of poor resolution,\nhigher resolution image files should be submitted at this time.\nTIFF and PDF formats are preferred for the submission of dig-\nital files of photographic images. Files containing figures must\nbe named according to the figure number (ex: Fig. 1. tiff). Sym-\nbols (e.g., circles, triangles, squares), letters (e.g., words, abbre-\nviations), and numbers should be large enough to be legible on\nreduction to the journal’s column widths. All symbols must be\ndefined in the figure caption. If references, tables, or figures\nare moved, added, or deleted during the revision process, they\nshould be renumbered to reflect such changes so that all ta-\nbles, references, and figures are cited in numeric order."
+      ]
+    },
+    {
+      "heading": "Manuscript corrections",
+      "level": 2,
+      "paragraphs": [
+        "Before publication, the manuscript editor will correct the\nmanuscript such that it meets the standard publication for-\nmat. The author(s) must respond within 2 working days when\nthe manuscript editor contacts the author for revisions. If\nthe response is delayed, the manuscript’s publication may be\npostponed to the next issue."
+      ]
+    },
+    {
+      "heading": "Galley proof",
+      "level": 2,
+      "paragraphs": [
+        "After corrections have been made, an accepted manuscript\nwill be sent to the publisher for printing. The proof may be re-\nvised more than once by the corresponding author, if needed.\nThe author should double-check for corrections in the con-\ntent, title, affiliation, capitalization, locations of figures, and\nreferences. Corresponding authors are responsible for further\ncorrections made after printing."
+      ]
+    },
+    {
+      "heading": "Article processing charges",
+      "level": 2,
+      "paragraphs": [
+        "There are no article processing charges."
+      ]
+    },
+    {
+      "heading": "Confirmation of acceptance",
+      "level": 2,
+      "paragraphs": [
+        "Once the manuscript is at the publisher, confirmation of ac-\nceptance by ChiKD will be issued. Upon registering for the\nboard exams, a receipt of confirmation can be ordered for an\naccepted manuscript."
+      ]
+    },
+    {
+      "heading": "Post-publication discussions",
+      "level": 2,
+      "paragraphs": [
+        "Post-publication discussions can be held through letters to the\neditor. If any readers have concerns about any articles pub-\nlished, they can submit a letter to the editor related to the arti-\ncles. If any errors or mistakes are found in an article, they can\nbe corrected through an erratum, corrigendum, or retraction.\nCONTACT INFORMATION\nQuestions regarding manuscript submission may be sent to:\nEditorial Office\nKorean Society of Pediatric Nephrology\n240 Gimpohangang 1-ro, Gimpo 10078, Republic of Korea\nTel: +82-10-4391-0788, E-mail: chikd@chikd.org\nManuscript ID:\nManuscript title:\nCorresponding author name:\nThe authors of the article hereby agree that the Childhood Kidney Diseases holds the copyright on all submitted materials and\nthe right to publish, transmit, sell, and distribute them in the journal or other media. Copyright transfer form can be signed by the\ncorresponding author on behalf of all co-authors.\nCopyright Transfer\nAgreement\nThe copyright transfer agreement should be signed and submitted by online submission system with manuscript. Manuscript\ncannot be published until the completed form of copyright transfer agreement is received to the Editorial Office.\nCorresponding author\nName",
+        "Signed",
+        "Date",
+        "Co-authors\nName",
+        "Signed",
+        "Date",
+        "www.chikd.org ix",
+        "□ A covering letter stating the material has not been published previously, and will not be submitted for publication elsewhere,\nand stating conflicts of interest of all listed authors, if any.\n□ Copyright transfer agreement has been signed and submitted.\n□ The statement for IRB approval (with IRB number) has been provided.\n□ The English Editing Certificate must be submitted for the authors whose native language is not English.\n□ The ORCID iDs of all authors should be provided.\n□ The manuscript must be written in MS Word (docx).\n□ Double-spaced typing with 12-point font.\n□ Sequence of title page, abstract and keywords, main text (introduction, methods, results, discussion), acknowledgments, refer-\nences, tables, figure legends, and figures. All pages numbered consecutively, starting with the title page.\n□ Title page with the article title, authors’ full name(s) and affiliation(s), corresponding author’s e-mail, running title (less than 10\nwords), and notes, if any.\n□ Abstract up to 250 words for an original articles and up to 200 words for reviews and case reports. Up to 5 keywords as in\nMeSH.\n□ All table and figure numbers are found in the text.\n□ References are listed in a proper format. All references listed in the references section are cited in the text and vice versa.\n□ The number of references is limited to 100 (for reviews), 40 (for original articles), 15 (for case reports), or 10 (for editorials and\nletter to the editor).\n□ A maximum number of figures or tables is inserted.\n□ Figures as separate files, in TIFF, EPS, PSD, JPEG, or PPT format.\n□ Included a title for each table and figure (a brief phrase no longer than 10 to 15 words) and explanatory legend as needed.\nChecklist\nx www.chikd.org",
+        "(주)프레제니우스메디칼케어코리아\n07320 서울특별시 영등포구 여의대로 24\n(여의도동, FKI타워 14층)\nTelephone: 02-2146-8800\nFax: 02-3453-9213\nwww.freseniusmedicalcare.asia\nCopyright 2020. Fresenius Medical Care Korea Ltd. All right reserved. Date of preparation 26 May 2020\nImproving lives together\n프레제니우스메디칼케어는\n신대체요법을 받는 환자를 위해\n우수한 투석 제품과 서비스를\n제공하는 세계 최대 규모의\n투석전문기업입니다\n프레제니우스메디칼케어는 수십 년간\n축적된 전문성과 경험을 바탕으로\n우리의 비전을 실현하고자 합니다 –\nCreating a future worth living.\nFor patients. Worldwide. Every day.\n(주)프레제니우스메디칼케어코리아\n07320 서울특별시 영등포구 여의대로 24\n(여의도동, FKI타워 14층)\nTelephone: 02-2146-8800\nFax: 02-3453-9213\nwww.freseniusmedicalcare.asia\nCopyright 2020. Fresenius Medical Care Korea Ltd. All right reserved. Date of preparation 26 May 2020\nImproving lives together\n프레제니우스메디칼케어는\n신대체요법을 받는 환자를 위해\n우수한 투석 제품과 서비스를\n제공하는 세계 최대 규모의\n투석전문기업입니다\n프레제니우스메디칼케어는 수십 년간\n축적된 전문성과 경험을 바탕으로\n우리의 비전을 실현하고자 합니다 –\nCreating a future worth living.\nFor patients. Worldwide. Every day."
       ]
     }
   ],

@@ -1,27 +1,697 @@
 {
-  "_status": "stub-auto",
-  "_comment": "Round 22 자동 생성 stub. 본문은 Round 23+ ingest 에서 PDF/HTML 자동 추출 예정. 그 전까지는 메타데이터만 표시 — 실제 학습은 카드/보험/연구 탭으로.",
+  "_status": "ingested-pdf",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
   "_generated_at": "2026-05-01",
+  "_source_pdf": "KDIGO-2026-Anemia-in-CKD-Guideline.pdf",
+  "_source_pdf_bytes": 10333458,
+  "_pages_extracted": 200,
   "title_ko": "KDIGO 2012 AKI",
   "title_en": "KDIGO 2012 AKI",
   "publisher": "KDIGO (국제신장학회)",
   "version": "2012",
   "sections": [
     {
-      "heading": "한 줄 요약",
+      "heading": "본문",
       "level": 2,
       "paragraphs": [
-        "KDIGO (국제신장학회) · 2012 · 2012",
-        "KDIGO 2012 AKI",
-        "키워드: KDIGO, 2012, AKI"
+        "VOLUME 109 | ISSUE 1S | JANUARY 2026\nwww.kidney-international.org\nKDIGO 2026 Clinical Practice Guideline for the\nManagement of Anemia in Chronic Kidney Disease (CKD)\nSUPPLEMENT TO\nKidney International (2026) 109 (Suppl 1S), S1–S99 S1\nKDIGO 2026 Clinical Practice Guideline for the Management of Anemia in\nChronic Kidney Disease (CKD)\nS3 Tables, ﬁgures, and Supplementary Materials\nS7 KDIGO Executive Committee\nS8 Reference keys\nS9 Current chronic kidney disease (CKD) nomenclature used by KDIGO\nS10 Conversion factors of conventional units to SI units\nS10 Equivalent albuminuria categories in CKD\nS11 Abbreviations and acronyms\nS12 Notice\nS13 Foreword\nS14 Work Group membership\nS16 Abstract\nS17 Introduction from the Guideline Co-Chairs\nS18 Summary of recommendation statements and practice points\nS29 Chapter 1: Diagnosis and evaluation of anemia in people with chronic kidney\ndisease\nS37 Chapter 2: Use of iron to treat iron de ﬁciency and anemia in people with\nchronic kidney disease\nS49 Chapter 3: Use of erythropoiesis-stimulating agents, hypoxia-inducible factor –\nprolyl hydroxylase inhibitors, and other agents to treat anemia in\npeople with chronic kidney disease\nS63 Chapter 4: Red blood cell transfusions to treat anemia in people with chronic\nkidney disease\nS70 Methods for guideline development\nS77 Biographic and disclosure information\nS86 Acknowledgments\nS87 References\nS95 Appendix A: Population-based algorithms for the management of anemia in\nchronic kidney disease\nThis article is published as part of a supplement sponsored by Kidney Disease: Improving Global Outcomes (KDIGO). The\nopinions or views expressed in this supplement are those of the authors and do not necessarily re ﬂect the opinions or rec-\nommendations of the International Society of Nephrology or Elsevier. Dosages, indications, and methods of use for products\nthat are referred to in the supplement by the authors may re ﬂect their clinical experience or may be derived from the pro-\nfessional literature or other clinical sources. Because of the differences between in vitro and in vivo systems and between\nlaboratory animal models and clinical data in humans, in vitro and animal data do not necessarily correlate with clinical results.\ncontents www.kidney-international.org\nVOL 109 | ISSUE 1S | JANUARY 2026\nS2 Kidney International (2026) 109 (Suppl 1S), S1–S99\nTABLES\nS30 Table 1. Prevalence of anemia across CKD stages in different countries\nS40 Table 2. Factors to consider when choosing between oral and i.v. iron\nS40 Table 3. Oral iron formulations, treatment regimens, and factors in ﬂuencing the choice between different\nformulations\nS41 Table 4. Intravenous iron formulations and treatment regimens\nS44 Table 5. Circumstances warranting more frequent iron testings\nS51 Table 6. Considerations for people with anemia and CKD at risk of adverse events with HIF-PHIs\nS55 Table 7. Dosing of ESAs\nS58 Table 8. Overview of HIF-PHIs approved for marketing as of October 2024\nS59 Table 9. Causes of hyporesponsiveness to erythropoiesis-stimulating agents\nS60 Table 10. De ﬁnitions of hyporesponsiveness to ESAs\nS68 Table 11. Strategies to reduce RBC transfusions in people with CKD\nS71 Table 12. Clinical questions and systematic review topics in PICOS format\nS75 Table 13. Classi ﬁcation for the grade of the certainty of evidence\nS75 Table 14. GRADE system for grading the certainty of evidence\nS76 Table 15. KDIGO nomenclature and description for grading recommendations\nS76 Table 16. Determinants of the strength of a recommendation\nFIGURES\nS29 Figure 1. Overview of anemia in chronic kidney disease (CKD) with its de ﬁnition, prevalence across CKD stages,\npotential causes, and associated outcomes\nS31 Figure 2. Mechanisms underlying anemia of chronic kidney disease\nS32 Figure 3. Overview of iron de ﬁciency in chronic kidney disease (CKD) with its de ﬁnitions, prevalence across CKD\nstages, potential causes, and associated outcomes\nS33 Figure 4. Systemic movement of iron in different iron-related states\nS34 Figure 5. Suggested testing frequency for anemia by chronic kidney disease (CKD) population\nS35 Figure 6. Flowchart of the different steps to follow when people with chronic kidney disease (CKD) have anemia\nS47 Figure 7. Suggested management of reactions to intravenous (i.v.) iron\nS49 Figure 8. Potentially reversible causes of anemia in chronic kidney disease in addition to decreased\nerythropoietin production\nS60 Figure 9. Pathophysiological mechanisms of the anemia of in ﬂammation\nS61 Figure 10. Treatment algorithm for sustained erythropoiesis-stimulating agent (ESA) hyporesponsiveness\nS63 Figure 11. Infectious and noninfectious adverse effects of red blood cell transfusions as compared with other,\nunrelated risks\nS65 Figure 12. Lymphocytotoxic antibody reactivity against random donor test panel in relation to the number of red\nblood cell transfusions\nS68 Figure 13. Algorithm for guiding the use of red blood cell transfusion to treat anemia in people with chronic\nkidney disease\nS74 Figure 14. Search yield and study ﬂow diagram\nAPPENDIX A: POPULATION-BASED ALGORITHMS FOR THE MANAGEMENT OF ANEMIA IN\nCHRONIC KIDNEY DISEASE\nS95 Appendix Figure 1. Management of anemia in chronic kidney disease G5 receiving hemodialysis\nS96 Appendix Figure 2. Management of anemia in chronic kidney disease not receiving dialysis\nS97 Appendix Figure 3. Management of anemia in chronic kidney disease G5 receiving peritoneal dialysis\nS98 Appendix Figure 4. Management of anemia and chronic kidney disease in kidney transplant recipients\nS99 Appendix Figure 5. Management of anemia and chronic kidney disease in children\nwww.kidney-international.org contents\nKidney International (2026) 109 (Suppl 1S), S1–S99 S3\nSUPPLEMENTARY MATERIAL\nAppendix A. Search strategies\nTable S1. Search strategies for systematic review topics\nAppendix B. Concurrence with Institute of Medicine (IOM) standards for guideline development\nTable S2. Guideline development checklist —IOM standards for development of trustworthy clinical practice\nguidelines\nTable S3. Adapted systematic review reporting standards checklist\nAppendix C. Data supplement —Summary of ﬁndings (SoF) tables cited in the guideline text\nChapter 2: Use of iron to treat iron de ﬁciency and anemia in people with chronic kidney disease\nTable S4. Adults with anemia and chronic kidney disease G5 receiving hemodialysis and erythropoiesis-stimulating\nagents/hypoxia-inducible factor –prolyl hydroxylase inhibitors —iron dosing agents versus placebo,\ncritical outcomes\nTable S5. Adults with anemia and chronic kidney disease G5 receiving hemodialysis and erythropoiesis-stimulating\nagents/hypoxia-inducible factor –prolyl hydroxylase inhibitors —iron dosing agents versus placebo,\nimportant outcomes\nTable S6. Adults with anemia and chronic kidney disease G5 receiving hemodialysis —intravenous iron dosing\nagents versus oral iron dosing agents, critical outcomes\nTable S7. Adults with anemia and chronic kidney disease G5 receiving hemodialysis —intravenous iron dosing\nagents versus oral iron dosing agents, important outcomes\nTable S8. Adults with anemia and chronic kidney disease not receiving dialysis or erythropoiesis-stimulating\nagents/hypoxia-inducible factor –prolyl hydroxylase inhibitors —iron dosing agents versus placebo,\ncritical outcomes\nTable S9. Adults with anemia and chronic kidney disease not receiving dialysis or erythropoiesis-stimulating\nagents/hypoxia-inducible factor –prolyl hydroxylase inhibitors —iron dosing agents versus placebo,\nimportant outcomes\nTable S10. Adults with anemia and chronic kidney disease not receiving dialysis —intravenous iron dosing agents\nversus oral iron dosing agents, critical outcomes\nTable S11. Adults with anemia and chronic kidney disease not receiving dialysis —intravenous iron dosing agents\nversus oral iron dosing agents, important outcomes\nChapter 3: Use of erythropoiesis-stimulating agents, hypoxia-inducible factor –prolyl hydroxylase inhibitors, and other\nagents to treat anemia",
+        "…(생략)"
       ]
     },
     {
-      "heading": "본문 추가 예정",
+      "heading": "focuses on iron management, including indications",
       "level": 2,
       "paragraphs": [
-        "이 가이드라인 본문은 아직 ingest 되지 않았습니다.",
-        "본문 추출 라운드 (Round 23+) 에서 PDF / HTML 에서 권고 등급, 알고리즘, 약물 용량을 구조화해서 채울 예정입니다."
+        "for iron supplementation and factors that could in ﬂuence its\nroute of administration. Chapter 3 presents guidance on the\ninitiation and monitoring of ESAs and HIF-PHIs. Chapter 4\ndiscusses the role of red blood cell transfusions. Each chapter\nincludes recommendations and/or practice points. Where\nrecommendations are issued, supporting rationale and\nconsiderations for implementation are provided. Where\npossible, Level 2 recommendations are accompanied by a\ndiscussion of the factors that might lead healthcare providers\nto follow (or not follow) that recommendation in a speci ﬁc\npatient. The guideline also identi ﬁes areas where additional\nresearch is needed to guide future practice and provides\ncomprehensive population-based algorithms that summarize\nthe guidance for the management of anemia (Appendix A).\nAs with all KDIGO guidance, the anemia guideline is\nintended to inform but not dictate practice; individual patient\ncircumstances, preferences, and clinical judgment remain\ncritical for decision-making. The guideline was developed\nusing internationally accepted processes for guideline devel-\nopment, acknowledging that recommendations will evolve as\nnew evidence emerges.\nThroughout the guideline, emphasis is placed on patient-\ncentered care and individualized treatment decisions based on\neach patient ’s values and preferences. The Work Group has\nattempted to ensure that the guidance is relevant for a global\naudience practicing in a wide range of clinical settings.\nWe thank the members of the Work Group, the Evidence\nReview T eam, the external reviewers, and above all the\ndedicated KDIGO staff for their contributions to this\nguideline.\nJodie L. Babitt, MD\nMarcello T onelli, MD, SM, MSc, FRCPC\nAnemia Guideline Co-Chairs\nwww.kidney-international.org introduction from the guideline co-chairs\nKidney International (2026) 109 (Suppl 1S), S1–S99 S17\nSummary of recommendation statements and\npractice points\nChapter 1: Diagnosis and evaluation of anemia in people with chronic kidney disease\n1.1 Anemia in CKD\nDeﬁnition of anemia in CKD\n[No recommendations or practice points]\nPrevalence of anemia in CKD\n[No recommendations or practice points]\nPathophysiology of anemia in CKD\n[No recommendations or practice points]\nOutcomes associated with anemia in CKD\n[No recommendations or practice points]\n1.2 Iron de ﬁciency in CKD\nDeﬁnition of iron de ﬁciency in CKD\n[No recommendations or practice points]\nPrevalence of iron de ﬁciency in CKD\n[No recommendations or practice points]\nPathophysiology of iron de ﬁciency in CKD\n[No recommendations or practice points]\nOutcomes associated with iron de ﬁciency in CKD\n[No recommendations or practice points]\nHow to approach the diagnosis and evaluation of anemia and iron de ﬁciency in CKD\nPractice Point 1.2.1: In people with chronic kidney disease (CKD), test for anemia at referral, regularly during follow-\nup, and when anemia is suspected based on symptoms ( Figure 5 ). Test for anemia with the\nfollowing set: complete blood count, reticulocytes (reticulocyte production index), ferritin, and\ntransferrin saturation (TSAT) ( Figure 6 ).\nPopulation\nCKD G3\nCKD G4\nCKD G5 or G5D\nFrequency (at least)\nAnnually\nTwice a year\nEvery 3 months\nFigure 5 | Suggested testing frequency for anemia by chronic kidney disease (CKD) population. The suggested intervals are minimum\nfrequencies to measure hemoglobin levels. In patients using erythropoiesis-stimulating agents or hypoxia-inducible factor-prolyl hydroxylase\ninhibitors, those with hemoglobin levels below the target range, or those experiencing a rapid progression of CKD, a higher testing frequency is\nadvised. CKD G5D, CKD G5 receiving dialysis.\nsummary of recommendation sta tements and practice points www.kidney-international.org\nS18 Kidney International (2026) 109 (Suppl 1S), S1–S99\nScreen for anemia and iron deficiency\nin adults with CKD G1–G5, CKD G5HD,\nor KTR with CBC, reticulocytes\nferritin, and TSAT\nYes\nNo\nSevere iron\ndeficiency anemia?*\n*Severe iron deficiency can be identified by ferritin <45 μg/l (AGA cutoff )\nor through clinical judgment (e.g., ferritin <100 ng/ml [μg/l] in select cases)\nOR\nIf ferritin is unavailable (e.g., in low-resource settings), profound iron\ndeficiency may be identified by a microcytic anemia (MCV <80 fl) in the\nabsence of a known genetic cause (e.g., thalassemia, sickle cell anemia)\nIron deficiency\nNot receiving dialysis or receiving PD:\nferritin <100 ng/ml [μg/l] and TSAT <40%\nor ferritin <300 ng/ml [μg/l] and TSAT <25%;\nReceiving HD:\nferritin ≤500 ng/ml [μg/l] and TSAT ≤30%)\nDiagnose anemia with\nHb <13 g/dl [130 g/l] in M;\nHb <12 g/dl [120 g/l] in F\nRefer for further evaluation\nthat is consistent with the\nsuspected source of bleeding\n(e.g., urology for hematuria,\ngynecology for menstrual\nblood loss, gastroenterology\nfor occult GI blood loss)\nPerform full anemia screening:\n• Peripheral blood smear\n• Haptoglobin and LDH\n• CRP\n• Vitamin B\n12\n• Folic acid\n• Liver function tests\n• M-protein, free light chains,\nand urinary Bence-Jones protein\n• TSH\n• PTH\n• Stool analysis\n• Parasites\nIf negative, renal anemia with\nadequate iron parameters or\nnon-renal cause of anemia\nmost likely\nIf non-renal cause of anemia\nsuspected, refer to hematologist\nConsider iron treatment\n(Chapter 2)\nYesNo\nFigure 6 | Flowchart of the different steps to follow when people with chronic kidney disease (CKD) have anemia. AGA, American\nGastroenterological Association; CBC, complete blood count; CKD G1 –G5, chronic kidney disease not receiving dialysis; CKD G5HD, chronic\nkidney disease G5 receiving hemodialysis; CRP, C-reactive protein; F, female; GI, gastrointestinal; Hb, hemoglobin; HD, hemodialysis; KTR, kidne y\ntransplant recipient; LDH, lactate dehydrogenase; M, male; MCV, mean corpuscular volume; PD, peritoneal dialysis; PTH, parathyroid hormone;\nTSAT, transferrin saturation; TSH, thyroid-stimulating hormone.\nwww.kidney-international.org summary of recommendation sta tements and practice points\nKidney International (2026) 109 (Suppl 1S), S1–S99 S19\nPractice Point 1.2.2: In people with anemia and CKD in whom the initial tests do not reveal the cause, consider an\nexpanded panel to identify potential underlying causes as warranted based on the clinical scenario:\n/C15 Blood smear review\n/C15 Haptoglobin\n/C15 Lactate dehydrogenase\n/C15 C-reactive protein\n/C15 Vitamin B 12\n/C15 Folate\n/C15 Liver function tests\n/C15 Serum protein electrophoresis with immuno ﬁxation, serum free light chains, and urinary Bence-\nJones protein\n/C15 Thyroid-stimulating hormone\n/C15 Parathyroid hormone\n/C15 Fecal occult blood test.\nPractice Point 1.2.3: In people with anemia and CKD who have ferritin <45 ng/ml ( <45 mg/l) or microcytic anemia\n(mean corpuscular volume <80 ﬂ) in the absence of measured ferritin or known genetic cause, and\nwhere the cause of iron de ﬁciency is uncertain, consider clinical evaluation for blood loss. Referral\nto gastroenterologists/gynecologists/urologists may be appropriate to identify the cause.\nChapter 2: Use of iron to treat iron de ﬁciency and anemia in people with chronic kidney disease\nRecommendation 2.1: In people with anemia and CKD G5 receiving hemodialysis (CKD G5HD), we suggest\ninitiating iron therapy if ferritin £500 ng/ml ( £500 mg/l) and TSAT £30% ( 2D).\nRecommendation 2.2: In people with anemia and CKD G5HD who are initiating iron therapy, we suggest using\nintravenous (i.v.) iron rather than oral iron ( 2D).\nPractice Point 2.1: In people with CKD G5HD in whom iron therapy is being initiated, administer i.v. iron using a\nproactive approach to maintain stable iron status.\nRecommendation 2.3: In people with anemia and CKD not receiving dialysis or CKD G5 receiving peritoneal\ndialysis (CKD G5PD), we suggest initiating iron if ( 2D):\n/C15 Ferritin <100 ng/ml ( <100 mg/l) and TSAT <40% or\n/C15 Ferritin ‡100 ng/ml ( ‡100 mg/l) and <300 ng/ml ( <300 mg/l), and TSAT <25%.\nRecommendation 2.4: In people with anemia and CKD not receiving hemodialysis (HD) in whom iron is initi-\nated, we sugge",
+        "…(생략)"
+      ]
+    },
+    {
+      "heading": "2-adrenoreceptor agonist",
+      "level": 2,
+      "paragraphs": [
+        "bronchodilator with nebulizer\n• ADMIT\n• AVOID future use of i.v. iron\nSTOP infusion\n• Observe\n• Retrial after steroid or oral H\n1\nblocker (1 hr after treatment)\n• Restart if well at 25%–50%\nrate; if recurs, stop\nSTOP infusion\n• Give i.v. fluids\n• i.v. steroid 100 mg\nhydrocortisone\n• H\n1 blocker\n• Restart if well at 25%–50%\nrate; if recurs, stop\nFigure 7 | Suggested management of reactions to intravenous (i.v.) iron. H1, histamine type 1; IMI, intramuscular injection; IVI, intravenous\ninfusion.\nsummary of recommendation sta tements and practice points www.kidney-international.org\nS22 Kidney International (2026) 109 (Suppl 1S), S1–S99\nPractice Point 3.1.2: In people with anemia and CKD, address all correctable causes of anemia, including iron de ﬁ-\nciency, prior to the initiation of treatment with an ESA or a HIF-PHI ( Figure 8 ).\nRecommendation 3.1.1: In people with anemia and CKD in whom correctable causes of anemia have been\naddressed, we suggest using an ESA rather than a HIF-PHI as ﬁrst-line treatment of\nanemia ( 2D).\nPractice Point 3.1.3: In people with anemia and CKD, HIF-PHIs should be avoided in those at increased risk for adverse\nevents ( Table 6 ).\nInfection and/or\ninflammation\nMalignancy\nHemodialysis-related\nblood loss\nInadequate dialysis\nNonadherence\nHypothyroidism\nHyperparathyroidism\nGI blood loss\nMalnutrition\nIron deficiency\nB12/folate deficiency\nBone marrow dysfunction\n(pure red cell aplasia,\nmyeloplastic disorders,\ninfiltration, fibrosis)\nHemolysis\nFigure 8 | Potentially reversible causes of anemia in chronic kidney disease in addition to decreased erythropoietin production. GI,\ngastrointestinal.\nTable 6 | Considerations for people with anemia and CKD at risk for adverse events with HIF-PHIs\nTheoretical risk or experimental evidence of\ndisease development or progression\nConcern about risk based on adverse event\nproﬁles in clinical trials\nInsufﬁcient data to assess risk;\ndedicated studies needed\n/C15 Active cancer or with a history of cancer not in\ncomplete remission for at least 2 –5 yr (based\non trial exclusion criteria) 231\n/C15 Polycystic kidney disease 232\n/C15 Proliferative retinal disease 233,234\n/C15 Pulmonary arterial hypertension 235–237\n/C15 Pregnancya\n/C15 Prior cardiovascular events (i.e., stroke and\nmyocardial infarction) 231\n/C15 Prior thromboembolic events (i.e., deep venous\nthrombosis and pulmonary embolism) 231\n/C15 Prior vascular access thrombosis 231\n/C15 Hepatic impairment b\n/C15 Seizures, exfoliative dermatitis, hypothyroidism,\nand bacterial infections/sepsis (roxadustat) 238\n/C15 Post–kidney transplant\nanemia231\n/C15 Children239\nCKD, chronic kidney disease; HIF-PHI, hypoxia-inducible factor –prolyl hydroxylase inhibitor.\naHIF-PHIs are contraindicated in pregnancy. Please refer to the package inserts for individual compounds for speci ﬁc guidance.\nbCaution is advised in patients with hepatic impairment. HIF-PHIs are not recommended for patients with signi ﬁcant hepatic impairment. Please refer to the package inserts\nfor individual compounds for speci ﬁc guidance.\nwww.kidney-international.org summary of recommendation sta tements and practice points\nKidney International (2026) 109 (Suppl 1S), S1–S99 S23\n3.2 ESA initiation\nRecommendation 3.2.1: In people with anemia and CKD G5D receiving HD or peritoneal dialysis, we suggest\ninitiation of ESA therapy when the Hb concentration is £9.0–10.0 g/dl ( £90–100 g/l)\n(2D).\nRecommendation 3.2.2: In people with CKD not receiving dialysis, including kidney transplant recipients and\nchildren, the selection of Hb concentration at which ESA therapy is initiated should\nconsider the presence of symptoms attributable to anemia, the potential bene ﬁts of\nhigher Hb concentration, and the potential harms of RBC transfusions or ESA therapy\n(2D).\n3.3 ESA maintenance therapy\nRecommendation 3.3.1: In adults with anemia and CKD treated with ESAs, we recommend targeting the Hb\nlevel to below 11.5 g/dl (115 g/l) ( 1D).\nPractice Point 3.3.1: For adults and children with anemia and CKD, selection of the Hb target for ESA maintenance\ntherapy should be individualized, considering potential bene ﬁts (e.g., improvement in quality of\nlife, school attendance/performance, and avoidance of RBC transfusion) and potential harms.\n3.4 ESA dosing, route of administration, and frequency of administration and monitoring\n3.4.1 ESA dosing\nPractice Point 3.4.1.1: In people with anemia and CKD treated with ESAs, the initial ESA dose should be determined by\nthe person ’s Hb concentration, body weight, and clinical circumstances ( Table 7 ).\nTable 7 | Dosing of ESAs\nESA Initial dose Dose adjustment a\nEpoetin alfa and beta CKD not receiving dialysis: w50 U/kg once or twice weekly\n(some use up to 100 U/kg once every 2 wk) (may also\nround to a convenient dose in units, such as 4000 or\n10,000 U, using the lower dose range once or twice\nweekly and a higher dose range every 2 wk)\nCKD not receiving dialysis: Increase or decrease the dose\nand/or dosing frequency as needed (generally not given\nmore than once weekly)\nCKD G5D: 50 –100 U/kg 3 times weekly (may round to a\nconvenient dose in units)\nCKD G5D: Increase the dose by 25 U/kg/dose if Hb rise is\n<1.0 g/dl ( <10 g/l) after 4 wk. Decrease the dose by 10 –\n25 U/kg/dose if Hb rise is >2 g/dl ( >20 g/l) in 4 wk\nErythropoietin\nbiosimilars\nProduct names and doses vary by region (refer to individual product information)\nDarbepoetin CKD not receiving dialysis: 0.45\nmg/kg weekly or 40 –100 mg\nevery 2 –4w k\nCKD not receiving dialysis: Increase or decrease the dose\nand/or dosing frequency as needed (generally not given\nmore than once weekly)\nCKD G5D: 0.45\nmg/kg weekly or 0.75 mg/kg every 2 wk (may\nround to convenient dose: 25, 40, 60, 100, 150, or 200 mg;\n300 and 500 mg also available)\nCKD G5D: Increase the dose by 25% if Hb rise is <1.0 g/dl\n(<10 g/l) after 4 wk. Decrease the dose by 25% if Hb rise\nis >2 g/dl ( >20 g/l) in 4 wk\nMethyl polyethylene\nglycol–epoetin beta\nCKD not receiving dialysis: 0.6 mg/kg or 50 –120 mg every\n2 wk, or 1.5 mg/kg or 120 –200 mg/kg every month\nCKD not receiving dialysis: Increase or decrease the dose\nand/or dosing frequency as needed (generally not given\nmore than once every 2 wk)\nCKD G5D: 0.6\nmg/kg every 2 wk (may round to a\nconvenient dose)\nCKD G5D: Increase the dose by 30 –50 mg/dose if Hb rise is\n<1.0 g/dl ( <10 g/l) in 4 wk. Decrease the dose by 30 –50\nmg/dose if Hb rise is >2 g/dl ( >20 g/l) in 4 wk\nCKD, chronic kidney disease; CKD G5D, CKD G5 receiving dialysis; ESA, erythropoiesis-stimulating agent; Hb, hemoglobin.\naRefer to product labeling or dialysis facility protocols for other details of dosing and conversion from an ESA. In general, weight-based dosing is us ed for children.\nsummary of recommendation sta tements and practice points www.kidney-international.org\nS24 Kidney International (2026) 109 (Suppl 1S), S1–S99\nPractice Point 3.4.1.2: In people with anemia and CKD treated with ESAs, avoid adjusting the dose of the ESA more\nfrequently than once every 4 weeks. The exception is when Hb increases by >1.0 g/dl (>10 g/l) in 2 –\n4 weeks after the initiation of therapy, at which time the dose should be reduced by 25% –50%.\nPractice Point 3.4.1.3: In people with anemia and CKD treated with ESAs, administer ESAs with the lowest dose possible\nthat achieves and maintains treatment goals.\n3.4.2 ESA route of administration\nPractice Point 3.4.2.1: In adults and children with anemia and CKD G5HD treated with ESAs, choose the ESA admin-\nistration route (i.v. vs. subcutaneous) based on patient preferences, local practices, and costs.\nPractice Point 3.4.2.2: In adults and children with anemia and CKD not receiving dialysis, those with CKD G5PD, or\nkidney transplant recipients receiving ESA therapy, administer ESA via the subcutaneous route.\n3.4.3 Frequency of administration and monitoring of ESAs\nPractice Point 3.4.3.1: In people with CKD G5D or CKD not receiving dialysis, individualize the frequency of ESA\nadministration based on patient preferences and",
+        "…(생략)"
+      ]
+    },
+    {
+      "heading": "2-adrenoreceptor agonist",
+      "level": 2,
+      "paragraphs": [
+        "bronchodilator with nebulizer\n• ADMIT\n• AVOID future use of i.v. iron\nSTOP infusion\n• Observe\n• Retrial after steroid or oral H\n1\nblocker (1 hr after treatment)\n• Restart if well at 25%–50%\nrate; if recurs, stop\nSTOP infusion\n• Give i.v. fluids\n• i.v. steroid 100 mg\nhydrocortisone\n• H\n1 blocker\n• Restart if well at 25%–50%\nrate; if recurs, stop\nFigure 7 | Suggested management of reactions to intravenous (i.v.) iron. H1, histamine type 1; IMI, intramuscular injection; IVI, intravenous\ninfusion.\nwww.kidney-international.org chapter 2\nKidney International (2026) 109 (Suppl 1S), S1–S99 S47\nResearch recommendations\n/C15 Adequately powered pragmatic RCTs are needed to assess\nthe bene ﬁts, harms, and costs of the following:\n/C15 A proactive high-dose i.v. iron regimen, such as used in\nthe PIVOTAL trial, in people with CKD not receiving HD.\n/C15 Different protocolized iron dosing regimens with a higher\niron dose comparator than the reactive arm used in the\nPIVOTAL trial in people with CKD G5HD. For example,\nrandomization of participants to withholding iron if\nferritin $700 ng/ml ( $700\nmg/l) or TSAT $40% versus\nwithholding iron if ferritin $500 ng/ml ( $500 mg/l) or\nTSAT $30%.\n/C15 Even higher ferritin concentrations and TSAT targets in\nboth people with CKD not receiving HD and those with\nCKD G5HD.\n/C15 Iron treatment in people with CKD treated with HIF-PHIs.\n/C15 Iron treatment in people with CKD with iron de ﬁciency\nin the absence of anemia.\n/C15 Newly available oral iron compounds compared with\ntraditional oral and i.v. iron compounds in people with\nCKD not receiving dialysis.\n/C15 Alternate-day versus once-daily oral iron administration\nin people with CKD not receiving dialysis.\n/C15 Trials should assess at least a core outcome set considered\ncritical for decision-making, such as mortality, MACE,\nvascular access outcome, patient-reported outcomes, and\nexercise capacity.\n195 Additional outcomes of interest include\ncardiac function, skeletal muscle function, gut microbiome,\nand the immune system.\n/C15 Future studies should also prioritize patient-focused\ntherapy to better tailor treatment decisions based on\nindividual patient characteristics (e.g., phenotype and\ngenotype) rather than only on population Hb and TSAT\nvalues.\n196\n/C15 Studies are needed to evaluate the prevalence of iron\noverload in people with CKD on iron therapy, how it\nshould be detected, and what thresholds are associated with\ntoxicity. They should consider novel biomarkers or imaging\ntechniques.\n/C15 Future studies should investigate the effectiveness of\ndifferent dosing schedules of oral and i.v. iron formulations\nin pregnant women with anemia and CKD.\nchapter 2 www.kidney-international.org\nS48 Kidney International (2026) 109 (Suppl 1S), S1–S99\nChapter 3: Use of erythropoiesis-stimulating agents,\nhypoxia-inducible factor –prolyl hydroxylase\ninhibitors, and other agents to treat anemia in people\nwith chronic kidney disease\n3.1 Treatment initiation\nPractice Point 3.1.1: In people with anemia and CKD\n(whether receiving dialysis or not), the decision to use\nerythropoiesis-stimulating agents (ESAs) or hypoxia-\ninducible factor –prolyl hydroxylase inhibitors (HIF-PHIs)\nto raise Hb should be made through a shared decision-\nmaking process, considering each individual ’s symptoms,\npotential for harm from red blood cell (RBC) transfusions,\nand potential risk of adverse events (e.g., stroke, cardio-\nvascular event, and cancer).\nTreatment of anemia with ESAs or HIF-PHIs improves\nsymptoms and reduces RBC transfusions as compared with\nno treatment. However, there is no evidence that such\ntreatment improves mortality or cardiovascular outcomes in\npeople with CKD with or without receiving dialysis.\nMoreover, the use of ESAs to target higher Hb levels has\nbeen associated with harm, and HIF-PHIs have not been\nshown to be safer than ESAs. Therefore, people with anemia\nand CKD should be informed about the risks and bene ﬁts of\nsuch treatment, aiming to facilitate a decision that is\nconsistent with their values and preferences. This shared\ndecision-making should occur at the time of treatment\ninitiation and periodically thereafter (e.g., after major\nhealth-related events such as hospitalization, vascular access\nthrombosis, cardiovascular or thromboembolic event, or\nnew malignancy).\nPractice Point 3.1.2: In people with anemia and CKD,\naddress all correctable causes of anemia, including iron\ndeﬁciency, prior to the initiation of treatment with an ESA\nor a HIF-PHI ( Figure 8 ).\nInfection and/or\ninflammation\nMalignancy\nHemodialysis-related\nblood loss\nInadequate dialysis\nNonadherence\nHypothyroidism\nHyperparathyroidism\nGI blood loss\nMalnutrition\nIron deficiency\nB12/folate deficiency\nBone marrow dysfunction\n(pure red cell aplasia,\nmyeloplastic disorders,\ninfiltration, fibrosis)\nHemolysis\nFigure 8 | Potentially reversible causes of anemia in chronic kidney disease in addition to decreased erythropoietin production. GI,\ngastrointestinal.\nwww.kidney-international.org chapter 3\nKidney International (2026) 109 (Suppl 1S), S1–S99 S49\nRecommendation 3.1.1: In people with anemia and\nCKD in whom correctable causes of anemia have\nbeen addressed, we suggest using an ESA rather\nthan a HIF-PHI as ﬁrst-line treatment of anemia ( 2D).\nThis recommendation places a higher value on the well-\ndocumented bene ﬁts and risks of ESA treatment and a lower\nvalue on the putative advantages of HIF-PHIs, such as oral\nroute of administration. Although head-to-head RCTs revealed\nnoninferiority of HIF-PHIs versus ESAs for ef ﬁcacy treating\nanemia, some studies suggested a higher risk of MACE and\nvascular access thrombosis with HIF-PHIs compared with\nESAs, at least in some CKD populations and for some HIF-PHI\nagents. Also, the long-term risks and bene ﬁts of HIF-PHIs in\nthe broader population of people treated outside clinical trials\nare unknown .\nKey information\nBalance of bene ﬁts and harms. ESAs increase Hb compared\nwith placebo in people with anemia and CKD regardless of\ndialysis status. HIF-PHIs increase Hb compared with placebo\nin people with anemia and CKD G5 receiving dialysis\n(G5D)\n197–201 and those with CKD not receiving dialysis. 202–211\nHead-to-head studies of HIF-PHIs compared with ESAs show\ngenerally similar efﬁcacy in people with CKD G5HD212–219 and\nwith CKD not receiving dialysis. 218,220–224 Among people with\nCKD G5D, there may be little or no difference in mortality,\nMACE, and other important clinical outcomes for HIF-PHIs\nversus ESAs, but there remains a high degree of uncertainty\nabout the comparative side-effect pro ﬁles ( Supplementary\nT ables S12–S22). Among people with CKD not receiving\ndialysis, there is even more uncertainty about comparative\nsafety, with some HIF-PHIs possibly associated with a higher\nrisk of MACE and vascular access thrombosis than ESAs\n(Supplementary T ables S23–S31).\n218,223,225 Individual studies\nand meta-analyses have not detected superiority of HIF-PHIs\nas compared with ESAs for any clinically important outcome,\nand the long-term risks and bene ﬁts of HIF-PHIs are\nuncertain in the broader population of people treated outside\nclinical trials.\n226–230 For balance, these studies do not\ndemonstrate that HIF-PHIs are safer than ESAs, and some\nHIF-PHIs may be associated with more MACE and other\nadverse events as compared with ESAs, particularly in people\nwith CKD not receiving dialysis. Furthermore, the long-term\nrisks and bene ﬁts of HIF-PHIs in any CKD population are\nnot yet known. Daprodustat and vadadustat were rejected by\nthe U.S. Food and Drug Administration (FDA) for use in\npeople with CKD not receiving dialysis, with approval\ngranted for those with CKD G5D after 3 or 4 months on\ndialysis, with a boxed warning regarding the increased risks\nof thrombotic and other cardiovascular events. Daprodustat\nwas later withdrawn from the U.S. market by the\nmanufacturer. Roxadustat was approved by the European\nMedicines Agency (EMA) for people with CKD not receiving\ndialysis and those with CKD G5D, but it w",
+        "…(생략)"
+      ]
+    },
+    {
+      "heading": "Wong MMY, Tu C, Li Y, et al. Anemia and iron de ﬁciency among chronic",
+      "level": 2,
+      "paragraphs": [
+        "kidney disease stages 3-5ND patients in the Chronic Kidney Disease\nOutcomes and Practice Patterns Study: often unmeasured, variably\ntreated. Clin Kidney J . 2020;13:613 –624."
+      ]
+    },
+    {
+      "heading": "Moreno F, Lopez Gomez JM, Sanz-Guajardo D, et al. Spanish Cooperative",
+      "level": 2,
+      "paragraphs": [
+        "Renal Patients Quality of Life Study Group. Quality of life in dialysis\npatients: a Spanish multicentre study. Nephrol Dial Transplant .\n1996;11(suppl 2):125 –129."
+      ]
+    },
+    {
+      "heading": "van Haalen H, Jackson J, Spinowitz B, et al. Impact of chronic kidney",
+      "level": 2,
+      "paragraphs": [
+        "disease and anemia on health-related quality of life and work\nproductivity: analysis of multinational real-world data. BMC Nephrol .\n2020;21:88."
+      ]
+    },
+    {
+      "heading": "Astor BC, Coresh J, Heiss G, et al. Kidney function and anemia as risk",
+      "level": 2,
+      "paragraphs": [
+        "factors for coronary heart disease and mortality: the Atherosclerosis\nRisk in Communities (ARIC) Study. Am Heart J . 2006;151:492 –500."
+      ]
+    },
+    {
+      "heading": "Lamerato L, James G, van Haalen H, et al. Epidemiology and outcomes in",
+      "level": 2,
+      "paragraphs": [
+        "patients with anemia of CKD not on dialysis from a large US healthcare\nsystem database: a retrospective observational study. BMC Nephrol .\n2022;23:166."
+      ]
+    },
+    {
+      "heading": "Al-Ahmad A, Rand WM, Manjunath G, et al. Reduced kidney function and",
+      "level": 2,
+      "paragraphs": [
+        "anemia as risk factors for mortality in patients with left ventricular\ndysfunction. J Am Coll Cardiol . 2001;38:955 –962."
+      ]
+    },
+    {
+      "heading": "Kovesdy CP, Trivedi BK, Kalantar-Zadeh K, et al. Association of anemia",
+      "level": 2,
+      "paragraphs": [
+        "with outcomes in men with moderate and severe chronic kidney\ndisease. Kidney Int . 2006;69:560 –564.\n8. Thorp ML, Johnson ES, Yang X, et al. Effect of anaemia on mortality,\ncardiovascular hospitalizations and end-stage renal disease among\npatients with chronic kidney disease. Nephrology (Carlton) . 2009;14:\n240–246."
+      ]
+    },
+    {
+      "heading": "Nissenson AR, Wade S, Goodnough T, et al. Economic burden of anemia",
+      "level": 2,
+      "paragraphs": [
+        "in an insured population. J Manag Care Pharm . 2005;11:565 –574."
+      ]
+    },
+    {
+      "heading": "Levin A, Thompson CR, Ethier J, et al. Left ventricular mass index increase",
+      "level": 2,
+      "paragraphs": [
+        "in early renal disease: impact of decline in hemoglobin. Am J Kidney Dis .\n1999;34:125–134."
+      ]
+    },
+    {
+      "heading": "Kurella Tamura M, Vittinghoff E, Yang J, et al. Anemia and risk for",
+      "level": 2,
+      "paragraphs": [
+        "cognitive decline in chronic kidney disease. BMC Nephrol . 2016;17:13."
+      ]
+    },
+    {
+      "heading": "Koyama AK, Nee R, Yu W, et al. Role of anemia in dementia risk among",
+      "level": 2,
+      "paragraphs": [
+        "veterans with incident CKD. Am J Kidney Dis . 2023;82:706 –714."
+      ]
+    },
+    {
+      "heading": "He J, Shlipak M, Anderson A, et al. Risk factors for heart failure in patients",
+      "level": 2,
+      "paragraphs": [
+        "with chronic kidney disease: the CRIC (Chronic Renal Insuf ﬁciency\nCohort) Study. J Am Heart Assoc . 2017;6:e005336."
+      ]
+    },
+    {
+      "heading": "Vinke JSJ, Wouters H, Stam SP, et al. Decreased haemoglobin levels are",
+      "level": 2,
+      "paragraphs": [
+        "associated with lower muscle mass and strength in kidney transplant\nrecipients. J Cachexia Sarcopenia Muscle . 2022;13:2044 –2053."
+      ]
+    },
+    {
+      "heading": "World Health Organization. Nutritional anaemias: report of a WHO",
+      "level": 2,
+      "paragraphs": [
+        "scientiﬁc group. World Health Organ Tech Rep Ser . 1968;405:5 –37."
+      ]
+    },
+    {
+      "heading": "Farrington DK, Sang Y, Grams ME, et al. Anemia prevalence, type, and",
+      "level": 2,
+      "paragraphs": [
+        "associated risks in a cohort of 5.0 million insured patients in the\nUnited States by level of kidney function. Am J Kidney Dis . 2023;81:\n201–209.e201."
+      ]
+    },
+    {
+      "heading": "Kovesdy CP, Davis JR, Duling I, et al. Prevalence of anaemia in adults with",
+      "level": 2,
+      "paragraphs": [
+        "chronic kidney disease in a representative sample of the United States\npopulation: analysis of the 1999-2018 National Health and Nutrition\nExamination Survey. Clin Kidney J . 2023;16:303 –311."
+      ]
+    },
+    {
+      "heading": "Staples AO, Wong CS, Smith JM, et al. Anemia and risk of hospitalization",
+      "level": 2,
+      "paragraphs": [
+        "in pediatric chronic kidney disease. Clin J Am Soc Nephrol . 2009;4:48–56."
+      ]
+    },
+    {
+      "heading": "Minutolo R, Grandaliano G, Di Rienzo P, et al. Prevalence, incidence, and",
+      "level": 2,
+      "paragraphs": [
+        "treatment of anaemia in patients with non-dialysis-dependent chronic\nkidney disease: ﬁndings from a retrospective real-world study in Italy.\nJ Nephrol . 2023;36:347 –357."
+      ]
+    },
+    {
+      "heading": "Kimura T, Snijder R, Nozaki K. Diagnosis patterns of CKD and anemia in",
+      "level": 2,
+      "paragraphs": [
+        "the Japanese population. Kidney Int Rep . 2020;5:694 –705."
+      ]
+    },
+    {
+      "heading": "Cases-Amenos A, Martinez-Castelao A, Fort-Ros J, et al. Prevalence of",
+      "level": 2,
+      "paragraphs": [
+        "anaemia and its clinical management in patients with stages 3-5\nchronic kidney disease not on dialysis in Catalonia: MICENAS I study.\nNefrologia. 2014;34:189 –198."
+      ]
+    },
+    {
+      "heading": "Nalado AM, Mahlangu JN, Waziri B, et al. Ethnic prevalence of anemia",
+      "level": 2,
+      "paragraphs": [
+        "and predictors of anemia among chronic kidney disease patients at a\ntertiary hospital in Johannesburg, South Africa. Int J Nephrol Renovasc\nDis. 2019;12:19 –32."
+      ]
+    },
+    {
+      "heading": "Awan AA, Walther CP, Richardson PA, et al. Prevalence, correlates and",
+      "level": 2,
+      "paragraphs": [
+        "outcomes of absolute and functional iron de ﬁciency anemia in\nnondialysis-dependent chronic kidney disease. Nephrol Dial Transplant .\n2021;36:129–136."
+      ]
+    },
+    {
+      "heading": "Minutolo R, Locatelli F, Gallieni M, et al. Anaemia management in non-",
+      "level": 2,
+      "paragraphs": [
+        "dialysis chronic kidney disease (CKD) patients: a multicentre\nprospective study in renal clinics. Nephrol Dial Transplant . 2013;28:\n3035–3045."
+      ]
+    },
+    {
+      "heading": "United States Renal Data System. 2017 USRDS Annual Data Report:",
+      "level": 2,
+      "paragraphs": [
+        "Epidemiology of Kidney Disease in the United States . National Institutes\nof Health, National Institute of Diabetes and Digestive and Kidney\nDiseases; 2017."
+      ]
+    },
+    {
+      "heading": "Taderegew MM, Wondie A, Terefe TF, et al. Anemia and its predictors",
+      "level": 2,
+      "paragraphs": [
+        "among chronic kidney disease patients in Sub-Saharan African countries:\na systematic review and meta-analysis. PLoS One. 2023;18:e0280817."
+      ]
+    },
+    {
+      "heading": "Sofue T, Nakagawa N, Kanda E, et al. Prevalence of anemia in patients",
+      "level": 2,
+      "paragraphs": [
+        "with chronic kidney disease in Japan: a nationwide, cross-sectional\ncohort study using data from the Japan Chronic Kidney Disease\nDatabase (J-CKD-DB). PLoS One . 2020;15:e0236132."
+      ]
+    },
+    {
+      "heading": "Schechter A, Gafter-Gvili A, Shepshelovich D, et al. Post renal transplant",
+      "level": 2,
+      "paragraphs": [
+        "anemia: severity, causes and their association with graft and patient\nsurvival. BMC Nephrol . 2019;20:51.\n29. Babitt JL, Lin HY. Mechanisms of anemia in CKD. J Am Soc Nephrol .\n2012;23:1631–1634."
+      ]
+    },
+    {
+      "heading": "Koury MJ, Haase VH. Anaemia in kidney disease: harnessing hypoxia",
+      "level": 2,
+      "paragraphs": [
+        "responses for therapy. Nat Rev Nephrol . 2015;11:394 –410."
+      ]
+    },
+    {
+      "heading": "Gafter-Gvili A, Schechter A, Rozen-Zvi B. Iron de ﬁciency anemia in",
+      "level": 2,
+      "paragraphs": [
+        "chronic kidney disease. Acta Haematol . 2019;142:44 –50."
+      ]
+    },
+    {
+      "heading": "Spinowitz B, Pecoits-Filho R, Winkelmayer WC, et al. Economic and",
+      "level": 2,
+      "paragraphs": [
+        "quality of life burden of anemia on patients with CKD on dialysis: a\nsystematic review. J Med Econ . 2019;22:593 –604."
+      ]
+    },
+    {
+      "heading": "Seikaly MG, Salhab N, Gipson D, et al. Stature in children with chronic",
+      "level": 2,
+      "paragraphs": [
+        "kidney disease: analysis of NAPRTCS database. Pediatr Nephrol .\n2006;21:793–799."
+      ]
+    },
+    {
+      "heading": "Slickers J, Duquette P, Hooper S, et al. Clinical predictors of",
+      "level": 2,
+      "paragraphs": [
+        "neurocognitive de ﬁcits in children with chronic kidney disease. Pediatr\nNephrol. 2007;22:565 –572."
+      ]
+    },
+    {
+      "heading": "Elliott S, Tomita D, Endre Z. Erythropoiesis stimulating agents and reno-",
+      "level": 2,
+      "paragraphs": [
+        "protection: a meta-analysis. BMC Nephrol . 2017;18:14."
+      ]
+    },
+    {
+      "heading": "Habas E Sr, Al Adab A, Arryes M, et al. Anemia and hypoxia impact on",
+      "level": 2,
+      "paragraphs": [
+        "chronic kidney disease onset and progression: review and updates.\nCureus. 2023;15:e46737.\n37. Iseki K, Kohagura K. Anemia as a risk factor for chronic kidney disease.\nKidney Int Suppl . 2007;107:S4 –S9."
+      ]
+    },
+    {
+      "heading": "Mohanram A, Zhang Z, Shahinfar S, et al. Anemia and end-stage renal",
+      "level": 2,
+      "paragraphs": [
+        "disease in patients with type 2 diabetes and nephropathy. Kidney Int .\n2004;66:1131–1138."
+      ]
+    },
+    {
+      "heading": "Kawada N, Moriyama T, Ichimaru N, et al. Negative effects of anemia on",
+      "level": 2,
+      "paragraphs": [
+        "quality of life and its improvement by complete correction of anemia by\nadministration of recombinant human erythropoietin in posttransplant\npatients. Clin Exp Nephrol . 2009;13:355 –360."
+      ]
+    },
+    {
+      "heading": "Molina M, Sorolla C, Samso E, et al. Quality of life in long-term renal",
+      "level": 2,
+      "paragraphs": [
+        "transplant patients: a controversial subject. Transplant Proc . 2022;54:\n91–93."
+      ]
+    },
+    {
+      "heading": "Pfeffer MA, Burdmann EA, Chen CY, et al. A trial of darbepoetin alfa in",
+      "level": 2,
+      "paragraphs": [
+        "type 2 diabetes and chronic kidney disease. N Engl J Med . 2009;361:\n2019–2032.\n42.\nEisenga MF, Minovic I, Berger SP, et al. Iron de ﬁciency, anemia, and\nmortality in renal transplant recipients. Transpl Int . 2016;29:1176 –1183."
+      ]
+    },
+    {
+      "heading": "Guedes M, Muenz DG, Zee J, et al. Serum biomarkers of iron stores are",
+      "level": 2,
+      "paragraphs": [
+        "associated with increased risk of all-cause mortality and cardiovascular\nevents in nondialysis CKD patients, with or without anemia. J Am Soc\nNephrol. 2021;32:2020 –2030."
+      ]
+    },
+    {
+      "heading": "Bullock GC, Delehanty LL, Talbot AL, et al. Iron control of erythroid",
+      "level": 2,
+      "paragraphs": [
+        "development by a novel aconitase-associated regulatory pathway.\nBlood. 2010;116:97 –108.\nwww.kidney-international.org references\nKidney International (2026) 109 (Suppl 1S), S1–S99 S87"
+      ]
+    },
+    {
+      "heading": "Khalil S, Delehanty L, Grado S, et al. Iron modulation of erythropoiesis is",
+      "level": 2,
+      "paragraphs": [
+        "associated with Scribble-mediated control of the erythropoietin\nreceptor. J Exp Med . 2018;215:661 –679."
+      ]
+    },
+    {
+      "heading": "Khalil S, Holy M, Grado S, et al. A specialized pathway for erythroid iron",
+      "level": 2,
+      "paragraphs": [
+        "delivery through lysosomal traf ﬁcking of transferrin receptor 2. Blood\nAdv. 2017;1:1181 –1194."
+      ]
+    },
+    {
+      "heading": "Richardson CL, Delehanty LL, Bullock GC, et al. Isocitrate ameliorates",
+      "level": 2,
+      "paragraphs": [
+        "anemia by suppressing the erythroid iron restriction response. J Clin\nInvest. 2013;123:3614 –3623."
+      ]
+    },
+    {
+      "heading": "Talbot AL, Bullock GC, Delehanty LL, et al. Aconitase regulation of",
+      "level": 2,
+      "paragraphs": [
+        "erythropoiesis correlates with a novel licensing function in\nerythropoietin-induced ERK signaling. PLoS One . 2011;6:e23850."
+      ]
+    },
+    {
+      "heading": "Stancu S, Barsan L, Stanciu A, et al. Can the response to iron therapy be",
+      "level": 2,
+      "paragraphs": [
+        "predicted in anemic nondialysis patients with chronic kidney disease?\nClin J Am Soc Nephrol . 2010;5:409 –416."
+      ]
+    },
+    {
+      "heading": "Mast AE, Blinder MA, Gronowski AM, et al. Clinical utility of the soluble",
+      "level": 2,
+      "paragraphs": [
+        "transferrin receptor and comparison with serum ferritin in several\npopulations. Clin Chem . 1998;44:45 –51.\n51. Coyne D. Iron indices: what do they really mean? Kidney Int Suppl .\n2006;101:S4–S8."
+      ]
+    },
+    {
+      "heading": "Cho ME, Hansen JL, Peters CB, et al. An increased mortality risk is",
+      "level": 2,
+      "paragraphs": [
+        "associated with abnormal iron status in diabetic and non-diabetic\nveterans with predialysis chronic kidney disease. Kidney Int . 2019;96:\n750–760."
+      ]
+    },
+    {
+      "heading": "Eisenga MF, Nolte IM, van der Meer P, et al. Association of different iron",
+      "level": 2,
+      "paragraphs": [
+        "deﬁciency cutoffs with adverse outcomes in chronic kidney disease. BMC\nNephrol. 2018;19:225."
+      ]
+    },
+    {
+      "heading": "Grote Beverborg N, Klip IT, Meijers WC, et al. De ﬁnition of iron de ﬁciency",
+      "level": 2,
+      "paragraphs": [
+        "based on the gold standard of bone marrow iron staining in heart failure\npatients. Circ Heart Fail . 2018;11:e004519."
+      ]
+    },
+    {
+      "heading": "Besarab A, Drueke TB. The problem with transferrin saturation as an",
+      "level": 2,
+      "paragraphs": [
+        "indicator of iron ’sufﬁciency’ in chronic kidney disease. Nephrol Dial\nTransplant. 2021;36:1377 –1383."
+      ]
+    },
+    {
+      "heading": "Fishbane S, Pollack S, Feldman HI, et al. Iron indices in chronic kidney",
+      "level": 2,
+      "paragraphs": [
+        "disease in the National Health and Nutritional Examination Survey\n1988-2004. Clin J Am Soc Nephrol . 2009;4:57 –61."
+      ]
+    },
+    {
+      "heading": "Iimori S, Naito S, Noda Y, et al. Anaemia management and mortality risk",
+      "level": 2,
+      "paragraphs": [
+        "in newly visiting patients with chronic kidney disease in Japan: the CKD-\nROUTE study. Nephrology (Carlton) . 2015;20:601 –608."
+      ]
+    },
+    {
+      "heading": "United States Renal Data System. 2018 USRDS Annual Data Report:",
+      "level": 2,
+      "paragraphs": [
+        "Epidemiology of Kidney Disease in the United States . National Institutes\nof Health, National Institute of Diabetes and Digestive and Kidney\nDiseases; 2018."
+      ]
+    },
+    {
+      "heading": "Hamano T, Fujii N, Hayashi T, et al. Thresholds of iron markers for iron",
+      "level": 2,
+      "paragraphs": [
+        "deﬁciency erythropoiesis- ﬁnding of the Japanese nationwide dialysis\nregistry. Kidney Int Suppl (2011) . 2015;(5):23 –32."
+      ]
+    },
+    {
+      "heading": "Ayerdem G, van Hassel G, Vinke JSJ, et al. Iron de ﬁciency, with and",
+      "level": 2,
+      "paragraphs": [
+        "without anaemia, across strata of kidney function in kidney transplant\nrecipients. Nephrol Dial Transplant . 2021;36:2342 –2344."
+      ]
+    },
+    {
+      "heading": "Lorenz M, Kletzmayr J, Perschl A, et al. Anemia and iron de ﬁciencies",
+      "level": 2,
+      "paragraphs": [
+        "among long-term renal transplant recipients. J Am Soc Nephrol .\n2002;13:794–797."
+      ]
+    },
+    {
+      "heading": "Vinke JSJ, Francke MI, Eisenga MF, et al. Iron de ﬁciency after kidney",
+      "level": 2,
+      "paragraphs": [
+        "transplantation. Nephrol Dial Transplant . 2021;36:1976 –1985."
+      ]
+    },
+    {
+      "heading": "Besarab A, Ayyoub F. Anemia in renal disease. In: Schrier RW, ed. Diseases",
+      "level": 2,
+      "paragraphs": [
+        "of the Kidney and Urinary Tract . 8th ed. Lippincott Williams & Wilkins;\n2007:2406–2430."
+      ]
+    },
+    {
+      "heading": "Yang JY, Lee TC, Montez-Rath ME, et al. Trends in acute nonvariceal",
+      "level": 2,
+      "paragraphs": [
+        "upper gastrointestinal bleeding in dialysis patients. J Am Soc Nephrol .\n2012;23:495–506."
+      ]
+    },
+    {
+      "heading": "Douwes RM, Vinke JSJ, Gomes-Neto AW, et al. Type of proton-pump",
+      "level": 2,
+      "paragraphs": [
+        "inhibitor and risk of iron de ﬁciency in kidney transplant recipients —\nresults from the TransplantLines Biobank and Cohort Study. Transpl\nInt. 2021;34:2305 –2316.\n66. Pasricha SR, Tye-Din J, Muckenthaler MU, et al. Iron de ﬁciency. Lancet.\n2021;397:233–248."
+      ]
+    },
+    {
+      "heading": "Nemeth E, Tuttle MS, Powelson J, et al. Hepcidin regulates cellular iron",
+      "level": 2,
+      "paragraphs": [
+        "efﬂux by binding to ferroportin and inducing its internalization.\nScience. 2004;306:2090 –2093."
+      ]
+    },
+    {
+      "heading": "Girelli D, Nemeth E, Swinkels DW. Hepcidin in the diagnosis of iron",
+      "level": 2,
+      "paragraphs": [
+        "disorders.\nBlood. 2016;127:2809 –2813."
+      ]
+    },
+    {
+      "heading": "Zaritsky J, Young B, Wang HJ, et al. Hepcidin —a potential novel",
+      "level": 2,
+      "paragraphs": [
+        "biomarker for iron status in chronic kidney disease. Clin J Am Soc\nNephrol. 2009;4:1051 –1056."
+      ]
+    },
+    {
+      "heading": "Colucci S, Pagani A, Pettinato M, et al. The immunophilin FKBP12 inhibits",
+      "level": 2,
+      "paragraphs": [
+        "hepcidin expression by binding the BMP type I receptor ALK2 in\nhepatocytes. Blood. 2017;130:2111 –2120."
+      ]
+    },
+    {
+      "heading": "Guedes M, Muenz D, Zee J, et al. Serum biomarkers of iron stores are",
+      "level": 2,
+      "paragraphs": [
+        "associated with worse physical health-related quality of life in\nnondialysis-dependent chronic kidney disease patients with or without\nanemia. Nephrol Dial Transplant . 2021;36:1694 –1703."
+      ]
+    },
+    {
+      "heading": "Kang SH, Kim BY, Son EJ, et al. Association between iron status and",
+      "level": 2,
+      "paragraphs": [
+        "survival in patients on chronic hemodialysis. Nutrients. 2023;15:2577."
+      ]
+    },
+    {
+      "heading": "Sato M, Hanafusa N, Tsuchiya K, et al. Impact of transferrin saturation on",
+      "level": 2,
+      "paragraphs": [
+        "all-cause mortality in patients on maintenance hemodialysis. Blood Purif.\n2019;48:158–166."
+      ]
+    },
+    {
+      "heading": "Koo HM, Kim CH, Doh FM, et al. The relationship of initial transferrin",
+      "level": 2,
+      "paragraphs": [
+        "saturation to cardiovascular parameters and outcomes in patients\ninitiating dialysis. PLoS One . 2014;9:e87231."
+      ]
+    },
+    {
+      "heading": "Winkelmayer WC, Lorenz M, Kramar R, et al. Percentage of hypochromic",
+      "level": 2,
+      "paragraphs": [
+        "red blood cells is an independent risk factor for mortality in kidney\ntransplant recipients. Am J Transplant . 2004;4:2075 –2081."
+      ]
+    },
+    {
+      "heading": "Vinke JSJ, Ziengs AL, Buunk AM, et al. Iron de ﬁciency and cognitive",
+      "level": 2,
+      "paragraphs": [
+        "functioning in kidney transplant recipients:ﬁndings of the TransplantLines\nBiobank and Cohort Study. Nephrol Dial Transplant. 2023;38:1719–1728."
+      ]
+    },
+    {
+      "heading": "Kremer D, Knobbe TJ, Vinke JSJ, et al. Iron de ﬁciency, anemia, and",
+      "level": 2,
+      "paragraphs": [
+        "patient-reported outcomes in kidney transplant recipients. Am J\nTransplant. 2024;24:1456 –1466."
+      ]
+    },
+    {
+      "heading": "Ko CW, Siddique SM, Patel A, et al. AGA Clinical Practice Guidelines on",
+      "level": 2,
+      "paragraphs": [
+        "the Gastrointestinal Evaluation of Iron De ﬁciency Anemia.\nGastroenterology. 2020;159:1085 –1094."
+      ]
+    },
+    {
+      "heading": "Besarab A, Chernyavskaya E, Motylev I, et al. Roxadustat (FG-4592):",
+      "level": 2,
+      "paragraphs": [
+        "correction of anemia in incident dialysis patients. J Am Soc Nephrol .\n2016;27:1225–1233."
+      ]
+    },
+    {
+      "heading": "Fudin R, Jaichenko J, Shostak A, et al. Correction of uremic iron",
+      "level": 2,
+      "paragraphs": [
+        "deﬁciency anemia in hemodialyzed patients: a prospective study.\nNephron. 1998;79:299 –305."
+      ]
+    },
+    {
+      "heading": "Fukagawa M, Kasuga H, Joseph D, et al. Ef ﬁcacy and safety of SBR759, a",
+      "level": 2,
+      "paragraphs": [
+        "novel calcium-free, iron (III)-based phosphate binder, versus placebo in\nchronic kidney disease stage V Japanese patients on maintenance\nrenal replacement therapy. Clin Exp Nephrol . 2014;18:135 –143."
+      ]
+    },
+    {
+      "heading": "Koiwa F, Terao A. Dose-response ef ﬁcacy and safety of PA21 in Japanese",
+      "level": 2,
+      "paragraphs": [
+        "hemodialysis patients with hyperphosphatemia: a randomized, placebo-\ncontrolled, double-blind, Phase II study. Clin Exp Nephrol . 2017;21:513 –\n522."
+      ]
+    },
+    {
+      "heading": "Lee CT, Wu IW, Chiang SS, et al. Effect of oral ferric citrate on serum",
+      "level": 2,
+      "paragraphs": [
+        "phosphorus in hemodialysis patients: multicenter, randomized,\ndouble-blind, placebo-controlled study. J Nephrol . 2015;28:105 –113."
+      ]
+    },
+    {
+      "heading": "Markowitz GS, Kahn GA, Feingold RE, et al. An evaluation of the",
+      "level": 2,
+      "paragraphs": [
+        "effectiveness of oral iron therapy in hemodialysis patients receiving\nrecombinant human erythropoietin. Clin Nephrol . 1997;48:34 –40."
+      ]
+    },
+    {
+      "heading": "Sampson M, Faria N, Powell JJ, et al. Ef ﬁcacy and safety of PT20, an iron-",
+      "level": 2,
+      "paragraphs": [
+        "based phosphate binder, for the treatment of hyperphosphataemia: a\nrandomized, double-blind, placebo-controlled, dose-ranging, Phase IIb\nstudy in patients with haemodialysis-dependent chronic kidney\ndisease. Nephrol Dial Transplant . 2021;36:1399 –1407."
+      ]
+    },
+    {
+      "heading": "Yokoyama K, Hirakata H, Akiba T, et al. Effect of oral JTT-751 (ferric",
+      "level": 2,
+      "paragraphs": [
+        "citrate) on hyperphosphatemia in hemodialysis patients: results of a\nrandomized, double-blind, placebo-controlled trial. Am J Nephrol .\n2012;36:478–487."
+      ]
+    },
+    {
+      "heading": "Abdul Gafor AH, Subramaniam R, Hadi F, et al. The role of reticulocyte",
+      "level": 2,
+      "paragraphs": [
+        "hemoglobin content in the management of iron de ﬁciency anemia in\npatients on hemodialysis. Nephro-Urol Mon . 2018;10:e65629."
+      ]
+    },
+    {
+      "heading": "Charytan C, Bernardo MV, Koch TA, et al. Intravenous ferric",
+      "level": 2,
+      "paragraphs": [
+        "carboxymaltose versus standard medical care in the treatment of iron\ndeﬁciency anemia in patients with chronic kidney disease: a\nrandomized, active-controlled, multi-center study. Nephrol Dial\nTransplant. 2013;28:953 –964."
+      ]
+    },
+    {
+      "heading": "Coyne DW, Kapoian T, Suki W, et al. Ferric gluconate is highly ef ﬁcacious",
+      "level": 2,
+      "paragraphs": [
+        "in anemic hemodialysis patients with high serum ferritin and low\ntransferrin saturation: results of the Dialysis Patients ’ Response to IV\nIron with Elevated Ferritin (DRIVE) Study. J Am Soc Nephrol . 2007;18:\n975–984."
+      ]
+    },
+    {
+      "heading": "Deng Y, Wu J, Jia Q. Ef ﬁcacy of intravenous iron sucrose in hemodialysis",
+      "level": 2,
+      "paragraphs": [
+        "patients with restless legs syndrome (RLS): a randomized, placebo-\ncontrolled study. Med Sci Monit . 2017;23:1254 –1260."
+      ]
+    },
+    {
+      "heading": "Fishbane SN, Singh AK, Cournoyer SH, et al. Ferric pyrophosphate citrate",
+      "level": 2,
+      "paragraphs": [
+        "(Triferic) administration via the dialysate maintains hemoglobin and iron\nreferences www.kidney-international.org\nS88 Kidney International (2026) 109 (Suppl 1S), S1–S99\nbalance in chronic hemodialysis patients. Nephrol Dial Transplant .\n2015;30:2019–2026."
+      ]
+    },
+    {
+      "heading": "Gupta A, Lin V, Guss C, et al. Ferric pyrophosphate citrate administered via",
+      "level": 2,
+      "paragraphs": [
+        "dialysate reduces erythropoiesis-stimulating agent use and maintains\nhemoglobin in hemodialysis patients. Kidney Int. 2015;88:1187–1194."
+      ]
+    },
+    {
+      "heading": "Kapoian T, O ’Mara NB, Singh AK, et al. Ferric gluconate reduces epoetin",
+      "level": 2,
+      "paragraphs": [
+        "requirements in hemodialysis patients with elevated ferritin. J Am Soc\nNephrol. 2008;19:372 –379."
+      ]
+    },
+    {
+      "heading": "Kuo KL, Hung SC, Wei YH, et al. Intravenous iron exacerbates oxidative",
+      "level": 2,
+      "paragraphs": [
+        "DNA damage in peripheral blood lymphocytes in chronic hemodialysis\npatients. J Am Soc Nephrol . 2008;19:1817 –1826."
+      ]
+    },
+    {
+      "heading": "Sloand JA, Shelly MA, Feigin A, et al. A double-blind, placebo-controlled",
+      "level": 2,
+      "paragraphs": [
+        "trial of intravenous iron dextran therapy in patients with ESRD and\nrestless legs syndrome. Am J Kidney Dis . 2004;43:663 –670."
+      ]
+    },
+    {
+      "heading": "Sonnweber T, Theurl I, Seifert M, et al. Impact of iron treatment on",
+      "level": 2,
+      "paragraphs": [
+        "immune effector function and cellular iron status of circulating\nmonocytes in dialysis patients. Nephrol Dial Transplant . 2011;26:977–987."
+      ]
+    },
+    {
+      "heading": "Weiss G, Meusburger E, Radacher G, et al. Effect of iron treatment on",
+      "level": 2,
+      "paragraphs": [
+        "circulating cytokine levels in ESRD patients receiving recombinant\nhuman erythropoietin. Kidney Int . 2003;64:572 –578."
+      ]
+    },
+    {
+      "heading": "Yin L, Chen X, Chen J, et al. [Multi-frequency low-dose intravenous iron",
+      "level": 2,
+      "paragraphs": [
+        "on oxidative stress in maintenance hemodialysis patients]. Zhong Nan\nDa Xue Xue Bao Yi Xue Ban . 2012;37:844 –848 [in Chinese]."
+      ]
+    },
+    {
+      "heading": "Besarab A, Amin N, Ahsan M, et al. Optimization of epoetin therapy with",
+      "level": 2,
+      "paragraphs": [
+        "intravenous iron therapy in hemodialysis patients. J Am Soc Nephrol .\n2000;11:530–538.\n100. Chow JSF, Rayment G, SanMiguel S, et al. Continuous versus intermittent\nintravenous iron administration in haemodialysis patients on\nerythropoietin: a randomised controlled study. Renal Soc Australas J .\n2005;1:14.\n101. DeVita MV, Frumkin D, Mittal S, et al. Targeting higher ferritin\nconcentrations with intravenous iron dextran lowers erythropoietin\nrequirement in hemodialysis patients. Clin Nephrol . 2003;60:335 –340.\n102. Jhund PS, Petrie MC, Robertson M, et al. Heart failure hospitalization in\nadults receiving hemodialysis and the effect of intravenous iron therapy.\nJACC Heart Fail . 2021;9:518 –527.\n103. Kao HH, Chen KS, Tsai CJ, et al. Clinical characteristic of parenteral iron\nsupplementation in hemodialysis patients receiving erythropoietin\ntherapy. Chang Gung Med J . 2000;23:608 –613.\n104. Macdougall IC, Bhandari S, White C, et al. Intravenous iron dosing and\ninfection risk in patients on hemodialysis: a prespeci ﬁed secondary\nanalysis of the PIVOTAL trial. J Am Soc Nephrol . 2020;31:1118\n–1127.\n105. Macdougall IC, White C, Anker SD, et al. Intravenous iron in patients\nundergoing maintenance hemodialysis. N Engl J Med . 2019;380:447–458.\n106. Mark PB, Jhund PS, Walters MR, et al. Stroke in hemodialysis patients\nrandomized to different intravenous iron strategies: a prespeci ﬁed\nanalysis from the PIVOTAL trial. Kidney360. 2021;2:1761 –1769.\n107. Petrie MC, Jhund PS, Connolly E, et al. High-dose intravenous iron\nreduces myocardial infarction in patients on haemodialysis. Cardiovasc\nRes. 2023;119:213 –220.\n108. Ruiz-Jaramillo Mde L, Guizar-Mendoza JM, Gutierrez-Navarro Mde J, et al.\nIntermittent versus maintenance iron therapy in children on\nhemodialysis: a randomized study. Pediatr Nephrol . 2004;19:77 –81.\n109. Susantitaphong P, Siribumrungwong M, Takkavatakarn K, et al. Effect of\nmaintenance intravenous iron treatment on erythropoietin dose in\nchronic hemodialysis patients: a multicenter randomized controlled\ntrial. Can J Kidney Health Dis . 2020;7:2054358120933397.\n110. O’Lone E, Viecelli AK, Craig JC, et al. Establishing core cardiovascular\noutcome measures for trials in hemodialysis: report of an international\nconsensus workshop. Am J Kidney Dis . 2020;76:109 –120.\n111. Li X, Cole SR, Kshirsagar AV, et al. Safety of dynamic intravenous iron\nadministration strategies in hemodialysis patients. Clin J Am Soc\nNephrol. 2019;14:728 –737.\n112. Gillespie RS, Wolf FM. Intravenous iron therapy in pediatric hemodialysis\npatients: a meta-analysis. Pediatr Nephrol . 2004;19:662 –666.\n113. Tenbrock K, Muller-Berghaus J, Michalk D, et al. Intravenous iron\ntreatment of renal anemia in children on hemodialysis. Pediatr\nNephrol. 1999;13:580 –582.\n114. Warady BA, Kausz A, Lerner G, et al. Iron therapy in the pediatric\nhemodialysis population. Pediatr Nephrol . 2004;19:655 –661.\n115. Goldstein SL, Morris D, Warady BA. Comparison of the safety and ef ﬁcacy\nof 3 iron sucrose iron maintenance regimens in children, adolescents,\nand young adults with CKD: a randomized controlled trial. Am J Kidney\nDis. 2013;61:588 –597.\n116. Fishbane S, Frei GL, Maesaka J. Reduction in recombinant human\nerythropoietin doses by the use of chronic intravenous iron\nsupplementation. Am J Kidney Dis . 1995;26:41 –46.\n117. Fukao W, Hasuike Y, Yamakawa T, et al. Oral versus intravenous iron\nsupplementation for the treatment of iron de ﬁ\nciency anemia in\npatients on maintenance hemodialysis —effect on ﬁbroblast growth\nfactor-23 metabolism. J Ren Nutr . 2018;28:270 –277.\n118. Kotaki M, Uday K, Henriquez M, et al. Maintenance therapy with\nintravenous iron in hemodialysis patients receiving erythropoietin. Clin\nNephrol. 1997;48:63 –64.\n119. Li H, Wang SX. Intravenous iron sucrose in Chinese hemodialysis patients\nwith renal anemia. Blood Purif . 2008;26:151 –156.\n120. Li H, Wang SX. [Intravenous iron sucrose in maintenance dialysis patients\nwith renal anemia: a clinical study]. Zhonghua Yi Xue Za Zhi . 2009;89:\n457–462 [in Chinese].\n121. Nissenson AR, Lindsay RM, Swan S, et al. Sodium ferric gluconate\ncomplex in sucrose is safe and effective in hemodialysis patients:\nNorth American clinical trial. Am J Kidney Dis . 1999;33:471 –482.\n122. Provenzano R, Schiller B, Rao M, et al. Ferumoxytol as an intravenous\niron replacement therapy in hemodialysis patients. Clin J Am Soc\nNephrol. 2009;4:386 –393.\n123. Ragab M, Mahmoud K, Ragab A. Maintenance intravenous iron sucrose\ntherapy in children under regular hemodialysis. J Med Sc . 2007;7:1112 –\n1116.\n124. Tsuchida A, Paudyal B, Paudyal P, et al. Effectiveness of oral iron to\nmanage anemia in long-term hemodialysis patients with the use of\nultrapure dialysate. Exp Ther Med . 2010;1:777 –781.\n125. Ambarsari CG, Trihono PP, Kadaristiana A, et al. Low-dose maintenance\nintravenous iron therapy can prevent anemia in children with end-stage\nrenal disease undergoing chronic hemodialysis. Int J Nephrol . 2020;2020:\n3067453.\n126. Warady BA, Zobrist RH, Wu J, et al. Sodium ferric gluconate complex\ntherapy in anemic children on hemodialysis. Pediatr Nephrol . 2005;20:\n1320–1327.\n127. Auerbach M, Macdougall I. The available intravenous iron formulations:\nhistory, efﬁcacy, and toxicology. Hemodial Int. 2017;21(suppl 1):S83 –S92.\n128. Anker SD, Comin Colet J, Filippatos G, et al. Ferric carboxymaltose in\npatients with heart failure and iron de ﬁciency. N Engl J Med . 2009;361:\n2436–2448.\n129. Barish CF, Koch T, Butcher A, et al. Safety and ef ﬁcacy of intravenous\nferric carboxymaltose (750 mg) in the treatment of iron de\nﬁciency\nanemia: two randomized, controlled trials. Anemia. 2012;2012:172104.\n130. Bhandari S, Allgar V, Lamplugh A, et al. A multicentre prospective double\nblinded randomised controlled trial of intravenous iron (ferric\nDerisomaltose (FDI)) in iron de ﬁcient but not anaemic patients with\nchronic kidney disease on functional status. BMC Nephrol . 2021;22:115.\n131. Block GA, Fishbane S, Rodriguez M, et al. A 12-week, double-blind,\nplacebo-controlled trial of ferric citrate for the treatment of iron\ndeﬁciency anemia and reduction of serum phosphate in patients with\nCKD stages 3-5. Am J Kidney Dis . 2015;65:728 –736.\n132. Comin-Colet J, Lainscak M, Dickstein K, et al. The effect of intravenous\nferric carboxymaltose on health-related quality of life in patients with\nchronic heart failure and iron de ﬁciency: a subanalysis of the FAIR-HF\nstudy. Eur Heart J . 2013;34:30 –38.\n133. Fishbane S, Block GA, Loram L, et al. Effects of ferric citrate in patients\nwith nondialysis-dependent CKD and iron de ﬁciency anemia. J Am Soc\nNephrol. 2017;28:1851 –1858.\n134. Greenwood SA, Oliveira BA, Asgari E, et al. A randomized trial of\nintravenous iron supplementation and exercise on exercise capacity in\niron-deﬁcient nonanemic patients with CKD. Kidney Int Rep . 2023;8:\n1496–1505.\n135. Iguchi A, Yamamoto S, Yamazaki M, et al. Effect of ferric citrate hydrate\non FGF23 and PTH levels in patients with non-dialysis-dependent\nchronic kidney disease with normophosphatemia and iron de ﬁciency.\nClin Exp Nephrol . 2018;22:789 –796.\n136. Jankowska EA, Kirwan BA, Kosiborod M, et al. The effect of intravenous\nferric carboxymaltose on health-related quality of life in iron-de ﬁcient\npatients with acute heart failure: the results of the AFFIRM-AHF study.\nEur Heart J . 2021;42:3011 –3020.\n137. Macdougall IC, Ponikowski P, Stack AG, et al. Ferric carboxymaltose in\niron-deﬁcient patients with hospitalized heart failure and reduced\nkidney function. Clin J Am Soc Nephrol . 2023;18:1124 –1134.\n138. Mudge DW, Atcheson B, Taylor PJ, et al. The effect of oral iron\nadministration on mycophenolate mofetil absorption in renal\nwww.kidney-international.org references\nKidney International (2026) 109 (Suppl 1S), S1–S99 S89\ntransplant recipients: a randomized, controlled trial. Transplantation.\n2004;77:206–209.\n139. Pergola PE, Kopyt NP. Oral ferric maltol for the treatment of iron-\ndeﬁciency anemia in patien",
+        "…(생략)"
       ]
     }
   ],

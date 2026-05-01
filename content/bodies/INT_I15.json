@@ -1,27 +1,33 @@
 {
-  "_status": "stub-auto",
-  "_comment": "Round 22 자동 생성 stub. 본문은 Round 23+ ingest 에서 PDF/HTML 자동 추출 예정. 그 전까지는 메타데이터만 표시 — 실제 학습은 카드/보험/연구 탭으로.",
+  "_status": "ingested-pdf",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
   "_generated_at": "2026-05-01",
+  "_source_pdf": "histo-figures_-final-1.pdf",
+  "_source_pdf_bytes": 356533,
+  "_pages_extracted": 200,
   "title_ko": "IDSA Histoplasmosis",
   "title_en": "IDSA Histoplasmosis",
   "publisher": "IDSA (미국감염학회)",
   "version": "2025",
   "sections": [
     {
-      "heading": "한 줄 요약",
+      "heading": "본문",
       "level": 2,
       "paragraphs": [
-        "IDSA (미국감염학회) · 2025 · 2025",
-        "IDSA Histoplasmosis",
-        "키워드: Histoplasmosis"
-      ]
-    },
-    {
-      "heading": "본문 추가 예정",
-      "level": 2,
-      "paragraphs": [
-        "이 가이드라인 본문은 아직 ingest 되지 않았습니다.",
-        "본문 추출 라운드 (Round 23+) 에서 PDF / HTML 에서 권고 등급, 알고리즘, 약물 용량을 구조화해서 채울 예정입니다."
+        "Recommendation: Treatment of Asymptomatic Histoplasma Pulmonary Nodules\n(Histoplasmomas) and Mild or Moderate Acute Pulmonary Histoplasmosis in\nAdults, Children, and Pregnant People\nBackground\nTable 1. Severity of Acute Pulmonary Histoplasmosis\nThese definitions are offered as guidance but are not intended to be prescriptive. Clinical assessment\nshould drive care decisions.\nSeverity Definition\nAsymptomatic pulmonary\nhistoplasmosis\nAsymptomatic but with evidence of recent onset or active infection\n(based on review of recent, prior imaging indicating new or\nprogressive radiographic abnormality, detection of urine or serum\nHistoplasma antigen, detection of Histoplasma antibodies by\ncomplement fixation with high titer (≥1:32) or rising titer on\nsequential testing, or presence of H-band by immunodiffusion)\nMild acute pulmonary\nhistoplasmosis\nMild symptoms (e.g., cough, fever, dyspnea, chest discomfort) that\ndo not interfere with normal activities\nModerate acute pulmonary\nhistoplasmosis\nSymptoms (e.g., cough, fever, dyspnea, chest discomfort) significant\nenough to interfere with normal activities; may require low-flow\noxygen supplementation; may require hospitalization\nSevere acute pulmonary\nhistoplasmosis\nRespiratory failure requiring substantial supplemental oxygen;\nsignificant weight loss and/or malaise; requires hospitalization, may\nrequire intensive care",
+        "Recommendation: Treatment of Asymptomatic Histoplasma Pulmonary Nodules\n(Histoplasmomas)\nTable 1. Categories of Immunocompromise and Risk for Disseminated/Severe Histoplasmosis\nCategories of immunocompromise represent a continuum rather than distinct categories. Conditions are\ncategorized here as a guide; given limited evidence, this table is not exhaustive or exact.\nHigh Moderate Low*\nReceiving corticosteroids: [1]\n≥2 mg/kg/day of prednisone (or\nequivalent) for persons <10 kg\nor ≥20 mg/day of prednisone\n(or equivalent) for persons >10\nkg for at least 2 weeks\nReceiving corticosteroids: [1]\n0.5-2 mg/kg/day of prednisone\n(or equivalent) for persons <10\nkg or 5-20 mg/day of\nprednisone (or equivalent) for\npersons >10 kg for at least 4\nweeks\nReceiving corticosteroids: [1]\n<0.5 mg/kg/day of prednisone\n(or equivalent) for persons <10\nkg or ≤5 mg/day of prednisone\n(or equivalent) for persons >10\nkg for at least 4 weeks\nPrimary cellular\nimmunodeficiency (e.g., SCID,\nautosomal dominant hyperIgE\nsyndrome [AD HIES], interferon-\ngamma receptor/IL-12 pathway\ndefects)\nPrimary immunodeficiency\n(e.g., common variable\nimmunodeficiency, NF-kappaB\npathway defects [NEMO],\nchronic mucocutaneous\ncandidiasis, X-linked hyper IgM\nsyndrome, autosomal recessive\nHIES)",
+        "Advanced or untreated\nHIV/AIDS (CD4 <200 cells/mm3)†\n[2]\nHIV (CD4 200-300 cells/mm3) [3-\n12]\nHIV (CD4 300 cells/mm3); VL\nundetectable [2]\nHematopoietic stem cell\ntransplant within 100 days or\nreceiving immunosuppressive\ntherapy for graft vs. host\ndisease\nHematopoietic stem cell\ntransplant >100 days prior and\nno evidence of graft vs. host\ndisease",
+        "Hematologic malignancy\nChimeric antigen receptor (CAR)\nT-cell therapy within 90 days [13]\nChimeric antigen receptor (CAR)\nT-cell therapy >90 days and\nresolved cytopenias [13]",
+        "Solid organ transplant and\ntreatment of rejection‡\nSolid organ transplant recipient\non maintenance\nimmunosuppressive regimen‡",
+        "Autoimmune and rheumatic\ndiseases requiring treatment\nwith biologic agents§, especially\nthose that interfere with T cell\nfunction and granuloma\nformation [9,14-19]\nAutoimmune and rheumatic\ndiseases not requiring\ntreatment\nGeneral medical frailty,\nincluding but not limited to:\nLiver, kidney, lung disease,\ndiabetes, malnutrition\n*The following conditions confer no known increased risk: sickle cell disease and other asplenia\nsyndromes; antibody, complement, or neutrophil deficiencies.\n†Severe immunocompromise in children ≤5 years of age is defined as CD4+T lymphocyte [CD4+]\npercentage <15%, and in individuals ≥6 years, CD4+percentage <15% and CD4+ >200 lymphocytes/mm3\n[1].\n‡Carefully consider drug-drug interactions (e.g., tacrolimus for Graft-versus-host disease [GVHD]\nprophylaxis).\n§There are a variety of biologic agents with varying levels of immunosuppression. Serious infections have\nhappened in patients receiving biologic response modifiers, including tuberculosis and disseminated\ninfections caused by viruses, fungi, or bacteria. Frequently reported biologics associated with\ndisseminated/severe histoplasmosis include Tumor necrosis factor-alpha inhibitors (TNF-alpha\ninhibitors, e.g., infliximab, etanercept, adalimumab); IL12/IL23 blockade (ustekinumab, risankizumab,\nguselkumab).",
+        "Results\nTwenty-one studies (including case series and case reports) that addressed efficacy of antifungal therapy\nof asymptomatic pulmonary nodules in adults and children were identified [3-12,15-25]. Included\nstudies reported on the outcomes of progression to disseminated disease or significant pulmonary\ndisease, reactivation of latent disease, and possible predisposing factors. We did not find any studies\naddressing this question in pregnant people.\nOutcome No. studies; No.\npatients Results Certainty of\nevidence\nProgression to disseminated\ndisease/significant\npulmonary disease\n2 observational\nstudies [22,24]; 64\npatients\nIn Demkowicz 2021, 39/62\npatients with pulmonary\ngranulomas did not receive\nantifungal treatment and did not\nhave reactivation within 12\nmonths.\nIn Hess 2017, 2 patients with\npulmonary nodules who were\ntreated with itraconazole showed\nimprovement on follow-up\ntesting.\n⨁◯◯◯\nVery low\nReactivation of latent\ndisease\n20 studies [3-12,15-\n19,20,21,23-25]; at least\n276 patients\nProvided evidence of possible or\nprobable latent reactivation of\ninfection.\n⨁◯◯◯\nVery low\nPossible predisposing\nfactors\n19 studies [3-12, 15-\n21,23,25]; at least\n276 patients\n19 studies noted various\nimmunocompromising conditions\nare possible predisposing factors\n⨁◯◯◯\nVery low\nfor reactivation, including HIV\ninfection and immunomodulatory\nagents. Add’l case reports also\nnamed malignancy, heart\ntransplant, renal transplant, and\nexcessive alcohol use as possible\npredisposing factors.",
+        "Recommendation: Treatment of Mild or Moderate Acute Pulmonary\nHistoplasmosis",
+        "Table 1. Categories of Immunocompromise and Risk for Disseminated/Severe Histoplasmosis\nCategories of immunocompromise represent a continuum rather than distinct categories. Conditions are\ncategorized here as a guide; given limited evidence, this table is not exhaustive or exact.\nHigh Moderate Low*\nReceiving corticosteroids: [15]\n≥2 mg/kg/day of prednisone (or\nequivalent) for persons <10 kg\nor ≥20 mg/day of prednisone\n(or equivalent) for persons >10\nkg for at least 2 weeks\nReceiving corticosteroids: [15]\n0.5-2 mg/kg/day of prednisone\n(or equivalent) for persons <10\nkg or 5-20 mg/day of\nprednisone (or equivalent) for\npersons >10 kg for at least 4\nweeks\nReceiving corticosteroids: [15]\n<0.5 mg/kg/day of prednisone\n(or equivalent) for persons <10\nkg or ≤5 mg/day of prednisone\n(or equivalent) for persons >10\nkg for at least 4 weeks\nPrimary cellular\nimmunodeficiency (e.g., SCID,\nautosomal dominant hyperIgE\nsyndrome [AD HIES], interferon-\ngamma receptor/IL-12 pathway\ndefects)\nPrimary immunodeficiency\n(e.g., common variable\nimmunodeficiency, NF-kappaB\npathway defects [NEMO],\nchronic mucocutaneous\ncandidiasis, X-linked hyper IgM\nsyndrome, autosomal recessive\nHIES)",
+        "Advanced or untreated\nHIV/AIDS (CD4 <200 cells/mm3)†\n[16]\nHIV (CD4 200-300 cells/mm3) [16-\n26]\nHIV (CD4 ³300 cells/mm3); VL\nundetectable [16]\nHematopoietic stem cell\ntransplant within 100 days or\nreceiving immunosuppressive\ntherapy for graft vs. host\ndisease\nHematopoietic stem cell\ntransplant >100 days prior and\nno evidence of graft vs. host\ndisease",
+        "Hematologic malignancy\nChimeric antigen receptor (CAR)\nT-cell therapy within 90 days [27]\nChimeric antigen receptor (CAR)\nT-cell therapy >90 days and\nresolved cytopenias [27]",
+        "Solid organ transplant and\ntreatment of rejection‡\nSolid organ transplant recipient\non maintenance\nimmunosuppressive regimen‡",
+        "Autoi",
+        "…(생략)"
       ]
     }
   ],

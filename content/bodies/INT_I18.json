@@ -1,27 +1,308 @@
 {
-  "_status": "stub-auto",
-  "_comment": "Round 22 자동 생성 stub. 본문은 Round 23+ ingest 에서 PDF/HTML 자동 추출 예정. 그 전까지는 메타데이터만 표시 — 실제 학습은 카드/보험/연구 탭으로.",
+  "_status": "ingested-pdf",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
   "_generated_at": "2026-05-01",
+  "_source_pdf": "idsa_aan_acr-lyme-disease-guideline---clinician-summary.pdf",
+  "_source_pdf_bytes": 211473,
+  "_pages_extracted": 200,
   "title_ko": "IDSA Lyme Disease",
   "title_en": "IDSA Lyme Disease",
   "publisher": "IDSA (미국감염학회)",
   "version": "2020",
   "sections": [
     {
-      "heading": "한 줄 요약",
+      "heading": "본문",
       "level": 2,
       "paragraphs": [
-        "IDSA (미국감염학회) · 2020 · 2020",
-        "IDSA Lyme Disease",
-        "키워드: Lyme, Disease"
+        "©2020 American Academy of Neurology\nAAN.com\nSummary Practice Guideline for Clinicians\nGuidelines Summary for the Prevention,\nDiagnosis, and Treatment of Lyme Disease\nThis is a summary of “Clinical Practice Guidelines by the Infectious Diseases Society of America (IDSA), American Academy of\nNeurology (AAN), and American College of Rheumatology (ACR): 2020 Guidelines for the Prevention, Diagnosis, and Treatment of\nLyme Disease,” which was published in Arthritis & Rheumatology, Arthritis Care & Research, Clinical Infectious Diseases, and\nNeurology® online on November 30, 2020.\nPlease refer to the full guideline for more information.\nI. Which measures should be used to prevent\ntick bites and tick-borne infections?\nA. Personal protective measures\nLevel Recommendation\nGood practice\nstatement"
       ]
     },
     {
-      "heading": "본문 추가 예정",
+      "heading": "Individuals at risk of exposure should implement",
       "level": 2,
       "paragraphs": [
-        "이 가이드라인 본문은 아직 ingest 되지 않았습니다.",
-        "본문 추출 라운드 (Round 23+) 에서 PDF / HTML 에서 권고 등급, 알고리즘, 약물 용량을 구조화해서 채울 예정입니다."
+        "personal protective measures to reduce the risk\nof tick exposure and infection with tick-borne\npathogens.\nB. Repellents to prevent tick bites\nLevel Recommendation\nStrong\nrecommendation,\nmoderate-quality\nevidence"
+      ]
+    },
+    {
+      "heading": "For the prevention of tick bites, we recommend",
+      "level": 2,
+      "paragraphs": [
+        "N,N-Diethyl-meta-toluamide (DEET), picaridin,\nethyl-3-(N-n-butyl-N-acetyl) aminopropionate\n(IR3535), oil of lemon eucalyptus (OLE), p-methane-\n3,8-diol (PMD), 2-undecanone, or permethrin.\nC. Removal of attached ticks\nLevel Recommendation\nGood practice\nstatement"
+      ]
+    },
+    {
+      "heading": "We recommend promptly removing attached ticks",
+      "level": 2,
+      "paragraphs": [
+        "by mechanical means using a clean fine-tipped\ntweezer (or a comparable device) inserted between\nthe tick body and the skin.\nGood practice\nstatement"
+      ]
+    },
+    {
+      "heading": "We recommend against burning an attached tick",
+      "level": 2,
+      "paragraphs": [
+        "(with a match or other heat device) or applying\nnoxious chemicals or petroleum products to coax\nits detachment.\nII. Which diagnostic tests should be used following\na tick bite?\nA. Diagnostic tick testing\nLevel Recommendation\nGood practice\nstatement"
+      ]
+    },
+    {
+      "heading": "We recommend submitting the removed tick",
+      "level": 2,
+      "paragraphs": [
+        "for species identification.\nStrong\nrecommendation,\nmoderate-quality\nevidence"
+      ]
+    },
+    {
+      "heading": "We recommend against testing a removed",
+      "level": 2,
+      "paragraphs": [
+        "Ixodes tick for Borrelia burgdorferi.\nComment: The presence or absence of B burgdorferi\nin an Ixodes tick removed from a person does not\nreliably predict the likelihood of clinical infection.\nB) Diagnostic testing of asymptomatic patients following\ntick bites\nLevel Recommendation\nStrong\nrecommendation,\nmoderate-quality\nevidence"
+      ]
+    },
+    {
+      "heading": "We recommend against testing asymptomatic",
+      "level": 2,
+      "paragraphs": [
+        "patients for exposure to B burgdorferi following\nan Ixodes spp. tick bite.\nIII. Who should receive antibiotic prophylaxis to prevent\nLyme disease following presentation with a tick bite?\nLevel Recommendation\nStrong\nrecommendation,\nhigh-quality\nevidence"
+      ]
+    },
+    {
+      "heading": "We recommend that prophylactic antibiotic therapy",
+      "level": 2,
+      "paragraphs": [
+        "be given to adults and children only within 72 hours\nof removal of an identified high-risk tick bite, but\nnot for bites that are equivocal risk or low risk.\nComment: If a tick bite cannot be classified with\na high level of certainty as a high-risk bite, a\nwait-and-watch approach is recommended. A tick\nbite is considered to be high-risk only if it meets the\nfollowing three criteria: the tick bite was from a) an\nidentified Ixodes spp. vector species, b) it occurred in\na highly endemic area, and c) the tick was attached\nfor ≥ 36 hours.\nIV. What is the preferred antibiotic regimen\nfor the chemoprophylaxis of Lyme disease following\na high-risk tick bite?\nLevel Recommendation\nStrong\nrecommendation,\nmoderate-quality\nevidence"
+      ]
+    },
+    {
+      "heading": "For high-risk Ixodes spp. bites in all age groups, we",
+      "level": 2,
+      "paragraphs": [
+        "recommend the administration of a single dose of\noral doxycycline within 72 hours of tick removal\nover observation.\nComment: Doxycycline is given as a single oral dose,\n200 mg for adults and 4.4 mg/kg (up to a maximum\ndose of 200 mg) for children.",
+        "©2020 American Academy of Neurology\nAAN.com\nV. What is the preferred diagnostic testing strategy\nfor erythema migrans?\nLevel Recommendation\nStrong\nrecommendation,\nmoderate-quality\nevidence"
+      ]
+    },
+    {
+      "heading": "In patients with potential tick exposure in a",
+      "level": 2,
+      "paragraphs": [
+        "Lyme disease endemic area who have one or\nmore skin lesions compatible with erythema\nmigrans, we recommend clinical diagnosis rather\nthan laboratory testing.\nWeak\nrecommendation,\nlow-quality\nevidence"
+      ]
+    },
+    {
+      "heading": "In patients with one or more skin lesions suggestive",
+      "level": 2,
+      "paragraphs": [
+        "of, but atypical for erythema migrans, we suggest\nantibody testing performed on an acute-phase\nserum sample (followed by a convalescent-phase\nserum sample if the initial result is negative) rather\nthan currently available direct detection methods\nsuch as polymerase chain reaction (PCR) or culture\nperformed on blood or skin samples.\nComment: If needed, the convalescent-phase serum\nsample should be collected at least 2 to 3 weeks after\ncollection of the acute-phase serum sample.\nVI. What are the preferred antibiotic regimens\nfor the treatment of erythema migrans?\nLevel Recommendation\nStrong\nrecommendation,\nmoderate-quality\nevidence"
+      ]
+    },
+    {
+      "heading": "For patients with erythema migrans, we",
+      "level": 2,
+      "paragraphs": [
+        "recommend using oral antibiotic therapy with\ndoxycycline, amoxicillin, or cefuroxime axetil.\nComment: For patients unable to take both\ndoxycycline and beta-lactam antibiotics, the\npreferred second-line agent is azithromycin.\nVII. How long should a patient with erythema migrans\nbe treated?\nLevel Recommendation\nStrong\nrecommendation,\nmoderate-quality\nevidence"
+      ]
+    },
+    {
+      "heading": "We recommend that patients with erythema",
+      "level": 2,
+      "paragraphs": [
+        "migrans be treated with either a 10-day course\nof doxycycline or a 14-day course of amoxicillin\nor cefuroxime axetil rather than longer treatment\ncourses.\nComment: If azithromycin is used, the indicated\nduration is 5 to 10 days, with a 7-day course preferred\nin the US, as this duration of therapy was used in the\nlargest clinical trial performed in the US. 1\nVIII. Should patients with the southern tick-associated\nrash illness (STARI) be treated with antibiotics?\nLevel Recommendation\nNo recommendation,\nknowledge gap"
+      ]
+    },
+    {
+      "heading": "In patients who develop an erythema migrans-",
+      "level": 2,
+      "paragraphs": [
+        "like skin lesion following the bite of the lone star\ntick (Amblyomma americanum), an illness referred\nto as STARI, we make no recommendation for or\nagainst the use of antibiotics.\nComment: In certain geographic regions both STARI\nand Lyme disease are endemic.2 Distinguishing single\nerythema migrans due to Lyme disease from STARI\nmay not be possible clinically unless the responsible\ntick has been identified.3 When STARI cannot\nbe distinguished from Lyme disease-associated\nerythema migrans in areas endemic for both\nconditions, antibiotic therapy directed towards\nLyme disease is indicated.\nIX. What is the preferred diagnostic testing strategy\nfor Lyme neuroborreliosis?\nLevel Recommendation\nStrong\nrecommendation,\nmoderate-quality\nevidence"
+      ]
+    },
+    {
+      "heading": "When assessing patients for possible Lyme",
+      "level": 2,
+      "paragraphs": [
+        "neuroborreliosis involving either the peripheral\nnervous system (PNS) or central nervous system\n(CNS), we recommend serum antibody testing\nrather than PCR or culture of either cerebrospinal\nfluid (CSF) or serum.\nStrong\nrecommendation,\nmoderate-quality\nevidence"
+      ]
+    },
+    {
+      "heading": "If CSF testing is performed in patients with",
+      "level": 2,
+      "paragraphs": [
+        "suspected Lyme neuroborreliosis involving the\nCNS, we (a) recommend obtaining simultaneous\nsamples of CSF and serum for determination\nof the CSF:serum antibody index, carried out\nby a laboratory using validated methodology,\n(b) recommend against CSF serology without\nmeasurement of the CSF:serum antibody index,\nand (c) recommend against routine PCR or culture\nof CSF or serum.\nX. For which neurologic presentations should patients\nbe tested for Lyme disease?\nLevel Recommendation\nStrong\nrecommendation,\nmoderate-quality\nevidence"
+      ]
+    },
+    {
+      "heading": "In patients presenting with one or more of the",
+      "level": 2,
+      "paragraphs": [
+        "following acute disorders: meningitis, painful\nradiculoneuritis, mononeuropathy multiplex\nincluding confluent mononeuropathy multiplex,\nacute cranial neuropathies (particularly VII, VIII,\nless commonly III, V, VI, and others), or in patients\nwith evidence of spinal cord (or rarely brain)\ninflammation, the former particularly in association\nwith painful radiculitis involving related spinal cord\nsegments, and with epidemiologically plausible\nexposure to ticks infected with B burgdorferi, we\nrecommend testing for Lyme disease.\nPrevention, Diagnosis, and Treatment of Lyme Disease —continued\n©2020 American Academy of Neurology\nAAN.com\nLevel Recommendation\nStrong\nrecommendation,\nlow-quality evidence"
+      ]
+    },
+    {
+      "heading": "In patients with typical amyotrophic lateral",
+      "level": 2,
+      "paragraphs": [
+        "sclerosis, relapsing-remitting multiple sclerosis,\nParkinson disease, dementia or cognitive\ndecline, or new-onset seizures, we recommend\nagainst routine testing for Lyme disease.\nStrong\nrecommendation,\nlow-quality evidence"
+      ]
+    },
+    {
+      "heading": "In patients with neurologic syndromes other",
+      "level": 2,
+      "paragraphs": [
+        "than those listed in (1) or (2), in the absence\nof a history of other clinical or epidemiologic\nsupport for the diagnosis of Lyme disease, we\nrecommend against screening for Lyme disease.\nWeak\nrecommendation,\nlow-quality evidence"
+      ]
+    },
+    {
+      "heading": "In patients presenting with nonspecific magnetic",
+      "level": 2,
+      "paragraphs": [
+        "resonance imaging white matter abnormalities\nconfined to the brain in the absence of a history\nof other clinical or epidemiologic support for the\ndiagnosis of Lyme disease, we suggest against\ntesting for Lyme disease.\nXI. Should adult patients with psychiatric illnesses\nbe tested for Lyme disease?\nLevel Recommendation\nStrong\nrecommendation,\nlow-quality evidence"
+      ]
+    },
+    {
+      "heading": "In patients with psychiatric illness, we",
+      "level": 2,
+      "paragraphs": [
+        "recommend against routine testing for\nLyme disease.\nXII. Should children with developmental, behavioral, or\npsychiatric disorders be tested for Lyme disease?\nLevel Recommendation\nWeak\nrecommendation,\nlow-quality evidence\n1. In children presenting with developmental,\nbehavioral, or psychiatric disorders, we suggest\nagainst routinely testing for Lyme disease.\nXIII. What are the preferred antibiotic regimens for\nthe treatment of acute neurologic manifestations\nof Lyme disease without parenchymal involvement\nof the brain or spinal cord?\nLevel Recommendation\nStrong\nrecommendation,\nmoderate-quality\nevidence"
+      ]
+    },
+    {
+      "heading": "In patients with Lyme disease-associated",
+      "level": 2,
+      "paragraphs": [
+        "meningitis, cranial neuropathy,\nradiculoneuropathy, or with other PNS\nmanifestations, we recommend using intravenous\n(IV) ceftriaxone, cefotaxime, penicillin G, or oral\ndoxycycline over other antimicrobials.\nComment: Decisions about the choice of\nantibiotic among these, including the route of\nadministration, should primarily be made based\non individual factors such as side effect profile,\nease of administration, ability to tolerate oral\nmedication, concerns about compliance unrelated\nto effectiveness. Treatment route may be changed\nfrom IV to oral during treatment. The preferred\nantibiotic duration is 14 to 21 days.\nXIV. Should patients with Lyme disease-related\nparenchymal involvement of the brain or spinal cord\nbe treated with oral or IV antibiotics?\nLevel Recommendation\nStrong\nrecommendation,\nmoderate-quality\nevidence"
+      ]
+    },
+    {
+      "heading": "In patients with Lyme disease-associated",
+      "level": 2,
+      "paragraphs": [
+        "parenchymal involvement of the brain or\nspinal cord, we recommend using IV over\noral antibiotics.\nXV. Should patients with Lyme disease and facial\nnerve palsy receive corticosteroids in addition\nto antimicrobial therapy?\nLevel Recommendation\nNo recommendation,\nknowledge gap"
+      ]
+    },
+    {
+      "heading": "In patients with Lyme disease-associated facial",
+      "level": 2,
+      "paragraphs": [
+        "nerve palsy, we make no recommendation on the\nuse of corticosteroids in addition to antibiotics.\nComment: In patients age 16 or older presenting\nwith acute facial nerve palsy but without other\nobjective clinical or serologic evidence of Lyme\ndisease, corticosteroid treatment should be\nadministered within 72 hours in accordance\nwith current facial nerve palsy guideline\nrecommendations. 4\nXVI. Should all patients with early Lyme disease receive an\nelectrocardiogram (ECG) to screen for Lyme carditis?\nLevel Recommendation\nWeak\nrecommendation,\nlow-quality evidence"
+      ]
+    },
+    {
+      "heading": "We suggest performing an ECG only in",
+      "level": 2,
+      "paragraphs": [
+        "patients with signs or symptoms consistent\nwith Lyme carditis.\nComment: Symptoms and signs of cardiac\ninvolvement in Lyme disease include dyspnea,\nedema, palpitations, lightheadedness, chest pain,\nand syncope.\nXVII. Which patients with Lyme carditis require\nhospitalization?\nLevel Recommendation\nStrong\nrecommendation, very\nlow-quality evidence"
+      ]
+    },
+    {
+      "heading": "In patients with or at risk for severe cardiac",
+      "level": 2,
+      "paragraphs": [
+        "complications of Lyme disease including those with\nsignificant PR prolongation (PR > 300 milliseconds),\nother arrhythmias, or clinical manifestations of\nmyopericarditis, we recommend hospital admission\nwith continuous ECG monitoring.\nComment: Clinical manifestations of Lyme\ncarditis include exercise intolerance, palpitations,\npresyncope, syncope, pericarditic pain, evidence of\npericardial effusion, elevated biomarkers (such as\ntroponin), edema, and shortness of breath.\nPrevention, Diagnosis, and Treatment of Lyme Disease —continued\n©2020 American Academy of Neurology\nAAN.com\nXVIII. What pacing modality should be used if needed\nfor the management of Lyme carditis?\nLevel Recommendation\nStrong\nrecommendation,\nmoderate-quality\nevidence"
+      ]
+    },
+    {
+      "heading": "For patients with symptomatic bradycardia due to",
+      "level": 2,
+      "paragraphs": [
+        "Lyme carditis that cannot be managed medically,\nwe recommend temporary pacing modalities\nrather than implanting a permanent pacemaker.\nXIX. What are the preferred antibiotic regimens\nfor the treatment of Lyme carditis?\nLevel Recommendation\nWeak\nrecommendation,\nvery low-quality\nevidence"
+      ]
+    },
+    {
+      "heading": "In outpatients with Lyme carditis, we suggest",
+      "level": 2,
+      "paragraphs": [
+        "oral antibiotics over IV antibiotics.\nWeak\nrecommendation,\nvery low-quality\nevidence\n2. In the hospitalized patient with Lyme carditis,\nwe suggest initially using IV ceftriaxone over\noral antibiotics until there is evidence of clinical\nimprovement, then switching to oral antibiotics\nto complete treatment.\nWeak\nrecommendation,\nvery low-quality\nevidence"
+      ]
+    },
+    {
+      "heading": "For the treatment of Lyme carditis, we suggest",
+      "level": 2,
+      "paragraphs": [
+        "14 to 21 days of total antibiotic therapy over\nlonger durations of treatment.\nComment: Oral antibiotic choices for Lyme\ncarditis are doxycycline, amoxicillin, cefuroxime\naxetil, and azithromycin.\nXX. Should patients being evaluated for acute\nmyocarditis/pericarditis or chronic cardiomyopathy\nof unknown cause be tested for Lyme disease?\nLevel Recommendation\nStrong\nrecommendation,\nlow-quality evidence"
+      ]
+    },
+    {
+      "heading": "In patients with acute myocarditis/pericarditis of",
+      "level": 2,
+      "paragraphs": [
+        "unknown cause in an appropriate epidemiologic\nsetting, we recommend testing for Lyme disease .\nWeak\nrecommendation,\nlow-quality evidence"
+      ]
+    },
+    {
+      "heading": "In patients with chronic cardiomyopathy of",
+      "level": 2,
+      "paragraphs": [
+        "unknown cause, we suggest against routine\ntesting for Lyme disease.\nXXI. What is the preferred diagnostic testing strategy\nfor Lyme arthritis?\nLevel Recommendation\nStrong\nrecommendation,\nmoderate-quality\nevidence"
+      ]
+    },
+    {
+      "heading": "When assessing possible Lyme arthritis, we",
+      "level": 2,
+      "paragraphs": [
+        "recommend serum antibody testing over PCR\nor culture of blood or synovial fluid/tissue .\nStrong\nrecommendation,\nmoderate-quality\nevidence"
+      ]
+    },
+    {
+      "heading": "In seropositive patients for whom the diagnosis of",
+      "level": 2,
+      "paragraphs": [
+        "Lyme arthritis is being considered but treatment\ndecisions require more definitive information, we\nrecommend PCR applied to synovial fluid or tissue\nrather than Borrelia culture of those samples.\nXXII. What are the preferred antibiotic regimens for the\ninitial treatment of Lyme arthritis?\nLevel Recommendation\nStrong\nrecommendation,\nmoderate-quality\nevidence"
+      ]
+    },
+    {
+      "heading": "For patients with Lyme arthritis, we recommend",
+      "level": 2,
+      "paragraphs": [
+        "using oral antibiotic therapy for 28 days .\nXXIII. What are the approaches to patients in whom\nLyme arthritis has not completely resolved?\nLevel Recommendation\nNo recommendation,\nknowledge gap"
+      ]
+    },
+    {
+      "heading": "In patients with Lyme arthritis with partial",
+      "level": 2,
+      "paragraphs": [
+        "response (mild residual joint swelling) after\na first course of oral antibiotic, we make\nno recommendation for a second course of\nantibiotic versus observation .\nComment: Consideration should be given to\nexclusion of other causes of joint swelling than\nLyme arthritis, medication adherence, duration\nof arthritis prior to initial treatment, degree of\nsynovial proliferation versus joint swelling, patient\npreferences, and cost. A second course of oral\nantibiotics for up to 1 month may be a reasonable\nalternative for patients in whom synovial\nproliferation is modest compared to joint swelling\nand for those who prefer repeating a course of\noral antibiotics before considering IV therapy .\nWeak\nrecommendation,\nlow-quality evidence"
+      ]
+    },
+    {
+      "heading": "In patients with Lyme arthritis with no or",
+      "level": 2,
+      "paragraphs": [
+        "minimal response (moderate to severe joint\nswelling with minimal reduction of the joint\neffusion) to an initial course of oral antibiotic,\nwe suggest a 2- to 4-week course of IV\nceftriaxone over a second course of\noral antibiotics.\nXXIV. How should post-antibiotic (previously termed\nantibiotic-refractory) Lyme arthritis be treated?\nLevel Recommendation\nWeak\nrecommendation,\nvery low-quality\nevidence"
+      ]
+    },
+    {
+      "heading": "In patients who have failed one course of oral",
+      "level": 2,
+      "paragraphs": [
+        "antibiotics and one course of IV antibiotics, we\nsuggest a referral to a rheumatologist or other\ntrained specialist for consideration of the use of\ndisease modifying antirheumatic drugs, biologic\nagents, intraarticular steroids, or arthroscopic\nsynovectomy.\nComment: Antibiotic therapy for longer than\n8 weeks is not expected to provide additional\nbenefit to patients with persistent arthritis if that\ntreatment has included one course of IV therapy.\nPrevention, Diagnosis, and Treatment of Lyme Disease —continued\n©2020 American Academy of Neurology\nAAN.com\nXXV. Should patients with persistent symptoms\nfollowing standard treatment of Lyme disease\nreceive additional antibiotics?\nLevel Recommendation\nStrong\nrecommendation,\nmoderate-quality\nevidence"
+      ]
+    },
+    {
+      "heading": "For patients who have persistent or recurring",
+      "level": 2,
+      "paragraphs": [
+        "nonspecific symptoms such as fatigue, pain, or\ncognitive impairment following recommended\ntreatment for Lyme disease, but who lack\nobjective evidence of reinfection or treatment\nfailure, we recommend against additional\nantibiotic therapy.\nComment: Evidence of persistent infection or\ntreatment failure would include objective signs\nof disease activity, such as arthritis, meningitis,\nor neuropathy.\nXXVI. What is the preferred antibiotic regimen\nfor the treatment of borrelial lymphocytoma?\nLevel Recommendation\nWeak\nrecommendation,\nlow-quality evidence"
+      ]
+    },
+    {
+      "heading": "In patients with borrelial lymphocytoma, we",
+      "level": 2,
+      "paragraphs": [
+        "suggest oral antibiotic therapy for 14 days.\nXXVII. What is the preferred antibiotic regimen for the\ntreatment of acrodermatitis chronica atrophicans?\nLevel Recommendation\nWeak\nrecommendation,\nlow-quality evidence"
+      ]
+    },
+    {
+      "heading": "In patients with acrodermatitis chronica",
+      "level": 2,
+      "paragraphs": [
+        "atrophicans, we suggest oral antibiotic therapy\nfor 21 to 28 days over shorter durations.\nXXVIII. Under what circumstances should a patient with\nLyme disease be evaluated for co-infection with\nAnaplasma phagocytophilum or Babesia microti?\nLevel Recommendation\nGood practice\nstatement"
+      ]
+    },
+    {
+      "heading": "In patients with Lyme disease who have a",
+      "level": 2,
+      "paragraphs": [
+        "high-grade fever or characteristic laboratory\nabnormalities, clinicians should assess for\npossible co-infection with A phagocytophilum\nand/or B microti infection in geographic regions\nwhere these infections are endemic.\nComment: Co-infection should be investigated in\npatients who have a persistent fever for greater\nthan one day while on antibiotic treatment for\nLyme disease. If fever persists despite treatment\nwith doxycycline, B microti infection is an\nimportant consideration. Characteristic laboratory\nabnormalities found in both anaplasmosis and\nbabesiosis include thrombocytopenia, leukopenia,\nneutropenia, and/or anemia. Evidence of\nhemolysis, such as elevated indirect bilirubin level,\nanemia, and elevated lactate dehydrogenase are\nparticularly suggestive of babesiosis.\nPrevention, Diagnosis, and Treatment of Lyme Disease —continued\n©2020 American Academy of Neurology\nAmerican Academy of Neurology, 201 Chicago Avenue, Minneapolis, MN 55415\nCopies of this summary and additional companion tools are available at AAN.com or through AAN Member Services at (800) 879-1960.\nAAN.com\nIt is important to realize that guidelines cannot always account for individual variation among patients. They are assessments of current scientific and clinical information provided as an educational service; are not\ncontinually updated and may not reflect the most recent evidence (new evidence may emerge between the time information is developed and when it is published or read); should not be considered inclusive of all\nproper treatments, methods of care, or as a statement of the standard of care; do not mandate any particular course of medical care; and are not intended to supplant physician judgment with respect to particular\npatients or special clinical situations. Whether and the extent to which to follow guidelines is voluntary, with the ultimate determination regarding their application to be made by the physician in the light of each\npatient’s individual circumstances. While the Infectious Diseases Society of America (IDSA), the American Academy of Neurology, (AAN), and the American College of Rheumatology (ACR) make every effort to\npresent accurate, complete, and reliable information, these guidelines are presented “as is” without any warranty, either express or implied. IDSA, AAN and ACR (and its officers, directors, members, employees, and\nagents) assume no responsibility for any loss, damage, or claim with respect to any liabilities, including direct, special, indirect, or consequential damages, incurred in connection with these guidelines or reliance on\nthe information presented. Physicians are encouraged to carefully review the full guideline so they understand all recommendations associated with care of these patients.\nThis clinical practice guideline was endorsed by American Academy of Family Physicians , Association of Medical Microbiology and Infectious\nDisease Canada, Child Neurology Society, Pediatric Infectious Diseases Society, Entomological Society of America, and European Society of Clinical\nMicrobiology and Infectious Diseases.\nReferences\n1. Luft BJ, Dattwyler RJ, Johnson RC, et al. Azithromycin compared with amoxicillin in the treatment of erythema migrans.\nA double-blind, randomized, controlled trial. Ann Intern Med 1996;124(9):785-91.\n2. Feder HM, Jr., Hoss DM, Zemel L, Telford SR, 3rd, Dias F, Wormser GP. Southern Tick-Associated Rash Illness (STARI) in the North:\nSTARI following a tick bite in Long Island, New York. Clin Infect Dis 2011;53(10):e142-6.\n3. Wormser GP , Masters E, Nowakowski J, et al. Prospective clinical evaluation of patients from Missouri and New York with\nerythema migrans-like skin lesions. Clin Infect Dis 2005;41(7):958-65.\nPrevention, Diagnosis, and Treatment of Lyme Disease —continued"
       ]
     }
   ],
