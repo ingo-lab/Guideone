@@ -44,9 +44,6 @@ import { PubMedList } from '@/ui/molecules/PubMedList';
  */
 type SortKey = 'pub_date' | 'relevance' | 'impact_factor';
 
-/** IF threshold tiers — null = no filter */
-type IfTier = null | 5 | 10 | 20;
-
 export default function ResearchScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ cat?: string; topic?: string; q?: string }>();
@@ -59,7 +56,10 @@ export default function ResearchScreen() {
   const [q, setQ] = useState<string>(params.q || '');
   const [sort, setSort] = useState<SortKey>('pub_date');
   const [years, setYears] = useState<number>(5);
-  const [ifTier, setIfTier] = useState<IfTier>(null);
+  const [yearInput, setYearInput] = useState<string>('');
+  // IF threshold = free-form number. null = no filter, otherwise the min IF.
+  const [ifMin, setIfMin] = useState<number | null>(null);
+  const [ifInput, setIfInput] = useState<string>('');
 
   // PubMed-side server sort: only 'pub_date' or 'relevance' are valid.
   // 'impact_factor' is handled in client (PubMedList re-sorts by IF desc).
@@ -69,7 +69,23 @@ export default function ResearchScreen() {
     sort === 'impact_factor' ? 'impact_factor' : 'pub_date';
 
   // When IF sort/filter is active, fetch wider so IF-boost has data to work with
-  const retmax = sort === 'impact_factor' || ifTier ? 40 : 20;
+  const retmax = sort === 'impact_factor' || ifMin != null ? 40 : 20;
+
+  function commitIfInput() {
+    const n = parseFloat(ifInput);
+    if (Number.isFinite(n) && n > 0) {
+      setIfMin(n);
+    } else if (ifInput.trim() === '') {
+      setIfMin(null);
+    }
+  }
+
+  function commitYearInput() {
+    const n = parseInt(yearInput, 10);
+    if (Number.isFinite(n) && n > 0 && n <= 100) {
+      setYears(n);
+    }
+  }
 
   // If user changes category, reset topic
   useEffect(() => {
@@ -274,84 +290,146 @@ export default function ResearchScreen() {
             </View>
           </View>
 
-          {/* Filters: IF threshold */}
+          {/* Filters: IF threshold — free-form numeric input */}
           <View className="mt-4 px-5">
             <View className="flex-row items-center mb-2.5">
               <Filter size={11} color="#7A8497" strokeWidth={2.2} />
               <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
                 Impact Factor 필터
               </Text>
+              {ifMin != null ? (
+                <View className="ml-2 bg-accent-600 rounded-full px-2 py-0.5">
+                  <Text className="text-white text-2xs font-extrabold tabular-nums">
+                    ≥ {ifMin}
+                  </Text>
+                </View>
+              ) : null}
             </View>
-            <View className="flex-row flex-wrap gap-2">
-              {(
-                [
-                  { tier: null as IfTier, labelKo: '전체' },
-                  { tier: 5 as IfTier, labelKo: 'IF ≥ 5' },
-                  { tier: 10 as IfTier, labelKo: 'IF ≥ 10' },
-                  { tier: 20 as IfTier, labelKo: 'IF ≥ 20', highlight: true },
-                ] as const
-              ).map((f) => {
-                const isActive = ifTier === f.tier;
-                const isHighlight = 'highlight' in f && f.highlight;
-                return (
+            <View className="flex-row items-center gap-2">
+              <Pressable
+                onPress={() => {
+                  setIfMin(null);
+                  setIfInput('');
+                }}
+                className={`rounded-full px-3.5 py-2 active:opacity-80 ${
+                  ifMin == null
+                    ? 'bg-accent-50 border border-accent-200'
+                    : 'bg-white border border-bg-tertiary'
+                }`}
+                accessibilityRole="button"
+                accessibilityLabel="IF 필터 해제"
+              >
+                <Text
+                  className={`text-2xs font-extrabold ${
+                    ifMin == null ? 'text-accent-700' : 'text-fg-secondary'
+                  }`}
+                >
+                  전체
+                </Text>
+              </Pressable>
+
+              <View className="flex-1 bg-white border border-bg-tertiary rounded-full pl-3.5 pr-1 py-1.5 flex-row items-center">
+                <Text className="text-fg-tertiary text-2xs font-extrabold mr-1.5">IF ≥</Text>
+                <TextInput
+                  value={ifInput}
+                  onChangeText={setIfInput}
+                  onBlur={commitIfInput}
+                  onSubmitEditing={commitIfInput}
+                  keyboardType="decimal-pad"
+                  placeholder="예: 8"
+                  placeholderTextColor="#B0B8C1"
+                  className="flex-1 text-fg-primary text-xs font-bold py-0 tabular-nums"
+                  returnKeyType="done"
+                  accessibilityLabel="Impact Factor 임계값 입력"
+                />
+                {ifInput ? (
                   <Pressable
-                    key={String(f.tier)}
-                    onPress={() => setIfTier(f.tier)}
-                    className={`rounded-full px-3 py-1.5 active:opacity-80 ${
-                      isActive
-                        ? isHighlight
-                          ? 'bg-accent-600'
-                          : 'bg-accent-50 border border-accent-200'
-                        : 'bg-white border border-bg-tertiary'
-                    }`}
+                    onPress={() => {
+                      setIfInput('');
+                      setIfMin(null);
+                    }}
+                    className="p-1 mr-0.5 active:opacity-60"
                   >
-                    <Text
-                      className={`text-2xs font-extrabold ${
-                        isActive
-                          ? isHighlight
-                            ? 'text-white'
-                            : 'text-accent-700'
-                          : 'text-fg-secondary'
-                      }`}
-                    >
-                      {f.labelKo}
-                    </Text>
+                    <X size={11} color="#8B95A1" strokeWidth={2.2} />
                   </Pressable>
-                );
-              })}
+                ) : null}
+                <Pressable
+                  onPress={commitIfInput}
+                  className="bg-fg-primary rounded-full px-3 py-1 active:opacity-80"
+                  accessibilityRole="button"
+                  accessibilityLabel="IF 적용"
+                >
+                  <Text className="text-white text-2xs font-extrabold">적용</Text>
+                </Pressable>
+              </View>
             </View>
-            {ifTier ? (
+            {ifMin != null ? (
               <Text className="text-fg-tertiary text-2xs mt-2 leading-4">
-                IF ≥ {ifTier} 학술지 + IF 미상 학술지 표시. JCR 외 학술지는 자체 snapshot 기반.
+                IF ≥ {ifMin} 학술지 + IF 미상 학술지 표시. JCR 외 학술지는 자체 snapshot 기반.
               </Text>
-            ) : null}
+            ) : (
+              <Text className="text-fg-tertiary text-2xs mt-2 leading-4">
+                숫자 입력 후 적용 — 임계값 이상 또는 IF 미상 학술지만 표시.
+              </Text>
+            )}
           </View>
 
-          {/* Filters: year */}
+          {/* Filters: year — presets + free-form */}
           <View className="mt-4 px-5">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2.5">
-              발행 연도
-            </Text>
-            <View className="flex-row gap-2">
+            <View className="flex-row items-center mb-2.5">
+              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase">
+                발행 연도
+              </Text>
+              <View className="ml-2 bg-accent-50 border border-accent-200 rounded-full px-2 py-0.5">
+                <Text className="text-accent-700 text-2xs font-extrabold tabular-nums">
+                  최근 {years}년
+                </Text>
+              </View>
+            </View>
+            <View className="flex-row items-center gap-2 flex-wrap">
               {[3, 5, 10].map((y) => (
                 <Pressable
                   key={y}
-                  onPress={() => setYears(y)}
-                  className={`rounded-full px-3 py-1.5 active:opacity-80 ${
-                    years === y
+                  onPress={() => {
+                    setYears(y);
+                    setYearInput('');
+                  }}
+                  className={`rounded-full px-3.5 py-2 active:opacity-80 ${
+                    years === y && !yearInput
                       ? 'bg-accent-50 border border-accent-200'
                       : 'bg-white border border-bg-tertiary'
                   }`}
                 >
                   <Text
                     className={`text-2xs font-extrabold ${
-                      years === y ? 'text-accent-700' : 'text-fg-secondary'
+                      years === y && !yearInput ? 'text-accent-700' : 'text-fg-secondary'
                     }`}
                   >
                     최근 {y}년
                   </Text>
                 </Pressable>
               ))}
+              <View className="flex-1 min-w-[140px] bg-white border border-bg-tertiary rounded-full pl-3.5 pr-1 py-1.5 flex-row items-center">
+                <TextInput
+                  value={yearInput}
+                  onChangeText={setYearInput}
+                  onBlur={commitYearInput}
+                  onSubmitEditing={commitYearInput}
+                  keyboardType="number-pad"
+                  placeholder="직접 입력"
+                  placeholderTextColor="#B0B8C1"
+                  className="flex-1 text-fg-primary text-xs font-bold py-0 tabular-nums"
+                  returnKeyType="done"
+                  accessibilityLabel="연도 직접 입력"
+                />
+                <Text className="text-fg-tertiary text-2xs font-bold mx-1">년</Text>
+                <Pressable
+                  onPress={commitYearInput}
+                  className="bg-fg-primary rounded-full px-3 py-1 active:opacity-80"
+                >
+                  <Text className="text-white text-2xs font-extrabold">적용</Text>
+                </Pressable>
+              </View>
             </View>
           </View>
 
@@ -359,14 +437,14 @@ export default function ResearchScreen() {
           <View className="mt-5 px-5">
             {/* Use a stable key so sort/year/topic/IF changes refresh the query */}
             <PubMedList
-              key={`${finalQuery}|${serverSort}|${years}|${retmax}|${ifTier}`}
+              key={`${finalQuery}|${serverSort}|${years}|${retmax}|${ifMin}`}
               query={finalQuery}
               retmax={retmax}
               recentYears={years}
               serverSort={serverSort}
               pubmedSearchHref={pubmedSearchHref}
               clientSort={clientSortMode}
-              minImpactFactor={ifTier}
+              minImpactFactor={ifMin}
             />
           </View>
 
