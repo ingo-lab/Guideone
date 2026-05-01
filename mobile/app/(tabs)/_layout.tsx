@@ -1,6 +1,7 @@
 import { Tabs } from 'expo-router';
 import {
   BookOpen,
+  Compass,
   Home,
   Library,
   Pill,
@@ -18,6 +19,7 @@ const LABELS_KO = {
   guidelines: '가이드라인',
   cards: '카드',
   insurance: '보험',
+  explore: '발견',
   profile: '내 정보',
   learn: '학습',
 };
@@ -26,6 +28,7 @@ const LABELS_EN = {
   guidelines: 'Guidelines',
   cards: 'Cards',
   insurance: 'Insurance',
+  explore: 'Discover',
   profile: 'Profile',
   learn: 'Learn',
 };
@@ -91,6 +94,17 @@ export default function TabLayout() {
           ),
         }}
       />
+      {/* 발견 — Round 16 부활. 오늘의 시나리오 + 분과별 + 인기 계산기 + 신규. */}
+      <Tabs.Screen
+        name="explore"
+        options={{
+          title: L.explore,
+          tabBarIcon: ({ color, focused }) => (
+            <Compass size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
+          ),
+        }}
+      />
+
       <Tabs.Screen
         name="profile"
         options={{
@@ -111,16 +125,6 @@ export default function TabLayout() {
           tabBarIcon: ({ color, focused }) => (
             <BookOpen size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
-        }}
-      />
-
-      {/* Hidden: explore tab is being phased out. Keep file in tree to
-          avoid build break, hide from tab bar with href: null. */}
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: '둘러보기',
-          href: null,
         }}
       />
     </Tabs>
