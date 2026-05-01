@@ -5,6 +5,7 @@ import {
   AlertCircle,
   BookOpen,
   ChevronRight,
+  ExternalLink,
   Globe,
   HeartPulse,
   ShieldCheck,
