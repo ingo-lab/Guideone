@@ -9,7 +9,6 @@ import {
   ChevronLeft,
   ExternalLink,
   FileText,
-  Globe,
   GraduationCap,
   Microscope,
   Paperclip,
@@ -175,7 +174,16 @@ export default function GuidelineDetailScreen() {
   }, [guidelinesQ.data, id]);
 
   const isPdf = guideline?.official_url?.toLowerCase().endsWith('.pdf') ?? false;
-  const isIntl = (guideline?.region ?? 'kr') === 'intl';
+  const region = (guideline?.region ?? 'kr') as 'kr' | 'us' | 'eu' | 'jp' | 'global';
+  const isKr = region === 'kr';
+  const REGION_BADGE: Record<typeof region, { ko: string; en: string; emoji: string }> = {
+    kr: { ko: '한국', en: 'Korea', emoji: '🇰🇷' },
+    us: { ko: '미국', en: 'US', emoji: '🇺🇸' },
+    eu: { ko: '유럽', en: 'Europe', emoji: '🇪🇺' },
+    jp: { ko: '일본', en: 'Japan', emoji: '🇯🇵' },
+    global: { ko: '글로벌', en: 'Global', emoji: '🌍' },
+  };
+  const regionMeta = REGION_BADGE[region];
 
   function titleOf(g: GuidelineIndexEntry): string {
     return isEn ? g.title_en ?? g.title_ko : g.title_ko;
@@ -303,23 +311,16 @@ export default function GuidelineDetailScreen() {
             <View className="flex-row items-center gap-2 flex-wrap mb-3">
               <View
                 className={`px-2.5 py-1 rounded-full flex-row items-center ${
-                  isIntl ? 'bg-accent-50' : 'bg-brand-50'
+                  isKr ? 'bg-brand-50' : 'bg-accent-50'
                 }`}
               >
-                {isIntl ? (
-                  <Globe size={11} color="#059669" strokeWidth={2.6} />
-                ) : (
-                  <BookOpen size={11} color="#0F7575" strokeWidth={2.6} />
-                )}
+                <Text className="text-sm mr-1">{regionMeta.emoji}</Text>
                 <Text
-                  className={`text-2xs font-extrabold tracking-widest uppercase ml-1 ${
-                    isIntl ? 'text-accent-700' : 'text-brand-700'
+                  className={`text-2xs font-extrabold tracking-widest uppercase ${
+                    isKr ? 'text-brand-700' : 'text-accent-700'
                   }`}
                 >
-                  {isIntl ? t.metaBadgeIntl : t.metaBadgeKr}
-                  {isIntl && guideline.region_label_ko && !isEn
-                    ? ` · ${guideline.region_label_ko}`
-                    : ''}
+                  {isEn ? regionMeta.en : regionMeta.ko}
                 </Text>
               </View>
               <Text className="text-fg-tertiary text-2xs font-bold tabular-nums">

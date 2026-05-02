@@ -33,6 +33,14 @@ export const useSettingsStore = create<SettingsState>()(
       name: 'go.settings',
       storage: createJSONStorage(() => AsyncStorage),
       version: 2,
+      migrate: (persistedState, _version) => {
+        // v1 → v2: emrVisionEnabled 추가. 다른 필드는 그대로.
+        const s = (persistedState ?? {}) as Partial<SettingsState>;
+        return {
+          ...s,
+          emrVisionEnabled: s.emrVisionEnabled ?? false,
+        } as SettingsState;
+      },
     },
   ),
 );

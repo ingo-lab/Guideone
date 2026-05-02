@@ -156,8 +156,7 @@ export default function ExploreScreen() {
     }
     return c;
   }, [allGuidelines]);
-  const krCount = regionCounts.kr;
-  const intlCount = regionCounts.us + regionCounts.eu + regionCounts.jp + regionCounts.global;
+  // Round 36 — kr/us/eu/jp/global 별도 카드. 해외 합산 X.
 
   // Top 6 calculators — show first from each main category
   const featuredCalcs = useMemo(() => {

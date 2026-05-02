@@ -60,7 +60,7 @@ const COPY = {
     eyebrow: '가이드라인',
     heroPrefix: '임상 가이드라인',
     heroSuffix: '개',
-    subtitle: '한국·해외 271개 가이드라인 — 분과/지역/검색으로 빠르게.',
+    subtitle: '🇰🇷 한국 · 🇺🇸 미국 · 🇪🇺 유럽 · 🇯🇵 일본 · 🌍 글로벌 — 분과/지역/검색으로 빠르게.',
     loading: '불러오는 중…',
     errorTitle: '불러오지 못함',
     errorBody: "Backend 응답 없음. 홈 좌상단 'Backend OK' pill 확인.",
@@ -81,7 +81,7 @@ const COPY = {
     eyebrow: 'Guidelines',
     heroPrefix: 'Clinical guidelines',
     heroSuffix: '',
-    subtitle: '271 guidelines — filter by specialty, region, search.',
+    subtitle: 'KR · US · EU · JP · Global — filter by specialty, region, search.',
     loading: 'Loading…',
     errorTitle: 'Could not load',
     errorBody: "Backend not responding. Check the 'Backend OK' pill on Home.",
@@ -231,7 +231,9 @@ export default function GuidelinesTab() {
   function renderRow(g: GuidelineIndexEntry, isLast: boolean) {
     const title = titleOf(g);
     const society = societyOf(g);
-    const isIntl = (g.region ?? 'kr') === 'intl';
+    const region = (g.region ?? 'kr') as RegionKey;
+    const isKr = region === 'kr';
+    const meta = REGIONS.find((r) => r.key === region);
 
     return (
       <Pressable
@@ -245,28 +247,28 @@ export default function GuidelinesTab() {
       >
         <View
           className={`w-9 h-9 rounded-full items-center justify-center mr-3 mt-0.5 ${
-            isIntl ? 'bg-accent-50' : 'bg-brand-50'
+            isKr ? 'bg-brand-50' : 'bg-accent-50'
           }`}
         >
-          {isIntl ? (
-            <Globe size={16} color="#059669" strokeWidth={2.2} />
-          ) : (
+          {isKr ? (
             <BookOpen size={16} color="#0F7575" strokeWidth={2.2} />
+          ) : (
+            <Globe size={16} color="#059669" strokeWidth={2.2} />
           )}
         </View>
         <View className="flex-1 mr-2">
           <View className="flex-row items-center mb-1 gap-2 flex-wrap">
-            <View className={`px-2 py-0.5 rounded-md ${isIntl ? 'bg-accent-50' : 'bg-brand-50'}`}>
+            <View className={`px-2 py-0.5 rounded-md ${isKr ? 'bg-brand-50' : 'bg-accent-50'}`}>
               <Text
-                className={`text-2xs font-extrabold ${isIntl ? 'text-accent-700' : 'text-brand-700'}`}
+                className={`text-2xs font-extrabold ${isKr ? 'text-brand-700' : 'text-accent-700'}`}
               >
                 {society}
               </Text>
             </View>
-            {isIntl && g.region_label_ko ? (
-              <View className="bg-bg-secondary px-1.5 py-0.5 rounded-md">
+            {!isKr && meta ? (
+              <View className="bg-bg-secondary px-1.5 py-0.5 rounded-md flex-row items-center">
                 <Text className="text-fg-tertiary text-2xs font-bold">
-                  {isEn ? 'Intl' : g.region_label_ko}
+                  {meta.emoji} {isEn ? meta.labelEn : meta.labelKo}
                 </Text>
               </View>
             ) : null}

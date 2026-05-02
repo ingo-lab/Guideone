@@ -208,17 +208,17 @@ export async function fetchInsuranceList(): Promise<{ insurance_cards: Insurance
  * Compact metadata describing a guideline catalog entry. Spec §1.1 link-only —
  * no body content, the user follows official_url for full text.
  *
- * `region` distinguishes Korean (`kr`) vs international (`intl`) entries so
- * the catalog UI can offer a 한국 / 해외 axis on top of specialty filtering.
- * `region_label_ko` is a free-form sub-region tag for intl entries (e.g. 미국,
- * 유럽, 국제) shown in the row chip — purely cosmetic, not used for filtering.
+ * Round 34: 5-region split — `kr` (한국) / `us` (미국) / `eu` (유럽) /
+ * `jp` (일본) / `global` (WHO·KDIGO·GOLD 등 다국적 협의). `intl` 은 폐기.
+ * region_label_ko 는 호환 위해 남겨두지만 신규 entries 에서는 사용하지
+ * 않음 (region 자체가 구조화 값이므로 직접 라벨 lookup).
  */
 export interface GuidelineIndexEntry {
   id: string;
   title_ko: string;
   title_en?: string;
   society: { code: string; name_ko: string; name_en: string };
-  region?: 'kr' | 'intl';
+  region?: 'kr' | 'us' | 'eu' | 'jp' | 'global';
   region_label_ko?: string;
   specialty: string;
   specialty_ko: string;
