@@ -80,6 +80,36 @@ export default function EmrMatchScreen() {
     );
   }
 
+  // Round 43 — BUG-003 fix: empty state for direct-URL navigation w/o memo.
+  if (!memo || memo.trim().length === 0) {
+    return (
+      <SafeAreaView edges={['top']} className="flex-1 bg-bg-primary">
+        <Stack.Screen options={{ title: 'EMR 매칭' }} />
+        <View className="flex-1 items-center justify-center px-8">
+          <ScanEye size={48} color="#8B95A1" strokeWidth={1.6} />
+          <Text className="text-fg-primary text-lg font-extrabold mt-4 text-center">
+            매칭할 메모가 없어요
+          </Text>
+          <Text className="text-fg-secondary text-sm mt-2 text-center leading-5">
+            EMR 촬영 화면에서 먼저 촬영하고{'\n'}추출된 메모로 매칭을 시작하세요.
+          </Text>
+          <Pressable
+            onPress={() => router.replace('/emr/capture')}
+            className="mt-6 bg-accent-500 px-5 py-3 rounded-xl active:opacity-90"
+          >
+            <Text className="text-white font-extrabold">EMR 촬영으로 가기</Text>
+          </Pressable>
+          <Pressable
+            onPress={() => router.back()}
+            className="mt-3 px-5 py-2.5"
+          >
+            <Text className="text-fg-tertiary font-bold">뒤로</Text>
+          </Pressable>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
   function onSaveAsMemo() {
     if (!memo) return;
     const id = newCaseNoteId();

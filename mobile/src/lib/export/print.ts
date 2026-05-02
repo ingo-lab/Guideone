@@ -70,8 +70,12 @@ export function printBookmarks(bookmarks: BookmarkEntry[], searches: string[]): 
 </body>
 </html>`;
 
+  // Round 43 — popup blocker 회피. window.open(url, '_blank') 는 user gesture
+  // chain 안에서도 일부 브라우저가 막음. 동일 탭에서 인쇄 다이얼로그 띄우는
+  // 안전한 경로 = data URL 로 redirect → onload 시 print() 호출.
   const blob = new Blob([html], { type: 'text/html' });
   const url = URL.createObjectURL(blob);
-  window.open(url, '_blank');
+  // user-gesture 안에서 호출되므로 same-tab 이동은 차단되지 않음.
+  window.location.href = url;
   return true;
 }

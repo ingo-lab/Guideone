@@ -159,7 +159,10 @@ export default function AnthropicKeyScreen() {
             <Pressable
               onPress={onSave}
               disabled={busy || draft.trim().length === 0}
-              className="mt-3 bg-accent-500 active:bg-accent-600 rounded-xl py-3 items-center disabled:opacity-50"
+              accessibilityRole="button"
+              accessibilityState={{ disabled: busy || draft.trim().length === 0 }}
+              style={{ opacity: busy || draft.trim().length === 0 ? 0.4 : 1 }}
+              className="mt-3 bg-accent-500 active:bg-accent-600 rounded-xl py-3 items-center"
             >
               <Text className="text-white text-sm font-extrabold">
                 {busy ? '저장 중…' : '저장'}

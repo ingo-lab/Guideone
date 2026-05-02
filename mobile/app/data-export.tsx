@@ -92,12 +92,24 @@ export default function DataExportScreen() {
 
   const stamp = new Date().toISOString().slice(0, 10);
 
+  // Round 43 — BUG-001 fix: post-download Alert. downloadBlob 가 silent 하게
+  // 파일을 디바이스 다운로드 폴더에 저장하기 때문에 사용자가 아무 일도 안
+  // 일어났다고 오해. 명시적 confirm dialog 로 알려줌.
+  function notifyDownloaded(filename: string) {
+    Alert.alert(
+      '다운로드 시작',
+      `${filename}\n파일이 기기 다운로드 폴더에 저장됩니다.\n브라우저 알림창에서도 확인 가능.`,
+    );
+  }
+
   function handleJson() {
     const content = buildExportJson(bookmarks, searches);
+    const fname = `guideone-export-${stamp}.json`;
     if (Platform.OS === 'web' || isWeb()) {
-      downloadBlob(content, `guideone-export-${stamp}.json`, 'application/json');
+      downloadBlob(content, fname, 'application/json');
+      notifyDownloaded(fname);
     } else {
-      shareNative(content, `guideone-export-${stamp}.json`, 'application/json');
+      shareNative(content, fname, 'application/json');
     }
   }
 
@@ -105,19 +117,23 @@ export default function DataExportScreen() {
     const bmCsv = buildBookmarksCsv(bookmarks);
     const srCsv = buildSearchesCsv(searches);
     const combined = `# 즐겨찾기\n${bmCsv}\n\n# 검색 히스토리\n${srCsv}`;
+    const fname = `guideone-export-${stamp}.csv`;
     if (Platform.OS === 'web' || isWeb()) {
-      downloadBlob(combined, `guideone-export-${stamp}.csv`, 'text/csv');
+      downloadBlob(combined, fname, 'text/csv');
+      notifyDownloaded(fname);
     } else {
-      shareNative(combined, `guideone-export-${stamp}.csv`, 'text/csv');
+      shareNative(combined, fname, 'text/csv');
     }
   }
 
   function handleMarkdown() {
     const content = buildMarkdown(bookmarks, searches);
+    const fname = `guideone-export-${stamp}.md`;
     if (Platform.OS === 'web' || isWeb()) {
-      downloadBlob(content, `guideone-export-${stamp}.md`, 'text/markdown');
+      downloadBlob(content, fname, 'text/markdown');
+      notifyDownloaded(fname);
     } else {
-      shareNative(content, `guideone-export-${stamp}.md`, 'text/markdown');
+      shareNative(content, fname, 'text/markdown');
     }
   }
 
@@ -126,7 +142,12 @@ export default function DataExportScreen() {
       Alert.alert('PDF 인쇄', '이 기능은 웹 브라우저에서만 지원됩니다.');
       return;
     }
-    printBookmarks(bookmarks, searches);
+    // Round 43 — printBookmarks 가 window.open 을 쓰면 popup blocker 가 막음.
+    // 같은 탭에서 인쇄 다이얼로그 띄우는 안전한 경로로.
+    Alert.alert('인쇄 다이얼로그', '브라우저 인쇄 미리보기가 열립니다.', [
+      { text: '취소', style: 'cancel' },
+      { text: '계속', onPress: () => printBookmarks(bookmarks, searches) },
+    ]);
   }
 
   return (

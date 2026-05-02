@@ -1,3 +1,4 @@
+import * as Linking from 'expo-linking';
 import { useRouter } from 'expo-router';
 import {
   AlertCircle,
@@ -151,7 +152,12 @@ export default function ProfileScreen() {
                 DEMO · 로컬 데이터
               </Text>
             </View>
-            <Pressable className="active:opacity-60">
+            <Pressable
+              onPress={() => router.push('/profile/subscriptions')}
+              accessibilityRole="button"
+              accessibilityLabel="가이드라인 개정 알림"
+              className="active:opacity-60"
+            >
               <Bell size={22} color="#4E5968" strokeWidth={1.8} />
             </Pressable>
           </View>
@@ -407,15 +413,15 @@ export default function ProfileScreen() {
                 Phase 0 · 시험 후 v1 출시 예정
               </Text>
               <View className="flex-row gap-3 mt-3">
-                <Pressable>
+                <Pressable onPress={() => router.push('/updates')}>
                   <Text className="text-accent-600 text-2xs font-bold">변경 내역</Text>
                 </Pressable>
                 <Text className="text-bg-tertiary">·</Text>
-                <Pressable>
+                <Pressable onPress={() => Linking.openURL('https://github.com/ingo-lab/Guideone').catch(() => {})}>
                   <Text className="text-accent-600 text-2xs font-bold">소스 코드</Text>
                 </Pressable>
                 <Text className="text-bg-tertiary">·</Text>
-                <Pressable>
+                <Pressable onPress={() => Linking.openURL('mailto:bokeumi03@gmail.com?subject=GuideOne%20feedback').catch(() => {})}>
                   <Text className="text-accent-600 text-2xs font-bold">피드백 보내기</Text>
                 </Pressable>
               </View>

@@ -4,15 +4,11 @@ import {
   Activity,
   AlertCircle,
   Archive,
-  BookOpen,
-  ChevronRight,
-  ExternalLink,
-  Globe,
   HeartPulse,
   ShieldCheck,
   Wind,
 } from 'lucide-react-native';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -21,6 +17,7 @@ import { useResponsive } from '@/lib/useResponsive';
 import { useAuthStore } from '@/stores/auth';
 import { useSettingsStore } from '@/stores/settings';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
+import { GuidelineRow } from '@/ui/molecules/GuidelineRow';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 import { SubTabBar, type SubTab } from '@/ui/molecules/SubTabBar';
 
@@ -57,6 +54,12 @@ const REGIONS: RegionMeta[] = [
   { key: 'jp', labelKo: '일본', labelEn: 'Japan', emoji: '🇯🇵' },
   { key: 'global', labelKo: '글로벌', labelEn: 'Global', emoji: '🌍' },
 ];
+
+// O(1) region lookup — replaces per-row REGIONS.find() (was O(n*r) total).
+const REGION_BY_KEY: Record<string, RegionMeta | undefined> = REGIONS.reduce(
+  (acc, r) => ({ ...acc, [r.key]: r }),
+  {} as Record<string, RegionMeta | undefined>,
+);
 
 const COPY = {
   ko: {
@@ -239,80 +242,29 @@ export default function GuidelinesTab() {
     return isEn ? spec.labelEn : spec.labelKo;
   }
 
-  function openDetail(g: GuidelineIndexEntry) {
-    // Push to nested stack — keeps the bottom tab bar visible during transition.
-    router.push(`/(tabs)/guidelines/${g.id}`);
-  }
+  // Stable handler: lets memoized GuidelineRow skip re-renders when only
+  // unrelated state (e.g. search query) changes.
+  const openDetail = useCallback(
+    (g: GuidelineIndexEntry) => {
+      // Push to nested stack — keeps the bottom tab bar visible during transition.
+      router.push(`/(tabs)/guidelines/${g.id}`);
+    },
+    [router],
+  );
 
   function renderRow(g: GuidelineIndexEntry, isLast: boolean) {
-    const title = titleOf(g);
-    const society = societyOf(g);
     const region = (g.region ?? 'kr') as RegionKey;
-    const isKr = region === 'kr';
-    const meta = REGIONS.find((r) => r.key === region);
-
     return (
-      <Pressable
+      <GuidelineRow
         key={g.id}
-        onPress={() => openDetail(g)}
-        accessibilityRole="link"
-        accessibilityLabel={`${title}, ${society} ${g.publication_year}`}
-        className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary ${
-          !isLast ? 'border-b border-bg-tertiary' : ''
-        }`}
-      >
-        <View
-          className={`w-9 h-9 rounded-full items-center justify-center mr-3 mt-0.5 ${
-            isKr ? 'bg-brand-50' : 'bg-accent-50'
-          }`}
-        >
-          {isKr ? (
-            <BookOpen size={16} color="#0F7575" strokeWidth={2.2} />
-          ) : (
-            <Globe size={16} color="#059669" strokeWidth={2.2} />
-          )}
-        </View>
-        <View className="flex-1 mr-2">
-          <View className="flex-row items-center mb-1 gap-2 flex-wrap">
-            <View className={`px-2 py-0.5 rounded-md ${isKr ? 'bg-brand-50' : 'bg-accent-50'}`}>
-              <Text
-                className={`text-2xs font-extrabold ${isKr ? 'text-brand-700' : 'text-accent-700'}`}
-              >
-                {society}
-              </Text>
-            </View>
-            {!isKr && meta ? (
-              <View className="bg-bg-secondary px-1.5 py-0.5 rounded-md flex-row items-center">
-                <Text className="text-fg-tertiary text-2xs font-bold">
-                  {meta.emoji} {isEn ? meta.labelEn : meta.labelKo}
-                </Text>
-              </View>
-            ) : null}
-            <Text className="text-fg-tertiary text-2xs font-bold tabular-nums">
-              {g.publication_year}
-            </Text>
-            {/* Round 39: 아카이브 N badge — only when previous_versions present */}
-            {g.previous_versions && g.previous_versions.length > 0 ? (
-              <View className="flex-row items-center bg-bg-secondary px-1.5 py-0.5 rounded-md">
-                <Archive size={10} color="#8B95A1" strokeWidth={2.4} />
-                <Text className="text-fg-tertiary text-2xs font-bold ml-1 tabular-nums">
-                  {isEn ? `Archive ${g.previous_versions.length}` : `아카이브 ${g.previous_versions.length}`}
-                </Text>
-              </View>
-            ) : null}
-            {/* license badge removed Round 22 — open-mode personal app */}
-          </View>
-          <Text className="text-fg-primary text-base font-semibold" numberOfLines={2}>
-            {title}
-          </Text>
-          {g.keywords_ko && g.keywords_ko.length > 0 ? (
-            <Text className="text-fg-tertiary text-2xs mt-1" numberOfLines={1}>
-              {g.keywords_ko.slice(0, 4).join(' · ')}
-            </Text>
-          ) : null}
-        </View>
-        <ExternalLink size={16} color={isKr ? '#0F7575' : '#059669'} strokeWidth={2.2} />
-      </Pressable>
+        guideline={g}
+        isLast={isLast}
+        isEn={isEn}
+        regionMeta={REGION_BY_KEY[region]}
+        title={titleOf(g)}
+        society={societyOf(g)}
+        onPress={openDetail}
+      />
     );
   }
 
