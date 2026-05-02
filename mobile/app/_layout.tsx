@@ -148,6 +148,11 @@ export default function RootLayout() {
             name="emr/match"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
+          {/* 의국 노하우 상세 */}
+          <Stack.Screen
+            name="community/note/[id]"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
           <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
         </Stack>
         <StatusBar style={isDark ? 'light' : 'dark'} />

@@ -20,5 +20,25 @@
   ],
   "references_external": [],
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "_raw": {
+    "sections": [
+      {
+        "heading": "본문",
+        "level": 2,
+        "paragraphs": [
+          "Supplementary Fig. 3. Meta-analysis for the diagnostic accuracy of endoscopy for atrophy in antrum. CI, confidence interval; PPV, positive\npredictive value; NPV, negative predictive value."
+        ]
+      }
+    ]
+  },
+  "_clean_pass": "1.0.0",
+  "_cleaned_at": "2026-05-02T14:50:07Z",
+  "_clean_stats": {
+    "hyphens_joined": 0,
+    "boilerplate_stripped": 0,
+    "ref_lines_dropped": 0,
+    "chars_before": 188,
+    "chars_after": 188
+  }
 }

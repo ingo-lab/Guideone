@@ -1,5 +1,6 @@
-import { ChevronUp, MessageCircle, Users } from 'lucide-react-native';
+import { ChevronRight, ChevronUp, MessageCircle, Users } from 'lucide-react-native';
 import { Pressable, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
 
 import {
   KIND_META,
@@ -8,6 +9,7 @@ import {
   notesForGuideline,
   type CommunityNote,
 } from '@/data/communityNotes';
+import { useNoteCommentsStore } from '@/stores/noteComments';
 
 interface Props {
   cardId?: string;
@@ -15,10 +17,13 @@ interface Props {
 }
 
 /**
- * 의국 노하우 layer (Round 25 PoC).
+ * 의국 노하우 layer (Round 25 PoC / Round 28 댓글+탭 추가).
  *
  * Phase 0 = 로컬 demo notes. v1.5 에서 Supabase + 의사인증 + 작성 기능
  * 추가 예정. UI 는 카드/가이드라인 detail 에 부속 섹션으로 노출.
+ *
+ * 각 행 탭 → /community/note/[id] 상세 화면으로 이동.
+ * 뒤로 가기 하면 호출 화면(가이드라인/카드 detail)으로 복귀.
  */
 export function CommunityNotes({ cardId, guidelineId }: Props) {
   const notes = cardId
@@ -47,10 +52,19 @@ export function CommunityNotes({ cardId, guidelineId }: Props) {
 }
 
 function NoteRow({ note, isLast }: { note: CommunityNote; isLast: boolean }) {
+  const router = useRouter();
+  const getComments = useNoteCommentsStore((s) => s.getComments);
+  const commentCount = getComments(note.id).length;
   const kind = KIND_META[note.kind];
   const segLabel = SEGMENT_LABELS[note.segment];
+
   return (
-    <View className={`px-4 py-3.5 ${!isLast ? 'border-b border-bg-tertiary' : ''}`}>
+    <Pressable
+      onPress={() => router.push(`/community/note/${note.id}` as never)}
+      accessibilityRole="button"
+      accessibilityLabel={`${kind.labelKo} — ${note.bodyKo.slice(0, 40)}`}
+      className={`px-4 py-3.5 active:opacity-60 ${!isLast ? 'border-b border-bg-tertiary' : ''}`}
+    >
       <View className="flex-row items-center gap-1.5 mb-2 flex-wrap">
         <View className={`px-2 py-0.5 rounded-md ${kind.tone}`}>
           <Text className="text-2xs font-extrabold">
@@ -61,19 +75,26 @@ function NoteRow({ note, isLast }: { note: CommunityNote; isLast: boolean }) {
         <Text className="text-fg-tertiary text-2xs">·</Text>
         <Text className="text-fg-tertiary text-2xs">{note.hospitalAlias}</Text>
       </View>
-      <Text className="text-fg-primary text-sm leading-5 mb-2">{note.bodyKo}</Text>
+      <Text className="text-fg-primary text-sm leading-5 mb-2" numberOfLines={3}>
+        {note.bodyKo}
+      </Text>
       <View className="flex-row items-center justify-between">
-        <Pressable className="flex-row items-center bg-bg-secondary px-2 py-1 rounded-full active:opacity-70">
-          <ChevronUp size={11} color="#4E5968" strokeWidth={2.4} />
-          <Text className="text-fg-secondary text-2xs font-extrabold ml-1 tabular-nums">
-            {note.upvotes}
-          </Text>
-        </Pressable>
-        <View className="flex-row items-center">
-          <MessageCircle size={10} color="#8B95A1" strokeWidth={2.2} />
-          <Text className="text-fg-tertiary text-2xs ml-1">댓글 (Phase 1)</Text>
+        <View className="flex-row items-center gap-3">
+          <View className="flex-row items-center bg-bg-secondary px-2 py-1 rounded-full">
+            <ChevronUp size={11} color="#4E5968" strokeWidth={2.4} />
+            <Text className="text-fg-secondary text-2xs font-extrabold ml-1 tabular-nums">
+              {note.upvotes}
+            </Text>
+          </View>
+          <View className="flex-row items-center">
+            <MessageCircle size={10} color="#8B95A1" strokeWidth={2.2} />
+            <Text className="text-fg-tertiary text-2xs ml-1 tabular-nums">
+              댓글 {commentCount}
+            </Text>
+          </View>
         </View>
+        <ChevronRight size={13} color="#C5CBD5" strokeWidth={2.2} />
       </View>
-    </View>
+    </Pressable>
   );
 }

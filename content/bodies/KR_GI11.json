@@ -20,5 +20,25 @@
   ],
   "references_external": [],
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "_raw": {
+    "sections": [
+      {
+        "heading": "본문",
+        "level": 2,
+        "paragraphs": [
+          "Supplementary Table 5. Studies Included in Meta-analysis about the Eradication Rate of Concomitant Therapy in Helicobacter pylori Eradication\nAuthor (year)\nRegimen\nComments\nCT SQT ST T riple (P AM) BQT Hybrid\nWu (2010) 10D-CT 10D-SQT\nMolina-Infante (2013) 14D-CT Hybrid therapy\nLim (2013) 14D-CT 14D-SQT\nGeorgopoulos (2013) 10D-CT 10D ST\nY asser (2013) 10D-CT 10D-SQT 10D-ST\nHeo (2014) 10D-CT 10D ST\nMcNichol (2014) 10D-CT 10-SQT\nFrancesco (2014) 14-CT\nGungor (2015) 10D-CT 10D-SQT 14D-ST 14D-PAM 14D-BQT\nHeo (2015) 10D-CT Hybrid\nCuadrado-Lavin (2015) 10D-CT 10D-ST Hybrid (OA-OACM)\nMolina-Infante (2015) 14D-CT 14D-ST\nAng (2015) 10D-CT 10D-SQT 10D-ST\nHong (2016) 10D-CT\nLiou (2016) 10D-CT 14D-ST 10D-BQT\nDas (2016) 10D-CT 10D-SQT\nChung (2016) 10D-CT 10D-SQT 10D-ST\nGeorgopoulos (2016) 10D-CT 10D-SQT\nKefeli (2016) 10D-CT 10D-SQT 10D-BQT\nApostolopoulos (2015) 10D-CT 10D-SQT\nZhou (2015) 10D-CT Tailored triple 10D-BQT Exclude (tailored\ntriple)/BQT keep\nBasyigit (2016) 10D-CT 10D-SQT (LST) 14D-BQT SQT exclude/BQT\nkeep\nKim (2017) 10D-CT 10D-SQT\nPark (2016)\na 10D CT 10D SQT a\nPark (2016)a 14D-CT 14-SQT a\nDe Francesco(2018) 10D-CT 10D-SQT BQT\nSEZIKLI (2018) 14D-CT 10D-SQT 14D-ST\nCT , concomitant therapy; SQT , sequential; ST , standard triple; PAM, proton pump inhibitor, amoxicillin, metronidazole; BQT , bismuth quadruple;\nOA-OACM, omeprazole, amoxicillin-omeprazole, amoxicillin, clarithromycin, metronidazole.\naThis study include both 10D CT and 14D CT ."
+        ]
+      }
+    ]
+  },
+  "_clean_pass": "1.0.0",
+  "_cleaned_at": "2026-05-02T14:50:07Z",
+  "_clean_stats": {
+    "hyphens_joined": 0,
+    "boilerplate_stripped": 0,
+    "ref_lines_dropped": 0,
+    "chars_before": 1460,
+    "chars_after": 1460
+  }
 }

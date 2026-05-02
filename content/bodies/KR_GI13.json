@@ -14,11 +14,31 @@
       "heading": "본문",
       "level": 2,
       "paragraphs": [
-        "Supplementar y Figure 13. Forest plot of risk ratios of failure between on-demand proton pump inhibitor (PPI) and continuous PPI groups\nin long-term management according to each subgroup analysis. GERD, gastroesophageal reflux disease; NERD, non-erosive reflux dis-\nease; EE, erosive esophagitis. M-H, Mantel-Haenszel."
+        "Supplementar y Figure 13. Forest plot of risk ratios of failure between on-demand proton pump inhibitor (PPI) and continuous PPI groups\nin long-term management according to each subgroup analysis. GERD, gastroesophageal reflux disease; NERD, non-erosive reflux disease; EE, erosive esophagitis. M-H, Mantel-Haenszel."
       ]
     }
   ],
   "references_external": [],
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "_raw": {
+    "sections": [
+      {
+        "heading": "본문",
+        "level": 2,
+        "paragraphs": [
+          "Supplementar y Figure 13. Forest plot of risk ratios of failure between on-demand proton pump inhibitor (PPI) and continuous PPI groups\nin long-term management according to each subgroup analysis. GERD, gastroesophageal reflux disease; NERD, non-erosive reflux dis-\nease; EE, erosive esophagitis. M-H, Mantel-Haenszel."
+        ]
+      }
+    ]
+  },
+  "_clean_pass": "1.0.0",
+  "_cleaned_at": "2026-05-02T14:50:07Z",
+  "_clean_stats": {
+    "hyphens_joined": 1,
+    "boilerplate_stripped": 0,
+    "ref_lines_dropped": 0,
+    "chars_before": 318,
+    "chars_after": 316
+  }
 }

@@ -1,5 +1,5 @@
 /**
- * 의국 노하우 layer — Round 25 / Round 27 갱신.
+ * 의국 노하우 layer — Round 25 / Round 27 갱신 / Round 28 댓글 추가.
  *
  * Phase 0: 로컬 demo notes (시드) + 사용자 작성 노트 (caseNotes 류 store).
  * 병원 카테고리 4종 (대학병원 / 종합병원 / 권역응급 / 전문병원).
@@ -14,6 +14,15 @@
  *  - 시드 demo 데이터는 익명 + 병원 식별 정보 X
  */
 
+export interface NoteComment {
+  id: string;
+  segment: 'r1' | 'r2' | 'r3' | 'r4' | 'fellow' | 'attending';
+  hospitalAlias: string;
+  bodyKo: string;
+  createdAt: string;
+  upvotes?: number;
+}
+
 export interface CommunityNote {
   id: string;
   cardId?: string;
@@ -27,6 +36,7 @@ export interface CommunityNote {
   upvotes: number;
   createdAt: string;
   kind: 'tip' | 'warning' | 'experience' | 'protocol';
+  comments?: NoteComment[];
 }
 
 export const HOSPITAL_CATEGORIES = {
@@ -65,6 +75,32 @@ export const COMMUNITY_NOTES: CommunityNote[] = [
     bodyKo: '실제 D2B 90분 맞추려면 ER 도착 즉시 cath lab 콜이 핵심. STEMI alert 띄우고 동시에 ASA/P2Y12 loading 받으면 평균 70분에 들어감. 심전도-콜 사이 5분 이내 목표.',
     upvotes: 42,
     createdAt: '2026-04-25T10:00:00Z',
+    comments: [
+      {
+        id: 'cmt_stemi_d2b_1',
+        segment: 'r4',
+        hospitalAlias: '대학병원 B',
+        bodyKo: '저희 의국도 똑같이 운영 중. EKG 찍히는 순간 팀장이 단톡에 사진 올리면 cath lab 팀이 동시 이동 시작. 실제 평균 D2B 68분.',
+        createdAt: '2026-04-26T08:20:00Z',
+        upvotes: 12,
+      },
+      {
+        id: 'cmt_stemi_d2b_2',
+        segment: 'attending',
+        hospitalAlias: '권역응급의료센터 P',
+        bodyKo: '전원 환자는 transferring EKG 미리 팩스 받아서 도착 전에 cath lab prep 해두면 더 단축 가능. 30분 이상 이득.',
+        createdAt: '2026-04-26T11:45:00Z',
+        upvotes: 18,
+      },
+      {
+        id: 'cmt_stemi_d2b_3',
+        segment: 'fellow',
+        hospitalAlias: '서울 대학병원',
+        bodyKo: 'Heparin bolus 타이밍도 중요 — 우리는 ER 에서 미리 줌. cath lab 진입 직전에 주면 drug 효과 늦을 수 있음.',
+        createdAt: '2026-04-27T09:00:00Z',
+        upvotes: 9,
+      },
+    ],
   },
   {
     id: 'note_stemi_transfer',
@@ -103,6 +139,32 @@ export const COMMUNITY_NOTES: CommunityNote[] = [
     bodyKo: 'Lactate 4 이상이면 30 mL/kg 빨리 들어가도 재측정 2시간 후 필수. 우리 의국은 ABGA q2h + lactate trend 보면서 inotrope 시작 timing 잡음.',
     upvotes: 28,
     createdAt: '2026-04-20T14:30:00Z',
+    comments: [
+      {
+        id: 'cmt_sepsis_lactate_1',
+        segment: 'r3',
+        hospitalAlias: '대학병원 E',
+        bodyKo: '저도 lactate clearance 10% 미만이면 조기 norepinephrine 시작하는 편입니다. ABGA 2시간 간격은 너무 촘촘하지 않나요? 저는 4시간이면 충분하다고 배웠는데.',
+        createdAt: '2026-04-21T09:30:00Z',
+        upvotes: 5,
+      },
+      {
+        id: 'cmt_sepsis_lactate_2',
+        segment: 'fellow',
+        hospitalAlias: '대학병원 C ICU',
+        bodyKo: 'Septic shock initial 48h 는 q2h 권장이에요. 이후 안정되면 q4-6h 로 늘림. Surviving Sepsis Campaign 2021 기준.',
+        createdAt: '2026-04-21T14:00:00Z',
+        upvotes: 14,
+      },
+      {
+        id: 'cmt_sepsis_lactate_3',
+        segment: 'attending',
+        hospitalAlias: '권역응급의료센터 G',
+        bodyKo: 'CPOT score 같이 모니터링하면 통증/불안으로 lactate 오르는 경우 구별 가능. sedation 조절 잊지 마세요.',
+        createdAt: '2026-04-22T08:10:00Z',
+        upvotes: 8,
+      },
+    ],
   },
   {
     id: 'note_sepsis_abx_timing',
@@ -141,6 +203,40 @@ export const COMMUNITY_NOTES: CommunityNote[] = [
     bodyKo: 'CURB-65 점수만 보지 말고 노쇠 노인은 CURB-1 도 입원 고려. 최근 케이스 — 점수 0이었는데 식사 거부 + 와상으로 외래 보냈다가 48시간 만에 ARDS 로 옴. 환자 baseline 평가 + 가족 supervisor 여부 같이 봐야 함.',
     upvotes: 51,
     createdAt: '2026-04-18T09:15:00Z',
+    comments: [
+      {
+        id: 'cmt_cap_curb65_1',
+        segment: 'r3',
+        hospitalAlias: '대학병원 H',
+        bodyKo: '맞아요. PSI (PORT score) 가 CURB-65 보다 노인 frailty 반영이 낫다는 연구도 있죠. 저도 CURB-65 낮아도 "먹을 수 있나 + 집에 케어 있나" 꼭 확인합니다.',
+        createdAt: '2026-04-18T14:00:00Z',
+        upvotes: 17,
+      },
+      {
+        id: 'cmt_cap_curb65_2',
+        segment: 'r1',
+        hospitalAlias: '대학병원 K',
+        bodyKo: 'ARDS 로 악화된 케이스 공유 감사합니다. 외래에서 24h 후 전화 follow-up 체크하는 게 안전장치가 될 것 같네요.',
+        createdAt: '2026-04-19T10:30:00Z',
+        upvotes: 6,
+      },
+      {
+        id: 'cmt_cap_curb65_3',
+        segment: 'fellow',
+        hospitalAlias: '대학병원 E',
+        bodyKo: '저희는 65세 이상 + 독거인 경우 CURB 점수 무관하게 입원 권유 원칙 세웠습니다. 재원비 부담이 있지만 안전 우선.',
+        createdAt: '2026-04-20T08:45:00Z',
+        upvotes: 11,
+      },
+      {
+        id: 'cmt_cap_curb65_4',
+        segment: 'attending',
+        hospitalAlias: '지방 종합병원 F',
+        bodyKo: '맞아요. 퇴원 기준보다 입원 기준을 낮추는 게 결국 비용도 절감됩니다. ICU 가는 것보다 일반 병동이 훨씬 저렴하니까요.',
+        createdAt: '2026-04-20T15:00:00Z',
+        upvotes: 22,
+      },
+    ],
   },
   {
     id: 'note_cap_atypical',
@@ -349,6 +445,10 @@ export const COMMUNITY_NOTES: CommunityNote[] = [
     createdAt: '2026-04-23T15:00:00Z',
   },
 ];
+
+export function findNoteById(id: string): CommunityNote | undefined {
+  return COMMUNITY_NOTES.find((n) => n.id === id);
+}
 
 export function notesForCard(cardId: string): CommunityNote[] {
   return COMMUNITY_NOTES.filter((n) => n.cardId === cardId).sort(

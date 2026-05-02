@@ -38,6 +38,7 @@ const ROUTES = {
   '(tabs)/community/[id].html': [],
   'calc/[code].html': [],
   'scores/[code].html': [],
+  'community/note/[id].html': [], // populated below from communityNotes seed
 };
 
 // Pull common slugs from the catalog so direct guideline URLs work.
@@ -76,6 +77,22 @@ async function loadCalcCodes() {
       } catch {}
     }
     return [...codes];
+  } catch {
+    return [];
+  }
+}
+
+async function loadNoteIds() {
+  try {
+    const t = await readFile(
+      path.join(ROOT, 'mobile/src/data/communityNotes.ts'),
+      'utf8',
+    );
+    const ids = new Set();
+    for (const m of t.matchAll(/id:\s*'(note_[a-zA-Z0-9_]+)'/g)) {
+      ids.add(m[1]);
+    }
+    return [...ids];
   } catch {
     return [];
   }
@@ -126,6 +143,7 @@ async function main() {
   ROUTES['(tabs)/guidelines/[id].html'] = await loadCatalogIds();
   ROUTES['calc/[code].html'] = await loadCalcCodes();
   ROUTES['scores/[code].html'] = await loadScoreCodes();
+  ROUTES['community/note/[id].html'] = await loadNoteIds();
 
   let made = 0;
   let missing = 0;
