@@ -1,0 +1,40 @@
+{
+  "guideline_id": "INT_KDIGO02",
+  "official_url": "https://kdigo.org/guidelines/anemia-in-ckd/",
+  "fetched_at": "2026-05-02T23:11:05Z",
+  "html_status": "ok",
+  "wayback_used": false,
+  "wayback_url": null,
+  "items": [
+    {
+      "url": "https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2026-Anemia-in-CKD-Guideline.pdf",
+      "filename": "KDIGO-2026-Anemia-in-CKD-Guideline.pdf",
+      "size_bytes": 10333458,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "KDIGO 2026 Anemia in CKD Guideline"
+    },
+    {
+      "url": "https://kdigo.org/wp-content/uploads/2026/01/KDIGO-2026-Anemia-in-CKD-Guideline-Executive-Summary.pdf",
+      "filename": "KDIGO-2026-Anemia-in-CKD-Guideline-Executive-Summary.pdf",
+      "size_bytes": 2108707,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "KDIGO 2026 Anemia in CKD Guideline Executive Summary"
+    },
+    {
+      "url": "https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2026-Anemia-in-CKD-Guideline_Data-Supplement.pdf",
+      "filename": "KDIGO-2026-Anemia-in-CKD-Guideline_Data-Supplement.pdf",
+      "size_bytes": 2957096,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "KDIGO 2026 Anemia in CKD Guideline Data Supplement"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "guideline_id": "C037",
+  "official_url": "https://www.kdca.go.kr/bbs/kdca/39/303869/download.do",
+  "fetched_at": "2026-05-02T23:16:41Z",
+  "html_status": "ok",
+  "wayback_used": false,
+  "wayback_url": null,
+  "items": [
+    {
+      "url": "https://www.kdca.go.kr/bbs/kdca/39/303869/download.do",
+      "filename": "download.do.pdf",
+      "size_bytes": 1320629,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "direct-html-was-pdf"
+    }
+  ]
+}

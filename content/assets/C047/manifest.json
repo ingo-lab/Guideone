@@ -1,0 +1,20 @@
+{
+  "guideline_id": "C047",
+  "official_url": "https://www.neurosurgery.or.kr/",
+  "fetched_at": "2026-05-02T23:17:43Z",
+  "html_status": "ok",
+  "wayback_used": false,
+  "wayback_url": null,
+  "items": [
+    {
+      "url": "https://www.neurosurgery.or.kr/image/main/vision2021.pdf",
+      "filename": "vision2021.pdf",
+      "size_bytes": 1207391,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": ""
+    }
+  ]
+}

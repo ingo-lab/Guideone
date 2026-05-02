@@ -8,12 +8,9 @@ import {
   ExternalLink,
   FileText,
   Globe,
-  List,
-  Search as SearchIcon,
-  X,
 } from 'lucide-react-native';
-import { createElement, useMemo, useState } from 'react';
-import { ActivityIndicator, Platform, Pressable, Text, TextInput, View } from 'react-native';
+import { createElement, useCallback, useMemo, useState } from 'react';
+import { ActivityIndicator, Platform, Pressable, Text, View } from 'react-native';
 
 import { fetchGuidelineBody, type GuidelineBodyDoc } from '@/lib/guidelineBody';
 import {
@@ -21,6 +18,10 @@ import {
   fetchGuidelineAssets,
   type GuidelineAssetItem,
 } from '@/lib/api';
+
+import { HighlightedText } from './HighlightedText';
+import { InGuidelineSearch } from './InGuidelineSearch';
+import { SectionTOC } from './SectionTOC';
 
 interface Props {
   guidelineId: string;
@@ -90,34 +91,39 @@ export function GuidelineReader({ guidelineId, fallbackUrl, copy }: Props) {
   if (data.kind === 'body') {
     const body = data.body;
 
-    // Round 32 — Tier 2: iframe-embed. Render embed_url inline (web) or
-    // external CTA (native). Falls back to BodyShell sections if iframe blocked.
+    // Tier 2: iframe-embed. Render embed_url inline (web) or external CTA (native).
     if (body.tier === 2 && body.is_embed && body.embed_url) {
       return (
-        <IframeFallback
-          url={body.embed_url}
-          copy={copy}
-          setIframeFailed={setIframeFailed}
-          iframeFailed={iframeFailed}
-        />
+        <>
+          <IframeSearchNotice />
+          <IframeFallback
+            url={body.embed_url}
+            copy={copy}
+            setIframeFailed={setIframeFailed}
+            iframeFailed={iframeFailed}
+          />
+        </>
       );
     }
 
-    // Round 32 — Tier 3: external CTA only. Skip iframe entirely.
+    // Tier 3: external CTA only. Skip iframe entirely.
     if (body.tier === 3) {
       const target = data.official_url ?? fallbackUrl;
       return (
-        <IframeFallback
-          url={target}
-          copy={copy}
-          setIframeFailed={setIframeFailed}
-          iframeFailed
-          note="외부 학회 페이지에서 본문을 열람하세요."
-        />
+        <>
+          <IframeSearchNotice />
+          <IframeFallback
+            url={target}
+            copy={copy}
+            setIframeFailed={setIframeFailed}
+            iframeFailed
+            note="외부 학회 페이지에서 본문을 열람하세요."
+          />
+        </>
       );
     }
 
-    // Tier 1 (or untagged legacy bodies) — render structured sections.
+    // Tier 1 (or untagged legacy bodies) — render structured sections with search.
     return (
       <BodyShell
         body={body}
@@ -136,6 +142,17 @@ export function GuidelineReader({ guidelineId, fallbackUrl, copy }: Props) {
       iframeFailed={iframeFailed}
       note={data.kind === 'pending' ? copy.sectionPending : copy.sectionForbidden}
     />
+  );
+}
+
+/** Small one-line notice rendered above iframe/Tier-2/3 blocks in lieu of the search bar. */
+function IframeSearchNotice() {
+  return (
+    <View className="mb-3 bg-bg-secondary border border-bg-tertiary rounded-xl px-3 py-2 flex-row items-center">
+      <Text className="text-fg-tertiary text-2xs leading-4 flex-1">
+        본문 임베드 모드 — 검색은 학회 페이지에서 직접 이용하세요.
+      </Text>
+    </View>
   );
 }
 
@@ -170,13 +187,68 @@ function BodyHeader({
 }
 
 /**
- * BodyShell — Round 28: PDF 토글 + 본문 검색 wrapper.
+ * Match-count computation result — used to wire InGuidelineSearch status row.
+ */
+interface MatchCounts {
+  totalMatches: number;
+  /** sectionMatches[i] = number of paragraph-level token hits in section i */
+  sectionMatches: Record<number, number>;
+  matchingSections: number;
+}
+
+function computeMatchCounts(
+  sections: GuidelineBodyDoc['sections'],
+  query: string,
+): MatchCounts {
+  const q = query.trim();
+  if (!q) return { totalMatches: 0, sectionMatches: {}, matchingSections: 0 };
+
+  const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  let re: RegExp;
+  try {
+    re = new RegExp(escaped, 'giu');
+  } catch {
+    return { totalMatches: 0, sectionMatches: {}, matchingSections: 0 };
+  }
+
+  const sectionMatches: Record<number, number> = {};
+  let totalMatches = 0;
+  let matchingSections = 0;
+
+  sections.forEach((s, i) => {
+    const headingCount = (s.heading.match(re) ?? []).length;
+    const paraCount = s.paragraphs.reduce(
+      (acc, p) => acc + (p.match(re) ?? []).length,
+      0,
+    );
+    const count = headingCount + paraCount;
+    // Reset lastIndex on global regex after each use
+    re.lastIndex = 0;
+    if (count > 0) {
+      sectionMatches[i] = count;
+      totalMatches += count;
+      matchingSections += 1;
+    }
+  });
+
+  return { totalMatches, sectionMatches, matchingSections };
+}
+
+/**
+ * BodyShell — Tier 1 full viewer.
  *
- * View modes:
- *  - 'sections' (default): collapsible accordion
- *  - 'pdf': 다운로드된 원본 PDF (web iframe; native = open external)
+ * Lifts `query` state so InGuidelineSearch, SectionTOC, and BodySections
+ * all share the same query + match data. View modes: 'sections' | 'pdf'.
  *
- * 검색어 입력 시 sections를 필터해 매치된 섹션만 펼침.
+ * Search integration:
+ *  - InGuidelineSearch rendered above SectionTOC and sections.
+ *  - SectionTOC rendered below search (long guidelines only).
+ *  - When query non-empty: BodySections auto-expands matching sections only;
+ *    empty query → TOC-jump-expanded sections take priority.
+ *  - Match counts fed to InGuidelineSearch via useMemo.
+ *  - currentMatch / onPrev / onNext cycle through matches by incrementing
+ *    a counter (visual only — no per-paragraph scroll position on RN without
+ *    measured refs, which would require a separate round).
  */
 function BodyShell({
   body,
@@ -190,7 +262,10 @@ function BodyShell({
   copy: Props['copy'];
 }) {
   const [view, setView] = useState<'sections' | 'pdf'>('sections');
+  // Lifted query: shared by InGuidelineSearch + BodySections
   const [query, setQuery] = useState('');
+  // currentMatch: 1-based index cycling through all hits
+  const [currentMatch, setCurrentMatch] = useState(0);
 
   const assetsQ = useQuery({
     queryKey: ['guideline-assets', guidelineId],
@@ -199,7 +274,6 @@ function BodyShell({
     retry: 1,
   });
 
-  // Pick first downloaded PDF as the "원본"
   const mainPdf: GuidelineAssetItem | undefined = useMemo(() => {
     const items = assetsQ.data?.items ?? [];
     return items.find((i) => i.downloaded && i.local_url);
@@ -207,9 +281,34 @@ function BodyShell({
 
   const pdfUrl = mainPdf?.local_url ? assetAbsoluteUrl(mainPdf.local_url) : null;
 
+  // Compute match counts from query — memoised, recomputes only when query/sections change
+  const matchCounts = useMemo(
+    () => computeMatchCounts(body.sections, query),
+    [body.sections, query],
+  );
+
+  const handleQueryChange = useCallback((q: string) => {
+    setQuery(q);
+    setCurrentMatch(q.trim() ? 1 : 0);
+  }, []);
+
+  const handlePrev = useCallback(() => {
+    setCurrentMatch((prev) =>
+      prev <= 1 ? matchCounts.totalMatches : prev - 1,
+    );
+  }, [matchCounts.totalMatches]);
+
+  const handleNext = useCallback(() => {
+    setCurrentMatch((prev) =>
+      prev >= matchCounts.totalMatches ? 1 : prev + 1,
+    );
+  }, [matchCounts.totalMatches]);
+
+  const isLong = body.sections.length >= 4;
+
   return (
     <View>
-      {/* Toolbar — view toggle + search */}
+      {/* View mode toggle (섹션 / 원본 PDF) */}
       <View className="flex-row items-center gap-2 mb-3">
         <View className="flex-row bg-bg-secondary rounded-full p-0.5">
           <Pressable
@@ -246,25 +345,21 @@ function BodyShell({
             </Text>
           </Pressable>
         </View>
-        {view === 'sections' ? (
-          <View className="flex-1 bg-white border border-bg-tertiary rounded-full px-3 py-1.5 flex-row items-center">
-            <SearchIcon size={12} color="#8B95A1" strokeWidth={2.2} />
-            <TextInput
-              value={query}
-              onChangeText={setQuery}
-              placeholder="본문 검색"
-              placeholderTextColor="#B0B8C1"
-              className="flex-1 text-fg-primary text-xs ml-1.5 py-0"
-              accessibilityLabel="가이드라인 본문 검색"
-            />
-            {query ? (
-              <Pressable onPress={() => setQuery('')} className="active:opacity-60">
-                <X size={11} color="#8B95A1" strokeWidth={2.2} />
-              </Pressable>
-            ) : null}
-          </View>
-        ) : null}
       </View>
+
+      {/* In-guideline search bar — sections mode only */}
+      {view === 'sections' ? (
+        <InGuidelineSearch
+          query={query}
+          onQueryChange={handleQueryChange}
+          totalMatches={matchCounts.totalMatches}
+          matchingSections={matchCounts.matchingSections}
+          currentMatch={currentMatch}
+          onPrev={handlePrev}
+          onNext={handleNext}
+          iframeMode={false}
+        />
+      ) : null}
 
       <BodyHeader
         status={body._status}
@@ -276,7 +371,12 @@ function BodyShell({
       {view === 'pdf' && pdfUrl ? (
         <PdfView url={pdfUrl} fallback={officialUrl} />
       ) : (
-        <BodySections body={body} query={query} />
+        <BodySections
+          body={body}
+          query={query}
+          sectionMatches={matchCounts.sectionMatches}
+          isLong={isLong}
+        />
       )}
 
       {officialUrl ? (
@@ -298,7 +398,10 @@ function BodyShell({
 function PdfView({ url, fallback }: { url: string; fallback?: string }) {
   if (Platform.OS === 'web') {
     return (
-      <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden" style={{ height: 600 }}>
+      <View
+        className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden"
+        style={{ height: 600 }}
+      >
         {createElement('iframe', {
           src: url,
           style: { width: '100%', height: '100%', border: 'none' },
@@ -307,7 +410,6 @@ function PdfView({ url, fallback }: { url: string; fallback?: string }) {
       </View>
     );
   }
-  // Native: tap to open in system PDF viewer (avoid bundling react-native-pdf)
   return (
     <Pressable
       onPress={() => Linking.openURL(url)}
@@ -323,37 +425,47 @@ function PdfView({ url, fallback }: { url: string; fallback?: string }) {
 }
 
 /**
- * Collapsible body sections — Round 28 fix.
+ * Collapsible body sections — Round 28 + Round 33 integration.
  *
- * 사용자 요청: "큰 주제 - 소주제 - 어떤 파트" 폴더 구조처럼 보이게.
- * 짧은 가이드라인 (< 4 sections) 은 모두 펼침, 길면 접힘 + TOC 우선.
+ * When query is active: shows only matching sections (auto-expanded).
+ * When query is empty: all sections shown; long guidelines start with first
+ * section open. SectionTOC tap expands the target section.
+ * Every paragraph renders through HighlightedText so matches glow amber.
  */
-function BodySections({ body, query = '' }: { body: GuidelineBodyDoc; query?: string }) {
-  const q = query.trim().toLowerCase();
+function BodySections({
+  body,
+  query = '',
+  sectionMatches,
+  isLong,
+}: {
+  body: GuidelineBodyDoc;
+  query?: string;
+  sectionMatches: Record<number, number>;
+  isLong: boolean;
+}) {
+  const q = query.trim();
 
-  // Filter sections by query — match against heading + paragraphs
-  const filteredSections = useMemo(() => {
+  // When query active: show only sections that have matches.
+  // When empty: show all.
+  const visibleSections = useMemo(() => {
     if (!q) return body.sections.map((s, i) => ({ s, originalIdx: i }));
     return body.sections
       .map((s, i) => ({ s, originalIdx: i }))
-      .filter(({ s }) => {
-        if (s.heading.toLowerCase().includes(q)) return true;
-        return s.paragraphs.some((p) => p.toLowerCase().includes(q));
-      });
-  }, [body.sections, q]);
+      .filter(({ originalIdx }) => (sectionMatches[originalIdx] ?? 0) > 0);
+  }, [body.sections, q, sectionMatches]);
 
-  const sectionCount = filteredSections.length;
-  const isLong = sectionCount >= 4;
   const [openIdx, setOpenIdx] = useState<Set<number>>(() => {
     if (!isLong) return new Set(body.sections.map((_, i) => i));
     return new Set([0]);
   });
 
-  // When a query is active, auto-expand all matching sections
+  // When query is active, auto-expand all visible (matching) sections.
   const effectiveOpen = useMemo(() => {
     if (!q) return openIdx;
-    return new Set(filteredSections.map(({ originalIdx }) => originalIdx));
-  }, [q, openIdx, filteredSections]);
+    return new Set(visibleSections.map(({ originalIdx }) => originalIdx));
+  }, [q, openIdx, visibleSections]);
+
+  const allExpanded = openIdx.size === body.sections.length;
 
   function toggle(i: number) {
     setOpenIdx((prev) => {
@@ -363,53 +475,60 @@ function BodySections({ body, query = '' }: { body: GuidelineBodyDoc; query?: st
       return next;
     });
   }
-  function expandAll() {
-    setOpenIdx(new Set(body.sections.map((_, i) => i)));
-  }
-  function collapseAll() {
-    setOpenIdx(new Set());
-  }
 
-  const allOpen = openIdx.size === sectionCount;
-  const noneOpen = openIdx.size === 0;
+  // SectionTOC onJump: expand the target section + collapse others if long.
+  const handleJump = useCallback(
+    (index: number) => {
+      setOpenIdx((prev) => {
+        const next = new Set(prev);
+        next.add(index);
+        return next;
+      });
+    },
+    [],
+  );
+
+  const handleToggleAll = useCallback(() => {
+    if (allExpanded) {
+      setOpenIdx(new Set<number>());
+    } else {
+      setOpenIdx(new Set(body.sections.map((_, i) => i)));
+    }
+  }, [allExpanded, body.sections]);
 
   return (
     <View>
-      {/* TOC header (long guidelines only) */}
-      {isLong ? (
-        <View className="bg-bg-secondary rounded-2xl px-4 py-3 mb-3 flex-row items-center justify-between">
-          <View className="flex-row items-center">
-            <List size={12} color="#7A8497" strokeWidth={2.4} />
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-              목차 · {sectionCount} 섹션
-            </Text>
-          </View>
-          <Pressable
-            onPress={allOpen ? collapseAll : expandAll}
-            className="px-2 py-0.5 active:opacity-60"
-          >
-            <Text className="text-accent-600 text-2xs font-extrabold">
-              {allOpen ? '모두 접기' : '모두 펴기'}
-            </Text>
-          </Pressable>
-        </View>
+      {/* SectionTOC — long guidelines only, shown when no active query */}
+      {isLong && !q ? (
+        <SectionTOC
+          sections={body.sections}
+          onJump={handleJump}
+          allExpanded={allExpanded}
+          onToggleAll={handleToggleAll}
+        />
       ) : null}
 
       {/* Search empty state */}
-      {q && filteredSections.length === 0 ? (
+      {q && visibleSections.length === 0 ? (
         <View className="bg-bg-secondary rounded-2xl p-6 items-center">
-          <Text className="text-fg-tertiary text-sm">"{q}" 매칭 없음</Text>
-          <Text className="text-fg-tertiary text-2xs mt-1.5">다른 키워드로 시도해보세요.</Text>
+          <Text className="text-fg-tertiary text-sm">검색 결과 없음</Text>
+          <Text className="text-fg-tertiary text-2xs mt-1.5">
+            다른 키워드로 시도해보세요.
+          </Text>
         </View>
       ) : null}
 
-      {/* Sections — collapsible accordion (filtered by query) */}
+      {/* Accordion sections */}
       <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden">
-        {filteredSections.map(({ s, originalIdx }, i) => {
+        {visibleSections.map(({ s, originalIdx }, i) => {
           const open = effectiveOpen.has(originalIdx);
-          const isLast = i === filteredSections.length - 1;
+          const isLast = i === visibleSections.length - 1;
+          const hitCount = sectionMatches[originalIdx];
           return (
-            <View key={originalIdx} className={!isLast ? 'border-b border-bg-tertiary' : ''}>
+            <View
+              key={originalIdx}
+              className={!isLast ? 'border-b border-bg-tertiary' : ''}
+            >
               <Pressable
                 onPress={() => toggle(originalIdx)}
                 className="px-4 py-3 flex-row items-start active:bg-bg-secondary"
@@ -420,9 +539,18 @@ function BodySections({ body, query = '' }: { body: GuidelineBodyDoc; query?: st
                 <Text className="text-accent-600 text-2xs font-extrabold w-7 mt-0.5 tabular-nums">
                   {String(originalIdx + 1).padStart(2, '0')}
                 </Text>
-                <Text className="flex-1 text-fg-primary text-sm font-extrabold leading-5">
-                  {s.heading}
-                </Text>
+                <View className="flex-1">
+                  <HighlightedText
+                    text={s.heading}
+                    query={query}
+                    className="text-fg-primary text-sm font-extrabold leading-5"
+                  />
+                  {q && hitCount ? (
+                    <Text className="text-accent-600 text-2xs mt-0.5">
+                      {hitCount}개 일치
+                    </Text>
+                  ) : null}
+                </View>
                 <View className="ml-2 mt-0.5">
                   {open ? (
                     <ChevronDown size={14} color="#8B95A1" strokeWidth={2.4} />
@@ -434,9 +562,12 @@ function BodySections({ body, query = '' }: { body: GuidelineBodyDoc; query?: st
               {open ? (
                 <View className="px-4 pb-4 pl-11">
                   {s.paragraphs.map((p, j) => (
-                    <Text key={j} className="text-fg-secondary text-sm leading-6 mb-1.5">
-                      {p}
-                    </Text>
+                    <HighlightedText
+                      key={j}
+                      text={p}
+                      query={query}
+                      className="text-fg-secondary text-sm leading-6 mb-1.5"
+                    />
                   ))}
                 </View>
               ) : null}
@@ -511,9 +642,6 @@ function IframeFallback({
         </View>
       ) : null}
 
-      {/* Web only: iframe embed. Sandbox permissive enough for content but
-          blocks top-level redirects. URL is validated http(s) only and
-          attribute-escaped before injection. */}
       {isWeb && !iframeFailed && safeUrl ? (
         <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden">
           <WebIframe src={safeUrl} />

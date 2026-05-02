@@ -7378,7 +7378,8 @@
           "url": "https://www.escardio.org/Guidelines",
           "year": 2024
         }
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_ESC02",
@@ -7433,7 +7434,8 @@
           "url": "https://www.escardio.org/Guidelines",
           "year": 2023
         }
-      ]
+      ],
+      "official_url_status": "dead"
     },
     {
       "id": "INT_ESC03",
@@ -7485,7 +7487,8 @@
           "url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines",
           "year": 2023
         }
-      ]
+      ],
+      "official_url_status": "dead"
     },
     {
       "id": "INT_ESC04",
@@ -7514,7 +7517,8 @@
         "심근병증",
         "cardiomyopathy",
         "ESC 유럽심장학회"
-      ]
+      ],
+      "official_url_status": "dead"
     },
     {
       "id": "INT_ESC05",
@@ -7544,7 +7548,8 @@
         "DVT",
         "폐색전증",
         "ESC 유럽심장학회"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_ESC06",
@@ -7591,7 +7596,8 @@
           "url": "https://www.escardio.org/Guidelines",
           "year": 2019
         }
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_ESC07",
@@ -7620,7 +7626,8 @@
         "심내막염",
         "endocarditis",
         "ESC 유럽심장학회"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_ESC08",
@@ -7647,7 +7654,8 @@
         "상심실성빈맥",
         "부정맥",
         "ESC 유럽심장학회"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_ESC09",
@@ -7675,7 +7683,8 @@
         "심막염",
         "심막질환",
         "ESC 유럽심장학회"
-      ]
+      ],
+      "official_url_status": "dead"
     },
     {
       "id": "INT_ESC10",
@@ -7706,7 +7715,8 @@
         "말초동맥질환",
         "PAD",
         "ESC 유럽심장학회"
-      ]
+      ],
+      "official_url_status": "dead"
     },
     {
       "id": "INT_ESC11",
@@ -7740,7 +7750,8 @@
         "예방",
         "CVD",
         "ESC 유럽심장학회"
-      ]
+      ],
+      "official_url_status": "dead"
     },
     {
       "id": "INT_ACC01",
@@ -7831,7 +7842,8 @@
           "url": "https://www.acc.org/Guidelines",
           "year": 2018
         }
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_ACC03",
@@ -7888,7 +7900,8 @@
           "url": "https://professional.heart.org/en/science-news/2024-heart-disease-and-stroke-statistics",
           "year": 2024
         }
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_ACC04",
@@ -7915,7 +7928,8 @@
         "만성관상동맥질환",
         "협심증",
         "허혈성심질환"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_ACC05",
@@ -7965,7 +7979,8 @@
           "url": "https://www.acc.org/Guidelines",
           "year": 2024
         }
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_ACC06",
@@ -8013,7 +8028,8 @@
           "url": "https://professional.heart.org/en/guidelines-and-statements",
           "year": 2023
         }
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_ACC07",
@@ -8038,7 +8054,8 @@
         "ACLS",
         "심폐소생술",
         "ECC"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_ACC08",
@@ -8066,7 +8083,8 @@
         "심정지",
         "심장돌연사",
         "SCD"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_ACC09",
@@ -8092,7 +8110,8 @@
         "PCI",
         "CABG",
         "관상동맥재관류"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_ADA01",
@@ -8153,7 +8172,8 @@
           "url": "https://diabetesjournals.org/care/article/45/11/2753/147392",
           "year": 2022
         }
-      ]
+      ],
+      "official_url_status": "dead"
     },
     {
       "id": "INT_ADA02",
@@ -8204,7 +8224,8 @@
           "url": "https://professional.diabetes.org/standards-of-care",
           "year": 2025
         }
-      ]
+      ],
+      "official_url_status": "dead"
     },
     {
       "id": "INT_ADA03",
@@ -8233,7 +8254,8 @@
         "당뇨병",
         "DM",
         "ADA 미국당뇨병학회"
-      ]
+      ],
+      "official_url_status": "dead"
     },
     {
       "id": "INT_KDIGO01",
@@ -8287,7 +8309,8 @@
           "url": "https://kdigo.org/guidelines/diabetes-ckd/",
           "year": 2022
         }
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_KDIGO02",
@@ -8315,7 +8338,8 @@
         "CKD",
         "만성신장병",
         "KDIGO"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_KDIGO03",
@@ -8359,7 +8383,8 @@
           "url": "https://kdigo.org/guidelines/acute-kidney-injury/",
           "year": 2012
         }
-      ]
+      ],
+      "official_url_status": "dead"
     },
     {
       "id": "INT_KDIGO04",
@@ -8387,7 +8412,8 @@
         "신장이식",
         "kidney transplant",
         "KDIGO"
-      ]
+      ],
+      "official_url_status": "dead"
     },
     {
       "id": "INT_IDSA01",
@@ -8431,7 +8457,8 @@
           "url": "https://www.idsociety.org/practice-guidelines/",
           "year": 2011
         }
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_IDSA02",
@@ -8477,7 +8504,8 @@
           "url": "https://www.sccm.org/SurvivingSepsisCampaign/Guidelines",
           "year": 2021
         }
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_IDSA03",
@@ -8524,7 +8552,8 @@
           "url": "https://www.idsociety.org/practice-guidelines/",
           "year": 2021
         }
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_IDSA04",
@@ -8551,7 +8580,8 @@
         "아스페르길루스",
         "진균",
         "IDSA 미국감염학회"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_IDSA05",
@@ -8578,7 +8608,8 @@
         "칸디다",
         "진균",
         "IDSA 미국감염학회"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_IDSA06",
@@ -8605,7 +8636,8 @@
         "PrEP",
         "감염",
         "IDSA 미국감염학회"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_IDSA07",
@@ -8632,7 +8664,8 @@
         "TB",
         "결핵",
         "IDSA 미국감염학회"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_IDSA08",
@@ -8659,7 +8692,8 @@
         "골수염",
         "골관절감염",
         "IDSA 미국감염학회"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_GOLD01",
@@ -8714,7 +8748,8 @@
           "url": "https://goldcopd.org/",
           "year": 2025
         }
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_GINA01",
@@ -8763,7 +8798,8 @@
           "url": "https://ginasthma.org/pocket-guide-for-asthma-management-and-prevention/",
           "year": 2025
         }
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_NICE01",
@@ -8808,7 +8844,8 @@
           "url": "https://www.nice.org.uk/guidance/ng136/resources",
           "year": 2019
         }
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_NICE02",
@@ -8854,7 +8891,8 @@
           "url": "https://www.nice.org.uk/guidance/ng28/resources",
           "year": 2022
         }
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_NICE03",
@@ -8880,7 +8918,8 @@
         "COPD",
         "만성폐쇄성폐질환",
         "NICE 영국"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_NICE04",
@@ -8906,7 +8945,8 @@
         "asthma",
         "천식",
         "NICE 영국"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_NICE05",
@@ -8933,7 +8973,8 @@
         "만성신부전",
         "만성신장병",
         "NICE 영국"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_NICE06",
@@ -8960,7 +9001,8 @@
         "패혈증",
         "패혈성쇼크",
         "NICE 영국"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_NICE07",
@@ -8987,7 +9029,8 @@
         "뇌졸중",
         "뇌경색",
         "NICE 영국"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "id": "INT_JCS01",
@@ -10186,7 +10229,8 @@
           "url": "https://www.knpa.or.kr/bbs/?code=guideline",
           "year": 2022
         }
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -10262,7 +10306,8 @@
           "url": "https://www.ktas.org/",
           "year": 2023
         }
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -10287,7 +10332,8 @@
         "119",
         "병원전",
         "구급대"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -10339,7 +10385,8 @@
         "해독제",
         "위세척",
         "활성탄"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -10391,7 +10438,8 @@
         "녹내장",
         "안압",
         "시신경"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -10418,7 +10466,8 @@
         "당뇨망막병증",
         "항VEGF",
         "레이저광응고"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -10445,7 +10494,8 @@
         "AMD",
         "항VEGF",
         "아바스틴"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -10472,7 +10522,8 @@
         "듀피루맙",
         "TCS",
         "TCI"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -10500,7 +10551,8 @@
         "IL-17",
         "IL-23",
         "psoriasis"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -10552,7 +10604,8 @@
         "알레르기비염",
         "항히스타민",
         "면역요법"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -10580,7 +10633,8 @@
         "아목시실린",
         "고막",
         "otitis media"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -10635,7 +10689,8 @@
         "GLP-1",
         "체중감량",
         "obesity"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -10662,7 +10717,8 @@
         "바레니클린",
         "니코틴",
         "챔픽스"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -10719,7 +10775,8 @@
         "열성경련",
         "소아",
         "pediatric"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -10749,7 +10806,8 @@
         "CAP",
         "폐렴",
         "지역사회획득폐렴"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -10779,7 +10837,8 @@
         "로타바이러스",
         "소아",
         "pediatric"
-      ]
+      ],
+      "official_url_status": "dead"
     },
     {
       "region": "kr",
@@ -10836,7 +10895,8 @@
         "인슐린",
         "GDM",
         "당뇨"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -10863,7 +10923,8 @@
         "UAE",
         "자궁절제",
         "근종절제"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -10890,7 +10951,8 @@
         "HRT",
         "에스트로겐",
         "갱년기"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -10946,7 +11008,8 @@
         "초음파",
         "갑상선",
         "thyroid"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -10971,7 +11034,8 @@
         "CT",
         "MRI",
         "피폭"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -11022,7 +11086,8 @@
         "검사적정성",
         "ChoosingWisely",
         "불필요한검사"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -11092,7 +11157,8 @@
         "PET/CT",
         "전립선암",
         "prostate cancer"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -11148,7 +11214,8 @@
         "무릎",
         "연골",
         "osteoarthritis"
-      ]
+      ],
+      "official_url_status": "dead"
     },
     {
       "region": "kr",
@@ -11177,7 +11244,8 @@
         "데노수맙",
         "DXA",
         "osteoporosis"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -11232,7 +11300,8 @@
         "개두술",
         "감압술",
         "출혈성뇌졸중"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -11260,7 +11329,8 @@
         "코일색전술",
         "클리핑",
         "뇌동맥류"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -11318,7 +11388,8 @@
         "신경인성방광",
         "재활",
         "rehabilitation"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -11343,7 +11414,8 @@
         "미다졸람",
         "프로포폴",
         "ASA"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -11396,7 +11468,8 @@
         "프레가발린",
         "가바펜틴",
         "대상포진후신경통"
-      ]
+      ],
+      "official_url_status": "dead"
     },
     {
       "region": "kr",
@@ -11423,7 +11496,8 @@
         "맹장염",
         "복강경",
         "Alvarado"
-      ]
+      ],
+      "official_url_status": "dead"
     },
     {
       "region": "kr",
@@ -11478,7 +11552,8 @@
         "알파차단제",
         "5ARI",
         "IPSS"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -11506,7 +11581,8 @@
         "BCG",
         "TURBT",
         "bladder cancer"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -11533,7 +11609,8 @@
         "현미경혈뇨",
         "요검사",
         "방광경"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -11562,7 +11639,8 @@
         "조혈모세포이식",
         "백혈병",
         "leukemia"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -11591,7 +11669,8 @@
         "CAR-T",
         "다발성골수종",
         "multiple myeloma"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -11618,7 +11697,8 @@
         "R-CHOP",
         "림프종",
         "lymphoma"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -11646,7 +11726,8 @@
         "비강스테로이드",
         "약물치료",
         "pharmacotherapy"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -11706,7 +11787,8 @@
         "토피라메이트",
         "두통",
         "migraine"
-      ]
+      ],
+      "official_url_status": "dead"
     },
     {
       "region": "kr",
@@ -11790,7 +11872,8 @@
         "제3대구치",
         "발치",
         "매복"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -11847,7 +11930,8 @@
         "처방캐스케이드",
         "노인",
         "geriatric"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "kr",
@@ -11930,7 +12014,8 @@
         "성인",
         "혈압",
         "HTN"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "us",
@@ -11960,7 +12045,8 @@
         "대장내시경",
         "CRC",
         "colorectal"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "us",
@@ -11987,7 +12073,8 @@
         "저선량CT",
         "흡연자",
         "lung cancer"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "us",
@@ -12014,7 +12101,8 @@
         "매모그라피",
         "선별",
         "breast cancer"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "us",
@@ -12040,7 +12128,8 @@
         "자궁경부암",
         "HPV",
         "Pap"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "us",
@@ -12069,7 +12158,8 @@
         "선별",
         "제2형당뇨병",
         "T2DM"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "us",
@@ -12098,7 +12188,8 @@
         "심혈관질환",
         "예방",
         "primary prevention"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "us",
@@ -12126,7 +12217,8 @@
         "자살",
         "선별",
         "주요우울장애"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "us",
@@ -12364,7 +12456,8 @@
           "url": "https://www.cdc.gov/vaccines/schedules/hcp/imz/adult.html",
           "year": 2026
         }
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "us",
@@ -12390,7 +12483,8 @@
         "소아 예방접종",
         "백신",
         "예방접종"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "us",
@@ -12418,7 +12512,8 @@
         "임질",
         "클라미디아",
         "매독"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "us",
@@ -12446,7 +12541,8 @@
         "치료",
         "결핵",
         "TB"
-      ]
+      ],
+      "official_url_status": "dead"
     },
     {
       "region": "us",
@@ -12519,7 +12615,8 @@
         "오피오이드",
         "마약성진통제",
         "처방"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "us",
@@ -12542,7 +12639,8 @@
       "keywords_ko": [
         "가정의학",
         "권고"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "us",
@@ -12620,7 +12718,8 @@
         "발달평가",
         "소아",
         "pediatric"
-      ]
+      ],
+      "official_url_status": "ok"
     },
     {
       "region": "us",
@@ -12645,7 +12744,8 @@
       "keywords_ko": [
         "red book",
         "소아감염"
-      ]
+      ],
+      "official_url_status": "dead"
     },
     {
       "region": "us",

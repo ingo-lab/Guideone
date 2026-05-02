@@ -1,0 +1,20 @@
+{
+  "guideline_id": "C071",
+  "official_url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/hypertension-in-adults-screening",
+  "fetched_at": "2026-05-02T23:19:33Z",
+  "html_status": "ok",
+  "wayback_used": false,
+  "wayback_url": null,
+  "items": [
+    {
+      "url": "https://sites.jamanetwork.com/spanish-patient-pages/2021/hoja-para-el-paciente-de-jama-210427.pdf",
+      "filename": "hoja-para-el-paciente-de-jama-210427.pdf",
+      "size_bytes": 118073,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "Deteccion de la hipertension en adultos"
+    }
+  ]
+}

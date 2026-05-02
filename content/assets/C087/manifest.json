@@ -1,0 +1,30 @@
+{
+  "guideline_id": "C087",
+  "official_url": "https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-age.html",
+  "fetched_at": "2026-05-02T23:21:14Z",
+  "html_status": "ok",
+  "wayback_used": false,
+  "wayback_url": null,
+  "items": [
+    {
+      "url": "https://www.cdc.gov/vaccines/hcp/imz-schedules/downloads/child/0-18yrs-child-combined-schedule.pdf",
+      "filename": "0-18yrs-child-combined-schedule.pdf",
+      "size_bytes": 491592,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "Print the schedule, color"
+    },
+    {
+      "url": "https://www.cdc.gov/vaccines/hcp/imz-schedules/downloads/child/0-18yrs-combined-schedule-bw.pdf",
+      "filename": "0-18yrs-combined-schedule-bw.pdf",
+      "size_bytes": 667035,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "Print the schedule, black &amp; white"
+    }
+  ]
+}

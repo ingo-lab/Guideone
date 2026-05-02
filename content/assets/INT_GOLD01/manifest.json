@@ -1,0 +1,20 @@
+{
+  "guideline_id": "INT_GOLD01",
+  "official_url": "https://goldcopd.org/",
+  "fetched_at": "2026-05-02T23:09:54Z",
+  "html_status": "ok",
+  "wayback_used": false,
+  "wayback_url": null,
+  "items": [
+    {
+      "url": "https://goldcopd.org/wp-content/uploads/2026/01/GOLD-REPORT-2026-v1.3-8Dec2025_WMV2.pdf",
+      "filename": "GOLD-REPORT-2026-v1.3-8Dec2025_WMV2.pdf",
+      "size_bytes": 20005544,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": ""
+    }
+  ]
+}
