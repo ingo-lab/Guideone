@@ -6,7 +6,6 @@ import {
   BookOpen,
   Building2,
   ChevronRight,
-  Clock,
   Download,
   FileText,
   Globe,
@@ -21,7 +20,14 @@ import {
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useQuery } from '@tanstack/react-query';
+
+import { GUIDELINE_UPDATES } from '@/data/guidelineUpdates';
+import { fetchGuidelinesIndex } from '@/lib/api';
 import { useAuthStore } from '@/stores/auth';
+import { useBookmarksStore } from '@/stores/bookmarks';
+import { useNotificationsStore } from '@/stores/notifications';
+import { useRecentSearchesStore } from '@/stores/recentSearches';
 import { useSettingsStore } from '@/stores/settings';
 
 /**
@@ -89,6 +95,18 @@ export default function ProfileScreen() {
   const lang = useSettingsStore((s) => s.lang);
   const theme = useSettingsStore((s) => s.theme);
   const fontScale = useSettingsStore((s) => s.fontScale);
+
+  // Round 33+: real counts (was hard-coded "25개"/"0개")
+  const guidelinesQ = useQuery({
+    queryKey: ['guidelines-index'],
+    queryFn: fetchGuidelinesIndex,
+    staleTime: 5 * 60_000,
+  });
+  const guidelinesTotal = guidelinesQ.data?.guidelines.length ?? 0;
+  const bookmarkCount = useBookmarksStore((s) => Object.keys(s.byId).length);
+  const recentCount = useRecentSearchesStore((s) => s.queries.length);
+  const notifCount = useNotificationsStore((s) => Object.keys(s.subscriptions).length);
+  const unreadUpdates = useNotificationsStore((s) => s.unreadCount(GUIDELINE_UPDATES));
 
   // Demo user fallback
   const displayName = user?.displayName ?? 'Darren';
@@ -244,10 +262,24 @@ export default function ProfileScreen() {
           <View className="mt-6 px-5">
             <SectionLabel>콘텐츠</SectionLabel>
             <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-              <SettingRow icon={BookOpen} label="전체 가이드라인 보기" value="25개" onPress={() => router.push('/(tabs)/guidelines')} />
-              <SettingRow icon={Star} label="즐겨찾기" value="0개" onPress={() => router.push('/bookmarks')} />
-              <SettingRow icon={Clock} label="최근 본 카드" value="0개" onPress={() => comingSoon('최근 본 카드')} />
-              <SettingRow icon={BookmarkPlus} label="검색 history" onPress={() => comingSoon('검색 history')} />
+              <SettingRow
+                icon={BookOpen}
+                label="전체 가이드라인 보기"
+                value={guidelinesQ.isLoading ? '…' : `${guidelinesTotal}개`}
+                onPress={() => router.push('/(tabs)/guidelines')}
+              />
+              <SettingRow
+                icon={Star}
+                label="즐겨찾기"
+                value={`${bookmarkCount}개`}
+                onPress={() => router.push('/bookmarks')}
+              />
+              <SettingRow
+                icon={BookmarkPlus}
+                label="검색 history"
+                value={recentCount > 0 ? `${recentCount}개` : '없음'}
+                onPress={() => router.push('/(tabs)/guidelines')}
+              />
               <SettingRow icon={Download} label="데이터 내보내기 (PIPA)" isLast onPress={() => router.push('/data-export')} />
             </View>
           </View>
@@ -256,10 +288,22 @@ export default function ProfileScreen() {
           <View className="mt-6 px-5">
             <SectionLabel>알림</SectionLabel>
             <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-              <SettingRow icon={Bell} label="가이드라인 개정 알림" value="끔" isLast onPress={() => comingSoon('알림 구독')} />
+              <SettingRow
+                icon={Bell}
+                label="가이드라인 개정 알림"
+                value={
+                  unreadUpdates > 0
+                    ? `${unreadUpdates}건 새 글`
+                    : notifCount > 0
+                      ? `${notifCount}개 구독`
+                      : '끔'
+                }
+                isLast
+                onPress={() => router.push('/updates')}
+              />
             </View>
             <Text className="text-fg-tertiary text-2xs mt-2 px-1">
-              segment 별 broadcast — Phase 2 활성.
+              구독한 가이드라인 개정 시 알림 — 가이드라인 detail 화면에서 구독 가능.
             </Text>
           </View>
 

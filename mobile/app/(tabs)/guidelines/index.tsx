@@ -36,18 +36,23 @@ const SPECIALTIES: SpecialtyMeta[] = [
   { key: 'critical_care', labelKo: '중환자', labelEn: 'Critical care', Icon: AlertCircle },
 ];
 
-type RegionKey = 'all' | 'kr' | 'intl';
+type RegionKey = 'all' | 'kr' | 'us' | 'eu' | 'jp' | 'global';
 
 interface RegionMeta {
   key: RegionKey;
   labelKo: string;
   labelEn: string;
+  emoji: string;
 }
 
+// Round 33+: 한국 / 미국 / 유럽 / 일본 / 글로벌 5분리
 const REGIONS: RegionMeta[] = [
-  { key: 'all', labelKo: '전체', labelEn: 'All' },
-  { key: 'kr', labelKo: '한국', labelEn: 'Korea' },
-  { key: 'intl', labelKo: '해외', labelEn: 'International' },
+  { key: 'all', labelKo: '전체', labelEn: 'All', emoji: '🌐' },
+  { key: 'kr', labelKo: '한국', labelEn: 'Korea', emoji: '🇰🇷' },
+  { key: 'us', labelKo: '미국', labelEn: 'US', emoji: '🇺🇸' },
+  { key: 'eu', labelKo: '유럽', labelEn: 'Europe', emoji: '🇪🇺' },
+  { key: 'jp', labelKo: '일본', labelEn: 'Japan', emoji: '🇯🇵' },
+  { key: 'global', labelKo: '글로벌', labelEn: 'Global', emoji: '🌍' },
 ];
 
 const COPY = {
@@ -141,12 +146,12 @@ export default function GuidelinesTab() {
     return all.filter((g) => (g.region ?? 'kr') === activeRegion);
   }, [all, activeRegion]);
 
-  // ── Counts ────────────────────────────────────────────────────────
+  // ── Counts (Round 33+: 5분리) ──────────────────────────────────────
   const regionCounts = useMemo(() => {
-    const c = { all: all.length, kr: 0, intl: 0 } as Record<RegionKey, number>;
+    const c = { all: all.length, kr: 0, us: 0, eu: 0, jp: 0, global: 0 } as Record<RegionKey, number>;
     for (const g of all) {
       const r = (g.region ?? 'kr') as RegionKey;
-      if (r === 'kr' || r === 'intl') c[r] += 1;
+      if (r in c) c[r] += 1;
     }
     return c;
   }, [all]);
@@ -296,7 +301,7 @@ export default function GuidelinesTab() {
               </Text>
               <Text className="text-fg-tertiary text-2xs mx-1.5">›</Text>
               <Text className="text-fg-secondary text-2xs font-bold">
-                {activeRegion === 'all' ? '전체' : activeRegion === 'kr' ? '한국' : '해외'}
+                {REGIONS.find((r) => r.key === activeRegion)?.labelKo ?? '전체'}
               </Text>
               {activeSpecialty !== 'all' ? (
                 <>
@@ -322,12 +327,15 @@ export default function GuidelinesTab() {
             />
           </View>
 
-          {/* Region pill row (primary axis) */}
-          <View className="pt-3 pb-1 flex-row px-5 gap-2">
+          {/* Region pill row (Round 33+: horizontal scroll, 6 pills) */}
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerClassName="pt-3 pb-1 px-5 gap-2"
+          >
             {REGIONS.map((r) => {
               const isActive = activeRegion === r.key;
-              const count =
-                r.key === 'all' ? regionCounts.all : r.key === 'kr' ? regionCounts.kr : regionCounts.intl;
+              const count = regionCounts[r.key] ?? 0;
               return (
                 <Pressable
                   key={r.key}
@@ -341,6 +349,7 @@ export default function GuidelinesTab() {
                     isActive ? 'bg-accent-600' : 'bg-white border border-bg-tertiary'
                   }`}
                 >
+                  <Text className="text-base mr-1">{r.emoji}</Text>
                   <Text
                     className={`text-xs font-extrabold ${
                       isActive ? 'text-white' : 'text-fg-secondary'
@@ -358,7 +367,7 @@ export default function GuidelinesTab() {
                 </Pressable>
               );
             })}
-          </View>
+          </ScrollView>
 
           {/* Specialty sub-tabs (secondary axis) */}
           <View className="pt-3 pb-1">

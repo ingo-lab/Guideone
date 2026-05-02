@@ -147,8 +147,17 @@ export default function ExploreScreen() {
     [allGuidelines],
   );
 
-  const krCount = allGuidelines.filter((g) => g.region === 'kr').length;
-  const intlCount = allGuidelines.filter((g) => g.region === 'intl').length;
+  // Round 33+: 5분리 카운트
+  const regionCounts = useMemo(() => {
+    const c = { kr: 0, us: 0, eu: 0, jp: 0, global: 0 } as Record<string, number>;
+    for (const g of allGuidelines) {
+      const r = (g.region as string) || 'kr';
+      if (r in c) c[r] += 1;
+    }
+    return c;
+  }, [allGuidelines]);
+  const krCount = regionCounts.kr;
+  const intlCount = regionCounts.us + regionCounts.eu + regionCounts.jp + regionCounts.global;
 
   // Top 6 calculators — show first from each main category
   const featuredCalcs = useMemo(() => {
@@ -319,7 +328,7 @@ export default function ExploreScreen() {
             </View>
           ) : null}
 
-          {/* Region split */}
+          {/* Region split — Round 33+: 5분리 (한국/미국/유럽/일본/글로벌) */}
           {allGuidelines.length > 0 ? (
             <View className="mt-8 px-5">
               <View className="flex-row items-center mb-3">
@@ -328,36 +337,34 @@ export default function ExploreScreen() {
                   지역별
                 </Text>
               </View>
-              <View className="flex-row gap-3">
-                <Pressable
-                  onPress={() =>
-                    router.push({ pathname: '/(tabs)/guidelines', params: { region: 'kr' } })
-                  }
-                  className="flex-1 bg-brand-500 rounded-2xl p-4 active:opacity-90 overflow-hidden"
-                >
-                  <View className="absolute -right-6 -bottom-6 w-20 h-20 rounded-full bg-brand-400 opacity-40" />
-                  <Text className="text-brand-50 text-2xs font-extrabold tracking-widest uppercase">
-                    한국
-                  </Text>
-                  <Text className="text-white text-3xl font-extrabold mt-1 tabular-nums">
-                    {krCount}
-                  </Text>
-                  <Text className="text-brand-100 text-2xs mt-0.5">학회 공식 페이지</Text>
-                </Pressable>
-                <Pressable
-                  onPress={() =>
-                    router.push({ pathname: '/(tabs)/guidelines', params: { region: 'intl' } })
-                  }
-                  className="flex-1 bg-white border border-bg-tertiary rounded-2xl p-4 active:bg-bg-secondary shadow-sm"
-                >
-                  <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase">
-                    해외
-                  </Text>
-                  <Text className="text-fg-primary text-3xl font-extrabold mt-1 tabular-nums">
-                    {intlCount}
-                  </Text>
-                  <Text className="text-fg-tertiary text-2xs mt-0.5">ESC · ADA · IDSA …</Text>
-                </Pressable>
+              <View className="flex-row flex-wrap gap-2">
+                {([
+                  { key: 'kr', emoji: '🇰🇷', labelKo: '한국', sub: '학회 공식 페이지', count: regionCounts.kr, accent: 'bg-brand-500' },
+                  { key: 'us', emoji: '🇺🇸', labelKo: '미국', sub: 'ACC·AHA·ADA·IDSA', count: regionCounts.us },
+                  { key: 'eu', emoji: '🇪🇺', labelKo: '유럽', sub: 'ESC·EASL·EULAR', count: regionCounts.eu },
+                  { key: 'jp', emoji: '🇯🇵', labelKo: '일본', sub: 'JCS·JSH·JDS', count: regionCounts.jp },
+                  { key: 'global', emoji: '🌍', labelKo: '글로벌', sub: 'WHO·KDIGO·GOLD', count: regionCounts.global },
+                ] as const).map((r) => (
+                  <Pressable
+                    key={r.key}
+                    onPress={() =>
+                      router.push({ pathname: '/(tabs)/guidelines', params: { region: r.key } })
+                    }
+                    className={`bg-white border border-bg-tertiary rounded-2xl p-3 active:bg-bg-secondary shadow-sm`}
+                    style={{ flexBasis: '31%', flexGrow: 1 }}
+                  >
+                    <View className="flex-row items-center mb-1">
+                      <Text className="text-base mr-1">{r.emoji}</Text>
+                      <Text className="text-fg-tertiary text-2xs font-extrabold">{r.labelKo}</Text>
+                    </View>
+                    <Text className="text-fg-primary text-2xl font-extrabold tabular-nums">
+                      {r.count}
+                    </Text>
+                    <Text className="text-fg-tertiary text-2xs mt-0.5" numberOfLines={1}>
+                      {r.sub}
+                    </Text>
+                  </Pressable>
+                ))}
               </View>
             </View>
           ) : null}

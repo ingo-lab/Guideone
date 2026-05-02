@@ -23,7 +23,23 @@ import {
   getCalc,
 } from '@/features/calc/registry';
 import { ALL_SCORE_DEFS } from '@/features/score/registry';
+import { useAuthStore } from '@/stores/auth';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
+
+// Round 33+: specialty → calc category mapping
+const SPECIALTY_TO_CALC_CAT: Record<string, string[]> = {
+  cardiology: ['cardiology', 'electrolytes'],
+  pulmonology: ['pulmonary', 'critical_care'],
+  nephrology: ['nephrology', 'electrolytes'],
+  endocrinology: ['electrolytes'],
+  gastroenterology: ['hepatology'],
+  hematology_oncology: ['drug_dosing'],
+  neurology: ['neurology'],
+  emergency: ['critical_care', 'cardiology'],
+  critical_care: ['critical_care', 'pulmonary', 'electrolytes'],
+  pediatrics: ['pediatrics'],
+  general_surgery: ['critical_care', 'anesthesia'],
+};
 
 const GROUP_ICON: Record<string, React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>> = {
   drug_dosing: PillBottle,
@@ -47,9 +63,17 @@ const GROUP_ICON: Record<string, React.ComponentType<{ size?: number; color?: st
 export default function CalcIndexScreen() {
   const router = useRouter();
   const [query, setQuery] = useState('');
+  const userSpecialty = useAuthStore((s) => s.user?.specialty);
 
   const totalCalcs = ALL_CALC_DEFS.length;
   const totalScores = ALL_SCORE_DEFS.length;
+
+  // Round 34: 내 분과 우선 정렬. 분과 매핑된 카테고리를 맨 앞으로.
+  const prioritizedGroupKeys = useMemo<string[] | null>(() => {
+    if (!userSpecialty) return null;
+    const cats = SPECIALTY_TO_CALC_CAT[userSpecialty];
+    return cats && cats.length > 0 ? cats : null;
+  }, [userSpecialty]);
 
   const q = query.trim().toLowerCase();
 
@@ -62,20 +86,30 @@ export default function CalcIndexScreen() {
   }, [q]);
 
   const filteredCalcGroups = useMemo(() => {
-    if (!q) return CALC_GROUPS;
-    return CALC_GROUPS.map((g) => ({
-      ...g,
-      codes: g.codes.filter((c) => {
-        const def = getCalc(c);
-        if (!def) return false;
-        const hay = [def.nameKo, def.nameEn, def.description, def.formulaKo]
-          .filter(Boolean)
-          .join(' ')
-          .toLowerCase();
-        return hay.includes(q);
-      }),
-    })).filter((g) => g.codes.length > 0);
-  }, [q]);
+    const base = q
+      ? CALC_GROUPS.map((g) => ({
+          ...g,
+          codes: g.codes.filter((c) => {
+            const def = getCalc(c);
+            if (!def) return false;
+            const hay = [def.nameKo, def.nameEn, def.description, def.formulaKo]
+              .filter(Boolean)
+              .join(' ')
+              .toLowerCase();
+            return hay.includes(q);
+          }),
+        })).filter((g) => g.codes.length > 0)
+      : CALC_GROUPS;
+
+    // 내 분과 매핑된 카테고리를 맨 앞으로 (Round 34)
+    if (!prioritizedGroupKeys) return base;
+    const priority = new Set(prioritizedGroupKeys);
+    const head = prioritizedGroupKeys
+      .map((k) => base.find((g) => g.key === k))
+      .filter((g): g is CalcCategoryGroup => !!g);
+    const tail = base.filter((g) => !priority.has(g.key));
+    return [...head, ...tail];
+  }, [q, prioritizedGroupKeys]);
 
   const showScoresSection = filteredScores.length > 0;
   const showCalcGroups = filteredCalcGroups.length > 0;

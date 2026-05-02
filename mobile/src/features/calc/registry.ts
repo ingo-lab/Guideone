@@ -3,16 +3,17 @@ import { BSA_MOSTELLER_DEF } from './bsaMosteller';
 import { EGFR_CKD_EPI_DEF } from './egfrCkdEpi';
 import { EXTRA_DEFS } from './extras';
 import { EXTRA_DEFS_2 } from './extras2';
+import { EXTRA_DEFS_3 } from './extras3';
 import type { CalcDef } from './types';
 
 /**
- * All known formula calculators. Adding a new calculator = drop a CalcDef
- * file + add it here. Round 14: 3 → 13. Round 25: +14 = 27 total.
+ * All known formula calculators.
+ * Round 14: 3 → 13. Round 25: +14 = 27. Round 34: +18 = 45 total.
  */
 const BASE: CalcDef[] = [BSA_MOSTELLER_DEF, BMI_DEF, EGFR_CKD_EPI_DEF];
 
 export const CALC_REGISTRY: Record<string, CalcDef> = Object.fromEntries(
-  [...BASE, ...EXTRA_DEFS, ...EXTRA_DEFS_2].map((def) => [def.code, def]),
+  [...BASE, ...EXTRA_DEFS, ...EXTRA_DEFS_2, ...EXTRA_DEFS_3].map((def) => [def.code, def]),
 );
 
 export function getCalc(code: string): CalcDef | null {
@@ -28,14 +29,15 @@ export interface CalcCategoryGroup {
 }
 
 export const CALC_GROUPS: CalcCategoryGroup[] = [
-  { key: 'drug_dosing', labelKo: '약물·공식', codes: ['bsa-mosteller', 'bmi', 'ibw_devine'] },
-  { key: 'nephrology', labelKo: '신장', codes: ['egfr-ckd-epi', 'crcl_cg'] },
-  { key: 'electrolytes', labelKo: '전해질', codes: ['anion_gap', 'corrected_na', 'corrected_na_hyperglycemia', 'corrected_ca', 'fwd'] },
+  { key: 'er', labelKo: '응급·중환자 (Triage)', codes: ['mews', 'shock_index', 'curb_65', 'wells_pe', 'wells_dvt', 'alvarado', 'centor'] },
+  { key: 'cardiology', labelKo: '순환기', codes: ['cha2ds2_vasc', 'has_bled', 'heart_score', 'timi_nstemi', 'qtc_bazett', 'map_calc'] },
+  { key: 'nephrology', labelKo: '신장', codes: ['egfr-ckd-epi', 'crcl_cg', 'fena', 'feurea', 'bun_cr_ratio'] },
+  { key: 'electrolytes', labelKo: '전해질', codes: ['anion_gap', 'corrected_na', 'corrected_na_hyperglycemia', 'corrected_ca', 'fwd', 'serum_osm', 'osmolar_gap'] },
   { key: 'pulmonary', labelKo: '호흡', codes: ['a_a_gradient', 'fev1_pred'] },
-  { key: 'cardiology', labelKo: '순환기', codes: ['cha2ds2_vasc', 'has_bled', 'heart_score'] },
-  { key: 'hepatology', labelKo: '간/소화기', codes: ['meld_na', 'child_pugh', 'ranson', 'glasgow_blatchford'] },
-  { key: 'neurology', labelKo: '신경', codes: ['gcs'] },
-  { key: 'critical_care', labelKo: '중환자', codes: ['news2', 'caprini', 'parkland'] },
+  { key: 'hepatology', labelKo: '간/소화기', codes: ['meld_na', 'child_pugh', 'maddrey_df', 'ranson', 'glasgow_blatchford'] },
+  { key: 'neurology', labelKo: '신경', codes: ['gcs', 'abcd2'] },
+  { key: 'critical_care', labelKo: '중환자', codes: ['news2', 'caprini', 'padua', 'parkland'] },
   { key: 'pediatrics', labelKo: '소아·수액', codes: ['holliday_segar', 'maint_fluid_421', 'ped_weight_age'] },
+  { key: 'drug_dosing', labelKo: '약물·공식', codes: ['bsa-mosteller', 'bmi', 'ibw_devine'] },
   { key: 'anesthesia', labelKo: '마취', codes: ['asa_status'] },
 ];
