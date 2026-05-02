@@ -286,7 +286,7 @@ export default function GuidelinesTab() {
             </Text>
           ) : null}
         </View>
-        <ExternalLink size={16} color={isIntl ? '#059669' : '#0F7575'} strokeWidth={2.2} />
+        <ExternalLink size={16} color={isKr ? '#0F7575' : '#059669'} strokeWidth={2.2} />
       </Pressable>
     );
   }

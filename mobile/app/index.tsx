@@ -96,7 +96,18 @@ function WebIndex() {
     // Run on next tick to guarantee the navigation state is fully mounted.
     const t = setTimeout(() => {
       const onboardedAt = readOnboardedAtSync();
-      router.replace(onboardedAt ? '/(tabs)' : '/onboarding');
+      const target = onboardedAt ? '/(tabs)' : '/onboarding';
+      // Round 38: static export — group routes ('(tabs)') 가 router.replace
+      // 로 안 잡히는 경우가 있어 web 에선 hard nav 로 fallback. 다른 화면들의
+      // 내부 nav 는 expo-router 가 잘 처리.
+      try {
+        router.replace(target);
+      } catch {}
+      setTimeout(() => {
+        if (window.location.pathname === '/' && typeof window !== 'undefined') {
+          window.location.replace(onboardedAt ? '/(tabs)/' : '/onboarding');
+        }
+      }, 80);
     }, 0);
     return () => clearTimeout(t);
   }, [router]);
