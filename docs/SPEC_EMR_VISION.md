@@ -153,3 +153,19 @@
 - **OQ-C. 라이선스 경계 — 병원 EMR 화면** — 의료기관의 EMR 화면 UI 자체가 (Hyper, EzCare, OCS 등) 저작물인가? 우리는 추출된 *임상 데이터* 만 보유하므로 "user-owned medical record" 항목은 안전하다고 보지만, 학회·HIRA 자문 필요.
 - **OQ-D. 식약처 SaMD 분류** — "추천 가이드라인 / 점수" 출력은 clinical decision support → 의료기기 2등급 가능성. v1 출시 전 식약처 사전 검토 신청 (3개월 소요).
 - **OQ-E. 자동 PHI 검출 정확도 게이트** — Phase 1 이 임계 95% 미달이면 사용자 confirm step 강제 (현재 default). 95% 도달 측정 방법 — 합성 한국 EMR 5종 sample 50장 + reviewer 라벨링.
+
+---
+
+## Phase 1.5 — match feature (Round 33+)
+
+마스킹된 메모를 카탈로그(665건) 와 매칭. 자세한 spec → [`SPEC_EMR_MATCH.md`](./SPEC_EMR_MATCH.md).
+
+| 파일 | 역할 |
+|---|---|
+| `mobile/src/features/emr-vision/matchGuidelines.ts` | 순수 함수 — 토큰 / ICD-10 overlap 점수, top-5 반환 |
+| `mobile/src/features/emr-vision/saveAsMemo.ts` | OCRResult → 한국어 메모 + specialty / ICD hint |
+| `mobile/src/features/emr-vision/__tests__/matchGuidelines.test.ts` | HTN / DM / 혼합 / no-match 4 케이스 |
+| `mobile/app/emr/match.tsx` | 매칭 결과 화면 (memo query string 입력) |
+| `mobile/app/emr/capture.tsx` | "관련 가이드라인 찾기" 버튼 추가 → `/emr/match` |
+
+LLM hint (Anthropic Claude Haiku re-rank) 는 Phase 2 — `matchGuidelines.ts` 내 TODO 마크.

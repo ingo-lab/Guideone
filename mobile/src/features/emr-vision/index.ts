@@ -11,3 +11,11 @@ export type { MaskResult } from './phiMask';
 export { extractEMR } from './extractEMR';
 export { useEmrCapture } from './useEmrCapture';
 export type { PermissionStatus, UseEmrCaptureResult } from './useEmrCapture';
+export {
+  matchGuidelines,
+  tokenizeMemo,
+  extractICD10,
+} from './matchGuidelines';
+export type { MatchResult, MatchOptions } from './matchGuidelines';
+export { saveAsMemo } from './saveAsMemo';
+export type { SaveAsMemoResult } from './saveAsMemo';

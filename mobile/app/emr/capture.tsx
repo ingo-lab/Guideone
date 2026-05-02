@@ -1,10 +1,15 @@
 import { Stack, useRouter } from 'expo-router';
-import { Camera, ScanEye, ShieldCheck } from 'lucide-react-native';
+import { BookOpen, Camera, ScanEye, ShieldCheck } from 'lucide-react-native';
 import { useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { extractEMR, useEmrCapture, type OCRResult } from '@/features/emr-vision';
+import {
+  extractEMR,
+  saveAsMemo,
+  useEmrCapture,
+  type OCRResult,
+} from '@/features/emr-vision';
 import { useSettingsStore } from '@/stores/settings';
 
 /**
@@ -128,6 +133,27 @@ export default function EmrCaptureScreen() {
               <Text className="text-fg-tertiary text-2xs mt-3">
                 마스킹된 PHI: {result.redactedFields.length}건 ·
                 {' '}{result.redactedFields.map((r) => r.kind).join(', ') || '없음'}
+              </Text>
+
+              {/* Match — bridge to /emr/match */}
+              <Pressable
+                onPress={() => {
+                  const { body, specialtyHint, icd10Hints } = saveAsMemo(result);
+                  const qs = new URLSearchParams();
+                  qs.set('memo', body);
+                  if (specialtyHint) qs.set('specialty', specialtyHint);
+                  if (icd10Hints.length) qs.set('icd', icd10Hints.join(','));
+                  router.push(`/emr/match?${qs.toString()}`);
+                }}
+                className="mt-4 bg-accent-500 active:bg-accent-600 rounded-xl py-3 flex-row items-center justify-center"
+              >
+                <BookOpen size={14} color="#FFFFFF" strokeWidth={2.4} />
+                <Text className="text-white text-sm font-extrabold ml-2">
+                  관련 가이드라인 찾기
+                </Text>
+              </Pressable>
+              <Text className="text-fg-tertiary text-2xs mt-2 text-center">
+                참고용 매칭 — 진료 판단은 의료진 책임
               </Text>
             </View>
           ) : null}
