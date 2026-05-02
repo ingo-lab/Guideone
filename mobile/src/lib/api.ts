@@ -26,13 +26,18 @@ export class ApiError extends Error {
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const url = `${API_URL}${path}`;
-  const res = await fetch(url, {
-    ...init,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(init?.headers ?? {}),
-    },
-  });
+  // Round 38 — GET 요청에는 Content-Type 헤더를 붙이지 않는다.
+  // GET + Content-Type:application/json 은 simple-request 가 아니라
+  // CORS preflight (OPTIONS) 를 trigger 함. backend OPTIONS 처리가
+  // 잠깐 405 를 돌려준 적이 있어 일부 브라우저가 preflight failure 를
+  // 캐시 → 실제 GET 이 차단됨. POST/PUT 등 body 가 있는 요청에서만 명시.
+  const method = (init?.method ?? 'GET').toUpperCase();
+  const hasBody = init?.body != null;
+  const headers: Record<string, string> = { ...(init?.headers as Record<string, string> | undefined) };
+  if (hasBody && method !== 'GET' && method !== 'HEAD' && !headers['Content-Type']) {
+    headers['Content-Type'] = 'application/json';
+  }
+  const res = await fetch(url, { ...init, headers });
   if (!res.ok) {
     throw new ApiError(res.status, `${res.status} ${res.statusText}`);
   }
