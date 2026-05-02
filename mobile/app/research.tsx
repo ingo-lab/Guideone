@@ -3,7 +3,6 @@ import {
   ArrowDownAZ,
   CalendarDays,
   ChevronLeft,
-  Filter,
   Microscope,
   Search as SearchIcon,
   Sparkles,
@@ -15,35 +14,43 @@ import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
+  POPULAR_TOPICS,
   RESEARCH_CATEGORIES,
+  type PopularTag,
   getCategory,
   getTopic,
   type ResearchTopic,
 } from '@/data/researchTopics';
 import { PubMedList } from '@/ui/molecules/PubMedList';
-import { Slider } from '@/ui/molecules/Slider';
+import { RangeSlider } from '@/ui/molecules/RangeSlider';
 
 /**
- * 임상 연구 (Round 18) — easyPubMedicine 패턴.
+ * 임상 연구 (Round 19) — easyPubMedicine 패턴.
  *
  * Surface:
- *  - 카테고리 선택 (8 분과)
- *  - 토픽 chip (분과당 3-4개 hot topics)
+ *  - 인기 토픽 (30+ 태그 분류: 뜨는/필독/한국/신토픽)
+ *  - 카테고리 선택 (9 분과)
+ *  - 토픽 chip (분과당 3-5개 hot topics)
  *  - 자유 검색 입력
- *  - IF / 최신순 / 관련도 정렬
- *  - 최근 N년 필터 (3 / 5 / 10)
+ *  - IF 범위 슬라이더 (0–50, 듀얼 썸)
+ *  - 발행 연도 범위 슬라이더 (1990–현재, 듀얼 썸)
+ *  - 최신순 / 관련도 / IF 높은순 정렬
  *
  * URL params: ?cat=cardiology  → 해당 분과 펼침
  *             ?topic=af        → 토픽 선택 후 즉시 검색
  *             ?q=xxx           → 자유 검색
  */
 
-/**
- * Sort key combines NCBI server sort (pub_date / relevance) with our own
- * client-side IF re-ordering. 'impact_factor' triggers a wider fetch and
- * client sort so high-IF papers float to top regardless of recency.
- */
 type SortKey = 'pub_date' | 'relevance' | 'impact_factor';
+
+const TAG_LABELS: Record<PopularTag, string> = {
+  '뜨는': '🔥 뜨는',
+  '필독': '📌 필독',
+  '한국': '🇰🇷 한국',
+  '신토픽': '✨ 신토픽',
+};
+
+const ALL_TAGS: PopularTag[] = ['뜨는', '필독', '한국', '신토픽'];
 
 export default function ResearchScreen() {
   const router = useRouter();
@@ -56,59 +63,32 @@ export default function ResearchScreen() {
   const [activeTopic, setActiveTopic] = useState<ResearchTopic | null>(initialTopic);
   const [q, setQ] = useState<string>(params.q || '');
   const [sort, setSort] = useState<SortKey>('pub_date');
+  const [activePopularTag, setActivePopularTag] = useState<PopularTag | null>(null);
+  const [activePopularId, setActivePopularId] = useState<string | null>(null);
+
   const currentYear = new Date().getFullYear();
 
-  // IF: slider 0–50, step 0.5. 0 = no filter.
-  const [ifSliderValue, setIfSliderValue] = useState<number>(0);
-  const ifMin: number | null = ifSliderValue > 0 ? ifSliderValue : null;
+  // IF range: [lo, hi], default [5, 20], 0–50
+  const [ifRange, setIfRange] = useState<[number, number]>([5, 20]);
 
-  // Year range: [from, to] inclusive. Defaults: last 5 years.
-  const [yearFrom, setYearFrom] = useState<number>(currentYear - 4);
-  const [yearTo, setYearTo] = useState<number>(currentYear);
-  const [yearFromInput, setYearFromInput] = useState<string>(String(currentYear - 4));
-  const [yearToInput, setYearToInput] = useState<string>(String(currentYear));
+  // Year range: [from, to], default [currentYear-5, currentYear]
+  const [yearRange, setYearRange] = useState<[number, number]>([currentYear - 5, currentYear]);
 
-  // PubMed-side server sort: only 'pub_date' or 'relevance' are valid.
-  // 'impact_factor' is handled in client (PubMedList re-sorts by IF desc).
+  const [ifLo, ifHi] = ifRange;
+  const [yearFrom, yearTo] = yearRange;
+
+  // ifMin: null when slider is all the way left (≤0)
+  const ifMin: number | null = ifLo > 0 ? ifLo : null;
+  // ifMax: null when slider is all the way right (50+)
+  const ifMaxFilter: number | null = ifHi < 50 ? ifHi : null;
+
+  // PubMed-side server sort
   const serverSort: 'pub_date' | 'relevance' =
     sort === 'impact_factor' ? 'pub_date' : sort;
   const clientSortMode: 'pub_date' | 'impact_factor' =
     sort === 'impact_factor' ? 'impact_factor' : 'pub_date';
 
-  // When IF sort/filter is active, fetch wider so IF-boost has data to work with
   const retmax = sort === 'impact_factor' || ifMin != null ? 40 : 20;
-
-  /** Apply a year preset like "last 5 years" → range [now-4, now]. */
-  function applyYearPreset(n: number) {
-    const to = currentYear;
-    const from = currentYear - n + 1;
-    setYearFrom(from);
-    setYearTo(to);
-    setYearFromInput(String(from));
-    setYearToInput(String(to));
-  }
-
-  function commitYearFromInput() {
-    const n = parseInt(yearFromInput, 10);
-    if (Number.isFinite(n) && n >= 1900 && n <= currentYear + 1) {
-      setYearFrom(Math.min(n, yearTo));
-    } else {
-      setYearFromInput(String(yearFrom));
-    }
-  }
-  function commitYearToInput() {
-    const n = parseInt(yearToInput, 10);
-    if (Number.isFinite(n) && n >= 1900 && n <= currentYear + 1) {
-      setYearTo(Math.max(n, yearFrom));
-    } else {
-      setYearToInput(String(yearTo));
-    }
-  }
-
-  // Detect which preset (if any) is currently active
-  function presetActive(n: number): boolean {
-    return yearTo === currentYear && yearFrom === currentYear - n + 1;
-  }
 
   // If user changes category, reset topic
   useEffect(() => {
@@ -117,28 +97,48 @@ export default function ResearchScreen() {
 
   const cat = useMemo(() => getCategory(activeCat) ?? RESEARCH_CATEGORIES[0], [activeCat]);
 
-  // Resolve query: free text > topic > category-wide
+  // Filtered popular topics by active tag
+  const filteredPopular = useMemo(
+    () =>
+      activePopularTag
+        ? POPULAR_TOPICS.filter((t) => t.tag === activePopularTag)
+        : POPULAR_TOPICS,
+    [activePopularTag]
+  );
+
+  // Popular topic query (if one is selected and no free text)
+  const popularTopic = activePopularId
+    ? POPULAR_TOPICS.find((t) => t.id === activePopularId) ?? null
+    : null;
+
+  // Resolve query: free text > popular topic > category topic > category-wide
   const finalQuery = useMemo(() => {
     if (q.trim()) return q.trim();
+    if (popularTopic) return popularTopic.query;
     if (activeTopic) return activeTopic.query;
-    // category-wide: union of topic queries (broad)
     return cat.topics.map((t) => `(${t.query})`).join(' OR ');
-  }, [q, activeTopic, cat]);
+  }, [q, popularTopic, activeTopic, cat]);
 
   const heroTitle = q.trim()
     ? `검색: "${q.trim()}"`
-    : activeTopic
-      ? `${activeTopic.emoji} ${activeTopic.labelKo}`
-      : `${cat.emoji} ${cat.labelKo}`;
+    : popularTopic
+      ? `${popularTopic.emoji} ${popularTopic.labelKo}`
+      : activeTopic
+        ? `${activeTopic.emoji} ${activeTopic.labelKo}`
+        : `${cat.emoji} ${cat.labelKo}`;
 
   const yearRangeLabel = `${yearFrom}–${yearTo}`;
   const heroSub = q.trim()
     ? `자유 검색 · ${yearRangeLabel}`
-    : activeTopic
-      ? `${activeTopic.hint} · ${yearRangeLabel}`
-      : `${cat.topics.length}개 토픽 통합 · ${yearRangeLabel}`;
+    : popularTopic
+      ? `${popularTopic.labelEn} · ${yearRangeLabel}`
+      : activeTopic
+        ? `${activeTopic.hint} · ${yearRangeLabel}`
+        : `${cat.topics.length}개 토픽 통합 · ${yearRangeLabel}`;
 
   const pubmedSearchHref = `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(finalQuery)}`;
+
+  const ifLabel = `IF ${ifLo <= 0 ? '0' : ifLo}–${ifHi >= 50 ? '50+' : ifHi}`;
 
   return (
     <View className="flex-1 bg-bg-primary">
@@ -162,7 +162,10 @@ export default function ResearchScreen() {
                 PubMed 검색
               </Text>
             </View>
-            <Text className="text-fg-primary text-2xl font-extrabold tracking-tight leading-8" numberOfLines={2}>
+            <Text
+              className="text-fg-primary text-2xl font-extrabold tracking-tight leading-8"
+              numberOfLines={2}
+            >
               {heroTitle}
             </Text>
             <Text className="text-fg-secondary text-sm mt-1.5">{heroSub}</Text>
@@ -174,7 +177,13 @@ export default function ResearchScreen() {
               <SearchIcon size={16} color="#0F7575" strokeWidth={2.2} />
               <TextInput
                 value={q}
-                onChangeText={setQ}
+                onChangeText={(v) => {
+                  setQ(v);
+                  if (v.trim()) {
+                    setActivePopularId(null);
+                    setActiveTopic(null);
+                  }
+                }}
                 placeholder="자유 검색 (영문/MeSH term)"
                 placeholderTextColor="#B0B8C1"
                 className="flex-1 text-fg-primary text-sm ml-2 py-0"
@@ -188,6 +197,85 @@ export default function ResearchScreen() {
             </View>
           </View>
 
+          {/* Popular topics */}
+          {!q.trim() ? (
+            <View className="mt-5">
+              <View className="px-5 flex-row items-center justify-between mb-2.5">
+                <View className="flex-row items-center">
+                  <TrendingUp size={11} color="#7A8497" strokeWidth={2.2} />
+                  <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                    인기 토픽
+                  </Text>
+                </View>
+                {/* Tag filter chips */}
+                <View className="flex-row gap-1.5">
+                  {ALL_TAGS.map((tag) => {
+                    const isActive = activePopularTag === tag;
+                    return (
+                      <Pressable
+                        key={tag}
+                        onPress={() => setActivePopularTag(isActive ? null : tag)}
+                        className={`px-2.5 py-1 rounded-full active:opacity-80 ${
+                          isActive ? 'bg-fg-primary' : 'bg-white border border-bg-tertiary'
+                        }`}
+                      >
+                        <Text
+                          className={`text-2xs font-extrabold ${
+                            isActive ? 'text-white' : 'text-fg-secondary'
+                          }`}
+                        >
+                          {TAG_LABELS[tag]}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              </View>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerClassName="px-5 gap-2"
+              >
+                {filteredPopular.map((t) => {
+                  const isActive = activePopularId === t.id;
+                  return (
+                    <Pressable
+                      key={t.id}
+                      onPress={() => {
+                        setActivePopularId(isActive ? null : t.id);
+                        setActiveTopic(null);
+                      }}
+                      className={`px-3 py-2 rounded-2xl flex-row items-center active:opacity-80 ${
+                        isActive
+                          ? 'bg-brand-700'
+                          : 'bg-white border border-bg-tertiary'
+                      }`}
+                    >
+                      <Text className="text-sm mr-1.5">{t.emoji}</Text>
+                      <View>
+                        <Text
+                          className={`text-xs font-extrabold ${
+                            isActive ? 'text-white' : 'text-fg-primary'
+                          }`}
+                        >
+                          {t.labelKo}
+                        </Text>
+                        <Text
+                          className={`text-2xs ${
+                            isActive ? 'text-white/70' : 'text-fg-tertiary'
+                          }`}
+                        >
+                          {TAG_LABELS[t.tag]}
+                        </Text>
+                      </View>
+                    </Pressable>
+                  );
+                })}
+                <View className="w-2" />
+              </ScrollView>
+            </View>
+          ) : null}
+
           {/* Category strip */}
           <View className="mt-5">
             <Text className="px-5 text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2.5">
@@ -199,13 +287,14 @@ export default function ResearchScreen() {
               contentContainerClassName="px-5 gap-2"
             >
               {RESEARCH_CATEGORIES.map((c) => {
-                const isActive = activeCat === c.key && !q.trim();
+                const isActive = activeCat === c.key && !q.trim() && !activePopularId;
                 return (
                   <Pressable
                     key={c.key}
                     onPress={() => {
                       setActiveCat(c.key);
                       setQ('');
+                      setActivePopularId(null);
                     }}
                     className={`px-3.5 py-2 rounded-full flex-row items-center active:opacity-80 ${
                       isActive ? 'bg-fg-primary' : 'bg-white border border-bg-tertiary'
@@ -226,11 +315,11 @@ export default function ResearchScreen() {
             </ScrollView>
           </View>
 
-          {/* Topic chips */}
-          {!q.trim() ? (
+          {/* Topic chips (category-specific, shown when no popular topic selected) */}
+          {!q.trim() && !activePopularId ? (
             <View className="mt-4 px-5">
               <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2.5">
-                인기 토픽
+                {cat.labelKo} 세부 토픽
               </Text>
               <View className="flex-row flex-wrap gap-2">
                 <Pressable
@@ -272,7 +361,7 @@ export default function ResearchScreen() {
             </View>
           ) : null}
 
-          {/* Filters: sort */}
+          {/* Sort */}
           <View className="mt-5 px-5">
             <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2.5">
               정렬
@@ -291,9 +380,7 @@ export default function ResearchScreen() {
                     key={s.key}
                     onPress={() => setSort(s.key)}
                     className={`rounded-full px-3 py-1.5 flex-row items-center active:opacity-80 ${
-                      isActive
-                        ? 'bg-fg-primary'
-                        : 'bg-white border border-bg-tertiary'
+                      isActive ? 'bg-fg-primary' : 'bg-white border border-bg-tertiary'
                     }`}
                   >
                     <s.Icon
@@ -314,15 +401,12 @@ export default function ResearchScreen() {
             </View>
           </View>
 
-          {/* Filters: IF threshold — slider 0..50 */}
+          {/* IF range slider */}
           <View className="mt-5 px-5">
-            <View className="flex-row items-center mb-2 justify-between">
-              <View className="flex-row items-center">
-                <Filter size={11} color="#7A8497" strokeWidth={2.2} />
-                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                  Impact Factor
-                </Text>
-              </View>
+            <View className="flex-row items-center mb-3 justify-between">
+              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase">
+                Impact Factor 범위
+              </Text>
               <View
                 className={`px-2.5 py-0.5 rounded-full ${
                   ifMin != null ? 'bg-accent-600' : 'bg-bg-secondary'
@@ -333,45 +417,31 @@ export default function ResearchScreen() {
                     ifMin != null ? 'text-white' : 'text-fg-tertiary'
                   }`}
                 >
-                  {ifMin != null ? `≥ ${ifMin.toFixed(1)}` : '전체'}
+                  {ifLabel}
                 </Text>
               </View>
             </View>
 
-            <Slider
-              value={ifSliderValue}
-              onChange={setIfSliderValue}
+            <RangeSlider
               min={0}
               max={50}
-              step={0.5}
-              ticks={[0, 5, 10, 15, 20, 30, 40, 50]}
-              accessibilityLabel="Impact Factor 임계값 슬라이더"
+              step={1}
+              value={ifRange}
+              onChange={setIfRange}
+              format={(n) => n >= 50 ? '50+' : String(n)}
             />
 
-            <View className="flex-row justify-between mt-1 px-1">
-              {[0, 10, 20, 30, 40, 50].map((tick) => (
-                <Text
-                  key={tick}
-                  className="text-fg-tertiary text-2xs tabular-nums"
-                  style={{ minWidth: 16, textAlign: 'center' }}
-                >
-                  {tick}
-                </Text>
-              ))}
-            </View>
-
-            <Text className="text-fg-tertiary text-2xs mt-2 leading-4">
-              {ifMin != null
-                ? `IF ≥ ${ifMin.toFixed(1)} 학술지 + IF 미상 학술지 표시. JCR 외 학술지는 자체 snapshot.`
-                : '슬라이더로 IF 임계값 조절 — 0 이면 필터 해제.'}
+            <Text className="text-fg-tertiary text-2xs mt-3 leading-4">
+              두 동그라미를 드래그하거나 값을 탭해 직접 입력. 0 왼쪽 = 필터 없음, 50+ = 상한 없음.
+              JCR 외 학술지는 자체 snapshot 기준.
             </Text>
           </View>
 
-          {/* Filters: year range — presets + 시작~끝 입력 */}
+          {/* Year range slider */}
           <View className="mt-5 px-5">
-            <View className="flex-row items-center mb-2.5 justify-between">
+            <View className="flex-row items-center mb-3 justify-between">
               <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase">
-                발행 연도
+                발행 연도 범위
               </Text>
               <View className="bg-accent-50 border border-accent-200 rounded-full px-2 py-0.5">
                 <Text className="text-accent-700 text-2xs font-extrabold tabular-nums">
@@ -380,15 +450,25 @@ export default function ResearchScreen() {
               </View>
             </View>
 
-            {/* presets */}
-            <View className="flex-row gap-2 mb-3">
-              {[3, 5, 10].map((y) => {
-                const isActive = presetActive(y);
+            <RangeSlider
+              min={1990}
+              max={currentYear}
+              step={1}
+              value={yearRange}
+              onChange={setYearRange}
+              format={String}
+            />
+
+            {/* Year presets */}
+            <View className="flex-row gap-2 mt-3">
+              {[3, 5, 10, 20].map((y) => {
+                const presetFrom = currentYear - y + 1;
+                const isActive = yearFrom === presetFrom && yearTo === currentYear;
                 return (
                   <Pressable
                     key={y}
-                    onPress={() => applyYearPreset(y)}
-                    className={`rounded-full px-3.5 py-2 active:opacity-80 ${
+                    onPress={() => setYearRange([presetFrom, currentYear])}
+                    className={`rounded-full px-3 py-1.5 active:opacity-80 ${
                       isActive
                         ? 'bg-accent-50 border border-accent-200'
                         : 'bg-white border border-bg-tertiary'
@@ -405,57 +485,12 @@ export default function ResearchScreen() {
                 );
               })}
             </View>
-
-            {/* range input: from ~ to */}
-            <View className="flex-row items-center gap-2">
-              <View className="flex-1 bg-white border border-bg-tertiary rounded-2xl px-3 py-2 items-center">
-                <Text className="text-fg-tertiary text-2xs font-bold mb-0.5">시작</Text>
-                <TextInput
-                  value={yearFromInput}
-                  onChangeText={setYearFromInput}
-                  onBlur={commitYearFromInput}
-                  onSubmitEditing={commitYearFromInput}
-                  keyboardType="number-pad"
-                  className="text-fg-primary text-base font-extrabold tabular-nums py-0 text-center"
-                  returnKeyType="done"
-                  maxLength={4}
-                  accessibilityLabel="시작 연도"
-                />
-              </View>
-              <Text className="text-fg-tertiary text-base font-extrabold">~</Text>
-              <View className="flex-1 bg-white border border-bg-tertiary rounded-2xl px-3 py-2 items-center">
-                <Text className="text-fg-tertiary text-2xs font-bold mb-0.5">끝</Text>
-                <TextInput
-                  value={yearToInput}
-                  onChangeText={setYearToInput}
-                  onBlur={commitYearToInput}
-                  onSubmitEditing={commitYearToInput}
-                  keyboardType="number-pad"
-                  className="text-fg-primary text-base font-extrabold tabular-nums py-0 text-center"
-                  returnKeyType="done"
-                  maxLength={4}
-                  accessibilityLabel="끝 연도"
-                />
-              </View>
-              <Pressable
-                onPress={() => {
-                  commitYearFromInput();
-                  commitYearToInput();
-                }}
-                className="bg-fg-primary rounded-2xl px-4 py-3 active:opacity-90"
-                accessibilityRole="button"
-                accessibilityLabel="연도 범위 적용"
-              >
-                <Text className="text-white text-2xs font-extrabold">적용</Text>
-              </Pressable>
-            </View>
           </View>
 
           {/* Results */}
           <View className="mt-5 px-5">
-            {/* Use a stable key so sort/year/topic/IF changes refresh the query */}
             <PubMedList
-              key={`${finalQuery}|${serverSort}|${yearFrom}|${yearTo}|${retmax}|${ifMin}`}
+              key={`${finalQuery}|${serverSort}|${yearFrom}|${yearTo}|${retmax}|${ifMin}|${ifMaxFilter}`}
               query={finalQuery}
               retmax={retmax}
               from={yearFrom}

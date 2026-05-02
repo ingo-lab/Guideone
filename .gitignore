@@ -89,3 +89,4 @@ DECISIONS.md
 
 # Round 23 — crawled PDFs are bulk content; re-fetch with scripts/fetch-guideline-assets.py
 content/assets/**/*.pdf
+chrome/

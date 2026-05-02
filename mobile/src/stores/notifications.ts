@@ -37,6 +37,10 @@ interface NotificationsState {
   isSubscribed: (guidelineId: string) => boolean;
   toggle: (guidelineId: string) => boolean;
   markAllSeen: () => void;
+  /** alias for markAllSeen — clears unread state for all subscribed updates */
+  markAllRead: () => void;
+  /** returns array of subscribed guideline IDs */
+  getSubscribedIds: () => string[];
   /** unread = updates published after lastSeenAt */
   unreadCount: (updates: UpdateEntry[]) => number;
 }
@@ -74,6 +78,10 @@ export const useNotificationsStore = create<NotificationsState>()(
       },
 
       markAllSeen: () => set({ lastSeenAt: new Date().toISOString() }),
+
+      markAllRead: () => set({ lastSeenAt: new Date().toISOString() }),
+
+      getSubscribedIds: () => Object.keys(get().subscriptions),
 
       unreadCount: (updates) => {
         const seen = get().lastSeenAt;

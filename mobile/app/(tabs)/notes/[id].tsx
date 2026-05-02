@@ -1,12 +1,13 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import {
   AlertCircle,
+  Calculator,
   ChevronLeft,
   Link2,
   Save,
   Trash2,
 } from 'lucide-react-native';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Alert,
   Pressable,
@@ -18,6 +19,8 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { looksLikePhi, useCaseNotesStore, type CaseLink } from '@/stores/caseNotes';
+import type { CalcInsertPayload } from '@/ui/molecules/CalcCompactRunner';
+import { CalcPickerSheet } from '@/ui/molecules/CalcPickerSheet';
 
 const SPECIALTY_OPTS = [
   '내과', '순환기', '호흡기', '신장', '내분비', '감염', '소화기', '혈액종양',
@@ -36,6 +39,9 @@ export default function NoteDetailScreen() {
   const [specialty, setSpecialty] = useState('');
   const [body, setBody] = useState('');
   const [dirty, setDirty] = useState(false);
+  const [calcSheetOpen, setCalcSheetOpen] = useState(false);
+  // Track cursor position for insertion at cursor
+  const cursorPosRef = useRef<{ start: number; end: number }>({ start: 0, end: 0 });
 
   useEffect(() => {
     if (note) {
@@ -80,6 +86,35 @@ export default function NoteDetailScreen() {
       setter(v);
       setDirty(true);
     };
+  }
+
+  function insertCalcResult(payload: CalcInsertPayload) {
+    // Build the insertion text block (no action verbs, no PHI)
+    const inputPairs = Object.entries(payload.inputs)
+      .filter(([, v]) => v !== '' && v !== undefined)
+      .map(([k, v]) => `${k}=${v}`)
+      .join(', ');
+    const tierLine =
+      payload.tierLabelKo || payload.tierSubtitle
+        ? `\n- 해석: ${[payload.tierLabelKo, payload.tierSubtitle].filter(Boolean).join(' · ')}`
+        : '';
+    const block =
+      `\n🧮 ${payload.nameKo} = ${payload.formatted} ${payload.unit}` +
+      (inputPairs ? `\n- 입력: ${inputPairs}` : '') +
+      tierLine +
+      '\n';
+
+    const cursor = cursorPosRef.current;
+    const before = body.slice(0, cursor.start);
+    const after = body.slice(cursor.end);
+    const next = before + block + after;
+    onChange(setBody)(next);
+    // Move logical cursor to after inserted block
+    cursorPosRef.current = {
+      start: cursor.start + block.length,
+      end: cursor.start + block.length,
+    };
+    setCalcSheetOpen(false);
   }
 
   function confirmDelete() {
@@ -204,12 +239,27 @@ export default function NoteDetailScreen() {
 
           {/* Body */}
           <View className="px-5 mt-4">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-1.5">
-              메모
-            </Text>
+            <View className="flex-row items-center justify-between mb-1.5">
+              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase">
+                메모
+              </Text>
+              {/* Calculator launcher toolbar button */}
+              <Pressable
+                onPress={() => setCalcSheetOpen(true)}
+                accessibilityRole="button"
+                accessibilityLabel="계산기 삽입"
+                className="flex-row items-center px-2.5 py-1.5 rounded-full bg-bg-secondary active:opacity-70"
+              >
+                <Calculator size={13} color="#4E5968" strokeWidth={2.4} />
+                <Text className="text-fg-secondary text-2xs font-extrabold ml-1">계산기</Text>
+              </Pressable>
+            </View>
             <TextInput
               value={body}
               onChangeText={onChange(setBody)}
+              onSelectionChange={(e) => {
+                cursorPosRef.current = e.nativeEvent.selection;
+              }}
               placeholder={`자유 메모...
 
 V/S: ...
@@ -266,6 +316,13 @@ Plan: ...
           교육·참고용 · 진료 판단은 의료진의 책임입니다
         </Text>
       </View>
+
+      {/* Calculator picker sheet */}
+      <CalcPickerSheet
+        visible={calcSheetOpen}
+        onClose={() => setCalcSheetOpen(false)}
+        onInsert={insertCalcResult}
+      />
     </View>
   );
 }

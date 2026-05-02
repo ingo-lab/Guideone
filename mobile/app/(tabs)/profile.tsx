@@ -290,7 +290,7 @@ export default function ProfileScreen() {
                     icon={BookOpen}
                     label="전체 가이드라인 보기"
                     value={guidelinesQ.isLoading ? '…' : `${guidelinesTotal}개`}
-                    onPress={() => router.push('/(tabs)/guidelines')}
+                    onPress={() => router.push('/guidelines')}
                   />
                   <SettingRow
                     icon={Star}
@@ -302,7 +302,7 @@ export default function ProfileScreen() {
                     icon={BookmarkPlus}
                     label="검색 history"
                     value={recentCount > 0 ? `${recentCount}개` : '없음'}
-                    onPress={() => router.push('/(tabs)/guidelines')}
+                    onPress={() => router.push('/profile/search-history')}
                   />
                   <SettingRow icon={Download} label="데이터 내보내기 (PIPA)" isLast onPress={() => router.push('/data-export')} />
                 </View>
@@ -323,7 +323,7 @@ export default function ProfileScreen() {
                           : '끔'
                     }
                     isLast
-                    onPress={() => router.push('/updates')}
+                    onPress={() => router.push('/profile/subscriptions')}
                   />
                 </View>
                 <Text className="text-fg-tertiary text-2xs mt-2 px-1">
