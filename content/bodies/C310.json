@@ -1,0 +1,34 @@
+{
+  "_status": "stub-auto",
+  "_comment": "Round 32 — Tier 2 iframe-embed stub. 본문은 학회 공식 페이지에 임베드되어 표시됩니다. 모바일 reader 가 embed_url 을 iframe 으로 렌더합니다 (web). native 는 외부 브라우저 fallback.",
+  "_generated_at": "2026-05-02",
+  "tier": 2,
+  "is_embed": true,
+  "embed_url": "https://`keywords_ko`: 요통, 무릎관절증, 고관절골절, 경추증, 골다공증, 류마티스관절염, SLE, 전신경화증, 혈관염, 아토피피부염, 건선, 두드러기, 피부암, 대상포진.\n\n---\n\n## §11 — Anesthesia / Critical Care / Pain\n\n### JSA (Japanese Society of Anesthesiologists) — `anesth.or.jp/users/person/guide_line/`",
+  "title_ko": "대상포진 — JDA Herpes Zoster",
+  "title_en": "JDA Herpes Zoster",
+  "publisher": "J-NEW-134",
+  "version": "2023",
+  "sections": [
+    {
+      "heading": "한 줄 요약",
+      "level": 2,
+      "paragraphs": [
+        "J-NEW-134 · 2023 · 2023",
+        "JDA Herpes Zoster",
+        "키워드: 대상포진, herpes zoster"
+      ]
+    },
+    {
+      "heading": "본문 임베드",
+      "level": 2,
+      "paragraphs": [
+        "본문은 학회 공식 페이지에서 임베드되어 표시됩니다.",
+        "임베드가 차단되면 아래 '외부에서 열기' 버튼으로 새 창에서 보세요."
+      ]
+    }
+  ],
+  "references_external": [
+    "https://`keywords_ko`: 요통, 무릎관절증, 고관절골절, 경추증, 골다공증, 류마티스관절염, SLE, 전신경화증, 혈관염, 아토피피부염, 건선, 두드러기, 피부암, 대상포진.\n\n---\n\n## §11 — Anesthesia / Critical Care / Pain\n\n### JSA (Japanese Society of Anesthesiologists) — `anesth.or.jp/users/person/guide_line/`"
+  ]
+}

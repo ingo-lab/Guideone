@@ -1,19 +1,16 @@
 /**
  * extractEMR — vision pipeline entry point.
  *
- * Phase 0 (current): returns mock data so screens can be wired end-to-end.
- * Phase 1: replace mock block with Claude Vision call. Required steps:
- *   1. Run on-device OCR (react-native-mlkit-text-recognition) → raw text.
- *   2. Run maskPHI() on raw text BEFORE sending anything off-device.
- *   3. Render masked overlay on the image, re-encode, then send the masked
- *      image + masked text to Claude Sonnet w/ Vision.
- *   4. Parse structured JSON response; map to EMRField[].
- *   5. Discard image bytes (`image.base64 = undefined`) before returning.
+ * Phase 1 (current): if user has set an Anthropic API key AND the
+ * `emrVisionEnabled` flag is on, send the captured image to Claude Vision.
+ * Otherwise return a deterministic mock so screens stay wired end-to-end.
  *
  * Image bytes MUST NOT be persisted to disk, AsyncStorage, SQLite, or sent
  * to Sentry. Only the structured `OCRResult` is allowed downstream.
  */
 
+import { getAnthropicKey } from '@/lib/anthropicKey';
+import { extractEmrViaClaude } from './claudeVision';
 import { maskPHI } from './phiMask';
 import type { CapturedImage, EMRField, OCRResult } from './types';
 
@@ -31,6 +28,10 @@ const MOCK_FIELDS: EMRField[] = [
 export interface ExtractOptions {
   /** Allow caller to override for tests. */
   now?: () => number;
+  /** Force mock path (e.g., when feature is gated off). */
+  forceMock?: boolean;
+  /** Inject API key for tests. */
+  apiKeyOverride?: string | null;
 }
 
 export async function extractEMR(
@@ -40,15 +41,29 @@ export async function extractEMR(
   const now = opts.now ?? Date.now;
   const t0 = now();
 
-  // TODO(phase-1): replace with on-device OCR + Claude Vision call.
-  // Sample wiring:
-  //   const rawText = await runMlKitOCR(image.uri);
-  //   const { masked, redactedFields } = maskPHI(rawText);
-  //   const maskedImageUri = await drawOverlays(image.uri, redactedFields);
-  //   const fields = await callClaudeVision({ imageUri: maskedImageUri, text: masked });
-  //   return { maskedText: masked, fields, redactedFields, durationMs, source: 'claude-vision' };
+  // Resolve key (override for tests, otherwise secureStorage).
+  let apiKey: string | null = opts.apiKeyOverride ?? null;
+  if (!opts.forceMock && apiKey === null) {
+    try {
+      apiKey = await getAnthropicKey();
+    } catch {
+      apiKey = null;
+    }
+  }
 
-  // Phase 0 mock — exercise the masker against a synthetic raw blob so the
+  // Real path: key present, image has base64, mock not forced.
+  if (!opts.forceMock && apiKey && image.base64) {
+    try {
+      const r = await extractEmrViaClaude(image, apiKey, { now });
+      if (image.base64) image.base64 = undefined;
+      return r;
+    } catch (err) {
+      if (image.base64) image.base64 = undefined;
+      throw err;
+    }
+  }
+
+  // Mock path — exercise the masker against a synthetic raw blob so the
   // redactedFields field is non-empty during dev.
   const fakeRaw =
     '환자: 김OO 010-1234-5678 RRN 900101-1234567 ' +

@@ -1,0 +1,32 @@
+{
+  "_status": "stub-auto",
+  "_comment": "Round 32 — Tier 3 link-only stub. 학회 페이지가 임베드를 차단하거나 공식 링크가 없어 외부 페이지로만 안내합니다.",
+  "_generated_at": "2026-05-02",
+  "tier": 3,
+  "is_embed": false,
+  "title_ko": "고혈압 — 2024 ESC Guidelines for the management of elevated BP and hypertension",
+  "title_en": "2024 ESC Guidelines for the management of elevated BP and hypertension",
+  "publisher": "ESC-ESH",
+  "version": "2024",
+  "sections": [
+    {
+      "heading": "한 줄 요약",
+      "level": 2,
+      "paragraphs": [
+        "ESC-ESH · 2024 · 2024",
+        "2024 ESC Guidelines for the management of elevated BP and hypertension"
+      ]
+    },
+    {
+      "heading": "외부 링크에서 열람",
+      "level": 2,
+      "paragraphs": [
+        "이 가이드라인은 학회 공식 페이지에서 직접 열람하세요.",
+        "(학회 사이트가 인앱 임베드를 차단해 외부 브라우저로 안내합니다.)"
+      ]
+    }
+  ],
+  "references_external": [
+    "https://academic.oup.com/eurheartj/article/45/38/3912/7741010"
+  ]
+}

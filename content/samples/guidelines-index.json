@@ -36,7 +36,9 @@
         "강압제",
         "ARB",
         "ACEi",
-        "베타차단제"
+        "베타차단제",
+        "HTN",
+        "KSH 대한고혈압학회"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -127,7 +129,8 @@
         "PCI",
         "베타차단제",
         "스타틴",
-        "DAPT"
+        "DAPT",
+        "KSC 대한심장학회"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -179,7 +182,9 @@
         "PCI",
         "fibrinolytic",
         "심근경색",
-        "비ST상승심근경색"
+        "비ST상승심근경색",
+        "허혈성심질환",
+        "KSC 대한심장학회"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -233,7 +238,9 @@
         "ARNI",
         "SGLT2i",
         "베타차단제",
-        "이뇨제"
+        "이뇨제",
+        "HF",
+        "울혈성심부전"
       ]
     },
     {
@@ -263,7 +270,8 @@
         "AFib",
         "CHA2DS2-VASc",
         "HAS-BLED",
-        "DOAC"
+        "DOAC",
+        "부정맥"
       ]
     },
     {
@@ -336,7 +344,8 @@
         "SGLT2i",
         "인슐린",
         "당뇨",
-        "2형당뇨"
+        "2형당뇨",
+        "KDA 대한당뇨병학회"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -395,7 +404,9 @@
         "hyperthyroidism",
         "methimazole",
         "PTU",
-        "방사성요오드"
+        "방사성요오드",
+        "갑상선",
+        "thyroid"
       ]
     },
     {
@@ -423,7 +434,9 @@
         "hypothyroidism",
         "TSH",
         "levothyroxine",
-        "Hashimoto"
+        "Hashimoto",
+        "갑상선",
+        "thyroid"
       ]
     },
     {
@@ -455,7 +468,9 @@
         "Bethesda",
         "초음파",
         "K-TIRADS",
-        "FNA"
+        "FNA",
+        "갑상선",
+        "thyroid"
       ]
     },
     {
@@ -545,7 +560,9 @@
         "Addison",
         "ACTH",
         "cortisol",
-        "hydrocortisone"
+        "hydrocortisone",
+        "부신",
+        "adrenal"
       ]
     },
     {
@@ -684,7 +701,8 @@
         "MRSA",
         "vancomycin",
         "병원폐렴",
-        "인공호흡기폐렴"
+        "인공호흡기폐렴",
+        "폐렴"
       ]
     },
     {
@@ -820,7 +838,8 @@
         "emtricitabine",
         "dolutegravir",
         "PrEP",
-        "PEP"
+        "PEP",
+        "감염"
       ]
     },
     {
@@ -850,7 +869,8 @@
         "septic shock",
         "qSOFA",
         "SOFA",
-        "lactate"
+        "lactate",
+        "패혈성쇼크"
       ]
     },
     {
@@ -880,7 +900,9 @@
         "vancomycin",
         "fidaxomicin",
         "metronidazole",
-        "FMT"
+        "FMT",
+        "C.difficile",
+        "감염"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -928,7 +950,8 @@
         "remdesivir",
         "paxlovid",
         "dexamethasone",
-        "tocilizumab"
+        "tocilizumab",
+        "코로나19"
       ]
     },
     {
@@ -937,7 +960,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C08",
       "title_en": "2025 ACC/AHA ACS Guideline",
-      "title_ko": "2025 ACC/AHA ACS Guideline",
+      "title_ko": "급성관상동맥증후군 — 2025 ACC/AHA ACS Guideline",
       "society": {
         "code": "acc_aha",
         "name_ko": "American College of Cardiology / American Heart Association",
@@ -955,7 +978,9 @@
         "AHA",
         "ACS",
         "Guideline",
-        "급성관상동맥증후군"
+        "급성관상동맥증후군",
+        "심근경색",
+        "ACC/AHA"
       ]
     },
     {
@@ -964,7 +989,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C09",
       "title_en": "2024 ACC/AHA Lower Extremity PAD Guideline",
-      "title_ko": "2024 ACC/AHA Lower Extremity PAD Guideline",
+      "title_ko": "말초동맥질환 — 2024 ACC/AHA Lower Extremity PAD Guideline",
       "society": {
         "code": "acc_aha",
         "name_ko": "American College of Cardiology / American Heart Association",
@@ -981,7 +1006,10 @@
         "ACC",
         "AHA",
         "Lower",
-        "Extremity"
+        "Extremity",
+        "말초동맥질환",
+        "PAD",
+        "ACC/AHA"
       ]
     },
     {
@@ -990,7 +1018,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C10",
       "title_en": "2023 ACC/AHA Atrial Fibrillation Guideline",
-      "title_ko": "2023 ACC/AHA Atrial Fibrillation Guideline",
+      "title_ko": "심방세동 — 2023 ACC/AHA Atrial Fibrillation Guideline",
       "society": {
         "code": "acc_aha",
         "name_ko": "American College of Cardiology / American Heart Association",
@@ -1007,7 +1035,11 @@
         "ACC",
         "AHA",
         "Atrial",
-        "Fibrillation"
+        "Fibrillation",
+        "심방세동",
+        "AF",
+        "부정맥",
+        "ACC/AHA"
       ]
     },
     {
@@ -1016,7 +1048,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C11",
       "title_en": "2022 ACC/AHA Aortic Disease Guideline",
-      "title_ko": "2022 ACC/AHA Aortic Disease Guideline",
+      "title_ko": "대동맥질환 — 2022 ACC/AHA Aortic Disease Guideline",
       "society": {
         "code": "acc_aha",
         "name_ko": "American College of Cardiology / American Heart Association",
@@ -1034,7 +1066,9 @@
         "AHA",
         "Aortic",
         "Disease",
-        "대동맥"
+        "대동맥",
+        "대동맥질환",
+        "ACC/AHA"
       ]
     },
     {
@@ -1043,7 +1077,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C12",
       "title_en": "2023 AHA/ACC Chronic Coronary Disease Guideline",
-      "title_ko": "2023 AHA/ACC Chronic Coronary Disease Guideline",
+      "title_ko": "만성 관상동맥질환 — 2023 AHA/ACC Chronic Coronary Disease Guideline",
       "society": {
         "code": "acc_aha",
         "name_ko": "American Heart Association / American College of Cardiology",
@@ -1060,7 +1094,11 @@
         "AHA",
         "ACC",
         "Chronic",
-        "Coronary"
+        "Coronary",
+        "만성관상동맥질환",
+        "협심증",
+        "허혈성심질환",
+        "ACC/AHA"
       ]
     },
     {
@@ -1069,7 +1107,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C13",
       "title_en": "2020 ACC/AHA Valvular Heart Disease Guideline",
-      "title_ko": "2020 ACC/AHA Valvular Heart Disease Guideline",
+      "title_ko": "판막질환 — 2020 ACC/AHA Valvular Heart Disease Guideline",
       "society": {
         "code": "acc_aha",
         "name_ko": "American College of Cardiology / American Heart Association",
@@ -1086,7 +1124,9 @@
         "ACC",
         "AHA",
         "Valvular",
-        "Heart"
+        "Heart",
+        "판막질환",
+        "ACC/AHA"
       ]
     },
     {
@@ -1095,7 +1135,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C14",
       "title_en": "2024 AHA/ACC Hypertrophic Cardiomyopathy Guideline",
-      "title_ko": "2024 AHA/ACC Hypertrophic Cardiomyopathy Guideline",
+      "title_ko": "심근병증 — 2024 AHA/ACC Hypertrophic Cardiomyopathy Guideline",
       "society": {
         "code": "acc_aha",
         "name_ko": "American Heart Association / American College of Cardiology",
@@ -1112,7 +1152,9 @@
         "AHA",
         "ACC",
         "Hypertrophic",
-        "Cardiomyopathy"
+        "Cardiomyopathy",
+        "심근병증",
+        "ACC/AHA"
       ]
     },
     {
@@ -1121,7 +1163,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C15",
       "title_en": "2019 ACC/AHA Primary Prevention of CVD Guideline",
-      "title_ko": "2019 ACC/AHA Primary Prevention of CVD Guideline",
+      "title_ko": "심혈관질환 일차예방 — 2019 ACC/AHA Primary Prevention of CVD Guideline",
       "society": {
         "code": "acc_aha",
         "name_ko": "American College of Cardiology / American Heart Association",
@@ -1138,7 +1180,11 @@
         "ACC",
         "AHA",
         "Primary",
-        "Prevention"
+        "Prevention",
+        "심혈관질환",
+        "예방",
+        "primary prevention",
+        "ACC/AHA"
       ]
     },
     {
@@ -1147,7 +1193,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C16",
       "title_en": "2019 AHA/ASA Acute Ischemic Stroke Update",
-      "title_ko": "2019 AHA/ASA Acute Ischemic Stroke Update",
+      "title_ko": "뇌졸중 — 2019 AHA/ASA Acute Ischemic Stroke Update",
       "society": {
         "code": "acc_aha",
         "name_ko": "American Heart Association / American Stroke Association",
@@ -1165,7 +1211,10 @@
         "ASA",
         "Acute",
         "Ischemic",
-        "뇌졸중"
+        "뇌졸중",
+        "stroke",
+        "뇌경색",
+        "ACC/AHA"
       ]
     },
     {
@@ -1174,7 +1223,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C17",
       "title_en": "2021 AHA/ASA Stroke Prevention in Stroke/TIA",
-      "title_ko": "2021 AHA/ASA Stroke Prevention in Stroke/TIA",
+      "title_ko": "뇌졸중 — 2021 AHA/ASA Stroke Prevention in Stroke/TIA",
       "society": {
         "code": "acc_aha",
         "name_ko": "American Heart Association / American Stroke Association",
@@ -1192,7 +1241,9 @@
         "ASA",
         "Stroke",
         "Prevention",
-        "뇌졸중"
+        "뇌졸중",
+        "뇌경색",
+        "ACC/AHA"
       ]
     },
     {
@@ -1201,7 +1252,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C18",
       "title_en": "2022 AHA/ASA Spontaneous ICH Guideline",
-      "title_ko": "2022 AHA/ASA Spontaneous ICH Guideline",
+      "title_ko": "뇌출혈 — 2022 AHA/ASA Spontaneous ICH Guideline",
       "society": {
         "code": "acc_aha",
         "name_ko": "American Heart Association / American Stroke Association",
@@ -1218,7 +1269,10 @@
         "AHA",
         "ASA",
         "Spontaneous",
-        "ICH"
+        "ICH",
+        "뇌출혈",
+        "출혈성뇌졸중",
+        "ACC/AHA"
       ]
     },
     {
@@ -1227,7 +1281,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C19",
       "title_en": "2018 ACC/AHA/HRS Bradycardia Guideline",
-      "title_ko": "2018 ACC/AHA/HRS Bradycardia Guideline",
+      "title_ko": "서맥 — 2018 ACC/AHA/HRS Bradycardia Guideline",
       "society": {
         "code": "acc_aha",
         "name_ko": "American College of Cardiology / American Heart Association / Heart Rhythm Society",
@@ -1244,7 +1298,10 @@
         "ACC",
         "AHA",
         "HRS",
-        "Bradycardia"
+        "Bradycardia",
+        "서맥",
+        "부정맥",
+        "ACC/AHA"
       ]
     },
     {
@@ -1253,7 +1310,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C20",
       "title_en": "2017 AHA/ACC/HRS VA & SCD Guideline",
-      "title_ko": "2017 AHA/ACC/HRS VA & SCD Guideline",
+      "title_ko": "심정지 / 심장돌연사 — 2017 AHA/ACC/HRS VA & SCD Guideline",
       "society": {
         "code": "acc_aha",
         "name_ko": "American Heart Association / American College of Cardiology / Heart Rhythm Society",
@@ -1270,7 +1327,11 @@
         "AHA",
         "ACC",
         "HRS",
-        "VA"
+        "VA",
+        "심정지",
+        "심장돌연사",
+        "SCD",
+        "ACC/AHA"
       ]
     },
     {
@@ -1279,7 +1340,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C21",
       "title_en": "2025 AHA CPR/ECC Guidelines",
-      "title_ko": "2025 AHA CPR/ECC Guidelines",
+      "title_ko": "심폐소생술 — 2025 AHA CPR/ECC Guidelines",
       "society": {
         "code": "acc_aha",
         "name_ko": "American Heart Association",
@@ -1296,7 +1357,9 @@
         "AHA",
         "CPR",
         "ECC",
-        "Guidelines"
+        "Guidelines",
+        "심폐소생술",
+        "ACC/AHA"
       ]
     },
     {
@@ -1305,7 +1368,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C22",
       "title_en": "2025 ACC/AHA Adult Congenital Heart Disease Guideline",
-      "title_ko": "2025 ACC/AHA Adult Congenital Heart Disease Guideline",
+      "title_ko": "선천성 심장질환 — 2025 ACC/AHA Adult Congenital Heart Disease Guideline",
       "society": {
         "code": "acc_aha",
         "name_ko": "American College of Cardiology / American Heart Association",
@@ -1322,7 +1385,10 @@
         "ACC",
         "AHA",
         "Adult",
-        "Congenital"
+        "Congenital",
+        "선천성심장질환",
+        "congenital heart",
+        "ACC/AHA"
       ]
     },
     {
@@ -1331,7 +1397,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C23",
       "title_en": "2021 ACC/AHA/SCAI Coronary Revascularization Guideline",
-      "title_ko": "2021 ACC/AHA/SCAI Coronary Revascularization Guideline",
+      "title_ko": "관상동맥 재관류 — 2021 ACC/AHA/SCAI Coronary Revascularization Guideline",
       "society": {
         "code": "acc_aha",
         "name_ko": "American College of Cardiology / American Heart Association / SCAI",
@@ -1348,7 +1414,11 @@
         "ACC",
         "AHA",
         "SCAI",
-        "Coronary"
+        "Coronary",
+        "관상동맥재관류",
+        "PCI",
+        "CABG",
+        "ACC/AHA"
       ]
     },
     {
@@ -1357,7 +1427,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C24",
       "title_en": "2023 AHA Cardiovascular-Kidney-Metabolic Health Advisory",
-      "title_ko": "2023 AHA Cardiovascular-Kidney-Metabolic Health Advisory",
+      "title_ko": "심혈관-신장-대사 건강 — 2023 AHA Cardiovascular-Kidney-Metabolic Health Advisory",
       "society": {
         "code": "acc_aha",
         "name_ko": "American Heart Association",
@@ -1374,7 +1444,12 @@
         "AHA",
         "Cardiovascular-Kidney-Metabolic",
         "Health",
-        "Advisory"
+        "Advisory",
+        "CKM",
+        "심혈관",
+        "신장",
+        "대사",
+        "ACC/AHA"
       ]
     },
     {
@@ -1383,7 +1458,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C25",
       "title_en": "2026 AHA/ACC Acute Pulmonary Embolism Guideline",
-      "title_ko": "2026 AHA/ACC Acute Pulmonary Embolism Guideline",
+      "title_ko": "정맥혈전색전증 — 2026 AHA/ACC Acute Pulmonary Embolism Guideline",
       "society": {
         "code": "acc_aha",
         "name_ko": "American Heart Association / American College of Cardiology",
@@ -1400,7 +1475,13 @@
         "AHA",
         "ACC",
         "Acute",
-        "Pulmonary"
+        "Pulmonary",
+        "정맥혈전색전증",
+        "VTE",
+        "DVT",
+        "PE",
+        "폐색전증",
+        "ACC/AHA"
       ]
     },
     {
@@ -1409,7 +1490,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C30",
       "title_en": "2025 ESC CV Disease & Pregnancy",
-      "title_ko": "2025 ESC CV Disease & Pregnancy",
+      "title_ko": "심혈관질환 예방 — 2025 ESC CV Disease & Pregnancy",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1427,7 +1508,11 @@
         "CV",
         "Disease",
         "Pregnancy",
-        "심혈관"
+        "심혈관",
+        "심혈관질환",
+        "예방",
+        "CVD",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -1436,7 +1521,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C31",
       "title_en": "2025 ESC/EAS Dyslipidaemias Focused Update",
-      "title_ko": "2025 ESC/EAS Dyslipidaemias Focused Update",
+      "title_ko": "이상지질혈증 — 2025 ESC/EAS Dyslipidaemias Focused Update",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1453,7 +1538,11 @@
         "ESC",
         "EAS",
         "Dyslipidaemias",
-        "Focused"
+        "Focused",
+        "이상지질혈증",
+        "고지혈증",
+        "콜레스테롤",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -1462,7 +1551,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C32",
       "title_en": "2025 ESC Mental Health & CVD Consensus",
-      "title_ko": "2025 ESC Mental Health & CVD Consensus",
+      "title_ko": "정신건강 — 2025 ESC Mental Health & CVD Consensus",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1479,7 +1568,10 @@
         "ESC",
         "Mental",
         "Health",
-        "CVD"
+        "CVD",
+        "정신건강",
+        "우울증",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -1488,7 +1580,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C33",
       "title_en": "2025 ESC Myocarditis & Pericarditis",
-      "title_ko": "2025 ESC Myocarditis & Pericarditis",
+      "title_ko": "심막질환 — 2025 ESC Myocarditis & Pericarditis",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1505,7 +1597,9 @@
         "ESC",
         "Myocarditis",
         "Pericarditis",
-        "심막염"
+        "심막염",
+        "심막질환",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -1514,7 +1608,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C34",
       "title_en": "2025 ESC/EACTS Valvular Heart Disease",
-      "title_ko": "2025 ESC/EACTS Valvular Heart Disease",
+      "title_ko": "판막질환 — 2025 ESC/EACTS Valvular Heart Disease",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1531,7 +1625,9 @@
         "ESC",
         "EACTS",
         "Valvular",
-        "Heart"
+        "Heart",
+        "판막질환",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -1540,7 +1636,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C35",
       "title_en": "2024 ESC Hypertension Guideline",
-      "title_ko": "2024 ESC Hypertension Guideline",
+      "title_ko": "고혈압 — 2024 ESC Hypertension Guideline",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1556,7 +1652,11 @@
         "2024",
         "ESC",
         "Hypertension",
-        "Guideline"
+        "Guideline",
+        "고혈압",
+        "혈압",
+        "HTN",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -1565,7 +1665,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C36",
       "title_en": "2024 ESC Peripheral Arterial & Aortic Diseases",
-      "title_ko": "2024 ESC Peripheral Arterial & Aortic Diseases",
+      "title_ko": "말초동맥질환 — 2024 ESC Peripheral Arterial & Aortic Diseases",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1583,7 +1683,10 @@
         "Peripheral",
         "Arterial",
         "Aortic",
-        "대동맥"
+        "대동맥",
+        "말초동맥질환",
+        "PAD",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -1592,7 +1695,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C37",
       "title_en": "2023 ESC Cardiomyopathies",
-      "title_ko": "2023 ESC Cardiomyopathies",
+      "title_ko": "심근병증 — 2023 ESC Cardiomyopathies",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1607,7 +1710,10 @@
       "keywords_ko": [
         "2023",
         "ESC",
-        "Cardiomyopathies"
+        "Cardiomyopathies",
+        "심근병증",
+        "cardiomyopathy",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -1616,7 +1722,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C38",
       "title_en": "2023 ESC CV Disease in Diabetes",
-      "title_ko": "2023 ESC CV Disease in Diabetes",
+      "title_ko": "심혈관질환 예방 — 2023 ESC CV Disease in Diabetes",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1634,7 +1740,11 @@
         "CV",
         "Disease",
         "Diabetes",
-        "심혈관"
+        "심혈관",
+        "심혈관질환",
+        "예방",
+        "CVD",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -1643,7 +1753,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C39",
       "title_en": "2023 ESC Endocarditis",
-      "title_ko": "2023 ESC Endocarditis",
+      "title_ko": "심내막염 — 2023 ESC Endocarditis",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1658,7 +1768,9 @@
       "keywords_ko": [
         "2023",
         "ESC",
-        "Endocarditis"
+        "Endocarditis",
+        "심내막염",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -1667,7 +1779,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C40",
       "title_en": "2023 ESC Heart Failure Focused Update",
-      "title_ko": "2023 ESC Heart Failure Focused Update",
+      "title_ko": "심부전 — 2023 ESC Heart Failure Focused Update",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1684,7 +1796,11 @@
         "ESC",
         "Heart",
         "Failure",
-        "Focused"
+        "Focused",
+        "심부전",
+        "HF",
+        "울혈성심부전",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -1693,7 +1809,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C41",
       "title_en": "2022 ESC Cardio-Oncology",
-      "title_ko": "2022 ESC Cardio-Oncology",
+      "title_ko": "심장종양학 — 2022 ESC Cardio-Oncology",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1708,7 +1824,9 @@
       "keywords_ko": [
         "2022",
         "ESC",
-        "Cardio-Oncology"
+        "Cardio-Oncology",
+        "심장종양학",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -1717,7 +1835,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C42",
       "title_en": "2022 ESC Non-Cardiac Surgery CV Assessment",
-      "title_ko": "2022 ESC Non-Cardiac Surgery CV Assessment",
+      "title_ko": "비심장수술 심혈관 평가 — 2022 ESC Non-Cardiac Surgery CV Assessment",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1735,7 +1853,10 @@
         "Non-Cardiac",
         "Surgery",
         "CV",
-        "심혈관"
+        "심혈관",
+        "비심장수술",
+        "수술전평가",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -1744,7 +1865,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C43",
       "title_en": "2022 ESC/ERS Pulmonary Hypertension",
-      "title_ko": "2022 ESC/ERS Pulmonary Hypertension",
+      "title_ko": "고혈압 — 2022 ESC/ERS Pulmonary Hypertension",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1761,7 +1882,11 @@
         "ESC",
         "ERS",
         "Pulmonary",
-        "Hypertension"
+        "Hypertension",
+        "고혈압",
+        "혈압",
+        "HTN",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -1770,7 +1895,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C44",
       "title_en": "2022 ESC Ventricular Arrhythmias & SCD",
-      "title_ko": "2022 ESC Ventricular Arrhythmias & SCD",
+      "title_ko": "심실성 부정맥 — 2022 ESC Ventricular Arrhythmias & SCD",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1787,7 +1912,11 @@
         "ESC",
         "Ventricular",
         "Arrhythmias",
-        "SCD"
+        "SCD",
+        "심실성부정맥",
+        "VT",
+        "부정맥",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -1796,7 +1925,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C45",
       "title_en": "2021 ESC Heart Failure (full)",
-      "title_ko": "2021 ESC Heart Failure (full)",
+      "title_ko": "심부전 — 2021 ESC Heart Failure (full)",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1813,7 +1942,11 @@
         "ESC",
         "Heart",
         "Failure",
-        "(full)"
+        "(full)",
+        "심부전",
+        "HF",
+        "울혈성심부전",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -1822,7 +1955,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C46",
       "title_en": "2021 ESC Cardiac Pacing & CRT",
-      "title_ko": "2021 ESC Cardiac Pacing & CRT",
+      "title_ko": "심장 박동조율 / CRT — 2021 ESC Cardiac Pacing & CRT",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1839,7 +1972,9 @@
         "ESC",
         "Cardiac",
         "Pacing",
-        "CRT"
+        "CRT",
+        "박동조율기",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -1848,7 +1983,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C47",
       "title_en": "2021 ESC CV Disease Prevention",
-      "title_ko": "2021 ESC CV Disease Prevention",
+      "title_ko": "심혈관질환 예방 — 2021 ESC CV Disease Prevention",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1866,7 +2001,11 @@
         "CV",
         "Disease",
         "Prevention",
-        "심혈관"
+        "심혈관",
+        "심혈관질환",
+        "예방",
+        "CVD",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -1875,7 +2014,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C48",
       "title_en": "2020 ESC Adult Congenital Heart Disease",
-      "title_ko": "2020 ESC Adult Congenital Heart Disease",
+      "title_ko": "선천성 심장질환 — 2020 ESC Adult Congenital Heart Disease",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1892,7 +2031,10 @@
         "ESC",
         "Adult",
         "Congenital",
-        "Heart"
+        "Heart",
+        "선천성심장질환",
+        "congenital heart",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -1901,7 +2043,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C49",
       "title_en": "2020 ESC Sports Cardiology",
-      "title_ko": "2020 ESC Sports Cardiology",
+      "title_ko": "스포츠 심장학 — 2020 ESC Sports Cardiology",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1917,7 +2059,10 @@
         "2020",
         "ESC",
         "Sports",
-        "Cardiology"
+        "Cardiology",
+        "스포츠심장학",
+        "운동",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -1926,7 +2071,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C50",
       "title_en": "2019 ESC Acute Pulmonary Embolism",
-      "title_ko": "2019 ESC Acute Pulmonary Embolism",
+      "title_ko": "정맥혈전색전증 — 2019 ESC Acute Pulmonary Embolism",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1943,7 +2088,13 @@
         "ESC",
         "Acute",
         "Pulmonary",
-        "Embolism"
+        "Embolism",
+        "정맥혈전색전증",
+        "VTE",
+        "DVT",
+        "PE",
+        "폐색전증",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -1952,7 +2103,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C51",
       "title_en": "2019 ESC SVT",
-      "title_ko": "2019 ESC SVT",
+      "title_ko": "상심실성 빈맥 — 2019 ESC SVT",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1968,7 +2119,9 @@
         "2019",
         "ESC",
         "SVT",
-        "상심실성빈맥"
+        "상심실성빈맥",
+        "부정맥",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -1977,7 +2130,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C52",
       "title_en": "2018 ESC Fourth Universal Definition of MI",
-      "title_ko": "2018 ESC Fourth Universal Definition of MI",
+      "title_ko": "심근경색 — 2018 ESC Fourth Universal Definition of MI",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -1994,7 +2147,11 @@
         "ESC",
         "Fourth",
         "Universal",
-        "Definition"
+        "Definition",
+        "심근경색",
+        "MI",
+        "허혈성심질환",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -2003,7 +2160,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C53",
       "title_en": "2018 ESC/EACTS Myocardial Revascularisation",
-      "title_ko": "2018 ESC/EACTS Myocardial Revascularisation",
+      "title_ko": "관상동맥 재관류 — 2018 ESC/EACTS Myocardial Revascularisation",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -2020,7 +2177,11 @@
         "ESC",
         "EACTS",
         "Myocardial",
-        "Revascularisation"
+        "Revascularisation",
+        "관상동맥재관류",
+        "PCI",
+        "CABG",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -2029,7 +2190,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_C54",
       "title_en": "2018 ESC Syncope",
-      "title_ko": "2018 ESC Syncope",
+      "title_ko": "실신 — 2018 ESC Syncope",
       "society": {
         "code": "esc",
         "name_ko": "ESC (유럽심장학회)",
@@ -2044,7 +2205,9 @@
       "keywords_ko": [
         "2018",
         "ESC",
-        "Syncope"
+        "Syncope",
+        "실신",
+        "ESC 유럽심장학회"
       ]
     },
     {
@@ -2053,7 +2216,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I05",
       "title_en": "IDSA HAP/VAP",
-      "title_ko": "IDSA HAP/VAP",
+      "title_ko": "병원획득폐렴 — IDSA HAP/VAP",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2069,7 +2232,9 @@
         "HAP",
         "VAP",
         "병원폐렴",
-        "인공호흡기폐렴"
+        "인공호흡기폐렴",
+        "폐렴",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2078,7 +2243,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I06",
       "title_en": "IDSA Complicated UTI",
-      "title_ko": "IDSA Complicated UTI",
+      "title_ko": "요로감염 — IDSA Complicated UTI",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2093,7 +2258,8 @@
       "keywords_ko": [
         "Complicated",
         "UTI",
-        "요로감염"
+        "요로감염",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2102,7 +2268,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I07",
       "title_en": "IDSA Uncomplicated Cystitis & Pyelonephritis",
-      "title_ko": "IDSA Uncomplicated Cystitis & Pyelonephritis",
+      "title_ko": "방광염 / 신우신염 — IDSA Uncomplicated Cystitis & Pyelonephritis",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2117,7 +2283,11 @@
       "keywords_ko": [
         "Uncomplicated",
         "Cystitis",
-        "Pyelonephritis"
+        "Pyelonephritis",
+        "방광염",
+        "신우신염",
+        "요로감염",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2126,7 +2296,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I08",
       "title_en": "IDSA Asymptomatic Bacteriuria",
-      "title_ko": "IDSA Asymptomatic Bacteriuria",
+      "title_ko": "요로감염 — IDSA Asymptomatic Bacteriuria",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2140,7 +2310,10 @@
       "priority": 1,
       "keywords_ko": [
         "Asymptomatic",
-        "Bacteriuria"
+        "Bacteriuria",
+        "요로감염",
+        "UTI",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2149,7 +2322,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I09",
       "title_en": "IDSA Catheter-Associated UTI",
-      "title_ko": "IDSA Catheter-Associated UTI",
+      "title_ko": "요로감염 — IDSA Catheter-Associated UTI",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2164,7 +2337,8 @@
       "keywords_ko": [
         "Catheter-Associated",
         "UTI",
-        "요로감염"
+        "요로감염",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2173,7 +2347,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I10",
       "title_en": "IDSA MRSA Infections",
-      "title_ko": "IDSA MRSA Infections",
+      "title_ko": "메티실린 내성 황색포도알균 감염 — IDSA MRSA Infections",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2187,7 +2361,10 @@
       "priority": 2,
       "keywords_ko": [
         "MRSA",
-        "Infections"
+        "Infections",
+        "감염",
+        "항생제내성",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2196,7 +2373,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I11",
       "title_en": "IDSA Vancomycin Therapeutic Monitoring",
-      "title_ko": "IDSA Vancomycin Therapeutic Monitoring",
+      "title_ko": "반코마이신 치료적 약물 모니터링 — IDSA Vancomycin Therapeutic Monitoring",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2211,7 +2388,10 @@
       "keywords_ko": [
         "Vancomycin",
         "Therapeutic",
-        "Monitoring"
+        "Monitoring",
+        "반코마이신",
+        "TDM",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2220,7 +2400,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I12",
       "title_en": "IDSA Candidiasis",
-      "title_ko": "IDSA Candidiasis",
+      "title_ko": "칸디다증 — IDSA Candidiasis",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2233,7 +2413,10 @@
       "official_url": "https://www.idsociety.org/practice-guideline/candidiasis/",
       "priority": 1,
       "keywords_ko": [
-        "Candidiasis"
+        "Candidiasis",
+        "칸디다",
+        "진균",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2242,7 +2425,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I13",
       "title_en": "IDSA Aspergillosis",
-      "title_ko": "IDSA Aspergillosis",
+      "title_ko": "아스페르길루스증 — IDSA Aspergillosis",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2255,7 +2438,10 @@
       "official_url": "https://www.idsociety.org/practice-guideline/aspergillosis/",
       "priority": 1,
       "keywords_ko": [
-        "Aspergillosis"
+        "Aspergillosis",
+        "아스페르길루스",
+        "진균",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2264,7 +2450,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I14",
       "title_en": "IDSA Cryptococcosis",
-      "title_ko": "IDSA Cryptococcosis",
+      "title_ko": "크립토코쿠스증 — IDSA Cryptococcosis",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2277,7 +2463,10 @@
       "official_url": "https://www.idsociety.org/practice-guideline/Diagnosis-and-Management-of-Cryptococcosis/",
       "priority": 1,
       "keywords_ko": [
-        "Cryptococcosis"
+        "Cryptococcosis",
+        "크립토코쿠스",
+        "진균",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2286,7 +2475,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I15",
       "title_en": "IDSA Histoplasmosis",
-      "title_ko": "IDSA Histoplasmosis",
+      "title_ko": "히스토플라스마증 — IDSA Histoplasmosis",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2299,7 +2488,10 @@
       "official_url": "https://www.idsociety.org/practice-guideline/histoplasmosis-2025/",
       "priority": 1,
       "keywords_ko": [
-        "Histoplasmosis"
+        "Histoplasmosis",
+        "히스토플라스마",
+        "진균",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2308,7 +2500,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I16",
       "title_en": "IDSA Influenza",
-      "title_ko": "IDSA Influenza",
+      "title_ko": "인플루엔자 — IDSA Influenza",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2321,7 +2513,10 @@
       "official_url": "https://www.idsociety.org/practice-guideline/influenza/",
       "priority": 2,
       "keywords_ko": [
-        "Influenza"
+        "Influenza",
+        "인플루엔자",
+        "독감",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2330,7 +2525,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I17",
       "title_en": "IDSA COVID-19 Treatment",
-      "title_ko": "IDSA COVID-19 Treatment",
+      "title_ko": "코로나19 — IDSA COVID-19 Treatment",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2344,7 +2539,9 @@
       "priority": 2,
       "keywords_ko": [
         "COVID-19",
-        "Treatment"
+        "Treatment",
+        "코로나19",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2353,7 +2550,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I18",
       "title_en": "IDSA Lyme Disease",
-      "title_ko": "IDSA Lyme Disease",
+      "title_ko": "라임병 — IDSA Lyme Disease",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2367,7 +2564,9 @@
       "priority": 1,
       "keywords_ko": [
         "Lyme",
-        "Disease"
+        "Disease",
+        "라임병",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2376,7 +2575,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I19",
       "title_en": "IDSA Drug-Resistant & Drug-Susceptible TB",
-      "title_ko": "IDSA Drug-Resistant & Drug-Susceptible TB",
+      "title_ko": "결핵 — IDSA Drug-Resistant & Drug-Susceptible TB",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2392,7 +2591,8 @@
         "Drug-Resistant",
         "Drug-Susceptible",
         "TB",
-        "결핵"
+        "결핵",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2401,7 +2601,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I20",
       "title_en": "IDSA TB Diagnosis",
-      "title_ko": "IDSA TB Diagnosis",
+      "title_ko": "결핵 — IDSA TB Diagnosis",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2416,7 +2616,8 @@
       "keywords_ko": [
         "TB",
         "Diagnosis",
-        "결핵"
+        "결핵",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2425,7 +2626,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I21",
       "title_en": "IDSA HIV Primary Care",
-      "title_ko": "IDSA HIV Primary Care",
+      "title_ko": "HIV 감염 — IDSA HIV Primary Care",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2440,7 +2641,9 @@
       "keywords_ko": [
         "HIV",
         "Primary",
-        "Care"
+        "Care",
+        "감염",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2449,7 +2652,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I22",
       "title_en": "IDSA HIV OI Prevention & Treatment",
-      "title_ko": "IDSA HIV OI Prevention & Treatment",
+      "title_ko": "HIV 감염 — IDSA HIV OI Prevention & Treatment",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2465,7 +2668,9 @@
         "HIV",
         "OI",
         "Prevention",
-        "Treatment"
+        "Treatment",
+        "감염",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2474,7 +2679,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I23",
       "title_en": "IDSA SSTI",
-      "title_ko": "IDSA SSTI",
+      "title_ko": "피부 연조직 감염 — IDSA SSTI",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2487,7 +2692,10 @@
       "official_url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/",
       "priority": 2,
       "keywords_ko": [
-        "SSTI"
+        "SSTI",
+        "피부감염",
+        "연조직감염",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2496,7 +2704,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I24",
       "title_en": "IDSA Diabetic Foot Infections",
-      "title_ko": "IDSA Diabetic Foot Infections",
+      "title_ko": "당뇨병성 족부 감염 — IDSA Diabetic Foot Infections",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2511,7 +2719,11 @@
       "keywords_ko": [
         "Diabetic",
         "Foot",
-        "Infections"
+        "Infections",
+        "당뇨병성족부",
+        "족부감염",
+        "당뇨",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2520,7 +2732,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I25",
       "title_en": "IDSA Cardiovascular Infection",
-      "title_ko": "IDSA Cardiovascular Infection",
+      "title_ko": "심혈관 감염 — IDSA Cardiovascular Infection",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2534,7 +2746,10 @@
       "priority": 2,
       "keywords_ko": [
         "Cardiovascular",
-        "Infection"
+        "Infection",
+        "심혈관감염",
+        "심내막염",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2543,7 +2758,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I26",
       "title_en": "IDSA Bacterial Meningitis",
-      "title_ko": "IDSA Bacterial Meningitis",
+      "title_ko": "수막염 — IDSA Bacterial Meningitis",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2557,7 +2772,9 @@
       "priority": 1,
       "keywords_ko": [
         "Bacterial",
-        "Meningitis"
+        "Meningitis",
+        "수막염",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2566,7 +2783,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I27",
       "title_en": "IDSA Healthcare-Associated Ventriculitis",
-      "title_ko": "IDSA Healthcare-Associated Ventriculitis",
+      "title_ko": "뇌실염 — IDSA Healthcare-Associated Ventriculitis",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2580,7 +2797,10 @@
       "priority": 1,
       "keywords_ko": [
         "Healthcare-Associated",
-        "Ventriculitis"
+        "Ventriculitis",
+        "뇌실염",
+        "수막염",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2589,7 +2809,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I28",
       "title_en": "IDSA Intra-abdominal Infections",
-      "title_ko": "IDSA Intra-abdominal Infections",
+      "title_ko": "복강내 감염 — IDSA Intra-abdominal Infections",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2603,7 +2823,9 @@
       "priority": 2,
       "keywords_ko": [
         "Intra-abdominal",
-        "Infections"
+        "Infections",
+        "복강내감염",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2612,7 +2834,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I29",
       "title_en": "IDSA Infectious Diarrhea",
-      "title_ko": "IDSA Infectious Diarrhea",
+      "title_ko": "감염성 설사 — IDSA Infectious Diarrhea",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2626,7 +2848,9 @@
       "priority": 1,
       "keywords_ko": [
         "Infectious",
-        "Diarrhea"
+        "Diarrhea",
+        "감염성설사",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2635,7 +2859,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I30",
       "title_en": "IDSA GAS Pharyngitis",
-      "title_ko": "IDSA GAS Pharyngitis",
+      "title_ko": "인두염 — IDSA GAS Pharyngitis",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2649,7 +2873,10 @@
       "priority": 2,
       "keywords_ko": [
         "GAS",
-        "Pharyngitis"
+        "Pharyngitis",
+        "인두염",
+        "연쇄구균",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2658,7 +2885,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I31",
       "title_en": "IDSA NTM Diseases",
-      "title_ko": "IDSA NTM Diseases",
+      "title_ko": "비결핵 항산균 감염 — IDSA NTM Diseases",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2672,7 +2899,9 @@
       "priority": 2,
       "keywords_ko": [
         "NTM",
-        "Diseases"
+        "Diseases",
+        "비결핵항산균",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2681,7 +2910,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I32",
       "title_en": "IDSA HCV Guidance",
-      "title_ko": "IDSA HCV Guidance",
+      "title_ko": "C형 간염 — IDSA HCV Guidance",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2696,7 +2925,8 @@
       "keywords_ko": [
         "HCV",
         "Guidance",
-        "C형간염"
+        "C형간염",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2705,7 +2935,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I33",
       "title_en": "IDSA Hepatitis B",
-      "title_ko": "IDSA Hepatitis B",
+      "title_ko": "B형 간염 — IDSA Hepatitis B",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2718,7 +2948,10 @@
       "official_url": "https://www.idsociety.org/practice-guideline/hepatitis-b/hepatitis-b/",
       "priority": 2,
       "keywords_ko": [
-        "Hepatitis"
+        "Hepatitis",
+        "B형간염",
+        "HBV",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2727,7 +2960,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_I34",
       "title_en": "IDSA AMR Guidance",
-      "title_ko": "IDSA AMR Guidance",
+      "title_ko": "항생제 내성 — IDSA AMR Guidance",
       "society": {
         "code": "idsa",
         "name_ko": "IDSA (미국감염학회)",
@@ -2741,7 +2974,9 @@
       "priority": 3,
       "keywords_ko": [
         "AMR",
-        "Guidance"
+        "Guidance",
+        "항생제내성",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -2750,7 +2985,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_E10",
       "title_en": "KDIGO 2012 AKI",
-      "title_ko": "KDIGO 2012 AKI",
+      "title_ko": "급성신손상 — KDIGO 2012 AKI",
       "society": {
         "code": "kdigo",
         "name_ko": "KDIGO (국제신장학회)",
@@ -2775,7 +3010,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_E11",
       "title_en": "KDIGO 2021 Glomerular Diseases",
-      "title_ko": "KDIGO 2021 Glomerular Diseases",
+      "title_ko": "사구체질환 — KDIGO 2021 Glomerular Diseases",
       "society": {
         "code": "kdigo",
         "name_ko": "KDIGO (국제신장학회)",
@@ -2791,7 +3026,8 @@
         "KDIGO",
         "2021",
         "Glomerular",
-        "Diseases"
+        "Diseases",
+        "사구체질환"
       ]
     },
     {
@@ -2800,7 +3036,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_E12",
       "title_en": "KDIGO 2022 Diabetes in CKD",
-      "title_ko": "KDIGO 2022 Diabetes in CKD",
+      "title_ko": "당뇨병 — KDIGO 2022 Diabetes in CKD",
       "society": {
         "code": "kdigo",
         "name_ko": "KDIGO (국제신장학회)",
@@ -2817,7 +3053,10 @@
         "2022",
         "Diabetes",
         "CKD",
-        "만성신부전"
+        "만성신부전",
+        "당뇨",
+        "당뇨병",
+        "DM"
       ]
     },
     {
@@ -2826,7 +3065,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_E13",
       "title_en": "KDIGO 2021 BP in CKD",
-      "title_ko": "KDIGO 2021 BP in CKD",
+      "title_ko": "만성신장병 — KDIGO 2021 BP in CKD",
       "society": {
         "code": "kdigo",
         "name_ko": "KDIGO (국제신장학회)",
@@ -2844,7 +3083,8 @@
         "BP",
         "CKD",
         "혈압",
-        "만성신부전"
+        "만성신부전",
+        "만성신장병"
       ]
     },
     {
@@ -2853,7 +3093,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_E14",
       "title_en": "KDIGO 2017 CKD-MBD Update",
-      "title_ko": "KDIGO 2017 CKD-MBD Update",
+      "title_ko": "만성신장병 무기질골질환 — KDIGO 2017 CKD-MBD Update",
       "society": {
         "code": "kdigo",
         "name_ko": "KDIGO (국제신장학회)",
@@ -2870,7 +3110,9 @@
         "2017",
         "CKD-MBD",
         "Update",
-        "만성신부전"
+        "만성신부전",
+        "만성신장병",
+        "골질환"
       ]
     },
     {
@@ -2879,7 +3121,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_E15",
       "title_en": "KDIGO 2013 Lipids in CKD",
-      "title_ko": "KDIGO 2013 Lipids in CKD",
+      "title_ko": "이상지질혈증 — KDIGO 2013 Lipids in CKD",
       "society": {
         "code": "kdigo",
         "name_ko": "KDIGO (국제신장학회)",
@@ -2896,7 +3138,10 @@
         "2013",
         "Lipids",
         "CKD",
-        "만성신부전"
+        "만성신부전",
+        "이상지질혈증",
+        "콜레스테롤",
+        "고지혈증"
       ]
     },
     {
@@ -2905,7 +3150,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_E16",
       "title_en": "KDIGO 2018 HCV in CKD",
-      "title_ko": "KDIGO 2018 HCV in CKD",
+      "title_ko": "만성신장병 — KDIGO 2018 HCV in CKD",
       "society": {
         "code": "kdigo",
         "name_ko": "KDIGO (국제신장학회)",
@@ -2923,7 +3168,8 @@
         "HCV",
         "CKD",
         "C형간염",
-        "만성신부전"
+        "만성신부전",
+        "만성신장병"
       ]
     },
     {
@@ -2932,7 +3178,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_E17",
       "title_en": "KDIGO 2017 Living Kidney Donor",
-      "title_ko": "KDIGO 2017 Living Kidney Donor",
+      "title_ko": "신장 이식 — KDIGO 2017 Living Kidney Donor",
       "society": {
         "code": "kdigo",
         "name_ko": "KDIGO (국제신장학회)",
@@ -2949,7 +3195,9 @@
         "2017",
         "Living",
         "Kidney",
-        "Donor"
+        "Donor",
+        "신장이식",
+        "kidney transplant"
       ]
     },
     {
@@ -2958,7 +3206,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_E18",
       "title_en": "KDIGO 2020 Transplant Candidate Eval",
-      "title_ko": "KDIGO 2020 Transplant Candidate Eval",
+      "title_ko": "신장 이식 — KDIGO 2020 Transplant Candidate Eval",
       "society": {
         "code": "kdigo",
         "name_ko": "KDIGO (국제신장학회)",
@@ -2975,7 +3223,9 @@
         "2020",
         "Transplant",
         "Candidate",
-        "Eval"
+        "Eval",
+        "신장이식",
+        "kidney transplant"
       ]
     },
     {
@@ -2984,7 +3234,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_E19",
       "title_en": "KDIGO 2009 Transplant Recipient Care",
-      "title_ko": "KDIGO 2009 Transplant Recipient Care",
+      "title_ko": "신장 이식 — KDIGO 2009 Transplant Recipient Care",
       "society": {
         "code": "kdigo",
         "name_ko": "KDIGO (국제신장학회)",
@@ -3001,7 +3251,9 @@
         "2009",
         "Transplant",
         "Recipient",
-        "Care"
+        "Care",
+        "신장이식",
+        "kidney transplant"
       ]
     },
     {
@@ -3010,7 +3262,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_E20",
       "title_en": "KDIGO 2025 ADPKD",
-      "title_ko": "KDIGO 2025 ADPKD",
+      "title_ko": "상염색체 우성 다낭신 — KDIGO 2025 ADPKD",
       "society": {
         "code": "kdigo",
         "name_ko": "KDIGO (국제신장학회)",
@@ -3035,7 +3287,7 @@
       "license_type": "UNKNOWN",
       "id": "INT_E21",
       "title_en": "KDIGO 2025 IgAN & IgAV",
-      "title_ko": "KDIGO 2025 IgAN & IgAV",
+      "title_ko": "IgA 신증 — KDIGO 2025 IgAN & IgAV",
       "society": {
         "code": "kdigo",
         "name_ko": "KDIGO (국제신장학회)",
@@ -3051,7 +3303,8 @@
         "KDIGO",
         "2025",
         "IgAN",
-        "IgAV"
+        "IgAV",
+        "IgA신증"
       ]
     },
     {
@@ -3076,7 +3329,8 @@
         "thyroid",
         "DTC",
         "갑상선암",
-        "ATA"
+        "ATA",
+        "갑상선"
       ]
     },
     {
@@ -3100,7 +3354,9 @@
       "keywords_ko": [
         "hyperthyroidism",
         "Graves",
-        "ATA"
+        "ATA",
+        "갑상선",
+        "thyroid"
       ]
     },
     {
@@ -3125,7 +3381,8 @@
         "thyroid",
         "pregnancy",
         "postpartum",
-        "ATA"
+        "ATA",
+        "갑상선"
       ]
     },
     {
@@ -3149,7 +3406,8 @@
       "keywords_ko": [
         "diabetes",
         "ADA",
-        "Standards of Care"
+        "Standards of Care",
+        "ADA 미국당뇨병학회"
       ]
     },
     {
@@ -3173,7 +3431,11 @@
       "keywords_ko": [
         "VTE",
         "prophylaxis",
-        "ASH"
+        "ASH",
+        "정맥혈전색전증",
+        "DVT",
+        "PE",
+        "폐색전증"
       ]
     },
     {
@@ -3197,7 +3459,11 @@
       "keywords_ko": [
         "VTE",
         "surgical",
-        "prophylaxis"
+        "prophylaxis",
+        "정맥혈전색전증",
+        "DVT",
+        "PE",
+        "폐색전증"
       ]
     },
     {
@@ -3244,7 +3510,11 @@
       "priority": 2,
       "keywords_ko": [
         "VTE",
-        "pregnancy"
+        "pregnancy",
+        "정맥혈전색전증",
+        "DVT",
+        "PE",
+        "폐색전증"
       ]
     },
     {
@@ -3312,7 +3582,8 @@
       "priority": 1,
       "keywords_ko": [
         "ITP",
-        "platelet"
+        "platelet",
+        "면역혈소판감소증"
       ]
     },
     {
@@ -3336,7 +3607,9 @@
       "keywords_ko": [
         "ARDS",
         "ECMO",
-        "PEEP"
+        "PEEP",
+        "급성호흡곤란증후군",
+        "ATS 미국흉부학회"
       ]
     },
     {
@@ -3361,7 +3634,10 @@
         "IPF",
         "PPF",
         "UIP",
-        "특발성폐섬유화"
+        "특발성폐섬유화",
+        "폐섬유증",
+        "간질성폐질환",
+        "ATS 미국흉부학회"
       ]
     },
     {
@@ -3438,7 +3714,8 @@
       "keywords_ko": [
         "HIV",
         "ART",
-        "WHO"
+        "WHO",
+        "감염"
       ]
     },
     {
@@ -3462,7 +3739,8 @@
       "keywords_ko": [
         "HIV",
         "injectable ART",
-        "WHO"
+        "WHO",
+        "감염"
       ]
     },
     {
@@ -3559,7 +3837,8 @@
       "keywords_ko": [
         "ANC",
         "antenatal",
-        "pregnancy"
+        "pregnancy",
+        "산전관리"
       ]
     },
     {
@@ -3583,7 +3862,10 @@
       "keywords_ko": [
         "pediatric sepsis",
         "SSC",
-        "패혈증"
+        "패혈증",
+        "sepsis",
+        "패혈성쇼크",
+        "SCCM"
       ]
     },
     {
@@ -3608,7 +3890,8 @@
         "PADIS",
         "ICU",
         "sedation",
-        "delirium"
+        "delirium",
+        "SCCM"
       ]
     },
     {
@@ -3631,7 +3914,8 @@
       "priority": 2,
       "keywords_ko": [
         "PADIS update",
-        "ICU"
+        "ICU",
+        "SCCM"
       ]
     },
     {
@@ -3654,7 +3938,8 @@
       "priority": 2,
       "keywords_ko": [
         "ICU fever",
-        "sepsis workup"
+        "sepsis workup",
+        "IDSA 미국감염학회"
       ]
     },
     {
@@ -3680,7 +3965,8 @@
         "Cancer",
         "Treatment",
         "Guidelines",
-        "유방암"
+        "유방암",
+        "breast cancer"
       ]
     },
     {
@@ -3704,7 +3990,9 @@
         "Korean",
         "Gastric",
         "Cancer",
-        "Guidelines"
+        "Guidelines",
+        "위암",
+        "gastric cancer"
       ]
     },
     {
@@ -3729,7 +4017,8 @@
         "HCC",
         "Practice",
         "Guidelines",
-        "간세포암"
+        "간세포암",
+        "간암"
       ]
     },
     {
@@ -3753,7 +4042,8 @@
         "Korean",
         "Pancreatic",
         "Cancer",
-        "Guidelines"
+        "Guidelines",
+        "췌장암"
       ]
     },
     {
@@ -3802,7 +4092,9 @@
         "Korean",
         "Colorectal",
         "Cancer",
-        "Guidelines"
+        "Guidelines",
+        "대장암",
+        "CRC"
       ]
     },
     {
@@ -3873,7 +4165,8 @@
         "Knee",
         "Osteoarthritis",
         "Clinical",
-        "Guideline"
+        "Guideline",
+        "골관절염"
       ]
     },
     {
@@ -4016,7 +4309,9 @@
       "keywords_ko": [
         "Spontaneous",
         "ICH",
-        "Guideline"
+        "Guideline",
+        "뇌출혈",
+        "출혈성뇌졸중"
       ]
     },
     {
@@ -4087,7 +4382,9 @@
         "Korean",
         "CABG",
         "Practice",
-        "Guideline"
+        "Guideline",
+        "관상동맥재관류",
+        "PCI"
       ]
     },
     {
@@ -4112,7 +4409,8 @@
         "Valvular",
         "Heart",
         "Disease",
-        "Surgery"
+        "Surgery",
+        "판막질환"
       ]
     },
     {
@@ -4137,7 +4435,9 @@
         "Lung",
         "Cancer",
         "Surgery",
-        "Guideline"
+        "Guideline",
+        "폐암",
+        "lung cancer"
       ]
     },
     {
@@ -4185,7 +4485,9 @@
         "Korean",
         "Kidney",
         "Transplantation",
-        "Guideline"
+        "Guideline",
+        "신장이식",
+        "kidney transplant"
       ]
     },
     {
@@ -4209,7 +4511,8 @@
         "Cervical",
         "Cancer",
         "Practice",
-        "Guideline"
+        "Guideline",
+        "자궁경부암"
       ]
     },
     {
@@ -4233,7 +4536,8 @@
         "Ovarian",
         "Cancer",
         "Practice",
-        "Guideline"
+        "Guideline",
+        "난소암"
       ]
     },
     {
@@ -4281,7 +4585,9 @@
         "Korean",
         "Prenatal",
         "Care",
-        "Guideline"
+        "Guideline",
+        "산전관리",
+        "antenatal"
       ]
     },
     {
@@ -4305,7 +4611,9 @@
         "Hypertensive",
         "Disorders",
         "Pregnancy",
-        "Guideline"
+        "Guideline",
+        "임신",
+        "산과"
       ]
     },
     {
@@ -4330,7 +4638,8 @@
         "Prostate",
         "Cancer",
         "Guideline",
-        "전립선암"
+        "전립선암",
+        "prostate cancer"
       ]
     },
     {
@@ -4375,7 +4684,8 @@
       "keywords_ko": [
         "Urolithiasis",
         "Clinical",
-        "Guideline"
+        "Guideline",
+        "요로결석"
       ]
     },
     {
@@ -4399,7 +4709,9 @@
         "Korean",
         "Bladder",
         "Cancer",
-        "Guideline"
+        "Guideline",
+        "방광암",
+        "bladder cancer"
       ]
     },
     {
@@ -4540,7 +4852,8 @@
         "OSA",
         "Clinical",
         "Guideline",
-        "수면무호흡"
+        "수면무호흡",
+        "수면호흡장애"
       ]
     },
     {
@@ -4612,7 +4925,8 @@
         "Korean",
         "Psoriasis",
         "Treatment",
-        "Guideline"
+        "Guideline",
+        "건선"
       ]
     },
     {
@@ -4783,7 +5097,8 @@
         "KLCA-NCC",
         "HCC",
         "Guidelines",
-        "간세포암"
+        "간세포암",
+        "간암"
       ]
     },
     {
@@ -4912,7 +5227,10 @@
         "Biologics",
         "CPG",
         "크론병",
-        "생물학적제제"
+        "생물학적제제",
+        "염증성장질환",
+        "IBD",
+        "궤양성대장염"
       ]
     },
     {
@@ -5008,7 +5326,8 @@
         "GERD",
         "Guidelines",
         "2020",
-        "역류성식도염"
+        "역류성식도염",
+        "위식도역류"
       ]
     },
     {
@@ -5108,7 +5427,9 @@
         "Korean",
         "Gastric",
         "Cancer",
-        "CPG"
+        "CPG",
+        "위암",
+        "gastric cancer"
       ]
     },
     {
@@ -5208,7 +5529,9 @@
         "HTN-CKD",
         "Guidelines",
         "고혈압",
-        "만성신부전"
+        "만성신부전",
+        "혈압",
+        "HTN"
       ]
     },
     {
@@ -5233,7 +5556,9 @@
         "KSN",
         "Elderly",
         "RRT",
-        "CPG"
+        "CPG",
+        "노인",
+        "geriatric"
       ]
     },
     {
@@ -5260,7 +5585,8 @@
         "CKD",
         "BP",
         "만성신부전",
-        "혈압"
+        "혈압",
+        "만성신장병"
       ]
     },
     {
@@ -5357,7 +5683,8 @@
         "2023",
         "KAAACI",
         "AR",
-        "Pharmacotherapy"
+        "Pharmacotherapy",
+        "약물치료"
       ]
     },
     {
@@ -5502,7 +5829,9 @@
         "Korean",
         "CML",
         "Treatment",
-        "Guidelines"
+        "Guidelines",
+        "만성골수성백혈병",
+        "백혈병"
       ]
     },
     {
@@ -5574,7 +5903,9 @@
         "Lung",
         "Cancer",
         "Practice",
-        "Guidelines"
+        "Guidelines",
+        "폐암",
+        "lung cancer"
       ]
     },
     {
@@ -5600,7 +5931,8 @@
         "Breast",
         "Cancer",
         "Guidelines",
-        "유방암"
+        "유방암",
+        "breast cancer"
       ]
     },
     {
@@ -5673,7 +6005,8 @@
         "Stroke",
         "Rehab",
         "CPG",
-        "뇌졸중"
+        "뇌졸중",
+        "뇌경색"
       ]
     },
     {
@@ -5747,7 +6080,9 @@
         "KAPARD",
         "AD",
         "Children",
-        "Part"
+        "Part",
+        "소아",
+        "pediatric"
       ]
     },
     {
@@ -5795,7 +6130,9 @@
         "Standard",
         "Vaccination",
         "Schedule",
-        "Korea"
+        "Korea",
+        "예방접종",
+        "백신"
       ]
     },
     {
@@ -5842,7 +6179,9 @@
         "2020",
         "Korean",
         "CPR",
-        "Guidelines"
+        "Guidelines",
+        "심폐소생술",
+        "ECC"
       ]
     },
     {
@@ -5866,7 +6205,9 @@
         "2025",
         "Korean",
         "CPR",
-        "Guidelines"
+        "Guidelines",
+        "심폐소생술",
+        "ECC"
       ]
     },
     {
@@ -5892,7 +6233,8 @@
         "Sepsis",
         "Initial",
         "Mgmt",
-        "패혈증"
+        "패혈증",
+        "패혈성쇼크"
       ]
     },
     {
@@ -6012,7 +6354,8 @@
         "Adult",
         "Sepsis",
         "CPG",
-        "패혈증"
+        "패혈증",
+        "패혈성쇼크"
       ]
     },
     {
@@ -6133,7 +6476,8 @@
         "CPG",
         "Antithrombotic",
         "2022",
-        "뇌졸중"
+        "뇌졸중",
+        "뇌경색"
       ]
     },
     {
@@ -6160,7 +6504,8 @@
         "CPG",
         "2025",
         "혈압",
-        "뇌졸중"
+        "뇌졸중",
+        "뇌경색"
       ]
     },
     {
@@ -6183,7 +6528,10 @@
       "keywords_ko": [
         "Korean",
         "Headache",
-        "CPG"
+        "CPG",
+        "편두통",
+        "두통",
+        "migraine"
       ]
     },
     {
@@ -6207,7 +6555,8 @@
         "Korean",
         "Dementia",
         "CPG",
-        "치매"
+        "치매",
+        "알츠하이머"
       ]
     },
     {
@@ -6324,7 +6673,8 @@
         "Korean",
         "Pancreatic",
         "Cancer",
-        "CPG"
+        "CPG",
+        "췌장암"
       ]
     },
     {
@@ -6371,7 +6721,8 @@
         "COVID-19",
         "Multidisciplinary",
         "Living",
-        "CPG"
+        "CPG",
+        "코로나19"
       ]
     },
     {
@@ -6468,7 +6819,8 @@
         "HTN",
         "Recommendations",
         "Summary",
-        "고혈압"
+        "고혈압",
+        "혈압"
       ]
     },
     {
@@ -6491,7 +6843,10 @@
       "keywords_ko": [
         "Primary-Care",
         "Diabetes",
-        "Recommendations"
+        "Recommendations",
+        "당뇨",
+        "당뇨병",
+        "DM"
       ]
     },
     {
@@ -6514,7 +6869,10 @@
       "keywords_ko": [
         "Primary-Care",
         "Dyslipidemia",
-        "Recommendations"
+        "Recommendations",
+        "이상지질혈증",
+        "고지혈증",
+        "콜레스테롤"
       ]
     },
     {
@@ -6540,7 +6898,8 @@
         "Pharmacotherapy",
         "CPG",
         "2021",
-        "편두통"
+        "편두통",
+        "두통"
       ]
     },
     {
@@ -6616,7 +6975,8 @@
         "Aneurysm",
         "CPG",
         "동맥류",
-        "대동맥"
+        "대동맥",
+        "대동맥질환"
       ]
     },
     {
@@ -6736,7 +7096,8 @@
         "Geriatric",
         "Oncology",
         "Decision-Making",
-        "CPG"
+        "CPG",
+        "노인"
       ]
     },
     {
@@ -6907,7 +7268,10 @@
         "Disease",
         "Prevention",
         "Recommendations",
-        "심혈관"
+        "심혈관",
+        "심혈관질환",
+        "예방",
+        "CVD"
       ]
     },
     {
@@ -6930,7 +7294,8 @@
       "keywords_ko": [
         "Cardiac",
         "Rehabilitation",
-        "CPG"
+        "CPG",
+        "재활"
       ]
     },
     {
@@ -6953,14 +7318,15 @@
       "keywords_ko": [
         "Oropharyngeal",
         "Dysphagia",
-        "CPG"
+        "CPG",
+        "연하장애"
       ]
     },
     {
       "id": "INT_ESC01",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "ESC AF 2024",
+      "title_ko": "심방세동 — 2024 ESC Atrial Fibrillation Guideline",
       "title_en": "2024 ESC Atrial Fibrillation Guideline",
       "society": {
         "code": "esc",
@@ -6978,7 +7344,9 @@
       ],
       "keywords_ko": [
         "AF",
-        "심방세동"
+        "심방세동",
+        "부정맥",
+        "ESC 유럽심장학회"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -7016,7 +7384,7 @@
       "id": "INT_ESC02",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "ESC ACS 2023",
+      "title_ko": "급성관상동맥증후군 — 2023 ESC ACS Guideline",
       "title_en": "2023 ESC ACS Guideline",
       "society": {
         "code": "esc",
@@ -7039,7 +7407,8 @@
         "NSTEMI",
         "급성관상동맥증후군",
         "심근경색",
-        "비ST상승심근경색"
+        "비ST상승심근경색",
+        "ESC 유럽심장학회"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -7070,7 +7439,7 @@
       "id": "INT_ESC03",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "ESC HF 2023",
+      "title_ko": "심부전 — 2023 ESC Heart Failure Guidelines (focused update)",
       "title_en": "2023 ESC Heart Failure Guidelines (focused update)",
       "society": {
         "code": "esc",
@@ -7089,7 +7458,9 @@
       "keywords_ko": [
         "HF",
         "심부전",
-        "SGLT2"
+        "SGLT2",
+        "울혈성심부전",
+        "ESC 유럽심장학회"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -7120,7 +7491,7 @@
       "id": "INT_ESC04",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "ESC HCM 2023",
+      "title_ko": "심근병증 — 2023 ESC Hypertrophic Cardiomyopathy Guidelines",
       "title_en": "2023 ESC Hypertrophic Cardiomyopathy Guidelines",
       "society": {
         "code": "esc",
@@ -7139,14 +7510,17 @@
       "keywords_ko": [
         "HCM",
         "비대성",
-        "비대성심근병증"
+        "비대성심근병증",
+        "심근병증",
+        "cardiomyopathy",
+        "ESC 유럽심장학회"
       ]
     },
     {
       "id": "INT_ESC05",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "ESC PE 2019",
+      "title_ko": "정맥혈전색전증 — 2019 ESC Pulmonary Embolism Guidelines",
       "title_en": "2019 ESC Pulmonary Embolism Guidelines",
       "society": {
         "code": "esc",
@@ -7164,14 +7538,19 @@
       ],
       "keywords_ko": [
         "PE",
-        "폐색전"
+        "폐색전",
+        "정맥혈전색전증",
+        "VTE",
+        "DVT",
+        "폐색전증",
+        "ESC 유럽심장학회"
       ]
     },
     {
       "id": "INT_ESC06",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "ESC Lipid 2019",
+      "title_ko": "이상지질혈증 — 2019 ESC/EAS Dyslipidaemia Guidelines",
       "title_en": "2019 ESC/EAS Dyslipidaemia Guidelines",
       "society": {
         "code": "esc",
@@ -7189,7 +7568,11 @@
       ],
       "keywords_ko": [
         "dyslipidaemia",
-        "LDL"
+        "LDL",
+        "이상지질혈증",
+        "고지혈증",
+        "콜레스테롤",
+        "ESC 유럽심장학회"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -7214,7 +7597,7 @@
       "id": "INT_ESC07",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "ESC Endocarditis 2023",
+      "title_ko": "심내막염 — 2023 ESC Endocarditis Guideline",
       "title_en": "2023 ESC Endocarditis Guideline",
       "society": {
         "code": "esc",
@@ -7233,14 +7616,17 @@
       "keywords_ko": [
         "IE",
         "감염성 심내막염",
-        "감염성심내막염"
+        "감염성심내막염",
+        "심내막염",
+        "endocarditis",
+        "ESC 유럽심장학회"
       ]
     },
     {
       "id": "INT_ESC08",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "ESC SVT 2019",
+      "title_ko": "상심실성 빈맥 — 2019 ESC Supraventricular Tachycardia",
       "title_en": "2019 ESC Supraventricular Tachycardia",
       "society": {
         "code": "esc",
@@ -7258,14 +7644,16 @@
       ],
       "keywords_ko": [
         "SVT",
-        "상심실성빈맥"
+        "상심실성빈맥",
+        "부정맥",
+        "ESC 유럽심장학회"
       ]
     },
     {
       "id": "INT_ESC09",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "ESC Pericardial 2015",
+      "title_ko": "심막질환 — 2015 ESC Pericardial Diseases",
       "title_en": "2015 ESC Pericardial Diseases",
       "society": {
         "code": "esc",
@@ -7284,14 +7672,16 @@
       ],
       "keywords_ko": [
         "pericarditis",
-        "심막염"
+        "심막염",
+        "심막질환",
+        "ESC 유럽심장학회"
       ]
     },
     {
       "id": "INT_ESC10",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "ESC Aortic 2024",
+      "title_ko": "말초동맥질환 — 2024 ESC/EACTS Aortic and Peripheral Arterial Diseases",
       "title_en": "2024 ESC/EACTS Aortic and Peripheral Arterial Diseases",
       "society": {
         "code": "esc",
@@ -7312,14 +7702,17 @@
         "aortic",
         "aneurysm",
         "대동맥",
-        "동맥류"
+        "동맥류",
+        "말초동맥질환",
+        "PAD",
+        "ESC 유럽심장학회"
       ]
     },
     {
       "id": "INT_ESC11",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "ESC Diabetes 2023",
+      "title_ko": "심혈관질환 예방 — 2023 ESC Diabetes & CV Disease",
       "title_en": "2023 ESC Diabetes & CV Disease",
       "society": {
         "code": "esc",
@@ -7342,14 +7735,18 @@
         "GLP1",
         "당뇨",
         "GLP-1",
-        "심혈관"
+        "심혈관",
+        "심혈관질환",
+        "예방",
+        "CVD",
+        "ESC 유럽심장학회"
       ]
     },
     {
       "id": "INT_ACC01",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "ACC/AHA HTN 2017",
+      "title_ko": "고혈압 — 2017 ACC/AHA Hypertension Guideline",
       "title_en": "2017 ACC/AHA Hypertension Guideline",
       "society": {
         "code": "accaha",
@@ -7394,7 +7791,7 @@
       "id": "INT_ACC02",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "ACC/AHA Cholesterol 2018",
+      "title_ko": "이상지질혈증 — 2018 ACC/AHA Cholesterol Guideline",
       "title_en": "2018 ACC/AHA Cholesterol Guideline",
       "society": {
         "code": "accaha",
@@ -7412,7 +7809,10 @@
       ],
       "keywords_ko": [
         "statin",
-        "LDL"
+        "LDL",
+        "이상지질혈증",
+        "콜레스테롤",
+        "고지혈증"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -7437,7 +7837,7 @@
       "id": "INT_ACC03",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "ACC/AHA HF 2022",
+      "title_ko": "심부전 — 2022 AHA/ACC/HFSA Heart Failure",
       "title_en": "2022 AHA/ACC/HFSA Heart Failure",
       "society": {
         "code": "accaha",
@@ -7455,7 +7855,8 @@
       ],
       "keywords_ko": [
         "HF",
-        "심부전"
+        "심부전",
+        "울혈성심부전"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -7493,7 +7894,7 @@
       "id": "INT_ACC04",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "ACC/AHA SIHD 2023",
+      "title_ko": "만성 관상동맥질환 — 2023 AHA/ACC Stable Ischemic Heart Disease",
       "title_en": "2023 AHA/ACC Stable Ischemic Heart Disease",
       "society": {
         "code": "accaha",
@@ -7510,14 +7911,17 @@
         "I25"
       ],
       "keywords_ko": [
-        "SIHD"
+        "SIHD",
+        "만성관상동맥질환",
+        "협심증",
+        "허혈성심질환"
       ]
     },
     {
       "id": "INT_ACC05",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "ACC/AHA AF 2023",
+      "title_ko": "심방세동 — 2023 ACC/AHA Atrial Fibrillation",
       "title_en": "2023 ACC/AHA Atrial Fibrillation",
       "society": {
         "code": "accaha",
@@ -7535,7 +7939,8 @@
       ],
       "keywords_ko": [
         "AF",
-        "심방세동"
+        "심방세동",
+        "부정맥"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -7566,7 +7971,7 @@
       "id": "INT_ACC06",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "AHA Stroke 2023",
+      "title_ko": "뇌졸중 — 2023 AHA/ASA Acute Ischemic Stroke",
       "title_en": "2023 AHA/ASA Acute Ischemic Stroke",
       "society": {
         "code": "accaha",
@@ -7588,7 +7993,8 @@
         "EVT",
         "뇌졸중",
         "혈전용해",
-        "혈전제거"
+        "혈전제거",
+        "뇌경색"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -7613,7 +8019,7 @@
       "id": "INT_ACC07",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "AHA CPR 2020",
+      "title_ko": "심폐소생술 — 2020 AHA CPR & ECC Guidelines",
       "title_en": "2020 AHA CPR & ECC Guidelines",
       "society": {
         "code": "accaha",
@@ -7629,14 +8035,16 @@
       "icd10_codes": [],
       "keywords_ko": [
         "CPR",
-        "ACLS"
+        "ACLS",
+        "심폐소생술",
+        "ECC"
       ]
     },
     {
       "id": "INT_ACC08",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "AHA SCA 2017",
+      "title_ko": "심정지 / 심장돌연사 — 2017 AHA Sudden Cardiac Arrest",
       "title_en": "2017 AHA Sudden Cardiac Arrest",
       "society": {
         "code": "accaha",
@@ -7655,14 +8063,16 @@
       "keywords_ko": [
         "SCA",
         "arrhythmia",
-        "심정지"
+        "심정지",
+        "심장돌연사",
+        "SCD"
       ]
     },
     {
       "id": "INT_ACC09",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "ACC SCAD 2021",
+      "title_ko": "관상동맥 재관류 — 2021 ACC/AHA SCAI Coronary Revascularization",
       "title_en": "2021 ACC/AHA SCAI Coronary Revascularization",
       "society": {
         "code": "accaha",
@@ -7680,14 +8090,15 @@
       ],
       "keywords_ko": [
         "PCI",
-        "CABG"
+        "CABG",
+        "관상동맥재관류"
       ]
     },
     {
       "id": "INT_ADA01",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "ADA SoC 2024",
+      "title_ko": "당뇨병 — ADA Standards of Care in Diabetes 2024",
       "title_en": "ADA Standards of Care in Diabetes 2024",
       "society": {
         "code": "ada",
@@ -7708,7 +8119,9 @@
         "T2DM",
         "HbA1c",
         "당뇨",
-        "2형당뇨"
+        "2형당뇨",
+        "당뇨병",
+        "ADA 미국당뇨병학회"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -7746,7 +8159,7 @@
       "id": "INT_ADA02",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "ADA SoC 2025",
+      "title_ko": "당뇨병 — ADA Standards of Care in Diabetes 2025",
       "title_en": "ADA Standards of Care in Diabetes 2025",
       "society": {
         "code": "ada",
@@ -7764,7 +8177,9 @@
       ],
       "keywords_ko": [
         "DM",
-        "당뇨"
+        "당뇨",
+        "당뇨병",
+        "ADA 미국당뇨병학회"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -7795,7 +8210,7 @@
       "id": "INT_ADA03",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "ADA Pregnancy 2024",
+      "title_ko": "당뇨병 — ADA Diabetes in Pregnancy",
       "title_en": "ADA Diabetes in Pregnancy",
       "society": {
         "code": "ada",
@@ -7813,14 +8228,18 @@
       ],
       "keywords_ko": [
         "GDM",
-        "임신성당뇨"
+        "임신성당뇨",
+        "당뇨",
+        "당뇨병",
+        "DM",
+        "ADA 미국당뇨병학회"
       ]
     },
     {
       "id": "INT_KDIGO01",
       "region": "global",
       "license_type": "UNKNOWN",
-      "title_ko": "KDIGO CKD 2024",
+      "title_ko": "만성신장병 — KDIGO 2024 CKD Evaluation & Management",
       "title_en": "KDIGO 2024 CKD Evaluation & Management",
       "society": {
         "code": "kdigo",
@@ -7840,7 +8259,9 @@
         "CKD",
         "eGFR",
         "만성신부전",
-        "사구체여과율"
+        "사구체여과율",
+        "만성신장병",
+        "KDIGO"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -7872,7 +8293,7 @@
       "id": "INT_KDIGO02",
       "region": "global",
       "license_type": "UNKNOWN",
-      "title_ko": "KDIGO Anemia 2026",
+      "title_ko": "만성신장병 — KDIGO 2026 Anemia in CKD",
       "title_en": "KDIGO 2026 Anemia in CKD",
       "society": {
         "code": "kdigo",
@@ -7890,14 +8311,17 @@
       ],
       "keywords_ko": [
         "anemia",
-        "만성신부전"
+        "만성신부전",
+        "CKD",
+        "만성신장병",
+        "KDIGO"
       ]
     },
     {
       "id": "INT_KDIGO03",
       "region": "global",
       "license_type": "UNKNOWN",
-      "title_ko": "KDIGO AKI 2012",
+      "title_ko": "급성신손상 — KDIGO 2012 Acute Kidney Injury",
       "title_en": "KDIGO 2012 Acute Kidney Injury",
       "society": {
         "code": "kdigo",
@@ -7915,7 +8339,8 @@
       ],
       "keywords_ko": [
         "AKI",
-        "급성신손상"
+        "급성신손상",
+        "KDIGO"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -7940,7 +8365,7 @@
       "id": "INT_KDIGO04",
       "region": "global",
       "license_type": "UNKNOWN",
-      "title_ko": "KDIGO Transplant 2020",
+      "title_ko": "신장 이식 — KDIGO 2020 Transplant Care",
       "title_en": "KDIGO 2020 Transplant Care",
       "society": {
         "code": "kdigo",
@@ -7959,14 +8384,16 @@
       "keywords_ko": [
         "KT",
         "이식",
-        "신장이식"
+        "신장이식",
+        "kidney transplant",
+        "KDIGO"
       ]
     },
     {
       "id": "INT_IDSA01",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "IDSA UTI 2010",
+      "title_ko": "요로감염 — IDSA Uncomplicated UTI",
       "title_en": "IDSA Uncomplicated UTI",
       "society": {
         "code": "idsa",
@@ -7984,7 +8411,8 @@
       ],
       "keywords_ko": [
         "UTI",
-        "요로감염"
+        "요로감염",
+        "IDSA 미국감염학회"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -8009,7 +8437,7 @@
       "id": "INT_IDSA02",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "IDSA Sepsis 2021",
+      "title_ko": "패혈증 — SCCM/IDSA Surviving Sepsis 2021",
       "title_en": "SCCM/IDSA Surviving Sepsis 2021",
       "society": {
         "code": "idsa",
@@ -8028,7 +8456,9 @@
       "keywords_ko": [
         "sepsis",
         "qSOFA",
-        "패혈증"
+        "패혈증",
+        "패혈성쇼크",
+        "IDSA 미국감염학회"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -8053,7 +8483,7 @@
       "id": "INT_IDSA03",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "IDSA C. diff 2021",
+      "title_ko": "클로스트리디움 디피실 감염 — IDSA Clostridioides difficile 2021",
       "title_en": "IDSA Clostridioides difficile 2021",
       "society": {
         "code": "idsa",
@@ -8071,7 +8501,11 @@
       ],
       "keywords_ko": [
         "C. diff",
-        "클로스트리듐"
+        "클로스트리듐",
+        "C.difficile",
+        "CDI",
+        "감염",
+        "IDSA 미국감염학회"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -8096,7 +8530,7 @@
       "id": "INT_IDSA04",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "IDSA Aspergillosis 2019",
+      "title_ko": "아스페르길루스증 — IDSA Aspergillosis 2019",
       "title_en": "IDSA Aspergillosis 2019",
       "society": {
         "code": "idsa",
@@ -8114,14 +8548,16 @@
       ],
       "keywords_ko": [
         "aspergillus",
-        "아스페르길루스"
+        "아스페르길루스",
+        "진균",
+        "IDSA 미국감염학회"
       ]
     },
     {
       "id": "INT_IDSA05",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "IDSA Candidiasis 2016",
+      "title_ko": "칸디다증 — IDSA Candidiasis 2016",
       "title_en": "IDSA Candidiasis 2016",
       "society": {
         "code": "idsa",
@@ -8139,14 +8575,16 @@
       ],
       "keywords_ko": [
         "candida",
-        "칸디다"
+        "칸디다",
+        "진균",
+        "IDSA 미국감염학회"
       ]
     },
     {
       "id": "INT_IDSA06",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "IDSA HIV PrEP 2024",
+      "title_ko": "HIV 감염 — IDSA/CDC HIV PrEP 2024",
       "title_en": "IDSA/CDC HIV PrEP 2024",
       "society": {
         "code": "idsa",
@@ -8164,14 +8602,16 @@
       ],
       "keywords_ko": [
         "HIV",
-        "PrEP"
+        "PrEP",
+        "감염",
+        "IDSA 미국감염학회"
       ]
     },
     {
       "id": "INT_IDSA07",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "IDSA TB 2016",
+      "title_ko": "결핵 — IDSA Active TB 2016",
       "title_en": "IDSA Active TB 2016",
       "society": {
         "code": "idsa",
@@ -8190,14 +8630,15 @@
       ],
       "keywords_ko": [
         "TB",
-        "결핵"
+        "결핵",
+        "IDSA 미국감염학회"
       ]
     },
     {
       "id": "INT_IDSA08",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "IDSA Bone Joint 2020",
+      "title_ko": "골관절 감염 — IDSA Bone & Joint Infection 2020",
       "title_en": "IDSA Bone & Joint Infection 2020",
       "society": {
         "code": "idsa",
@@ -8215,14 +8656,16 @@
       ],
       "keywords_ko": [
         "osteomyelitis",
-        "골수염"
+        "골수염",
+        "골관절감염",
+        "IDSA 미국감염학회"
       ]
     },
     {
       "id": "INT_GOLD01",
       "region": "global",
       "license_type": "UNKNOWN",
-      "title_ko": "GOLD 2025 COPD",
+      "title_ko": "만성폐쇄성폐질환 — GOLD 2025 Global Strategy for COPD",
       "title_en": "GOLD 2025 Global Strategy for COPD",
       "society": {
         "code": "gold",
@@ -8277,7 +8720,7 @@
       "id": "INT_GINA01",
       "region": "global",
       "license_type": "UNKNOWN",
-      "title_ko": "GINA 2025 Asthma",
+      "title_ko": "천식 — GINA 2025 Global Strategy for Asthma",
       "title_en": "GINA 2025 Global Strategy for Asthma",
       "society": {
         "code": "gina",
@@ -8326,7 +8769,7 @@
       "id": "INT_NICE01",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "NICE Hypertension 2019",
+      "title_ko": "고혈압 — NICE Hypertension in Adults (NG136)",
       "title_en": "NICE Hypertension in Adults (NG136)",
       "society": {
         "code": "nice",
@@ -8344,7 +8787,9 @@
       ],
       "keywords_ko": [
         "HTN",
-        "고혈압"
+        "고혈압",
+        "혈압",
+        "NICE 영국"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -8369,7 +8814,7 @@
       "id": "INT_NICE02",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "NICE Diabetes 2022",
+      "title_ko": "제2형 당뇨병 — NICE Type 2 Diabetes (NG28)",
       "title_en": "NICE Type 2 Diabetes (NG28)",
       "society": {
         "code": "nice",
@@ -8387,7 +8832,10 @@
       ],
       "keywords_ko": [
         "T2DM",
-        "2형당뇨"
+        "2형당뇨",
+        "제2형당뇨병",
+        "당뇨",
+        "NICE 영국"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -8412,7 +8860,7 @@
       "id": "INT_NICE03",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "NICE COPD 2018",
+      "title_ko": "만성폐쇄성폐질환 — NICE COPD (NG115)",
       "title_en": "NICE COPD (NG115)",
       "society": {
         "code": "nice",
@@ -8430,14 +8878,15 @@
       ],
       "keywords_ko": [
         "COPD",
-        "만성폐쇄성폐질환"
+        "만성폐쇄성폐질환",
+        "NICE 영국"
       ]
     },
     {
       "id": "INT_NICE04",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "NICE Asthma 2024",
+      "title_ko": "천식 — NICE Asthma (NG244)",
       "title_en": "NICE Asthma (NG244)",
       "society": {
         "code": "nice",
@@ -8455,14 +8904,15 @@
       ],
       "keywords_ko": [
         "asthma",
-        "천식"
+        "천식",
+        "NICE 영국"
       ]
     },
     {
       "id": "INT_NICE05",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "NICE CKD 2021",
+      "title_ko": "만성신장병 — NICE CKD (NG203)",
       "title_en": "NICE CKD (NG203)",
       "society": {
         "code": "nice",
@@ -8480,14 +8930,16 @@
       ],
       "keywords_ko": [
         "CKD",
-        "만성신부전"
+        "만성신부전",
+        "만성신장병",
+        "NICE 영국"
       ]
     },
     {
       "id": "INT_NICE06",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "NICE Sepsis 2024",
+      "title_ko": "패혈증 — NICE Sepsis (NG51)",
       "title_en": "NICE Sepsis (NG51)",
       "society": {
         "code": "nice",
@@ -8505,14 +8957,16 @@
       ],
       "keywords_ko": [
         "sepsis",
-        "패혈증"
+        "패혈증",
+        "패혈성쇼크",
+        "NICE 영국"
       ]
     },
     {
       "id": "INT_NICE07",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "NICE Stroke 2022",
+      "title_ko": "뇌졸중 — NICE Stroke (NG128)",
       "title_en": "NICE Stroke (NG128)",
       "society": {
         "code": "nice",
@@ -8530,14 +8984,16 @@
       ],
       "keywords_ko": [
         "stroke",
-        "뇌졸중"
+        "뇌졸중",
+        "뇌경색",
+        "NICE 영국"
       ]
     },
     {
       "id": "INT_JCS01",
       "region": "jp",
       "license_type": "UNKNOWN",
-      "title_ko": "JCS Heart Failure 2021",
+      "title_ko": "심부전 — JCS 2021 Heart Failure (Japan)",
       "title_en": "JCS 2021 Heart Failure (Japan)",
       "society": {
         "code": "jcs",
@@ -8554,14 +9010,18 @@
         "I50"
       ],
       "keywords_ko": [
-        "HF Japan"
+        "HF Japan",
+        "심부전",
+        "HF",
+        "울혈성심부전",
+        "JCS 일본순환기학회"
       ]
     },
     {
       "id": "INT_JSH01",
       "region": "jp",
       "license_type": "UNKNOWN",
-      "title_ko": "JSH HTN 2019",
+      "title_ko": "고혈압 — JSH 2019 Hypertension Guideline (Japan)",
       "title_en": "JSH 2019 Hypertension Guideline (Japan)",
       "society": {
         "code": "jsh",
@@ -8578,14 +9038,17 @@
         "I10"
       ],
       "keywords_ko": [
-        "HTN Japan"
+        "HTN Japan",
+        "고혈압",
+        "혈압",
+        "HTN"
       ]
     },
     {
       "id": "INT_JDA01",
       "region": "jp",
       "license_type": "UNKNOWN",
-      "title_ko": "JDS Diabetes 2024",
+      "title_ko": "당뇨병 — JDS 2024 Diabetes Treatment Guide",
       "title_en": "JDS 2024 Diabetes Treatment Guide",
       "society": {
         "code": "jds",
@@ -8602,14 +9065,18 @@
         "E11"
       ],
       "keywords_ko": [
-        "DM Japan"
+        "DM Japan",
+        "당뇨",
+        "당뇨병",
+        "DM",
+        "JDS 일본당뇨병학회"
       ]
     },
     {
       "id": "INT_JSGE01",
       "region": "jp",
       "license_type": "UNKNOWN",
-      "title_ko": "JSGE GERD 2022",
+      "title_ko": "위식도역류질환 — JSGE GERD 2022 (Japan)",
       "title_en": "JSGE GERD 2022 (Japan)",
       "society": {
         "code": "jsge",
@@ -8627,14 +9094,15 @@
       ],
       "keywords_ko": [
         "GERD",
-        "역류성식도염"
+        "역류성식도염",
+        "위식도역류"
       ]
     },
     {
       "id": "INT_JSN01",
       "region": "jp",
       "license_type": "UNKNOWN",
-      "title_ko": "JSN CKD 2023",
+      "title_ko": "만성신장병 — JSN CKD Clinical Practice Guideline 2023 (Japan)",
       "title_en": "JSN CKD Clinical Practice Guideline 2023 (Japan)",
       "society": {
         "code": "jsn",
@@ -8652,14 +9120,16 @@
       ],
       "keywords_ko": [
         "CKD Japan",
-        "만성신부전"
+        "만성신부전",
+        "CKD",
+        "만성신장병"
       ]
     },
     {
       "id": "INT_ASCO01",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "ASCO Breast 2024",
+      "title_ko": "유방암 — ASCO Breast Cancer Treatment 2024",
       "title_en": "ASCO Breast Cancer Treatment 2024",
       "society": {
         "code": "asco",
@@ -8677,14 +9147,15 @@
       ],
       "keywords_ko": [
         "breast",
-        "유방암"
+        "유방암",
+        "breast cancer"
       ]
     },
     {
       "id": "INT_ASCO02",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "ASCO Lung 2023",
+      "title_ko": "폐암 — ASCO NSCLC IO 2023",
       "title_en": "ASCO NSCLC IO 2023",
       "society": {
         "code": "asco",
@@ -8704,14 +9175,16 @@
         "NSCLC",
         "IO",
         "비소세포폐암",
-        "면역항암"
+        "면역항암",
+        "폐암",
+        "lung cancer"
       ]
     },
     {
       "id": "INT_ASCO03",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "ASCO CRC 2023",
+      "title_ko": "대장암 — ASCO Colorectal Adjuvant 2023",
       "title_en": "ASCO Colorectal Adjuvant 2023",
       "society": {
         "code": "asco",
@@ -8729,14 +9202,15 @@
       ],
       "keywords_ko": [
         "CRC",
-        "대장암"
+        "대장암",
+        "colorectal"
       ]
     },
     {
       "id": "INT_ASCO04",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "ASCO Prostate 2023",
+      "title_ko": "전립선암 — ASCO Prostate Cancer 2023",
       "title_en": "ASCO Prostate Cancer 2023",
       "society": {
         "code": "asco",
@@ -8754,14 +9228,15 @@
       ],
       "keywords_ko": [
         "prostate",
-        "전립선암"
+        "전립선암",
+        "prostate cancer"
       ]
     },
     {
       "id": "INT_NCCN01",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "NCCN Breast 2025",
+      "title_ko": "유방암 — NCCN Breast Cancer 2025",
       "title_en": "NCCN Breast Cancer 2025",
       "society": {
         "code": "nccn",
@@ -8779,7 +9254,8 @@
       ],
       "keywords_ko": [
         "breast",
-        "유방암"
+        "유방암",
+        "breast cancer"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -8810,7 +9286,7 @@
       "id": "INT_NCCN02",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "NCCN NSCLC 2025",
+      "title_ko": "폐암 — NCCN NSCLC 2025",
       "title_en": "NCCN NSCLC 2025",
       "society": {
         "code": "nccn",
@@ -8828,7 +9304,9 @@
       ],
       "keywords_ko": [
         "NSCLC",
-        "비소세포폐암"
+        "비소세포폐암",
+        "폐암",
+        "lung cancer"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -8853,7 +9331,7 @@
       "id": "INT_NCCN03",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "NCCN CRC 2025",
+      "title_ko": "대장암 — NCCN Colon Cancer 2025",
       "title_en": "NCCN Colon Cancer 2025",
       "society": {
         "code": "nccn",
@@ -8871,14 +9349,15 @@
       ],
       "keywords_ko": [
         "CRC",
-        "대장암"
+        "대장암",
+        "colorectal"
       ]
     },
     {
       "id": "INT_NCCN04",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "NCCN Lymphoma 2025",
+      "title_ko": "림프종 — NCCN B-Cell Lymphoma 2025",
       "title_en": "NCCN B-Cell Lymphoma 2025",
       "society": {
         "code": "nccn",
@@ -8896,14 +9375,15 @@
       ],
       "keywords_ko": [
         "DLBCL",
-        "림프종"
+        "림프종",
+        "lymphoma"
       ]
     },
     {
       "id": "INT_NCCN05",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "NCCN AML 2025",
+      "title_ko": "급성 골수성 백혈병 — NCCN AML 2025",
       "title_en": "NCCN AML 2025",
       "society": {
         "code": "nccn",
@@ -8921,14 +9401,15 @@
       ],
       "keywords_ko": [
         "AML",
-        "급성골수성백혈병"
+        "급성골수성백혈병",
+        "백혈병"
       ]
     },
     {
       "id": "INT_EULAR01",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "EULAR RA 2022",
+      "title_ko": "류마티스 관절염 — EULAR RA 2022 Update",
       "title_en": "EULAR RA 2022 Update",
       "society": {
         "code": "eular",
@@ -8956,7 +9437,7 @@
       "id": "INT_EULAR02",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "EULAR SLE 2023",
+      "title_ko": "전신홍반루푸스 — EULAR SLE 2023 Update",
       "title_en": "EULAR SLE 2023 Update",
       "society": {
         "code": "eular",
@@ -8981,7 +9462,7 @@
       "id": "INT_EULAR03",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "EULAR Gout 2016",
+      "title_ko": "통풍 — EULAR Gout 2016",
       "title_en": "EULAR Gout 2016",
       "society": {
         "code": "eular",
@@ -9006,7 +9487,7 @@
       "id": "INT_EULAR04",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "EULAR PsA 2023",
+      "title_ko": "건선성 관절염 — EULAR PsA 2023",
       "title_en": "EULAR PsA 2023",
       "society": {
         "code": "eular",
@@ -9024,14 +9505,15 @@
       ],
       "keywords_ko": [
         "PsA",
-        "건선관절염"
+        "건선관절염",
+        "건선성관절염"
       ]
     },
     {
       "id": "INT_EASL01",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "EASL Cirrhosis 2018",
+      "title_ko": "간경변 — EASL Decompensated Cirrhosis 2018",
       "title_en": "EASL Decompensated Cirrhosis 2018",
       "society": {
         "code": "easl",
@@ -9050,14 +9532,15 @@
       ],
       "keywords_ko": [
         "cirrhosis",
-        "간경변"
+        "간경변",
+        "EASL 유럽간학회"
       ]
     },
     {
       "id": "INT_EASL02",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "EASL HCC 2018",
+      "title_ko": "간세포암 — EASL HCC 2018",
       "title_en": "EASL HCC 2018",
       "society": {
         "code": "easl",
@@ -9075,14 +9558,16 @@
       ],
       "keywords_ko": [
         "HCC",
-        "간세포암"
+        "간세포암",
+        "간암",
+        "EASL 유럽간학회"
       ]
     },
     {
       "id": "INT_EASL03",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "EASL HCV 2020",
+      "title_ko": "C형 간염 — EASL HCV 2020 Update",
       "title_en": "EASL HCV 2020 Update",
       "society": {
         "code": "easl",
@@ -9102,14 +9587,15 @@
       "keywords_ko": [
         "HCV",
         "DAA",
-        "C형간염"
+        "C형간염",
+        "EASL 유럽간학회"
       ]
     },
     {
       "id": "INT_EASL04",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "EASL HBV 2017",
+      "title_ko": "B형 간염 — EASL HBV 2017",
       "title_en": "EASL HBV 2017",
       "society": {
         "code": "easl",
@@ -9127,14 +9613,15 @@
       ],
       "keywords_ko": [
         "HBV",
-        "B형간염"
+        "B형간염",
+        "EASL 유럽간학회"
       ]
     },
     {
       "id": "INT_EASL05",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "EASL NAFLD 2024",
+      "title_ko": "비알코올성 지방간 — EASL NAFLD 2024",
       "title_en": "EASL NAFLD 2024",
       "society": {
         "code": "easl",
@@ -9154,14 +9641,16 @@
         "NAFLD",
         "MASLD",
         "비알콜성지방간",
-        "대사간"
+        "대사간",
+        "지방간",
+        "EASL 유럽간학회"
       ]
     },
     {
       "id": "INT_ACG01",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "ACG UGI Bleeding 2021",
+      "title_ko": "상부위장관 출혈 — ACG Upper GI Bleeding 2021",
       "title_en": "ACG Upper GI Bleeding 2021",
       "society": {
         "code": "acg",
@@ -9187,7 +9676,7 @@
       "id": "INT_AGA01",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "AGA IBD 2024",
+      "title_ko": "염증성 장질환 — AGA IBD 2024",
       "title_en": "AGA IBD 2024",
       "society": {
         "code": "aga",
@@ -9217,7 +9706,7 @@
       "id": "INT_AASLD01",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "AASLD Cirrhosis 2021",
+      "title_ko": "간경변 — AASLD Cirrhosis 2021",
       "title_en": "AASLD Cirrhosis 2021",
       "society": {
         "code": "aasld",
@@ -9242,7 +9731,7 @@
       "id": "INT_ATS01",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "ATS/IDSA CAP 2019",
+      "title_ko": "지역사회획득폐렴 — ATS/IDSA Community-Acquired Pneumonia 2019",
       "title_en": "ATS/IDSA Community-Acquired Pneumonia 2019",
       "society": {
         "code": "ats",
@@ -9260,14 +9749,17 @@
       ],
       "keywords_ko": [
         "CAP",
-        "지역사회폐렴"
+        "지역사회폐렴",
+        "폐렴",
+        "지역사회획득폐렴",
+        "ATS 미국흉부학회"
       ]
     },
     {
       "id": "INT_ATS02",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "ATS HAP/VAP 2016",
+      "title_ko": "병원획득폐렴 — ATS HAP/VAP 2016",
       "title_en": "ATS HAP/VAP 2016",
       "society": {
         "code": "ats",
@@ -9288,14 +9780,16 @@
         "HAP",
         "VAP",
         "병원폐렴",
-        "인공호흡기폐렴"
+        "인공호흡기폐렴",
+        "폐렴",
+        "ATS 미국흉부학회"
       ]
     },
     {
       "id": "INT_ATS03",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "ATS IPF 2022",
+      "title_ko": "특발성 폐섬유증 — ATS IPF 2022",
       "title_en": "ATS IPF 2022",
       "society": {
         "code": "ats",
@@ -9314,14 +9808,17 @@
       "keywords_ko": [
         "IPF",
         "폐섬유화",
-        "특발성폐섬유화"
+        "특발성폐섬유화",
+        "폐섬유증",
+        "간질성폐질환",
+        "ATS 미국흉부학회"
       ]
     },
     {
       "id": "INT_ATS04",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "ATS Sleep Apnea 2019",
+      "title_ko": "수면호흡장애 — ATS OSA 2019",
       "title_en": "ATS OSA 2019",
       "society": {
         "code": "ats",
@@ -9339,14 +9836,16 @@
       ],
       "keywords_ko": [
         "OSA",
-        "수면무호흡"
+        "수면무호흡",
+        "수면호흡장애",
+        "ATS 미국흉부학회"
       ]
     },
     {
       "id": "INT_AAN01",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "AAN Migraine 2024",
+      "title_ko": "편두통 — AAN Migraine Treatment 2024",
       "title_en": "AAN Migraine Treatment 2024",
       "society": {
         "code": "aan",
@@ -9365,14 +9864,15 @@
       "keywords_ko": [
         "migraine",
         "CGRP",
-        "편두통"
+        "편두통",
+        "두통"
       ]
     },
     {
       "id": "INT_AAN02",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "AAN Epilepsy 2024",
+      "title_ko": "뇌전증 — AAN First Seizure 2024",
       "title_en": "AAN First Seizure 2024",
       "society": {
         "code": "aan",
@@ -9391,14 +9891,16 @@
       "keywords_ko": [
         "seizure",
         "epilepsy",
-        "간질"
+        "간질",
+        "뇌전증",
+        "발작"
       ]
     },
     {
       "id": "INT_AAN03",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "AAN Dementia 2018",
+      "title_ko": "치매 — AAN Dementia 2018",
       "title_en": "AAN Dementia 2018",
       "society": {
         "code": "aan",
@@ -9426,7 +9928,7 @@
       "id": "INT_AAN04",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "AAN MS 2018",
+      "title_ko": "다발성 경화증 — AAN Multiple Sclerosis 2018",
       "title_en": "AAN Multiple Sclerosis 2018",
       "society": {
         "code": "aan",
@@ -9453,7 +9955,7 @@
       "id": "INT_ACP01",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "ACP HTN 2017",
+      "title_ko": "고혈압 — ACP/AAFP Hypertension 2017",
       "title_en": "ACP/AAFP Hypertension 2017",
       "society": {
         "code": "acp",
@@ -9471,14 +9973,16 @@
       ],
       "keywords_ko": [
         "HTN",
-        "고혈압"
+        "고혈압",
+        "혈압",
+        "ACP 미국내과학회"
       ]
     },
     {
       "id": "INT_ACP02",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "ACP DM 2018",
+      "title_ko": "제2형 당뇨병 — ACP T2DM A1c Targets 2018",
       "title_en": "ACP T2DM A1c Targets 2018",
       "society": {
         "code": "acp",
@@ -9498,14 +10002,17 @@
         "A1c",
         "T2DM",
         "당화혈색소",
-        "2형당뇨"
+        "2형당뇨",
+        "제2형당뇨병",
+        "당뇨",
+        "ACP 미국내과학회"
       ]
     },
     {
       "id": "INT_ACP03",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "ACP DVT 2016",
+      "title_ko": "정맥혈전색전증 — ACP DVT/PE 2016",
       "title_en": "ACP DVT/PE 2016",
       "society": {
         "code": "acp",
@@ -9526,14 +10033,18 @@
         "DVT",
         "PE",
         "심부정맥혈전",
-        "폐색전"
+        "폐색전",
+        "정맥혈전색전증",
+        "VTE",
+        "폐색전증",
+        "ACP 미국내과학회"
       ]
     },
     {
       "id": "INT_ACP04",
       "region": "us",
       "license_type": "UNKNOWN",
-      "title_ko": "ACP Low Back Pain 2017",
+      "title_ko": "요통 — ACP Low Back Pain 2017",
       "title_en": "ACP Low Back Pain 2017",
       "society": {
         "code": "acp",
@@ -9551,14 +10062,16 @@
       ],
       "keywords_ko": [
         "LBP",
-        "요통"
+        "요통",
+        "low back pain",
+        "ACP 미국내과학회"
       ]
     },
     {
       "id": "INT_ESPEN01",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "ESPEN Surgery 2021",
+      "title_ko": "임상 영양 — ESPEN Clinical Nutrition in Surgery 2021",
       "title_en": "ESPEN Clinical Nutrition in Surgery 2021",
       "society": {
         "code": "espen",
@@ -9573,14 +10086,16 @@
       "priority": 3,
       "icd10_codes": [],
       "keywords_ko": [
-        "nutrition"
+        "nutrition",
+        "임상영양",
+        "영양"
       ]
     },
     {
       "id": "INT_ESPEN_ICU01",
       "region": "eu",
       "license_type": "UNKNOWN",
-      "title_ko": "ESPEN ICU 2023",
+      "title_ko": "임상 영양 — ESPEN ICU Nutrition 2023",
       "title_en": "ESPEN ICU Nutrition 2023",
       "society": {
         "code": "espen",
@@ -9595,7 +10110,9 @@
       "priority": 3,
       "icd10_codes": [],
       "keywords_ko": [
-        "ICU nutrition"
+        "ICU nutrition",
+        "임상영양",
+        "영양"
       ]
     },
     {
@@ -9622,7 +10139,9 @@
       "keywords_ko": [
         "소아우울증",
         "청소년",
-        "KMAP-DD"
+        "KMAP-DD",
+        "소아",
+        "pediatric"
       ]
     },
     {
@@ -9692,7 +10211,9 @@
       ],
       "keywords_ko": [
         "치료저항성우울증",
-        "항우울제부작용"
+        "항우울제부작용",
+        "주요우울장애",
+        "우울증"
       ]
     },
     {
@@ -9977,7 +10498,8 @@
         "건선",
         "생물학적제제",
         "IL-17",
-        "IL-23"
+        "IL-23",
+        "psoriasis"
       ]
     },
     {
@@ -10056,7 +10578,8 @@
         "중이염",
         "유소아",
         "아목시실린",
-        "고막"
+        "고막",
+        "otitis media"
       ]
     },
     {
@@ -10110,7 +10633,8 @@
         "비만",
         "BMI",
         "GLP-1",
-        "체중감량"
+        "체중감량",
+        "obesity"
       ]
     },
     {
@@ -10164,7 +10688,8 @@
         "예방접종",
         "대상포진",
         "폐렴구균",
-        "독감"
+        "독감",
+        "백신"
       ]
     },
     {
@@ -10191,7 +10716,9 @@
         "소아발열",
         "아세트아미노펜",
         "이부프로펜",
-        "열성경련"
+        "열성경련",
+        "소아",
+        "pediatric"
       ]
     },
     {
@@ -10218,7 +10745,10 @@
       "keywords_ko": [
         "소아폐렴",
         "마이코플라스마",
-        "아목시실린"
+        "아목시실린",
+        "CAP",
+        "폐렴",
+        "지역사회획득폐렴"
       ]
     },
     {
@@ -10246,7 +10776,9 @@
         "BCG",
         "MMR",
         "DTaP",
-        "로타바이러스"
+        "로타바이러스",
+        "소아",
+        "pediatric"
       ]
     },
     {
@@ -10273,7 +10805,9 @@
         "소아천식",
         "ICS",
         "SABA",
-        "천명"
+        "천명",
+        "천식",
+        "asthma"
       ]
     },
     {
@@ -10299,7 +10833,9 @@
       "keywords_ko": [
         "임신성당뇨",
         "75g OGTT",
-        "인슐린"
+        "인슐린",
+        "GDM",
+        "당뇨"
       ]
     },
     {
@@ -10407,7 +10943,9 @@
         "갑상선결절",
         "K-TIRADS",
         "FNA",
-        "초음파"
+        "초음파",
+        "갑상선",
+        "thyroid"
       ]
     },
     {
@@ -10458,7 +10996,8 @@
       "keywords_ko": [
         "COVID-19",
         "흉부CT",
-        "폐렴"
+        "폐렴",
+        "코로나19"
       ]
     },
     {
@@ -10551,7 +11090,8 @@
       "keywords_ko": [
         "PSMA",
         "PET/CT",
-        "전립선암"
+        "전립선암",
+        "prostate cancer"
       ]
     },
     {
@@ -10606,7 +11146,8 @@
       "keywords_ko": [
         "골관절염",
         "무릎",
-        "연골"
+        "연골",
+        "osteoarthritis"
       ]
     },
     {
@@ -10634,7 +11175,8 @@
         "골다공증",
         "비스포스포네이트",
         "데노수맙",
-        "DXA"
+        "DXA",
+        "osteoporosis"
       ]
     },
     {
@@ -10688,7 +11230,8 @@
         "뇌출혈",
         "ICH",
         "개두술",
-        "감압술"
+        "감압술",
+        "출혈성뇌졸중"
       ]
     },
     {
@@ -10715,7 +11258,8 @@
         "지주막하출혈",
         "SAH",
         "코일색전술",
-        "클리핑"
+        "클리핑",
+        "뇌동맥류"
       ]
     },
     {
@@ -10771,7 +11315,9 @@
         "척수손상",
         "SCI",
         "경직",
-        "신경인성방광"
+        "신경인성방광",
+        "재활",
+        "rehabilitation"
       ]
     },
     {
@@ -10958,7 +11504,8 @@
         "방광암",
         "NMIBC",
         "BCG",
-        "TURBT"
+        "TURBT",
+        "bladder cancer"
       ]
     },
     {
@@ -11012,7 +11559,9 @@
         "AML",
         "급성골수성백혈병",
         "유도화학요법",
-        "조혈모세포이식"
+        "조혈모세포이식",
+        "백혈병",
+        "leukemia"
       ]
     },
     {
@@ -11039,7 +11588,9 @@
         "다발골수종",
         "보르테조밉",
         "렌리도마이드",
-        "CAR-T"
+        "CAR-T",
+        "다발성골수종",
+        "multiple myeloma"
       ]
     },
     {
@@ -11065,7 +11616,8 @@
       "keywords_ko": [
         "DLBCL",
         "R-CHOP",
-        "림프종"
+        "림프종",
+        "lymphoma"
       ]
     },
     {
@@ -11091,7 +11643,9 @@
       "keywords_ko": [
         "알레르기비염",
         "항히스타민",
-        "비강스테로이드"
+        "비강스테로이드",
+        "약물치료",
+        "pharmacotherapy"
       ]
     },
     {
@@ -11118,7 +11672,10 @@
       "keywords_ko": [
         "설하면역요법",
         "SLIT",
-        "집먼지진드기"
+        "집먼지진드기",
+        "면역치료",
+        "immunotherapy",
+        "면역관련부작용"
       ]
     },
     {
@@ -11146,7 +11703,9 @@
         "CGRP",
         "트립탄",
         "프로프라놀롤",
-        "토피라메이트"
+        "토피라메이트",
+        "두통",
+        "migraine"
       ]
     },
     {
@@ -11172,7 +11731,10 @@
       "keywords_ko": [
         "긴장형두통",
         "군발두통",
-        "산소요법"
+        "산소요법",
+        "편두통",
+        "두통",
+        "migraine"
       ]
     },
     {
@@ -11282,7 +11844,9 @@
         "다약제",
         "STOPP",
         "Beers",
-        "처방캐스케이드"
+        "처방캐스케이드",
+        "노인",
+        "geriatric"
       ]
     },
     {
@@ -11336,7 +11900,8 @@
         "HER2",
         "IHC",
         "FISH",
-        "유방암"
+        "유방암",
+        "breast cancer"
       ]
     },
     {
@@ -11362,7 +11927,9 @@
       "keywords_ko": [
         "고혈압",
         "선별검사",
-        "성인"
+        "성인",
+        "혈압",
+        "HTN"
       ]
     },
     {
@@ -11390,7 +11957,9 @@
       "keywords_ko": [
         "대장암",
         "선별",
-        "대장내시경"
+        "대장내시경",
+        "CRC",
+        "colorectal"
       ]
     },
     {
@@ -11416,7 +11985,8 @@
       "keywords_ko": [
         "폐암",
         "저선량CT",
-        "흡연자"
+        "흡연자",
+        "lung cancer"
       ]
     },
     {
@@ -11442,7 +12012,8 @@
       "keywords_ko": [
         "유방암",
         "매모그라피",
-        "선별"
+        "선별",
+        "breast cancer"
       ]
     },
     {
@@ -11495,7 +12066,9 @@
       "keywords_ko": [
         "당뇨",
         "전당뇨",
-        "선별"
+        "선별",
+        "제2형당뇨병",
+        "T2DM"
       ]
     },
     {
@@ -11521,7 +12094,10 @@
       ],
       "keywords_ko": [
         "스타틴",
-        "심혈관 예방"
+        "심혈관 예방",
+        "심혈관질환",
+        "예방",
+        "primary prevention"
       ]
     },
     {
@@ -11548,7 +12124,8 @@
       "keywords_ko": [
         "우울증",
         "자살",
-        "선별"
+        "선별",
+        "주요우울장애"
       ]
     },
     {
@@ -11598,7 +12175,8 @@
       ],
       "keywords_ko": [
         "비만",
-        "행동치료"
+        "행동치료",
+        "obesity"
       ]
     },
     {
@@ -11623,7 +12201,9 @@
       ],
       "keywords_ko": [
         "임신성당뇨",
-        "선별"
+        "선별",
+        "GDM",
+        "당뇨"
       ]
     },
     {
@@ -11649,7 +12229,9 @@
       "keywords_ko": [
         "복부대동맥류",
         "AAA",
-        "선별"
+        "선별",
+        "대동맥질환",
+        "대동맥"
       ]
     },
     {
@@ -11675,7 +12257,8 @@
       "keywords_ko": [
         "골다공증",
         "DEXA",
-        "선별"
+        "선별",
+        "osteoporosis"
       ]
     },
     {
@@ -11701,7 +12284,8 @@
       "keywords_ko": [
         "금연",
         "흡연중단",
-        "임신"
+        "임신",
+        "산과"
       ]
     },
     {
@@ -11754,7 +12338,8 @@
       "keywords_ko": [
         "성인 예방접종",
         "백신",
-        "ACIP"
+        "ACIP",
+        "예방접종"
       ],
       "version_status": "latest",
       "previous_versions": [
@@ -11803,7 +12388,8 @@
       ],
       "keywords_ko": [
         "소아 예방접종",
-        "백신"
+        "백신",
+        "예방접종"
       ]
     },
     {
@@ -11857,7 +12443,9 @@
       "keywords_ko": [
         "잠복결핵",
         "LTBI",
-        "치료"
+        "치료",
+        "결핵",
+        "TB"
       ]
     },
     {
@@ -12029,7 +12617,9 @@
       "keywords_ko": [
         "bright futures",
         "소아 건강검진",
-        "발달평가"
+        "발달평가",
+        "소아",
+        "pediatric"
       ]
     },
     {
@@ -12079,7 +12669,9 @@
       ],
       "keywords_ko": [
         "소아비만",
-        "청소년비만"
+        "청소년비만",
+        "비만",
+        "obesity"
       ]
     },
     {
@@ -12129,7 +12721,9 @@
       ],
       "keywords_ko": [
         "ADHD",
-        "주의력결핍"
+        "주의력결핍",
+        "소아",
+        "pediatric"
       ]
     },
     {
@@ -12154,7 +12748,9 @@
       ],
       "keywords_ko": [
         "GBS",
-        "신생아 패혈증"
+        "신생아 패혈증",
+        "인두염",
+        "연쇄구균"
       ]
     },
     {
@@ -12204,7 +12800,8 @@
       ],
       "keywords_ko": [
         "중이염",
-        "AOM"
+        "AOM",
+        "otitis media"
       ]
     },
     {
@@ -12230,7 +12827,10 @@
       ],
       "keywords_ko": [
         "임신성고혈압",
-        "전자간증"
+        "전자간증",
+        "고혈압",
+        "혈압",
+        "HTN"
       ]
     },
     {
@@ -12255,7 +12855,8 @@
       ],
       "keywords_ko": [
         "임신성당뇨",
-        "GDM"
+        "GDM",
+        "당뇨"
       ]
     },
     {
@@ -12431,7 +13032,10 @@
       ],
       "keywords_ko": [
         "제2형 당뇨",
-        "AACE 알고리즘"
+        "AACE 알고리즘",
+        "제2형당뇨병",
+        "T2DM",
+        "당뇨"
       ]
     },
     {
@@ -12456,7 +13060,9 @@
       ],
       "keywords_ko": [
         "이상지질혈증",
-        "스타틴"
+        "스타틴",
+        "고지혈증",
+        "콜레스테롤"
       ]
     },
     {
@@ -12482,7 +13088,9 @@
       ],
       "keywords_ko": [
         "갑상선결절",
-        "갑상선암"
+        "갑상선암",
+        "갑상선",
+        "thyroid"
       ]
     },
     {
@@ -12507,7 +13115,8 @@
       ],
       "keywords_ko": [
         "비만",
-        "약물치료"
+        "약물치료",
+        "obesity"
       ]
     },
     {
@@ -12699,7 +13308,10 @@
       "keywords_ko": [
         "패혈증",
         "septic shock",
-        "SSC"
+        "SSC",
+        "sepsis",
+        "패혈성쇼크",
+        "SCCM"
       ]
     },
     {
@@ -12725,7 +13337,8 @@
       "keywords_ko": [
         "PADIS",
         "ICU 섬망",
-        "진정"
+        "진정",
+        "SCCM"
       ]
     },
     {
@@ -12748,7 +13361,8 @@
       "icd10_codes": [],
       "keywords_ko": [
         "ICU 영양",
-        "ASPEN"
+        "ASPEN",
+        "SCCM"
       ]
     },
     {
@@ -12774,7 +13388,13 @@
       ],
       "keywords_ko": [
         "VTE 예방",
-        "ICU"
+        "ICU",
+        "정맥혈전색전증",
+        "VTE",
+        "DVT",
+        "PE",
+        "폐색전증",
+        "SCCM"
       ]
     },
     {
@@ -12801,7 +13421,12 @@
       "keywords_ko": [
         "VTE 치료",
         "DOAC",
-        "와파린"
+        "와파린",
+        "정맥혈전색전증",
+        "VTE",
+        "DVT",
+        "PE",
+        "폐색전증"
       ]
     },
     {
@@ -12876,7 +13501,8 @@
       "keywords_ko": [
         "천식",
         "NHLBI",
-        "EPR"
+        "EPR",
+        "asthma"
       ]
     },
     {
@@ -12901,7 +13527,8 @@
       ],
       "keywords_ko": [
         "무릎관절염",
-        "골관절염"
+        "골관절염",
+        "osteoarthritis"
       ]
     },
     {
@@ -12926,7 +13553,8 @@
       ],
       "keywords_ko": [
         "고관절",
-        "골관절염"
+        "골관절염",
+        "osteoarthritis"
       ]
     },
     {
@@ -12951,7 +13579,8 @@
       ],
       "keywords_ko": [
         "고관절골절",
-        "노인"
+        "노인",
+        "geriatric"
       ]
     },
     {
@@ -13076,7 +13705,8 @@
       "keywords_ko": [
         "전립선암",
         "PSA",
-        "조기검진"
+        "조기검진",
+        "prostate cancer"
       ]
     },
     {
@@ -13101,7 +13731,8 @@
       ],
       "keywords_ko": [
         "전립선암",
-        "국소성"
+        "국소성",
+        "prostate cancer"
       ]
     },
     {
@@ -13302,7 +13933,8 @@
       ],
       "keywords_ko": [
         "편도절제술",
-        "소아"
+        "소아",
+        "pediatric"
       ]
     },
     {
@@ -13452,7 +14084,8 @@
       ],
       "keywords_ko": [
         "건선",
-        "생물학제제"
+        "생물학제제",
+        "psoriasis"
       ]
     },
     {
@@ -13555,7 +14188,8 @@
       "keywords_ko": [
         "류마티스관절염",
         "DMARD",
-        "JAK"
+        "JAK",
+        "RA"
       ]
     },
     {
@@ -13580,7 +14214,8 @@
       ],
       "keywords_ko": [
         "통풍",
-        "요산"
+        "요산",
+        "gout"
       ]
     },
     {
@@ -13631,7 +14266,10 @@
       ],
       "keywords_ko": [
         "골관절염",
-        "OA"
+        "OA",
+        "심방세동",
+        "AF",
+        "부정맥"
       ]
     },
     {
@@ -13656,7 +14294,9 @@
       ],
       "keywords_ko": [
         "강직성 척추염",
-        "AS"
+        "AS",
+        "척추관절염",
+        "강직성척추염"
       ]
     },
     {
@@ -13690,7 +14330,7 @@
       "region": "us",
       "license_type": "UNKNOWN",
       "id": "C163",
-      "title_ko": "ACR Appropriateness Criteria",
+      "title_ko": "영상검사 적정성 기준 — ACR Appropriateness Criteria (Imaging Decision Support)",
       "title_en": "ACR Appropriateness Criteria (Imaging Decision Support)",
       "society": {
         "code": "acr-rad",
@@ -13706,7 +14346,8 @@
       "icd10_codes": [],
       "keywords_ko": [
         "적정성기준",
-        "영상검사"
+        "영상검사",
+        "appropriateness"
       ]
     },
     {
@@ -13858,7 +14499,11 @@
       "keywords_ko": [
         "궤양성 대장염",
         "UC",
-        "생물학제제"
+        "생물학제제",
+        "염증성장질환",
+        "IBD",
+        "크론병",
+        "궤양성대장염"
       ]
     },
     {
@@ -13883,7 +14528,8 @@
       ],
       "keywords_ko": [
         "간세포암",
-        "HCC"
+        "HCC",
+        "간암"
       ]
     },
     {
@@ -13987,7 +14633,8 @@
       "keywords_ko": [
         "간경변",
         "복수",
-        "정맥류"
+        "정맥류",
+        "cirrhosis"
       ]
     },
     {
@@ -14014,7 +14661,10 @@
       "keywords_ko": [
         "VTE",
         "DVT",
-        "폐색전"
+        "폐색전",
+        "정맥혈전색전증",
+        "PE",
+        "폐색전증"
       ]
     },
     {
@@ -14091,7 +14741,10 @@
       "keywords_ko": [
         "DKD",
         "당뇨신증",
-        "CKD"
+        "CKD",
+        "당뇨",
+        "당뇨병",
+        "DM"
       ]
     },
     {
@@ -14116,7 +14769,9 @@
       ],
       "keywords_ko": [
         "CKD 영양",
-        "단백질 제한"
+        "단백질 제한",
+        "CKD",
+        "만성신장병"
       ]
     },
     {
@@ -14167,7 +14822,8 @@
       ],
       "keywords_ko": [
         "주요우울장애",
-        "MDD"
+        "MDD",
+        "우울증"
       ]
     },
     {
@@ -14242,7 +14898,9 @@
       ],
       "keywords_ko": [
         "NSCLC",
-        "비소세포폐암"
+        "비소세포폐암",
+        "폐암",
+        "lung cancer"
       ]
     },
     {
@@ -14266,7 +14924,8 @@
         "C50"
       ],
       "keywords_ko": [
-        "유방암"
+        "유방암",
+        "breast cancer"
       ]
     },
     {
@@ -14339,7 +14998,8 @@
         "C16"
       ],
       "keywords_ko": [
-        "위암"
+        "위암",
+        "gastric cancer"
       ]
     },
     {
@@ -14414,7 +15074,8 @@
         "C61"
       ],
       "keywords_ko": [
-        "전립선암"
+        "전립선암",
+        "prostate cancer"
       ]
     },
     {
@@ -14463,7 +15124,8 @@
         "C43"
       ],
       "keywords_ko": [
-        "흑색종"
+        "흑색종",
+        "melanoma"
       ]
     },
     {
@@ -14488,7 +15150,9 @@
       ],
       "keywords_ko": [
         "다발골수종",
-        "MM"
+        "MM",
+        "다발성골수종",
+        "multiple myeloma"
       ]
     },
     {
@@ -14569,7 +15233,7 @@
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C198",
-      "title_ko": "2023 ESH Guidelines for the management of arterial hypertension",
+      "title_ko": "고혈압 — 2023 ESH Guidelines for the management of arterial hypertension",
       "title_en": "2023 ESH Guidelines for the management of arterial hypertension",
       "society": {
         "code": "esh",
@@ -14583,13 +15247,17 @@
       "official_url": "https://journals.lww.com/jhypertension/Fulltext/2023/12000/2023_ESH_Guidelines_for_the_management_of_arterial.2.aspx",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "고혈압",
+        "혈압",
+        "HTN"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C199",
-      "title_ko": "ESH position paper on resistant hypertension",
+      "title_ko": "고혈압 — ESH position paper on resistant hypertension",
       "title_en": "ESH position paper on resistant hypertension",
       "society": {
         "code": "esh",
@@ -14603,13 +15271,17 @@
       "official_url": "https://www.eshonline.org/guidelines/",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "고혈압",
+        "혈압",
+        "HTN"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C200",
-      "title_ko": "EAU Guidelines on Prostate Cancer",
+      "title_ko": "전립선암 — EAU Guidelines on Prostate Cancer",
       "title_en": "EAU Guidelines on Prostate Cancer",
       "society": {
         "code": "eau",
@@ -14623,13 +15295,16 @@
       "official_url": "https://uroweb.org/guidelines/prostate-cancer",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "전립선암",
+        "prostate cancer"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C201",
-      "title_ko": "EAU Guidelines on Non-muscle-invasive Bladder Cancer",
+      "title_ko": "방광암 — EAU Guidelines on Non-muscle-invasive Bladder Cancer",
       "title_en": "EAU Guidelines on Non-muscle-invasive Bladder Cancer",
       "society": {
         "code": "eau",
@@ -14643,13 +15318,16 @@
       "official_url": "https://uroweb.org/guidelines/non-muscle-invasive-bladder-cancer",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "방광암",
+        "bladder cancer"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C202",
-      "title_ko": "EAU Guidelines on Muscle-invasive and Metastatic Bladder Cancer",
+      "title_ko": "방광암 — EAU Guidelines on Muscle-invasive and Metastatic Bladder Cancer",
       "title_en": "EAU Guidelines on Muscle-invasive and Metastatic Bladder Cancer",
       "society": {
         "code": "eau",
@@ -14663,13 +15341,16 @@
       "official_url": "https://uroweb.org/guidelines/muscle-invasive-and-metastatic-bladder-cancer",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "방광암",
+        "bladder cancer"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C203",
-      "title_ko": "EAU Guidelines on Renal Cell Carcinoma",
+      "title_ko": "신세포암 — EAU Guidelines on Renal Cell Carcinoma",
       "title_en": "EAU Guidelines on Renal Cell Carcinoma",
       "society": {
         "code": "eau",
@@ -14683,13 +15364,16 @@
       "official_url": "https://uroweb.org/guidelines/renal-cell-carcinoma",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "신세포암",
+        "RCC"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C204",
-      "title_ko": "EAU Guidelines on Testicular Cancer",
+      "title_ko": "고환암 — EAU Guidelines on Testicular Cancer",
       "title_en": "EAU Guidelines on Testicular Cancer",
       "society": {
         "code": "eau",
@@ -14703,13 +15387,15 @@
       "official_url": "https://uroweb.org/guidelines/testicular-cancer",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "고환암"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C205",
-      "title_ko": "EAU Guidelines on Urolithiasis",
+      "title_ko": "요로결석 — EAU Guidelines on Urolithiasis",
       "title_en": "EAU Guidelines on Urolithiasis",
       "society": {
         "code": "eau",
@@ -14723,13 +15409,16 @@
       "official_url": "https://uroweb.org/guidelines/urolithiasis",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "요로결석",
+        "urolithiasis"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C206",
-      "title_ko": "EAU Guidelines on Urological Infections",
+      "title_ko": "비뇨기계 감염 — EAU Guidelines on Urological Infections",
       "title_en": "EAU Guidelines on Urological Infections",
       "society": {
         "code": "eau",
@@ -14743,13 +15432,16 @@
       "official_url": "https://uroweb.org/guidelines/urological-infections",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "비뇨기감염",
+        "요로감염"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C207",
-      "title_ko": "EAU Guidelines on Non-neurogenic Male LUTS",
+      "title_ko": "하부요로증상 — EAU Guidelines on Non-neurogenic Male LUTS",
       "title_en": "EAU Guidelines on Non-neurogenic Male LUTS",
       "society": {
         "code": "eau",
@@ -14763,13 +15455,16 @@
       "official_url": "https://uroweb.org/guidelines/management-of-non-neurogenic-male-luts",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "LUTS",
+        "하부요로증상"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C208",
-      "title_ko": "ELN 2022 recommendations on diagnosis and management of AML in adults",
+      "title_ko": "급성 골수성 백혈병 — ELN 2022 recommendations on diagnosis and management of AML in adults",
       "title_en": "ELN 2022 recommendations on diagnosis and management of AML in adults",
       "society": {
         "code": "eha",
@@ -14783,13 +15478,17 @@
       "official_url": "https://ashpublications.org/blood/article/140/12/1345/485985",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "AML",
+        "급성골수성백혈병",
+        "백혈병"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C209",
-      "title_ko": "ELN 2020 recommendations for treatment of CML",
+      "title_ko": "만성 골수성 백혈병 — ELN 2020 recommendations for treatment of CML",
       "title_en": "ELN 2020 recommendations for treatment of CML",
       "society": {
         "code": "eha",
@@ -14803,13 +15502,17 @@
       "official_url": "https://www.nature.com/articles/s41375-020-0776-2",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "CML",
+        "만성골수성백혈병",
+        "백혈병"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C210",
-      "title_ko": "EHA-ESMO clinical practice guideline for diagnosis, treatment and follow-up of CLL",
+      "title_ko": "만성 림프구성 백혈병 — EHA-ESMO clinical practice guideline for diagnosis, treatment and follow-up of CLL",
       "title_en": "EHA-ESMO clinical practice guideline for diagnosis, treatment and follow-up of CLL",
       "society": {
         "code": "eha",
@@ -14823,13 +15526,17 @@
       "official_url": "https://www.esmo.org/guidelines/guidelines-by-topic/haematological-malignancies/chronic-lymphocytic-leukaemia",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "CLL",
+        "만성림프구성백혈병",
+        "백혈병"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C211",
-      "title_ko": "EHA guideline on management of immune thrombocytopenia",
+      "title_ko": "면역혈소판감소증 — EHA guideline on management of immune thrombocytopenia",
       "title_en": "EHA guideline on management of immune thrombocytopenia",
       "society": {
         "code": "eha",
@@ -14843,13 +15550,16 @@
       "official_url": "https://ehaweb.org/research/guidelines/",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "ITP",
+        "면역혈소판감소증"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C212",
-      "title_ko": "EHA-ESMO multiple myeloma clinical practice guideline",
+      "title_ko": "다발성 골수종 — EHA-ESMO multiple myeloma clinical practice guideline",
       "title_en": "EHA-ESMO multiple myeloma clinical practice guideline",
       "society": {
         "code": "eha",
@@ -14863,13 +15573,16 @@
       "official_url": "https://www.esmo.org/guidelines/guidelines-by-topic/haematological-malignancies/multiple-myeloma",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "다발성골수종",
+        "multiple myeloma"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C213",
-      "title_ko": "ADA-EASD Consensus Report 2022: Management of hyperglycaemia in T2DM",
+      "title_ko": "제2형 당뇨병 — ADA-EASD Consensus Report 2022: Management of hyperglycaemia in T2DM",
       "title_en": "ADA-EASD Consensus Report 2022: Management of hyperglycaemia in T2DM",
       "society": {
         "code": "easd",
@@ -14883,13 +15596,18 @@
       "official_url": "https://link.springer.com/article/10.1007/s00125-022-05787-2",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "제2형당뇨병",
+        "T2DM",
+        "당뇨",
+        "EASD 유럽당뇨병학회"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C214",
-      "title_ko": "ADA-EASD consensus on management of type 1 diabetes in adults",
+      "title_ko": "제1형 당뇨병 — ADA-EASD consensus on management of type 1 diabetes in adults",
       "title_en": "ADA-EASD consensus on management of type 1 diabetes in adults",
       "society": {
         "code": "easd",
@@ -14903,13 +15621,18 @@
       "official_url": "https://link.springer.com/article/10.1007/s00125-021-05568-3",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "제1형당뇨병",
+        "T1DM",
+        "당뇨",
+        "EASD 유럽당뇨병학회"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C215",
-      "title_ko": "EASD-ADA precision medicine in diabetes consensus report",
+      "title_ko": "당뇨병 — EASD-ADA precision medicine in diabetes consensus report",
       "title_en": "EASD-ADA precision medicine in diabetes consensus report",
       "society": {
         "code": "easd",
@@ -14923,13 +15646,18 @@
       "official_url": "https://www.easd.org/",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "당뇨",
+        "당뇨병",
+        "DM",
+        "EASD 유럽당뇨병학회"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C216",
-      "title_ko": "EASD/ESC consensus on cardiovascular disease in diabetes",
+      "title_ko": "심혈관질환 예방 — EASD/ESC consensus on cardiovascular disease in diabetes",
       "title_en": "EASD/ESC consensus on cardiovascular disease in diabetes",
       "society": {
         "code": "easd",
@@ -14943,13 +15671,18 @@
       "official_url": "https://academic.oup.com/eurheartj/article/44/39/4043/7238227",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "심혈관질환",
+        "예방",
+        "CVD",
+        "EASD 유럽당뇨병학회"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C217",
-      "title_ko": "ESPGHAN Position Paper on management of pediatric celiac disease",
+      "title_ko": "소아 — ESPGHAN Position Paper on management of pediatric celiac disease",
       "title_en": "ESPGHAN Position Paper on management of pediatric celiac disease",
       "society": {
         "code": "espghan",
@@ -14963,13 +15696,16 @@
       "official_url": "https://onlinelibrary.wiley.com/journal/15364801",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "소아",
+        "pediatric"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C218",
-      "title_ko": "ESPGHAN/NASPGHAN guideline on pediatric inflammatory bowel disease",
+      "title_ko": "염증성 장질환 — ESPGHAN/NASPGHAN guideline on pediatric inflammatory bowel disease",
       "title_en": "ESPGHAN/NASPGHAN guideline on pediatric inflammatory bowel disease",
       "society": {
         "code": "espghan",
@@ -14983,13 +15719,18 @@
       "official_url": "https://www.espghan.org/knowledge-center/publications/",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "염증성장질환",
+        "IBD",
+        "크론병",
+        "궤양성대장염"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C219",
-      "title_ko": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021",
+      "title_ko": "패혈증 — Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021",
       "title_en": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021",
       "society": {
         "code": "esicm",
@@ -15003,13 +15744,17 @@
       "official_url": "https://www.esicm.org/wp-content/uploads/2021/10/Surviving-Sepsis-Campaign-Guidelines-2021.pdf",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "패혈증",
+        "sepsis",
+        "패혈성쇼크"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C220",
-      "title_ko": "ESICM guidelines on acute respiratory distress syndrome",
+      "title_ko": "급성호흡곤란증후군 — ESICM guidelines on acute respiratory distress syndrome",
       "title_en": "ESICM guidelines on acute respiratory distress syndrome",
       "society": {
         "code": "esicm",
@@ -15023,13 +15768,16 @@
       "official_url": "https://link.springer.com/article/10.1007/s00134-023-07050-7",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "ARDS",
+        "급성호흡곤란증후군"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C221",
-      "title_ko": "ESICM guideline on inotrope and vasopressor use in cardiogenic shock",
+      "title_ko": "심인성 쇼크 — ESICM guideline on inotrope and vasopressor use in cardiogenic shock",
       "title_en": "ESICM guideline on inotrope and vasopressor use in cardiogenic shock",
       "society": {
         "code": "esicm",
@@ -15043,13 +15791,16 @@
       "official_url": "https://www.esicm.org/resources/guidelines/",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "심인성쇼크",
+        "혈관수축제"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C222",
-      "title_ko": "ESCMID guideline on diagnosis and treatment of Clostridioides difficile infection",
+      "title_ko": "클로스트리디움 디피실 감염 — ESCMID guideline on diagnosis and treatment of Clostridioides difficile infection",
       "title_en": "ESCMID guideline on diagnosis and treatment of Clostridioides difficile infection",
       "society": {
         "code": "escmid",
@@ -15063,13 +15814,17 @@
       "official_url": "https://www.clinicalmicrobiologyandinfection.com/article/S1198-743X(21)00568-2/fulltext",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "C.difficile",
+        "CDI",
+        "감염"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C223",
-      "title_ko": "ESCMID guideline on management of acute calculous cholecystitis",
+      "title_ko": "담낭염 — ESCMID guideline on management of acute calculous cholecystitis",
       "title_en": "ESCMID guideline on management of acute calculous cholecystitis",
       "society": {
         "code": "escmid",
@@ -15083,13 +15838,16 @@
       "official_url": "https://www.escmid.org/research-projects/escmid-guidelines/",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "담낭염",
+        "cholecystitis"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C224",
-      "title_ko": "ESHRE guideline: ovarian stimulation for IVF/ICSI",
+      "title_ko": "보조생식 / 가임력 보존 — ESHRE guideline: ovarian stimulation for IVF/ICSI",
       "title_en": "ESHRE guideline: ovarian stimulation for IVF/ICSI",
       "society": {
         "code": "eshre",
@@ -15103,13 +15861,17 @@
       "official_url": "https://www.eshre.eu/Guidelines-and-Legal",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "IVF",
+        "보조생식",
+        "가임력"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C225",
-      "title_ko": "ESHRE guideline on recurrent pregnancy loss (update)",
+      "title_ko": "임신 관련 — ESHRE guideline on recurrent pregnancy loss (update)",
       "title_en": "ESHRE guideline on recurrent pregnancy loss (update)",
       "society": {
         "code": "eshre",
@@ -15123,13 +15885,16 @@
       "official_url": "https://www.eshre.eu/Guidelines-and-Legal",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "임신",
+        "산과"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C226",
-      "title_ko": "ESHRE guideline on endometriosis",
+      "title_ko": "자궁내막증 — ESHRE guideline on endometriosis",
       "title_en": "ESHRE guideline on endometriosis",
       "society": {
         "code": "eshre",
@@ -15143,13 +15908,16 @@
       "official_url": "https://www.eshre.eu/Guidelines-and-Legal",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "자궁내막증",
+        "endometriosis"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C227",
-      "title_ko": "ESHRE guideline on female fertility preservation",
+      "title_ko": "보조생식 / 가임력 보존 — ESHRE guideline on female fertility preservation",
       "title_en": "ESHRE guideline on female fertility preservation",
       "society": {
         "code": "eshre",
@@ -15163,13 +15931,17 @@
       "official_url": "https://www.eshre.eu/Guidelines-and-Legal",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "IVF",
+        "보조생식",
+        "가임력"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C228",
-      "title_ko": "International evidence-based PCOS guideline (ESHRE-endorsed)",
+      "title_ko": "다낭성 난소 증후군 — International evidence-based PCOS guideline (ESHRE-endorsed)",
       "title_en": "International evidence-based PCOS guideline (ESHRE-endorsed)",
       "society": {
         "code": "eshre",
@@ -15183,13 +15955,16 @@
       "official_url": "https://www.eshre.eu/Guidelines-and-Legal",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "PCOS",
+        "다낭성난소증후군"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C229",
-      "title_ko": "EAN guideline on the diagnosis and management of dementia with Lewy bodies",
+      "title_ko": "치매 — EAN guideline on the diagnosis and management of dementia with Lewy bodies",
       "title_en": "EAN guideline on the diagnosis and management of dementia with Lewy bodies",
       "society": {
         "code": "ean",
@@ -15203,13 +15978,18 @@
       "official_url": "https://onlinelibrary.wiley.com/journal/14681331",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "치매",
+        "알츠하이머",
+        "dementia",
+        "EAN 유럽신경과학회"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C230",
-      "title_ko": "EAN/ERS/ESO/ESRS guideline on sleep disordered breathing in stroke",
+      "title_ko": "수면호흡장애 — EAN/ERS/ESO/ESRS guideline on sleep disordered breathing in stroke",
       "title_en": "EAN/ERS/ESO/ESRS guideline on sleep disordered breathing in stroke",
       "society": {
         "code": "ean",
@@ -15223,13 +16003,18 @@
       "official_url": "https://www.ean.org/research/ean-guidelines",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "수면무호흡",
+        "OSA",
+        "수면호흡장애",
+        "EAN 유럽신경과학회"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C231",
-      "title_ko": "EAACI guideline: Anaphylaxis (2021 update)",
+      "title_ko": "아나필락시스 — EAACI guideline: Anaphylaxis (2021 update)",
       "title_en": "EAACI guideline: Anaphylaxis (2021 update)",
       "society": {
         "code": "eaaci",
@@ -15243,13 +16028,17 @@
       "official_url": "https://onlinelibrary.wiley.com/doi/10.1111/all.14997",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "아나필락시스",
+        "anaphylaxis",
+        "EAACI"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C232",
-      "title_ko": "EAACI guideline on diagnosis and management of food allergy",
+      "title_ko": "식품 알레르기 — EAACI guideline on diagnosis and management of food allergy",
       "title_en": "EAACI guideline on diagnosis and management of food allergy",
       "society": {
         "code": "eaaci",
@@ -15263,13 +16052,17 @@
       "official_url": "https://www.eaaci.org/resources/guidelines.html",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "식품알레르기",
+        "food allergy",
+        "EAACI"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C233",
-      "title_ko": "EAACI/GA²LEN/EuroGuiDerm/APAAACI guideline on chronic urticaria (2022 update)",
+      "title_ko": "만성 두드러기 — EAACI/GA²LEN/EuroGuiDerm/APAAACI guideline on chronic urticaria (2022 update)",
       "title_en": "EAACI/GA²LEN/EuroGuiDerm/APAAACI guideline on chronic urticaria (2022 update)",
       "society": {
         "code": "eaaci",
@@ -15283,13 +16076,17 @@
       "official_url": "https://onlinelibrary.wiley.com/doi/10.1111/all.15090",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "두드러기",
+        "urticaria",
+        "EAACI"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C234",
-      "title_ko": "ESOT consensus on the use of marginal donor kidneys",
+      "title_ko": "신장 기증 / 한계 공여자 — ESOT consensus on the use of marginal donor kidneys",
       "title_en": "ESOT consensus on the use of marginal donor kidneys",
       "society": {
         "code": "esot",
@@ -15303,13 +16100,16 @@
       "official_url": "https://esot.org/guidelines/",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "신장이식",
+        "donor"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C235",
-      "title_ko": "EAES rapid guideline: minimally invasive surgery during COVID-19 (update)",
+      "title_ko": "코로나19 — EAES rapid guideline: minimally invasive surgery during COVID-19 (update)",
       "title_en": "EAES rapid guideline: minimally invasive surgery during COVID-19 (update)",
       "society": {
         "code": "eaes",
@@ -15323,13 +16123,16 @@
       "official_url": "https://eaes.eu/publications/guidelines/",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "COVID-19",
+        "코로나19"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C236",
-      "title_ko": "ESTS guideline on perioperative care in lung cancer surgery (ERAS)",
+      "title_ko": "폐암 — ESTS guideline on perioperative care in lung cancer surgery (ERAS)",
       "title_en": "ESTS guideline on perioperative care in lung cancer surgery (ERAS)",
       "society": {
         "code": "ests",
@@ -15343,13 +16146,16 @@
       "official_url": "https://www.ests.org/about/guidelines.aspx",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "폐암",
+        "lung cancer"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C237",
-      "title_ko": "ESMO Clinical Practice Guideline: Early breast cancer",
+      "title_ko": "유방암 — ESMO Clinical Practice Guideline: Early breast cancer",
       "title_en": "ESMO Clinical Practice Guideline: Early breast cancer",
       "society": {
         "code": "esmo",
@@ -15363,13 +16169,17 @@
       "official_url": "https://www.esmo.org/guidelines/guidelines-by-topic/breast-cancer",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "유방암",
+        "breast cancer",
+        "ESMO 유럽종양학회"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C238",
-      "title_ko": "ESMO Clinical Practice Guideline: Metastatic colorectal cancer",
+      "title_ko": "대장암 — ESMO Clinical Practice Guideline: Metastatic colorectal cancer",
       "title_en": "ESMO Clinical Practice Guideline: Metastatic colorectal cancer",
       "society": {
         "code": "esmo",
@@ -15383,13 +16193,18 @@
       "official_url": "https://www.esmo.org/guidelines/guidelines-by-topic/gastrointestinal-cancers",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "대장암",
+        "CRC",
+        "colorectal",
+        "ESMO 유럽종양학회"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C239",
-      "title_ko": "ESMO Clinical Practice Guideline: Non-small-cell lung cancer (early & advanced)",
+      "title_ko": "폐암 — ESMO Clinical Practice Guideline: Non-small-cell lung cancer (early & advanced)",
       "title_en": "ESMO Clinical Practice Guideline: Non-small-cell lung cancer (early & advanced)",
       "society": {
         "code": "esmo",
@@ -15403,13 +16218,17 @@
       "official_url": "https://www.esmo.org/guidelines/guidelines-by-topic/lung-and-chest-tumours",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "폐암",
+        "lung cancer",
+        "ESMO 유럽종양학회"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C240",
-      "title_ko": "ESMO Clinical Practice Guideline: Hepatocellular carcinoma",
+      "title_ko": "간세포암 — ESMO Clinical Practice Guideline: Hepatocellular carcinoma",
       "title_en": "ESMO Clinical Practice Guideline: Hepatocellular carcinoma",
       "society": {
         "code": "esmo",
@@ -15423,13 +16242,18 @@
       "official_url": "https://www.esmo.org/guidelines/guidelines-by-topic/gastrointestinal-cancers/hepatocellular-carcinoma",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "간세포암",
+        "HCC",
+        "간암",
+        "ESMO 유럽종양학회"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C241",
-      "title_ko": "ESMO Clinical Practice Guideline: Cutaneous melanoma",
+      "title_ko": "흑색종 — ESMO Clinical Practice Guideline: Cutaneous melanoma",
       "title_en": "ESMO Clinical Practice Guideline: Cutaneous melanoma",
       "society": {
         "code": "esmo",
@@ -15443,13 +16267,17 @@
       "official_url": "https://www.esmo.org/guidelines/guidelines-by-topic/melanoma",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "흑색종",
+        "melanoma",
+        "ESMO 유럽종양학회"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C242",
-      "title_ko": "ESMO Clinical Practice Guideline: Management of toxicities from immunotherapy",
+      "title_ko": "면역치료 — ESMO Clinical Practice Guideline: Management of toxicities from immunotherapy",
       "title_en": "ESMO Clinical Practice Guideline: Management of toxicities from immunotherapy",
       "society": {
         "code": "esmo",
@@ -15463,13 +16291,18 @@
       "official_url": "https://www.esmo.org/guidelines/guidelines-by-topic/supportive-and-palliative-care",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "면역치료",
+        "immunotherapy",
+        "면역관련부작용",
+        "ESMO 유럽종양학회"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C243",
-      "title_ko": "ERS/ATS guideline on management of severe asthma (2020 update)",
+      "title_ko": "천식 — ERS/ATS guideline on management of severe asthma (2020 update)",
       "title_en": "ERS/ATS guideline on management of severe asthma (2020 update)",
       "society": {
         "code": "ers",
@@ -15483,13 +16316,17 @@
       "official_url": "https://www.ersnet.org/guidelines/",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "천식",
+        "asthma",
+        "ERS 유럽호흡기학회"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C244",
-      "title_ko": "NICE NG12: Suspected cancer — recognition and referral",
+      "title_ko": "암 의심 환자 의뢰 — NICE NG12: Suspected cancer — recognition and referral",
       "title_en": "NICE NG12: Suspected cancer — recognition and referral",
       "society": {
         "code": "nice",
@@ -15503,13 +16340,17 @@
       "official_url": "https://www.nice.org.uk/guidance/ng12",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "암",
+        "조기진단",
+        "NICE 영국"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C245",
-      "title_ko": "NICE NG136: Hypertension in adults — diagnosis and management",
+      "title_ko": "고혈압 — NICE NG136: Hypertension in adults — diagnosis and management",
       "title_en": "NICE NG136: Hypertension in adults — diagnosis and management",
       "society": {
         "code": "nice",
@@ -15523,13 +16364,18 @@
       "official_url": "https://www.nice.org.uk/guidance/ng136",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "고혈압",
+        "혈압",
+        "HTN",
+        "NICE 영국"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C246",
-      "title_ko": "NICE NG28: Type 2 diabetes in adults — management",
+      "title_ko": "제2형 당뇨병 — NICE NG28: Type 2 diabetes in adults — management",
       "title_en": "NICE NG28: Type 2 diabetes in adults — management",
       "society": {
         "code": "nice",
@@ -15543,13 +16389,18 @@
       "official_url": "https://www.nice.org.uk/guidance/ng28",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "제2형당뇨병",
+        "T2DM",
+        "당뇨",
+        "NICE 영국"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C247",
-      "title_ko": "NICE NG222: Depression in adults — treatment and management",
+      "title_ko": "주요우울장애 — NICE NG222: Depression in adults — treatment and management",
       "title_en": "NICE NG222: Depression in adults — treatment and management",
       "society": {
         "code": "nice",
@@ -15563,13 +16414,17 @@
       "official_url": "https://www.nice.org.uk/guidance/ng222",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "주요우울장애",
+        "우울증",
+        "NICE 영국"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C248",
-      "title_ko": "NICE NG238: Acute kidney injury — prevention, detection and management",
+      "title_ko": "급성신손상 — NICE NG238: Acute kidney injury — prevention, detection and management",
       "title_en": "NICE NG238: Acute kidney injury — prevention, detection and management",
       "society": {
         "code": "nice",
@@ -15583,13 +16438,17 @@
       "official_url": "https://www.nice.org.uk/guidance/ng148",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "AKI",
+        "급성신손상",
+        "NICE 영국"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C249",
-      "title_ko": "NICE NG201: Antenatal care",
+      "title_ko": "산전관리 — NICE NG201: Antenatal care",
       "title_en": "NICE NG201: Antenatal care",
       "society": {
         "code": "nice",
@@ -15603,13 +16462,17 @@
       "official_url": "https://www.nice.org.uk/guidance/ng201",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "산전관리",
+        "antenatal",
+        "NICE 영국"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C250",
-      "title_ko": "NICE NG106: Chronic heart failure in adults — diagnosis and management",
+      "title_ko": "심부전 — NICE NG106: Chronic heart failure in adults — diagnosis and management",
       "title_en": "NICE NG106: Chronic heart failure in adults — diagnosis and management",
       "society": {
         "code": "nice",
@@ -15623,13 +16486,18 @@
       "official_url": "https://www.nice.org.uk/guidance/ng106",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "심부전",
+        "HF",
+        "울혈성심부전",
+        "NICE 영국"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C251",
-      "title_ko": "SIGN 170: Prevention and remission of type 2 diabetes",
+      "title_ko": "제2형 당뇨병 — SIGN 170: Prevention and remission of type 2 diabetes",
       "title_en": "SIGN 170: Prevention and remission of type 2 diabetes",
       "society": {
         "code": "sign",
@@ -15643,13 +16511,17 @@
       "official_url": "https://www.sign.ac.uk/our-guidelines/",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "제2형당뇨병",
+        "T2DM",
+        "당뇨"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C252",
-      "title_ko": "ESO guideline on intravenous thrombolysis for acute ischaemic stroke",
+      "title_ko": "뇌졸중 — ESO guideline on intravenous thrombolysis for acute ischaemic stroke",
       "title_en": "ESO guideline on intravenous thrombolysis for acute ischaemic stroke",
       "society": {
         "code": "eso",
@@ -15663,13 +16535,18 @@
       "official_url": "https://eso-stroke.org/guidelines/",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "뇌졸중",
+        "stroke",
+        "뇌경색",
+        "ESO 유럽뇌졸중학회"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C253",
-      "title_ko": "2024 ESC Guidelines for the management of elevated BP and hypertension",
+      "title_ko": "고혈압 — 2024 ESC Guidelines for the management of elevated BP and hypertension",
       "title_en": "2024 ESC Guidelines for the management of elevated BP and hypertension",
       "society": {
         "code": "esc-esh",
@@ -15683,13 +16560,17 @@
       "official_url": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "고혈압",
+        "혈압",
+        "HTN"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C254",
-      "title_ko": "ECCO guideline on therapeutics in Crohn's disease — medical treatment",
+      "title_ko": "염증성 장질환 — ECCO guideline on therapeutics in Crohn's disease — medical treatment",
       "title_en": "ECCO guideline on therapeutics in Crohn's disease — medical treatment",
       "society": {
         "code": "ecco",
@@ -15703,13 +16584,18 @@
       "official_url": "https://www.ecco-ibd.eu/publications/ecco-guidelines-science.html",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "염증성장질환",
+        "IBD",
+        "크론병",
+        "궤양성대장염"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C255",
-      "title_ko": "EBMT/ELN recommendations on AML allogeneic HCT",
+      "title_ko": "급성 골수성 백혈병 — EBMT/ELN recommendations on AML allogeneic HCT",
       "title_en": "EBMT/ELN recommendations on AML allogeneic HCT",
       "society": {
         "code": "ebmt",
@@ -15723,13 +16609,17 @@
       "official_url": "https://www.ebmt.org/education/professional-recommendations",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "AML",
+        "급성골수성백혈병",
+        "백혈병"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C256",
-      "title_ko": "ESPEN practical guideline: Clinical nutrition in cancer",
+      "title_ko": "임상 영양 — ESPEN practical guideline: Clinical nutrition in cancer",
       "title_en": "ESPEN practical guideline: Clinical nutrition in cancer",
       "society": {
         "code": "espen",
@@ -15743,13 +16633,16 @@
       "official_url": "https://www.espen.org/guidelines-home/espen-guidelines",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "임상영양",
+        "영양"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C257",
-      "title_ko": "EUSOMA position paper on quality indicators for breast cancer care",
+      "title_ko": "유방암 — EUSOMA position paper on quality indicators for breast cancer care",
       "title_en": "EUSOMA position paper on quality indicators for breast cancer care",
       "society": {
         "code": "eusoma",
@@ -15763,13 +16656,16 @@
       "official_url": "https://www.eusoma.org/",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "유방암",
+        "breast cancer"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C258",
-      "title_ko": "EUSOMA-ESO position on breast cancer screening with MRI",
+      "title_ko": "유방암 — EUSOMA-ESO position on breast cancer screening with MRI",
       "title_en": "EUSOMA-ESO position on breast cancer screening with MRI",
       "society": {
         "code": "eusoma",
@@ -15783,13 +16679,16 @@
       "official_url": "https://www.eusoma.org/",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "유방암",
+        "breast cancer"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C259",
-      "title_ko": "EUSOMA recommendations on management of male breast cancer",
+      "title_ko": "유방암 — EUSOMA recommendations on management of male breast cancer",
       "title_en": "EUSOMA recommendations on management of male breast cancer",
       "society": {
         "code": "eusoma",
@@ -15803,13 +16702,16 @@
       "official_url": "https://www.eusoma.org/",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "유방암",
+        "breast cancer"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C260",
-      "title_ko": "ESGAR consensus on rectal cancer MRI staging and restaging",
+      "title_ko": "영상의학 — ESGAR consensus on rectal cancer MRI staging and restaging",
       "title_en": "ESGAR consensus on rectal cancer MRI staging and restaging",
       "society": {
         "code": "esgar",
@@ -15823,13 +16725,16 @@
       "official_url": "https://www.esgar.org/",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "영상의학",
+        "imaging"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C261",
-      "title_ko": "ESGAR/ESPR consensus on CT colonography",
+      "title_ko": "영상의학 — ESGAR/ESPR consensus on CT colonography",
       "title_en": "ESGAR/ESPR consensus on CT colonography",
       "society": {
         "code": "esgar",
@@ -15843,13 +16748,16 @@
       "official_url": "https://www.esgar.org/",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "영상의학",
+        "imaging"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C262",
-      "title_ko": "ESGAR-EASL consensus on imaging of focal liver lesions",
+      "title_ko": "영상의학 — ESGAR-EASL consensus on imaging of focal liver lesions",
       "title_en": "ESGAR-EASL consensus on imaging of focal liver lesions",
       "society": {
         "code": "esgar",
@@ -15863,13 +16771,16 @@
       "official_url": "https://www.esgar.org/",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "영상의학",
+        "imaging"
+      ]
     },
     {
       "region": "eu",
       "license_type": "UNKNOWN",
       "id": "C263",
-      "title_ko": "ESTRO-ACROP consensus on target volume delineation in early breast cancer",
+      "title_ko": "유방암 — ESTRO-ACROP consensus on target volume delineation in early breast cancer",
       "title_en": "ESTRO-ACROP consensus on target volume delineation in early breast cancer",
       "society": {
         "code": "estro",
@@ -15883,13 +16794,16 @@
       "official_url": "https://www.estro.org/About/Newsroom/News/Guidelines",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": []
+      "keywords_ko": [
+        "유방암",
+        "breast cancer"
+      ]
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C264",
-      "title_ko": "急性冠症候群ガイドライン",
+      "title_ko": "급성관상동맥증후군 — Acute Coronary Syndrome",
       "title_en": "Acute Coronary Syndrome",
       "society": {
         "code": "jcs",
@@ -15903,14 +16817,19 @@
       "official_url": "https://j-circ.or.jp/guideline/pdf/JCS2018_kimura_nakamura.pdf",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "급성관상동맥증후군",
+        "ACS",
+        "심근경색",
+        "JCS 일본순환기학회"
+      ],
       "title_ja": "急性冠症候群ガイドライン"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C265",
-      "title_ko": "慢性冠動脈疾患診断ガイドライン",
+      "title_ko": "만성 관상동맥질환 — Diagnosis of Chronic Coronary Heart Diseases",
       "title_en": "Diagnosis of Chronic Coronary Heart Diseases",
       "society": {
         "code": "jcs",
@@ -15924,15 +16843,20 @@
       "official_url": "https://j-circ.or.jp/guideline/",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "만성관상동맥질환",
+        "협심증",
+        "허혈성심질환",
+        "JCS 일본순환기학회"
+      ],
       "title_ja": "慢性冠動脈疾患診断ガイドライン"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C266",
-      "title_ko": "高血圧治療ガイドライン2019",
-      "title_en": "| J-NEW-016 | 高血圧管理・治療ガイドライン2025 | JSH 2025 Hypertension Management Update",
+      "title_ko": "고혈압 — JSH 2025 Hypertension Management Update",
+      "title_en": "JSH 2025 Hypertension Management Update",
       "society": {
         "code": "j-new-016",
         "name_ko": "J-NEW-016",
@@ -15945,15 +16869,19 @@
       "official_url": "https://jpnsh.jp/guideline.html",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "고혈압",
+        "혈압",
+        "HTN"
+      ],
       "title_ja": "高血圧治療ガイドライン2019"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C267",
-      "title_ko": "動脈硬化性疾患予防ガイドライン2022年版",
-      "title_en": "| J-NEW-018 | 家族性高コレステロール血症診療ガイドライン2022 | JAS 2022 Familial Hypercholesterolemia",
+      "title_ko": "가족성 고콜레스테롤혈증 — JAS 2022 Familial Hypercholesterolemia",
+      "title_en": "JAS 2022 Familial Hypercholesterolemia",
       "society": {
         "code": "j-new-018",
         "name_ko": "J-NEW-018",
@@ -15966,15 +16894,18 @@
       "official_url": "https://j-athero.org/jp/",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "가족성고콜레스테롤혈증",
+        "FH"
+      ],
       "title_ja": "動脈硬化性疾患予防ガイドライン2022年版"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C268",
-      "title_ko": "糖尿病診療ガイドライン2024",
-      "title_en": "| J-NEW-021 | 糖尿病治療ガイド2024-2025 | JDS Treatment Guide 2024-2025 (pocket)",
+      "title_ko": "당뇨병 치료 — JDS Treatment Guide 2024-2025 (pocket)",
+      "title_en": "JDS Treatment Guide 2024-2025 (pocket)",
       "society": {
         "code": "j-new-021",
         "name_ko": "J-NEW-021",
@@ -15987,15 +16918,19 @@
       "official_url": "https://jds.or.jp/",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "당뇨병",
+        "당뇨",
+        "치료"
+      ],
       "title_ja": "糖尿病診療ガイドライン2024"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C269",
-      "title_ko": "1型糖尿病診療ガイド",
-      "title_en": "| J-NEW-023 | 妊娠と糖尿病診療ガイド | JDS Diabetes in Pregnancy / GDM",
+      "title_ko": "임신성 당뇨병 — JDS Diabetes in Pregnancy / GDM",
+      "title_en": "JDS Diabetes in Pregnancy / GDM",
       "society": {
         "code": "j-new-023",
         "name_ko": "J-NEW-023",
@@ -16008,15 +16943,19 @@
       "official_url": "https://jds.or.jp/",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "임신성당뇨",
+        "GDM",
+        "당뇨"
+      ],
       "title_ja": "1型糖尿病診療ガイド"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C270",
-      "title_ko": "糖尿病性ケトアシドーシス診療指針",
-      "title_en": "| J-NEW-025 | 高齢者糖尿病診療ガイドライン2023 | JGS/JDS Elderly Diabetes 2023",
+      "title_ko": "당뇨병 — JGS/JDS Elderly Diabetes 2023",
+      "title_en": "JGS/JDS Elderly Diabetes 2023",
       "society": {
         "code": "j-new-025",
         "name_ko": "J-NEW-025",
@@ -16029,15 +16968,19 @@
       "official_url": "https://jds.or.jp/",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "당뇨",
+        "당뇨병",
+        "DM"
+      ],
       "title_ja": "糖尿病性ケトアシドーシス診療指針"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C271",
-      "title_ko": "甲状腺機能低下症診療ガイドライン",
-      "title_en": "| J-NEW-027 | バセドウ病治療ガイドライン2019 | JTA/JES Graves' Disease 2019",
+      "title_ko": "당뇨병 치료 — JTA/JES Graves' Disease 2019",
+      "title_en": "JTA/JES Graves' Disease 2019",
       "society": {
         "code": "j-new-027",
         "name_ko": "J-NEW-027",
@@ -16050,15 +16993,19 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "당뇨병",
+        "당뇨",
+        "치료"
+      ],
       "title_ja": "甲状腺機能低下症診療ガイドライン"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C272",
-      "title_ko": "原発性アルドステロン症診療ガイドライン2021",
-      "title_en": "| J-NEW-030 | 下垂体腫瘍診療ガイドライン | JES Pituitary Tumor Guideline",
+      "title_ko": "뇌하수체 종양 — JES Pituitary Tumor Guideline",
+      "title_en": "JES Pituitary Tumor Guideline",
       "society": {
         "code": "j-new-030",
         "name_ko": "J-NEW-030",
@@ -16071,15 +17018,17 @@
       "official_url": "https://URL: `j-endo.jp/modules/guideline/`. `keywords_ko`: 갑상선기능저하, 그레이브스병, 부신우연종, 원발성알도스테론증, 뇌하수체종양.\n\n---\n\n## §3 — Gastroenterology / Hepatology\n\n### JSGE (Japanese Society of Gastroenterology) — `jsge.or.jp/guideline/`",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "뇌하수체종양"
+      ],
       "title_ja": "原発性アルドステロン症診療ガイドライン2021"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C273",
-      "title_ko": "胃食道逆流症（GERD）診療ガイドライン2021",
-      "title_en": "| J-NEW-032 | 消化性潰瘍診療ガイドライン2020 | JSGE Peptic Ulcer 2020",
+      "title_ko": "소화성궤양 — JSGE Peptic Ulcer 2020",
+      "title_en": "JSGE Peptic Ulcer 2020",
       "society": {
         "code": "j-new-032",
         "name_ko": "J-NEW-032",
@@ -16092,15 +17041,18 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "소화성궤양",
+        "PUD"
+      ],
       "title_ja": "胃食道逆流症（GERD）診療ガイドライン2021"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C274",
-      "title_ko": "過敏性腸症候群（IBS）診療ガイドライン2020",
-      "title_en": "| J-NEW-035 | 慢性便秘症診療ガイドライン2023 | JSGE Chronic Constipation 2023",
+      "title_ko": "만성 변비 — JSGE Chronic Constipation 2023",
+      "title_en": "JSGE Chronic Constipation 2023",
       "society": {
         "code": "j-new-035",
         "name_ko": "J-NEW-035",
@@ -16113,15 +17065,18 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "변비",
+        "constipation"
+      ],
       "title_ja": "過敏性腸症候群（IBS）診療ガイドライン2020"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C275",
-      "title_ko": "肝硬変診療ガイドライン2020",
-      "title_en": "| J-NEW-038 | 急性膵炎診療ガイドライン2021 | JSGE/JPN Acute Pancreatitis 2021",
+      "title_ko": "췌장염 — JSGE/JPN Acute Pancreatitis 2021",
+      "title_en": "JSGE/JPN Acute Pancreatitis 2021",
       "society": {
         "code": "j-new-038",
         "name_ko": "J-NEW-038",
@@ -16134,15 +17089,18 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "췌장염",
+        "pancreatitis"
+      ],
       "title_ja": "肝硬変診療ガイドライン2020"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C276",
-      "title_ko": "大腸ポリープ診療ガイドライン2020",
-      "title_en": "| J-NEW-041 | クローン病診療ガイドライン | JSGE Crohn's Disease",
+      "title_ko": "염증성 장질환 — JSGE Crohn's Disease",
+      "title_en": "JSGE Crohn's Disease",
       "society": {
         "code": "j-new-041",
         "name_ko": "J-NEW-041",
@@ -16155,15 +17113,20 @@
       "official_url": "https://`keywords_ko`: GERD, 소화성궤양, 염증성장질환, 과민성장증후군, 만성변비, 기능성소화불량, 간경변, 췌장염, 대장폴립, 크론병.\n\n### JSH-Hep (Japan Society of Hepatology) — `jsh.or.jp/medical/guidelines/`",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "염증성장질환",
+        "IBD",
+        "크론병",
+        "궤양성대장염"
+      ],
       "title_ja": "大腸ポリープ診療ガイドライン2020"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C277",
-      "title_ko": "肝細胞癌診療ガイドライン2021年版",
-      "title_en": "| J-NEW-043 | B型肝炎治療ガイドライン（第4版） | JSH HBV Treatment Guideline v4",
+      "title_ko": "B형 간염 — JSH HBV Treatment Guideline v4",
+      "title_en": "JSH HBV Treatment Guideline v4",
       "society": {
         "code": "j-new-043",
         "name_ko": "J-NEW-043",
@@ -16176,15 +17139,18 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "B형간염",
+        "HBV"
+      ],
       "title_ja": "肝細胞癌診療ガイドライン2021年版"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C278",
-      "title_ko": "NAFLD/NASH診療ガイドライン2020",
-      "title_en": "| J-NEW-046 | 自己免疫性肝炎診療ガイドライン | JSH Autoimmune Hepatitis",
+      "title_ko": "비알코올성 지방간 — JSH Autoimmune Hepatitis",
+      "title_en": "JSH Autoimmune Hepatitis",
       "society": {
         "code": "j-new-046",
         "name_ko": "J-NEW-046",
@@ -16197,15 +17163,18 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "NAFLD",
+        "지방간"
+      ],
       "title_ja": "NAFLD/NASH診療ガイドライン2020"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C279",
-      "title_ko": "喘息予防・管理ガイドライン2024",
-      "title_en": "| J-NEW-049 | COPD（慢性閉塞性肺疾患）診断と治療のためのガイドライン第6版 | JRS COPD Guideline 6th ed",
+      "title_ko": "만성폐쇄성폐질환 — COPD 6 | JRS COPD Guideline 6th ed",
+      "title_en": "COPD 6 | JRS COPD Guideline 6th ed",
       "society": {
         "code": "j-new-049",
         "name_ko": "J-NEW-049",
@@ -16218,15 +17187,18 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "COPD",
+        "만성폐쇄성폐질환"
+      ],
       "title_ja": "喘息予防・管理ガイドライン2024"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C280",
-      "title_ko": "成人肺炎診療ガイドライン2024",
-      "title_en": "| J-NEW-052 | サルコイドーシス診療の手引き | JRS/Japan Sarcoidosis Society Manual",
+      "title_ko": "사르코이드증 — JRS/Japan Sarcoidosis Society Manual",
+      "title_en": "JRS/Japan Sarcoidosis Society Manual",
       "society": {
         "code": "j-new-052",
         "name_ko": "J-NEW-052",
@@ -16239,15 +17211,18 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "사르코이드증",
+        "sarcoidosis"
+      ],
       "title_ja": "成人肺炎診療ガイドライン2024"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C281",
-      "title_ko": "咳嗽・喀痰の診療ガイドライン2019",
-      "title_en": "| J-NEW-055 | 結核診療ガイド | Japan Tuberculosis Practice Guide",
+      "title_ko": "결핵 — Japan Tuberculosis Practice Guide",
+      "title_en": "Japan Tuberculosis Practice Guide",
       "society": {
         "code": "j-new-055",
         "name_ko": "J-NEW-055",
@@ -16260,15 +17235,18 @@
       "official_url": "https://`keywords_ko`: 천식, 만성폐쇄성폐질환, 특발성간질성폐렴, IPF, 폐렴, 사르코이드증, 폐고혈압, 기침, 결핵.\n\n### JLCS (Japan Lung Cancer Society) — `haigan.gr.jp/guideline/`",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "결핵",
+        "TB"
+      ],
       "title_ja": "咳嗽・喀痰の診療ガイドライン2019"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C282",
-      "title_ko": "肺癌診療ガイドライン2024年版",
-      "title_en": "| J-NEW-057 | 悪性胸膜中皮腫診療ガイドライン | JLCS Malignant Pleural Mesothelioma",
+      "title_ko": "중피종 — JLCS Malignant Pleural Mesothelioma",
+      "title_en": "JLCS Malignant Pleural Mesothelioma",
       "society": {
         "code": "j-new-057",
         "name_ko": "J-NEW-057",
@@ -16281,15 +17259,18 @@
       "official_url": "https://`keywords_ko`: 폐암, 비소세포폐암, 소세포폐암, 흉막중피종.\n\n---\n\n## §5 — Neurology / Stroke / Neurosurgery\n\n### JSN-Neuro (Japanese Society of Neurology) — `neurology-jp.org/guidelinem/`",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "중피종",
+        "mesothelioma"
+      ],
       "title_ja": "肺癌診療ガイドライン2024年版"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C283",
-      "title_ko": "てんかん診療ガイドライン2018（追補2022）",
-      "title_en": "| J-NEW-059 | 認知症疾患診療ガイドライン2017 (改訂版2024) | JSN Dementia Guideline (2024 rev)",
+      "title_ko": "치매 — JSN Dementia Guideline (2024 rev)",
+      "title_en": "JSN Dementia Guideline (2024 rev)",
       "society": {
         "code": "j-new-059",
         "name_ko": "J-NEW-059",
@@ -16302,15 +17283,19 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "치매",
+        "알츠하이머",
+        "dementia"
+      ],
       "title_ja": "てんかん診療ガイドライン2018（追補2022）"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C284",
-      "title_ko": "多発性硬化症・視神経脊髄炎スペクトラム診療ガイドライン2023",
-      "title_en": "| J-NEW-062 | 筋萎縮性側索硬化症（ALS）診療ガイドライン2023 | JSN ALS Guideline 2023",
+      "title_ko": "근위축성 측삭경화증 — ALS 2023 | JSN ALS Guideline 2023",
+      "title_en": "ALS 2023 | JSN ALS Guideline 2023",
       "society": {
         "code": "j-new-062",
         "name_ko": "J-NEW-062",
@@ -16323,15 +17308,18 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "ALS",
+        "루게릭병"
+      ],
       "title_ja": "多発性硬化症・視神経脊髄炎スペクトラム診療ガイドライン2023"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C285",
-      "title_ko": "重症筋無力症診療ガイドライン2022",
-      "title_en": "| J-NEW-065 | 慢性頭痛診療ガイドライン2021 | JSN/JHS Chronic Headache 2021",
+      "title_ko": "편두통 — JSN/JHS Chronic Headache 2021",
+      "title_en": "JSN/JHS Chronic Headache 2021",
       "society": {
         "code": "j-new-065",
         "name_ko": "J-NEW-065",
@@ -16344,15 +17332,19 @@
       "official_url": "https://`keywords_ko`: 일본신경학회, 뇌전증, 치매, 파킨슨병, 다발성경화증, 시신경척수염, ALS, 말초신경병증, 중증근무력증, 두통.\n\n### JES-Stroke (Japan Stroke Society) — `jsts.gr.jp/guideline/`",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "편두통",
+        "두통",
+        "migraine"
+      ],
       "title_ja": "重症筋無力症診療ガイドライン2022"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C286",
-      "title_ko": "脳卒中治療ガイドライン2021（改訂2023）",
-      "title_en": "| J-NEW-067 | rt-PA（アルテプラーゼ）静注療法適正治療指針第三版 | JSS rt-PA Alteplase Indication v3",
+      "title_ko": "tPA 정맥내 혈전용해 — rt-PA | JSS rt-PA Alteplase Indication v3",
+      "title_en": "rt-PA | JSS rt-PA Alteplase Indication v3",
       "society": {
         "code": "j-new-067",
         "name_ko": "J-NEW-067",
@@ -16365,15 +17357,19 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "tPA",
+        "alteplase",
+        "혈전용해"
+      ],
       "title_ja": "脳卒中治療ガイドライン2021（改訂2023）"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C287",
-      "title_ko": "脳腫瘍診療ガイドライン2024",
-      "title_en": "| J-NEW-070 | 未破裂脳動脈瘤診療ガイドライン | JNS Unruptured Cerebral Aneurysm",
+      "title_ko": "뇌동맥류 / 지주막하출혈 — JNS Unruptured Cerebral Aneurysm",
+      "title_en": "JNS Unruptured Cerebral Aneurysm",
       "society": {
         "code": "j-new-070",
         "name_ko": "J-NEW-070",
@@ -16386,15 +17382,19 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "뇌동맥류",
+        "SAH",
+        "지주막하출혈"
+      ],
       "title_ja": "脳腫瘍診療ガイドライン2024"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C288",
-      "title_ko": "発熱性好中球減少症（FN）診療ガイドライン改訂第3版",
-      "title_en": "| J-NEW-074 | 制吐薬適正使用ガイドライン第3版 | JSMO Antiemetics Guideline v3",
+      "title_ko": "항구토제 — JSMO Antiemetics Guideline v3",
+      "title_en": "JSMO Antiemetics Guideline v3",
       "society": {
         "code": "j-new-074",
         "name_ko": "J-NEW-074",
@@ -16407,15 +17407,18 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "항구토제",
+        "antiemetic"
+      ],
       "title_ja": "発熱性好中球減少症（FN）診療ガイドライン改訂第3版"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C289",
-      "title_ko": "乳癌診療ガイドライン2022年版 (Web版常時更新)",
-      "title_en": "| J-NEW-078 | 遺伝性乳癌卵巣癌（HBOC）診療ガイドライン | JBCS HBOC Guideline",
+      "title_ko": "유전성 유방난소암 — HBOC | JBCS HBOC Guideline",
+      "title_en": "HBOC | JBCS HBOC Guideline",
       "society": {
         "code": "j-new-078",
         "name_ko": "J-NEW-078",
@@ -16428,15 +17431,18 @@
       "official_url": "https://### JGCA (Japanese Gastric Cancer Association) — `jgca.jp/guideline/`",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "HBOC",
+        "유전성유방난소암"
+      ],
       "title_ja": "乳癌診療ガイドライン2022年版 (Web版常時更新)"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C290",
-      "title_ko": "胃癌治療ガイドライン医師用第6版",
-      "title_en": "| J-NEW-080 | 胃癌取扱い規約第15版 | JGCA Gastric Cancer Classification v15",
+      "title_ko": "위암 — JGCA Gastric Cancer Classification v15",
+      "title_en": "JGCA Gastric Cancer Classification v15",
       "society": {
         "code": "j-new-080",
         "name_ko": "J-NEW-080",
@@ -16449,15 +17455,18 @@
       "official_url": "https://### JSCCR (大腸癌研究会) — `jsccr.jp/guideline/`",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "위암",
+        "gastric cancer"
+      ],
       "title_ja": "胃癌治療ガイドライン医師用第6版"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C291",
-      "title_ko": "大腸癌治療ガイドライン医師用2024年版",
-      "title_en": "| J-NEW-082 | 遺伝性大腸癌診療ガイドライン2024年版 | JSCCR Hereditary Colorectal Cancer 2024",
+      "title_ko": "대장암 — JSCCR Hereditary Colorectal Cancer 2024",
+      "title_en": "JSCCR Hereditary Colorectal Cancer 2024",
       "society": {
         "code": "j-new-082",
         "name_ko": "J-NEW-082",
@@ -16470,15 +17479,19 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "대장암",
+        "CRC",
+        "colorectal"
+      ],
       "title_ja": "大腸癌治療ガイドライン医師用2024年版"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C292",
-      "title_ko": "肝癌診療ガイドライン2021 (Evidence-based)",
-      "title_en": "| J-NEW-085 | 膵癌診療ガイドライン2022年版 | JPS Pancreatic Cancer 2022",
+      "title_ko": "췌장암 — JPS Pancreatic Cancer 2022",
+      "title_en": "JPS Pancreatic Cancer 2022",
       "society": {
         "code": "j-new-085",
         "name_ko": "J-NEW-085",
@@ -16491,15 +17504,17 @@
       "official_url": "https://日本膵臓学会",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "췌장암"
+      ],
       "title_ja": "肝癌診療ガイドライン2021 (Evidence-based)"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C293",
-      "title_ko": "胆道癌診療ガイドライン第3版",
-      "title_en": "| J-NEW-087 | 食道癌診療ガイドライン2022年版 | JES-Eso Esophageal Cancer 2022",
+      "title_ko": "식도암 — JES-Eso Esophageal Cancer 2022",
+      "title_en": "JES-Eso Esophageal Cancer 2022",
       "society": {
         "code": "j-new-087",
         "name_ko": "J-NEW-087",
@@ -16512,15 +17527,17 @@
       "official_url": "https://日本食道学会",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "식도암"
+      ],
       "title_ja": "胆道癌診療ガイドライン第3版"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C294",
-      "title_ko": "腎癌診療ガイドライン2017年版＋追補",
-      "title_en": "| J-NEW-089 | 前立腺癌診療ガイドライン2023年版 | JUA Prostate Cancer 2023",
+      "title_ko": "전립선암 — JUA Prostate Cancer 2023",
+      "title_en": "JUA Prostate Cancer 2023",
       "society": {
         "code": "j-new-089",
         "name_ko": "J-NEW-089",
@@ -16533,15 +17550,18 @@
       "official_url": "https://日本泌尿器科学会",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "전립선암",
+        "prostate cancer"
+      ],
       "title_ja": "腎癌診療ガイドライン2017年版＋追補"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C295",
-      "title_ko": "膀胱癌診療ガイドライン2019年版",
-      "title_en": "| J-NEW-091 | 子宮頸癌治療ガイドライン2022年版 | JSGO Cervical Cancer 2022",
+      "title_ko": "자궁경부암 — JSGO Cervical Cancer 2022",
+      "title_en": "JSGO Cervical Cancer 2022",
       "society": {
         "code": "j-new-091",
         "name_ko": "J-NEW-091",
@@ -16554,15 +17574,17 @@
       "official_url": "https://日本婦人科腫瘍学会",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "자궁경부암"
+      ],
       "title_ja": "膀胱癌診療ガイドライン2019年版"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C296",
-      "title_ko": "子宮体癌治療ガイドライン2023年版",
-      "title_en": "| J-NEW-093 | 卵巣癌・卵管癌・腹膜癌治療ガイドライン2020年版 | JSGO Ovarian/Fallopian/Peritoneal 2020",
+      "title_ko": "난소암 — JSGO Ovarian/Fallopian/Peritoneal 2020",
+      "title_en": "JSGO Ovarian/Fallopian/Peritoneal 2020",
       "society": {
         "code": "j-new-093",
         "name_ko": "J-NEW-093",
@@ -16575,15 +17597,17 @@
       "official_url": "https://日本婦人科腫瘍学会",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "난소암"
+      ],
       "title_ja": "子宮体癌治療ガイドライン2023年版"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C297",
-      "title_ko": "エビデンスに基づくCKD診療ガイドライン2023",
-      "title_en": "| J-NEW-095 | 急性腎障害（AKI）診療ガイドライン | JSN Acute Kidney Injury",
+      "title_ko": "급성신손상 — AKI | JSN Acute Kidney Injury",
+      "title_en": "AKI | JSN Acute Kidney Injury",
       "society": {
         "code": "j-new-095",
         "name_ko": "J-NEW-095",
@@ -16596,15 +17620,18 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "AKI",
+        "급성신손상"
+      ],
       "title_ja": "エビデンスに基づくCKD診療ガイドライン2023"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C298",
-      "title_ko": "IgA腎症診療ガイドライン2020",
-      "title_en": "| J-NEW-098 | ネフローゼ症候群診療ガイドライン2020 | JSN Nephrotic Syndrome 2020",
+      "title_ko": "신증후군 — JSN Nephrotic Syndrome 2020",
+      "title_en": "JSN Nephrotic Syndrome 2020",
       "society": {
         "code": "j-new-098",
         "name_ko": "J-NEW-098",
@@ -16617,15 +17644,18 @@
       "official_url": "https://### JSDT (Japanese Society for Dialysis Therapy) — `jsdt.or.jp/guideline/`",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "신증후군",
+        "nephrotic"
+      ],
       "title_ja": "IgA腎症診療ガイドライン2020"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C299",
-      "title_ko": "維持血液透析ガイドライン：血液透析処方",
-      "title_en": "| J-NEW-100 | 慢性腎臓病患者における腎性貧血治療のガイドライン2015 | JSDT Renal Anemia in CKD 2015",
+      "title_ko": "만성신장병 — JSDT Renal Anemia in CKD 2015",
+      "title_en": "JSDT Renal Anemia in CKD 2015",
       "society": {
         "code": "j-new-100",
         "name_ko": "J-NEW-100",
@@ -16638,15 +17668,18 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "CKD",
+        "만성신장병"
+      ],
       "title_ja": "維持血液透析ガイドライン：血液透析処方"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C300",
-      "title_ko": "JAID/JSC感染症治療ガイド2023",
-      "title_en": "| J-NEW-104 | 敗血症診療ガイドライン2024 (J-SSCG 2024) | Japan Sepsis Campaign Guidelines 2024",
+      "title_ko": "패혈증 — 2024 J-SSCG 2024 | Japan Sepsis Campaign Guidelines 2024",
+      "title_en": "2024 J-SSCG 2024 | Japan Sepsis Campaign Guidelines 2024",
       "society": {
         "code": "j-new-104",
         "name_ko": "J-NEW-104",
@@ -16659,15 +17692,19 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "패혈증",
+        "sepsis",
+        "패혈성쇼크"
+      ],
       "title_ja": "JAID/JSC感染症治療ガイド2023"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C301",
-      "title_ko": "COVID-19診療の手引き第10.1版",
-      "title_en": "| J-NEW-107 | インフルエンザ抗ウイルス薬適正使用の手引き | JAID Influenza Antiviral Manual",
+      "title_ko": "인플루엔자 — JAID Influenza Antiviral Manual",
+      "title_en": "JAID Influenza Antiviral Manual",
       "society": {
         "code": "j-new-107",
         "name_ko": "J-NEW-107",
@@ -16680,15 +17717,19 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "인플루엔자",
+        "독감",
+        "influenza"
+      ],
       "title_ja": "COVID-19診療の手引き第10.1版"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C302",
-      "title_ko": "小児呼吸器感染症診療ガイドライン2022",
-      "title_en": "| J-NEW-110 | 小児急性中耳炎診療ガイドライン2024 | JSPID Pediatric Acute Otitis Media 2024",
+      "title_ko": "중이염 — JSPID Pediatric Acute Otitis Media 2024",
+      "title_en": "JSPID Pediatric Acute Otitis Media 2024",
       "society": {
         "code": "j-new-110",
         "name_ko": "J-NEW-110",
@@ -16701,15 +17742,18 @@
       "official_url": "https://`keywords_ko`: 감염증치료, 패혈증, J-SSCG, CRBSI, COVID-19, 인플루엔자, HIV, 소아호흡기감염, 소아중이염.\n\n---\n\n## §9 — Pediatrics / Obstetrics / Gynecology\n\n### JPS (Japan Pediatric Society) — `jpeds.or.jp/modules/guidelines/`",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "중이염",
+        "otitis media"
+      ],
       "title_ja": "小児呼吸器感染症診療ガイドライン2022"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C303",
-      "title_ko": "小児喘息治療・管理ガイドライン2023",
-      "title_en": "| J-NEW-112 | 小児食物アレルギー診療ガイドライン2021 | JSPACI Pediatric Food Allergy 2021",
+      "title_ko": "식품 알레르기 — JSPACI Pediatric Food Allergy 2021",
+      "title_en": "JSPACI Pediatric Food Allergy 2021",
       "society": {
         "code": "j-new-112",
         "name_ko": "J-NEW-112",
@@ -16722,15 +17766,18 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "식품알레르기",
+        "food allergy"
+      ],
       "title_ja": "小児喘息治療・管理ガイドライン2023"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C304",
-      "title_ko": "川崎病診断の手引き改訂第6版",
-      "title_en": "| J-NEW-115 | 川崎病急性期治療のガイドライン2020 | JCS/JSPC Kawasaki Disease Acute Treatment 2020",
+      "title_ko": "가와사키병 — JCS/JSPC Kawasaki Disease Acute Treatment 2020",
+      "title_en": "JCS/JSPC Kawasaki Disease Acute Treatment 2020",
       "society": {
         "code": "j-new-115",
         "name_ko": "J-NEW-115",
@@ -16743,15 +17790,18 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "가와사키병",
+        "kawasaki"
+      ],
       "title_ja": "川崎病診断の手引き改訂第6版"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C305",
-      "title_ko": "産婦人科診療ガイドライン－産科編2023",
-      "title_en": "| J-NEW-118 | 産婦人科診療ガイドライン－婦人科外来編2023 | JSOG Outpatient Gynecology 2023",
+      "title_ko": "부인과 외래 — JSOG Outpatient Gynecology 2023",
+      "title_en": "JSOG Outpatient Gynecology 2023",
       "society": {
         "code": "j-new-118",
         "name_ko": "J-NEW-118",
@@ -16764,15 +17814,18 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "부인과",
+        "산부인과"
+      ],
       "title_ja": "産婦人科診療ガイドライン－産科編2023"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C306",
-      "title_ko": "腰痛診療ガイドライン2019改訂第2版",
-      "title_en": "| J-NEW-122 | 変形性膝関節症診療ガイドライン | JOA Knee Osteoarthritis",
+      "title_ko": "골관절염 — JOA Knee Osteoarthritis",
+      "title_en": "JOA Knee Osteoarthritis",
       "society": {
         "code": "j-new-122",
         "name_ko": "J-NEW-122",
@@ -16785,15 +17838,18 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "골관절염",
+        "osteoarthritis"
+      ],
       "title_ja": "腰痛診療ガイドライン2019改訂第2版"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C307",
-      "title_ko": "頚椎症性脊髄症診療ガイドライン2020",
-      "title_en": "| J-NEW-125 | 骨粗鬆症の予防と治療ガイドライン2015年版（2024追補） | JOA/JSBMR Osteoporosis Prevention & Treatment",
+      "title_ko": "골다공증 — JOA/JSBMR Osteoporosis Prevention & Treatment",
+      "title_en": "JOA/JSBMR Osteoporosis Prevention & Treatment",
       "society": {
         "code": "j-new-125",
         "name_ko": "J-NEW-125",
@@ -16806,15 +17862,18 @@
       "official_url": "https://### JCR (Japan College of Rheumatology) — `ryumachi-jp.com/publication/guideline/`",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "골다공증",
+        "osteoporosis"
+      ],
       "title_ja": "頚椎症性脊髄症診療ガイドライン2020"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C308",
-      "title_ko": "関節リウマチ診療ガイドライン2024",
-      "title_en": "| J-NEW-127 | 全身性エリテマトーデス（SLE）診療ガイドライン2019 | JCR SLE 2019",
+      "title_ko": "전신홍반루푸스 — SLE 2019 | JCR SLE 2019",
+      "title_en": "SLE 2019 | JCR SLE 2019",
       "society": {
         "code": "j-new-127",
         "name_ko": "J-NEW-127",
@@ -16827,15 +17886,18 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "루푸스",
+        "SLE"
+      ],
       "title_ja": "関節リウマチ診療ガイドライン2024"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C309",
-      "title_ko": "アトピー性皮膚炎診療ガイドライン2024",
-      "title_en": "| J-NEW-131 | 尋常性乾癬・乾癬性関節炎の生物学的製剤使用ガイダンス | JDA Psoriasis Biologics Guidance",
+      "title_ko": "건선 — JDA Psoriasis Biologics Guidance",
+      "title_en": "JDA Psoriasis Biologics Guidance",
       "society": {
         "code": "j-new-131",
         "name_ko": "J-NEW-131",
@@ -16848,15 +17910,18 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "건선",
+        "psoriasis"
+      ],
       "title_ja": "アトピー性皮膚炎診療ガイドライン2024"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C310",
-      "title_ko": "皮膚悪性腫瘍ガイドライン第3版",
-      "title_en": "| J-NEW-134 | 帯状疱疹診療ガイドライン | JDA Herpes Zoster",
+      "title_ko": "대상포진 — JDA Herpes Zoster",
+      "title_en": "JDA Herpes Zoster",
       "society": {
         "code": "j-new-134",
         "name_ko": "J-NEW-134",
@@ -16869,15 +17934,18 @@
       "official_url": "https://`keywords_ko`: 요통, 무릎관절증, 고관절골절, 경추증, 골다공증, 류마티스관절염, SLE, 전신경화증, 혈관염, 아토피피부염, 건선, 두드러기, 피부암, 대상포진.\n\n---\n\n## §11 — Anesthesia / Critical Care / Pain\n\n### JSA (Japanese Society of Anesthesiologists) — `anesth.or.jp/users/person/guide_line/`",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "대상포진",
+        "herpes zoster"
+      ],
       "title_ja": "皮膚悪性腫瘍ガイドライン第3版"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C311",
-      "title_ko": "気道管理ガイドライン2014（追補2024）",
-      "title_en": "| J-NEW-136 | 局所麻酔薬中毒（LAST）への対応 | JSA Local Anesthetic Systemic Toxicity",
+      "title_ko": "국소마취제 전신독성 — LAST | JSA Local Anesthetic Systemic Toxicity",
+      "title_en": "LAST | JSA Local Anesthetic Systemic Toxicity",
       "society": {
         "code": "j-new-136",
         "name_ko": "J-NEW-136",
@@ -16890,15 +17958,18 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "LAST",
+        "국소마취제독성"
+      ],
       "title_ja": "気道管理ガイドライン2014（追補2024）"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C312",
-      "title_ko": "統合失調症薬物治療ガイドライン2022",
-      "title_en": "| J-NEW-140 | 大うつ病性障害治療ガイドライン2024 | JSPN Major Depressive Disorder 2024",
+      "title_ko": "당뇨병 치료 — JSPN Major Depressive Disorder 2024",
+      "title_en": "JSPN Major Depressive Disorder 2024",
       "society": {
         "code": "j-new-140",
         "name_ko": "J-NEW-140",
@@ -16911,15 +17982,19 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "당뇨병",
+        "당뇨",
+        "치료"
+      ],
       "title_ja": "統合失調症薬物治療ガイドライン2022"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C313",
-      "title_ko": "プライマリ・ケアにおけるかぜ症候群診療ガイド",
-      "title_en": "| J-NEW-144 | 高齢者の安全な薬物療法ガイドライン2015 | JGS Safe Pharmacotherapy in Elderly",
+      "title_ko": "노인 의학 — JGS Safe Pharmacotherapy in Elderly",
+      "title_en": "JGS Safe Pharmacotherapy in Elderly",
       "society": {
         "code": "j-new-144",
         "name_ko": "J-NEW-144",
@@ -16932,15 +18007,18 @@
       "official_url": "https://### JARM (Rehabilitation) — `jarm.or.jp/document/guideline.html`",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "노인",
+        "geriatric"
+      ],
       "title_ja": "プライマリ・ケアにおけるかぜ症候群診療ガイド"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C314",
-      "title_ko": "脳卒中リハビリテーション診療ガイドライン2021",
-      "title_en": "| J-NEW-146 | 嚥下障害診療ガイドライン | JARM Dysphagia Guideline",
+      "title_ko": "연하장애 — JARM Dysphagia Guideline",
+      "title_en": "JARM Dysphagia Guideline",
       "society": {
         "code": "j-new-146",
         "name_ko": "J-NEW-146",
@@ -16953,15 +18031,18 @@
       "official_url": "https://### JRS-Rad (Japan Radiological Society) — `radiology.jp`",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "연하장애",
+        "dysphagia"
+      ],
       "title_ja": "脳卒中リハビリテーション診療ガイドライン2021"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C315",
-      "title_ko": "画像診断ガイドライン2021年版",
-      "title_en": "| J-NEW-148 | IVR（インターベンショナルラジオロジー）診療ガイドライン | JSIR IVR Guideline",
+      "title_ko": "영상중재시술 — IVR | JSIR IVR Guideline",
+      "title_en": "IVR | JSIR IVR Guideline",
       "society": {
         "code": "j-new-148",
         "name_ko": "J-NEW-148",
@@ -16974,15 +18055,18 @@
       "official_url": "https://",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "IVR",
+        "interventional radiology"
+      ],
       "title_ja": "画像診断ガイドライン2021年版"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C316",
-      "title_ko": "心血管イベント予防のための抗血栓療法ガイドライン",
-      "title_en": "| J-NEW-151 | 周術期心血管評価と管理に関するガイドライン | JCS 2022 Perioperative CV Evaluation",
+      "title_ko": "주술기 심혈관 평가 — JCS 2022 Perioperative CV Evaluation",
+      "title_en": "JCS 2022 Perioperative CV Evaluation",
       "society": {
         "code": "j-new-151",
         "name_ko": "J-NEW-151",
@@ -16995,15 +18079,18 @@
       "official_url": "https://JCS+JSA",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "주술기",
+        "심혈관평가"
+      ],
       "title_ja": "心血管イベント予防のための抗血栓療法ガイドライン"
     },
     {
       "region": "jp",
       "license_type": "UNKNOWN",
       "id": "C317",
-      "title_ko": "心臓植込み型電子デバイスのMRI検査に関する合同声明",
-      "title_en": "| J-NEW-153 | 抗凝固薬投与中の急性脳梗塞・脳出血対応 | JSS/JCS Anticoagulation in Stroke",
+      "title_ko": "항응고 — JSS/JCS Anticoagulation in Stroke",
+      "title_en": "JSS/JCS Anticoagulation in Stroke",
       "society": {
         "code": "j-new-153",
         "name_ko": "J-NEW-153",
@@ -17016,9 +18103,12 @@
       "official_url": "https://JES-Stroke+JCS",
       "priority": 2,
       "icd10_codes": [],
-      "keywords_ko": [],
+      "keywords_ko": [
+        "항응고",
+        "anticoagulation"
+      ],
       "title_ja": "心臓植込み型電子デバイスのMRI検査に関する合同声明"
     }
   ],
-  "_revision_note": "Round 31 — international catalog 확장 271 → 355\nRound 39 (2026-05-02): added version_status / previous_versions / ancillary_refs to 32 top-cited entries."
+  "_revision_note": "Round 31 — international catalog 확장 271 → 355\nRound 39 (2026-05-02): added version_status / previous_versions / ancillary_refs to 32 top-cited entries. | Round-36 enrich-translations: term-map driven title_ko + keywords_ko"
 }

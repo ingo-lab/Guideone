@@ -88,9 +88,39 @@ export function GuidelineReader({ guidelineId, fallbackUrl, copy }: Props) {
   const data = bodyQ.data;
 
   if (data.kind === 'body') {
+    const body = data.body;
+
+    // Round 32 — Tier 2: iframe-embed. Render embed_url inline (web) or
+    // external CTA (native). Falls back to BodyShell sections if iframe blocked.
+    if (body.tier === 2 && body.is_embed && body.embed_url) {
+      return (
+        <IframeFallback
+          url={body.embed_url}
+          copy={copy}
+          setIframeFailed={setIframeFailed}
+          iframeFailed={iframeFailed}
+        />
+      );
+    }
+
+    // Round 32 — Tier 3: external CTA only. Skip iframe entirely.
+    if (body.tier === 3) {
+      const target = data.official_url ?? fallbackUrl;
+      return (
+        <IframeFallback
+          url={target}
+          copy={copy}
+          setIframeFailed={setIframeFailed}
+          iframeFailed
+          note="외부 학회 페이지에서 본문을 열람하세요."
+        />
+      );
+    }
+
+    // Tier 1 (or untagged legacy bodies) — render structured sections.
     return (
       <BodyShell
-        body={data.body}
+        body={body}
         guidelineId={guidelineId}
         officialUrl={data.official_url}
         copy={copy}

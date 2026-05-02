@@ -88,6 +88,12 @@
 - 1 EMR 사진 ~ 1500 input + 800 output → 약 $0.017/회
 - 일 100회 사용 시 월 $50 정도
 
+### Phase 1 actual — claude-haiku-4-5 (vision)
+
+Round 33+ 구현은 cost-floor 모델 `claude-haiku-4-5` 로 wiring.
+2025 가격 기준 1회 분석 ≈ **$0.001 (≈ ₩1.5)**. 일 100회 = 월 약 ₩4,500.
+사용자 직접 발급 키 → Anthropic 측 직접 과금 → 앱 운영 비용 0.
+
 ## 출시 체크리스트
 
 - [ ] 사용자 동의: "EMR 사진은 마스킹 후 Anthropic API 로 전송됩니다. 의료진 책임 하에 사용하세요."

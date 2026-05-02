@@ -10,6 +10,7 @@ import {
   FileText,
   Globe,
   HeartPulse,
+  KeyRound,
   LogIn,
   LogOut,
   Moon,
@@ -338,7 +339,6 @@ export default function ProfileScreen() {
                     icon={ScanEye}
                     label="EMR Vision (촬영 → 분석)"
                     value={emrVisionEnabled ? '켜짐' : '꺼짐'}
-                    isLast
                     onPress={() => {
                       if (emrVisionEnabled) {
                         router.push('/emr/capture');
@@ -360,9 +360,17 @@ export default function ProfileScreen() {
                       }
                     }}
                   />
+                  <SettingRow
+                    icon={KeyRound}
+                    label="Claude API 키"
+                    value="설정"
+                    isLast
+                    onPress={() => router.push('/profile/anthropic-key')}
+                  />
                 </View>
                 <Text className="text-fg-tertiary text-2xs mt-2 px-1">
-                  옵트인 베타 · PHI는 디바이스에서만 마스킹 후 처리됩니다 (Phase 0 mock).
+                  옵트인 베타 · PHI는 디바이스에서만 마스킹 후 처리됩니다. API
+                  키 설정 시 Claude Vision 실제 호출 (Phase 1).
                 </Text>
               </View>
 

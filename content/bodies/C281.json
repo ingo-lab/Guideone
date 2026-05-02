@@ -1,0 +1,34 @@
+{
+  "_status": "stub-auto",
+  "_comment": "Round 32 — Tier 2 iframe-embed stub. 본문은 학회 공식 페이지에 임베드되어 표시됩니다. 모바일 reader 가 embed_url 을 iframe 으로 렌더합니다 (web). native 는 외부 브라우저 fallback.",
+  "_generated_at": "2026-05-02",
+  "tier": 2,
+  "is_embed": true,
+  "embed_url": "https://`keywords_ko`: 천식, 만성폐쇄성폐질환, 특발성간질성폐렴, IPF, 폐렴, 사르코이드증, 폐고혈압, 기침, 결핵.\n\n### JLCS (Japan Lung Cancer Society) — `haigan.gr.jp/guideline/`",
+  "title_ko": "결핵 — Japan Tuberculosis Practice Guide",
+  "title_en": "Japan Tuberculosis Practice Guide",
+  "publisher": "J-NEW-055",
+  "version": "2021",
+  "sections": [
+    {
+      "heading": "한 줄 요약",
+      "level": 2,
+      "paragraphs": [
+        "J-NEW-055 · 2021 · 2021",
+        "Japan Tuberculosis Practice Guide",
+        "키워드: 결핵, TB"
+      ]
+    },
+    {
+      "heading": "본문 임베드",
+      "level": 2,
+      "paragraphs": [
+        "본문은 학회 공식 페이지에서 임베드되어 표시됩니다.",
+        "임베드가 차단되면 아래 '외부에서 열기' 버튼으로 새 창에서 보세요."
+      ]
+    }
+  ],
+  "references_external": [
+    "https://`keywords_ko`: 천식, 만성폐쇄성폐질환, 특발성간질성폐렴, IPF, 폐렴, 사르코이드증, 폐고혈압, 기침, 결핵.\n\n### JLCS (Japan Lung Cancer Society) — `haigan.gr.jp/guideline/`"
+  ]
+}

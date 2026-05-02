@@ -1,7 +1,10 @@
 {
   "_status": "stub-auto",
-  "_comment": "Round 22 자동 생성 stub. 본문은 Round 23+ ingest 에서 PDF/HTML 자동 추출 예정. 그 전까지는 메타데이터만 표시 — 실제 학습은 카드/보험/연구 탭으로.",
-  "_generated_at": "2026-05-01",
+  "_comment": "Round 32 — Tier 2 iframe-embed stub. 본문은 학회 공식 페이지에 임베드되어 표시됩니다. 모바일 reader 가 embed_url 을 iframe 으로 렌더합니다 (web). native 는 외부 브라우저 fallback.",
+  "_generated_at": "2026-05-02",
+  "tier": 2,
+  "is_embed": true,
+  "embed_url": "https://www.kacpr.org/",
   "title_ko": "2020 한국 심폐소생술 가이드라인",
   "title_en": "2020 Korean CPR Guidelines",
   "publisher": "대한심폐소생협회",
@@ -13,17 +16,19 @@
       "paragraphs": [
         "대한심폐소생협회 · 2020 · v5",
         "2020 Korean CPR Guidelines",
-        "키워드: 2020, Korean, CPR, Guidelines"
+        "키워드: 2020, Korean, CPR, Guidelines, 심폐소생술, ECC"
       ]
     },
     {
-      "heading": "본문 추가 예정",
+      "heading": "본문 임베드",
       "level": 2,
       "paragraphs": [
-        "이 가이드라인 본문은 아직 ingest 되지 않았습니다.",
-        "본문 추출 라운드 (Round 23+) 에서 PDF / HTML 에서 권고 등급, 알고리즘, 약물 용량을 구조화해서 채울 예정입니다."
+        "본문은 학회 공식 페이지에서 임베드되어 표시됩니다.",
+        "임베드가 차단되면 아래 '외부에서 열기' 버튼으로 새 창에서 보세요."
       ]
     }
   ],
-  "references_external": []
+  "references_external": [
+    "https://www.kacpr.org/"
+  ]
 }

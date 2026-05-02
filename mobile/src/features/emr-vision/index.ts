@@ -9,6 +9,7 @@ export type {
 export { maskPHI } from './phiMask';
 export type { MaskResult } from './phiMask';
 export { extractEMR } from './extractEMR';
+export { extractEmrViaClaude, ClaudeVisionError, EMR_EXTRACT_PROMPT } from './claudeVision';
 export { useEmrCapture } from './useEmrCapture';
 export type { PermissionStatus, UseEmrCaptureResult } from './useEmrCapture';
 export {

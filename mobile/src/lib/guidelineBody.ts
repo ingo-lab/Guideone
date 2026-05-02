@@ -21,6 +21,12 @@ export interface GuidelineBodySection {
 export interface GuidelineBodyDoc {
   _status?: string;
   _seeded_at?: string;
+  /** Round 32 — quality tier. 1=PDF-extracted, 2=iframe-embed, 3=link-only. */
+  tier?: 1 | 2 | 3;
+  /** Round 32 — when true, mobile reader renders an iframe of `embed_url`. */
+  is_embed?: boolean;
+  /** Round 32 — URL to embed when is_embed=true. */
+  embed_url?: string;
   title_ko?: string;
   title_en?: string;
   publisher?: string;

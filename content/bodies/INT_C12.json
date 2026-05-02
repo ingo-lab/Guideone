@@ -1,8 +1,10 @@
 {
   "_status": "stub-auto",
-  "_comment": "Round 22 자동 생성 stub. 본문은 Round 23+ ingest 에서 PDF/HTML 자동 추출 예정. 그 전까지는 메타데이터만 표시 — 실제 학습은 카드/보험/연구 탭으로.",
-  "_generated_at": "2026-05-01",
-  "title_ko": "2023 AHA/ACC Chronic Coronary Disease Guideline",
+  "_comment": "Round 32 — Tier 3 link-only stub. 학회 페이지가 임베드를 차단하거나 공식 링크가 없어 외부 페이지로만 안내합니다.",
+  "_generated_at": "2026-05-02",
+  "tier": 3,
+  "is_embed": false,
+  "title_ko": "만성 관상동맥질환 — 2023 AHA/ACC Chronic Coronary Disease Guideline",
   "title_en": "2023 AHA/ACC Chronic Coronary Disease Guideline",
   "publisher": "American Heart Association / American College of Cardiology",
   "version": "2023",
@@ -12,18 +14,19 @@
       "level": 2,
       "paragraphs": [
         "American Heart Association / American College of Cardiology · 2023 · 2023",
-        "2023 AHA/ACC Chronic Coronary Disease Guideline",
-        "키워드: 2023, AHA, ACC, Chronic, Coronary"
+        "2023 AHA/ACC Chronic Coronary Disease Guideline"
       ]
     },
     {
-      "heading": "본문 추가 예정",
+      "heading": "외부 링크에서 열람",
       "level": 2,
       "paragraphs": [
-        "이 가이드라인 본문은 아직 ingest 되지 않았습니다.",
-        "본문 추출 라운드 (Round 23+) 에서 PDF / HTML 에서 권고 등급, 알고리즘, 약물 용량을 구조화해서 채울 예정입니다."
+        "이 가이드라인은 학회 공식 페이지에서 직접 열람하세요.",
+        "(학회 사이트가 인앱 임베드를 차단해 외부 브라우저로 안내합니다.)"
       ]
     }
   ],
-  "references_external": []
+  "references_external": [
+    "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001168"
+  ]
 }

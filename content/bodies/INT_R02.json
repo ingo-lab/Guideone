@@ -21,5 +21,7 @@
       ]
     }
   ],
-  "references_external": []
+  "references_external": [],
+  "tier": 1,
+  "is_embed": false
 }

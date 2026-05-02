@@ -188,7 +188,7 @@ JCS·JSH·JDS·JSGE·JSN 각 1개 = 총 5개. 사실상 zero.
 |---|---|---|---|
 | 1 | **TIMI Risk for UA/NSTEMI** | UA/NSTEMI 14일 사망·MI·urgent revasc 위험 (0-7점) | **P0** |
 | 2 | **TIMI Risk for STEMI** | STEMI 30일 사망 (0-14점) | **P0** |
-| 3 | **GRACE 2.0 ACS** | ACS 입원중·6개월 사망 (ESC/AHA 권고 — TIMI보다 더 정확) | **P0** |
+| 3 | ~~**GRACE 2.0 ACS**~~ ✅ Round 41 | ACS 입원중·6개월 사망 (ESC/AHA 권고 — TIMI보다 더 정확) | **P0** |
 | 4 | **QTc (Bazett·Fridericia·Framingham·Hodges)** | QT 보정 — 약물 처방 (haloperidol·macrolide·quinolone) 전 필수 | **P0** |
 | 5 | **CHA2DS2-VASc + HAS-BLED 동시 dashboard** | AF 항응고 결정 (개별로 있을 수 있음 — pair view 추가) | P1 |
 | 6 | **ECG axis (lead I + aVF 사분면)** | LAD/RAD 즉시 판정 | **P0** |
@@ -201,7 +201,7 @@ JCS·JSH·JDS·JSGE·JSN 각 1개 = 총 5개. 사실상 zero.
 | # | 계산기 | 한 줄 설명 | 우선순위 |
 |---|---|---|---|
 | 10 | **CURB-65** (있는지 catalog 확인 필요) | CAP 입원·ICU 결정 | **P0** |
-| 11 | **PSI / PORT score** | CAP 30일 사망 — IDSA가 CURB보다 선호 | P1 |
+| 11 | ~~**PSI / PORT score**~~ ✅ Round 41 | CAP 30일 사망 — IDSA가 CURB보다 선호 | P1 |
 | 12 | **BODE Index** | COPD 4년 사망 (FEV1·dyspnea·6MWT·BMI) | P1 |
 | 13 | **mMRC dyspnea + CAT** | COPD GOLD ABE 분류 input | **P0** |
 | 14 | **A-a gradient + P/F ratio** | hypoxemia 원인 감별·ARDS Berlin | **P0** |
@@ -227,19 +227,19 @@ JCS·JSH·JDS·JSGE·JSN 각 1개 = 총 5개. 사실상 zero.
 
 | # | 계산기 | 한 줄 설명 | 우선순위 |
 |---|---|---|---|
-| 22 | **NIHSS** | Stroke severity — t-PA 결정 표준 (현재 NEWS2만 있음) | **P0** |
-| 23 | **Ottawa Ankle / Knee Rules** | X-ray 필요성 결정 (불필요 영상 줄임) | **P0** |
-| 24 | **NEXUS C-spine + Canadian C-spine** | 외상 환자 cervical X-ray 결정 | **P0** |
+| 22 | ~~**NIHSS**~~ ✅ Round 41 | Stroke severity — t-PA 결정 표준 (현재 NEWS2만 있음) | **P0** |
+| 23 | ~~**Ottawa Ankle / Knee Rules**~~ ✅ Round 41 (Ankle) | X-ray 필요성 결정 (불필요 영상 줄임) | **P0** |
+| 24 | ~~**NEXUS C-spine + Canadian C-spine**~~ ✅ Round 41 (NEXUS) | 외상 환자 cervical X-ray 결정 | **P0** |
 | 25 | **Alvarado Score** | 충수염 진단 likelihood | **P0** |
 | 26 | **Glasgow-Blatchford + Rockall** | UGI bleed 입원·내시경 우선순위 | **P0** |
-| 27 | **PE Wells / PERC / Geneva (있는지 확인)** | PE pretest probability — Wells 있음 명시됨 | P1 |
+| 27 | ~~**PE Wells / PERC / Geneva**~~ ✅ Round 41 (PERC + Geneva 추가) | PE pretest probability — Wells 있음 명시됨 | P1 |
 
 #### 신경
 
 | # | 계산기 | 한 줄 설명 | 우선순위 |
 |---|---|---|---|
 | 28 | **Hunt-Hess / WFNS for SAH** | SAH grade 의식수준 기반 | P1 |
-| 29 | **ICH score** | ICH 30일 사망 (GCS·volume·age·infratentorial·IVH) | **P0** |
+| 29 | ~~**ICH score**~~ ✅ Round 41 | ICH 30일 사망 (GCS·volume·age·infratentorial·IVH) | **P0** |
 | 30 | **FOUR score** | GCS 대안 — 기관삽관 환자에 사용 | P1 |
 | 31 | **ABCD2 score** | TIA 후 stroke 위험 | P1 |
 
@@ -247,17 +247,17 @@ JCS·JSH·JDS·JSGE·JSN 각 1개 = 총 5개. 사실상 zero.
 
 | # | 계산기 | 한 줄 설명 | 우선순위 |
 |---|---|---|---|
-| 32 | **SOFA / qSOFA** | sepsis-3 정의 표준 — 인턴 매일 | **P0** |
-| 33 | **APACHE II** | ICU 입실 24시간 사망 예측 — 한국 ICU rounding 표준 | **P0** |
+| 32 | ~~**SOFA / qSOFA**~~ ✅ Round 41 (SOFA) | sepsis-3 정의 표준 — 인턴 매일 | **P0** |
+| 33 | ~~**APACHE II**~~ ✅ Round 41 | ICU 입실 24시간 사망 예측 — 한국 ICU rounding 표준 | **P0** |
 | 34 | **RASS** | 진정 깊이 평가 (ICU liberation ABCDEF) | P1 |
-| 35 | **CAM-ICU** | ICU 섬망 진단 | P1 |
+| 35 | ~~**CAM-ICU**~~ ✅ Round 41 | ICU 섬망 진단 | P1 |
 | 36 | **Maddrey DF + MELD-Na (있는지 확인)** | 알코올성 간염·간이식 우선순위 | **P0** |
 
 #### 외과·소아·기타
 
 | # | 계산기 | 한 줄 설명 | 우선순위 |
 |---|---|---|---|
-| 37 | **Apgar Score** | 신생아 1·5·10분 활력 | **P0** (소아·산부인과 인턴) |
+| 37 | ~~**Apgar Score**~~ ✅ Round 41 | 신생아 1·5·10분 활력 | **P0** (소아·산부인과 인턴) |
 | 38 | **Westley Croup Score** | 소아 croup 중증도 | P2 |
 | 39 | **Boston Bowel Prep Scale** | colonoscopy 전 장청결도 | P2 |
 | 40 | **Pediatric weight-based fluid (Holliday-Segar)** | 4-2-1 룰 maintenance fluid | **P0** |
