@@ -18,6 +18,12 @@ export interface UserPost extends CommunityNote {
   _userPost: true;
   /** Anonymous handle (auto-generated, no PII) */
   authorHandle: string;
+  /** Round 30: 'hospital' = same hospital category only, 'public' = all */
+  visibility?: 'hospital' | 'public';
+  /** Round 30: 'board' = 자유게시판, 'note' = 의국 노하우 */
+  postType?: 'note' | 'board';
+  /** Title for board posts (notes don't need explicit title) */
+  title?: string;
 }
 
 export interface PostReply {

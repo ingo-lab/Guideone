@@ -16,6 +16,8 @@ import {
   SEGMENT_LABELS,
   type CommunityNote,
 } from '@/data/communityNotes';
+import { useAuthStore } from '@/stores/auth';
+import { useUserPostsStore } from '@/stores/userPosts';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 
 /**
@@ -32,9 +34,29 @@ export default function CommunityScreen() {
   const [activeCat, setActiveCat] = useState<HospitalCat>('all');
   const [activeSegment, setActiveSegment] = useState<'all' | CommunityNote['segment']>('all');
   const [query, setQuery] = useState('');
+  // Round 30: feed type — 의국 노하우 / 자유 게시판
+  const [feedType, setFeedType] = useState<'note' | 'board'>('note');
+
+  // Subscribe to byId map (stable ref) and merge with seed notes
+  const userPostsById = useUserPostsStore((s) => s.posts);
+  const userHospital = useAuthStore((s) => s.user?.hospital);
+
+  const allNotes = useMemo<CommunityNote[]>(() => {
+    const userArr = Object.values(userPostsById);
+    // Visibility: hospital posts only show if same category as viewer
+    const userVisible = userArr.filter((p) => {
+      if (p.visibility === 'hospital' && userHospital && p.hospitalCategory !== userHospital) return false;
+      return true;
+    });
+    // PostType filter — note feed shows seed notes + user notes; board feed shows only user board posts
+    if (feedType === 'note') {
+      return [...COMMUNITY_NOTES, ...userVisible.filter((p) => (p.postType ?? 'note') === 'note')];
+    }
+    return userVisible.filter((p) => p.postType === 'board');
+  }, [userPostsById, userHospital, feedType]);
 
   const filtered = useMemo(() => {
-    let list = [...COMMUNITY_NOTES];
+    let list = [...allNotes];
     if (activeCat !== 'all') list = list.filter((n) => n.hospitalCategory === activeCat);
     if (activeSegment !== 'all') list = list.filter((n) => n.segment === activeSegment);
     const q = query.trim().toLowerCase();
@@ -54,7 +76,7 @@ export default function CommunityScreen() {
     }
     list.sort((a, b) => b.upvotes - a.upvotes);
     return list;
-  }, [activeCat, activeSegment, query]);
+  }, [allNotes, activeCat, activeSegment, query]);
 
   // Counts per hospital category (for chip badges)
   const catCounts = useMemo(() => {
@@ -97,8 +119,35 @@ export default function CommunityScreen() {
             </Text>
           </View>
 
+          {/* Feed type — 노하우 / 게시판 (Round 30) */}
+          <View className="px-5 mt-4 flex-row gap-2">
+            {([
+              { v: 'note', labelKo: '의국 노하우' },
+              { v: 'board', labelKo: '자유 게시판' },
+            ] as const).map(({ v, labelKo }) => {
+              const active = feedType === v;
+              return (
+                <Pressable
+                  key={v}
+                  onPress={() => setFeedType(v)}
+                  className={`flex-1 px-3 py-2.5 rounded-2xl active:opacity-80 ${
+                    active ? 'bg-fg-primary' : 'bg-white border border-bg-tertiary'
+                  }`}
+                >
+                  <Text
+                    className={`text-xs font-extrabold text-center ${
+                      active ? 'text-white' : 'text-fg-secondary'
+                    }`}
+                  >
+                    {labelKo}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+
           {/* Search */}
-          <View className="px-5 mt-4">
+          <View className="px-5 mt-3">
             <InlineSearchBar
               value={query}
               onChange={setQuery}

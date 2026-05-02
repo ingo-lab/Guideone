@@ -1,7 +1,7 @@
 {
   "_status": "ingested-pdf",
   "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
-  "_generated_at": "2026-05-01",
+  "_generated_at": "2026-05-02",
   "_source_pdf": "drive_ff37fc3a91.pdf",
   "_source_pdf_bytes": 15354439,
   "_pages_extracted": 200,

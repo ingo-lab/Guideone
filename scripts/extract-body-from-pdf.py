@@ -72,8 +72,18 @@ REFERENCE_NOISE = [
     re.compile(r"\bpp?\.\s*\d+\-\d+", re.IGNORECASE),
     # ISSN / ISBN
     re.compile(r"\b(?:e?ISSN|ISBN)\s*\d", re.IGNORECASE),
-    # Lines that are >70% lowercase (citation body) — reject if contains et al
+    # Lines that contain "et al"
     re.compile(r"\bet al\.?", re.IGNORECASE),
+    # Round 30: page header/footer/TOC noise patterns
+    # "Korean Society of … / 2024 / 한국 OO학회"
+    re.compile(r"^\s*(?:Korean|한국)\s+(?:Society|학회|의학회)\b", re.IGNORECASE),
+    # Page numbers / dates only
+    re.compile(r"^\s*\d{1,3}\s*$"),
+    re.compile(r"^\s*\d{4}\s*년?\s*\d{0,2}\s*월?\s*$"),
+    # Submission / journal landing
+    re.compile(r"submission|browse|sitemap|copyright|all rights reserved", re.IGNORECASE),
+    # "Original Article", "Editorial", "Invited Review", "Letter" 등 저널 카테고리
+    re.compile(r"^\s*(?:Original Article|Editorial|Invited Review|Letter|Case Report|Review Article|Brief Communication|Erratum)\s*$", re.IGNORECASE),
 ]
 
 

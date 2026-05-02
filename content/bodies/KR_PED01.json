@@ -1,7 +1,7 @@
 {
   "_status": "ingested-pdf",
   "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
-  "_generated_at": "2026-05-01",
+  "_generated_at": "2026-05-02",
   "_source_pdf": "ckd_v26n2_full.pdf",
   "_source_pdf_bytes": 17400475,
   "_pages_extracted": 200,
@@ -30,13 +30,6 @@
       ]
     },
     {
-      "heading": "Copyright",
-      "level": 2,
-      "paragraphs": [
-        "All published papers become the permanent property of\nChiKD. The copyrights of all published materials are owned by\nChiKD. Every author should sign the authorship responsibility\nand copyright transfer agreement form, attesting that he or\nshe fulfills the authorship criteria."
-      ]
-    },
-    {
       "heading": "Open access",
       "level": 2,
       "paragraphs": [
@@ -54,21 +47,7 @@
       "heading": "Data sharing policy",
       "level": 2,
       "paragraphs": [
-        "Open data policy: ChiKD does not mandate data sharing. In the\ninterest of transparency and in support of FAIR data principles\n(https://www.go-fair.org/fair-principles/), however, authors are\nrequested to provide the data and other artefacts supporting\nthe results in the paper by archiving them in an appropriate\npublic repository. Authors may provide a data availability\nstatement, including a link to the repository they have used,\nin order that this statement can be published in their paper.\nShared data should be cited.\nClinical data sharing policy: ChiKD accepts the ICMJE Rec-\nommendations for a data sharing statement policy ( http://\nicmje.org/icmjerecommendations.pdf). Authors may refer to\nthe editorial, “Data Sharing Statements for Clinical Trials: A Re-\nquirement of the International Committee of Medical Journal\nEditors,” in JKMS vol. 32, no. 7:1051-1053 (https://doi.org/10.3346/\njkms.2017.32.7.1051).\nMANUSCRIPT SUBMISSION AND PEER\nREVIEW PROCESS"
-      ]
-    },
-    {
-      "heading": "Online submission",
-      "level": 2,
-      "paragraphs": [
-        "All manuscripts should be submitted via the e-submission\nsystem available at http://submit.chikd.org/ . Manuscripts\nshould be submitted by the corresponding author, who should\nindicate the address, phone number, and e-mail address for\ncorrespondence on the title page of the manuscript. The re-\nvised manuscript is to be submitted through the same web\nsystem under the same identification numbers. Once an au-\nthor has registered and logged into your account, the online\nsystem will lead the user through the steps of the submission\nprocess in order. All articles submitted to the journal must\ncomply with these instructions. Failure to do so will result in\nthe return of the manuscript and possible delay in publication.\nFor assistance, please contact us via e-mail (chikd@chikd.org)\nor telephone (+82-10-4391-0788)."
-      ]
-    },
-    {
-      "heading": "Online submission",
-      "level": 2,
-      "paragraphs": [
-        "ChiKD reviews all received materials. All papers are evaluated\nby a double-blind, peer-review process. Manuscripts are sent\nto the two (or more) most relevant investigators, who review\nthe content. The acceptance criteria for all papers are based\non the quality and originality of the research and its clinical\nand scientific significance. An initial decision will normally\nbe made within 2 weeks after the reviewers agree to review a\nmanuscript, and the reviewers’ comments will then be sent to\nthe corresponding authors. Revised manuscripts must be sub-\nmitted online by the corresponding author. Failure to resubmit\niv www.chikd.org\nthe revised manuscript within 4 weeks of the editorial decision\nis regarded as a withdrawal. The editorial office should be no-\ntified if additional time is needed or if an author chooses not\nto submit a revision. The editorial committee makes decisions\nconcerning editing, revision, and acceptance or rejection, and\nediting may include shortening an article, reducing the num-\nber of illustrations or tables, or changing the paper’s format or\nthe order of the manuscript. The editor selects referees, and\nthe results of reviews will be classified as follows:\n• Accepted: The manuscript will be forwarded to the publisher with-\nout further corrections.\n• Minor revision: The author should address the comments from\nthe reviewers, which will be confirmed by the reviewers.\n• Major revision: The author should address the comments from\nthe reviewers and make the appropriate corrections for review by\nthe reviewers.\n• Rejection: When one out of the two (or more) reviewers rejects the\nmanuscript, the final decision is made by the editorial committee.\n3. Peer review process for handling submissions from\neditors, employees, or members of the editorial board\nAll manuscripts from editors, employees, or members of the\neditorial board are processed in the same way as other unso-\nlicited manuscripts. During the review process, submitters will\nnot engage in the selection of reviewers or the decision pro-\ncess. Editors will not handle their own manuscripts even if the\nmanuscripts are commissioned."
+        "Open data policy: ChiKD does not mandate data sharing. In the\ninterest of transparency and in support of FAIR data principles\n(https://www.go-fair.org/fair-principles/), however, authors are\nrequested to provide the data and other artefacts supporting\nthe results in the paper by archiving them in an appropriate\npublic repository. Authors may provide a data availability\nstatement, including a link to the repository they have used,\nin order that this statement can be published in their paper.\nShared data should be cited.\nClinical data sharing policy: ChiKD accepts the ICMJE Rec-\nommendations for a data sharing statement policy ( http://\nicmje.org/icmjerecommendations.pdf). Authors may refer to\nthe editorial, “Data Sharing Statements for Clinical Trials: A Re-\nquirement of the International Committee of Medical Journal\nEditors,” in JKMS vol. 32, no. 7:1051-1053 (https://doi.org/10.3346/\njkms.2017.32.7.1051).\nMANUSCRIPT SUBMISSION AND PEER\nREVIEW PROCESS\n1. Online submission\nAll manuscripts should be submitted via the e-submission\nsystem available at http://submit.chikd.org/ . Manuscripts\nshould be submitted by the corresponding author, who should\nindicate the address, phone number, and e-mail address for\ncorrespondence on the title page of the manuscript. The re-\nvised manuscript is to be submitted through the same web\nsystem under the same identification numbers. Once an au-\nthor has registered and logged into your account, the online\nsystem will lead the user through the steps of the submission\nprocess in order. All articles submitted to the journal must\ncomply with these instructions. Failure to do so will result in\nthe return of the manuscript and possible delay in publication.\nFor assistance, please contact us via e-mail (chikd@chikd.org)\nor telephone (+82-10-4391-0788).\n2. Online submission\nChiKD reviews all received materials. All papers are evaluated\nby a double-blind, peer-review process. Manuscripts are sent\nto the two (or more) most relevant investigators, who review\nthe content. The acceptance criteria for all papers are based\non the quality and originality of the research and its clinical\nand scientific significance. An initial decision will normally\nbe made within 2 weeks after the reviewers agree to review a\nmanuscript, and the reviewers’ comments will then be sent to\nthe corresponding authors. Revised manuscripts must be sub-\nmitted online by the corresponding author. Failure to resubmit\niv www.chikd.org\nthe revised manuscript within 4 weeks of the editorial decision\nis regarded as a withdrawal. The editorial office should be no-\ntified if additional time is needed or if an author chooses not\nto submit a revision. The editorial committee makes decisions\nconcerning editing, revision, and acceptance or rejection, and\nediting may include shortening an article, reducing the num-\nber of illustrations or tables, or changing the paper’s format or\nthe order of the manuscript. The editor selects referees, and\nthe results of reviews will be classified as follows:\n• Accepted: The manuscript will be forwarded to the publisher with-\nout further corrections.\n• Minor revision: The author should address the comments from\nthe reviewers, which will be confirmed by the reviewers.\n• Major revision: The author should address the comments from\nthe reviewers and make the appropriate corrections for review by\nthe reviewers.\n• Rejection: When one out of the two (or more) reviewers rejects the\nmanuscript, the final decision is made by the editorial committee.\n3. Peer review process for handling submissions from\neditors, employees, or members of the editorial board\nAll manuscripts from editors, employees, or members of the\neditorial board are processed in the same way as other unso-\nlicited manuscripts. During the review process, submitters will\nnot engage in the selection of reviewers or the decision pro-\ncess. Editors will not handle their own manuscripts even if the\nmanuscripts are commissioned."
       ]
     },
     {

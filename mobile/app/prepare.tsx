@@ -1,12 +1,5 @@
 import { Stack, useRouter } from 'expo-router';
-import {
-  Check,
-  CheckCircle2,
-  ChevronLeft,
-  Circle,
-  GraduationCap,
-  RotateCcw,
-} from 'lucide-react-native';
+import { ChevronLeft, GraduationCap, Sparkles } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -14,17 +7,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   PREP_SPECIALTIES,
   prepForSpecialty,
-  ROTATION_PREPS,
   type PrepItem,
 } from '@/data/rotationPrep';
 import { useAuthStore } from '@/stores/auth';
-import { usePrepProgressStore } from '@/stores/prepProgress';
 
 /**
- * /prepare — 실습/인턴/레지던트 분과별 준비 체크리스트 (Round 27).
+ * /prepare — 실습/인턴/레지던트 분과별 준비 제안 (Round 30).
  *
- * 사용자 specialty 가 설정돼 있으면 그 과를 default 로 펼침. 체크박스
- * 진행률은 디바이스 로컬 저장 (AsyncStorage).
+ * 사용자 요청 (Round 30): 체크박스 진행률 제거 — 단순 제안 bullet 만.
+ * specialty 가 설정돼 있으면 그 과를 default 로 펼침.
  */
 
 export default function PrepareScreen() {
@@ -36,15 +27,8 @@ export default function PrepareScreen() {
     '';
   const [active, setActive] = useState<string>(initial);
 
-  const completedAt = usePrepProgressStore((s) => s.completedAt);
-  const toggle = usePrepProgressStore((s) => s.toggle);
-  const reset = usePrepProgressStore((s) => s.reset);
-
   const prep = prepForSpecialty(active);
-  const allItems = prep ? prep.sections.flatMap((s) => s.items.map((i) => i.id)) : [];
-  const doneCount = allItems.filter((id) => completedAt[id]).length;
-  const totalCount = allItems.length;
-  const pct = totalCount > 0 ? doneCount / totalCount : 0;
+  const totalCount = prep ? prep.sections.reduce((s, sec) => s + sec.items.length, 0) : 0;
 
   return (
     <View className="flex-1 bg-bg-primary">
@@ -58,15 +42,6 @@ export default function PrepareScreen() {
             </Pressable>
             <Text className="text-fg-primary text-base font-extrabold ml-1">분과 준비</Text>
             <View className="flex-1" />
-            {totalCount > 0 ? (
-              <Pressable
-                onPress={() => reset(allItems)}
-                className="px-3 py-1.5 mr-1 rounded-full bg-bg-secondary active:opacity-70 flex-row items-center"
-              >
-                <RotateCcw size={11} color="#4E5968" strokeWidth={2.4} />
-                <Text className="text-fg-secondary text-2xs font-bold ml-1">초기화</Text>
-              </Pressable>
-            ) : null}
           </View>
 
           {/* Hero */}
@@ -81,8 +56,7 @@ export default function PrepareScreen() {
               과 들어가기 전에{'\n'}짧게 한 번
             </Text>
             <Text className="text-fg-secondary text-sm mt-1.5 leading-5">
-              도착 전 외울 것 / 첫 주 손에 익혀야 할 것 / 꼭 읽을 가이드라인.
-              체크해두면 다음에 다시 돌 때 어디서부터 시작할지 보임.
+              도착 전 외울 것 / 첫 주 손에 익혀야 할 것 / 꼭 읽을 가이드라인 — 제안 모음.
             </Text>
           </View>
 
@@ -121,35 +95,23 @@ export default function PrepareScreen() {
             </ScrollView>
           </View>
 
-          {/* Progress */}
+          {/* Specialty banner */}
           {prep ? (
-            <View className="mt-5 mx-5">
-              <View className="bg-white border border-bg-tertiary rounded-2xl p-4 shadow-sm">
-                <View className="flex-row items-center justify-between mb-2">
-                  <View className="flex-row items-center">
-                    <Text className="text-2xl mr-2">{prep.emoji}</Text>
-                    <View>
-                      <Text className="text-fg-primary text-base font-extrabold">{prep.labelKo}</Text>
-                      <Text className="text-fg-tertiary text-2xs">{prep.audience}</Text>
-                    </View>
-                  </View>
-                  <View className="bg-accent-50 px-2.5 py-1 rounded-full">
-                    <Text className="text-accent-700 text-2xs font-extrabold tabular-nums">
-                      {doneCount} / {totalCount}
-                    </Text>
-                  </View>
-                </View>
-                <View className="h-1.5 bg-bg-tertiary rounded-full overflow-hidden mt-2">
-                  <View
-                    className="h-full bg-accent-500"
-                    style={{ width: `${Math.max(pct * 100, 2)}%` }}
-                  />
-                </View>
+            <View className="mt-5 mx-5 bg-white border border-bg-tertiary rounded-2xl p-4 shadow-sm flex-row items-center">
+              <Text className="text-2xl mr-2">{prep.emoji}</Text>
+              <View className="flex-1">
+                <Text className="text-fg-primary text-base font-extrabold">{prep.labelKo}</Text>
+                <Text className="text-fg-tertiary text-2xs">{prep.audience}</Text>
+              </View>
+              <View className="bg-bg-secondary px-2 py-0.5 rounded-md">
+                <Text className="text-fg-tertiary text-2xs font-bold tabular-nums">
+                  {totalCount}개 제안
+                </Text>
               </View>
             </View>
           ) : null}
 
-          {/* Sections */}
+          {/* Sections — 단순 제안 bullet (Round 30: 체크 기능 제거) */}
           {prep
             ? prep.sections.map((sec, sIdx) => (
                 <View key={sec.title} className="mt-6 px-5">
@@ -161,8 +123,6 @@ export default function PrepareScreen() {
                       <PrepRow
                         key={item.id}
                         item={item}
-                        done={Boolean(completedAt[item.id])}
-                        onToggle={() => toggle(item.id)}
                         isLast={i === sec.items.length - 1}
                       />
                     ))}
@@ -177,8 +137,8 @@ export default function PrepareScreen() {
 
           <View className="mt-8 mx-5 bg-bg-secondary rounded-2xl px-4 py-3">
             <Text className="text-fg-tertiary text-2xs leading-5">
-              체크는 디바이스에만 저장됩니다. 새로 도는 과 시작 전 1주 전쯤 한 번 훑어보고
-              모르는 항목 위주로 빠르게 점검.
+              새로 도는 과 시작 전 1주 전쯤 한 번 훑어보면 좋은 항목들. 진행률 추적은 없음 —
+              그냥 참고만.
             </Text>
           </View>
         </ScrollView>
@@ -195,48 +155,28 @@ export default function PrepareScreen() {
 
 function PrepRow({
   item,
-  done,
-  onToggle,
   isLast,
 }: {
   item: PrepItem;
-  done: boolean;
-  onToggle: () => void;
   isLast: boolean;
 }) {
   return (
-    <Pressable
-      onPress={onToggle}
-      className={`px-4 py-3 flex-row items-start active:bg-bg-secondary ${
+    <View
+      className={`px-4 py-3 flex-row items-start ${
         !isLast ? 'border-b border-bg-tertiary' : ''
       }`}
-      accessibilityRole="checkbox"
-      accessibilityState={{ checked: done }}
     >
-      <View className="mt-0.5 mr-3">
-        {done ? (
-          <CheckCircle2 size={20} color="#059669" strokeWidth={2.2} fill="#ECFDF5" />
-        ) : (
-          <Circle size={20} color="#B0B8C1" strokeWidth={2} />
-        )}
+      <View className="mt-1 mr-3">
+        <Sparkles size={12} color="#059669" strokeWidth={2.4} />
       </View>
       <View className="flex-1">
-        <Text
-          className={`text-sm font-semibold leading-5 ${
-            done ? 'text-fg-tertiary line-through' : 'text-fg-primary'
-          }`}
-        >
+        <Text className="text-fg-primary text-sm font-semibold leading-5">
           {item.text}
         </Text>
         {item.hint ? (
           <Text className="text-fg-tertiary text-2xs mt-1 leading-4">{item.hint}</Text>
         ) : null}
       </View>
-      {done ? (
-        <View className="bg-accent-50 px-1.5 py-0.5 rounded-md ml-2">
-          <Check size={10} color="#059669" strokeWidth={2.6} />
-        </View>
-      ) : null}
-    </Pressable>
+    </View>
   );
 }

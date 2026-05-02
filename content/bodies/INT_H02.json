@@ -1,7 +1,7 @@
 {
   "_status": "ingested-pdf",
   "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
-  "_generated_at": "2026-05-01",
+  "_generated_at": "2026-05-02",
   "_source_pdf": "ash-teaching-slidesvte-lapreventionenglishpdffinal71923.pdf",
   "_source_pdf_bytes": 3563949,
   "_pages_extracted": 200,

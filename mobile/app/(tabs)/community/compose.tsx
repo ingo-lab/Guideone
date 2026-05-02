@@ -32,11 +32,15 @@ export default function ComposeScreen() {
   const upsertPost = useUserPostsStore((s) => s.upsertPost);
 
   const [body, setBody] = useState('');
+  const [title, setTitle] = useState('');
   const [kind, setKind] = useState<CommunityNote['kind']>('tip');
   const [department, setDepartment] = useState<string>(userSpecialty || '');
   const [hospitalCategory, setHospitalCategory] = useState<CommunityNote['hospitalCategory']>(
     (userHospital as CommunityNote['hospitalCategory']) || 'university',
   );
+  // Round 30: visibility (hospital vs public) + postType (note vs board)
+  const [visibility, setVisibility] = useState<'hospital' | 'public'>('hospital');
+  const [postType, setPostType] = useState<'note' | 'board'>('note');
 
   const phiRisk = looksLikePhi(body);
   const canSubmit = body.trim().length >= 10 && !phiRisk;
@@ -55,6 +59,9 @@ export default function ComposeScreen() {
       upvotes: 0,
       createdAt: new Date().toISOString(),
       kind,
+      visibility,
+      postType,
+      title: postType === 'board' ? (title.trim() || undefined) : undefined,
     };
     upsertPost(post);
     router.replace({ pathname: '/(tabs)/community/[id]', params: { id: post.id } });
@@ -98,6 +105,80 @@ export default function ComposeScreen() {
               </Text>
             </View>
           ) : null}
+
+          {/* PostType — note vs board (Round 30) */}
+          <View className="px-5 mb-4">
+            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
+              게시 형태
+            </Text>
+            <View className="flex-row gap-2">
+              {([
+                { v: 'note', labelKo: '의국 노하우', sub: '카드/가이드라인 연관' },
+                { v: 'board', labelKo: '자유 게시판', sub: '제목 + 본문 (에타 식)' },
+              ] as const).map(({ v, labelKo, sub }) => {
+                const active = postType === v;
+                return (
+                  <Pressable
+                    key={v}
+                    onPress={() => setPostType(v)}
+                    className={`flex-1 px-3 py-3 rounded-2xl active:opacity-80 ${
+                      active ? 'bg-accent-50 border border-accent-300' : 'bg-white border border-bg-tertiary'
+                    }`}
+                  >
+                    <Text className={`text-sm font-extrabold ${active ? 'text-accent-700' : 'text-fg-primary'}`}>
+                      {labelKo}
+                    </Text>
+                    <Text className="text-fg-tertiary text-2xs mt-0.5">{sub}</Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+
+          {/* Title for board posts */}
+          {postType === 'board' ? (
+            <View className="px-5 mb-4">
+              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
+                제목
+              </Text>
+              <TextInput
+                value={title}
+                onChangeText={setTitle}
+                placeholder="질문 / 토론 / 후기 …"
+                placeholderTextColor="#B0B8C1"
+                className="bg-white border border-bg-tertiary rounded-xl px-4 py-3 text-fg-primary text-sm"
+              />
+            </View>
+          ) : null}
+
+          {/* Visibility — hospital vs public (Round 30) */}
+          <View className="px-5 mb-4">
+            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
+              공개 범위
+            </Text>
+            <View className="flex-row gap-2">
+              {([
+                { v: 'hospital', labelKo: '같은 병원만', sub: `${HOSPITAL_CATEGORIES[hospitalCategory].labelKo} 한정` },
+                { v: 'public', labelKo: '전체 공개', sub: '모든 사용자' },
+              ] as const).map(({ v, labelKo, sub }) => {
+                const active = visibility === v;
+                return (
+                  <Pressable
+                    key={v}
+                    onPress={() => setVisibility(v)}
+                    className={`flex-1 px-3 py-3 rounded-2xl active:opacity-80 ${
+                      active ? 'bg-brand-50 border border-brand-200' : 'bg-white border border-bg-tertiary'
+                    }`}
+                  >
+                    <Text className={`text-sm font-extrabold ${active ? 'text-brand-700' : 'text-fg-primary'}`}>
+                      {labelKo}
+                    </Text>
+                    <Text className="text-fg-tertiary text-2xs mt-0.5">{sub}</Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
 
           {/* Kind */}
           <View className="px-5 mb-4">
