@@ -13,6 +13,7 @@ import {
   LogIn,
   LogOut,
   Moon,
+  ScanEye,
   Star,
   Type,
   UserMinus,
@@ -95,6 +96,8 @@ export default function ProfileScreen() {
   const lang = useSettingsStore((s) => s.lang);
   const theme = useSettingsStore((s) => s.theme);
   const fontScale = useSettingsStore((s) => s.fontScale);
+  const emrVisionEnabled = useSettingsStore((s) => s.emrVisionEnabled);
+  const setEmrVisionEnabled = useSettingsStore((s) => s.setEmrVisionEnabled);
 
   // Round 33+: real counts (was hard-coded "25개"/"0개")
   const guidelinesQ = useQuery({
@@ -304,6 +307,42 @@ export default function ProfileScreen() {
             </View>
             <Text className="text-fg-tertiary text-2xs mt-2 px-1">
               구독한 가이드라인 개정 시 알림 — 가이드라인 detail 화면에서 구독 가능.
+            </Text>
+          </View>
+
+          {/* 실험실 (Labs) — 옵트인 베타 기능 */}
+          <View className="mt-6 px-5">
+            <SectionLabel>실험실 (베타)</SectionLabel>
+            <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+              <SettingRow
+                icon={ScanEye}
+                label="EMR Vision (촬영 → 분석)"
+                value={emrVisionEnabled ? '켜짐' : '꺼짐'}
+                isLast
+                onPress={() => {
+                  if (emrVisionEnabled) {
+                    router.push('/emr/capture');
+                  } else {
+                    Alert.alert(
+                      'EMR Vision 베타 활성',
+                      '사진은 디바이스에서 마스킹된 뒤에만 분석에 사용되며 저장 / 업로드되지 않습니다. 활성화하시겠습니까?',
+                      [
+                        { text: '취소', style: 'cancel' },
+                        {
+                          text: '활성',
+                          onPress: () => {
+                            setEmrVisionEnabled(true);
+                            router.push('/emr/capture');
+                          },
+                        },
+                      ],
+                    );
+                  }
+                }}
+              />
+            </View>
+            <Text className="text-fg-tertiary text-2xs mt-2 px-1">
+              옵트인 베타 · PHI는 디바이스에서만 마스킹 후 처리됩니다 (Phase 0 mock).
             </Text>
           </View>
 

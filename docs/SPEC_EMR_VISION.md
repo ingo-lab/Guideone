@@ -107,3 +107,49 @@
 1. Anthropic API 키 — 앱 자체 키 vs 사용자 자기 키
 2. 결과 캐시 — 한 번 분석한 사진 재분석 막기 vs 매번 fresh
 3. 자동 마스킹 정확도 임계값 — < 95% 면 사용자 confirm 강제
+
+---
+
+## Phase 1 — implementation roadmap
+
+> Round 33 (2026-05-02): scaffolded code stubs landed. 실제 카메라 / Vision API 결선은 Phase 1 에서 진행.
+
+### Landed (Phase 0 stubs)
+
+| 파일 | 역할 |
+|---|---|
+| `mobile/src/features/emr-vision/types.ts` | `CapturedImage`, `OCRResult`, `EMRField`, `MaskedField` 공개 타입 |
+| `mobile/src/features/emr-vision/phiMask.ts` | 순수 함수 — RRN / 전화 / 이메일 / 환자번호 regex 마스킹 (구현 완료) |
+| `mobile/src/features/emr-vision/extractEMR.ts` | `extractEMR(image)` — Phase 0 mock, Phase 1 Claude Vision 콜 위치 TODO 표시 |
+| `mobile/src/features/emr-vision/useEmrCapture.ts` | 카메라 권한 + 촬영 hook stub (expo-camera 미설치 OK) |
+| `mobile/src/features/emr-vision/index.ts` | barrel |
+| `mobile/src/features/emr-vision/README.md` | 모듈 아키텍처 문서 |
+| `mobile/src/features/emr-vision/__tests__/phiMask.test.ts` | Jest 6 케이스 (RRN / 전화 / 이메일 / 혼합 / no-match / 빈 입력) |
+| `mobile/app/emr/capture.tsx` | 화면 — 권한 안내 + 셔터 + 결과 카드. `emrVisionEnabled` flag gate. |
+| `mobile/src/stores/settings.ts` | `emrVisionEnabled: boolean` 추가 (default `false`, persist v2) |
+| `mobile/app/(tabs)/profile.tsx` | "실험실" 섹션 — 옵트인 동의 알럿 → 활성 → 화면 진입 |
+
+### Phase 1 작업 순서 (M3)
+
+1. `npx expo install expo-camera expo-image-manipulator expo-image-picker`
+2. `npm i @anthropic-ai/sdk react-native-mlkit-text-recognition react-native-image-marker`
+3. `useEmrCapture` 본문을 `expo-camera` `useCameraPermissions` + `<CameraView>` `takePictureAsync({ base64: true, quality: 0.7 })` 로 교체
+4. `extractEMR` 본문 교체:
+   - on-device OCR (`MlkitOcr.detectFromUri(image.uri)`) → raw text + bounding boxes
+   - `maskPHI(rawText)` → 마스킹 텍스트 + 영역
+   - `react-native-image-marker` 로 redactedFields 좌표에 검정 box overlay 적용 → maskedImageUri
+   - 사용자 confirm step 화면 (자유 그리기 추가 마스킹) — `app/emr/confirm.tsx` 신규
+   - Anthropic SDK Sonnet + Vision 호출 (zero-retention 헤더 포함) → JSON parse → `EMRField[]`
+   - `image.base64 = undefined` 후 반환 (image 폐기)
+5. Sentry `beforeSend` hook — message / breadcrumb 에 PHI regex 매칭 시 drop. CI 통합 테스트.
+6. 결과 카드 → 가이드라인 / 점수 / 계산기 deep link wiring (이미 존재하는 `/g/[id]` route 재사용)
+7. EMR Vision 사용 동의 화면 (`app/emr/consent.tsx`) — 약관 + 면책 + zero-retention 표시 + accepted_at 저장
+8. `clinical-validator` + `compliance-officer` + `security-auditor` 사인오프 후 internal beta channel 토글
+
+### Open questions (Phase 1 escalation)
+
+- **OQ-A. Claude Vision 비용** — 사용자 일 100회 · 30일 = 월 3000회 = 약 ₩70,000. 무료 회수 cap (예: 일 5회) + 그 이상 사용자 자기 키 옵션이 정답인가?
+- **OQ-B. On-device 대안** — Apple Vision Framework + Google ML Kit 만으로 lab/vital 추출 가능 정도 측정. Vision API 없이도 "MVP" 가능?
+- **OQ-C. 라이선스 경계 — 병원 EMR 화면** — 의료기관의 EMR 화면 UI 자체가 (Hyper, EzCare, OCS 등) 저작물인가? 우리는 추출된 *임상 데이터* 만 보유하므로 "user-owned medical record" 항목은 안전하다고 보지만, 학회·HIRA 자문 필요.
+- **OQ-D. 식약처 SaMD 분류** — "추천 가이드라인 / 점수" 출력은 clinical decision support → 의료기기 2등급 가능성. v1 출시 전 식약처 사전 검토 신청 (3개월 소요).
+- **OQ-E. 자동 PHI 검출 정확도 게이트** — Phase 1 이 임계 95% 미달이면 사용자 confirm step 강제 (현재 default). 95% 도달 측정 방법 — 합성 한국 EMR 5종 sample 50장 + reviewer 라벨링.
