@@ -131,7 +131,9 @@
         "흉통",
         "재관류",
         "PCI",
-        "fibrinolytic"
+        "fibrinolytic",
+        "심근경색",
+        "비ST상승심근경색"
       ]
     },
     {
@@ -226,7 +228,9 @@
         "심부정맥혈전증",
         "폐색전증",
         "Wells score",
-        "D-dimer"
+        "D-dimer",
+        "심부정맥혈전",
+        "폐색전"
       ]
     },
     {
@@ -257,13 +261,13 @@
         "diabetes",
         "DM",
         "T2DM",
-        "당화혈색소",
         "HbA1c",
         "metformin",
         "DPP-4",
         "SGLT2i",
-        "GLP-1",
-        "인슐린"
+        "인슐린",
+        "당뇨",
+        "2형당뇨"
       ]
     },
     {
@@ -412,7 +416,6 @@
         "비만",
         "obesity",
         "BMI",
-        "GLP-1",
         "semaglutide",
         "liraglutide",
         "tirzepatide"
@@ -532,7 +535,8 @@
         "CURB-65",
         "amoxicillin",
         "macrolide",
-        "fluoroquinolone"
+        "fluoroquinolone",
+        "지역사회폐렴"
       ]
     },
     {
@@ -563,7 +567,9 @@
         "ventilator-associated",
         "pseudomonas",
         "MRSA",
-        "vancomycin"
+        "vancomycin",
+        "병원폐렴",
+        "인공호흡기폐렴"
       ]
     },
     {
@@ -816,7 +822,8 @@
         "ACC",
         "AHA",
         "ACS",
-        "Guideline"
+        "Guideline",
+        "급성관상동맥증후군"
       ]
     },
     {
@@ -894,7 +901,8 @@
         "ACC",
         "AHA",
         "Aortic",
-        "Disease"
+        "Disease",
+        "대동맥"
       ]
     },
     {
@@ -1024,7 +1032,8 @@
         "AHA",
         "ASA",
         "Acute",
-        "Ischemic"
+        "Ischemic",
+        "뇌졸중"
       ]
     },
     {
@@ -1050,7 +1059,8 @@
         "AHA",
         "ASA",
         "Stroke",
-        "Prevention"
+        "Prevention",
+        "뇌졸중"
       ]
     },
     {
@@ -1284,7 +1294,8 @@
         "ESC",
         "CV",
         "Disease",
-        "Pregnancy"
+        "Pregnancy",
+        "심혈관"
       ]
     },
     {
@@ -1361,7 +1372,8 @@
         "2025",
         "ESC",
         "Myocarditis",
-        "Pericarditis"
+        "Pericarditis",
+        "심막염"
       ]
     },
     {
@@ -1438,7 +1450,8 @@
         "ESC",
         "Peripheral",
         "Arterial",
-        "Aortic"
+        "Aortic",
+        "대동맥"
       ]
     },
     {
@@ -1488,7 +1501,8 @@
         "ESC",
         "CV",
         "Disease",
-        "Diabetes"
+        "Diabetes",
+        "심혈관"
       ]
     },
     {
@@ -1588,7 +1602,8 @@
         "ESC",
         "Non-Cardiac",
         "Surgery",
-        "CV"
+        "CV",
+        "심혈관"
       ]
     },
     {
@@ -1718,7 +1733,8 @@
         "ESC",
         "CV",
         "Disease",
-        "Prevention"
+        "Prevention",
+        "심혈관"
       ]
     },
     {
@@ -1819,7 +1835,8 @@
       "keywords_ko": [
         "2019",
         "ESC",
-        "SVT"
+        "SVT",
+        "상심실성빈맥"
       ]
     },
     {
@@ -1918,7 +1935,9 @@
       "priority": 2,
       "keywords_ko": [
         "HAP",
-        "VAP"
+        "VAP",
+        "병원폐렴",
+        "인공호흡기폐렴"
       ]
     },
     {
@@ -1941,7 +1960,8 @@
       "priority": 2,
       "keywords_ko": [
         "Complicated",
-        "UTI"
+        "UTI",
+        "요로감염"
       ]
     },
     {
@@ -2011,7 +2031,8 @@
       "priority": 1,
       "keywords_ko": [
         "Catheter-Associated",
-        "UTI"
+        "UTI",
+        "요로감염"
       ]
     },
     {
@@ -2238,7 +2259,8 @@
       "keywords_ko": [
         "Drug-Resistant",
         "Drug-Susceptible",
-        "TB"
+        "TB",
+        "결핵"
       ]
     },
     {
@@ -2261,7 +2283,8 @@
       "priority": 1,
       "keywords_ko": [
         "TB",
-        "Diagnosis"
+        "Diagnosis",
+        "결핵"
       ]
     },
     {
@@ -2540,7 +2563,8 @@
       "priority": 2,
       "keywords_ko": [
         "HCV",
-        "Guidance"
+        "Guidance",
+        "C형간염"
       ]
     },
     {
@@ -2609,7 +2633,8 @@
       "keywords_ko": [
         "KDIGO",
         "2012",
-        "AKI"
+        "AKI",
+        "급성신손상"
       ]
     },
     {
@@ -2659,7 +2684,8 @@
         "KDIGO",
         "2022",
         "Diabetes",
-        "CKD"
+        "CKD",
+        "만성신부전"
       ]
     },
     {
@@ -2684,7 +2710,9 @@
         "KDIGO",
         "2021",
         "BP",
-        "CKD"
+        "CKD",
+        "혈압",
+        "만성신부전"
       ]
     },
     {
@@ -2709,7 +2737,8 @@
         "KDIGO",
         "2017",
         "CKD-MBD",
-        "Update"
+        "Update",
+        "만성신부전"
       ]
     },
     {
@@ -2734,7 +2763,8 @@
         "KDIGO",
         "2013",
         "Lipids",
-        "CKD"
+        "CKD",
+        "만성신부전"
       ]
     },
     {
@@ -2759,7 +2789,9 @@
         "KDIGO",
         "2018",
         "HCV",
-        "CKD"
+        "CKD",
+        "C형간염",
+        "만성신부전"
       ]
     },
     {
@@ -2861,7 +2893,8 @@
       "keywords_ko": [
         "KDIGO",
         "2025",
-        "ADPKD"
+        "ADPKD",
+        "다낭신"
       ]
     },
     {
@@ -3195,7 +3228,8 @@
       "keywords_ko": [
         "IPF",
         "PPF",
-        "UIP"
+        "UIP",
+        "특발성폐섬유화"
       ]
     },
     {
@@ -3220,7 +3254,8 @@
         "COPD",
         "GOLD",
         "LABA",
-        "LAMA"
+        "LAMA",
+        "만성폐쇄성폐질환"
       ]
     },
     {
@@ -3246,7 +3281,8 @@
         "GINA",
         "ICS-formoterol",
         "MART",
-        "SMART"
+        "SMART",
+        "천식"
       ]
     },
     {
@@ -3414,7 +3450,8 @@
       "priority": 2,
       "keywords_ko": [
         "pediatric sepsis",
-        "SSC"
+        "SSC",
+        "패혈증"
       ]
     },
     {
@@ -3510,7 +3547,8 @@
         "Breast",
         "Cancer",
         "Treatment",
-        "Guidelines"
+        "Guidelines",
+        "유방암"
       ]
     },
     {
@@ -3558,7 +3596,8 @@
         "Korean",
         "HCC",
         "Practice",
-        "Guidelines"
+        "Guidelines",
+        "간세포암"
       ]
     },
     {
@@ -3891,7 +3930,8 @@
         "Unruptured",
         "Intracranial",
         "Aneurysm",
-        "Guideline"
+        "Guideline",
+        "동맥류"
       ]
     },
     {
@@ -4157,7 +4197,8 @@
         "Korean",
         "Prostate",
         "Cancer",
-        "Guideline"
+        "Guideline",
+        "전립선암"
       ]
     },
     {
@@ -4366,7 +4407,8 @@
         "Korean",
         "OSA",
         "Clinical",
-        "Guideline"
+        "Guideline",
+        "수면무호흡"
       ]
     },
     {
@@ -4558,7 +4600,8 @@
         "2025",
         "KASL",
         "HCV",
-        "Guidelines"
+        "Guidelines",
+        "C형간염"
       ]
     },
     {
@@ -4582,7 +4625,8 @@
         "2025",
         "KASL",
         "MASLD",
-        "Guidelines"
+        "Guidelines",
+        "대사간"
       ]
     },
     {
@@ -4606,7 +4650,8 @@
         "2022",
         "KLCA-NCC",
         "HCC",
-        "Guidelines"
+        "Guidelines",
+        "간세포암"
       ]
     },
     {
@@ -4655,7 +4700,8 @@
         "KASL",
         "Liver",
         "Cirrhosis",
-        "Guidelines"
+        "Guidelines",
+        "간경변"
       ]
     },
     {
@@ -4705,7 +4751,9 @@
         "KASID",
         "UC",
         "Biologics",
-        "CPG"
+        "CPG",
+        "궤양성대장염",
+        "생물학적제제"
       ]
     },
     {
@@ -4730,7 +4778,9 @@
         "Crohn",
         "Disease",
         "Biologics",
-        "CPG"
+        "CPG",
+        "크론병",
+        "생물학적제제"
       ]
     },
     {
@@ -4825,7 +4875,8 @@
         "Seoul",
         "GERD",
         "Guidelines",
-        "2020"
+        "2020",
+        "역류성식도염"
       ]
     },
     {
@@ -4874,7 +4925,8 @@
         "KPBA",
         "Acute",
         "Pancreatitis",
-        "CPG"
+        "CPG",
+        "췌장염"
       ]
     },
     {
@@ -5022,7 +5074,9 @@
         "2025",
         "KSN",
         "HTN-CKD",
-        "Guidelines"
+        "Guidelines",
+        "고혈압",
+        "만성신부전"
       ]
     },
     {
@@ -5072,7 +5126,9 @@
         "KSN",
         "Elderly",
         "CKD",
-        "BP"
+        "BP",
+        "만성신부전",
+        "혈압"
       ]
     },
     {
@@ -5119,7 +5175,8 @@
       "keywords_ko": [
         "Korean",
         "Gout",
-        "CPG"
+        "CPG",
+        "통풍"
       ]
     },
     {
@@ -5143,7 +5200,8 @@
         "Korean",
         "RA",
         "Treatment",
-        "Guidelines"
+        "Guidelines",
+        "류마티스관절염"
       ]
     },
     {
@@ -5409,7 +5467,8 @@
         "Korean",
         "Breast",
         "Cancer",
-        "Guidelines"
+        "Guidelines",
+        "유방암"
       ]
     },
     {
@@ -5481,7 +5540,8 @@
         "Korean",
         "Stroke",
         "Rehab",
-        "CPG"
+        "CPG",
+        "뇌졸중"
       ]
     },
     {
@@ -5505,7 +5565,8 @@
         "Korean",
         "Pediatric",
         "UTI",
-        "CPG"
+        "CPG",
+        "요로감염"
       ]
     },
     {
@@ -5529,7 +5590,8 @@
         "Korean",
         "Pediatric",
         "Asthma",
-        "CPG"
+        "CPG",
+        "천식"
       ]
     },
     {
@@ -5697,7 +5759,8 @@
         "Adult",
         "Sepsis",
         "Initial",
-        "Mgmt"
+        "Mgmt",
+        "패혈증"
       ]
     },
     {
@@ -5816,7 +5879,8 @@
         "Korean",
         "Adult",
         "Sepsis",
-        "CPG"
+        "CPG",
+        "패혈증"
       ]
     },
     {
@@ -5936,7 +6000,8 @@
         "Stroke",
         "CPG",
         "Antithrombotic",
-        "2022"
+        "2022",
+        "뇌졸중"
       ]
     },
     {
@@ -5961,7 +6026,9 @@
         "Stroke",
         "BP",
         "CPG",
-        "2025"
+        "2025",
+        "혈압",
+        "뇌졸중"
       ]
     },
     {
@@ -6007,7 +6074,8 @@
       "keywords_ko": [
         "Korean",
         "Dementia",
-        "CPG"
+        "CPG",
+        "치매"
       ]
     },
     {
@@ -6051,7 +6119,8 @@
       "priority": 1,
       "keywords_ko": [
         "KMAP-BP",
-        "2026"
+        "2026",
+        "혈압"
       ]
     },
     {
@@ -6266,7 +6335,8 @@
         "Primary-Care",
         "HTN",
         "Recommendations",
-        "Summary"
+        "Summary",
+        "고혈압"
       ]
     },
     {
@@ -6337,7 +6407,8 @@
         "Prevention",
         "Pharmacotherapy",
         "CPG",
-        "2021"
+        "2021",
+        "편두통"
       ]
     },
     {
@@ -6411,7 +6482,9 @@
         "Abdominal",
         "Aortic",
         "Aneurysm",
-        "CPG"
+        "CPG",
+        "동맥류",
+        "대동맥"
       ]
     },
     {
@@ -6506,7 +6579,8 @@
         "Hip",
         "Fracture",
         "Rehab",
-        "CPG"
+        "CPG",
+        "골절"
       ]
     },
     {
@@ -6700,7 +6774,8 @@
         "CV",
         "Disease",
         "Prevention",
-        "Recommendations"
+        "Recommendations",
+        "심혈관"
       ]
     },
     {
@@ -6798,7 +6873,10 @@
       "keywords_ko": [
         "ACS",
         "STEMI",
-        "NSTEMI"
+        "NSTEMI",
+        "급성관상동맥증후군",
+        "심근경색",
+        "비ST상승심근경색"
       ]
     },
     {
@@ -6849,7 +6927,8 @@
       ],
       "keywords_ko": [
         "HCM",
-        "비대성"
+        "비대성",
+        "비대성심근병증"
       ]
     },
     {
@@ -6924,7 +7003,8 @@
       ],
       "keywords_ko": [
         "IE",
-        "감염성 심내막염"
+        "감염성 심내막염",
+        "감염성심내막염"
       ]
     },
     {
@@ -6948,7 +7028,8 @@
         "I47"
       ],
       "keywords_ko": [
-        "SVT"
+        "SVT",
+        "상심실성빈맥"
       ]
     },
     {
@@ -6973,7 +7054,8 @@
         "I31"
       ],
       "keywords_ko": [
-        "pericarditis"
+        "pericarditis",
+        "심막염"
       ]
     },
     {
@@ -6999,7 +7081,9 @@
       ],
       "keywords_ko": [
         "aortic",
-        "aneurysm"
+        "aneurysm",
+        "대동맥",
+        "동맥류"
       ]
     },
     {
@@ -7026,7 +7110,10 @@
         "DM",
         "CV risk",
         "SGLT2",
-        "GLP1"
+        "GLP1",
+        "당뇨",
+        "GLP-1",
+        "심혈관"
       ]
     },
     {
@@ -7051,7 +7138,9 @@
       ],
       "keywords_ko": [
         "HTN",
-        "BP"
+        "BP",
+        "고혈압",
+        "혈압"
       ]
     },
     {
@@ -7100,7 +7189,8 @@
         "I50"
       ],
       "keywords_ko": [
-        "HF"
+        "HF",
+        "심부전"
       ]
     },
     {
@@ -7148,7 +7238,8 @@
         "I48"
       ],
       "keywords_ko": [
-        "AF"
+        "AF",
+        "심방세동"
       ]
     },
     {
@@ -7174,7 +7265,10 @@
       "keywords_ko": [
         "stroke",
         "tPA",
-        "EVT"
+        "EVT",
+        "뇌졸중",
+        "혈전용해",
+        "혈전제거"
       ]
     },
     {
@@ -7222,7 +7316,8 @@
       ],
       "keywords_ko": [
         "SCA",
-        "arrhythmia"
+        "arrhythmia",
+        "심정지"
       ]
     },
     {
@@ -7273,7 +7368,9 @@
       "keywords_ko": [
         "DM",
         "T2DM",
-        "HbA1c"
+        "HbA1c",
+        "당뇨",
+        "2형당뇨"
       ]
     },
     {
@@ -7297,7 +7394,8 @@
         "E11"
       ],
       "keywords_ko": [
-        "DM"
+        "DM",
+        "당뇨"
       ]
     },
     {
@@ -7347,7 +7445,9 @@
       ],
       "keywords_ko": [
         "CKD",
-        "eGFR"
+        "eGFR",
+        "만성신부전",
+        "사구체여과율"
       ]
     },
     {
@@ -7371,7 +7471,8 @@
         "D63"
       ],
       "keywords_ko": [
-        "anemia"
+        "anemia",
+        "만성신부전"
       ]
     },
     {
@@ -7395,7 +7496,8 @@
         "N17"
       ],
       "keywords_ko": [
-        "AKI"
+        "AKI",
+        "급성신손상"
       ]
     },
     {
@@ -7420,7 +7522,8 @@
       ],
       "keywords_ko": [
         "KT",
-        "이식"
+        "이식",
+        "신장이식"
       ]
     },
     {
@@ -7444,7 +7547,8 @@
         "N39"
       ],
       "keywords_ko": [
-        "UTI"
+        "UTI",
+        "요로감염"
       ]
     },
     {
@@ -7469,7 +7573,8 @@
       ],
       "keywords_ko": [
         "sepsis",
-        "qSOFA"
+        "qSOFA",
+        "패혈증"
       ]
     },
     {
@@ -7493,7 +7598,8 @@
         "A04"
       ],
       "keywords_ko": [
-        "C. diff"
+        "C. diff",
+        "클로스트리듐"
       ]
     },
     {
@@ -7517,7 +7623,8 @@
         "B44"
       ],
       "keywords_ko": [
-        "aspergillus"
+        "aspergillus",
+        "아스페르길루스"
       ]
     },
     {
@@ -7541,7 +7648,8 @@
         "B37"
       ],
       "keywords_ko": [
-        "candida"
+        "candida",
+        "칸디다"
       ]
     },
     {
@@ -7616,7 +7724,8 @@
         "M86"
       ],
       "keywords_ko": [
-        "osteomyelitis"
+        "osteomyelitis",
+        "골수염"
       ]
     },
     {
@@ -7640,7 +7749,8 @@
         "J44"
       ],
       "keywords_ko": [
-        "COPD"
+        "COPD",
+        "만성폐쇄성폐질환"
       ]
     },
     {
@@ -7689,7 +7799,8 @@
         "I10"
       ],
       "keywords_ko": [
-        "HTN"
+        "HTN",
+        "고혈압"
       ]
     },
     {
@@ -7713,7 +7824,8 @@
         "E11"
       ],
       "keywords_ko": [
-        "T2DM"
+        "T2DM",
+        "2형당뇨"
       ]
     },
     {
@@ -7737,7 +7849,8 @@
         "J44"
       ],
       "keywords_ko": [
-        "COPD"
+        "COPD",
+        "만성폐쇄성폐질환"
       ]
     },
     {
@@ -7761,7 +7874,8 @@
         "J45"
       ],
       "keywords_ko": [
-        "asthma"
+        "asthma",
+        "천식"
       ]
     },
     {
@@ -7785,7 +7899,8 @@
         "N18"
       ],
       "keywords_ko": [
-        "CKD"
+        "CKD",
+        "만성신부전"
       ]
     },
     {
@@ -7809,7 +7924,8 @@
         "A41"
       ],
       "keywords_ko": [
-        "sepsis"
+        "sepsis",
+        "패혈증"
       ]
     },
     {
@@ -7833,7 +7949,8 @@
         "I63"
       ],
       "keywords_ko": [
-        "stroke"
+        "stroke",
+        "뇌졸중"
       ]
     },
     {
@@ -7929,7 +8046,8 @@
         "K21"
       ],
       "keywords_ko": [
-        "GERD"
+        "GERD",
+        "역류성식도염"
       ]
     },
     {
@@ -7953,7 +8071,8 @@
         "N18"
       ],
       "keywords_ko": [
-        "CKD Japan"
+        "CKD Japan",
+        "만성신부전"
       ]
     },
     {
@@ -7977,7 +8096,8 @@
         "C50"
       ],
       "keywords_ko": [
-        "breast"
+        "breast",
+        "유방암"
       ]
     },
     {
@@ -8002,7 +8122,9 @@
       ],
       "keywords_ko": [
         "NSCLC",
-        "IO"
+        "IO",
+        "비소세포폐암",
+        "면역항암"
       ]
     },
     {
@@ -8026,7 +8148,8 @@
         "C18"
       ],
       "keywords_ko": [
-        "CRC"
+        "CRC",
+        "대장암"
       ]
     },
     {
@@ -8050,7 +8173,8 @@
         "C61"
       ],
       "keywords_ko": [
-        "prostate"
+        "prostate",
+        "전립선암"
       ]
     },
     {
@@ -8074,7 +8198,8 @@
         "C50"
       ],
       "keywords_ko": [
-        "breast"
+        "breast",
+        "유방암"
       ]
     },
     {
@@ -8098,7 +8223,8 @@
         "C34"
       ],
       "keywords_ko": [
-        "NSCLC"
+        "NSCLC",
+        "비소세포폐암"
       ]
     },
     {
@@ -8122,7 +8248,8 @@
         "C18"
       ],
       "keywords_ko": [
-        "CRC"
+        "CRC",
+        "대장암"
       ]
     },
     {
@@ -8146,7 +8273,8 @@
         "C83"
       ],
       "keywords_ko": [
-        "DLBCL"
+        "DLBCL",
+        "림프종"
       ]
     },
     {
@@ -8170,7 +8298,8 @@
         "C92"
       ],
       "keywords_ko": [
-        "AML"
+        "AML",
+        "급성골수성백혈병"
       ]
     },
     {
@@ -8196,7 +8325,9 @@
       ],
       "keywords_ko": [
         "RA",
-        "biologic"
+        "biologic",
+        "류마티스관절염",
+        "생물학적제제"
       ]
     },
     {
@@ -8220,7 +8351,8 @@
         "M32"
       ],
       "keywords_ko": [
-        "SLE"
+        "SLE",
+        "루푸스"
       ]
     },
     {
@@ -8244,7 +8376,8 @@
         "M10"
       ],
       "keywords_ko": [
-        "gout"
+        "gout",
+        "통풍"
       ]
     },
     {
@@ -8268,7 +8401,8 @@
         "L40.5"
       ],
       "keywords_ko": [
-        "PsA"
+        "PsA",
+        "건선관절염"
       ]
     },
     {
@@ -8293,7 +8427,8 @@
         "K74"
       ],
       "keywords_ko": [
-        "cirrhosis"
+        "cirrhosis",
+        "간경변"
       ]
     },
     {
@@ -8317,7 +8452,8 @@
         "C22"
       ],
       "keywords_ko": [
-        "HCC"
+        "HCC",
+        "간세포암"
       ]
     },
     {
@@ -8343,7 +8479,8 @@
       ],
       "keywords_ko": [
         "HCV",
-        "DAA"
+        "DAA",
+        "C형간염"
       ]
     },
     {
@@ -8367,7 +8504,8 @@
         "B16"
       ],
       "keywords_ko": [
-        "HBV"
+        "HBV",
+        "B형간염"
       ]
     },
     {
@@ -8392,7 +8530,9 @@
       ],
       "keywords_ko": [
         "NAFLD",
-        "MASLD"
+        "MASLD",
+        "비알콜성지방간",
+        "대사간"
       ]
     },
     {
@@ -8417,7 +8557,8 @@
       ],
       "keywords_ko": [
         "UGIB",
-        "Glasgow-Blatchford"
+        "Glasgow-Blatchford",
+        "상부위장관출혈"
       ]
     },
     {
@@ -8444,7 +8585,10 @@
       "keywords_ko": [
         "IBD",
         "Crohn",
-        "UC"
+        "UC",
+        "염증성장질환",
+        "크론병",
+        "궤양성대장염"
       ]
     },
     {
@@ -8468,7 +8612,8 @@
         "K74"
       ],
       "keywords_ko": [
-        "cirrhosis"
+        "cirrhosis",
+        "간경변"
       ]
     },
     {
@@ -8492,7 +8637,8 @@
         "J18"
       ],
       "keywords_ko": [
-        "CAP"
+        "CAP",
+        "지역사회폐렴"
       ]
     },
     {
@@ -8518,7 +8664,9 @@
       ],
       "keywords_ko": [
         "HAP",
-        "VAP"
+        "VAP",
+        "병원폐렴",
+        "인공호흡기폐렴"
       ]
     },
     {
@@ -8543,7 +8691,8 @@
       ],
       "keywords_ko": [
         "IPF",
-        "폐섬유화"
+        "폐섬유화",
+        "특발성폐섬유화"
       ]
     },
     {
@@ -8593,7 +8742,8 @@
       ],
       "keywords_ko": [
         "migraine",
-        "CGRP"
+        "CGRP",
+        "편두통"
       ]
     },
     {
@@ -8618,7 +8768,8 @@
       ],
       "keywords_ko": [
         "seizure",
-        "epilepsy"
+        "epilepsy",
+        "간질"
       ]
     },
     {
@@ -8644,7 +8795,9 @@
       ],
       "keywords_ko": [
         "dementia",
-        "Alzheimer"
+        "Alzheimer",
+        "치매",
+        "알츠하이머"
       ]
     },
     {
@@ -8669,7 +8822,9 @@
       ],
       "keywords_ko": [
         "MS",
-        "DMT"
+        "DMT",
+        "다발성경화증",
+        "질병조절치료"
       ]
     },
     {
@@ -8693,7 +8848,8 @@
         "I10"
       ],
       "keywords_ko": [
-        "HTN"
+        "HTN",
+        "고혈압"
       ]
     },
     {
@@ -8718,7 +8874,9 @@
       ],
       "keywords_ko": [
         "A1c",
-        "T2DM"
+        "T2DM",
+        "당화혈색소",
+        "2형당뇨"
       ]
     },
     {
@@ -8744,7 +8902,9 @@
       ],
       "keywords_ko": [
         "DVT",
-        "PE"
+        "PE",
+        "심부정맥혈전",
+        "폐색전"
       ]
     },
     {
@@ -8768,7 +8928,8 @@
         "M54"
       ],
       "keywords_ko": [
-        "LBP"
+        "LBP",
+        "요통"
       ]
     },
     {

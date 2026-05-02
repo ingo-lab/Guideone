@@ -13,6 +13,7 @@ import {
 import React from 'react';
 
 import { HapticTab } from '@/components/haptic-tab';
+import { t } from '@/i18n/strings';
 import { useAuthStore } from '@/stores/auth';
 import { useSettingsStore } from '@/stores/settings';
 

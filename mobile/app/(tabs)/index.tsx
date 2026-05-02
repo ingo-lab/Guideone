@@ -17,10 +17,12 @@ import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { GUIDELINE_UPDATES } from '@/data/guidelineUpdates';
+import { t } from '@/i18n/strings';
 import { API_URL } from '@/lib/api';
 import { useBackendHealth } from '@/lib/useBackendHealth';
 import { useAuthStore } from '@/stores/auth';
 import { useNotificationsStore } from '@/stores/notifications';
+import { useSettingsStore } from '@/stores/settings';
 
 /**
  * Toss/배민 스타일 GuideOne Home
@@ -36,29 +38,30 @@ import { useNotificationsStore } from '@/stores/notifications';
 
 // 시간대 인지 인사말
 function useGreeting() {
+  const lang = useSettingsStore((s) => s.lang);
   return useMemo(() => {
     const h = new Date().getHours();
-    if (h >= 23 || h < 6) return { hello: '당직 잘 보내고 계세요?', sub: '흉통부터 빠르게 볼까요?' };
-    if (h < 12) return { hello: '오늘도 좋은 진료 되세요', sub: '오늘 18개 카드가 새로 검수됐어요.' };
-    if (h < 18) return { hello: '오후에도 화이팅이에요', sub: '잠깐 본 카드 마저 살펴볼까요?' };
-    return { hello: '오늘 하루 수고 많으셨어요', sub: '내일 회진 전에 짧게 정리하실래요?' };
-  }, []);
+    if (h >= 23 || h < 6) return { hello: t(lang, 'home.greeting.night'), sub: '' };
+    if (h < 12) return { hello: t(lang, 'home.greeting.morning'), sub: '' };
+    if (h < 18) return { hello: t(lang, 'home.greeting.afternoon'), sub: '' };
+    return { hello: t(lang, 'home.greeting.evening'), sub: '' };
+  }, [lang]);
 }
 
 // Round 31 — segment-aware quick actions. Student/intern get 학습/준비 우선,
 // resident/fellow는 specialty 가이드라인 + 보험 우선, attending은 알림+연구.
-function quickActionsForSegment(segment: string | undefined) {
+function quickActionsForSegment(segment: string | undefined, lang: 'ko' | 'en') {
   const COMMON = {
-    search: { emoji: '🩺', label: '증상으로', sub: '검색어 입력', href: '/search' },
-    insurance: { emoji: '💊', label: '약 + 보험', sub: 'EDI·KDC', href: '/(tabs)/insurance' },
-    calc: { emoji: '🧮', label: '점수·계산기', sub: '27 + 점수', href: '/calc' },
-    prepare: { emoji: '🎓', label: '분과 준비', sub: '제안 모음', href: '/prepare' },
-    notes: { emoji: '📝', label: '케이스 메모', sub: '내 환자 기록', href: '/(tabs)/notes' },
-    community: { emoji: '👥', label: '의국 노하우', sub: '병원별 팁', href: '/(tabs)/community' },
-    research: { emoji: '🔬', label: '임상 연구', sub: 'PubMed·IF', href: '/research' },
-    updates: { emoji: '🔔', label: '개정 알림', sub: '학회별 변경', href: '/updates' },
-    learn: { emoji: '📚', label: '학습 모드', sub: 'Flashcard', href: '/(tabs)/learn' },
-    guidelines: { emoji: '📖', label: '내 분과', sub: '관련 가이드', href: '/(tabs)/guidelines' },
+    search: { emoji: '🩺', label: t(lang, 'qa.search'), sub: t(lang, 'qa.search.sub'), href: '/search' },
+    insurance: { emoji: '💊', label: t(lang, 'qa.insurance'), sub: 'EDI·KDC', href: '/(tabs)/insurance' },
+    calc: { emoji: '🧮', label: t(lang, 'qa.calc'), sub: '27+ scores', href: '/calc' },
+    prepare: { emoji: '🎓', label: t(lang, 'qa.prepare'), sub: lang === 'en' ? 'Suggestions' : '제안 모음', href: '/prepare' },
+    notes: { emoji: '📝', label: t(lang, 'qa.notes'), sub: lang === 'en' ? 'Local journal' : '내 환자 기록', href: '/(tabs)/notes' },
+    community: { emoji: '👥', label: t(lang, 'qa.community'), sub: lang === 'en' ? 'By hospital' : '병원별 팁', href: '/(tabs)/community' },
+    research: { emoji: '🔬', label: t(lang, 'qa.research'), sub: 'PubMed·IF', href: '/research' },
+    updates: { emoji: '🔔', label: t(lang, 'qa.updates'), sub: lang === 'en' ? 'Society updates' : '학회별 변경', href: '/updates' },
+    learn: { emoji: '📚', label: t(lang, 'qa.learn'), sub: 'Flashcard', href: '/(tabs)/learn' },
+    guidelines: { emoji: '📖', label: t(lang, 'qa.guidelines'), sub: lang === 'en' ? 'Related' : '관련 가이드', href: '/(tabs)/guidelines' },
   } as const;
   if (segment === 'student') {
     return [COMMON.search, COMMON.learn, COMMON.calc, COMMON.prepare, COMMON.notes, COMMON.community];
@@ -86,7 +89,8 @@ export default function HomeScreen() {
   const health = useBackendHealth();
   const unreadUpdates = useNotificationsStore((s) => s.unreadCount(GUIDELINE_UPDATES));
   const segment = useAuthStore((s) => s.user?.segment);
-  const QUICK_ACTIONS = useMemo(() => quickActionsForSegment(segment), [segment]);
+  const lang = useSettingsStore((s) => s.lang);
+  const QUICK_ACTIONS = useMemo(() => quickActionsForSegment(segment, lang), [segment, lang]);
 
   function showBackendDetails() {
     const lines = [

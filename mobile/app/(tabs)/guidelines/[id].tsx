@@ -227,6 +227,24 @@ export default function GuidelineDetailScreen() {
             <Text className="text-fg-secondary text-sm mt-2 text-center leading-5">
               {t.notFoundBody}
             </Text>
+            <Text className="text-fg-tertiary text-2xs mt-3 text-center font-mono">
+              ID: {id ?? 'unknown'}
+            </Text>
+            {/* Round 32: 발견 안 됨 fallback — 카탈로그 + 검색으로 안내 */}
+            <View className="flex-row gap-2 mt-6">
+              <Pressable
+                onPress={() => router.push('/(tabs)/guidelines' as never)}
+                className="bg-accent-500 rounded-full px-4 py-2.5 active:opacity-90"
+              >
+                <Text className="text-white text-xs font-extrabold">전체 카탈로그</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => router.push('/search' as never)}
+                className="bg-white border border-bg-tertiary rounded-full px-4 py-2.5 active:bg-bg-secondary"
+              >
+                <Text className="text-fg-secondary text-xs font-extrabold">검색</Text>
+              </Pressable>
+            </View>
           </View>
         </SafeAreaView>
       </View>

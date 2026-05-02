@@ -64,17 +64,28 @@ export const useAuthStore = create<AuthState>()(
       signInMock: (input) =>
         set({ user: { kind: 'demo', ...input } }),
       signOut: () => set({ user: null }),
+      // Round 32: lazy demo-user creation when user is null. Previously
+      // setSpecialty/setHospital silently no-op'd if user wasn't signed in,
+      // causing the profile selectors to look broken in the demo build.
       setSegment: (segment) => {
         const u = get().user;
-        if (u) set({ user: { ...u, segment } });
+        set({ user: u ? { ...u, segment } : { kind: 'demo', email: 'demo@local', segment } });
       },
       setSpecialty: (specialty) => {
         const u = get().user;
-        if (u) set({ user: { ...u, specialty } });
+        set({
+          user: u
+            ? { ...u, specialty }
+            : { kind: 'demo', email: 'demo@local', segment: 'student', specialty },
+        });
       },
       setHospital: (hospital) => {
         const u = get().user;
-        if (u) set({ user: { ...u, hospital } });
+        set({
+          user: u
+            ? { ...u, hospital }
+            : { kind: 'demo', email: 'demo@local', segment: 'student', hospital },
+        });
       },
     }),
     {
