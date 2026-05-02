@@ -19,6 +19,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { GUIDELINE_UPDATES } from '@/data/guidelineUpdates';
 import { API_URL } from '@/lib/api';
 import { useBackendHealth } from '@/lib/useBackendHealth';
+import { useAuthStore } from '@/stores/auth';
 import { useNotificationsStore } from '@/stores/notifications';
 
 /**
@@ -44,14 +45,33 @@ function useGreeting() {
   }, []);
 }
 
-const QUICK_ACTIONS = [
-  { emoji: '🩺', label: '증상으로', sub: '검색어 입력', href: '/search' },
-  { emoji: '💊', label: '약 + 보험', sub: 'EDI·KDC', href: '/(tabs)/insurance' },
-  { emoji: '🧮', label: '점수·계산기', sub: '27 + 점수', href: '/calc' },
-  { emoji: '🎓', label: '분과 준비', sub: '체크리스트', href: '/prepare' },
-  { emoji: '📝', label: '케이스 메모', sub: '내 환자 기록', href: '/(tabs)/notes' },
-  { emoji: '👥', label: '의국 노하우', sub: '병원별 팁', href: '/(tabs)/community' },
-] as const;
+// Round 31 — segment-aware quick actions. Student/intern get 학습/준비 우선,
+// resident/fellow는 specialty 가이드라인 + 보험 우선, attending은 알림+연구.
+function quickActionsForSegment(segment: string | undefined) {
+  const COMMON = {
+    search: { emoji: '🩺', label: '증상으로', sub: '검색어 입력', href: '/search' },
+    insurance: { emoji: '💊', label: '약 + 보험', sub: 'EDI·KDC', href: '/(tabs)/insurance' },
+    calc: { emoji: '🧮', label: '점수·계산기', sub: '27 + 점수', href: '/calc' },
+    prepare: { emoji: '🎓', label: '분과 준비', sub: '제안 모음', href: '/prepare' },
+    notes: { emoji: '📝', label: '케이스 메모', sub: '내 환자 기록', href: '/(tabs)/notes' },
+    community: { emoji: '👥', label: '의국 노하우', sub: '병원별 팁', href: '/(tabs)/community' },
+    research: { emoji: '🔬', label: '임상 연구', sub: 'PubMed·IF', href: '/research' },
+    updates: { emoji: '🔔', label: '개정 알림', sub: '학회별 변경', href: '/updates' },
+    learn: { emoji: '📚', label: '학습 모드', sub: 'Flashcard', href: '/(tabs)/learn' },
+    guidelines: { emoji: '📖', label: '내 분과', sub: '관련 가이드', href: '/(tabs)/guidelines' },
+  } as const;
+  if (segment === 'student') {
+    return [COMMON.search, COMMON.learn, COMMON.calc, COMMON.prepare, COMMON.notes, COMMON.community];
+  }
+  if (segment === 'intern') {
+    return [COMMON.search, COMMON.prepare, COMMON.calc, COMMON.notes, COMMON.community, COMMON.insurance];
+  }
+  if (segment === 'attending' || segment === 'fellow' || segment === 'researcher') {
+    return [COMMON.search, COMMON.guidelines, COMMON.research, COMMON.updates, COMMON.notes, COMMON.community];
+  }
+  // r1/r2/r3/r4 default — specialty 가이드라인 + 보험 + 메모
+  return [COMMON.search, COMMON.guidelines, COMMON.insurance, COMMON.calc, COMMON.notes, COMMON.community];
+}
 
 const PEER_TRENDING = [
   { rank: 1, title: 'STEMI 재관류 결정', count: 142, society: 'ESC 2023', tag: 'Class I' },
@@ -65,6 +85,8 @@ export default function HomeScreen() {
   const { hello, sub } = useGreeting();
   const health = useBackendHealth();
   const unreadUpdates = useNotificationsStore((s) => s.unreadCount(GUIDELINE_UPDATES));
+  const segment = useAuthStore((s) => s.user?.segment);
+  const QUICK_ACTIONS = useMemo(() => quickActionsForSegment(segment), [segment]);
 
   function showBackendDetails() {
     const lines = [

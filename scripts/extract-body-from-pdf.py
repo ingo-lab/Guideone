@@ -84,10 +84,21 @@ REFERENCE_NOISE = [
     re.compile(r"submission|browse|sitemap|copyright|all rights reserved", re.IGNORECASE),
     # "Original Article", "Editorial", "Invited Review", "Letter" 등 저널 카테고리
     re.compile(r"^\s*(?:Original Article|Editorial|Invited Review|Letter|Case Report|Review Article|Brief Communication|Erratum)\s*$", re.IGNORECASE),
+    # Round 31: bare URL line
+    re.compile(r"^\s*(?:https?://|www\.)\S+\s*$", re.IGNORECASE),
+    # Round 31: 학회 홈 / 학술지 카테고리만
+    re.compile(r"^\s*(?:Journal\s+website|구독\s*안내|편집\s*위원|발간일|저작권)\s*$"),
 ]
 
 
 def pick_main_pdf(gid: str) -> Path | None:
+    """Pick the most likely 'main guideline' PDF from manifest.
+
+    Round 31 — multi-article journal PDFs (e.g., agmr_v24n4_full.pdf) are
+    auto-deprioritized. Filename heuristic: contains 'full' / 'journal' /
+    'issue' / 'v\\d+n\\d+' → -50% score. Anchor text containing 'fact sheet'
+    / 'guideline' / '진료지침' / '권고요약' → +50% score.
+    """
     manifest_path = ASSETS_DIR / gid / "manifest.json"
     if not manifest_path.exists():
         return None
@@ -104,14 +115,26 @@ def pick_main_pdf(gid: str) -> Path | None:
             continue
         size = item.get("size_bytes") or p.stat().st_size
         text = (item.get("text") or "").lower()
-        # de-prioritise english-only or supplementary docs
+        fname = (item.get("filename") or "").lower()
         score = size
-        if "supplement" in text or "errata" in text:
+
+        # Negative signals: journal issues, supplements
+        if any(k in fname for k in ("full.", "_full", "journal", "issue")):
+            score = int(score * 0.4)
+        if re.search(r"v\d+n\d+", fname):
+            score = int(score * 0.4)
+        if "supplement" in text or "errata" in text or "supplement" in fname:
             score = score // 2
+
+        # Positive signals: guideline / fact sheet / 진료지침 / 권고요약
+        for kw in ("guideline", "factsheet", "fact sheet", "진료지침", "권고요약", "권고사항"):
+            if kw in text or kw in fname:
+                score = int(score * 1.5)
+                break
+
         pdfs.append((p, score, item.get("text", "")))
     if not pdfs:
         return None
-    # Largest by score wins (= probably full text)
     pdfs.sort(key=lambda x: x[1], reverse=True)
     return pdfs[0][0]
 
@@ -175,10 +198,15 @@ def split_into_sections(pages_text: list[str]) -> list[dict[str, Any]]:
     Strategy: scan all lines, when a heading-like line is found, start a new
     section. Paragraphs accumulate until next heading. If no headings found,
     create one big "본문" section.
+
+    Round 31: dedup repeated headings (page-header pattern). If same heading
+    appears > 3 times, keep only the first occurrence (subsequent ones are
+    treated as continuation of previous section).
     """
     sections: list[dict[str, Any]] = []
     current_heading = "본문"
     current_paras: list[str] = []
+    heading_seen: dict[str, int] = {}
 
     def flush():
         if not current_paras:
@@ -204,6 +232,13 @@ def split_into_sections(pages_text: list[str]) -> list[dict[str, Any]]:
                 continue
             heading = is_heading_line(line)
             if heading:
+                # Round 31: dedup — page header pattern (same heading 3+ times)
+                count = heading_seen.get(heading, 0)
+                heading_seen[heading] = count + 1
+                if count >= 3:
+                    # Treat as continuation of current section
+                    current_paras.append(line)
+                    continue
                 flush()
                 current_heading = heading
                 current_paras = []

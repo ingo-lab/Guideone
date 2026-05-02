@@ -404,6 +404,36 @@ export default function GuidelinesTab() {
             </View>
           ) : null}
 
+          {/* Round 31: 내 분과 우선 섹션 — user.specialty 설정됐을 때만 */}
+          {myGuidelines.length > 0 && activeSpecialty === 'all' && !query.trim() ? (
+            <View className="mt-4 px-5">
+              <View className="flex-row items-center justify-between mb-3">
+                <View className="flex-row items-center">
+                  <Text className="text-2xl mr-2">⭐</Text>
+                  <Text className="text-accent-700 text-2xs font-extrabold tracking-widest uppercase">
+                    내 분과
+                  </Text>
+                  <Text className="text-fg-tertiary text-2xs ml-2">·</Text>
+                  <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">
+                    {myGuidelines.length}
+                    {t.countSuffix}
+                  </Text>
+                </View>
+                <Pressable
+                  onPress={() => router.push('/profile/specialty')}
+                  className="active:opacity-60"
+                >
+                  <Text className="text-accent-600 text-2xs font-bold">분과 변경</Text>
+                </Pressable>
+              </View>
+              <View className="bg-accent-50 border border-accent-200 rounded-2xl overflow-hidden">
+                {myGuidelines.slice(0, 8).map((g, i) =>
+                  renderRow(g, i === Math.min(myGuidelines.length, 8) - 1),
+                )}
+              </View>
+            </View>
+          ) : null}
+
           {/* Content — grouped if 'all', flat if specialty selected */}
           {groupedAll ? (
             // 'all' view: group by specialty

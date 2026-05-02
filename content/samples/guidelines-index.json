@@ -6748,6 +6748,2073 @@
         "Dysphagia",
         "CPG"
       ]
+    },
+    {
+      "id": "INT_ESC01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ESC AF 2024",
+      "title_en": "2024 ESC Atrial Fibrillation Guideline",
+      "society": {
+        "code": "esc",
+        "name_ko": "ESC (유럽심장학회)",
+        "name_en": "European Society of Cardiology"
+      },
+      "specialty": "cardiology",
+      "specialty_ko": "순환기",
+      "publication_year": 2024,
+      "version": "2024",
+      "official_url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/atrial-fibrillation",
+      "priority": 4,
+      "icd10_codes": [
+        "I48"
+      ],
+      "keywords_ko": [
+        "AF",
+        "심방세동"
+      ]
+    },
+    {
+      "id": "INT_ESC02",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ESC ACS 2023",
+      "title_en": "2023 ESC ACS Guideline",
+      "society": {
+        "code": "esc",
+        "name_ko": "ESC (유럽심장학회)",
+        "name_en": "European Society of Cardiology"
+      },
+      "specialty": "cardiology",
+      "specialty_ko": "순환기",
+      "publication_year": 2023,
+      "version": "2023",
+      "official_url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/acute-coronary-syndromes-guidelines",
+      "priority": 4,
+      "icd10_codes": [
+        "I20",
+        "I21"
+      ],
+      "keywords_ko": [
+        "ACS",
+        "STEMI",
+        "NSTEMI"
+      ]
+    },
+    {
+      "id": "INT_ESC03",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ESC HF 2023",
+      "title_en": "2023 ESC Heart Failure Guidelines (focused update)",
+      "society": {
+        "code": "esc",
+        "name_ko": "ESC (유럽심장학회)",
+        "name_en": "European Society of Cardiology"
+      },
+      "specialty": "cardiology",
+      "specialty_ko": "순환기",
+      "publication_year": 2023,
+      "version": "2023",
+      "official_url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/heart-failure",
+      "priority": 4,
+      "icd10_codes": [
+        "I50"
+      ],
+      "keywords_ko": [
+        "HF",
+        "심부전",
+        "SGLT2"
+      ]
+    },
+    {
+      "id": "INT_ESC04",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ESC HCM 2023",
+      "title_en": "2023 ESC Hypertrophic Cardiomyopathy Guidelines",
+      "society": {
+        "code": "esc",
+        "name_ko": "ESC (유럽심장학회)",
+        "name_en": "European Society of Cardiology"
+      },
+      "specialty": "cardiology",
+      "specialty_ko": "순환기",
+      "publication_year": 2023,
+      "version": "2023",
+      "official_url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/cardiomyopathy-hypertrophic",
+      "priority": 4,
+      "icd10_codes": [
+        "I42"
+      ],
+      "keywords_ko": [
+        "HCM",
+        "비대성"
+      ]
+    },
+    {
+      "id": "INT_ESC05",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ESC PE 2019",
+      "title_en": "2019 ESC Pulmonary Embolism Guidelines",
+      "society": {
+        "code": "esc",
+        "name_ko": "ESC (유럽심장학회)",
+        "name_en": "European Society of Cardiology"
+      },
+      "specialty": "pulmonology",
+      "specialty_ko": "호흡기",
+      "publication_year": 2019,
+      "version": "2019",
+      "official_url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/acute-pulmonary-embolism-diagnosis-and-management-of",
+      "priority": 4,
+      "icd10_codes": [
+        "I26"
+      ],
+      "keywords_ko": [
+        "PE",
+        "폐색전"
+      ]
+    },
+    {
+      "id": "INT_ESC06",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ESC Lipid 2019",
+      "title_en": "2019 ESC/EAS Dyslipidaemia Guidelines",
+      "society": {
+        "code": "esc",
+        "name_ko": "ESC (유럽심장학회)",
+        "name_en": "European Society of Cardiology"
+      },
+      "specialty": "cardiology",
+      "specialty_ko": "순환기",
+      "publication_year": 2019,
+      "version": "2019",
+      "official_url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/dyslipidaemias-management-of",
+      "priority": 4,
+      "icd10_codes": [
+        "E78"
+      ],
+      "keywords_ko": [
+        "dyslipidaemia",
+        "LDL"
+      ]
+    },
+    {
+      "id": "INT_ESC07",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ESC Endocarditis 2023",
+      "title_en": "2023 ESC Endocarditis Guideline",
+      "society": {
+        "code": "esc",
+        "name_ko": "ESC (유럽심장학회)",
+        "name_en": "European Society of Cardiology"
+      },
+      "specialty": "infectious_disease",
+      "specialty_ko": "감염",
+      "publication_year": 2023,
+      "version": "2023",
+      "official_url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/endocarditis-guidelines",
+      "priority": 4,
+      "icd10_codes": [
+        "I33"
+      ],
+      "keywords_ko": [
+        "IE",
+        "감염성 심내막염"
+      ]
+    },
+    {
+      "id": "INT_ESC08",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ESC SVT 2019",
+      "title_en": "2019 ESC Supraventricular Tachycardia",
+      "society": {
+        "code": "esc",
+        "name_ko": "ESC (유럽심장학회)",
+        "name_en": "European Society of Cardiology"
+      },
+      "specialty": "cardiology",
+      "specialty_ko": "순환기",
+      "publication_year": 2019,
+      "version": "2019",
+      "official_url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/supraventricular-tachycardia",
+      "priority": 4,
+      "icd10_codes": [
+        "I47"
+      ],
+      "keywords_ko": [
+        "SVT"
+      ]
+    },
+    {
+      "id": "INT_ESC09",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ESC Pericardial 2015",
+      "title_en": "2015 ESC Pericardial Diseases",
+      "society": {
+        "code": "esc",
+        "name_ko": "ESC (유럽심장학회)",
+        "name_en": "European Society of Cardiology"
+      },
+      "specialty": "cardiology",
+      "specialty_ko": "순환기",
+      "publication_year": 2015,
+      "version": "2015",
+      "official_url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/pericardial-diseases-guidelines",
+      "priority": 4,
+      "icd10_codes": [
+        "I30",
+        "I31"
+      ],
+      "keywords_ko": [
+        "pericarditis"
+      ]
+    },
+    {
+      "id": "INT_ESC10",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ESC Aortic 2024",
+      "title_en": "2024 ESC/EACTS Aortic and Peripheral Arterial Diseases",
+      "society": {
+        "code": "esc",
+        "name_ko": "ESC (유럽심장학회)",
+        "name_en": "European Society of Cardiology"
+      },
+      "specialty": "cardiology",
+      "specialty_ko": "순환기",
+      "publication_year": 2024,
+      "version": "2024",
+      "official_url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/aortic-and-peripheral-arterial-diseases",
+      "priority": 4,
+      "icd10_codes": [
+        "I71",
+        "I73"
+      ],
+      "keywords_ko": [
+        "aortic",
+        "aneurysm"
+      ]
+    },
+    {
+      "id": "INT_ESC11",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ESC Diabetes 2023",
+      "title_en": "2023 ESC Diabetes & CV Disease",
+      "society": {
+        "code": "esc",
+        "name_ko": "ESC (유럽심장학회)",
+        "name_en": "European Society of Cardiology"
+      },
+      "specialty": "endocrinology",
+      "specialty_ko": "내분비",
+      "publication_year": 2023,
+      "version": "2023",
+      "official_url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/diabetes-pre-diabetes-and-cardiovascular-diseases-developed-with",
+      "priority": 4,
+      "icd10_codes": [
+        "E11"
+      ],
+      "keywords_ko": [
+        "DM",
+        "CV risk",
+        "SGLT2",
+        "GLP1"
+      ]
+    },
+    {
+      "id": "INT_ACC01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ACC/AHA HTN 2017",
+      "title_en": "2017 ACC/AHA Hypertension Guideline",
+      "society": {
+        "code": "accaha",
+        "name_ko": "ACC / AHA",
+        "name_en": "American College of Cardiology / American Heart Association"
+      },
+      "specialty": "cardiology",
+      "specialty_ko": "순환기",
+      "publication_year": 2017,
+      "version": "2017",
+      "official_url": "https://www.acc.org/guidelines",
+      "priority": 4,
+      "icd10_codes": [
+        "I10"
+      ],
+      "keywords_ko": [
+        "HTN",
+        "BP"
+      ]
+    },
+    {
+      "id": "INT_ACC02",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ACC/AHA Cholesterol 2018",
+      "title_en": "2018 ACC/AHA Cholesterol Guideline",
+      "society": {
+        "code": "accaha",
+        "name_ko": "ACC / AHA",
+        "name_en": "American College of Cardiology / American Heart Association"
+      },
+      "specialty": "cardiology",
+      "specialty_ko": "순환기",
+      "publication_year": 2018,
+      "version": "2018",
+      "official_url": "https://www.acc.org/guidelines",
+      "priority": 4,
+      "icd10_codes": [
+        "E78"
+      ],
+      "keywords_ko": [
+        "statin",
+        "LDL"
+      ]
+    },
+    {
+      "id": "INT_ACC03",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ACC/AHA HF 2022",
+      "title_en": "2022 AHA/ACC/HFSA Heart Failure",
+      "society": {
+        "code": "accaha",
+        "name_ko": "ACC / AHA",
+        "name_en": "American College of Cardiology / American Heart Association"
+      },
+      "specialty": "cardiology",
+      "specialty_ko": "순환기",
+      "publication_year": 2022,
+      "version": "2022",
+      "official_url": "https://www.acc.org/guidelines",
+      "priority": 4,
+      "icd10_codes": [
+        "I50"
+      ],
+      "keywords_ko": [
+        "HF"
+      ]
+    },
+    {
+      "id": "INT_ACC04",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ACC/AHA SIHD 2023",
+      "title_en": "2023 AHA/ACC Stable Ischemic Heart Disease",
+      "society": {
+        "code": "accaha",
+        "name_ko": "ACC / AHA",
+        "name_en": "American College of Cardiology / American Heart Association"
+      },
+      "specialty": "cardiology",
+      "specialty_ko": "순환기",
+      "publication_year": 2023,
+      "version": "2023",
+      "official_url": "https://www.acc.org/guidelines",
+      "priority": 4,
+      "icd10_codes": [
+        "I25"
+      ],
+      "keywords_ko": [
+        "SIHD"
+      ]
+    },
+    {
+      "id": "INT_ACC05",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ACC/AHA AF 2023",
+      "title_en": "2023 ACC/AHA Atrial Fibrillation",
+      "society": {
+        "code": "accaha",
+        "name_ko": "ACC / AHA",
+        "name_en": "American College of Cardiology / American Heart Association"
+      },
+      "specialty": "cardiology",
+      "specialty_ko": "순환기",
+      "publication_year": 2023,
+      "version": "2023",
+      "official_url": "https://www.acc.org/guidelines",
+      "priority": 4,
+      "icd10_codes": [
+        "I48"
+      ],
+      "keywords_ko": [
+        "AF"
+      ]
+    },
+    {
+      "id": "INT_ACC06",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "AHA Stroke 2023",
+      "title_en": "2023 AHA/ASA Acute Ischemic Stroke",
+      "society": {
+        "code": "accaha",
+        "name_ko": "ACC / AHA",
+        "name_en": "American College of Cardiology / American Heart Association"
+      },
+      "specialty": "neurology",
+      "specialty_ko": "신경",
+      "publication_year": 2023,
+      "version": "2023",
+      "official_url": "https://www.acc.org/guidelines",
+      "priority": 4,
+      "icd10_codes": [
+        "I63"
+      ],
+      "keywords_ko": [
+        "stroke",
+        "tPA",
+        "EVT"
+      ]
+    },
+    {
+      "id": "INT_ACC07",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "AHA CPR 2020",
+      "title_en": "2020 AHA CPR & ECC Guidelines",
+      "society": {
+        "code": "accaha",
+        "name_ko": "ACC / AHA",
+        "name_en": "American College of Cardiology / American Heart Association"
+      },
+      "specialty": "emergency",
+      "specialty_ko": "응급의학",
+      "publication_year": 2020,
+      "version": "2020",
+      "official_url": "https://www.acc.org/guidelines",
+      "priority": 4,
+      "icd10_codes": [],
+      "keywords_ko": [
+        "CPR",
+        "ACLS"
+      ]
+    },
+    {
+      "id": "INT_ACC08",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "AHA SCA 2017",
+      "title_en": "2017 AHA Sudden Cardiac Arrest",
+      "society": {
+        "code": "accaha",
+        "name_ko": "ACC / AHA",
+        "name_en": "American College of Cardiology / American Heart Association"
+      },
+      "specialty": "cardiology",
+      "specialty_ko": "순환기",
+      "publication_year": 2017,
+      "version": "2017",
+      "official_url": "https://www.acc.org/guidelines",
+      "priority": 4,
+      "icd10_codes": [
+        "I46"
+      ],
+      "keywords_ko": [
+        "SCA",
+        "arrhythmia"
+      ]
+    },
+    {
+      "id": "INT_ACC09",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ACC SCAD 2021",
+      "title_en": "2021 ACC/AHA SCAI Coronary Revascularization",
+      "society": {
+        "code": "accaha",
+        "name_ko": "ACC / AHA",
+        "name_en": "American College of Cardiology / American Heart Association"
+      },
+      "specialty": "cardiology",
+      "specialty_ko": "순환기",
+      "publication_year": 2021,
+      "version": "2021",
+      "official_url": "https://www.acc.org/guidelines",
+      "priority": 4,
+      "icd10_codes": [
+        "I25"
+      ],
+      "keywords_ko": [
+        "PCI",
+        "CABG"
+      ]
+    },
+    {
+      "id": "INT_ADA01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ADA SoC 2024",
+      "title_en": "ADA Standards of Care in Diabetes 2024",
+      "society": {
+        "code": "ada",
+        "name_ko": "ADA (미국당뇨병학회)",
+        "name_en": "American Diabetes Association"
+      },
+      "specialty": "endocrinology",
+      "specialty_ko": "내분비",
+      "publication_year": 2024,
+      "version": "2024",
+      "official_url": "https://diabetesjournals.org/care/issue/47/Supplement_1",
+      "priority": 4,
+      "icd10_codes": [
+        "E11"
+      ],
+      "keywords_ko": [
+        "DM",
+        "T2DM",
+        "HbA1c"
+      ]
+    },
+    {
+      "id": "INT_ADA02",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ADA SoC 2025",
+      "title_en": "ADA Standards of Care in Diabetes 2025",
+      "society": {
+        "code": "ada",
+        "name_ko": "ADA (미국당뇨병학회)",
+        "name_en": "American Diabetes Association"
+      },
+      "specialty": "endocrinology",
+      "specialty_ko": "내분비",
+      "publication_year": 2025,
+      "version": "2025",
+      "official_url": "https://diabetesjournals.org/care/issue/47/Supplement_1",
+      "priority": 4,
+      "icd10_codes": [
+        "E11"
+      ],
+      "keywords_ko": [
+        "DM"
+      ]
+    },
+    {
+      "id": "INT_ADA03",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ADA Pregnancy 2024",
+      "title_en": "ADA Diabetes in Pregnancy",
+      "society": {
+        "code": "ada",
+        "name_ko": "ADA (미국당뇨병학회)",
+        "name_en": "American Diabetes Association"
+      },
+      "specialty": "endocrinology",
+      "specialty_ko": "내분비",
+      "publication_year": 2024,
+      "version": "2024",
+      "official_url": "https://diabetesjournals.org/care/issue/47/Supplement_1",
+      "priority": 4,
+      "icd10_codes": [
+        "O24"
+      ],
+      "keywords_ko": [
+        "GDM",
+        "임신성당뇨"
+      ]
+    },
+    {
+      "id": "INT_KDIGO01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "KDIGO CKD 2024",
+      "title_en": "KDIGO 2024 CKD Evaluation & Management",
+      "society": {
+        "code": "kdigo",
+        "name_ko": "KDIGO",
+        "name_en": "Kidney Disease: Improving Global Outcomes"
+      },
+      "specialty": "nephrology",
+      "specialty_ko": "신장",
+      "publication_year": 2024,
+      "version": "2024",
+      "official_url": "https://kdigo.org/guidelines/ckd-evaluation-and-management/",
+      "priority": 4,
+      "icd10_codes": [
+        "N18"
+      ],
+      "keywords_ko": [
+        "CKD",
+        "eGFR"
+      ]
+    },
+    {
+      "id": "INT_KDIGO02",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "KDIGO Anemia 2026",
+      "title_en": "KDIGO 2026 Anemia in CKD",
+      "society": {
+        "code": "kdigo",
+        "name_ko": "KDIGO",
+        "name_en": "Kidney Disease: Improving Global Outcomes"
+      },
+      "specialty": "nephrology",
+      "specialty_ko": "신장",
+      "publication_year": 2026,
+      "version": "2026",
+      "official_url": "https://kdigo.org/guidelines/anemia-in-ckd/",
+      "priority": 4,
+      "icd10_codes": [
+        "D63"
+      ],
+      "keywords_ko": [
+        "anemia"
+      ]
+    },
+    {
+      "id": "INT_KDIGO03",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "KDIGO AKI 2012",
+      "title_en": "KDIGO 2012 Acute Kidney Injury",
+      "society": {
+        "code": "kdigo",
+        "name_ko": "KDIGO",
+        "name_en": "Kidney Disease: Improving Global Outcomes"
+      },
+      "specialty": "nephrology",
+      "specialty_ko": "신장",
+      "publication_year": 2012,
+      "version": "2012",
+      "official_url": "https://kdigo.org/guidelines/aki/",
+      "priority": 4,
+      "icd10_codes": [
+        "N17"
+      ],
+      "keywords_ko": [
+        "AKI"
+      ]
+    },
+    {
+      "id": "INT_KDIGO04",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "KDIGO Transplant 2020",
+      "title_en": "KDIGO 2020 Transplant Care",
+      "society": {
+        "code": "kdigo",
+        "name_ko": "KDIGO",
+        "name_en": "Kidney Disease: Improving Global Outcomes"
+      },
+      "specialty": "nephrology",
+      "specialty_ko": "신장",
+      "publication_year": 2020,
+      "version": "2020",
+      "official_url": "https://kdigo.org/guidelines/transplantation/",
+      "priority": 4,
+      "icd10_codes": [
+        "Z94"
+      ],
+      "keywords_ko": [
+        "KT",
+        "이식"
+      ]
+    },
+    {
+      "id": "INT_IDSA01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "IDSA UTI 2010",
+      "title_en": "IDSA Uncomplicated UTI",
+      "society": {
+        "code": "idsa",
+        "name_ko": "IDSA",
+        "name_en": "Infectious Diseases Society of America"
+      },
+      "specialty": "infectious_disease",
+      "specialty_ko": "감염",
+      "publication_year": 2010,
+      "version": "2010",
+      "official_url": "https://www.idsociety.org/practice-guideline/",
+      "priority": 4,
+      "icd10_codes": [
+        "N39"
+      ],
+      "keywords_ko": [
+        "UTI"
+      ]
+    },
+    {
+      "id": "INT_IDSA02",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "IDSA Sepsis 2021",
+      "title_en": "SCCM/IDSA Surviving Sepsis 2021",
+      "society": {
+        "code": "idsa",
+        "name_ko": "IDSA",
+        "name_en": "Infectious Diseases Society of America"
+      },
+      "specialty": "critical_care",
+      "specialty_ko": "중환자",
+      "publication_year": 2021,
+      "version": "2021",
+      "official_url": "https://www.idsociety.org/practice-guideline/",
+      "priority": 4,
+      "icd10_codes": [
+        "A41"
+      ],
+      "keywords_ko": [
+        "sepsis",
+        "qSOFA"
+      ]
+    },
+    {
+      "id": "INT_IDSA03",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "IDSA C. diff 2021",
+      "title_en": "IDSA Clostridioides difficile 2021",
+      "society": {
+        "code": "idsa",
+        "name_ko": "IDSA",
+        "name_en": "Infectious Diseases Society of America"
+      },
+      "specialty": "infectious_disease",
+      "specialty_ko": "감염",
+      "publication_year": 2021,
+      "version": "2021",
+      "official_url": "https://www.idsociety.org/practice-guideline/",
+      "priority": 4,
+      "icd10_codes": [
+        "A04"
+      ],
+      "keywords_ko": [
+        "C. diff"
+      ]
+    },
+    {
+      "id": "INT_IDSA04",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "IDSA Aspergillosis 2019",
+      "title_en": "IDSA Aspergillosis 2019",
+      "society": {
+        "code": "idsa",
+        "name_ko": "IDSA",
+        "name_en": "Infectious Diseases Society of America"
+      },
+      "specialty": "infectious_disease",
+      "specialty_ko": "감염",
+      "publication_year": 2019,
+      "version": "2019",
+      "official_url": "https://www.idsociety.org/practice-guideline/",
+      "priority": 4,
+      "icd10_codes": [
+        "B44"
+      ],
+      "keywords_ko": [
+        "aspergillus"
+      ]
+    },
+    {
+      "id": "INT_IDSA05",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "IDSA Candidiasis 2016",
+      "title_en": "IDSA Candidiasis 2016",
+      "society": {
+        "code": "idsa",
+        "name_ko": "IDSA",
+        "name_en": "Infectious Diseases Society of America"
+      },
+      "specialty": "infectious_disease",
+      "specialty_ko": "감염",
+      "publication_year": 2016,
+      "version": "2016",
+      "official_url": "https://www.idsociety.org/practice-guideline/",
+      "priority": 4,
+      "icd10_codes": [
+        "B37"
+      ],
+      "keywords_ko": [
+        "candida"
+      ]
+    },
+    {
+      "id": "INT_IDSA06",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "IDSA HIV PrEP 2024",
+      "title_en": "IDSA/CDC HIV PrEP 2024",
+      "society": {
+        "code": "idsa",
+        "name_ko": "IDSA",
+        "name_en": "Infectious Diseases Society of America"
+      },
+      "specialty": "infectious_disease",
+      "specialty_ko": "감염",
+      "publication_year": 2024,
+      "version": "2024",
+      "official_url": "https://www.idsociety.org/practice-guideline/",
+      "priority": 4,
+      "icd10_codes": [
+        "Z20"
+      ],
+      "keywords_ko": [
+        "HIV",
+        "PrEP"
+      ]
+    },
+    {
+      "id": "INT_IDSA07",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "IDSA TB 2016",
+      "title_en": "IDSA Active TB 2016",
+      "society": {
+        "code": "idsa",
+        "name_ko": "IDSA",
+        "name_en": "Infectious Diseases Society of America"
+      },
+      "specialty": "infectious_disease",
+      "specialty_ko": "감염",
+      "publication_year": 2016,
+      "version": "2016",
+      "official_url": "https://www.idsociety.org/practice-guideline/",
+      "priority": 4,
+      "icd10_codes": [
+        "A15",
+        "A16"
+      ],
+      "keywords_ko": [
+        "TB",
+        "결핵"
+      ]
+    },
+    {
+      "id": "INT_IDSA08",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "IDSA Bone Joint 2020",
+      "title_en": "IDSA Bone & Joint Infection 2020",
+      "society": {
+        "code": "idsa",
+        "name_ko": "IDSA",
+        "name_en": "Infectious Diseases Society of America"
+      },
+      "specialty": "infectious_disease",
+      "specialty_ko": "감염",
+      "publication_year": 2020,
+      "version": "2020",
+      "official_url": "https://www.idsociety.org/practice-guideline/",
+      "priority": 4,
+      "icd10_codes": [
+        "M86"
+      ],
+      "keywords_ko": [
+        "osteomyelitis"
+      ]
+    },
+    {
+      "id": "INT_GOLD01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "GOLD 2025 COPD",
+      "title_en": "GOLD 2025 Global Strategy for COPD",
+      "society": {
+        "code": "gold",
+        "name_ko": "GOLD",
+        "name_en": "Global Initiative for COPD"
+      },
+      "specialty": "pulmonology",
+      "specialty_ko": "호흡기",
+      "publication_year": 2025,
+      "version": "2025",
+      "official_url": "https://goldcopd.org/",
+      "priority": 4,
+      "icd10_codes": [
+        "J44"
+      ],
+      "keywords_ko": [
+        "COPD"
+      ]
+    },
+    {
+      "id": "INT_GINA01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "GINA 2025 Asthma",
+      "title_en": "GINA 2025 Global Strategy for Asthma",
+      "society": {
+        "code": "gina",
+        "name_ko": "GINA",
+        "name_en": "Global Initiative for Asthma"
+      },
+      "specialty": "pulmonology",
+      "specialty_ko": "호흡기",
+      "publication_year": 2025,
+      "version": "2025",
+      "official_url": "https://ginasthma.org/",
+      "priority": 4,
+      "icd10_codes": [
+        "J45"
+      ],
+      "keywords_ko": [
+        "asthma",
+        "천식"
+      ]
+    },
+    {
+      "id": "INT_NICE01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "NICE Hypertension 2019",
+      "title_en": "NICE Hypertension in Adults (NG136)",
+      "society": {
+        "code": "nice",
+        "name_ko": "NICE",
+        "name_en": "National Institute for Health and Care Excellence"
+      },
+      "specialty": "cardiology",
+      "specialty_ko": "순환기",
+      "publication_year": 2019,
+      "version": "2019",
+      "official_url": "https://www.nice.org.uk/guidance",
+      "priority": 4,
+      "icd10_codes": [
+        "I10"
+      ],
+      "keywords_ko": [
+        "HTN"
+      ]
+    },
+    {
+      "id": "INT_NICE02",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "NICE Diabetes 2022",
+      "title_en": "NICE Type 2 Diabetes (NG28)",
+      "society": {
+        "code": "nice",
+        "name_ko": "NICE",
+        "name_en": "National Institute for Health and Care Excellence"
+      },
+      "specialty": "endocrinology",
+      "specialty_ko": "내분비",
+      "publication_year": 2022,
+      "version": "2022",
+      "official_url": "https://www.nice.org.uk/guidance",
+      "priority": 4,
+      "icd10_codes": [
+        "E11"
+      ],
+      "keywords_ko": [
+        "T2DM"
+      ]
+    },
+    {
+      "id": "INT_NICE03",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "NICE COPD 2018",
+      "title_en": "NICE COPD (NG115)",
+      "society": {
+        "code": "nice",
+        "name_ko": "NICE",
+        "name_en": "National Institute for Health and Care Excellence"
+      },
+      "specialty": "pulmonology",
+      "specialty_ko": "호흡기",
+      "publication_year": 2018,
+      "version": "2018",
+      "official_url": "https://www.nice.org.uk/guidance",
+      "priority": 4,
+      "icd10_codes": [
+        "J44"
+      ],
+      "keywords_ko": [
+        "COPD"
+      ]
+    },
+    {
+      "id": "INT_NICE04",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "NICE Asthma 2024",
+      "title_en": "NICE Asthma (NG244)",
+      "society": {
+        "code": "nice",
+        "name_ko": "NICE",
+        "name_en": "National Institute for Health and Care Excellence"
+      },
+      "specialty": "pulmonology",
+      "specialty_ko": "호흡기",
+      "publication_year": 2024,
+      "version": "2024",
+      "official_url": "https://www.nice.org.uk/guidance",
+      "priority": 4,
+      "icd10_codes": [
+        "J45"
+      ],
+      "keywords_ko": [
+        "asthma"
+      ]
+    },
+    {
+      "id": "INT_NICE05",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "NICE CKD 2021",
+      "title_en": "NICE CKD (NG203)",
+      "society": {
+        "code": "nice",
+        "name_ko": "NICE",
+        "name_en": "National Institute for Health and Care Excellence"
+      },
+      "specialty": "nephrology",
+      "specialty_ko": "신장",
+      "publication_year": 2021,
+      "version": "2021",
+      "official_url": "https://www.nice.org.uk/guidance",
+      "priority": 4,
+      "icd10_codes": [
+        "N18"
+      ],
+      "keywords_ko": [
+        "CKD"
+      ]
+    },
+    {
+      "id": "INT_NICE06",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "NICE Sepsis 2024",
+      "title_en": "NICE Sepsis (NG51)",
+      "society": {
+        "code": "nice",
+        "name_ko": "NICE",
+        "name_en": "National Institute for Health and Care Excellence"
+      },
+      "specialty": "critical_care",
+      "specialty_ko": "중환자",
+      "publication_year": 2024,
+      "version": "2024",
+      "official_url": "https://www.nice.org.uk/guidance",
+      "priority": 4,
+      "icd10_codes": [
+        "A41"
+      ],
+      "keywords_ko": [
+        "sepsis"
+      ]
+    },
+    {
+      "id": "INT_NICE07",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "NICE Stroke 2022",
+      "title_en": "NICE Stroke (NG128)",
+      "society": {
+        "code": "nice",
+        "name_ko": "NICE",
+        "name_en": "National Institute for Health and Care Excellence"
+      },
+      "specialty": "neurology",
+      "specialty_ko": "신경",
+      "publication_year": 2022,
+      "version": "2022",
+      "official_url": "https://www.nice.org.uk/guidance",
+      "priority": 4,
+      "icd10_codes": [
+        "I63"
+      ],
+      "keywords_ko": [
+        "stroke"
+      ]
+    },
+    {
+      "id": "INT_JCS01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "JCS Heart Failure 2021",
+      "title_en": "JCS 2021 Heart Failure (Japan)",
+      "society": {
+        "code": "jcs",
+        "name_ko": "Japanese Circulation Society",
+        "name_en": "Japanese Circulation Society"
+      },
+      "specialty": "cardiology",
+      "specialty_ko": "순환기",
+      "publication_year": 2021,
+      "version": "2021",
+      "official_url": "https://www.j-circ.or.jp/cms/wp-content/uploads/2022/03/JCS2021_Tsutsui.pdf",
+      "priority": 3,
+      "icd10_codes": [
+        "I50"
+      ],
+      "keywords_ko": [
+        "HF Japan"
+      ]
+    },
+    {
+      "id": "INT_JSH01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "JSH HTN 2019",
+      "title_en": "JSH 2019 Hypertension Guideline (Japan)",
+      "society": {
+        "code": "jsh",
+        "name_ko": "Japanese Society of Hypertension",
+        "name_en": "Japanese Society of Hypertension"
+      },
+      "specialty": "cardiology",
+      "specialty_ko": "순환기",
+      "publication_year": 2019,
+      "version": "2019",
+      "official_url": "https://www.jpnsh.jp/data/jsh2019/JSH2019_hp.pdf",
+      "priority": 3,
+      "icd10_codes": [
+        "I10"
+      ],
+      "keywords_ko": [
+        "HTN Japan"
+      ]
+    },
+    {
+      "id": "INT_JDA01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "JDS Diabetes 2024",
+      "title_en": "JDS 2024 Diabetes Treatment Guide",
+      "society": {
+        "code": "jds",
+        "name_ko": "Japan Diabetes Society",
+        "name_en": "Japan Diabetes Society"
+      },
+      "specialty": "endocrinology",
+      "specialty_ko": "내분비",
+      "publication_year": 2024,
+      "version": "2024",
+      "official_url": "https://www.jds.or.jp/",
+      "priority": 3,
+      "icd10_codes": [
+        "E11"
+      ],
+      "keywords_ko": [
+        "DM Japan"
+      ]
+    },
+    {
+      "id": "INT_JSGE01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "JSGE GERD 2022",
+      "title_en": "JSGE GERD 2022 (Japan)",
+      "society": {
+        "code": "jsge",
+        "name_ko": "Japanese Society of Gastroenterology",
+        "name_en": "Japanese Society of Gastroenterology"
+      },
+      "specialty": "gastroenterology",
+      "specialty_ko": "소화기",
+      "publication_year": 2022,
+      "version": "2022",
+      "official_url": "https://www.jsge.or.jp/",
+      "priority": 3,
+      "icd10_codes": [
+        "K21"
+      ],
+      "keywords_ko": [
+        "GERD"
+      ]
+    },
+    {
+      "id": "INT_JSN01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "JSN CKD 2023",
+      "title_en": "JSN CKD Clinical Practice Guideline 2023 (Japan)",
+      "society": {
+        "code": "jsn",
+        "name_ko": "Japanese Society of Nephrology",
+        "name_en": "Japanese Society of Nephrology"
+      },
+      "specialty": "nephrology",
+      "specialty_ko": "신장",
+      "publication_year": 2023,
+      "version": "2023",
+      "official_url": "https://www.jsn.or.jp/",
+      "priority": 3,
+      "icd10_codes": [
+        "N18"
+      ],
+      "keywords_ko": [
+        "CKD Japan"
+      ]
+    },
+    {
+      "id": "INT_ASCO01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ASCO Breast 2024",
+      "title_en": "ASCO Breast Cancer Treatment 2024",
+      "society": {
+        "code": "asco",
+        "name_ko": "ASCO",
+        "name_en": "American Society of Clinical Oncology"
+      },
+      "specialty": "hematology_oncology",
+      "specialty_ko": "혈액종양",
+      "publication_year": 2024,
+      "version": "2024",
+      "official_url": "https://www.asco.org/practice-guidelines",
+      "priority": 3,
+      "icd10_codes": [
+        "C50"
+      ],
+      "keywords_ko": [
+        "breast"
+      ]
+    },
+    {
+      "id": "INT_ASCO02",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ASCO Lung 2023",
+      "title_en": "ASCO NSCLC IO 2023",
+      "society": {
+        "code": "asco",
+        "name_ko": "ASCO",
+        "name_en": "American Society of Clinical Oncology"
+      },
+      "specialty": "hematology_oncology",
+      "specialty_ko": "혈액종양",
+      "publication_year": 2023,
+      "version": "2023",
+      "official_url": "https://www.asco.org/practice-guidelines",
+      "priority": 3,
+      "icd10_codes": [
+        "C34"
+      ],
+      "keywords_ko": [
+        "NSCLC",
+        "IO"
+      ]
+    },
+    {
+      "id": "INT_ASCO03",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ASCO CRC 2023",
+      "title_en": "ASCO Colorectal Adjuvant 2023",
+      "society": {
+        "code": "asco",
+        "name_ko": "ASCO",
+        "name_en": "American Society of Clinical Oncology"
+      },
+      "specialty": "hematology_oncology",
+      "specialty_ko": "혈액종양",
+      "publication_year": 2023,
+      "version": "2023",
+      "official_url": "https://www.asco.org/practice-guidelines",
+      "priority": 3,
+      "icd10_codes": [
+        "C18"
+      ],
+      "keywords_ko": [
+        "CRC"
+      ]
+    },
+    {
+      "id": "INT_ASCO04",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ASCO Prostate 2023",
+      "title_en": "ASCO Prostate Cancer 2023",
+      "society": {
+        "code": "asco",
+        "name_ko": "ASCO",
+        "name_en": "American Society of Clinical Oncology"
+      },
+      "specialty": "hematology_oncology",
+      "specialty_ko": "혈액종양",
+      "publication_year": 2023,
+      "version": "2023",
+      "official_url": "https://www.asco.org/practice-guidelines",
+      "priority": 3,
+      "icd10_codes": [
+        "C61"
+      ],
+      "keywords_ko": [
+        "prostate"
+      ]
+    },
+    {
+      "id": "INT_NCCN01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "NCCN Breast 2025",
+      "title_en": "NCCN Breast Cancer 2025",
+      "society": {
+        "code": "nccn",
+        "name_ko": "NCCN",
+        "name_en": "National Comprehensive Cancer Network"
+      },
+      "specialty": "hematology_oncology",
+      "specialty_ko": "혈액종양",
+      "publication_year": 2025,
+      "version": "2025",
+      "official_url": "https://www.nccn.org/guidelines",
+      "priority": 3,
+      "icd10_codes": [
+        "C50"
+      ],
+      "keywords_ko": [
+        "breast"
+      ]
+    },
+    {
+      "id": "INT_NCCN02",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "NCCN NSCLC 2025",
+      "title_en": "NCCN NSCLC 2025",
+      "society": {
+        "code": "nccn",
+        "name_ko": "NCCN",
+        "name_en": "National Comprehensive Cancer Network"
+      },
+      "specialty": "hematology_oncology",
+      "specialty_ko": "혈액종양",
+      "publication_year": 2025,
+      "version": "2025",
+      "official_url": "https://www.nccn.org/guidelines",
+      "priority": 3,
+      "icd10_codes": [
+        "C34"
+      ],
+      "keywords_ko": [
+        "NSCLC"
+      ]
+    },
+    {
+      "id": "INT_NCCN03",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "NCCN CRC 2025",
+      "title_en": "NCCN Colon Cancer 2025",
+      "society": {
+        "code": "nccn",
+        "name_ko": "NCCN",
+        "name_en": "National Comprehensive Cancer Network"
+      },
+      "specialty": "hematology_oncology",
+      "specialty_ko": "혈액종양",
+      "publication_year": 2025,
+      "version": "2025",
+      "official_url": "https://www.nccn.org/guidelines",
+      "priority": 3,
+      "icd10_codes": [
+        "C18"
+      ],
+      "keywords_ko": [
+        "CRC"
+      ]
+    },
+    {
+      "id": "INT_NCCN04",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "NCCN Lymphoma 2025",
+      "title_en": "NCCN B-Cell Lymphoma 2025",
+      "society": {
+        "code": "nccn",
+        "name_ko": "NCCN",
+        "name_en": "National Comprehensive Cancer Network"
+      },
+      "specialty": "hematology_oncology",
+      "specialty_ko": "혈액종양",
+      "publication_year": 2025,
+      "version": "2025",
+      "official_url": "https://www.nccn.org/guidelines",
+      "priority": 3,
+      "icd10_codes": [
+        "C83"
+      ],
+      "keywords_ko": [
+        "DLBCL"
+      ]
+    },
+    {
+      "id": "INT_NCCN05",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "NCCN AML 2025",
+      "title_en": "NCCN AML 2025",
+      "society": {
+        "code": "nccn",
+        "name_ko": "NCCN",
+        "name_en": "National Comprehensive Cancer Network"
+      },
+      "specialty": "hematology_oncology",
+      "specialty_ko": "혈액종양",
+      "publication_year": 2025,
+      "version": "2025",
+      "official_url": "https://www.nccn.org/guidelines",
+      "priority": 3,
+      "icd10_codes": [
+        "C92"
+      ],
+      "keywords_ko": [
+        "AML"
+      ]
+    },
+    {
+      "id": "INT_EULAR01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "EULAR RA 2022",
+      "title_en": "EULAR RA 2022 Update",
+      "society": {
+        "code": "eular",
+        "name_ko": "EULAR",
+        "name_en": "European Alliance of Associations for Rheumatology"
+      },
+      "specialty": "rheumatology",
+      "specialty_ko": "류마티스",
+      "publication_year": 2022,
+      "version": "2022",
+      "official_url": "https://www.eular.org/recommendations.cfm",
+      "priority": 3,
+      "icd10_codes": [
+        "M05",
+        "M06"
+      ],
+      "keywords_ko": [
+        "RA",
+        "biologic"
+      ]
+    },
+    {
+      "id": "INT_EULAR02",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "EULAR SLE 2023",
+      "title_en": "EULAR SLE 2023 Update",
+      "society": {
+        "code": "eular",
+        "name_ko": "EULAR",
+        "name_en": "European Alliance of Associations for Rheumatology"
+      },
+      "specialty": "rheumatology",
+      "specialty_ko": "류마티스",
+      "publication_year": 2023,
+      "version": "2023",
+      "official_url": "https://www.eular.org/recommendations.cfm",
+      "priority": 3,
+      "icd10_codes": [
+        "M32"
+      ],
+      "keywords_ko": [
+        "SLE"
+      ]
+    },
+    {
+      "id": "INT_EULAR03",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "EULAR Gout 2016",
+      "title_en": "EULAR Gout 2016",
+      "society": {
+        "code": "eular",
+        "name_ko": "EULAR",
+        "name_en": "European Alliance of Associations for Rheumatology"
+      },
+      "specialty": "rheumatology",
+      "specialty_ko": "류마티스",
+      "publication_year": 2016,
+      "version": "2016",
+      "official_url": "https://www.eular.org/recommendations.cfm",
+      "priority": 3,
+      "icd10_codes": [
+        "M10"
+      ],
+      "keywords_ko": [
+        "gout"
+      ]
+    },
+    {
+      "id": "INT_EULAR04",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "EULAR PsA 2023",
+      "title_en": "EULAR PsA 2023",
+      "society": {
+        "code": "eular",
+        "name_ko": "EULAR",
+        "name_en": "European Alliance of Associations for Rheumatology"
+      },
+      "specialty": "rheumatology",
+      "specialty_ko": "류마티스",
+      "publication_year": 2023,
+      "version": "2023",
+      "official_url": "https://www.eular.org/recommendations.cfm",
+      "priority": 3,
+      "icd10_codes": [
+        "L40.5"
+      ],
+      "keywords_ko": [
+        "PsA"
+      ]
+    },
+    {
+      "id": "INT_EASL01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "EASL Cirrhosis 2018",
+      "title_en": "EASL Decompensated Cirrhosis 2018",
+      "society": {
+        "code": "easl",
+        "name_ko": "EASL",
+        "name_en": "European Association for the Study of the Liver"
+      },
+      "specialty": "gastroenterology",
+      "specialty_ko": "소화기",
+      "publication_year": 2018,
+      "version": "2018",
+      "official_url": "https://easl.eu/publications/clinical-practice-guidelines/",
+      "priority": 3,
+      "icd10_codes": [
+        "K70",
+        "K74"
+      ],
+      "keywords_ko": [
+        "cirrhosis"
+      ]
+    },
+    {
+      "id": "INT_EASL02",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "EASL HCC 2018",
+      "title_en": "EASL HCC 2018",
+      "society": {
+        "code": "easl",
+        "name_ko": "EASL",
+        "name_en": "European Association for the Study of the Liver"
+      },
+      "specialty": "hematology_oncology",
+      "specialty_ko": "혈액종양",
+      "publication_year": 2018,
+      "version": "2018",
+      "official_url": "https://easl.eu/publications/clinical-practice-guidelines/",
+      "priority": 3,
+      "icd10_codes": [
+        "C22"
+      ],
+      "keywords_ko": [
+        "HCC"
+      ]
+    },
+    {
+      "id": "INT_EASL03",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "EASL HCV 2020",
+      "title_en": "EASL HCV 2020 Update",
+      "society": {
+        "code": "easl",
+        "name_ko": "EASL",
+        "name_en": "European Association for the Study of the Liver"
+      },
+      "specialty": "infectious_disease",
+      "specialty_ko": "감염",
+      "publication_year": 2020,
+      "version": "2020",
+      "official_url": "https://easl.eu/publications/clinical-practice-guidelines/",
+      "priority": 3,
+      "icd10_codes": [
+        "B17.1",
+        "B18.2"
+      ],
+      "keywords_ko": [
+        "HCV",
+        "DAA"
+      ]
+    },
+    {
+      "id": "INT_EASL04",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "EASL HBV 2017",
+      "title_en": "EASL HBV 2017",
+      "society": {
+        "code": "easl",
+        "name_ko": "EASL",
+        "name_en": "European Association for the Study of the Liver"
+      },
+      "specialty": "infectious_disease",
+      "specialty_ko": "감염",
+      "publication_year": 2017,
+      "version": "2017",
+      "official_url": "https://easl.eu/publications/clinical-practice-guidelines/",
+      "priority": 3,
+      "icd10_codes": [
+        "B16"
+      ],
+      "keywords_ko": [
+        "HBV"
+      ]
+    },
+    {
+      "id": "INT_EASL05",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "EASL NAFLD 2024",
+      "title_en": "EASL NAFLD 2024",
+      "society": {
+        "code": "easl",
+        "name_ko": "EASL",
+        "name_en": "European Association for the Study of the Liver"
+      },
+      "specialty": "gastroenterology",
+      "specialty_ko": "소화기",
+      "publication_year": 2024,
+      "version": "2024",
+      "official_url": "https://easl.eu/publications/clinical-practice-guidelines/",
+      "priority": 3,
+      "icd10_codes": [
+        "K76.0"
+      ],
+      "keywords_ko": [
+        "NAFLD",
+        "MASLD"
+      ]
+    },
+    {
+      "id": "INT_ACG01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ACG UGI Bleeding 2021",
+      "title_en": "ACG Upper GI Bleeding 2021",
+      "society": {
+        "code": "acg",
+        "name_ko": "ACG (American College of Gastroenterology)",
+        "name_en": "American College of Gastroenterology"
+      },
+      "specialty": "gastroenterology",
+      "specialty_ko": "소화기",
+      "publication_year": 2021,
+      "version": "2021",
+      "official_url": "https://gi.org/guidelines/",
+      "priority": 3,
+      "icd10_codes": [
+        "K92"
+      ],
+      "keywords_ko": [
+        "UGIB",
+        "Glasgow-Blatchford"
+      ]
+    },
+    {
+      "id": "INT_AGA01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "AGA IBD 2024",
+      "title_en": "AGA IBD 2024",
+      "society": {
+        "code": "aga",
+        "name_ko": "AGA",
+        "name_en": "American Gastroenterological Association"
+      },
+      "specialty": "gastroenterology",
+      "specialty_ko": "소화기",
+      "publication_year": 2024,
+      "version": "2024",
+      "official_url": "https://gastro.org/practice-guidance/",
+      "priority": 3,
+      "icd10_codes": [
+        "K50",
+        "K51"
+      ],
+      "keywords_ko": [
+        "IBD",
+        "Crohn",
+        "UC"
+      ]
+    },
+    {
+      "id": "INT_AASLD01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "AASLD Cirrhosis 2021",
+      "title_en": "AASLD Cirrhosis 2021",
+      "society": {
+        "code": "aasld",
+        "name_ko": "AASLD",
+        "name_en": "American Association for the Study of Liver Diseases"
+      },
+      "specialty": "gastroenterology",
+      "specialty_ko": "소화기",
+      "publication_year": 2021,
+      "version": "2021",
+      "official_url": "https://www.aasld.org/practice-guidelines",
+      "priority": 3,
+      "icd10_codes": [
+        "K74"
+      ],
+      "keywords_ko": [
+        "cirrhosis"
+      ]
+    },
+    {
+      "id": "INT_ATS01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ATS/IDSA CAP 2019",
+      "title_en": "ATS/IDSA Community-Acquired Pneumonia 2019",
+      "society": {
+        "code": "ats",
+        "name_ko": "ATS",
+        "name_en": "American Thoracic Society"
+      },
+      "specialty": "pulmonology",
+      "specialty_ko": "호흡기",
+      "publication_year": 2019,
+      "version": "2019",
+      "official_url": "https://www.thoracic.org/statements/",
+      "priority": 3,
+      "icd10_codes": [
+        "J18"
+      ],
+      "keywords_ko": [
+        "CAP"
+      ]
+    },
+    {
+      "id": "INT_ATS02",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ATS HAP/VAP 2016",
+      "title_en": "ATS HAP/VAP 2016",
+      "society": {
+        "code": "ats",
+        "name_ko": "ATS",
+        "name_en": "American Thoracic Society"
+      },
+      "specialty": "pulmonology",
+      "specialty_ko": "호흡기",
+      "publication_year": 2016,
+      "version": "2016",
+      "official_url": "https://www.thoracic.org/statements/",
+      "priority": 3,
+      "icd10_codes": [
+        "J15",
+        "J18"
+      ],
+      "keywords_ko": [
+        "HAP",
+        "VAP"
+      ]
+    },
+    {
+      "id": "INT_ATS03",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ATS IPF 2022",
+      "title_en": "ATS IPF 2022",
+      "society": {
+        "code": "ats",
+        "name_ko": "ATS",
+        "name_en": "American Thoracic Society"
+      },
+      "specialty": "pulmonology",
+      "specialty_ko": "호흡기",
+      "publication_year": 2022,
+      "version": "2022",
+      "official_url": "https://www.thoracic.org/statements/",
+      "priority": 3,
+      "icd10_codes": [
+        "J84"
+      ],
+      "keywords_ko": [
+        "IPF",
+        "폐섬유화"
+      ]
+    },
+    {
+      "id": "INT_ATS04",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ATS Sleep Apnea 2019",
+      "title_en": "ATS OSA 2019",
+      "society": {
+        "code": "ats",
+        "name_ko": "ATS",
+        "name_en": "American Thoracic Society"
+      },
+      "specialty": "pulmonology",
+      "specialty_ko": "호흡기",
+      "publication_year": 2019,
+      "version": "2019",
+      "official_url": "https://www.thoracic.org/statements/",
+      "priority": 3,
+      "icd10_codes": [
+        "G47.3"
+      ],
+      "keywords_ko": [
+        "OSA",
+        "수면무호흡"
+      ]
+    },
+    {
+      "id": "INT_AAN01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "AAN Migraine 2024",
+      "title_en": "AAN Migraine Treatment 2024",
+      "society": {
+        "code": "aan",
+        "name_ko": "AAN",
+        "name_en": "American Academy of Neurology"
+      },
+      "specialty": "neurology",
+      "specialty_ko": "신경",
+      "publication_year": 2024,
+      "version": "2024",
+      "official_url": "https://www.aan.com/Guidelines",
+      "priority": 3,
+      "icd10_codes": [
+        "G43"
+      ],
+      "keywords_ko": [
+        "migraine",
+        "CGRP"
+      ]
+    },
+    {
+      "id": "INT_AAN02",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "AAN Epilepsy 2024",
+      "title_en": "AAN First Seizure 2024",
+      "society": {
+        "code": "aan",
+        "name_ko": "AAN",
+        "name_en": "American Academy of Neurology"
+      },
+      "specialty": "neurology",
+      "specialty_ko": "신경",
+      "publication_year": 2024,
+      "version": "2024",
+      "official_url": "https://www.aan.com/Guidelines",
+      "priority": 3,
+      "icd10_codes": [
+        "G40"
+      ],
+      "keywords_ko": [
+        "seizure",
+        "epilepsy"
+      ]
+    },
+    {
+      "id": "INT_AAN03",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "AAN Dementia 2018",
+      "title_en": "AAN Dementia 2018",
+      "society": {
+        "code": "aan",
+        "name_ko": "AAN",
+        "name_en": "American Academy of Neurology"
+      },
+      "specialty": "neurology",
+      "specialty_ko": "신경",
+      "publication_year": 2018,
+      "version": "2018",
+      "official_url": "https://www.aan.com/Guidelines",
+      "priority": 3,
+      "icd10_codes": [
+        "F03",
+        "G30"
+      ],
+      "keywords_ko": [
+        "dementia",
+        "Alzheimer"
+      ]
+    },
+    {
+      "id": "INT_AAN04",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "AAN MS 2018",
+      "title_en": "AAN Multiple Sclerosis 2018",
+      "society": {
+        "code": "aan",
+        "name_ko": "AAN",
+        "name_en": "American Academy of Neurology"
+      },
+      "specialty": "neurology",
+      "specialty_ko": "신경",
+      "publication_year": 2018,
+      "version": "2018",
+      "official_url": "https://www.aan.com/Guidelines",
+      "priority": 3,
+      "icd10_codes": [
+        "G35"
+      ],
+      "keywords_ko": [
+        "MS",
+        "DMT"
+      ]
+    },
+    {
+      "id": "INT_ACP01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ACP HTN 2017",
+      "title_en": "ACP/AAFP Hypertension 2017",
+      "society": {
+        "code": "acp",
+        "name_ko": "ACP",
+        "name_en": "American College of Physicians"
+      },
+      "specialty": "cardiology",
+      "specialty_ko": "순환기",
+      "publication_year": 2017,
+      "version": "2017",
+      "official_url": "https://www.acponline.org/clinical-information/guidelines",
+      "priority": 3,
+      "icd10_codes": [
+        "I10"
+      ],
+      "keywords_ko": [
+        "HTN"
+      ]
+    },
+    {
+      "id": "INT_ACP02",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ACP DM 2018",
+      "title_en": "ACP T2DM A1c Targets 2018",
+      "society": {
+        "code": "acp",
+        "name_ko": "ACP",
+        "name_en": "American College of Physicians"
+      },
+      "specialty": "endocrinology",
+      "specialty_ko": "내분비",
+      "publication_year": 2018,
+      "version": "2018",
+      "official_url": "https://www.acponline.org/clinical-information/guidelines",
+      "priority": 3,
+      "icd10_codes": [
+        "E11"
+      ],
+      "keywords_ko": [
+        "A1c",
+        "T2DM"
+      ]
+    },
+    {
+      "id": "INT_ACP03",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ACP DVT 2016",
+      "title_en": "ACP DVT/PE 2016",
+      "society": {
+        "code": "acp",
+        "name_ko": "ACP",
+        "name_en": "American College of Physicians"
+      },
+      "specialty": "cardiology",
+      "specialty_ko": "순환기",
+      "publication_year": 2016,
+      "version": "2016",
+      "official_url": "https://www.acponline.org/clinical-information/guidelines",
+      "priority": 3,
+      "icd10_codes": [
+        "I80",
+        "I26"
+      ],
+      "keywords_ko": [
+        "DVT",
+        "PE"
+      ]
+    },
+    {
+      "id": "INT_ACP04",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ACP Low Back Pain 2017",
+      "title_en": "ACP Low Back Pain 2017",
+      "society": {
+        "code": "acp",
+        "name_ko": "ACP",
+        "name_en": "American College of Physicians"
+      },
+      "specialty": "rheumatology",
+      "specialty_ko": "류마티스",
+      "publication_year": 2017,
+      "version": "2017",
+      "official_url": "https://www.acponline.org/clinical-information/guidelines",
+      "priority": 3,
+      "icd10_codes": [
+        "M54"
+      ],
+      "keywords_ko": [
+        "LBP"
+      ]
+    },
+    {
+      "id": "INT_ESPEN01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ESPEN Surgery 2021",
+      "title_en": "ESPEN Clinical Nutrition in Surgery 2021",
+      "society": {
+        "code": "espen",
+        "name_ko": "ESPEN",
+        "name_en": "European Society for Clinical Nutrition and Metabolism"
+      },
+      "specialty": "general_surgery",
+      "specialty_ko": "외과",
+      "publication_year": 2021,
+      "version": "2021",
+      "official_url": "https://www.espen.org/guidelines-home",
+      "priority": 3,
+      "icd10_codes": [],
+      "keywords_ko": [
+        "nutrition"
+      ]
+    },
+    {
+      "id": "INT_ESPEN_ICU01",
+      "region": "intl",
+      "license_type": "UNKNOWN",
+      "title_ko": "ESPEN ICU 2023",
+      "title_en": "ESPEN ICU Nutrition 2023",
+      "society": {
+        "code": "espen",
+        "name_ko": "ESPEN",
+        "name_en": "European Society for Clinical Nutrition and Metabolism"
+      },
+      "specialty": "critical_care",
+      "specialty_ko": "중환자",
+      "publication_year": 2023,
+      "version": "2023",
+      "official_url": "https://www.espen.org/guidelines-home",
+      "priority": 3,
+      "icd10_codes": [],
+      "keywords_ko": [
+        "ICU nutrition"
+      ]
     }
-  ]
+  ],
+  "_revision_note": "Round 31 — international catalog 확장 271 → 355"
 }
