@@ -89,8 +89,6 @@ export default function ProfileScreen() {
   const lang = useSettingsStore((s) => s.lang);
   const theme = useSettingsStore((s) => s.theme);
   const fontScale = useSettingsStore((s) => s.fontScale);
-  const setLang = useSettingsStore((s) => s.setLang);
-  const setTheme = useSettingsStore((s) => s.setTheme);
 
   // Demo user fallback
   const displayName = user?.displayName ?? 'Darren';
@@ -98,14 +96,7 @@ export default function ProfileScreen() {
   const university = user?.university ?? 'CNU';
   const email = user?.email ?? 'demo@local';
 
-  function toggleLang() {
-    setLang(lang === 'ko' ? 'en' : 'ko');
-  }
-
-  function cycleTheme() {
-    const next = theme === 'light' ? 'dark' : theme === 'dark' ? 'system' : 'light';
-    setTheme(next);
-  }
+  // Round 33 fix — 탭 → toggle 즉시 변경 X. detail 화면 진입 → 옵션 선택.
 
   function confirmSignOut() {
     Alert.alert('로그아웃', '데모 사용자에서 로그아웃할까요?', [
@@ -234,18 +225,18 @@ export default function ProfileScreen() {
           <View className="mt-6 px-5">
             <SectionLabel>앱 설정</SectionLabel>
             <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-              <SettingRow icon={Globe} label="언어" value={LANG_LABEL[lang]} onPress={toggleLang} />
-              <SettingRow icon={Moon} label="테마" value={THEME_LABEL[theme]} onPress={cycleTheme} />
+              <SettingRow icon={Globe} label="언어" value={LANG_LABEL[lang]} onPress={() => router.push('/profile/language')} />
+              <SettingRow icon={Moon} label="테마" value={THEME_LABEL[theme]} onPress={() => router.push('/profile/theme')} />
               <SettingRow
                 icon={Type}
                 label="글자 크기"
                 value={`${fontScale.toFixed(1)}x`}
                 isLast
-                onPress={() => comingSoon('글자 크기 슬라이더')}
+                onPress={() => router.push('/profile/font-scale')}
               />
             </View>
             <Text className="text-fg-tertiary text-2xs mt-2 px-1">
-              언어 / 테마 탭 → 토글. 진짜 변경됨 (settingsStore).
+              각 항목 탭 → 옵션 선택 화면 (Round 33).
             </Text>
           </View>
 
