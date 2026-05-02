@@ -25,6 +25,8 @@ import { RESEARCH_CATEGORIES } from '@/data/researchTopics';
 import { ALL_CALC_DEFS } from '@/features/calc/registry';
 import { ALL_SCORE_DEFS } from '@/features/score/registry';
 import { fetchGuidelinesIndex, type GuidelineIndexEntry } from '@/lib/api';
+import { useResponsive } from '@/lib/useResponsive';
+import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 
 /**
  * 발견 (Discover) — Round 16 활성화.
@@ -130,6 +132,7 @@ function bucketBySpecialty(items: GuidelineIndexEntry[]): SpecialtyBucket[] {
 
 export default function ExploreScreen() {
   const router = useRouter();
+  const { isTablet, isWide } = useResponsive();
   const guidelinesQ = useQuery({
     queryKey: ['guidelines-index'],
     queryFn: fetchGuidelinesIndex,
@@ -169,6 +172,7 @@ export default function ExploreScreen() {
   return (
     <View className="flex-1 bg-bg-primary">
       <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+        <ResponsiveContainer>
         <ScrollView
           contentContainerClassName="pb-24"
           showsVerticalScrollIndicator={false}
@@ -336,7 +340,11 @@ export default function ExploreScreen() {
                   지역별
                 </Text>
               </View>
-              <View className="flex-row flex-wrap gap-2">
+              {/* Region cards: 2-col on tablet, 5-col (one per region) on wide, 3-col on mobile */}
+              <View
+                className="flex-row flex-wrap gap-2"
+                style={isWide ? { flexWrap: 'nowrap' } : undefined}
+              >
                 {([
                   { key: 'kr', emoji: '🇰🇷', labelKo: '한국', sub: '학회 공식 페이지', count: regionCounts.kr, accent: 'bg-brand-500' },
                   { key: 'us', emoji: '🇺🇸', labelKo: '미국', sub: 'ACC·AHA·ADA·IDSA', count: regionCounts.us },
@@ -349,8 +357,14 @@ export default function ExploreScreen() {
                     onPress={() =>
                       router.push({ pathname: '/(tabs)/guidelines', params: { region: r.key } })
                     }
-                    className={`bg-white border border-bg-tertiary rounded-2xl p-3 active:bg-bg-secondary shadow-sm`}
-                    style={{ flexBasis: '31%', flexGrow: 1 }}
+                    className="bg-white border border-bg-tertiary rounded-2xl p-3 active:bg-bg-secondary shadow-sm"
+                    style={
+                      isWide
+                        ? { flex: 1, minWidth: 0 }
+                        : isTablet
+                        ? ({ flexBasis: 'calc(50% - 4px)' as unknown as number, flexGrow: 1 } as object)
+                        : { flexBasis: '31%', flexGrow: 1 }
+                    }
                   >
                     <View className="flex-row items-center mb-1">
                       <Text className="text-base mr-1">{r.emoji}</Text>
@@ -561,6 +575,7 @@ export default function ExploreScreen() {
 
           <View className="h-8" />
         </ScrollView>
+        </ResponsiveContainer>
       </SafeAreaView>
 
       {/* Sticky disclaimer */}

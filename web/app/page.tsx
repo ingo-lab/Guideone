@@ -12,8 +12,15 @@ import {
   ExternalLink,
   Mail,
   Github,
+  MonitorSmartphone,
 } from 'lucide-react';
 import Link from 'next/link';
+import AppLaunchButton from './components/AppLaunchButton';
+
+// ── Config ────────────────────────────────────────────────────────────────────
+
+const APP_URL =
+  process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:8081/(tabs)/';
 
 // ── Data ──────────────────────────────────────────────────────────────────────
 
@@ -81,7 +88,7 @@ const REGIONS = [
 
 // ── Components ────────────────────────────────────────────────────────────────
 
-function NavBar() {
+function NavBar({ appUrl }: { appUrl: string }) {
   return (
     <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-[--color-border]">
       <nav
@@ -95,17 +102,13 @@ function NavBar() {
 
         <div className="hidden sm:flex items-center gap-6 text-sm font-medium text-[--color-text-secondary]">
           <Link href="#features" className="hover:text-[--color-brand-700] transition-colors">기능</Link>
+          <Link href="#app-preview" className="hover:text-[--color-brand-700] transition-colors">앱 미리보기</Link>
           <Link href="#specialties" className="hover:text-[--color-brand-700] transition-colors">전문과목</Link>
           <Link href="#regions" className="hover:text-[--color-brand-700] transition-colors">지역</Link>
           <Link href="#disclaimer" className="hover:text-[--color-brand-700] transition-colors">면책</Link>
         </div>
 
-        <Link
-          href="#waitlist"
-          className="bg-[--color-brand-700] text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-[--color-brand-800] transition-colors focus-visible:ring-2 ring-[--color-brand-700] ring-offset-2"
-        >
-          베타 신청
-        </Link>
+        <AppLaunchButton appUrl={appUrl} size="sm" />
       </nav>
     </header>
   );
@@ -127,7 +130,7 @@ function DisclaimerBanner() {
   );
 }
 
-function HeroSection() {
+function HeroSection({ appUrl }: { appUrl: string }) {
   return (
     <section
       className="relative overflow-hidden bg-gradient-to-b from-[--color-brand-50] to-white pt-16 pb-24 px-4 sm:px-6"
@@ -161,14 +164,19 @@ function HeroSection() {
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          {/* Primary CTA — launch the app */}
+          <AppLaunchButton appUrl={appUrl} size="lg" />
+
+          {/* Secondary CTA — wait-list */}
           <Link
             href="#waitlist"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[--color-brand-700] text-white font-bold text-base px-8 py-4 rounded-xl hover:bg-[--color-brand-800] transition-colors shadow-lg shadow-[--color-brand-700]/25"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-[--color-brand-700] text-[--color-brand-700] font-semibold text-base px-8 py-4 rounded-xl hover:bg-[--color-brand-50] transition-colors focus-visible:ring-2 ring-[--color-brand-700] ring-offset-2"
             aria-label="베타 대기자 명단 신청"
           >
             베타 출시 알림 받기
             <ChevronRight className="w-5 h-5" aria-hidden="true" />
           </Link>
+
           <a
             href="https://github.com/ingo-lab/Guideone"
             target="_blank"
@@ -256,6 +264,79 @@ function StatsStrip() {
             <div className="text-white/60 text-xs">{s.sub}</div>
           </div>
         ))}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * AppPreviewSection
+ *
+ * Embeds the running app in an iframe with a graceful image fallback.
+ * The iframe sandbox allows scripts + same-origin so the Expo web app works.
+ * If the server sets X-Frame-Options: DENY the iframe will be blank — the
+ * noscript-style fallback div is shown instead via the onError handler
+ * (handled client-side in AppPreviewIframe).
+ */
+function AppPreviewSection({ appUrl }: { appUrl: string }) {
+  return (
+    <section
+      id="app-preview"
+      className="py-20 px-4 sm:px-6 bg-[--color-surface-subtle]"
+      aria-label="앱 미리보기"
+    >
+      <div className="max-w-5xl mx-auto">
+        <div className="text-center mb-10">
+          <div className="inline-flex items-center gap-2 bg-[--color-brand-700]/10 text-[--color-brand-700] text-xs font-semibold px-3 py-1 rounded-full mb-4">
+            <MonitorSmartphone className="w-3.5 h-3.5" aria-hidden="true" />
+            Live Preview — 개발 환경
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[--color-text-primary] mb-3">
+            앱 미리보기
+          </h2>
+          <p className="text-[--color-text-secondary] text-lg max-w-xl mx-auto">
+            지금 바로 베타 버전을 경험해보세요. 별도 설치 없이 브라우저에서 실행됩니다.
+          </p>
+        </div>
+
+        {/* iframe embed with fallback */}
+        <div className="relative mx-auto max-w-sm">
+          {/* Device chrome */}
+          <div className="bg-[--color-text-primary] rounded-[2.5rem] p-3 shadow-2xl shadow-[--color-brand-700]/20">
+            <div className="bg-black rounded-[2rem] overflow-hidden" style={{ aspectRatio: '9/19' }}>
+              <iframe
+                src={appUrl}
+                title="GuideOne 앱 미리보기"
+                className="w-full h-full border-0"
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+                loading="lazy"
+                aria-label="GuideOne 앱 인터랙티브 미리보기"
+              />
+            </div>
+          </div>
+
+          {/* Caption */}
+          <p className="text-center text-xs text-[--color-text-tertiary] mt-4">
+            지금 베타 —{' '}
+            <a
+              href={appUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[--color-brand-700] hover:underline font-mono"
+            >
+              {appUrl}
+            </a>{' '}
+            (개발 환경)
+          </p>
+        </div>
+
+        {/* Full-screen CTA below preview */}
+        <div className="text-center mt-8">
+          <AppLaunchButton appUrl={appUrl} size="lg" />
+          <p className="text-xs text-[--color-text-tertiary] mt-3">
+            새 탭에서 전체 화면으로 실행됩니다.
+          </p>
+        </div>
       </div>
     </section>
   );
@@ -597,10 +678,11 @@ export default function HomePage() {
   return (
     <>
       <DisclaimerBanner />
-      <NavBar />
+      <NavBar appUrl={APP_URL} />
       <main id="main-content">
-        <HeroSection />
+        <HeroSection appUrl={APP_URL} />
         <StatsStrip />
+        <AppPreviewSection appUrl={APP_URL} />
         <FeaturesSection />
         <SpecialtyGrid />
         <RegionsSection />

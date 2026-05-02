@@ -2,10 +2,12 @@ import { useQuery } from '@tanstack/react-query';
 import * as Linking from 'expo-linking';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
+  Archive,
   AlertTriangle,
   Bell,
   BellOff,
   BookOpen,
+  BookMarked,
   ChevronLeft,
   ExternalLink,
   FileText,
@@ -35,8 +37,10 @@ import {
   pubmedSearchUrl,
   scholarUrl,
 } from '@/lib/research';
+import { useResponsive } from '@/lib/useResponsive';
 import { useNotificationsStore } from '@/stores/notifications';
 import { useSettingsStore } from '@/stores/settings';
+import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 import { CommunityNotes } from '@/ui/molecules/CommunityNotes';
 import { GuidelineAssets } from '@/ui/molecules/GuidelineAssets';
 import { GuidelineReader } from '@/ui/molecules/GuidelineReader';
@@ -159,6 +163,7 @@ export default function GuidelineDetailScreen() {
   const lang = useSettingsStore((s) => s.lang);
   const isEn = lang === 'en';
   const t = isEn ? COPY.en : COPY.ko;
+  const { isWide } = useResponsive();
 
   const guidelinesQ = useQuery({
     queryKey: ['guidelines-index'],
@@ -267,6 +272,7 @@ export default function GuidelineDetailScreen() {
   return (
     <View className="flex-1 bg-bg-primary">
       <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+        <ResponsiveContainer>
         <ScrollView
           contentContainerClassName="pb-32"
           showsVerticalScrollIndicator={false}
@@ -333,8 +339,14 @@ export default function GuidelineDetailScreen() {
             <Text className="text-fg-secondary text-sm leading-5">{society}</Text>
           </View>
 
+          {/* Wide layout: 60/40 two-column split. Left = viewer body. Right = sidebar. */}
+          <View style={isWide ? { flexDirection: 'row', alignItems: 'flex-start', paddingHorizontal: 20, gap: 20 } : undefined}>
+
+          {/* LEFT / full-width column: viewer + archive + ancillary refs + visualization */}
+          <View style={isWide ? { flex: 6 } : undefined}>
+
           {/* Section 1: In-app viewer (Tier 1 body or iframe of society page) */}
-          <View className="mx-5 mb-5">
+          <View className={isWide ? 'mb-5' : 'mx-5 mb-5'}>
             <View className="flex-row items-center mb-2">
               <FileText size={14} color="#8B95A1" strokeWidth={2.4} />
               <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
@@ -361,8 +373,136 @@ export default function GuidelineDetailScreen() {
             />
           </View>
 
+          {/* Round 39 — Section 1.5: 아카이브 (이전 버전) */}
+          {guideline.previous_versions && guideline.previous_versions.length > 0 ? (
+            <View className={isWide ? 'mb-5' : 'mx-5 mb-5'}>
+              <View className="flex-row items-center mb-2">
+                <Archive size={14} color="#8B95A1" strokeWidth={2.4} />
+                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                  {isEn ? 'Archive (older versions)' : '아카이브 (이전 버전)'}
+                </Text>
+                <Text className="text-fg-tertiary text-2xs ml-2">·</Text>
+                <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">
+                  {guideline.previous_versions.length}
+                </Text>
+              </View>
+              <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden">
+                {guideline.previous_versions.map((pv, i, arr) => (
+                  <Pressable
+                    key={`${pv.version}-${pv.year}`}
+                    onPress={() => openExternal(pv.url)}
+                    accessibilityRole="link"
+                    accessibilityLabel={`${pv.version} ${pv.year}`}
+                    className={`px-4 py-3 flex-row items-center active:bg-bg-secondary ${
+                      i !== arr.length - 1 ? 'border-b border-bg-tertiary' : ''
+                    }`}
+                  >
+                    <View className="w-8 h-8 rounded-full bg-bg-secondary items-center justify-center mr-3">
+                      <Archive size={14} color="#4E5968" strokeWidth={2.2} />
+                    </View>
+                    <View className="flex-1 mr-2">
+                      <Text className="text-fg-primary text-sm font-bold">
+                        {pv.version}
+                      </Text>
+                      <Text className="text-fg-tertiary text-2xs mt-0.5 tabular-nums">
+                        {pv.year}
+                      </Text>
+                    </View>
+                    <ExternalLink size={14} color="#8B95A1" strokeWidth={2.2} />
+                  </Pressable>
+                ))}
+              </View>
+            </View>
+          ) : null}
+
+          {/* Round 39 — Section 1.6: 관련 참고자료 (ancillary refs) */}
+          {guideline.ancillary_refs && guideline.ancillary_refs.length > 0 ? (
+            <View className={isWide ? 'mb-5' : 'mx-5 mb-5'}>
+              <View className="flex-row items-center mb-2">
+                <BookMarked size={14} color="#8B95A1" strokeWidth={2.4} />
+                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                  {isEn ? 'Related references' : '관련 참고자료'}
+                </Text>
+                <Text className="text-fg-tertiary text-2xs ml-2">·</Text>
+                <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">
+                  {guideline.ancillary_refs.length}
+                </Text>
+              </View>
+              <Text className="text-fg-secondary text-xs leading-5 mb-3">
+                {isEn
+                  ? 'Handbooks, pocket cards, position statements, protocols from the same society.'
+                  : '같은 학회의 핸드북·포켓 카드·권고문·프로토콜 등 보조 자료.'}
+              </Text>
+              {(() => {
+                const KIND_LABEL: Record<string, { ko: string; en: string }> = {
+                  handbook: { ko: '핸드북', en: 'Handbook' },
+                  protocol: { ko: '프로토콜', en: 'Protocol' },
+                  position: { ko: '권고문', en: 'Position' },
+                  special_report: { ko: '특별보고서', en: 'Special report' },
+                  pocket_card: { ko: '포켓 카드', en: 'Pocket card' },
+                };
+                const grouped = new Map<string, typeof guideline.ancillary_refs>();
+                for (const r of guideline.ancillary_refs!) {
+                  if (!grouped.has(r.kind)) grouped.set(r.kind, []);
+                  grouped.get(r.kind)!.push(r);
+                }
+                const order = ['handbook', 'pocket_card', 'protocol', 'position', 'special_report'];
+                const groupKeys = order.filter((k) => grouped.has(k));
+                return (
+                  <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden">
+                    {groupKeys.map((kind, gi) => {
+                      const list = grouped.get(kind)!;
+                      const label = KIND_LABEL[kind] ?? { ko: kind, en: kind };
+                      return (
+                        <View
+                          key={kind}
+                          className={gi !== groupKeys.length - 1 ? 'border-b border-bg-tertiary' : ''}
+                        >
+                          <View className="px-4 pt-3 pb-1.5 bg-bg-secondary/40">
+                            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase">
+                              {isEn ? label.en : label.ko}
+                            </Text>
+                          </View>
+                          {list.map((r, i) => {
+                            const title = isEn ? r.title_en ?? r.title_ko : r.title_ko;
+                            return (
+                              <Pressable
+                                key={`${r.kind}-${i}-${r.url}`}
+                                onPress={() => openExternal(r.url)}
+                                accessibilityRole="link"
+                                accessibilityLabel={title}
+                                className={`px-4 py-3 flex-row items-center active:bg-bg-secondary ${
+                                  i !== list.length - 1 ? 'border-b border-bg-tertiary' : ''
+                                }`}
+                              >
+                                <View className="w-8 h-8 rounded-full bg-brand-50 items-center justify-center mr-3">
+                                  <BookMarked size={14} color="#0F7575" strokeWidth={2.2} />
+                                </View>
+                                <View className="flex-1 mr-2">
+                                  <Text className="text-fg-primary text-sm font-semibold" numberOfLines={2}>
+                                    {title}
+                                  </Text>
+                                  {r.year ? (
+                                    <Text className="text-fg-tertiary text-2xs mt-0.5 tabular-nums">
+                                      {r.year}
+                                    </Text>
+                                  ) : null}
+                                </View>
+                                <ExternalLink size={14} color="#8B95A1" strokeWidth={2.2} />
+                              </Pressable>
+                            );
+                          })}
+                        </View>
+                      );
+                    })}
+                  </View>
+                );
+              })()}
+            </View>
+          ) : null}
+
           {/* Section 2: Treatment-step visualization (placeholder) */}
-          <View className="mx-5 mb-5">
+          <View className={isWide ? 'mb-5' : 'mx-5 mb-5'}>
             <View className="flex-row items-center mb-2">
               <Workflow size={14} color="#8B95A1" strokeWidth={2.4} />
               <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
@@ -391,8 +531,13 @@ export default function GuidelineDetailScreen() {
             </View>
           </View>
 
+          </View>{/* end LEFT col */}
+
+          {/* RIGHT sidebar col: community notes + assets + research + metadata */}
+          <View style={isWide ? { flex: 4 } : undefined}>
+
           {/* Section 2.4: 의국 노하우 (Round 25) */}
-          <View className="mx-5 mb-5">
+          <View className={isWide ? 'mb-5' : 'mx-5 mb-5'}>
             <View className="flex-row items-center mb-2">
               <Users size={14} color="#8B95A1" strokeWidth={2.4} />
               <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
@@ -403,7 +548,7 @@ export default function GuidelineDetailScreen() {
           </View>
 
           {/* Section 2.5: 관련 자료 (Round 23) — PDF / fact sheet / drive */}
-          <View className="mx-5 mb-5">
+          <View className={isWide ? 'mb-5' : 'mx-5 mb-5'}>
             <View className="flex-row items-center mb-2">
               <Paperclip size={14} color="#8B95A1" strokeWidth={2.4} />
               <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
@@ -417,7 +562,7 @@ export default function GuidelineDetailScreen() {
           </View>
 
           {/* Section 3: Related clinical research */}
-          <View className="mx-5 mb-5">
+          <View className={isWide ? 'mb-5' : 'mx-5 mb-5'}>
             <View className="flex-row items-center mb-2">
               <Microscope size={14} color="#8B95A1" strokeWidth={2.4} />
               <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
@@ -528,7 +673,7 @@ export default function GuidelineDetailScreen() {
           </View>
 
           {/* Section 4: Metadata facts */}
-          <View className="mx-5 mb-5">
+          <View className={isWide ? 'mb-5' : 'mx-5 mb-5'}>
             <View className="flex-row items-center mb-2">
               <BookOpen size={14} color="#8B95A1" strokeWidth={2.4} />
               <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
@@ -557,7 +702,10 @@ export default function GuidelineDetailScreen() {
           </View>
 
           {/* Round 22: Copyright notice section removed — open-mode personal app. */}
+          </View>{/* end RIGHT col */}
+          </View>{/* end 2-col wrapper */}
         </ScrollView>
+        </ResponsiveContainer>
       </SafeAreaView>
 
       {/* Sticky disclaimer */}

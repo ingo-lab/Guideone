@@ -11,7 +11,9 @@ import { useMemo } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useResponsive } from '@/lib/useResponsive';
 import { newCaseNoteId, useCaseNotesStore, type CaseNote } from '@/stores/caseNotes';
+import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 
 /**
  * /notes — 환자 케이스 메모/필기 list screen.
@@ -49,6 +51,7 @@ export default function NotesIndexScreen() {
       ),
     [byId],
   );
+  const { isTablet, isWide, columns } = useResponsive();
 
   function createBlank() {
     const id = newCaseNoteId();
@@ -65,6 +68,7 @@ export default function NotesIndexScreen() {
     <View className="flex-1 bg-bg-primary">
       <Stack.Screen options={{ headerShown: false }} />
       <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+        <ResponsiveContainer>
         <ScrollView contentContainerClassName="pb-32" showsVerticalScrollIndicator={false}>
           {/* Header */}
           <View className="flex-row items-center px-2 pt-1 pb-3">
@@ -129,6 +133,29 @@ export default function NotesIndexScreen() {
                   자유롭게 적어보세요.
                 </Text>
               </View>
+            ) : columns > 1 ? (
+              // Tablet/wide: 2+ columns of note cards
+              <View style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+                {Array.from({ length: columns }).map((_, colIdx) => {
+                  const colNotes = notes.filter((_, i) => i % columns === colIdx);
+                  return (
+                    <View
+                      key={colIdx}
+                      style={{ flex: 1 }}
+                      className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm"
+                    >
+                      {colNotes.map((note, i) => (
+                        <NoteRow
+                          key={note.id}
+                          note={note}
+                          isLast={i === colNotes.length - 1}
+                          onPress={() => router.push(`/notes/${note.id}`)}
+                        />
+                      ))}
+                    </View>
+                  );
+                })}
+              </View>
             ) : (
               <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
                 {notes.map((note, i) => (
@@ -154,6 +181,7 @@ export default function NotesIndexScreen() {
             </Text>
           </View>
         </ScrollView>
+        </ResponsiveContainer>
       </SafeAreaView>
 
       <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">

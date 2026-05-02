@@ -16,8 +16,10 @@ import {
   SEGMENT_LABELS,
   type CommunityNote,
 } from '@/data/communityNotes';
+import { useResponsive } from '@/lib/useResponsive';
 import { useAuthStore } from '@/stores/auth';
 import { useUserPostsStore } from '@/stores/userPosts';
+import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 
 /**
@@ -36,6 +38,7 @@ export default function CommunityScreen() {
   const [query, setQuery] = useState('');
   // Round 30: feed type — 의국 노하우 / 자유 게시판
   const [feedType, setFeedType] = useState<'note' | 'board'>('note');
+  const { columns } = useResponsive();
 
   // Subscribe to byId map (stable ref) and merge with seed notes
   const userPostsById = useUserPostsStore((s) => s.posts);
@@ -94,6 +97,7 @@ export default function CommunityScreen() {
     <View className="flex-1 bg-bg-primary">
       <Stack.Screen options={{ headerShown: false }} />
       <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+        <ResponsiveContainer>
         <ScrollView contentContainerClassName="pb-24" showsVerticalScrollIndicator={false}>
           {/* Header */}
           <View className="flex-row items-center px-2 pt-1 pb-3">
@@ -273,6 +277,65 @@ export default function CommunityScreen() {
               <View className="bg-bg-secondary rounded-2xl p-8 items-center">
                 <Text className="text-fg-tertiary text-sm">조건에 맞는 노하우가 없어요.</Text>
               </View>
+            ) : columns > 1 ? (
+              // Tablet/wide: 2-col feed
+              <View style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+                {Array.from({ length: columns }).map((_, colIdx) => {
+                  const colNotes = filtered.filter((_, i) => i % columns === colIdx);
+                  return (
+                    <View
+                      key={colIdx}
+                      style={{ flex: 1 }}
+                      className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm"
+                    >
+                      {colNotes.map((note, i) => {
+                        const kind = KIND_META[note.kind];
+                        const cat = HOSPITAL_CATEGORIES[note.hospitalCategory];
+                        return (
+                          <Pressable
+                            key={note.id}
+                            onPress={() => onNotePress(note)}
+                            className={`px-4 py-3.5 active:bg-bg-secondary ${
+                              i < colNotes.length - 1 ? 'border-b border-bg-tertiary' : ''
+                            }`}
+                          >
+                            <View className="flex-row items-center gap-1.5 mb-2 flex-wrap">
+                              <View className={`px-2 py-0.5 rounded-md ${kind.tone}`}>
+                                <Text className="text-2xs font-extrabold">
+                                  {kind.emoji} {kind.labelKo}
+                                </Text>
+                              </View>
+                              <Text className="text-fg-tertiary text-2xs">·</Text>
+                              <Text className="text-fg-tertiary text-2xs font-bold">
+                                {cat.emoji} {cat.labelKo}
+                              </Text>
+                              <Text className="text-fg-tertiary text-2xs">·</Text>
+                              <Text className="text-fg-tertiary text-2xs">
+                                {SEGMENT_LABELS[note.segment]}
+                                {note.department ? ` · ${note.department}` : ''}
+                              </Text>
+                            </View>
+                            <Text className="text-fg-primary text-sm leading-5 mb-2" numberOfLines={4}>
+                              {note.bodyKo}
+                            </Text>
+                            <View className="flex-row items-center justify-between">
+                              <View className="flex-row items-center">
+                                <Text className="text-accent-600 text-2xs font-extrabold tabular-nums">
+                                  ▲ {note.upvotes}
+                                </Text>
+                                <Text className="text-fg-tertiary text-2xs ml-2">
+                                  {note.hospitalAlias}
+                                </Text>
+                              </View>
+                              <ChevronRight size={12} color="#8B95A1" strokeWidth={2.2} />
+                            </View>
+                          </Pressable>
+                        );
+                      })}
+                    </View>
+                  );
+                })}
+              </View>
             ) : (
               <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
                 {filtered.map((note, i) => {
@@ -330,6 +393,7 @@ export default function CommunityScreen() {
             </Text>
           </View>
         </ScrollView>
+        </ResponsiveContainer>
       </SafeAreaView>
 
       {/* FAB — 글 작성 (Round 28) */}

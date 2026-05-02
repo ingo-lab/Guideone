@@ -25,11 +25,13 @@ import { useQuery } from '@tanstack/react-query';
 
 import { GUIDELINE_UPDATES } from '@/data/guidelineUpdates';
 import { fetchGuidelinesIndex } from '@/lib/api';
+import { useResponsive } from '@/lib/useResponsive';
 import { useAuthStore } from '@/stores/auth';
 import { useBookmarksStore } from '@/stores/bookmarks';
 import { useNotificationsStore } from '@/stores/notifications';
 import { useRecentSearchesStore } from '@/stores/recentSearches';
 import { useSettingsStore } from '@/stores/settings';
+import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 
 /**
  * 내 정보 — Profile / MyPage
@@ -110,6 +112,8 @@ export default function ProfileScreen() {
   const recentCount = useRecentSearchesStore((s) => s.queries.length);
   const notifCount = useNotificationsStore((s) => Object.keys(s.subscriptions).length);
   const unreadUpdates = useNotificationsStore((s) => s.unreadCount(GUIDELINE_UPDATES));
+  const { isTablet, isWide } = useResponsive();
+  const isTwoCol = isTablet || isWide;
 
   // Demo user fallback
   const displayName = user?.displayName ?? 'Darren';
@@ -133,6 +137,7 @@ export default function ProfileScreen() {
   return (
     <View className="flex-1 bg-bg-primary">
       <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+        <ResponsiveContainer>
         <ScrollView
           contentContainerClassName="pb-32"
           showsVerticalScrollIndicator={false}
@@ -200,161 +205,178 @@ export default function ProfileScreen() {
             </View>
           </View>
 
-          {/* 계정 */}
-          <View className="mt-7 px-5">
-            <SectionLabel>계정</SectionLabel>
-            <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-              <SettingRow
-                icon={LogIn}
-                label={user ? '계정 정보' : '로그인 · 회원가입'}
-                value={user ? undefined : '데모 모드'}
-                isLast
-                onPress={() => router.push('/auth')}
-              />
-            </View>
-            {!user ? (
-              <Text className="text-fg-tertiary text-2xs mt-2 px-1">
-                지금은 로컬 데모 — Supabase 연결은 시험 후.
-              </Text>
-            ) : null}
-          </View>
+          {/* Settings body — 2-col side-by-side on tablet+
+              Left col: 계정 / 내 분과·병원 / 앱 설정
+              Right col: 콘텐츠 / 알림 / 실험실 / 약관 */}
+          <View
+            style={
+              isTwoCol
+                ? { flexDirection: 'row', alignItems: 'flex-start', gap: 16, paddingHorizontal: 20, marginTop: 24 }
+                : undefined
+            }
+          >
+            {/* LEFT column */}
+            <View style={isTwoCol ? { flex: 1 } : undefined}>
+              {/* 계정 */}
+              <View className={isTwoCol ? '' : 'mt-7 px-5'}>
+                <SectionLabel>계정</SectionLabel>
+                <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                  <SettingRow
+                    icon={LogIn}
+                    label={user ? '계정 정보' : '로그인 · 회원가입'}
+                    value={user ? undefined : '데모 모드'}
+                    isLast
+                    onPress={() => router.push('/auth')}
+                  />
+                </View>
+                {!user ? (
+                  <Text className="text-fg-tertiary text-2xs mt-2 px-1">
+                    지금은 로컬 데모 — Supabase 연결은 시험 후.
+                  </Text>
+                ) : null}
+              </View>
 
-          {/* 내 분과 / 병원 (Round 27) — 가이드라인 우선순위 + 커뮤니티 기본 필터 */}
-          <View className="mt-6 px-5">
-            <SectionLabel>내 분과 · 병원</SectionLabel>
-            <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-              <SettingRow
-                icon={HeartPulse}
-                label="관심 분과"
-                value={user?.specialty || '미설정'}
-                onPress={() => router.push('/profile/specialty')}
-              />
-              <SettingRow
-                icon={Building2}
-                label="소속 병원 카테고리"
-                value={user?.hospital || '미설정'}
-                isLast
-                onPress={() => router.push('/profile/hospital')}
-              />
-            </View>
-            <Text className="text-fg-tertiary text-2xs mt-2 px-1">
-              설정 시 가이드라인 / 커뮤니티 화면에 내 분과 · 병원 노트가 우선 노출됩니다.
-            </Text>
-          </View>
+              {/* 내 분과 / 병원 */}
+              <View className={isTwoCol ? 'mt-6' : 'mt-6 px-5'}>
+                <SectionLabel>내 분과 · 병원</SectionLabel>
+                <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                  <SettingRow
+                    icon={HeartPulse}
+                    label="관심 분과"
+                    value={user?.specialty || '미설정'}
+                    onPress={() => router.push('/profile/specialty')}
+                  />
+                  <SettingRow
+                    icon={Building2}
+                    label="소속 병원 카테고리"
+                    value={user?.hospital || '미설정'}
+                    isLast
+                    onPress={() => router.push('/profile/hospital')}
+                  />
+                </View>
+                <Text className="text-fg-tertiary text-2xs mt-2 px-1">
+                  설정 시 가이드라인 / 커뮤니티 화면에 내 분과 · 병원 노트가 우선 노출됩니다.
+                </Text>
+              </View>
 
-          {/* 앱 설정 */}
-          <View className="mt-6 px-5">
-            <SectionLabel>앱 설정</SectionLabel>
-            <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-              <SettingRow icon={Globe} label="언어" value={LANG_LABEL[lang]} onPress={() => router.push('/profile/language')} />
-              <SettingRow icon={Moon} label="테마" value={THEME_LABEL[theme]} onPress={() => router.push('/profile/theme')} />
-              <SettingRow
-                icon={Type}
-                label="글자 크기"
-                value={`${fontScale.toFixed(1)}x`}
-                isLast
-                onPress={() => router.push('/profile/font-scale')}
-              />
+              {/* 앱 설정 */}
+              <View className={isTwoCol ? 'mt-6' : 'mt-6 px-5'}>
+                <SectionLabel>앱 설정</SectionLabel>
+                <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                  <SettingRow icon={Globe} label="언어" value={LANG_LABEL[lang]} onPress={() => router.push('/profile/language')} />
+                  <SettingRow icon={Moon} label="테마" value={THEME_LABEL[theme]} onPress={() => router.push('/profile/theme')} />
+                  <SettingRow
+                    icon={Type}
+                    label="글자 크기"
+                    value={`${fontScale.toFixed(1)}x`}
+                    isLast
+                    onPress={() => router.push('/profile/font-scale')}
+                  />
+                </View>
+                <Text className="text-fg-tertiary text-2xs mt-2 px-1">
+                  각 항목 탭 → 옵션 선택 화면 (Round 33).
+                </Text>
+              </View>
             </View>
-            <Text className="text-fg-tertiary text-2xs mt-2 px-1">
-              각 항목 탭 → 옵션 선택 화면 (Round 33).
-            </Text>
-          </View>
 
-          {/* 콘텐츠 */}
-          <View className="mt-6 px-5">
-            <SectionLabel>콘텐츠</SectionLabel>
-            <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-              <SettingRow
-                icon={BookOpen}
-                label="전체 가이드라인 보기"
-                value={guidelinesQ.isLoading ? '…' : `${guidelinesTotal}개`}
-                onPress={() => router.push('/(tabs)/guidelines')}
-              />
-              <SettingRow
-                icon={Star}
-                label="즐겨찾기"
-                value={`${bookmarkCount}개`}
-                onPress={() => router.push('/bookmarks')}
-              />
-              <SettingRow
-                icon={BookmarkPlus}
-                label="검색 history"
-                value={recentCount > 0 ? `${recentCount}개` : '없음'}
-                onPress={() => router.push('/(tabs)/guidelines')}
-              />
-              <SettingRow icon={Download} label="데이터 내보내기 (PIPA)" isLast onPress={() => router.push('/data-export')} />
-            </View>
-          </View>
+            {/* RIGHT column */}
+            <View style={isTwoCol ? { flex: 1 } : undefined}>
+              {/* 콘텐츠 */}
+              <View className={isTwoCol ? '' : 'mt-6 px-5'}>
+                <SectionLabel>콘텐츠</SectionLabel>
+                <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                  <SettingRow
+                    icon={BookOpen}
+                    label="전체 가이드라인 보기"
+                    value={guidelinesQ.isLoading ? '…' : `${guidelinesTotal}개`}
+                    onPress={() => router.push('/(tabs)/guidelines')}
+                  />
+                  <SettingRow
+                    icon={Star}
+                    label="즐겨찾기"
+                    value={`${bookmarkCount}개`}
+                    onPress={() => router.push('/bookmarks')}
+                  />
+                  <SettingRow
+                    icon={BookmarkPlus}
+                    label="검색 history"
+                    value={recentCount > 0 ? `${recentCount}개` : '없음'}
+                    onPress={() => router.push('/(tabs)/guidelines')}
+                  />
+                  <SettingRow icon={Download} label="데이터 내보내기 (PIPA)" isLast onPress={() => router.push('/data-export')} />
+                </View>
+              </View>
 
-          {/* 알림 */}
-          <View className="mt-6 px-5">
-            <SectionLabel>알림</SectionLabel>
-            <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-              <SettingRow
-                icon={Bell}
-                label="가이드라인 개정 알림"
-                value={
-                  unreadUpdates > 0
-                    ? `${unreadUpdates}건 새 글`
-                    : notifCount > 0
-                      ? `${notifCount}개 구독`
-                      : '끔'
-                }
-                isLast
-                onPress={() => router.push('/updates')}
-              />
-            </View>
-            <Text className="text-fg-tertiary text-2xs mt-2 px-1">
-              구독한 가이드라인 개정 시 알림 — 가이드라인 detail 화면에서 구독 가능.
-            </Text>
-          </View>
+              {/* 알림 */}
+              <View className={isTwoCol ? 'mt-6' : 'mt-6 px-5'}>
+                <SectionLabel>알림</SectionLabel>
+                <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                  <SettingRow
+                    icon={Bell}
+                    label="가이드라인 개정 알림"
+                    value={
+                      unreadUpdates > 0
+                        ? `${unreadUpdates}건 새 글`
+                        : notifCount > 0
+                          ? `${notifCount}개 구독`
+                          : '끔'
+                    }
+                    isLast
+                    onPress={() => router.push('/updates')}
+                  />
+                </View>
+                <Text className="text-fg-tertiary text-2xs mt-2 px-1">
+                  구독한 가이드라인 개정 시 알림 — 가이드라인 detail 화면에서 구독 가능.
+                </Text>
+              </View>
 
-          {/* 실험실 (Labs) — 옵트인 베타 기능 */}
-          <View className="mt-6 px-5">
-            <SectionLabel>실험실 (베타)</SectionLabel>
-            <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-              <SettingRow
-                icon={ScanEye}
-                label="EMR Vision (촬영 → 분석)"
-                value={emrVisionEnabled ? '켜짐' : '꺼짐'}
-                isLast
-                onPress={() => {
-                  if (emrVisionEnabled) {
-                    router.push('/emr/capture');
-                  } else {
-                    Alert.alert(
-                      'EMR Vision 베타 활성',
-                      '사진은 디바이스에서 마스킹된 뒤에만 분석에 사용되며 저장 / 업로드되지 않습니다. 활성화하시겠습니까?',
-                      [
-                        { text: '취소', style: 'cancel' },
-                        {
-                          text: '활성',
-                          onPress: () => {
-                            setEmrVisionEnabled(true);
-                            router.push('/emr/capture');
-                          },
-                        },
-                      ],
-                    );
-                  }
-                }}
-              />
-            </View>
-            <Text className="text-fg-tertiary text-2xs mt-2 px-1">
-              옵트인 베타 · PHI는 디바이스에서만 마스킹 후 처리됩니다 (Phase 0 mock).
-            </Text>
-          </View>
+              {/* 실험실 (Labs) */}
+              <View className={isTwoCol ? 'mt-6' : 'mt-6 px-5'}>
+                <SectionLabel>실험실 (베타)</SectionLabel>
+                <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                  <SettingRow
+                    icon={ScanEye}
+                    label="EMR Vision (촬영 → 분석)"
+                    value={emrVisionEnabled ? '켜짐' : '꺼짐'}
+                    isLast
+                    onPress={() => {
+                      if (emrVisionEnabled) {
+                        router.push('/emr/capture');
+                      } else {
+                        Alert.alert(
+                          'EMR Vision 베타 활성',
+                          '사진은 디바이스에서 마스킹된 뒤에만 분석에 사용되며 저장 / 업로드되지 않습니다. 활성화하시겠습니까?',
+                          [
+                            { text: '취소', style: 'cancel' },
+                            {
+                              text: '활성',
+                              onPress: () => {
+                                setEmrVisionEnabled(true);
+                                router.push('/emr/capture');
+                              },
+                            },
+                          ],
+                        );
+                      }
+                    }}
+                  />
+                </View>
+                <Text className="text-fg-tertiary text-2xs mt-2 px-1">
+                  옵트인 베타 · PHI는 디바이스에서만 마스킹 후 처리됩니다 (Phase 0 mock).
+                </Text>
+              </View>
 
-          {/* 약관 · 면책 */}
-          <View className="mt-6 px-5">
-            <SectionLabel>약관 · 면책</SectionLabel>
-            <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-              <SettingRow icon={FileText} label="Privacy Policy" onPress={() => router.push('/legal/privacy')} />
-              <SettingRow icon={FileText} label="Terms of Service" onPress={() => router.push('/legal/terms')} />
-              <SettingRow icon={AlertCircle} label="의료 면책" isLast onPress={() => router.push('/legal/disclaimer')} />
+              {/* 약관 · 면책 */}
+              <View className={isTwoCol ? 'mt-6' : 'mt-6 px-5'}>
+                <SectionLabel>약관 · 면책</SectionLabel>
+                <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                  <SettingRow icon={FileText} label="Privacy Policy" onPress={() => router.push('/legal/privacy')} />
+                  <SettingRow icon={FileText} label="Terms of Service" onPress={() => router.push('/legal/terms')} />
+                  <SettingRow icon={AlertCircle} label="의료 면책" isLast onPress={() => router.push('/legal/disclaimer')} />
+                </View>
+              </View>
             </View>
-          </View>
+          </View>{/* end 2-col settings grid */}
 
           {/* 위험 영역 — user 가 있을 때만 노출 */}
           {user ? (
@@ -392,6 +414,7 @@ export default function ProfileScreen() {
             </View>
           </View>
         </ScrollView>
+        </ResponsiveContainer>
       </SafeAreaView>
 
       {/* Sticky disclaimer (F120) */}

@@ -113,3 +113,51 @@
 **전공의에게**: "당직 중 흉통 케이스? 30초 안에 ESC 가이드라인 + 보험 코드까지."
 
 **임상의에게**: "개정된 가이드라인을 자동 알림으로. 분과별 맞춤 구독."
+
+---
+
+## 7. Phase 0 배포 계획 (2026-05-02 기준)
+
+### 현재 구성
+
+| 역할 | URL | 기술 |
+|---|---|---|
+| 랜딩 사이트 | `guideone-landing.surge.sh` (배포 예정) | Next.js 15 static export → `web/out/` |
+| 앱 (개발) | `http://localhost:8081/(tabs)/` | Expo web build → `mobile/dist/` |
+| 앱 (배포 예정) | `app.guideone.app` | Expo EAS hosting 또는 Fly.io |
+
+### 랜딩 → 앱 연결 방식
+
+- `NEXT_PUBLIC_APP_URL` 환경 변수로 앱 URL 주입.
+- 기본값: `http://localhost:8081/(tabs)/` (개발 환경).
+- NavBar + Hero CTA "앱 시작하기" 버튼 → `target="_blank"` 로 앱 새 탭 오픈.
+- "앱 미리보기" 섹션: iframe으로 앱 인터랙티브 임베드 (X-Frame-Options 차단 시 캡션+링크 fallback).
+
+### Phase 0 배포 순서
+
+```bash
+# 1. 랜딩 빌드 + Surge 배포
+bash scripts/deploy-landing.sh
+npx surge web/out guideone-landing.surge.sh
+
+# 2. Expo 앱 서빙 (개발 환경)
+cd mobile && npx serve dist -p 8081
+
+# 3. 앱 URL을 Surge 배포 후 .env.local에 업데이트
+#    NEXT_PUBLIC_APP_URL=http://localhost:8081/(tabs)/
+#    → 나중에: https://app.guideone.app
+```
+
+### Phase 1 단일 도메인 전환 계획
+
+Phase 1에서 Cloudflare Pages 또는 Vercel을 통해 단일 도메인으로 통합:
+
+```
+guideone.app          → 랜딩 (web/out)           Vercel / Cloudflare Pages
+app.guideone.app      → Expo 웹 앱               EAS Hosting 또는 Fly.io
+api.guideone.app      → FastAPI 백엔드            Fly.io (Tokyo → Seoul)
+```
+
+- `target="_blank"` 제거 → 단일 도메인 내 앱으로 라우팅 (`/app` prefix).
+- iframe 미리보기 `src` → `https://app.guideone.app` (CORS + X-Frame 정책 조율 필요).
+- Cloudflare Workers로 `/app/*` 트래픽을 EAS 앱으로 프록시 가능.

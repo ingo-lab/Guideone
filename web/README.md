@@ -54,6 +54,53 @@ Set framework preset to Next.js. `output: 'export'` in next.config.ts handles st
 The `<form action="/api/waitlist">` in the CTA section is a stub.
 Connect to Mailchimp / ConvertKit embed or replace the action with their hosted form URL.
 
+## Local Preview (app link wired)
+
+The landing site links directly to the running GuideOne app. Set the app URL
+before starting the dev server:
+
+```bash
+# 1. Copy env template
+cp web/.env.example web/.env.local
+
+# 2. Edit NEXT_PUBLIC_APP_URL if needed (default = local Expo DevServer)
+#    NEXT_PUBLIC_APP_URL=http://localhost:8081/(tabs)/
+
+# 3. Start dev server
+cd web
+npm install
+npm run dev
+# open http://localhost:3000
+# The "앱 시작하기" button and iframe preview both point to NEXT_PUBLIC_APP_URL.
+```
+
+To point at a deployed app build instead:
+
+```bash
+# In web/.env.local
+NEXT_PUBLIC_APP_URL=https://app.guideone.app
+```
+
+## Build for production
+
+```bash
+cd web
+npm run build
+# Output: web/out/  (static HTML/CSS/JS — no Node runtime required)
+```
+
+## One-line deploy (Surge.sh)
+
+```bash
+cd web && npm run build && npx surge out/ guideone-landing.surge.sh
+```
+
+Or run the helper script which builds + prints all deploy options:
+
+```bash
+bash scripts/deploy-landing.sh
+```
+
 ## Brand tokens
 
 Defined in `app/globals.css` under `@theme`:

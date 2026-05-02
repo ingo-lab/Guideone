@@ -11,6 +11,7 @@ import {
   Users,
 } from 'lucide-react-native';
 import React from 'react';
+import { Platform, useWindowDimensions } from 'react-native';
 
 import { HapticTab } from '@/components/haptic-tab';
 import { t } from '@/i18n/strings';
@@ -46,6 +47,11 @@ export default function TabLayout() {
   const lang = useSettingsStore((s) => s.lang);
   const L = lang === 'en' ? LABELS_EN : LABELS_KO;
 
+  // Web tablet/wide: use a left rail instead of bottom bar.
+  // Native iOS/Android: always keep bottom bar regardless of screen width.
+  const { width } = useWindowDimensions();
+  const isWebWide = Platform.OS === 'web' && width >= 768;
+
   return (
     <Tabs
       screenOptions={{
@@ -53,17 +59,36 @@ export default function TabLayout() {
         tabBarInactiveTintColor: '#8B95A1', // fg-tertiary
         headerShown: false,
         tabBarButton: HapticTab,
-        tabBarStyle: {
-          backgroundColor: '#FFFFFF',
-          borderTopColor: '#E5E8EB',
-          borderTopWidth: 1,
-          elevation: 0,
-          height: 64,
-          paddingTop: 6,
-          paddingBottom: 8,
-        },
-        tabBarLabelStyle: { fontSize: 11, fontWeight: '700' },
-        tabBarItemStyle: { gap: 2 },
+        // On web wide: render as a left sidebar rail
+        tabBarPosition: isWebWide ? 'left' : 'bottom',
+        tabBarStyle: isWebWide
+          ? {
+              backgroundColor: '#FFFFFF',
+              borderRightColor: '#E5E8EB',
+              borderRightWidth: 1,
+              elevation: 0,
+              width: 220,
+              paddingTop: 16,
+              paddingBottom: 24,
+              paddingHorizontal: 8,
+              // Ensure full height on web
+              height: '100%' as any,
+            }
+          : {
+              backgroundColor: '#FFFFFF',
+              borderTopColor: '#E5E8EB',
+              borderTopWidth: 1,
+              elevation: 0,
+              height: 64,
+              paddingTop: 6,
+              paddingBottom: 8,
+            },
+        tabBarLabelStyle: isWebWide
+          ? { fontSize: 13, fontWeight: '700', marginLeft: 4 }
+          : { fontSize: 11, fontWeight: '700' },
+        tabBarItemStyle: isWebWide
+          ? { flexDirection: 'row', justifyContent: 'flex-start', gap: 8, paddingHorizontal: 12, paddingVertical: 10, borderRadius: 12 }
+          : { gap: 2 },
       }}>
       <Tabs.Screen
         name="index"

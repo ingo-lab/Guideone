@@ -218,6 +218,41 @@ export async function fetchInsuranceList(): Promise<{ insurance_cards: Insurance
  * region_label_ko 는 호환 위해 남겨두지만 신규 entries 에서는 사용하지
  * 않음 (region 자체가 구조화 값이므로 직접 라벨 lookup).
  */
+/**
+ * Round 39 — version history & ancillary references.
+ *
+ * Catalog rows always represent the LATEST edition. Older editions ride
+ * along under `previous_versions` (most recent first). When a society
+ * publishes a new version, current row's metadata gets pushed onto
+ * `previous_versions`, the new edition replaces the top-level fields,
+ * and `version_status` stays 'latest'.
+ *
+ * `ancillary_refs` are non-CPG materials from the same society for the
+ * same topic — handbooks, pocket cards, position statements, special
+ * reports, treatment protocols.
+ */
+export type AncillaryKind =
+  | 'handbook'
+  | 'protocol'
+  | 'position'
+  | 'special_report'
+  | 'pocket_card';
+
+export interface PreviousVersion {
+  version: string;
+  year: number;
+  url: string;
+  archived_at: string;
+}
+
+export interface AncillaryRef {
+  kind: AncillaryKind;
+  title_ko: string;
+  title_en?: string;
+  url: string;
+  year?: number;
+}
+
 export interface GuidelineIndexEntry {
   id: string;
   title_ko: string;
@@ -235,8 +270,27 @@ export interface GuidelineIndexEntry {
   priority?: number;
   icd10_codes?: string[];
   keywords_ko?: string[];
+  /** Round 39 — defaults to 'latest' when unset. */
+  version_status?: 'latest' | 'archived';
+  /** Round 39 — older editions, most recent first. */
+  previous_versions?: PreviousVersion[];
+  /** Round 39 — handbooks/pocket-cards/position papers from same society. */
+  ancillary_refs?: AncillaryRef[];
 }
 
 export async function fetchGuidelinesIndex(): Promise<{ guidelines: GuidelineIndexEntry[] }> {
   return request<{ guidelines: GuidelineIndexEntry[] }>('/guidelines');
+}
+
+/**
+ * Round 39 — pure helper. Returns archived versions for the given guideline
+ * id from the in-memory catalog query result, or [] if none.
+ */
+export function getArchivedFor(
+  entries: GuidelineIndexEntry[] | undefined,
+  id: string,
+): PreviousVersion[] {
+  if (!entries) return [];
+  const e = entries.find((g) => g.id === id);
+  return e?.previous_versions ?? [];
 }

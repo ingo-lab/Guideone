@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import {
   Activity,
   AlertCircle,
+  Archive,
   BookOpen,
   ChevronRight,
   ExternalLink,
@@ -16,8 +17,10 @@ import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-nati
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { fetchGuidelinesIndex, type GuidelineIndexEntry } from '@/lib/api';
+import { useResponsive } from '@/lib/useResponsive';
 import { useAuthStore } from '@/stores/auth';
 import { useSettingsStore } from '@/stores/settings';
+import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 import { SubTabBar, type SubTab } from '@/ui/molecules/SubTabBar';
 
@@ -105,17 +108,30 @@ export default function GuidelinesTab() {
   const lang = useSettingsStore((s) => s.lang);
   const isEn = lang === 'en';
   const t = isEn ? COPY.en : COPY.ko;
+  const { isTablet, isWide, columns } = useResponsive();
 
   const [activeRegion, setActiveRegion] = useState<RegionKey>('all');
   const [activeSpecialty, setActiveSpecialty] = useState<string>('all');
   const [query, setQuery] = useState<string>('');
+  // Round 39: 최신만 / 아카이브 포함. Default = 최신만.
+  // Catalog rows are inherently latest; this controls future-state where
+  // archived editions surface as their own rows.
+  const [includeArchived, setIncludeArchived] = useState<boolean>(false);
 
   const guidelinesQ = useQuery({
     queryKey: ['guidelines-index'],
     queryFn: fetchGuidelinesIndex,
   });
 
-  const allRaw = guidelinesQ.data?.guidelines ?? [];
+  const allRawUnfiltered = guidelinesQ.data?.guidelines ?? [];
+  // Round 39: drop archived rows unless toggle is on.
+  const allRaw = useMemo(
+    () =>
+      includeArchived
+        ? allRawUnfiltered
+        : allRawUnfiltered.filter((g) => g.version_status !== 'archived'),
+    [allRawUnfiltered, includeArchived],
+  );
 
   // Search filter applied first — title (ko/en) + society + keywords + ICD
   const all = useMemo(() => {
@@ -275,6 +291,15 @@ export default function GuidelinesTab() {
             <Text className="text-fg-tertiary text-2xs font-bold tabular-nums">
               {g.publication_year}
             </Text>
+            {/* Round 39: 아카이브 N badge — only when previous_versions present */}
+            {g.previous_versions && g.previous_versions.length > 0 ? (
+              <View className="flex-row items-center bg-bg-secondary px-1.5 py-0.5 rounded-md">
+                <Archive size={10} color="#8B95A1" strokeWidth={2.4} />
+                <Text className="text-fg-tertiary text-2xs font-bold ml-1 tabular-nums">
+                  {isEn ? `Archive ${g.previous_versions.length}` : `아카이브 ${g.previous_versions.length}`}
+                </Text>
+              </View>
+            ) : null}
             {/* license badge removed Round 22 — open-mode personal app */}
           </View>
           <Text className="text-fg-primary text-base font-semibold" numberOfLines={2}>
@@ -291,9 +316,17 @@ export default function GuidelinesTab() {
     );
   }
 
+  // Heading scale: h1 grows on wider screens
+  const headingClass = isWide
+    ? 'text-4xl'
+    : isTablet
+    ? 'text-3xl'
+    : 'text-2xl';
+
   return (
     <View className="flex-1 bg-bg-primary">
       <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+        <ResponsiveContainer>
         <ScrollView contentContainerClassName="pb-24" showsVerticalScrollIndicator={false}>
           {/* Compact breadcrumb header — Round 28: hero 제거, 공간 절약 */}
           <View className="px-5 pt-3 pb-2 flex-row items-center justify-between">
@@ -327,6 +360,44 @@ export default function GuidelinesTab() {
               placeholder="가이드라인 / 학회 / 키워드 / ICD-10 검색"
               accessibilityLabel="가이드라인 검색"
             />
+          </View>
+
+          {/* Round 39: 최신만 / 아카이브 포함 toggle */}
+          <View className="px-5 pt-2 flex-row items-center">
+            <View className="flex-row bg-bg-secondary rounded-full p-0.5 border border-bg-tertiary">
+              {[
+                { key: false, ko: '최신만', en: 'Latest only' },
+                { key: true, ko: '아카이브 포함', en: 'Include archive' },
+              ].map((opt) => {
+                const isActive = includeArchived === opt.key;
+                return (
+                  <Pressable
+                    key={String(opt.key)}
+                    onPress={() => setIncludeArchived(opt.key)}
+                    accessibilityRole="tab"
+                    accessibilityState={{ selected: isActive }}
+                    className={`px-3 py-1 rounded-full flex-row items-center active:opacity-80 ${
+                      isActive ? 'bg-white' : ''
+                    }`}
+                  >
+                    {opt.key ? (
+                      <Archive
+                        size={11}
+                        color={isActive ? '#0F7575' : '#8B95A1'}
+                        strokeWidth={2.4}
+                      />
+                    ) : null}
+                    <Text
+                      className={`text-2xs font-extrabold ${opt.key ? 'ml-1' : ''} ${
+                        isActive ? 'text-brand-700' : 'text-fg-tertiary'
+                      }`}
+                    >
+                      {isEn ? opt.en : opt.ko}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
           </View>
 
           {/* Region pill row (Round 33+: horizontal scroll, 6 pills) */}
@@ -448,37 +519,76 @@ export default function GuidelinesTab() {
           {/* Content — grouped if 'all', flat if specialty selected */}
           {groupedAll ? (
             // 'all' view: group by specialty
-            SPECIALTIES.filter((s) => groupedAll.has(s.key)).map((spec) => {
-              const list = groupedAll.get(spec.key)!;
-              return (
-                <View key={spec.key} className="mt-6 px-5">
-                  <View className="flex-row items-center mb-3">
-                    <spec.Icon size={14} color="#8B95A1" strokeWidth={2.2} />
-                    <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                      {specialtyLabelOf(spec)}
-                    </Text>
-                    <Text className="text-fg-tertiary text-2xs ml-2">·</Text>
-                    <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">
-                      {list.length}
-                      {t.countSuffix}
-                    </Text>
+            // On tablet/wide: render specialty groups side-by-side in a flex-wrap grid
+            <View
+              className="px-5 mt-2"
+              style={
+                columns > 1
+                  ? { flexDirection: 'row', flexWrap: 'wrap', gap: 16 }
+                  : undefined
+              }
+            >
+              {SPECIALTIES.filter((s) => groupedAll.has(s.key)).map((spec) => {
+                const list = groupedAll.get(spec.key)!;
+                return (
+                  <View
+                    key={spec.key}
+                    className="mt-4"
+                    style={
+                      columns >= 3
+                        ? ({ flexBasis: 'calc(33.33% - 11px)' as unknown as number, flexShrink: 1, flexGrow: 1 } as object)
+                        : columns === 2
+                        ? ({ flexBasis: 'calc(50% - 8px)' as unknown as number, flexShrink: 1, flexGrow: 1 } as object)
+                        : { width: '100%' }
+                    }
+                  >
+                    <View className="flex-row items-center mb-3">
+                      <spec.Icon size={14} color="#8B95A1" strokeWidth={2.2} />
+                      <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                        {specialtyLabelOf(spec)}
+                      </Text>
+                      <Text className="text-fg-tertiary text-2xs ml-2">·</Text>
+                      <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">
+                        {list.length}
+                        {t.countSuffix}
+                      </Text>
+                    </View>
+                    <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                      {list.map((g, i) => renderRow(g, i === list.length - 1))}
+                    </View>
                   </View>
-                  <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-                    {list.map((g, i) => renderRow(g, i === list.length - 1))}
-                  </View>
-                </View>
-              );
-            })
+                );
+              })}
+            </View>
           ) : sortedFiltered.length > 0 ? (
-            // single specialty: flat list
+            // single specialty: flat list, rows also split into columns on wider screens
             <View className="mt-4 px-5">
-              <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-                {sortedFiltered.map((g, i) => renderRow(g, i === sortedFiltered.length - 1))}
-              </View>
+              {columns > 1 ? (
+                // Split flat list into column chunks
+                <View style={{ flexDirection: 'row', gap: 16, alignItems: 'flex-start' }}>
+                  {Array.from({ length: columns }).map((_, colIdx) => {
+                    const colItems = sortedFiltered.filter((_, i) => i % columns === colIdx);
+                    return (
+                      <View
+                        key={colIdx}
+                        style={{ flex: 1 }}
+                        className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm"
+                      >
+                        {colItems.map((g, i) => renderRow(g, i === colItems.length - 1))}
+                      </View>
+                    );
+                  })}
+                </View>
+              ) : (
+                <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                  {sortedFiltered.map((g, i) => renderRow(g, i === sortedFiltered.length - 1))}
+                </View>
+              )}
             </View>
           ) : null}
 
         </ScrollView>
+        </ResponsiveContainer>
       </SafeAreaView>
 
       {/* Sticky disclaimer */}
