@@ -213,6 +213,19 @@ export default function ExploreScreen() {
                 <Text className="text-fg-primary text-sm font-extrabold">보험·급여</Text>
                 <Text className="text-fg-tertiary text-2xs mt-0.5">EDI·KDC · 138 entries</Text>
               </Pressable>
+              <Pressable
+                onPress={() => router.push('/(tabs)/learn' as never)}
+                className="flex-1 bg-white border border-bg-tertiary rounded-2xl p-4 active:bg-bg-secondary shadow-sm"
+              >
+                <View className="flex-row items-center justify-between mb-2">
+                  <View className="w-10 h-10 rounded-full bg-violet-50 items-center justify-center">
+                    <BookOpen size={18} color="#7C3AED" strokeWidth={2.2} />
+                  </View>
+                  <ChevronRight size={14} color="#8B95A1" strokeWidth={2.2} />
+                </View>
+                <Text className="text-fg-primary text-sm font-extrabold">학습 모드</Text>
+                <Text className="text-fg-tertiary text-2xs mt-0.5">Flashcard · 10장</Text>
+              </Pressable>
             </View>
           </View>
 

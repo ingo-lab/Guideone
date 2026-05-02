@@ -146,13 +146,12 @@ export default function TabLayout() {
         }}
       />
 
-      {/* Learn tab — student segment only. Hidden by default; route file
-          guards direct URL access. (F-030 / UQ-2) */}
+      {/* Learn — Round 33: 발견 탭 안으로 이동. 탭바 hide, 발견에서 진입 */}
       <Tabs.Screen
         name="learn"
         options={{
           title: L.learn,
-          href: isStudent ? undefined : null,
+          href: null,
           tabBarIcon: ({ color, focused }) => (
             <BookOpen size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),

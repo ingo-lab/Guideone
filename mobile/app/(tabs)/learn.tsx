@@ -1,4 +1,4 @@
-import { Redirect, useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
 import {
   ArrowRight,
   BookOpen,
@@ -13,7 +13,6 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { useAuthStore } from '@/stores/auth';
 
 /**
  * 학습 모드 — Round 16 활성화. 학생 segment 전용 (F-030, UQ-2 가드).
@@ -147,8 +146,6 @@ type CardState = 'unseen' | 'known' | 'unknown';
 
 export default function LearnScreen() {
   const router = useRouter();
-  const segment = useAuthStore((s) => s.user?.segment);
-  const hasHydrated = useAuthStore((s) => s._hasHydrated);
 
   // Hooks must run unconditionally — keep state declarations above the
   // segment redirect to avoid hooks-order violations on rehydrate.
@@ -170,9 +167,8 @@ export default function LearnScreen() {
   const isLastCard = idx === total - 1;
   const allReviewed = knownCount + unknownCount === total;
 
-  if (hasHydrated && segment !== 'student') {
-    return <Redirect href="/(tabs)" />;
-  }
+  // Round 33: segment guard 제거 — 학습 탭은 발견 빠른 진입에서만 접근,
+  // 모든 사용자에게 열림 (학생 한정 X).
 
   function mark(state: 'known' | 'unknown') {
     setStates((prev) => ({ ...prev, [card.id]: state }));
