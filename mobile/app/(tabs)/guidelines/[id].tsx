@@ -20,7 +20,6 @@ import {
   Workflow,
 } from 'lucide-react-native';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
-import { StickyBottomCTA } from '@/ui/molecules/StickyBottomCTA';
 import { useMemo } from 'react';
 import {
   ActivityIndicator,
@@ -768,19 +767,14 @@ export default function GuidelineDetailScreen() {
       {/* Pattern C — Reading mode toggle FAB (floating, bottom-right) */}
       <ReadingModeToggle />
 
-      {/* Sticky CTA — "공식 페이지 열기" (B4) */}
-      {guideline?.official_url ? (
-        <StickyBottomCTA
-          label={isPdf ? t.openOfficialPdf : t.openOfficial}
-          icon={ExternalLink}
-          onPress={() => guideline.official_url && openExternal(guideline.official_url)}
-          accessibilityLabel={isPdf ? t.openOfficialPdf : t.openOfficial}
-        />
-      ) : (
-        <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
-          <Text className="text-fg-tertiary text-2xs text-center leading-4">{t.disclaimer}</Text>
-        </View>
-      )}
+      {/* Round 49b — StickyBottomCTA 제거.
+         GuidelineReader 안에 이미 "학회 공식 페이지 열기" 버튼이 inline
+         배치되어 sticky 가 화면에 *같은 버튼* 을 두 번 노출 → 사용자
+         불만 "계속 홈페이지 링크를 보여주네". 사용자 입력 후 재배치
+         예정 — 일단 disclaimer footer 만 유지. */}
+      <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
+        <Text className="text-fg-tertiary text-2xs text-center leading-4">{t.disclaimer}</Text>
+      </View>
     </View>
   );
 }

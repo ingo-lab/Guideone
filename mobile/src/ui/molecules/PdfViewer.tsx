@@ -58,9 +58,12 @@ const ZOOM_LABELS: Record<ZoomLevel, string> = {
   2.0: '200%',
 };
 
-// PDF.js CDN worker (버전은 pdfjs-dist 4.8.x 와 맞춤)
-const PDFJS_WORKER_CDN =
-  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.8.69/pdf.worker.min.mjs';
+// PDF.js CDN worker — 동적 버전 매칭. pdfjs.version 으로 자동 동기화.
+// cdnjs 는 v5 path 재구성 안 됨 (404), unpkg 는 모든 버전 OK.
+// Round 49b — hardcoded URL 의 API/Worker 버전 mismatch 회귀 방지.
+function pdfjsWorkerUrl(version: string): string {
+  return `https://unpkg.com/pdfjs-dist@${version}/build/pdf.worker.min.mjs`;
+}
 
 // ─── 검색 히트 위치 타입 ─────────────────────────────────────────────
 interface SearchHitRect {
@@ -139,7 +142,8 @@ function WebPdfViewer({
     setError(null);
     try {
       const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs' as string);
-      (pdfjs as any).GlobalWorkerOptions.workerSrc = PDFJS_WORKER_CDN;
+      const version = (pdfjs as any).version || '5.7.284';
+      (pdfjs as any).GlobalWorkerOptions.workerSrc = pdfjsWorkerUrl(version);
       const doc = await (pdfjs as any).getDocument({ url: pdfUrl }).promise;
       pdfDocRef.current = doc;
       setTotalPages(doc.numPages);

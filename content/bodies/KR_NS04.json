@@ -14,7 +14,7 @@
       "heading": "본문",
       "level": 2,
       "paragraphs": [
-        "New Start! New Neurological Surgery! 미래를 창조하는 대한신경외과학회 Vision 대한신경외과학회 세계로\n! 미래로\n! 대한신경외과학회 미션 창조적 도전과 열정으로 신경외과학의 미래를 선도하며\n, 소통과 협 력으로 인류 건강증진과 행복한 사회구현에 이바지한다\n. 핵심 가치\n• 역할 정립\n/\n역량 강화 (\nC\norrection of\nRoles\n/\nC\napability) •\n소통 증진\n/\n협업 증대 (\nC\nommunication /\nC\nollaboration) •\n미래 창조 (\nC\nreation of Future\n) •\n사회 공헌 (\nC\nontribution) 대 전략 목표\n• 시대요구에 맞는 신경외과의사 상 확립\n( 교육\n) •\n협력하고 소통하며 ,\n적극 참여하는 열린 학회 (\n참여 )\n• 미래 의료를 선도하는 연구하는 학회\n( 연구\n) •\n건강한 사회 구현 및 인류 건강증진에 기여 (\n진료 및 봉사 )\n시대요구에 맞는 신경외과의사 상 확립 ✓\n이상적인 신경외과의사상 확립\n/\n전문영역의 확대 ✓\n회원의 교육 강화 (\n전문 ,\n보험 ,\n세무 ,\n법규 ,\n윤리 ,\n인문학 등 )\n✓ 체계적\n, 실질적 수련교육제도 개선 협력하고 소통하며 적극 참여하는 열린 학회\n✓ 보험 및 의료 정책 참여 확대\n✓ 회원간 및 유관학회와 소통\n/\n협업 강화\n/\n홍보활동 강화 ✓\n학회 참여율 증대\n/\n학회 조직 및 사무국 운영의 선진화 미래 의료를 선도하는 학회\n✓ 신기술 개발\n/\n미래 변화에 능동적 대처 ✓\n연구지원시스템의 체계화 ✓\n국제적 위상 제고 (\n학술지 ,\n학술대회 )\n✓ 신뢰받는 의료\n( 투명한 진료\n/\n검증된 진료\n/\n양심적 진료 )\n✓"
+        "New Start! New Neurological Surgery! 미래를 창조하는 대한신경외과학회 Vision 대한신경외과학회 세계로\n! 미래로\n! 대한신경외과학회 미션 창조적 도전과 열정으로 신경외과학의 미래를 선도하며\n, 소통과 협 력으로 인류 건강증진과 행복한 사회구현에 이바지한다\n. 핵심 가치\n•\n역할 정립\n/\n역량 강화\n(\nC\norrection\nof\nRoles\n/\nC\napability) •\n소통 증진\n/\n협업 증대\n(\nC\nommunication /\nC\nollaboration) •\n미래 창조\n(\nC\nreation of Future\n)\n•\n사회 공헌\n(\nC\nontribution) 대 전략 목표\n• 시대요구에 맞는 신경외과의사 상 확립\n(\n교육\n)\n•\n협력하고 소통하며 ,\n적극 참여하는 열린 학회 (\n참여\n)\n• 미래 의료를 선도하는 연구하는 학회\n(\n연구\n)\n• 건강한 사회 구현 및 인류 건강증진에 기여\n(\n진료 및 봉사\n) 시대요구에 맞는 신경외과의사 상 확립\n✓ 이상적인 신경외과의사상 확립\n/\n전문영역의 확대\n✓\n회원의 교육 강화\n(\n전문 ,\n보험 ,\n세무 ,\n법규 ,\n윤리 ,\n인문학 등\n)\n✓\n체계적 ,\n실질적 수련교육제도 개선 협력하고 소통하며 적극 참여하는 열린 학회\n✓ 보험 및 의료 정책 참여 확대\n✓ 회원간 및 유관학회와 소통\n/\n협업 강화\n/\n홍보활동 강화\n✓\n학회 참여율 증대\n/\n학회 조직 및 사무국 운영의 선진화 미래 의료를 선도하는 학회\n✓\n신기술 개발\n/\n미래 변화에 능동적 대처 ✓\n연구지원시스템의 체계화 ✓\n국제적 위상 제고\n(\n학술지 ,\n학술대회\n)\n✓\n신뢰받는 의료\n(\n투명한 진료\n/\n검증된 진료\n/\n양심적 진료\n)\n✓"
       ]
     },
     {
@@ -24,7 +24,8 @@
         "케어로",
         "/",
         "진료 네트워크 구축 ✓",
-        "봉사 확대 (",
+        "봉사 확대",
+        "(",
         "무료수술",
         "/",
         "건강강좌",
@@ -53,16 +54,16 @@
       }
     ]
   },
-  "_clean_pass": "2.0.0",
-  "_cleaned_at": "2026-05-03T05:40:43Z",
+  "_clean_pass": "2.1.0",
+  "_cleaned_at": "2026-05-03T06:07:59Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 0,
     "ref_lines_dropped": 0,
     "paragraphs_before": 2,
-    "paragraphs_after": 11,
+    "paragraphs_after": 12,
     "chars_before": 921,
-    "chars_after": 902
+    "chars_after": 901
   },
   "pdf_url": "/static/assets/KR_NS04/vision2021.pdf",
   "section_anchors": [

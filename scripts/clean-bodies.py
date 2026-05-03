@@ -53,7 +53,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 BODIES_DIR = ROOT / "content" / "bodies"
 
-CLEAN_PASS = "2.0.0"
+CLEAN_PASS = "2.1.0"
 MAX_SECTION_CHARS = 8000
 
 SHORT_LINE_THRESHOLD = 30
@@ -381,22 +381,34 @@ def _merge_korean_continuations(lines: list[str]) -> list[str]:
 
 
 def _merge_short_tails(lines: list[str]) -> list[str]:
-    """Short non-bullet line + non-heading next → join. Skips bullet lines."""
+    """Short non-bullet line + non-heading next → join. Skips bullet lines.
+
+    Round 49b — false-positive guard: 사용자가 본문에서 "관리 / 지표 / 인지율 …"
+    같은 *연속 라벨* 이 한 단락으로 합쳐지는 문제 보고. 휴리스틱 완화:
+      (1) cur 와 next 둘 다 short_label 인 경우 → merge 하지 않음. 두
+          short label 이 연속하면 sub-heading 시퀀스로 보고 보존.
+      (2) cur 가 짧고 next 가 길면 (label-data 패턴) → 기존대로 merge
+          (`_merge_label_data` 가 다음 단계에서 더 잘 처리).
+      (3) cur 와 next 가 둘 다 짧지 않은 일반 wrap 도 기존대로.
+    """
     out: list[str] = []
     i = 0
     n = len(lines)
     while i < n:
         cur = lines[i]
+        nxt = lines[i + 1] if i + 1 < n else None
         if (
             len(cur) < SHORT_LINE_THRESHOLD
-            and i + 1 < n
+            and nxt is not None
             and not is_bullet(cur)
-            and not is_bullet(lines[i + 1])
-            and not _new_section_indicator(lines[i + 1])
+            and not is_bullet(nxt)
+            and not _new_section_indicator(nxt)
             and not _is_allcaps_title_line(cur)
-            and not _is_allcaps_title_line(lines[i + 1])
+            and not _is_allcaps_title_line(nxt)
+            # Round 49b — 둘 다 짧으면 라벨 시퀀스 가능성 → 보존
+            and not (is_short_label(cur, max_chars=10) and is_short_label(nxt, max_chars=10))
         ):
-            merged = cur.rstrip() + " " + lines[i + 1].strip()
+            merged = cur.rstrip() + " " + nxt.strip()
             out.append(merged)
             i += 2
             continue

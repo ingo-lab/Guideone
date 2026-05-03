@@ -303,9 +303,22 @@ function BodyShell({
     return items.find((i) => i.downloaded && i.local_url);
   }, [assetsQ.data]);
 
-  // Prefer body.pdf_url (enriched), fall back to assets manifest
+  // Round 49b — PDF URL 우선순위 재정렬:
+  //   1) backend /pdf-url 응답 (실시간, 단일 source of truth)
+  //   2) assets manifest (assetAbsoluteUrl 로 backend host 적용)
+  //   3) body.pdf_url 캐시 (마지막 폴백, 상대 경로면 backend host 적용)
+  // 이전 순서는 body.pdf_url (enriched 시점의 캐시) 가 1순위였는데,
+  // PDF 가 새로 다운/교체되면 캐시가 stale 한 filename 을 가리켜 404.
+  // 또한 body.pdf_url 의 상대 경로 (`/static/...`) 가 frontend host 로
+  // 잘못 resolve 되어 8081/static (404) 으로 가는 회귀 발생.
   const pdfUrl: string | null = useMemo(() => {
-    if (body.pdf_url) return body.pdf_url;
+    // body.pdf_url 가 절대 경로면 trust (이전 enrich 가 절대 경로 박았던
+    // 케이스). 상대면 assetAbsoluteUrl 로 backend host 결합.
+    if (body.pdf_url) {
+      return body.pdf_url.startsWith('http')
+        ? body.pdf_url
+        : assetAbsoluteUrl(body.pdf_url);
+    }
     if (mainPdf?.local_url) return assetAbsoluteUrl(mainPdf.local_url);
     return null;
   }, [body.pdf_url, mainPdf]);
@@ -323,10 +336,16 @@ function BodyShell({
   });
 
   const licenseBlocked = pdfGateQ.data?.kind === 'blocked' ? pdfGateQ.data.data : null;
+  // Round 49b — backend /pdf-url 응답이 도착하면 그걸 single source of
+  // truth 로. body.pdf_url 캐시는 stale 가능 (PDF 교체 후 enrich 미실행
+  // 시). backend 의 ok 응답 = filesystem 실시간 매니페스트.
+  const liveBackendUrl =
+    pdfGateQ.data?.kind === 'ok' ? pdfGateQ.data.data.pdf_url : null;
+  const effectivePdfUrl = liveBackendUrl ?? pdfUrl;
   // hasPdf: there is something to render in the PDF tab — either the actual
   // viewer (license OK) or the license-blocked empty state. Both keep the
   // toggle visible so users can reach the explanation.
-  const hasPdf = pdfUrl !== null;
+  const hasPdf = effectivePdfUrl !== null;
 
   // Clamp persisted mode to what is currently available
   const effectiveMode: BodyViewMode = useMemo(() => {
@@ -458,7 +477,7 @@ function BodyShell({
                 ) : null}
                 <View style={{ marginTop: sectionAnchors.length > 0 ? 8 : 0 }}>
                   <PdfViewer
-                    pdfUrl={pdfUrl!}
+                    pdfUrl={effectivePdfUrl!}
                     initialPage={pdfPage}
                     sectionAnchors={sectionAnchors}
                     searchQuery={query}
@@ -488,7 +507,7 @@ function BodyShell({
                 </View>
               ) : null}
               <PdfViewer
-                pdfUrl={pdfUrl!}
+                pdfUrl={effectivePdfUrl!}
                 initialPage={pdfPage}
                 sectionAnchors={sectionAnchors}
                 searchQuery={query}

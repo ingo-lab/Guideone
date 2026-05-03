@@ -14,7 +14,7 @@
       "heading": "본문",
       "level": 2,
       "paragraphs": [
-        "Education Catalog\nACC.org/EducationACC.org/Education\n2 Collaborative Maintenance Pathway & Certification Programs\n4 SAPs: Self-Assessment Programs\n9 Additional Digital Products 13 Online Courses & Activities\n22 Meetings 26 Global Offerings"
+        "Education\nCatalog ACC.org/EducationACC.org/Education\n2 Collaborative Maintenance Pathway & Certification Programs\n4 SAPs: Self-Assessment Programs\n9 Additional Digital Products 13 Online Courses & Activities\n22 Meetings 26 Global Offerings"
       ]
     },
     {
@@ -260,8 +260,8 @@
       }
     ]
   },
-  "_clean_pass": "2.0.0",
-  "_cleaned_at": "2026-05-03T05:39:50Z",
+  "_clean_pass": "2.1.0",
+  "_cleaned_at": "2026-05-03T06:07:58Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 38,

@@ -43,7 +43,7 @@
       "heading": "Good reference standard",
       "level": 2,
       "paragraphs": [
-        "2) Consecutive patients study 또는 Blind interpretation Level 2 수준의 체계적 문헌고찰 중재/참고표준 검사를 적용하여 결과를 비교관찰한 비교연구(전향적 코호트, 후향적 코호트, Quasi-RCT)\nⅡ (중등도) 적절한 연구 설계 및 비뚤림 위험이 중등도인 연구들로부터 추정된 결과이다.\n3 Without consistently applied reference\nstandards Ⅲ\n(낮음) 연구 설계가 부적절하거나, 비뚤림 위험이 높은 연구들로부터 추정된 결과이다.\nCase-control study Poor or non-independent reference\nstandard Ⅳ\n(매우낮음) 연구 설계가 부적절하거나 비뚤림 위험이 높은 연구들로부터 추정된 결과이다.\n5 Expert opinion [그림 1] 영상진단 정당성 가이드라인의 근거수준 ii 고려요인 내 용"
+        "2) Consecutive patients study 또는 Blind interpretation Level 2 수준의 체계적 문헌고찰 중재/참고표준 검사를 적용하여 결과를 비교관찰한 비교연구(전향적 코호트, 후향적 코호트, Quasi-RCT)\nⅡ (중등도) 적절한 연구 설계 및 비뚤림 위험이 중등도인 연구들로부터 추정된 결과이다.\n3 Without consistently applied reference\nstandards\nⅢ (낮음) 연구 설계가 부적절하거나, 비뚤림 위험이 높은 연구들로부터 추정된 결과이다.\nCase-control study Poor or non-independent reference\nstandard\nⅣ (매우낮음) 연구 설계가 부적절하거나 비뚤림 위험이 높은 연구들로부터 추정된 결과이다.\n5 Expert opinion [그림 1] 영상진단 정당성 가이드라인의 근거수준 ii 고려요인 내 용"
       ]
     },
     {
@@ -403,8 +403,8 @@
       }
     ]
   },
-  "_clean_pass": "2.0.0",
-  "_cleaned_at": "2026-05-03T01:39:06Z",
+  "_clean_pass": "2.1.0",
+  "_cleaned_at": "2026-05-03T06:07:58Z",
   "_clean_stats": {
     "hyphens_joined": 4,
     "boilerplate_stripped": 15,
