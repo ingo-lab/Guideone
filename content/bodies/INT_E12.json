@@ -821,7 +821,7 @@
     ]
   },
   "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:50Z",
+  "_cleaned_at": "2026-05-03T10:02:34Z",
   "_clean_stats": {
     "hyphens_joined": 201,
     "boilerplate_stripped": 126,
@@ -922,61 +922,5 @@
       "source": "heuristic",
       "match_score": 1.0
     }
-  ],
-  "recommendations": [
-    {
-      "class": "against",
-      "grade": null,
-      "text": "Not recommended with eGFR <15 No dosage adjustment",
-      "section": "Metformin",
-      "page": null
-    },
-    {
-      "class": "I",
-      "grade": null,
-      "text": "The 2019 ESC guideline provided a Class I recommendation to use SGL T2i for patients with T2D and ASCVD or at",
-      "section": "The",
-      "page": null
-    },
-    {
-      "class": null,
-      "grade": null,
-      "text": "Frequency of HbA1c testing is recommended",
-      "section": "Although glycated albumin",
-      "page": null
-    },
-    {
-      "class": "against",
-      "grade": null,
-      "text": "Exenatide and lixisenatide are not recommended at low",
-      "section": "In a pre-",
-      "page": null
-    }
-  ],
-  "quick_ref": {
-    "top_recs": [
-      {
-        "class": "I",
-        "grade": null,
-        "text": "The 2019 ESC guideline provided a Class I recommendation to use SGL T2i for patients with T2D and ASCVD or at",
-        "section": "The"
-      },
-      {
-        "class": "against",
-        "grade": null,
-        "text": "Not recommended with eGFR <15 No dosage adjustment",
-        "section": "Metformin"
-      }
-    ],
-    "drugs": [],
-    "scores": [
-      "TIMI",
-      "Wells Score",
-      "eGFR",
-      "KDIGO",
-      "BMI",
-      "HbA1c",
-      "ASCVD"
-    ]
-  }
+  ]
 }

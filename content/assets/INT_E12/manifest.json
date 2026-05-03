@@ -141,46 +141,50 @@
     {
       "url": "http://kdigo.org/wp-content/uploads/2023/03/KDIGO-2022-Diabetes-Guideline-Annals-Synopsis-Final.pdf",
       "text": "Synopsis of the KDIGO 2022 Diabetes Management in CKD Guideline",
-      "category": "pdf",
+      "category": "factsheet",
       "downloaded": true,
       "from_subpage": null,
       "from_leaf": false,
       "filename": "KDIGO-2022-Diabetes-Guideline-Annals-Synopsis-Final.pdf",
       "size_bytes": 3211264,
-      "status": "already-cached"
+      "status": "already-cached",
+      "_round": "50b-demoted-non-canonical"
     },
     {
       "url": "http://kdigo.org/wp-content/uploads/2018/03/GLP-1-RA-in-DKD.pdf",
       "text": "GLP-1 Receptor Agonists in Diabetic Kidney Disease",
-      "category": "pdf",
+      "category": "factsheet",
       "downloaded": true,
       "from_subpage": null,
       "from_leaf": false,
       "filename": "GLP-1-RA-in-DKD.pdf",
       "size_bytes": 846259,
-      "status": "downloaded"
+      "status": "downloaded",
+      "_round": "50b-demoted-non-canonical"
     },
     {
       "url": "http://kdigo.org/wp-content/uploads/2021/03/The-Patient-Voice-in-Health-Care-Decision-Making.pdf",
       "text": "The Patient Voice in Health Care Decision Making: The Perspective of People Living with Diabetes and CKD",
-      "category": "pdf",
+      "category": "factsheet",
       "downloaded": true,
       "from_subpage": null,
       "from_leaf": false,
       "filename": "The-Patient-Voice-in-Health-Care-Decision-Making.pdf",
       "size_bytes": 493091,
-      "status": "downloaded"
+      "status": "downloaded",
+      "_round": "50b-demoted-non-canonical"
     },
     {
       "url": "http://kdigo.org/wp-content/uploads/2018/03/zoungas-de-boer-sglt2i-kdigo-how-I-treat-cjasn-2021.pdf",
       "text": "SGLT2 Inhibitors in Diabetic Kidney Disease",
-      "category": "pdf",
+      "category": "factsheet",
       "downloaded": true,
       "from_subpage": null,
       "from_leaf": false,
       "filename": "zoungas-de-boer-sglt2i-kdigo-how-I-treat-cjasn-2021.pdf",
       "size_bytes": 774271,
-      "status": "downloaded"
+      "status": "downloaded",
+      "_round": "50b-demoted-non-canonical"
     },
     {
       "url": "http://kdigo.org/wp-content/uploads/2018/03/ADA-KDIGO-Consensus-Report-Diabetes-CKD-Diabetes-Care-2022.pdf",
@@ -206,13 +210,14 @@
     {
       "url": "https://kdigo.org/wp-content/uploads/2026/02/CARI-Commentary-on-KDIGO-2022-Diabetes-in-CKD-Guideline.pdf",
       "text": "CARI Commentary on KDIGO 2022 Diabetes in CKD Guideline",
-      "category": "pdf",
+      "category": "factsheet",
       "downloaded": true,
       "from_subpage": null,
       "from_leaf": false,
       "filename": "CARI-Commentary-on-KDIGO-2022-Diabetes-in-CKD-Guideline.pdf",
       "size_bytes": 447080,
-      "status": "downloaded"
+      "status": "downloaded",
+      "_round": "50b-demoted-non-canonical"
     },
     {
       "url": "http://kdigo.org/wp-content/uploads/2023/04/Diabetes-Management-in-Chronic-Kidney-Disease-Consensus-Report-by-the-ADA-and-KDIGO.pdf",
@@ -229,123 +234,134 @@
     {
       "url": "http://kdigo.org/wp-content/uploads/2023/03/KDIGO-2022-Diabetes-Guideline-German.pdf",
       "text": "Neue Leitlinie für das Diabetesmanagement bei chronischer Nierenerkrankung (KDIGO 2022 Diabetes in CKD Guideline Top 10 Takeaways)",
-      "category": "pdf",
+      "category": "factsheet",
       "downloaded": true,
       "from_subpage": null,
       "from_leaf": false,
       "filename": "KDIGO-2022-Diabetes-Guideline-German.pdf",
       "size_bytes": 1768295,
-      "status": "downloaded"
+      "status": "downloaded",
+      "_round": "50b-demoted-non-canonical"
     },
     {
       "url": "http://kdigo.org/wp-content/uploads/2023/03/Polish-Translation_KDIGO-ADA_WYTYCZNE_Postepowanie_w_cukrzycy_u_chorych_na_przewlekla_chorobe_nerek.pdf",
       "text": "ADA-KDIGO_Wytyczne Postepowanie w Cukrzycy u Chorych na Przewlekla Chorobe Nerek (ADA-KDIGO Consensus Statement on Diabetes in CKD)",
-      "category": "pdf",
+      "category": "factsheet",
       "downloaded": true,
       "from_subpage": null,
       "from_leaf": false,
       "filename": "Polish-Translation_KDIGO-ADA_WYTYCZNE_Postepowanie_w_cukrzycy_u_chorych_na_przewlekla_chorobe_nerek.pdf",
       "size_bytes": 1207090,
-      "status": "downloaded"
+      "status": "downloaded",
+      "_round": "50b-demoted-non-canonical"
     },
     {
       "url": "http://kdigo.org/wp-content/uploads/2023/07/KDIGO-2022-DM-GL-Russian.pdf",
       "text": "КЛИНИЧЕСКИЕ ПРАКТИЧЕСКИЕ РЕКОМЕНДАЦИИ KDIGO 2022 ПО ТАКТИКЕ ВЕДЕНИЯ ДИАБЕТА ПРИ ХРОНИЧЕСКОЙ БОЛЕЗНИ ПОЧЕК KDIGO (2022 CLINICAL PRACTICE GUID",
-      "category": "pdf",
+      "category": "factsheet",
       "downloaded": true,
       "from_subpage": null,
       "from_leaf": false,
       "filename": "KDIGO-2022-DM-GL-Russian.pdf",
       "size_bytes": 3137903,
-      "status": "downloaded"
+      "status": "downloaded",
+      "_round": "50b-demoted-non-canonical"
     },
     {
       "url": "http://kdigo.org/wp-content/uploads/2021/07/KDIGO-2020-Diabetes-in-CKD-GL.pdf",
       "text": "KDIGO 2020 Diabetes Management in CKD Guideline",
-      "category": "pdf",
+      "category": "factsheet",
       "downloaded": true,
       "from_subpage": null,
       "from_leaf": false,
       "filename": "KDIGO-2020-Diabetes-in-CKD-GL.pdf",
       "size_bytes": 8032527,
-      "status": "downloaded"
+      "status": "downloaded",
+      "_round": "50b-demoted-non-canonical"
     },
     {
       "url": "http://kdigo.org/wp-content/uploads/2023/01/KDIGO_DM_GL_Exec_Summary.pdf",
       "text": "KDIGO 2020 Diabetes Management in CKD Guideline Executive Summary",
-      "category": "pdf",
+      "category": "factsheet",
       "downloaded": true,
       "from_subpage": null,
       "from_leaf": false,
       "filename": "KDIGO_DM_GL_Exec_Summary.pdf",
       "size_bytes": 3699457,
-      "status": "downloaded"
+      "status": "downloaded",
+      "_round": "50b-demoted-non-canonical"
     },
     {
       "url": "http://kdigo.org/wp-content/uploads/2018/03/Central-Illustration.pdf",
       "text": "KDIGO 2020 Diabetes Management in CKD Guideline Central Illustration",
-      "category": "pdf",
+      "category": "factsheet",
       "downloaded": true,
       "from_subpage": null,
       "from_leaf": false,
       "filename": "Central-Illustration.pdf",
       "size_bytes": 7171548,
-      "status": "downloaded"
+      "status": "downloaded",
+      "_round": "50b-demoted-non-canonical"
     },
     {
       "url": "http://kdigo.org/wp-content/uploads/2018/03/Top-10-Takeaways-Clinicians_Updated.pdf",
       "text": "KDIGO 2020 Diabetes Management in CKD Guideline Top 10 Takeaways for Clinicians",
-      "category": "pdf",
+      "category": "factsheet",
       "downloaded": true,
       "from_subpage": null,
       "from_leaf": false,
       "filename": "Top-10-Takeaways-Clinicians_Updated.pdf",
       "size_bytes": 2859961,
-      "status": "downloaded"
+      "status": "downloaded",
+      "_round": "50b-demoted-non-canonical"
     },
     {
       "url": "http://kdigo.org/wp-content/uploads/2018/03/Top-10-Takeaways-Patients.pdf",
       "text": "KDIGO 2020 Diabetes Management in CKD Guideline Top 10 Takeaways for Patients",
-      "category": "pdf",
+      "category": "factsheet",
       "downloaded": true,
       "from_subpage": null,
       "from_leaf": false,
       "filename": "Top-10-Takeaways-Patients.pdf",
       "size_bytes": 498923,
-      "status": "downloaded"
+      "status": "downloaded",
+      "_round": "50b-demoted-non-canonical"
     },
     {
       "url": "http://kdigo.org/wp-content/uploads/2018/03/American-Family-Physician-Diabetes-Synopsis.pdf",
       "text": "Chronic Kidney Disease in Diabetes: Guidelines from KDIGO",
-      "category": "pdf",
+      "category": "factsheet",
       "downloaded": true,
       "from_subpage": null,
       "from_leaf": false,
       "filename": "American-Family-Physician-Diabetes-Synopsis.pdf",
       "size_bytes": 378071,
-      "status": "downloaded"
+      "status": "downloaded",
+      "_round": "50b-demoted-non-canonical"
     },
     {
       "url": "http://kdigo.org/wp-content/uploads/2018/03/Annals-Diabetes-Synopsis.pdf",
       "text": "Diabetes Management in Chronic Kidney Disease: Synopsis of the 2020 KDIGO Clinical Practice Guideline",
-      "category": "pdf",
+      "category": "factsheet",
       "downloaded": true,
       "from_subpage": null,
       "from_leaf": false,
       "filename": "Annals-Diabetes-Synopsis.pdf",
       "size_bytes": 1053746,
-      "status": "downloaded"
+      "status": "downloaded",
+      "_round": "50b-demoted-non-canonical"
     },
     {
       "url": "http://kdigo.org/wp-content/uploads/2021/03/12-KDIGO-Recommendations-for-Managing-Diabetes-with-CKD-Annals-of-Internal-Medicine.pdf",
       "text": "12 KDIGO Recommendations for Managing Diabetes with CKD",
-      "category": "pdf",
+      "category": "factsheet",
       "downloaded": true,
       "from_subpage": null,
       "from_leaf": false,
       "filename": "12-KDIGO-Recommendations-for-Managing-Diabetes-with-CKD-Annals-of-Internal-Medicine.pdf",
       "size_bytes": 915845,
-      "status": "downloaded"
+      "status": "downloaded",
+      "_round": "50b-demoted-non-canonical"
     },
     {
       "url": "http://kdigo.org/wp-content/uploads/2021/06/KDIGO-Leitlinie-für-Diabetes-bei-chronischer-Nierenerkrankung.pdf",
