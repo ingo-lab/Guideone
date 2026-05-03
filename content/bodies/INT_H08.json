@@ -56,8 +56,8 @@
       }
     ]
   },
-  "_clean_pass": "2.1.0",
-  "_cleaned_at": "2026-05-03T06:07:59Z",
+  "_clean_pass": "2.2.0",
+  "_cleaned_at": "2026-05-03T09:58:51Z",
   "_clean_stats": {
     "hyphens_joined": 1,
     "boilerplate_stripped": 0,
@@ -65,7 +65,10 @@
     "paragraphs_before": 4,
     "paragraphs_after": 4,
     "chars_before": 9104,
-    "chars_after": 9048
+    "chars_after": 9048,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0
   },
   "pdf_url": "/static/assets/INT_H08/ash-guidelines-teaching-slide-setitppdffinal71923.pdf",
   "section_anchors": [

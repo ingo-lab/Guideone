@@ -132,8 +132,8 @@
       }
     ]
   },
-  "_clean_pass": "2.1.0",
-  "_cleaned_at": "2026-05-03T06:48:07Z",
+  "_clean_pass": "2.2.0",
+  "_cleaned_at": "2026-05-03T09:58:51Z",
   "_clean_stats": {
     "hyphens_joined": 3,
     "boilerplate_stripped": 0,
@@ -141,7 +141,10 @@
     "paragraphs_before": 10,
     "paragraphs_after": 10,
     "chars_before": 9889,
-    "chars_after": 9776
+    "chars_after": 9776,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0
   },
   "tier": 1,
   "is_embed": false,

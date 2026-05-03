@@ -7,6 +7,18 @@
   "leaf_pages_resolved": 0,
   "items": [
     {
+      "url": "https://www.augusta.edu/mcg/center-for-digital-health/documents/padis.pdf",
+      "text": "PADIS 2025 focused update (augusta.edu open mirror)",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "padis.pdf",
+      "size_bytes": 622303,
+      "status": "downloaded-r50b",
+      "_round": "50b-recanonical"
+    },
+    {
       "url": "https://journals.lww.com/ccmjournal/fulltext/2025/03000/executive_summary_of_a_focused_update_to_the.16.aspx",
       "text": "Executive Summary: Prevention and Management of Pain, Anxiety, Agitation/Sedation, Delirium, Immobility, and Sleep Disruption in Adult Patie",
       "category": "factsheet",
@@ -103,5 +115,6 @@
       "size_bytes": 15425509,
       "status": "downloaded"
     }
-  ]
+  ],
+  "fetched_at_r50b": "2026-05-03T09:54:15.354892+00:00"
 }

@@ -76,8 +76,8 @@
       }
     ]
   },
-  "_clean_pass": "2.1.0",
-  "_cleaned_at": "2026-05-03T06:07:59Z",
+  "_clean_pass": "2.2.0",
+  "_cleaned_at": "2026-05-03T09:58:52Z",
   "_clean_stats": {
     "hyphens_joined": 2,
     "boilerplate_stripped": 0,
@@ -85,7 +85,10 @@
     "paragraphs_before": 6,
     "paragraphs_after": 6,
     "chars_before": 19200,
-    "chars_after": 14119
+    "chars_after": 14119,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0
   },
   "pdf_url": "/static/assets/KR_GI16/2020_NANETS_Guidelines_2020_Surveillance_and_Medical_Management_of_Pancreatic_Neuroendocrine_Tumors.pdf",
   "section_anchors": [

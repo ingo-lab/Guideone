@@ -7,6 +7,18 @@
   "leaf_pages_resolved": 0,
   "items": [
     {
+      "url": "https://www.accjournal.org/upload/pdf/acc-2024-00920.pdf",
+      "text": "Early management of adult sepsis and septic shock: Korean clinical practice guidelines (KSA 2024)",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "acc-2024-00920.pdf",
+      "size_bytes": 2147759,
+      "status": "downloaded-r50b",
+      "_round": "50b-recanonical"
+    },
+    {
       "url": "http://ceemjournal.org/upload/pdf/ceem-23-005.pdf",
       "text": "PDF",
       "category": "pdf",
@@ -336,5 +348,6 @@
       "size_bytes": 0,
       "status": "failed: HTTPError"
     }
-  ]
+  ],
+  "fetched_at_r50b": "2026-05-03T09:54:08.075561+00:00"
 }

@@ -890,8 +890,8 @@
       }
     ]
   },
-  "_clean_pass": "2.1.0",
-  "_cleaned_at": "2026-05-03T09:25:55Z",
+  "_clean_pass": "2.2.0",
+  "_cleaned_at": "2026-05-03T09:58:49Z",
   "_clean_stats": {
     "hyphens_joined": 8,
     "boilerplate_stripped": 66,
@@ -899,7 +899,10 @@
     "paragraphs_before": 65,
     "paragraphs_after": 65,
     "chars_before": 117413,
-    "chars_after": 113313
+    "chars_after": 113313,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0
   },
   "tier": 1,
   "is_embed": false,
@@ -962,5 +965,161 @@
   ],
   "_re_ingested_at": "2026-05-03-medium-pass",
   "_audit_decision": "swap-canonical",
-  "_audit_reason": "현재=SCCM 2019 컨퍼런스 프로그램 (가이드라인 무관). 추천=PADIS-Guidelines-Korean.pdf 공식 한글 번역본 — 정확"
+  "_audit_reason": "현재=SCCM 2019 컨퍼런스 프로그램 (가이드라인 무관). 추천=PADIS-Guidelines-Korean.pdf 공식 한글 번역본 — 정확",
+  "recommendations": [
+    {
+      "class": null,
+      "grade": null,
+      "text": "자가보고가 가능한 성인 중환자에게는 0–10 Numeric Rating Scale (NRS) 가 유효하고, 사용하기 쉬운 사정도구로서 구두 또는 시각적으로 적용할 수 있다.",
+      "section": "권고등급 없는 제안 : 의사 소통이 가능한 환자의 통증사정",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "0-10 NRS 와 비교했을 때, W ong-Baker FACES 척도의 통증 점수가 더 높았는데, 이는 소아용으로 개 발된 사정척도를 성인에게 사용하기 전에, 반드시 세심한 주 의를 가지고 평가해야 한다는 것을 시사한다(41).",
+      "section": "권고등급 없는 제안 : 의사 소통이 가능한 환자의 통증사정",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "0-10 NRS 와 같은 숫자형식의 평 가척도를 사용할 수 없는 중환자실 환자의 경우, VDS 와 같은 서술형 통증사정 척도의 사용을 고려할 수 있다.",
+      "section": "권고등급 없는 제안 : 의사 소통이 가능한 환자의 통증사정",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "권고등급 없는 제안 : 활력징후(예, 심박수(HR), 혈압, 호 흡수(RR), 산소 포화도(SpO2) 및 호기말 이산화탄소) 는 성 인 중환자 통증에 대한 유효한 지표가 아니며 다른 통증평가 를 시작할 수 있는 신호 정도로 고려할 수 있다.",
+      "section": "권고등급 없는 제안 : 자가보고는 불가능하지만 행동 관",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "킬 목적으로 acetaminophen 을 마약성 진통제에 대한 보조제로 사용할 것을 제안한다(조건부 권고, 매우 낮은 수준의 근거).",
+      "section": "권고: 성인 중환자 통증강도와 마약성 진통제 사용을 감소시",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "2 개의 관련 연구에서 만 acetaminophen 정맥투여 중재를 평가했지만, 패널 팀은 이 조건부 권고가 모든 acetaminophen 투여경로에 일반화 될 수 있다고 본다.",
+      "section": "권고: 성인 중환자 통증강도와 마약성 진통제 사용을 감소시",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "권고: 가능하면, nefopam 을 마약성 진통제 보조제 또는 대체 제로 사용하여 성인 중환자의 마약성 진통제 사용과 통증관리 에 따른 안정성 문제를 감소시킬 것을 제시한다(조건부 권고,",
+      "section": "권고: 성인 중환자 통증강도와 마약성 진통제 사용을 감소시",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "이처럼 전반적으로 긍정적인 중환자실 대상 무작위 연구에 근거하여, 패널 팀은 임상의사가 투여에 따른 득과 실을 고려 한다면 성인 중환자의 수술 후 급성 통증관리를 최적화하기",
+      "section": "권고: 수술 후 중환자실에 입실한 성인의 마약성 진통제 사용",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "위해 보조제로 저 용량 ketamine 을 사용할 수 있다고 조건부로 권고했다.",
+      "section": "권고: 수술 후 중환자실에 입실한 성인의 마약성 진통제 사용",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "통증 약물(예, gabapentin, carbamazepine 및 pregabalin)을 마약 성 진통제와 병용하는 것을 권고한다(강력한 권고, 중간 수준 의 근거).",
+      "section": "권고: 성인 중환자의 신경병성 통증관리를 위해 신경병성",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "심혈관 수술 후 성인 중환자실환자의 통증 관리를 위해 신경병성 통증 약물( 예, gabapentin, carbamazepine 및 pregabalin)을 마약성 진통제와 병용할 것을 제안한다(조건부 권고, 매우 낮은 수준의 근거).",
+      "section": "권고: 성인 중환자의 신경병성 통증관리를 위해 신경병성",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "이러한 약들 은 환자가 삼킬 수 있고 경장관을 가지고 있을 때도 사용할 수 있다.",
+      "section": "권고: 성인 중환자의 신경병성 통증관리를 위해 신경병성",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "위한 마약성 진통제 치료 보조제로 정기적으로 사용하지 않을 것을 제안한다(조건부 권고, 낮은 수준의 근거).",
+      "section": "권고: COX-1–selective NSAID 는 성인 중환자 통증 관리를",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "대부분의 조건부 권고와 마찬가지로, 패널 팀은 NSAIDs 의 효과를 누릴 수 있는 환자 또는 환자집단이 있을 수 있다고 본",
+      "section": "권고: COX-1–selective NSAID 는 성인 중환자 통증 관리를",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "통제 또는 nitrous Oxide 를 사용하지 말 것을 제안한다(조건부 권고, 낮은 수준의 근거).",
+      "section": "권고: 성인 중환자 흉관 발관술 시 통증 관리를 위해 국소 진",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "절을 위해 사용하지 않을 것을 권고한다(강력 권고, 매우 낮은 수준의 근거).",
+      "section": "권고: 휘발성 흡입 마취제는 성인 중환자의 시술 중 통증조",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "문헌적 근거 : 휘발성 마취제인 Isoflurane 이 원래부터 전신 마취에 사용된다.",
+      "section": "권고: 휘발성 흡입 마취제는 성인 중환자의 시술 중 통증조",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "권고: 이산적, 빈도가 낮은 시술 중 성인 중환자의 통증조절 을 위해 마약성 진통제 보조제로 NSAID 를 I V, 구강 또는 직장 을 통해 사용할 것을 제안한다(조건부 권고, 낮은 수준의 근거).",
+      "section": "권고: 휘발성 흡입 마취제는 성인 중환자의 시술 중 통증조",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "겔은 사용하지 않을 것을 권고한다(조건부 권고, 매우 낮은 수 준의 근거).",
+      "section": "권고: 성인 중환자의 시술 중 통증조절을 위해 NSAID 국소",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "또는 최면술은 제공하지 말 것을 권고한다(조건부 권고, 매우 낮은 수준의 근거).",
+      "section": "권고: 성인 중환자의 통증조절을 위해 사이버 테라비(VR)",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "conditional",
+        "grade": null,
+        "text": "겔은 사용하지 않을 것을 권고한다(조건부 권고, 매우 낮은 수 준의 근거).",
+        "section": "권고: 성인 중환자의 시술 중 통증조절을 위해 NSAID 국소"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "Wells Score"
+    ]
+  }
 }

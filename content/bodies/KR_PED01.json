@@ -144,7 +144,7 @@
         "Signed",
         "Date",
         "www.chikd.org ix",
-        "• A covering letter stating the material has not been published previously, and will not be submitted for publication elsewhere, and stating conflicts of interest of all listed authors, if any.\n• Copyright transfer agreement has been signed and submitted.\n• The statement for IRB approval (with IRB number) has been provided.\n• The English Editing Certificate must be submitted for the authors whose native language is not English.\n• The ORCID iDs of all authors should be provided.\n• The manuscript must be written in MS Word (docx).\n• Double-spaced typing with 12-point font.\n• Sequence of title page, abstract and keywords, main text (introduction, methods, results, discussion), acknowledgments, references, tables, figure legends, and figures. All pages numbered consecutively, starting with the title page.\n• Title page with the article title, authors’ full name(s) and affiliation(s), corresponding author’s e-mail, running title (less than 10 words), and notes, if any.\n• Abstract up to 250 words for an original articles and up to 200 words for reviews and case reports. Up to 5 keywords as in MeSH.\n• All table and figure numbers are found in the text.\n• References are listed in a proper format. All references listed in the references section are cited in the text and vice versa.\n• The number of references is limited to 100 (for reviews), 40 (for original articles), 15 (for case reports), or 10 (for editorials and letter to the editor).\n• A maximum number of figures or tables is inserted.\n• Figures as separate files, in TIFF, EPS, PSD, JPEG, or PPT format.\n• Included a title for each table and figure (a brief phrase no longer than 10 to 15 words) and explanatory legend as needed.\nChecklist x www.chikd.org",
+        "A covering letter stating the material has not been published previously, and will not be submitted for publication elsewhere,\nand stating conflicts of interest of all listed authors, if any.\nCopyright transfer agreement has been signed and submitted.\nThe statement for IRB approval (with IRB number) has been provided.\nThe English Editing Certificate must be submitted for the authors whose native language is not English.\nThe ORCID iDs of all authors should be provided.\nThe manuscript must be written in MS Word (docx).\nDouble-spaced typing with 12-point font.\nSequence of title page, abstract and keywords, main text (introduction, methods, results, discussion), acknowledgments, references, tables, figure legends, and figures. All pages numbered consecutively, starting with the title page.\nTitle page with the article title, authors’ full name(s) and affiliation(s), corresponding author’s e-mail, running title (less than 10\nwords), and notes, if any. Abstract up to 250 words for an original articles and up to 200 words for reviews and case reports. Up to 5 keywords as in\nMeSH. All table and figure numbers are found in the text.\nReferences are listed in a proper format. All references listed in the references section are cited in the text and vice versa.\nThe number of references is limited to 100 (for reviews), 40 (for original articles), 15 (for case reports), or 10 (for editorials and\nletter to the editor). A maximum number of figures or tables is inserted.\nFigures as separate files, in TIFF, EPS, PSD, JPEG, or PPT format.\nIncluded a title for each table and figure (a brief phrase no longer than 10 to 15 words) and explanatory legend as needed.\nChecklist x www.chikd.org",
         "(주)프레제니우스메디칼케어코리아 07320 서울특별시 영등포구 여의대로 24 (여의도동, FKI 타워 14 층) Telephone: 02-2146-8800 Fax: 02-3453-9213 www.freseniusmedicalcare.asia Copyright 2020. Fresenius Medical Care Korea Ltd. All right reserved. Date of preparation 26 May 2020 Improving lives together 프레제니우스메디칼케어는 신대체요법을 받는 환자를 위해 우수한 투석 제품과 서비스를 제공하는 세계 최대 규모의 투석전문기업입니다\n프레제니우스메디칼케어는 수십 년간 축적된 전문성과 경험을 바탕으로 우리의 비전을 실현하고자 합니다 – Creating a future worth living.\nFor patients. Worldwide. Every day.\n(주)프레제니우스메디칼케어코리아 07320 서울특별시 영등포구 여의대로 24 (여의도동, FKI 타워 14 층) Telephone: 02-2146-8800 Fax: 02-3453-9213 www.freseniusmedicalcare.asia Copyright 2020. Fresenius Medical Care Korea Ltd. All right reserved. Date of preparation 26 May 2020 Improving lives together 프레제니우스메디칼케어는 신대체요법을 받는 환자를 위해 우수한 투석 제품과 서비스를 제공하는 세계 최대 규모의 투석전문기업입니다\n프레제니우스메디칼케어는 수십 년간 축적된 전문성과 경험을 바탕으로 우리의 비전을 실현하고자 합니다 – Creating a future worth living.\nFor patients. Worldwide. Every day."
       ]
     }
@@ -288,8 +288,8 @@
       }
     ]
   },
-  "_clean_pass": "2.1.0",
-  "_cleaned_at": "2026-05-03T06:07:59Z",
+  "_clean_pass": "2.2.0",
+  "_cleaned_at": "2026-05-03T09:58:52Z",
   "_clean_stats": {
     "hyphens_joined": 109,
     "boilerplate_stripped": 0,
@@ -297,7 +297,10 @@
     "paragraphs_before": 30,
     "paragraphs_after": 30,
     "chars_before": 42989,
-    "chars_after": 42340
+    "chars_after": 42308,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 16,
+    "garbled_paragraphs_dropped": 0
   },
   "pdf_url": "/static/assets/KR_PED01/ckd_v26n2_full.pdf",
   "section_anchors": [

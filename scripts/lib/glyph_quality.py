@@ -1,0 +1,171 @@
+"""Garbled-glyph detection and cleanup utilities.
+
+Round 49 (2026-05-03) — pypdf 의 ToUnicode 매핑 실패로 본문에 외국 문자
+(Devanagari · Bengali · Tamil · Cyrillic · Hebrew 등) 가 섞여 들어온 것을
+필터링/정제. C01 빠른 참조의 "ə≡ ≡≡≡ㄴ ≡※2) Class I, ≡≡≡ ◌ㄱ" 같은
+artifacts 제거가 목표.
+
+핵심:
+  - garbled_ratio(text) -> 0.0 ~ 1.0
+  - clean_garbled(text) -> 깨진 글리프 제거 + 공백 정리
+  - is_clean_drug_name / is_clean_score_name : 약물·점수명 보호용 (Latin 만)
+
+보수적: 정상 한글이 의심스러운 카테고리에 들어가지 않도록 한국 의학
+가이드라인에서 절대 등장할 일 없는 외국 스크립트만 bad 로 분류.
+"""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+
+# ---------------------------------------------------------------------------
+# Bad-glyph definition
+# ---------------------------------------------------------------------------
+
+# 사용자 보고: 박스/대체 글리프
+USER_REPORTED_BAD: frozenset[str] = frozenset(
+    "▣≡◌※ə☐□▢▤▥▦▧▨▩⌧◆▪▫"
+)
+
+# pypdf CID-mapping 실패 시 자주 등장하는 외국 스크립트 범위.
+# 한국 의학 가이드라인에서 절대 정상 컨텐츠로 등장할 일 없는 범위만 골라
+# 보수적으로 둠. 일본어 (Hiragana/Katakana) 와 CJK extension 은 정상으로
+# 등장할 수 있어 제외.
+_BAD_RANGES: tuple[tuple[int, int], ...] = (
+    (0x0400, 0x04FF),  # Cyrillic
+    (0x0500, 0x052F),  # Cyrillic Supplement
+    (0x0530, 0x058F),  # Armenian
+    (0x0590, 0x05FF),  # Hebrew
+    (0x0600, 0x06FF),  # Arabic
+    (0x0700, 0x074F),  # Syriac
+    (0x0750, 0x077F),  # Arabic Supplement
+    (0x0780, 0x07BF),  # Thaana
+    (0x07C0, 0x07FF),  # NKo
+    (0x0800, 0x083F),  # Samaritan
+    (0x0840, 0x085F),  # Mandaic
+    (0x0860, 0x086F),  # Syriac Supplement
+    (0x0870, 0x089F),  # Arabic Extended-B
+    (0x08A0, 0x08FF),  # Arabic Extended-A
+    (0x0900, 0x097F),  # Devanagari
+    (0x0980, 0x09FF),  # Bengali
+    (0x0A00, 0x0A7F),  # Gurmukhi
+    (0x0A80, 0x0AFF),  # Gujarati
+    (0x0B00, 0x0B7F),  # Oriya
+    (0x0B80, 0x0BFF),  # Tamil
+    (0x0C00, 0x0C7F),  # Telugu
+    (0x0C80, 0x0CFF),  # Kannada
+    (0x0D00, 0x0D7F),  # Malayalam
+    (0x0D80, 0x0DFF),  # Sinhala
+    (0x0E00, 0x0E7F),  # Thai
+    (0x0E80, 0x0EFF),  # Lao
+    (0x0F00, 0x0FFF),  # Tibetan
+    (0x1000, 0x109F),  # Myanmar
+    (0x10A0, 0x10FF),  # Georgian
+    (0x1200, 0x137F),  # Ethiopic
+    (0x1400, 0x167F),  # Unified Canadian Aboriginal Syllabics
+    (0x1680, 0x169F),  # Ogham
+    (0x16A0, 0x16FF),  # Runic
+)
+
+# Hangul Jamo (U+1100-11FF) 와 Compatibility Jamo (U+3130-318F) 은 정상
+# 한글 입력에는 거의 안 보이지만 PDF 추출시 자모로 분해된 경우 있음. 이
+# 범위는 garbled 로 카운트하지 않음 (보수적).
+
+# Replacement / box-drawing / private-use 도 의심 범위
+_BAD_SINGLE: frozenset[str] = frozenset(
+    USER_REPORTED_BAD
+    | {
+        "�",  # replacement char
+    }
+)
+
+
+def _in_bad_range(ch: str) -> bool:
+    o = ord(ch)
+    for lo, hi in _BAD_RANGES:
+        if lo <= o <= hi:
+            return True
+    return False
+
+
+def is_bad_glyph(ch: str) -> bool:
+    """Return True for chars that should never appear in clean Korean medical text."""
+    if ch in _BAD_SINGLE:
+        return True
+    return _in_bad_range(ch)
+
+
+# ---------------------------------------------------------------------------
+# Public API
+# ---------------------------------------------------------------------------
+
+_WS_RE = re.compile(r"\s+")
+
+
+def garbled_ratio(text: str) -> float:
+    """Return fraction (0.0–1.0) of chars that look like garbled glyphs.
+
+    Whitespace is excluded from denominator to avoid diluting short snippets.
+    """
+    if not text:
+        return 0.0
+    non_ws = [c for c in text if not c.isspace()]
+    if not non_ws:
+        return 0.0
+    bad = sum(1 for c in non_ws if is_bad_glyph(c))
+    return bad / len(non_ws)
+
+
+def clean_garbled(text: str) -> str:
+    """Strip bad-glyph chars and collapse multi-spaces.
+
+    Preserves every other char as-is. Idempotent: cleaning an already-clean
+    string returns the same string (apart from whitespace normalization).
+    """
+    if not text:
+        return text
+    out_chars: list[str] = []
+    for ch in text:
+        if is_bad_glyph(ch):
+            out_chars.append(" ")
+        else:
+            out_chars.append(ch)
+    cleaned = "".join(out_chars)
+    cleaned = _WS_RE.sub(" ", cleaned).strip()
+    return cleaned
+
+
+# Latin-only sanity check for drug/score names.
+_LATIN_NUM_PUNCT_RE = re.compile(r"^[A-Za-z0-9\s\-/().,'+_]+$")
+
+
+def is_clean_latin_token(text: str) -> bool:
+    """For drug/score names: must be pure Latin/digit/punct, no garble."""
+    if not text:
+        return False
+    if not _LATIN_NUM_PUNCT_RE.match(text):
+        return False
+    return garbled_ratio(text) == 0.0
+
+
+# Threshold helper used by callers
+GARBLED_DROP_THRESHOLD = 0.30  # >30% bad → drop entire text
+GARBLED_PARAGRAPH_DROP_THRESHOLD = 0.50  # >50% bad → drop paragraph
+
+
+def should_drop(text: str, threshold: float = GARBLED_DROP_THRESHOLD) -> bool:
+    """True if text is too garbled to keep."""
+    return garbled_ratio(text) > threshold
+
+
+__all__ = [
+    "USER_REPORTED_BAD",
+    "is_bad_glyph",
+    "garbled_ratio",
+    "clean_garbled",
+    "is_clean_latin_token",
+    "should_drop",
+    "GARBLED_DROP_THRESHOLD",
+    "GARBLED_PARAGRAPH_DROP_THRESHOLD",
+]

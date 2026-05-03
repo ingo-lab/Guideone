@@ -70,8 +70,8 @@
       }
     ]
   },
-  "_clean_pass": "2.1.0",
-  "_cleaned_at": "2026-05-03T06:07:59Z",
+  "_clean_pass": "2.2.0",
+  "_cleaned_at": "2026-05-03T09:58:51Z",
   "_clean_stats": {
     "hyphens_joined": 2,
     "boilerplate_stripped": 0,
@@ -79,7 +79,10 @@
     "paragraphs_before": 14,
     "paragraphs_after": 28,
     "chars_before": 7981,
-    "chars_after": 7963
+    "chars_after": 7963,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0
   },
   "pdf_url": "/static/assets/INT_I15/histo-figures_-final-1.pdf",
   "section_anchors": [

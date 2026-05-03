@@ -199,8 +199,8 @@
       }
     ]
   },
-  "_clean_pass": "2.1.0",
-  "_cleaned_at": "2026-05-03T06:07:59Z",
+  "_clean_pass": "2.2.0",
+  "_cleaned_at": "2026-05-03T09:58:51Z",
   "_clean_stats": {
     "hyphens_joined": 11,
     "boilerplate_stripped": 229,
@@ -208,7 +208,10 @@
     "paragraphs_before": 19,
     "paragraphs_after": 56,
     "chars_before": 35643,
-    "chars_after": 26881
+    "chars_after": 26881,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0
   },
   "pdf_url": "/static/assets/INT_I17/idsa-covid-19-gl-tx-and-mgmt---tables-and-figures.pdf",
   "section_anchors": [

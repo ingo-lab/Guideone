@@ -215,15 +215,15 @@
       "heading": "- COPD FOLLOW-UP CHECKLIST",
       "level": 2,
       "paragraphs": [
-        "In-person follow-up □ Phone follow-up □ Virtual/online follow-up □\nDate: YYYY / MM / DD Diagnosis:"
+        "In-person follow-up Phone follow-up Virtual/online follow-up\nDate: YYYY / MM / DD Diagnosis:"
       ]
     },
     {
       "heading": "BASELINE SYMPTOMS – Breathlessness on a regular day: mMRC /4",
       "level": 2,
       "paragraphs": [
-        "Daily sputum production: □ no □ yes, color: Regular cough □ no □ yes\nRecent change in symptoms □ no □ yes\nIf yes, since when: Maintenance medication and adherence:",
-        "• Sputum color: □ Sputum volume ↑ = ↓\n• Dyspnea ↑ = ↓ □ Fatigue ↑ = ↓\n• SABA □ LABA+LAMA\n• LABA □ LABA+ICS\n• LAMA □ LABA+LAMA+ICS □Other:\n• Cough ↑ = ↓ □ Other\n• Signs of hypercapnia CAAT™: /40 Non pharmacological Rx:\nO2: CPAP: BIPAP :\n2. AIRBORNE VIRUS – If patient is feeling unwell, check other symptoms: □ Fever____ □ Sore throat □ Anosmia □ Others________ Contact with someone positive for airborne virus? □ no □ yes Tested for airborne virus? □ no □ yes If yes □ positive □\nnegative"
+        "Daily sputum production: no yes, color: Regular cough no yes\nRecent change in symptoms no yes\nIf yes, since when: Maintenance medication and adherence:",
+        "Sputum color: Sputum volume ↑ = ↓\nDyspnea ↑ = ↓ Fatigue ↑ = ↓ SABA LABA+LAMA\nLABA LABA+ICS LAMA LABA+LAMA+ICS\nOther: Cough ↑ = ↓ Other\nSigns of hypercapnia CAAT™: /40\nNon pharmacological Rx:\nO2: CPAP: BIPAP :\n2. AIRBORNE VIRUS – If patient is feeling unwell, check other symptoms: Fever____ Sore throat Anosmia Others________ Contact with someone positive for airborne virus? no yes Tested for airborne virus? no yes If yes positive\nnegative"
       ]
     },
     {
@@ -584,8 +584,8 @@
       }
     ]
   },
-  "_clean_pass": "2.1.0",
-  "_cleaned_at": "2026-05-03T06:07:59Z",
+  "_clean_pass": "2.2.0",
+  "_cleaned_at": "2026-05-03T09:58:51Z",
   "_clean_stats": {
     "hyphens_joined": 7,
     "boilerplate_stripped": 32,
@@ -593,7 +593,10 @@
     "paragraphs_before": 162,
     "paragraphs_after": 178,
     "chars_before": 85136,
-    "chars_after": 83851
+    "chars_after": 83786,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 13,
+    "garbled_paragraphs_dropped": 0
   },
   "tier": 1,
   "is_embed": false,

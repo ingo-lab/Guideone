@@ -68,8 +68,8 @@
       }
     ]
   },
-  "_clean_pass": "2.1.0",
-  "_cleaned_at": "2026-05-03T06:07:59Z",
+  "_clean_pass": "2.2.0",
+  "_cleaned_at": "2026-05-03T09:58:51Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 0,
@@ -77,7 +77,10 @@
     "paragraphs_before": 14,
     "paragraphs_after": 14,
     "chars_before": 15990,
-    "chars_after": 15851
+    "chars_after": 15851,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0
   },
   "pdf_url": "/static/assets/INT_ESC01/576c994ca03711f0a3426a46441d1d9a.pdf",
   "section_anchors": [

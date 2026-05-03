@@ -369,8 +369,8 @@
       }
     ]
   },
-  "_clean_pass": "2.1.0",
-  "_cleaned_at": "2026-05-03T09:27:24Z",
+  "_clean_pass": "2.2.0",
+  "_cleaned_at": "2026-05-03T09:58:51Z",
   "_clean_stats": {
     "hyphens_joined": 15,
     "boilerplate_stripped": 12,
@@ -378,7 +378,10 @@
     "paragraphs_before": 146,
     "paragraphs_after": 123,
     "chars_before": 52688,
-    "chars_after": 52122
+    "chars_after": 52122,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0
   },
   "tier": 1,
   "is_embed": false,
@@ -393,5 +396,40 @@
   ],
   "_re_ingested_at": "2026-05-03-medium-pass",
   "_audit_decision": "swap-canonical",
-  "_audit_reason": "현재=clinical-question-1-supplementary-material.pdf (명시적 supplementary). 추천=clinical-question-1.pdf (IDSA 2025 cUTI 본문)"
+  "_audit_reason": "현재=clinical-question-1-supplementary-material.pdf (명시적 supplementary). 추천=clinical-question-1.pdf (IDSA 2025 cUTI 본문)",
+  "recommendations": [
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "aminoglycosides (conditional recommendation, very low to moderate certainty of evidence).",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "plazomicin) or older aminoglycosides (conditional recommendation, very low to moderate",
+      "section": "본문",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "conditional",
+        "grade": null,
+        "text": "plazomicin) or older aminoglycosides (conditional recommendation, very low to moderate",
+        "section": "본문"
+      }
+    ],
+    "drugs": [
+      "항생제",
+      "피페라실린"
+    ],
+    "scores": [
+      "Wells Score",
+      "qSOFA",
+      "SOFA"
+    ]
+  }
 }

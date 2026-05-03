@@ -280,8 +280,8 @@
       }
     ]
   },
-  "_clean_pass": "2.1.0",
-  "_cleaned_at": "2026-05-03T06:07:59Z",
+  "_clean_pass": "2.2.0",
+  "_cleaned_at": "2026-05-03T09:58:51Z",
   "_clean_stats": {
     "hyphens_joined": 20,
     "boilerplate_stripped": 0,
@@ -289,7 +289,10 @@
     "paragraphs_before": 21,
     "paragraphs_after": 21,
     "chars_before": 39129,
-    "chars_after": 39086
+    "chars_after": 39086,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0
   },
   "pdf_url": "/static/assets/INT_KDIGO02/KDIGO-2026-Anemia-in-CKD-Guideline.pdf",
   "section_anchors": [

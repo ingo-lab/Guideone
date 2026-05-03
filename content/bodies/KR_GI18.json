@@ -294,8 +294,8 @@
       }
     ]
   },
-  "_clean_pass": "2.1.0",
-  "_cleaned_at": "2026-05-03T06:07:59Z",
+  "_clean_pass": "2.2.0",
+  "_cleaned_at": "2026-05-03T09:58:52Z",
   "_clean_stats": {
     "hyphens_joined": 11,
     "boilerplate_stripped": 220,
@@ -303,7 +303,10 @@
     "paragraphs_before": 25,
     "paragraphs_after": 25,
     "chars_before": 108584,
-    "chars_after": 91530
+    "chars_after": 91530,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0
   },
   "pdf_url": "/static/assets/KR_GI18/jgc-23-3.pdf",
   "section_anchors": [

@@ -40,6 +40,14 @@ from typing import Optional
 
 BODIES_DIR = os.path.join(os.path.dirname(__file__), '..', 'content', 'bodies')
 
+# Round 49 — glyph-quality filter (pypdf CID 매핑 실패 잔여물 제거)
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'lib'))
+from glyph_quality import (  # noqa: E402
+    garbled_ratio,
+    clean_garbled,
+    GARBLED_DROP_THRESHOLD,
+)
+
 # ---------------------------------------------------------------------------
 # Pattern definitions
 # ---------------------------------------------------------------------------
@@ -139,10 +147,13 @@ def classify_pass2(sentence: str) -> Optional[str]:
     return None
 
 
-def extract_recommendations(body: dict) -> list[dict]:
+def extract_recommendations(body: dict, stats: Optional[dict] = None) -> list[dict]:
     """
     Run all three passes on a body document, return deduplicated recommendations.
     Only text containing at least one signal pattern qualifies.
+
+    Round 49 — `stats` (optional dict) accumulates `garbled_dropped` count for
+    sentences rejected because their garbled-glyph ratio exceeds the threshold.
     """
     results: list[dict] = []
     seen: set[str] = set()
@@ -154,9 +165,14 @@ def extract_recommendations(body: dict) -> list[dict]:
         for para in paragraphs:
             if not para or len(para) < 15:
                 continue
+            # Round 49 — drop entire paragraph if it's garbled beyond repair.
+            if garbled_ratio(para) > GARBLED_DROP_THRESHOLD:
+                if stats is not None:
+                    stats['garbled_paras_skipped'] = stats.get('garbled_paras_skipped', 0) + 1
+                continue
             # Work sentence by sentence
             for sent in sentences_from(para):
-                rec = _try_extract(sent, heading)
+                rec = _try_extract(sent, heading, stats=stats)
                 if rec is None:
                     continue
                 h = content_hash(rec['text'])
@@ -170,8 +186,13 @@ def extract_recommendations(body: dict) -> list[dict]:
     return results
 
 
-def _try_extract(sentence: str, heading: str) -> Optional[dict]:
+def _try_extract(sentence: str, heading: str, stats: Optional[dict] = None) -> Optional[dict]:
     """Return a recommendation dict if sentence passes at least one signal test."""
+    # Round 49 — pre-filter: drop garbled sentences outright.
+    if garbled_ratio(sentence) > GARBLED_DROP_THRESHOLD:
+        if stats is not None:
+            stats['garbled_recs_dropped'] = stats.get('garbled_recs_dropped', 0) + 1
+        return None
     class_code = classify_pass1(sentence)
     grade_code = classify_grade(sentence)
     label2 = classify_pass2(sentence)
@@ -190,10 +211,15 @@ def _try_extract(sentence: str, heading: str) -> Optional[dict]:
     if re.match(r'^[\d\s\.\-\(\)\[\]]+$', stripped):
         return None
 
+    # Round 49 — clean residual bad glyphs from the surviving sentence.
+    cleaned_text = clean_garbled(sentence)
+    if not cleaned_text or len(cleaned_text) < 8:
+        return None
+
     return {
         'class': final_class,
         'grade': grade_code,
-        'text': snippet(sentence),
+        'text': snippet(cleaned_text),
         'section': heading[:80],
         'page': None,
     }
@@ -219,6 +245,10 @@ def main() -> None:
     updated = 0
     skipped_tier = 0
     per_body_counts: list[tuple[str, int]] = []
+    global_stats: dict[str, int] = {
+        'garbled_paras_skipped': 0,
+        'garbled_recs_dropped': 0,
+    }
 
     for i, fname in enumerate(all_files):
         if args.limit and i >= args.limit:
@@ -237,7 +267,7 @@ def main() -> None:
             skipped_tier += 1
             continue
 
-        recs = extract_recommendations(body)
+        recs = extract_recommendations(body, stats=global_stats)
         per_body_counts.append((fname, len(recs)))
 
         if not args.dry_run:
@@ -258,6 +288,8 @@ def main() -> None:
     print(f'Bodies with recs: {len(bodies_with_recs)} / {updated}')
     print(f'Total recs found: {total_recs}')
     print(f'Avg per T1 body : {avg:.1f}')
+    print(f'깨진 문단 스킵 : {global_stats["garbled_paras_skipped"]}')
+    print(f'깨진 권고 제외 : {global_stats["garbled_recs_dropped"]}')
     print()
     print('Top 15 bodies by count:')
     for fname, cnt in sorted(t1_bodies, key=lambda x: -x[1])[:15]:

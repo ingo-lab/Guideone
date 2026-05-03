@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
-"""Tier 1 body normalizer (post-extract cleanup) — v2.0.0.
+"""Tier 1 body normalizer (post-extract cleanup) — v2.2.0.
 
 History
 -------
 v1.0.0 (Round 33) — line-level cleanups: dehyphenate, boilerplate, refs,
     Korean-Latin spacing, bullet markers. Idempotent via `_clean_pass`.
     Conservative: kept original `\\n`-line breaks inside each paragraph.
+
+v2.2.0 (Round 49) — garbled-glyph filter. pypdf 의 ToUnicode 매핑 실패로
+    본문에 외국 문자 (Devanagari · Tamil · Cyrillic 등) 가 섞여 들어온
+    paragraph 를 정제. 50% 이상 깨진 단락은 통째로 drop, 일부만 깨진
+    단락은 bad glyph 자리에 공백 + 공백 collapse. C01 / KR_NM01 처럼
+    quick_ref / recommendations 까지 contamination 된 것을 source 단계에서
+    차단.
 
 v2.0.0 (Round 46) — aggressive paragraph reflow. The Round 45 audit found
     that v1.0.0 left fragmented PDF infographic-style content readable as
@@ -53,7 +60,15 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 BODIES_DIR = ROOT / "content" / "bodies"
 
-CLEAN_PASS = "2.1.0"
+# Round 49 — glyph-quality helper
+sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+from glyph_quality import (  # noqa: E402
+    garbled_ratio,
+    clean_garbled,
+    GARBLED_PARAGRAPH_DROP_THRESHOLD,
+)
+
+CLEAN_PASS = "2.2.0"
 MAX_SECTION_CHARS = 8000
 
 SHORT_LINE_THRESHOLD = 30
@@ -474,6 +489,27 @@ def detect_boilerplate(sections: list[dict]) -> set[str]:
     return {ln for ln, c in counter.items() if c >= BOILERPLATE_THRESHOLD}
 
 
+def _strip_garbled_glyphs(line: str, stats: dict) -> str | None:
+    """Round 49 — line-level garble filter.
+
+    Returns None if the line should be dropped entirely (>50% bad glyphs).
+    Otherwise returns the line with bad glyphs replaced by spaces and
+    multi-spaces collapsed.
+    """
+    ratio = garbled_ratio(line)
+    if ratio == 0.0:
+        return line
+    if ratio > GARBLED_PARAGRAPH_DROP_THRESHOLD:
+        stats["garbled_lines_dropped"] = stats.get("garbled_lines_dropped", 0) + 1
+        return None
+    cleaned = clean_garbled(line)
+    if not cleaned:
+        stats["garbled_lines_dropped"] = stats.get("garbled_lines_dropped", 0) + 1
+        return None
+    stats["garbled_lines_cleaned"] = stats.get("garbled_lines_cleaned", 0) + 1
+    return cleaned
+
+
 def clean_section_paragraphs(
     paragraphs: list[str], boilerplate: set[str], stats: dict
 ) -> list[str]:
@@ -499,7 +535,11 @@ def clean_section_paragraphs(
                 continue
             stripped = collapse_inline_whitespace(stripped)
             stripped = normalize_korean_latin_spacing(stripped)
-            raw_lines.append(stripped)
+            # Round 49 — drop / clean garbled lines
+            cleaned_line = _strip_garbled_glyphs(stripped, stats)
+            if cleaned_line is None:
+                continue
+            raw_lines.append(cleaned_line)
         # Mark paragraph boundary
         raw_lines.append("")
 
@@ -533,11 +573,23 @@ def clean_section_paragraphs(
         reflowed = [collapse_inline_whitespace(ln) for ln in reflowed if ln.strip()]
         if not reflowed:
             continue
+        # Round 49 — final paragraph-level garble check; drop if still > 50%.
         if len(reflowed) > 4 and all(len(ln) < 60 for ln in reflowed):
             for ln in reflowed:
+                if garbled_ratio(ln) > GARBLED_PARAGRAPH_DROP_THRESHOLD:
+                    stats["garbled_paragraphs_dropped"] = (
+                        stats.get("garbled_paragraphs_dropped", 0) + 1
+                    )
+                    continue
                 out.append(ln)
         else:
-            out.append("\n".join(reflowed))
+            joined = "\n".join(reflowed)
+            if garbled_ratio(joined) > GARBLED_PARAGRAPH_DROP_THRESHOLD:
+                stats["garbled_paragraphs_dropped"] = (
+                    stats.get("garbled_paragraphs_dropped", 0) + 1
+                )
+                continue
+            out.append(joined)
     return out
 
 
@@ -591,6 +643,10 @@ def clean_sections(sections: list[dict]) -> tuple[list[dict], dict]:
         "paragraphs_after": 0,
         "chars_before": 0,
         "chars_after": 0,
+        # Round 49 — garbled-glyph stats
+        "garbled_lines_dropped": 0,
+        "garbled_lines_cleaned": 0,
+        "garbled_paragraphs_dropped": 0,
     }
 
     for s in sections:
@@ -742,6 +798,13 @@ def main() -> int:
         print(f"  Hyphenated joins:          {total_hyph}")
         print(f"  Boilerplate lines stripped:{total_boiler}")
         print(f"  Reference lines dropped:   {total_refs}")
+        # Round 49 — garbled stats
+        total_gl_dropped = sum(r.get("garbled_lines_dropped", 0) for r in cleaned)
+        total_gl_cleaned = sum(r.get("garbled_lines_cleaned", 0) for r in cleaned)
+        total_gp_dropped = sum(r.get("garbled_paragraphs_dropped", 0) for r in cleaned)
+        print(f"  깨진 라인 drop:            {total_gl_dropped}")
+        print(f"  깨진 라인 정제:            {total_gl_cleaned}")
+        print(f"  깨진 문단 drop:            {total_gp_dropped}")
 
     if args.sample > 0:
         # Prefer the user-requested sample IDs if available, else first N.

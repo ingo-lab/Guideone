@@ -26,6 +26,15 @@ from typing import Optional
 
 BODIES_DIR = os.path.join(os.path.dirname(__file__), '..', 'content', 'bodies')
 
+# Round 49 — glyph-quality filter
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'lib'))
+from glyph_quality import (  # noqa: E402
+    garbled_ratio,
+    clean_garbled,
+    is_clean_latin_token,
+    GARBLED_DROP_THRESHOLD,
+)
+
 # ---------------------------------------------------------------------------
 # Drug detection — Korean/Latin brand + generic names common in guidelines
 # ---------------------------------------------------------------------------
@@ -142,11 +151,28 @@ def sort_key(rec: dict) -> int:
 
 
 def pick_top_recs(recommendations: list[dict], max_n: int = 2) -> list[dict]:
-    """Return up to max_n best recommendations, Class I first, shortest text preferred."""
+    """Return up to max_n best recommendations, Class I first, shortest text preferred.
+
+    Round 49 — drop garbled rec text; clean residual bad glyphs from text we keep.
+    """
     if not recommendations:
         return []
+    # Round 49 — filter out high-garble recs first.
+    clean_recs: list[dict] = []
+    for r in recommendations:
+        t = r.get('text', '') or ''
+        if garbled_ratio(t) > GARBLED_DROP_THRESHOLD:
+            continue
+        cleaned = clean_garbled(t)
+        if not cleaned or len(cleaned) < 8:
+            continue
+        rr = dict(r)
+        rr['text'] = cleaned
+        clean_recs.append(rr)
+    if not clean_recs:
+        return []
     sorted_recs = sorted(
-        recommendations,
+        clean_recs,
         key=lambda r: (sort_key(r), len(r.get('text', ''))),
     )
     # Skip entries with null class only if better ones exist
@@ -172,15 +198,28 @@ def pick_top_recs(recommendations: list[dict], max_n: int = 2) -> list[dict]:
 
 
 def find_drugs_in_sections(sections: list[dict], max_sections: int = 3, max_drugs: int = 5) -> list[str]:
-    """Scan first max_sections sections for drug name mentions. Return unique list."""
-    combined = ''
+    """Scan first max_sections sections for drug name mentions. Return unique list.
+
+    Round 49 — only scan reasonably clean text (skip paragraphs > 30% garbled).
+    Skip emitting any label that itself contains bad glyphs (defensive).
+    """
+    parts: list[str] = []
     for s in sections[:max_sections]:
-        combined += ' ' + s.get('heading', '') + ' ' + ' '.join(s.get('paragraphs', []))
+        heading = s.get('heading', '') or ''
+        if garbled_ratio(heading) <= GARBLED_DROP_THRESHOLD:
+            parts.append(heading)
+        for p in s.get('paragraphs', []):
+            if garbled_ratio(p) <= GARBLED_DROP_THRESHOLD:
+                parts.append(p)
+    combined = ' '.join(parts)
 
     found: list[str] = []
     seen_labels: set = set()
     for label, pattern in DRUG_PATTERNS:
         if label in seen_labels:
+            continue
+        # Round 49 — defensive: drug labels should be clean tokens.
+        if garbled_ratio(label) > 0:
             continue
         if pattern.search(combined):
             found.append(label)
@@ -191,15 +230,26 @@ def find_drugs_in_sections(sections: list[dict], max_sections: int = 3, max_drug
 
 
 def find_scores_in_body(sections: list[dict]) -> list[str]:
-    """Scan all sections for clinical score references. Return unique list."""
-    combined = ' '.join(
-        s.get('heading', '') + ' ' + ' '.join(s.get('paragraphs', []))
-        for s in sections
-    )
+    """Scan all sections for clinical score references. Return unique list.
+
+    Round 49 — same garble filter as drug detection.
+    """
+    parts: list[str] = []
+    for s in sections:
+        heading = s.get('heading', '') or ''
+        if garbled_ratio(heading) <= GARBLED_DROP_THRESHOLD:
+            parts.append(heading)
+        for p in s.get('paragraphs', []):
+            if garbled_ratio(p) <= GARBLED_DROP_THRESHOLD:
+                parts.append(p)
+    combined = ' '.join(parts)
     found: list[str] = []
     seen: set = set()
     for label, pattern in SCORE_PATTERNS:
         if label in seen:
+            continue
+        # Defensive: score labels are Latin-style tokens.
+        if not is_clean_latin_token(label):
             continue
         if pattern.search(combined):
             found.append(label)

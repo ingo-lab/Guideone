@@ -250,9 +250,16 @@ def _read_first_page_text(pdf_path: Path, max_pages: int = 3) -> str:
         from pypdf import PdfReader
     except Exception:
         return ""
-    try:
-        reader = PdfReader(str(pdf_path))
-    except Exception:
+    reader = None
+    for strict in (True, False):
+        try:
+            reader = PdfReader(str(pdf_path), strict=strict)
+            _ = len(reader.pages)  # trigger lazy failures
+            break
+        except Exception:
+            reader = None
+            continue
+    if reader is None:
         return ""
     out: list[str] = []
     for i, page in enumerate(reader.pages):
@@ -432,12 +439,43 @@ def pick_main_pdf(
 
 def extract_text_per_page(pdf_path: Path) -> list[str]:
     from pypdf import PdfReader
-    try:
-        reader = PdfReader(str(pdf_path))
-    except Exception as e:
-        print(f"    [pypdf-fail] {e}")
-        return []
+    # Round 50b — fall back to strict=False when strict mode fails. Some
+    # KDIGO PDFs (E12) have non-standard xref tables that pypdf rejects in
+    # strict mode but parses cleanly in lenient mode.
+    # Round 50b — also try pdfminer-six as last resort for pypdf-incompatible
+    # PDFs (some KDIGO Wiley exports have damaged /Root catalog).
     pages_text: list[str] = []
+    reader = None
+    last_err = None
+    for strict in (True, False):
+        try:
+            reader = PdfReader(str(pdf_path), strict=strict)
+            # Touch pages to trigger lazy parsing failures early.
+            _ = len(reader.pages)
+            break
+        except Exception as e:
+            last_err = e
+            reader = None
+            continue
+    if reader is None:
+        # Try pdfminer-six fallback (handles malformed xref better)
+        try:
+            from pdfminer.high_level import extract_text as _pdfm_extract
+            from pdfminer.pdfpage import PDFPage
+            with open(pdf_path, "rb") as f:
+                pages = list(PDFPage.get_pages(f))
+            print(f"    [pdfminer-fallback] pypdf failed ({last_err}); using pdfminer for {len(pages)} pages")
+            # extract_text returns whole-doc text; split by form-feed (\f) which
+            # pdfminer inserts between pages.
+            full = _pdfm_extract(str(pdf_path)) or ""
+            chunks = full.split("\f")
+            return chunks[:MAX_PAGES]
+        except ImportError:
+            print(f"    [pypdf-fail] {last_err}; pdfminer.six not installed")
+            return []
+        except Exception as e2:
+            print(f"    [pypdf-fail] strict={last_err}; pdfminer-fallback={e2}")
+            return []
     for i, page in enumerate(reader.pages):
         if i >= MAX_PAGES:
             break

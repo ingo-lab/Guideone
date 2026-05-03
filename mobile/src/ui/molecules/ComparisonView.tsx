@@ -344,7 +344,7 @@ function ColumnHeader({ guideline }: { guideline: GuidelineIndexEntry }) {
 
   return (
     <View
-      accessibilityRole="columnheader"
+      accessibilityRole="header"
       style={{
         padding: 10,
         backgroundColor: isKr ? '#E6F4F4' : '#F5F3FF',

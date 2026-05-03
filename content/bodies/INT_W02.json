@@ -90,8 +90,8 @@
       }
     ]
   },
-  "_clean_pass": "2.1.0",
-  "_cleaned_at": "2026-05-03T06:07:59Z",
+  "_clean_pass": "2.2.0",
+  "_cleaned_at": "2026-05-03T09:58:52Z",
   "_clean_stats": {
     "hyphens_joined": 2,
     "boilerplate_stripped": 0,
@@ -99,7 +99,10 @@
     "paragraphs_before": 31,
     "paragraphs_after": 31,
     "chars_before": 7947,
-    "chars_after": 7943
+    "chars_after": 7943,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0
   },
   "pdf_url": "/static/assets/INT_W02/9789240031593_corrigenda_final_rev_7dec2021.pdf",
   "section_anchors": [

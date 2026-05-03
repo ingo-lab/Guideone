@@ -7,6 +7,18 @@
   "leaf_pages_resolved": 0,
   "items": [
     {
+      "url": "https://mcusercontent.com/acff250cf3d0418bbe904af42/files/640adb17-9ef2-6c34-398e-b5a43624a87b/SSC_Children_Quick_Guide_Infographic_2026.01.pdf",
+      "text": "SSC Children Quick Guide Infographic 2026 (SCCM/ESICM)",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "SSC_Children_Quick_Guide_Infographic_2026.01.pdf",
+      "size_bytes": 222390,
+      "status": "downloaded-r50b",
+      "_round": "50b-recanonical"
+    },
+    {
       "url": "https://journals.lww.com/pccmjournal/fulltext/9900/executive_summary__surviving_sepsis_campaign.648.aspx",
       "text": "Executive Summary: Surviving Sepsis Campaign International Guidelines for the Management of Sepsis and Septic Shock in Children 2026",
       "category": "factsheet",
@@ -92,5 +104,6 @@
       "size_bytes": 15425509,
       "status": "downloaded"
     }
-  ]
+  ],
+  "fetched_at_r50b": "2026-05-03T09:54:11.508051+00:00"
 }

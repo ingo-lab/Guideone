@@ -7,6 +7,18 @@
   "leaf_pages_resolved": 1,
   "items": [
     {
+      "url": "https://www.thoracic.org/statements/resources/interstitial-lung-disease/IPF-Full-length.pdf",
+      "text": "Idiopathic Pulmonary Fibrosis (an Update) and Progressive Pulmonary Fibrosis 2022 — ATS/ERS/JRS/ALAT CPG (full-length)",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "IPF-Full-length.pdf",
+      "size_bytes": 664096,
+      "status": "downloaded-r50b",
+      "_round": "50b-recanonical"
+    },
+    {
       "url": "https://www.thoracic.org/patients/patient-resources/topic-specific/",
       "text": "Fact Sheets: Topic Specific",
       "category": "factsheet",
@@ -145,5 +157,6 @@
       "size_bytes": 442983,
       "status": "downloaded"
     }
-  ]
+  ],
+  "fetched_at_r50b": "2026-05-03T09:54:22.928144+00:00"
 }

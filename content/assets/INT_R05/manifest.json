@@ -7,6 +7,31 @@
   "leaf_pages_resolved": 1,
   "items": [
     {
+      "url": "https://ginasthma.org/wp-content/uploads/2025/05/GINA-2025_tracked-for-archive-WMSA.pdf",
+      "text": "GINA 2025 Strategy Report — decrypted local copy",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "GINA-2025-decrypted.pdf",
+      "size_bytes": 12372365,
+      "status": "downloaded-r50b-decrypted",
+      "_round": "50b-recanonical",
+      "_copyright_note": "COPYRIGHTED MATERIAL — DO NOT COPY OR DISTRIBUTE. Local PDF reference only; body extraction skipped."
+    },
+    {
+      "url": "https://ginasthma.org/wp-content/uploads/2025/05/GINA-2025_tracked-for-archive-WMSA.pdf",
+      "text": "GINA 2025 Strategy Report — tracked-for-archive (non-encrypted variant)",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "GINA-2025_tracked-for-archive-WMSA.pdf",
+      "size_bytes": 12291682,
+      "status": "downloaded-r50b",
+      "_round": "50b-recanonical"
+    },
+    {
       "url": "https://ginasthma.org/wp-content/uploads/2025/11/GINA-2025-Update-25_11_08-WMS.pdf",
       "text": "Download Free PDF",
       "category": "pdf",
@@ -336,5 +361,6 @@
       "size_bytes": 1582954,
       "status": "downloaded"
     }
-  ]
+  ],
+  "fetched_at_r50b": "2026-05-03T09:54:29.750999+00:00"
 }

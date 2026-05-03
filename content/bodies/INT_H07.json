@@ -160,8 +160,8 @@
       }
     ]
   },
-  "_clean_pass": "2.1.0",
-  "_cleaned_at": "2026-05-03T09:25:19Z",
+  "_clean_pass": "2.2.0",
+  "_cleaned_at": "2026-05-03T09:58:51Z",
   "_clean_stats": {
     "hyphens_joined": 1,
     "boilerplate_stripped": 7,
@@ -169,7 +169,10 @@
     "paragraphs_before": 12,
     "paragraphs_after": 12,
     "chars_before": 25371,
-    "chars_after": 25291
+    "chars_after": 25291,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0
   },
   "tier": 1,
   "is_embed": false,
@@ -226,5 +229,97 @@
   ],
   "_re_ingested_at": "2026-05-03-medium-pass",
   "_audit_decision": "swap-canonical",
-  "_audit_reason": "현재=ASH 'Understanding SCD' 인포그래픽. 추천=ASH 2020 SCD Pain Educational Slide Set — 제목·버전 일치"
+  "_audit_reason": "현재=ASH 'Understanding SCD' 인포그래픽. 추천=ASH 2020 SCD Pain Educational Slide Set — 제목·버전 일치",
+  "recommendations": [
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "STRONG Recommendation (“The panel recommends…”)",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "CONDITIONAL Recommendation (“The panel suggests…”)",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "treated with opioids alone (conditional recommendation based on very low certainty in the evidence about effects ⨁◯◯◯).",
+      "section": "THERAPY FOR ACUTE PAIN",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "For adults and children presenting with acute pain related to SCD, the ASH guideline panel suggests regional anesthesia treatment approaches for localized pain that is refractory or not effectively tr…",
+      "section": "THERAPY FOR ACUTE PAIN",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "For adults and children who seek treatment for acute pain, the ASH guideline panel suggests massage, yoga, transcutaneous electrical nerve stimulation (TENS), virtual reality (VR) and guided audiovisu…",
+      "section": "FOR ACUTE PAIN",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": ", duloxetine and milnacipran) as options for pain management (conditional recommendation based on very low certainty in the evidence about effects ⨁◯◯◯).",
+      "section": "THERAPY FOR CHRONIC PAIN",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "comprehensive disease and pain management plan (conditional recommendation based on very low certainty",
+      "section": "FOR CHRONIC PAIN",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "For adults and children with SCD and emerging and/or recently developed chronic pain, the ASH guideline panel suggests against the initiation of COT unless pain is refractory to multiple other treatme…",
+      "section": "FOR CHRONIC PAIN",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "For adults and children with chronic pain from SCD who are receiving COT , are functioning well and have perceived benefit, the ASH guideline panel suggests shared decision-making for continuation of …",
+      "section": "FOR CHRONIC PAIN",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "For adults and children with chronic pain from SCD who are receiving COT , are functioning poorly or are at high risk for aberrant opioid use or toxicity, the ASH guideline panel suggests against cont…",
+      "section": "FOR CHRONIC PAIN",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "strong",
+        "grade": null,
+        "text": "STRONG Recommendation (“The panel recommends…”)",
+        "section": "RECOMMENDATIONS"
+      },
+      {
+        "class": "conditional",
+        "grade": null,
+        "text": "CONDITIONAL Recommendation (“The panel suggests…”)",
+        "section": "RECOMMENDATIONS"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "Wells Score"
+    ]
+  }
 }

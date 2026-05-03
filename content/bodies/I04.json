@@ -392,8 +392,8 @@
       }
     ]
   },
-  "_clean_pass": "2.1.0",
-  "_cleaned_at": "2026-05-03T09:24:41Z",
+  "_clean_pass": "2.2.0",
+  "_cleaned_at": "2026-05-03T09:58:49Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 43,
@@ -401,7 +401,10 @@
     "paragraphs_before": 32,
     "paragraphs_after": 32,
     "chars_before": 55676,
-    "chars_after": 52206
+    "chars_after": 52206,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0
   },
   "tier": 1,
   "is_embed": false,
@@ -482,5 +485,161 @@
   ],
   "_re_ingested_at": "2026-05-03-medium-pass",
   "_audit_decision": "swap-canonical",
-  "_audit_reason": "주제 불일치: 제목=요로감염 항생제, 현재=성매개감염(STI) 2016 요약본. 추천=요로 감염 항생제사용지침 2018 — 제목·버전 정확 일치"
+  "_audit_reason": "주제 불일치: 제목=요로감염 항생제, 현재=성매개감염(STI) 2016 요약본. 추천=요로 감염 항생제사용지침 2018 — 제목·버전 정확 일치",
+  "recommendations": [
+    {
+      "class": null,
+      "grade": null,
+      "text": "요로감염에 대한 항생제 치료 방법이 새로이 개발되거나 원인균의 항생제 내성이 중대하게 변화하는 경우에는 지침의 개정을 고려할 수 있다.",
+      "section": "외부 전문가 평가 및 검토",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "8-1 Nitrofurantoin monohydrate/macrocrystals 100mg 하루 2 회씩 5 일 이상 투여할 것을 권고한다.",
+      "section": "권고사항 근거",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "높음 강함 8-2 Fosfomycin trometamol 3g 단회 사용을 권고한다.",
+      "section": "권고사항 근거",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "8-3 Pivmecillinam 400 mg 을 하루 3 회씩, 3 일 이상 투여할 것을 권고한다.",
+      "section": "권고사항 근거",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "8-4 경구용 fluoroquinolone 계열 항생제를 3 일 이상 투여할 것을 권고한다.",
+      "section": "권고사항 근거",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "수준 권고 수준 8-5 Beta-lactam 계열로는 2, 3 세대 경구 세팔로스포린을 5 일 이상 투여 하도록 권고한다.",
+      "section": "권고사항 근거",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "강함 10-3 입원이 필요하지 않은 단순 급성 신우신염의 초기 경험적 항생제는 정주용 ceftriaxone 1-2 g 또는 amikacin 1 일 용량을 투여한 후, 배양 결과가 확인될 때까지 경구용 fluoroquinolone 을 투여한다.",
+      "section": "권고사항 근거",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "강함 10-4 입원이 필요하지 않은 단순 급성 신우신염의 초기 경험적 항생제는 정주용 ciprofloxacin 400 mg 을 투여한 후, 배양 결과가 확인될 때까지 경구용 ciprofloxacin (500 mg 하루 2 회)을 투여할 수 있다.",
+      "section": "권고사항 근거",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "TMP/SMX, beta-lactam 항생제를 사용할 수 있다.",
+      "section": "권고사항 근거",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "∙ ciprofloxacin (500 mg 하루 2 회 7 일간 또는 서방형 ciprofloxacin 1000 mg 하루 1 회 7-14 일간) ∙ levofloxacin (500 mg 하루 1 회 7 일간 또는 750 mg 하루 1 회 5 일간) ∙ TMP/SMX (160/800 mg 하루 2 회 14 일간) ∙ 경구용 beta-lactam 항생제(10-…",
+      "section": "권고사항 근거",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "∙ 해열이 된 후에는 분리된 원인균에 감수성이 있는 경구용 항생제 또는 내성률을 토대로 결정된 경구용 항생제로 변경하여 투여한다.",
+      "section": "권고사항 근거",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "강함 10-8 중증 패혈증이나 패혈 쇼크 등으로 중환자실 입원이 필요한 급성 신우신염 환자에서는 국내 내성률 등을 고려하여 piperacillin/tazobactam 또는 carbapenem 을 투여한다.",
+      "section": "권고사항 근거",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "12-1 요로 폐쇄 관련 신우신염 환자에서의 경험적 항생제 선택은 단순 신우신염 치료에 준해서 시행하면 되나, 임상 증상이 심한 경우에는 패혈증을 동반한 중증 요로감염의 경우에 준해서 시행한다.",
+      "section": "권고사항 근거",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "낮음 강함 12-2 초기 경험적 항생제로는 fluoroquinolone, beta-lactam/beta-lactamase inhibitor, 광범위 cephalosporin, aminoglycoside, carbapenem 등을 사용 한다.",
+      "section": "권고사항 근거",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "carbapenem 등을 사용할 수 있다.",
+      "section": "권고사항 근거",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "항생제 내성균 감염의 위험성이 높은 경우에는 광범위 beta-lactam 계열 항생제와 amikacin 병합을 고려할 수 있다.",
+      "section": "권고사항 근거",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "13-1 요로 폐쇄 관련 신우신염 환자에서의 원인균과 항생제 감수성 결과를 아는 경우 신우신염의 치료 항생제로서 일반적으로 추천되는 감수성 있는 항생제를 단독 요법으로 사용한다.",
+      "section": "권고사항 근거",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "낮음 강함 13-2 패혈증이 의심되는 중증 감염, 재발이 많았던 경우나 의료관련 감염인 경우는 초기 경험적 치료를 강화하여 병합 요법을 고려할 수 있다.",
+      "section": "권고사항 근거",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "높음 강함 14-2 요로 폐쇄 관련 신우신염으로 진단되고 배액 또는 감압이 필요한 경우에는 가능한 빨리 시술을 시행해야 한다.",
+      "section": "권고사항 근거",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "낮음 강함 14-3 요관 결석에 수반된 수신증과 요로감염이 있는 경우 경피적 신루 설치술 또는 요관 스텐트 삽입술을 가능한 빨리 시행한다.",
+      "section": "권고사항 근거",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": null,
+        "grade": null,
+        "text": "carbapenem 등을 사용할 수 있다.",
+        "section": "권고사항 근거"
+      }
+    ],
+    "drugs": [
+      "항생제"
+    ],
+    "scores": []
+  }
 }

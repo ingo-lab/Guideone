@@ -1,0 +1,128 @@
+[
+  {
+    "id": "I08",
+    "tried": [
+      {
+        "url": "https://www.accjournal.org/upload/pdf/acc-2024-00920.pdf",
+        "fname": "acc-2024-00920.pdf",
+        "status": "ok",
+        "size": 2147759
+      }
+    ],
+    "success_url": "https://www.accjournal.org/upload/pdf/acc-2024-00920.pdf",
+    "filename": "acc-2024-00920.pdf",
+    "size_bytes": 2147759,
+    "status": "downloaded"
+  },
+  {
+    "id": "INT_C61",
+    "tried": [
+      {
+        "url": "https://mcusercontent.com/acff250cf3d0418bbe904af42/files/640adb17-9ef2-6c34-398e-b5a43624a87b/SSC_Children_Quick_Guide_Infographic_2026.01.pdf",
+        "fname": "SSC_Children_Quick_Guide_Infographic_2026.01.pdf",
+        "status": "ok",
+        "size": 222390
+      }
+    ],
+    "success_url": "https://mcusercontent.com/acff250cf3d0418bbe904af42/files/640adb17-9ef2-6c34-398e-b5a43624a87b/SSC_Children_Quick_Guide_Infographic_2026.01.pdf",
+    "filename": "SSC_Children_Quick_Guide_Infographic_2026.01.pdf",
+    "size_bytes": 222390,
+    "status": "downloaded"
+  },
+  {
+    "id": "INT_C63",
+    "tried": [
+      {
+        "url": "https://www.augusta.edu/mcg/center-for-digital-health/documents/padis.pdf",
+        "fname": "padis.pdf",
+        "status": "ok",
+        "size": 622303
+      }
+    ],
+    "success_url": "https://www.augusta.edu/mcg/center-for-digital-health/documents/padis.pdf",
+    "filename": "padis.pdf",
+    "size_bytes": 622303,
+    "status": "downloaded"
+  },
+  {
+    "id": "INT_R02",
+    "tried": [
+      {
+        "url": "https://www.thoracic.org/statements/resources/interstitial-lung-disease/IPF-Full-length.pdf",
+        "fname": "IPF-Full-length.pdf",
+        "status": "ok",
+        "size": 664096
+      }
+    ],
+    "success_url": "https://www.thoracic.org/statements/resources/interstitial-lung-disease/IPF-Full-length.pdf",
+    "filename": "IPF-Full-length.pdf",
+    "size_bytes": 664096,
+    "status": "downloaded"
+  },
+  {
+    "id": "INT_R05",
+    "tried": [
+      {
+        "url": "https://ginasthma.org/wp-content/uploads/2025/05/GINA-2025_tracked-for-archive-WMSA.pdf",
+        "fname": "GINA-2025_tracked-for-archive-WMSA.pdf",
+        "status": "ok",
+        "size": 12291682
+      }
+    ],
+    "success_url": "https://ginasthma.org/wp-content/uploads/2025/05/GINA-2025_tracked-for-archive-WMSA.pdf",
+    "filename": "GINA-2025_tracked-for-archive-WMSA.pdf",
+    "size_bytes": 12291682,
+    "status": "downloaded"
+  },
+  {
+    "id": "INT_W05",
+    "tried": [
+      {
+        "url": "https://iris.who.int/bitstream/handle/10665/365135/9789240062382-eng.pdf",
+        "fname": "9789240062382-eng.pdf",
+        "status": "got-html-not-pdf (ct=text/html; charset=utf-8)",
+        "size": 0
+      },
+      {
+        "url": "https://iris.who.int/bitstreams/61517f8b-3a34-413c-ae36-67a059ebe485/download",
+        "fname": "canonical-r50b.pdf",
+        "status": "ok",
+        "size": 10323301
+      }
+    ],
+    "success_url": "https://iris.who.int/bitstreams/61517f8b-3a34-413c-ae36-67a059ebe485/download",
+    "filename": "canonical-r50b.pdf",
+    "size_bytes": 10323301,
+    "status": "downloaded"
+  },
+  {
+    "id": "KR_RH02",
+    "tried": [
+      {
+        "url": "https://www.kaim.or.kr/func/download_ekjm.php?filename=NDI4NDQ4ODMucGRm&path=L2hvbWUvdmlydHVhbC9rYWltL2h0ZG9jcy8uLi9la2ptL3VwbG9hZC80Mjg0NDg4My5wZGY%3D",
+        "fname": "kjm-2022-RA-treatment-guideline-update.pdf",
+        "status": "ok",
+        "size": 1101789
+      }
+    ],
+    "success_url": "https://www.kaim.or.kr/func/download_ekjm.php?filename=NDI4NDQ4ODMucGRm&path=L2hvbWUvdmlydHVhbC9rYWltL2h0ZG9jcy8uLi9la2ptL3VwbG9hZC80Mjg0NDg4My5wZGY%3D",
+    "filename": "kjm-2022-RA-treatment-guideline-update.pdf",
+    "size_bytes": 1101789,
+    "status": "downloaded"
+  },
+  {
+    "id": "INT_E12",
+    "tried": [
+      {
+        "url": "https://kdigo.org/wp-content/uploads/2022/10/KDIGO-2022-Clinical-Practice-Guideline-for-Diabetes-Management-in-CKD.pdf",
+        "fname": "KDIGO-2022-Diabetes-CKD-fresh.pdf",
+        "status": "ok",
+        "size": 8242002
+      }
+    ],
+    "success_url": "https://kdigo.org/wp-content/uploads/2022/10/KDIGO-2022-Clinical-Practice-Guideline-for-Diabetes-Management-in-CKD.pdf",
+    "filename": "KDIGO-2022-Diabetes-CKD-fresh.pdf",
+    "size_bytes": 8242002,
+    "status": "downloaded"
+  }
+]

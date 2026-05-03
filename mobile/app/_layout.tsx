@@ -204,6 +204,11 @@ export default function RootLayout() {
             name="compare"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
+          {/* Pattern F — Algorithm flowchart visualizer (LLM-generated) */}
+          <Stack.Screen
+            name="algorithm/[id]"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
         </Stack>
         <StatusBar style={isDark ? 'light' : 'dark'} />
       </ThemeProvider>

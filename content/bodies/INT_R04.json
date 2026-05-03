@@ -736,7 +736,7 @@
         "Rescue short-acting bronchodilators should be prescribed to all patients for immediate symptom relief.",
         "Following implementation of therapy, patients should be reassessed for attainment of treatment goals and\nidentification of any bar riers for successful treatment ( Figure 3.8). Following review of the patient ’s response to\ntreatment initiation, adjustments may be needed.",
         "This is guided by the principles of first review and assess, then adjust if necessary (Figure 3.8):",
-        "• Review\n• Review symptoms (dyspnea) and exacerbation risk (previous history, blood eosinophils).\n• Assess\n• Assess inhaler technique and adherence, and the role of non-pharmacological approaches (covered earlier in this chapter).\n• Adjust\n• Adjust pharmacological treatment, including escalation or de -escalation. Switching inhaler device or molecules within the same class (e.g., using a different long-acting bronchodilator) may be considered as appropriate. Any change in treatment requires a subsequent review of the clinical response, including side effects.",
+        "• Review Review symptoms (dyspnea) and exacerbation risk (previous history, blood eosinophils).\n• Assess Assess inhaler technique and adherence, and the role of non-pharmacological approaches (covered earlier in this chapter).\n• Adjust Adjust pharmacological treatment, including escalation or de -escalation. Switching inhaler device or molecules within the same class (e.g., using a different long-acting bronchodilator) may be considered as appropriate. Any change in treatment requires a subsequent review of the clinical response, including side effects.",
         "Be sure to read and understand the paragraph entitled Important Purpose & Liability Disclaimer 57",
         "Follow-up pharmacological management\nA separate algorithm is provided for FOLLOW-UP treatment, where the management is based on two key treatable\ntraits: persistence of dyspnea and occurrence of exacerbations ( Figure 3.9).(501,700-702) These follow -up\nrecommendations are designed to facilitate management of patients taking maintenance treatment(s), whether early\nafter initial treatment or after years of follow-up. These recommendations incorporate the evidence from clinical trials\nand the use of peripheral blood eosinophil counts as a biomarker to guide the use of ICS therapy for exacerbation\nprevention (see more detailed information regarding blood eosinophil counts as a predictor of ICS effects later in\nChapter 3).",
         "COPYRIGHT MATERIAL -",
@@ -929,15 +929,15 @@
       "heading": "COPD FOLLOW-UP CHECKLIST",
       "level": 2,
       "paragraphs": [
-        "In-person follow-up □ Phone follow-up □ Virtual/online follow-up □\nDate: YYYY / MM / DD Diagnosis:"
+        "In-person follow-up Phone follow-up Virtual/online follow-up\nDate: YYYY / MM / DD Diagnosis:"
       ]
     },
     {
       "heading": "BASELINE SYMPTOMS – Breathlessness on a regular day: mMRC /4",
       "level": 2,
       "paragraphs": [
-        "Daily sputum production: □ no □ yes, color: Regular cough □ no □ yes\nRecent change in symptoms □ no □ yes\nIf yes, since when: Maintenance medication and adherence:",
-        "• Sputum color: □ Sputum volume ↑ = ↓\n• Dyspnea ↑ = ↓ □ Fatigue ↑ = ↓\n• SABA □ LABA+LAMA\n• LABA □ LABA+ICS\n• LAMA □ LABA+LAMA+ICS □Other:\n• Cough ↑ = ↓ □ Other\n• Signs of hypercapnia CAT: /40 Non pharmacological Rx:\nO2: CPAP: BIPAP :\n2. COVID-19 – If patient is feeling unwell, check other symptoms: □ Fever____ □ Sore throat □ Anosmia □ Others________ Contact with someone COVID-19 positive? □ no □ yes Tested for COVID-19? □ no □ yes If yes □ positive □ negative"
+        "Daily sputum production: no yes, color: Regular cough no yes\nRecent change in symptoms no yes\nIf yes, since when: Maintenance medication and adherence:",
+        "Sputum color: Sputum volume ↑ = ↓\nDyspnea ↑ = ↓ Fatigue ↑ = ↓ SABA LABA+LAMA\nLABA LABA+ICS LAMA LABA+LAMA+ICS\nOther: Cough ↑ = ↓ Other\nSigns of hypercapnia CAT: /40 Non pharmacological Rx:\nO2: CPAP: BIPAP :\n2. COVID-19 – If patient is feeling unwell, check other symptoms: Fever____ Sore throat Anosmia Others________ Contact with someone COVID-19 positive? no yes Tested for COVID-19? no yes If yes positive negative"
       ]
     },
     {
@@ -1980,8 +1980,8 @@
       }
     ]
   },
-  "_clean_pass": "2.1.0",
-  "_cleaned_at": "2026-05-03T09:29:41Z",
+  "_clean_pass": "2.2.0",
+  "_cleaned_at": "2026-05-03T09:58:51Z",
   "_clean_stats": {
     "hyphens_joined": 14,
     "boilerplate_stripped": 77,
@@ -1989,7 +1989,10 @@
     "paragraphs_before": 415,
     "paragraphs_after": 439,
     "chars_before": 202752,
-    "chars_after": 195025
+    "chars_after": 194954,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 16,
+    "garbled_paragraphs_dropped": 0
   },
   "tier": 1,
   "is_embed": false,
@@ -2112,5 +2115,135 @@
   ],
   "_re_ingested_at": "2026-05-03-medium-pass",
   "_audit_decision": "swap-canonical",
-  "_audit_reason": "버전 불일치: 카탈로그 title='2025 GOLD COPD 보고서', 현재=GOLD-REPORT-2026, 추천=GOLD-2025-Report — 제목과 정확히 일치 (R49e LOW skip이었지만 명백)"
+  "_audit_reason": "버전 불일치: 카탈로그 title='2025 GOLD COPD 보고서', 현재=GOLD-REPORT-2026, 추천=GOLD-2025-Report — 제목과 정확히 일치 (R49e LOW skip이었지만 명백)",
+  "recommendations": [
+    {
+      "class": null,
+      "grade": null,
+      "text": "Annual LDCT imaging of the chest is recommended by the USPSTF to diagnose lung cancer earlier among individuals",
+      "section": "SCREENING AND CASE-FINDING",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "are recommended.",
+      "section": "INITIAL ASSESSMENT",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "(478,479) Therefore, it is recommended that a",
+      "section": "INITIAL ASSESSMENT",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "this reason, the use of a comprehensive symptom assessment is recommended.",
+      "section": "INITIAL ASSESSMENT",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "are recommended by GOLD to guide the use of ICS as part of pharmacological management (see Chapter 3, Figure 3.",
+      "section": "INITIAL ASSESSMENT",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "stoves and similar interventions are feasible and should be recommended.",
+      "section": "IDENTIFY AND REDUCE EXPOSURE TO RISK FACTORS",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "Treatment modifications should be recommended (Figure 3.",
+      "section": "MONITORING AND FOLLOW-UP",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "• Short-acting inhaled beta 2-agonists, with or without short -acting anticholinergics, are recommended as the initial bronchodilators to treat an exacerbation.",
+      "section": "MANAGEMENT OF EXACERBATIONS",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "• Methylxanthines are not recommended due to increased side effect profiles.",
+      "section": "MANAGEMENT OF EXACERBATIONS",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "available, blood C-reactive protein (CRP) level is recommended.",
+      "section": "DEFINITION",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "Bronchodilators Although there is no high-quality evidence from RCTs, it is recommended that short-acting inhaled beta2-agonists, with",
+      "section": "TREATMENT OPTIONS",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "It is recommended",
+      "section": "TREATMENT OPTIONS",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "(theophylline or aminophylline) are not recommended to use in these patients due to significant side effects.",
+      "section": "TREATMENT OPTIONS",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "for 5 days is recommended.",
+      "section": "TREATMENT OPTIONS",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "o Annual low -dose CT scan (LDCT) is recommended for lung cancer screening in people with COPD due to smoking according to recommendations for the general population o Annual LDCT is not recommended f…",
+      "section": "INTRODUCTION",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "• Treatment with β1-blockers improves survival in heart failure and is recommended in patients with heart failure who also have COPD.",
+      "section": "INTRODUCTION",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "against",
+        "grade": null,
+        "text": "• Methylxanthines are not recommended due to increased side effect profiles.",
+        "section": "MANAGEMENT OF EXACERBATIONS"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "Wells Score",
+      "CRP",
+      "BMI"
+    ]
+  }
 }

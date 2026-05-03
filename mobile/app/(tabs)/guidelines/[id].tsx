@@ -174,6 +174,9 @@ export default function GuidelineDetailScreen() {
   const bodyReadingMode = useSettingsStore((s) => s.bodyReadingMode);
   const readingFontScale = useSettingsStore((s) => s.readingFontScale);
   const isReading = bodyReadingMode === 'reading';
+  // Pattern F — algorithm flowchart entry button gates on the same flag as
+  // Pattern E (AI summary). Shared opt-in.
+  const aiSummaryEnabled = useSettingsStore((s) => s.aiSummaryEnabled);
 
   const guidelinesQ = useQuery({
     queryKey: ['guidelines-index'],
@@ -453,6 +456,88 @@ export default function GuidelineDetailScreen() {
               } : undefined}
             />
           </View>
+
+          {/* Pattern F — Algorithm flowchart entry (LLM-generated, opt-in via aiSummaryEnabled) */}
+          {!isReading && aiSummaryEnabled && id ? (
+            <View className={isWide ? 'mb-4' : 'mx-5 mb-4'}>
+              <Pressable
+                onPress={() => router.push(`/algorithm/${id}` as never)}
+                accessibilityRole="link"
+                accessibilityLabel="알고리듬 보기 — AI 가 의사결정 단계를 플로우차트로 시각화"
+                style={({ pressed }) => ({
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 8,
+                  paddingVertical: 11,
+                  paddingHorizontal: 16,
+                  borderRadius: 12,
+                  borderWidth: 1.5,
+                  borderStyle: 'dashed',
+                  borderColor: pressed ? '#0B7285' : '#A7F3D0',
+                  backgroundColor: pressed ? '#D1FAE5' : '#ECFDF5',
+                })}
+              >
+                <Workflow size={15} color="#0B7285" strokeWidth={2.4} />
+                <Text style={{ color: '#0B7285', fontSize: 13, fontWeight: '700' }}>
+                  🌳 알고리듬 보기 (AI 생성)
+                </Text>
+                <View
+                  style={{
+                    backgroundColor: '#0B7285',
+                    borderRadius: 10,
+                    paddingHorizontal: 6,
+                    paddingVertical: 2,
+                  }}
+                >
+                  <Text style={{ color: '#FFFFFF', fontSize: 10, fontWeight: '800' }}>
+                    베타
+                  </Text>
+                </View>
+              </Pressable>
+            </View>
+          ) : null}
+
+          {/* Pattern B — Compare button: shown when there are sibling candidates */}
+          {!isReading && siblings.length > 0 ? (
+            <View className={isWide ? 'mb-4' : 'mx-5 mb-4'}>
+              <Pressable
+                onPress={() => setSiblingSheetOpen(true)}
+                accessibilityRole="button"
+                accessibilityLabel={`다른 학회와 비교 (${siblings.length}개 후보)`}
+                style={({ pressed }) => ({
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 8,
+                  paddingVertical: 11,
+                  paddingHorizontal: 16,
+                  borderRadius: 12,
+                  borderWidth: 1.5,
+                  borderStyle: 'dashed',
+                  borderColor: pressed ? '#0F7575' : '#99D6D6',
+                  backgroundColor: pressed ? '#E6F4F4' : '#FAFFFE',
+                })}
+              >
+                <GitCompareArrows size={15} color="#0F7575" strokeWidth={2.4} />
+                <Text style={{ color: '#0F7575', fontSize: 13, fontWeight: '700' }}>
+                  다른 학회와 비교
+                </Text>
+                <View
+                  style={{
+                    backgroundColor: '#0F7575',
+                    borderRadius: 10,
+                    paddingHorizontal: 6,
+                    paddingVertical: 2,
+                  }}
+                >
+                  <Text style={{ color: '#FFFFFF', fontSize: 10, fontWeight: '800' }}>
+                    {siblings.length}
+                  </Text>
+                </View>
+              </Pressable>
+            </View>
+          ) : null}
 
           {/* Round 39 — Section 1.5: 아카이브 (이전 버전) — hidden in reading mode */}
           {!isReading && guideline.previous_versions && guideline.previous_versions.length > 0 ? (
@@ -807,6 +892,19 @@ export default function GuidelineDetailScreen() {
       <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
         <Text className="text-fg-tertiary text-2xs text-center leading-4">{t.disclaimer}</Text>
       </View>
+
+      {/* Pattern B — Sibling comparison sheet */}
+      {id ? (
+        <SiblingSheet
+          currentId={id}
+          siblings={siblings}
+          isVisible={siblingSheetOpen}
+          onClose={() => setSiblingSheetOpen(false)}
+          onCompare={(ids) => {
+            router.push(buildCompareUrl(ids) as never);
+          }}
+        />
+      ) : null}
     </View>
   );
 }

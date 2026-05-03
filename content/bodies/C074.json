@@ -35,8 +35,8 @@
       }
     ]
   },
-  "_clean_pass": "2.1.0",
-  "_cleaned_at": "2026-05-03T09:24:41Z",
+  "_clean_pass": "2.2.0",
+  "_cleaned_at": "2026-05-03T09:58:49Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 0,
@@ -44,7 +44,10 @@
     "paragraphs_before": 4,
     "paragraphs_after": 3,
     "chars_before": 6306,
-    "chars_after": 6305
+    "chars_after": 6305,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0
   },
   "tier": 1,
   "is_embed": false,
@@ -89,5 +92,13 @@
   ],
   "_re_ingested_at": "2026-05-03-medium-pass",
   "_audit_decision": "swap-canonical-thin",
-  "_audit_reason": "추천은 USPSTF 2024 권고 발표 보도자료 (2 페이지). 현재는 1쪽 인포그래픽. 둘 다 권고 본문은 아니지만 추천이 텍스트가 더 진료지침에 가까움. content-curator 추후 보강 필요"
+  "_audit_reason": "추천은 USPSTF 2024 권고 발표 보도자료 (2 페이지). 현재는 1쪽 인포그래픽. 둘 다 권고 본문은 아니지만 추천이 텍스트가 더 진료지침에 가까움. content-curator 추후 보강 필요",
+  "recommendations": [],
+  "quick_ref": {
+    "top_recs": [],
+    "drugs": [],
+    "scores": [
+      "Wells Score"
+    ]
+  }
 }

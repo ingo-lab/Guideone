@@ -1,9 +1,9 @@
 {
   "_status": "ingested-pdf",
-  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
-  "_generated_at": "2026-05-02",
-  "_source_pdf": "MedlinePlusSummer_web.pdf",
-  "_source_pdf_bytes": 3153230,
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름. (Round 46: clean-bodies v2.0.0 적용됨)",
+  "_generated_at": "2026-05-03",
+  "_source_pdf": "kjm-2022-RA-treatment-guideline-update.pdf",
+  "_source_pdf_bytes": 1101789,
   "_pages_extracted": 200,
   "title_ko": "대한류마티스학회 류마티스관절염 치료지침",
   "title_en": "Korean RA Treatment Guidelines",
@@ -14,216 +14,94 @@
       "heading": "본문",
       "level": 2,
       "paragraphs": [
-        "Skin Cancer Can Strike\nAnyone\nNIH\nMedlinePlus ®\nSUMMER 2013\nthe magazine Trusted Health Information\nfrom the National Institutes of Health\nA publication of the NatioNal iNstitutes of Heal tH and the f rieNds of the NatioNal library of MediciNe\nt aking Medicines s afely How to make sure you & your\nfamily take their meds the right way 22",
-        "Genetics 101 – What you Need to Know\n10th anniversary of the Human Genome Project completion 11\nunderstanding Memory and f orgetfulness\nKnowing when to ask for help 16\nThis summer, protect yourself and your loved ones from the\ndangers of skin cancer. Former presidents\nGeorge W. Bush and Bill Clinton are just two\namong millions of Americans who have\nfaced skin cancer. Trusted medical information\non your mobile phone. http://m.medlineplus.gov\nand in Spanish at http://m.medlineplus.gov/spanish\nMobile MedlinePlus!Help Out for Health: Be a Friend\nBe part of the Friends’ mission to help educate the public and\nthe health and corporate communities about NIH’s many vital\nresearch initiatives. If you or your company can help support and expand the\npublication and distribution of NIH MedlinePlus magazine,\nthousands and thousands more people will gain valuable, free\naccess to the world’s best online medical library,\nwww.medlineplus.gov. For more information, please visit www.fnlm.org or call\n(202) 679-9930. Or, write to FNLM, 7900 Wisconsin Avenue,\nSuite 200, Bethesda, MD 20814.\nThe FNLM is classified as a 501(c)(3) nonprofit organization\nfor federal tax purposes. Web site: www.fnlm.org",
-        "t une in: NiH radio Free podcast audio reports\non your computer or personal audio player\nwww.nih.gov/news/radio/nihpodcast.htm\nFor more information, call (301) 276-3384.\nNATIONAL LIBRARY OF MEDICINE Mentoring in Medicine\nGiving Students a Vision of Healthcare Careers\nResearch has shown that many students are unaware of healthcare\ncareers other than those of nurse\nand doctor, and of the need to\nincrease the diversity of students\npursuing those careers. To help remedy that, a New Yorkbased healthcare careers education\nprogram for underrepresented",
-        "minority students recently expand -\ned its pilot program efforts to urban\nWashington, D.C., and rural Hardin,\nMontana. Mentoring in Medicine\n(MIM), Inc. is a nonprofit organiza -\ntion that works with students in\ndisadvantaged areas from 3rd grade\nthrough health professional schools.\nMIM is sponsored by the National\nLibrary of Medicine (NLM) and the\nFriends of the National Library of\nMedicine (FNLM). More than 400 students—many\nof them American Indians—came to Hardin High School in mid-May\nfor a three-day Healthy Living\nWeek series of exhibits, hands-on\ndemonstrations, and lectures about\nhealthcare topics and career opportunities. At\nthe same time, more than 500 students—many of\nthem African Ameri\n-\ncan or Hispanic—from a number of D.C.-\narea schools attended a similar series of presen -\ntations at the National Institutes of Health in\nBethesda, Maryland,",
-        "according to MIM presi - dent Lynne Holden, MD.",
-        "“Mentoring in Medicine is a unique educational",
-        "program that helps interest under -",
-        "represented students in healthcare",
-        "careers, ” says Donald A.B. Lindberg,",
-        "MD, NLM director . “We are delight",
-        "-",
-        "ed to help promote this pioneering",
-        "effort to bring more diversity into",
-        "the healthcare professions. ” Among the presentations at",
-        "Hardin High School was an iPad",
-        "version of “Native Voices: Native",
-        "Peoples Concepts of Health and",
-        "Illness, ” an interactive exhibit from",
-        "the National Library of Medicine.",
-        "Students at the NIH visited the",
-        "actual exhibit in the National\nLibrary of Medicine display area.\nMentoring in Medicine plans to\ncontinue its efforts in other venues\nin the future. For more information,\nvisit medicalmentor .org. pStudents in Hardin, Montana, got hands-on healthcare\nexperience through Mentoring in Medicine (MIM).\nAt front is Andrew Morrison, MIM vice president\nof marketing. Photo: National Library of Medicine\nNATIONAL LIBRARY OF MEDICINE at the NATIONAL INSTITUTES OF HEALTH\n8600 Rockville Pike • Bethesda, MD 20894\nwww.nlm.nih.gov www.medlineplus.gov\ndonald a.b . lindberg, M.d . Director, NLM\nbetsy l. Humphreys, M.l.s., a.H.i.P .\nDeputy Director, NLM Kathleen c ravedi\nDirector, Office of Communications\nand Public Liaison, NLM Naomi Miller, M.l.s.\nManager of Consumer Health Information, NLM\nPatricia c arson Special Assistant to the Director, NLM\nelliot siegel, Ph.d . Outreach Consultant, NLM\nc hristopher Klose Contributing Editor\nPeter reinecke Strategic Advisor\nf riends of the NlM (202) 679-9930\n7900 Wisconsin Avenue, Suite 200,\nBethesda, MD 20814 donations and sponsorships\nIf you are interested in providing a sponsorship or other\ncharitable donation to support and extend the reach of\nthis publication, please contact the FNLM office at\n(202) 679-9930. fNlM o fficers\nGlen P . Campbell, Chairman Barbara Redman, PhD, FAAN, RN, President\nH. Kenneth Walker, MD, Executive Committee Chairman\nJoseph Perpich, MD, JD, Vice President\nNaomi C. Broering, MLS, MA, Secretary\nDennis Cryer, MD, Treasurer s elby bateman, Managing Editor\nlinda f . l owe, Senior Designer\nJan Mcl ean, Creative Director\nt raci Marsh, Production Director\nNIH MedlinePlus the Magazine is published by\nKrames StayWell 407 Norwalk St.\nGreensboro, NC 27407 (336) 547-8970\nWilliam G. Moore, President s haron b. tesh, Senior Staff Accountant\nArticles in this publication are written by professional\njournalists. All scientific and medical information is\nreviewed for accuracy by representatives\nof the National Institutes of Health. However, personal\ndecisions regarding health, finance, exercise, and other\nmatters should be made only after consultation with the\nreader’s physician or professional advisor. Opinions\nexpressed herein are not necessarily those of the\nNational Library of Medicine. MedlinePlus\n® the magazine\nVolume 8 Number 2 Summer 2013contents\nFollow us on @medlineplus\nThe National Institutes of Health (NIH)—the Nation’s\nMedical Research Agency—includes 27 Institutes and\nCenters and is a component of the U.S. Department of\nHealth and Human Services. It is the primary federal\nagency for conducting and supporting basic, clinical, and\ntranslational medical research, and it investigates the causes,\ntreatments, and cures for both common and rare diseases.\nFor more information about NIH and its programs, visit\nwww.nih.gov. Get a Free Subscription!\nTo receive your free subscription to this magazine,\n1) sign up online at www.fnlm.org or\n2) email your name, address, city, state, Zip code to tmarsh@kramesstaywell.com.\n2 From the Director: Unlocking the Brain\n4 Skin Cancer Can Strike Anyone. Protect yourself\nand your loved ones. Inside\nFront\nCover Mentoring In Medicine:\nStudents and Healthcare Careers\n11 Genetics 101—What You Need to Know\n16 Understanding Memory: Knowing When to Ask\nfor Help 22 Taking Medicines\nSafely: Make Sure You Understand\n28 Health Lines: Research News You Can Use",
-        "29 Info to Know A doctor’s physical exam of Dr. Edward Long\n(center) turned up an early-stage melanoma.\nWhen does minor forgetfulness turn into\nsomething more serious? And how can we\ntell? Rockville, Maryland, science teacher Kathryn\nSander uses the GeneEd Web as part of her\nlessons on genetics. Photos: (Cover) Corbis, (Top) Dr. Edward Long, (Center)\nShana Potash, NLM, (Bottom) ThinkStock\nwww.medlineplus.gov Summer 2013 1\nFeature: Oral HealtH NIH Research:\nNIH Director Dr . Francis S. Collins\nUnlocking the Brain The National Institutes of Health is leading a bold new project to\nrevolutionize understanding of the human brain. It is called the\nBRAIN Initiative—short for Brain Research through Advancing\nInnovative Neurotechnologies. NIH Director Dr . Francis S. Collins\nrecently outlined the challenge—and its potential benefits—for\nNIH MedlinePlus magazine. Photo: Official White House photo by Chuck Kennedy\nHow difficult will it be to understand\nhow the brain works? Given that a typical human brain contains 86 billion\nneurons, each with thousands of connections, it sounds\nl",
-        "…(생략)"
+        "대한내과학회지: 제 79 권 부록 2 호 2010 임상강좌\n• S 455 - 류마티스 관절염 치료의 가이드라인 가톨릭대학교 의과대학 서울성모병원 류마티스내과\n박 성 환 서 론 류마티스 관절염은 손가락, 손목, 팔꿉 관절과 같은 말초 관절의 활막에 염증 및 면역세포의 침윤, 신생 혈관의 생성 등 활막염이 발생하고, 관절 연골의 파괴 및 뼈손상이 진행 되어 관절의 기능손상과 변형이 나타나는 만성, 전신성, 염 증성 자가면역 질환이다. 아직까지 원인은 정확히 밝혀지지 않았지만 유전적 감수성을 지닌 사람이 흡연, 감염등의 환경 적 인자에 의해 면역체계의 변화가 발생하면서 면역 매개성 염증 반응으로 인해 발병하는 것으로 알려져 있다. 이러한 발병기전이 알려지면서 발병기전에 근거한 치료약제들이 생 산되게 되었고, 이러한 약제들이 임상에 사용되면서 미국 류 마티스 학회와 유럽류마티스 학회에서는 새로운 치료가이드 라인을 최근에 발표하였다. 류마티스 관절염은 관절증상외 에도 폐침범, 골다공증, 혈관염, 신장침범, 심장침범등 관절 외 증상을 동반하며 최근에는 류마티스 관절염 환자에서 심 뇌혈관 질환의 위험도가 증가하는 것으로 알려지고 있다. 이 러한 관절외 증상과 심뇌혈관 질환은 류마티스 관절염 환자 의 사망률 증가와 평균 수명이 짧아지는 것과 관련이 있으 며, 류마티스 관절염 염증 자체가 심뇌혈관 질환의 주요위험 인자 로 알려지면서 류마티스 관절염을 더욱 적극적으로 치 료해야 하는 근거로 제시되면서 류마티스 관절염 환자에서 심혈관 질환의 위험도를 평가하고 관리하는 권고사항이 발 표되고있다. 치료에 충분히 반응하지 않은 환자에서는 10~ 20 년 이내에 심각한 관절 운동장애가 오며, 방사선학적 골파 괴가 환자의 70% 이상에서 질병 발생 2 년 이내에 나타나며,\n관절 손상이 첫 1 년에 가장 급격히 진행되는 것으로 알려지 면서 조기 진단 및 조기의 적극적인 치료가 중요함이 강조 되게 되었다. 따라서 2010 년에는 미국류마티스학회와 유럽 류마티스 학회에서는 조기 진단을 쉽게 할 수 있도록 류마 티스 관절염의 새로운 분류기준법을 발표하였다.\n본 론 과거에는 휴식, 물리치료, 교육, 아스피린, 비스테로이드성 항염증제 등으로 일차적으로 치료하고, 치료에 반응 않거나 관절 손상 발생시, 부작용이 적은 항류마티스 약물(DMARD) 부터 시작하여 강한 면역억제제로 올라가는 피라미드식 접 근에 의한 단계적 치료가 류마티스 관절염 치료의 근간을 이루었다. 이 피라미드식 접근 방법은 류마티스 관절염이 예 후가 좋고 보존적 치료에 반응을 잘하는 양성 질병의 개념 에서 출발한 치료 전략이다. 그런데 이러한 피라미드식 접근 방법이 관절의 손상을 효과적으로 억제하지 못하는 것으로 보고한 이후, 많은 역학 및 임상 연구 결과들을 통해 치료 패러다임이 바뀌게 되었다. 류마티스 관절염은 양성 질환이 아니고, 만성 진행성 질환이며, 피라미드식 접근 방식이 질 병의 기능적, 임상적, 방사선학적 손상을 막을 수 없고, 이차 약제의 부작용이 생각만큼 심하지 않은 것을 알게 되었다.\n따라서 류마티스 관절염이 진단되면 조기에 적극적인 치료 를 시작하는 것이 필요하며, 관절의 손상을 예방하기 위하여 조기에 DMARD 를 사용하는 것으로 치료 경향이 바뀌게 되 었다.\n류마티스 관절염 치료의 궁극적 목표는 염증을 조절하여 통증을 해소하고, 관절의 손상을 예방하거나 늦추어, 관절의 기능을 유지하여 환자의 삶의 질을 향상시키는데 있다.\n류마티스 관절염 치료는 질병의 활성도를 평가하는 방법과 나쁜 예후와 관련된 인자등이 밝혀지면서 치료의 개념이 과 거에 비해 달라지고 있다. 특히 관절염의 발병기전에 근거한 생물학적 제제의 개발과 새로운 항류마티스 약물의 개발로 인해 과거 10 년 전에 비해 관절 손상의 진행이 드디게 되고 뼈손상이나 관절기능 소실로 인한 기능 장애의 빈도가 줄게 되었다. 또한 조기에 류마티스 관절염을 진단하는 방법도 새 롭게 도입되면서 초기부터 적극적인 치료를 하는 것이 환자 의 좋은 예후를 나타낸다는 증거가 밝혀지고 있다.\n류마티스 관절염의 진행 정도 및 예후는 환자 개개인에 따라 다양하므로 치료는 개별화되어야 한다. 어떤 환자는 초 기에 장기간의 관해기에 들어가는 반면, 어떤 환자는 치료약 제에 반응하지 않고 수개월 혹은 수년 내에 말기까지 진행 하여 관절의 불구가 초래된다. 류마티스 관절염은 증상 발현 －대한내과학회지: 제 79 권 부록 2 호 2010 －\n• S 456 - 후 2 년 이내에 대부분 골미란이 발생하는데, 일단 관절의 파 괴가 진행하기 시작하면 병의 진행을 억제하기가 쉽지 않다.\n따라서 질병의 진행이 빠르고 심할 것으로 예상되는 환자들 을 선별하여 조기에 강력한 치료를 시도하되 치료에 따르는 부작용이 적은 치료제를 선택하는 것이 약물치료의 핵심이 라고 할 수 있다.\n류마티스 관절염의 약물치료에 흔히 사용되는 약제는 비 스테로이드 항염제, 글루코 코르티코이드, 항류마티스 약물,\n생물학적 제제등이다. 글루코코르티 코이드는 하루 10 mg 미만의 용량을 필요한 최소용량으로 유지하면서 tapering 할 것을 권고하고 있으며 사용 시에는 골다공증에 대한 예방을 고려할 것을 권고하고 있다. 항류마티스 약물 중 대표적 약 제는 methotrexate (MTX)이며, 단독 요법, 다른 항류마티스 약물과의 병합 요법, 생물학적 제제와의 병합요법 등으로 사 용된다. MTX 를 사용할 경우에는 시작 전에 부작용에 대한 위험인자를 평가해야하며 유럽의 가이드라인에는 초기 시작 용량을 10~15 mg weekly 로 권고하지만 국내에서는 7.5~10 mg weekly 용량으로 시작하고 임상 경과와 부작용, 순응도 를 고려하여 2~4 주 간격으로 5 mg 씩 증량하여 15~20 mg (유 럽에서는 30 mg)까지 사용할 수 있다. 류마티스 관절염 약물"
       ]
     },
     {
-      "heading": "Skin cancer is",
+      "heading": "치료의 핵심 약제는 methotrexate (MTX) 외에 생물학적 제제",
       "level": 2,
       "paragraphs": [
-        "A. the most common form of cancer in the United States.",
-        "B. the second most common form",
-        "of cancer in the United States.",
-        "C. the rarest form of cancer in the",
-        "United States."
+        "(biologic agents)이다. 생물학적 제제란 생물학적 기법을 이 용하여 만든 유전자 재조합된 단백질 제제로, 염증성 사이토 카인(proinflammatory cytokine)들의 기능을 차단하거나 항염 사이토카인(anti-inflammatory cytokine)들의 기능을 증가시켜 침범된 조직의 염증과 파괴를 억제하는 역할을 하는 약물이\n다. 류마티스관절염의 치료 약제 중 생물학적 제제는 1990 년 대 후반부터 methotrexate 와 병용 투여하여 하는것이 강조되 고 있으며, 심한 환자이거나 만성 경과를 보이는 환자, 중증 활성도를 보이는 환자에서 methotrexate 와 병용 투여할 경우 methotrexate 단독 투여에 비해 관절 파괴의 진행을 억제하거 나 예방할 수 있다는 결과들이 보고되고 있다\n. 이러한 약물의 가장 중요한 특징은 표적치료(targeted therapy)이다. 질병을 유발하거나 악화시키는 병적인 물질을 찾아 표적으로 삼고 그 활성을 선택적으로 억제하거나 차단하는 약물이다. 그 중 에서 가장 많이 사용되고 있는 약물이 종양괴사인자 억제제 (tumor necrosis factor inhibitors)이며 이외에도 IL-1 을 표적으 로 하는 anakinra, T 세포 활성에 필요한 공동 자극인자인 CD80/86 과 T 세포 표면의 CD28 의 결합을 방해하는 abatacept,\nCD20 양성 B 세포를 표적으로 하는 rituximab, IL-6 를 표적으 로 하는 tocilizumab 등이 있다. 국내에서는 2010 년 10 월 현 재 종양괴사인자 억제제는 1 차적으로 사용할 수 있는 생물 학적제제이며, 이에 실패했거나 부작용으로 사용할 수 없는 경우 rituximab 을 2 차적으로 사용할 수 있다. abatacept 는 류 마티스 관절염치료 약제로 식약청 허가를 받았으며 급여기\n준 마련이 진행 중에 있으며, tocilizumab 은 임상 시험중이다.\n미국 류마티스 학회에서는 2002 년 류마티스 관절염 환자의"
       ]
     },
     {
-      "heading": "There are",
+      "heading": "치료 지침을 발표한 이후 2008 년 개정판을 발표하였으며 그",
       "level": 2,
       "paragraphs": [
-        "A. three main types of skin cancer.\nB. two main types of skin cancer.\nC. four main types of skin cancer."
+        "구성은 1) 생물학적 DMARD 와 생물학적 DMARD 사용의 적 응증 2) 생물학적 DMARD 사용에 있어 결핵의 선별검사 3) 부작용의 감시 4) 임상 반응의 평가 5) 생물학적 DMARD 의 결정과정에서 비용과 환자 선호의 역할 등이 중심이 되었다.\n2008 년 치료 지침에서는 1) 질병 기간을 6 개월 미만은 짧은 질병기간, 6 개월에서 24 개월은 중간, 24 개월 이상은 긴 질병 기간으로 분류하였고, 2) 질병 활성도는 DAS (disease activity score) 28 점수를 기준으로 3.2 이하(≤ 3.2)는 낮음, 3.2 이상 5.1 이하는 중등도, 5.1 이상(> 5.1)은 높음으로 분류하였다.\n3) 불량 예후인자로는 기능 제한(health assessment questionnaire, HAQ16), 관절외 질병소견(류마티스 결절, 이차성 쇼그렌 증 후군, 혈관염, Felty 증후군, 폐 침범), 류마티스 인자 양성,\n항 CCP 항체 양성, 방사선학적 골미란 등으로 정의하였다.\n따라서 류마티스 관절염 환자의 치료 약제를 선택시 질병의 이환기간, 질병활성도, 불량예후인자의 존재 유무에 따라 그 기준을 삼도록 하고 있다.\n2010 년에는 유럽 류마티스 학회에서도 치료지침을 발표 하였는데 중요한 차이는 치료표적을 임상적 관해(clinical remission)로 설정했다는 것이다. 임상적 관해에 도달하지 못 하면 낮은 질병활성도(low disease activity)를 유지하도록 약 물치료를 3~6 개월 간격으로 조절하도록 설정했다는 점이다.\n나쁜 예후인자로 고역가의 류마티스 인자, 항 CCP 항체양 성, 높은 질병 활성도, 조기의 관절손상 존재를 선정하고 이 러한 나쁜 예후인자를 가진 환자는 조기에 생물학적제제의 사용을 권고하고 있다. 또한 류마티스 관절염 환자의 심혈관 질환의 위험도가 당뇨병 환자의 위험도와 유사한 것으로 알 려지면서 심혈관질환의 위험도를 평가하고 위험인자를 교정 할것을 권하고 있다. 유럽 류마티스 학회에서 권하는 치료지 침의 알고리즘을 살펴보면 Phase I, II, III 로 구성되어 있다\n(그림 1). 류마티스 관절염으로 진단되면 일차적으로 MTX 를 부작용이나 금기사항이 없는 한 3~6 개월 단독 혹은 글루코 코티코이드 와 병용 사용하여 치료표적에 도달하도록 한다.\nMTX 를 부작용이나 금기사항으로 사용할 수 없는 경우는 sulfasalzine 또는 leflunomide, 금제제의 근육주사를 사용하여 －박성환. 류마티스 관절염 치료의 가이드라인－\n• S 457 -\nFigure 1. 유럽 류마티스학회에서 권고하는 류마티스 관절염환자의 치료약제 선택에 대한 알고리즘"
       ]
     },
     {
-      "heading": "The most dangerous form",
+      "heading": "치료표적에 도달 하도록 하고 만일 실패하거나 부작용으로",
       "level": 2,
       "paragraphs": [
-        "of skin cancer is A. melanoma.\nB. squamous cell carcinoma. C. basal cell carcinoma."
+        "사용할 수 없는 경우 phase II 를 적용한다. 나쁜 예후인자가 존재하는 경우 우선적으로 항 TNF 제제 같은 생물학적제제를 추가하고, 나쁜 예후인자가 없는 경우에는 sulfasalzine,\nleflunomide, 금제제, MTX 등의 항류마티스 약물을 단독 혹 은 병용사용하며, 글루코코티코이드는 함께 사용할 수 있다.\n3~6 개월내에 치료표적에 도달하지 못하거나 부작용으로 사 용할 수 없다면 phase III 를 적용한다. 즉 생물학적 제제중 다른 TNF 억제제로 교체투여하거나, TNF 억제제 대신 abatacept rituximab, tocilizumab 같은 다른 생물학적 DMARD 제제를 항류마티스약물과 병용 투여하도록 권고하고 있다. 생물학 적 제제의 사용시 주의할 점은 부작용에 대한 감시이다. 특히 －대한내과학회지: 제 79 권 부록 2 호 2010 －\n• S 458 - 잠복 결핵의 활성화나 새로운 결핵감염이 발생할 수 있으며 이를 예방하기위해 결핵 스크리닝이 필요하다. 항 TNF-α와 같은 생물학적 DMARD 를 투여하기 전에 잠복 결핵에 대한 결핵스크리닝 검사를 수행해야 한다. 잠복결핵에 대한 표준 검사는 결핵피부반응검사로 국내에서는 피부경결(induration) 이 10 mm 이상일 때 양성으로 해석하며 5~10 mm 의 경우는 진료하는 의사의 결정에 따라 양성유무를 판정하는 것으로 한국 식약청의 가이드라인에는 규정하고 한다. QuantiFERON-TB Gold test 는 결핵피부반응검사와 같이 사용할 수 있는 좋은 잠복 결핵 검사법이나 아직 그 예민도와 특이도에 대한 연 구가 더 필요한 상태에 있다. 잠복 결핵 치료를 위해서는 6~9 개월 동안의 isoniazid 경구요법 또는 3 개월간의 isoniazid 와 rifampicin 복합 요법이 필요하며, 항 TNF-α 치료 1 개월 전부터 시작하는 것을 추천하고 있다.\n유럽이나 미국의 권고사항은 의료비용측면이 포함되어 있어 임상 효과만을 근거로 제안하는 권고사항과는 다소 차 이가 있을 수 있다.\n아직 국내 치료가이드라인은 발표되지 않았지만, 미국이 나 유럽에 비해 유병율이 높은 잠복 결핵과 B 형 간염 보균 자의 빈도 등 우리나라의 진료환경과 임상 특징에 맞는 진료 지침이 개발 중에 있다.\n결 론 류마티스 관절염은 조기진단과 이에 따른 조기치료를 적 극적으로 시행하는 것이 관절 파괴를 에방하는 데 가장 중 요하다. 또한 나쁜 예후인자의 존재유무를 파악하고 진료시 마다 질병 활성도를 평가하여 개개인에게 가장 적합한 맞춤 치료제를 선택하며, 약물 사용에 따른 부작용 감시를 철저히 하는 것이 요구된다. 이렇게 선택한 최적의 약물을 유지함으 로서 임상적 관해에 도달하는 것이 류마티스 관절염 환자의 삶의 질을 개선하고 생존율 증가에 도움이 될 것으로 생각 한다."
       ]
     },
     {
-      "heading": "The most common type of",
+      "heading": "REFERENCES",
       "level": 2,
       "paragraphs": [
-        "skin cancer is A. melanoma\nB. squamous cell carcinoma C. basal cell carcinoma"
-      ]
-    },
-    {
-      "heading": "Men tend to develop",
-      "level": 2,
-      "paragraphs": [
-        "melanoma more often A. on the toes.\nB. on the arms and legs. C. on the trunk."
-      ]
-    },
-    {
-      "heading": "The most common sign of",
-      "level": 2,
-      "paragraphs": [
-        "skin cancer is A. a change on the skin.\nB. hives. C. itching."
-      ]
-    },
-    {
-      "heading": "If the cancer hasn’t",
-      "level": 2,
-      "paragraphs": [
-        "spread, the first choice for therapy is usually\nA. immunotherapy. B. radiation therapy.\nC. surgery.\n8. Someday, cancer vaccines might be used to A. prevent melanoma.\nB. prevent polio. C. treat melanoma.\nANSWERS\nThinkStock\nMP\nFeature : skin cancer 10 Summer 2013 NIH MedlinePlus\nGenetics 101 Genetics is the study of heredity, the process in which parents pass certain genes onto\ntheir children. A gene is a short piece of DNA—deoxyribonucleic acid , the hereditary\nmaterial in humans and almost all other organisms. There are about 30,000 genes in\neach cell of the human body. Together, these genes make up the blueprint for the hu\n-\nman body and how it works. pDNA is a double helix\nformed by base pairs attached to a sugarphosphate backbone.\nBase pairs Adenine Thymine\nCytosineGuanine Sugar Phosphate\nbackbone The Hereditary\nMaterial of Life A person’s appearance—height, hair color, skin color,\nand eye color—is determined by genes. Other charac -\nteristics affected by heredity include the likelihood of\ngetting certain diseases, mental abilities, and natural\ntalents. An abnormal genetic trait passed down through fami -\nlies (inherited) may: ■■ Have no effect on your health or well being—for example, it\nmay just involve a white patch of hair or an extended earlobe\n■■ Be of minor consequence—for example, color blindness\n■■ Have a dramatic effect on your quality or length of life\nFor most genetic disorders, genetic counseling is\nadvised. Many people may also want to seek prena -\ntal diagnosis if they plan to have children. The terms\nanomaly, abnormality, disorder, defect, disease, and\nsyndrome are not used consistently, and do not have\nprecise definitions. ThinkStock\nFEATuRE : gENETICS 101 www.medlineplus.gov Summer 2013 11\nWhat is DNA? DNA, or deoxyribonucleic acid, is the hereditary mate -\nrial in humans and almost all other organisms. Nearly\nevery cell in a person’s body has the same DNA. Most\nDNA is located in the cell nucleus (where it is called\nnuclear DNA), but a small amount of DNA can also be\nfound in the mitochondria (where it is called mito\n-\nchondrial DNA or mtDNA). The information in DNA is stored as a code made\nup of four chemical bases: adenine (A), guanine (G),\ncytosine (C), and thymine (T). Human DNA consists\nof about 3 billion bases, and more than 99 percent of\nthose bases are the same in all people. The order, or\nsequence, of these bases determines the information\navailable for building and maintaining an organism,\nsimilar to the way in which letters of the alphabet ap\n-\npear in a certain order to form words and sentences.\nDNA bases pair up with each other, A with T and C\nwith G, to form units called base pairs. Each base is\nalso attached to a sugar molecule and a phosphate\nmolecule. Together, a base, sugar, and phosphate are\ncalled a nucleotide. Nucleotides are arranged in two\nlong strands that form a spiral called a double helix.\nThe structure of the double helix is somewhat like a\nladder, with the base pairs forming the ladder’s rungs\nand the sugar and phosphate molecules forming the\nvertical sidepieces of the ladder .\nAn important property of DNA is that it can replicate,\nor make copies of itself. Each strand of DNA in the\ndouble helix can serve as a pattern for duplicating the\nsequence of bases. This is critical when cells divide\nbecause each new cell needs to have an exact copy of\nthe DNA present in the old cell.\nWhat is a gene? A gene is the basic physical and functional unit of\nheredity. Genes, which are made up of DNA, act as\ninstructions to make molecules called proteins. In\nhumans, genes vary in size from a few hundred DNA\nbases to more than 2 million bases. The Human Ge\n-\nWhat is gene therapy? Gene therapy is an experimental technique that uses\ngenes to treat or prevent disease. In the future, this\ntechnique may allow doctors to treat a disorder by\ninserting a gene into a patient’s cells instead of using\ndrugs or surgery. Researchers are testing several",
-        "approaches to gene therapy, including:\n■■ Replacing a mutated gene that causes disease with a healthy\ncopy of the gene. ■■ Inactivating, or “knocking out,” a mutated gene that is\nfunctioning improperly. ■■ Introducing a new gene into the body to help fight a disease.\nAlthough gene therapy is a promising treatment\noption for a number of diseases (including inherited\ndisorders, some types of cancer, and certain viral infec -\ntions), the technique remains risky and is still under\nstudy to make sure that it will be safe and effective.\nGene therapy is currently only being tested for the\ntreatment of diseases that have no other cures.\nnome Project has estimated that humans have",
-        "between 20,000 and 25,000 genes.",
-        "Every person has two copies of each gene, one",
-        "inherited from each parent. Most genes are the same",
-        "in all people, but a small number of genes (less than",
-        "1 percent of the total) are slightly different between",
-        "people. Alleles are forms of the same gene with small",
-        "differences in their sequence of DNA bases. These",
-        "small differences contribute to each person’s unique",
-        "physical features. ThinkStock",
-        "Feature: genetics 101 12 Summer 2013 NIH MedlinePlus",
-        "A recently developed educational",
-        "website about genetics—GeneEd.",
-        "nlm.nih.gov—is helping teachers",
-        "inform their students about genetic",
-        "topics in ways that are more inter",
-        "-",
-        "active, up-to-date, and engaging.",
-        "For Kathryn Sander, a science teacher at Thomas S. Wootton",
-        "High School in Rockville, Maryland,",
-        "teaching her students about genet",
-        "-",
-        "ics has always had its challenges.",
-        "“With genetics, one of the dif -",
-        "ficulties is that it’s very abstract",
-        "for a lot of students, ” she says.",
-        "“You can see organisms and body systems, but when you are",
-        "talking about genetics, present",
-        "-",
-        "ing it to students in a way that’s",
-        "more visual is some",
-        "-",
-        "thing they really need. ” That’s one of the",
-        "reasons that Sander is teaching genetics using",
-        "GeneEd Web, a website that helps educators teach",
-        "genetics topics more ef",
-        "-",
-        "fectively. The Division of Specialized Information",
-        "Services (SIS) of the Na",
-        "-",
-        "tional Library of Medicine, in collaboration with the",
-        "National Human Genome Research Institute (NHGRI),",
-        "teachers, and experts in genetics and genetic",
-        "counseling released the website",
-        "in 2012. GeneEd is a safe and\nuseful resource for students and teachers\nin grades 9-12 to learn genetics. Topics include\ncell biology, DNA, genes, chromosomes, and much\nmore. GeneEd also pro\n-\nvides lesson plans, genetic educational materials,\nprintable activity sheets, and other teaching\nresources for educators seeking to increase genetic and\ngenomic literacy. “When I first looked at GeneEd,\none of the things that struck me\nwas how up-to-date the informa\n-\ntion was, ” says Sander . “ A lot of the\ntopics we cover, there’s not a lot of\ninformation because it’s so new.\nThe fact that GeneEd had that information and had it in a way\nthe kids could understand really\nimpressed me. ” Teachers can use the site to intro\n-\nduce topics, supplement existing\nmaterials, and provide as a reliable\nsource to students conducting re\n-\nsearch. The site links to categories\nsuch as research articles, anima -\ntion, games, videos, interactive\ntutorials, and labs and experiments.\n3D images, illustrations, and text\nfrom the NHGRI Talking Glossary\n(www.genome.gov/glossary/index.\ncfm) help to enrich the user experi\n-\nence by providing vivid imagery to\nreinforce genetic concepts. GeneEd—A Genetics Educational Resource\npScience teacher Kathryn Sander often\nuses the GeneEd Web website as part of\nher lessons on genetics. pStudent uses the GeneEd Web website\nas part of her lessons on genetics.\nPhotos: Shana Potash, National Library of Medicine\nKaren Gutzman, National Library of Medicine,\ncontributed to the article. www.medlineplus.gov Summer 2013 13\nFind Out More ✔✔ Genetics Home Reference: http://ghr.nlm.nih.gov/\n✔✔ GeneEd Web: http://geneed.nlm.nih.gov/\n✔✔ MedlinePlus offers a list of links to information about\ngenes and gene therapy. (www.nlm.nih.gov/medlineplus/\ngenesandgenetherapy.html) ✔✔ The fact sheet Gene Therapy from the U.S. Departme",
-        "…(생략)"
+        "an American College of Rheumatology/European League\nAgainst Rheumatism collaborative initiative. Arthritis Rheum\n62:2569-2581, 2010 patients with rheumatoid arthritis: A meta-analysis of observational\nstudies. Arthritis rheumatism (arthritis care&research) 59;12:\n1690-1697, 2008 recommendations for the use of nonbiologic and biologic\ndisease-modifying antirheumatic drugs in rheumatoid arthritis.\nArthritis Rheum 15;59:762-784, 2008\nthe management of rheumatoid arthritis with disease-modifying\nantirheumatic drugs: a systematic literature review informing\nthe EULAR recommendations for the management of rheumatoid\narthritis. Ann Rheum Dis 69:987-994, 2010\nrheumatoid arthritis with glucocorticoids: a systematic literature\nreview informing the EULAR recommendations for the management\nof rheumatoid arthritis. Ann Rheum Dis 69:1010-1014, 2010\nof rheumatoid arthritis with synthetic and biological disease-modifying\nantirheumatic drugs. Ann Rheum Dis 69:964-975, 2010\nrheumatoid arthritis with synthetic disease-modifying antirheumatic\ndrugs: a systematic literature review informing the EULAR\nrecommendations for the management of rheumatoid arthritis.\nAnn Rheum Dis 69:1004-1009, 2010\nAutoimmunity reviews 8:663-669, 2009\narthritis: assessment, prevention, and treatment. Rheum Dis\nClin N AM 36:405-426, 2010 for the use of methotrexate in rheumatic disorders with a focus\non rheumatoid arthritis; inte grating systemat ic literature\nresearch and expert opinion of a broad international panel of\nrheumatologists in the 3E initiative. Ann Rheum Dis 68:\n1086-1093, 2009 cardiovascular risk management in patients with rheumatoid\narthritis and other forms of inflammatory arthritis.Ann Rheum\nDis 69:325-331, 2010 rheumatoid arthritis with glucocorticoids: a systematic literature\nreview informing the EULAR recommendations for the\nmanagement of rheumatoid arthritis. Ann Rheum Dis\n69:1010-1014, 2010"
       ]
     }
   ],
   "references_external": [],
-  "tier": 1,
-  "is_embed": false,
   "_raw": {
     "sections": [
       {
         "heading": "본문",
         "level": 2,
         "paragraphs": [
-          "Skin Cancer\nCan Strike\nAnyone\nNIH\nMedlinePlus\n®\nSUMMER 2013\nthe magazine\nTrusted Health Information\nfrom the National\nInstitutes of Health\nA publication of the NatioNal iNstitutes of Heal tH and the f rieNds of the NatioNal library of MediciNe\nt aking Medicines s afely\nHow to make sure you & your\nfamily take their meds the\nright way 22",
-          "Genetics 101 – What you\nNeed to Know\n10th anniversary of the Human\nGenome Project completion 11\nunderstanding Memory\nand f orgetfulness\nKnowing when to ask for help 16\nThis summer, protect yourself\nand your loved ones from the\ndangers of skin cancer.\nFormer presidents\nGeorge W. Bush and\nBill Clinton are just two\namong millions\nof Americans who have\nfaced skin cancer.\nTrusted medical information\non your mobile phone.\nhttp://m.medlineplus.gov\nand in Spanish at\nhttp://m.medlineplus.gov/spanish\nMobile MedlinePlus!Help Out for Health: Be a Friend\nBe part of the Friends’ mission to help educate the public and\nthe health and corporate communities about NIH’s many vital\nresearch initiatives.\nIf you or your company can help support and expand the\npublication and distribution of NIH MedlinePlus magazine,\nthousands and thousands more people will gain valuable, free\naccess to the world’s best online medical library,\nwww.medlineplus.gov.\nFor more information, please visit www.fnlm.org or call\n(202) 679-9930. Or, write to FNLM, 7900 Wisconsin Avenue,\nSuite 200, Bethesda, MD 20814.\nThe FNLM is classified as a 501(c)(3) nonprofit organization\nfor federal tax purposes. Web site: www.fnlm.org",
-          "t une in: NiH radio\nFree podcast audio reports\non your computer or\npersonal audio player\nwww.nih.gov/news/radio/nihpodcast.htm\nFor more information, call (301) 276-3384.\nNATIONAL LIBRARY OF MEDICINE\nMentoring in Medicine\nGiving Students a Vision of Healthcare Careers\nResearch has shown that many\nstudents are unaware of healthcare\ncareers other than those of nurse\nand doctor, and of the need to\nincrease the diversity of students\npursuing those careers.\nTo help remedy that, a New York-\nbased healthcare careers education\nprogram for underrepresented",
-          "minority students recently expand -\ned its pilot program efforts to urban\nWashington, D.C., and rural Hardin,\nMontana. Mentoring in Medicine\n(MIM), Inc. is a nonprofit organiza -\ntion that works with students in\ndisadvantaged areas from 3rd grade\nthrough health professional schools.\nMIM is sponsored by the National\nLibrary of Medicine (NLM) and the\nFriends of the National Library of\nMedicine (FNLM).\nMore than 400 students—many\nof them American Indians—came\nto Hardin High School in mid-May\nfor a three-day Healthy Living\nWeek series of exhibits, hands-on\ndemonstrations, and lectures about\nhealthcare topics and\ncareer opportunities. At\nthe same time, more than\n500 students—many of\nthem African Ameri\n-\ncan or Hispanic—from\na number of D.C.-\narea schools attended a\nsimilar series of presen -\ntations at the National\nInstitutes of Health in\nBethesda, Maryland,",
-          "according to MIM presi -\ndent Lynne Holden, MD.\n“Mentoring in Medicine\nis a unique educational\nprogram that helps interest under -\nrepresented students in healthcare\ncareers, ” says Donald A.B. Lindberg,\nMD, NLM director . “We are delight\n-\ned to help promote this pioneering\neffort to bring more diversity into\nthe healthcare professions. ”\nAmong the presentations at\nHardin High School was an iPad\nversion of “Native Voices: Native\nPeoples Concepts of Health and\nIllness, ” an interactive exhibit from\nthe National Library of Medicine.\nStudents at the NIH visited the",
-          "actual exhibit in the National\nLibrary of Medicine display area.\nMentoring in Medicine plans to\ncontinue its efforts in other venues\nin the future. For more information,\nvisit medicalmentor .org.\npStudents in Hardin, Montana, got hands-on healthcare\nexperience through Mentoring in Medicine (MIM).\nAt front is Andrew Morrison, MIM vice president\nof marketing. Photo: National Library of Medicine\nNATIONAL LIBRARY OF MEDICINE\nat the NATIONAL INSTITUTES OF HEALTH\n8600 Rockville Pike • Bethesda, MD 20894\nwww.nlm.nih.gov\nwww.medlineplus.gov\ndonald a.b . lindberg, M.d .\nDirector, NLM\nbetsy l. Humphreys, M.l.s., a.H.i.P .\nDeputy Director, NLM\nKathleen c ravedi\nDirector, Office of Communications\nand Public Liaison, NLM\nNaomi Miller, M.l.s.\nManager of Consumer Health Information, NLM\nPatricia c arson\nSpecial Assistant to the Director, NLM\nelliot siegel, Ph.d .\nOutreach Consultant, NLM\nc hristopher Klose\nContributing Editor\nPeter reinecke\nStrategic Advisor\nf riends of the NlM\n(202) 679-9930\n7900 Wisconsin Avenue, Suite 200,\nBethesda, MD 20814\ndonations and sponsorships\nIf you are interested in providing a sponsorship or other\ncharitable donation to support and extend the reach of\nthis publication, please contact the FNLM office at\n(202) 679-9930.\nfNlM o fficers\nGlen P . Campbell, Chairman\nBarbara Redman, PhD, FAAN, RN, President\nH. Kenneth Walker, MD,\nExecutive Committee Chairman\nJoseph Perpich, MD, JD, Vice President\nNaomi C. Broering, MLS, MA, Secretary\nDennis Cryer, MD, Treasurer\ns elby bateman, Managing Editor\nlinda f . l owe, Senior Designer\nJan Mcl ean, Creative Director\nt raci Marsh, Production Director\nNIH MedlinePlus the Magazine is published by\nKrames StayWell\n407 Norwalk St.\nGreensboro, NC 27407\n(336) 547-8970\nWilliam G. Moore, President\ns haron b. tesh, Senior Staff Accountant\nArticles in this publication are written by professional\njournalists. All scientific and medical information is\nreviewed for accuracy by representatives\nof the National Institutes of Health. However, personal\ndecisions regarding health, finance, exercise, and other\nmatters should be made only after consultation with the\nreader’s physician or professional advisor. Opinions\nexpressed herein are not necessarily those of the\nNational Library of Medicine.\nMedlinePlus\n®\nthe magazine\nVolume 8 Number 2 Summer 2013contents\nFollow us on\n@medlineplus\nThe National Institutes of Health (NIH)—the Nation’s\nMedical Research Agency—includes 27 Institutes and\nCenters and is a component of the U.S. Department of\nHealth and Human Services. It is the primary federal\nagency for conducting and supporting basic, clinical, and\ntranslational medical research, and it investigates the causes,\ntreatments, and cures for both common and rare diseases.\nFor more information about NIH and its programs, visit\nwww.nih.gov.\nGet a Free Subscription!\nTo receive your free subscription to this magazine,\n1) sign up online at www.fnlm.org or\n2) email your name, address, city, state, Zip code\nto tmarsh@kramesstaywell.com.\n2 From the Director:\nUnlocking the Brain\n4 Skin Cancer Can Strike\nAnyone. Protect yourself\nand your loved ones.\nInside\nFront\nCover\nMentoring In Medicine:\nStudents and Healthcare\nCareers\n11 Genetics 101—What You\nNeed to Know\n16 Understanding Memory:\nKnowing When to Ask\nfor Help\n22 Taking Medicines\nSafely: Make Sure You\nUnderstand\n28 Health Lines: Research\nNews You Can Use",
-          "29 Info to Know\nA doctor’s physical exam of Dr. Edward Long\n(center) turned up an early-stage melanoma.\nWhen does minor forgetfulness turn into\nsomething more serious? And how can we\ntell?\nRockville, Maryland, science teacher Kathryn\nSander uses the GeneEd Web as part of her\nlessons on genetics.\n11\n4\n16\nPhotos: (Cover) Corbis, (Top) Dr. Edward Long, (Center)\nShana Potash, NLM, (Bottom) ThinkStock\nwww.medlineplus.gov Summer 2013 1\nFeature: Oral HealtH\nNIH Research:\nNIH Director Dr . Francis S. Collins\nUnlocking the Brain\nThe National Institutes of Health is leading a bold new project to\nrevolutionize understanding of the human brain. It is called the\nBRAIN Initiative—short for Brain Research through Advancing\nInnovative Neurotechnologies. NIH Director Dr . Francis S. Collins\nrecently outlined the challenge—and its potential benefits—for\nNIH MedlinePlus magazine.\nPhoto: Official White House photo by Chuck Kennedy\nHow difficult will it be to understand\nhow the brain works?\nGiven that a typical human brain contains 86 billion\nneurons, each with thousands of connections, it sounds\nl",
-          "…(생략)"
+          "대한내과학회지: 제 79권 부록2 호 2010 □임상강좌□\n- S 455 -\n류마티스 관절염 치료의 가이드라인\n가톨릭대학교 의과대학 서울성모병원 류마티스내과\n박 성 환\n서 론\n류마티스 관절염은 손가락, 손목, 팔꿉 관절과 같은 말초\n관절의 활막에 염증 및 면역세포의 침윤, 신생 혈관의 생성\n등 활막염이 발생하고, 관절 연골의 파괴 및 뼈손상이 진행\n되어 관절의 기능손상과 변형이 나타나는 만성, 전신성, 염\n증성 자가면역 질환이다. 아직까지 원인은 정확히 밝혀지지\n않았지만 유전적 감수성을 지닌 사람이 흡연, 감염등의 환경\n적 인자에 의해 면역체계의 변화가 발생하면서 면역 매개성\n염증 반응으로 인해 발병하는 것으로 알려져 있다. 이러한\n발병기전이 알려지면서 발병기전에 근거한 치료약제들이 생\n산되게 되었고, 이러한 약제들이 임상에 사용되면서 미국 류\n마티스 학회와 유럽류마티스 학회에서는 새로운 치료가이드\n라인을 최근에 발표하였다. 류마티스 관절염은 관절증상외\n에도 폐침범, 골다공증, 혈관염, 신장침범, 심장침범등 관절\n외 증상을 동반하며 최근에는 류마티스 관절염 환자에서 심\n뇌혈관 질환의 위험도가 증가하는 것으로 알려지고 있다. 이\n러한 관절외 증상과 심뇌혈관 질환은 류마티스 관절염 환자\n의 사망률 증가와 평균 수명이 짧아지는 것과 관련이 있으\n며, 류마티스 관절염 염증 자체가 심뇌혈관 질환의 주요위험\n인자 로 알려지면서 류마티스 관절염을 더욱 적극적으로 치\n료해야 하는 근거로 제시되면서 류마티스 관절염 환자에서\n심혈관 질환의 위험도를 평가하고 관리하는 권고사항이 발\n표되고있다. 치료에 충분히 반응하지 않은 환자에서는 10~\n20년 이내에 심각한 관절 운동장애가 오며, 방사선학적 골파\n괴가 환자의 70% 이상에서 질병 발생 2년 이내에 나타나며,\n관절 손상이 첫 1년에 가장 급격히 진행되는 것으로 알려지\n면서 조기 진단 및 조기의 적극적인 치료가 중요함이 강조\n되게 되었다. 따라서 2010년에는 미국류마티스학회와 유럽\n류마티스 학회에서는 조기 진단을 쉽게 할 수 있도록 류마\n티스 관절염의 새로운 분류기준법을 발표하였다.\n본 론\n과거에는 휴식, 물리치료, 교육, 아스피린, 비스테로이드성\n항염증제 등으로 일차적으로 치료하고, 치료에 반응 않거나\n관절 손상 발생시, 부작용이 적은 항류마티스 약물(DMARD)\n부터 시작하여 강한 면역억제제로 올라가는 피라미드식 접\n근에 의한 단계적 치료가 류마티스 관절염 치료의 근간을\n이루었다. 이 피라미드식 접근 방법은 류마티스 관절염이 예\n후가 좋고 보존적 치료에 반응을 잘하는 양성 질병의 개념\n에서 출발한 치료 전략이다. 그런데 이러한 피라미드식 접근\n방법이 관절의 손상을 효과적으로 억제하지 못하는 것으로\n보고한 이후, 많은 역학 및 임상 연구 결과들을 통해 치료\n패러다임이 바뀌게 되었다. 류마티스 관절염은 양성 질환이\n아니고, 만성 진행성 질환이며, 피라미드식 접근 방식이 질\n병의 기능적, 임상적, 방사선학적 손상을 막을 수 없고, 이차\n약제의 부작용이 생각만큼 심하지 않은 것을 알게 되었다.\n따라서 류마티스 관절염이 진단되면 조기에 적극적인 치료\n를 시작하는 것이 필요하며, 관절의 손상을 예방하기 위하여\n조기에 DMARD를 사용하는 것으로 치료 경향이 바뀌게 되\n었다.\n류마티스 관절염 치료의 궁극적 목표는 염증을 조절하여\n통증을 해소하고, 관절의 손상을 예방하거나 늦추어, 관절의\n기능을 유지하여 환자의 삶의 질을 향상시키는데 있다.\n류마티스 관절염 치료는 질병의 활성도를 평가하는 방법과\n나쁜 예후와 관련된 인자등이 밝혀지면서 치료의 개념이 과\n거에 비해 달라지고 있다. 특히 관절염의 발병기전에 근거한\n생물학적 제제의 개발과 새로운 항류마티스 약물의 개발로\n인해 과거 10년 전에 비해 관절 손상의 진행이 드디게 되고\n뼈손상이나 관절기능 소실로 인한 기능 장애의 빈도가 줄게\n되었다. 또한 조기에 류마티스 관절염을 진단하는 방법도 새\n롭게 도입되면서 초기부터 적극적인 치료를 하는 것이 환자\n의 좋은 예후를 나타낸다는 증거가 밝혀지고 있다.\n류마티스 관절염의 진행 정도 및 예후는 환자 개개인에\n따라 다양하므로 치료는 개별화되어야 한다. 어떤 환자는 초\n기에 장기간의 관해기에 들어가는 반면, 어떤 환자는 치료약\n제에 반응하지 않고 수개월 혹은 수년 내에 말기까지 진행\n하여 관절의 불구가 초래된다. 류마티스 관절염은 증상 발현\n－대한내과학회지: 제 79권 부록2 호 2010 －\n- S 456 -\n후 2년 이내에 대부분 골미란이 발생하는데, 일단 관절의 파\n괴가 진행하기 시작하면 병의 진행을 억제하기가 쉽지 않다.\n따라서 질병의 진행이 빠르고 심할 것으로 예상되는 환자들\n을 선별하여 조기에 강력한 치료를 시도하되 치료에 따르는\n부작용이 적은 치료제를 선택하는 것이 약물치료의 핵심이\n라고 할 수 있다.\n류마티스 관절염의 약물치료에 흔히 사용되는 약제는 비\n스테로이드 항염제, 글루코 코르티코이드, 항류마티스 약물,\n생물학적 제제등이다. 글루코코르티 코이드는 하루 10 mg\n미만의 용량을 필요한 최소용량으로 유지하면서 tapering할\n것을 권고하고 있으며 사용 시에는 골다공증에 대한 예방을\n고려할 것을 권고하고 있다. 항류마티스 약물 중 대표적 약\n제는 methotrexate (MTX)이며, 단독 요법, 다른 항류마티스\n약물과의 병합 요법, 생물학적 제제와의 병합요법 등으로 사\n용된다. MTX를 사용할 경우에는 시작 전에 부작용에 대한\n위험인자를 평가해야하며 유럽의 가이드라인에는 초기 시작\n용량을 10~15 mg weekly로 권고하지만 국내에서는 7.5~10\nmg weekly 용량으로 시작하고 임상 경과와 부작용, 순응도\n를 고려하여 2~4주 간격으로 5 mg씩 증량하여 15~20 mg (유\n럽에서는 30 mg)까지 사용할 수 있다. 류마티스 관절염 약물"
         ]
       },
       {
-        "heading": "Skin cancer is",
+        "heading": "치료의 핵심 약제는 methotrexate (MTX) 외에 생물학적 제제",
         "level": 2,
         "paragraphs": [
-          "A. the most common form of\ncancer in the United States.\nB. the second most common form\nof cancer in the United States.\nC. the rarest form of cancer in the\nUnited States."
+          "(biologic agents)이다. 생물학적 제제란 생물학적 기법을 이\n용하여 만든 유전자 재조합된 단백질 제제로, 염증성 사이토\n카인(proinflammatory cytokine)들의 기능을 차단하거나 항염\n사이토카인(anti-inflammatory cytokine)들의 기능을 증가시켜\n침범된 조직의 염증과 파괴를 억제하는 역할을 하는 약물이\n다. 류마티스관절염의 치료 약제 중 생물학적 제제는 1990년\n대 후반부터 methotrexate 와 병용 투여하여 하는것이 강조되\n고 있으며, 심한 환자이거나 만성 경과를 보이는 환자, 중증\n활성도를 보이는 환자에서 methotrexate 와 병용 투여할 경우\nmethotrexate 단독 투여에 비해 관절 파괴의 진행을 억제하거\n나 예방할 수 있다는 결과들이 보고되고 있다\n. 이러한 약물의\n가장 중요한 특징은 표적치료(targeted therapy)이다. 질병을\n유발하거나 악화시키는 병적인 물질을 찾아 표적으로 삼고\n그 활성을 선택적으로 억제하거나 차단하는 약물이다. 그 중\n에서 가장 많이 사용되고 있는 약물이 종양괴사인자 억제제\n(tumor necrosis factor inhibitors)이며 이외에도 IL-1을 표적으\n로 하는 anakinra, T세포 활성에 필요한 공동 자극인자인\nCD80/86과 T세포 표면의 CD28의 결합을 방해하는 abatacept,\nCD20양성 B 세포를 표적으로 하는 rituximab, IL-6를 표적으\n로 하는 tocilizumab 등이 있다. 국내에서는 2010년 10월 현\n재 종양괴사인자 억제제는 1차적으로 사용할 수 있는 생물\n학적제제이며, 이에 실패했거나 부작용으로 사용할 수 없는\n경우 rituximab을 2차적으로 사용할 수 있다. abatacept는 류\n마티스 관절염치료 약제로 식약청 허가를 받았으며 급여기\n준 마련이 진행 중에 있으며, tocilizumab은 임상 시험중이다.\n미국 류마티스 학회에서는 2002년 류마티스 관절염 환자의"
         ]
       },
       {
-        "heading": "There are",
+        "heading": "치료 지침을 발표한 이후 2008년 개정판을 발표하였으며 그",
         "level": 2,
         "paragraphs": [
-          "A. three main types of skin cancer.\nB. two main types of skin cancer.\nC. four main types of skin cancer."
+          "구성은 1) 생물학적 DMARD와 생물학적 DMARD 사용의 적\n응증 2) 생물학적 DMARD 사용에 있어 결핵의 선별검사 3)\n부작용의 감시 4) 임상 반응의 평가 5) 생물학적 DMARD의\n결정과정에서 비용과 환자 선호의 역할 등이 중심이 되었다.\n2008년 치료 지침에서는 1) 질병 기간을 6개월 미만은 짧은\n질병기간, 6개월에서 24\n개월은 중간, 24개월 이상은 긴 질병\n기간으로 분류하였고, 2) 질병 활성도는 DAS (disease activity\nscore) 28 점수를 기준으로 3.2 이하(≤ 3.2)는 낮음, 3.2 이상\n5.1 이하는 중등도, 5.1 이상(> 5.1)은 높음으로 분류하였다.\n3) 불량 예후인자로는 기능 제한(health assessment questionnaire,\nHAQ16), 관절외 질병소견(류마티스 결절, 이차성 쇼그렌 증\n후군, 혈관염, Felty 증후군, 폐 침범), 류마티스 인자 양성,\n항 CCP 항체 양성, 방사선학적 골미란 등으로 정의하였다.\n따라서 류마티스 관절염 환자의 치료 약제를 선택시 질병의\n이환기간, 질병활성도, 불량예후인자의 존재 유무에 따라 그\n기준을 삼도록 하고 있다.\n2010년에는 유럽 류마티스 학회에서도 치료지침을 발표\n하였는데 중요한 차이는 치료표적을 임상적 관해(clinical\nremission)로 설정했다는 것이다. 임상적 관해에 도달하지 못\n하면 낮은 질병활성도(low disease activity)를 유지하도록 약\n물치료를 3~6개월 간격으로 조절하도록 설정했다는 점이다.\n나쁜 예후인자로 고역가의 류마티스 인자, 항 CCP 항체양\n성, 높은 질병 활성도, 조기의 관절손상 존재를 선정하고 이\n러한 나쁜 예후인자를 가진 환자는 조기에 생물학적제제의\n사용을 권고하고 있다. 또한 류마티스 관절염 환자의 심혈관\n질환의 위험도가 당뇨병 환자의 위험도와 유사한 것으로 알\n려지면서 심혈관질환의 위험도를 평가하고 위험인자를 교정\n할것을 권하고 있다. 유럽 류마티스 학회에서 권하는 치료지\n침의 알고리즘을 살펴보면 Phase I, II, III로 구성되어 있다\n(그림 1). 류마티스 관절염으로 진단되면 일차적으로 MTX를\n부작용이나 금기사항이 없는 한 3~6개월 단독 혹은 글루코\n코티코이드 와 병용 사용하여 치료표적에 도달하도록 한다.\nMTX를 부작용이나 금기사항으로 사용할 수 없는 경우는\nsulfasalzine 또는 leflunomide, 금제제의 근육주사를 사용하여\n－박성환. 류마티스 관절염 치료의 가이드라인－\n- S 457 -\nFigure 1. 유럽 류마티스학회에서 권고하는 류마티스 관절염환자의 치료약제 선택에 대한 알고리즘"
         ]
       },
       {
-        "heading": "The most dangerous form",
+        "heading": "치료표적에 도달 하도록 하고 만일 실패하거나 부작용으로",
         "level": 2,
         "paragraphs": [
-          "of skin cancer is\nA. melanoma.\nB. squamous cell carcinoma.\nC. basal cell carcinoma."
+          "사용할 수 없는 경우 phase II를 적용한다. 나쁜 예후인자가\n존재하는 경우 우선적으로 항TNF제제 같은 생물학적제제를\n추가하고, 나쁜 예후인자가 없는 경우에는 sulfasalzine,\nleflunomide, 금제제, MTX 등의 항류마티스 약물을 단독 혹\n은 병용사용하며, 글루코코티코이드는 함께 사용할 수 있다.\n3~6개월내에 치료표적에 도달하지 못하거나 부작용으로 사\n용할 수 없다면 phase III를 적용한다. 즉 생물학적 제제중 다른\nTNF억제제로 교체투여하거나, TNF 억제제 대신 abatacept\nrituximab, tocilizumab 같은 다른 생물학적 DMARD 제제를\n항류마티스약물과 병용 투여하도록 권고하고 있다. 생물학\n적 제제의 사용시 주의할 점은 부작용에 대한 감시이다. 특히\n－대한내과학회지: 제 79권 부록2 호 2010 －\n- S 458 -\n잠복 결핵의 활성화나 새로운 결핵감염이 발생할 수 있으며\n이를 예방하기위해 결핵 스크리닝이 필요하다. 항 TNF-α와\n같은 생물학적 DMARD를 투여하기 전에 잠복 결핵에 대한\n결핵스크리닝 검사를 수행해야 한다. 잠복결핵에 대한 표준\n검사는 결핵피부반응검사로 국내에서는 피부경결(induration)\n이 10 mm 이상일 때 양성으로 해석하며 5~10 mm의 경우는\n진료하는 의사의 결정에 따라 양성유무를 판정하는 것으로\n한국 식약청의 가이드라인에는 규정하고 한다. QuantiFERON-TB\nGold test는 결핵피부반응검사와 같이 사용할 수 있는 좋은\n잠복 결핵 검사법이나 아직 그 예민도와 특이도에 대한 연\n구가 더 필요한 상태에 있다. 잠복 결핵 치료를 위해서는\n6~9개월 동안의 isoniazid 경구요법 또는 3개월간의 isoniazid\n와 rifampicin 복합 요법이 필요하며, 항 TNF-α 치료 1개월\n전부터 시작하는 것을 추천하고 있다.\n유럽이나 미국의 권고사항은 의료비용측면이 포함되어\n있어 임상 효과만을 근거로 제안하는 권고사항과는 다소 차\n이가 있을 수 있다.\n아직 국내 치료가이드라인은 발표되지 않았지만, 미국이\n나 유럽에 비해 유병율이 높은 잠복 결핵과 B형 간염 보균\n자의 빈도 등 우리나라의 진료환경과 임상 특징에 맞는 진료\n지침이 개발 중에 있다.\n결 론\n류마티스 관절염은 조기진단과 이에 따른 조기치료를 적\n극적으로 시행하는 것이 관절 파괴를 에방하는 데 가장 중\n요하다. 또한 나쁜 예후인자의 존재유무를 파악하고 진료시\n마다 질병 활성도를 평가하여 개개인에게 가장 적합한 맞춤\n치료제를 선택하며, 약물 사용에 따른 부작용 감시를 철저히\n하는 것이 요구된다. 이렇게 선택한 최적의 약물을 유지함으\n로서 임상적 관해에 도달하는 것이 류마티스 관절염 환자의\n삶의 질을 개선하고 생존율 증가에 도움이 될 것으로 생각\n한다."
         ]
       },
       {
-        "heading": "The most common type of",
+        "heading": "REFERENCES",
         "level": 2,
         "paragraphs": [
-          "skin cancer is\nA. melanoma\nB. squamous cell carcinoma\nC. basal cell carcinoma"
-        ]
-      },
-      {
-        "heading": "Men tend to develop",
-        "level": 2,
-        "paragraphs": [
-          "melanoma more often\nA. on the toes.\nB. on the arms and legs.\nC. on the trunk."
-        ]
-      },
-      {
-        "heading": "The most common sign of",
-        "level": 2,
-        "paragraphs": [
-          "skin cancer is\nA. a change on the skin.\nB. hives.\nC. itching."
-        ]
-      },
-      {
-        "heading": "If the cancer hasn’t",
-        "level": 2,
-        "paragraphs": [
-          "spread, the first choice for\ntherapy is usually\nA. immunotherapy.\nB. radiation therapy.\nC. surgery.\n8. Someday, cancer vaccines\nmight be used to\nA. prevent melanoma.\nB. prevent polio.\nC. treat melanoma.\nANSWERS\nThinkStock\nMP\nFeature : skin cancer\n10 Summer 2013 NIH MedlinePlus\nGenetics 101\nGenetics is the study of heredity, the process in which parents pass certain genes onto\ntheir children. A gene is a short piece of DNA—deoxyribonucleic acid , the hereditary\nmaterial in humans and almost all other organisms. There are about 30,000 genes in\neach cell of the human body. Together, these genes make up the blueprint for the hu\n-\nman body and how it works.\npDNA is a double helix\nformed by base pairs\nattached to a sugar-\nphosphate backbone.\nBase pairs\nAdenine Thymine\nCytosineGuanine\nSugar Phosphate\nbackbone\nThe Hereditary\nMaterial of Life\nA person’s appearance—height, hair color, skin color,\nand eye color—is determined by genes. Other charac -\nteristics affected by heredity include the likelihood of\ngetting certain diseases, mental abilities, and natural\ntalents.\nAn abnormal genetic trait passed down through fami -\nlies (inherited) may:\n■■ Have no effect on your health or well being—for example, it\nmay just involve a white patch of hair or an extended earlobe\n■■ Be of minor consequence—for example, color blindness\n■■ Have a dramatic effect on your quality or length of life\nFor most genetic disorders, genetic counseling is\nadvised. Many people may also want to seek prena -\ntal diagnosis if they plan to have children. The terms\nanomaly, abnormality, disorder, defect, disease, and\nsyndrome are not used consistently, and do not have\nprecise definitions.\nThinkStock\nFEATuRE : gENETICS 101\nwww.medlineplus.gov Summer 2013 11\nWhat is DNA?\nDNA, or deoxyribonucleic acid, is the hereditary mate -\nrial in humans and almost all other organisms. Nearly\nevery cell in a person’s body has the same DNA. Most\nDNA is located in the cell nucleus (where it is called\nnuclear DNA), but a small amount of DNA can also be\nfound in the mitochondria (where it is called mito\n-\nchondrial DNA or mtDNA).\nThe information in DNA is stored as a code made\nup of four chemical bases: adenine (A), guanine (G),\ncytosine (C), and thymine (T). Human DNA consists\nof about 3 billion bases, and more than 99 percent of\nthose bases are the same in all people. The order, or\nsequence, of these bases determines the information\navailable for building and maintaining an organism,\nsimilar to the way in which letters of the alphabet ap\n-\npear in a certain order to form words and sentences.\nDNA bases pair up with each other, A with T and C\nwith G, to form units called base pairs. Each base is\nalso attached to a sugar molecule and a phosphate\nmolecule. Together, a base, sugar, and phosphate are\ncalled a nucleotide. Nucleotides are arranged in two\nlong strands that form a spiral called a double helix.\nThe structure of the double helix is somewhat like a\nladder, with the base pairs forming the ladder’s rungs\nand the sugar and phosphate molecules forming the\nvertical sidepieces of the ladder .\nAn important property of DNA is that it can replicate,\nor make copies of itself. Each strand of DNA in the\ndouble helix can serve as a pattern for duplicating the\nsequence of bases. This is critical when cells divide\nbecause each new cell needs to have an exact copy of\nthe DNA present in the old cell.\nWhat is a gene?\nA gene is the basic physical and functional unit of\nheredity. Genes, which are made up of DNA, act as\ninstructions to make molecules called proteins. In\nhumans, genes vary in size from a few hundred DNA\nbases to more than 2 million bases. The Human Ge\n-\nWhat is gene therapy?\nGene therapy is an experimental technique that uses\ngenes to treat or prevent disease. In the future, this\ntechnique may allow doctors to treat a disorder by\ninserting a gene into a patient’s cells instead of using\ndrugs or surgery. Researchers are testing several",
-          "approaches to gene therapy, including:\n■■ Replacing a mutated gene that causes disease with a healthy\ncopy of the gene.\n■■ Inactivating, or “knocking out,” a mutated gene that is\nfunctioning improperly.\n■■ Introducing a new gene into the body to help fight a disease.\nAlthough gene therapy is a promising treatment\noption for a number of diseases (including inherited\ndisorders, some types of cancer, and certain viral infec -\ntions), the technique remains risky and is still under\nstudy to make sure that it will be safe and effective.\nGene therapy is currently only being tested for the\ntreatment of diseases that have no other cures.\nnome Project has estimated that humans have",
-          "between 20,000 and 25,000 genes.\nEvery person has two copies of each gene, one\ninherited from each parent. Most genes are the same\nin all people, but a small number of genes (less than\n1 percent of the total) are slightly different between\npeople. Alleles are forms of the same gene with small\ndifferences in their sequence of DNA bases. These\nsmall differences contribute to each person’s unique\nphysical features.\nThinkStock\nFeature: genetics 101\n12 Summer 2013 NIH MedlinePlus\nA recently developed educational\nwebsite about genetics—GeneEd.\nnlm.nih.gov—is helping teachers\ninform their students about genetic\ntopics in ways that are more inter\n-\nactive, up-to-date, and engaging.\nFor Kathryn Sander, a science\nteacher at Thomas S. Wootton\nHigh School in Rockville, Maryland,\nteaching her students about genet\n-\nics has always had its challenges.\n“With genetics, one of the dif -\nficulties is that it’s very abstract\nfor a lot of students, ” she says.\n“You can see organisms and\nbody systems, but when you are\ntalking about genetics, present\n-\ning it to students in a way that’s\nmore visual is some\n-\nthing they really need. ”\nThat’s one of the\nreasons that Sander\nis teaching genetics using\nGeneEd Web, a website\nthat helps educators teach\ngenetics topics more ef\n-\nfectively. The Division of\nSpecialized Information\nServices (SIS) of the Na\n-\ntional Library of Medicine,\nin collaboration with the\nNational Human Genome\nResearch Institute (NHGRI),\nteachers, and experts\nin genetics and genetic\ncounseling released the\nwebsite",
-          "in 2012.\nGeneEd is a safe and\nuseful resource for\nstudents and teachers\nin grades 9-12 to learn\ngenetics. Topics include\ncell biology, DNA, genes,\nchromosomes, and much\nmore. GeneEd also pro\n-\nvides lesson plans, genetic\neducational materials,\nprintable activity sheets,\nand other teaching\nresources for educators\nseeking to increase genetic and\ngenomic literacy.\n“When I first looked at GeneEd,\none of the things that struck me\nwas how up-to-date the informa\n-\ntion was, ” says Sander . “ A lot of the\ntopics we cover, there’s not a lot of\ninformation because it’s so new.\nThe fact that GeneEd had that\ninformation and had it in a way\nthe kids could understand really\nimpressed me. ”\nTeachers can use the site to intro\n-\nduce topics, supplement existing\nmaterials, and provide as a reliable\nsource to students conducting re\n-\nsearch. The site links to categories\nsuch as research articles, anima -\ntion, games, videos, interactive\ntutorials, and labs and experiments.\n3D images, illustrations, and text\nfrom the NHGRI Talking Glossary\n(www.genome.gov/glossary/index.\ncfm) help to enrich the user experi\n-\nence by providing vivid imagery to\nreinforce genetic concepts.\nGeneEd—A Genetics Educational Resource\npScience teacher Kathryn Sander often\nuses the GeneEd Web website as part of\nher lessons on genetics.\npStudent uses the GeneEd Web website\nas part of her lessons on genetics.\nPhotos: Shana Potash, National Library of Medicine\nKaren Gutzman, National Library of Medicine,\ncontributed to the article.\nwww.medlineplus.gov Summer 2013 13\nFind Out More\n✔✔ Genetics Home Reference: http://ghr.nlm.nih.gov/\n✔✔ GeneEd Web: http://geneed.nlm.nih.gov/\n✔✔ MedlinePlus offers a list of links to information about\ngenes and gene therapy. (www.nlm.nih.gov/medlineplus/\ngenesandgenetherapy.html)\n✔✔ The fact sheet Gene Therapy from the U.S. Departme",
-          "…(생략)"
+          "1) Scott DL. Rheumatoid arthritis. Lancet 376:1094-1108, 2010\n2) Aletaha D, et al. 2010 Rheumatoid arthritis classification criteria:\nan American College of Rheumatology/European League\nAgainst Rheumatism collaborative initiative. Arthritis Rheum\n62:2569-2581, 2010\n3) Avina-zuvieta J, et al. Risk of cardiovascular mortality in\npatients with rheumatoid arthritis: A meta-analysis of observational\nstudies. Arthritis rheumatism (arthritis care&research) 59;12:\n1690-1697, 2008\n4) Saag KG, et al. American College of Rheumatology 2008\nrecommendations for the use of nonbiologic and biologic\ndisease-modifying antirheumatic drugs in rheumatoid arthritis.\nArthritis Rheum 15;59:762-784, 2008\n5) Knevel R, et al. Current evidence for a strategic approach to\nthe management of rheumatoid arthritis with disease-modifying\nantirheumatic drugs: a systematic literature review informing\nthe EULAR recommendations for the management of rheumatoid\narthritis. Ann Rheum Dis 69:987-994, 2010\n6) Gorter SL, et al. Current evidence for the management of\nrheumatoid arthritis with glucocorticoids: a systematic literature\nreview informing the EULAR recommendations for the management\nof rheumatoid arthritis. Ann Rheum Dis 69:1010-1014, 2010\n7) Smolen JS, et al. EULAR recommendations for the management\nof rheumatoid arthritis with synthetic and biological disease-modifying\nantirheumatic drugs. Ann Rheum Dis 69:964-975, 2010\n8) Gaujoux-Viala C, et al. Current evidence for the management of\nrheumatoid arthritis with synthetic disease-modifying antirheumatic\ndrugs: a systematic literature review informing the EULAR\nrecommendations for the management of rheumatoid arthritis.\nAnn Rheum Dis 69:1004-1009, 2010\n9) Nurmohamed MT. cardiovascular risk in rheumatoid arthritis.\nAutoimmunity reviews 8:663-669, 2009\n10) Kaplan MJ. Cardiovascular complic ations of rheumatoid\narthritis: assessment, prevention, and treatment. Rheum Dis\nClin N AM 36:405-426, 2010\n11) Visser K, et al. Multinational evidence -based recommendations\nfor the use of methotrexate in rheumatic disorders with a focus\non rheumatoid arthritis; inte grating systemat ic literature\nresearch and expert opinion of a broad international panel of\nrheumatologists in the 3E initiative. Ann Rheum Dis 68:\n1086-1093, 2009\n12) Peters MJ, et al. EULAR evidence-based recommendations for\ncardiovascular risk management in patients with rheumatoid\narthritis and other forms of inflammatory arthritis.Ann Rheum\nDis 69:325-331, 2010\n13) Gorter SL, et al. Current evidence for the management of\nrheumatoid arthritis with glucocorticoids: a systematic literature\nreview informing the EULAR recommendations for the\nmanagement of rheumatoid arthritis. Ann Rheum Dis\n69:1010-1014, 2010"
         ]
       }
     ]
   },
-  "_clean_pass": "2.1.0",
-  "_cleaned_at": "2026-05-03T06:07:59Z",
+  "_clean_pass": "2.2.0",
+  "_cleaned_at": "2026-05-03T09:58:52Z",
   "_clean_stats": {
-    "hyphens_joined": 2,
+    "hyphens_joined": 0,
     "boilerplate_stripped": 0,
-    "ref_lines_dropped": 0,
-    "paragraphs_before": 19,
-    "paragraphs_after": 80,
-    "chars_before": 16563,
-    "chars_after": 16490
+    "ref_lines_dropped": 13,
+    "paragraphs_before": 5,
+    "paragraphs_after": 5,
+    "chars_before": 9192,
+    "chars_after": 8429,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 1,
+    "garbled_paragraphs_dropped": 0
   },
+  "tier": 1,
+  "is_embed": false,
   "pdf_url": "/static/assets/KR_RH02/MedlinePlusSummer_web.pdf",
   "section_anchors": [
     {
@@ -275,15 +153,56 @@
       "match_score": 1.0
     }
   ],
-  "recommendations": [],
+  "recommendations": [
+    {
+      "class": null,
+      "grade": null,
+      "text": "5~10 mg weekly 용량으로 시작하고 임상 경과와 부작용, 순응도 를 고려하여 2~4 주 간격으로 5 mg 씩 증량하여 15~20 mg (유 럽에서는 30 mg)까지 사용할 수 있다.",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "국내에서는 2010 년 10 월 현 재 종양괴사인자 억제제는 1 차적으로 사용할 수 있는 생물 학적제제이며, 이에 실패했거나 부작용으로 사용할 수 없는 경우 rituximab 을 2 차적으로 사용할 수 있다.",
+      "section": "치료의 핵심 약제는 methotrexate (MTX) 외에 생물학적 제제",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "사용할 수 없는 경우 phase II 를 적용한다.",
+      "section": "치료표적에 도달 하도록 하고 만일 실패하거나 부작용으로",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "leflunomide, 금제제, MTX 등의 항류마티스 약물을 단독 혹 은 병용사용하며, 글루코코티코이드는 함께 사용할 수 있다.",
+      "section": "치료표적에 도달 하도록 하고 만일 실패하거나 부작용으로",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "3~6 개월내에 치료표적에 도달하지 못하거나 부작용으로 사 용할 수 없다면 phase III 를 적용한다.",
+      "section": "치료표적에 도달 하도록 하고 만일 실패하거나 부작용으로",
+      "page": null
+    }
+  ],
   "quick_ref": {
-    "top_recs": [],
-    "drugs": [],
-    "scores": [
-      "Wells Score"
-    ]
-  },
-  "_audit_decision": "both-wrong",
-  "_audit_reason": "현재=MedlinePlus Summer 2013 Skin Cancer 매거진(완전 무관). 추천=kjm-96-3-225-suppl2 (RA 권고 evidence 등급 supplementary 1쪽). 대한류마티스학회 RA 치료지침 본문 부재. legal-counsel + content-curator 재수집 필요",
-  "_re_ingested_at": "2026-05-03-medium-pass"
+    "top_recs": [
+      {
+        "class": null,
+        "grade": null,
+        "text": "사용할 수 없는 경우 phase II 를 적용한다.",
+        "section": "치료표적에 도달 하도록 하고 만일 실패하거나 부작용으로"
+      }
+    ],
+    "drugs": [
+      "아스피린",
+      "코르티코스테로이드"
+    ],
+    "scores": []
+  }
 }
