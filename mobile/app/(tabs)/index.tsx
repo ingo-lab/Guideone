@@ -50,8 +50,9 @@ function useGreeting() {
   }, [lang]);
 }
 
-// Round 31 — segment-aware quick actions. Student/intern get 학습/준비 우선,
+// Round 44 — segment-aware quick actions. Student/intern get 학습/준비 우선,
 // resident/fellow는 specialty 가이드라인 + 보험 우선, attending은 알림+연구.
+// Round 44: 'symptom' action added — routes to /match/symptom for section-level matching.
 function quickActionsForSegment(segment: string | undefined, lang: 'ko' | 'en') {
   const COMMON = {
     search: { emoji: '🩺', label: t(lang, 'qa.search'), sub: t(lang, 'qa.search.sub'), href: '/search' },
@@ -64,18 +65,19 @@ function quickActionsForSegment(segment: string | undefined, lang: 'ko' | 'en') 
     updates: { emoji: '🔔', label: t(lang, 'qa.updates'), sub: lang === 'en' ? 'Society updates' : '학회별 변경', href: '/updates' },
     learn: { emoji: '📚', label: t(lang, 'qa.learn'), sub: 'Flashcard', href: '/(tabs)/learn' },
     guidelines: { emoji: '📖', label: t(lang, 'qa.guidelines'), sub: lang === 'en' ? 'Related' : '관련 가이드', href: '/(tabs)/guidelines' },
+    symptom: { emoji: '🔎', label: lang === 'en' ? 'Symptom Search' : '증상으로 검색', sub: lang === 'en' ? 'Section match' : '가이드라인 섹션', href: '/match/symptom' },
   } as const;
   if (segment === 'student') {
-    return [COMMON.search, COMMON.learn, COMMON.calc, COMMON.prepare, COMMON.notes, COMMON.community];
+    return [COMMON.search, COMMON.symptom, COMMON.learn, COMMON.calc, COMMON.notes, COMMON.community];
   }
   if (segment === 'intern') {
-    return [COMMON.search, COMMON.prepare, COMMON.calc, COMMON.notes, COMMON.community, COMMON.insurance];
+    return [COMMON.search, COMMON.symptom, COMMON.calc, COMMON.notes, COMMON.community, COMMON.insurance];
   }
   if (segment === 'attending' || segment === 'fellow' || segment === 'researcher') {
-    return [COMMON.search, COMMON.guidelines, COMMON.research, COMMON.updates, COMMON.notes, COMMON.community];
+    return [COMMON.search, COMMON.symptom, COMMON.guidelines, COMMON.research, COMMON.notes, COMMON.community];
   }
   // r1/r2/r3/r4 default — specialty 가이드라인 + 보험 + 메모
-  return [COMMON.search, COMMON.guidelines, COMMON.insurance, COMMON.calc, COMMON.notes, COMMON.community];
+  return [COMMON.search, COMMON.symptom, COMMON.guidelines, COMMON.insurance, COMMON.notes, COMMON.community];
 }
 
 const PEER_TRENDING = [

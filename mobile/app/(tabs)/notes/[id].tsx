@@ -5,6 +5,7 @@ import {
   ChevronLeft,
   Link2,
   Save,
+  Search,
   Trash2,
 } from 'lucide-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -21,6 +22,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { looksLikePhi, useCaseNotesStore, type CaseLink } from '@/stores/caseNotes';
 import type { CalcInsertPayload } from '@/ui/molecules/CalcCompactRunner';
 import { CalcPickerSheet } from '@/ui/molecules/CalcPickerSheet';
+import { SymptomSearchSheet, type AttachPayload } from '@/ui/molecules/SymptomSearchSheet';
 
 const SPECIALTY_OPTS = [
   '내과', '순환기', '호흡기', '신장', '내분비', '감염', '소화기', '혈액종양',
@@ -40,6 +42,7 @@ export default function NoteDetailScreen() {
   const [body, setBody] = useState('');
   const [dirty, setDirty] = useState(false);
   const [calcSheetOpen, setCalcSheetOpen] = useState(false);
+  const [symptomSheetOpen, setSymptomSheetOpen] = useState(false);
   // Track cursor position for insertion at cursor
   const cursorPosRef = useRef<{ start: number; end: number }>({ start: 0, end: 0 });
 
@@ -86,6 +89,27 @@ export default function NoteDetailScreen() {
       setter(v);
       setDirty(true);
     };
+  }
+
+  function insertSymptomAttachment(payload: AttachPayload) {
+    // Insert citation text at cursor position
+    const cursor = cursorPosRef.current;
+    const before = body.slice(0, cursor.start);
+    const after = body.slice(cursor.end);
+    const next = before + payload.citationText + after;
+    onChange(setBody)(next);
+    cursorPosRef.current = {
+      start: cursor.start + payload.citationText.length,
+      end: cursor.start + payload.citationText.length,
+    };
+
+    // Add links (dedupe happens in addLink)
+    if (id) {
+      for (const link of payload.links) {
+        useCaseNotesStore.getState().addLink(id, link);
+      }
+    }
+    setSymptomSheetOpen(false);
   }
 
   function insertCalcResult(payload: CalcInsertPayload) {
@@ -243,16 +267,29 @@ export default function NoteDetailScreen() {
               <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase">
                 메모
               </Text>
-              {/* Calculator launcher toolbar button */}
-              <Pressable
-                onPress={() => setCalcSheetOpen(true)}
-                accessibilityRole="button"
-                accessibilityLabel="계산기 삽입"
-                className="flex-row items-center px-2.5 py-1.5 rounded-full bg-bg-secondary active:opacity-70"
-              >
-                <Calculator size={13} color="#4E5968" strokeWidth={2.4} />
-                <Text className="text-fg-secondary text-2xs font-extrabold ml-1">계산기</Text>
-              </Pressable>
+              {/* Toolbar buttons row */}
+              <View className="flex-row items-center gap-2">
+                {/* Symptom search launcher */}
+                <Pressable
+                  onPress={() => setSymptomSheetOpen(true)}
+                  accessibilityRole="button"
+                  accessibilityLabel="증상으로 가이드라인 찾기"
+                  className="flex-row items-center px-2.5 py-1.5 rounded-full bg-accent-50 border border-accent-200 active:opacity-70"
+                >
+                  <Search size={13} color="#0F7575" strokeWidth={2.4} />
+                  <Text className="text-accent-700 text-2xs font-extrabold ml-1">가이드라인 찾기</Text>
+                </Pressable>
+                {/* Calculator launcher toolbar button */}
+                <Pressable
+                  onPress={() => setCalcSheetOpen(true)}
+                  accessibilityRole="button"
+                  accessibilityLabel="계산기 삽입"
+                  className="flex-row items-center px-2.5 py-1.5 rounded-full bg-bg-secondary active:opacity-70"
+                >
+                  <Calculator size={13} color="#4E5968" strokeWidth={2.4} />
+                  <Text className="text-fg-secondary text-2xs font-extrabold ml-1">계산기</Text>
+                </Pressable>
+              </View>
             </View>
             <TextInput
               value={body}
@@ -322,6 +359,14 @@ Plan: ...
         visible={calcSheetOpen}
         onClose={() => setCalcSheetOpen(false)}
         onInsert={insertCalcResult}
+      />
+
+      {/* Symptom search sheet */}
+      <SymptomSearchSheet
+        visible={symptomSheetOpen}
+        memoBody={body}
+        onAttach={insertSymptomAttachment}
+        onClose={() => setSymptomSheetOpen(false)}
       />
     </View>
   );
