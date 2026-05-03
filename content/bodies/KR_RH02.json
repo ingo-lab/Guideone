@@ -275,5 +275,12 @@
       "match_score": 1.0
     }
   ],
-  "recommendations": []
+  "recommendations": [],
+  "quick_ref": {
+    "top_recs": [],
+    "drugs": [],
+    "scores": [
+      "Wells Score"
+    ]
+  }
 }

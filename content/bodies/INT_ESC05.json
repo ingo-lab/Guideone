@@ -65,5 +65,19 @@
     }
   ],
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "recommendations": [],
+  "quick_ref": {
+    "top_recs": [],
+    "drugs": [
+      "아스피린",
+      "아픽사반",
+      "리바록사반",
+      "다비가트란",
+      "NOAC"
+    ],
+    "scores": [
+      "PCSK9"
+    ]
+  }
 }

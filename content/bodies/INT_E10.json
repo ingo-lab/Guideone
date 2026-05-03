@@ -1221,5 +1221,53 @@
       "match_score": 1.0
     }
   ],
-  "_re_ingested_at": "2026-05-03"
+  "_re_ingested_at": "2026-05-03",
+  "recommendations": [
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "of evidence to make a grade 1 or 2 recommendation, in",
+      "section": "CITATION",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "This protocolized strategy, consisting of ﬂuids, vasoactive medication, and blood transfusions targeting physiological parameters, is recommended by many experts for the",
+      "section": "PROTOCOLIZED HEMODYNAMIC MANAGEMENT",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "mixed results and are not recommended at present.",
+      "section": "AMPHOTERICIN B NEPHROTOXICITY",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "strong",
+        "grade": null,
+        "text": "of evidence to make a grade 1 or 2 recommendation, in",
+        "section": "CITATION"
+      },
+      {
+        "class": "against",
+        "grade": null,
+        "text": "mixed results and are not recommended at present.",
+        "section": "AMPHOTERICIN B NEPHROTOXICITY"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "Wells Score",
+      "APACHE",
+      "eGFR",
+      "KDIGO",
+      "RIFLE",
+      "BMI"
+    ]
+  }
 }

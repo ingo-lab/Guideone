@@ -23,8 +23,10 @@ import { useResponsive } from '@/lib/useResponsive';
 import { useSettingsStore, type BodyViewMode } from '@/stores/settings';
 import { PdfViewer, PdfLicenseBlocked } from './PdfViewer';
 
+import { AiSummaryCard } from './AiSummaryCard';
 import { HighlightedText } from './HighlightedText';
 import { InGuidelineSearch } from './InGuidelineSearch';
+import { QuickReferenceCard } from './QuickReferenceCard';
 import { RecommendationsSummary } from './RecommendationsSummary';
 import { SectionTOC } from './SectionTOC';
 
@@ -50,6 +52,19 @@ interface Props {
     showInapp: string;
     showExternal: string;
   };
+  /**
+   * Pattern G — Quick Reference Card navigation callbacks.
+   * When provided, a QuickReferenceCard is rendered at the top of the Tier 1
+   * body shell (below hero, above 3-mode toggle) for 5-second lookup.
+   */
+  quickRefNav?: {
+    onNavigateToCards: () => void;
+    onNavigateToCalc: () => void;
+    onNavigateToInsurance: () => void;
+    onScrollToBody: () => void;
+    /** Count of curated Cards tab cards linked to this guideline */
+    relatedCardCount?: number;
+  };
 }
 
 /**
@@ -67,7 +82,7 @@ interface Props {
  * On native (RN), we render a CTA tile instead of an iframe (RN web-view
  * dependency would balloon the bundle on web). Tap → Linking.openURL.
  */
-export function GuidelineReader({ guidelineId, fallbackUrl, copy, readingFontScale = 1.0 }: Props) {
+export function GuidelineReader({ guidelineId, fallbackUrl, copy, readingFontScale = 1.0, quickRefNav }: Props) {
   const bodyQ = useQuery({
     queryKey: ['guideline-body', guidelineId],
     queryFn: ({ signal }) => fetchGuidelineBody(guidelineId, signal),
@@ -142,6 +157,7 @@ export function GuidelineReader({ guidelineId, fallbackUrl, copy, readingFontSca
         officialUrl={data.official_url}
         copy={copy}
         readingFontScale={readingFontScale}
+        quickRefNav={quickRefNav}
       />
     );
   }
@@ -272,16 +288,20 @@ function BodyShell({
   officialUrl,
   copy,
   readingFontScale,
+  quickRefNav,
 }: {
   body: GuidelineBodyDoc;
   guidelineId: string;
   officialUrl?: string;
   copy: Props['copy'];
   readingFontScale: number;
+  quickRefNav?: Props['quickRefNav'];
 }) {
   const { isWide } = useResponsive();
   const persistedMode = useSettingsStore((s) => s.bodyViewMode);
   const setPersistedMode = useSettingsStore((s) => s.setBodyViewMode);
+  // Pattern E — AI summary opt-in flag.
+  const aiSummaryEnabled = useSettingsStore((s) => s.aiSummaryEnabled);
 
   // Lifted query: shared by InGuidelineSearch + BodySections
   const [query, setQuery] = useState('');
@@ -394,6 +414,20 @@ function BodyShell({
 
   return (
     <View>
+      {/* ── Pattern G: Quick Reference Card (above mode toggle) ──── */}
+      {quickRefNav ? (
+        <QuickReferenceCard
+          guidelineId={guidelineId}
+          recommendations={body.recommendations ?? []}
+          quickRef={body.quick_ref}
+          relatedCardCount={quickRefNav.relatedCardCount ?? 0}
+          onNavigateToCards={quickRefNav.onNavigateToCards}
+          onNavigateToCalc={quickRefNav.onNavigateToCalc}
+          onNavigateToInsurance={quickRefNav.onNavigateToInsurance}
+          onScrollToBody={quickRefNav.onScrollToBody}
+        />
+      ) : null}
+
       {/* ── View mode toggle ─────────────────────────────────────── */}
       {hasPdf ? (
         <View className="flex-row items-center mb-3">
@@ -444,6 +478,11 @@ function BodyShell({
       {/* ── Pattern A: Recommendations summary (Tier 1 only) ─────── */}
       {body.recommendations && body.recommendations.length > 0 ? (
         <RecommendationsSummary recommendations={body.recommendations} />
+      ) : null}
+
+      {/* ── Pattern E: AI Summary (opt-in via aiSummaryEnabled flag) ── */}
+      {aiSummaryEnabled && body.sections.length > 0 ? (
+        <AiSummaryCard guidelineId={guidelineId} body={body} />
       ) : null}
 
       {/* ── Content area ─────────────────────────────────────────── */}

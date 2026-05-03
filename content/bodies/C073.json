@@ -159,5 +159,26 @@
     }
   ],
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "recommendations": [
+    {
+      "class": null,
+      "grade": null,
+      "text": "(LDCT) screening is recommended annually.",
+      "section": "mm up to 8 mm",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": null,
+        "grade": null,
+        "text": "(LDCT) screening is recommended annually.",
+        "section": "mm up to 8 mm"
+      }
+    ],
+    "drugs": [],
+    "scores": []
+  }
 }

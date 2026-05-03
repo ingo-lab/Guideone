@@ -487,5 +487,57 @@
       "match_score": 1.0
     }
   ],
-  "_re_ingested_at": "2026-05-03"
+  "_re_ingested_at": "2026-05-03",
+  "recommendations": [
+    {
+      "class": "I",
+      "grade": null,
+      "text": "ә੄ ੿੄৬ ಴ӝ2) Class I, ੉੊੉ ೣ(should be performed).",
+      "section": "참고문헌",
+      "page": null
+    },
+    {
+      "class": "IIa",
+      "grade": null,
+      "text": "Class IIa, ੉੊੉ ׮ࠁ ਺(reasonable to perform).",
+      "section": "참고문헌",
+      "page": null
+    },
+    {
+      "class": "IIb",
+      "grade": null,
+      "text": "Class IIb, ੉੊੉ ೧৬ эѢա ਺(may be considered).",
+      "section": "참고문헌",
+      "page": null
+    },
+    {
+      "class": "III",
+      "grade": null,
+      "text": "Class III, ੉੊੉ হѢա ೧о ೣ(no benefit or harmful).",
+      "section": "참고문헌",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "I",
+        "grade": null,
+        "text": "ә੄ ੿੄৬ ಴ӝ2) Class I, ੉੊੉ ೣ(should be performed).",
+        "section": "참고문헌"
+      },
+      {
+        "class": "IIa",
+        "grade": null,
+        "text": "Class IIa, ੉੊੉ ׮ࠁ ਺(reasonable to perform).",
+        "section": "참고문헌"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "Wells Score",
+      "eGFR",
+      "KDIGO"
+    ]
+  }
 }

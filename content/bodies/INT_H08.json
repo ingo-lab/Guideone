@@ -151,5 +151,25 @@
       "section": "Other ITP therapies",
       "page": null
     }
-  ]
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "strong",
+        "grade": null,
+        "text": "STRONG Recommendation (“The panel recommends…”)",
+        "section": "Other ITP therapies"
+      },
+      {
+        "class": "conditional",
+        "grade": null,
+        "text": "CONDITIONAL Recommendation (“The panel suggests…”)",
+        "section": "Other ITP therapies"
+      }
+    ],
+    "drugs": [
+      "코르티코스테로이드"
+    ],
+    "scores": []
+  }
 }

@@ -215,5 +215,14 @@
     }
   ],
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "recommendations": [],
+  "quick_ref": {
+    "top_recs": [],
+    "drugs": [],
+    "scores": [
+      "SOFA",
+      "APACHE"
+    ]
+  }
 }

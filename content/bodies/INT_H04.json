@@ -110,5 +110,18 @@
       "match_score": 0.0
     }
   ],
-  "_re_ingested_at": "2026-05-03"
+  "_re_ingested_at": "2026-05-03",
+  "recommendations": [],
+  "quick_ref": {
+    "top_recs": [],
+    "drugs": [
+      "아스피린",
+      "와파린",
+      "NOAC",
+      "헤파린"
+    ],
+    "scores": [
+      "Wells Score"
+    ]
+  }
 }

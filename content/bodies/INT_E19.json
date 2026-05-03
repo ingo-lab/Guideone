@@ -1216,5 +1216,66 @@
       "match_score": 1.0
     }
   ],
-  "_re_ingested_at": "2026-05-03"
+  "_re_ingested_at": "2026-05-03",
+  "recommendations": [
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "to make a grade 1 or 2 recommendation, in general, there",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "rejection (Banff grade 1A or higher) varies from 13% to",
+      "section": "Kidney Allograft Biopsy",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "have not recommended screening beyond the ﬁrst year after transplant, an international consensus conference suggested continued annual screening for patients between",
+      "section": "Viral Diseases",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "Initiation of screening for cervical cancer is recommended",
+      "section": "Non-Skin Malignancies",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "and/or nonsteroidal anti-inﬂammatory agents are recommended as ﬁrst-line agents for gout (824).",
+      "section": "Hyperuricemia and Gout",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "strong",
+        "grade": null,
+        "text": "rejection (Banff grade 1A or higher) varies from 13% to",
+        "section": "Kidney Allograft Biopsy"
+      },
+      {
+        "class": "against",
+        "grade": null,
+        "text": "have not recommended screening beyond the ﬁrst year after transplant, an international consensus conference suggested continued annual screening for patients between",
+        "section": "Viral Diseases"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "Wells Score",
+      "eGFR",
+      "KDIGO",
+      "BMI",
+      "HbA1c"
+    ]
+  }
 }

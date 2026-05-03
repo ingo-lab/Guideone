@@ -742,5 +742,142 @@
     }
   ],
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "recommendations": [
+    {
+      "class": "against",
+      "grade": null,
+      "text": "• Limitations of Use: Use of XELJANZ/XELJANZ XR in combination with biologic DMARDs or potent immunosuppressants such as azathioprine and cyclosporine is not recommended.",
+      "section": "AND THROMBOSIS",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "• Limitations of Use: Use of XELJANZ in combination with biological therapies f or UC or with potent immunosuppressants such as azathioprine and cyclosporine is not recommended.",
+      "section": "AND THROMBOSIS",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "• Use of XELJANZ/XELJANZ XR in patients with severe hepatic impairment is not recommended in any patient population.",
+      "section": "AND THROMBOSIS",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "• Limitations of Use: Use of XELJANZ/XELJANZ XR in combination with biologic DMARDs or with potent immunosuppressants such as azathioprine and cyclosporine is not recommended.",
+      "section": "THROMBOSIS",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "• Limitations of Use: Use of XELJANZ in combination with biological therapies for UC or with potent immunosuppressants such as azathioprine and cyclosporine is not recommended.",
+      "section": "THROMBOSIS",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "• Dose interruption is recommended for management of lymphopenia, neutropenia, and anemia [see Warnings and Precautions (5.",
+      "section": "THROMBOSIS",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "not recommended in patients after",
+      "section": "XELJANZ XE LJANZ XR",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "* Use of XELJANZ/XELJANZ XR in patients with severe hepatic impairment is not recommended.",
+      "section": "XELJANZ XE LJANZ XR",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "If a dose was taken before the dialysis procedure, supplemental doses are not recommended in patients after dialysis.",
+      "section": "XELJANZ XE LJANZ XR",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "*Use in patients with severe hepatic impairment is not recommended.",
+      "section": "XELJANZ XE LJANZ XR",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "Discontinuation and monitoring criteria for lymphopenia are recommended [see Dosage and",
+      "section": "XELJANZ XE LJANZ XR (continued 2)",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "physician with expertise in the treatment of tuberculosis is recommended to aid in the decision",
+      "section": "XELJANZ XE LJANZ XR (continued 2)",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "daily or XELJANZ XR 22 mg once daily is not recommended for the treatment of PsA [see",
+      "section": "XELJANZ",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "Intervention Dosage adjustment of XELJANZ/XELJANZ XR is recommended",
+      "section": "XELJANZ (continued 2)",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "response Intervention Coadministration with XELJANZ/ XELJANZ XR is not recommended",
+      "section": "XELJANZ (continued 2)",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "Intervention Coadministration with XELJANZ/XELJANZ XR is not recommended",
+      "section": "XELJANZ (continued 2)",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "Dose adjustment is recommended in ESRD",
+      "section": "XELJANZ XR",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "against",
+        "grade": null,
+        "text": "not recommended in patients after",
+        "section": "XELJANZ XE LJANZ XR"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "Wells Score",
+      "HAQ",
+      "CRP"
+    ]
+  }
 }

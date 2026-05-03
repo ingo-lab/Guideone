@@ -295,5 +295,29 @@
     }
   ],
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "recommendations": [
+    {
+      "class": "against",
+      "grade": null,
+      "text": "ine is not recommended, as it results in a 15-fold increasein",
+      "section": "HCV NA",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "against",
+        "grade": null,
+        "text": "ine is not recommended, as it results in a 15-fold increasein",
+        "section": "HCV NA"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "Wells Score",
+      "KDIGO"
+    ]
+  }
 }

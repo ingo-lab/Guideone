@@ -1356,5 +1356,164 @@
       "match_score": 1.0
     }
   ],
-  "_re_ingested_at": "2026-05-03"
+  "_re_ingested_at": "2026-05-03",
+  "recommendations": [
+    {
+      "class": "III",
+      "grade": null,
+      "text": "Functional Class III/IV heart disease [severe CAD;",
+      "section": "CARDIAC DISEASE",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "strong recommendations; they should not be interpreted as",
+      "section": "Neurologic disease ADPKD",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": "B",
+      "text": "(Grade B level of evidence).",
+      "section": "RATIONALE",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "Screening is recommended for high-risk smokers",
+      "section": "BACKGROUND",
+      "page": null
+    },
+    {
+      "class": "III",
+      "grade": null,
+      "text": "7% have class III obesity",
+      "section": "OBESITY",
+      "page": null
+    },
+    {
+      "class": "II",
+      "grade": null,
+      "text": "particularly those with class II or class III obesity (BMI ≥",
+      "section": "OBESITY",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "immunization is recommended.",
+      "section": "BACKGROUND",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "• Biennial mammography is recommended for women age 50 and",
+      "section": "MALIGNANCY",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "• As per general population363 Colorectal • Biennial fecal immunochemical testing (FIT) is recommended for all people age 50 years and above.",
+      "section": "MALIGNANCY",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "4) Cervical • Papanicolaou (Pap) test is recommended for women starting at the age of 21 and screening should be done every 3 years.",
+      "section": "MALIGNANCY",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "• As per general population Lung • Routine screening for lung cancer using chest radiography and low-dose computed tomography (LDCT) is not recommended for average risk individuals",
+      "section": "MALIGNANCY",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "• As per general population Kidney • Routine screening for renal cell cancer is not recommended for average risk individuals",
+      "section": "MALIGNANCY",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "2) Bladder • Routine screening for bladder cancer is not recommended for average risk individuals",
+      "section": "MALIGNANCY",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "To better define the cause, type, extent and prognosis of peripheral neuropathy, consultation by a neurologist is recommended.",
+      "section": "NEUROLOGIC DISEASE",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "transplantation is recommended.",
+      "section": "DISEASE",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "screening and it is therefore not recommended (Summary",
+      "section": "HEMATOLOGIC DISORDERS",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": "A",
+      "text": "evaluation (Grade A) and that parathyroidectomy should",
+      "section": "BONE AND MINERAL METABOLISM",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": "B",
+      "text": "be considered for those who have failed medical management or have severe, persistent complications of hyperparathyroidism (Grade B).",
+      "section": "BONE AND MINERAL METABOLISM",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "interval sensitizing events is recommended in all patients",
+      "section": "IMMUNOLOGICAL ASSESSMENT",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "strong",
+        "grade": null,
+        "text": "strong recommendations; they should not be interpreted as",
+        "section": "Neurologic disease ADPKD"
+      },
+      {
+        "class": "III",
+        "grade": null,
+        "text": "7% have class III obesity",
+        "section": "OBESITY"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "Wells Score",
+      "NYHA",
+      "eGFR",
+      "KDIGO",
+      "BMI"
+    ]
+  }
 }

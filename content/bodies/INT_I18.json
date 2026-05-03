@@ -55,5 +55,35 @@
     }
   ],
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "recommendations": [
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "Strong recommendation,",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "wait-and-watch approach is recommended.",
+      "section": "본문",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "strong",
+        "grade": null,
+        "text": "Strong recommendation,",
+        "section": "본문"
+      }
+    ],
+    "drugs": [
+      "항생제"
+    ],
+    "scores": []
+  }
 }

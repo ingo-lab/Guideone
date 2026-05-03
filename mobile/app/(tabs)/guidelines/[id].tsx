@@ -31,7 +31,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { fetchGuidelinesIndex, type GuidelineIndexEntry } from '@/lib/api';
+import { fetchGuidelinesIndex, fetchCards, type GuidelineIndexEntry } from '@/lib/api';
 import {
   clinicalTrialsUrl,
   koreaMedUrl,
@@ -176,6 +176,18 @@ export default function GuidelineDetailScreen() {
     queryKey: ['guidelines-index'],
     queryFn: fetchGuidelinesIndex,
   });
+
+  // Pattern G — fetch cards to compute relatedCardCount for this guideline
+  const cardsQ = useQuery({
+    queryKey: ['cards'],
+    queryFn: fetchCards,
+    staleTime: 10 * 60_000,
+  });
+
+  const relatedCardCount = useMemo(() => {
+    if (!id || !cardsQ.data) return 0;
+    return cardsQ.data.cards.filter((c) => c.guideline_id === id).length;
+  }, [cardsQ.data, id]);
 
   const isSubscribed = useNotificationsStore((s) => (id ? s.isSubscribed(id) : false));
   const toggleSubscription = useNotificationsStore((s) => s.toggle);
@@ -419,6 +431,14 @@ export default function GuidelineDetailScreen() {
                 showInapp: t.readerShowInapp,
                 showExternal: t.readerShowExternal,
               }}
+              quickRefNav={!isReading ? {
+                relatedCardCount,
+                onNavigateToCards: () => router.push('/(tabs)/cards' as never),
+                onNavigateToCalc: () => router.push('/(tabs)/explore' as never),
+                onNavigateToInsurance: () => router.push('/(tabs)/insurance' as never),
+                // Body is already visible — no-op; future: scroll to section
+                onScrollToBody: () => undefined,
+              } : undefined}
             />
           </View>
 

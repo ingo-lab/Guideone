@@ -115,5 +115,31 @@
     }
   ],
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "recommendations": [
+    {
+      "class": null,
+      "grade": null,
+      "text": "• p53, Rb, ATRX, and DAXX are recommended in the distinction of well-differentiated NET G3 from PD-NEC Ki-67 proliferation index (proliferation index >20% is implied for high grade NEN either welldiff…",
+      "section": "TABLES",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": null,
+        "grade": null,
+        "text": "• p53, Rb, ATRX, and DAXX are recommended in the distinction of well-differentiated NET G3 from PD-NEC Ki-67 proliferation index (proliferation index >20% is implied for high grade NEN either welldiff…",
+        "section": "TABLES"
+      }
+    ],
+    "drugs": [
+      "인슐린"
+    ],
+    "scores": [
+      "Wells Score",
+      "HbA1c"
+    ]
+  }
 }

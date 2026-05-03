@@ -185,5 +185,17 @@
       "section": "Pregnancy intention",
       "page": null
     }
-  ]
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": null,
+        "grade": null,
+        "text": "HPV vaccination is recommended through age 26 years for",
+        "section": "Pregnancy intention"
+      }
+    ],
+    "drugs": [],
+    "scores": []
+  }
 }

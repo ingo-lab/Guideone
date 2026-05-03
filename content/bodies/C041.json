@@ -514,5 +514,17 @@
       "section": "소견 기술",
       "page": null
     }
-  ]
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": null,
+        "grade": null,
+        "text": "계획된 치료 과정 중 반응을 평가하여 치료방침 변경 여부 결정을 위해 시행한다.",
+        "section": "치료 효과 판정 시"
+      }
+    ],
+    "drugs": [],
+    "scores": []
+  }
 }

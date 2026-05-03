@@ -172,5 +172,69 @@
       "match_score": 0.0
     }
   ],
-  "_re_ingested_at": "2026-05-03"
+  "_re_ingested_at": "2026-05-03",
+  "recommendations": [
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "STRONG Recommendation (“The panel recommends…”)",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "CONDITIONAL Recommendation (“The panel suggests…”)",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "using either ASA or anticoagulants (conditional recommendation, very low certainty)",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "the panel suggests using DOACs over LMWH (conditional recommendation, moderate certainty)",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "approved for use (conditional recommendation, low certainty)",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "prophylaxis (conditional recommendation, very low certainty)",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "strong",
+        "grade": null,
+        "text": "STRONG Recommendation (“The panel recommends…”)",
+        "section": "RECOMMENDATIONS"
+      },
+      {
+        "class": "conditional",
+        "grade": null,
+        "text": "CONDITIONAL Recommendation (“The panel suggests…”)",
+        "section": "RECOMMENDATIONS"
+      }
+    ],
+    "drugs": [
+      "헤파린"
+    ],
+    "scores": []
+  }
 }

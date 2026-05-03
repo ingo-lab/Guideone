@@ -469,5 +469,19 @@
       "section": "GABHS OR \"sore throat”",
       "page": null
     }
-  ]
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "conditional",
+        "grade": null,
+        "text": "recommendations and “The panel suggests” indicates conditional recommendations.",
+        "section": "GABHS OR \"sore throat”"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "Wells Score"
+    ]
+  }
 }

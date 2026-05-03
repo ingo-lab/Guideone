@@ -73,5 +73,28 @@
     }
   ],
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "recommendations": [
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "(Strong recommendation, moderate certainty)",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "strong",
+        "grade": null,
+        "text": "(Strong recommendation, moderate certainty)",
+        "section": "RECOMMENDATIONS"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "Wells Score"
+    ]
+  }
 }

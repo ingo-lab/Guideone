@@ -764,5 +764,27 @@
       "section": "Start the call by",
       "page": null
     }
-  ]
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "strong",
+        "grade": null,
+        "text": "a center -based pulmonary rehabilitation or telerehabilitation (strong recommendation, moderate quality",
+        "section": "Start the call by"
+      },
+      {
+        "class": "against",
+        "grade": null,
+        "text": "o Methylxanthines are not recommended due to increased side effect profiles.",
+        "section": "MANAGEMENT OF EXACERBATIONS"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "Wells Score",
+      "CRP",
+      "BMI"
+    ]
+  }
 }

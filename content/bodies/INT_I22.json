@@ -127,5 +127,26 @@
     }
   ],
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "recommendations": [
+    {
+      "class": "against",
+      "grade": null,
+      "text": "Use in pregnancy is not recommended.",
+      "section": "본문",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "against",
+        "grade": null,
+        "text": "Use in pregnancy is not recommended.",
+        "section": "본문"
+      }
+    ],
+    "drugs": [],
+    "scores": []
+  }
 }

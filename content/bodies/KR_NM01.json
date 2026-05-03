@@ -278,5 +278,17 @@
       "section": "머리말",
       "page": null
     }
-  ]
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": null,
+        "grade": null,
+        "text": "일본에서 수입되는 농축산물 검사한다지만 모두 검사하는 것이 아니니 오염된 것이 수입될 수 있지 않나? 83 Q 34.",
+        "section": "머리말"
+      }
+    ],
+    "drugs": [],
+    "scores": []
+  }
 }

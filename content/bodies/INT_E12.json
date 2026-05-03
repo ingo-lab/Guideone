@@ -349,5 +349,36 @@
       "section": "In a pre-",
       "page": null
     }
-  ]
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "I",
+        "grade": null,
+        "text": "The 2019 ESC guideline provided a Class I recommendation to use SGL T2i for patients with T2D and ASCVD or at",
+        "section": "The"
+      },
+      {
+        "class": "against",
+        "grade": null,
+        "text": "Not recommended with eGFR <15 No dosage adjustment",
+        "section": "Metformin"
+      }
+    ],
+    "drugs": [
+      "ACE억제제",
+      "ACEi",
+      "ARB",
+      "이뇨제",
+      "메트포르민"
+    ],
+    "scores": [
+      "TIMI",
+      "Wells Score",
+      "eGFR",
+      "KDIGO",
+      "HbA1c",
+      "ASCVD"
+    ]
+  }
 }

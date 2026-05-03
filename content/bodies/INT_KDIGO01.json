@@ -310,5 +310,27 @@
       "section": "Terms",
       "page": null
     }
-  ]
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": null,
+        "grade": null,
+        "text": "For type 1 diabetes (T1D), screening is recommended",
+        "section": "Terms"
+      }
+    ],
+    "drugs": [
+      "아스피린",
+      "와파린",
+      "NOAC",
+      "GLP-1"
+    ],
+    "scores": [
+      "Wells Score",
+      "eGFR",
+      "CKD-EPI",
+      "KDIGO"
+    ]
+  }
 }

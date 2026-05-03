@@ -1155,5 +1155,29 @@
     }
   ],
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "recommendations": [
+    {
+      "class": null,
+      "grade": null,
+      "text": "It is recommended that any research dealing with a clinical trial be",
+      "section": "EDITORIAL POLICY",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": null,
+        "grade": null,
+        "text": "It is recommended that any research dealing with a clinical trial be",
+        "section": "EDITORIAL POLICY"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "Wells Score",
+      "BMI"
+    ]
+  }
 }

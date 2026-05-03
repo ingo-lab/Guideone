@@ -850,5 +850,30 @@
       "section": "PREDONA TION HEMATURIA",
       "page": null
     }
-  ]
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "I",
+        "grade": null,
+        "text": "3: Human leukocyte antigen (HLA) typing for major histocompatibility complex (MHC) Class I (A, B, C) and Class",
+        "section": "INFORMED CONSENT"
+      },
+      {
+        "class": "strong",
+        "grade": null,
+        "text": "1, Grade 1A).",
+        "section": "PREDONATION KIDNEY FUNCTION"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "Wells Score",
+      "eGFR",
+      "CKD-EPI",
+      "KDIGO",
+      "BMI",
+      "HbA1c"
+    ]
+  }
 }

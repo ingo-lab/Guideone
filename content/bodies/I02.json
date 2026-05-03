@@ -89,5 +89,12 @@
       "source": "manual"
     }
   ],
-  "recommendations": []
+  "recommendations": [],
+  "quick_ref": {
+    "top_recs": [],
+    "drugs": [
+      "항생제"
+    ],
+    "scores": []
+  }
 }

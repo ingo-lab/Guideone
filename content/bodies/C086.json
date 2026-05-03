@@ -157,5 +157,61 @@
     }
   ],
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "recommendations": [
+    {
+      "class": "against",
+      "grade": null,
+      "text": "Not recommended for all adults, but recommended",
+      "section": "UNITED STATES",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "HPV vaccination is not recommended",
+      "section": "LEFT BLANK",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "monoclonal antibody) is recommended to prevent",
+      "section": "LEFT BLANK (continued 3)",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "Additional doses not recommended",
+      "section": "LEFT BLANK (continued 3)",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "Additional doses not recommended.",
+      "section": "LEFT BLANK (continued 3)",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "Vaccines and Other Immunizing Agents Contraindicated or Not Recommended1 Precautions2",
+      "section": "LEFT BL",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "against",
+        "grade": null,
+        "text": "Additional doses not recommended",
+        "section": "LEFT BLANK (continued 3)"
+      }
+    ],
+    "drugs": [],
+    "scores": []
+  }
 }

@@ -93,6 +93,23 @@ export interface GuidelineBodyDoc {
    * Present only when at least one recommendation was detected.
    */
   recommendations?: BodyRecommendation[];
+  /**
+   * Round 50 — Pattern G quick reference summary.
+   * Stamped by scripts/extract-quick-ref.py (idempotent).
+   * top_recs: top 1-2 strongest recommendations for one-glance reference.
+   * drugs: up to 5 drug name strings from first 3 sections.
+   * scores: clinical score/calc names found in body text.
+   */
+  quick_ref?: {
+    top_recs: Array<{
+      class: BodyRecommendation['class'];
+      grade: BodyRecommendation['grade'];
+      text: string;
+      section: string;
+    }>;
+    drugs: string[];
+    scores: string[];
+  };
 }
 
 export type GuidelineBodyResult =

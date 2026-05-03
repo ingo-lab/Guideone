@@ -219,5 +219,21 @@
       "section": "근거 요약",
       "page": null
     }
-  ]
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": null,
+        "grade": null,
+        "text": "또한 임상의는 약제 선정과 처방 시 치 료 순응도를 반드시 고려해야 한다.",
+        "section": "근거 요약"
+      }
+    ],
+    "drugs": [
+      "코르티코스테로이드"
+    ],
+    "scores": [
+      "Wells Score"
+    ]
+  }
 }

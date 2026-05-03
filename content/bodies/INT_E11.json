@@ -776,5 +776,76 @@
       "match_score": 1.0
     }
   ],
-  "_re_ingested_at": "2026-05-03"
+  "_re_ingested_at": "2026-05-03",
+  "recommendations": [
+    {
+      "class": "I",
+      "grade": null,
+      "text": "Immunosuppressive treatment for patients with Class I or Class II LN",
+      "section": "FIGURES",
+      "page": null
+    },
+    {
+      "class": "III",
+      "grade": null,
+      "text": "Recommended approach for initial therapy of active Class III/IV LN",
+      "section": "FIGURES",
+      "page": null
+    },
+    {
+      "class": "III",
+      "grade": null,
+      "text": "Class III/IV LN S219 Figure 92.",
+      "section": "FIGURES",
+      "page": null
+    },
+    {
+      "class": "III",
+      "grade": null,
+      "text": "Maintenance therapy for Class III and Class IV LN",
+      "section": "FIGURES",
+      "page": null
+    },
+    {
+      "class": "I",
+      "grade": null,
+      "text": "2 Class I or Class II lupus nephritis",
+      "section": "Survival",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "89 In the judgment of the Work Group, a strong recommendation is",
+      "section": "IMMUNOGLOBULIN A NEPHROPATHY",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "I",
+        "grade": null,
+        "text": "2 Class I or Class II lupus nephritis",
+        "section": "Survival"
+      },
+      {
+        "class": "strong",
+        "grade": null,
+        "text": "89 In the judgment of the Work Group, a strong recommendation is",
+        "section": "IMMUNOGLOBULIN A NEPHROPATHY"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "Wells Score",
+      "Framingham",
+      "PCSK9",
+      "eGFR",
+      "CKD-EPI",
+      "KDIGO",
+      "BMI",
+      "ASCVD"
+    ]
+  }
 }

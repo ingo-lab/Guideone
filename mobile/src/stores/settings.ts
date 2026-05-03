@@ -57,6 +57,14 @@ export interface SettingsState {
    * Range 0.8 – 2.0.
    */
   readingFontScale: number;
+  /**
+   * Round 48 — Pattern E AI summary opt-in.
+   * When enabled (and Anthropic API key set), the guideline detail screen
+   * surfaces the AiSummaryCard above the body. Default off — user must
+   * acknowledge cost + hallucination disclaimer before enabling.
+   * See docs/SPEC_AI_SUMMARY.md.
+   */
+  aiSummaryEnabled: boolean;
   setLang: (lang: Lang) => void;
   setTheme: (theme: Theme) => void;
   setFontScale: (fontScale: number) => void;
@@ -67,6 +75,7 @@ export interface SettingsState {
   setAppLockoutMin: (v: AppLockoutMin) => void;
   setBodyReadingMode: (mode: BodyReadingMode) => void;
   setReadingFontScale: (scale: number) => void;
+  setAiSummaryEnabled: (v: boolean) => void;
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -82,6 +91,7 @@ export const useSettingsStore = create<SettingsState>()(
       appLockoutMin: 30,
       bodyReadingMode: 'normal',
       readingFontScale: 1.2,
+      aiSummaryEnabled: false,
       setLang: (lang) => set({ lang }),
       setTheme: (theme) => set({ theme }),
       setFontScale: (fontScale) => set({ fontScale }),
@@ -93,17 +103,19 @@ export const useSettingsStore = create<SettingsState>()(
       setBodyReadingMode: (bodyReadingMode) => set({ bodyReadingMode }),
       setReadingFontScale: (readingFontScale) =>
         set({ readingFontScale: Math.min(2.0, Math.max(0.8, readingFontScale)) }),
+      setAiSummaryEnabled: (aiSummaryEnabled) => set({ aiSummaryEnabled }),
     }),
     {
       name: 'go.settings',
       storage: createJSONStorage(() => AsyncStorage),
-      version: 5,
+      version: 6,
       migrate: (persistedState, _version) => {
         const s = (persistedState ?? {}) as Partial<SettingsState>;
         // v1 → v2: emrVisionEnabled 추가.
         // v2 → v3: bodyViewMode 추가.
         // v3 → v4: memoLockoutEnabled, memoLockoutMin, appLockoutMin 추가 (F2).
         // v4 → v5: bodyReadingMode, readingFontScale 추가 (Round 47 Pattern C).
+        // v5 → v6: aiSummaryEnabled 추가 (Round 48 Pattern E LLM smart summary).
         return {
           ...s,
           emrVisionEnabled: s.emrVisionEnabled ?? false,
@@ -113,6 +125,7 @@ export const useSettingsStore = create<SettingsState>()(
           appLockoutMin: s.appLockoutMin ?? 30,
           bodyReadingMode: s.bodyReadingMode ?? 'normal',
           readingFontScale: s.readingFontScale ?? 1.2,
+          aiSummaryEnabled: s.aiSummaryEnabled ?? false,
         } as SettingsState;
       },
     },

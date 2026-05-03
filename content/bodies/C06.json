@@ -227,5 +227,63 @@
     }
   ],
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "recommendations": [
+    {
+      "class": null,
+      "grade": null,
+      "text": "발작성과 지속성 심방세동이 둘 다 있는 경우, 보다 우세한 표현형을 사용한다.",
+      "section": "심방세동 일반 치료 진료지침",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "만약 심율동 전환을 고려한다면 다시 장기간의 지속성 심방세동으로 분류.",
+      "section": "심방세동 일반 치료 진료지침",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "심방세동과 관련된 기질은 심장에 대한 영상학적 검사(Cardiac MRI, CT, 심초음파)와 혈액 검사 등을 이용하여 평가할 수 있다.",
+      "section": "심방세동 일반 치료 진료지침 (continued 2)",
+      "page": null
+    },
+    {
+      "class": "I",
+      "grade": null,
+      "text": "2020 년 유럽심장학회(ESC) 가이드라인에서는 1 차 뇌졸중 예방을 위해 ≥65 세 환자에서 맥박수 확인 또는 심전도 리듬 스트립에 의한 기회적 심방세동 선별을 수행하는 것이 class I 권고사항이고, ≥75 세 환자에서 체계적인 심전도 선별을 수행하는 것이 class IIa 권고사항이다.",
+      "section": "심방세동 일반 치료 진료지침 (continued 2)",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "I B75 세 이상이거나 뇌졸중의 고위험군에서는 심전도를 통한 체계적인 심방세동 선별검사를 고려해야 한다.",
+      "section": "심방세동 일반 치료 진료지침 (continued 2)",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "81) 또한 초음파 검사를 통해 좌심방의 크기와 기능에 대한 평가를 시행하는 것이 권고된다.",
+      "section": "심방세동 일반 치료 진료지침 (continued 2)",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "I",
+        "grade": null,
+        "text": "2020 년 유럽심장학회(ESC) 가이드라인에서는 1 차 뇌졸중 예방을 위해 ≥65 세 환자에서 맥박수 확인 또는 심전도 리듬 스트립에 의한 기회적 심방세동 선별을 수행하는 것이 class I 권고사항이고, ≥75 세 환자에서 체계적인 심전도 선별을 수행하는 것이 class IIa 권고사항이다.",
+        "section": "심방세동 일반 치료 진료지침 (continued 2)"
+      }
+    ],
+    "drugs": [
+      "NOAC"
+    ],
+    "scores": []
+  }
 }

@@ -19,6 +19,7 @@ import {
   Moon,
   ScanEye,
   Shield,
+  Sparkles,
   Star,
   Type,
   UserMinus,
@@ -106,6 +107,7 @@ export default function ProfileScreen() {
   const fontScale = useSettingsStore((s) => s.fontScale);
   const emrVisionEnabled = useSettingsStore((s) => s.emrVisionEnabled);
   const setEmrVisionEnabled = useSettingsStore((s) => s.setEmrVisionEnabled);
+  const aiSummaryEnabled = useSettingsStore((s) => s.aiSummaryEnabled);
 
   // Round 33+: real counts (was hard-coded "25개"/"0개")
   const guidelinesQ = useQuery({
@@ -398,6 +400,12 @@ export default function ProfileScreen() {
                     }}
                   />
                   <SettingRow
+                    icon={Sparkles}
+                    label="AI 요약 (Pattern E)"
+                    value={aiSummaryEnabled ? '켜짐' : '꺼짐'}
+                    onPress={() => router.push('/profile/ai-features')}
+                  />
+                  <SettingRow
                     icon={KeyRound}
                     label="Claude API 키"
                     value="설정"
@@ -406,8 +414,8 @@ export default function ProfileScreen() {
                   />
                 </View>
                 <Text className="text-fg-tertiary text-2xs mt-2 px-1">
-                  옵트인 베타 · PHI는 디바이스에서만 마스킹 후 처리됩니다. API
-                  키 설정 시 Claude Vision 실제 호출 (Phase 1).
+                  옵트인 베타 · PHI는 디바이스에서만 마스킹 후 처리됩니다. AI
+                  요약은 본문 텍스트만 Claude API 로 전송 (PHI 없음).
                 </Text>
               </View>
 

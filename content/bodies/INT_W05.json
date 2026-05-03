@@ -97,5 +97,38 @@
     }
   ],
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "recommendations": [
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "• Pre-referral parenteral antimicrobial treatment conditionally recommended when bacterial meningitis is strongly suspected and a clinically significant delay is considered",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "• Combination therapy containing chloramphenicol and a penicillin is recommended when a thirdgeneration cephalosporin is not immediately available Choice of antimicrobial in presence of risk factors f…",
+      "section": "본문",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "conditional",
+        "grade": null,
+        "text": "• Pre-referral parenteral antimicrobial treatment conditionally recommended when bacterial meningitis is strongly suspected and a clinically significant delay is considered",
+        "section": "본문"
+      }
+    ],
+    "drugs": [
+      "항생제",
+      "반코마이신"
+    ],
+    "scores": [
+      "CRP"
+    ]
+  }
 }

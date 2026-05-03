@@ -111,5 +111,83 @@
     }
   ],
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "recommendations": [
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "(strong recommendation, high-certainty evidence).",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "lubricants is recommended for all key populations to prevent sexual",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "transmission of HIV and STIs (strong recommendation, moderatecertainty evidence).",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "programmes (strong recommendation, low-certainty evidence).",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "advice (conditional recommendation, very-low-certainty of evidence).",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "suspected opioid overdose (strong recommendation, very-low-certainty",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "heterosexually acquired HIV infection (strong recommendation, highcertainty evidence).",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "(conditional recommendation, moderate-certainty evidence).",
+      "section": "본문",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "strong",
+        "grade": null,
+        "text": "(strong recommendation, high-certainty evidence).",
+        "section": "본문"
+      },
+      {
+        "class": "conditional",
+        "grade": null,
+        "text": "(conditional recommendation, moderate-certainty evidence).",
+        "section": "본문"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "Wells Score"
+    ]
+  }
 }

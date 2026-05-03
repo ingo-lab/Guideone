@@ -487,5 +487,21 @@
       "section": "합병증 원인 예방 및 치료 방안",
       "page": null
     }
-  ]
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": null,
+        "grade": null,
+        "text": "(MNA) 등이 암환자의 영양 평가 도구로 사용된다.",
+        "section": "예방적인 영양 요법 고려"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "Wells Score",
+      "CRP",
+      "BMI"
+    ]
+  }
 }

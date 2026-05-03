@@ -910,5 +910,24 @@
       "section": "CHILDREN 5 YEARS AND YOUNGER",
       "page": null
     }
-  ]
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "against",
+        "grade": null,
+        "text": "pregnancy are therefore not recommended for prevention of allergies or asthma.",
+        "section": "CHILDREN 5 YEARS AND YOUNGER"
+      }
+    ],
+    "drugs": [
+      "코르티코스테로이드"
+    ],
+    "scores": [
+      "Wells Score",
+      "Framingham",
+      "CRP",
+      "BMI"
+    ]
+  }
 }

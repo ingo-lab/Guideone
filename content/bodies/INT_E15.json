@@ -780,5 +780,100 @@
       "match_score": 1.0
     }
   ],
-  "_re_ingested_at": "2026-05-03"
+  "_re_ingested_at": "2026-05-03",
+  "recommendations": [
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "a grade 1 or 2 recommendation, in general, there is a",
+      "section": "CONVERSION FACTORS OF CONVENTIONAL UNITS TO SI UNITS",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "considerations justify a strong recommendation despite the",
+      "section": "RATIONALE",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "routine measurement of fasting TG levels is not recommended.",
+      "section": "RATIONALE",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "Note that rosuvastatin 40 mg daily is not recommended for use in CKD 1-2 nontransplant patients, as it may increase the risk of adverse renal events.",
+      "section": "RATIONALE",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "judged that a strong recommendation was appropriate.",
+      "section": "RATIONALE",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "Work Group, initiation of statin treatment is not recommended for most prevalent HD patients.",
+      "section": "Mean reduction in LDL-C",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "K TLC should be recommended to all children with CKD",
+      "section": "DISCLAIMER",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "K Statins are not recommended for children with CKD and",
+      "section": "DISCLAIMER",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "derivative and a statin is not recommended in patients with",
+      "section": "SUPPLEMENTARY MATERIAL",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "and therefore is not recommended for treatment of severe",
+      "section": "SUPPLEMENTARY MATERIAL",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "strong",
+        "grade": null,
+        "text": "judged that a strong recommendation was appropriate.",
+        "section": "RATIONALE"
+      },
+      {
+        "class": "against",
+        "grade": null,
+        "text": "K Statins are not recommended for children with CKD and",
+        "section": "DISCLAIMER"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "Wells Score",
+      "Framingham",
+      "eGFR",
+      "KDIGO"
+    ]
+  }
 }

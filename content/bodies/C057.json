@@ -2558,5 +2558,29 @@
       "section": "소아청소년의",
       "page": null
     }
-  ]
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "strong",
+        "grade": null,
+        "text": "기호 권고 등급 의미 A 강하게 권고함 (Strong recommendation)",
+        "section": "진료지침 적용 여부 평가시스템"
+      },
+      {
+        "class": "against",
+        "grade": null,
+        "text": "C 시행을 권고하지 않음 (Against recommendation)",
+        "section": "진료지침 적용 여부 평가시스템"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "Wells Score",
+      "eGFR",
+      "KDIGO",
+      "BMI",
+      "HbA1c"
+    ]
+  }
 }
