@@ -56,8 +56,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:51Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:38Z",
   "_clean_stats": {
     "hyphens_joined": 1,
     "boilerplate_stripped": 0,
@@ -68,26 +68,330 @@
     "chars_after": 9048,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 2,
+    "sections_after": 3
   },
   "pdf_url": "/static/assets/INT_H08/ash-guidelines-teaching-slide-setitppdffinal71923.pdf",
   "section_anchors": [
     {
-      "heading": "본문",
+      "heading": "Slide 1: Immune Thrombocytopenia",
       "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "Other ITP therapies",
-      "page": 3,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Slide 2",
+      "page": 2,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "Other ITP therapies (continued 2)",
+      "heading": "Slide 3: ASH Clinical Practice Guidelines on ITP",
       "page": 3,
-      "source": "manual"
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 4: How were these ASH guidelines developed?",
+      "page": 4,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 5: How patients and clinicians should use these recommendations",
+      "page": 5,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 6: Objectives",
+      "page": 6,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 7: What do the ASH ITP guidelines cover?",
+      "page": 7,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 8: Management of newly diagnosed adult patients with ITP",
+      "page": 8,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 9: Case 1: New thrombocytopenia",
+      "page": 9,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 10",
+      "page": 10,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 11: Recommendation",
+      "page": 11,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 12: Recommendation",
+      "page": 12,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 13: Good Practice Statement",
+      "page": 13,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 14: Case 1, Continued:",
+      "page": 14,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 15",
+      "page": 15,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 16",
+      "page": 16,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 17: Remarks and Good Practice Statement",
+      "page": 17,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 18: Recommendation",
+      "page": 18,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 19: Recommendation",
+      "page": 19,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 20: Good Practice Statement",
+      "page": 20,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 21: Recommendation",
+      "page": 21,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 22: Management of adults with ITP who are corticosteroid dependent or unresponsive",
+      "page": 22,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 23: Case 1, Continued:",
+      "page": 23,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 24",
+      "page": 24,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 25: Recommendation",
+      "page": 25,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 26: Three relevant recommendations:",
+      "page": 26,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 27: Remarks",
+      "page": 27,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 28",
+      "page": 28,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 29: Good Practice Statement",
+      "page": 29,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 30: Management of newly diagnosed children with ITP",
+      "page": 30,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 31: Case 2:",
+      "page": 31,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 32",
+      "page": 32,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 33: Two relevant recommendations:",
+      "page": 33,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 34: Three relevant recommendations:",
+      "page": 34,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 35: Remarks",
+      "page": 35,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 36: Case 2: Continued",
+      "page": 36,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 37",
+      "page": 37,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 38: Recommendation",
+      "page": 38,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 39: Recommendation",
+      "page": 39,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 40: Three relevant recommendations:",
+      "page": 40,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 41: Management of children  with ITP unresponsive  to first-line therapy",
+      "page": 41,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 42: Case 2: Continued",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 43: Case 2: Continued",
+      "page": 43,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 44: Three relevant recommendations:",
+      "page": 44,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 45: Good Practice Statements and Remarks",
+      "page": 45,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 46: Other ITP therapies",
+      "page": 46,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 47: Adult ITP Summary",
+      "page": 47,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 48: Adult ITP Summary",
+      "page": 48,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 49: Adult ITP Summary",
+      "page": 49,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 50: Pediatric ITP Summary",
+      "page": 50,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 51: Pediatric ITP Summary",
+      "page": 51,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 52: Future Priorities for Research",
+      "page": 52,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 53: Acknowledgments",
+      "page": 53,
+      "source": "pdf-outline",
+      "level": 1
     }
   ],
   "recommendations": [
@@ -174,5 +478,7 @@
       "코르티코스테로이드"
     ],
     "scores": []
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 53
 }

@@ -288,8 +288,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:52Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:40Z",
   "_clean_stats": {
     "hyphens_joined": 109,
     "boilerplate_stripped": 0,
@@ -300,117 +300,24 @@
     "chars_after": 42308,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 16,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 17,
+    "sections_after": 18
   },
   "pdf_url": "/static/assets/KR_PED01/ckd_v26n2_full.pdf",
   "section_anchors": [
     {
-      "heading": "본문",
+      "heading": "ckd_v26n2_cover",
       "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "본문 (continued 2)",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
-    },
-    {
-      "heading": "Authorship",
-      "page": 56,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Open access",
+      "heading": "ckd_v26n2_내지",
       "page": 3,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Archiving",
-      "page": 58,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Data sharing policy",
-      "page": 58,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Conditions of publication",
-      "page": 59,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Publication type",
-      "page": 3,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "General guidelines",
-      "page": 60,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Title page",
-      "page": 58,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Abstract and keywords",
-      "page": 61,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Main text",
-      "page": 59,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "References",
-      "page": 9,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Table(s)",
-      "page": 62,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Figure(s)",
-      "page": 62,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Final version",
-      "page": 63,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Manuscript corrections",
-      "page": 63,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Galley proof",
-      "page": 62,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 1
     }
   ],
   "recommendations": [
@@ -482,5 +389,7 @@
   },
   "_audit_decision": "flag-needs-review",
   "_audit_reason": "양쪽 다 CKD(Childhood Kidney Disease) 학술지 issue PDF. 소아 UTI 2차 개정 CPG는 단일 article. 현재 유지하고 후속 라운드",
-  "_re_ingested_at": "2026-05-03-medium-pass"
+  "_re_ingested_at": "2026-05-03-medium-pass",
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 66
 }

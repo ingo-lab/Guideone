@@ -199,8 +199,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:51Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:38Z",
   "_clean_stats": {
     "hyphens_joined": 11,
     "boilerplate_stripped": 229,
@@ -211,7 +211,10 @@
     "chars_after": 26881,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 11,
+    "sections_after": 7
   },
   "pdf_url": "/static/assets/INT_I17/idsa-covid-19-gl-tx-and-mgmt---tables-and-figures.pdf",
   "section_anchors": [
@@ -219,43 +222,50 @@
       "heading": "본문",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.0
+      "match_score": 0.0,
+      "level": 2
     },
     {
       "heading": "CRITICAL",
       "page": 7,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "VERY LOW",
       "page": 7,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "IMPORTANT",
       "page": 7,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "VERY LOW",
       "page": 7,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "MODERATE",
       "page": 7,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "MODERATE (continued 2)",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.0
+      "match_score": 0.0,
+      "level": 2
     }
   ],
   "tier": 1,
@@ -270,5 +280,7 @@
   },
   "_audit_decision": "keep-current",
   "_audit_reason": "양쪽 다 IDSA COVID-19 부속자료. 현재=tables-and-figures Version 11.0.0 (누적 마스터 부속). 추천=mild-to-moderate antiviral 단일 질문 supplementary. 현재 v11.0.0이 더 종합적이라 유지. 본문 자체는 별도 issue (실제 narrative guideline은 manifest 미수록). content-curator 후속 검토 필요",
-  "_re_ingested_at": "2026-05-03-medium-pass"
+  "_re_ingested_at": "2026-05-03-medium-pass",
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 103
 }

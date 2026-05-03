@@ -52,8 +52,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:49Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:35Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 0,
@@ -64,27 +64,150 @@
     "chars_after": 10176,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 2,
+    "sections_after": 3
   },
   "pdf_url": "/static/assets/C092/rr7103a1-H.pdf",
   "section_anchors": [
     {
-      "heading": "본문",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
+      "heading": "Introduction",
+      "page": 3,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "CONTENTS",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Clinical Practice Guideline Development Methods",
+      "page": 11,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "CONTENTS (continued 2)",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
+      "heading": "Recommendations",
+      "page": 17,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Determining Whether or Not to \nInitiate Opioids for Pain",
+      "page": 19,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Recommendation 1",
+      "page": 19,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Recommendation 2",
+      "page": 23,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Selecting Opioids and Determining \nOpioid Dosages",
+      "page": 30,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Recommendation 3",
+      "page": 30,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Recommendation 4",
+      "page": 32,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Recommendation 5",
+      "page": 34,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Deciding Duration of Initial Opioid Prescription and Conducting Follow-Up",
+      "page": 40,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Recommendation 6",
+      "page": 40,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Recommendation 7",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Assessing Risk and Addressing Potential Harms of Opioid Use",
+      "page": 45,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Recommendation 8",
+      "page": 45,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Recommendation 9",
+      "page": 50,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Recommendation 10",
+      "page": 52,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Recommendation 11",
+      "page": 54,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Recommendation 12",
+      "page": 56,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Conclusion and Future Directions",
+      "page": 61,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "References",
+      "page": 64,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Appendix: Primary Clinical Questions, Detailed Methods, and Findings for the Systematic and Contextual Evidence Reviews",
+      "page": 79,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "References",
+      "page": 90,
+      "source": "pdf-outline",
+      "level": 1
     }
   ],
   "tier": 1,
@@ -96,5 +219,7 @@
     "scores": [
       "Wells Score"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 100
 }

@@ -132,8 +132,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:51Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:38Z",
   "_clean_stats": {
     "hyphens_joined": 3,
     "boilerplate_stripped": 0,
@@ -144,35 +144,272 @@
     "chars_after": 9776,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 8,
+    "sections_after": 8
   },
   "tier": 1,
   "is_embed": false,
   "pdf_url": "/static/assets/INT_H03/ash-teaching-slide-setvtepreventionsurgicalpdffinal71923.pdf",
   "section_anchors": [
     {
-      "heading": "본문",
+      "heading": "Slide 1: Prevention of Venous Thromboembolism in Surgical Hospitalized Patients",
       "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "Treatment of acute VTE (DVT and PE)",
+      "heading": "Slide 2: Clinical Guidelines",
+      "page": 2,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 3: ASH Clinical Practice Guidelines on VTE",
+      "page": 3,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 4: How were these ASH guidelines developed?",
       "page": 4,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "VTE diagnosis",
-      "page": 4,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Slide 5: How patients and clinicians should use these recommendations",
+      "page": 5,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "VTE diagnosis (continued 2)",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
+      "heading": "Slide 6: Objectives",
+      "page": 6,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 7: VTE is common following major surgical procedures",
+      "page": 7,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 8: Patient groups addressed in this chapter",
+      "page": 8,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 9: There are two major modalities applied for the prevention  of post-operative VTE",
+      "page": 9,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 10: What clinical outcomes were considered by the panel as critical  to decision-making?",
+      "page": 10,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 11: The structure of these guidelines",
+      "page": 11,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 12: Case 1: Total Hip Arthroplasty",
+      "page": 12,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 13",
+      "page": 13,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 14: Recommendation",
+      "page": 14,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 15: Recommendation",
+      "page": 15,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 16: If you decide to use an anticoagulant, any of the approved DOACs  are reasonable options",
+      "page": 16,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 17: It’s unclear how quickly antithrombotic prophylaxis should be started after major surgery, in general",
+      "page": 17,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 18",
+      "page": 18,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 19: Recommendation",
+      "page": 19,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 20: Case 1: Conclusion",
+      "page": 20,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 21: Case 2: Trauma",
+      "page": 21,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 22",
+      "page": 22,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 23: Recommendation",
+      "page": 23,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 24: Trauma patients should receive mechanical prophylaxis while anticoagulants are contraindicated.",
+      "page": 24,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 25",
+      "page": 25,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 26: Recommendation",
+      "page": 26,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 27: Case 2: Conclusion",
+      "page": 27,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 28: Case 3: Neurosurgery",
+      "page": 28,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 29",
+      "page": 29,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 30: Recommendation",
+      "page": 30,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 31: Why is pharmacologic prophylaxis not routinely recommended after neurosurgical procedures?",
+      "page": 31,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 32",
+      "page": 32,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 33: Either of these choices is reasonable as there is very low certainty in the evidence",
+      "page": 33,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 34: Recommendation",
+      "page": 34,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 35: What about prophylactic IVC filter insertion? Not recommended before major surgery, including this case",
+      "page": 35,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 36: Should this patient also receive mechanical prophylaxis? Two additional recommendations",
+      "page": 36,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 37: Should this patient also receive mechanical prophylaxis? Two additional recommendations",
+      "page": 37,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 38: Case 3: Conclusion",
+      "page": 38,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 39: Other procedure-specific recommendations",
+      "page": 39,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 40: Other procedure-specific recommendations",
+      "page": 40,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 41: Identified Areas of Future Investigation",
+      "page": 41,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 42: Back to our Objectives",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 43: Acknowledgements",
+      "page": 43,
+      "source": "pdf-outline",
+      "level": 1
     }
   ],
   "_re_ingested_at": "2026-05-03",
@@ -239,5 +476,7 @@
       "헤파린"
     ],
     "scores": []
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 43
 }

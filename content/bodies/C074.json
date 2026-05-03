@@ -35,8 +35,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:49Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:35Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 0,
@@ -47,47 +47,21 @@
     "chars_after": 6305,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 1,
+    "sections_after": 1
   },
   "tier": 1,
   "is_embed": false,
   "pdf_url": "/static/assets/C074/breast-cancer-screening-final-rec-bulletin.pdf",
   "section_anchors": [
     {
-      "heading": "SAVES LIVES",
+      "heading": "본문",
       "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "SCREENED FOR BREAST CANCER",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "TO SCREEN ALL WOMEN",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "RACIAL & ETHNIC DISPARITIES",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "SCREENING HELP WOMEN WITH",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "AND HARMS OF SCREENING",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 0.0,
+      "level": 2
     }
   ],
   "_re_ingested_at": "2026-05-03-medium-pass",
@@ -100,5 +74,7 @@
     "scores": [
       "Wells Score"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 2
 }

@@ -294,8 +294,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:52Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:40Z",
   "_clean_stats": {
     "hyphens_joined": 11,
     "boilerplate_stripped": 220,
@@ -306,117 +306,168 @@
     "chars_after": 91530,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 20,
+    "sections_after": 18
   },
   "pdf_url": "/static/assets/KR_GI18/jgc-23-3.pdf",
   "section_anchors": [
     {
-      "heading": "본문",
+      "heading": "Korean Practice Guidelines for Gastric Cancer 2022: An Evidence-based, Multidisciplinary Approach",
       "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
-    },
-    {
-      "heading": "ABSTRACT",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 1
     },
     {
       "heading": "INTRODUCTION",
       "page": 3,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Chronology",
+      "page": 3,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Methodology",
+      "page": 3,
+      "source": "pdf-outline",
+      "level": 3
     },
     {
       "heading": "STATEMENT LIST",
       "page": 4,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "STATEMENT LIST (continued 2)",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
+      "heading": "STATEMENT LIST",
+      "page": 5,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "(Continued)",
+      "page": 5,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
       "heading": "GENERAL CONSIDERATIONS",
       "page": 6,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "STATEMENT LIST",
-      "page": 4,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "(Continued)",
+      "page": 6,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Radiology",
+      "page": 7,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Protocol",
+      "page": 7,
+      "source": "pdf-outline",
+      "level": 3
     },
     {
       "heading": "FDG PET/CT",
-      "page": 4,
-      "source": "heuristic",
-      "match_score": 1.0
+      "page": 9,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Pathology",
+      "page": 10,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "OVERALL TREATMENT ALGORITHM (Flowchart 1)",
+      "page": 17,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "ENDOSCOPIC TREATMENT (Flowchart 2)",
+      "page": 18,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "SURGICAL TREATMENT (Flowchart 3-5)",
+      "page": 26,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
       "heading": "SYSTEMIC THERAPY",
-      "page": 5,
-      "source": "heuristic",
-      "match_score": 1.0
+      "page": 50,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Palliative systemic therapy (Flowchart 6)",
+      "page": 52,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Neoadjuvant chemotherapy (NCT)",
+      "page": 58,
+      "source": "pdf-outline",
+      "level": 3
     },
     {
       "heading": "RADIATION THERAPY",
       "page": 60,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Neoadjuvant radiation therapy",
+      "page": 60,
+      "source": "pdf-outline",
+      "level": 3
     },
     {
       "heading": "TREATMENT FOR FAR ADVANCED GASTRIC CANCER",
       "page": 63,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 2
     },
     {
       "heading": "FOLLOW UP AND NUTRITIONAL CONSIDERATIONS",
       "page": 70,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "ACKNOWLEDGMENTS",
-      "page": 74,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Nutritional follow-up",
+      "page": 71,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "MULTIDISCIPLINARY TREATMENT (MDT)",
+      "page": 73,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
       "heading": "REFERENCES",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "CROSSREF",
       "page": 74,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "PUBMED",
-      "page": 74,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "CROSSREF",
-      "page": 74,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "CROSSREF (continued 2)",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
+      "source": "pdf-outline",
+      "level": 2
     }
   ],
   "tier": 1,
@@ -535,5 +586,7 @@
       "Wells Score",
       "BMI"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 104
 }

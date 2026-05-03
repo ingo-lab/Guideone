@@ -82,8 +82,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:51Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:39Z",
   "_clean_stats": {
     "hyphens_joined": 7,
     "boilerplate_stripped": 0,
@@ -94,17 +94,49 @@
     "chars_after": 27549,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 4,
+    "sections_after": 5
   },
   "tier": 1,
   "is_embed": false,
-  "pdf_url": "/static/assets/INT_R02/AnnualReport-Final-22.pdf",
+  "pdf_url": "/static/assets/INT_R02/IPF-Full-length.pdf",
   "section_anchors": [
     {
-      "heading": "본문",
+      "heading": "DOCUMENTS",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.0
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "AMERICAN THORACIC SOCIETY DOCUMENTS",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "AMERICAN THORACIC SOCIETY DOCUMENTS (continued 2)",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.5,
+      "level": 2
+    },
+    {
+      "heading": "AMERICAN THORACIC SOCIETY DOCUMENTS (continued 3)",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.5,
+      "level": 2
+    },
+    {
+      "heading": "AMERICAN THORACIC SOCIETY DOCUMENTS (continued 4)",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.5,
+      "level": 2
     }
   ],
   "recommendations": [
@@ -235,5 +267,7 @@
     "scores": [
       "Wells Score"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 17
 }

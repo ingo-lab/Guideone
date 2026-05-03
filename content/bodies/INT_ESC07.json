@@ -90,8 +90,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:51Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:38Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 76,
@@ -102,30 +102,41 @@
     "chars_after": 21839,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 3,
+    "sections_after": 3
   },
   "pdf_url": "/static/assets/INT_ESC07/14bef4bca03911f0988036d630e91d68.pdf",
   "section_anchors": [
     {
-      "heading": "본문",
+      "heading": "2023 Endocarditis Foreword",
       "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "EANM, ASNM, IAEA",
-      "page": 11,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "TF-Endocarditis_ReviewedDoiSummary",
+      "page": 2,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "ESC, DGK",
-      "page": 32,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Reviewers-DOI_ReviewedDoiSummary",
+      "page": 23,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "CPG DOI_ReviewedDoiSummary",
+      "page": 62,
+      "source": "pdf-outline",
+      "level": 1
     }
   ],
   "tier": 1,
   "is_embed": false,
-  "recommendations": []
+  "recommendations": [],
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 68
 }

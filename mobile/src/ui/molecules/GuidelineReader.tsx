@@ -121,6 +121,9 @@ export function GuidelineReader({ guidelineId, fallbackUrl, copy, readingFontSca
     if (body.tier === 2 && body.is_embed && body.embed_url) {
       return (
         <>
+          {/* Round 50e — auto-downgrade notice. body 본문 추출 글리프 손상으로
+              Tier 1 에서 Tier 2 로 강등된 경우 사용자에게 친절 안내. */}
+          {body._garbled_downgrade ? <GarbledDowngradeNotice /> : null}
           <IframeSearchNotice />
           <IframeFallback
             url={body.embed_url}
@@ -180,6 +183,28 @@ function IframeSearchNotice() {
       <Text className="text-fg-tertiary text-2xs leading-4 flex-1">
         본문 임베드 모드 — 검색은 학회 페이지에서 직접 이용하세요.
       </Text>
+    </View>
+  );
+}
+
+/**
+ * Round 50e — friendly notice when a Tier 1 body was auto-downgraded to
+ * Tier 2 due to garbled glyph extraction (>=50% sections unreadable).
+ * Shown above the iframe so users understand why the inline reader is gone.
+ */
+function GarbledDowngradeNotice() {
+  return (
+    <View className="mb-3 bg-warning/5 border border-warning/30 rounded-xl px-3 py-2.5 flex-row items-start">
+      <AlertTriangle size={13} color="#F59E0B" strokeWidth={2.4} />
+      <View className="flex-1 ml-2">
+        <Text className="text-warning text-2xs font-extrabold leading-4">
+          본문 추출 품질이 낮아 PDF 모드를 권장합니다
+        </Text>
+        <Text className="text-fg-secondary text-2xs mt-0.5 leading-4">
+          학회 PDF 의 폰트 매핑 정보가 누락되어 본문이 깨져 보일 수 있어, 학회
+          공식 페이지를 자동으로 보여드리고 있습니다.
+        </Text>
+      </View>
     </View>
   );
 }

@@ -625,8 +625,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:52Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:40Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 103,
@@ -637,7 +637,10 @@
     "chars_after": 69966,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 20,
+    "sections_after": 17
   },
   "pdf_url": "/static/assets/KR_GI08/203214s024_208246s010lbl.pdf",
   "section_anchors": [
@@ -645,103 +648,120 @@
       "heading": "HIGHLIGHTS OF PRESCRIBING INFORMATION",
       "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "AND THROMBOSIS",
       "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "MALIGNANCY AND THROMBOSIS",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "FULL PRESCRIBING INFORMATION",
       "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "SERIOUS INFECTIONS",
       "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "MORTALITY",
       "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "MALIGNANCIES",
       "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "THROMBOSIS",
       "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "XELJANZ XE LJANZ XR",
       "page": 5,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "XELJANZ XE LJANZ XR (continued 2)",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.5
+      "match_score": 0.5,
+      "level": 2
     },
     {
       "heading": "XELJANZ",
       "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "XELJANZ (continued 2)",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.5
+      "match_score": 0.5,
+      "level": 2
     },
     {
       "heading": "XELJANZ XR",
       "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "XE LJANZ",
       "page": 5,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "XE LJANZ (continued 2)",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.5
+      "match_score": 0.5,
+      "level": 2
     },
     {
       "heading": "XELJANZ/XELJANZ XR",
       "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "MEDICATION GUIDE",
       "page": 50,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     }
   ],
   "tier": 1,
@@ -882,5 +902,7 @@
       "HAQ",
       "CRP"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 56
 }

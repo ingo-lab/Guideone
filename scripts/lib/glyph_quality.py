@@ -5,13 +5,24 @@ Round 49 (2026-05-03) — pypdf 의 ToUnicode 매핑 실패로 본문에 외국 
 필터링/정제. C01 빠른 참조의 "ə≡ ≡≡≡ㄴ ≡※2) Class I, ≡≡≡ ◌ㄱ" 같은
 artifacts 제거가 목표.
 
+Round 50e (2026-05-03) — 임계값 강화 + 섹션/본문 단위 측정 추가.
+이전 30%/50% threshold 가 너무 관대해서 본문 전체가 깨진 entry 가 그대로
+Tier 1 으로 통과. 새 정책:
+
+  - 단락 (paragraph) 10% 이상 깨짐 → drop
+  - 섹션 안 단락 30% 이상 drop → 섹션 통째 drop
+  - 본문 전체 섹션 50% 이상 drop → Tier 1 → Tier 2 강등 (iframe 모드)
+
 핵심:
   - garbled_ratio(text) -> 0.0 ~ 1.0
   - clean_garbled(text) -> 깨진 글리프 제거 + 공백 정리
+  - section_garbled_ratio(paragraphs) -> 섹션 단락 평균 garbled 비율
+  - body_garbled_ratio(sections) -> 본문 섹션 평균 garbled 비율
   - is_clean_drug_name / is_clean_score_name : 약물·점수명 보호용 (Latin 만)
 
 보수적: 정상 한글이 의심스러운 카테고리에 들어가지 않도록 한국 의학
-가이드라인에서 절대 등장할 일 없는 외국 스크립트만 bad 로 분류.
+가이드라인에서 절대 등장할 일 없는 외국 스크립트만 bad 로 분류. 한국
+의학 앱이라 정상 Devanagari/Tamil 등이 등장할 일 자체가 없음.
 """
 
 from __future__ import annotations
@@ -149,14 +160,60 @@ def is_clean_latin_token(text: str) -> bool:
     return garbled_ratio(text) == 0.0
 
 
-# Threshold helper used by callers
-GARBLED_DROP_THRESHOLD = 0.30  # >30% bad → drop entire text
-GARBLED_PARAGRAPH_DROP_THRESHOLD = 0.50  # >50% bad → drop paragraph
+# Threshold helpers used by callers.
+#
+# Round 50e (2026-05-03) — 사용자 보고 (스크린샷): C01 빠른 참조 본문에 여전히
+# Devanagari/Tamil/Hebrew 글리프가 그대로 남아 있음. Round 50d 의 30% 단락
+# threshold 가 너무 관대 — 본문 전체가 깨졌는데 통과 → unreadable Tier 1.
+# 임계값을 더 공격적으로:
+#
+#   GARBLED_DROP_THRESHOLD              30% → 10%   (단락/라인 drop)
+#   GARBLED_PARAGRAPH_DROP_THRESHOLD    50% → 10%   (paragraph drop)
+#   GARBLED_SECTION_DROP_THRESHOLD      신규: 30% paragraphs 이상 drop → 섹션 통째 drop
+#   GARBLED_BODY_DOWNGRADE_THRESHOLD    신규: 50% sections drop → Tier 2 강등
+GARBLED_DROP_THRESHOLD = 0.10  # >10% bad → drop entire text
+GARBLED_PARAGRAPH_DROP_THRESHOLD = 0.10  # >10% bad → drop paragraph
+GARBLED_SECTION_DROP_THRESHOLD = 0.30  # ≥30% paras garbled → drop section
+GARBLED_BODY_DOWNGRADE_THRESHOLD = 0.50  # ≥50% secs garbled → Tier downgrade
 
 
 def should_drop(text: str, threshold: float = GARBLED_DROP_THRESHOLD) -> bool:
     """True if text is too garbled to keep."""
     return garbled_ratio(text) > threshold
+
+
+def section_garbled_ratio(paragraphs: list[str]) -> float:
+    """Fraction (0.0–1.0) of paragraphs in a section that exceed the
+    paragraph drop threshold (i.e. would be dropped as garbled).
+    """
+    if not paragraphs:
+        return 0.0
+    bad = sum(
+        1 for p in paragraphs if garbled_ratio(p) > GARBLED_PARAGRAPH_DROP_THRESHOLD
+    )
+    return bad / len(paragraphs)
+
+
+def body_garbled_ratio(sections: list[dict]) -> float:
+    """Fraction (0.0–1.0) of sections in a body that exceed the
+    section drop threshold (i.e. would be dropped as garbled).
+
+    A "section" here is any dict with a `paragraphs` list.
+    """
+    if not sections:
+        return 0.0
+    bad = 0
+    counted = 0
+    for s in sections:
+        ps = s.get("paragraphs") or []
+        if not ps:
+            continue
+        counted += 1
+        if section_garbled_ratio(ps) >= GARBLED_SECTION_DROP_THRESHOLD:
+            bad += 1
+    if counted == 0:
+        return 0.0
+    return bad / counted
 
 
 __all__ = [
@@ -166,6 +223,10 @@ __all__ = [
     "clean_garbled",
     "is_clean_latin_token",
     "should_drop",
+    "section_garbled_ratio",
+    "body_garbled_ratio",
     "GARBLED_DROP_THRESHOLD",
     "GARBLED_PARAGRAPH_DROP_THRESHOLD",
+    "GARBLED_SECTION_DROP_THRESHOLD",
+    "GARBLED_BODY_DOWNGRADE_THRESHOLD",
 ]

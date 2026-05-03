@@ -223,7 +223,7 @@
       "level": 2,
       "paragraphs": [
         "Daily sputum production: no yes, color: Regular cough no yes\nRecent change in symptoms no yes\nIf yes, since when: Maintenance medication and adherence:",
-        "Sputum color: Sputum volume ↑ = ↓\nDyspnea ↑ = ↓ Fatigue ↑ = ↓ SABA LABA+LAMA\nLABA LABA+ICS LAMA LABA+LAMA+ICS\nOther: Cough ↑ = ↓ Other\nSigns of hypercapnia CAAT™: /40\nNon pharmacological Rx:\nO2: CPAP: BIPAP :\n2. AIRBORNE VIRUS – If patient is feeling unwell, check other symptoms: Fever____ Sore throat Anosmia Others________ Contact with someone positive for airborne virus? no yes Tested for airborne virus? no yes If yes positive\nnegative"
+        "Sputum color: Sputum volume ↑ = ↓\nDyspnea ↑ = ↓ Fatigue ↑ = ↓ Signs of hypercapnia CAAT™: /40\nNon pharmacological Rx:\nO2: CPAP: BIPAP :\n2. AIRBORNE VIRUS – If patient is feeling unwell, check other symptoms: Fever____ Sore throat Anosmia Others________ Contact with someone positive for airborne virus? no yes Tested for airborne virus? no yes If yes positive\nnegative"
       ]
     },
     {
@@ -584,8 +584,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:51Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:38Z",
   "_clean_stats": {
     "hyphens_joined": 7,
     "boilerplate_stripped": 32,
@@ -593,128 +593,1307 @@
     "paragraphs_before": 162,
     "paragraphs_after": 178,
     "chars_before": 85136,
-    "chars_after": 83786,
-    "garbled_lines_dropped": 0,
-    "garbled_lines_cleaned": 13,
-    "garbled_paragraphs_dropped": 0
+    "chars_after": 83713,
+    "garbled_lines_dropped": 5,
+    "garbled_lines_cleaned": 8,
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 19,
+    "sections_after": 19
   },
   "tier": 1,
   "is_embed": false,
   "pdf_url": "/static/assets/INT_GOLD01/GOLD-REPORT-2026-v1.3-8Dec2025_WMV2.pdf",
   "section_anchors": [
     {
-      "heading": "본문",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
+      "heading": "GOLD 2026 REPORT HIGHLIGHTS",
+      "page": 5,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "DEFINITION AND OVERVIEW",
-      "page": 8,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "DIAGNOSIS, ASSESSMENT AND",
+      "heading": "GLOBAL STRATEGY FOR THE DIAGNOSIS, MANAGEMENT AND PREVENTION OF COPD 2026 UPDATE",
       "page": 6,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "PREVENTION & MANAGEMENT OF COPD",
-      "page": 9,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "METHODOLOGY",
+      "page": 6,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "MANAGEMENT OF EXACERBATIONS",
-      "page": 9,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "NEW REFERENCES",
+      "page": 7,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "COPD AND MULTIMORBIDITY",
-      "page": 10,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "ABBREVIATIONS",
+      "page": 7,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "ARTIFICIAL INTELLIGENCE AND EMERGING",
-      "page": 10,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Start the call by",
-      "page": 147,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "- ABBREVIATIONS",
-      "page": 11,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "- COPD FOLLOW-UP CHECKLIST",
-      "page": 11,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "BASELINE SYMPTOMS – Breathlessness on a regular day: mMRC /4",
-      "page": 151,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "WRITTEN ACTION PLAN – no □ yes □",
-      "page": 151,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "RECENT ADMISSIONS AND EMERGENCY VISITS Comments:",
-      "page": 151,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "MAIN ISSUES",
-      "page": 147,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Introduction",
+      "heading": "TABLE OF CONTENTS",
       "page": 8,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "Section 3 – Action plan",
-      "page": 152,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "GLOBAL STRATEGY FOR THE DIAGNOSIS, MANAGEMENT, AND PREVENTION OF COPD",
+      "page": 12,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "Section 6 – Main issues",
-      "page": 152,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "INTRODUCTION",
+      "page": 12,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "– OVERVIEW OF THE EVIDENCE:",
-      "page": 11,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "BACKGROUND",
+      "page": 12,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "– OVERVIEW OF THE EVIDENCE: NON-",
-      "page": 11,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "LEVELS OF EVIDENCE",
+      "page": 13,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "CHAPTER 1: DEFINITION AND OVERVIEW",
+      "page": 15,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "WHAT IS COPD?",
+      "page": 15,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Definition",
+      "page": 15,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Causes and risk factors",
+      "page": 15,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Diagnostic criteria",
+      "page": 18,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Clinical presentation",
+      "page": 18,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "New opportunities",
+      "page": 18,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "BURDEN OF COPD",
+      "page": 18,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Prevalence",
+      "page": 19,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Morbidity",
+      "page": 20,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Mortality",
+      "page": 20,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Economic burden",
+      "page": 21,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Social burden",
+      "page": 21,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "PATHOGENESIS",
+      "page": 22,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Trajectories of lung function: development and aging",
+      "page": 22,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Asthma and airway hyper-reactivity",
+      "page": 25,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Chronic bronchitis",
+      "page": 25,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Infections",
+      "page": 26,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Sex",
+      "page": 27,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Race and ethnicity",
+      "page": 27,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Socioeconomic status",
+      "page": 27,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "PATHOBIOLOGY",
+      "page": 27,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Inflammatory changes",
+      "page": 27,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Structural changes",
+      "page": 28,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Dysbiosis",
+      "page": 28,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "PATHOPHYSIOLOGY",
+      "page": 29,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Airflow obstruction and gas trapping",
+      "page": 29,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Hyperinflation",
+      "page": 29,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Pulmonary gas exchange abnormalities",
+      "page": 29,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Pulmonary hypertension",
+      "page": 30,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Exacerbations",
+      "page": 30,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Multimorbidity",
+      "page": 30,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "TAXONOMY",
+      "page": 30,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "CHAPTER 2: DIAGNOSIS, ASSESSMENT AND MONITORING",
+      "page": 32,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "DIAGNOSIS",
+      "page": 32,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "CLINICAL PRESENTATION",
+      "page": 33,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Symptoms",
+      "page": 33,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Dyspnea",
+      "page": 33,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Chronic cough",
+      "page": 34,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Sputum production",
+      "page": 34,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Wheezing and chest tightness",
+      "page": 34,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Fatigue",
+      "page": 34,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Additional clinical features in severe disease",
+      "page": 34,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "DIFFERENTIAL DIAGNOSIS OF COPD",
+      "page": 35,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "MEDICAL HISTORY",
+      "page": 36,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "PHYSICAL EXAMINATION",
+      "page": 37,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "SPIROMETRY",
+      "page": 37,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Pre- or post-bronchodilator spirometry to confirm the diagnosis of COPD",
+      "page": 39,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Spirometric criteria to define airflow obstruction",
+      "page": 40,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Assessing the severity of airflow obstruction",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Assessing pulmonary function during airborne viral epidemics",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "SCREENING AND CASE-FINDING",
+      "page": 43,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "The impact of undiagnosed COPD",
+      "page": 43,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Finding undiagnosed COPD: screening vs case-finding",
+      "page": 44,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Active case-finding in the population",
+      "page": 45,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Opportunistic case-finding for COPD in targeted populations",
+      "page": 47,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "The case for universal spirometry",
+      "page": 48,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "INITIAL ASSESSMENT",
+      "page": 48,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Severity of airflow obstruction",
+      "page": 48,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Symptoms",
+      "page": 48,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Exacerbation risk",
+      "page": 51,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Blood eosinophil count",
+      "page": 51,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Multimorbidity",
+      "page": 52,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Cardiovascular risk in COPD",
+      "page": 52,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Combined initial COPD assessment",
+      "page": 53,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "MONITORING AND FOLLOW-UP",
+      "page": 55,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "ADDITIONAL INVESTIGATIONS",
+      "page": 56,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Physiological tests",
+      "page": 56,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Imaging",
+      "page": 57,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Alpha-1 antitrypsin deficiency",
+      "page": 59,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Composite scores",
+      "page": 59,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Biomarkers",
+      "page": 59,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Treatable traits",
+      "page": 60,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "CHAPTER 3: PREVENTION & MANAGEMENT OF COPD",
+      "page": 61,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "INTRODUCTION",
+      "page": 61,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Disease activity",
+      "page": 62,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "RISK REDUCTION, LIFESTYLE, AND PATIENT EDUCATION",
+      "page": 64,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Risk reduction",
+      "page": 64,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Education and self-management",
+      "page": 70,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "PHARMACOLOGICAL MAINTENANCE TREATMENT OF COPD",
+      "page": 71,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Algorithms for initial and follow-up pharmacological treatment",
+      "page": 75,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Managing inhaled therapy",
+      "page": 80,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "NON-PHARMACOLOGICAL TREATMENT OF COPD",
+      "page": 84,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Algorithms for the initiation and follow-up of non-pharmacological treatment",
+      "page": 84,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Rehabilitation",
+      "page": 85,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Oxygen therapy and ventilatory support",
+      "page": 87,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "THERAPEUTIC INTERVENTIONS THAT REDUCE COPD MORTALITY",
+      "page": 90,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Non-pharmacological therapy",
+      "page": 91,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Pharmacological therapy",
+      "page": 92,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "SUPPORTIVE, PALLIATIVE, END-OF-LIFE & HOSPICE CARE",
+      "page": 92,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Symptom control and palliative care",
+      "page": 92,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Therapy relevant to all people with COPD",
+      "page": 93,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "End-of-life and hospice care",
+      "page": 94,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "INTERVENTIONAL & SURGICAL TREATMENTS FOR COPD",
+      "page": 96,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Lung surgical treatments for patients with emphysema",
+      "page": 97,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Lung volume reduction surgery",
+      "page": 98,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "CHAPTER 4: MANAGEMENT OF EXACERBATIONS",
+      "page": 103,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "DEFINITION",
+      "page": 103,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Impact",
+      "page": 104,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Assessing the patient and confirming the diagnosis",
+      "page": 104,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "COPD exacerbation severity classification",
+      "page": 104,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Conditions to be considered",
+      "page": 108,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Decision-making about the management setting",
+      "page": 109,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "RISK FACTORS AND SYMPTOMS",
+      "page": 110,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Triggers",
+      "page": 110,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Symptoms",
+      "page": 110,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Risk factors and scores for future events",
+      "page": 111,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "TREATMENT OPTIONS",
+      "page": 112,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Treatment setting",
+      "page": 112,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "PHARMACOLOGICAL TREATMENT",
+      "page": 114,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Bronchodilators",
+      "page": 114,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Glucocorticoids",
+      "page": 114,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Antibiotics",
+      "page": 115,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Other pharmacotherapy",
+      "page": 116,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "MANAGEMENT OF RESPIRATORY FAILURE",
+      "page": 116,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Oxygen therapy",
+      "page": 116,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "HOSPITAL DISCHARGE AND FOLLOW-UP",
+      "page": 119,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "PREVENTION OF FURTHER EXACERBATIONS",
+      "page": 121,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "CHAPTER 5: COPD AND MULTIMORBIDITY",
+      "page": 123,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "INTRODUCTION",
+      "page": 123,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "COPD, FRAILTY AND MULTIMORBIDITY",
+      "page": 125,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "CARDIOVASCULAR DISEASES",
+      "page": 126,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Systemic hypertension",
+      "page": 126,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Heart failure",
+      "page": 127,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Coronary artery disease",
+      "page": 127,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Arrhythmias",
+      "page": 128,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Pulmonary hypertension",
+      "page": 128,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Peripheral artery disease",
+      "page": 129,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "RESPIRATORY DISEASES",
+      "page": 130,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Lung cancer",
+      "page": 130,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Asthma",
+      "page": 131,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Pulmonary tuberculosis",
+      "page": 131,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Bronchiectasis",
+      "page": 132,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Interstitial lung disease / interstitial lung abnormalities",
+      "page": 132,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Obstructive sleep apnea",
+      "page": 133,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "MENTAL CONDITIONS",
+      "page": 133,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Anxiety, depression and psychosis",
+      "page": 133,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Cognitive impairment and dementia",
+      "page": 134,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "METABOLIC DISEASE",
+      "page": 134,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Diabetes mellitus",
+      "page": 134,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Obesity",
+      "page": 135,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Gastroesophageal reflux",
+      "page": 135,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Liver steatosis",
+      "page": 135,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "DISEASES WITH MULTIPLE ORGANS LOSS OF TISSUE",
+      "page": 136,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Osteoporosis",
+      "page": 136,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Renal failure",
+      "page": 136,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Anemia",
+      "page": 136,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Polycythemia",
+      "page": 137,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "POSTOPERATIVE RISK OF COPD ON GENERAL AND THORACIC SURGERY OUTCOMES",
+      "page": 137,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "General surgery",
+      "page": 137,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "OTHER CONSIDERATIONS",
+      "page": 138,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Periodontitis and dental hygiene",
+      "page": 138,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Vitamin D deficiency",
+      "page": 138,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Guide to the practical tools available to evaluate and monitor multimorbid patients with COPD",
+      "page": 139,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "COPD as part of multimorbidity",
+      "page": 139,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "CHAPTER 6: ARTIFICIAL INTELLIGENCE AND EMERGING TECHNOLOGIES IN COPD",
+      "page": 142,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "ARTIFICAL INTELLIGENCE IN COPD",
+      "page": 142,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Diagnosis",
+      "page": 142,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Underdiagnosis",
+      "page": 142,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Misdiagnosis",
+      "page": 142,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Late diagnosis",
+      "page": 143,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "AI-assisted diagnostic alternatives to spirometry",
+      "page": 143,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Heterogeneity of COPD",
+      "page": 144,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Imaging biomarkers",
+      "page": 144,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Biologic biomarkers",
+      "page": 144,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Multimodal models",
+      "page": 145,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Management guidelines, multimorbidity and AI",
+      "page": 145,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Remote patient monitoring",
+      "page": 145,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Prognosis",
+      "page": 145,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "TELEHEALTH, REMOTE MONITORING AND FOLLOW-UP",
+      "page": 146,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Triage and prioritizing process",
+      "page": 146,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Consideration and instruction for remote COPD follow-up",
+      "page": 147,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "DELIVERY OF PULMONARY REHABILITATION: IN-PERSON VERSUS VIRTUAL",
+      "page": 148,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "DELIVERY OF SELF-MANAGEMENT: IN-PERSON VERSUS VIRTUAL",
+      "page": 148,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "APPENDICES",
+      "page": 149,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "APPENDIX 1 - ABBREVIATIONS",
+      "page": 149,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "APPENDIX 2 - COPD FOLLOW-UP CHECKLIST",
+      "page": 151,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "APPENDIX 3 – OVERVIEW OF THE EVIDENCE: PHARMACOTHERAPY",
+      "page": 153,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Pharmacotherapies for smoking cessation",
+      "page": 153,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Maintenance therapy for stable COPD",
+      "page": 154,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Bronchodilators",
+      "page": 154,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Methylxanthines",
+      "page": 158,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Combination bronchodilator therapy",
+      "page": 158,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Anti-inflammatory agents",
+      "page": 159,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Inhaled corticosteroids",
+      "page": 159,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Triple therapy (LABA+LAMA+ICS)",
+      "page": 162,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Oral glucocorticoids",
+      "page": 162,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Phosphodiesterase-4 inhibitors",
+      "page": 162,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Antibiotics",
+      "page": 162,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Mucolytic (mucokinetics, mucoregulators) and antioxidant agents (N-acetylcysteine, carbocysteine, erdosteine)",
+      "page": 163,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Phosphodiesterase-3 and -4 inhibitors",
+      "page": 163,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Biologic therapy",
+      "page": 163,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Other drugs with potential to reduce exacerbations",
+      "page": 164,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Adherence to inhaled COPD medications",
+      "page": 164,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Other pharmacological treatments",
+      "page": 165,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Management of mucus hypersecretion",
+      "page": 167,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "APPENDIX 4 – OVERVIEW OF THE EVIDENCE: NON-PHARMACOLOGICAL THERAPY",
+      "page": 169,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Self-management",
+      "page": 169,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Integrated care programs",
+      "page": 170,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Physical activity",
+      "page": 170,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Exercise training",
+      "page": 170,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Pulmonary rehabilitation",
+      "page": 171,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Tele-rehabilitation",
+      "page": 173,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Nutritional support",
+      "page": 174,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "REFERENCES",
+      "page": 175,
+      "source": "pdf-outline",
+      "level": 2
     }
   ],
   "recommendations": [
@@ -789,5 +1968,7 @@
       "CRP",
       "BMI"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 248
 }

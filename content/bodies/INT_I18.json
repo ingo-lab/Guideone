@@ -34,8 +34,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:51Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:38Z",
   "_clean_stats": {
     "hyphens_joined": 1,
     "boilerplate_stripped": 0,
@@ -46,7 +46,10 @@
     "chars_after": 7953,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 1,
+    "sections_after": 1
   },
   "pdf_url": "/static/assets/INT_I18/idsa_aan_acr-lyme-disease-guideline---clinician-summary.pdf",
   "section_anchors": [
@@ -54,7 +57,8 @@
       "heading": "본문",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.0
+      "match_score": 0.0,
+      "level": 2
     }
   ],
   "tier": 1,
@@ -88,5 +92,7 @@
       "항생제"
     ],
     "scores": []
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 6
 }

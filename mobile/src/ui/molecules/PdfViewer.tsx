@@ -25,10 +25,17 @@ import {
 export interface SectionAnchor {
   heading: string;
   page: number;
-  /** Round 46 — 'manual' (overrides) | 'heuristic' (pypdf guess). Optional for legacy bodies. */
-  source?: 'manual' | 'heuristic';
+  /**
+   * Round 51 — 'pdf-outline' (PDF native bookmarks; trusted)
+   * | 'manual' (overrides)
+   * | 'heuristic' (pypdf text-search guess; show "추정" when match_score<0.5).
+   * Optional for legacy bodies (treat as 'heuristic').
+   */
+  source?: 'pdf-outline' | 'manual' | 'heuristic';
   /** Round 46 — heuristic confidence 0.0–1.0. Mobile UI shows "추정" when < 0.5. */
   match_score?: number;
+  /** Round 51 — hierarchical level (1=chapter, 2=section, 3+=subsection). */
+  level?: number;
 }
 
 export interface PdfViewerProps {
@@ -757,34 +764,53 @@ function WebPdfViewer({
                 },
               }, '×'),
             ),
-            ...(sectionAnchors ?? []).map((a: SectionAnchor, i: number) => createElement(
-              'button',
-              {
-                key: i,
-                onClick: () => {
-                  setCurrentPage(a.page);
-                  setTocOpen(false);
+            // Round 51 — hierarchical TOC. Indent by `level` (1=chapter, 2=section,
+            // 3+=subsection). Show "추정" badge only when source='heuristic' and
+            // match_score < 0.5. PDF outline anchors are trusted (no badge).
+            ...(sectionAnchors ?? []).map((a: SectionAnchor, i: number) => {
+              const lvl = Math.max(1, Math.min(5, a.level ?? 2));
+              // Indent: 16px base + 12px per level beyond 1
+              const indent = 16 + Math.max(0, lvl - 1) * 12;
+              // Font size shrinks for deeper levels (chapter=14, sub=12)
+              const fontSize = lvl === 1 ? 14 : lvl === 2 ? 13 : 12;
+              const fontWeight = a.page === currentPage ? 700 : lvl === 1 ? 600 : 500;
+              const isHeuristicLow =
+                a.source === 'heuristic' && (a.match_score ?? 1) < 0.5;
+              return createElement(
+                'button',
+                {
+                  key: i,
+                  onClick: () => {
+                    setCurrentPage(a.page);
+                    setTocOpen(false);
+                  },
+                  style: {
+                    textAlign: 'left',
+                    border: 'none',
+                    background: a.page === currentPage ? '#E6F4F4' : 'transparent',
+                    borderLeft: a.page === currentPage ? '3px solid #0F7575' : '3px solid transparent',
+                    padding: `${lvl === 1 ? 12 : 8}px ${indent}px ${lvl === 1 ? 12 : 8}px ${indent}px`,
+                    cursor: 'pointer',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 2,
+                    fontSize,
+                    color: a.page === currentPage ? '#0F7575' : lvl === 1 ? '#191F28' : '#4E5968',
+                    fontWeight,
+                  },
                 },
-                style: {
-                  textAlign: 'left',
-                  border: 'none',
-                  background: a.page === currentPage ? '#E6F4F4' : 'transparent',
-                  borderLeft: a.page === currentPage ? '3px solid #0F7575' : '3px solid transparent',
-                  padding: '10px 16px',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 2,
-                  fontSize: 13,
-                  color: a.page === currentPage ? '#0F7575' : '#191F28',
-                  fontWeight: a.page === currentPage ? 700 : 500,
-                },
-              },
-              createElement('span', { style: { fontSize: 13, lineHeight: 1.4 } }, a.heading || `섹션 ${i + 1}`),
-              createElement('span', {
-                style: { fontSize: 11, color: '#8B95A1', fontWeight: 400 },
-              }, `${a.page}p${a.source === 'heuristic' && (a.match_score ?? 1) < 0.5 ? ' · 추정' : ''}`),
-            )),
+                createElement(
+                  'span',
+                  { style: { fontSize, lineHeight: 1.4 } },
+                  a.heading || `섹션 ${i + 1}`,
+                ),
+                createElement(
+                  'span',
+                  { style: { fontSize: 11, color: '#8B95A1', fontWeight: 400 } },
+                  `${a.page}p${isHeuristicLow ? ' · 추정' : ''}`,
+                ),
+              );
+            }),
           ),
         )
       : null,

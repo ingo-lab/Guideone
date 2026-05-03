@@ -1091,8 +1091,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:50Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:36Z",
   "_clean_stats": {
     "hyphens_joined": 266,
     "boilerplate_stripped": 138,
@@ -1103,7 +1103,10 @@
     "chars_after": 281628,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 73,
+    "sections_after": 74
   },
   "tier": 1,
   "is_embed": false,
@@ -1113,115 +1116,519 @@
       "heading": "본문",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.0
+      "match_score": 0.0,
+      "level": 2
     },
     {
-      "heading": "SUPPLEMENT TO",
+      "heading": "OFFICIAL JOURNAL OF THE INTERNATIONAL SOCIETY OF NEPHROLOGY",
       "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "Reference keys",
+      "heading": "AKI Definition",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "Abstract",
+      "heading": "Risk assessment",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "References",
+      "heading": "Clinical applications",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Contrast-induced AKI",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Anticoagulation",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "TABLES",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "FIGURES",
-      "page": 3,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "CHRONIC KIDNEY DISEASE",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "SUPPLEMENTARY MATERIAL",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "SUPPLEMENTARY MATERIAL (continued 2)",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 0.5
-    },
-    {
-      "heading": "KDIGO EXECUTIVE COMMITTEE",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "CONVERSION FACTORS OF CONVENTIONAL UNITS TO SI UNITS",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "EQUIVALENT ALBUMINURIA CATEGORIES IN CKD",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "WORK GROUP CO-CHAIRS",
-      "page": 14,
+      "page": 5,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "WORK GROUP",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "FESC, FACP",
-      "page": 14,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "METHODS COMMITTEE REPRESENTATIVE",
-      "page": 15,
-      "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "EVIDENCE REVIEW TEAM",
-      "page": 15,
+      "page": 5,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "NKF-KDIGO GUIDELINE DEVELOPMENT STAFF",
+      "page": 6,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RECOMMENDATIONS",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "CONVERSION FACTORS OF METRIC UNITS TO SI UNITS",
+      "page": 7,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "CITATION",
-      "page": 16,
+      "page": 9,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "AKI Definition",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Contrast-induced AKI",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Contrast-induced AKI (continued 2)",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0,
+      "level": 2
+    },
+    {
+      "heading": "Introduction",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "INTRODUCTION",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "SPONSORSHIP",
+      "page": 21,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "DISCLAIMER",
+      "page": 21,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "SUPPLEMENTARY MATERIAL",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "AKI Definition",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "INTRODUCTION",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RATIONALE",
+      "page": 18,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "AKIAKD CKD",
+      "page": 23,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "SUPPLEMENTARY MATERIAL",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Risk assessment",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RATIONALE",
+      "page": 18,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RESEARCH RECOMMENDATIONS",
+      "page": 25,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "SUPPLEMENTARY MATERIAL",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RATIONALE",
+      "page": 18,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RESEARCH RECOMMENDATIONS",
+      "page": 25,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Clinical applications",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "N/A N/A",
+      "page": 32,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "AKD AKI, OR",
+      "page": 36,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "NKDNKD",
+      "page": 37,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "CKD X X X X",
+      "page": 38,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "SPONSORSHIP",
+      "page": 21,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "DISCLAIMER",
+      "page": 21,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "FLUIDS",
+      "page": 30,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "VASOPRESSORS",
+      "page": 11,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "PROTOCOLIZED HEMODYNAMIC MANAGEMENT",
+      "page": 43,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RESEARCH RECOMMENDATIONS",
+      "page": 25,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "AND OUTCOMES",
+      "page": 18,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "TREATMENT OF CRITICALLY ILL PATIENTS WITH AKI",
+      "page": 48,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RESEARCH RECOMMENDATION",
+      "page": 25,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "DOPAMINE FOR THE PREVENTION OR TREATMENT OF AKI",
+      "page": 53,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "FENOLDOPAM FOR THE PREVENTION OR TREATMENT OF AKI",
+      "page": 53,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RESEARCH RECOMMENDATION",
+      "page": 25,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "TREATMENT OF AKI",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "The",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RESEARCH RECOMMENDATION",
+      "page": 25,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "AMINOGLYCOSIDE NEPHROTOXICITY",
+      "page": 64,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "AMPHOTERICIN B NEPHROTOXICITY",
+      "page": 66,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "SURGERY",
+      "page": 13,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Mainra",
+      "page": 70,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "NAC IN CRITICALLY ILL PATIENTS",
+      "page": 70,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "SPONSORSHIP",
+      "page": 21,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "DISCLAIMER",
+      "page": 21,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Contrast-induced AKI",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "BACKGROUND",
+      "page": 25,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "In light of more recent",
+      "page": 75,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "DOSE/VOLUME OF CONTRAST-MEDIA ADMINISTRATION",
+      "page": 79,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "SELECTION OF A CONTRAST AGENT",
+      "page": 80,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "FLUID ADMINISTRATION",
+      "page": 83,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "ROLE OF NAC IN THE PREVENTION OF CI-AKI",
+      "page": 86,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "THEOPHYLLINE AND FENOLDOPAM IN PREVENTION OF CI-AKI",
+      "page": 87,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Anticoagulation",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "SCUF CVVH CVVHD CVVHDF PD SLED IHD",
+      "page": 110,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "KDIGO CHAIRS",
+      "page": 123,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "EVIDENCE REVIEW TEAM",
+      "page": 5,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
     }
   ],
   "_re_ingested_at": "2026-05-03",
@@ -1272,5 +1679,7 @@
       "RIFLE",
       "BMI"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 141
 }

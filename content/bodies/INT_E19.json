@@ -1086,8 +1086,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:51Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:38Z",
   "_clean_stats": {
     "hyphens_joined": 581,
     "boilerplate_stripped": 110,
@@ -1098,7 +1098,10 @@
     "chars_after": 186337,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 71,
+    "sections_after": 70
   },
   "tier": 1,
   "is_embed": false,
@@ -1108,115 +1111,491 @@
       "heading": "본문",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.0
+      "match_score": 0.0,
+      "level": 2
     },
     {
-      "heading": "SUPPLEMENT TO",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Reference keys",
+      "heading": "EDITOR-IN-CHIEF",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "Abstract",
+      "heading": "DEPUTY EDITORS",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "References",
+      "heading": "EDITORIAL OFFICE",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "ASSOCIATE EDITORS",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "CONSULTING EDITORS",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "DISCLAIMER",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "DELIVERY TERMS AND LEGAL TITLE",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "BACK ISSUES",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "PUBLISHER",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "JOURNAL CUSTOMER SERVICES",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "INFORMATION FOR SUBSCRIBERS",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "PRODUCTION EDITOR",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "ADVERTISING",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "AIMS AND SCOPE",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "PRESIDENT",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "PAST PRESIDENT",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "PRESIDENT-ELECT",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "SECRETARY-TREASURER",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "COUNCILORS-AT-LARGE",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "EXECUTIVE VICE PRESIDENT",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "EXECUTIVE DIRECTOR",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "PRESIDENT",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "PRESIDENT-ELECT",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "IMMEDIATE PAST PRESIDENT",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "PAST PRESIDENT",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "SECRETARY",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "TREASURER",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "COUNCILLORS-AT-LARGE",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "EXECUTIVE DIRECTOR",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "TABLE OF CONTENTS",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Foreword",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Chapter 12: Vaccination",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "TABLES",
-      "page": 2,
+      "page": 5,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "FIGURES",
+      "page": 6,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "PRACTICE GUIDELINE",
+      "page": 7,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RECOMMENDATIONS",
+      "page": 5,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Induction Therapy",
       "page": 3,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "CHRONIC KIDNEY DISEASE",
+      "heading": "Long-T erm Maintenance",
+      "page": 27,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Kidney Allograft Biopsy",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Recurrent Kidney Disease",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "V accination",
+      "page": 54,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Viral Diseases",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "L YMPHOPROLIFERA TIVE DISEASE",
+      "page": 61,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "ZOSTER VIRUS",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Other Infections",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "PNEUMOCYSTIS JIROVECII PNEUMONIA",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "CANDIDA PROPHYLAXIS",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Diabetes Mellitus",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "TRANSPLANT A TION",
+      "page": 79,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "TRANSPLANT A TION (continued 2)",
       "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 0.5,
+      "level": 2
     },
     {
-      "heading": "SUPPLEMENTARY MATERIAL",
-      "page": 2,
+      "heading": "Non-Skin Malignancies",
+      "page": 99,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "SUPPLEMENTARY MATERIAL (continued 2)",
-      "page": 1,
+      "heading": "T ransplant Bone Disease",
+      "page": 106,
       "source": "heuristic",
-      "match_score": 0.5
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "KDIGO EXECUTIVE COMMITTEE",
-      "page": 2,
+      "heading": "Hyperuricemia and Gout",
+      "page": 3,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "CONVERSION FACTORS OF CONVENTIONAL UNITS TO SI UNITS",
-      "page": 2,
+      "heading": "Growth and Development",
+      "page": 4,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "EQUIVALENT ALBUMINURIA CATEGORIES IN CKD",
-      "page": 2,
+      "heading": "Lifestyle",
+      "page": 4,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "WORK GROUP CO-CHAIRS",
-      "page": 14,
+      "heading": "Mental Health",
+      "page": 4,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "WORK GROUP",
-      "page": 2,
+      "heading": "Induction Therapy",
+      "page": 3,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "FESC, FACP",
-      "page": 14,
+      "heading": "Kidney Allograft Biopsy",
+      "page": 3,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "METHODS COMMITTEE REPRESENTATIVE",
-      "page": 15,
+      "heading": "Recurrent Kidney Disease",
+      "page": 3,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "EVIDENCE REVIEW TEAM",
-      "page": 15,
+      "heading": "V accination",
+      "page": 54,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "CITATION",
-      "page": 16,
+      "heading": "Viral Diseases",
+      "page": 3,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Other Infections",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Diabetes Mellitus",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Non-Skin Malignancies",
+      "page": 99,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "T ransplant Bone Disease",
+      "page": 106,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Hyperuricemia and Gout",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Growth and Development",
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Lifestyle",
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Mental Health",
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
     }
   ],
   "_re_ingested_at": "2026-05-03",
@@ -1280,5 +1659,7 @@
       "BMI",
       "HbA1c"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 168
 }

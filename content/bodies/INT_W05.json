@@ -434,8 +434,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:52Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:39Z",
   "_clean_stats": {
     "hyphens_joined": 13,
     "boilerplate_stripped": 728,
@@ -446,17 +446,374 @@
     "chars_after": 124388,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 31,
+    "sections_after": 23
   },
   "tier": 1,
   "is_embed": false,
-  "pdf_url": "/static/assets/INT_W05/meningitis.pdf",
+  "pdf_url": "/static/assets/INT_W05/WHO-AWaRe-antibiotic-book-2022.pdf",
   "section_anchors": [
     {
-      "heading": "본문",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
+      "heading": "Contents",
+      "page": 5,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Foreword",
+      "page": 7,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Acknowledgements",
+      "page": 9,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Acronyms and abbreviations",
+      "page": 11,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Glossary",
+      "page": 12,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "1. Introduction",
+      "page": 17,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "2. Improving the use of antibiotics with the AWaRe book",
+      "page": 21,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "3. Allergy to antibiotics",
+      "page": 36,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "PRIMARY HEALTH CARE",
+      "page": 43,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "4. Bronchitis",
+      "page": 45,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "5. Acute otitis media",
+      "page": 52,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "6. Pharyngitis",
+      "page": 62,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "7. Acute sinusitis",
+      "page": 77,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "8. Oral and dental infections",
+      "page": 88,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "9. Localized acute bacterial lymphadenitis",
+      "page": 111,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "10. Bacterial eye infections (excluding trachoma)",
+      "page": 121,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "11. Trachoma",
+      "page": 156,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "12. Community-acquired pneumonia – mild",
+      "page": 163,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "13. Exacerbation of chronic obstructive pulmonary disease",
+      "page": 178,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "14. Acute infectious diarrhoea/gastroenteritis",
+      "page": 185,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "15. Enteric fever",
+      "page": 201,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "16. Skin and soft tissue infections – mild bacterial impetigo, erysipelas and cellulitis",
+      "page": 209,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "17. Burn wound-related infections",
+      "page": 222,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "18. Wound and bite-related infections",
+      "page": 231,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "19. Sexually transmitted infections – chlamydial urogenital infection",
+      "page": 246,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "20. Sexually transmitted infections – gonococcal infection",
+      "page": 257,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "21. Sexually transmitted infections – syphilis",
+      "page": 270,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "22. Sexually transmitted infections – trichomoniasis",
+      "page": 287,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "23. Lower urinary tract infection",
+      "page": 294,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "HOSPITAL FACILITY",
+      "page": 309,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "24. Sepsis in adults (including septic shock)",
+      "page": 311,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "25. Sepsis in neonates (< 28 days) and children (28 days–12 years)",
+      "page": 335,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "26. Bacterial meningitis",
+      "page": 361,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "27. Community-acquired pneumonia – severe",
+      "page": 378,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "28. Hospital-acquired pneumonia",
+      "page": 397,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "29. Intra-abdominal infections – acute cholecystitis and cholangitis",
+      "page": 412,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "30. Intra-abdominal infections – pyogenic liver abscess",
+      "page": 430,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "31. Intra-abdominal infections – acute appendicitis",
+      "page": 450,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "32. Intra-abdominal infections – acute diverticulitis",
+      "page": 470,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "33. Intra-abdominal infections – Clostridioides difficile infection",
+      "page": 480,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "34. Upper urinary tract infection",
+      "page": 490,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "35. Acute bacterial osteomyelitis",
+      "page": 505,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "36. Septic arthritis",
+      "page": 523,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "37. Skin and soft tissue infections – necrotizing fasciitis",
+      "page": 539,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "38. Skin and soft tissue infections – pyomyositis",
+      "page": 551,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "39. Febrile neutropenia",
+      "page": 561,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "40. Surgical prophylaxis",
+      "page": 578,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "RESERVE ANTIBIOTICS",
+      "page": 591,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "41. Overview",
+      "page": 593,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "42. Cefiderocol",
+      "page": 598,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "43. Ceftazidime+avibactam",
+      "page": 605,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "44. Fosfomycin (intravenous)",
+      "page": 611,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "45. Linezolid",
+      "page": 617,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "46. Meropenem+vaborbactam",
+      "page": 622,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "47. Plazomicin",
+      "page": 627,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "48. Polymyxin B and colistin (polymyxin E)",
+      "page": 633,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "DOSING GUIDANCE",
+      "page": 643,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "49. Dosing guidance - Adults",
+      "page": 645,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "50. Dosing guidance - Children",
+      "page": 655,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "References",
+      "page": 669,
+      "source": "pdf-outline",
+      "level": 1
     }
   ],
   "recommendations": [
@@ -519,5 +876,7 @@
       "Wells Score",
       "CURB-65"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 697
 }

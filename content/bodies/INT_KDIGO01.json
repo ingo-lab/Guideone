@@ -208,8 +208,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:51Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:38Z",
   "_clean_stats": {
     "hyphens_joined": 50,
     "boilerplate_stripped": 0,
@@ -220,89 +220,2552 @@
     "chars_after": 75826,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 12,
+    "sections_after": 13
   },
   "tier": 1,
   "is_embed": false,
   "pdf_url": "/static/assets/INT_KDIGO01/KDIGO-2024-CKD-Guideline.pdf",
   "section_anchors": [
     {
-      "heading": "본문",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
+      "heading": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+      "page": 2,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "Evaluation of CKD",
-      "page": 3,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Tables",
+      "page": 4,
+      "source": "pdf-outline",
+      "level": 3
     },
     {
-      "heading": "Evaluation of CKD (continued 2)",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 0.5
+      "heading": "Figures",
+      "page": 5,
+      "source": "pdf-outline",
+      "level": 3
     },
     {
-      "heading": "Evaluation of CKD (continued 3)",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 0.5
+      "heading": "Supplementary Material",
+      "page": 7,
+      "source": "pdf-outline",
+      "level": 3
     },
     {
-      "heading": "Terms",
-      "page": 6,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "KDIGO Executive Committee",
+      "page": 9,
+      "source": "pdf-outline",
+      "level": 3
     },
     {
-      "heading": "Evaluation of CKD",
-      "page": 3,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Reference keys",
+      "page": 10,
+      "source": "pdf-outline",
+      "level": 3
     },
     {
-      "heading": "Optimal models of care",
-      "page": 3,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Nomenclature and Description for Rating Guideline Recommendations",
+      "page": 10,
+      "source": "pdf-outline",
+      "level": 4
     },
     {
-      "heading": "Optimal models of care (continued 2)",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
+      "heading": "Current Chronic Kidney Disease (CKD) Nomenclature used by KDIGO",
+      "page": 11,
+      "source": "pdf-outline",
+      "level": 4
     },
     {
-      "heading": "Patient-centered",
-      "page": 20,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Conversion Factors of Conventional Units to SI Units",
+      "page": 12,
+      "source": "pdf-outline",
+      "level": 4
     },
     {
-      "heading": "Research recommendations",
-      "page": 3,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Equivalent Albuminuria Categories in CKD",
+      "page": 12,
+      "source": "pdf-outline",
+      "level": 4
     },
     {
-      "heading": "GBD",
+      "heading": "Abbreviations and acronyms",
       "page": 13,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 3
     },
     {
-      "heading": "Bairey",
+      "heading": "Notice",
+      "page": 14,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "I: Use of the Clinical Practice Guideline",
+      "page": 14,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "II: Disclosure",
+      "page": 14,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Foreword",
+      "page": 15,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Work Group membership",
+      "page": 16,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Abstract",
+      "page": 18,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Patient foreword",
+      "page": 19,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Introduction, qualifying statements, and key concepts",
+      "page": 20,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Definition and classification of CKD",
+      "page": 22,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Defining CKD",
+      "page": 22,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Classifying CKD",
+      "page": 22,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "The global burden of CKD",
+      "page": 22,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Screening and prevention",
+      "page": 23,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "International considerations",
+      "page": 24,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Standardization/accuracy of testing tools including assays/equipment",
+      "page": 25,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Special considerations",
+      "page": 25,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Considerations in children and adolescents",
+      "page": 26,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Delivery of care",
+      "page": 26,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Growth, puberty, and young adulthood",
+      "page": 27,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Kidney development and long-term assessment of kidney risks",
+      "page": 27,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Neurodevelopment and education",
+      "page": 27,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Considerations in older adults",
+      "page": 27,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations regarding sex and gender",
+      "page": 27,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations regarding fertility and pregnancy",
+      "page": 28,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Fertility",
+      "page": 28,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pregnancy",
+      "page": 28,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Summary of relative and absolute risks relevant to CKD from meta-analysis of large multinational population studies in the  ...",
+      "page": 29,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Outcomes relevant to CKD, and the prognostic importance of CKD categories",
+      "page": 29,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "CKD staging by eGFRcr and ACR and association with adverse events",
+      "page": 29,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "CKD staging by eGFRcr-cys and ACR and risk for adverse events",
+      "page": 31,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale for using cystatin C containing equations for CKD staging",
+      "page": 32,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Summary of recommendation statements and practice points",
+      "page": 33,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "1.1. Detection and evaluation of CKD",
+      "page": 34,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "1.1.1. Detection of CKD",
+      "page": 34,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "1.1.2. Methods for staging of CKD",
+      "page": 34,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "1.1.3. Evaluation of chronicity",
+      "page": 34,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "1.1.4. Evaluation of cause",
+      "page": 34,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "1.2. Evaluation of GFR",
+      "page": 35,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "1.2.1. Other functions of kidneys besides GFR",
+      "page": 35,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "1.2.2. Guidance to physicians and other healthcare providers",
+      "page": 36,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "mk8",
+      "page": 38,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "1.2.3. Guidance to clinical laboratories",
+      "page": 38,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 38,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 38,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "1.2.4. Selection of GFR estimating equations",
+      "page": 39,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 39,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 39,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "1.3. Evaluation of albuminuria",
+      "page": 39,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "1.3.1. Guidance for physicians and other healthcare providers",
+      "page": 39,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 40,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 40,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "1.3.2. Guidance to clinical laboratories",
+      "page": 40,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "1.4. Point-of-care testing",
+      "page": 40,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "2: Risk assessment in people with CKD",
+      "page": 40,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "2.1. Overview on monitoring for progression of CKD based upon GFR and ACR categories",
+      "page": 40,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "2.2. Risk prediction in people with CKD",
+      "page": 41,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "2.3. Prediction of cardiovascular risk in people with CKD",
+      "page": 41,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "3: Delaying CKD progression and managing its complications",
+      "page": 41,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "3.1. CKD treatment and risk modification",
+      "page": 41,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "3.2. Lifestyle factors",
+      "page": 41,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "3.2.1. Avoiding use of tobacco products",
+      "page": 41,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.2.2. Physical activity and optimum weight",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.3. Diet",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "3.3.1. Protein intake",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Older adults",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.3.2. Sodium intake",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 43,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 43,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.4. Blood pressure control",
+      "page": 43,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Special considerations",
+      "page": 43,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 43,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.5. Glycemic control",
+      "page": 43,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "3.6. Renin-angiotensin system inhibitors",
+      "page": 43,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "3.7. Sodium-glucose cotransporter-2 inhibitors (SGLT2i)",
+      "page": 44,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "3.8. Mineralocorticoid receptor antagonists (MRA)",
+      "page": 44,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "3.9. Glucagon-like peptide-1 receptor agonists (GLP-1 RA)",
+      "page": 45,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "3.10. Metabolic acidosis",
+      "page": 45,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "3.11. Hyperkalemia in CKD",
+      "page": 45,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "3.11.1. Awareness of factors impacting on potassium measurement",
+      "page": 45,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.11.2. Potassium exchange agents",
+      "page": 45,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.11.3. Timing to recheck potassium after identifying moderate and severe hyperkalemia in adults",
+      "page": 45,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.11.4. Managing hyperkalemia",
+      "page": 46,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.11.5. Dietary considerations",
+      "page": 46,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.12. Anemia",
+      "page": 46,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "3.13. CKD-Mineral Bone Disorder (CKD-MBD)",
+      "page": 46,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "3.14. Hyperuricemia",
+      "page": 46,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Dietary approaches",
+      "page": 46,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.15. Cardiovascular disease (CVD) and additional specific interventions to modify risk",
+      "page": 46,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "3.15.1. Lipid management",
+      "page": 46,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Dietary approaches",
+      "page": 47,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.15.2. Use of antiplatelet therapy",
+      "page": 47,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.15.3. Invasive versus intensive medical therapy for coronary artery disease",
+      "page": 47,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.16. CKD and atrial fibrillation",
+      "page": 48,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "4: Medication management and drug stewardship in CKD",
+      "page": 49,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "4.1. Medication choices and monitoring for safety",
+      "page": 49,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Medications and pregnancy",
+      "page": 49,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "4.2. Dose adjustments by level of GFR",
+      "page": 49,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "4.3. Polypharmacy and drug stewardship",
+      "page": 50,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "4.3.1. Strategies to promote drug stewardship",
+      "page": 50,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "4.4. Imaging studies",
+      "page": 50,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "4.4.1. Radiocontrast: intra-arterial and intravenous dye studies",
+      "page": 50,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "4.4.2. Gadolinium-containing contrast media",
+      "page": 50,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "5: Optimal models of care",
+      "page": 51,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "5.1. Referral to specialist kidney care services",
+      "page": 51,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Special considerations",
+      "page": 51,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 51,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "5.2. Symptoms in CKD",
+      "page": 51,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "5.2.1. Prevalence and severity of symptoms",
+      "page": 51,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "5.2.2. Identification and assessment of symptoms",
+      "page": 51,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "5.2.3. Management of common symptoms for people with CKD",
+      "page": 52,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "5.3. Team-based integrated care",
+      "page": 52,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Special considerations",
+      "page": 52,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "5.3.1. Transition from pediatric to adult care",
+      "page": 52,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "5.3.1.1. Pediatric providers",
+      "page": 52,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "5.3.1.2. Adult providers",
+      "page": 52,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "5.4. Timing the initiation of dialysis",
+      "page": 53,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Special considerations",
+      "page": 53,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 53,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "5.5. Structure and process of supportive care and comprehensive conservative management",
+      "page": 53,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "1: Evaluation of CKD",
+      "page": 54,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "1.1. Detection and evaluation of CKD",
+      "page": 54,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "1.1.1. Detection of CKD",
+      "page": 54,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 56,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 56,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "1.1.2. Methods for staging of CKD",
+      "page": 56,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Key information",
+      "page": 56,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 56,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Certainty of evidence",
+      "page": 56,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 57,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 57,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 57,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Rationale",
+      "page": 57,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "1.1.3. Evaluation of chronicity",
+      "page": 57,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 58,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 58,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "1.1.4. Evaluation of cause",
+      "page": 58,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Key information",
+      "page": 58,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 58,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Certainty of evidence",
+      "page": 59,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 60,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 60,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 60,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Rationale",
+      "page": 60,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Special considerations",
+      "page": 60,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 60,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "1.2. Evaluation of GFR",
+      "page": 60,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "1.2.1. Other functions of kidneys besides GFR",
+      "page": 61,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 61,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 61,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "1.2.2. Guidance to physicians and other healthcare providers",
+      "page": 61,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Key information",
+      "page": 63,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 63,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Certainty of evidence",
+      "page": 63,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 65,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 65,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 65,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Rationale",
+      "page": 65,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Special considerations",
+      "page": 68,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Sex and gender considerations",
+      "page": 68,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 68,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "1.2.3. Guidance to clinical laboratories",
+      "page": 69,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Creatinine",
+      "page": 70,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Cystatin C",
+      "page": 70,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Estimated GFR",
+      "page": 70,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 71,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 71,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "1.2.4. Selection of GFR estimating equations",
+      "page": 71,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Key information",
+      "page": 71,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 71,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Certainty of evidence",
+      "page": 71,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 72,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 72,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 72,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Rationale",
+      "page": 73,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Special considerations",
+      "page": 75,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 75,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "1.3. Evaluation of albuminuria",
+      "page": 75,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "1.3.1. Guidance for physicians and other healthcare providers",
+      "page": 75,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 77,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 77,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "1.3.2. Guidance to clinical laboratories",
+      "page": 78,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "1.4. Point-of-care testing",
+      "page": 79,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Key information",
+      "page": 79,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 79,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Certainty of evidence",
+      "page": 80,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 80,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 80,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 80,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Rationale",
+      "page": 80,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Special considerations",
+      "page": 80,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 80,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "2: Risk assessment in people with CKD",
+      "page": 81,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "2.1. Overview on monitoring for progression of CKD based upon GFR and ACR categories",
+      "page": 81,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 81,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 81,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 83,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 83,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Considerations in older adults",
+      "page": 83,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "2.2. Risk prediction in people with CKD",
+      "page": 83,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Key information",
+      "page": 84,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 84,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Certainty of the evidence",
+      "page": 85,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 85,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 85,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 85,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Rationale",
+      "page": 86,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Special considerations",
+      "page": 86,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 86,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Considerations regarding sex and gender",
+      "page": 86,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "2.3. Prediction of cardiovascular risk in people with CKD",
+      "page": 88,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3: Delaying CKD progression and managing its complications",
+      "page": 90,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "3.1. CKD treatment and risk modification",
+      "page": 90,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.2. Lifestyle factors",
+      "page": 90,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.2.1. Avoiding use of tobacco products",
+      "page": 91,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.2.2. Physical activity and optimum weight",
+      "page": 92,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 92,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 92,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.3. Diet",
+      "page": 92,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.3.1. Protein intake",
+      "page": 93,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Key information",
+      "page": 93,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 93,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Certainty of evidence",
+      "page": 95,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 95,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 95,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 95,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Rationale",
+      "page": 95,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Special considerations",
+      "page": 96,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 96,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Older adults",
+      "page": 96,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.3.2. Sodium intake",
+      "page": 96,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 96,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 96,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.4. Blood pressure control",
+      "page": 97,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 97,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 97,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.5. Glycemic control",
+      "page": 98,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.6. Renin-angiotensin system inhibitors",
+      "page": 98,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.7. Sodium-glucose cotransporter-2 inhibitors (SGLT2i)",
+      "page": 99,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Key information",
+      "page": 100,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 100,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Benefits",
+      "page": 100,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Harms",
+      "page": 101,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Certainty of evidence",
+      "page": 101,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 102,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 102,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 102,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Rationale",
+      "page": 103,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Key information",
+      "page": 103,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Benefits and harms",
+      "page": 103,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Certainty of evidence",
+      "page": 103,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 103,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 103,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Considerations for implementation.",
+      "page": 103,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Rationale",
+      "page": 103,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Special considerations",
+      "page": 104,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 104,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.8. Mineralocorticoid receptor antagonists (MRA)",
+      "page": 104,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 106,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 106,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.9. Glucagon-like peptide-1 receptor agonists (GLP-1 RA)",
+      "page": 106,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.10. Metabolic acidosis",
+      "page": 107,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Definition and prevalence",
+      "page": 107,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Dietary approaches",
+      "page": 108,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 108,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 108,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.11. Hyperkalemia in CKD",
+      "page": 108,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Definition and prevalence",
+      "page": 108,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.11.1. Awareness of factors impacting on potassium measurement",
+      "page": 109,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "3.11.2. Potassium exchange agents",
+      "page": 111,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "3.11.3. Timing to recheck potassium after identifying moderate and severe hyperkalemia in adults",
+      "page": 111,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "3.11.4. Managing hyperkalemia",
+      "page": 111,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "3.11.5. Dietary considerations",
+      "page": 111,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Special considerations",
+      "page": 113,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "International considerations",
+      "page": 113,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 114,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.12. Anemia",
+      "page": 114,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.13. CKD-Mineral Bone Disorder (CKD-MBD)",
+      "page": 114,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.14. Hyperuricemia",
+      "page": 115,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Definition and prevalence",
+      "page": 115,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Key information",
+      "page": 115,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 115,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Certainty of evidence",
+      "page": 116,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 116,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 116,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 116,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Rationale",
+      "page": 116,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Dietary approaches",
+      "page": 117,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 117,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 117,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "International considerations",
+      "page": 117,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Key information",
+      "page": 117,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 117,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Certainty of the evidence",
+      "page": 118,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 118,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 118,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 118,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Rationale",
+      "page": 118,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.15. Cardiovascular disease (CVD) and additional specific interventions to modify risk",
+      "page": 118,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Prevalence and diagnosis",
+      "page": 118,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Management",
+      "page": 119,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.15.1. Lipid management",
+      "page": 119,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Dietary approaches",
+      "page": 121,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.15.2. Use of antiplatelet therapy",
+      "page": 121,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Key information",
+      "page": 121,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Balance of benefits and harm",
+      "page": 121,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Certainty of evidence",
+      "page": 123,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 123,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 123,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 123,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Rationale",
+      "page": 123,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 123,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "International considerations",
+      "page": 123,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.15.3. Invasive versus intensive medical therapy for coronary artery disease",
+      "page": 123,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Key information",
+      "page": 124,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Balance of benefits and harm",
+      "page": 124,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Benefits",
+      "page": 124,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Harms",
+      "page": 124,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Certainty of evidence",
+      "page": 124,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 124,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 124,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 124,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Rationale",
+      "page": 124,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "3.16. CKD and atrial fibrillation",
+      "page": 125,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Prevalence and consequences",
+      "page": 125,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Identification and management",
+      "page": 125,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Prophylaxis against stroke and systemic thromboembolism",
+      "page": 125,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Key information",
+      "page": 126,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 126,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Benefits",
+      "page": 126,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Harms",
+      "page": 127,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Certainty of evidence",
+      "page": 127,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 128,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 128,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 128,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Rationale",
+      "page": 128,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "4: Medication management and drug stewardship in CKD",
+      "page": 131,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "4.1. Medication choices and monitoring for safety",
+      "page": 131,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 132,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Global access to medications",
+      "page": 132,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Medications and pregnancy",
+      "page": 133,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Sex-specific aspects of medication use in CKD",
+      "page": 133,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "4.2. Dose adjustments by level of GFR",
+      "page": 134,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 134,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Dose adjustments in cancer",
+      "page": 134,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Dose adjustment in children/neonates",
+      "page": 135,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Dose adjustment in pregnancy",
+      "page": 135,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "4.3. Polypharmacy and drug stewardship",
+      "page": 135,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 137,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 137,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "4.3.1. Strategies to promote drug stewardship",
+      "page": 137,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 137,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 137,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "4.4. Imaging studies",
+      "page": 137,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "4.4.1. Radiocontrast: intra-arterial and intravenous dye studies",
+      "page": 138,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 138,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Global access to contrast agents",
+      "page": 138,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "4.4.2. Gadolinium-containing contrast media",
+      "page": 138,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 139,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Global access to gadolinium-contrast agents",
+      "page": 139,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 139,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "5: Optimal models of care",
+      "page": 140,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "5.1. Referral to specialist kidney care services",
+      "page": 140,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 142,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 142,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "5.2. Symptoms in CKD",
+      "page": 142,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "5.2.1. Prevalence and severity of symptoms",
+      "page": 142,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "5.2.2. Identification and assessment of symptoms",
+      "page": 142,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "5.2.3. Management of common symptoms for people with CKD",
+      "page": 143,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "5.3. Team-based integrated care",
+      "page": 146,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 149,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 149,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "5.3.1. Transition from pediatric to adult care",
+      "page": 149,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "5.3.1.2. Adult providers",
+      "page": 150,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "5.4. Timing the initiation of dialysis",
+      "page": 151,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Special considerations",
+      "page": 151,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Pediatric considerations",
+      "page": 151,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "5.5. Structure and process of supportive care and comprehensive conservative management",
+      "page": 153,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "6: Research recommendations",
+      "page": 155,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Guiding principles for research",
+      "page": 155,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Screening",
+      "page": 155,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Methods for guideline development",
+      "page": 159,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Aim",
+      "page": 159,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Overview of the process",
+      "page": 159,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Commissioning of Work Group and ERT",
+      "page": 159,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Defining scope and topics and formulating key clinical questions",
+      "page": 159,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Literature searches and article selection",
+      "page": 159,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Data extraction",
+      "page": 163,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Risk of bias of studies and systematic reviews",
+      "page": 163,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Evidence synthesis and meta-analysis",
+      "page": 164,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Measures of treatment effect",
+      "page": 164,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Data synthesis",
+      "page": 164,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Assessment of heterogeneity",
+      "page": 165,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Grading the certainty of the evidence and the strength of a guideline recommendation",
+      "page": 165,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Summary of findings (SoF) tables",
+      "page": 165,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Updating and developing the guideline statements",
+      "page": 165,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Grading the strength of the recommendations",
+      "page": 166,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 166,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "The overall certainty of the evidence",
+      "page": 166,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Patient values and preferences",
+      "page": 166,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Resources and other costs",
+      "page": 166,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Practice points",
+      "page": 166,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Format for guideline recommendations",
+      "page": 166,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Limitations of the guideline development process",
+      "page": 167,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "KDIGO Chairs",
+      "page": 176,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Methods Committee Representative",
+      "page": 176,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Evidence Review Team",
+      "page": 176,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Acknowledgments",
+      "page": 179,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "References",
       "page": 180,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Naik",
-      "page": 181,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 3
     }
   ],
   "recommendations": [
@@ -335,5 +2798,7 @@
       "CKD-EPI",
       "KDIGO"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 199
 }

@@ -187,8 +187,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:52Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:39Z",
   "_clean_stats": {
     "hyphens_joined": 116,
     "boilerplate_stripped": 12,
@@ -199,7 +199,10 @@
     "chars_after": 34410,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 10,
+    "sections_after": 10
   },
   "pdf_url": "/static/assets/KR_CC01/acc-2019-00514.pdf",
   "section_anchors": [
@@ -207,61 +210,71 @@
       "heading": "본문",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.0
+      "match_score": 0.0,
+      "level": 2
     },
     {
       "heading": "INTRODUCTION",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "MATERIALS AND METHODS",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "KEY MESSAGES",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "RESULTS",
       "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "DISCUSSION",
       "page": 10,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "CONFLICT OF INTEREST",
       "page": 12,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "ACKNOWLEDGMENTS",
       "page": 12,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "AUTHOR CONTRIBUTIONS",
       "page": 12,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "REFERENCES",
       "page": 12,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     }
   ],
   "tier": 1,
@@ -277,5 +290,7 @@
       "SOFA",
       "INR"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 13
 }

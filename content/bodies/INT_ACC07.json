@@ -260,8 +260,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:49Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:36Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 38,
@@ -272,7 +272,10 @@
     "chars_after": 41986,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 16,
+    "sections_after": 16
   },
   "pdf_url": "/static/assets/INT_ACC07/DD61A8520D484BBDBAD925D2437CD231.pdf",
   "section_anchors": [
@@ -280,97 +283,113 @@
       "heading": "본문",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.0
+      "match_score": 0.0,
+      "level": 2
     },
     {
       "heading": "TABLE OF CONTENTS",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "CARDIOVASCULAR CARE FOR ALL",
       "page": 3,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "COLLABORATIVE MAINTENANCE PATHWAY",
       "page": 3,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "CERTIFIED CARDIOVASCULAR KNOWLEDGE EXAMINATION",
       "page": 5,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "MD, FACC",
       "page": 7,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "ACC ANYWHERE",
       "page": 11,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "CME/CNE/MOC",
       "page": 12,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "HEART FAILURE AND CARDIOMYOPATHIES",
       "page": 15,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "ASRT/CPHQ/AANP",
       "page": 24,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "CNE/AAPA/CPE/IPCE",
       "page": 26,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "DISCOVER WHAT YOUR",
       "page": 27,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "WORLDWIDE THROUGH",
       "page": 28,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "ACC INTERNATIONAL CONFERENCES",
       "page": 29,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "CERTIFIED CARDIOVASCULAR KNOWLEDGE EXAMINATION",
       "page": 5,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "ACC OFFERS A PLETHORA OF TOOLS AND RESOURCES",
       "page": 31,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     }
   ],
   "tier": 1,
@@ -384,5 +403,7 @@
       "CRP",
       "ASCVD"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 32
 }

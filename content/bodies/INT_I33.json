@@ -46,8 +46,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:51Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:38Z",
   "_clean_stats": {
     "hyphens_joined": 2,
     "boilerplate_stripped": 0,
@@ -58,21 +58,288 @@
     "chars_after": 8589,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 2,
+    "sections_after": 2
   },
   "pdf_url": "/static/assets/INT_I33/CHB_20Educational_20Slide_20Set_20Final_202.pdf",
   "section_anchors": [
     {
-      "heading": "본문",
+      "heading": "Practical Application \u000bof HBV Guidelines",
       "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "RECOMMENDATIONS",
+      "heading": "Slide Number 2",
       "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Objectives",
+      "page": 3,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide Number 4",
+      "page": 4,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide Number 5",
+      "page": 5,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide Number 6",
+      "page": 6,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Chronic Hepatitis B Core Concepts",
+      "page": 7,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Case 1: CHB in Pregnancy",
+      "page": 8,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Case 1: CHB in Pregnancy",
+      "page": 9,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Recommendation 1",
+      "page": 10,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Case 1, continued",
+      "page": 11,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Case 1, continued",
+      "page": 12,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Figure 1: \u000bCHB Pregnancy Algorithm",
+      "page": 13,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Case 2: High transmission risk",
+      "page": 14,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Case 2: High transmission risk",
+      "page": 15,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Recommendation 2",
+      "page": 16,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Positive HBsAg with viremia- transmission prevention in high-risk settings",
+      "page": 17,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Case 3: Management of Persons in the Immune-tolerant Phase",
+      "page": 18,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Case 3: Management of Persons in the Immune-tolerant Phase",
+      "page": 19,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Recommendation 3",
+      "page": 20,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Figure 2: Algorithm for no cirrhosis, +HBsAg, +HBeAg",
+      "page": 21,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Case 4: Management of Persons in the Indeterminate Phase",
+      "page": 22,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Case 4: Management of Persons in the Indeterminate Phase",
+      "page": 23,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Recommendation 4",
+      "page": 24,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Figure 3: Algorithm for no cirrhosis, +HBsAg, -HBeAg",
+      "page": 25,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Case 4, continued",
+      "page": 26,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Case 4, continued",
+      "page": 27,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Case 4, continued",
+      "page": 28,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Case 4, key concepts",
+      "page": 29,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Case 5: Treatment withdrawal",
+      "page": 30,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Case 5: Treatment withdrawal",
+      "page": 31,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Recommendation 5",
+      "page": 32,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Criteria for discontinuing antiviral therapy",
+      "page": 33,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Case 5, continued",
+      "page": 34,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Case 5, continued",
+      "page": 35,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Recommended monitoring schedule after stopping treatment",
+      "page": 36,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Case 5, continued",
+      "page": 37,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Case 5, continued",
+      "page": 38,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Aside: If this individual (52-year-old man without prior evidence of cirrhosis or HCC) were to experience HBsAg loss, should he continue to undergo HCC surveillance?",
+      "page": 39,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Case 6: Co-infection HCC surveillance",
+      "page": 40,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Case 6: Co-infection HCC surveillance",
+      "page": 41,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide Number 42",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Table 4: Target Groups for HCC Surveillance",
+      "page": 43,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Summary of Recommendations",
+      "page": 44,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Summary of Recommendations",
+      "page": 45,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Acknowledgments",
+      "page": 46,
+      "source": "pdf-outline",
+      "level": 1
     }
   ],
   "tier": 1,
@@ -99,5 +366,7 @@
     "scores": [
       "Wells Score"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 46
 }

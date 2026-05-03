@@ -24,16 +24,22 @@ export interface SectionAnchor {
   page: number;
   /**
    * Round 46 — provenance flag.
-   *   'manual'    — page corrected via content/section-anchor-overrides.json
-   *   'heuristic' — pypdf text-search guess (default for legacy entries)
+   *   'pdf-outline' — Round 51: extracted from PDF native bookmarks (most accurate)
+   *   'manual'      — page corrected via content/section-anchor-overrides.json
+   *   'heuristic'   — pypdf text-search guess (used as fallback when no outline)
    * Older bodies (pre-Round 46) omit this field; treat as 'heuristic'.
    */
-  source?: 'manual' | 'heuristic';
+  source?: 'pdf-outline' | 'manual' | 'heuristic';
   /**
    * Round 46 — heuristic confidence (0.0 = miss, 0.5 = partial, 1.0 = exact).
    * Present only when source='heuristic'. Mobile UI shows "추정" when < 0.5.
    */
   match_score?: number;
+  /**
+   * Round 51 — hierarchical level (1=chapter, 2=section, 3+=subsection).
+   * Drives indentation in the TOC drawer. Optional for legacy bodies.
+   */
+  level?: number;
 }
 
 /**
@@ -66,6 +72,13 @@ export interface GuidelineBodyDoc {
   is_embed?: boolean;
   /** Round 32 — URL to embed when is_embed=true. */
   embed_url?: string;
+  /**
+   * Round 50e — set by clean-bodies v2.3.0 when ≥50% of source sections were
+   * dropped as garbled. Body was auto-downgraded from Tier 1 → Tier 2.
+   * UI surfaces a friendly notice explaining why PDF mode is recommended.
+   */
+  _garbled_downgrade?: boolean;
+  _garbled_downgrade_reason?: string;
   title_ko?: string;
   title_en?: string;
   publisher?: string;
@@ -84,9 +97,20 @@ export interface GuidelineBodyDoc {
   pdf_url?: string;
   /**
    * Round 44 — section anchors: heading → first page the section appears on.
-   * Added by enrich-pdf-pages.py. Used by PdfSectionNav.
+   * Added by enrich-pdf-pages.py (heuristic) or extract-pdf-outline.py (Round 51,
+   * native PDF bookmarks). Used by PdfSectionNav and PdfViewer TOC drawer.
    */
   section_anchors?: SectionAnchor[];
+  /**
+   * Round 51 — anchor extraction pipeline version. '2.0.0' = pdf-outline first,
+   * heuristic fallback. Bodies without this marker are pre-Round 51 (heuristic only).
+   */
+  _anchor_pass?: string;
+  /**
+   * Round 51 — actual PDF page count after most recent extract.
+   * Distinct from `_pages_extracted` (legacy MAX_PAGES sentinel).
+   */
+  _pages_extracted_actual?: number;
   /**
    * Round 47 — extracted recommendation statements.
    * Populated by scripts/extract-recommendations.py for Tier 1 bodies.

@@ -650,8 +650,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:50Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:37Z",
   "_clean_stats": {
     "hyphens_joined": 103,
     "boilerplate_stripped": 62,
@@ -662,7 +662,10 @@
     "chars_after": 135182,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 43,
+    "sections_after": 42
   },
   "tier": 1,
   "is_embed": false,
@@ -672,115 +675,295 @@
       "heading": "본문",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.0
-    },
-    {
-      "heading": "SUPPLEMENT TO",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Reference keys",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Abstract",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "References",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 0.0,
+      "level": 2
     },
     {
       "heading": "TABLES",
-      "page": 2,
+      "page": 3,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "FIGURES",
       "page": 3,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "CHRONIC KIDNEY DISEASE",
-      "page": 1,
+      "heading": "NKF-KDIGO GUIDELINE DEVELOPMENT STAFF",
+      "page": 5,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "SUPPLEMENTARY MATERIAL",
-      "page": 2,
+      "heading": "USED BY KDIGO",
+      "page": 7,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "SUPPLEMENTARY MATERIAL (continued 2)",
-      "page": 1,
+      "heading": "A2 A3",
+      "page": 7,
       "source": "heuristic",
-      "match_score": 0.5
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "KDIGO EXECUTIVE COMMITTEE",
-      "page": 2,
+      "heading": "Mildly decreased 60-",
+      "page": 7,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Kidney failure <",
+      "page": 7,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "CONVERSION FACTORS OF CONVENTIONAL UNITS TO SI UNITS",
-      "page": 2,
+      "page": 8,
       "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "EQUIVALENT ALBUMINURIA CATEGORIES IN CKD",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "WORK GROUP CO-CHAIRS",
-      "page": 14,
+      "page": 11,
       "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "WORK GROUP",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "FESC, FACP",
-      "page": 14,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "METHODS COMMITTEE REPRESENTATIVE",
-      "page": 15,
-      "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "EVIDENCE REVIEW TEAM",
-      "page": 15,
+      "page": 9,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "CITATION",
+      "page": 13,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RATIONALE",
       "page": 16,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "KEY POINTS",
+      "page": 20,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RESEARCH RECOMMENDATIONS",
+      "page": 18,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "DISCLAIMER",
+      "page": 21,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "INTRODUCTION",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "BACKGROUND",
+      "page": 22,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "CVA/TIA",
+      "page": 23,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RATIONALE",
+      "page": 16,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Mean reduction in LDL-C",
+      "page": 27,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "KEY POINTS",
+      "page": 20,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RESEARCH RECOMMENDATIONS",
+      "page": 18,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "DISCLAIMER",
+      "page": 21,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "SUPPLEMENTARY MATERIAL",
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "KEY POINTS",
+      "page": 20,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RESEARCH RECOMMENDATION",
+      "page": 18,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "DISCLAIMER",
+      "page": 21,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RESEARCH RECOMMENDATIONS",
+      "page": 18,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "SUPPLEMENTARY MATERIAL",
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "OVERVIEW OF PROCESS",
+      "page": 38,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Funding source/",
+      "page": 45,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Recommendation",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Method for",
+      "page": 45,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Recommenda-",
+      "page": 11,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Potential benefits",
+      "page": 46,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Patient",
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Implementation",
+      "page": 12,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "SUPPLEMENTARY MATERIAL",
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "KDIGO CHAIRS",
+      "page": 51,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "EVIDENCE REVIEW TEAM",
+      "page": 9,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "REFERENCES",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
     }
   ],
   "_re_ingested_at": "2026-05-03",
@@ -878,5 +1061,7 @@
       "eGFR",
       "KDIGO"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 56
 }

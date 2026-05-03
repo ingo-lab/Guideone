@@ -569,8 +569,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:50Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:37Z",
   "_clean_stats": {
     "hyphens_joined": 3,
     "boilerplate_stripped": 3,
@@ -581,7 +581,10 @@
     "chars_after": 25676,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 38,
+    "sections_after": 36
   },
   "pdf_url": "/static/assets/INT_E13/KDIGO-2021-BP-Guideline-Speakers-Guide.pdf",
   "section_anchors": [
@@ -589,217 +592,253 @@
       "heading": "본문",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.0
+      "match_score": 0.0,
+      "level": 2
     },
     {
       "heading": "THE MANAGEMENT OF BLOOD PRESSURE IN CKD",
       "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "TABLE OF CONTENTS",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "KDIGO CONTROVERSIES CONFERENCE ON BP IN CKD",
       "page": 4,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "TIMELINE OF GUIDELINE FOR BP MANAGEMENT IN CKD",
       "page": 5,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "SCOPE OF THE CLINICAL PRACTICE GUIDELINE",
       "page": 7,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "GUIDELINE GOALS",
       "page": 8,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "WORK GROUP",
       "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "WORK GROUP MEMBERSHIP",
       "page": 9,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "WORK GROUP",
       "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "ACCORD",
       "page": 11,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "EVIDENCE REVIEW",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "PICO QUESTIONS",
       "page": 12,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "SEARCH",
       "page": 8,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "EVIDENCE SYNTHESIS",
       "page": 20,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "GRADING RECOMMENDATIONS",
       "page": 21,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "GUIDELINE FORMAT",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "BLOOD PRESSURE IN CKD GUIDELINE CONTENTS",
       "page": 27,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "BLOOD PRESSURE MEASUREMENT",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "STANDARDIZED BP MEASUREMENT",
       "page": 30,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "BLOOD PRESSURE MEASUREMENT",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "STUDIES",
       "page": 3,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "WITH CKD NOT RECEIVING DIALYSIS",
       "page": 34,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "OR WITHOUT DIABETES, NOT RECEIVING DIALYSIS",
       "page": 36,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "BP LOWERING IN CKD ON MORTALITY OUTCOME",
       "page": 39,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "OR WITHOUT DIABETES, NOT RECEIVING DIALYSIS",
       "page": 36,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "CHALLENGES FOR IMPLEMENTATION OF SBP TARGET",
       "page": 42,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "OR WITHOUT DIABETES, NOT RECEIVING DIALYSIS",
       "page": 36,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "SPRINT",
       "page": 11,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "WITH OR WITHOUT DIABETES, NOT RECEIVING DIALYSIS",
       "page": 45,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "BLOOD PRESSURE MANAGEMENT IN KIDNEY TRANSPLANT",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "TRANSPLANT",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "BLOOD PRESSURE MANAGEMENT IN CHILDREN WITH CKD",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "RATIONALE FOR BP TARGET RECOMMENDATION IN CHILDREN",
       "page": 53,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "OVERALL SUMMARY",
       "page": 57,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "POTENTIAL IMPLICATIONS",
       "page": 59,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     }
   ],
   "tier": 1,
@@ -814,5 +853,7 @@
       "KDIGO",
       "BMI"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 60
 }

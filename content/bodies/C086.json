@@ -106,8 +106,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:49Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:35Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 23,
@@ -118,7 +118,10 @@
     "chars_after": 35666,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 6,
+    "sections_after": 6
   },
   "pdf_url": "/static/assets/C086/adult-combined-schedule-bw.pdf",
   "section_anchors": [
@@ -126,37 +129,43 @@
       "heading": "본문",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.0
+      "match_score": 0.0,
+      "level": 2
     },
     {
       "heading": "UNITED STATES",
       "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "LEFT BLANK",
       "page": 6,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "LEFT BLANK (continued 2)",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.0
+      "match_score": 0.0,
+      "level": 2
     },
     {
       "heading": "LEFT BLANK (continued 3)",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.0
+      "match_score": 0.0,
+      "level": 2
     },
     {
       "heading": "LEFT BL",
       "page": 6,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     }
   ],
   "tier": 1,
@@ -216,5 +225,7 @@
     ],
     "drugs": [],
     "scores": []
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 15
 }

@@ -108,8 +108,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:49Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:35Z",
   "_clean_stats": {
     "hyphens_joined": 1,
     "boilerplate_stripped": 38,
@@ -120,45 +120,372 @@
     "chars_after": 25122,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 6,
+    "sections_after": 6
   },
   "pdf_url": "/static/assets/C073/lung_screening-patient.pdf",
   "section_anchors": [
     {
-      "heading": "본문",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
+      "heading": "Chapter 1",
+      "page": 6,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "NATIONAL COMPREHENSIVE CANCER NETWORK",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "About lung cancer screening",
+      "page": 6,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "FOUNDATION",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "What is lung cancer screening?",
+      "page": 7,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "NATIONAL COMPREHENSIVE CANCER NETWORK",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Should I get screened for lung cancer?",
+      "page": 7,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "mm up to 8 mm",
-      "page": 28,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "How do you screen for lung cancer?",
+      "page": 7,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "FDG-PET/CT",
+      "heading": "How can I get the best care?",
+      "page": 8,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Chapter 2",
+      "page": 9,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Deciding to start lung cancer screening",
+      "page": 9,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Lung cancer risk factors",
+      "page": 10,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Find out your level of risk",
+      "page": 13,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Reasons lung cancer screening isn’t recommended",
+      "page": 13,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Reasons lung cancer screening may be recommended",
+      "page": 14,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Risks and benefits of lung cancer screening",
+      "page": 15,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Key points",
+      "page": 16,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Questions to ask",
+      "page": 16,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Chapter 3",
+      "page": 17,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Getting the first screening scan",
+      "page": 17,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Screening with LDCT scan",
+      "page": 18,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Analyzing chest images",
+      "page": 19,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "What are lung nodules?",
+      "page": 21,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "If first LDCT doesn’t suggest lung cancer",
+      "page": 24,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "If first LDCT suggests lung cancer",
       "page": 25,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Key points",
+      "page": 26,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Questions to ask",
+      "page": 26,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Chapter 4",
+      "page": 27,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Next steps of care for a solid lung nodule",
+      "page": 27,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Solid lung nodule on first LDCT",
+      "page": 28,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Solid nodule on later LDCT",
+      "page": 30,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Key points",
+      "page": 32,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Questions to ask",
+      "page": 32,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Chapter 5",
+      "page": 33,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Next steps of care for a nonsolid lung nodule",
+      "page": 33,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Nonsolid lung nodule on first LDCT",
+      "page": 34,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Nonsolid nodule on later LDCT",
+      "page": 35,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Key points",
+      "page": 36,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Questions to ask",
+      "page": 36,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Chapter 6",
+      "page": 37,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Next steps of care for a \npart-solid lung nodule",
+      "page": 37,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Part-solid lung nodule on first LDCT",
+      "page": 38,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Part-solid nodule on later LDCT",
+      "page": 39,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Key points",
+      "page": 41,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Questions to ask",
+      "page": 41,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Chapter 7",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Testing for lung cancer",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Planning cancer testing",
+      "page": 43,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Timing of cancer testing",
+      "page": 43,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Cancer testing on the day of surgery",
+      "page": 43,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Types of biopsies",
+      "page": 44,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Results of cancer testing",
+      "page": 45,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Key points",
+      "page": 46,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Questions to ask",
+      "page": 46,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Chapter 8",
+      "page": 47,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Other resources",
+      "page": 47,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "What else to know",
+      "page": 48,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "What else to do",
+      "page": 48,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Questions to ask",
+      "page": 49,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Words to know",
+      "page": 51,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "NCCN Contributors",
+      "page": 53,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "NCCN Cancer Centers",
+      "page": 54,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Index",
+      "page": 56,
+      "source": "pdf-outline",
+      "level": 1
     }
   ],
   "tier": 1,
@@ -183,5 +510,7 @@
     ],
     "drugs": [],
     "scores": []
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 58
 }

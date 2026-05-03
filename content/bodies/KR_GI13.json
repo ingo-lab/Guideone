@@ -30,8 +30,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:52Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:40Z",
   "_clean_stats": {
     "hyphens_joined": 1,
     "boilerplate_stripped": 0,
@@ -42,7 +42,10 @@
     "chars_after": 316,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 1,
+    "sections_after": 1
   },
   "pdf_url": "/static/assets/KR_GI13/kjm-97-2-70-suppl13.pdf",
   "section_anchors": [
@@ -50,10 +53,13 @@
       "heading": "본문",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.0
+      "match_score": 0.0,
+      "level": 2
     }
   ],
   "tier": 1,
   "is_embed": false,
-  "recommendations": []
+  "recommendations": [],
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 1
 }

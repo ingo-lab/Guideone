@@ -208,6 +208,11 @@ function WebSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps) {
         { style: { flex: 1, overflowY: 'auto', padding: '4px 0' } },
         ...sections.map((s, i) => {
           const isActive = i === currentIdx;
+          // Round 51 — hierarchical indent: 1=chapter, 2=section, 3+=subsection.
+          // Top-level = bold, deeper levels = lighter weight + smaller font.
+          const lvl = Math.max(1, Math.min(5, s.level ?? 2));
+          const indentLeft = 10 + Math.max(0, lvl - 1) * 10;
+          const headingFontSize = lvl === 1 ? 13 : lvl === 2 ? 12 : 11;
           return createElement('button', {
             key: i,
             onClick: () => { onJump(s.page); close(); },
@@ -215,7 +220,7 @@ function WebSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps) {
               display: 'flex',
               alignItems: 'flex-start',
               width: '100%',
-              padding: '6px 10px',
+              padding: `${lvl === 1 ? 8 : 5}px 10px ${lvl === 1 ? 8 : 5}px ${indentLeft}px`,
               background: isActive ? '#ECFDF5' : 'transparent',
               border: 'none',
               borderLeft: isActive ? '3px solid #10B981' : '3px solid transparent',
@@ -241,9 +246,9 @@ function WebSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps) {
             'span',
             {
               style: {
-                fontSize: 12,
-                color: isActive ? '#059669' : '#374151',
-                fontWeight: isActive ? 700 : 400,
+                fontSize: headingFontSize,
+                color: isActive ? '#059669' : lvl === 1 ? '#191F28' : '#374151',
+                fontWeight: isActive ? 700 : lvl === 1 ? 600 : 400,
                 lineHeight: 1.4,
                 wordBreak: 'break-all',
                 flex: 1,

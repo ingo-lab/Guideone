@@ -736,8 +736,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:50Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:37Z",
   "_clean_stats": {
     "hyphens_joined": 111,
     "boilerplate_stripped": 22,
@@ -748,35 +748,2510 @@
     "chars_after": 150148,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 49,
+    "sections_after": 51
   },
   "tier": 1,
   "is_embed": false,
   "pdf_url": "/static/assets/INT_E11/KDIGO-2021-Glomerular-Diseases-Guideline_English_2024-Chapter-Updates.pdf",
   "section_anchors": [
     {
-      "heading": "본문",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
+      "heading": "KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases",
+      "page": 6,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "Membranous nephropathy",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Tables",
+      "page": 8,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "Lupus nephritis",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Figures",
+      "page": 8,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "Anti-GBM antibody GN",
+      "heading": "Supplementary Material",
+      "page": 10,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KDIGO Executive Committee",
+      "page": 18,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Reference keys",
+      "page": 19,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Nomenclature and Description for Rating Guideline Recommendations",
+      "page": 19,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Current Chronic Kidney Disease (CKD) Nomenclature Used by KDIGO",
       "page": 20,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Abbreviations and acronyms",
+      "page": 22,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Notice",
+      "page": 24,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "I: Use of the Clinical Practice Guideline",
+      "page": 24,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "II: Disclosure",
+      "page": 24,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Foreword",
+      "page": 25,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Work Group membership",
+      "page": 30,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Abstract",
+      "page": 32,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Introduction",
+      "page": 33,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Summary of recommendation statements and practice points",
+      "page": 35,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "1: General principles for the management of glomerular disease",
+      "page": 35,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "2: Immunoglobulin A nephropathy (IgAN)/immunoglobulin A vasculitis (IgAV)",
+      "page": 46,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "3: Membranous nephropathy",
+      "page": 55,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "4: Nephrotic syndrome in children",
+      "page": 62,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "5: Minimal change disease (MCD) in adults",
+      "page": 65,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "6: Focal segmental glomerulosclerosis (FSGS) in adults",
+      "page": 67,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "7: Infection-related glomerulonephritis",
+      "page": 71,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "8: Immunoglobulin- and complement-mediated glomerular diseases with a membranoproliferative glomerulonephritis (MPG ...",
+      "page": 75,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "9: Antineutrophil cytoplasmic antibody (ANCA)-associated vasculitis",
+      "page": 77,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "10: Lupus nephritis",
+      "page": 83,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "11: Anti-glomerular basement membrane (Anti-GBM) antibody glomerulonephritis",
+      "page": 91,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "1: General principles for the management of glomerular disease",
+      "page": 92,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "1.1. Kidney biopsy",
+      "page": 93,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendation",
+      "page": 95,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "1.2. Assessment of kidney function",
+      "page": 95,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Proteinuria",
+      "page": 95,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Estimation of GFR",
+      "page": 97,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 98,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "1.3. Evaluation of hematuria",
+      "page": 98,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendation",
+      "page": 98,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "1.4. Management of complications of glomerular disease",
+      "page": 98,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Nephrotic edema",
+      "page": 100,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 101,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "1.5. Management of hypertension and proteinuria reduction in glomerular disease",
+      "page": 101,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 103,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "1.6. Management of hyperlipidemia in glomerular disease",
+      "page": 103,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 105,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "1.7. Hypercoagulability and thrombosis",
+      "page": 105,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 106,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "1.8. Risks of infection",
+      "page": 108,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Epidemiology",
+      "page": 108,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Screening for unrecognized, latent infectious disease",
+      "page": 108,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Vaccinations and prophylaxis",
+      "page": 109,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 109,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "1.9. Outcome measures",
+      "page": 109,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Remissions, kidney failure, mortality",
+      "page": 109,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Changes in proteinuria",
+      "page": 110,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Changes in kidney function",
+      "page": 110,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "“Point of no return”",
+      "page": 110,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Quality of life and quality of health",
+      "page": 110,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 111,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "1.10. Impact of age, sex, ethnicity, and genetic background",
+      "page": 111,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendation",
+      "page": 111,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "1.11. Genomics, transcriptomics, proteomics, metabolomics",
+      "page": 111,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 111,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "1.12. Use of glucocorticoids and immunosuppressive therapy",
+      "page": 111,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Adverse effects",
+      "page": 112,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Glucocorticoids",
+      "page": 113,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Calcineurin inhibitors",
+      "page": 113,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Cyclophosphamide",
+      "page": 113,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Rituximab (anti-CD20 agents)",
+      "page": 113,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "1.13. Pharmacologic aspects of immunosuppression",
+      "page": 113,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 113,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "1.14. Dietary management in glomerular disease",
+      "page": 114,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 114,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "1.15. Pregnancy and reproductive health in women with glomerular disease",
+      "page": 115,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendation",
+      "page": 117,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "1.16. Treatment costs and related issues",
+      "page": 119,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendation",
+      "page": 119,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "1.17. Goals of glomerular disease treatment",
+      "page": 119,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "1.18. Post-transplantation GN",
+      "page": 119,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "2: Immunoglobulin A nephropathy (IgAN)/immunoglobulin A vasculitis (IgAV)",
+      "page": 119,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "2.1. Diagnosis",
+      "page": 120,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "2.2. Prognosis",
+      "page": 120,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "2.3. Treatment",
+      "page": 120,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Key information",
+      "page": 122,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 122,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Quality of evidence",
+      "page": 122,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 122,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 122,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 122,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 122,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Key information",
+      "page": 123,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 123,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Quality of evidence",
+      "page": 123,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 123,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 123,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 123,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 123,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "2.3.1 Patients with IgAN who are at high risk of progressive CKD despite maximal supportive care",
+      "page": 123,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Key information",
+      "page": 124,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 124,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Quality of evidence",
+      "page": 124,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 124,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 125,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 125,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 125,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "2.4. Special situations",
+      "page": 128,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 129,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "2.5. Diagnosis",
+      "page": 130,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "2.6. Prognosis",
+      "page": 130,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "2.7. Treatment",
+      "page": 130,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "2.7.1. Prevention of nephritis in IgAV",
+      "page": 130,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Key information",
+      "page": 131,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 131,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Quality of evidence",
+      "page": 131,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 131,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 131,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 131,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 131,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "2.7.2. Patients with IgAVN who are at high risk of progressive CKD despite maximal supportive care",
+      "page": 131,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "2.8. Special situations",
+      "page": 131,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "2.8.1. IgAV-associated nephritis in children",
+      "page": 131,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 132,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "3: Membranous nephropathy",
+      "page": 132,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "3.1. Diagnosis",
+      "page": 133,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "3.2. Prognosis",
+      "page": 135,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "3.3. Treatment",
+      "page": 135,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Key information",
+      "page": 137,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 137,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Quality of evidence",
+      "page": 137,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 138,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 138,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 138,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 138,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "3.4. Special situations",
+      "page": 139,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Pre-transplant evaluation",
+      "page": 142,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Peri- and post-transplant evaluation",
+      "page": 142,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 143,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Diagnosis",
+      "page": 143,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Prognosis",
+      "page": 143,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Treatment",
+      "page": 144,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Special situations",
+      "page": 144,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "4: Nephrotic syndrome in children",
+      "page": 144,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "4.1. Diagnosis",
+      "page": 145,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "4.2. Prognosis",
+      "page": 146,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "4.3. Treatment",
+      "page": 146,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "4.3.1. Initial treatment of NS in children",
+      "page": 147,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Key information",
+      "page": 147,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 147,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Quality of evidence",
+      "page": 148,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 148,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 148,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 148,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 149,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "4.3.2. Prevention and treatment of relapses of NS in children",
+      "page": 149,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Key information",
+      "page": 149,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 149,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Quality of evidence",
+      "page": 149,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 150,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 150,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 150,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 150,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Key information",
+      "page": 150,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 150,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Quality of evidence",
+      "page": 151,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 151,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 152,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 152,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 152,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Cyclophosphamide",
+      "page": 152,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Levamisole",
+      "page": 152,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "MMF",
+      "page": 152,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rituximab",
+      "page": 154,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "CNIs (cyclosporine and tacrolimus)",
+      "page": 154,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "4.4. Treatment",
+      "page": 155,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Key information",
+      "page": 155,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 155,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Quality of evidence",
+      "page": 155,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 155,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 156,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 156,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 157,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "4.5. Special situations",
+      "page": 157,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 157,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "5: Minimal change disease (MCD) in adults",
+      "page": 158,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "5.1. Diagnosis",
+      "page": 158,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "5.2. Prognosis",
+      "page": 158,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "5.3. Treatment",
+      "page": 158,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Key information",
+      "page": 158,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 158,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Quality of evidence",
+      "page": 159,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 159,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 159,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 159,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 159,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "5.3.1. Treatment of relapses",
+      "page": 161,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Key information",
+      "page": 162,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 162,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Clinical benefits",
+      "page": 162,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Cyclophosphamide",
+      "page": 162,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rituximab",
+      "page": 164,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Calcineurin inhibitors",
+      "page": 164,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "MPAAs",
+      "page": 164,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Adverse events",
+      "page": 164,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Quality of evidence",
+      "page": 164,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 164,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 164,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 164,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 164,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 165,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "6: Focal segmental glomerulosclerosis (FSGS) in adults",
+      "page": 165,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Definitions",
+      "page": 166,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Primary FSGS",
+      "page": 166,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Secondary FSGS",
+      "page": 166,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Genetic forms of FSGS",
+      "page": 166,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Remission, relapse, resistance, and dependence",
+      "page": 167,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "6.1. Diagnosis",
+      "page": 167,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "6.1.1. Differentiating between primary and secondary FSGS",
+      "page": 167,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "6.1.2. Genetic testing",
+      "page": 169,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "6.2. Treatment",
+      "page": 170,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "6.2.1. Management of FSGS-UC and secondary FSGS",
+      "page": 170,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "6.2.2. Initial treatment of primary FSGS",
+      "page": 170,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Key information",
+      "page": 170,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 170,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Quality of evidence",
+      "page": 170,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 170,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 170,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 170,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 171,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "6.3. Special situations",
+      "page": 173,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "6.3.1. Steroid-resistant primary FSGS",
+      "page": 173,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Key information",
+      "page": 173,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 173,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Quality of evidence",
+      "page": 173,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 174,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 174,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 174,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 174,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "6.3.2. Dosing schedule for cyclosporine and tacrolimus",
+      "page": 174,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "6.3.3. Duration of CNI treatment",
+      "page": 175,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "6.3.4. Patients resistant to or intolerant of CNIs",
+      "page": 176,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "6.3.5. Management of relapse",
+      "page": 176,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 176,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "7: Infection-related glomerulonephritis",
+      "page": 176,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "7.1. Bacterial infection–related GN",
+      "page": 177,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "7.1.1. Diagnosis",
+      "page": 178,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "7.1.2. Prognosis and treatment",
+      "page": 178,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 180,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Post-streptococcal GN",
+      "page": 180,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Shunt nephritis",
+      "page": 180,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Infective endocarditis-related GN",
+      "page": 180,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "IgADIRGN",
+      "page": 180,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "7.2. Viral infection–related GN",
+      "page": 180,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "7.2.1. Hepatitis C virus (HCV) infection–related GN",
+      "page": 180,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "7.2.2. Hepatitis B virus (HBV) infection–related GN",
+      "page": 180,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "7.2.2.1. Diagnosis",
+      "page": 180,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "7.2.2.2. Prognosis",
+      "page": 181,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "7.2.2.3. Treatment",
+      "page": 181,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Key information",
+      "page": 181,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 181,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Quality of evidence",
+      "page": 181,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 181,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 181,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 181,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 182,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "folink111",
+      "page": 182,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "7.2.2.4. Special situations",
+      "page": 183,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 183,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "7.2.3. Human immunodeficiency virus (HIV)–related GN",
+      "page": 183,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "7.2.3.1. Diagnosis",
+      "page": 184,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "7.2.3.2. Prognosis",
+      "page": 185,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "7.2.3.3. Treatment",
+      "page": 186,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Key information",
+      "page": 186,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 186,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Quality of evidence",
+      "page": 186,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 186,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 186,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 186,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 186,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 187,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "7.3. Nephropathies due to infections with schistosomiasis, filariasis, and malaria",
+      "page": 187,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "7.3.1. Schistosomal nephropathy",
+      "page": 187,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "7.3.1.1. Diagnosis",
+      "page": 188,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "7.3.1.2. Treatment",
+      "page": 188,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "7.3.1.3. Special situations",
+      "page": 188,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendation",
+      "page": 188,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "7.3.2. Filariasis and glomerular disease",
+      "page": 188,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "7.3.2.1. Treatment",
+      "page": 189,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 189,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "7.3.3. Malarial nephropathy",
+      "page": 189,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "7.3.3.1. Treatment",
+      "page": 191,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "7.3.3.2. Special situations",
+      "page": 191,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 191,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "8: Immunoglobulin- and complement-mediated glomerular diseases with a membranoproliferative glomerulonephritis (MPG ...",
+      "page": 191,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Nomenclature",
+      "page": 192,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Immune complex–mediated GN (ICGN) with an MPGN pattern",
+      "page": 192,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "GN with monoclonal immunoglobulin deposits",
+      "page": 193,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Glomerulonephritis with C3- and C4-dominant deposits",
+      "page": 194,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "8.1. Diagnosis",
+      "page": 194,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "8.2. Treatment",
+      "page": 195,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "8.2.1. ICGN",
+      "page": 195,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "8.2.2. C3 glomerulopathy",
+      "page": 197,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 197,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "9: Antineutrophil cytoplasmic antibody (ANCA)-associated vasculitis",
+      "page": 197,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "9.1. Diagnosis",
+      "page": 198,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "9.2. Prognosis",
+      "page": 199,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "9.2.1. Survival",
+      "page": 199,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "9.2.2. Kidney prognosis and treatment response",
+      "page": 200,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "9.2.3. Relapses",
+      "page": 201,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "9.3. Treatment",
+      "page": 201,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "9.3.1. Induction",
+      "page": 201,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Key information",
+      "page": 201,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 201,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Quality of evidence",
+      "page": 202,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 202,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 202,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 203,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 203,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "9.3.2. Maintenance therapy",
+      "page": 206,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Key information",
+      "page": 206,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 206,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Quality of evidence",
+      "page": 207,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 207,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 208,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 208,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Comparison with other guidelines",
+      "page": 208,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "9.3.3. Relapsing disease",
+      "page": 210,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "9.4. Special situations",
+      "page": 210,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "9.4.1. Refractory disease",
+      "page": 210,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "9.4.2. Transplantation",
+      "page": 211,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 211,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "10: Lupus nephritis",
+      "page": 211,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "10.1. Diagnosis",
+      "page": 212,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "10.2. Treatment",
+      "page": 212,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "10.2.1. General management of patients with lupus nephritis",
+      "page": 212,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Key information",
+      "page": 212,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 212,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Quality of evidence",
+      "page": 212,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 214,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 214,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 214,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 214,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Cardiovascular complications in patients with LN",
+      "page": 215,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Infections in patients with LN",
+      "page": 215,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Contraception and pregnancy",
+      "page": 216,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Bone health",
+      "page": 216,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Malignancies in patients with LN",
+      "page": 216,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "10.2.2. Class I or Class II lupus nephritis",
+      "page": 216,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "10.2.3. Class III or Class IV lupus nephritis",
+      "page": 217,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "10.2.3.1. Initial therapy of active Class III/IV lupus nephritis",
+      "page": 217,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Key information",
+      "page": 217,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 217,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Quality of evidence",
+      "page": 219,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 219,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 219,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 219,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 219,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "folink148",
+      "page": 224,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "10.2.3.2. Maintenance therapy for Class III and Class IV lupus nephritis",
+      "page": 224,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Key information",
+      "page": 224,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 224,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Quality of evidence",
+      "page": 225,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 225,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 226,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 226,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 226,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "10.2.4. Class V lupus nephritis",
+      "page": 228,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "10.2.4.1. Assessing treatment response in LN",
+      "page": 229,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "10.2.4.2. Management of unsatisfactory response to treatment",
+      "page": 230,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "10.2.4.3. Treatment of LN relapse",
+      "page": 231,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "10.3. Special situations",
+      "page": 231,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "10.3.1. Lupus nephritis and thrombotic microangiopathy",
+      "page": 231,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "TMA due to lupus-associated TTP",
+      "page": 233,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "TMA due to APS",
+      "page": 233,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Complement-mediated TMA and atypical hemolytic uremic syndrome (aHUS)",
+      "page": 233,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "10.3.2. Pregnancy in patients with lupus nephritis",
+      "page": 233,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "10.3.3. Treatment of lupus nephritis in children",
+      "page": 234,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "10.3.4. Management of lupus patients with kidney failure",
+      "page": 234,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 234,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "11: Anti-glomerular basement membrane (Anti-GBM) antibody glomerulonephritis",
+      "page": 235,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "11.1. Diagnosis",
+      "page": 236,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "11.2. Treatment",
+      "page": 236,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Key information",
+      "page": 236,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 236,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Quality of evidence",
+      "page": 236,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 237,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 237,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 238,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 238,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 239,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Methods for guideline development",
+      "page": 239,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Aim",
+      "page": 240,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Overview of the process",
+      "page": 240,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Commissioning of Work Group and ERT",
+      "page": 240,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Defining scope and topics and formulating key clinical questions",
+      "page": 240,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Literature searches and article selection",
+      "page": 244,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Data extraction",
+      "page": 244,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Critical appraisal of studies",
+      "page": 244,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Evidence synthesis and meta-analysis",
+      "page": 244,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Measures of treatment effect",
+      "page": 244,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Assessment of heterogeneity",
+      "page": 245,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Assessment of publication bias",
+      "page": 245,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Subgroup analysis and investigation of heterogeneity",
+      "page": 245,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Sensitivity analysis",
+      "page": 245,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Grading the quality of the evidence and the strength of a guideline recommendation",
+      "page": 245,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Grading the quality of the evidence for each outcome across studies",
+      "page": 245,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Summary of findings (SoF) tables",
+      "page": 246,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Developing the recommendations",
+      "page": 246,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Grading the strength of the recommendations",
+      "page": 246,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 246,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Quality of evidence",
+      "page": 246,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Patient values and preferences",
+      "page": 246,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 247,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Practice points",
+      "page": 247,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Format for guideline recommendations",
+      "page": 247,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Limitations of the guideline development process",
+      "page": 247,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Acknowledgments",
+      "page": 259,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "References",
+      "page": 261,
+      "source": "pdf-outline",
+      "level": 2
     }
   ],
   "_re_ingested_at": "2026-05-03",
@@ -850,5 +3325,7 @@
       "BMI",
       "ASCVD"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 281
 }

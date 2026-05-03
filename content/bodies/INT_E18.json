@@ -1226,8 +1226,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:51Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:38Z",
   "_clean_stats": {
     "hyphens_joined": 979,
     "boilerplate_stripped": 112,
@@ -1238,7 +1238,10 @@
     "chars_after": 283537,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 82,
+    "sections_after": 82
   },
   "tier": 1,
   "is_embed": false,
@@ -1248,115 +1251,575 @@
       "heading": "본문",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.0
+      "match_score": 0.0,
+      "level": 2
     },
     {
-      "heading": "SUPPLEMENT TO",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Reference keys",
+      "heading": "DISCLAIMER",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Abstract",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "References",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "TABLES",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "FIGURES",
-      "page": 3,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "CHRONIC KIDNEY DISEASE",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "SUPPLEMENTARY MATERIAL",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "SUPPLEMENTARY MATERIAL (continued 2)",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 0.5
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "KDIGO EXECUTIVE COMMITTEE",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "WORK GROUP MEMBERSHIP",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "INTRODUCTION",
+      "page": 7,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "TARGET AUDIENCE",
+      "page": 7,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "BACKGROUND AND PRINCIPLES UNDERPINNING THE GUIDELINE",
+      "page": 7,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RECOMMENDATIONS",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "CONVERSION FACTORS OF CONVENTIONAL UNITS TO SI UNITS",
-      "page": 2,
+      "page": 11,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "EQUIVALENT ALBUMINURIA CATEGORIES IN CKD",
+      "heading": "ABBREVIATIONS AND ACRONYMS",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "WORK GROUP CO-CHAIRS",
-      "page": 14,
+      "heading": "ACCESS TO TRANSPLANTATION",
+      "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "AGE",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "PEDIATRIC ISSUES",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "PSYCHOSOCIAL ASSESSMENT",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "ADHERENCE",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "TOBACCO",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "OBESITY",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "DIABETES",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "CAUSE OF END-STAGE KIDNEY",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "INFECTIONS",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "MALIGNANCY",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "PULMONARY DISEASE",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "CARDIAC DISEASE",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "PERIPHERAL ARTERIAL",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "NEUROLOGIC DISEASE",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "LIVER DISEASE",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "HEMATOLOGIC DISORDERS",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "BONE AND MINERAL METABOLISM",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "IMMUNOLOGICAL ASSESSMENT",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "METHODS FOR GUIDELINE DEVELOPMENT",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "OVERVIEW OF PROCESS",
+      "page": 25,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Pediatric issues † † †",
+      "page": 31,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Cause of ESKD Recurrence",
+      "page": 31,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Infection TB Tx",
+      "page": 31,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Malignancy Cancer Tx",
+      "page": 31,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Cardiac disease Revasc",
+      "page": 31,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Neurologic disease ADPKD",
+      "page": 31,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Recommendation",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Method for",
+      "page": 35,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Recommendations",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Potential benefits and",
+      "page": 35,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Implementation",
+      "page": 35,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "ACCESS TO TRANSPLANTATION",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "BACKGROUND",
+      "page": 7,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RATIONALE",
+      "page": 25,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RESEARCH RECOMMENDATIONS",
+      "page": 34,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RELEVANT SUPPLEMENTAL MATERIAL",
+      "page": 38,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "AGE",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RATIONALE",
+      "page": 25,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RESEARCH RECOMMENDATIONS",
+      "page": 34,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "PEDIATRIC ISSUES",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RATIONALE",
+      "page": 25,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RESEARCH RECOMMENDATION",
+      "page": 34,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "PSYCHOSOCIAL ASSESSMENT",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RESEARCH RECOMMENDATIONS",
+      "page": 34,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RELEVANT SUPPLEMENTAL MATERIAL",
+      "page": 38,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "ADHERENCE",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "TO NON-ADHERENCE",
+      "page": 43,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RELEVANT SUPPLEMENTAL MATERIAL",
+      "page": 38,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "TOBACCO",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "BACKGROUND",
+      "page": 7,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RESEARCH RECOMMENDATION",
+      "page": 34,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "OBESITY",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "DIABETES",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RESEARCH RECOMMENDATION",
+      "page": 34,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "CAUSE OF END-STAGE KIDNEY",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "INFECTIONS",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "BACKGROUND",
+      "page": 7,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "MALIGNANCY",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "PULMONARY DISEASE",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "CARDIAC DISEASE",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "PERIPHERAL ARTERIAL DISEASE (PAD)",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "NEUROLOGIC DISEASE",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "DISEASE",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "HEMATOLOGIC DISORDERS",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "BONE AND MINERAL METABOLISM",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "IMMUNOLOGICAL ASSESSMENT",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "ACKNOWLEDGMENTS",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "REFERENCES",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "WORK GROUP",
       "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "FESC, FACP",
-      "page": 14,
+      "heading": "KDIGO CHAIRS",
+      "page": 105,
       "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "METHODS COMMITTEE REPRESENTATIVE",
-      "page": 15,
-      "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
       "heading": "EVIDENCE REVIEW TEAM",
-      "page": 15,
+      "page": 6,
       "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "CITATION",
-      "page": 16,
-      "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     }
   ],
   "_re_ingested_at": "2026-05-03",
@@ -1518,5 +1981,7 @@
       "KDIGO",
       "BMI"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 106
 }

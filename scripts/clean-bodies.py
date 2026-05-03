@@ -14,6 +14,20 @@ v2.2.0 (Round 49) — garbled-glyph filter. pypdf 의 ToUnicode 매핑 실패로
     quick_ref / recommendations 까지 contamination 된 것을 source 단계에서
     차단.
 
+v2.3.0 (Round 50e) — aggressive cleanup + Tier downgrade. 사용자 보고:
+    Round 50d (30% threshold) 가 너무 관대 — 본문 전체가 Devanagari/Tamil/
+    Hebrew 글리프인데도 통과해서 거의 unreadable 상태로 노출. 이번 변경:
+
+      a. paragraph drop threshold 30% → 10% (clean_garbled 폭 더 넓게)
+      b. 섹션 단위: ≥30% paragraphs garbled → 섹션 통째 drop
+         (skipped section 은 `_skipped_sections` 메타에 기록)
+      c. body 단위: ≥50% sections garbled → Tier 1 → Tier 2 강등
+         · `tier=2` + `is_embed=true` + `embed_url=official_url` 자동 stamp
+         · `_garbled_downgrade=true` 마커 (모바일 UI 안내용)
+
+    Conservative on downgrade: 50% sections garbled = 본문 전체가 거의
+    못 읽는 상태라는 강한 signal. 그 이하는 garbled paragraphs 만 drop.
+
 v2.0.0 (Round 46) — aggressive paragraph reflow. The Round 45 audit found
     that v1.0.0 left fragmented PDF infographic-style content readable as
     a series of single-word lines (titles split into "KOREA / HYPERTENSION
@@ -59,16 +73,44 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 BODIES_DIR = ROOT / "content" / "bodies"
+CATALOG_PATH = ROOT / "content" / "samples" / "guidelines-index.json"
 
-# Round 49 — glyph-quality helper
+
+def _load_official_urls() -> dict[str, str]:
+    """Load `id -> official_url` mapping from the guideline catalog.
+
+    Used by v2.3.0 Tier downgrade so a body whose extracted text is
+    >50% garbled sections can be flipped to `tier=2` + `is_embed=true`
+    + `embed_url=<official_url>`. Falls back to {} if catalog missing.
+    """
+    try:
+        data = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    out: dict[str, str] = {}
+    for g in data.get("guidelines") or []:
+        gid = g.get("id")
+        url = g.get("official_url")
+        if gid and url:
+            out[gid] = url
+    return out
+
+
+_OFFICIAL_URLS = _load_official_urls()
+
+# Round 49 — glyph-quality helper. Round 50e 에 임계값 강화.
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 from glyph_quality import (  # noqa: E402
     garbled_ratio,
     clean_garbled,
+    section_garbled_ratio,
+    body_garbled_ratio,
     GARBLED_PARAGRAPH_DROP_THRESHOLD,
+    GARBLED_SECTION_DROP_THRESHOLD,
+    GARBLED_BODY_DOWNGRADE_THRESHOLD,
 )
 
-CLEAN_PASS = "2.2.0"
+CLEAN_PASS = "2.3.0"
 MAX_SECTION_CHARS = 8000
 
 SHORT_LINE_THRESHOLD = 30
@@ -647,6 +689,10 @@ def clean_sections(sections: list[dict]) -> tuple[list[dict], dict]:
         "garbled_lines_dropped": 0,
         "garbled_lines_cleaned": 0,
         "garbled_paragraphs_dropped": 0,
+        # Round 50e — section/body level
+        "garbled_sections_dropped": 0,
+        "sections_before": len(sections),
+        "sections_after": 0,
     }
 
     for s in sections:
@@ -656,8 +702,28 @@ def clean_sections(sections: list[dict]) -> tuple[list[dict], dict]:
 
     boilerplate = detect_boilerplate(sections)
 
-    cleaned: list[dict] = []
+    # Round 50e — pre-screen: any section whose RAW paragraphs are ≥30%
+    # garbled gets dropped wholesale before reflow runs. We log the heading
+    # to `_skipped_sections` so the downstream stats / UI can show it.
+    skipped_sections: list[dict] = []
+    pre_screened: list[dict] = []
     for s in sections:
+        ps = s.get("paragraphs") or []
+        if ps:
+            sec_r = section_garbled_ratio(ps)
+            if sec_r >= GARBLED_SECTION_DROP_THRESHOLD:
+                skipped_sections.append({
+                    "heading": (s.get("heading") or "본문")[:80],
+                    "garbled_ratio": round(sec_r, 3),
+                    "paragraph_count": len(ps),
+                    "_skipped_section": "garbled",
+                })
+                stats["garbled_sections_dropped"] += 1
+                continue
+        pre_screened.append(s)
+
+    cleaned: list[dict] = []
+    for s in pre_screened:
         new_paras = clean_section_paragraphs(s.get("paragraphs", []), boilerplate, stats)
         if not new_paras:
             continue
@@ -681,6 +747,9 @@ def clean_sections(sections: list[dict]) -> tuple[list[dict], dict]:
         for p in s.get("paragraphs", []):
             stats["chars_after"] += len(p)
             stats["paragraphs_after"] += 1
+    stats["sections_after"] = len(final)
+    if skipped_sections:
+        stats["skipped_sections_meta"] = skipped_sections
 
     return final, stats
 
@@ -728,6 +797,33 @@ def process_file(path: Path, force: bool = False, dry_run: bool = False) -> dict
     doc["_cleaned_at"] = now_iso()
     doc["_clean_stats"] = stats
 
+    # Round 50e — body-level downgrade. If ≥50% of source sections were
+    # garbled enough to drop, the surviving body is unlikely to read
+    # coherently — flip to Tier 2 iframe-embed so users see the official
+    # PDF/page instead of a Frankenstein extract.
+    downgraded = False
+    sections_before = stats.get("sections_before", 0)
+    sections_dropped = stats.get("garbled_sections_dropped", 0)
+    body_garble = (
+        sections_dropped / sections_before if sections_before else 0.0
+    )
+    if (
+        sections_before > 0
+        and body_garble >= GARBLED_BODY_DOWNGRADE_THRESHOLD
+        and doc.get("tier") != 2
+    ):
+        official_url = _OFFICIAL_URLS.get(path.stem) or doc.get("embed_url")
+        if official_url:
+            doc["tier"] = 2
+            doc["is_embed"] = True
+            doc["embed_url"] = official_url
+            doc["_garbled_downgrade"] = True
+            doc["_garbled_downgrade_reason"] = (
+                f"{sections_dropped}/{sections_before} sections garbled "
+                f"({body_garble*100:.0f}%) — flipped to Tier 2 iframe view."
+            )
+            downgraded = True
+
     if not dry_run:
         path.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
     return {
@@ -735,6 +831,8 @@ def process_file(path: Path, force: bool = False, dry_run: bool = False) -> dict
         "status": "cleaned",
         **stats,
         "section_count": len(cleaned),
+        "downgraded": downgraded,
+        "body_garble_ratio": round(body_garble, 3),
     }
 
 
@@ -805,6 +903,15 @@ def main() -> int:
         print(f"  깨진 라인 drop:            {total_gl_dropped}")
         print(f"  깨진 라인 정제:            {total_gl_cleaned}")
         print(f"  깨진 문단 drop:            {total_gp_dropped}")
+        # Round 50e — section/body level
+        total_sec_dropped = sum(
+            r.get("garbled_sections_dropped", 0) for r in cleaned
+        )
+        downgraded_entries = [r for r in cleaned if r.get("downgraded")]
+        print(f"  깨진 섹션 drop:            {total_sec_dropped}")
+        print(f"  Tier 1→2 강등 (본문):       {len(downgraded_entries)}")
+        if downgraded_entries:
+            print(f"    Downgraded IDs: {', '.join(r['id'] for r in downgraded_entries)}")
 
     if args.sample > 0:
         # Prefer the user-requested sample IDs if available, else first N.

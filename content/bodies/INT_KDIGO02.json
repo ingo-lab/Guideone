@@ -280,8 +280,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:51Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:39Z",
   "_clean_stats": {
     "hyphens_joined": 20,
     "boilerplate_stripped": 0,
@@ -292,123 +292,798 @@
     "chars_after": 39086,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 18,
+    "sections_after": 19
   },
   "pdf_url": "/static/assets/INT_KDIGO02/KDIGO-2026-Anemia-in-CKD-Guideline.pdf",
   "section_anchors": [
     {
-      "heading": "본문",
+      "heading": "KDIGO 2026 Clinical Practice Guideline for the Management of Anemia in\rChronic Kidney Disease (CKD)",
       "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "SUPPLEMENT TO",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Tables",
+      "page": 3,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Figures",
+      "page": 3,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Appendix A: Population-Based Algorithms for the Management of Anemia in Chronic Kidney Disease",
+      "page": 3,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Supplementary Material",
+      "page": 4,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KDIGO Executive Committee",
+      "page": 7,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
       "heading": "Reference keys",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
+      "page": 8,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Nomenclature and Description for Rating Guideline Recommendations",
+      "page": 8,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Current Chronic Kidney Disease (CKD) Nomenclature Used By KDIGO",
+      "page": 9,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Conversion Factors of Conventional Units to SI Units",
+      "page": 10,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Equivalent Albuminuria Categories in CKD",
+      "page": 10,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Abbreviations and acronyms",
+      "page": 11,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Notice",
+      "page": 12,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Section I: Use of the Clinical Practice Guideline",
+      "page": 12,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Section II: Disclosure",
+      "page": 12,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Foreword",
+      "page": 13,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Work Group membership",
+      "page": 14,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
       "heading": "Abstract",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
+      "page": 16,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Introduction from the Guideline Co-Chairs",
+      "page": 17,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Summary of recommendation statements and practice points",
+      "page": 18,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Chapter 1: Diagnosis and evaluation of anemia in people with chronic kidney disease",
+      "page": 29,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Definition of anemia in CKD",
+      "page": 30,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Prevalence of anemia in CKD",
+      "page": 30,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Pathophysiology of anemia in CKD",
+      "page": 30,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Outcomes associated with anemia in CKD",
+      "page": 31,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Definition of iron deficiency in CKD",
+      "page": 32,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Prevalence of iron deficiency in CKD",
+      "page": 33,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Pathophysiology of iron deficiency in CKD",
+      "page": 33,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Outcomes associated with iron deficiency in CKD",
+      "page": 34,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "How to approach the diagnosis and evaluation of anemia and iron deficiency in CKD",
+      "page": 34,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 36,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Chapter 2: Use of iron to treat iron deficiency and anemia in people with chronic kidney disease",
+      "page": 37,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Key information",
+      "page": 37,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 37,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Oral or intravenous (i.v.) iron versus no iron",
+      "page": 37,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Iron status thresholds to initiate iron therapy and treatment targets",
+      "page": 37,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Certainty of evidence",
+      "page": 37,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 38,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 38,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 38,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 38,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Key information",
+      "page": 39,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 39,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Certainty of evidence",
+      "page": 39,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 39,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 40,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 40,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 41,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Key information",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Iron versus no iron",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Different iron status targets",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Certainty of evidence",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Key information",
+      "page": 43,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 43,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Certainty of evidence",
+      "page": 44,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 44,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 44,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 44,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 44,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 48,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Chapter 3: Use of erythropoiesis-stimulating agents, hypoxia-inducible factor–prolyl hydroxylase inhibitors, and other agen ...",
+      "page": 49,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Key information",
+      "page": 50,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 50,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Certainty of evidence",
+      "page": 50,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 50,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 50,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 50,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 50,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Key information",
+      "page": 51,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 51,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Certainty of evidence",
+      "page": 52,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 52,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 52,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 52,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 52,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Key information",
+      "page": 53,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 53,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Certainty of evidence",
+      "page": 53,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 53,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 53,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 53,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 53,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Key information",
+      "page": 54,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 54,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Certainty of evidence",
+      "page": 54,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Values and preferences",
+      "page": 54,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Resource use and costs",
+      "page": 54,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Considerations for implementation",
+      "page": 54,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Rationale",
+      "page": 55,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Hyporesponsiveness to ESA in anemia of CKD",
+      "page": 59,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 62,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Chapter 4: Red blood cell transfusions to treat anemia in people with chronic kidney disease",
+      "page": 63,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Potential harms of RBC transfusions",
+      "page": 63,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Effect of leukocyte-reduced RBC transfusions on allosensitization",
+      "page": 65,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Effect of allosensitization on time to transplantation and outcomes",
+      "page": 66,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 68,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Methods for guideline development",
+      "page": 70,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Aim",
+      "page": 70,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Overview of the process",
+      "page": 70,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Commissioning of the Work Group and ERT",
+      "page": 70,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Defining the scope and topics and formulating key clinical questions",
+      "page": 70,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Literature searches and article selection",
+      "page": 73,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Data extraction",
+      "page": 74,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Risk of bias of studies and systematic reviews",
+      "page": 74,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Evidence synthesis and meta-analysis",
+      "page": 74,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Measures of treatment effect",
+      "page": 74,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Data synthesis",
+      "page": 74,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Assessment of heterogeneity",
+      "page": 74,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Grading the certainty of evidence and the strength of the guideline recommendation",
+      "page": 74,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Summary of findings (SoF) tables",
+      "page": 75,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Updating and developing the recommendations",
+      "page": 75,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Grading the strength of the recommendations",
+      "page": 75,
+      "source": "pdf-outline",
+      "level": 4
+    },
+    {
+      "heading": "Balance of benefits and harms",
+      "page": 75,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Overall certainty of evidence",
+      "page": 76,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Patient values and preferences",
+      "page": 76,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Resources and costs",
+      "page": 76,
+      "source": "pdf-outline",
+      "level": 5
+    },
+    {
+      "heading": "Practice points",
+      "page": 76,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Format for guideline recommendations",
+      "page": 76,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Limitations of the guideline development process",
+      "page": 76,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Biographic and disclosure information",
+      "page": 77,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KDIGO Chairs",
+      "page": 83,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Methods Committee Representative",
+      "page": 84,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Evidence Review Team",
+      "page": 84,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Acknowledgments",
+      "page": 86,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
       "heading": "References",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
+      "page": 87,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "TABLES",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "FIGURES",
-      "page": 3,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "CHRONIC KIDNEY DISEASE",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "SUPPLEMENTARY MATERIAL",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "SUPPLEMENTARY MATERIAL (continued 2)",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 0.5
-    },
-    {
-      "heading": "KDIGO EXECUTIVE COMMITTEE",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "CONVERSION FACTORS OF CONVENTIONAL UNITS TO SI UNITS",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "EQUIVALENT ALBUMINURIA CATEGORIES IN CKD",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "WORK GROUP CO-CHAIRS",
-      "page": 14,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "WORK GROUP",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "FESC, FACP",
-      "page": 14,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "METHODS COMMITTEE REPRESENTATIVE",
-      "page": 15,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "EVIDENCE REVIEW TEAM",
-      "page": 15,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "CITATION",
-      "page": 16,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Appendix A: Population-based algorithms for the management of anemia in chronic kidney disease",
+      "page": 95,
+      "source": "pdf-outline",
+      "level": 2
     }
   ],
   "tier": 1,
@@ -423,5 +1098,7 @@
       "KDIGO",
       "CRP"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 99
 }

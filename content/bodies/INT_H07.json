@@ -160,8 +160,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:51Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:38Z",
   "_clean_stats": {
     "hyphens_joined": 1,
     "boilerplate_stripped": 7,
@@ -172,59 +172,338 @@
     "chars_after": 25291,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 10,
+    "sections_after": 10
   },
   "tier": 1,
   "is_embed": false,
   "pdf_url": "/static/assets/INT_H07/ash-teaching-slide-setscdpainpdffinal71923-1.pdf",
   "section_anchors": [
     {
-      "heading": "UNDERSTANDING SICKLE CELL DISEASE",
+      "heading": "Slide 1",
       "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "COMMON COMPLICATIONS OF SCD",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Slide 2: Clinical Guidelines",
+      "page": 2,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "STROKE",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Slide 3: ASH Clinical Practice Guidelines on SCD",
+      "page": 3,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "ANEMIA",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Slide 4: How were these ASH guidelines developed?",
+      "page": 4,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "ACUTE CHEST SYNDROME",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Slide 5: How to use these recommendations",
+      "page": 5,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "KIDNEY DISEASE",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Slide 6: Good Practice Statements",
+      "page": 6,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "REFERENCES",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Slide 7: Objectives",
+      "page": 7,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "THE MIDDLE EAST",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Slide 8",
+      "page": 8,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 9",
+      "page": 9,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 10",
+      "page": 10,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 11",
+      "page": 11,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 12",
+      "page": 12,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 13: Clinical scope of guideline panel questions",
+      "page": 13,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 14: SCD Pain Guidelines Timeline",
+      "page": 14,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 15: Composition of Panel",
+      "page": 15,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 16: Data sources",
+      "page": 16,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 17: Indirect evidence",
+      "page": 17,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 18: Major Challenges in Guideline Development",
+      "page": 18,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 19: Overview of pain guielines",
+      "page": 19,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 20: Selected Guidelines in this Presentation",
+      "page": 20,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 21",
+      "page": 21,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 22",
+      "page": 22,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 23: Opioids have been the mainstay for the treatment of acute pain related to SCD",
+      "page": 23,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 24: Non-opioid pharmacologic interventions for acute pain refractory to opioids",
+      "page": 24,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 25: Subanesthetic ketamine for treatment of acute pain",
+      "page": 25,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 26: Acute pain refractory to opioid therapy: Non-opioid pharmacologic interventions",
+      "page": 26,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 27: Regional anesthesia for treatment of acute pain",
+      "page": 27,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 28",
+      "page": 28,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 29",
+      "page": 29,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 30: Non-pharmacological therapies for acute pain",
+      "page": 30,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 31: Non-pharmacologic therapy for acute pain",
+      "page": 31,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 32",
+      "page": 32,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 33",
+      "page": 33,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 34: Individuals living with SCD experience chronic pain",
+      "page": 34,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 35: Non-opioid pharmacologic therapy for chronic pain",
+      "page": 35,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 36: Non-opioid pharmacologic therapy for chronic pain",
+      "page": 36,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 37: Non-opioid pharmacologic therapy for chronic pain",
+      "page": 37,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 38",
+      "page": 38,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 39",
+      "page": 39,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 40",
+      "page": 40,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 41: Many children and adults with SCD also experience ongoing chronic pain",
+      "page": 41,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 42: Treatment of Chronic Pain: Non-pharmacologic or Integrative Health Interventions",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 43: Treatment of Chronic Pain: Non-pharmacologic or Integrative Health Interventions",
+      "page": 43,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 44",
+      "page": 44,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 45: Chronic opioid therapy: General comments",
+      "page": 45,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 46: Chronic Opioid Therapy (COT)",
+      "page": 46,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 47: Remarks",
+      "page": 47,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 48: Further Remarks",
+      "page": 48,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 49: Further Remarks",
+      "page": 49,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 50: Chronic Opioid Therapy (COT)",
+      "page": 50,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 51: Multidisciplinary approach to pain treatment",
+      "page": 51,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 52: Dissemination and Implementation",
+      "page": 52,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 53: Conclusions",
+      "page": 53,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 54: Acknowledgements",
+      "page": 54,
+      "source": "pdf-outline",
+      "level": 1
     }
   ],
   "_re_ingested_at": "2026-05-03-medium-pass",
@@ -321,5 +600,7 @@
     "scores": [
       "Wells Score"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 54
 }

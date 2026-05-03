@@ -180,8 +180,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:49Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:35Z",
   "_clean_stats": {
     "hyphens_joined": 69,
     "boilerplate_stripped": 7,
@@ -192,71 +192,194 @@
     "chars_after": 31514,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 11,
+    "sections_after": 11
   },
   "tier": 1,
   "is_embed": false,
-  "pdf_url": "/static/assets/I08/acc-2019-00514.pdf",
+  "pdf_url": "/static/assets/I08/acc-2024-00920.pdf",
   "section_anchors": [
     {
-      "heading": "본문",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
-    },
-    {
       "heading": "INTRODUCTION",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
+      "page": 1,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
       "heading": "MATERIALS AND METHODS",
       "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "KEY MESSAGES",
+      "heading": "Organization of Committee Members",
       "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "RESULTS",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Key Questions and PICO",
+      "page": 2,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "DISCUSSION",
+      "heading": "Literature Search and Selection",
+      "page": 2,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Assessment of Risk of Bias (Quality)",
+      "page": 2,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Level of Evidence and Grade of Recommendations",
+      "page": 2,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Drafting of Recommendation and Consensus Process",
+      "page": 4,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KEY QUESTIONS AND RECOMMENDATIONS",
+      "page": 4,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "KQ 1. Lactate clearance",
+      "page": 4,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 2. Fluid resuscitation",
+      "page": 5,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 3. Fluid type",
+      "page": 6,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 4. Target blood pressure",
+      "page": 8,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 5. Dynamic parameters",
+      "page": 8,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 6-1. Antibiotics",
       "page": 10,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 6-2. Antibiotics",
+      "page": 10,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 7. Timing of vasopressors",
+      "page": 11,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 8. Vasopressor type",
+      "page": 12,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 9. Vasopressin",
+      "page": 14,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 10. Dobutamine",
+      "page": 16,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 11. Extracorporeal membrane oxygenation (ECMO)",
+      "page": 17,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 12. Echocardiography",
+      "page": 18,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Additional information",
+      "page": 19,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
       "heading": "CONFLICT OF INTEREST",
-      "page": 12,
-      "source": "heuristic",
-      "match_score": 1.0
+      "page": 19,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "FUNDING",
+      "page": 19,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
       "heading": "ACKNOWLEDGMENTS",
-      "page": 12,
-      "source": "heuristic",
-      "match_score": 1.0
+      "page": 20,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "ORCID",
+      "page": 20,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
       "heading": "AUTHOR CONTRIBUTIONS",
-      "page": 12,
-      "source": "heuristic",
-      "match_score": 1.0
+      "page": 20,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "SUPPLEMENTARY MATERIALS",
+      "page": 20,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
       "heading": "REFERENCES",
-      "page": 12,
-      "source": "heuristic",
-      "match_score": 1.0
+      "page": 20,
+      "source": "pdf-outline",
+      "level": 1
     }
   ],
   "recommendations": [
@@ -334,5 +457,7 @@
       "Wells Score",
       "SOFA"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 28
 }

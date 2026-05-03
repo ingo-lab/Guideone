@@ -890,8 +890,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:49Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:36Z",
   "_clean_stats": {
     "hyphens_joined": 8,
     "boilerplate_stripped": 66,
@@ -902,7 +902,10 @@
     "chars_after": 113313,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 62,
+    "sections_after": 62
   },
   "tier": 1,
   "is_embed": false,
@@ -912,55 +915,435 @@
       "heading": "본문",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.0
+      "match_score": 0.0,
+      "level": 2
     },
     {
-      "heading": "Subcostal Views",
+      "heading": "권고등급 없는 제안 : 의사 소통이 가능한 환자의 통증사정",
+      "page": 5,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고등급 없는 제안 : 자가보고는 불가능하지만 행동 관",
+      "page": 5,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "평가하기 위해 활력징후를 단독으로 사용해서는 안 된다고",
+      "page": 6,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 성인 중환자 통증강도와 마약성 진통제 사용을 감소시",
+      "page": 7,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 수술 후 중환자실에 입실한 성인의 마약성 진통제 사용",
+      "page": 8,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 성인 중환자의 신경병성 통증관리를 위해 신경병성",
+      "page": 8,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 성인 중환자 통증관리를 위해 마약성 치료 보조제로",
+      "page": 8,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: COX-1–selective NSAID 는 성인 중환자 통증 관리를",
+      "page": 9,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 성인 중환자의 시술 중 통증 관리를 위해 가장 낮은 유",
+      "page": 10,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 성인 중환자 흉관 발관술 시 통증 관리를 위해 국소 진",
+      "page": 10,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 휘발성 흡입 마취제는 성인 중환자의 시술 중 통증조",
+      "page": 10,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 성인 중환자의 시술 중 통증조절을 위해 NSAID 국소",
+      "page": 11,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 성인 중환자의 통증조절을 위해 사이버 테라비(VR)",
+      "page": 11,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 성인 중환자의 통증조절을 위해 마사지를 제공할 것",
+      "page": 12,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 성인 중환자의 시술 및 비시술 통증 완화를 위해 음악",
+      "page": 12,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 성인 중환자의 시술 중 통증조절을 위해 한냉요법을",
+      "page": 12,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 성인 중환자의 시술 중 통증조절을 위해 이완기법을",
+      "page": 13,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 성인 중환자의 통증 및 진정관리를 위해서는 평가 주",
+      "page": 13,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 기계환기 중인 성인 중환자에게는 깊은 진정보다는",
+      "page": 14,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고등급 없는 제안 : DSI 프로토콜과 간호사에 의한 진정",
+      "page": 15,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 심장수술 후 기계환기 중인 성인의 진정제로 benzo-",
+      "page": 16,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 기계환기 중인 성인 중환자에게는 benzodiazepine 보",
+      "page": 16,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고등급 없는 제안 : Bispectral index (BIS) 모니터링은 깊",
+      "page": 17,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "평가하는 데 사용되는 방법에 대해서는 Supplemental T able",
+      "page": 17,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고등급 없는 제안 : 국가별로 빈도는 상당히 다르지만 신체",
+      "page": 18,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "치료를 조기에 받은 환자들(272) 그리고 음주 경험이 있는 환",
+      "page": 18,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고등급 없는 제안: 중환자실 입원할 때와 입원 후 첫 24 시",
+      "page": 20,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "평가했던 기간과 섬망의 정의가 포함된 형식에 따른 비체계적",
+      "page": 20,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "진단받은 환자와 같은 다양한 중환자 집단이 포함되어야 한",
+      "page": 21,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고등급 없는 제안 : 각성 수준은 검증된 감별도구를 이용",
+      "page": 21,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고등급 없는 제안 : 성인 중환자의 섬망 양성은 중환자실",
+      "page": 21,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고등급 없는 제안 : 조기에 회복되는 섬망은 섬망을 경험",
+      "page": 22,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고 : 성인 중환자의 아증후군성 섬망을 치료하기 위해",
+      "page": 22,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고 : 섬망을 치료하기 위해 haloperidol 또는 비전형 항",
+      "page": 23,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 기계환기 의존 환자에서 초조증세로 인해 이탈/ 발관",
+      "page": 23,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 성인 중환자의 섬망 증세를 감소하기 위해 빛(bright",
+      "page": 24,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 성인 중환자에서 조절 가능한 섬망 위험인자를 감소",
+      "page": 24,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 성인 중환자에게 재활이나 운동 중재를 실시할 것을",
+      "page": 25,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고등급 없는 제안: 신체적 재활/운동 중재 중에는 심각한",
+      "page": 26,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고등급 없는 제안: 안전하게 재활/운동 중재를 시작할 수",
+      "page": 26,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고등급 없는 제안: 재활/운동 중재 중단 시점을 판단할 수",
+      "page": 27,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고등급 없는 제안 : 성인 중환자에게 기계환기를 사용하",
+      "page": 28,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고등급 없는 제안 : 비정형 또는 해리성 수면 패턴의 발생",
+      "page": 29,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "치료와 관련된 인자 심리적 인자",
+      "page": 29,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고등급 없는 제안 : 불량한 수면이 원래 있거나 집에서 수",
+      "page": 30,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "평가하도록(각 요인이 얼마만큼 수면에 방해가 되었는지를 기",
+      "page": 30,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "치료결과",
+      "page": 9,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고등급 없는 제안 : 성인 중환자에서 수면의 질과 섬망 발",
+      "page": 30,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 성인 중환자에게 생리학적인 수면 모니터링을 임상목적",
+      "page": 31,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "평가도구를 사용해 환자가 느끼는 수면을 모니터링하는 것은",
+      "page": 31,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 성인 중환자의 수면을 개선하기 위해 야간에 assist-",
+      "page": 32,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 성인 중환자의 수면을 개선하기 위해 야간 기계환기의",
+      "page": 32,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 비침습적 기계환기가 요구되는 중환자의 수면을 개선",
+      "page": 32,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고: 성인 중환자의 수면을 개선하기 위해 야간에 아로마",
       "page": 33,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "Volume Assessment",
+      "heading": "권고: 성인 중환자의 수면개선을 위한 방법으로 melatonin",
       "page": 33,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "Knobology",
-      "page": 33,
+      "heading": "권고: 수면개선을 위한 방법으로 야간 dexmedetomidine 사용",
+      "page": 34,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "Subcostal Views",
-      "page": 33,
+      "heading": "권고: 성인 중환자의 수면을 개선하기 위해 propofol 을 사용",
+      "page": 34,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "Ventricular Function",
-      "page": 33,
+      "heading": "권고: 성인 중환자의 수면촉진을 위해 다중요소 프로토콜을",
+      "page": 34,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "Ask the Expert",
-      "page": 38,
+      "heading": "치료를 위해 임상의사가 필요로 하는 최신 정보를 제공하는데",
+      "page": 35,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "T amponade Evaluation",
-      "page": 40,
+      "heading": "ACKNOWLEDGMENTS",
+      "page": 36,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "Ask the Expert",
-      "page": 38,
+      "heading": "참고문헌",
+      "page": 15,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     }
   ],
   "_re_ingested_at": "2026-05-03-medium-pass",
@@ -1121,5 +1504,7 @@
     "scores": [
       "Wells Score"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 48
 }

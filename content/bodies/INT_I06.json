@@ -369,8 +369,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:51Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:38Z",
   "_clean_stats": {
     "hyphens_joined": 15,
     "boilerplate_stripped": 12,
@@ -381,17 +381,20 @@
     "chars_after": 52122,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 7,
+    "sections_after": 7
   },
   "tier": 1,
   "is_embed": false,
   "pdf_url": "/static/assets/INT_I06/clinical-question-1.pdf",
   "section_anchors": [
     {
-      "heading": "본문",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
+      "heading": "Antibiotic stewardship considerations",
+      "page": 26,
+      "source": "pdf-outline",
+      "level": 1
     }
   ],
   "_re_ingested_at": "2026-05-03-medium-pass",
@@ -431,5 +434,7 @@
       "qSOFA",
       "SOFA"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 59
 }

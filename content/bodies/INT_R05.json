@@ -1152,8 +1152,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:59:03Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:39Z",
   "_clean_stats": {
     "hyphens_joined": 67,
     "boilerplate_stripped": 130,
@@ -1164,209 +1164,392 @@
     "chars_after": 366144,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 77,
+    "sections_after": 77
   },
   "tier": 1,
   "is_embed": false,
-  "pdf_url": "/static/assets/INT_R05/GINA-2022-Main-Report-Changes-from-2021-Tracked_2022_07_01-WMSA.pdf",
+  "pdf_url": "/static/assets/INT_R05/GINA-2025-Update-25_11_08-WMS.pdf",
   "section_anchors": [
     {
-      "heading": "본문",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
+      "heading": "Table of contents",
+      "page": 3,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "ADULTS, ADOLESCENTS AND",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Tables and figures",
+      "page": 6,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "HISTORY OF VARIABLE RESPIRATORY SYMPTOMS",
+      "heading": "Abbreviations",
+      "page": 12,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Methodology",
+      "page": 16,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "WHAT'S NEW IN GINA 2025?",
+      "page": 20,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "1. Definition and diagnosis of asthma",
       "page": 23,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "CONFIRMED VARIABLE EXPIRATORY AIRFLOW LIMITATION",
-      "page": 23,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "2. Assessment of asthma",
+      "page": 36,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "ASSESS",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "ADJUST",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "REVIEW RESPONSE",
-      "page": 27,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "ADULTS, ADOLESCENTS AND",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Assessment of asthma 33",
-      "page": 33,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Assess treatment issues",
-      "page": 33,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Assess comorbidities",
-      "page": 33,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Assessment of asthma 35",
-      "page": 35,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Assessment of asthma 37",
-      "page": 37,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Assessment of asthma 39",
-      "page": 39,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Assessment of asthma 41",
-      "page": 41,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "ADULTS, ADOLESCENTS AND",
-      "page": 2,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Patient views",
+      "heading": "3. Principles of asthma management",
       "page": 49,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "Practical issues",
-      "page": 48,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Goal of asthma management",
+      "page": 51,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "CONFIRM THE DIAGNOSIS (ASTHMA OR DIFFERENTIAL DIAGNOSES)",
+      "heading": "Asthma remission",
+      "page": 51,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Personalized asthma management",
+      "page": 53,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Treating modifiable risk factors",
+      "page": 57,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Non-pharmacological strategies",
+      "page": 58,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Indications for referral",
+      "page": 67,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "4. Asthma medications and regimens",
+      "page": 68,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Medications for adults/adolescents",
+      "page": 70,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Treatment tracks",
+      "page": 75,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Initial treatment",
+      "page": 76,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "TRACK 1",
+      "page": 79,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "TRACK 2",
+      "page": 87,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Step 5",
+      "page": 92,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Medications for children 6–11 years",
+      "page": 95,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Initial treatment",
+      "page": 95,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Treatment steps",
+      "page": 97,
+      "source": "pdf-outline",
+      "level": 3
+    },
+    {
+      "heading": "Reviewing response and adjusting treatment",
+      "page": 101,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Allergen immunotherapy",
+      "page": 105,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Vaccinations",
+      "page": 107,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Other therapies",
+      "page": 107,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "5. Asthma self-management and skills training",
+      "page": 109,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Inhaler skills training",
+      "page": 109,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Choice of inhaler device",
+      "page": 110,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Adherence",
       "page": 112,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "LOOK FOR FACTORS CONTRIBUTING TO SYMPTOMS AND EXACERBATIONS",
-      "page": 113,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "REVIEW AND OPTIMIZE MANAGEMENT",
-      "page": 113,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "REVIEW RESPONSE AFTER APPROXIMATELY 3–6 MONTHS",
+      "heading": "Asthma information",
       "page": 114,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "INVESTIGATE FURTHER AND PROVIDE PATIENT SUPPORT",
-      "page": 114,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Guided asthma self-management",
+      "page": 115,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "CONSIDER OTHER TREATMENTS IF THERE IS NO EVIDENCE OF TYPE 2 INFLAMMATION",
-      "page": 116,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Regular review",
+      "page": 117,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "for more details)",
-      "page": 116,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "6. Asthma with multimorbidity and specific populations",
+      "page": 118,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "REVIEW RESPONSE AND IMPLICATIONS FOR TREATMENT",
-      "page": 121,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Multimorbidity",
+      "page": 118,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "CONTINUE COLLABORATIVE OPTIMIZATION OF PATIENT CARE",
-      "page": 122,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Asthma in specific populations or settings",
+      "page": 124,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "CHILDREN 5 YEARS AND",
-      "page": 3,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "7. Adults with features of asthma and COPD",
+      "page": 132,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "CHILDREN 5 YEARS AND YOUNGER",
-      "page": 3,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "8. Difficult-to-treat and severe asthma",
+      "page": 140,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "TRANSLATION INTO CLINICAL",
-      "page": 4,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Definitions and prevalence",
+      "page": 141,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "Aaron SD",
-      "page": 30,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Impact",
+      "page": 142,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "Murphy VE",
-      "page": 188,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Decision tree",
+      "page": 143,
+      "source": "pdf-outline",
+      "level": 2
     },
     {
-      "heading": "Fitzpa",
-      "page": 163,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Details for decision tree",
+      "page": 147,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "9. Exacerbations in adults, adolescents and children 6–11 years",
+      "page": 160,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Written asthma action plans",
+      "page": 162,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Primary care management",
+      "page": 168,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Emergency department management",
+      "page": 173,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Discharge planning and follow-up",
+      "page": 178,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "10. Diagnosis of asthma in children 5 years and younger",
+      "page": 180,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "11. Assessment and management of asthma in children 5 years and younger",
+      "page": 190,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Assessment",
+      "page": 191,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Remission in children",
+      "page": 192,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Asthma medications",
+      "page": 194,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "12. Exacerbations in children 5 years and younger",
+      "page": 202,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Initial home management",
+      "page": 203,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Primary care or hospital management",
+      "page": 204,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Discharge and follow-up",
+      "page": 209,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "13. Primary prevention of asthma",
+      "page": 210,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "14. Implementation",
+      "page": 215,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Appendix A: Type 2 biomarkers",
+      "page": 218,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Appendix B: Medication classes",
+      "page": 223,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "REFERENCES",
+      "page": 228,
+      "source": "pdf-outline",
+      "level": 1
     }
   ],
   "quick_ref": {
@@ -1482,5 +1665,7 @@
       "section": "MEDICATIONS FOR SYMPTOM CONTROL AND RISK REDUCTION",
       "page": null
     }
-  ]
+  ],
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 274
 }

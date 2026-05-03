@@ -60,8 +60,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:51Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:38Z",
   "_clean_stats": {
     "hyphens_joined": 1,
     "boilerplate_stripped": 0,
@@ -72,7 +72,10 @@
     "chars_after": 7587,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 3,
+    "sections_after": 3
   },
   "tier": 1,
   "is_embed": false,
@@ -82,24 +85,22 @@
       "heading": "본문",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.0
+      "match_score": 0.0,
+      "level": 2
     },
     {
-      "heading": "Treatment of acute VTE (DVT and PE)",
-      "page": 4,
+      "heading": "NO RISK",
+      "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "VTE diagnosis",
-      "page": 4,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "VTE diagnosis (continued 2)",
+      "heading": "SPEAKING WITH YOUR HEALTH CARE PROVIDER",
       "page": 3,
-      "source": "manual"
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
     }
   ],
   "_re_ingested_at": "2026-05-03",
@@ -116,5 +117,7 @@
     "scores": [
       "Wells Score"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 3
 }

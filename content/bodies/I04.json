@@ -392,8 +392,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:49Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:35Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 43,
@@ -404,7 +404,10 @@
     "chars_after": 52206,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 28,
+    "sections_after": 24
   },
   "tier": 1,
   "is_embed": false,
@@ -414,73 +417,169 @@
       "heading": "본문",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.0
+      "match_score": 0.0,
+      "level": 2
     },
     {
-      "heading": "요약본",
-      "page": 1,
+      "heading": "요로 감염 질환별 항생제 사용지침 / 1",
+      "page": 3,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "진단팀 이길호 (단국의대 비뇨기과)",
-      "page": 5,
+      "heading": "참고문헌 /",
+      "page": 3,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "진단기준",
-      "page": 8,
+      "heading": "머리말",
+      "page": 3,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "평가항목 평가를 위한 주요 질문",
+      "heading": "핵심 임상 질문의 도출",
+      "page": 9,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "진료지침의 평가 및 선정",
       "page": 10,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "추적관찰",
-      "page": 9,
+      "heading": "수용개작",
+      "page": 8,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "비트레포네마검사 (RPR 또는 VDRL) 역가가 12~24 개월 이내에 4 배 감소하지 않음",
-      "page": 35,
+      "heading": "추가 근거 검색",
+      "page": 11,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "매독의 증상이나 징후가 발생",
-      "page": 35,
+      "heading": "권고안 채택을 위한 합의방법론",
+      "page": 11,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "후기잠복매독의 경우나 치료병력이 확실치 않아 후기잠복매독에 준하여 치료를 시행한 경우 치료 전",
-      "page": 35,
+      "heading": "외부 전문가 평가 및 검토",
+      "page": 11,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "추적관찰",
-      "page": 9,
+      "heading": "권고사항 근거",
+      "page": 13,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "치료상처가 아문 후에 도포",
-      "page": 50,
+      "heading": "배경 및 국내 역학",
+      "page": 20,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "추적관찰 • 대부분의 경우 추적검사는 필요없음",
-      "page": 56,
+      "heading": "핵심 질문 별 권고안",
+      "page": 21,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고사항 근거수준 권고수준",
+      "page": 21,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "배경 및 국내 역학",
+      "page": 20,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "핵심 질문 별 권고안",
+      "page": 21,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "배경 및 국내 역학",
+      "page": 20,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "AMK AMP SXT GEN CIP CFZ CFU CTX",
+      "page": 34,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "핵심 질문 별 권고안",
+      "page": 21,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "핵심 질문 별 권고안 (continued 2)",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0,
+      "level": 2
+    },
+    {
+      "heading": "치료를 시행해야 하는가?",
+      "page": 16,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "진단받고 수술적 치료를 시행하지 않고 항생제와 경피적 배농술로 치료받은 28 명을 분석한 한",
+      "page": 51,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "치료 효과가 높은가?",
+      "page": 18,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "참고문헌 2",
+      "page": 58,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
     }
   ],
   "_re_ingested_at": "2026-05-03-medium-pass",
@@ -641,5 +740,7 @@
       "항생제"
     ],
     "scores": []
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 72
 }

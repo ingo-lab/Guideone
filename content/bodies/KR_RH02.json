@@ -86,8 +86,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:52Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:40Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 0,
@@ -98,59 +98,49 @@
     "chars_after": 8429,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 1,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 5,
+    "sections_after": 5
   },
   "tier": 1,
   "is_embed": false,
-  "pdf_url": "/static/assets/KR_RH02/MedlinePlusSummer_web.pdf",
+  "pdf_url": "/static/assets/KR_RH02/kjm-2022-RA-treatment-guideline-update.pdf",
   "section_anchors": [
     {
       "heading": "본문",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.0
+      "match_score": 0.0,
+      "level": 2
     },
     {
-      "heading": "Skin cancer is",
-      "page": 6,
+      "heading": "치료의 핵심 약제는 methotrexate (MTX) 외에 생물학적 제제",
+      "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "There are",
-      "page": 7,
+      "heading": "치료 지침을 발표한 이후 2008 년 개정판을 발표하였으며 그",
+      "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "The most dangerous form",
-      "page": 12,
+      "heading": "치료표적에 도달 하도록 하고 만일 실패하거나 부작용으로",
+      "page": 3,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "The most common type of",
-      "page": 12,
+      "heading": "REFERENCES",
+      "page": 4,
       "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Men tend to develop",
-      "page": 12,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "The most common sign of",
-      "page": 12,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "If the cancer hasn’t",
-      "page": 12,
-      "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     }
   ],
   "recommendations": [
@@ -204,5 +194,7 @@
       "코르티코스테로이드"
     ],
     "scores": []
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 4
 }

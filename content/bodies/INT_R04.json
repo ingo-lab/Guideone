@@ -937,7 +937,7 @@
       "level": 2,
       "paragraphs": [
         "Daily sputum production: no yes, color: Regular cough no yes\nRecent change in symptoms no yes\nIf yes, since when: Maintenance medication and adherence:",
-        "Sputum color: Sputum volume ↑ = ↓\nDyspnea ↑ = ↓ Fatigue ↑ = ↓ SABA LABA+LAMA\nLABA LABA+ICS LAMA LABA+LAMA+ICS\nOther: Cough ↑ = ↓ Other\nSigns of hypercapnia CAT: /40 Non pharmacological Rx:\nO2: CPAP: BIPAP :\n2. COVID-19 – If patient is feeling unwell, check other symptoms: Fever____ Sore throat Anosmia Others________ Contact with someone COVID-19 positive? no yes Tested for COVID-19? no yes If yes positive negative"
+        "Sputum color: Sputum volume ↑ = ↓\nDyspnea ↑ = ↓ Fatigue ↑ = ↓ Signs of hypercapnia CAT: /40\nNon pharmacological Rx:\nO2: CPAP: BIPAP :\n2. COVID-19 – If patient is feeling unwell, check other symptoms: Fever____ Sore throat Anosmia Others________ Contact with someone COVID-19 positive? no yes Tested for COVID-19? no yes If yes positive negative"
       ]
     },
     {
@@ -1980,8 +1980,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:51Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:39Z",
   "_clean_stats": {
     "hyphens_joined": 14,
     "boilerplate_stripped": 77,
@@ -1989,128 +1989,35 @@
     "paragraphs_before": 415,
     "paragraphs_after": 439,
     "chars_before": 202752,
-    "chars_after": 194954,
-    "garbled_lines_dropped": 0,
-    "garbled_lines_cleaned": 16,
-    "garbled_paragraphs_dropped": 0
+    "chars_after": 194881,
+    "garbled_lines_dropped": 5,
+    "garbled_lines_cleaned": 11,
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 93,
+    "sections_after": 92
   },
   "tier": 1,
   "is_embed": false,
   "pdf_url": "/static/assets/INT_R04/GOLD-2025-Report-v1.0-15Nov2024_WMV.pdf",
   "section_anchors": [
     {
-      "heading": "본문",
+      "heading": "GOLD2025 Report Cover",
       "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "DEFINITION AND OVERVIEW",
-      "page": 8,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "GOLD 2025 Report v1.0 12Nov24",
+      "page": 2,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "DIAGNOSIS, ASSESSMENT AND",
-      "page": 6,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "PREVENTION & MANAGEMENT OF COPD",
-      "page": 9,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "MANAGEMENT OF EXACERBATIONS",
-      "page": 9,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "COPD AND MULTIMORBIDITY",
-      "page": 10,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "ARTIFICIAL INTELLIGENCE AND EMERGING",
-      "page": 10,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Start the call by",
-      "page": 147,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "- ABBREVIATIONS",
-      "page": 11,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "- COPD FOLLOW-UP CHECKLIST",
-      "page": 11,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "BASELINE SYMPTOMS – Breathlessness on a regular day: mMRC /4",
-      "page": 151,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "WRITTEN ACTION PLAN – no □ yes □",
-      "page": 151,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "RECENT ADMISSIONS AND EMERGENCY VISITS Comments:",
-      "page": 151,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "MAIN ISSUES",
-      "page": 147,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Introduction",
-      "page": 8,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Section 3 – Action plan",
-      "page": 152,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "Section 6 – Main issues",
-      "page": 152,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "– OVERVIEW OF THE EVIDENCE:",
-      "page": 11,
-      "source": "heuristic",
-      "match_score": 1.0
-    },
-    {
-      "heading": "– OVERVIEW OF THE EVIDENCE: NON-",
-      "page": 11,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "GOLD2025 Report Cover",
+      "page": 215,
+      "source": "pdf-outline",
+      "level": 1
     }
   ],
   "_re_ingested_at": "2026-05-03-medium-pass",
@@ -2245,5 +2152,7 @@
       "CRP",
       "BMI"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 215
 }

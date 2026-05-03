@@ -298,8 +298,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:49Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:36Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 10,
@@ -310,65 +310,98 @@
     "chars_after": 23064,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 12,
+    "sections_after": 12
   },
   "tier": 1,
   "is_embed": false,
-  "pdf_url": "/static/assets/INT_C63/CON19-Onsite-Program.pdf",
+  "pdf_url": "/static/assets/INT_C63/padis.pdf",
   "section_anchors": [
     {
       "heading": "본문",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.0
+      "match_score": 0.0,
+      "level": 2
     },
     {
-      "heading": "Subcostal Views",
-      "page": 33,
+      "heading": "PURPOSE & RECOMMENDATION SUMMARY",
+      "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "Volume Assessment",
-      "page": 33,
+      "heading": "PRESCRIBING/ORDERING",
+      "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "Knobology",
-      "page": 33,
+      "heading": "Assessment",
+      "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "Subcostal Views",
-      "page": 33,
+      "heading": "Quadriplegia",
+      "page": 2,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "Ventricular Function",
-      "page": 33,
+      "heading": "Management",
+      "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "Ask the Expert",
-      "page": 38,
+      "heading": "Assessment",
+      "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "T amponade Evaluation",
-      "page": 40,
+      "heading": "Management",
+      "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
     },
     {
-      "heading": "Ask the Expert",
-      "page": 38,
+      "heading": "Assessment",
+      "page": 1,
       "source": "heuristic",
-      "match_score": 1.0
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Management",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "SUPPORTIVE CARE",
+      "page": 10,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "REFERENCES",
+      "page": 10,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
     }
   ],
   "recommendations": [
@@ -407,5 +440,7 @@
     "scores": [
       "BMI"
     ]
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 11
 }

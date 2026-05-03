@@ -100,8 +100,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:51Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:38Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 0,
@@ -112,21 +112,258 @@
     "chars_after": 15304,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 3,
+    "sections_after": 2
   },
   "pdf_url": "/static/assets/INT_I22/adult_oi.pdf",
   "section_anchors": [
     {
-      "heading": "본문",
-      "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
+      "heading": "What’s New in the Guidelines",
+      "page": 2,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "USPHS/IDSA",
-      "page": 10,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Table of Contents",
+      "page": 4,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Introduction",
+      "page": 6,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Bacterial Enteric Infections",
+      "page": 14,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Bartonellosis",
+      "page": 26,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Candidiasis",
+      "page": 31,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Chagas Disease",
+      "page": 40,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Coccidioidomycosis",
+      "page": 48,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Community-Acquired Pneumonia",
+      "page": 56,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Cryptococcosis",
+      "page": 76,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Cryptosporidiosis",
+      "page": 87,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Cystoisosporiasis (Formerly Isosporiasis)",
+      "page": 94,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Cytomegalovirus Disease",
+      "page": 100,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Hepatitis B Virus Infection",
+      "page": 115,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Hepatitis C Virus Infection",
+      "page": 135,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Herpes Simplex Virus Disease",
+      "page": 142,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Histoplasmosis",
+      "page": 149,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Human Herpesvirus-8 Disease",
+      "page": 157,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Human Papillomavirus Disease",
+      "page": 169,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Leishmaniasis",
+      "page": 187,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Malaria",
+      "page": 198,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Microsporidiosis",
+      "page": 207,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Mycobacterium avium Complex Disease",
+      "page": 213,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Mycobacterium tuberculosis Infection and Disease",
+      "page": 225,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Pneumocystis Pneumonia",
+      "page": 265,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Progressive Multifocal Leukoencephalopathy/JC Virus Infection",
+      "page": 283,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Syphilis",
+      "page": 295,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Talaromycosis (Penicilliosis)",
+      "page": 310,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Toxoplasma gondii Encephalitis",
+      "page": 322,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Varicella-Zoster Virus Diseases",
+      "page": 337,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Table 1. Prophylaxis to Prevent First Episode of Opportunistic Disease",
+      "page": 349,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Table 2. Treatment of AIDS-Associated Opportunistic Infections",
+      "page": 356,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Table 3. Recommended Doses of First-Line Drugs for Treatment of Tuberculosis in Adults and Adolescents",
+      "page": 379,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Table 4. Indications for Discontinuing and Restarting Opportunistic Infection Secondary Prophylaxis or Chronic Maintenance in HIV-Infected Adults and Adolescents",
+      "page": 380,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Table 5. Significant Pharmacokinetic Interactions between Drugs Used to Treat or Prevent Opportunistic Infections",
+      "page": 383,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Table 6. Common or Serious Adverse Reactions Associated with Systemically Administered Drugs Used to Treat Opportunistic Infections",
+      "page": 398,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Table 7. Dosing Recommendations for Drugs Used to Treat or Prevent Opportunistic Infections That Require Dosage Adjustment in Patients with Renal Insufficiency",
+      "page": 404,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Table 8. Summary of Pre-Clinical and Human Data on, and Indications for, Opportunistic Infection Drugs During Pregnancy",
+      "page": 412,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Figure 1",
+      "page": 420,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Appendix A. List of Abbreviations",
+      "page": 424,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Appendix B. Panel Roster and Financial Disclosures",
+      "page": 429,
+      "source": "pdf-outline",
+      "level": 1
     }
   ],
   "tier": 1,
@@ -151,5 +388,7 @@
     ],
     "drugs": [],
     "scores": []
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 450
 }

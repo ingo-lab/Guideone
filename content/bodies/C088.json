@@ -104,8 +104,8 @@
       }
     ]
   },
-  "_clean_pass": "2.2.0",
-  "_cleaned_at": "2026-05-03T09:58:49Z",
+  "_clean_pass": "2.3.0",
+  "_cleaned_at": "2026-05-03T10:27:35Z",
   "_clean_stats": {
     "hyphens_joined": 3,
     "boilerplate_stripped": 0,
@@ -116,47 +116,146 @@
     "chars_after": 16940,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
-    "garbled_paragraphs_dropped": 0
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 6,
+    "sections_after": 6
   },
   "tier": 1,
   "is_embed": false,
   "pdf_url": "/static/assets/C088/STI-Guidelines-2021.pdf",
   "section_anchors": [
     {
-      "heading": "본문",
+      "heading": "Sexually Transmitted Infections Treatment Guidelines, 2021",
       "page": 1,
-      "source": "heuristic",
-      "match_score": 0.0
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "Partners",
+      "heading": "Introduction",
+      "page": 3,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Methods",
+      "page": 3,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Clinical Prevention Guidance",
       "page": 4,
-      "source": "heuristic",
-      "match_score": 1.0
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "Practices",
-      "page": 4,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "STI Detection Among Special Populations",
+      "page": 13,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "Protection from STIs",
-      "page": 5,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "HIV Infection",
+      "page": 26,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "Past history of STIs",
-      "page": 5,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Diseases Characterized by Genital, Anal, or Perianal Ulcers",
+      "page": 29,
+      "source": "pdf-outline",
+      "level": 1
     },
     {
-      "heading": "Pregnancy intention",
-      "page": 5,
-      "source": "heuristic",
-      "match_score": 1.0
+      "heading": "Syphilis",
+      "page": 41,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Management of Persons Who Have a History of Penicillin Allergy",
+      "page": 58,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Diseases Characterized by Urethritis and Cervicitis",
+      "page": 62,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Chlamydial Infections",
+      "page": 67,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Gonococcal Infections",
+      "page": 73,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Mycoplasma genitalium",
+      "page": 82,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Diseases Characterized by Vulvovaginal Itching, Burning, Irritation, Odor, or Discharge",
+      "page": 84,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Pelvic Inflammatory Disease",
+      "page": 96,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Epididymitis",
+      "page": 100,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Human Papillomavirus Infections",
+      "page": 102,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Viral Hepatitis",
+      "page": 115,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Proctitis, Proctocolitis, and Enteritis",
+      "page": 126,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Ectoparasitic Infections",
+      "page": 128,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Sexual Assault and Abuse and STIs",
+      "page": 130,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "References",
+      "page": 137,
+      "source": "pdf-outline",
+      "level": 1
     }
   ],
   "recommendations": [
@@ -200,5 +299,7 @@
     ],
     "drugs": [],
     "scores": []
-  }
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 192
 }
