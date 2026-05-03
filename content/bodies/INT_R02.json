@@ -58,5 +58,8 @@
   ],
   "tier": 1,
   "is_embed": false,
-  "recommendations": []
+  "recommendations": [],
+  "_audit_decision": "both-wrong",
+  "_audit_reason": "현재=ATS 2022 Annual Report (가이드라인 무관). 추천=IPF Part 3 환자교육 fact sheet (-3 pdf-text-factsheet 페널티). ATS/ERS 2022 IPF Clinical Practice Guideline 본문은 manifest 부재. content-curator 재수집 필요",
+  "_re_ingested_at": "2026-05-03-medium-pass"
 }

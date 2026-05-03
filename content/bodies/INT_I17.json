@@ -264,5 +264,8 @@
     "scores": [
       "Wells Score"
     ]
-  }
+  },
+  "_audit_decision": "keep-current",
+  "_audit_reason": "양쪽 다 IDSA COVID-19 부속자료. 현재=tables-and-figures Version 11.0.0 (누적 마스터 부속). 추천=mild-to-moderate antiviral 단일 질문 supplementary. 현재 v11.0.0이 더 종합적이라 유지. 본문 자체는 별도 issue (실제 narrative guideline은 manifest 미수록). content-curator 후속 검토 필요",
+  "_re_ingested_at": "2026-05-03-medium-pass"
 }

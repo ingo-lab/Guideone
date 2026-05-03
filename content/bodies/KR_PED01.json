@@ -476,5 +476,8 @@
     "scores": [
       "Wells Score"
     ]
-  }
+  },
+  "_audit_decision": "flag-needs-review",
+  "_audit_reason": "양쪽 다 CKD(Childhood Kidney Disease) 학술지 issue PDF. 소아 UTI 2차 개정 CPG는 단일 article. 현재 유지하고 후속 라운드",
+  "_re_ingested_at": "2026-05-03-medium-pass"
 }

@@ -1990,5 +1990,7 @@
       "match_score": 1.0
     }
   ],
-  "_re_ingested_at": "2026-05-03"
+  "_re_ingested_at": "2026-05-03-medium-pass",
+  "_audit_decision": "swap-canonical",
+  "_audit_reason": "버전 일치: 카탈로그 version=2022, 추천 PDF=제5판 2022 (현재는 제4판 2018)"
 }

@@ -282,5 +282,8 @@
     "scores": [
       "Wells Score"
     ]
-  }
+  },
+  "_audit_decision": "both-wrong",
+  "_audit_reason": "현재=MedlinePlus Summer 2013 Skin Cancer 매거진(완전 무관). 추천=kjm-96-3-225-suppl2 (RA 권고 evidence 등급 supplementary 1쪽). 대한류마티스학회 RA 치료지침 본문 부재. legal-counsel + content-curator 재수집 필요",
+  "_re_ingested_at": "2026-05-03-medium-pass"
 }

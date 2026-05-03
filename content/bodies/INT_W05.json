@@ -130,5 +130,8 @@
     "scores": [
       "CRP"
     ]
-  }
+  },
+  "_audit_decision": "both-wrong",
+  "_audit_reason": "manifest에는 AWaRe 책의 챕터 차이 요약문(Meningitis, Children's infections, STI) + corrigendum만 있음. WHO AWaRe 항생제 핸드북 본문 부재. content-curator 재수집 필요",
+  "_re_ingested_at": "2026-05-03-medium-pass"
 }

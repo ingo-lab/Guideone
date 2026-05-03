@@ -161,7 +161,7 @@
     ]
   },
   "_clean_pass": "2.1.0",
-  "_cleaned_at": "2026-05-03T09:24:06Z",
+  "_cleaned_at": "2026-05-03T09:25:19Z",
   "_clean_stats": {
     "hyphens_joined": 1,
     "boilerplate_stripped": 7,
@@ -224,5 +224,7 @@
       "match_score": 1.0
     }
   ],
-  "_re_ingested_at": "2026-05-03"
+  "_re_ingested_at": "2026-05-03-medium-pass",
+  "_audit_decision": "swap-canonical",
+  "_audit_reason": "현재=ASH 'Understanding SCD' 인포그래픽. 추천=ASH 2020 SCD Pain Educational Slide Set — 제목·버전 일치"
 }

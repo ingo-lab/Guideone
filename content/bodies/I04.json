@@ -393,7 +393,7 @@
     ]
   },
   "_clean_pass": "2.1.0",
-  "_cleaned_at": "2026-05-03T09:19:54Z",
+  "_cleaned_at": "2026-05-03T09:24:41Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 43,
@@ -480,5 +480,7 @@
       "match_score": 1.0
     }
   ],
-  "_re_ingested_at": "2026-05-03"
+  "_re_ingested_at": "2026-05-03-medium-pass",
+  "_audit_decision": "swap-canonical",
+  "_audit_reason": "주제 불일치: 제목=요로감염 항생제, 현재=성매개감염(STI) 2016 요약본. 추천=요로 감염 항생제사용지침 2018 — 제목·버전 정확 일치"
 }

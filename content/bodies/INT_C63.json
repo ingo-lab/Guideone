@@ -216,5 +216,8 @@
       "match_score": 1.0
     }
   ],
-  "recommendations": []
+  "recommendations": [],
+  "_audit_decision": "both-wrong",
+  "_audit_reason": "manifest에는 SCCM 컨퍼런스 프로그램(CON19/20)·Pocket Pal·VisualAbstract 인포그래픽만 존재. PADIS 2025 부분 업데이트 본문 부재. content-curator 재수집 필요",
+  "_re_ingested_at": "2026-05-03-medium-pass"
 }

@@ -274,5 +274,8 @@
       "SOFA",
       "INR"
     ]
-  }
+  },
+  "_audit_decision": "both-wrong",
+  "_audit_reason": "양쪽 모두 패혈증 개별 연구논문 (Phenylephrine 2008, Korea sepsis epi 2019). Korean Sepsis Alliance 2024 가이드라인 본문은 manifest 부재. legal-counsel + content-curator 재수집 필요",
+  "_re_ingested_at": "2026-05-03-medium-pass"
 }

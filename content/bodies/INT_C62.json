@@ -891,7 +891,7 @@
     ]
   },
   "_clean_pass": "2.1.0",
-  "_cleaned_at": "2026-05-03T09:22:00Z",
+  "_cleaned_at": "2026-05-03T09:25:55Z",
   "_clean_stats": {
     "hyphens_joined": 8,
     "boilerplate_stripped": 66,
@@ -960,5 +960,7 @@
       "match_score": 1.0
     }
   ],
-  "_re_ingested_at": "2026-05-03"
+  "_re_ingested_at": "2026-05-03-medium-pass",
+  "_audit_decision": "swap-canonical",
+  "_audit_reason": "현재=SCCM 2019 컨퍼런스 프로그램 (가이드라인 무관). 추천=PADIS-Guidelines-Korean.pdf 공식 한글 번역본 — 정확"
 }

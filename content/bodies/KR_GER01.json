@@ -1179,5 +1179,8 @@
       "Wells Score",
       "BMI"
     ]
-  }
+  },
+  "_audit_decision": "flag-needs-review",
+  "_audit_reason": "양쪽 다 AGMR 학술지 issue 통권 PDF (v24n4 vs v27n1). 근감소증 CPG는 issue 내부 한 article — 현재 monolithic 추출은 issue 전체. page-level 추출 또는 단일 article PDF 확보 필요. 현재 유지하고 후속 라운드",
+  "_re_ingested_at": "2026-05-03-medium-pass"
 }
