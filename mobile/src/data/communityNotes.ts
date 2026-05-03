@@ -37,6 +37,8 @@ export interface CommunityNote {
   createdAt: string;
   kind: 'tip' | 'warning' | 'experience' | 'protocol';
   comments?: NoteComment[];
+  // Round 44 extensions (optional for seed data)
+  hashtags?: string[];
 }
 
 export const HOSPITAL_CATEGORIES = {
@@ -443,6 +445,55 @@ export const COMMUNITY_NOTES: CommunityNote[] = [
     bodyKo: 'KDA 2023은 metformin first지만 ASCVD 또는 HF 동반시 SGLT2/GLP-1 우선 권장. 보험 급여는 metformin 사용 후 고려.',
     upvotes: 11,
     createdAt: '2026-04-23T15:00:00Z',
+  },
+
+  // ─────── Round 44 seed: 해시태그 포함 ───────
+  {
+    id: 'note_hashtag_sepsis_bundle',
+    cardId: 'card_sepsis_initial_resus',
+    segment: 'r3',
+    hospitalAlias: '대학병원 V',
+    hospitalCategory: 'university',
+    department: '중환자',
+    kind: 'protocol',
+    bodyKo: '#패혈증 초기 1시간 bundle — blood culture 2 sets → 항생제 투여 → 30mL/kg 수액. #1시간룰 놓치지 마세요. Lactate > 4면 #중환자실 admission 강하게 고려.',
+    upvotes: 44,
+    createdAt: '2026-04-28T08:00:00Z',
+    hashtags: ['패혈증', '1시간룰', '중환자실'],
+    comments: [
+      {
+        id: 'cmt_sepsis_bundle_1',
+        segment: 'attending',
+        hospitalAlias: '서울 대학병원',
+        bodyKo: '#패혈증 bundle 정착된 병원은 mortality 유의하게 낮죠. 간호팀 교육이 핵심입니다.',
+        createdAt: '2026-04-28T10:00:00Z',
+        upvotes: 7,
+      },
+    ],
+  },
+  {
+    id: 'note_hashtag_ecg_quiz',
+    segment: 'r2',
+    hospitalAlias: '대학병원 W',
+    hospitalCategory: 'university',
+    department: '순환기',
+    kind: 'experience',
+    bodyKo: '#심전도 퀴즈: V1-V4 ST elevation + RBBB pattern — anterior STEMI vs Brugada? 둘 다 빠른 대처 필요. #Brugada 유발인자: 발열, 항부정맥제. #STEMI 와 감별 못 하면 큰일.',
+    upvotes: 33,
+    createdAt: '2026-04-27T14:30:00Z',
+    hashtags: ['심전도', 'Brugada', 'STEMI'],
+  },
+  {
+    id: 'note_hashtag_intern_tips',
+    segment: 'r1',
+    hospitalAlias: '지방 종합병원 Z',
+    hospitalCategory: 'general',
+    department: '내과',
+    kind: 'tip',
+    bodyKo: '#인턴팁 밤 당직 때 #활력징후 이상 콜 받으면 — 전화로 지시 X. 직접 가서 눈으로 확인 후 시니어 콜. 전화 처방은 항상 위험. #당직노하우',
+    upvotes: 58,
+    createdAt: '2026-04-26T22:00:00Z',
+    hashtags: ['인턴팁', '활력징후', '당직노하우'],
   },
 ];
 

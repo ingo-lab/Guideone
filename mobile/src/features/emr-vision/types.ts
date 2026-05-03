@@ -35,12 +35,17 @@ export interface EMRField {
 }
 
 export type MaskedFieldKind =
-  | 'rrn'        // 주민등록번호
-  | 'phone'      // 전화번호
+  | 'rrn'            // 주민등록번호
+  | 'phone'          // 전화번호
   | 'email'
-  | 'patient_id' // 환자번호 / 병록번호
-  | 'name'       // (heuristic, future)
-  | 'address';   // (heuristic, future)
+  | 'patient_id'     // 환자번호 / 병록번호 / 차트번호
+  | 'name'           // 한국어 환자명 / 의료진 이름 (Dr./Prof.)
+  | 'address'        // 주소
+  | 'ward'           // 병동/병실 번호
+  | 'prescription_id'// 처방 일련번호
+  | 'institution_code' // 의료기관 코드
+  | 'physician'      // 의사 이름 (Dr./Prof. prefix 포함)
+  | 'datetime';      // 검사 일자/시간 (선택적)
 
 export interface MaskedField {
   kind: MaskedFieldKind;
@@ -60,4 +65,31 @@ export interface OCRResult {
   durationMs: number;
   /** Origin of the data — 'mock' until Claude Vision wired. */
   source: 'mock' | 'claude-vision' | 'on-device';
+}
+
+/**
+ * Result of anonymizeAndExtract — the contract that flows from capture →
+ * memoTemplate → notes/from-emr/[id].
+ *
+ * hashId is a stable, non-reversible case identifier so the user can
+ * correlate sessions without exposing PHI.
+ */
+export interface AnonymizedMemo {
+  /** Fully masked plain text (no PHI). */
+  maskedText: string;
+  /** Structured EMR fields (vitals, labs, meds, dx). */
+  fields: EMRField[];
+  /** Catalogue of what was redacted (kind + position). */
+  redactedFields: MaskedField[];
+  /**
+   * SHA-256(original raw text + device salt) encoded as 16-char hex prefix.
+   * Never re-identifies; used as stable case reference.
+   */
+  hashId: string;
+  /** Suggested note title derived from diagnosis codes or specialty. */
+  suggestedTitle: string;
+  /** Extraction latency for telemetry. */
+  durationMs: number;
+  /** Source: 'mock' | 'claude-vision' | 'on-device'. */
+  source: OCRResult['source'];
 }

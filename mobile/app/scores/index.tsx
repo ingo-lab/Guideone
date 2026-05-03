@@ -7,6 +7,7 @@ import {
   Stethoscope,
   Wind,
 } from 'lucide-react-native';
+import { memo } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -130,7 +131,13 @@ export default function ScoresIndexScreen() {
   );
 }
 
-function ScoreRow({ score, isLast }: { score: ScoreEntry; isLast: boolean }) {
+const ScoreRow = memo(function ScoreRow({
+  score,
+  isLast,
+}: {
+  score: ScoreEntry;
+  isLast: boolean;
+}) {
   const live = score.status === 'live';
   const inner = (
     <Pressable
@@ -170,4 +177,4 @@ function ScoreRow({ score, isLast }: { score: ScoreEntry; isLast: boolean }) {
     );
   }
   return inner;
-}
+});

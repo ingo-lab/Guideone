@@ -57,7 +57,10 @@ const ICD10_RE = /\b[A-Z]\d{2}(?:\.\d{1,2})?\b/g;
 export function tokenizeMemo(memo: string): Set<string> {
   if (!memo) return new Set();
   // Strip mask placeholders so they don't pollute matches.
-  const cleaned = memo.replace(/\[(?:RRN|PHONE|EMAIL|PATIENT_ID|NAME|ADDRESS)\]/g, ' ');
+  const cleaned = memo.replace(
+    /\[(?:RRN|PHONE|EMAIL|PATIENT_ID|NAME|ADDRESS|WARD|RX_ID|INST_CODE|PHYSICIAN|DATETIME)\]/g,
+    ' ',
+  );
 
   const tokens = cleaned
     .split(/[\s,.;:/()\[\]{}<>"'`~!?@#$%^&*+=|\\]+/u)

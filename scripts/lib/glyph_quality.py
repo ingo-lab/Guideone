@@ -13,11 +13,23 @@ Tier 1 으로 통과. 새 정책:
   - 섹션 안 단락 30% 이상 drop → 섹션 통째 drop
   - 본문 전체 섹션 50% 이상 drop → Tier 1 → Tier 2 강등 (iframe 모드)
 
+Round 51 (2026-05-03) — PUA (Private Use Area) 기반 본문 다운그레이드.
+기존 paragraph-단위 threshold 만 적용해서 PUA character 가 295~1075개
+포함된 entry 도 Tier 1 통과 (Round 51 QA BUG-R51-004). pypdf 의 ToUnicode
+실패 시 PUA range (U+E000–U+F8FF) 로 fallback 되는 것이 문제. 새 정책:
+
+  - body 전체 PUA char count >= 200, 또는 PUA char/총 char >= 0.5%
+    → `_garbled_downgrade=true` 강제 stamp + Tier 2 iframe 강등
+  - paragraph 단위에서는 보수적: PUA count > paragraph_length / 5 인
+    paragraph 만 drop (정상 paragraph 에 우연히 1–2 PUA 들어간 경우 보호)
+
 핵심:
   - garbled_ratio(text) -> 0.0 ~ 1.0
   - clean_garbled(text) -> 깨진 글리프 제거 + 공백 정리
+  - pua_count(text) -> PUA character 개수
   - section_garbled_ratio(paragraphs) -> 섹션 단락 평균 garbled 비율
   - body_garbled_ratio(sections) -> 본문 섹션 평균 garbled 비율
+  - body_pua_count(sections) -> 본문 전체 PUA character 개수
   - is_clean_drug_name / is_clean_score_name : 약물·점수명 보호용 (Latin 만)
 
 보수적: 정상 한글이 의심스러운 카테고리에 들어가지 않도록 한국 의학

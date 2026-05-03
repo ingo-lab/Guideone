@@ -28,7 +28,8 @@ import {
   searchAll,
   type SearchResult,
 } from '@/features/search/searchEngine';
-import { fetchCards, fetchGuidelinesIndex, fetchInsuranceList } from '@/lib/api';
+import { fetchCards, fetchInsuranceList } from '@/lib/api';
+import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { useRecentSearchesStore } from '@/stores/recentSearches';
 
 const SUGGESTIONS = ['고혈압', '당뇨병', '결핵', 'STEMI', '폐렴', '심방세동', '갑상선', '예방접종'];
@@ -52,7 +53,7 @@ export default function SearchScreen() {
 
   const cardsQ = useQuery({ queryKey: ['cards'], queryFn: fetchCards });
   const insQ = useQuery({ queryKey: ['insurance'], queryFn: fetchInsuranceList });
-  const guidelinesQ = useQuery({ queryKey: ['guidelines-index'], queryFn: fetchGuidelinesIndex });
+  const guidelinesQ = useGuidelinesIndex();
 
   // Build index whenever data lands
   useEffect(() => {

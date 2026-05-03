@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import {
   ChevronLeft,
@@ -24,9 +25,12 @@ import {
   makeAnonymousHandle,
   newReplyId,
   useUserPostsStore,
+  type UserPost,
 } from '@/stores/userPosts';
 import { ICON_HIT_SLOP, TOUCH_TARGET } from '@/theme/spacing';
 import { StickyBottomCTA } from '@/ui/molecules/StickyBottomCTA';
+import { ReactionBar } from '@/ui/molecules/ReactionBar';
+import { HashtagText } from '@/ui/atoms/HashtagText';
 
 /**
  * 의국 노하우 detail — 본문 + 댓글/대댓글 thread (Round 28).
@@ -133,16 +137,29 @@ export default function CommunityNoteDetailScreen() {
                 {note.department ? ` · ${note.department}` : ''}
               </Text>
             </View>
-            <Text className="text-fg-primary text-base leading-7">{note.bodyKo}</Text>
-            <View className="flex-row items-center justify-between mt-4">
-              <Pressable
-                onPress={() => upvotePost(note.id)}
-                className="flex-row items-center bg-accent-50 rounded-full px-3 py-1.5 active:opacity-80"
+            {/* Image gallery — only present on UserPost */}
+            {(note as UserPost).imageUris && (note as UserPost).imageUris!.length > 0 ? (
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={{ gap: 8, paddingBottom: 12 }}
               >
-                <Text className="text-accent-700 text-2xs font-extrabold">
-                  ▲ {note.upvotes}
-                </Text>
-              </Pressable>
+                {(note as UserPost).imageUris!.map((uri: string) => (
+                  <Image
+                    key={uri}
+                    source={{ uri }}
+                    style={{ width: 240, height: 180, borderRadius: 12 }}
+                    contentFit="cover"
+                  />
+                ))}
+              </ScrollView>
+            ) : null}
+            <HashtagText
+              text={note.bodyKo}
+              className="text-fg-primary text-base leading-7"
+            />
+            <View className="flex-row items-center justify-between mt-4">
+              <ReactionBar targetId={note.id} />
               <Text className="text-fg-tertiary text-2xs">{note.hospitalAlias}</Text>
             </View>
 

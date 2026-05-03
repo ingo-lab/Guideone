@@ -27,10 +27,8 @@ import {
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { useQuery } from '@tanstack/react-query';
-
 import { GUIDELINE_UPDATES } from '@/data/guidelineUpdates';
-import { fetchGuidelinesIndex } from '@/lib/api';
+import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { useResponsive } from '@/lib/useResponsive';
 import { useAuthStore } from '@/stores/auth';
 import { useBookmarksStore } from '@/stores/bookmarks';
@@ -110,11 +108,7 @@ export default function ProfileScreen() {
   const aiSummaryEnabled = useSettingsStore((s) => s.aiSummaryEnabled);
 
   // Round 33+: real counts (was hard-coded "25개"/"0개")
-  const guidelinesQ = useQuery({
-    queryKey: ['guidelines-index'],
-    queryFn: fetchGuidelinesIndex,
-    staleTime: 5 * 60_000,
-  });
+  const guidelinesQ = useGuidelinesIndex();
   const guidelinesTotal = guidelinesQ.data?.guidelines.length ?? 0;
   const bookmarkCount = useBookmarksStore((s) => Object.keys(s.byId).length);
   const readLaterCount = useReadLaterStore((s) => Object.keys(s.byId).length);

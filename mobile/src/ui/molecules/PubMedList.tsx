@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import * as Linking from 'expo-linking';
 import { useRouter } from 'expo-router';
 import { ChevronRight, ExternalLink, Microscope, Sparkles, TrendingUp } from 'lucide-react-native';
+import { memo } from 'react';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 
 import { searchPubMed, type PubMedPaper } from '@/lib/pubmed';
@@ -155,7 +156,11 @@ export function PubMedList({
   );
 }
 
-function PaperRow({
+/**
+ * PaperRow — memoized so re-renders of the parent PubMedList (e.g. on parent
+ * scroll, deferred query updates) don't repaint each row.  Round 51 perf.
+ */
+const PaperRow = memo(function PaperRow({
   paper,
   isLast,
   impactLabel,
@@ -215,4 +220,4 @@ function PaperRow({
       </Text>
     </Pressable>
   );
-}
+});

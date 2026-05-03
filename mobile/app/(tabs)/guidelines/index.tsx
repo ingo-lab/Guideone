@@ -1,4 +1,3 @@
-import { useQuery } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import {
   Activity,
@@ -12,7 +11,8 @@ import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { fetchGuidelinesIndex, type GuidelineIndexEntry } from '@/lib/api';
+import { type GuidelineIndexEntry } from '@/lib/api';
+import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { useResponsive } from '@/lib/useResponsive';
 import { useAuthStore } from '@/stores/auth';
 import { useSettingsStore } from '@/stores/settings';
@@ -121,10 +121,7 @@ export default function GuidelinesTab() {
   // archived editions surface as their own rows.
   const [includeArchived, setIncludeArchived] = useState<boolean>(false);
 
-  const guidelinesQ = useQuery({
-    queryKey: ['guidelines-index'],
-    queryFn: fetchGuidelinesIndex,
-  });
+  const guidelinesQ = useGuidelinesIndex();
 
   const allRawUnfiltered = guidelinesQ.data?.guidelines ?? [];
   // Round 39: drop archived rows unless toggle is on.

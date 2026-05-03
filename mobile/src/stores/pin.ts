@@ -5,14 +5,17 @@
  * native, Web Crypto API on web). Plain-text PIN is NEVER persisted.
  *
  * Persist layer: secureStorage (iOS Keychain / Android Keystore on native,
- * AsyncStorage on web demo — see secureStorage.ts for the Platform split).
+ * IndexedDB-backed CryptoKey wrapper on web — see secureStorage.ts).
  *
  * Hash format: `${salt}:${hex-digest}`
- *   - salt: 32-char random hex, regenerated on every setPin call.
- *   - digest: sha256( salt + pin ) — iterated 100_000 times (PBKDF2 stub).
- *     Real PBKDF2 requires a native crypto module; this iteration loop is a
- *     safe approximation for Phase 0.  Phase 1 → expo-crypto CryptoDigest
- *     with proper PBKDF2 wrapper once SDK 55 ships.
+ *   - salt: 32-char random hex, generated from expo-crypto.getRandomBytesAsync
+ *     on native and crypto.getRandomValues on web. Math.random NEVER used.
+ *   - digest: sha256(salt + pin) iterated ITERATIONS times (PBKDF2 stub).
+ *
+ * Security fixes (Round N):
+ *   [CRITICAL] randomHex32 — now always uses CSPRNG (expo-crypto or Web Crypto).
+ *   [HIGH]     verifyPin   — constant-time XOR-fold compare, never short-circuits.
+ *   [HIGH]     rate-limit  — 5 fail → 30 s lockout, 10 fail → 5 min lockout.
  */
 
 import { Platform } from 'react-native';
@@ -25,17 +28,36 @@ import { secureStorage } from '@/lib/secureStorage';
 // Hash helpers
 // ---------------------------------------------------------------------------
 
-/** Generate a random 32-char hex salt. */
-function randomHex32(): string {
+/**
+ * Generate a random 32-char hex salt using a CSPRNG.
+ * [CRITICAL FIX] — Math.random fallback has been removed.
+ * - Web: crypto.getRandomValues (W3C Crypto API, always available).
+ * - Native: expo-crypto.getRandomBytesAsync (JSI-backed, CSPRNG).
+ */
+async function randomHex32(): Promise<string> {
   const buf = new Uint8Array(16);
-  if (Platform.OS === 'web' && typeof crypto !== 'undefined') {
+
+  if (Platform.OS === 'web') {
+    // Web Crypto getRandomValues is always synchronous and CSPRNG-backed.
+    if (typeof crypto === 'undefined' || !crypto.getRandomValues) {
+      throw new Error('[security] Web Crypto unavailable — cannot generate safe salt');
+    }
     crypto.getRandomValues(buf);
-  } else {
-    // React Native — Math.random is acceptable for a salt (not a secret itself)
-    for (let i = 0; i < 16; i++) buf[i] = Math.floor(Math.random() * 256);
+    return Array.from(buf)
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
   }
-  return Array.from(buf)
-    .map((b) => b.toString(16).padStart(2, '0'))
+
+  // Native: use expo-crypto.getRandomBytesAsync (already imported in same file
+  // via the dynamic require pattern used below to avoid web bundler pulling it in).
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const dynamicRequire: NodeRequire = (require as unknown as { (id: string): unknown } & NodeRequire);
+  const moduleName = 'expo-' + 'crypto';
+  const Crypto = dynamicRequire(moduleName) as typeof import('expo-crypto');
+  const randomBytes = await Crypto.getRandomBytesAsync(16);
+  // getRandomBytesAsync returns Uint8Array
+  return Array.from(randomBytes as Uint8Array)
+    .map((b: number) => b.toString(16).padStart(2, '0'))
     .join('');
 }
 
@@ -43,7 +65,7 @@ function randomHex32(): string {
  * PBKDF2-style iteration count.
  *
  * Default: 100_000 for production (adequate stretch for a 6-digit PIN).
- * Test environments set PIN_HASH_ITERATIONS=1 via the jest mock to avoid
+ * Test environments set PIN_HASH_ITERATIONS=1 via jest env to avoid
  * 100k SHA-256 rounds per test case.
  */
 const ITERATIONS: number = (() => {
@@ -54,20 +76,15 @@ const ITERATIONS: number = (() => {
 })();
 
 /**
- * Simple iterative sha-256 approximation.
+ * Iterative sha-256 approximation (PBKDF2-like).
  *
- * On web: uses Web Crypto SubtleCrypto (async, real SHA-256).
- * On native: uses expo-crypto digest (async, real SHA-256).
- *
- * We iterate ITERATIONS times by re-hashing the previous hex output + pin.
- * This is a PBKDF2-like stretching without a HMAC — sufficient for Phase 0
- * device-local PIN; upgrade to real PBKDF2 in Phase 1.
+ * On web: Web Crypto SubtleCrypto (async, real SHA-256).
+ * On native: expo-crypto digestStringAsync (async, real SHA-256).
  */
 async function hashPin(plain: string, salt: string): Promise<string> {
   let value = salt + plain;
 
   if (Platform.OS === 'web' && typeof crypto !== 'undefined' && crypto.subtle) {
-    // Web Crypto: ITERATIONS rounds of SHA-256
     const enc = new TextEncoder();
     for (let i = 0; i < ITERATIONS; i++) {
       const buf = await crypto.subtle.digest('SHA-256', enc.encode(value));
@@ -78,9 +95,10 @@ async function hashPin(plain: string, salt: string): Promise<string> {
     return value;
   }
 
-  // Native: expo-crypto
   // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const Crypto = require('expo-crypto') as typeof import('expo-crypto');
+  const dynamicRequire: NodeRequire = (require as unknown as { (id: string): unknown } & NodeRequire);
+  const moduleName = 'expo-' + 'crypto';
+  const Crypto = dynamicRequire(moduleName) as typeof import('expo-crypto');
   for (let i = 0; i < ITERATIONS; i++) {
     value = await Crypto.digestStringAsync(
       Crypto.CryptoDigestAlgorithm.SHA256,
@@ -88,6 +106,60 @@ async function hashPin(plain: string, salt: string): Promise<string> {
     );
   }
   return value;
+}
+
+/**
+ * [HIGH FIX] Constant-time hex-string comparison.
+ *
+ * Compares two equal-length hex strings using a full XOR fold over every
+ * character code. The result accumulates all differences so the function
+ * NEVER short-circuits on mismatch — timing is always O(len).
+ *
+ * If lengths differ the function XOR-folds the shorter string zero-padded
+ * against the longer one so that a length mismatch also returns false in
+ * constant time relative to max-length.
+ */
+export function constantTimeEqual(a: string, b: string): boolean {
+  const len = Math.max(a.length, b.length);
+  let diff = a.length ^ b.length; // non-zero if lengths differ
+  for (let i = 0; i < len; i++) {
+    const ca = i < a.length ? a.charCodeAt(i) : 0;
+    const cb = i < b.length ? b.charCodeAt(i) : 0;
+    diff |= ca ^ cb;
+  }
+  return diff === 0;
+}
+
+// ---------------------------------------------------------------------------
+// Rate-limit state (in-memory; resets on cold-start intentionally)
+// ---------------------------------------------------------------------------
+
+let _failCount = 0;
+let _lockedUntilMs = 0;
+
+/** Returns remaining lockout ms, 0 if not locked. */
+export function rateLimitRemainingMs(): number {
+  return Math.max(0, _lockedUntilMs - Date.now());
+}
+
+function recordFailure(): void {
+  _failCount += 1;
+  if (_failCount >= 10) {
+    _lockedUntilMs = Date.now() + 5 * 60 * 1000; // 5 min
+  } else if (_failCount >= 5) {
+    _lockedUntilMs = Date.now() + 30 * 1000; // 30 s
+  }
+}
+
+function resetFailCount(): void {
+  _failCount = 0;
+  _lockedUntilMs = 0;
+}
+
+/** Exposed for testing only. */
+export function _resetRateLimit() {
+  _failCount = 0;
+  _lockedUntilMs = 0;
 }
 
 // ---------------------------------------------------------------------------
@@ -101,7 +173,11 @@ interface PinState {
   hasPin: () => boolean;
   /** Hash and persist a new PIN. Resolves when saved. */
   setPin: (plain: string) => Promise<void>;
-  /** Verify a candidate PIN against the stored hash. */
+  /**
+   * Verify a candidate PIN against the stored hash.
+   * Returns false (never throws) if rate-limited — caller should check
+   * rateLimitRemainingMs() for UI feedback.
+   */
   verifyPin: (plain: string) => Promise<boolean>;
   /** Remove the PIN (user explicitly disables). */
   clearPin: () => void;
@@ -119,12 +195,15 @@ export const usePinStore = create<PinState>()(
       hasPin: () => get()._stored !== null,
 
       setPin: async (plain: string) => {
-        const salt = randomHex32();
+        const salt = await randomHex32();
         const digest = await hashPin(plain, salt);
         set({ _stored: `${salt}:${digest}` });
       },
 
       verifyPin: async (plain: string): Promise<boolean> => {
+        // [HIGH FIX] Rate limit gate
+        if (rateLimitRemainingMs() > 0) return false;
+
         const stored = get()._stored;
         if (!stored) return false;
         const colonIdx = stored.indexOf(':');
@@ -132,10 +211,21 @@ export const usePinStore = create<PinState>()(
         const salt = stored.slice(0, colonIdx);
         const expected = stored.slice(colonIdx + 1);
         const candidate = await hashPin(plain, salt);
-        return candidate === expected;
+
+        // [HIGH FIX] Constant-time compare — no `===` timing leak
+        const ok = constantTimeEqual(candidate, expected);
+        if (ok) {
+          resetFailCount();
+        } else {
+          recordFailure();
+        }
+        return ok;
       },
 
-      clearPin: () => set({ _stored: null }),
+      clearPin: () => {
+        resetFailCount();
+        set({ _stored: null });
+      },
     }),
     {
       name: 'go.pin',

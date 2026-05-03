@@ -32,7 +32,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { fetchGuidelinesIndex, fetchCards, type GuidelineIndexEntry } from '@/lib/api';
+import { fetchCards, type GuidelineIndexEntry } from '@/lib/api';
+import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import {
   clinicalTrialsUrl,
   koreaMedUrl,
@@ -178,10 +179,7 @@ export default function GuidelineDetailScreen() {
   // Pattern E (AI summary). Shared opt-in.
   const aiSummaryEnabled = useSettingsStore((s) => s.aiSummaryEnabled);
 
-  const guidelinesQ = useQuery({
-    queryKey: ['guidelines-index'],
-    queryFn: fetchGuidelinesIndex,
-  });
+  const guidelinesQ = useGuidelinesIndex();
 
   // Pattern G — fetch cards to compute relatedCardCount for this guideline
   const cardsQ = useQuery({

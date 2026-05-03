@@ -24,6 +24,17 @@ export interface UserPost extends CommunityNote {
   postType?: 'note' | 'board';
   /** Title for board posts (notes don't need explicit title) */
   title?: string;
+  // Round 44 extensions
+  /** Category for extended feed (case/quiz/career/anonymous) */
+  category?: import('@/data/communityCategories').PostCategory;
+  /** Device-local image URIs — Phase 0. Phase 1: Supabase Storage URLs. */
+  imageUris?: string[];
+  /** 해시태그 (# 없는 텍스트) — auto-extracted from bodyKo on submit */
+  hashtags?: string[];
+  /** ISO string — 24h 스토리 글 만료 시각. Undefined = permanent. */
+  expiresAt?: string;
+  /** True when this is a 24h story post */
+  isStory?: boolean;
 }
 
 export interface PostReply {

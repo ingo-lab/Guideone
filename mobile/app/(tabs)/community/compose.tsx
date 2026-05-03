@@ -1,9 +1,44 @@
+/**
+ * Community Compose — Round 44 (image picker + extended categories).
+ *
+ * 기존: 의국 노하우 + 자유게시판.
+ * Round 44 추가:
+ *  - 이미지 첨부 (expo-image-picker) + PHI 확인 dialog
+ *  - 카테고리 확장 (사례공유 / 퀴즈·학습 / 취업·시험 / 익명고민)
+ *  - 해시태그 자동 추출
+ *  - Phase 0: device-local image URI
+ *
+ * Client component.
+ */
+
+import * as ImagePicker from 'expo-image-picker';
+import { Image } from 'expo-image';
 import { Stack, useRouter } from 'expo-router';
-import { AlertCircle, ChevronLeft, Save, X } from 'lucide-react-native';
+import {
+  AlertCircle,
+  Camera,
+  ChevronLeft,
+  Image as ImageIcon,
+  Save,
+  X,
+} from 'lucide-react-native';
 import { useState } from 'react';
-import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import {
+  Alert,
+  Platform,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import {
+  ALL_CATEGORIES,
+  CATEGORY_META,
+  type PostCategory,
+} from '@/data/communityCategories';
 import {
   HOSPITAL_CATEGORIES,
   KIND_META,
@@ -12,6 +47,7 @@ import {
 } from '@/data/communityNotes';
 import { looksLikePhi } from '@/stores/caseNotes';
 import { useAuthStore } from '@/stores/auth';
+import { extractHashtags } from '@/lib/hashtags';
 import {
   makeAnonymousHandle,
   newPostId,
@@ -38,15 +74,77 @@ export default function ComposeScreen() {
   const [hospitalCategory, setHospitalCategory] = useState<CommunityNote['hospitalCategory']>(
     (userHospital as CommunityNote['hospitalCategory']) || 'university',
   );
-  // Round 30: visibility (hospital vs public) + postType (note vs board)
   const [visibility, setVisibility] = useState<'hospital' | 'public'>('hospital');
-  const [postType, setPostType] = useState<'note' | 'board'>('note');
+  const [category, setCategory] = useState<PostCategory>('note');
+  // Legacy postType derived from category for backward compat
+  const postType = category === 'note' ? 'note' : 'board';
+
+  // Round 44: image attachments
+  const [images, setImages] = useState<string[]>([]);
 
   const phiRisk = looksLikePhi(body);
-  const canSubmit = body.trim().length >= 10 && !phiRisk;
+  const needsTitle = ['board', 'quiz', 'career'].includes(category);
+  const canSubmit =
+    body.trim().length >= 10 && !phiRisk && (needsTitle ? title.trim().length >= 2 : true);
+
+  async function pickFromLibrary() {
+    const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (status !== 'granted') {
+      Alert.alert('권한 필요', '사진 라이브러리 접근 권한이 필요합니다.');
+      return;
+    }
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ['images'],
+      allowsMultipleSelection: true,
+      quality: 0.75,
+      selectionLimit: 5,
+    });
+    if (!result.canceled && result.assets.length > 0) {
+      confirmPhiAndAdd(result.assets.map((a) => a.uri));
+    }
+  }
+
+  async function takePhoto() {
+    if (Platform.OS === 'web') {
+      Alert.alert('웹에서는 사진 라이브러리를 사용하세요.');
+      return;
+    }
+    const { status } = await ImagePicker.requestCameraPermissionsAsync();
+    if (status !== 'granted') {
+      Alert.alert('권한 필요', '카메라 접근 권한이 필요합니다.');
+      return;
+    }
+    const result = await ImagePicker.launchCameraAsync({
+      quality: 0.75,
+      allowsEditing: true,
+    });
+    if (!result.canceled && result.assets[0]) {
+      confirmPhiAndAdd([result.assets[0].uri]);
+    }
+  }
+
+  function confirmPhiAndAdd(uris: string[]) {
+    Alert.alert(
+      'PHI 확인 필수',
+      '이미지에 환자 얼굴, 명찰, 병록번호, 주민번호가 포함되어 있지 않은지 직접 확인해주세요. 익명화되지 않은 이미지는 업로드하지 마세요.',
+      [
+        { text: '취소', style: 'cancel' },
+        {
+          text: '확인 — 추가',
+          onPress: () =>
+            setImages((prev) => [...prev, ...uris].slice(0, 5)),
+        },
+      ],
+    );
+  }
+
+  function removeImage(uri: string) {
+    setImages((prev) => prev.filter((u) => u !== uri));
+  }
 
   function submit() {
     if (!canSubmit) return;
+    const hashtags = extractHashtags(body.trim());
     const post: UserPost = {
       _userPost: true,
       id: newPostId(),
@@ -61,7 +159,10 @@ export default function ComposeScreen() {
       kind,
       visibility,
       postType,
-      title: postType === 'board' ? (title.trim() || undefined) : undefined,
+      category,
+      title: needsTitle ? (title.trim() || undefined) : undefined,
+      imageUris: images.length > 0 ? images : undefined,
+      hashtags: hashtags.length > 0 ? hashtags : undefined,
     };
     upsertPost(post);
     router.replace({ pathname: '/(tabs)/community/[id]', params: { id: post.id } });
@@ -71,12 +172,13 @@ export default function ComposeScreen() {
     <View className="flex-1 bg-bg-primary">
       <Stack.Screen options={{ headerShown: false }} />
       <SafeAreaView edges={['top']} className="flex-1">
-        <ScrollView contentContainerClassName="pb-32" showsVerticalScrollIndicator={false}>
+        <ScrollView contentContainerStyle={{ paddingBottom: 120 }} showsVerticalScrollIndicator={false}>
+          {/* Header */}
           <View className="flex-row items-center px-2 pt-1 pb-3">
             <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
-            <Text className="text-fg-primary text-base font-extrabold ml-1">새 노하우</Text>
+            <Text className="text-fg-primary text-base font-extrabold ml-1">새 글 작성</Text>
             <View className="flex-1" />
             <Pressable
               onPress={submit}
@@ -99,44 +201,51 @@ export default function ComposeScreen() {
           {/* PHI warning */}
           {phiRisk ? (
             <View className="mx-5 mb-3 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 flex-row items-start">
-              <AlertCircle size={12} color="#E11D48" strokeWidth={2.4} className="mt-0.5" />
+              <AlertCircle size={12} color="#E11D48" strokeWidth={2.4} />
               <Text className="text-rose-900 text-2xs leading-4 ml-1.5 flex-1">
                 개인정보 패턴 감지 — 환자 식별자가 보입니다. 익명화 후 게시하세요.
               </Text>
             </View>
           ) : null}
 
-          {/* PostType — note vs board (Round 30) */}
+          {/* Category selection (Round 44 expanded) */}
           <View className="px-5 mb-4">
             <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
-              게시 형태
+              카테고리
             </Text>
-            <View className="flex-row gap-2">
-              {([
-                { v: 'note', labelKo: '의국 노하우', sub: '카드/가이드라인 연관' },
-                { v: 'board', labelKo: '자유 게시판', sub: '제목 + 본문 (에타 식)' },
-              ] as const).map(({ v, labelKo, sub }) => {
-                const active = postType === v;
+            <View className="flex-row flex-wrap gap-2">
+              {ALL_CATEGORIES.map((cat) => {
+                const meta = CATEGORY_META[cat];
+                const active = category === cat;
                 return (
                   <Pressable
-                    key={v}
-                    onPress={() => setPostType(v)}
-                    className={`flex-1 px-3 py-3 rounded-2xl active:opacity-80 ${
-                      active ? 'bg-accent-50 border border-accent-300' : 'bg-white border border-bg-tertiary'
+                    key={cat}
+                    onPress={() => setCategory(cat)}
+                    className={`px-3 py-2 rounded-2xl active:opacity-80 flex-row items-center gap-1 ${
+                      active
+                        ? `${meta.badgeColor} border-2 ${meta.borderColor}`
+                        : 'bg-white border border-bg-tertiary'
                     }`}
                   >
-                    <Text className={`text-sm font-extrabold ${active ? 'text-accent-700' : 'text-fg-primary'}`}>
-                      {labelKo}
+                    <Text className="text-base">{meta.emoji}</Text>
+                    <Text
+                      className={`text-xs font-extrabold ${
+                        active ? meta.textColor : 'text-fg-secondary'
+                      }`}
+                    >
+                      {meta.labelKo}
                     </Text>
-                    <Text className="text-fg-tertiary text-2xs mt-0.5">{sub}</Text>
                   </Pressable>
                 );
               })}
             </View>
+            <Text className="text-fg-tertiary text-2xs mt-2 px-1">
+              {CATEGORY_META[category].desc}
+            </Text>
           </View>
 
-          {/* Title for board posts */}
-          {postType === 'board' ? (
+          {/* Title for board/quiz/career */}
+          {needsTitle ? (
             <View className="px-5 mb-4">
               <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
                 제목
@@ -144,23 +253,24 @@ export default function ComposeScreen() {
               <TextInput
                 value={title}
                 onChangeText={setTitle}
-                placeholder="질문 / 토론 / 후기 …"
+                placeholder="제목을 입력하세요"
                 placeholderTextColor="#B0B8C1"
                 className="bg-white border border-bg-tertiary rounded-xl px-4 py-3 text-fg-primary text-sm"
+                accessibilityLabel="글 제목"
               />
             </View>
           ) : null}
 
-          {/* Visibility — hospital vs public (Round 30) */}
+          {/* Visibility */}
           <View className="px-5 mb-4">
             <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
               공개 범위
             </Text>
             <View className="flex-row gap-2">
               {([
-                { v: 'hospital', labelKo: '같은 병원만', sub: `${HOSPITAL_CATEGORIES[hospitalCategory].labelKo} 한정` },
-                { v: 'public', labelKo: '전체 공개', sub: '모든 사용자' },
-              ] as const).map(({ v, labelKo, sub }) => {
+                { v: 'hospital' as const, labelKo: '같은 병원만', sub: `${HOSPITAL_CATEGORIES[hospitalCategory].labelKo} 한정` },
+                { v: 'public' as const, labelKo: '전체 공개', sub: '모든 사용자' },
+              ]).map(({ v, labelKo, sub }) => {
                 const active = visibility === v;
                 return (
                   <Pressable
@@ -249,7 +359,7 @@ export default function ComposeScreen() {
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
-              contentContainerClassName="gap-2"
+              contentContainerStyle={{ gap: 8 }}
             >
               {DEPARTMENTS.map((d) => {
                 const active = department === d;
@@ -277,23 +387,86 @@ export default function ComposeScreen() {
           {/* Body */}
           <View className="px-5 mb-3">
             <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
-              내용 ({SEGMENT_LABELS[userSegment]} 익명)
+              내용 ({SEGMENT_LABELS[userSegment]} 익명) — #해시태그 지원
             </Text>
             <TextInput
               value={body}
               onChangeText={setBody}
-              placeholder={`예) AECOPD 환자 — 첨가 sedation 시작 전 ABGA 재측정 필수.
-
-(환자 식별 정보 입력 X — 이름·주민번호·병록번호는 게시 차단됩니다)`}
+              placeholder={`내용을 입력하세요. #해시태그로 주제를 표시할 수 있어요.\n\n(환자 식별 정보 입력 X — 이름·주민번호·병록번호는 게시 차단됩니다)`}
               placeholderTextColor="#B0B8C1"
               multiline
               textAlignVertical="top"
               className="bg-white border border-bg-tertiary rounded-2xl px-4 py-3 text-fg-primary text-sm leading-6 min-h-[200px]"
+              accessibilityLabel="게시물 본문"
             />
             <Text className="text-fg-tertiary text-2xs mt-1.5 px-1">
               {body.length} 글자 · 최소 10자 이상
             </Text>
           </View>
+
+          {/* Image attachment section (Round 44) */}
+          {CATEGORY_META[category].allowsImages ? (
+            <View className="px-5 mb-4">
+              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
+                이미지 첨부 (최대 5장)
+              </Text>
+
+              {/* Image preview */}
+              {images.length > 0 ? (
+                <View className="flex-row flex-wrap gap-2 mb-3">
+                  {images.map((uri) => (
+                    <View key={uri} className="relative">
+                      <Image
+                        source={{ uri }}
+                        style={{ width: 80, height: 80, borderRadius: 10 }}
+                        contentFit="cover"
+                      />
+                      <Pressable
+                        onPress={() => removeImage(uri)}
+                        className="absolute -top-1.5 -right-1.5 bg-rose-500 rounded-full w-5 h-5 items-center justify-center"
+                        accessibilityLabel="이미지 삭제"
+                      >
+                        <X size={11} color="#fff" strokeWidth={2.5} />
+                      </Pressable>
+                    </View>
+                  ))}
+                </View>
+              ) : null}
+
+              {images.length < 5 ? (
+                <View className="flex-row gap-2">
+                  <Pressable
+                    onPress={pickFromLibrary}
+                    className="flex-1 flex-row items-center justify-center gap-2 bg-white border border-bg-tertiary rounded-2xl py-3 active:opacity-70"
+                    accessibilityRole="button"
+                    accessibilityLabel="사진 라이브러리에서 선택"
+                  >
+                    <ImageIcon size={16} color="#4E5968" strokeWidth={2} />
+                    <Text className="text-fg-secondary text-xs font-bold">사진 추가</Text>
+                  </Pressable>
+                  <Pressable
+                    onPress={takePhoto}
+                    className="flex-1 flex-row items-center justify-center gap-2 bg-white border border-bg-tertiary rounded-2xl py-3 active:opacity-70"
+                    accessibilityRole="button"
+                    accessibilityLabel="카메라로 촬영"
+                  >
+                    <Camera size={16} color="#4E5968" strokeWidth={2} />
+                    <Text className="text-fg-secondary text-xs font-bold">카메라</Text>
+                  </Pressable>
+                </View>
+              ) : (
+                <Text className="text-fg-tertiary text-2xs text-center">
+                  최대 5장까지 첨부 가능합니다.
+                </Text>
+              )}
+
+              <View className="mt-2 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+                <Text className="text-amber-800 text-2xs leading-4">
+                  PHI 주의: 이미지에 환자 얼굴·명찰·병록번호가 포함되지 않도록 확인하세요.
+                </Text>
+              </View>
+            </View>
+          ) : null}
 
           <View className="mx-5 bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3">
             <Text className="text-amber-900 text-2xs font-bold mb-1">

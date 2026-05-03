@@ -8,7 +8,7 @@
  */
 
 import { Calculator, ChevronLeft, Search, X } from 'lucide-react-native';
-import { useMemo, useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 import {
   Modal,
   Pressable,
@@ -222,7 +222,8 @@ interface RowProps {
   onPress: () => void;
 }
 
-function CalcRow({ def, isLast, onPress }: RowProps) {
+/** memoized — picker is a long list, parent search re-renders should skip rows. */
+const CalcRow = memo(function CalcRow({ def, isLast, onPress }: RowProps) {
   return (
     <Pressable
       onPress={onPress}
@@ -234,4 +235,4 @@ function CalcRow({ def, isLast, onPress }: RowProps) {
       <Text className="text-fg-tertiary text-2xs mt-0.5">{def.nameEn}</Text>
     </Pressable>
   );
-}
+});

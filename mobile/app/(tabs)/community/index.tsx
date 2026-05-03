@@ -1,15 +1,37 @@
+/**
+ * /community — 확장 커뮤니티 피드 (Round 44).
+ *
+ * Round 44 additions:
+ *  - 카테고리 탭 (의국 노하우/자유/사례공유/퀴즈/취업/익명고민)
+ *  - 상단 스토리 carousel + 검색 버튼 + 갤러리 버튼
+ *  - 이미지 첨부 post → tile-style preview
+ *  - top-5 해시태그 바
+ *  - ReactionBar per-post (좋아요/도움됨/글쎄요/신고)
+ *  - 신고된 포스트 숨김
+ *
+ * Client component — uses local store state.
+ */
+
+import { Image } from 'expo-image';
 import { Stack, useRouter } from 'expo-router';
 import {
   ChevronLeft,
   ChevronRight,
+  Grid2X2,
+  Hash,
+  Search,
   Sparkles,
   Users,
 } from 'lucide-react-native';
-import { EmptyState } from '@/ui/atoms/EmptyState';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import {
+  ALL_CATEGORIES,
+  CATEGORY_META,
+  type PostCategory,
+} from '@/data/communityCategories';
 import {
   COMMUNITY_NOTES,
   HOSPITAL_CATEGORIES,
@@ -18,47 +40,61 @@ import {
   type CommunityNote,
 } from '@/data/communityNotes';
 import { useResponsive } from '@/lib/useResponsive';
+import { topHashtags } from '@/lib/hashtags';
 import { useAuthStore } from '@/stores/auth';
+import { useCommunityReactionsStore } from '@/stores/communityReactions';
 import { TOUCH_TARGET } from '@/theme/spacing';
-import { useUserPostsStore } from '@/stores/userPosts';
+import { useUserPostsStore, type UserPost } from '@/stores/userPosts';
+import { EmptyState } from '@/ui/atoms/EmptyState';
+import { HashtagText } from '@/ui/atoms/HashtagText';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
-
-/**
- * /community — 전용 의국 노하우 화면 (Round 25).
- *
- * 병원 카테고리 (Big5 / 대학 / 종합 / 권역응급 / 전문) 별 필터 + 검색바 +
- * 분과 chip + segment chip. 카드/가이드라인 deep-link.
- */
+import { ReactionBar } from '@/ui/molecules/ReactionBar';
+import { StoryCarousel } from '@/ui/molecules/StoryCarousel';
 
 type HospitalCat = CommunityNote['hospitalCategory'] | 'all';
+
+// Unified type for feed items
+type FeedItem = CommunityNote | UserPost;
+
+function isUserPost(p: FeedItem): p is UserPost {
+  return '_userPost' in p && (p as UserPost)._userPost === true;
+}
 
 export default function CommunityScreen() {
   const router = useRouter();
   const [activeCat, setActiveCat] = useState<HospitalCat>('all');
   const [activeSegment, setActiveSegment] = useState<'all' | CommunityNote['segment']>('all');
   const [query, setQuery] = useState('');
-  // Round 30: feed type — 의국 노하우 / 자유 게시판
-  const [feedType, setFeedType] = useState<'note' | 'board'>('note');
+  const [activeCategory, setActiveCategory] = useState<PostCategory | 'all'>('all');
   const { columns } = useResponsive();
 
-  // Subscribe to byId map (stable ref) and merge with seed notes
   const userPostsById = useUserPostsStore((s) => s.posts);
   const userHospital = useAuthStore((s) => s.user?.hospital);
+  const isHidden = useCommunityReactionsStore((s) => s.isHidden);
 
-  const allNotes = useMemo<CommunityNote[]>(() => {
-    const userArr = Object.values(userPostsById);
-    // Visibility: hospital posts only show if same category as viewer
-    const userVisible = userArr.filter((p) => {
+  const allNotes = useMemo<FeedItem[]>(() => {
+    const now = Date.now();
+    const userArr = Object.values(userPostsById).filter((p) => {
+      if (isHidden(p.id)) return false;
       if (p.visibility === 'hospital' && userHospital && p.hospitalCategory !== userHospital) return false;
+      // Expire stories
+      if (p.expiresAt && new Date(p.expiresAt).getTime() < now) return false;
       return true;
     });
-    // PostType filter — note feed shows seed notes + user notes; board feed shows only user board posts
-    if (feedType === 'note') {
-      return [...COMMUNITY_NOTES, ...userVisible.filter((p) => (p.postType ?? 'note') === 'note')];
+
+    if (activeCategory === 'all') {
+      return [...COMMUNITY_NOTES, ...userArr];
     }
-    return userVisible.filter((p) => p.postType === 'board');
-  }, [userPostsById, userHospital, feedType]);
+    // note category = seed notes + user note posts
+    if (activeCategory === 'note') {
+      return [
+        ...COMMUNITY_NOTES,
+        ...userArr.filter((p) => (p.category ?? 'note') === 'note'),
+      ];
+    }
+    return userArr.filter((p) => (p.category ?? 'note') === activeCategory);
+  }, [userPostsById, userHospital, activeCategory, isHidden]);
 
   const filtered = useMemo(() => {
     let list = [...allNotes];
@@ -67,11 +103,14 @@ export default function CommunityScreen() {
     const q = query.trim().toLowerCase();
     if (q) {
       list = list.filter((n) => {
+        const userPost = isUserPost(n) ? n : null;
         const hay = [
           n.bodyKo,
           n.hospitalAlias,
           n.department,
           SEGMENT_LABELS[n.segment],
+          userPost?.title,
+          userPost?.hashtags?.join(' '),
         ]
           .filter(Boolean)
           .join(' ')
@@ -83,16 +122,112 @@ export default function CommunityScreen() {
     return list;
   }, [allNotes, activeCat, activeSegment, query]);
 
-  // Counts per hospital category (for chip badges)
+  // Top 5 hashtags from all posts
+  const hotTags = useMemo(() => {
+    const bodies = [
+      ...COMMUNITY_NOTES.map((n) => n.bodyKo),
+      ...Object.values(userPostsById).map((p) => p.bodyKo),
+    ];
+    return topHashtags(bodies, 5);
+  }, [userPostsById]);
+
   const catCounts = useMemo(() => {
     const c: Record<string, number> = { all: COMMUNITY_NOTES.length };
     for (const n of COMMUNITY_NOTES) c[n.hospitalCategory] = (c[n.hospitalCategory] ?? 0) + 1;
     return c;
   }, []);
 
-  function onNotePress(n: CommunityNote) {
-    // Navigate to community detail (replies + linked card/guideline shortcut)
+  function onNotePress(n: FeedItem) {
     router.push({ pathname: '/(tabs)/community/[id]', params: { id: n.id } });
+  }
+
+  function renderNoteCard(note: FeedItem, isLast: boolean) {
+    const kind = KIND_META[note.kind];
+    const cat = HOSPITAL_CATEGORIES[note.hospitalCategory];
+    const up = isUserPost(note) ? note : null;
+    const hasImages = (up?.imageUris?.length ?? 0) > 0;
+    const catMeta = up?.category ? CATEGORY_META[up.category] : null;
+
+    return (
+      <Pressable
+        key={note.id}
+        onPress={() => onNotePress(note)}
+        className={`active:bg-bg-secondary ${!isLast ? 'border-b border-bg-tertiary' : ''}`}
+      >
+        {/* Image tile preview */}
+        {hasImages ? (
+          <View className="flex-row gap-1 px-4 pt-3">
+            {up!.imageUris!.slice(0, 3).map((uri, idx) => (
+              <Image
+                key={uri}
+                source={{ uri }}
+                style={{
+                  flex: 1,
+                  height: 80,
+                  borderRadius: 8,
+                  opacity: idx === 2 && up!.imageUris!.length > 3 ? 0.7 : 1,
+                }}
+                contentFit="cover"
+              />
+            ))}
+            {up!.imageUris!.length > 3 ? (
+              <View className="absolute right-4 bottom-1 bg-black/60 rounded-full px-2 py-0.5">
+                <Text className="text-white text-2xs font-bold">
+                  +{up!.imageUris!.length - 3}
+                </Text>
+              </View>
+            ) : null}
+          </View>
+        ) : null}
+
+        <View className="px-4 py-3">
+          <View className="flex-row items-center gap-1.5 mb-2 flex-wrap">
+            <View className={`px-2 py-0.5 rounded-md ${kind.tone}`}>
+              <Text className="text-2xs font-extrabold">
+                {kind.emoji} {kind.labelKo}
+              </Text>
+            </View>
+            {catMeta ? (
+              <View className={`px-2 py-0.5 rounded-md ${catMeta.badgeColor} border ${catMeta.borderColor}`}>
+                <Text className={`text-2xs font-extrabold ${catMeta.textColor}`}>
+                  {catMeta.emoji} {catMeta.labelKo}
+                </Text>
+              </View>
+            ) : null}
+            <Text className="text-fg-tertiary text-2xs">·</Text>
+            <Text className="text-fg-tertiary text-2xs font-bold">
+              {cat.emoji} {cat.labelKo}
+            </Text>
+            <Text className="text-fg-tertiary text-2xs">·</Text>
+            <Text className="text-fg-tertiary text-2xs">
+              {SEGMENT_LABELS[note.segment]}
+              {note.department ? ` · ${note.department}` : ''}
+            </Text>
+          </View>
+
+          {/* Title for board-style posts */}
+          {up?.title ? (
+            <Text className="text-fg-primary text-sm font-extrabold mb-1" numberOfLines={1}>
+              {up.title}
+            </Text>
+          ) : null}
+
+          <HashtagText
+            text={note.bodyKo}
+            numberOfLines={3}
+            className="text-fg-primary text-sm leading-5 mb-2"
+          />
+
+          <View className="flex-row items-center justify-between">
+            <ReactionBar targetId={note.id} compact />
+            <View className="flex-row items-center">
+              <Text className="text-fg-tertiary text-2xs mr-2">{note.hospitalAlias}</Text>
+              <ChevronRight size={12} color="#8B95A1" strokeWidth={2.2} />
+            </View>
+          </View>
+        </View>
+      </Pressable>
+    );
   }
 
   return (
@@ -100,56 +235,97 @@ export default function CommunityScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
         <ResponsiveContainer>
-        <ScrollView contentContainerClassName="pb-24" showsVerticalScrollIndicator={false}>
+        <ScrollView contentContainerStyle={{ paddingBottom: 96 }} showsVerticalScrollIndicator={false}>
+
           {/* Header */}
-          <View className="flex-row items-center px-2 pt-1 pb-3">
+          <View className="flex-row items-center px-2 pt-1 pb-2">
             <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
-            <Text className="text-fg-primary text-base font-extrabold ml-1">의국 노하우</Text>
+            <Text className="text-fg-primary text-base font-extrabold ml-1 flex-1">커뮤니티</Text>
+            {/* Search button */}
+            <Pressable
+              onPress={() => router.push('/(tabs)/community/search')}
+              className="p-2.5 active:opacity-60"
+              accessibilityRole="button"
+              accessibilityLabel="커뮤니티 검색"
+            >
+              <Search size={20} color="#4E5968" strokeWidth={2} />
+            </Pressable>
+            {/* Gallery button */}
+            <Pressable
+              onPress={() => router.push('/(tabs)/community/gallery')}
+              className="p-2.5 active:opacity-60"
+              accessibilityRole="button"
+              accessibilityLabel="이미지 갤러리 보기"
+            >
+              <Grid2X2 size={20} color="#4E5968" strokeWidth={2} />
+            </Pressable>
           </View>
 
           {/* Hero */}
           <View className="px-5 pb-2">
-            <View className="flex-row items-center mb-3">
+            <View className="flex-row items-center mb-2">
               <Users size={12} color="#0F7575" strokeWidth={2.4} />
               <Text className="text-brand-700 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
                 Phase 0 · 데모 데이터
               </Text>
             </View>
             <Text className="text-fg-primary text-2xl font-extrabold tracking-tight leading-8">
-              학회 권고 + 의국 현실
+              의대생 · 전공의 커뮤니티
             </Text>
-            <Text className="text-fg-secondary text-sm mt-1.5 leading-5">
-              가이드라인이 안 알려주는 한국 임상 노하우. 병원 카테고리별 필터 가능.
+            <Text className="text-fg-secondary text-sm mt-1 leading-5">
+              의국 노하우부터 일상 공유까지. 익명 안전 게시판.
             </Text>
           </View>
 
-          {/* Feed type — 노하우 / 게시판 (Round 30) */}
-          <View className="px-5 mt-4 flex-row gap-2">
-            {([
-              { v: 'note', labelKo: '의국 노하우' },
-              { v: 'board', labelKo: '자유 게시판' },
-            ] as const).map(({ v, labelKo }) => {
-              const active = feedType === v;
-              return (
-                <Pressable
-                  key={v}
-                  onPress={() => setFeedType(v)}
-                  className={`flex-1 px-3 py-2.5 rounded-2xl active:opacity-80 ${
-                    active ? 'bg-fg-primary' : 'bg-white border border-bg-tertiary'
+          {/* Story carousel */}
+          <StoryCarousel onAddStory={() => router.push('/(tabs)/community/story-compose')} />
+
+          {/* Category tabs (Round 44) */}
+          <View className="mt-2">
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={{ paddingHorizontal: 20, gap: 8 }}
+            >
+              <Pressable
+                onPress={() => setActiveCategory('all')}
+                className={`px-3.5 py-2 rounded-full active:opacity-80 ${
+                  activeCategory === 'all' ? 'bg-fg-primary' : 'bg-white border border-bg-tertiary'
+                }`}
+              >
+                <Text
+                  className={`text-2xs font-extrabold ${
+                    activeCategory === 'all' ? 'text-white' : 'text-fg-secondary'
                   }`}
                 >
-                  <Text
-                    className={`text-xs font-extrabold text-center ${
-                      active ? 'text-white' : 'text-fg-secondary'
+                  전체
+                </Text>
+              </Pressable>
+              {ALL_CATEGORIES.map((cat) => {
+                const meta = CATEGORY_META[cat];
+                const isActive = activeCategory === cat;
+                return (
+                  <Pressable
+                    key={cat}
+                    onPress={() => setActiveCategory(cat)}
+                    className={`px-3.5 py-2 rounded-full flex-row items-center active:opacity-80 ${
+                      isActive ? `${meta.badgeColor} border-2 ${meta.borderColor}` : 'bg-white border border-bg-tertiary'
                     }`}
                   >
-                    {labelKo}
-                  </Text>
-                </Pressable>
-              );
-            })}
+                    <Text className="text-sm mr-1">{meta.emoji}</Text>
+                    <Text
+                      className={`text-2xs font-extrabold ${
+                        isActive ? meta.textColor : 'text-fg-secondary'
+                      }`}
+                    >
+                      {meta.labelKo}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </ScrollView>
           </View>
 
           {/* Search */}
@@ -157,19 +333,51 @@ export default function CommunityScreen() {
             <InlineSearchBar
               value={query}
               onChange={setQuery}
-              placeholder="키워드 / 분과 / 병원 검색"
+              placeholder="키워드 / 분과 / #해시태그 검색"
             />
           </View>
 
+          {/* Top hashtags */}
+          {hotTags.length > 0 && query.length === 0 ? (
+            <View className="mt-3 px-5">
+              <View className="flex-row items-center mb-2">
+                <Hash size={11} color="#0F7575" strokeWidth={2.4} />
+                <Text className="text-brand-700 text-2xs font-extrabold tracking-widest uppercase ml-1">
+                  인기 태그
+                </Text>
+              </View>
+              <View className="flex-row flex-wrap gap-1.5">
+                {hotTags.map(({ tag, count }) => (
+                  <Pressable
+                    key={tag}
+                    onPress={() =>
+                      router.push({
+                        pathname: '/(tabs)/community/tag/[tag]',
+                        params: { tag },
+                      })
+                    }
+                    className="flex-row items-center bg-white border border-bg-tertiary rounded-full px-3 py-1.5 active:opacity-70"
+                    accessibilityRole="button"
+                    accessibilityLabel={`해시태그 ${tag}`}
+                  >
+                    <Hash size={10} color="#0F7575" strokeWidth={2.4} />
+                    <Text className="text-brand-700 text-2xs font-bold ml-0.5">{tag}</Text>
+                    <Text className="text-fg-tertiary text-2xs ml-1 tabular-nums">{count}</Text>
+                  </Pressable>
+                ))}
+              </View>
+            </View>
+          ) : null}
+
           {/* Hospital category strip */}
-          <View className="mt-5">
-            <Text className="px-5 text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2.5">
+          <View className="mt-4">
+            <Text className="px-5 text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
               병원 카테고리
             </Text>
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
-              contentContainerClassName="px-5 gap-2"
+              contentContainerStyle={{ paddingHorizontal: 20, gap: 8 }}
             >
               <Pressable
                 onPress={() => setActiveCat('all')}
@@ -177,11 +385,7 @@ export default function CommunityScreen() {
                   activeCat === 'all' ? 'bg-fg-primary' : 'bg-white border border-bg-tertiary'
                 }`}
               >
-                <Text
-                  className={`text-2xs font-extrabold ${
-                    activeCat === 'all' ? 'text-white' : 'text-fg-secondary'
-                  }`}
-                >
+                <Text className={`text-2xs font-extrabold ${activeCat === 'all' ? 'text-white' : 'text-fg-secondary'}`}>
                   전체 {catCounts.all}
                 </Text>
               </Pressable>
@@ -199,31 +403,22 @@ export default function CommunityScreen() {
                       }`}
                     >
                       <Text className="text-base mr-1.5">{meta.emoji}</Text>
-                      <Text
-                        className={`text-2xs font-extrabold ${
-                          isActive ? 'text-white' : 'text-fg-secondary'
-                        }`}
-                      >
+                      <Text className={`text-2xs font-extrabold ${isActive ? 'text-white' : 'text-fg-secondary'}`}>
                         {meta.labelKo}
                       </Text>
-                      <Text
-                        className={`text-2xs ml-1.5 tabular-nums ${
-                          isActive ? 'text-white/80' : 'text-fg-tertiary'
-                        }`}
-                      >
+                      <Text className={`text-2xs ml-1.5 tabular-nums ${isActive ? 'text-white/80' : 'text-fg-tertiary'}`}>
                         {count}
                       </Text>
                     </Pressable>
                   );
                 },
               )}
-              <View className="w-2" />
+              <View style={{ width: 8 }} />
             </ScrollView>
           </View>
 
-          {/* Hospital category description */}
           {activeCat !== 'all' ? (
-            <View className="mx-5 mt-3 bg-bg-secondary rounded-xl px-3 py-2">
+            <View className="mx-5 mt-2 bg-bg-secondary rounded-xl px-3 py-2">
               <Text className="text-fg-tertiary text-2xs leading-4">
                 {HOSPITAL_CATEGORIES[activeCat].emoji} {HOSPITAL_CATEGORIES[activeCat].labelKo} —{' '}
                 {HOSPITAL_CATEGORIES[activeCat].desc}
@@ -263,7 +458,7 @@ export default function CommunityScreen() {
             </View>
           </View>
 
-          {/* Notes list */}
+          {/* Feed */}
           <View className="mt-5 px-5">
             <View className="flex-row items-center justify-between mb-3">
               <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase">
@@ -278,17 +473,18 @@ export default function CommunityScreen() {
             {filtered.length === 0 ? (
               <EmptyState
                 icon={Users}
-                title="이 분과·병원의 노하우가 아직 없어요"
-                body="필터를 조정하거나 직접 노하우를 작성해보세요."
+                title="이 카테고리·분과의 게시물이 없어요"
+                body="필터를 조정하거나 직접 작성해보세요."
                 ctaLabel="필터 초기화"
                 onCta={() => {
                   setActiveCat('all');
                   setActiveSegment('all');
+                  setActiveCategory('all');
                   setQuery('');
                 }}
               />
             ) : columns > 1 ? (
-              // Tablet/wide: 2-col feed
+              // Tablet: 2-col feed
               <View style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
                 {Array.from({ length: columns }).map((_, colIdx) => {
                   const colNotes = filtered.filter((_, i) => i % columns === colIdx);
@@ -298,121 +494,39 @@ export default function CommunityScreen() {
                       style={{ flex: 1 }}
                       className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm"
                     >
-                      {colNotes.map((note, i) => {
-                        const kind = KIND_META[note.kind];
-                        const cat = HOSPITAL_CATEGORIES[note.hospitalCategory];
-                        return (
-                          <Pressable
-                            key={note.id}
-                            onPress={() => onNotePress(note)}
-                            className={`px-4 py-3.5 active:bg-bg-secondary ${
-                              i < colNotes.length - 1 ? 'border-b border-bg-tertiary' : ''
-                            }`}
-                          >
-                            <View className="flex-row items-center gap-1.5 mb-2 flex-wrap">
-                              <View className={`px-2 py-0.5 rounded-md ${kind.tone}`}>
-                                <Text className="text-2xs font-extrabold">
-                                  {kind.emoji} {kind.labelKo}
-                                </Text>
-                              </View>
-                              <Text className="text-fg-tertiary text-2xs">·</Text>
-                              <Text className="text-fg-tertiary text-2xs font-bold">
-                                {cat.emoji} {cat.labelKo}
-                              </Text>
-                              <Text className="text-fg-tertiary text-2xs">·</Text>
-                              <Text className="text-fg-tertiary text-2xs">
-                                {SEGMENT_LABELS[note.segment]}
-                                {note.department ? ` · ${note.department}` : ''}
-                              </Text>
-                            </View>
-                            <Text className="text-fg-primary text-sm leading-5 mb-2" numberOfLines={4}>
-                              {note.bodyKo}
-                            </Text>
-                            <View className="flex-row items-center justify-between">
-                              <View className="flex-row items-center">
-                                <Text className="text-accent-600 text-2xs font-extrabold tabular-nums">
-                                  ▲ {note.upvotes}
-                                </Text>
-                                <Text className="text-fg-tertiary text-2xs ml-2">
-                                  {note.hospitalAlias}
-                                </Text>
-                              </View>
-                              <ChevronRight size={12} color="#8B95A1" strokeWidth={2.2} />
-                            </View>
-                          </Pressable>
-                        );
-                      })}
+                      {colNotes.map((note, i) =>
+                        renderNoteCard(note, i === colNotes.length - 1),
+                      )}
                     </View>
                   );
                 })}
               </View>
             ) : (
               <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-                {filtered.map((note, i) => {
-                  const kind = KIND_META[note.kind];
-                  const cat = HOSPITAL_CATEGORIES[note.hospitalCategory];
-                  return (
-                    <Pressable
-                      key={note.id}
-                      onPress={() => onNotePress(note)}
-                      className={`px-4 py-3.5 active:bg-bg-secondary ${
-                        i < filtered.length - 1 ? 'border-b border-bg-tertiary' : ''
-                      }`}
-                    >
-                      <View className="flex-row items-center gap-1.5 mb-2 flex-wrap">
-                        <View className={`px-2 py-0.5 rounded-md ${kind.tone}`}>
-                          <Text className="text-2xs font-extrabold">
-                            {kind.emoji} {kind.labelKo}
-                          </Text>
-                        </View>
-                        <Text className="text-fg-tertiary text-2xs">·</Text>
-                        <Text className="text-fg-tertiary text-2xs font-bold">
-                          {cat.emoji} {cat.labelKo}
-                        </Text>
-                        <Text className="text-fg-tertiary text-2xs">·</Text>
-                        <Text className="text-fg-tertiary text-2xs">
-                          {SEGMENT_LABELS[note.segment]}
-                          {note.department ? ` · ${note.department}` : ''}
-                        </Text>
-                      </View>
-                      <Text className="text-fg-primary text-sm leading-5 mb-2" numberOfLines={4}>
-                        {note.bodyKo}
-                      </Text>
-                      <View className="flex-row items-center justify-between">
-                        <View className="flex-row items-center">
-                          <Text className="text-accent-600 text-2xs font-extrabold tabular-nums">
-                            ▲ {note.upvotes}
-                          </Text>
-                          <Text className="text-fg-tertiary text-2xs ml-2">
-                            {note.hospitalAlias}
-                          </Text>
-                        </View>
-                        <ChevronRight size={12} color="#8B95A1" strokeWidth={2.2} />
-                      </View>
-                    </Pressable>
-                  );
-                })}
+                {filtered.map((note, i) =>
+                  renderNoteCard(note, i === filtered.length - 1),
+                )}
               </View>
             )}
           </View>
 
           <View className="mt-6 mx-5 bg-bg-secondary border border-bg-tertiary rounded-2xl px-4 py-3">
             <Text className="text-fg-tertiary text-2xs leading-5">
-              Phase 0 데모 — 작성/upvote/댓글은 Phase 1 (M5) 에서 의사 면허 인증 + Supabase
-              연결 후 활성. 본인 의국 노하우를 익명으로 공유 가능.
+              Phase 0 데모 — 작성/reaction/댓글은 Phase 1 (M5) 에서 의사 면허 인증 +
+              Supabase 연결 후 전체 활성. 현재는 디바이스 로컬 저장.
             </Text>
           </View>
         </ScrollView>
         </ResponsiveContainer>
       </SafeAreaView>
 
-      {/* FAB — 글 작성 (Round 28) — G3: 56dp */}
+      {/* FAB */}
       <Pressable
         onPress={() => router.push('/(tabs)/community/compose')}
         style={{ width: TOUCH_TARGET.fab, height: TOUCH_TARGET.fab }}
         className="absolute right-5 bottom-20 bg-accent-500 rounded-full items-center justify-center shadow-lg active:bg-accent-600"
         accessibilityRole="button"
-        accessibilityLabel="새 노트 작성"
+        accessibilityLabel="새 글 작성"
       >
         <Text className="text-white text-3xl font-extrabold leading-none">+</Text>
       </Pressable>

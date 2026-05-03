@@ -25,17 +25,31 @@ import {
   Workflow,
   X,
 } from 'lucide-react-native';
-import { useCallback, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { generateAlgorithm, AlgorithmError } from '@/features/algorithm/generate';
 import { fetchGuidelineBody, type GuidelineBodyDoc } from '@/lib/guidelineBody';
 import { getAnthropicKey } from '@/lib/anthropicKey';
-import { fetchGuidelinesIndex } from '@/lib/api';
+import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { useAlgorithmStore } from '@/stores/algorithm';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
-import { AlgorithmFlowView } from '@/ui/molecules/AlgorithmFlowView';
+
+/**
+ * Round 51 perf — code-split AlgorithmFlowView.
+ *
+ * Always uses React.lazy on every platform. On web this becomes a separate
+ * chunk; on native Metro inlines the dynamic import as a regular require so
+ * there is no extra HTTP round trip — but the lazy boundary still defers
+ * evaluation until the component is mounted, which is fine because the
+ * algorithm route is the ONLY place this component is rendered.
+ */
+const AlgorithmFlowView = lazy(() =>
+  import('@/ui/molecules/AlgorithmFlowView').then((m) => ({
+    default: m.AlgorithmFlowView,
+  })),
+);
 
 export default function AlgorithmScreen() {
   const router = useRouter();
@@ -52,11 +66,7 @@ export default function AlgorithmScreen() {
   const removeFlow = useAlgorithmStore((s) => s.removeFlow);
 
   // Fetch guideline metadata for title display.
-  const guidelinesQ = useQuery({
-    queryKey: ['guidelines-index'],
-    queryFn: fetchGuidelinesIndex,
-    staleTime: 60 * 60_000,
-  });
+  const guidelinesQ = useGuidelinesIndex();
   const guideline = useMemo(
     () => guidelinesQ.data?.guidelines.find((g) => g.id === guidelineId),
     [guidelinesQ.data, guidelineId],
@@ -249,11 +259,13 @@ export default function AlgorithmScreen() {
               <ErrorCard message={error} onRetry={onGenerate} />
             ) : null}
             {!loading && !error && cached ? (
-              <AlgorithmFlowView
-                flow={cached}
-                sectionHeadings={sectionHeadings}
-                onCitationClick={onCitationClick}
-              />
+              <Suspense fallback={<LoadingCard />}>
+                <AlgorithmFlowView
+                  flow={cached}
+                  sectionHeadings={sectionHeadings}
+                  onCitationClick={onCitationClick}
+                />
+              </Suspense>
             ) : null}
             {!loading && !error && !cached ? (
               <IdleCard onGenerate={onGenerate} />

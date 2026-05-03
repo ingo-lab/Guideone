@@ -1,4 +1,3 @@
-import { useQuery } from '@tanstack/react-query';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { BookOpen, ChevronRight, NotebookPen, ScanEye, ShieldCheck } from 'lucide-react-native';
 import { useMemo } from 'react';
@@ -6,7 +5,7 @@ import { ActivityIndicator, Alert, Pressable, ScrollView, Text, View } from 'rea
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { matchGuidelines, type MatchResult } from '@/features/emr-vision';
-import { fetchGuidelinesIndex } from '@/lib/api';
+import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { newCaseNoteId, useCaseNotesStore } from '@/stores/caseNotes';
 import { useSettingsStore } from '@/stores/settings';
 
@@ -42,9 +41,7 @@ export default function EmrMatchScreen() {
 
   const upsertNote = useCaseNotesStore((s) => s.upsert);
 
-  const { data, isLoading, error } = useQuery({
-    queryKey: ['guidelines-index'],
-    queryFn: fetchGuidelinesIndex,
+  const { data, isLoading, error } = useGuidelinesIndex({
     enabled: enabled && memo.length > 0,
   });
 

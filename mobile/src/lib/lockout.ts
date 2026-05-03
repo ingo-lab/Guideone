@@ -7,35 +7,57 @@
  *
  * Usage in a screen:
  *   import { useActivityPing } from '@/lib/lockout';
- *   // In a component body:
  *   useActivityPing(); // call on mount + meaningful user interactions
  *
- * The lockout state is stored in useLockoutStore (Zustand, NOT persisted —
- * resets on process restart intentionally). Settings durations ARE persisted
- * via useSettingsStore (v4).
+ * [FIX] appLocked is now persisted to secureStorage so cold-start after a
+ * forced lock is correctly restored (user sees lock screen, not the app).
+ * memoLocked intentionally stays in-memory (reset on restart is acceptable).
  */
 
 import { useEffect } from 'react';
 import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
 
-// ---- State ----
+import { secureStorage } from '@/lib/secureStorage';
+
+// ---- Persisted slice (appLocked) ----
+
+interface PersistedLockState {
+  appLocked: boolean;
+  setAppLocked: (v: boolean) => void;
+}
+
+export const usePersistedLockStore = create<PersistedLockState>()(
+  persist(
+    (set) => ({
+      appLocked: false,
+      setAppLocked: (v) => set({ appLocked: v }),
+    }),
+    {
+      name: 'go.lockstate',
+      storage: createJSONStorage(() => secureStorage),
+    },
+  ),
+);
+
+// ---- Ephemeral state ----
 
 interface LockoutState {
   /** ISO timestamp of the last recorded user activity. */
   lastActiveAt: string;
   /** Whether the memo overlay is currently locked. */
   memoLocked: boolean;
-  /** Whether the full-app lock is active. */
+  /** Whether the full-app lock is active (read from persisted store as source of truth). */
   appLocked: boolean;
   /** Record a new activity ping — resets both timers. */
   ping: () => void;
   /** Manually trigger memo lock (e.g. background event). */
   lockMemo: () => void;
-  /** Manually trigger app lock. */
+  /** Manually trigger app lock — also persists. */
   lockApp: () => void;
   /** Unlock memo (user tapped overlay). */
   unlockMemo: () => void;
-  /** Unlock app (user passed PIN/biometrics). */
+  /** Unlock app (user passed PIN/biometrics) — also clears persist. */
   unlockApp: () => void;
 }
 
@@ -46,14 +68,19 @@ export const useLockoutStore = create<LockoutState>()((set) => ({
   ping: () =>
     set({ lastActiveAt: new Date().toISOString(), memoLocked: false }),
   lockMemo: () => set({ memoLocked: true }),
-  lockApp: () => set({ appLocked: true }),
+  lockApp: () => {
+    usePersistedLockStore.getState().setAppLocked(true);
+    set({ appLocked: true });
+  },
   unlockMemo: () => set({ memoLocked: false }),
-  unlockApp: () => set({ appLocked: false, memoLocked: false }),
+  unlockApp: () => {
+    usePersistedLockStore.getState().setAppLocked(false);
+    set({ appLocked: false, memoLocked: false });
+  },
 }));
 
 // ---- Hook: useActivityPing ----
 // Call at the top of every screen that should count as "activity".
-// Optionally pass extra deps so re-renders from user interactions re-ping.
 
 export function useActivityPing(deps: unknown[] = []) {
   const ping = useLockoutStore((s) => s.ping);
@@ -62,15 +89,11 @@ export function useActivityPing(deps: unknown[] = []) {
 }
 
 // ---- Hook: useLockoutTimer ----
-// Must be mounted once at the app root (e.g. app/_layout.tsx).
-// Reads durations from the settings store.
+// Mount once at app root (app/_layout.tsx).
 
 interface LockoutTimerOptions {
-  /** Memo lockout duration in minutes. */
   memoMinutes: number;
-  /** App lockout duration in minutes. */
   appMinutes: number;
-  /** Called when app lockout triggers — navigate to PIN screen. */
   onAppLock: () => void;
 }
 
@@ -86,7 +109,6 @@ export function useLockoutTimer({
   const lockApp = useLockoutStore((s) => s.lockApp);
 
   useEffect(() => {
-    // Poll every 30 s — lightweight enough, avoids drift vs setTimeout.
     const interval = setInterval(() => {
       const lastMs = new Date(lastActiveAt).getTime();
       const idleMs = Date.now() - lastMs;

@@ -9,7 +9,7 @@ import {
   FileText,
   Globe,
 } from 'lucide-react-native';
-import { createElement, useCallback, useMemo, useState } from 'react';
+import { createElement, lazy, Suspense, useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Platform, Pressable, Text, View } from 'react-native';
 
 import { fetchGuidelineBody, type GuidelineBodyDoc } from '@/lib/guidelineBody';
@@ -23,12 +23,30 @@ import { useResponsive } from '@/lib/useResponsive';
 import { useSettingsStore, type BodyViewMode } from '@/stores/settings';
 import { PdfViewer, PdfLicenseBlocked } from './PdfViewer';
 
-import { AiSummaryCard } from './AiSummaryCard';
 import { HighlightedText } from './HighlightedText';
 import { InGuidelineSearch } from './InGuidelineSearch';
 import { QuickReferenceCard } from './QuickReferenceCard';
 import { RecommendationsSummary } from './RecommendationsSummary';
 import { SectionTOC } from './SectionTOC';
+
+/**
+ * Round 51 perf — code-split AiSummaryCard.
+ *
+ * AI summary is opt-in (settings.aiSummaryEnabled = false by default).  Even
+ * when toggled on it depends on a personal Anthropic key, so the vast majority
+ * of users never instantiate it.  Splitting the chunk shaves ~15 KB raw from
+ * the entry bundle.  Native: eager require for jest.
+ */
+const AiSummaryCard =
+  Platform.OS === 'web'
+    ? lazy(() =>
+        import('./AiSummaryCard').then((m) => ({ default: m.AiSummaryCard })),
+      )
+    : (require('./AiSummaryCard').AiSummaryCard as React.ComponentType<{
+        guidelineId: string;
+        body: GuidelineBodyDoc;
+        onCitationPress?: (sectionIdx: number) => void;
+      }>);
 
 interface Props {
   guidelineId: string;
@@ -507,7 +525,9 @@ function BodyShell({
 
       {/* ── Pattern E: AI Summary (opt-in via aiSummaryEnabled flag) ── */}
       {aiSummaryEnabled && body.sections.length > 0 ? (
-        <AiSummaryCard guidelineId={guidelineId} body={body} />
+        <Suspense fallback={null}>
+          <AiSummaryCard guidelineId={guidelineId} body={body} />
+        </Suspense>
       ) : null}
 
       {/* ── Content area ─────────────────────────────────────────── */}

@@ -1,4 +1,3 @@
-import { useQuery } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import {
   Activity,
@@ -24,7 +23,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { RESEARCH_CATEGORIES } from '@/data/researchTopics';
 import { ALL_CALC_DEFS } from '@/features/calc/registry';
 import { ALL_SCORE_DEFS } from '@/features/score/registry';
-import { fetchGuidelinesIndex, type GuidelineIndexEntry } from '@/lib/api';
+import { type GuidelineIndexEntry } from '@/lib/api';
+import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { useResponsive } from '@/lib/useResponsive';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 
@@ -133,10 +133,7 @@ function bucketBySpecialty(items: GuidelineIndexEntry[]): SpecialtyBucket[] {
 export default function ExploreScreen() {
   const router = useRouter();
   const { isTablet, isWide } = useResponsive();
-  const guidelinesQ = useQuery({
-    queryKey: ['guidelines-index'],
-    queryFn: fetchGuidelinesIndex,
-  });
+  const guidelinesQ = useGuidelinesIndex();
   const scenario = useTodayScenario();
 
   const allGuidelines = guidelinesQ.data?.guidelines ?? [];

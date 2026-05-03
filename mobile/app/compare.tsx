@@ -31,7 +31,7 @@
  * Stack.Screen options: headerShown: false, registered in _layout.tsx.
  */
 
-import { useQuery, useQueries } from '@tanstack/react-query';
+import { useQueries } from '@tanstack/react-query';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import {
   ChevronLeft,
@@ -39,9 +39,10 @@ import {
   BookmarkPlus,
   Check,
 } from 'lucide-react-native';
-import { useCallback, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
+  Platform,
   Pressable,
   ScrollView,
   Text,
@@ -49,12 +50,25 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { fetchGuidelinesIndex, type GuidelineIndexEntry } from '@/lib/api';
+import { type GuidelineIndexEntry } from '@/lib/api';
 import { fetchGuidelineBody, type GuidelineBodyDoc } from '@/lib/guidelineBody';
+import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { useComparisonsStore } from '@/stores/comparisons';
 import { useSettingsStore } from '@/stores/settings';
-import { ComparisonView } from '@/ui/molecules/ComparisonView';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
+
+/**
+ * Round 51 perf — code-split ComparisonView.
+ *
+ * Lazy on all platforms.  Web: separate chunk (~11 KB) loaded on /compare.
+ * Native: dynamic import is inlined to a regular require, but the lazy
+ * boundary still defers the module evaluation cost until /compare mounts.
+ */
+const ComparisonView = lazy(() =>
+  import('@/ui/molecules/ComparisonView').then((m) => ({
+    default: m.ComparisonView,
+  })),
+);
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -121,12 +135,8 @@ export default function CompareScreen() {
 
   const ids = useMemo(() => parseIds(rawIds), [rawIds]);
 
-  // Load catalog
-  const catalogQ = useQuery({
-    queryKey: ['guidelines-index'],
-    queryFn: fetchGuidelinesIndex,
-    staleTime: 10 * 60_000,
-  });
+  // Load catalog (shared query — see lib/queries/useGuidelinesIndex)
+  const catalogQ = useGuidelinesIndex();
 
   // Resolve guideline metadata from catalog
   const guidelines = useMemo((): GuidelineIndexEntry[] => {
@@ -333,10 +343,12 @@ export default function CompareScreen() {
           />
         ) : (
           <View style={{ flex: 1 }}>
-            <ComparisonView
-              guidelines={guidelines}
-              bodies={bodies}
-            />
+            <Suspense fallback={<LoadingScreen />}>
+              <ComparisonView
+                guidelines={guidelines}
+                bodies={bodies}
+              />
+            </Suspense>
           </View>
         )}
 
