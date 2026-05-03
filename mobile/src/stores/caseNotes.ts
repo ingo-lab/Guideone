@@ -28,6 +28,16 @@ export interface CaseNote {
   /** Specialty tag — 순환기/감염/내과/신경/응급 etc */
   specialty?: string;
   links: CaseLink[];
+  /**
+   * Round 48 — set when the note was pre-populated from a calc/score result.
+   * Used for deep-link back to the source tool and audit trail.
+   */
+  prefilledFrom?: {
+    kind: 'calc' | 'score';
+    code: string;
+    /** Snapshot of the display result at time of creation (e.g. "24.2 kg/m²"). */
+    resultText: string;
+  };
   createdAt: string;
   updatedAt: string;
 }

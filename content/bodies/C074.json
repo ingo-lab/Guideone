@@ -1,6 +1,6 @@
 {
   "_status": "ingested-pdf",
-  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름. (Round 46: clean-bodies v2.0.0 적용됨)",
   "_generated_at": "2026-05-03",
   "_source_pdf": "breast-cancer-screening-final-rec-infographic.pdf",
   "_source_pdf_bytes": 7895131,
@@ -11,10 +11,45 @@
   "version": "2024",
   "sections": [
     {
-      "heading": "본문",
+      "heading": "SAVES LIVES",
       "level": 2,
       "paragraphs": [
-        "BREAST CANCER SCREENING\nSAVES LIVES\nBreast cancer is the second most common cancer in women.\n1 IN 8 WOMEN WILL GET BREAST CANCER IN THEIR LIFETIME.\nBLACK WOMEN ARE AT 40% HIGHER RISK OF DYING\nFROM BREAST CANCER THAN WHITE WOMEN.\nThe science is in— fnal recommendation will save more lives.\nALL WOMEN SHOULD GET\nSCREENED FOR BREAST CANCER\nEVERY OTHER YEAR,\nSTARTING AT AGE 40.\n19% MORE LIVES COULD BE SAVED BY STARTING TO SCREEN ALL WOMEN AT AGE 40.\nMore women in their 40s have been getting breast cancer, with rates increasing about 2%\neach year. By starting to screen all women at age 40, we can save nearly 20% more lives from\nbreast cancer. This new approach has even greater potential beneft for Black women, who\nare much more likely to die from breast cancer.\n—Wanda Nicholson, M.D., M.P.H., M.B.A., USPSTF Chair\nMORE scientifc research is needed to answer outstanding questions:\nHOW BEST TO ADDRESS THE\nRACIAL & ETHNIC DISPARITIES IN BREAST HEALTH?\nHOW CAN ADDITIONAL\nSCREENING HELP WOMEN WITH\nDENSE BREASTS STAY HEALTHY?\nWHAT ARE THE BENEFITS\nAND HARMS OF SCREENING\nWOMEN AGE 75 & OLDER? Learn more about this fnal recommendation.\nwww.uspreventiveservicestaskforce.org"
+        "Breast cancer is the second most common cancer in women.\n1 IN 8 WOMEN WILL GET BREAST CANCER IN THEIR LIFETIME.\nBLACK WOMEN ARE AT 40% HIGHER RISK OF DYING\nFROM BREAST CANCER THAN WHITE WOMEN.\nThe science is in— fnal recommendation will save more lives."
+      ]
+    },
+    {
+      "heading": "SCREENED FOR BREAST CANCER",
+      "level": 2,
+      "paragraphs": [
+        "EVERY OTHER YEAR,\nSTARTING AT AGE 40.\n19% MORE LIVES COULD"
+      ]
+    },
+    {
+      "heading": "TO SCREEN ALL WOMEN",
+      "level": 2,
+      "paragraphs": [
+        "AT AGE 40.\nMore women in their 40s have been getting breast cancer, with rates increasing about 2%\neach year. By starting to screen all women at age 40, we can save nearly 20% more lives from\nbreast cancer. This new approach has even greater potential beneft for Black women, who\nare much more likely to die from breast cancer.\n—Wanda Nicholson, M.D., M.P.H., M.B.A., USPSTF Chair\nMORE scientifc research is needed to answer outstanding questions:"
+      ]
+    },
+    {
+      "heading": "RACIAL & ETHNIC DISPARITIES",
+      "level": 2,
+      "paragraphs": [
+        "IN BREAST HEALTH?"
+      ]
+    },
+    {
+      "heading": "SCREENING HELP WOMEN WITH",
+      "level": 2,
+      "paragraphs": [
+        "DENSE BREASTS STAY HEALTHY?"
+      ]
+    },
+    {
+      "heading": "AND HARMS OF SCREENING",
+      "level": 2,
+      "paragraphs": [
+        "WOMEN AGE 75 & OLDER? Learn more about this fnal recommendation.\nwww.uspreventiveservicestaskforce.org"
       ]
     }
   ],
@@ -22,34 +57,99 @@
   "_raw": {
     "sections": [
       {
-        "heading": "본문",
+        "heading": "SAVES LIVES",
         "level": 2,
         "paragraphs": [
-          "BREAST CANCER SCREENING\nSAVES LIVES\nBreast cancer is the second most common cancer in women.\n1 IN 8 WOMEN WILL GET\nBREAST CANCER IN THEIR LIFETIME.\nBLACK WOMEN ARE AT 40% HIGHER RISK OF DYING\nFROM BREAST CANCER THAN WHITE WOMEN.\nThe science is in— fnal recommendation will save more lives.\nALL WOMEN SHOULD GET\nSCREENED FOR BREAST CANCER\nEVERY OTHER YEAR,\nSTARTING AT AGE 40.\n19% MORE LIVES COULD\nBE SAVED BY STARTING\nTO SCREEN ALL WOMEN\nAT AGE 40.\nMore women in their 40s have been getting breast cancer, with rates increasing about 2%\neach year. By starting to screen all women at age 40, we can save nearly 20% more lives from\nbreast cancer. This new approach has even greater potential beneft for Black women, who\nare much more likely to die from breast cancer.\n—Wanda Nicholson, M.D., M.P.H., M.B.A., USPSTF Chair\nMORE scientifc research is needed to answer outstanding questions:\nHOW BEST TO ADDRESS THE\nRACIAL & ETHNIC DISPARITIES\nIN BREAST HEALTH?\nHOW CAN ADDITIONAL\nSCREENING HELP WOMEN WITH\nDENSE BREASTS STAY HEALTHY?\nWHAT ARE THE BENEFITS\nAND HARMS OF SCREENING\nWOMEN AGE 75 & OLDER?\nLearn more about this fnal recommendation.\nwww.uspreventiveservicestaskforce.org"
+          "Breast cancer is the second most common cancer in women.\n1 IN 8 WOMEN WILL GET\nBREAST CANCER IN THEIR LIFETIME.\nBLACK WOMEN ARE AT 40% HIGHER RISK OF DYING\nFROM BREAST CANCER THAN WHITE WOMEN.\nThe science is in— fnal recommendation will save more lives."
+        ]
+      },
+      {
+        "heading": "SCREENED FOR BREAST CANCER",
+        "level": 2,
+        "paragraphs": [
+          "EVERY OTHER YEAR,\nSTARTING AT AGE 40.\n19% MORE LIVES COULD"
+        ]
+      },
+      {
+        "heading": "TO SCREEN ALL WOMEN",
+        "level": 2,
+        "paragraphs": [
+          "AT AGE 40.\nMore women in their 40s have been getting breast cancer, with rates increasing about 2%\neach year. By starting to screen all women at age 40, we can save nearly 20% more lives from\nbreast cancer. This new approach has even greater potential beneft for Black women, who\nare much more likely to die from breast cancer.\n—Wanda Nicholson, M.D., M.P.H., M.B.A., USPSTF Chair\nMORE scientifc research is needed to answer outstanding questions:"
+        ]
+      },
+      {
+        "heading": "RACIAL & ETHNIC DISPARITIES",
+        "level": 2,
+        "paragraphs": [
+          "IN BREAST HEALTH?"
+        ]
+      },
+      {
+        "heading": "SCREENING HELP WOMEN WITH",
+        "level": 2,
+        "paragraphs": [
+          "DENSE BREASTS STAY HEALTHY?"
+        ]
+      },
+      {
+        "heading": "AND HARMS OF SCREENING",
+        "level": 2,
+        "paragraphs": [
+          "WOMEN AGE 75 & OLDER?\nLearn more about this fnal recommendation.\nwww.uspreventiveservicestaskforce.org"
         ]
       }
     ]
   },
   "_clean_pass": "2.0.0",
-  "_cleaned_at": "2026-05-03T01:39:06Z",
+  "_cleaned_at": "2026-05-03T05:39:23Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 0,
     "ref_lines_dropped": 0,
-    "paragraphs_before": 1,
-    "paragraphs_after": 1,
-    "chars_before": 1176,
-    "chars_after": 1176
+    "paragraphs_before": 6,
+    "paragraphs_after": 6,
+    "chars_before": 904,
+    "chars_after": 904
   },
-  "tier": 1,
-  "is_embed": false,
   "pdf_url": "/static/assets/C074/breast-cancer-screening-final-rec-infographic.pdf",
   "section_anchors": [
     {
-      "heading": "본문",
+      "heading": "SAVES LIVES",
       "page": 1,
       "source": "heuristic",
-      "match_score": 0.0
+      "match_score": 1.0
+    },
+    {
+      "heading": "SCREENED FOR BREAST CANCER",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0
+    },
+    {
+      "heading": "TO SCREEN ALL WOMEN",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0
+    },
+    {
+      "heading": "RACIAL & ETHNIC DISPARITIES",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0
+    },
+    {
+      "heading": "SCREENING HELP WOMEN WITH",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0
+    },
+    {
+      "heading": "AND HARMS OF SCREENING",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0
     }
-  ]
+  ],
+  "tier": 1,
+  "is_embed": false
 }

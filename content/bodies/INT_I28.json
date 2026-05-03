@@ -1,11 +1,11 @@
 {
   "_status": "ingested-pdf",
-  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
-  "_generated_at": "2026-05-02",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름. (Round 46: clean-bodies v2.0.0 적용됨)",
+  "_generated_at": "2026-05-03",
   "_source_pdf": "iai-2024-all-tables-and-figures-v1.0.pdf",
   "_source_pdf_bytes": 318863,
   "_pages_extracted": 200,
-  "title_ko": "IDSA Intra-abdominal Infections",
+  "title_ko": "복강내 감염 — IDSA Intra-abdominal Infections",
   "title_en": "IDSA Intra-abdominal Infections",
   "publisher": "IDSA (미국감염학회)",
   "version": "2024",
@@ -15,89 +15,87 @@
       "level": 2,
       "paragraphs": [
         "Contents Recommendation: Severity of Illness Scoring Tools ....................................................................... 2\nScoring Systems as Predictors of Mortality in Adults ............................................................. 2\nRecommendation: Diagnostic Imaging for Suspected Acute Appendicitis (Adults) ......................... 4\nSummary of Evidence for Imaging Modalities Compared to Pathology for Diagnosing Acute\nAppendicitis in Adults ............................................................................................................. 4\nRecommendation: Diagnostic Imaging for Suspected Acute Appendicitis (Children) ...................... 6\nSummary of Evidence for Imaging Modalities Compared to Pathology for Diagnosing Acute\nAppendicitis in Children ......................................................................................................... 6\nRecommendation: Diagnostic Imaging for Suspected Acute Appendicitis (Pregnant People) .......... 8\nSummary of Evidence for Imaging Modalities Compared to Pathology for Diagnosing Acute\nAppendicitis in Pregnant People ............................................................................................. 8\nRecommendation: Diagnostic Imaging for Suspected Acute Cholecystitis or Acute Cholangitis\n(Adults) ........................................................................................................................................ 9\nSummary of Evidence for Imaging Modalities Compared to Pathology for Diagnosing Acute\nCholecystitis ........................................................................................................................... 9\nRecommendation: Diagnostic Imaging for Suspected Acute Diverticulitis (Adults) ....................... 10\nSummary of Evidence for Imaging Modalities Compared to Pathology for Diagnosing Acute\nDiverticulitis ......................................................................................................................... 10\nRecommendation: Diagnostic Imaging for Suspected Acute Intra-Abdominal Abscess (Adults) .... 11\nSummary of Evidence for Imaging Modalities Compared to Pathology for Diagnosing Acute\nIntra-Abdominal Abscess in Adults....................................................................................... 11\nRecommendation: Blood Cultures for Known or Suspected Intra-Abdominal Infection (Adults and\nChildren) ................................................................................................................................... 12\nSummary of Evidence for Positive Blood Cultures as Predictors of Mortality and Meaningful\nChange in Therapy ................................................................................................................ 12\nRecommendation: Intra-Abdominal Fluid Cultures for Known or Suspected Intra-Abdominal\nInfection (Adults and Children) ................................................................................................... 15\nSummary of Evidence for Obtaining Intra-Abdominal Cultures in Patients with\nUncomplicated and/or Uncomplicated Intra-Abdominal Infection ...................................... 15",
-        "Recommendation: Severity of Illness Scoring Tools",
-        "Scoring Systems as Predictors of Mortality in Adults",
-        "Scoring system Results No. studies;",
-        "No. participants",
-        "GRADE certainty of evidence",
-        "APACHE II",
-        "OR, Per point: 1.07 95% CI: 1.00, 1.15",
-        "observational studies6-11;",
-        "1,668 participants",
-        "⨁◯◯◯",
-        "VERY LOW",
-        "Hazard ratio (HR), Per point: 1.16",
-        "95% CI: 1.07, 1.26 observational",
-        "study12; participants",
-        "⨁⨁⨁◯",
-        "MODERATE",
+        "Recommendation: Severity of Illness Scoring Tools\nScoring Systems as Predictors of Mortality in Adults\nScoring system Results No. studies;\nNo. GRADE certainty of evidence"
+      ]
+    },
+    {
+      "heading": "APACHE II",
+      "level": 2,
+      "paragraphs": [
+        "OR, Per point: 1.07 95% CI: 1.00, 1.15\nstudies6-11; 1,668\n⨁◯◯◯"
+      ]
+    },
+    {
+      "heading": "VERY LOW",
+      "level": 2,
+      "paragraphs": [
+        "Hazard ratio (HR), Per point: 1.16\n95% CI: 1.07, 1.26 study12;\n⨁⨁⨁◯"
+      ]
+    },
+    {
+      "heading": "MODERATE",
+      "level": 2,
+      "paragraphs": [
         "OR, Score cutoff: Not pooled Score 8+ OR: 12.30",
         "Score 12+ OR: 2.11 Score 19+ OR: 2.86",
-        "Score 21+ OR: 9.50 observational",
-        "studies13-16; participants",
+        "Score 21+ OR: 9.50 studies13-16;",
         "⨁⨁◯◯",
         "LOW",
         "RR, Score cutoff 12+: 31.60 95% CI: 1.80, 554.83",
-        "observational study17;",
-        "participants ⨁⨁◯◯",
-        "LOW",
-        "SAPS II",
-        "OR, Per point: 1.06 95% CI: 1.03, 1.08",
-        "observational studies18-20;",
-        "1,897 participants",
-        "⨁⨁⨁◯",
-        "MODERATE",
-        "OR, Score cutoff 47/48+: 5.00 95% CI: 2.89, 8.65",
-        "observational studies21,22;",
-        "participants ⨁⨁⨁◯",
-        "MODERATE",
-        "SOFA OR, Per point: 1.30 95% CI: 1.21, 1.41",
-        "observational studies19,23-25;",
-        "participants ⨁⨁⨁◯",
-        "MODERATE",
+        "study17; ⨁⨁◯◯",
+        "LOW"
+      ]
+    },
+    {
+      "heading": "SAPS II",
+      "level": 2,
+      "paragraphs": [
+        "OR, Per point: 1.06 95% CI: 1.03, 1.08\nstudies18-20; 1,897\n⨁⨁⨁◯"
+      ]
+    },
+    {
+      "heading": "MODERATE",
+      "level": 2,
+      "paragraphs": [
+        "OR, Score cutoff 47/48+: 5.00 95% CI: 2.89, 8.65\nstudies21,22; ⨁⨁⨁◯",
+        "SOFA OR, Per point: 1.30 95% CI: 1.21, 1.41\nstudies19,23-25; ⨁⨁⨁◯\nMODERATE",
         "HR, Per point: 1.29 95% CI: 1.20, 1.39",
-        "observational studies26,27;",
-        "participants ⨁⨁⨁◯",
+        "studies26,27; ⨁⨁⨁◯",
         "MODERATE",
         "OR, Score cutoff: Not pooled Score 3+ OR: 12.14",
         "Score 4+ OR: 1.20 Score 7+ OR: 8.14",
-        "observational studies16,22,28;",
-        "participants ⨁⨁⨁◯",
+        "studies16,22,28; ⨁⨁⨁◯",
         "MODERATE",
         "HR, Score cutoff 3+: 6.14 95% CI: 1.40, 26.93",
-        "observational study29;",
-        "participants ⨁⨁◯◯",
+        "study29; ⨁⨁◯◯",
         "LOW",
         "ASA",
         "OR, Per point: 1.76 95% CI: 0.92, 3.40",
-        "observational studies24,25,30;",
-        "3,129 participants",
+        "studies24,25,30; 3,129",
         "⨁⨁◯◯",
         "LOW",
         "OR, Score cutoff: Not pooled Score 3+ OR: 2.75",
         "Score 4 OR: 5.75 Score 4 OR: 7.86",
-        "observational studies10,31,32;",
-        "participants ⨁⨁⨁◯",
+        "studies10,31,32; ⨁⨁⨁◯",
         "MODERATE",
         "RR, Score cutoff 3+: 21.5 95% CI: 3.10, 149.12",
-        "observational study17;",
-        "participants ⨁⨁⨁◯",
+        "study17; ⨁⨁⨁◯",
         "MODERATE",
         "WSES OR, Per point: 1.78 95% CI: 1.73, 1.84",
-        "observational studies5,33;",
-        "4,633 participants",
+        "studies5,33; 4,633",
         "⨁⨁◯◯",
         "LOW",
         "Recommendation: Diagnostic Imaging for Suspected\nAcute Appendicitis (Adults) Summary of Evidence for Imaging Modalities Compared to Pathology for Diagnosing Acute\nAppendicitis in Adults Imaging Populati\non No. studies; No.\npatients Sensitivity\nmedian (range)\nNo. studies; No. patients\nSpecificity median\n(range) Initial\nUSdefinitive results\nonly* Adults\nwith suspecte\nd appendic\nitis 7 observational\nstudies18,24,46,49,54,58,71; 792 patients\n0.99 (0.87- 1.00)\n(Supplemen tary Figure\n2) 7 observational\nstudies18,24,46,49,54,58,7 1;\n792 patients 0.95 (0.54-\n1.00) (Supplemen\ntary Figure 2)\nInitial US- all\nresults, including\nequivoca l\nAdults with\nsuspecte d\nappendic itis\n12 observational studies18,24,27,31,33,35,45,46,54,\n58,59,71; 2,454 patients\n0.68 (0.44- 0.88)\n(Supplemen tary Figure\n2) 12 observational\nstudies18,24,27,31,33, 35,45,46,54,58,59,71;\n2,454 patients 0.96 (0.25-\n1.00) (Supplemen\ntary Figure 2)\nInitial CT*\nAdults with\nsuspecte d\nappendic itis\n28 observational studies9,12,16,18,21,22,25,30,34,3\n6-40,43,46,47,51- 53,57,59,60,63,68,72-74;\n12,077 patients 0.97 (0.83-\n1.00) (Supplemen\ntary Figure 3)\n27 observational studies9,12,16,18,21,22,25,\n34,36-39,43,46,47,51- 53,57,59,60,63,68,72-74,76;\n12,047 patients 0.94 (0.64-\n1.00) (Supplemen\ntary Figure 3)\nInitial\nMRI\nAdults with\nsuspecte d\nappendic itis\n5 observational studies14,19,26,28,45;\n527 patients 0.96 (0.85-\n0.97) (Supplemen\ntary Figure 4)\n5 observational studies14,19,26,28,45;\n527 patients 0.97 (0.89-\n1.00) (Supplemen\ntary Figure 4)\nSubsequ ent USdefinitive\nresults only\nAdults with\nsuspecte d\nappendic itis\n1 observational study77; 190 patients\n0.98 (Supplemen\ntary Figure 5)\n1 observational study77;\n190 patients 0.97\n(Supplemen tary Figure\n5) Subsequ\nent USall results,\nAdults with\nsuspecte d\n2 observational studies65,77;\n364 patients 0.84 (0.77-\n0.90) (Supplemen\n2 observational studies65,77;\n364 patients 0.91 (0.83-\n0.98) (Supplemen",
         "including equivoca\nl appendic\nitis tary Figure\n5) tary Figure\n5) Subsequ\nent CT Adults\nwith suspecte\nd appendic\nitis 9 observational\nstudies12,18,32,41,46,50,54,66,75\n; 1,329 patients\n0.97 (0.80- 1.00)\n(Supplemen tary Figure\n6) 9 observational\nstudies12,18,32,41,46,50,5 4,66,75;\n1,329 patients 0.97 (0.84-\n1.00) (Supplemen\ntary Figure 6)\nSubsequ ent MRI\nAdults with\nsuspecte d\nappendic itis\nNo studies found No studies found\n*One additional study78 performed a head-to-head comparison of US and CT in adults presenting to the ED with\nabdominal pain. For the 284 diagnosed with appendicitis, US (definitive results only) and CT yielded sensitivities of\n76% and 94%, respectively, and specificities of 95% and 95%, respectively.",
-        "Recommendation: Diagnostic Imaging for Suspected\nAcute Appendicitis (Children) Summary of Evidence for Imaging Modalities Compared to Pathology for Diagnosing Acute\nAppendicitis in Children Imaging Populatio\nn No. studies; No.\npatients Sensitivity\nmedian (range) No. studies; No.\npatients Specificity\nmedian (range) Initial USdefinitive\nresults only Child",
+        "Recommendation: Diagnostic Imaging for Suspected\nAcute Appendicitis (Children) Summary of Evidence for Imaging Modalities Compared to Pathology for Diagnosing Acute\nAppendicitis in Children Imaging Populatio\nn No. studies; No.\npatients Sensitivity\nmedian (range) No. studies; No.\npatients Specificity\nmedian (range) Initial USdefinitive\nresults only Children\nwith suspected\nappendicit is\n15 observational studies5,9,12,15,17,25,28,\n36, 37,39,47,50,55,57,59,61; 11,825 patients\n0.99 (0.84-1.00) (Supplementary\nFigure 7) 15 observational\nstudies5,9,12,15,17,25,28,36 ,37,39,47,50,55,57,59,61;\n11,825 patients 0.96 (0.71-0.98)\n(Supplementary\nFigure 7) Initial USall results,\nincluding equivocal\nChildren with\nsuspected appendicit\nis 22 observational\nstudies5,7,9,10,12,15,22,2 5,28,36,37,39,41,44,46,47,49,5\n0,55-57,59; 16,252 patients\n0.82 (0.56-1.00) (Supplementary\nFigure 7) 22 observational\nstudies5,7,9,10,12,15,22,25, 28,36,37,39,41,44,46,47,49,50,5\n5-57,59; 16,252 patients\n0.94 (0.17-0.99) (Supplementary\nFigure 7) Initial CT\nChildren with\nsuspected appendicit\nis 3 observational\nstudies6,49,60; 393 patients\n0.96 (0.91-0.98) (Supplementary\nFigure 8 3 observational\nstudies6,49,60; 393 patients\n0.96 (0.87-1.00) (Supplementary\nFigure 8 Initial MRI\nChildren with\nsuspected appendicit\nis 11 observational\nstudies11,18,25,27,30,33,3 5,42,43,48,56,61;\n2,799 patients 0.98 (0.92-1.00)\n(Supplementary\nFigure 9) 11 observational\nstudies11,18,25,27,30,33,35, 42,43,48,56,61;\n2,799 patients 0.97 (0.89-1.00)\n(Supplementary\nFigure 9) Subsequen\nt USdefinitive results only\nChildren with\nsuspected appendicit\nis 2 observational\nstudies5,51; 39 patients\n1.00 (1.00-1.00) (Supplementary\nFigure 10) 2 observational\nstudies4,50; 39 patients\n0.96 (0.91-1.00) (Supplementary\nFigure 10) Subsequen\nt US- all results,\nincluding equivocal\nChildren with\nsuspected appendicit\nis 3 observational\nstudies 5, 51, 52; 148 patients\n0.83 (0.71-0.98) (Supplementary\nFigure 10) 3 observational\nstudies 5, 51, 52; 148 patients\n0.96 (0.96-1.00) (Supplementary\nFigure 10) Subsequen\nt CT Children\nwith suspected\nappendicit is\n6 observational studies 19, 26, 34, 52, 54,\n59, 61; 908 patients\n0.98 (0.86-1.00) (Supplementary\nFigure 11) 6 observational\nstudies 19, 26, 34, 52, 54, 59, 61;\n908 patients 0.98 (0.94-1.00)\n(Supplementary\nFigure 11)",
+        "Subsequen t MRI\nChildren with\nsuspected appendicit\nis 14 observational\nstudies 8, 13, 14, 16, 17, 19, 23, 24, 26, 32, 38, 40, 56,\n58; 1,971 patients\n0.95 (0.84-1.00) (Supplementary\nFigure 12) 14 observational\nstudies 8, 13, 14, 16, 17, 19,\n23, 24, 26, 32, 38, 40, 56, 58;\n1,971 patients 0.97 (0.88-1.00)\n(Supplementary\nFigure 12) *For all studies, change in antimicrobial therapy means a change to a different antimicrobial based on culture susceptibility\nresults.",
+        "Recommendation: Diagnostic Imaging for Suspected\nAcute Appendicitis (Pregnant People)\nSummary of Evidence for Imaging Modalities Compared to Pathology for Diagnosing Acute\nAppendicitis in Pregnant People\nImaging Populatio n\nNo. studies; No. patients\nSensitivity median\n(range) No. studies;\nNo. patients Specificity\nmedian (range)\nInitial USdefinitive results\nonly Pregnant\npeople with\nsuspected appendicit\nis 2 observational\nstudies18,19; 11 patients\n1.00 (1.00- 1.00)\n(Supplement ary Figure 13)\n2 observational studies18,19;\n11 patients 0.92 (0.83-\n1.00) (Supplement\nary Figure 13) Initial USall results,\nincluding equivocal\nPregnant people\nwith suspected\nappendicit is\n3 observational studies7,18,19;\n579 patients 0.26 (0.18-\n0.29) (Supplement\nary Figure 13) 3 observational\nstudies7,18,19; 579 patients\n1.00 (0.99- 1.00)\n(Supplement ary Figure 13)\nInitial MRI Pregnant\npeople with\nsuspected appendicit\nis 11 observational\nstudies6,8,11,12,14,22,24,26,28,\n29,31; 1,512 patients\n0.93 (0.18- 1.00)\n(Supplement ary Figure 14)\n11 observational studies6,8,11,\n12,14,22,24,26,28,29,31; 1,512 patients\n0.96 (0.54- 1.00)\n(Supplement ary Figure 14)\nSubseque nt US\nPregnant people\nwith suspected\nappendicit is\nNo studies found No studies found\nSubseque nt MRI\nPregnant people\nwith suspected\nappendicit is\n7 observational studies7,8,13,18,20,21,25;\n479 patients 1.00 (1.00-\n1.00) (Supplement\nary Figure 15) 7 observational\nstudies7,8,13,18,20,21 ,25;\n479 patients 0.98 (0.94-\n1.00) (Supplement\nary Figure 15)",
+        "Recommendation: Diagnostic Imaging for Suspected\nAcute Cholecystitis or Acute Cholangitis (Adults)\nSummary of Evidence for Imagi",
         "…(생략)"
       ]
     }
   ],
   "references_external": [],
-  "tier": 1,
-  "is_embed": false,
   "_raw": {
     "sections": [
       {
@@ -107,28 +105,75 @@
           "1",
           "Contents\nRecommendation: Severity of Illness Scoring Tools ....................................................................... 2\nScoring Systems as Predictors of Mortality in Adults ............................................................. 2\nRecommendation: Diagnostic Imaging for Suspected Acute Appendicitis (Adults) ......................... 4\nSummary of Evidence for Imaging Modalities Compared to Pathology for Diagnosing Acute\nAppendicitis in Adults ............................................................................................................. 4\nRecommendation: Diagnostic Imaging for Suspected Acute Appendicitis (Children) ...................... 6\nSummary of Evidence for Imaging Modalities Compared to Pathology for Diagnosing Acute\nAppendicitis in Children ......................................................................................................... 6\nRecommendation: Diagnostic Imaging for Suspected Acute Appendicitis (Pregnant People) .......... 8\nSummary of Evidence for Imaging Modalities Compared to Pathology for Diagnosing Acute\nAppendicitis in Pregnant People ............................................................................................. 8\nRecommendation: Diagnostic Imaging for Suspected Acute Cholecystitis or Acute Cholangitis\n(Adults) ........................................................................................................................................ 9\nSummary of Evidence for Imaging Modalities Compared to Pathology for Diagnosing Acute\nCholecystitis ........................................................................................................................... 9\nRecommendation: Diagnostic Imaging for Suspected Acute Diverticulitis (Adults) ....................... 10\nSummary of Evidence for Imaging Modalities Compared to Pathology for Diagnosing Acute\nDiverticulitis ......................................................................................................................... 10\nRecommendation: Diagnostic Imaging for Suspected Acute Intra-Abdominal Abscess (Adults) .... 11\nSummary of Evidence for Imaging Modalities Compared to Pathology for Diagnosing Acute\nIntra-Abdominal Abscess in Adults....................................................................................... 11\nRecommendation: Blood Cultures for Known or Suspected Intra-Abdominal Infection (Adults and\nChildren) ................................................................................................................................... 12\nSummary of Evidence for Positive Blood Cultures as Predictors of Mortality and Meaningful\nChange in Therapy ................................................................................................................ 12\nRecommendation: Intra-Abdominal Fluid Cultures for Known or Suspected Intra-Abdominal\nInfection (Adults and Children) ................................................................................................... 15\nSummary of Evidence for Obtaining Intra-Abdominal Cultures in Patients with\nUncomplicated and/or Uncomplicated Intra-Abdominal Infection ...................................... 15",
           "2",
-          "Recommendation: Severity of Illness Scoring Tools\nScoring Systems as Predictors of Mortality in Adults\nScoring system Results\nNo. studies;\nNo.\nparticipants\nGRADE certainty of evidence\nAPACHE II\nOR, Per point: 1.07\n95% CI: 1.00, 1.15\n6\nobservational\nstudies6-11;\n1,668\nparticipants\n⨁◯◯◯\nVERY LOW\nHazard ratio (HR), Per point: 1.16\n95% CI: 1.07, 1.26\n1\nobservational\nstudy12;\n103\nparticipants\n⨁⨁⨁◯\nMODERATE\nOR, Score cutoff: Not pooled\nScore 8+ OR: 12.30\nScore 12+ OR: 2.11\nScore 19+ OR: 2.86\nScore 21+ OR: 9.50\n4\nobservational\nstudies13-16;\n811\nparticipants\n⨁⨁◯◯\nLOW\nRR, Score cutoff 12+: 31.60\n95% CI: 1.80, 554.83\n1\nobservational\nstudy17;\n117\nparticipants\n⨁⨁◯◯\nLOW\nSAPS II\nOR, Per point: 1.06\n95% CI: 1.03, 1.08\n3\nobservational\nstudies18-20;\n1,897\nparticipants\n⨁⨁⨁◯\nMODERATE\nOR, Score cutoff 47/48+: 5.00\n95% CI: 2.89, 8.65\n2\nobservational\nstudies21,22;\n464\nparticipants\n⨁⨁⨁◯\nMODERATE\nSOFA OR, Per point: 1.30\n95% CI: 1.21, 1.41\n4\nobservational\nstudies19,23-25;\n872\nparticipants\n⨁⨁⨁◯\nMODERATE\n3",
+          "Recommendation: Severity of Illness Scoring Tools\nScoring Systems as Predictors of Mortality in Adults\nScoring system Results\nNo. studies;\nNo.\nparticipants\nGRADE certainty of evidence"
+        ]
+      },
+      {
+        "heading": "APACHE II",
+        "level": 2,
+        "paragraphs": [
+          "OR, Per point: 1.07\n95% CI: 1.00, 1.15\n6\nobservational\nstudies6-11;\n1,668\nparticipants\n⨁◯◯◯"
+        ]
+      },
+      {
+        "heading": "VERY LOW",
+        "level": 2,
+        "paragraphs": [
+          "Hazard ratio (HR), Per point: 1.16\n95% CI: 1.07, 1.26\n1\nobservational\nstudy12;\n103\nparticipants\n⨁⨁⨁◯"
+        ]
+      },
+      {
+        "heading": "MODERATE",
+        "level": 2,
+        "paragraphs": [
+          "OR, Score cutoff: Not pooled\nScore 8+ OR: 12.30\nScore 12+ OR: 2.11\nScore 19+ OR: 2.86\nScore 21+ OR: 9.50\n4\nobservational\nstudies13-16;\n811\nparticipants\n⨁⨁◯◯\nLOW\nRR, Score cutoff 12+: 31.60\n95% CI: 1.80, 554.83\n1\nobservational\nstudy17;\n117\nparticipants\n⨁⨁◯◯\nLOW"
+        ]
+      },
+      {
+        "heading": "SAPS II",
+        "level": 2,
+        "paragraphs": [
+          "OR, Per point: 1.06\n95% CI: 1.03, 1.08\n3\nobservational\nstudies18-20;\n1,897\nparticipants\n⨁⨁⨁◯"
+        ]
+      },
+      {
+        "heading": "MODERATE",
+        "level": 2,
+        "paragraphs": [
+          "OR, Score cutoff 47/48+: 5.00\n95% CI: 2.89, 8.65\n2\nobservational\nstudies21,22;\n464\nparticipants\n⨁⨁⨁◯"
+        ]
+      },
+      {
+        "heading": "MODERATE",
+        "level": 2,
+        "paragraphs": [
+          "SOFA OR, Per point: 1.30\n95% CI: 1.21, 1.41\n4\nobservational\nstudies19,23-25;\n872\nparticipants\n⨁⨁⨁◯\nMODERATE\n3",
           "HR, Per point: 1.29\n95% CI: 1.20, 1.39\n2\nobservational\nstudies26,27;\n787\nparticipants\n⨁⨁⨁◯\nMODERATE\nOR, Score cutoff: Not pooled\nScore 3+ OR: 12.14\nScore 4+ OR: 1.20\nScore 7+ OR: 8.14\n3\nobservational\nstudies16,22,28;\n653\nparticipants\n⨁⨁⨁◯\nMODERATE\nHR, Score cutoff 3+: 6.14\n95% CI: 1.40, 26.93\n1\nobservational\nstudy29;\n205\nparticipants\n⨁⨁◯◯\nLOW\nASA\nOR, Per point: 1.76\n95% CI: 0.92, 3.40\n3\nobservational\nstudies24,25,30;\n3,129\nparticipants\n⨁⨁◯◯\nLOW\nOR, Score cutoff: Not pooled\nScore 3+ OR: 2.75\nScore 4 OR: 5.75\nScore 4 OR: 7.86\n3\nobservational\nstudies10,31,32;\n507\nparticipants\n⨁⨁⨁◯\nMODERATE\nRR, Score cutoff 3+: 21.5\n95% CI: 3.10, 149.12\n1\nobservational\nstudy17;\n117\nparticipants\n⨁⨁⨁◯\nMODERATE\nWSES OR, Per point: 1.78\n95% CI: 1.73, 1.84\n2\nobservational\nstudies5,33;\n4,633\nparticipants\n⨁⨁◯◯\nLOW",
           "4",
           "Recommendation: Diagnostic Imaging for Suspected\nAcute Appendicitis (Adults)\nSummary of Evidence for Imaging Modalities Compared to Pathology for Diagnosing Acute\nAppendicitis in Adults\nImaging Populati\non\nNo. studies; No.\npatients\nSensitivity\nmedian\n(range)\nNo. studies; No.\npatients\nSpecificity\nmedian\n(range)\nInitial\nUS-\ndefinitive\nresults\nonly*\nAdults\nwith\nsuspecte\nd\nappendic\nitis\n7 observational\nstudies18,24,46,49,54,58,71;\n792 patients\n0.99 (0.87-\n1.00)\n(Supplemen\ntary Figure\n2)\n7 observational\nstudies18,24,46,49,54,58,7\n1;\n792 patients\n0.95 (0.54-\n1.00)\n(Supplemen\ntary Figure\n2)\nInitial\nUS- all\nresults,\nincluding\nequivoca\nl\nAdults\nwith\nsuspecte\nd\nappendic\nitis\n12 observational\nstudies18,24,27,31,33,35,45,46,54,\n58,59,71;\n2,454 patients\n0.68 (0.44-\n0.88)\n(Supplemen\ntary Figure\n2)\n12 observational\nstudies18,24,27,31,33,\n35,45,46,54,58,59,71;\n2,454 patients\n0.96 (0.25-\n1.00)\n(Supplemen\ntary Figure\n2)\nInitial\nCT*\nAdults\nwith\nsuspecte\nd\nappendic\nitis\n28 observational\nstudies9,12,16,18,21,22,25,30,34,3\n6-40,43,46,47,51-\n53,57,59,60,63,68,72-74;\n12,077 patients\n0.97 (0.83-\n1.00)\n(Supplemen\ntary Figure\n3)\n27 observational\nstudies9,12,16,18,21,22,25,\n34,36-39,43,46,47,51-\n53,57,59,60,63,68,72-74,76;\n12,047 patients\n0.94 (0.64-\n1.00)\n(Supplemen\ntary Figure\n3)\nInitial\nMRI\nAdults\nwith\nsuspecte\nd\nappendic\nitis\n5 observational\nstudies14,19,26,28,45;\n527 patients\n0.96 (0.85-\n0.97)\n(Supplemen\ntary Figure\n4)\n5 observational\nstudies14,19,26,28,45;\n527 patients\n0.97 (0.89-\n1.00)\n(Supplemen\ntary Figure\n4)\nSubsequ\nent US-\ndefinitive\nresults\nonly\nAdults\nwith\nsuspecte\nd\nappendic\nitis\n1 observational study77;\n190 patients\n0.98\n(Supplemen\ntary Figure\n5)\n1 observational\nstudy77;\n190 patients\n0.97\n(Supplemen\ntary Figure\n5)\nSubsequ\nent US-\nall\nresults,\nAdults\nwith\nsuspecte\nd\n2 observational\nstudies65,77;\n364 patients\n0.84 (0.77-\n0.90)\n(Supplemen\n2 observational\nstudies65,77;\n364 patients\n0.91 (0.83-\n0.98)\n(Supplemen\n5",
           "including\nequivoca\nl\nappendic\nitis\ntary Figure\n5)\ntary Figure\n5)\nSubsequ\nent CT\nAdults\nwith\nsuspecte\nd\nappendic\nitis\n9 observational\nstudies12,18,32,41,46,50,54,66,75\n;\n1,329 patients\n0.97 (0.80-\n1.00)\n(Supplemen\ntary Figure\n6)\n9 observational\nstudies12,18,32,41,46,50,5\n4,66,75;\n1,329 patients\n0.97 (0.84-\n1.00)\n(Supplemen\ntary Figure\n6)\nSubsequ\nent MRI\nAdults\nwith\nsuspecte\nd\nappendic\nitis\nNo studies found No studies found\n*One additional study78 performed a head-to-head comparison of US and CT in adults presenting to the ED with\nabdominal pain. For the 284 diagnosed with appendicitis, US (definitive results only) and CT yielded sensitivities of\n76% and 94%, respectively, and specificities of 95% and 95%, respectively.",
           "6",
-          "Recommendation: Diagnostic Imaging for Suspected\nAcute Appendicitis (Children)\nSummary of Evidence for Imaging Modalities Compared to Pathology for Diagnosing Acute\nAppendicitis in Children\nImaging Populatio\nn\nNo. studies; No.\npatients\nSensitivity\nmedian (range)\nNo. studies; No.\npatients\nSpecificity\nmedian (range)\nInitial US-\ndefinitive\nresults only\nChild",
+          "Recommendation: Diagnostic Imaging for Suspected\nAcute Appendicitis (Children)\nSummary of Evidence for Imaging Modalities Compared to Pathology for Diagnosing Acute\nAppendicitis in Children\nImaging Populatio\nn\nNo. studies; No.\npatients\nSensitivity\nmedian (range)\nNo. studies; No.\npatients\nSpecificity\nmedian (range)\nInitial US-\ndefinitive\nresults only\nChildren\nwith\nsuspected\nappendicit\nis\n15 observational\nstudies5,9,12,15,17,25,28,\n36, 37,39,47,50,55,57,59,61;\n11,825 patients\n0.99 (0.84-1.00)\n(Supplementary\nFigure 7)\n15 observational\nstudies5,9,12,15,17,25,28,36\n,37,39,47,50,55,57,59,61;\n11,825 patients\n0.96 (0.71-0.98)\n(Supplementary\nFigure 7)\nInitial US-\nall results,\nincluding\nequivocal\nChildren\nwith\nsuspected\nappendicit\nis\n22 observational\nstudies5,7,9,10,12,15,22,2\n5,28,36,37,39,41,44,46,47,49,5\n0,55-57,59;\n16,252 patients\n0.82 (0.56-1.00)\n(Supplementary\nFigure 7)\n22 observational\nstudies5,7,9,10,12,15,22,25,\n28,36,37,39,41,44,46,47,49,50,5\n5-57,59;\n16,252 patients\n0.94 (0.17-0.99)\n(Supplementary\nFigure 7)\nInitial CT\nChildren\nwith\nsuspected\nappendicit\nis\n3 observational\nstudies6,49,60;\n393 patients\n0.96 (0.91-0.98)\n(Supplementary\nFigure 8\n3 observational\nstudies6,49,60;\n393 patients\n0.96 (0.87-1.00)\n(Supplementary\nFigure 8\nInitial MRI\nChildren\nwith\nsuspected\nappendicit\nis\n11 observational\nstudies11,18,25,27,30,33,3\n5,42,43,48,56,61;\n2,799 patients\n0.98 (0.92-1.00)\n(Supplementary\nFigure 9)\n11 observational\nstudies11,18,25,27,30,33,35,\n42,43,48,56,61;\n2,799 patients\n0.97 (0.89-1.00)\n(Supplementary\nFigure 9)\nSubsequen\nt US-\ndefinitive\nresults only\nChildren\nwith\nsuspected\nappendicit\nis\n2 observational\nstudies5,51;\n39 patients\n1.00 (1.00-1.00)\n(Supplementary\nFigure 10)\n2 observational\nstudies4,50;\n39 patients\n0.96 (0.91-1.00)\n(Supplementary\nFigure 10)\nSubsequen\nt US- all\nresults,\nincluding\nequivocal\nChildren\nwith\nsuspected\nappendicit\nis\n3 observational\nstudies 5, 51, 52;\n148 patients\n0.83 (0.71-0.98)\n(Supplementary\nFigure 10)\n3 observational\nstudies 5, 51, 52;\n148 patients\n0.96 (0.96-1.00)\n(Supplementary\nFigure 10)\nSubsequen\nt CT\nChildren\nwith\nsuspected\nappendicit\nis\n6 observational\nstudies 19, 26, 34, 52, 54,\n59, 61;\n908 patients\n0.98 (0.86-1.00)\n(Supplementary\nFigure 11)\n6 observational\nstudies 19, 26, 34, 52, 54,\n59, 61;\n908 patients\n0.98 (0.94-1.00)\n(Supplementary\nFigure 11)\n7",
+          "Subsequen\nt MRI\nChildren\nwith\nsuspected\nappendicit\nis\n14 observational\nstudies 8, 13, 14, 16, 17,\n19, 23, 24, 26, 32, 38, 40, 56,\n58;\n1,971 patients\n0.95 (0.84-1.00)\n(Supplementary\nFigure 12)\n14 observational\nstudies 8, 13, 14, 16, 17, 19,\n23, 24, 26, 32, 38, 40, 56, 58;\n1,971 patients\n0.97 (0.88-1.00)\n(Supplementary\nFigure 12)\n*For all studies, change in antimicrobial therapy means a change to a different antimicrobial based on culture susceptibility\nresults.",
+          "8",
+          "Recommendation: Diagnostic Imaging for Suspected\nAcute Appendicitis (Pregnant People)\nSummary of Evidence for Imaging Modalities Compared to Pathology for Diagnosing Acute\nAppendicitis in Pregnant People\nImaging Populatio\nn\nNo. studies; No.\npatients\nSensitivity\nmedian\n(range)\nNo. studies;\nNo. patients\nSpecificity\nmedian\n(range)\nInitial US-\ndefinitive\nresults\nonly\nPregnant\npeople\nwith\nsuspected\nappendicit\nis\n2 observational\nstudies18,19;\n11 patients\n1.00 (1.00-\n1.00)\n(Supplement\nary Figure 13)\n2 observational\nstudies18,19;\n11 patients\n0.92 (0.83-\n1.00)\n(Supplement\nary Figure 13)\nInitial US-\nall results,\nincluding\nequivocal\nPregnant\npeople\nwith\nsuspected\nappendicit\nis\n3 observational\nstudies7,18,19;\n579 patients\n0.26 (0.18-\n0.29)\n(Supplement\nary Figure 13)\n3 observational\nstudies7,18,19;\n579 patients\n1.00 (0.99-\n1.00)\n(Supplement\nary Figure 13)\nInitial MRI\nPregnant\npeople\nwith\nsuspected\nappendicit\nis\n11 observational\nstudies6,8,11,12,14,22,24,26,28,\n29,31;\n1,512 patients\n0.93 (0.18-\n1.00)\n(Supplement\nary Figure 14)\n11 observational\nstudies6,8,11,\n12,14,22,24,26,28,29,31;\n1,512 patients\n0.96 (0.54-\n1.00)\n(Supplement\nary Figure 14)\nSubseque\nnt US\nPregnant\npeople\nwith\nsuspected\nappendicit\nis\nNo studies found No studies found\nSubseque\nnt MRI\nPregnant\npeople\nwith\nsuspected\nappendicit\nis\n7 observational\nstudies7,8,13,18,20,21,25;\n479 patients\n1.00 (1.00-\n1.00)\n(Supplement\nary Figure 15)\n7 observational\nstudies7,8,13,18,20,21\n,25;\n479 patients\n0.98 (0.94-\n1.00)\n(Supplement\nary Figure 15)",
+          "9",
+          "Recommendation: Diagnostic Imaging for Suspected\nAcute Cholecystitis or Acute Cholangitis (Adults)\nSummary of Evidence for Imagi",
           "…(생략)"
         ]
       }
     ]
   },
   "_clean_pass": "2.0.0",
-  "_cleaned_at": "2026-05-03T01:39:06Z",
+  "_cleaned_at": "2026-05-03T05:40:11Z",
   "_clean_stats": {
-    "hyphens_joined": 4,
-    "boilerplate_stripped": 0,
+    "hyphens_joined": 8,
+    "boilerplate_stripped": 29,
     "ref_lines_dropped": 0,
-    "paragraphs_before": 11,
-    "paragraphs_after": 78,
-    "chars_before": 7987,
-    "chars_after": 7832
+    "paragraphs_before": 22,
+    "paragraphs_after": 48,
+    "chars_before": 11985,
+    "chars_after": 11466
   },
   "pdf_url": "/static/assets/INT_I28/iai-2024-all-tables-and-figures-v1.0.pdf",
   "section_anchors": [
@@ -137,6 +182,38 @@
       "page": 1,
       "source": "heuristic",
       "match_score": 0.0
+    },
+    {
+      "heading": "APACHE II",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0
+    },
+    {
+      "heading": "VERY LOW",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0
+    },
+    {
+      "heading": "MODERATE",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0
+    },
+    {
+      "heading": "SAPS II",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0
+    },
+    {
+      "heading": "MODERATE",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0
     }
-  ]
+  ],
+  "tier": 1,
+  "is_embed": false
 }

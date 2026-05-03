@@ -104,5 +104,35 @@
       "page": 3,
       "source": "manual"
     }
+  ],
+  "recommendations": [
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "STRONG Recommendation (\"The panel recommends.",
+      "section": "VTE diagnosis",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "CONDITIONAL Recommendation (\"The panel suggests.",
+      "section": "VTE diagnosis",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "thromboprophylaxis rather than no thromboprophylaxis (conditional recommendation",
+      "section": "VTE diagnosis",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "(Conditional recommendation based on very low certainty arising from the evidence",
+      "section": "VTE diagnosis",
+      "page": null
+    }
   ]
 }

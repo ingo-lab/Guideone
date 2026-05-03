@@ -5,44 +5,44 @@
 ## Summary
 
 - Bodies audited: **99**
-- Total anchors: **709**
-- Overall average score: **0.318** (1.0 = exact, 0.5 = partial, 0.0 = miss)
-- Perfect (1.0): 583 (82.2%)
-- Miss (0.0): 116 (16.4%)
+- Total anchors: **1136**
+- Overall average score: **0.639** (1.0 = exact, 0.5 = partial, 0.0 = miss)
+- Perfect (1.0): 1005 (88.5%)
+- Miss (0.0): 113 (9.9%)
 
 ## Per-region average
 
 | region | bodies | avg score |
 |---|---:|---:|
-| eu | 5 | 0.000 |
-| us | 40 | 0.189 |
-| global | 18 | 0.392 |
-| kr | 36 | 0.469 |
+| eu | 5 | 0.233 |
+| kr | 36 | 0.621 |
+| us | 40 | 0.653 |
+| global | 18 | 0.758 |
 
 ## Top 20 manual-override candidates (worst first)
 
 | rank | id | title | anchors | avg | miss | publisher |
 |---:|---|---|---:|---:|---:|---|
-| 1 | `C06` | 심방세동 진료지침 | 2 | 0.00 | 2 | 대한부정맥학회 |
-| 2 | `INT_E10` | KDIGO 2012 AKI | 2 | 0.00 | 2 | KDIGO (국제신장학회) |
-| 3 | `INT_E15` | KDIGO 2013 Lipids in CKD | 2 | 0.00 | 2 | KDIGO (국제신장학회) |
-| 4 | `INT_E16` | KDIGO 2018 HCV in CKD | 2 | 0.00 | 2 | KDIGO (국제신장학회) |
-| 5 | `INT_E18` | KDIGO 2020 Transplant Candidate Eval | 2 | 0.00 | 2 | KDIGO (국제신장학회) |
-| 6 | `INT_E19` | KDIGO 2009 Transplant Recipient Care | 2 | 0.00 | 2 | KDIGO (국제신장학회) |
-| 7 | `INT_ESC05` | 정맥혈전색전증 — 2019 ESC Pulmonary Embolism Gu… | 2 | 0.00 | 2 | ESC (유럽심장학회) |
-| 8 | `INT_ESC06` | 이상지질혈증 — 2019 ESC/EAS Dyslipidaemia Guid… | 2 | 0.00 | 2 | ESC (유럽심장학회) |
-| 9 | `INT_ESC08` | 상심실성 빈맥 — 2019 ESC Supraventricular Tach… | 2 | 0.00 | 2 | ESC (유럽심장학회) |
-| 10 | `INT_KDIGO02` | 만성신장병 — KDIGO 2026 Anemia in CKD | 2 | 0.00 | 2 | KDIGO |
-| 11 | `INT_W06` | WHO mhGAP 정신건강 가이드 v2.0 | 2 | 0.00 | 2 | WHO (세계보건기구) |
-| 12 | `KR_GI18` | 2024 위암 진료 가이드라인 (다학제) | 2 | 0.00 | 2 | 대한위암학회 |
-| 13 | `C050` | 검사 및 시술을 위한 진정 진료지침 | 1 | 0.00 | 1 | 대한마취통증의학회 |
-| 14 | `C071` | 성인 고혈압 선별 검사 | 1 | 0.00 | 1 | 미국 예방서비스 태스크포스 |
-| 15 | `C072` | 대장암 선별 검사 (45–75세) | 1 | 0.00 | 1 | 미국 예방서비스 태스크포스 |
-| 16 | `C074` | 유방암 선별 검사 (40–74세 격년 매모그라피) | 1 | 0.00 | 1 | 미국 예방서비스 태스크포스 |
-| 17 | `C075` | 자궁경부암 선별 검사 | 1 | 0.00 | 1 | 미국 예방서비스 태스크포스 |
-| 18 | `C076` | 전당뇨 및 제2형 당뇨 선별 (35–70세) | 1 | 0.00 | 1 | 미국 예방서비스 태스크포스 |
-| 19 | `C077` | 심혈관질환 1차 예방 스타틴 사용 | 1 | 0.00 | 1 | 미국 예방서비스 태스크포스 |
-| 20 | `C078` | 성인 우울증 선별 | 1 | 0.00 | 1 | 미국 예방서비스 태스크포스 |
+| 1 | `INT_ESC05` | 정맥혈전색전증 — 2019 ESC Pulmonary Embolism Gu… | 2 | 0.00 | 2 | ESC (유럽심장학회) |
+| 2 | `INT_ESC06` | 이상지질혈증 — 2019 ESC/EAS Dyslipidaemia Guid… | 2 | 0.00 | 2 | ESC (유럽심장학회) |
+| 3 | `INT_ESC08` | 상심실성 빈맥 — 2019 ESC Supraventricular Tach… | 2 | 0.00 | 2 | ESC (유럽심장학회) |
+| 4 | `INT_W06` | WHO mhGAP 정신건강 가이드 v2.0 | 2 | 0.00 | 2 | WHO (세계보건기구) |
+| 5 | `C050` | 검사 및 시술을 위한 진정 진료지침 | 1 | 0.00 | 1 | 대한마취통증의학회 |
+| 6 | `INT_I06` | 요로감염 — IDSA Complicated UTI | 1 | 0.00 | 1 | IDSA (미국감염학회) |
+| 7 | `INT_I15` | 히스토플라스마증 — IDSA Histoplasmosis | 1 | 0.00 | 1 | IDSA (미국감염학회) |
+| 8 | `INT_I18` | 라임병 — IDSA Lyme Disease | 1 | 0.00 | 1 | IDSA (미국감염학회) |
+| 9 | `INT_R02` | 2022 ATS/ERS 특발성 폐섬유화증 | 1 | 0.00 | 1 | ATS/ERS (미·유럽) |
+| 10 | `INT_W02` | WHO HIV 통합 가이드라인 2021 | 1 | 0.00 | 1 | WHO (세계보건기구) |
+| 11 | `INT_W05` | WHO AWaRe 항생제 핸드북 | 1 | 0.00 | 1 | WHO (세계보건기구) |
+| 12 | `KR_GI11` | 2020 H. pylori 치료 가이드라인 | 1 | 0.00 | 1 | 대한상부위장관·헬리코박터학회 |
+| 13 | `KR_GI12` | 2024 위염 임상진료지침 | 1 | 0.00 | 1 | 대한상부위장관·헬리코박터학회 |
+| 14 | `KR_GI13` | 서울 GERD 진료지침 2020 | 1 | 0.00 | 1 | 대한소화기기능성질환·운동학회 |
+| 15 | `KR_NS-IM02` | 2023 현미경혈뇨 진료지침 | 1 | 0.00 | 1 | 대한신장학회 |
+| 16 | `KR_NS-IM03` | 2025 고혈압콩팥병 진료지침 | 1 | 0.00 | 1 | 대한신장학회 |
+| 17 | `KR_NS-IM05` | 2025 노인 CKD 혈압관리 지침 | 1 | 0.00 | 1 | 대한신장학회 |
+| 18 | `C092` | 오피오이드 처방 임상 가이드 2022 | 3 | 0.33 | 2 | 미국 질병통제예방센터 |
+| 19 | `E01` | 당뇨병 진료지침 | 3 | 0.33 | 2 | 대한당뇨병학회 |
+| 20 | `I03` | 병원획득 폐렴 진료지침 | 3 | 0.33 | 2 | 대한결핵및호흡기학회 |
 
 ## Override mechanism
 

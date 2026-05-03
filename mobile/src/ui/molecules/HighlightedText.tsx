@@ -12,27 +12,36 @@
  *  - Matched spans wrapped in amber highlight: bg-amber-200 text-fg-primary.
  *  - Korean (multi-byte) + Latin partial-word match both supported.
  *  - Exported prop type: HighlightedTextProps
+ *
+ * Round 47 addition: `style` prop forwarded to outer Text for dynamic fontSize
+ * (e.g., reading mode font scale).
  */
 
 import { memo } from 'react';
-import { Text } from 'react-native';
+import { Text, type TextStyle } from 'react-native';
 
 export interface HighlightedTextProps {
   text: string;
   query: string;
   /** NativeWind class string forwarded to the outer Text node */
   className?: string;
+  /**
+   * Round 47 — optional inline style for properties that can't be expressed
+   * as static NativeWind class names (e.g., dynamic fontSize from reading mode).
+   */
+  style?: TextStyle;
 }
 
 export const HighlightedText = memo(function HighlightedText({
   text,
   query,
   className = '',
+  style,
 }: HighlightedTextProps) {
   const q = query.trim();
 
   if (!q) {
-    return <Text className={className}>{text}</Text>;
+    return <Text className={className} style={style}>{text}</Text>;
   }
 
   // Escape special regex chars so arbitrary user input never throws
@@ -49,11 +58,11 @@ export const HighlightedText = memo(function HighlightedText({
     }));
   } catch {
     // Regex construction failed — degrade gracefully
-    return <Text className={className}>{text}</Text>;
+    return <Text className={className} style={style}>{text}</Text>;
   }
 
   return (
-    <Text className={className}>
+    <Text className={className} style={style}>
       {parts.map((part, i) =>
         part.match ? (
           <Text

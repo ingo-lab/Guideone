@@ -21,6 +21,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { getCalc } from '@/features/calc/registry';
 import type { CalcDef, CalcInputs, CalcResult, Severity } from '@/features/calc/types';
+import { buildCalcMemoPrefill, prefillToNote } from '@/lib/notes/prefill';
+import { useCaseNotesStore } from '@/stores/caseNotes';
 import { ICON_HIT_SLOP, TOUCH_TARGET } from '@/theme/spacing';
 import { StickyBottomCTA } from '@/ui/molecules/StickyBottomCTA';
 
@@ -67,6 +69,8 @@ export default function CalcDetailScreen() {
 
 function GenericCalcScreen({ def }: { def: CalcDef }) {
   const router = useRouter();
+  const upsert = useCaseNotesStore((s) => s.upsert);
+
   // Initialize choice inputs to their defaults
   const initialInputs = useMemo(() => {
     const s: CalcInputs = {};
@@ -88,6 +92,16 @@ function GenericCalcScreen({ def }: { def: CalcDef }) {
       return null;
     }
   }, [def, inputs]);
+
+  function saveToNote() {
+    if (!result) {
+      router.push('/notes' as never);
+      return;
+    }
+    const prefill = buildCalcMemoPrefill(def, inputs, result);
+    upsert(prefillToNote(prefill));
+    router.push(`/notes/${prefill.id}` as never);
+  }
 
   const tone = result?.tierSeverity ? TONE[result.tierSeverity] : null;
   const anyTouched = Object.entries(initialInputs).some(
@@ -328,11 +342,11 @@ function GenericCalcScreen({ def }: { def: CalcDef }) {
         </ScrollView>
       </SafeAreaView>
 
-      {/* Sticky CTA — "메모에 저장" (B4) */}
+      {/* Sticky CTA — "메모에 저장" (B4) — pre-populates note when result exists */}
       <StickyBottomCTA
         label="메모에 저장"
         icon={NotebookPen}
-        onPress={() => router.push('/notes' as never)}
+        onPress={saveToNote}
         accessibilityLabel="계산 결과를 메모에 저장"
       />
     </View>

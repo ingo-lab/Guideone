@@ -8,6 +8,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { calculate } from '@/features/score/calculate';
 import { getScore } from '@/features/score/registry';
 import type { ScoreDef, ScoreInputs, Severity } from '@/features/score/types';
+import { buildScoreMemoPrefill, prefillToNote } from '@/lib/notes/prefill';
+import { useCaseNotesStore } from '@/stores/caseNotes';
 import { ICON_HIT_SLOP, TOUCH_TARGET } from '@/theme/spacing';
 import { StickyBottomCTA } from '@/ui/molecules/StickyBottomCTA';
 
@@ -53,6 +55,7 @@ export default function ScoreDetailScreen() {
 
 function GenericScoreCalculator({ def }: { def: ScoreDef }) {
   const router = useRouter();
+  const upsert = useCaseNotesStore((s) => s.upsert);
   const [inputs, setInputs] = useState<ScoreInputs>({});
   const result = calculate(def, inputs);
   const tone = SEVERITY_TONE[result.severity];
@@ -64,6 +67,12 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
 
   function reset() {
     setInputs({});
+  }
+
+  function saveToNote() {
+    const prefill = buildScoreMemoPrefill(def, result);
+    upsert(prefillToNote(prefill));
+    router.push(`/notes/${prefill.id}` as never);
   }
 
   // Score range for tier table display
@@ -295,11 +304,11 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
         </ScrollView>
       </SafeAreaView>
 
-      {/* Sticky CTA — "점수 저장 + 메모 작성" (B4) */}
+      {/* Sticky CTA — "점수 저장 + 메모 작성" (B4) — pre-populates note */}
       <StickyBottomCTA
         label="점수 저장 + 메모 작성"
         icon={NotebookPen}
-        onPress={() => router.push('/notes' as never)}
+        onPress={saveToNote}
         accessibilityLabel="점수를 메모에 저장하고 메모 작성"
       />
     </View>

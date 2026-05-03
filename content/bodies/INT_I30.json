@@ -496,5 +496,21 @@
       "source": "heuristic",
       "match_score": 1.0
     }
+  ],
+  "recommendations": [
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "recommendations and “The panel suggests” indicates conditional recommendations.",
+      "section": "GABHS OR \"sore throat”",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "Figure 1 provides the suggested interpretation of strong and conditional recommendations for patients,",
+      "section": "GABHS OR \"sore throat”",
+      "page": null
+    }
   ]
 }

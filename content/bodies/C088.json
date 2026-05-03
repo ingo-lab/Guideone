@@ -155,5 +155,35 @@
       "source": "heuristic",
       "match_score": 1.0
     }
+  ],
+  "recommendations": [
+    {
+      "class": null,
+      "grade": null,
+      "text": "HPV vaccination is recommended through age 26 years for",
+      "section": "Pregnancy intention",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "Sharing clinical decisionmaking about HPV vaccination is recommended for certain",
+      "section": "Pregnancy intention",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "Hepatitis B vaccination is recommended for all unvaccinated,",
+      "section": "Pregnancy intention",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "In addition, hepatitis A and B vaccines are recommended for",
+      "section": "Pregnancy intention",
+      "page": null
+    }
   ]
 }

@@ -60,21 +60,40 @@ MAX_PAGES = 200  # cap for very large PDFs (text extraction can be slow)
 MAX_SECTION_CHARS = 8000
 
 # Round 28: stricter heading patterns — drop reference/author/citation noise.
-# Only match lines that look like clinical guideline section markers.
+# Round 49: more aggressive heading patterns for EU/US Tier 1 placeholder bodies.
+# Catches Chapter N.M:Title forms (KDIGO TOC), letter+digit codes, Roman
+# numerals, all-caps short lines, and Korean PART/장 headings.
 HEADING_PATTERNS = [
     # 제 1 장 / 제 1 절 / 제 1 부
     re.compile(r"^\s*제\s*\d{1,2}\s*[장절부편]\s+(.{2,80})$"),
+    # PART 1 / Part 1: Title / 파트 1 — Korean+English PART markers
+    re.compile(r"^\s*(?:PART|Part|파트)\s*\d{1,2}\s*[:\.\)]?\s*(.{2,80})$", re.IGNORECASE),
     # 1. / 1) / 1.1 / 1.1.1 numbered headings
     re.compile(r"^\s*\d{1,2}(?:\.\d{1,2}){0,2}[\.\)]\s+([가-힣A-Z][^.,;]{2,80})$"),
-    # Chapter N / Section N / Part N
-    re.compile(r"^\s*(?:Chapter|Section|Part|Appendix)\s+\d+[\.\:\-\s]\s*(.{2,80})$", re.IGNORECASE),
+    # Chapter N / Section N / Part N — colon / dot / dash separator allowed.
+    # Round 49: also accepts "Chapter 1.2: Title" form (subsection numbers).
+    re.compile(r"^\s*(?:Chapter|Section|Part|Appendix)\s+\d+(?:\.\d+)?\s*[\.\:\-]\s*([A-Za-z][^.,;]{2,80}?)\s*$", re.IGNORECASE),
+    # Round 49: English letter+digit codes (e.g. "A1.2 Diagnosis", "B3 Treatment")
+    re.compile(r"^\s*[A-Z]\d{1,2}(?:\.\d{1,2}){0,2}\s+([A-Z][^.,;]{2,80})$"),
+    # Round 49: Roman numeral chapters (e.g. "I. Introduction", "II.A Diagnosis")
+    re.compile(r"^\s*[IVX]{1,5}\s*[\.\)]\s+([A-Z][^.,;]{2,80})$"),
+    # Round 49: all-caps short heading line (≤ 60 chars, ≥ 5 chars, no punctuation)
+    re.compile(r"^\s*([A-Z][A-Z\s\-&,/]{4,58}[A-Z])\s*$"),
     # Korean standalone clinical-section keywords
     re.compile(
         r"^\s*((?:서론|머리말|개요|배경|진단|치료|예방|관리|평가|권고|"
         r"권고요약|핵심권고|알고리즘|약물요법|비약물요법|추적관찰|"
         r"합병증|특수상황|결론|요약|부록|참고문헌)[^.,;]{0,60})\s*$"
     ),
+    # Round 49: Korean numbered heading prefixes "1장 제목" / "2부 제목"
+    re.compile(r"^\s*\d{1,2}\s*[장절부편]\s+([가-힣][^.,;]{2,80})$"),
 ]
+
+# Round 49: TOC heuristic — heading text ending in trailing page number digits
+# (e.g. "AKI Definition19" from "Section 2: AKI Definition19" TOC entry) is a
+# table-of-contents fragment, not a real body section header. Filter applied
+# AFTER regex matches.
+TOC_TRAILING_PAGE_RE = re.compile(r"\d{2,4}$")
 
 # Negative filter — line that LOOKS like a reference or author entry.
 # Drop these even if they pass HEADING_PATTERNS.
@@ -200,7 +219,17 @@ def is_heading_line(line: str) -> str | None:
     for pat in HEADING_PATTERNS:
         m = pat.match(line)
         if m:
-            head = m.group(1).strip()
+            # Round 49: extract last non-empty group (Roman numeral pattern has 2 groups)
+            groups = [g for g in m.groups() if g]
+            head = (groups[-1] if groups else line).strip()
+            # Round 49: TOC entry heuristic — heading ending in 2-4 digit page #
+            if TOC_TRAILING_PAGE_RE.search(head):
+                # strip the trailing digits and accept if remaining text still looks like a heading
+                stripped = TOC_TRAILING_PAGE_RE.sub("", head).strip()
+                if len(stripped) >= 4 and not TOC_TRAILING_PAGE_RE.search(stripped):
+                    head = stripped
+                else:
+                    return None
             # Final check: heading shouldn't be > 50% lowercase letters (citation body)
             letters = [c for c in head if c.isalpha()]
             if letters:
@@ -324,15 +353,25 @@ def process_entry(entry: dict, force: bool = False) -> str:
     gid = entry["id"]
     body_path = BODIES_DIR / f"{gid}.json"
 
+    # Round 49: preserve curator-managed fields across re-extraction. Includes
+    # `tier`, `is_embed`, `pdf_url`, `section_anchors` — those should NOT be
+    # silently dropped when --force re-extracts a body.
+    PRESERVE_FIELDS = ("tier", "is_embed", "pdf_url", "section_anchors")
+    preserved: dict[str, Any] = {}
+
     # Skip if hand-curated (any non-stub-auto, non-ingested-pdf status)
-    if body_path.exists() and not force:
+    if body_path.exists():
         try:
             existing = json.loads(body_path.read_text(encoding="utf-8"))
             status = existing.get("_status", "")
-            if status not in ("stub-auto", "ingested-pdf"):
-                return "skip-curated"
-            if status == "ingested-pdf":
-                return "skip-already-ingested"
+            for k in PRESERVE_FIELDS:
+                if k in existing:
+                    preserved[k] = existing[k]
+            if not force:
+                if status not in ("stub-auto", "ingested-pdf"):
+                    return "skip-curated"
+                if status == "ingested-pdf":
+                    return "skip-already-ingested"
         except Exception:
             pass
 
@@ -350,6 +389,9 @@ def process_entry(entry: dict, force: bool = False) -> str:
         return "no-sections"
 
     body = build_body(entry, pdf, sections)
+    # Round 49: restore preserved curator fields after build.
+    for k, v in preserved.items():
+        body[k] = v
     body_path.write_text(json.dumps(body, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"  → {len(sections)} sections written")
     return f"ok ({len(sections)} sections)"

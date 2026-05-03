@@ -99,5 +99,6 @@
       "source": "heuristic",
       "match_score": 0.0
     }
-  ]
+  ],
+  "recommendations": []
 }

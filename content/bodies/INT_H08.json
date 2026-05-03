@@ -86,5 +86,70 @@
       "page": 3,
       "source": "manual"
     }
+  ],
+  "recommendations": [
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "How to Use these Guidelines - Interpretation of Strong and Conditional Recommendations",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "STRONG Recommendation (“The panel recommends…”)",
+      "section": "Other ITP therapies",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "CONDITIONAL Recommendation (“The panel suggests…”)",
+      "section": "Other ITP therapies",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "corticosteroids rather than management with observation (Strong recommendation based on",
+      "section": "Other ITP therapies",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "This represents a paradigmatic situation when a strong recommendation may be used despite low confidence in",
+      "section": "Other ITP therapies",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "rather than management with observation (Conditional recommendation based on very low",
+      "section": "Other ITP therapies",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "• In adults with newly diagnosed ITP and a platelet count of <20 x109/L who are asymptomatic or have minor mucocutaneous bleeding, the panel suggests admission to the hospital (Conditional recommendat…",
+      "section": "Other ITP therapies",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "• In adults with an established diagnosis of ITP and a platelet count of <20 x109/L who are asymptomatic or have minor mucocutaneous bleeding, the panel suggests outpatient management (Conditional rec…",
+      "section": "Other ITP therapies",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "• In adults with a platelet count of > 20 x109/L who are asymptomatic or have minor mucocutaneous bleeding, the panel suggests outpatient management (Conditional recommendation based on very low certa…",
+      "section": "Other ITP therapies",
+      "page": null
+    }
   ]
 }

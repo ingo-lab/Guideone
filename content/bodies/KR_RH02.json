@@ -274,5 +274,6 @@
       "source": "heuristic",
       "match_score": 1.0
     }
-  ]
+  ],
+  "recommendations": []
 }

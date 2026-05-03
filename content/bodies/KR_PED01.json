@@ -409,5 +409,56 @@
       "source": "heuristic",
       "match_score": 1.0
     }
+  ],
+  "recommendations": [
+    {
+      "class": null,
+      "grade": null,
+      "text": "<성인> 1) 발작성 야간 혈색소뇨증(PNH) : 첫 4 주간은 매 7 일마다 600 mg, 네 번째 용량 투여 7 일 후에 다섯 번째 용량으로 900 mg 을 투여하고, 그 후부터는 매 14 일마다 900 mg 을 투여한다.",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "2) 비정형 용혈성 요독 증후군(aHUS) 및 불응성 전신 중증 근무력증(Refractory gMG) 및 시신경 척수염 범주질환(NMOSD) : 첫 4 주간은 매 7 일마다 900 mg, 네 번 째 용량 투여 7 일 후에 다섯 번째 용량으로 1200 mg 을 투여하고, 그 후부터는 매 14 일마다 1200 mg 을 투여한다.",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "<소아> 1) 비정형 용혈성 요독증후군(aHUS) 만 18 세 미만의 aHUS 환자일 경우, 체중에 따라 권장 일정으로 투여한다.",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "임질 예방에 관해 환자에게 조언해야 하고 위험성이 있는 환자는 정기적인 검사를 권고한다.",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "에쿨리주맙에 안정되고 유지 요법을 받는 환자에게 추가적인 백신 접종이 필요한 경우, 이 약 투여에 따른 백신 접종 시기를 신중히 고려해야 한다.",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "수막구균 패혈증의 징후와 증상에 대해 환자에게 알리고 즉시 의료 조치 받을 것을 환자에게 권고해야 한다.",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "It is recommended to size original figure widths to 4 inches",
+      "section": "Figure(s)",
+      "page": null
+    }
   ]
 }

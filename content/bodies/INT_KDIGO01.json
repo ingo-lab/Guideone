@@ -301,5 +301,14 @@
       "source": "heuristic",
       "match_score": 1.0
     }
+  ],
+  "recommendations": [
+    {
+      "class": null,
+      "grade": null,
+      "text": "For type 1 diabetes (T1D), screening is recommended",
+      "section": "Terms",
+      "page": null
+    }
   ]
 }

@@ -1563,5 +1563,147 @@
       "source": "heuristic",
       "match_score": 1.0
     }
+  ],
+  "recommendations": [
+    {
+      "class": null,
+      "grade": null,
+      "text": "(Is recommended) Classes IIa 근거수준(B)과 편익이 신뢰할 만하고 진료현장에서 활용도가 높거나 보통인 권고 고려하였다.",
+      "section": "권고등급 정 의 권고 표기",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "(Should be considered) Classes IIb 근거수준(C 또는 D)과 편익을 신뢰할 수는 없으나 진료현장에서 활용도가 높거나 보통인 권고 고려할 수 있다.",
+      "section": "권고등급 정 의 권고 표기",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "1,2 만약 공복이 아닌 상태에서 혈청 지질 검사가 시행된 경우, 총콜레스테롤과 HDL 콜레스테롤 농도 값만 지질 상태 평가에 사용 할 수 있다.",
+      "section": "이상지질혈증의 진단 및 치료 기준",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "이상지질혈증 치료지침 32 값 측정이 필요한 경우 미국 CDC 에서 개발한 LDL 콜레스테롤 참고 검사법(LDL cholesterol beta-quantification reference measurement procedure)을 사용할 수 있다.",
+      "section": "이상지질혈증의 진단 및 치료 기준",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "검사 대상자가 12 시간 공복 상태가 아닌 상태에서 채혈한 경우 LDL 콜레스테롤 직접 측정법을 이용하여 지질 검사 평가를 시행 할 수 있다.",
+      "section": "이상지질혈증의 진단 및 치료 기준",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "6 이상지질혈증 진단 기준 설정 시 근거자료로 이상지질혈증과 심혈관질환 위험도에 관한 역학연구 자료와 환자가 속한 인구집단 의 지질농도 분포상에서 특정한 백분위수(percentile) 자료 등을 사용할 수 있다.",
+      "section": "이상지질혈증의 진단 및 치료 기준",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "10 중성지방 농도가 200-499 mg/dL 이면서 LDL 콜레스테롤이 동반되어 상승되어 있는 경우, 일차적으로 LDL 콜레스테롤 농도를 목표치까지 낮추기 위해 스타틴을 투약하는 것을 권고한다.",
+      "section": "이상지질혈증의 진단 및 치료 기준",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "급성심근경색증 이외의 초고위험군의 경우에 LDL 콜레스테롤 70 mg/dL 미만에서도 스타틴 투약을 고려할 수 있다.",
+      "section": "새로운 한국인에서의 치료 기준",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "4)중등도 위험군과 저위험군의 경우는 수주 혹은 수개월간 생활습관 교정을 시행한 뒤에도 LDL 콜레스테롤 농도가 높을 때 스타틴 투약을 고려한다.",
+      "section": "새로운 한국인에서의 치료 기준",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "을 권고한다(I, A).",
+      "section": "새로운 한국인에서의 치료 기준",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "이전 지침에서는 경동맥질환에 의한 일과성 뇌허혈발작이 경동맥 협착과 같이 고위험군 범주에 포함되어 있었으나 이후 발표된 연구들에서 일과성 뇌허혈발작 환자의 상당수에서 향후 뇌졸중 및 심혈관질환 발생이 증가하기에 일과성 뇌허혈발작 환자를 뇌졸 중 환자와 같은 위험도를 가진 것으로 평가해야 한다고 보고된 바 있었다.",
+      "section": "새로운 한국인에서의 치료 기준",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "18 따라서 국내 및 국외의 연구 결과를 고려했을 때,17-19 급성심근경색증이 발생한 경우에는 기저 LDL 콜레스 테롤 농도와 관계없이 즉각적으로 스타틴을 투여하는 것을 추천한다(I, A).",
+      "section": "새로운 한국인에서의 치료 기준",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "따라서 기존의 연구 결과를 종합했을 때, 기존에 심혈관질환(관상동맥질환, 말초동맥질환, 죽상경화성 허혈뇌졸중)이 있는 초고 위험군 환자의 경우 이차 예방을 위해 일차적으로 스타틴을 투여하는 것을 권고하며(I, A), LDL 콜레스테롤의 목표에 도달되지 않 을 경우 에제티미브나 PCSK 9 억제제의 병용요법을 권고한다(IIa, B).",
+      "section": "새로운 한국인에서의 치료 기준",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "LDL 콜레스테롤의 목표 수치는 70 mg/dL 미만, 혹은 기저치에 비해 50% 이상 감소로 정하는 것을 권고한다(I, B).",
+      "section": "새로운 한국인에서의 치료 기준",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "I A 2 중등도 강도의 유산소운동을 30 분 이상 주 4-6 회 규칙적으로 시행한다.",
+      "section": "LDL 콜레스테롤과 운동",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "I A 3 저항성 운동을 주 2 회 이상 규칙적으로 시행한다.",
+      "section": "LDL 콜레스테롤과 운동",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "운동유형은 주로 대근육을 리드미컬하게 움직이는 걷기, 파워워킹, 자전거 같은 유산소 운동이 추천된다.",
+      "section": "이상지질혈증과 운동처방",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "3 금연 권고안 1 흡연은 이상지질혈증 및 심혈관계질환 위험을 증가시키므로, 금연을 강력히 권고한다.",
+      "section": "이상지질혈증과 운동처방",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "IIa B 4 저위험군 또는 중등도 위험군에서는 수주 또는 수개월간 생활교정 요법 후에도 목표치 이하로 LDL 콜레스테롤이 감소하지 않으면 스타틴을 사용해야 한다",
+      "section": "이상지질혈증의 약물요법",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "IIa B 5 스타틴 내약성이 없는 경우 에제티미브, 담즙산 결합수지를 사용할 수 있다 IIa B 6 최대 가용 용량의 스타틴을 투여해도 LDL 콜레스테롤 목표 수치 미만으로 감소하지 않으면 에제티미브를 병용한다",
+      "section": "이상지질혈증의 약물요법",
+      "page": null
+    }
   ]
 }

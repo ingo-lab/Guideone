@@ -26,12 +26,19 @@ import { PdfSectionNav } from './PdfSectionNav';
 
 import { HighlightedText } from './HighlightedText';
 import { InGuidelineSearch } from './InGuidelineSearch';
+import { RecommendationsSummary } from './RecommendationsSummary';
 import { SectionTOC } from './SectionTOC';
 
 interface Props {
   guidelineId: string;
   /** Fallback URL when body unavailable — shown as "원문 페이지 열기" button */
   fallbackUrl: string;
+  /**
+   * Pattern C — Reading mode font scale multiplier.
+   * 1.0 = normal. Injected by detail screen based on readingFontScale store.
+   * BodySections applies this to paragraph text size and line-height.
+   */
+  readingFontScale?: number;
   /** Lang-aware copy injected by parent screen */
   copy: {
     loadingBody: string;
@@ -61,7 +68,7 @@ interface Props {
  * On native (RN), we render a CTA tile instead of an iframe (RN web-view
  * dependency would balloon the bundle on web). Tap → Linking.openURL.
  */
-export function GuidelineReader({ guidelineId, fallbackUrl, copy }: Props) {
+export function GuidelineReader({ guidelineId, fallbackUrl, copy, readingFontScale = 1.0 }: Props) {
   const bodyQ = useQuery({
     queryKey: ['guideline-body', guidelineId],
     queryFn: ({ signal }) => fetchGuidelineBody(guidelineId, signal),
@@ -135,6 +142,7 @@ export function GuidelineReader({ guidelineId, fallbackUrl, copy }: Props) {
         guidelineId={guidelineId}
         officialUrl={data.official_url}
         copy={copy}
+        readingFontScale={readingFontScale}
       />
     );
   }
@@ -264,11 +272,13 @@ function BodyShell({
   guidelineId,
   officialUrl,
   copy,
+  readingFontScale,
 }: {
   body: GuidelineBodyDoc;
   guidelineId: string;
   officialUrl?: string;
   copy: Props['copy'];
+  readingFontScale: number;
 }) {
   const { isWide } = useResponsive();
   const persistedMode = useSettingsStore((s) => s.bodyViewMode);
@@ -413,6 +423,11 @@ function BodyShell({
         copy={copy}
       />
 
+      {/* ── Pattern A: Recommendations summary (Tier 1 only) ─────── */}
+      {body.recommendations && body.recommendations.length > 0 ? (
+        <RecommendationsSummary recommendations={body.recommendations} />
+      ) : null}
+
       {/* ── Content area ─────────────────────────────────────────── */}
       {effectiveMode === 'split' && isWide && showPdf ? (
         // Split layout — flex-row, each side 50%
@@ -423,6 +438,7 @@ function BodyShell({
               query={query}
               sectionMatches={matchCounts.sectionMatches}
               isLong={isLong}
+              readingFontScale={readingFontScale}
             />
           </View>
           <View style={{ flex: 1 }}>
@@ -487,6 +503,7 @@ function BodyShell({
           query={query}
           sectionMatches={matchCounts.sectionMatches}
           isLong={isLong}
+          readingFontScale={readingFontScale}
         />
       )}
 
@@ -539,17 +556,22 @@ function ModeTab({
  * When query is empty: all sections shown; long guidelines start with first
  * section open. SectionTOC tap expands the target section.
  * Every paragraph renders through HighlightedText so matches glow amber.
+ *
+ * Pattern C: readingFontScale scales paragraph font size and line-height
+ * when reading mode is active. Heading size stays fixed for navigation clarity.
  */
 function BodySections({
   body,
   query = '',
   sectionMatches,
   isLong,
+  readingFontScale = 1.0,
 }: {
   body: GuidelineBodyDoc;
   query?: string;
   sectionMatches: Record<number, number>;
   isLong: boolean;
+  readingFontScale?: number;
 }) {
   const q = query.trim();
 
@@ -603,6 +625,13 @@ function BodySections({
       setOpenIdx(new Set(body.sections.map((_, i) => i)));
     }
   }, [allExpanded, body.sections]);
+
+  // Pattern C — derive scaled font size and line height from readingFontScale.
+  // Base paragraph: 14px / 24px. Scaled: base * readingFontScale.
+  const BASE_FONT = 14;
+  const BASE_LINE = 24;
+  const scaledFontSize = BASE_FONT * readingFontScale;
+  const scaledLineHeight = readingFontScale > 1.0 ? scaledFontSize * 1.8 : BASE_LINE;
 
   return (
     <View>
@@ -674,7 +703,13 @@ function BodySections({
                       key={j}
                       text={p}
                       query={query}
-                      className="text-fg-secondary text-sm leading-6 mb-1.5"
+                      // Pattern C: apply scaled font size via style when reading mode active
+                      className="text-fg-secondary leading-6 mb-1.5"
+                      style={
+                        readingFontScale !== 1.0
+                          ? { fontSize: scaledFontSize, lineHeight: scaledLineHeight }
+                          : { fontSize: BASE_FONT }
+                      }
                     />
                   ))}
                 </View>

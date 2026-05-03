@@ -1,7 +1,7 @@
 {
   "_status": "ingested-pdf",
-  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
-  "_generated_at": "2026-05-02",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름. (Round 46: clean-bodies v2.0.0 적용됨)",
+  "_generated_at": "2026-05-03",
   "_source_pdf": "vision2021.pdf",
   "_source_pdf_bytes": 1207391,
   "_pages_extracted": 200,
@@ -35,8 +35,6 @@
     }
   ],
   "references_external": [],
-  "tier": 1,
-  "is_embed": false,
   "_raw": {
     "sections": [
       {
@@ -56,7 +54,7 @@
     ]
   },
   "_clean_pass": "2.0.0",
-  "_cleaned_at": "2026-05-03T01:39:06Z",
+  "_cleaned_at": "2026-05-03T05:40:43Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 0,
@@ -80,5 +78,7 @@
       "source": "heuristic",
       "match_score": 1.0
     }
-  ]
+  ],
+  "tier": 1,
+  "is_embed": false
 }

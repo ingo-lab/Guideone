@@ -12,6 +12,14 @@ export type Theme = 'dark' | 'light' | 'system';
  */
 export type BodyViewMode = 'text' | 'pdf' | 'split';
 
+/**
+ * Round 47 — Pattern C reading mode.
+ *   'normal'  — standard layout with all sidebars visible (default)
+ *   'reading' — full-screen distraction-free mode: hides community notes,
+ *               research section, and metadata; widens body; larger font.
+ */
+export type BodyReadingMode = 'normal' | 'reading';
+
 /** Valid memo lockout durations in minutes (F2). */
 export type MemoLockoutMin = 1 | 3 | 5 | 10 | 15;
 /** Valid app lockout durations in minutes (F2). */
@@ -37,6 +45,18 @@ export interface SettingsState {
   memoLockoutEnabled: boolean;
   memoLockoutMin: MemoLockoutMin;
   appLockoutMin: AppLockoutMin;
+  /**
+   * Round 47 — Pattern C reading mode.
+   * Persisted so users land in the mode they last chose.
+   */
+  bodyReadingMode: BodyReadingMode;
+  /**
+   * Round 47 — Font size multiplier within reading mode.
+   * Base is 1.0 (same as system font scale). Reading mode default 1.2.
+   * Adjustable with +/- buttons in the reading chip.
+   * Range 0.8 – 2.0.
+   */
+  readingFontScale: number;
   setLang: (lang: Lang) => void;
   setTheme: (theme: Theme) => void;
   setFontScale: (fontScale: number) => void;
@@ -45,6 +65,8 @@ export interface SettingsState {
   setMemoLockoutEnabled: (v: boolean) => void;
   setMemoLockoutMin: (v: MemoLockoutMin) => void;
   setAppLockoutMin: (v: AppLockoutMin) => void;
+  setBodyReadingMode: (mode: BodyReadingMode) => void;
+  setReadingFontScale: (scale: number) => void;
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -58,6 +80,8 @@ export const useSettingsStore = create<SettingsState>()(
       memoLockoutEnabled: true,
       memoLockoutMin: 5,
       appLockoutMin: 30,
+      bodyReadingMode: 'normal',
+      readingFontScale: 1.2,
       setLang: (lang) => set({ lang }),
       setTheme: (theme) => set({ theme }),
       setFontScale: (fontScale) => set({ fontScale }),
@@ -66,16 +90,20 @@ export const useSettingsStore = create<SettingsState>()(
       setMemoLockoutEnabled: (memoLockoutEnabled) => set({ memoLockoutEnabled }),
       setMemoLockoutMin: (memoLockoutMin) => set({ memoLockoutMin }),
       setAppLockoutMin: (appLockoutMin) => set({ appLockoutMin }),
+      setBodyReadingMode: (bodyReadingMode) => set({ bodyReadingMode }),
+      setReadingFontScale: (readingFontScale) =>
+        set({ readingFontScale: Math.min(2.0, Math.max(0.8, readingFontScale)) }),
     }),
     {
       name: 'go.settings',
       storage: createJSONStorage(() => AsyncStorage),
-      version: 4,
-      migrate: (persistedState, version) => {
+      version: 5,
+      migrate: (persistedState, _version) => {
         const s = (persistedState ?? {}) as Partial<SettingsState>;
         // v1 → v2: emrVisionEnabled 추가.
         // v2 → v3: bodyViewMode 추가.
         // v3 → v4: memoLockoutEnabled, memoLockoutMin, appLockoutMin 추가 (F2).
+        // v4 → v5: bodyReadingMode, readingFontScale 추가 (Round 47 Pattern C).
         return {
           ...s,
           emrVisionEnabled: s.emrVisionEnabled ?? false,
@@ -83,6 +111,8 @@ export const useSettingsStore = create<SettingsState>()(
           memoLockoutEnabled: s.memoLockoutEnabled ?? true,
           memoLockoutMin: s.memoLockoutMin ?? 5,
           appLockoutMin: s.appLockoutMin ?? 30,
+          bodyReadingMode: s.bodyReadingMode ?? 'normal',
+          readingFontScale: s.readingFontScale ?? 1.2,
         } as SettingsState;
       },
     },

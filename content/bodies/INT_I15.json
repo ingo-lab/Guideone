@@ -1,11 +1,11 @@
 {
   "_status": "ingested-pdf",
-  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
-  "_generated_at": "2026-05-02",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름. (Round 46: clean-bodies v2.0.0 적용됨)",
+  "_generated_at": "2026-05-03",
   "_source_pdf": "histo-figures_-final-1.pdf",
   "_source_pdf_bytes": 356533,
   "_pages_extracted": 200,
-  "title_ko": "IDSA Histoplasmosis",
+  "title_ko": "히스토플라스마증 — IDSA Histoplasmosis",
   "title_en": "IDSA Histoplasmosis",
   "publisher": "IDSA (미국감염학회)",
   "version": "2025",
@@ -46,8 +46,6 @@
     }
   ],
   "references_external": [],
-  "tier": 1,
-  "is_embed": false,
   "_raw": {
     "sections": [
       {
@@ -73,7 +71,7 @@
     ]
   },
   "_clean_pass": "2.0.0",
-  "_cleaned_at": "2026-05-03T01:39:06Z",
+  "_cleaned_at": "2026-05-03T05:40:08Z",
   "_clean_stats": {
     "hyphens_joined": 2,
     "boilerplate_stripped": 0,
@@ -91,5 +89,7 @@
       "source": "heuristic",
       "match_score": 0.0
     }
-  ]
+  ],
+  "tier": 1,
+  "is_embed": false
 }

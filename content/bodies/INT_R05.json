@@ -901,5 +901,14 @@
       "source": "heuristic",
       "match_score": 1.0
     }
+  ],
+  "recommendations": [
+    {
+      "class": "against",
+      "grade": null,
+      "text": "pregnancy are therefore not recommended for prevention of allergies or asthma.",
+      "section": "CHILDREN 5 YEARS AND YOUNGER",
+      "page": null
+    }
   ]
 }

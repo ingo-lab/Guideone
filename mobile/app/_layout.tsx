@@ -2,18 +2,46 @@ import '../global.css';
 
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import '@/i18n';
+import { useLockoutTimer } from '@/lib/lockout';
+import { usePinStore } from '@/stores/pin';
 import { useSettingsStore } from '@/stores/settings';
 
 export const unstable_settings = {
   anchor: '(tabs)',
 };
+
+/**
+ * LockoutGate — mounts useLockoutTimer at the root so it ticks app-wide.
+ * When the app-lock timer fires AND a PIN is configured, navigates to /lock.
+ * No-op when no PIN is set (users who skip PIN setup are unaffected).
+ */
+function LockoutGate() {
+  const router = useRouter();
+  const hasPin = usePinStore((s) => s.hasPin);
+  const appLockoutMin = useSettingsStore((s) => s.appLockoutMin);
+  const memoLockoutMin = useSettingsStore((s) => s.memoLockoutMin);
+
+  const onAppLock = useCallback(() => {
+    if (hasPin()) {
+      router.push('/lock' as never);
+    }
+  }, [hasPin, router]);
+
+  useLockoutTimer({
+    memoMinutes: memoLockoutMin,
+    appMinutes: appLockoutMin,
+    onAppLock,
+  });
+
+  return null;
+}
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
@@ -43,8 +71,25 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider value={isDark ? DarkTheme : DefaultTheme}>
+        {/* Lockout timer — must be inside providers for router access */}
+        <LockoutGate />
         <Stack>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          {/* Lock screen — fullScreenModal so no back gesture */}
+          <Stack.Screen
+            name="lock"
+            options={{
+              headerShown: false,
+              presentation: 'fullScreenModal',
+              animation: 'fade',
+              gestureEnabled: false,
+            }}
+          />
+          {/* PIN setup wizard */}
+          <Stack.Screen
+            name="profile/pin-setup"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
           <Stack.Screen
             name="index"
             options={{ headerShown: false }}

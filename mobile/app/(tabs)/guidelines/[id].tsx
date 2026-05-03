@@ -47,6 +47,7 @@ import { CommunityNotes } from '@/ui/molecules/CommunityNotes';
 import { GuidelineAssets } from '@/ui/molecules/GuidelineAssets';
 import { GuidelineReader } from '@/ui/molecules/GuidelineReader';
 import { PubMedList } from '@/ui/molecules/PubMedList';
+import { ReadingModeToggle, ReadingModeChip } from '@/ui/molecules/ReadingModeToggle';
 
 const COPY = {
   ko: {
@@ -167,6 +168,11 @@ export default function GuidelineDetailScreen() {
   const t = isEn ? COPY.en : COPY.ko;
   const { isWide } = useResponsive();
 
+  // Pattern C — reading mode state
+  const bodyReadingMode = useSettingsStore((s) => s.bodyReadingMode);
+  const readingFontScale = useSettingsStore((s) => s.readingFontScale);
+  const isReading = bodyReadingMode === 'reading';
+
   const guidelinesQ = useQuery({
     queryKey: ['guidelines-index'],
     queryFn: fetchGuidelinesIndex,
@@ -274,6 +280,9 @@ export default function GuidelineDetailScreen() {
   return (
     <View className="flex-1 bg-bg-primary">
       <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+        {/* Pattern C: Reading mode chip — animated, only visible when active */}
+        {isReading ? <ReadingModeChip /> : null}
+
         <ResponsiveContainer>
         <ScrollView
           contentContainerClassName="pb-32"
@@ -315,53 +324,91 @@ export default function GuidelineDetailScreen() {
             </Pressable>
           </View>
 
-          {/* Hero */}
-          <View className="px-5 pt-2 pb-6">
-            <View className="flex-row items-center gap-2 flex-wrap mb-3">
-              <View
-                className={`px-2.5 py-1 rounded-full flex-row items-center ${
-                  isKr ? 'bg-brand-50' : 'bg-accent-50'
-                }`}
-              >
-                <Text className="text-sm mr-1">{regionMeta.emoji}</Text>
-                <Text
-                  className={`text-2xs font-extrabold tracking-widest uppercase ${
-                    isKr ? 'text-brand-700' : 'text-accent-700'
+          {/* Hero — hidden in reading mode to maximise body space */}
+          {!isReading ? (
+            <View className="px-5 pt-2 pb-6">
+              <View className="flex-row items-center gap-2 flex-wrap mb-3">
+                <View
+                  className={`px-2.5 py-1 rounded-full flex-row items-center ${
+                    isKr ? 'bg-brand-50' : 'bg-accent-50'
                   }`}
                 >
-                  {isEn ? regionMeta.en : regionMeta.ko}
+                  <Text className="text-sm mr-1">{regionMeta.emoji}</Text>
+                  <Text
+                    className={`text-2xs font-extrabold tracking-widest uppercase ${
+                      isKr ? 'text-brand-700' : 'text-accent-700'
+                    }`}
+                  >
+                    {isEn ? regionMeta.en : regionMeta.ko}
+                  </Text>
+                </View>
+                <Text className="text-fg-tertiary text-2xs font-bold tabular-nums">
+                  {guideline.publication_year}
                 </Text>
               </View>
-              <Text className="text-fg-tertiary text-2xs font-bold tabular-nums">
-                {guideline.publication_year}
+              <Text className="text-fg-primary text-2xl font-extrabold tracking-tight leading-8 mb-2">
+                {title}
+              </Text>
+              <Text className="text-fg-secondary text-sm leading-5">{society}</Text>
+            </View>
+          ) : (
+            /* Compact header in reading mode — just title */
+            <View className="px-5 pt-2 pb-3">
+              <Text className="text-fg-primary text-base font-extrabold tracking-tight" numberOfLines={1}>
+                {title}
               </Text>
             </View>
-            <Text className="text-fg-primary text-2xl font-extrabold tracking-tight leading-8 mb-2">
-              {title}
-            </Text>
-            <Text className="text-fg-secondary text-sm leading-5">{society}</Text>
-          </View>
+          )}
 
-          {/* Wide layout: 60/40 two-column split. Left = viewer body. Right = sidebar. */}
-          <View style={isWide ? { flexDirection: 'row', alignItems: 'flex-start', paddingHorizontal: 20, gap: 20 } : undefined}>
+          {/* Wide layout: 60/40 two-column split. Left = viewer body. Right = sidebar.
+           * Pattern C: in reading mode, single full-width column only.
+           */}
+          <View style={
+            !isReading && isWide
+              ? { flexDirection: 'row', alignItems: 'flex-start', paddingHorizontal: 20, gap: 20 }
+              : undefined
+          }>
 
           {/* LEFT / full-width column: viewer + archive + ancillary refs + visualization */}
-          <View style={isWide ? { flex: 6 } : undefined}>
+          <View style={!isReading && isWide ? { flex: 6 } : undefined}>
 
           {/* Section 1: In-app viewer (Tier 1 body or iframe of society page) */}
-          <View className={isWide ? 'mb-5' : 'mx-5 mb-5'}>
-            <View className="flex-row items-center mb-2">
-              <FileText size={14} color="#8B95A1" strokeWidth={2.4} />
-              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                {t.sectionOriginal}
-              </Text>
-            </View>
-            <Text className="text-fg-secondary text-xs leading-5 mb-3">
-              {t.sectionOriginalDesc}
-            </Text>
+          {/*
+           * Pattern C — reading mode:
+           *   - section header (label + desc) is hidden
+           *   - body width clamped to 720px centred
+           *   - readingFontScale forwarded to GuidelineReader → BodySections
+           */}
+          <View
+            className={!isReading && isWide ? 'mb-5' : !isReading ? 'mx-5 mb-5' : 'mx-5 mb-5'}
+            style={
+              isReading
+                ? {
+                    maxWidth: 720,
+                    alignSelf: 'center',
+                    width: '100%',
+                    paddingTop: 12,
+                  }
+                : undefined
+            }
+          >
+            {!isReading ? (
+              <>
+                <View className="flex-row items-center mb-2">
+                  <FileText size={14} color="#8B95A1" strokeWidth={2.4} />
+                  <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                    {t.sectionOriginal}
+                  </Text>
+                </View>
+                <Text className="text-fg-secondary text-xs leading-5 mb-3">
+                  {t.sectionOriginalDesc}
+                </Text>
+              </>
+            ) : null}
             <GuidelineReader
               guidelineId={guideline.id}
               fallbackUrl={guideline.official_url}
+              readingFontScale={isReading ? readingFontScale : 1.0}
               copy={{
                 loadingBody: t.readerLoadingBody,
                 bodySource: t.readerBodySource,
@@ -376,8 +423,8 @@ export default function GuidelineDetailScreen() {
             />
           </View>
 
-          {/* Round 39 — Section 1.5: 아카이브 (이전 버전) */}
-          {guideline.previous_versions && guideline.previous_versions.length > 0 ? (
+          {/* Round 39 — Section 1.5: 아카이브 (이전 버전) — hidden in reading mode */}
+          {!isReading && guideline.previous_versions && guideline.previous_versions.length > 0 ? (
             <View className={isWide ? 'mb-5' : 'mx-5 mb-5'}>
               <View className="flex-row items-center mb-2">
                 <Archive size={14} color="#8B95A1" strokeWidth={2.4} />
@@ -418,8 +465,8 @@ export default function GuidelineDetailScreen() {
             </View>
           ) : null}
 
-          {/* Round 39 — Section 1.6: 관련 참고자료 (ancillary refs) */}
-          {guideline.ancillary_refs && guideline.ancillary_refs.length > 0 ? (
+          {/* Round 39 — Section 1.6: 관련 참고자료 — hidden in reading mode */}
+          {!isReading && guideline.ancillary_refs && guideline.ancillary_refs.length > 0 ? (
             <View className={isWide ? 'mb-5' : 'mx-5 mb-5'}>
               <View className="flex-row items-center mb-2">
                 <BookMarked size={14} color="#8B95A1" strokeWidth={2.4} />
@@ -467,13 +514,13 @@ export default function GuidelineDetailScreen() {
                             </Text>
                           </View>
                           {list.map((r, i) => {
-                            const title = isEn ? r.title_en ?? r.title_ko : r.title_ko;
+                            const refTitle = isEn ? r.title_en ?? r.title_ko : r.title_ko;
                             return (
                               <Pressable
                                 key={`${r.kind}-${i}-${r.url}`}
                                 onPress={() => openExternal(r.url)}
                                 accessibilityRole="link"
-                                accessibilityLabel={title}
+                                accessibilityLabel={refTitle}
                                 className={`px-4 py-3 flex-row items-center active:bg-bg-secondary ${
                                   i !== list.length - 1 ? 'border-b border-bg-tertiary' : ''
                                 }`}
@@ -483,7 +530,7 @@ export default function GuidelineDetailScreen() {
                                 </View>
                                 <View className="flex-1 mr-2">
                                   <Text className="text-fg-primary text-sm font-semibold" numberOfLines={2}>
-                                    {title}
+                                    {refTitle}
                                   </Text>
                                   {r.year ? (
                                     <Text className="text-fg-tertiary text-2xs mt-0.5 tabular-nums">
@@ -504,39 +551,44 @@ export default function GuidelineDetailScreen() {
             </View>
           ) : null}
 
-          {/* Section 2: Treatment-step visualization (placeholder) */}
-          <View className={isWide ? 'mb-5' : 'mx-5 mb-5'}>
-            <View className="flex-row items-center mb-2">
-              <Workflow size={14} color="#8B95A1" strokeWidth={2.4} />
-              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                {t.sectionVisualization}
-              </Text>
-            </View>
-            <View className="bg-bg-secondary rounded-2xl p-5 border border-bg-tertiary">
-              <View className="flex-row items-start">
-                <View className="w-9 h-9 rounded-full bg-brand-50 items-center justify-center mr-3 mt-0.5">
-                  <Stethoscope size={16} color="#0F7575" strokeWidth={2.2} />
-                </View>
-                <View className="flex-1">
-                  <Text className="text-fg-primary text-sm font-bold leading-5">
-                    {t.sectionVisualizationPlaceholder}
-                  </Text>
-                  <Pressable
-                    onPress={() => router.push('/(tabs)/cards')}
-                    className="self-start mt-3 px-3 py-1.5 rounded-full bg-white border border-bg-tertiary active:opacity-80"
-                  >
-                    <Text className="text-fg-secondary text-xs font-bold">
-                      {t.sectionVisualizationCta}
+          {/* Section 2: Treatment-step visualization — hidden in reading mode */}
+          {!isReading ? (
+            <View className={isWide ? 'mb-5' : 'mx-5 mb-5'}>
+              <View className="flex-row items-center mb-2">
+                <Workflow size={14} color="#8B95A1" strokeWidth={2.4} />
+                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                  {t.sectionVisualization}
+                </Text>
+              </View>
+              <View className="bg-bg-secondary rounded-2xl p-5 border border-bg-tertiary">
+                <View className="flex-row items-start">
+                  <View className="w-9 h-9 rounded-full bg-brand-50 items-center justify-center mr-3 mt-0.5">
+                    <Stethoscope size={16} color="#0F7575" strokeWidth={2.2} />
+                  </View>
+                  <View className="flex-1">
+                    <Text className="text-fg-primary text-sm font-bold leading-5">
+                      {t.sectionVisualizationPlaceholder}
                     </Text>
-                  </Pressable>
+                    <Pressable
+                      onPress={() => router.push('/(tabs)/cards')}
+                      className="self-start mt-3 px-3 py-1.5 rounded-full bg-white border border-bg-tertiary active:opacity-80"
+                    >
+                      <Text className="text-fg-secondary text-xs font-bold">
+                        {t.sectionVisualizationCta}
+                      </Text>
+                    </Pressable>
+                  </View>
                 </View>
               </View>
             </View>
-          </View>
+          ) : null}
 
           </View>{/* end LEFT col */}
 
-          {/* RIGHT sidebar col: community notes + assets + research + metadata */}
+          {/* RIGHT sidebar col: community notes + assets + research + metadata
+           * Pattern C: entire sidebar is hidden while reading mode is active.
+           */}
+          {!isReading ? (
           <View style={isWide ? { flex: 4 } : undefined}>
 
           {/* Section 2.4: 의국 노하우 (Round 25) */}
@@ -705,11 +757,16 @@ export default function GuidelineDetailScreen() {
           </View>
 
           {/* Round 22: Copyright notice section removed — open-mode personal app. */}
-          </View>{/* end RIGHT col */}
+          </View>
+          ) : null}{/* end !isReading sidebar guard */}
+
           </View>{/* end 2-col wrapper */}
         </ScrollView>
         </ResponsiveContainer>
       </SafeAreaView>
+
+      {/* Pattern C — Reading mode toggle FAB (floating, bottom-right) */}
+      <ReadingModeToggle />
 
       {/* Sticky CTA — "공식 페이지 열기" (B4) */}
       {guideline?.official_url ? (

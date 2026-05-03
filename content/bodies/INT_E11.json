@@ -119,5 +119,56 @@
       "source": "heuristic",
       "match_score": 1.0
     }
+  ],
+  "recommendations": [
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "estimate of risk ( Figures 3 and 4)( Grade 1B ).",
+      "section": "Membranous nephropathy",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "It is recommended that antimalarials be given to patients",
+      "section": "Lupus nephritis",
+      "page": null
+    },
+    {
+      "class": "III",
+      "grade": null,
+      "text": "(Class III/IV /C6 Class V) many patients may need less intense",
+      "section": "Lupus nephritis",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "was not recommended as ﬁrst-line treatment, but suggested",
+      "section": "Lupus nephritis",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "MPAA is recommended for ongoing immunosuppression",
+      "section": "Lupus nephritis",
+      "page": null
+    },
+    {
+      "class": "III",
+      "grade": null,
+      "text": "Figure 28 | Maintenance therapy for Class III and Class IV LN.",
+      "section": "Lupus nephritis",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "Patients should be treated with glucocorticoids, cyclophosphamide, and plasmapheresis ( Grade 1C ).",
+      "section": "Anti-GBM antibody GN",
+      "page": null
+    }
   ]
 }

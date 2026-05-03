@@ -713,5 +713,56 @@
       "source": "heuristic",
       "match_score": 1.0
     }
+  ],
+  "recommendations": [
+    {
+      "class": null,
+      "grade": null,
+      "text": "o SABAs, with or without short-acting anticholinergics, are recommended as the initial bronchodilators to",
+      "section": "MANAGEMENT OF EXACERBATIONS",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "o Systemic corticosteroids are recommended for up to 5 days in patients with moderate/severe",
+      "section": "MANAGEMENT OF EXACERBATIONS",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "o Antibiotics are recommended for a total of 5 days in patients with purulent sputum, prior history of lung",
+      "section": "MANAGEMENT OF EXACERBATIONS",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "o Methylxanthines are not recommended due to increased side effect profiles.",
+      "section": "MANAGEMENT OF EXACERBATIONS",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "An annual LDCT scan is recommended for lung cancer screening in patients with a smoking history , similar to recommendations for the general population.",
+      "section": "COPD AND MULTIMORBIDITY",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "Screening for lung cancer in patients with COPD not associated with tobacco smoking is not recommended due to lack of evidence.",
+      "section": "COPD AND MULTIMORBIDITY",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "a center -based pulmonary rehabilitation or telerehabilitation (strong recommendation, moderate quality",
+      "section": "Start the call by",
+      "page": null
+    }
   ]
 }

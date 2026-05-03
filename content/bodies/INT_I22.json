@@ -1,11 +1,11 @@
 {
   "_status": "ingested-pdf",
-  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
-  "_generated_at": "2026-05-02",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름. (Round 46: clean-bodies v2.0.0 적용됨)",
+  "_generated_at": "2026-05-03",
   "_source_pdf": "adult_oi.pdf",
   "_source_pdf_bytes": 3558981,
   "_pages_extracted": 200,
-  "title_ko": "IDSA HIV OI Prevention & Treatment",
+  "title_ko": "HIV 감염 — IDSA HIV OI Prevention & Treatment",
   "title_en": "IDSA HIV OI Prevention & Treatment",
   "publisher": "IDSA (미국감염학회)",
   "version": "living",
@@ -36,11 +36,21 @@
         "............................................................................................................................................... R-1\nMalaria ...........................................................................................................................................................S-1\nMicrosporidiosis ...............................................................................",
         "…(생략)"
       ]
+    },
+    {
+      "heading": "USPHS/IDSA",
+      "level": 2,
+      "paragraphs": [
+        "guidelines for the prevention of opportunistic infections in persons infected with human\nimmunodeficiency virus: a summary. MMWR Recomm Rep. 1995;44(RR-8):1-34. Available at: http://www.ncbi.nlm.\nnih.gov/pubmed/7565547. 41.",
+        "guidelines for the prevention of opportunistic infections in persons infected with human\nimmunodeficiency virus: disease-specific recommendations. USPHS/IDSA Prevention of Opportunistic Infections\nWorking Group. Clin Infect Dis. 1995;21 Suppl 1:S32-43. Available at: http://www.ncbi.nlm.nih.gov/pubmed/8547510.\n42. guidelines for the prevention of opportunistic infections in\npersons infected with human immunodeficiency virus: an overview. USPHS/IDSA Prevention of Opportunistic\nInfections Working Group. Clin Infect Dis. 1995;21 Suppl 1:S12-31. Available at: http://www.ncbi.nlm.nih.gov/\npubmed/8547500. 43.\n1997 USPHS/IDSA guidelines for the prevention of opportunistic infections in persons infected with human\nimmunodeficiency virus. USPHS/IDSA Prevention of Opportunistic Infections Working Group. MMWR Recomm Rep.\n1997;46(RR-12):1-46. Available at: http://www.ncbi.nlm.nih.gov/pubmed/9214702.\n44. 1999 USPHS/IDSA\nguidelines for the prevention of opportunistic infections in persons infected with human\nimmunodeficiency virus. U.S. Public Health Service (USPHS) and Infectious Diseases Society of America (IDSA).\nMMWR Recomm Rep. 1999;48(RR-10):1-59, 61-56. Available at: http://www.ncbi.nlm.nih.gov/pubmed/10499670.\n45. Kaplan JE, Masur H, Holmes KK, Usphs, Infectious Disease Society of\nA. Guidelines for preventing opportunistic\ninfections among HIV-infected persons--2002. Recommendations of the U.S. Public Health Service and the Infectious\nDiseases Society of America. MMWR Recomm Rep. 2002;51(RR-8):1-52. Available at: http://www.ncbi.nlm.nih.gov/\npubmed/12081007. 46.\n1997 USPHS/IDSA guidelines for the prevention of opportunistic infections in persons infected with human\nimmunodeficiency virus: disease-specific recommendations. USPHS/IDSA Prevention of Opportunistic Infections\nWorking Group. US Public Health Services/Infectious Diseases Society of America. Clin Infect Dis. 1997;25 Suppl\n3:S313-335. Available at: http://www.ncbi.nlm.nih.gov/pubmed/9356832.\n47. 1999 USPHS/IDSA\nguidelines for the prevention of opportunistic infections in persons infected with human\nimmunodeficiency virus. Clin Infect Dis. 2000;30 Suppl 1:S29-65. Available at: http://www.ncbi.nlm.nih.gov/\npubmed/10770913.",
+        "Guidelines for the Prevention and Treatment of Opportunistic Infections in Adults and Adolescents with HIV A-8\n48. USPHS/IDSA guidelines for the prevention of opportunistic infections in persons infected with human pubmed/8554235.\n49. 1997 USPHS/IDSA\nguidelines for the prevention of opportunistic infections in persons infected with human\npubmed/9382373. 50.\n1997 USPHS/IDSA guidelines for the prevention of opportunistic infections in persons infected with HIV: Part I.\nPrevention of exposure. U.S. Department of Health and Human Services, Public Health Service, Centers for Disease\npubmed/9301575. 51.\n1999 USPHS/IDSA guidelines for the prevention of opportunistic infections in persons infected with HIV: part\npubmed/10643957. 52.\nAntiretroviral therapy and medical management of pediatric HIV\ninfection and 1997 USPHS/IDSA report on the\nprevention of opportunistic infections in persons infected with human immunodeficiency virus. Pediatrics. 1998;102(4\nPt 2):999-1085. Available at: http://www.ncbi.nlm.nih.gov/pubmed/9826994.\n53. Kaplan JE, Masur H, Jaf\nfe HW, Holmes KK. Preventing opportunistic infections in persons infected with HIV: 1997\n54. Cruickshank DP\n, Wigton TR, Hays PM. Maternal physiology in pregnancy. In: Gabbe SG, Neibyl JR, Simpson JL, eds.\nObstetrics: Normal and Problem Pregnancies. New York, NY: Churchchill Livingstone; 1996.\n55. Practice\nACoO. ACOG Committee Opinion. Number 299, September 2004 (replaces No. 158, September 1995).\nncbi.nlm.nih.gov/pubmed/15339791.\n56.\nT\noppenberg KS, Hill DA, Miller DP. Safety of radiographic imaging during pregnancy. Am Fam Physician.\n57. Adelstein SJ.\nnlm.nih.gov/pubmed/10331526.",
+        "Guidelines for the Prevention and Treatment of Opportunistic Infections in Adults and Adolescents with HIV B-1\nBacterial Enteric Infections (Last updated August 10, 2017; last reviewed June 26,\n2019) NOTE: Update in Progress\nEpidemiology Rates of Gram-negative bacterial enteric infections are at least 10-fold higher among HIV-infected adults\nthan in the general population, but these rates decline when patients are treated with antiretroviral therapy\n(ART). 1-7 The risk of bacterial diarrhea varies according to CD4 T lymphocyte (CD4) count and is greatest\nin individuals with clinical AIDS or <200 CD4 cells/mm3.5 The bacteria most frequently isolated by culture\nfrom HIV-infected adults in the United States are Salmonella (particularly Salmonella enterica serotypes\nTyphimurium and Enteritidis), Shigella, and Campylobacter. Diarrheagenic Escherichia coli, particularly\nenteroaggregative E. coli, may contribute to the burden of diarrheal disease,8 but their role is poorly\nunderstood because diagnosis remains a research-only test. Clostridium difficile-associated infection (CDI) is\ncommon in HIV-infected patients; recent data9 suggest that low CD4 count (<50 cells/mm3) is an independent\ndisease risk factor in addition to the traditional risk factors such as exposure to a health care facility or to\nantibiotics. Incidence of community-onset CDI is increasing and health care providers should also consider\nCDI in the evaluation of outpatient diarrheal illnesses in HIV-infected individuals. Data on Helicobacter\npylori infection in HIV infection are limited and do not suggest excess risk in HIV-infected individuals.\nOther enteric infections that may cause diarrhea, such as Mycobacterium avium complex (MAC) and\ncytomegalovirus, are discussed elsewhere in these guidelines.\nAs with bacterial enteric infections in HIV-uninfected persons, the probable source for most enteric infections\nin HIV-infected patients is ingestion of contaminated food or water.\n3 Sexual activity with the potential\nfor direct or indirect fecal-oral exposure also increases risk of infections, especially with Shigella10 and\nCampylobacter11 (see Appendix for further details). HIV-associated alterations in mucosal immunity or\nintestinal integrity and treatment with acid-suppressive agents may increase risk of enteric bacterial infections.\nClinical Manifestations The three major clinical syndromes of infection with Gram-negative enteric bacteria among HIV-infected\npatients are: •",
+        "Self-limited gastroenteritis; •\nMore severe and prolonged diarrheal disease, potentially associated with fever\n, bloody diarrhea, and weight loss; and\n• Bacteremia associated with extra-intestinal involvement, with or without concurrent or preceding\ngastrointestinal (GI) illness.12-15\nSevere community-associated diarrhea is often defined as ≥6 loose stools (loose stool is defined as defecated\nmaterial that takes the shape of a container) per day with or without other signs of disease such as fecal blood,\northostatic hypotension, or fever. In HIV-infected patients, the risk of more profound illness increases with the\ndegree of immunosuppression. 1,3,4,16 Relapses in infection with Salmonella and other Gram-negative bacterial\nenteric pathogens after appropriate treat",
+        "…(생략)"
+      ]
     }
   ],
   "references_external": [],
-  "tier": 1,
-  "is_embed": false,
   "_raw": {
     "sections": [
       {
@@ -69,19 +79,37 @@
           "............................................................................................................................................... R-1\nMalaria\n...........................................................................................................................................................S-1\nMicrosporidiosis ...............................................................................",
           "…(생략)"
         ]
+      },
+      {
+        "heading": "USPHS/IDSA",
+        "level": 2,
+        "paragraphs": [
+          "guidelines for the prevention of opportunistic infections in persons infected with human\nimmunodeficiency virus: a summary. MMWR Recomm Rep. 1995;44(RR-8):1-34. Available at: http://www.ncbi.nlm.\nnih.gov/pubmed/7565547.\n41."
+        ]
+      },
+      {
+        "heading": "USPHS/IDSA",
+        "level": 2,
+        "paragraphs": [
+          "guidelines for the prevention of opportunistic infections in persons infected with human\nimmunodeficiency virus: disease-specific recommendations. USPHS/IDSA Prevention of Opportunistic Infections\nWorking Group. Clin Infect Dis. 1995;21 Suppl 1:S32-43. Available at: http://www.ncbi.nlm.nih.gov/pubmed/8547510.\n42.\nKaplan JE, Masur H, Holmes KK, et al. USPHS/IDSA\nguidelines for the prevention of opportunistic infections in\npersons infected with human immunodeficiency virus: an overview. USPHS/IDSA Prevention of Opportunistic\nInfections Working Group. Clin Infect Dis. 1995;21 Suppl 1:S12-31. Available at: http://www.ncbi.nlm.nih.gov/\npubmed/8547500.\n43.\n1997 USPHS/IDSA\nguidelines for the prevention of opportunistic infections in persons infected with human\nimmunodeficiency virus. USPHS/IDSA Prevention of Opportunistic Infections Working Group. MMWR Recomm Rep.\n1997;46(RR-12):1-46. Available at: http://www.ncbi.nlm.nih.gov/pubmed/9214702.\n44.\n1999 USPHS/IDSA\nguidelines for the prevention of opportunistic infections in persons infected with human\nimmunodeficiency virus. U.S. Public Health Service (USPHS) and Infectious Diseases Society of America (IDSA).\nMMWR Recomm Rep. 1999;48(RR-10):1-59, 61-56. Available at: http://www.ncbi.nlm.nih.gov/pubmed/10499670.\n45.\nKaplan JE, Masur H, Holmes KK, Usphs, Infectious Disease Society of\nA. Guidelines for preventing opportunistic\ninfections among HIV-infected persons--2002. Recommendations of the U.S. Public Health Service and the Infectious\nDiseases Society of America. MMWR Recomm Rep. 2002;51(RR-8):1-52. Available at: http://www.ncbi.nlm.nih.gov/\npubmed/12081007.\n46.\n1997 USPHS/IDSA\nguidelines for the prevention of opportunistic infections in persons infected with human\nimmunodeficiency virus: disease-specific recommendations. USPHS/IDSA Prevention of Opportunistic Infections\nWorking Group. US Public Health Services/Infectious Diseases Society of America. Clin Infect Dis. 1997;25 Suppl\n3:S313-335. Available at: http://www.ncbi.nlm.nih.gov/pubmed/9356832.\n47.\n1999 USPHS/IDSA\nguidelines for the prevention of opportunistic infections in persons infected with human\nimmunodeficiency virus. Clin Infect Dis. 2000;30 Suppl 1:S29-65. Available at: http://www.ncbi.nlm.nih.gov/\npubmed/10770913.",
+          "Guidelines for the Prevention and Treatment of Opportunistic Infections in Adults and Adolescents with HIV A-8\n48. USPHS/IDSA guidelines for the prevention of opportunistic infections in persons infected with human\nimmunodeficiency virus: a summary. Ann Intern Med. 1996;124(3):349-368. Available at: http://www.ncbi.nlm.nih.gov/\npubmed/8554235.\n49.\n1997 USPHS/IDSA\nguidelines for the prevention of opportunistic infections in persons infected with human\nimmunodeficiency virus. Ann Intern Med. 1997;127(10):922-946. Available at: http://www.ncbi.nlm.nih.gov/\npubmed/9382373.\n50.\n1997 USPHS/IDSA\nguidelines for the prevention of opportunistic infections in persons infected with HIV: Part I.\nPrevention of exposure. U.S. Department of Health and Human Services, Public Health Service, Centers for Disease\nControl and Prevention. Am Fam Physician. 1997;56(3):823-834. Available at: http://www.ncbi.nlm.nih.gov/\npubmed/9301575.\n51.\n1999 USPHS/IDSA\nguidelines for the prevention of opportunistic infections in persons infected with HIV: part\nI. Prevention of exposure. Am Fam Physician. 2000;61(1):163-174. Available at: http://www.ncbi.nlm.nih.gov/\npubmed/10643957.\n52.\nAntiretroviral therapy and medical management of pediatric HIV\ninfection and 1997 USPHS/IDSA report on the\nprevention of opportunistic infections in persons infected with human immunodeficiency virus. Pediatrics. 1998;102(4\nPt 2):999-1085. Available at: http://www.ncbi.nlm.nih.gov/pubmed/9826994.\n53.\nKaplan JE, Masur H, Jaf\nfe HW, Holmes KK. Preventing opportunistic infections in persons infected with HIV: 1997\nguidelines. JAMA. 1997;278(4):337-338. Available at: http://www.ncbi.nlm.nih.gov/pubmed/9228443.\n54.\nCruickshank DP\n, Wigton TR, Hays PM. Maternal physiology in pregnancy. In: Gabbe SG, Neibyl JR, Simpson JL, eds.\nObstetrics: Normal and Problem Pregnancies. New York, NY: Churchchill Livingstone; 1996.\n55.\nPractice\nACoO. ACOG Committee Opinion. Number 299, September 2004 (replaces No. 158, September 1995).\nGuidelines for diagnostic imaging during pregnancy. Obstet Gynecol. 2004;104(3):647-651. Available at: http://www.\nncbi.nlm.nih.gov/pubmed/15339791.\n56.\nT\noppenberg KS, Hill DA, Miller DP. Safety of radiographic imaging during pregnancy. Am Fam Physician.\n1999;59(7):1813-1818, 1820. Available at: http://www.ncbi.nlm.nih.gov/pubmed/10208701.\n57.\nAdelstein SJ.\nAdministered radionuclides in pregnancy. Teratology. 1999;59(4):236-239. Available at: http://www.ncbi.\nnlm.nih.gov/pubmed/10331526.",
+          "Guidelines for the Prevention and Treatment of Opportunistic Infections in Adults and Adolescents with HIV B-1\nBacterial Enteric Infections (Last updated August 10, 2017; last reviewed June 26,\n2019)\nNOTE: Update in Progress\nEpidemiology\nRates of Gram-negative bacterial enteric infections are at least 10-fold higher among HIV-infected adults\nthan in the general population, but these rates decline when patients are treated with antiretroviral therapy\n(ART).\n1-7 The risk of bacterial diarrhea varies according to CD4 T lymphocyte (CD4) count and is greatest\nin individuals with clinical AIDS or <200 CD4 cells/mm3.5 The bacteria most frequently isolated by culture\nfrom HIV-infected adults in the United States are Salmonella (particularly Salmonella enterica serotypes\nTyphimurium and Enteritidis), Shigella, and Campylobacter. Diarrheagenic Escherichia coli, particularly\nenteroaggregative E. coli, may contribute to the burden of diarrheal disease,8 but their role is poorly\nunderstood because diagnosis remains a research-only test. Clostridium difficile-associated infection (CDI) is\ncommon in HIV-infected patients; recent data9 suggest that low CD4 count (<50 cells/mm3) is an independent\ndisease risk factor in addition to the traditional risk factors such as exposure to a health care facility or to\nantibiotics. Incidence of community-onset CDI is increasing and health care providers should also consider\nCDI in the evaluation of outpatient diarrheal illnesses in HIV-infected individuals. Data on Helicobacter\npylori infection in HIV infection are limited and do not suggest excess risk in HIV-infected individuals.\nOther enteric infections that may cause diarrhea, such as Mycobacterium avium complex (MAC) and\ncytomegalovirus, are discussed elsewhere in these guidelines.\nAs with bacterial enteric infections in HIV-uninfected persons, the probable source for most enteric infections\nin HIV-infected patients is ingestion of contaminated food or water.\n3 Sexual activity with the potential\nfor direct or indirect fecal-oral exposure also increases risk of infections, especially with Shigella10 and\nCampylobacter11 (see Appendix for further details). HIV-associated alterations in mucosal immunity or\nintestinal integrity and treatment with acid-suppressive agents may increase risk of enteric bacterial infections.\nClinical Manifestations\nThe three major clinical syndromes of infection with Gram-negative enteric bacteria among HIV-infected\npatients are:\n•",
+          "Self-limited gastroenteritis;\n•\nMore severe and prolonged diarrheal disease, potentially associated with fever\n, bloody diarrhea, and\nweight loss; and\n•\nBacteremia associated with extra-intestinal involvement, with or without concurrent or preceding\ngastrointestinal (GI) illness.12-15\nSevere community-associated diarrhea is often defined as ≥6 loose stools (loose stool is defined as defecated\nmaterial that takes the shape of a container) per day with or without other signs of disease such as fecal blood,\northostatic hypotension, or fever. In HIV-infected patients, the risk of more profound illness increases with the\ndegree of immunosuppression.\n1,3,4,16 Relapses in infection with Salmonella and other Gram-negative bacterial\nenteric pathogens after appropriate treat",
+          "…(생략)"
+        ]
       }
     ]
   },
   "_clean_pass": "2.0.0",
-  "_cleaned_at": "2026-05-03T01:39:06Z",
+  "_cleaned_at": "2026-05-03T05:40:11Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 0,
-    "ref_lines_dropped": 0,
-    "paragraphs_before": 21,
-    "paragraphs_after": 21,
-    "chars_before": 7967,
-    "chars_after": 7967
+    "ref_lines_dropped": 9,
+    "paragraphs_before": 27,
+    "paragraphs_after": 27,
+    "chars_before": 16189,
+    "chars_after": 15304
   },
   "pdf_url": "/static/assets/INT_I22/adult_oi.pdf",
   "section_anchors": [
@@ -90,6 +118,14 @@
       "page": 1,
       "source": "heuristic",
       "match_score": 0.0
+    },
+    {
+      "heading": "USPHS/IDSA",
+      "page": 10,
+      "source": "heuristic",
+      "match_score": 1.0
     }
-  ]
+  ],
+  "tier": 1,
+  "is_embed": false
 }

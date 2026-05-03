@@ -23,11 +23,25 @@ export const SYNONYM_CLUSTERS: string[][] = [
   ['심전도', 'ECG', 'EKG', 'electrocardiogram'],
   ['LBBB', 'left bundle branch block', '좌각차단'],
 
+  // 심부전 / 심장
+  ['심부전', 'HF', 'heart failure', '심장기능부전'],
+  ['HFrEF', '수축기 심부전', 'systolic heart failure'],
+  ['HFpEF', '이완기 심부전', 'diastolic heart failure'],
+  ['심방세동', 'AF', 'atrial fibrillation', '심방 부정맥'],
+  ['부정맥', 'arrhythmia'],
+  ['심박수', 'heart rate', 'HR'],
+  ['혈압', 'blood pressure', 'BP', 'hypertension', '고혈압'],
+  ['저혈압', 'hypotension'],
+  ['심인성 쇼크', 'cardiogenic shock', 'CS'],
+  ['빠른 심박', 'tachycardia', '빈맥'],
+  ['서맥', 'bradycardia'],
+
   // 치료 / 시술
   ['재관류', 'reperfusion'],
   ['혈전용해제', 'fibrinolytic', 'thrombolytic'],
   ['관상동맥성형술', 'PCI', 'percutaneous coronary intervention', '경피적 관상동맥중재술'],
   ['DAPT', 'dual antiplatelet', '이중항혈소판'],
+  ['제세동', 'defibrillation', 'cardioversion'],
 
   // 약
   ['아스피린', 'aspirin', 'ASA'],
@@ -39,7 +53,46 @@ export const SYNONYM_CLUSTERS: string[][] = [
   ['테넥테플라제', 'tenecteplase'],
   ['베타차단제', 'beta blocker', 'BB'],
   ['ACEi', 'ACE inhibitor', 'angiotensin converting enzyme inhibitor'],
+  ['ARB', '안지오텐신 수용체 차단제', 'angiotensin receptor blocker'],
   ['스타틴', 'statin', 'HMG-CoA reductase inhibitor'],
+  ['이뇨제', 'diuretic', 'furosemide', '푸로세미드'],
+  ['SGLT2', 'SGLT2 억제제', 'SGLT2 inhibitor'],
+  ['GLP1', 'GLP-1', 'GLP-1 agonist', '세마글루타이드', 'semaglutide'],
+  ['메트포민', 'metformin'],
+  ['항응고제', 'anticoagulant', 'DOAC', 'warfarin'],
+
+  // 패혈증 / 중환자
+  ['패혈증', 'sepsis', 'septic shock', '패혈 쇼크'],
+  ['폐렴', 'pneumonia', 'CAP', 'HAP'],
+  ['ARDS', '급성호흡곤란증후군', 'acute respiratory distress syndrome'],
+  ['기계 환기', 'mechanical ventilation', 'MV', 'intubation', '기관삽관'],
+
+  // 당뇨 / 내분비
+  ['당뇨병', 'DM', 'diabetes', 'T2DM', '제2형 당뇨', '인슐린'],
+  ['DKA', '당뇨병성 케톤산증', 'diabetic ketoacidosis'],
+  ['고혈당', 'hyperglycemia'],
+  ['저혈당', 'hypoglycemia'],
+  ['갑상선', 'thyroid', 'TSH'],
+
+  // 신장 / 전해질
+  ['신부전', 'renal failure', 'AKI', 'CKD', 'kidney disease'],
+  ['eGFR', '사구체 여과율', 'creatinine', '크레아티닌'],
+  ['고칼륨혈증', 'hyperkalemia'],
+  ['저나트륨혈증', 'hyponatremia'],
+
+  // 뇌졸중 / 신경
+  ['뇌졸중', 'stroke', 'CVA', '뇌경색', 'cerebrovascular accident'],
+  ['TIA', '일과성 허혈 발작', 'transient ischemic attack'],
+
+  // DVT / PE
+  ['DVT', '심부정맥혈전', 'deep vein thrombosis'],
+  ['PE', '폐색전증', 'pulmonary embolism', 'CTPA'],
+  ['VTE', '정맥혈전색전증', 'venous thromboembolism'],
+
+  // 호흡기
+  ['COPD', '만성폐쇄성폐질환', 'chronic obstructive pulmonary disease'],
+  ['천식', 'asthma'],
+  ['흉막삼출', 'pleural effusion'],
 
   // 보험 / 급여
   ['자기부담률', '본인부담률', 'copay', 'coinsurance'],
@@ -49,11 +102,24 @@ export const SYNONYM_CLUSTERS: string[][] = [
   ['EDI', '진료행위 코드'],
   ['KDC', '의약품 보험코드'],
 
+  // 점수 / 계산기
+  ['Wells', 'Wells score', 'DVT score'],
+  ['HEART score', 'HEART', '흉통 위험 점수'],
+  ['TIMI', 'TIMI score', 'NSTEMI risk'],
+  ['GRACE', 'GRACE score', 'ACS outcome'],
+  ['qSOFA', 'quick SOFA', 'sepsis screen'],
+  ['CURB-65', 'CURB65', 'pneumonia severity'],
+  ['CHA2DS2-VASc', 'CHA2DS2', 'stroke risk AF'],
+  ['HAS-BLED', '출혈 위험'],
+  ['GCS', 'Glasgow coma scale', '의식 수준'],
+  ['NIHSS', 'NIH stroke scale', '신경학적 결손'],
+
   // 일반
   ['약', '약물', 'drug', 'medication'],
   ['치료', 'treatment', 'therapy'],
   ['진단', 'diagnosis', 'dx'],
   ['주의', 'caution', 'warning'],
+  ['응급', 'emergency', 'ER'],
 ];
 
 const map: Map<string, string[]> = (() => {

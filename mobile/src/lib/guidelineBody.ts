@@ -36,6 +36,27 @@ export interface SectionAnchor {
   match_score?: number;
 }
 
+/**
+ * A single extracted recommendation statement from a Tier 1 body.
+ * Produced by scripts/extract-recommendations.py (idempotent, pattern-based).
+ * We never fabricate these — only surface what is literally in the body text.
+ */
+export interface BodyRecommendation {
+  /**
+   * ESC/ACC class (I | IIa | IIb | III) or GRADE strength
+   * ('strong' | 'conditional' | 'against'), or null when not determinable.
+   */
+  class: 'I' | 'IIa' | 'IIb' | 'III' | 'strong' | 'conditional' | 'against' | null;
+  /** Evidence grade A/B/C/D when explicitly stated in source text, else null. */
+  grade: 'A' | 'B' | 'C' | 'D' | null;
+  /** Trimmed recommendation sentence (≤ 200 chars). */
+  text: string;
+  /** Section heading of the containing section. */
+  section: string;
+  /** PDF page number (reserved — populated by enrich pass, currently null). */
+  page: number | null;
+}
+
 export interface GuidelineBodyDoc {
   _status?: string;
   _seeded_at?: string;
@@ -66,6 +87,12 @@ export interface GuidelineBodyDoc {
    * Added by enrich-pdf-pages.py. Used by PdfSectionNav.
    */
   section_anchors?: SectionAnchor[];
+  /**
+   * Round 47 — extracted recommendation statements.
+   * Populated by scripts/extract-recommendations.py for Tier 1 bodies.
+   * Present only when at least one recommendation was detected.
+   */
+  recommendations?: BodyRecommendation[];
 }
 
 export type GuidelineBodyResult =
@@ -96,16 +123,18 @@ export async function fetchGuidelineBody(
   }
 
   // 404 or 451 — both have a structured detail
-  let detail: any = null;
+  // reason: unknown json shape from backend
+  let detail: Record<string, unknown> | null = null;
   try {
-    detail = await res.json();
+    detail = (await res.json()) as Record<string, unknown>;
   } catch {
     // ignore
   }
-  const reason = detail?.detail?.reason ?? 'body-not-ingested';
-  const license_type = detail?.detail?.license_type ?? 'UNKNOWN';
-  const official_url = detail?.detail?.official_url;
-  const message = detail?.detail?.message ?? '본문 표시 불가';
+  const detailObj = (detail?.detail ?? {}) as Record<string, unknown>;
+  const reason = (detailObj.reason as string | undefined) ?? 'body-not-ingested';
+  const license_type = (detailObj.license_type as string | undefined) ?? 'UNKNOWN';
+  const official_url = detailObj.official_url as string | undefined;
+  const message = (detailObj.message as string | undefined) ?? '본문 표시 불가';
 
   if (res.status === 451 || reason === 'license-not-tier-1') {
     return { kind: 'forbidden', license_type, official_url, message };

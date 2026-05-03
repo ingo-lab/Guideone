@@ -415,5 +415,77 @@
       "source": "heuristic",
       "match_score": 1.0
     }
+  ],
+  "recommendations": [
+    {
+      "class": null,
+      "grade": null,
+      "text": "수술 계획이 있는 경우 : 수술 전 영양 요법을 고려한다.",
+      "section": "예방적인 영양 요법 고려",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "수술 계획이 있는 경우 : 수술 전 영양 요법을 고려한다",
+      "section": "예방적인 영양 요법 고려",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "(MNA) 등이 암환자의 영양 평가 도구로 사용된다.",
+      "section": "예방적인 영양 요법 고려",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "영양보충제나 보충식품 사용 여부, 식사 준비나 섭취를 위한 수행능력, 그리고 심리적 요인 등을 평가한다.",
+      "section": "활동성과 기능: 지난 한 달 동안 나의 활동은?",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "중환자의 경우, 중증 질환 (예: 암)이나 감염이 있는 경우, 경정맥영양/경장영양/경구 식이 사이에서 변경이 이루어지는 경우, 영양재개증후군 (refeeding syndrome) 의 위험이 있는 경우, 영양지원과 관련된 합병증을 경험한 경우와 같이 불안정한 상태의 환자는 매일 혹은 자주 모니터링하는 것이 추천된다.",
+      "section": "활동성과 기능: 지난 한 달 동안 나의 활동은?",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "탄수화물을 통한 열량 공급보다 지질공급을 늘림으로써 열량 공급을 증가시키는 것이 권고된다.",
+      "section": "활동성과 기능: 지난 한 달 동안 나의 활동은?",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "• 암환자의 전해질 및 미량영양소 (micronutrient) 요구량은 다른 환자군의 요구량과 유사하며, 이는 항암 및 방사선치료 중인 암환자에게도 동일하게 적용할 수 있다.",
+      "section": "활동성과 기능: 지난 한 달 동안 나의 활동은?",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "• 중성지방 농도가 200 mg/dL 미만이면 정맥주사용 지방유제를 투여할 수 있다.",
+      "section": "합병증 원인 예방 및 치료 방안",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "• 전체 영양분 중 1/3 을 정맥주사용 지방유제로 처방한다.",
+      "section": "합병증 원인 예방 및 치료 방안",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "가) 정의 면역 및 대사 기능을 조절하고 임상 결과에 영향을 미치기 위해 약리학적 용량으로 사용되는 영양성분 (pharmaconutrient) 및 약제로 통상적 또는 특별한 영양 공급을 대신할 수는 없으며 환자의 상황에 따라 보조약제로 사용할 수 있다.",
+      "section": "합병증 원인 예방 및 치료 방안",
+      "page": null
+    }
   ]
 }

@@ -799,5 +799,56 @@
       "source": "heuristic",
       "match_score": 1.0
     }
+  ],
+  "recommendations": [
+    {
+      "class": "I",
+      "grade": null,
+      "text": "3: Human leukocyte antigen (HLA) typing for major histocompatibility complex (MHC) Class I (A, B, C) and Class",
+      "section": "INFORMED CONSENT",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "postoperative bleeding in unselected patients is not recommended; (ii) bleeding history assessment should include details of a family history of bleeding, previous excessive",
+      "section": "PREOPERA TIVE EVALUA TION",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "1, Grade 1A).",
+      "section": "PREDONATION KIDNEY FUNCTION",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "Grade 1B): ◯ Use a GFR estimating equation to derive GFR from serum creatinine (eGFRcr) rather than relying on the serum creatinine concentration alone.",
+      "section": "PREDONATION KIDNEY FUNCTION",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "4, Grade 1B):",
+      "section": "PREDONATION KIDNEY FUNCTION",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "7, Grade 1B):",
+      "section": "PREDONATION KIDNEY FUNCTION",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "Urine cytology and urine biomarkers are not recommended as a part",
+      "section": "PREDONA TION HEMATURIA",
+      "page": null
+    }
   ]
 }
