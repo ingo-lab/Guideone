@@ -252,9 +252,14 @@ function WebPdfViewer({
     };
   }, [loadPdfJs]);
 
+  // Round 49c — totalPages 도 dependency 에 추가. loadPdfJs 가 완료되면
+  // setTotalPages 가 0 → N 으로 변하면서 이 effect 가 트리거되어 첫 페이지
+  // canvas 렌더 시작. 이전 버전은 currentPage/zoom 만 의존했고, 둘 다
+  // 초기값이므로 mount 후 변화 없음 → 첫 페이지가 영원히 default 300×150
+  // canvas 로 머무름 (사용자 보고: "PDF 안 뜨는디").
   useEffect(() => {
-    if (pdfDocRef.current) void renderPage(currentPage, zoom);
-  }, [currentPage, zoom, renderPage]);
+    if (pdfDocRef.current && totalPages > 0) void renderPage(currentPage, zoom);
+  }, [currentPage, zoom, totalPages, renderPage]);
 
   // Current-page hit overlay
   useEffect(() => {
