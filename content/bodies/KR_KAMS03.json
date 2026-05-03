@@ -1,0 +1,34 @@
+{
+  "_status": "stub-auto",
+  "_comment": "Round 32 — Tier 2 iframe-embed stub. 본문은 학회 공식 페이지에 임베드되어 표시됩니다. 모바일 reader 가 embed_url 을 iframe 으로 렌더합니다 (web). native 는 외부 브라우저 fallback.",
+  "_generated_at": "2026-05-02",
+  "tier": 2,
+  "is_embed": true,
+  "embed_url": "https://www.guideline.or.kr/guide/view.php?number=57&cate=B",
+  "title_ko": "일차의료용 이상지질혈증 권고요약본",
+  "title_en": "Primary-Care Dyslipidemia Recommendations",
+  "publisher": "대한의학회·질병관리청",
+  "version": "v1",
+  "sections": [
+    {
+      "heading": "한 줄 요약",
+      "level": 2,
+      "paragraphs": [
+        "대한의학회·질병관리청 · 2017 · v1",
+        "Primary-Care Dyslipidemia Recommendations",
+        "키워드: Primary-Care, Dyslipidemia, Recommendations, 이상지질혈증, 고지혈증, 콜레스테롤"
+      ]
+    },
+    {
+      "heading": "본문 임베드",
+      "level": 2,
+      "paragraphs": [
+        "본문은 학회 공식 페이지에서 임베드되어 표시됩니다.",
+        "임베드가 차단되면 아래 '외부에서 열기' 버튼으로 새 창에서 보세요."
+      ]
+    }
+  ],
+  "references_external": [
+    "https://www.guideline.or.kr/guide/view.php?number=57&cate=B"
+  ]
+}

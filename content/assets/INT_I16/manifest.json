@@ -1,0 +1,39 @@
+{
+  "guideline_id": "INT_I16",
+  "official_url": "https://www.idsociety.org/practice-guideline/influenza/",
+  "fetched_at": "2026-05-01T07:27:54Z",
+  "html_status": "ok",
+  "subpages_followed": 5,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://www.cdc.gov/flu/weekly/summary.htm",
+      "text": "https://www.cdc.gov/flu/weekly/summary.htm",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "http://www.who.int/influenza/resources/research/Stream_4_BD_final_GIP.pdf?ua=1",
+      "text": "http://www.who.int/influenza/resources/research/Stream_4_BD_final_GIP.pdf?ua=1",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError"
+    },
+    {
+      "url": "https://www.guidelinecentral.com/shop/influenza-guidelines-pocket-card/",
+      "text": "Pocket card",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "status": "link-only"
+    }
+  ]
+}

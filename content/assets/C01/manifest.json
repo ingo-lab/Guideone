@@ -1,0 +1,112 @@
+{
+  "guideline_id": "C01",
+  "official_url": "https://www.koreanhypertension.org/reference/guide?mode=read&idno=10081",
+  "fetched_at": "2026-05-01T07:17:24Z",
+  "html_status": "ok",
+  "subpages_followed": 5,
+  "leaf_pages_resolved": 5,
+  "items": [
+    {
+      "url": "https://drive.google.com/file/d/1EhSQ-zqGIBsBRTjXgJO4Xym_9viky1jy/view?usp=sharing",
+      "text": "https://drive.google.com/file/d/1EhSQ-zqGIBsBRTjXgJO4Xym_9viky1jy/view?usp=sharing",
+      "category": "drive",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "resolved_url": "https://drive.google.com/uc?export=download&id=1EhSQ-zqGIBsBRTjXgJO4Xym_9viky1jy",
+      "filename": "drive_e27ec2a83b.pdf",
+      "size_bytes": 5668120,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.koreanhypertension.org/news/notice?mode=read&idno=10390",
+      "text": "[대한고혈압학회] 고혈압 FACTSHEET 2025 발간 안내",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://www.koreanhypertension.org/news/notice",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://www.koreanhypertension.org/reference/guide?mode=read&idno=10391",
+      "text": "[대한고혈압학회] 2025 FACTSHEET",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://www.koreanhypertension.org/reference/guide",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://drive.google.com/file/d/1bCuaVFuQpq6R4XoNyG_OcJIRlpj8fIMd/view?usp=sharing",
+      "text": "[대한고혈압학회] 2024 FACTSHEET · https://drive.google.com/file/d/1bCuaVFuQpq6R4XoNyG_OcJIRlpj8fIMd/view?usp=sharing",
+      "category": "drive",
+      "downloaded": true,
+      "from_subpage": "https://www.koreanhypertension.org/reference/guide?mode=read&idno=10270",
+      "from_leaf": true,
+      "resolved_url": "https://drive.google.com/uc?export=download&id=1bCuaVFuQpq6R4XoNyG_OcJIRlpj8fIMd",
+      "filename": "drive_ff37fc3a91.pdf",
+      "size_bytes": 15354439,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://drive.google.com/file/d/1-5i7xXBtLmJVXrpAaMoEeF46nRzkMF0f/view?usp=sharing",
+      "text": "[대한고혈압학회] 2023 FACTSHEET · https://drive.google.com/file/d/1-5i7xXBtLmJVXrpAaMoEeF46nRzkMF0f/view?usp=sharing",
+      "category": "drive",
+      "downloaded": true,
+      "from_subpage": "https://www.koreanhypertension.org/reference/guide?mode=read&idno=10178",
+      "from_leaf": true,
+      "resolved_url": "https://drive.google.com/uc?export=download&id=1-5i7xXBtLmJVXrpAaMoEeF46nRzkMF0f",
+      "filename": "drive_362e83f0c5.pdf",
+      "size_bytes": 1460417,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://drive.google.com/file/d/1s2OROEH_OaUyI-h97DvAhOGP-oUtn2nX/view?usp=sharing",
+      "text": "[대한고혈압학회] 2022 Fact Sheet · https://drive.google.com/file/d/1s2OROEH_OaUyI-h97DvAhOGP-oUtn2nX/view?usp=sharing",
+      "category": "drive",
+      "downloaded": true,
+      "from_subpage": "https://www.koreanhypertension.org/reference/guide?mode=read&idno=10079",
+      "from_leaf": true,
+      "resolved_url": "https://drive.google.com/uc?export=download&id=1s2OROEH_OaUyI-h97DvAhOGP-oUtn2nX",
+      "filename": "drive_6894d03793.pdf",
+      "size_bytes": 2164971,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://drive.google.com/file/d/1BWrpuHMEX2hjk50GZfby9iXtRoJiL7xQ/view?usp=sharing",
+      "text": "[대한고혈압학회] 2021 Fact Sheet · 대한고혈압학회 - 2021 고혈압 FACTSHEET_국문_웹용",
+      "category": "drive",
+      "downloaded": true,
+      "from_subpage": "https://www.koreanhypertension.org/reference/guide?mode=read&idno=4581",
+      "from_leaf": true,
+      "resolved_url": "https://drive.google.com/uc?export=download&id=1BWrpuHMEX2hjk50GZfby9iXtRoJiL7xQ",
+      "filename": "drive_f25a07fe5d.pdf",
+      "size_bytes": 2079917,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://drive.google.com/file/d/1ypwparyCSpqAvqMO9zh8M5vmyIRhOwN5/view?usp=sharing",
+      "text": "[대한고혈압학회] 2021 Fact Sheet · 대한고혈압학회 - 2021 고혈압 FACTSHEET_영문_웹용",
+      "category": "drive",
+      "downloaded": true,
+      "from_subpage": "https://www.koreanhypertension.org/reference/guide?mode=read&idno=4581",
+      "from_leaf": true,
+      "resolved_url": "https://drive.google.com/uc?export=download&id=1ypwparyCSpqAvqMO9zh8M5vmyIRhOwN5",
+      "filename": "drive_007adae7ec.pdf",
+      "size_bytes": 2019211,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://drive.google.com/file/d/1C9CqW45m9JNjO0naMkh1Lf2coXpNVSws/view?usp=sharing",
+      "text": "[대한고혈압학회] 2020 Fact Sheet · https://drive.google.com/file/d/1C9CqW45m9JNjO0naMkh1Lf2coXpNVSws/view?usp=sharing",
+      "category": "drive",
+      "downloaded": true,
+      "from_subpage": "https://www.koreanhypertension.org/reference/guide?mode=read&idno=4406",
+      "from_leaf": true,
+      "resolved_url": "https://drive.google.com/uc?export=download&id=1C9CqW45m9JNjO0naMkh1Lf2coXpNVSws",
+      "filename": "drive_36cfca9a24.pdf",
+      "size_bytes": 3072944,
+      "status": "already-cached"
+    }
+  ]
+}

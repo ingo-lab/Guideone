@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GuideOne — Pattern A: 권고 Summary 박스 (모바일 목업)</title>
+  <style>
+    /* ── Reset + tokens ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-primary:    #FFFFFF;
+      --bg-secondary:  #F2F4F6;
+      --bg-tertiary:   #E5E8EB;
+      --fg-primary:    #191F28;
+      --fg-secondary:  #4E5968;
+      --fg-tertiary:   #8B95A1;
+      --brand-500:     #0F7575;
+      --brand-50:      #E6F4F4;
+      --brand-700:     #084848;
+      --accent-500:    #10B981;
+      --accent-600:    #059669;
+      --accent-50:     #ECFDF5;
+      --accent-700:    #047857;
+      --rec-I:         #16A34A;
+      --rec-I-bg:      #F0FDF4;
+      --rec-IIa:       #84CC16;
+      --rec-IIa-bg:    #F7FEE7;
+      --rec-IIb:       #F59E0B;
+      --rec-IIb-bg:    #FFFBEB;
+      --rec-III:       #DC2626;
+      --rec-III-bg:    #FEF2F2;
+      --shadow-sm:     0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md:     0 4px 6px rgba(0,0,0,0.05), 0 10px 15px rgba(0,0,0,0.08);
+      --r-md:          10px;
+      --r-lg:          14px;
+      --r-xl:          18px;
+      --r-2xl:         16px;
+      --font:          'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+    }
+    body {
+      font-family: var(--font);
+      background: #D0D5DC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      padding: 32px 16px;
+      min-height: 100vh;
+    }
+
+    /* ── Phone chrome ─────────────────────────────── */
+    .phone {
+      width: 390px;
+      min-height: 844px;
+      background: var(--bg-primary);
+      border-radius: 44px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.22), 0 0 0 1px rgba(0,0,0,0.06);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .status-bar {
+      height: 54px;
+      background: var(--bg-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 28px 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--fg-primary);
+      flex-shrink: 0;
+    }
+    .status-bar .time { font-size: 15px; }
+    .status-icons { display: flex; gap: 6px; align-items: center; }
+
+    .screen { flex: 1; overflow-y: auto; padding-bottom: 100px; }
+
+    /* ── Nav bar ─────────────────────────────────── */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      padding: 12px 8px 8px;
+      gap: 4px;
+    }
+    .back-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--fg-primary);
+      font-size: 20px;
+      font-weight: 300;
+    }
+    .back-btn:hover { background: var(--bg-secondary); }
+    .nav-spacer { flex: 1; }
+    .subscribe-pill {
+      display: flex; align-items: center; gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--bg-tertiary);
+      background: var(--bg-secondary);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--fg-secondary);
+      cursor: pointer;
+    }
+    .subscribe-pill svg { width: 13px; height: 13px; }
+
+    /* ── Hero ─────────────────────────────────────── */
+    .hero { padding: 8px 20px 24px; }
+    .hero-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .region-badge {
+      display: flex; align-items: center; gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--brand-50);
+      font-size: 10px; font-weight: 800;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--brand-700);
+    }
+    .year-tag { font-size: 10px; font-weight: 700; color: var(--fg-tertiary); }
+    .hero h1 {
+      font-size: 22px; font-weight: 900;
+      line-height: 1.3; color: var(--fg-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .hero-society { font-size: 14px; color: var(--fg-secondary); line-height: 1.4; }
+
+    /* ── Section label ──────────────────────────── */
+    .section-label {
+      display: flex; align-items: center; gap: 6px;
+      padding: 0 20px;
+      margin-bottom: 8px;
+    }
+    .section-label span {
+      font-size: 10px; font-weight: 900;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--fg-tertiary);
+    }
+    .section-label svg { width: 12px; height: 12px; color: var(--fg-tertiary); }
+
+    /* ── PATTERN A: Recommendation Summary Box ──── */
+    .rec-summary {
+      margin: 0 16px 16px;
+      border-radius: var(--r-2xl);
+      border: 1px solid var(--bg-tertiary);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .rec-summary-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--bg-tertiary);
+    }
+    .rec-summary-header-left {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .rec-summary-header-left svg { width: 12px; height: 12px; color: var(--fg-tertiary); }
+    .rec-summary-header-left span {
+      font-size: 10px; font-weight: 900; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--fg-tertiary);
+    }
+    .rec-summary-tag {
+      font-size: 9px; font-weight: 800;
+      color: var(--fg-tertiary);
+      background: var(--bg-primary);
+      border: 1px solid var(--bg-tertiary);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .rec-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--bg-tertiary);
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    .rec-item:last-child { border-bottom: none; }
+    .rec-item:hover { background: var(--bg-secondary); }
+    .rec-item:active { background: var(--bg-tertiary); }
+
+    /* Grade badge */
+    .grade-badge {
+      display: flex; align-items: center; gap: 3px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-size: 10px; font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-width: 60px;
+      justify-content: center;
+    }
+    .grade-badge.class-I   { background: var(--rec-I-bg);   color: var(--rec-I);   }
+    .grade-badge.class-IIa { background: var(--rec-IIa-bg); color: #5A7A03; }
+    .grade-badge.class-IIb { background: var(--rec-IIb-bg); color: #92400E; }
+    .grade-badge.class-III { background: var(--rec-III-bg); color: var(--rec-III); }
+    .grade-icon { font-size: 11px; }
+
+    .level-pill {
+      font-size: 9px; font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(0,0,0,0.06);
+      color: var(--fg-secondary);
+      flex-shrink: 0;
+      align-self: flex-start;
+      margin-top: 2px;
+    }
+
+    .rec-text {
+      flex: 1;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--fg-primary);
+      line-height: 1.5;
+    }
+    .rec-text strong { font-weight: 800; }
+
+    .rec-jump {
+      width: 20px; height: 20px;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--fg-tertiary);
+      align-self: center;
+    }
+
+    .rec-summary-footer {
+      padding: 8px 14px;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--bg-tertiary);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .rec-summary-footer span {
+      font-size: 10px; color: var(--fg-tertiary);
+    }
+    .rec-summary-footer .disclaimer {
+      font-size: 9.5px; color: var(--fg-tertiary);
+      font-weight: 600;
+    }
+
+    /* ── Grade legend ─────────────────────────────── */
+    .legend {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      padding: 0 20px 12px;
+    }
+    .legend-item {
+      display: flex; align-items: center; gap: 4px;
+      font-size: 9.5px; color: var(--fg-tertiary);
+    }
+    .legend-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+    }
+    .legend-dot.I   { background: var(--rec-I); }
+    .legend-dot.IIa { background: var(--rec-IIa); }
+    .legend-dot.IIb { background: var(--rec-IIb); }
+    .legend-dot.III { background: var(--rec-III); }
+
+    /* ── InGuideline search bar ───────────────────── */
+    .search-bar {
+      margin: 0 20px 12px;
+      background: var(--bg-primary);
+      border: 1px solid var(--bg-tertiary);
+      border-radius: var(--r-2xl);
+      padding: 10px 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .search-bar svg { width: 14px; height: 14px; color: var(--fg-tertiary); }
+    .search-bar input {
+      flex: 1; border: none; outline: none;
+      font-size: 14px; color: var(--fg-secondary);
+      font-family: var(--font);
+      background: transparent;
+    }
+    .search-bar input::placeholder { color: #B0B8C1; }
+
+    /* ── Body sections (accordion) ──────────────── */
+    .body-sections {
+      margin: 0 20px 16px;
+      background: var(--bg-primary);
+      border: 1px solid var(--bg-tertiary);
+      border-radius: var(--r-2xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .section-row {
+      display: flex; align-items: flex-start;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--bg-tertiary);
+      cursor: pointer;
+      gap: 10px;
+      transition: background 0.1s;
+    }
+    .section-row:last-child { border-bottom: none; }
+    .section-row:hover { background: var(--bg-secondary); }
+    .section-num {
+      font-size: 10px; font-weight: 900;
+      color: var(--accent-600);
+      min-width: 24px;
+      margin-top: 1px;
+    }
+    .section-heading {
+      flex: 1; font-size: 13px; font-weight: 800;
+      color: var(--fg-primary); line-height: 1.4;
+    }
+    .section-para-count {
+      font-size: 10px; color: var(--fg-tertiary);
+      margin-top: 1px;
+    }
+    .section-chevron { color: var(--fg-tertiary); font-size: 12px; }
+
+    /* ── Sticky bottom bar ──────────────────────── */
+    .sticky-bottom {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 12px 20px 24px;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--bg-tertiary);
+    }
+    .cta-btn {
+      width: 100%;
+      background: var(--fg-primary);
+      color: white;
+      border: none;
+      border-radius: var(--r-xl);
+      padding: 15px 20px;
+      font-size: 15px; font-weight: 900;
+      font-family: var(--font);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .cta-btn:hover { opacity: 0.9; }
+    .cta-btn svg { width: 16px; height: 16px; }
+
+    /* ── Label below mockup ──────────────────────── */
+    .label {
+      font-family: var(--font);
+      font-size: 13px; font-weight: 700;
+      color: #444;
+      text-align: center;
+      max-width: 390px;
+    }
+    .label-sub {
+      font-family: var(--font);
+      font-size: 12px; color: #888;
+      text-align: center;
+      max-width: 390px;
+      margin-top: 4px;
+    }
+
+    /* ── Scrollbar ──────────────────────────────── */
+    .screen::-webkit-scrollbar { width: 4px; }
+    .screen::-webkit-scrollbar-track { background: transparent; }
+    .screen::-webkit-scrollbar-thumb { background: var(--bg-tertiary); border-radius: 2px; }
+  </style>
+</head>
+<body>
+
+<div class="phone">
+  <!-- Status bar -->
+  <div class="status-bar">
+    <span class="time">9:41</span>
+    <div class="status-icons">
+      <!-- Signal bars (simplified) -->
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+        <rect x="0" y="8" width="3" height="4" rx="0.5" opacity="1"/>
+        <rect x="4" y="5" width="3" height="7" rx="0.5" opacity="1"/>
+        <rect x="8" y="2" width="3" height="10" rx="0.5" opacity="1"/>
+        <rect x="12" y="0" width="3" height="12" rx="0.5" opacity="0.3"/>
+      </svg>
+      <!-- WiFi -->
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+        <path d="M8 10a1 1 0 100-2 1 1 0 000 2z"/>
+        <path d="M5 7.5a4.2 4.2 0 016 0" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+        <path d="M2.5 5a7.5 7.5 0 0111 0" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      </svg>
+      <!-- Battery -->
+      <svg width="24" height="12" viewBox="0 0 24 12" fill="currentColor">
+        <rect x="0" y="1" width="20" height="10" rx="2.5" stroke="currentColor" stroke-width="1.3" fill="none"/>
+        <rect x="20.5" y="4" width="2" height="4" rx="1"/>
+        <rect x="1.5" y="2.5" width="15" height="7" rx="1.5"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Screen content -->
+  <div class="screen">
+    <!-- Nav bar -->
+    <div class="nav-bar">
+      <div class="back-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </div>
+      <div class="nav-spacer"></div>
+      <div class="subscribe-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        알림 받기
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-meta">
+        <div class="region-badge">🇰🇷 한국</div>
+        <span class="year-tag">2022</span>
+      </div>
+      <h1>한국 고혈압 진료지침</h1>
+      <div class="hero-society">대한고혈압학회</div>
+    </div>
+
+    <!-- PATTERN A: Recommendation Summary Box -->
+    <div class="section-label">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      <span>핵심 권고 요약</span>
+    </div>
+
+    <div class="rec-summary">
+      <div class="rec-summary-header">
+        <div class="rec-summary-header-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span>핵심 권고 요약</span>
+        </div>
+        <span class="rec-summary-tag">교육·참고용만</span>
+      </div>
+
+      <!-- Class I -->
+      <div class="rec-item">
+        <div class="grade-badge class-I"><span class="grade-icon">✓</span> I–A</div>
+        <div class="rec-text">
+          <strong>진단 기준</strong>: 수축기혈압 ≥ 140 mmHg <em>또는</em> 이완기혈압 ≥ 90 mmHg
+        </div>
+        <span class="rec-jump">›</span>
+      </div>
+
+      <!-- Class I-B -->
+      <div class="rec-item">
+        <div class="grade-badge class-I"><span class="grade-icon">✓</span> I–B</div>
+        <div class="rec-text">
+          <strong>생활습관 개선</strong>을 1차 치료로 우선 시행 (DASH 식이, 나트륨 감소, 운동)
+        </div>
+        <span class="rec-jump">›</span>
+      </div>
+
+      <!-- Class IIa -->
+      <div class="rec-item">
+        <div class="grade-badge class-IIa"><span class="grade-icon">▲</span> IIa–B</div>
+        <div class="rec-text">
+          <strong>ARB 또는 ACEi</strong> + CCB 병합 — 당뇨·신장질환 동반 시 RAAS 우선 고려
+        </div>
+        <span class="rec-jump">›</span>
+      </div>
+
+      <!-- Class IIb -->
+      <div class="rec-item">
+        <div class="grade-badge class-IIb"><span class="grade-icon">◇</span> IIb–C</div>
+        <div class="rec-text">
+          <strong>고령 (≥ 75세)</strong>: 목표 혈압 130–149 mmHg 범위 내 개별화 고려
+        </div>
+        <span class="rec-jump">›</span>
+      </div>
+
+      <!-- Class III -->
+      <div class="rec-item">
+        <div class="grade-badge class-III"><span class="grade-icon">✕</span> III</div>
+        <div class="rec-text">
+          무증상 환자에 <strong>루프 이뇨제 단독 1차 사용 금기</strong> — 티아지드 우선
+        </div>
+        <span class="rec-jump">›</span>
+      </div>
+
+      <div class="rec-summary-footer">
+        <span>대한고혈압학회 2022 · 검수 2026-04-15</span>
+        <span class="disclaimer">교육 목적 — 오류 가능</span>
+      </div>
+    </div>
+
+    <!-- Grade legend -->
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot I"></div> Class I (적극 권고)</div>
+      <div class="legend-item"><div class="legend-dot IIa"></div> Class IIa (대체로 유익)</div>
+      <div class="legend-item"><div class="legend-dot IIb"></div> Class IIb (불확실)</div>
+      <div class="legend-item"><div class="legend-dot III"></div> Class III (금기)</div>
+    </div>
+
+    <!-- InGuideline Search -->
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="이 가이드라인 내 검색" readonly>
+    </div>
+
+    <!-- Body sections preview -->
+    <div class="section-label" style="padding-top: 4px;">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
+      <span>원문 (앱 내 뷰어)</span>
+    </div>
+    <div class="body-sections">
+      <div class="section-row">
+        <span class="section-num">01</span>
+        <span class="section-heading">개요 및 역학</span>
+        <span class="section-para-count">4p</span>
+        <span class="section-chevron">›</span>
+      </div>
+      <div class="section-row">
+        <span class="section-num">02</span>
+        <span class="section-heading">진단 및 분류 기준</span>
+        <span class="section-para-count">6p</span>
+        <span class="section-chevron">›</span>
+      </div>
+      <div class="section-row">
+        <span class="section-num">03</span>
+        <span class="section-heading">비약물 치료 (생활습관 개선)</span>
+        <span class="section-para-count">5p</span>
+        <span class="section-chevron">›</span>
+      </div>
+      <div class="section-row">
+        <span class="section-num">04</span>
+        <span class="section-heading">약물 치료 원칙</span>
+        <span class="section-para-count">8p</span>
+        <span class="section-chevron">›</span>
+      </div>
+      <div class="section-row" style="border-bottom: none;">
+        <span class="section-num">05</span>
+        <span class="section-heading">특수 상황 (임신, 고령, CKD)</span>
+        <span class="section-para-count">7p</span>
+        <span class="section-chevron">›</span>
+      </div>
+    </div>
+
+  </div><!-- /.screen -->
+
+  <!-- Sticky bottom CTA -->
+  <div class="sticky-bottom">
+    <button class="cta-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      학회 공식 페이지 열기
+    </button>
+  </div>
+</div><!-- /.phone -->
+
+<div class="label">Pattern A — 권고 Summary 박스</div>
+<div class="label-sub">GuidelineReader body 최상단 · 색 + 아이콘 + 텍스트 3중 부호화 · Class I→III 등급 tappable</div>
+
+</body>
+</html>

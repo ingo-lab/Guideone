@@ -1,0 +1,54 @@
+{
+  "guideline_id": "KR_GI18",
+  "official_url": "https://www.kgca-i.or.kr/html/?pmode=guide_2024",
+  "fetched_at": "2026-05-01T07:59:10Z",
+  "html_status": "ok",
+  "subpages_followed": 3,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://www.kgca-i.or.kr/modules/setting/subPageManager/user/core/view/254/research36/inc/images/jgc-23-3.pdf",
+      "text": "영문 내려받기",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "jgc-23-3.pdf",
+      "size_bytes": 21895147,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.kgca-i.or.kr/modules/setting/subPageManager/user/core/view/254/guide_2024/inc/data/guideline_2024.pdf",
+      "text": "영문 내려받기",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "guideline_2024.pdf",
+      "size_bytes": 11298433,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.kgca-i.or.kr/modules/setting/subPageManager/user/core/view/254/guide_2024/inc/data/guideline_2024_kor.pdf",
+      "text": "국문 내려받기",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "guideline_2024_kor.pdf",
+      "size_bytes": 4406183,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.kgca-i.or.kr/modules/setting/subPageManager/user/core/view/254/guide_2024/inc/data/JGC-23-2(Erratum).pdf",
+      "text": "가이드라인Erratum",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError"
+    }
+  ]
+}

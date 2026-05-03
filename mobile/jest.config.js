@@ -5,5 +5,14 @@ module.exports = {
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/src/$1',
   },
-  testPathIgnorePatterns: ['/node_modules/', '/.expo/', '/.expo-web-export/'],
+  testMatch: [
+    '**/__tests__/**/*.test.ts',
+    '**/__tests__/**/*.test.tsx',
+    '**/tests/**/*.test.ts',
+    '**/tests/**/*.test.tsx',
+    '**/__tests__/**/*.spec.ts',
+    '**/__tests__/**/*.spec.tsx',
+    '**/?(*.)+(spec|test).[tj]s?(x)',
+  ],
+  testPathIgnorePatterns: ['/node_modules/', '/.expo/', '/.expo-web-export/', '/dist/'],
 };

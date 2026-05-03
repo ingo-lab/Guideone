@@ -1,0 +1,40 @@
+{
+  "guideline_id": "C074",
+  "official_url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening",
+  "fetched_at": "2026-05-02T23:20:00Z",
+  "html_status": "ok",
+  "wayback_used": false,
+  "wayback_url": null,
+  "items": [
+    {
+      "url": "https://www.uspreventiveservicestaskforce.org/uspstf/sites/default/files/2024-04/breast-cancer-screening-final-rec-infographic.pdf",
+      "filename": "breast-cancer-screening-final-rec-infographic.pdf",
+      "size_bytes": 7895131,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "Infographic"
+    },
+    {
+      "url": "https://www.uspreventiveservicestaskforce.org/uspstf/sites/default/files/file/supporting_documents/breast-cancer-screening-final-rec-bulletin.pdf",
+      "filename": "breast-cancer-screening-final-rec-bulletin.pdf",
+      "size_bytes": 157776,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "Task Force Issues Final Recommendation Statement on Screening for Breast Cancer"
+    },
+    {
+      "url": "https://www.cdc.gov/nchs/data/hus/hus18.pdf",
+      "filename": "hus18.pdf",
+      "size_bytes": 1634473,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "https://www.cdc.gov/nchs/data/hus/hus18.pdf"
+    }
+  ]
+}

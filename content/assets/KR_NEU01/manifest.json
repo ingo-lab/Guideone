@@ -1,0 +1,54 @@
+{
+  "guideline_id": "KR_NEU01",
+  "official_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8829490/",
+  "fetched_at": "2026-05-01T08:09:54Z",
+  "html_status": "ok",
+  "subpages_followed": 1,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8829490/pdf/jos-2021-02628.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: got-html-not-pdf"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/8829490/bin/jos-2021-02628-app1.pdf",
+      "text": "jos-2021-02628-app1.pdf",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: got-html-not-pdf"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/8829490/bin/jos-2021-02628-suppl1.pdf",
+      "text": "jos-2021-02628-suppl1.pdf",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: got-html-not-pdf"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/8829490/bin/jos-2021-02628-suppl2.pdf",
+      "text": "jos-2021-02628-suppl2.pdf",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: got-html-not-pdf"
+    }
+  ]
+}

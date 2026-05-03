@@ -8,7 +8,6 @@ import {
   ChevronRight,
   Clock,
   ExternalLink,
-  FileText,
   Stethoscope,
 } from 'lucide-react-native';
 import {
@@ -22,8 +21,8 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { fetchCard, fetchCards } from '@/lib/api';
-import { LicenseBadge, canDisplayFullText } from '@/ui/molecules/LicenseBadge';
 import { useBookmarksStore } from '@/stores/bookmarks';
+import { CommunityNotes } from '@/ui/molecules/CommunityNotes';
 
 const REC_TONES: Record<string, { bg: string; text: string; dot: string; label: string }> = {
   'Class I': { bg: 'bg-rec-classI/10', text: 'text-rec-classI', dot: 'bg-rec-classI', label: 'CLASS I · 권고 등급' },
@@ -96,11 +95,14 @@ export default function CardDetailScreen() {
   const { card, guideline } = cardQ.data;
   const tone = card.recommendation ? REC_TONES[card.recommendation] : null;
   const cardTypeLabel = CARD_TYPE_LABEL_KO[card.card_type] ?? card.card_type;
-  const license = guideline.license_type ?? 'UNKNOWN';
   const sourceUrl = guideline.source_url;
-  const allowFullText = canDisplayFullText(license);
-  const siblings =
-    allQ.data?.cards.filter((c) => c.id !== card.id).sort((a, b) => a.order_idx - b.order_idx) ?? [];
+  // Round 28 fix: Round 21 expansion made allQ.data.cards span ALL guidelines.
+  // Filter to current guideline so the "이 가이드라인의 섹션" list stays focused.
+  const sameGuidelineCards =
+    allQ.data?.cards.filter((c) => (c.guideline_id ?? guideline.id) === guideline.id) ?? [];
+  const siblings = sameGuidelineCards
+    .filter((c) => c.id !== card.id)
+    .sort((a, b) => a.order_idx - b.order_idx);
 
   function onBookmark() {
     const becameBookmarked = toggleBookmark({
@@ -159,7 +161,6 @@ export default function CardDetailScreen() {
               <Text className="text-fg-tertiary text-xs">
                 {guideline.title_ko} · {guideline.version}
               </Text>
-              <LicenseBadge license={license} compact />
             </View>
             <View className="flex-row items-center mt-1.5">
               <Stethoscope size={12} color="#8B95A1" strokeWidth={2} />
@@ -193,70 +194,54 @@ export default function CardDetailScreen() {
             ) : null}
           </View>
 
-          {/* Body display gating — only PUBLIC_NURI / CC_BY allow inline body.
-              Otherwise: link-only mode (the safe default per docs/LEGAL.md §1.3). */}
-          {allowFullText ? (
-            <View className="mx-5 mt-6 bg-bg-secondary rounded-2xl p-5">
-              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
-                본문 (라이선스 확인됨)
-              </Text>
-              <Text className="text-fg-primary text-sm leading-6">
-                본 가이드라인의 라이선스가 확인되어 본문 임베드가 가능합니다.
-                Phase 2 콘텐츠 작업에서 자체 작성 요약 또는 원문 인용이 추가됩니다.
-              </Text>
-            </View>
-          ) : (
-            <View className="mx-5 mt-6 bg-bg-secondary border border-bg-tertiary rounded-2xl p-5">
-              <View className="flex-row items-start mb-3">
-                <FileText size={16} color="#4E5968" strokeWidth={2} />
-                <Text className="text-fg-secondary text-2xs font-extrabold tracking-widest uppercase ml-1.5 mt-0.5">
-                  본문은 학회 공식 페이지에서
-                </Text>
-              </View>
-              <Text className="text-fg-primary text-sm leading-6">
-                {guideline.society.name_ko}의 자체 저작권을 존중하기 위해, 본문은
-                학회 공식 페이지로 이동하여 확인합니다. 본 앱은 메타데이터와 코드
-                인덱스만 보유합니다.
-              </Text>
-              {guideline.license_notes ? (
-                <Text className="text-fg-tertiary text-xs mt-2 leading-5">
-                  {guideline.license_notes}
-                </Text>
-              ) : null}
-            </View>
-          )}
-
-          {/* 원문 보기 — primary CTA */}
-          <View className="mx-5 mt-3">
-            <Pressable
-              onPress={openSource}
-              className="bg-brand-500 rounded-2xl px-5 py-4 flex-row items-center justify-between active:opacity-90 shadow-sm"
-              accessibilityRole="link"
-              accessibilityLabel="학회 공식 페이지에서 원문 보기"
-            >
-              <View className="flex-row items-center flex-1">
-                <ExternalLink size={18} color="#FFFFFF" strokeWidth={2.4} />
-                <View className="ml-2.5 flex-1">
-                  <Text className="text-white text-sm font-extrabold">
-                    학회 공식 페이지에서 원문 보기
-                  </Text>
-                  <Text className="text-brand-100 text-2xs mt-0.5" numberOfLines={1}>
-                    {sourceUrl ?? '링크 없음'}
-                  </Text>
+          {/* 출처 링크 — small inline reference (Round 22: copyright framing dropped) */}
+          {sourceUrl ? (
+            <View className="mx-5 mt-5">
+              <Pressable
+                onPress={openSource}
+                className="bg-bg-secondary rounded-2xl px-4 py-3 flex-row items-center justify-between active:opacity-80"
+                accessibilityRole="link"
+                accessibilityLabel="원문 페이지 열기"
+              >
+                <View className="flex-row items-center flex-1">
+                  <ExternalLink size={14} color="#4E5968" strokeWidth={2.2} />
+                  <View className="ml-2 flex-1">
+                    <Text className="text-fg-secondary text-2xs font-extrabold tracking-wide uppercase">
+                      출처 — {guideline.society.name_ko}
+                    </Text>
+                    <Text className="text-fg-tertiary text-2xs mt-0.5" numberOfLines={1}>
+                      {sourceUrl}
+                    </Text>
+                  </View>
                 </View>
-              </View>
-              <ChevronRight size={18} color="#FFFFFF" strokeWidth={2.4} />
-            </Pressable>
+                <ChevronRight size={14} color="#8B95A1" strokeWidth={2.2} />
+              </Pressable>
+            </View>
+          ) : null}
+
+          {/* Community notes (Round 25) — 의국 노하우 layer */}
+          <View className="mt-7 px-5">
+            <CommunityNotes cardId={card.id} />
           </View>
 
           {/* Section index — descriptive titles only, no body content */}
-          {allQ.data?.cards && allQ.data.cards.length > 0 ? (
+          {sameGuidelineCards.length > 0 ? (
             <View className="mt-7 px-5">
-              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
-                이 가이드라인의 섹션
-              </Text>
+              <View className="flex-row items-center justify-between mb-3">
+                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase">
+                  이 가이드라인의 섹션
+                </Text>
+                <Pressable
+                  onPress={() => router.push('/(tabs)/guidelines' as never)}
+                  className="active:opacity-60 flex-row items-center"
+                  accessibilityRole="link"
+                >
+                  <Text className="text-accent-600 text-2xs font-extrabold">전체 가이드라인</Text>
+                  <ChevronRight size={11} color="#059669" strokeWidth={2.6} />
+                </Pressable>
+              </View>
               <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-                {allQ.data.cards.map((c, i, arr) => {
+                {sameGuidelineCards.sort((a, b) => a.order_idx - b.order_idx).map((c, i, arr) => {
                   const isCurrent = c.id === card.id;
                   const ct = REC_TONES[c.recommendation ?? ''];
                   return (

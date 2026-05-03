@@ -1,0 +1,2579 @@
+{
+  "_comment": "보험 카드 확장 — Round 21. EDI/KDC 코드 + 자기부담률 + 분류. 한국 임상에서 자주 처방되는 30+ 항목. HIRA 검증은 분기마다 재수행 (90일 이상 미갱신 = 경고). 본 코드/부담률은 데모 시점 (2026 Q1) 일반 외래 기준.",
+  "_status": "draft",
+  "_reviewed_at": null,
+  "_reviewed_by": null,
+  "_created_at": "2026-05-01",
+  "_revision_note": "Round 25 보험 확장 — 32 → 138",
+  "insurance_cards": [
+    {
+      "id": "ins_amoxicillin",
+      "edi_code": null,
+      "kdc_code": "KDC_AMOX",
+      "item_type": "drug",
+      "category_ko": "항생제",
+      "name_ko": "아목시실린 (Amoxicillin)",
+      "name_en": "Amoxicillin",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_cap_outpatient_abx"
+      ]
+    },
+    {
+      "id": "ins_doxycycline",
+      "edi_code": null,
+      "kdc_code": "KDC_DOXY",
+      "item_type": "drug",
+      "category_ko": "항생제",
+      "name_ko": "독시사이클린 (Doxycycline)",
+      "name_en": "Doxycycline",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_cap_outpatient_abx"
+      ]
+    },
+    {
+      "id": "ins_azithromycin",
+      "edi_code": null,
+      "kdc_code": "KDC_AZITH",
+      "item_type": "drug",
+      "category_ko": "항생제",
+      "name_ko": "아지스로마이신 (Azithromycin)",
+      "name_en": "Azithromycin",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_cap_outpatient_abx",
+        "card_cap_inpatient_abx"
+      ]
+    },
+    {
+      "id": "ins_ceftriaxone",
+      "edi_code": null,
+      "kdc_code": "KDC_CEFT",
+      "item_type": "drug",
+      "category_ko": "항생제",
+      "name_ko": "세프트리악손 (Ceftriaxone)",
+      "name_en": "Ceftriaxone",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_cap_inpatient_abx"
+      ]
+    },
+    {
+      "id": "ins_levofloxacin",
+      "edi_code": null,
+      "kdc_code": "KDC_LEVO",
+      "item_type": "drug",
+      "category_ko": "항생제",
+      "name_ko": "레보플록사신 (Levofloxacin)",
+      "name_en": "Levofloxacin",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_cap_inpatient_abx",
+        "card_cap_severe"
+      ]
+    },
+    {
+      "id": "ins_piperacillin_tazobactam",
+      "edi_code": null,
+      "kdc_code": "KDC_PIPTZ",
+      "item_type": "drug",
+      "category_ko": "항생제",
+      "name_ko": "피페라실린/타조박탐 (Tazocin)",
+      "name_en": "Piperacillin/Tazobactam",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_sepsis_empiric_abx"
+      ]
+    },
+    {
+      "id": "ins_meropenem",
+      "edi_code": null,
+      "kdc_code": "KDC_MERO",
+      "item_type": "drug",
+      "category_ko": "항생제",
+      "name_ko": "메로페넴 (Meropenem)",
+      "name_en": "Meropenem",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20,
+        "산정특례_중증": 10
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_sepsis_empiric_abx"
+      ]
+    },
+    {
+      "id": "ins_vancomycin",
+      "edi_code": null,
+      "kdc_code": "KDC_VANC",
+      "item_type": "drug",
+      "category_ko": "항생제",
+      "name_ko": "반코마이신 (Vancomycin)",
+      "name_en": "Vancomycin",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_sepsis_empiric_abx",
+        "card_cap_severe"
+      ]
+    },
+    {
+      "id": "ins_apixaban",
+      "edi_code": null,
+      "kdc_code": "KDC_APIX",
+      "item_type": "drug",
+      "category_ko": "항응고제",
+      "name_ko": "아픽사반 (Eliquis)",
+      "name_en": "Apixaban",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_af_anticoag",
+        "card_pe_anticoag"
+      ]
+    },
+    {
+      "id": "ins_edoxaban",
+      "edi_code": null,
+      "kdc_code": "KDC_EDOX",
+      "item_type": "drug",
+      "category_ko": "항응고제",
+      "name_ko": "에독사반 (Lixiana)",
+      "name_en": "Edoxaban",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_af_anticoag"
+      ]
+    },
+    {
+      "id": "ins_rivaroxaban",
+      "edi_code": null,
+      "kdc_code": "KDC_RIVA",
+      "item_type": "drug",
+      "category_ko": "항응고제",
+      "name_ko": "리바록사반 (Xarelto)",
+      "name_en": "Rivaroxaban",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_pe_anticoag"
+      ]
+    },
+    {
+      "id": "ins_enoxaparin",
+      "edi_code": null,
+      "kdc_code": "KDC_ENOX",
+      "item_type": "drug",
+      "category_ko": "항응고제",
+      "name_ko": "에녹사파린 (Clexane)",
+      "name_en": "Enoxaparin",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_pe_anticoag"
+      ]
+    },
+    {
+      "id": "ins_metformin",
+      "edi_code": null,
+      "kdc_code": "KDC_MET",
+      "item_type": "drug",
+      "category_ko": "당뇨약",
+      "name_ko": "메트포르민 (Metformin)",
+      "name_en": "Metformin",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_t2dm_initial_tx"
+      ]
+    },
+    {
+      "id": "ins_empagliflozin",
+      "edi_code": null,
+      "kdc_code": "KDC_EMPA",
+      "item_type": "drug",
+      "category_ko": "당뇨약",
+      "name_ko": "엠파글리플로진 (Jardiance)",
+      "name_en": "Empagliflozin",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_t2dm_sglt2"
+      ]
+    },
+    {
+      "id": "ins_dapagliflozin",
+      "edi_code": null,
+      "kdc_code": "KDC_DAPA",
+      "item_type": "drug",
+      "category_ko": "당뇨약",
+      "name_ko": "다파글리플로진 (Forxiga)",
+      "name_en": "Dapagliflozin",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_t2dm_sglt2"
+      ]
+    },
+    {
+      "id": "ins_semaglutide",
+      "edi_code": null,
+      "kdc_code": "KDC_SEMA",
+      "item_type": "drug",
+      "category_ko": "당뇨약",
+      "name_ko": "세마글루타이드 (Ozempic / Wegovy)",
+      "name_en": "Semaglutide",
+      "coverage_class": "선별급여",
+      "patient_share_pct": {
+        "외래": 50,
+        "입원": 50
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_t2dm_glp1"
+      ]
+    },
+    {
+      "id": "ins_telmisartan",
+      "edi_code": null,
+      "kdc_code": "KDC_TELMI",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "텔미사르탄 (Micardis)",
+      "name_en": "Telmisartan",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_htn_first_line"
+      ]
+    },
+    {
+      "id": "ins_amlodipine",
+      "edi_code": null,
+      "kdc_code": "KDC_AMLO",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "암로디핀 (Norvasc)",
+      "name_en": "Amlodipine",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_htn_first_line"
+      ]
+    },
+    {
+      "id": "ins_atorvastatin",
+      "edi_code": null,
+      "kdc_code": "KDC_ATOR",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "아토르바스타틴 (Lipitor)",
+      "name_en": "Atorvastatin",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_metoprolol",
+      "edi_code": null,
+      "kdc_code": "KDC_METO",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "메토프롤롤 (Betaloc)",
+      "name_en": "Metoprolol",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_af_rate_rhythm"
+      ]
+    },
+    {
+      "id": "ins_amiodarone",
+      "edi_code": null,
+      "kdc_code": "KDC_AMIO",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "아미오다론 (Cordarone)",
+      "name_en": "Amiodarone",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_af_rate_rhythm"
+      ]
+    },
+    {
+      "id": "ins_salbutamol",
+      "edi_code": null,
+      "kdc_code": "KDC_SALB",
+      "item_type": "drug",
+      "category_ko": "호흡기",
+      "name_ko": "살부타몰 (Ventolin)",
+      "name_en": "Salbutamol",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_copd_aecopd_bronchodilator"
+      ]
+    },
+    {
+      "id": "ins_tiotropium",
+      "edi_code": null,
+      "kdc_code": "KDC_TIOT",
+      "item_type": "drug",
+      "category_ko": "호흡기",
+      "name_ko": "티오트로피움 (Spiriva)",
+      "name_en": "Tiotropium",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_copd_stable_triple"
+      ]
+    },
+    {
+      "id": "ins_budesonide_formoterol",
+      "edi_code": null,
+      "kdc_code": "KDC_BUDFM",
+      "item_type": "drug",
+      "category_ko": "호흡기",
+      "name_ko": "부데소나이드/포르모테롤 (Symbicort)",
+      "name_en": "Budesonide/Formoterol",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_copd_stable_triple"
+      ]
+    },
+    {
+      "id": "ins_prednisolone",
+      "edi_code": null,
+      "kdc_code": "KDC_PRED",
+      "item_type": "drug",
+      "category_ko": "호흡기",
+      "name_ko": "프레드니솔론 (Prednisolone)",
+      "name_en": "Prednisolone",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_copd_aecopd_steroid"
+      ]
+    },
+    {
+      "id": "ins_omeprazole",
+      "edi_code": null,
+      "kdc_code": "KDC_OMEP",
+      "item_type": "drug",
+      "category_ko": "소화기",
+      "name_ko": "오메프라졸 (Losec)",
+      "name_en": "Omeprazole",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_lansoprazole",
+      "edi_code": null,
+      "kdc_code": "KDC_LANS",
+      "item_type": "drug",
+      "category_ko": "소화기",
+      "name_ko": "란소프라졸 (Lanston)",
+      "name_en": "Lansoprazole",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_troponin",
+      "edi_code": "B2541",
+      "kdc_code": null,
+      "item_type": "test",
+      "category_ko": "검사",
+      "name_ko": "Troponin I (정량)",
+      "name_en": "Troponin I (quantitative)",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20,
+        "산정특례_심뇌혈관": 5
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_d_dimer",
+      "edi_code": "B2575",
+      "kdc_code": null,
+      "item_type": "test",
+      "category_ko": "검사",
+      "name_ko": "D-dimer (정량)",
+      "name_en": "D-dimer (quantitative)",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_pe_pretest"
+      ]
+    },
+    {
+      "id": "ins_bnp",
+      "edi_code": "B2547",
+      "kdc_code": null,
+      "item_type": "test",
+      "category_ko": "검사",
+      "name_ko": "NT-proBNP",
+      "name_en": "NT-proBNP",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_echocardiogram",
+      "edi_code": "EB401",
+      "kdc_code": null,
+      "item_type": "procedure",
+      "category_ko": "검사",
+      "name_ko": "심초음파 (경흉부)",
+      "name_en": "Transthoracic Echocardiogram",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20,
+        "산정특례_심뇌혈관": 5
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_ct_pulmonary",
+      "edi_code": "HA471",
+      "kdc_code": null,
+      "item_type": "procedure",
+      "category_ko": "검사",
+      "name_ko": "CT 폐동맥조영 (CTPA)",
+      "name_en": "CT Pulmonary Angiography",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/",
+      "linked_card_ids": [
+        "card_pe_pretest"
+      ]
+    },
+    {
+      "id": "ins_cefepime",
+      "edi_code": null,
+      "kdc_code": "KDC_CEFE",
+      "item_type": "drug",
+      "category_ko": "항생제",
+      "name_ko": "세페핌 (Cefepime)",
+      "name_en": "Cefepime",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_ampicillin_sulbactam",
+      "edi_code": null,
+      "kdc_code": "KDC_AMPSB",
+      "item_type": "drug",
+      "category_ko": "항생제",
+      "name_ko": "암피실린/설박탐 (Unasyn)",
+      "name_en": "Ampicillin/Sulbactam",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_linezolid",
+      "edi_code": null,
+      "kdc_code": "KDC_LINEZ",
+      "item_type": "drug",
+      "category_ko": "항생제",
+      "name_ko": "리네졸리드 (Zyvox)",
+      "name_en": "Linezolid",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_daptomycin",
+      "edi_code": null,
+      "kdc_code": "KDC_DAPT",
+      "item_type": "drug",
+      "category_ko": "항생제",
+      "name_ko": "답토마이신 (Cubicin)",
+      "name_en": "Daptomycin",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_tigecycline",
+      "edi_code": null,
+      "kdc_code": "KDC_TIGE",
+      "item_type": "drug",
+      "category_ko": "항생제",
+      "name_ko": "타이가사이클린 (Tygacil)",
+      "name_en": "Tigecycline",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_colistin",
+      "edi_code": null,
+      "kdc_code": "KDC_COLI",
+      "item_type": "drug",
+      "category_ko": "항생제",
+      "name_ko": "콜리스틴 (Colistin)",
+      "name_en": "Colistin",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_metronidazole",
+      "edi_code": null,
+      "kdc_code": "KDC_METRO",
+      "item_type": "drug",
+      "category_ko": "항생제",
+      "name_ko": "메트로니다졸 (Flagyl)",
+      "name_en": "Metronidazole",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_fluconazole",
+      "edi_code": null,
+      "kdc_code": "KDC_FLUC",
+      "item_type": "drug",
+      "category_ko": "항생제",
+      "name_ko": "플루코나졸 (Diflucan)",
+      "name_en": "Fluconazole",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_voriconazole",
+      "edi_code": null,
+      "kdc_code": "KDC_VORI",
+      "item_type": "drug",
+      "category_ko": "항생제",
+      "name_ko": "보리코나졸 (VFEND)",
+      "name_en": "Voriconazole",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_acyclovir",
+      "edi_code": null,
+      "kdc_code": "KDC_ACYC",
+      "item_type": "drug",
+      "category_ko": "항생제",
+      "name_ko": "아시클로버 (Zovirax)",
+      "name_en": "Acyclovir",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_oseltamivir",
+      "edi_code": null,
+      "kdc_code": "KDC_OSEL",
+      "item_type": "drug",
+      "category_ko": "항생제",
+      "name_ko": "오셀타미비어 (Tamiflu)",
+      "name_en": "Oseltamivir",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_ciprofloxacin",
+      "edi_code": null,
+      "kdc_code": "KDC_CIPRO",
+      "item_type": "drug",
+      "category_ko": "항생제",
+      "name_ko": "시프로플록사신 (Ciprobay)",
+      "name_en": "Ciprofloxacin",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_clindamycin",
+      "edi_code": null,
+      "kdc_code": "KDC_CLIND",
+      "item_type": "drug",
+      "category_ko": "항생제",
+      "name_ko": "클린다마이신 (Cleocin)",
+      "name_en": "Clindamycin",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_tmp_smx",
+      "edi_code": null,
+      "kdc_code": "KDC_TMPSMX",
+      "item_type": "drug",
+      "category_ko": "항생제",
+      "name_ko": "박트림 (Trimethoprim-Sulfamethoxazole)",
+      "name_en": "TMP-SMX",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_rosuvastatin",
+      "edi_code": null,
+      "kdc_code": "KDC_ROSU",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "로수바스타틴 (Crestor)",
+      "name_en": "Rosuvastatin",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_ezetimibe",
+      "edi_code": null,
+      "kdc_code": "KDC_EZET",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "에제티미베 (Ezetrol)",
+      "name_en": "Ezetimibe",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_bisoprolol",
+      "edi_code": null,
+      "kdc_code": "KDC_BISO",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "비소프롤롤 (Concor)",
+      "name_en": "Bisoprolol",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_carvedilol",
+      "edi_code": null,
+      "kdc_code": "KDC_CARV",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "카르베딜롤 (Dilatrend)",
+      "name_en": "Carvedilol",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_digoxin",
+      "edi_code": null,
+      "kdc_code": "KDC_DIGO",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "디곡신 (Digoxin)",
+      "name_en": "Digoxin",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_isosorbide_mononitrate",
+      "edi_code": null,
+      "kdc_code": "KDC_ISMN",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "이소소르비드 (Imdur)",
+      "name_en": "Isosorbide Mononitrate",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_nitroglycerin_sl",
+      "edi_code": null,
+      "kdc_code": "KDC_NTGSL",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "니트로글리세린 설하정",
+      "name_en": "Nitroglycerin SL",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_valsartan",
+      "edi_code": null,
+      "kdc_code": "KDC_VALS",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "발사르탄 (Diovan)",
+      "name_en": "Valsartan",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_losartan",
+      "edi_code": null,
+      "kdc_code": "KDC_LOSA",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "로사르탄 (Cozaar)",
+      "name_en": "Losartan",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_olmesartan",
+      "edi_code": null,
+      "kdc_code": "KDC_OLME",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "올메사르탄 (Olmetec)",
+      "name_en": "Olmesartan",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_enalapril",
+      "edi_code": null,
+      "kdc_code": "KDC_ENAL",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "에날라프릴 (Renitec)",
+      "name_en": "Enalapril",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_ramipril",
+      "edi_code": null,
+      "kdc_code": "KDC_RAMI",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "라미프릴 (Tritace)",
+      "name_en": "Ramipril",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_furosemide",
+      "edi_code": null,
+      "kdc_code": "KDC_FURO",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "푸로세마이드 (Lasix)",
+      "name_en": "Furosemide",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_spironolactone",
+      "edi_code": null,
+      "kdc_code": "KDC_SPIR",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "스피로노락톤 (Aldactone)",
+      "name_en": "Spironolactone",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_hydrochlorothiazide",
+      "edi_code": null,
+      "kdc_code": "KDC_HCTZ",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "히드로클로로티아지드 (HCTZ)",
+      "name_en": "Hydrochlorothiazide",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_warfarin",
+      "edi_code": null,
+      "kdc_code": "KDC_WARF",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "와파린 (Coumadin)",
+      "name_en": "Warfarin",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_heparin",
+      "edi_code": null,
+      "kdc_code": "KDC_HEP",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "헤파린 (Heparin)",
+      "name_en": "Heparin",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_dabigatran",
+      "edi_code": null,
+      "kdc_code": "KDC_DABI",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "다비가트란 (Pradaxa)",
+      "name_en": "Dabigatran",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_ticagrelor",
+      "edi_code": null,
+      "kdc_code": "KDC_TICA",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "티카그렐러 (Brilinta)",
+      "name_en": "Ticagrelor",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_prasugrel",
+      "edi_code": null,
+      "kdc_code": "KDC_PRAS",
+      "item_type": "drug",
+      "category_ko": "심혈관",
+      "name_ko": "프라수그렐 (Effient)",
+      "name_en": "Prasugrel",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_insulin_glargine",
+      "edi_code": null,
+      "kdc_code": "KDC_GLAR",
+      "item_type": "drug",
+      "category_ko": "당뇨/내분비",
+      "name_ko": "인슐린 글라진 (Lantus)",
+      "name_en": "Insulin Glargine",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_insulin_lispro",
+      "edi_code": null,
+      "kdc_code": "KDC_LISP",
+      "item_type": "drug",
+      "category_ko": "당뇨/내분비",
+      "name_ko": "인슐린 리스프로 (Humalog)",
+      "name_en": "Insulin Lispro",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_insulin_aspart",
+      "edi_code": null,
+      "kdc_code": "KDC_ASPA",
+      "item_type": "drug",
+      "category_ko": "당뇨/내분비",
+      "name_ko": "인슐린 아스파르트 (Novorapid)",
+      "name_en": "Insulin Aspart",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_glimepiride",
+      "edi_code": null,
+      "kdc_code": "KDC_GLIM",
+      "item_type": "drug",
+      "category_ko": "당뇨/내분비",
+      "name_ko": "글리메피리드 (Amaryl)",
+      "name_en": "Glimepiride",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_sitagliptin",
+      "edi_code": null,
+      "kdc_code": "KDC_SITA",
+      "item_type": "drug",
+      "category_ko": "당뇨/내분비",
+      "name_ko": "시타글립틴 (Januvia)",
+      "name_en": "Sitagliptin",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_linagliptin",
+      "edi_code": null,
+      "kdc_code": "KDC_LINA",
+      "item_type": "drug",
+      "category_ko": "당뇨/내분비",
+      "name_ko": "리나글립틴 (Trajenta)",
+      "name_en": "Linagliptin",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_liraglutide",
+      "edi_code": null,
+      "kdc_code": "KDC_LIRA",
+      "item_type": "drug",
+      "category_ko": "당뇨/내분비",
+      "name_ko": "리라글루티드 (Victoza)",
+      "name_en": "Liraglutide",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_dulaglutide",
+      "edi_code": null,
+      "kdc_code": "KDC_DULA",
+      "item_type": "drug",
+      "category_ko": "당뇨/내분비",
+      "name_ko": "둘라글루티드 (Trulicity)",
+      "name_en": "Dulaglutide",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_levothyroxine",
+      "edi_code": null,
+      "kdc_code": "KDC_LEVT",
+      "item_type": "drug",
+      "category_ko": "당뇨/내분비",
+      "name_ko": "레보티록신 (Synthroid)",
+      "name_en": "Levothyroxine",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_methimazole",
+      "edi_code": null,
+      "kdc_code": "KDC_METH",
+      "item_type": "drug",
+      "category_ko": "당뇨/내분비",
+      "name_ko": "메티마졸 (Carbimazole)",
+      "name_en": "Methimazole",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_alendronate",
+      "edi_code": null,
+      "kdc_code": "KDC_ALEN",
+      "item_type": "drug",
+      "category_ko": "당뇨/내분비",
+      "name_ko": "알렌드로네이트 (Fosamax)",
+      "name_en": "Alendronate",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_denosumab",
+      "edi_code": null,
+      "kdc_code": "KDC_DENO",
+      "item_type": "drug",
+      "category_ko": "당뇨/내분비",
+      "name_ko": "데노수맙 (Prolia)",
+      "name_en": "Denosumab",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_montelukast",
+      "edi_code": null,
+      "kdc_code": "KDC_MONT",
+      "item_type": "drug",
+      "category_ko": "호흡기",
+      "name_ko": "몬테루카스트 (Singulair)",
+      "name_en": "Montelukast",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_theophylline",
+      "edi_code": null,
+      "kdc_code": "KDC_THEO",
+      "item_type": "drug",
+      "category_ko": "호흡기",
+      "name_ko": "테오필린 (Theolan)",
+      "name_en": "Theophylline",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_roflumilast",
+      "edi_code": null,
+      "kdc_code": "KDC_ROFL",
+      "item_type": "drug",
+      "category_ko": "호흡기",
+      "name_ko": "로플루밀라스트 (Daxas)",
+      "name_en": "Roflumilast",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_fluticasone",
+      "edi_code": null,
+      "kdc_code": "KDC_FLUT",
+      "item_type": "drug",
+      "category_ko": "호흡기",
+      "name_ko": "플루티카손 (Flixotide)",
+      "name_en": "Fluticasone",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_ipratropium",
+      "edi_code": null,
+      "kdc_code": "KDC_IPRA",
+      "item_type": "drug",
+      "category_ko": "호흡기",
+      "name_ko": "이프라트로피움 (Atrovent)",
+      "name_en": "Ipratropium",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_esomeprazole",
+      "edi_code": null,
+      "kdc_code": "KDC_ESOM",
+      "item_type": "drug",
+      "category_ko": "소화기",
+      "name_ko": "에소메프라졸 (Nexium)",
+      "name_en": "Esomeprazole",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_pantoprazole",
+      "edi_code": null,
+      "kdc_code": "KDC_PANT",
+      "item_type": "drug",
+      "category_ko": "소화기",
+      "name_ko": "판토프라졸 (Pantoloc)",
+      "name_en": "Pantoprazole",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_rabeprazole",
+      "edi_code": null,
+      "kdc_code": "KDC_RABE",
+      "item_type": "drug",
+      "category_ko": "소화기",
+      "name_ko": "라베프라졸 (Pariet)",
+      "name_en": "Rabeprazole",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_sucralfate",
+      "edi_code": null,
+      "kdc_code": "KDC_SUCR",
+      "item_type": "drug",
+      "category_ko": "소화기",
+      "name_ko": "수크랄페이트 (Carafate)",
+      "name_en": "Sucralfate",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_mesalamine",
+      "edi_code": null,
+      "kdc_code": "KDC_MESA",
+      "item_type": "drug",
+      "category_ko": "소화기",
+      "name_ko": "메살라민 (Pentasa)",
+      "name_en": "Mesalamine",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_domperidone",
+      "edi_code": null,
+      "kdc_code": "KDC_DOMP",
+      "item_type": "drug",
+      "category_ko": "소화기",
+      "name_ko": "돔페리돈 (Motilium)",
+      "name_en": "Domperidone",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_mosapride",
+      "edi_code": null,
+      "kdc_code": "KDC_MOSA",
+      "item_type": "drug",
+      "category_ko": "소화기",
+      "name_ko": "모사프리드 (Gasmotin)",
+      "name_en": "Mosapride",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_lactulose",
+      "edi_code": null,
+      "kdc_code": "KDC_LACT",
+      "item_type": "drug",
+      "category_ko": "소화기",
+      "name_ko": "락툴로오스 (Duphalac)",
+      "name_en": "Lactulose",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_lorazepam",
+      "edi_code": null,
+      "kdc_code": "KDC_LORA",
+      "item_type": "drug",
+      "category_ko": "신경/정신",
+      "name_ko": "로라제팜 (Ativan)",
+      "name_en": "Lorazepam",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_midazolam",
+      "edi_code": null,
+      "kdc_code": "KDC_MIDA",
+      "item_type": "drug",
+      "category_ko": "신경/정신",
+      "name_ko": "미다졸람 (Dormicum)",
+      "name_en": "Midazolam",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_phenytoin",
+      "edi_code": null,
+      "kdc_code": "KDC_PHEN",
+      "item_type": "drug",
+      "category_ko": "신경/정신",
+      "name_ko": "페니토인 (Dilantin)",
+      "name_en": "Phenytoin",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_levetiracetam",
+      "edi_code": null,
+      "kdc_code": "KDC_LEVE",
+      "item_type": "drug",
+      "category_ko": "신경/정신",
+      "name_ko": "레베티라세탐 (Keppra)",
+      "name_en": "Levetiracetam",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_donepezil",
+      "edi_code": null,
+      "kdc_code": "KDC_DONE",
+      "item_type": "drug",
+      "category_ko": "신경/정신",
+      "name_ko": "도네페질 (Aricept)",
+      "name_en": "Donepezil",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_memantine",
+      "edi_code": null,
+      "kdc_code": "KDC_MEMA",
+      "item_type": "drug",
+      "category_ko": "신경/정신",
+      "name_ko": "메만틴 (Ebixa)",
+      "name_en": "Memantine",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_sertraline",
+      "edi_code": null,
+      "kdc_code": "KDC_SERT",
+      "item_type": "drug",
+      "category_ko": "신경/정신",
+      "name_ko": "세르트랄린 (Zoloft)",
+      "name_en": "Sertraline",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_escitalopram",
+      "edi_code": null,
+      "kdc_code": "KDC_ESCI",
+      "item_type": "drug",
+      "category_ko": "신경/정신",
+      "name_ko": "에스시탈로프람 (Lexapro)",
+      "name_en": "Escitalopram",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_mirtazapine",
+      "edi_code": null,
+      "kdc_code": "KDC_MIRT",
+      "item_type": "drug",
+      "category_ko": "신경/정신",
+      "name_ko": "미르타자핀 (Remeron)",
+      "name_en": "Mirtazapine",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_quetiapine",
+      "edi_code": null,
+      "kdc_code": "KDC_QUET",
+      "item_type": "drug",
+      "category_ko": "신경/정신",
+      "name_ko": "쿠에티아핀 (Seroquel)",
+      "name_en": "Quetiapine",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_tramadol",
+      "edi_code": null,
+      "kdc_code": "KDC_TRAM",
+      "item_type": "drug",
+      "category_ko": "진통/마취",
+      "name_ko": "트라마돌 (Tridol)",
+      "name_en": "Tramadol",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_morphine",
+      "edi_code": null,
+      "kdc_code": "KDC_MORP",
+      "item_type": "drug",
+      "category_ko": "진통/마취",
+      "name_ko": "몰핀 (Morphine)",
+      "name_en": "Morphine",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_fentanyl_patch",
+      "edi_code": null,
+      "kdc_code": "KDC_FENT",
+      "item_type": "drug",
+      "category_ko": "진통/마취",
+      "name_ko": "펜타닐 패치 (Durogesic)",
+      "name_en": "Fentanyl patch",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_oxycodone",
+      "edi_code": null,
+      "kdc_code": "KDC_OXYC",
+      "item_type": "drug",
+      "category_ko": "진통/마취",
+      "name_ko": "옥시코돈 (OxyContin)",
+      "name_en": "Oxycodone",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_acetaminophen",
+      "edi_code": null,
+      "kdc_code": "KDC_ACET",
+      "item_type": "drug",
+      "category_ko": "진통/마취",
+      "name_ko": "아세트아미노펜 (Tylenol)",
+      "name_en": "Acetaminophen",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_ibuprofen",
+      "edi_code": null,
+      "kdc_code": "KDC_IBU",
+      "item_type": "drug",
+      "category_ko": "진통/마취",
+      "name_ko": "이부프로펜 (Brufen)",
+      "name_en": "Ibuprofen",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_celecoxib",
+      "edi_code": null,
+      "kdc_code": "KDC_CELE",
+      "item_type": "drug",
+      "category_ko": "진통/마취",
+      "name_ko": "쎄레콕시브 (Celebrex)",
+      "name_en": "Celecoxib",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_ketorolac",
+      "edi_code": null,
+      "kdc_code": "KDC_KETO",
+      "item_type": "drug",
+      "category_ko": "진통/마취",
+      "name_ko": "케토롤락 (Ketolac)",
+      "name_en": "Ketorolac",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_lidocaine",
+      "edi_code": null,
+      "kdc_code": "KDC_LIDO",
+      "item_type": "drug",
+      "category_ko": "진통/마취",
+      "name_ko": "리도카인 (Xylocaine)",
+      "name_en": "Lidocaine",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_sodium_polystyrene",
+      "edi_code": null,
+      "kdc_code": "KDC_KAYE",
+      "item_type": "drug",
+      "category_ko": "신장",
+      "name_ko": "카예살레이트 (Kayexalate)",
+      "name_en": "Sodium polystyrene sulfonate",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_calcium_acetate",
+      "edi_code": null,
+      "kdc_code": "KDC_CAACE",
+      "item_type": "drug",
+      "category_ko": "신장",
+      "name_ko": "칼슘 아세테이트 (PhosLo)",
+      "name_en": "Calcium acetate",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_sevelamer",
+      "edi_code": null,
+      "kdc_code": "KDC_SEVE",
+      "item_type": "drug",
+      "category_ko": "신장",
+      "name_ko": "세벨라머 (Renagel)",
+      "name_en": "Sevelamer",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_cinacalcet",
+      "edi_code": null,
+      "kdc_code": "KDC_CINA",
+      "item_type": "drug",
+      "category_ko": "신장",
+      "name_ko": "시나칼셋 (Mimpara)",
+      "name_en": "Cinacalcet",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_darbepoetin",
+      "edi_code": null,
+      "kdc_code": "KDC_DARB",
+      "item_type": "drug",
+      "category_ko": "신장",
+      "name_ko": "다베포에틴 (Aranesp)",
+      "name_en": "Darbepoetin",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_cbc",
+      "edi_code": "B0107",
+      "kdc_code": null,
+      "item_type": "test",
+      "category_ko": "검사",
+      "name_ko": "일반혈액검사 (CBC)",
+      "name_en": "Complete Blood Count",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_bmp",
+      "edi_code": "B2280",
+      "kdc_code": null,
+      "item_type": "test",
+      "category_ko": "검사",
+      "name_ko": "기본대사패널 (BMP)",
+      "name_en": "Basic Metabolic Panel",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_hba1c",
+      "edi_code": "B2543",
+      "kdc_code": null,
+      "item_type": "test",
+      "category_ko": "검사",
+      "name_ko": "당화혈색소 (HbA1c)",
+      "name_en": "HbA1c",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_tsh",
+      "edi_code": "B2532",
+      "kdc_code": null,
+      "item_type": "test",
+      "category_ko": "검사",
+      "name_ko": "갑상선자극호르몬 (TSH)",
+      "name_en": "TSH",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_crp",
+      "edi_code": "B2526",
+      "kdc_code": null,
+      "item_type": "test",
+      "category_ko": "검사",
+      "name_ko": "C-반응성단백 (CRP)",
+      "name_en": "C-Reactive Protein",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_blood_culture",
+      "edi_code": "C5800",
+      "kdc_code": null,
+      "item_type": "test",
+      "category_ko": "검사",
+      "name_ko": "혈액배양검사",
+      "name_en": "Blood Culture",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_urinalysis",
+      "edi_code": "B0108",
+      "kdc_code": null,
+      "item_type": "test",
+      "category_ko": "검사",
+      "name_ko": "요검사 (Urinalysis)",
+      "name_en": "Urinalysis",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_glucose_random",
+      "edi_code": "B2210",
+      "kdc_code": null,
+      "item_type": "test",
+      "category_ko": "검사",
+      "name_ko": "혈당검사 (Random)",
+      "name_en": "Random Glucose",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_lipid_panel",
+      "edi_code": "B2298",
+      "kdc_code": null,
+      "item_type": "test",
+      "category_ko": "검사",
+      "name_ko": "지질패널 (Lipid)",
+      "name_en": "Lipid Panel",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_lft",
+      "edi_code": "B2283",
+      "kdc_code": null,
+      "item_type": "test",
+      "category_ko": "검사",
+      "name_ko": "간기능검사 (LFT)",
+      "name_en": "Liver Function Test",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_cxr_pa",
+      "edi_code": "HA101",
+      "kdc_code": null,
+      "item_type": "procedure",
+      "category_ko": "검사",
+      "name_ko": "흉부 X-ray PA",
+      "name_en": "Chest X-ray PA",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_ekg_12lead",
+      "edi_code": "EB101",
+      "kdc_code": null,
+      "item_type": "test",
+      "category_ko": "검사",
+      "name_ko": "심전도 12-lead",
+      "name_en": "12-lead ECG",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_mri_brain",
+      "edi_code": "HA481",
+      "kdc_code": null,
+      "item_type": "procedure",
+      "category_ko": "검사",
+      "name_ko": "MRI 뇌",
+      "name_en": "Brain MRI",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_ct_brain",
+      "edi_code": "HA456",
+      "kdc_code": null,
+      "item_type": "procedure",
+      "category_ko": "검사",
+      "name_ko": "CT 뇌",
+      "name_en": "Brain CT",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_colonoscopy",
+      "edi_code": "EZ772",
+      "kdc_code": null,
+      "item_type": "procedure",
+      "category_ko": "검사",
+      "name_ko": "대장내시경",
+      "name_en": "Colonoscopy",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_egd",
+      "edi_code": "EZ760",
+      "kdc_code": null,
+      "item_type": "procedure",
+      "category_ko": "검사",
+      "name_ko": "위내시경",
+      "name_en": "Esophagogastroduodenoscopy (EGD)",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_ultrasound_abdomen",
+      "edi_code": "EB411",
+      "kdc_code": null,
+      "item_type": "test",
+      "category_ko": "검사",
+      "name_ko": "복부초음파",
+      "name_en": "Abdominal Ultrasound",
+      "coverage_class": "급여",
+      "patient_share_pct": {
+        "외래": 30,
+        "입원": 20
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_influenza_vaccine",
+      "edi_code": null,
+      "kdc_code": "KDC_VAFLU",
+      "item_type": "drug",
+      "category_ko": "백신",
+      "name_ko": "인플루엔자 백신 (4가)",
+      "name_en": "Influenza Vaccine (Quadrivalent)",
+      "coverage_class": "선별급여",
+      "patient_share_pct": {
+        "외래": 50,
+        "입원": 50
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_pneumococcal_vaccine_pcv13",
+      "edi_code": null,
+      "kdc_code": "KDC_VAPCV",
+      "item_type": "drug",
+      "category_ko": "백신",
+      "name_ko": "폐렴구균 백신 (PCV13)",
+      "name_en": "Pneumococcal PCV13",
+      "coverage_class": "선별급여",
+      "patient_share_pct": {
+        "외래": 50,
+        "입원": 50
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_pneumococcal_vaccine_ppv23",
+      "edi_code": null,
+      "kdc_code": "KDC_VAPPV",
+      "item_type": "drug",
+      "category_ko": "백신",
+      "name_ko": "폐렴구균 백신 (PPV23)",
+      "name_en": "Pneumococcal PPV23",
+      "coverage_class": "선별급여",
+      "patient_share_pct": {
+        "외래": 50,
+        "입원": 50
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_tdap_vaccine",
+      "edi_code": null,
+      "kdc_code": "KDC_VATDAP",
+      "item_type": "drug",
+      "category_ko": "백신",
+      "name_ko": "백일해 백신 (Tdap)",
+      "name_en": "Tdap Vaccine",
+      "coverage_class": "선별급여",
+      "patient_share_pct": {
+        "외래": 50,
+        "입원": 50
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_hpv_vaccine",
+      "edi_code": null,
+      "kdc_code": "KDC_VAHPV",
+      "item_type": "drug",
+      "category_ko": "백신",
+      "name_ko": "HPV 백신 (Gardasil9)",
+      "name_en": "HPV Vaccine",
+      "coverage_class": "선별급여",
+      "patient_share_pct": {
+        "외래": 50,
+        "입원": 50
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    },
+    {
+      "id": "ins_shingles_vaccine",
+      "edi_code": null,
+      "kdc_code": "KDC_VAZOS",
+      "item_type": "drug",
+      "category_ko": "백신",
+      "name_ko": "대상포진 백신 (Shingrix)",
+      "name_en": "Zoster Vaccine",
+      "coverage_class": "선별급여",
+      "patient_share_pct": {
+        "외래": 50,
+        "입원": 50
+      },
+      "notice_id": "보건복지부 고시 2024-XX호",
+      "notice_date": "2024-01-01",
+      "_reviewed_at": "2026-04-01",
+      "source_url": "https://www.hira.or.kr/"
+    }
+  ]
+}

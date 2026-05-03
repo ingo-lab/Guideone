@@ -1,0 +1,40 @@
+{
+  "guideline_id": "C092",
+  "official_url": "https://www.cdc.gov/mmwr/volumes/71/rr/rr7103a1.htm",
+  "fetched_at": "2026-05-02T23:21:41Z",
+  "html_status": "ok",
+  "wayback_used": false,
+  "wayback_url": null,
+  "items": [
+    {
+      "url": "https://www.cdc.gov/mmwr/volumes/71/rr/pdfs/rr7103a1-H.pdf",
+      "filename": "rr7103a1-H.pdf",
+      "size_bytes": 1418584,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "MMWR Article PDF [1 MB]"
+    },
+    {
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2019/04/M-19-15.pdf",
+      "filename": "M-19-15.pdf",
+      "size_bytes": 1014931,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "https://www.whitehouse.gov/wp-content/uploads/2019/04/M-19-15.pdf"
+    },
+    {
+      "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib022219.pdf",
+      "filename": "cib022219.pdf",
+      "size_bytes": 176308,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib022219.pdf"
+    }
+  ]
+}

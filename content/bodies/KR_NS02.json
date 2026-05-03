@@ -1,0 +1,112 @@
+{
+  "_status": "ingested-pdf",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름. (Round 46: clean-bodies v2.0.0 적용됨)",
+  "_generated_at": "2026-05-03",
+  "_source_pdf": "vision2021.pdf",
+  "_source_pdf_bytes": 1207391,
+  "_pages_extracted": 200,
+  "title_ko": "비외상성 자발성 뇌출혈 진료지침",
+  "title_en": "Spontaneous ICH Guideline",
+  "publisher": "대한신경외과학회",
+  "version": "v1",
+  "sections": [
+    {
+      "heading": "본문",
+      "level": 2,
+      "paragraphs": [
+        "New Start! New Neurological Surgery! 미래를 창조하는 대한신경외과학회 Vision 대한신경외과학회 세계로\n! 미래로\n! 대한신경외과학회 미션 창조적 도전과 열정으로 신경외과학의 미래를 선도하며\n, 소통과 협 력으로 인류 건강증진과 행복한 사회구현에 이바지한다\n. 핵심 가치\n•\n역할 정립\n/\n역량 강화\n(\nC\norrection\nof\nRoles\n/\nC\napability) •\n소통 증진\n/\n협업 증대\n(\nC\nommunication /\nC\nollaboration) •\n미래 창조\n(\nC\nreation of Future\n)\n•\n사회 공헌\n(\nC\nontribution) 대 전략 목표\n• 시대요구에 맞는 신경외과의사 상 확립\n(\n교육\n)\n•\n협력하고 소통하며 ,\n적극 참여하는 열린 학회 (\n참여\n)\n• 미래 의료를 선도하는 연구하는 학회\n(\n연구\n)\n• 건강한 사회 구현 및 인류 건강증진에 기여\n(\n진료 및 봉사\n) 시대요구에 맞는 신경외과의사 상 확립\n✓ 이상적인 신경외과의사상 확립\n/\n전문영역의 확대\n✓\n회원의 교육 강화\n(\n전문 ,\n보험 ,\n세무 ,\n법규 ,\n윤리 ,\n인문학 등\n)\n✓\n체계적 ,\n실질적 수련교육제도 개선 협력하고 소통하며 적극 참여하는 열린 학회\n✓ 보험 및 의료 정책 참여 확대\n✓ 회원간 및 유관학회와 소통\n/\n협업 강화\n/\n홍보활동 강화\n✓\n학회 참여율 증대\n/\n학회 조직 및 사무국 운영의 선진화 미래 의료를 선도하는 학회\n✓\n신기술 개발\n/\n미래 변화에 능동적 대처 ✓\n연구지원시스템의 체계화 ✓\n국제적 위상 제고\n(\n학술지 ,\n학술대회\n)\n✓\n신뢰받는 의료\n(\n투명한 진료\n/\n검증된 진료\n/\n양심적 진료\n)\n✓"
+      ]
+    },
+    {
+      "heading": "치료에서",
+      "level": 2,
+      "paragraphs": [
+        "케어로",
+        "/",
+        "진료 네트워크 구축 ✓",
+        "봉사 확대",
+        "(",
+        "무료수술",
+        "/",
+        "건강강좌",
+        "/",
+        "의료후진국 연수교육 )",
+        "건강한 사회 구현 및 인류 건강증진에 기여 대 중점 추진과제"
+      ]
+    }
+  ],
+  "references_external": [],
+  "_raw": {
+    "sections": [
+      {
+        "heading": "본문",
+        "level": 2,
+        "paragraphs": [
+          "New Start! New Neurological Surgery! 미래를 창조하는 대한신경외과학회\nVision\n2021\n대한신경외과학회\n세계로\n!\n미래로\n!\n대한신경외과학회\n미션\n창조적\n도전과\n열정으로\n신경외과학의\n미래를\n선도하며\n,\n소통과\n협\n력으로\n인류\n건강증진과\n행복한\n사회구현에\n이바지한다\n.\n핵심\n가치\n•\n역할\n정립\n/\n역량\n강화\n(\nC\norrection\nof\nRoles\n/\nC\napability)\n•\n소통\n증진\n/\n협업\n증대\n(\nC\nommunication /\nC\nollaboration)\n•\n미래\n창조\n(\nC\nreation of\nFuture\n)\n•\n사회\n공헌\n(\nC\nontribution)\n4\n대\n전략\n목표\n•\n시대요구에\n맞는\n신경외과의사\n상\n확립\n(\n교육\n)\n•\n협력하고\n소통하며\n,\n적극\n참여하는\n열린\n학회\n(\n참여\n)\n•\n미래\n의료를\n선도하는\n연구하는\n학회\n(\n연구\n)\n•\n건강한\n사회\n구현\n및\n인류\n건강증진에\n기여\n(\n진료\n및\n봉사\n)\n시대요구에\n맞는\n신경외과의사\n상\n확립\n✓\n이상적인\n신경외과의사상\n확립\n/\n전문영역의\n확대\n✓\n회원의\n교육\n강화\n(\n전문\n,\n보험\n,\n세무\n,\n법규\n,\n윤리\n,\n인문학\n등\n)\n✓\n체계적\n,\n실질적\n수련교육제도\n개선\n협력하고\n소통하며\n적극\n참여하는\n열린\n학회\n✓\n보험\n및\n의료\n정책\n참여\n확대\n✓\n회원간\n및\n유관학회와\n소통\n/\n협업\n강화\n/\n홍보활동\n강화\n✓\n학회\n참여율\n증대\n/\n학회\n조직\n및\n사무국\n운영의\n선진화\n미래\n의료를\n선도하는\n학회\n✓\n신기술\n개발\n/\n미래\n변화에\n능동적\n대처\n✓\n연구지원시스템의\n체계화\n✓\n국제적\n위상\n제고\n(\n학술지\n,\n학술대회\n)\n✓\n신뢰받는\n의료\n(\n투명한\n진료\n/\n검증된\n진료\n/\n양심적\n진료\n)\n✓"
+        ]
+      },
+      {
+        "heading": "치료에서",
+        "level": 2,
+        "paragraphs": [
+          "케어로\n/\n진료\n네트워크\n구축\n✓\n봉사\n확대\n(\n무료수술\n/\n건강강좌\n/\n의료후진국\n연수교육\n)\n건강한\n사회\n구현\n및\n인류\n건강증진에\n기여\n12\n대\n중점\n추진과제"
+        ]
+      }
+    ]
+  },
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:08:20Z",
+  "_clean_stats": {
+    "hyphens_joined": 0,
+    "boilerplate_stripped": 0,
+    "ref_lines_dropped": 0,
+    "paragraphs_before": 2,
+    "paragraphs_after": 12,
+    "chars_before": 921,
+    "chars_after": 901,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 2,
+    "sections_after": 2,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 0,
+    "pua_sections_dropped": 0
+  },
+  "pdf_url": "/static/assets/KR_NS02/vision2021.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0,
+      "level": 2
+    },
+    {
+      "heading": "치료에서",
+      "page": 5,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    }
+  ],
+  "tier": 2,
+  "is_embed": true,
+  "recommendations": [],
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 5,
+  "embed_url": "https://www.neurosurgery.or.kr/",
+  "_garbled_downgrade": true,
+  "_garbled_downgrade_reason": "Round 51 BUG-R51-002 — manifest 의 유일한 PDF 가 학회 비전문서이며 진료지침이 아님. 학회 사이트에 공개 진료지침 PDF 미존재 → Tier 2 iframe view (official_url) 로 강등. Pending crawl: 학회별 진료지침 page 발견 시 manifest 갱신 필요.",
+  "_round51_pending_crawl": true,
+  "_round51_marked_at": "2026-05-03T15:59:59Z",
+  "_cmap_pua_count": 0,
+  "_ocr_attempted": true,
+  "_ocr_attempted_at": "2026-05-03T16:06:41Z",
+  "_ocr_korean_ratio_before": 0.7053,
+  "_ocr_korean_ratio_after": 0.6361,
+  "_ocr_engine_version": "tesseract 5.2.0",
+  "_ocr_pages_processed": 5,
+  "_ocr_quality": "insufficient"
+}

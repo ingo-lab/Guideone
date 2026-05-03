@@ -1,0 +1,863 @@
+{
+  "_status": "ingested-pdf",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름. (Round 46: clean-bodies v2.0.0 적용됨)",
+  "_generated_at": "2026-05-03",
+  "_source_pdf": "KDIGO-2021-BP-Guideline-Speakers-Guide.pdf",
+  "_source_pdf_bytes": 20571189,
+  "_pages_extracted": 200,
+  "title_ko": "만성신장병 — KDIGO 2021 BP in CKD",
+  "title_en": "KDIGO 2021 BP in CKD",
+  "publisher": "KDIGO (국제신장학회)",
+  "version": "2021",
+  "sections": [
+    {
+      "heading": "본문",
+      "level": 2,
+      "paragraphs": [
+        "KDIGO 2021 CLINICAL PRACTICE GUIDELINE FOR"
+      ]
+    },
+    {
+      "heading": "THE MANAGEMENT OF BLOOD PRESSURE IN CKD",
+      "level": 2,
+      "paragraphs": [
+        "KDIGO Guideline Co-Chairs: Alfred K. Cheung, MD\nJohannes F.E. Mann, MD Guideline: Kidney Disease: Improving Global Outcomes (KDIGO) Blood Pressure Work Group. KDIGO 2021 Clinical Practice Guideline for the Management of Blood\nPressure in Chronic Kidney Disease. Kidney Int. 2021;99(3S):S1–S87\nPressure in Chronic Kidney Disease. Kidney Int. 2021; 99(3): 559–569"
+      ]
+    },
+    {
+      "heading": "TABLE OF CONTENTS",
+      "level": 2,
+      "paragraphs": [
+        "• Introduction\n• Guideline development process:\n• Evidence review\n• Guideline format\n• Guideline statements and rationale from:\n• Chapter 1. Blood pressure measurement\n• Chapter 2. Lifestyle interventions for lowering blood pressure in patients with CKD not receiving\ndialysis\n• Chapter 3. Blood pressure management in patients with CKD, with and without diabetes, not receiving dialysis\n• Chapter 4. Blood pressure management in kidney transplant recipients (CKD G1T-G5T)\n• Chapter 5. Blood pressure management in children with CKD\n• Question and answer Guidelines\n• KDIGO’s core mission. KDIGO is the only organization developing global guidelines in nephrology. Controversies Conferences\n• International Conferences that examine significant topics in nephrology and related disciplines that are not fully resolved. Results in a published paper, usually in Kidney International. Often a Controversies Conference will prompt development of a guideline or a guideline update.\nImplementation Activities\n• Dissemination and Implementation of KDIGO Guidelines\n• Controversies Conference Reports and Observations\n• Live Clinical Practice Conferences – usually with a nephrology society to bring global KDIGO’s work to local audiences, using case studies\n• Implementation Summits bring local experts together to discuss local or regional barriers and opportunities\n• Core Implementation Kits – educational materials including Speaker’s Guides, Reference Tools, and Case Studies to assist with implementation of all KDIGO publications"
+      ]
+    },
+    {
+      "heading": "KDIGO CONTROVERSIES CONFERENCE ON BP IN CKD",
+      "level": 2,
+      "paragraphs": [
+        "• September 2017 (Edinburgh, Scotland)\n• Topics:\n• BP Measurement\n• Management of Hypertension in CKD Patients with Diabetes vs. without Diabetes\n• Management of Hypertension in CKD among Elderly and Individuals with Previous Stroke\n• Management of Hypertension in CKD in Transplant and Pediatric Populations\n• Report published in Kidney International (2019)\n• Led to initiation of an update of the KDIGO BP clinical practice guideline"
+      ]
+    },
+    {
+      "heading": "TIMELINE OF GUIDELINE FOR BP MANAGEMENT IN CKD",
+      "level": 2,
+      "paragraphs": [
+        "KDIGO 2012 GUIDELINE: THE BEGINNING"
+      ]
+    },
+    {
+      "heading": "SCOPE OF THE CLINICAL PRACTICE GUIDELINE",
+      "level": 2,
+      "paragraphs": [
+        "Include:\n• Patients, adults and children, with CKD not receiving dialysis\n• All CKD not receiving dialysis\n• Kidney transplant recipients\n• BP measurement techniques\n• Interventions addressed with rigorous data (RCTs)\n• Lifestyle\n• Targets\n• Pharmacotherapy Exclude:\n• Dialysis patients\n• Interventions covered elsewhere\n• For example, lipids and BP in patients receiving dialysis\n• Topics with insufficient data on the risks or benefits on BP in CKD\n• Weight loss\n• Reduction in alcohol consumption\n• Emerging & pipeline therapies"
+      ]
+    },
+    {
+      "heading": "GUIDELINE GOALS",
+      "level": 2,
+      "paragraphs": [
+        "• Generate a useful resource for clinicians and patients\n• Address relevant questions with actionable recommendations\n• Take on controversial topics when sufficient evidence\n• Communicate clearly\n• Stay true to evidence\n• Target audience: Primarily clinicians treating CKD patients, kidney transplant recipients, and children with high blood pressure\n• Be mindful of implications for policy and payment\n• Propose research questions"
+      ]
+    },
+    {
+      "heading": "WORK GROUP",
+      "level": 2,
+      "paragraphs": [
+        "• Worldwide scope\n• Prior GL WG Members\n• Deep experience\n• Evidence Review Team"
+      ]
+    },
+    {
+      "heading": "WORK GROUP MEMBERSHIP",
+      "level": 2,
+      "paragraphs": [
+        "Work Group Co-Chairs Alfred K. Cheung, MD",
+        "University of Utah Salt Lake City, UT, USA",
+        "Johannes F.E. Mann, MD KfH Kidney Center",
+        "University Hospital, Friedrich-Alexander University",
+        "Erlangen-Nuremberg, Germany Work Group",
+        "Tara I. Chang, MD, MS Stanford University",
+        "Palo Alto, CA, USA",
+        "William C. Cushman, MD University of Tennessee Health Science Center\nMemphis, TN, USA",
+        "Susan L. Furth, MD, PhD Perelman School of Medicine, University of Pennsylvania\nThe Children’s Hospital of Philadelphia\nPhiladelphia, PA, USA",
+        "Joachim H. Ix, MD, MAS University of California San Diego\nVeterans Affairs San Diego Healthcare System\nSan Diego, CA, USA",
+        "Fan Fan Hou, MD, PhD Nanfang Hospital\nSouthern Medical University Guangzhou, Guangdong, China",
+        "Gregory A. Knoll, MD, MSc, FRCPC",
+        "The Ottawa Hospital Ottawa Hospital Research Institute",
+        "Ottawa, Canada Paul Muntner, PhD MHS, FASH, FAHA",
+        "University of Alabama at Birmingham",
+        "Birmingham, AL, USA",
+        "Roberto Pecoits-Filho, MD, PhD, FASN, FACP\nArbor Research Institute Ann Arbor, MI, USA\nPontificia Universidade Catolica do Paraná\nRua Imaculada Conceição Curitiba PR, Brazil",
+        "Mark J. Sarnak, MD, MS Tufts University\nBoston, MA, USA",
+        "Sheldon W. Tobe, MD, FRCPC, FRCP, FACP,\nFASH, MScCH (HPTE) University of Toronto\nToronto, Ontario, Canada Northern Ontario School of Medicine\nSudbury, Ontario, Canada",
+        "Charles R.V. Tomson, DM, FRCP Freelance Nephrologist\nNewcastle upon Tyne, UK Evidence Review Team\nCochrane Kidney and Transplant, Sydney, Australia\nJonathan Craig, MBChB, DipCH, FRACP, M Med (Clin Epi), PhD, Evidence Review Team Director\nMartin Howell, PhD, Assistant Project Director\nDavid Tunnicliffe, PhD, Evidence Review Project Team Leader and Project Manager"
+      ]
+    },
+    {
+      "heading": "WORK GROUP",
+      "level": 2,
+      "paragraphs": [
+        "Missing from photo: Susan Furth, Sheldon Tobe",
+        "WHAT IS NEW SINCE THE 2012 KIDGO GUIDELINE\n• More work and emphasis on techniques of BP Measurement\n• SPRINT (Systolic Blood Pressure Intervention Trial) and SPRINT-\nMIND\n• Joint analysis of SPRINT and ACCORD; more subgroup analyses of"
+      ]
+    },
+    {
+      "heading": "ACCORD",
+      "level": 2,
+      "paragraphs": [
+        "• Large meta-analysis in CKD or non-CKD population"
+      ]
+    },
+    {
+      "heading": "EVIDENCE REVIEW",
+      "level": 2,
+      "paragraphs": [
+        "• ERT - Cochrane Kidney Transplant\n• Existing PICO questions and new PICO questions developed\n• Clinical and important outcomes identified Critical outcomes Important outcomes All-cause mortality Doubling serum creatinine Cardiovascular mortality Acute kidney injury Kidney failure (ESKD) Falls Cardiovascular events - myocardial infarction, stroke, heart failure\nFatigue Dementia or cognitive impairment Body weight/Body mass index (BMI)\nBlood pressure"
+      ]
+    },
+    {
+      "heading": "PICO QUESTIONS",
+      "level": 2,
+      "paragraphs": [
+        "Population Intervention Comparator Outcome\nBlood Pressure Measurement\n• Patients with CKD (CKD G1-G5, including transplant)\n• General population Oscillometric (officebased) BP (unattended or attended),\nambulatory BP , home oscillometric monitors\nAuscultatory officebased BP monitoring\nSensitivity, specificity, negative predictive\nvalue, positive predictive value; Cost-effectiveness\n• Focus on RCTs - mapped to existing Cochrane Systematic reviews\n• New systematic reviews undertaken as required\n• Some focused observational studies reviews\n• General population - Existing systematic reviews Population Intervention Comparator Outcome Lifestyle Interventions\n• Adults with CKD (CKD G1-G5) with and without\ndiabetes\n• Low protein diet • Usual protein diet • Critical and important\noutcomes\n• Adults with CKD (CKD G1-G5) with and without diabetes (T1D or T2D)\n• Low salt diet • Usual salt diet • Critical and important outcomes, urinary sodium excretion, SCr,\nBMI\n• Adults with CKD • Dietary modifications (including dietary advice or lifestyle management)\n• Standard of care (including lifestyle advice) or any other dietary pattern\n• Critical and important\noutcomes\n• Adults with CKD (CKD G1-G5) and high BP\n• Any exercise intervention >8 weeks\nduration\n• Standard of care • Critical and important outcomes, fat mass,\nquality of life Population Intervention Comparator Outcome\nBP Management in Patients with CKD, with and without Diabetes, not Receiving Dialysis\n• Adults with CKD (CKD G1-G5) with and without diabetes (T1D or T2D)\n• Low BP target • Standard BP target • Critical and important\noutcomes\n• Adults with CKD (CKD G1-G5) with and without diabetes (T1D or T2D)\n• ACEi, ARB, aldosterone antagonists\n• Placebo or standard of\ncare\n• Critical and important\noutcomes\n• Adults with CKD (CKD G1-G5) with and without diabetes (T1D or T2D)\n• Non-RAS inhibitors (alpha blockers, betablockers, CCB, DRI,\ndiuretics)\n• Placebo or RASi • Critical and important\noutcomes\n• Adults with CKD (CKD G1-G5) with and without diabetes (T1D or T2D)\n• Dual RASi • Mono RASi • Critical and important\noutcomes\n• Adults with CKD (CKD G1-G5) with chronic hyperkalemia\n• Potassium binders • Placebo or standard of\ncare\n• Critical and important outcomes,\nhospitalization, hypokalemia\nPopulation Intervention Comparator Outcome\nBP Management in Kidney Transplant Recipients\n• Kidney transplant recipients (G1T-G5T)\n• Low protein diet • Usual protein diet • Critical and important\noutcomes\n• Kidney transplant recipients (G1T-G5T)\n• Low salt diet • Normal salt diet • Critical and important outcomes, sodium excretion, SCr\n• Kidney transplant recipients (G1T-G5T)\n• Dietary modification (including dietary advice or lifestyle management)\n• Standard of care (including lifestyle advice) or any other dietary pattern\n• Critical and important\noutcomes\n• Kidney transplant recipients (G1T-G5T) and\nhigh BP\n• Any exercise intervention >8 weeks\nduration\n• Standard of care • Critical and important outcomes, BMI, quality\nof life Population Intervention Comparator Outcome\nBP Management in Kidney Transplant Recipients\n• Adults and children kidney transplant recipients (G1T-G5T)\n• Low BP target • Standard BP target • Critical and important\noutcomes\n• Adults and children kidney transplant recipients (G1T-G5T)\n• RAS inhibitors (ACEi, ARB, aldosterone antagonists) or non- RAS inhibitors (alpha blockers, beta-blockers,\nCCB, DRI, diuretics)\n• Placebo or standard of\ncare\n• Critical and important\noutcomes\n• Kidney transplant recipients (G1T-G5T) with chronic hyperkalemia\n• Potassium binders • Placebo or standard of\ncare\n• Critical and important outcomes,\nhospitalization, hypokalemia\nPopulation Intervention Comparator Outcome\nBP Management in Children with CKD\n• Children with CKD (CKD\nG1-G5)\n• Low BP target • Standard BP target • Critical and important\noutcomes\n• Children with CKD (CKD\nG1-G5)\n• RAS inhibitors (ACEi, ARB, aldosterone antagonists) or non- RAS inhibitors (alpha blockers, beta-blockers,\nCCB, DRI, diuretics)\n• Placebo or standard of\ncare\n• Critical and important outcomes, SCr"
+      ]
+    },
+    {
+      "heading": "SEARCH",
+      "level": 2,
+      "paragraphs": [
+        "OCTOBER 2018; FEBRUARY 2019, AND FINAL UPDATE IN\nAPRIL 2020"
+      ]
+    },
+    {
+      "heading": "EVIDENCE SYNTHESIS",
+      "level": 2,
+      "paragraphs": [
+        "• Standard Cochrane methods – Two independent reviewers\n• Data abstraction\n• Critical appraisal – using validated tools\n• Data-analysis\n• Random effects meta-analysis and generic inverse variance\n• Relative risk for dichotomous outcomes\n• Mean difference for continuous outcomes\n• Heterogeneity assessed using the I2 statistic Risk of bias graph example Forest plot example – BP target – CV Mortality"
+      ]
+    },
+    {
+      "heading": "GRADING RECOMMENDATIONS",
+      "level": 2,
+      "paragraphs": [
+        "• GRADE methodology\n• The quality of the evidence – Level A, B, C, D\n• Study limitations\n• Inconsistency\n• Indirectness\n• Imprecision\n• Publication bias\n• Strength of the recommendation – Level 1, “We recommend” or Level 2, “We suggest”\n• One face-to-face meeting – New Orleans Jan 2019\n• Balance of benefits and harms\n• Quality of the evidence\n• Patient values and preferences\n• Resources and other considerations"
+      ]
+    },
+    {
+      "heading": "GUIDELINE FORMAT",
+      "level": 2,
+      "paragraphs": [
+        "MAGICAPP (MAKING GRADE THE IRRESISTIBLE CHOICE)\n• Electronic guideline publishing software\n• KDIGO is piloting this online platform to:\n• directly link evidence to recommendations\n• increase transparency of guideline process\n• improve accessibility of guidelines through digital publishing\n• create “living guidelines” that ease update process\n• allow generation of patient decision aids www.magicevidence.org; www.magicapp.org MAGICAPP – EVIDENCE TO RECOMMENDATION\n• Summary of findings tables presented in MAGICapp\n• Tables are linked directly to recommendations - transparency MAGICAPP – EVIDENCE TO RECOMMENDATION\n• Studies and references linked directly to tables\n• Ease of updating – new studies added to existing evidence"
+      ]
+    },
+    {
+      "heading": "BLOOD PRESSURE IN CKD GUIDELINE CONTENTS",
+      "level": 2,
+      "paragraphs": [
+        "• Chapter 1. Blood pressure measurement\n• Chapter 2. Lifestyle interventions for lowering blood pressure in patients with CKD not receiving dialysis\n• Sodium intake\n• Physical activity\n• Chapter 3. Blood pressure management in patients with CKD, with or without diabetes, not receiving dialysis\n• Blood pressure targets\n• Treatment with antihypertensive drugs, including RAS inhibitors (RASi)\n• Role of dual therapy with RASi\n• Chapter 4. Blood pressure management in kidney transplant recipients (CKD G1T-\nG5T)\n• Chapter 5. Blood pressure management in children with CKD"
+      ]
+    },
+    {
+      "heading": "BLOOD PRESSURE MEASUREMENT",
+      "level": 2,
+      "paragraphs": [
+        "Recommendation 1.1. We recommend standardized office BP measurement in\npreference to routine office BP measurement for the management of high BP in\nadults (1B)."
+      ]
+    },
+    {
+      "heading": "STANDARDIZED BP MEASUREMENT",
+      "level": 2,
+      "paragraphs": [
+        "• Key is proper preparations\n• Abstinence from caffeine, exercise and smoking for >30 min\n• Feet on floor; arm and back supported\n• Keep quiet (and not talked to) and relaxed for >5 min\n• Use validated equipment\n• Correct cuff size and position\n• Advantages\n• Employed in large RCTs (e.g., ACCORD and SPRINT)\n• Minimizes misclassification and over-treatment or under-treatment of high BP\n• Disadvantages\n• Requires staff training and retraining\n• Requires more time of patients, providers and staff"
+      ]
+    },
+    {
+      "heading": "BLOOD PRESSURE MEASUREMENT",
+      "level": 2,
+      "paragraphs": [
+        "Practice Point 1.1: An oscillometric BP device may be preferable to a manual BP\ndevice for standardized office BP measurement; however, standardization emphasizes\nadequate preparations for BP measurement, not the type of equipment.\nPractice Point 1.2: Automated office BP (AOBP), either attended or unattended, may\nbe the preferred method of standardized office BP measurement.\nPractice Point 1.3: Oscillometric devices can be used to measure BP among patients\nwith atrial fibrillation.\n• May increase likelihood of adherence to proper BP measurement protocols\n• Removes potential sources of inaccuracies with manual measurement\n• May reduce white-coat effect\n• Frees staff to complete other duties\n• Used in prior RCTs and prospective cohort studies But, probably not as important as proper preparations"
+      ]
+    },
+    {
+      "heading": "STUDIES",
+      "level": 2,
+      "paragraphs": [
+        "BLOOD PRESSURE MEASUREMENT Recommendation 1.2: We suggest that out-of-office BP measurements with\nambulatory BP monitoring (ABPM) or home BP monitoring (HBPM) be used to\ncomplement standardized office BP readings for the management of high BP\n(2B)."
+      ]
+    },
+    {
+      "heading": "WITH CKD NOT RECEIVING DIALYSIS",
+      "level": 2,
+      "paragraphs": [
+        "Recommendation 2.1.1: We suggest targeting a sodium intake <2 g of sodium\nper day (or <90 mmol of sodium per day, or <5 g of sodium chloride per day) in\npatients with high BP and CKD (2C).\nPractice Point 2.1.1: Dietary sodium restriction is usually not appropriate for\npatients with sodium-wasting nephropathy.\nPractice Point 2.1.2: The Dietary Approaches to Stop Hypertension (DASH)-type\ndiet or use of salt substitutes that are rich in potassium may not be appropriate\nfor patients with advanced CKD or those with hyporeninemic hypoaldosteronism\nor other causes of impaired potassium excretion because of the potential for\nhyperkalemia.",
+        "Recommendation 2.2.1: We suggest that patients with high BP and CKD be\nadvised to undertake moderate-intensity physical activity for a cumulative\nduration of at least 150 minutes per week, or to a level compatible with their\ncardiovascular and physical tolerance (2C).\nPractice Point 2.2.1: Consider the cardiorespiratory fitness status, physical\nlimitations, cognitive function, and risk of falls when deciding on the\nimplementation and intensity of physical activity interventions in individual\npatients. Practice Point 2.2.2: The form and intensity of physical activity should be\nconsidered and modified as necessary in individual patients. There may still be\nimportant health benefits even if physical activity falls below targets proposed\nfor the general population."
+      ]
+    },
+    {
+      "heading": "OR WITHOUT DIABETES, NOT RECEIVING DIALYSIS",
+      "level": 2,
+      "paragraphs": [
+        "• CKD G4 and G5\n• Diabetes\n• Individuals with SBP 120-129 mm Hg\n• Patients with very low baseline diastolic BP , particularly in the presence of coronary artery disease\n• Specific etiology of CKD\n• Severely increased proteinuria\n• Older age\n• Younger age\n• Very frail\n• “White coat” hypertension\n• Severe hypertension Recommendation 3.1.1: We suggest that adults with high BP and CKD be treated with a target systolic blood pressure (SBP) of <120 mm Hg, using standardized office BP measurement (2B).\nThis recommendation is weak according to GRADE because there is less certainty\nthat the benefits outweigh the harms in the following scenarios:\nRATIONALE FOR TARGET SBP <120 MM HG IN CKD\n• For most patients with CKD, a cardiovascular event is a more likely outcome than\nESKD.1\n• SPRINT confirmed cardiovascular and survival benefits in non-diabetic CKD.2\n• ACCORD showed marked reduction in stroke in diabetes, but only included 401 patients with eGFR <60 ml/min/1.73m2; nonetheless, benefits of SBP <120 mm Hg in the standard glycemia arm similar to those seen in SPRINT.3,4\n• Meta-analyses demonstrate reduction of CV risk proportional to BP lowering, though some show lower proportional risk reduction in the presence of CKD and of DM.5,6,7 1O’Hare J Am Soc Nephrol 2007;18: 2758. 2Cheung JASN 2017; 28: 2812. 3Papademetriou Am J Nephrol 2016; 43: 271. 4Tsuijimoto Hypertension 2018;72;323. 5BPLTC BMJ 2013;347:f5680; 6Ettehad Lancet 2016;387:435; 7Malhotra JAMA Int Med 2017;177:1498 LOW BP TARGET (<120 MM HG) VS. STANDARD BP TARGET (<140 MM HG)\nOutcome\nTimeframe Study results and\nmeasurements Absolute effect estimates\nCertainty of evidence (Quality of evidence) Plain text summaryStandard BP target\n(<140 mm Hg) Low BP target\n(<120 mm Hg) All-cause mortality\n(Mean follow-up 3.4 years) Relative risk: 0.75\n(95% CI 0.57 – 0.99) Based on data from 4372\npatients and 2 studies* 53 per 1000 40 per 1000 Moderate\n(Due to serious risk of bias)\nA lower BP target probably decreased all-cause\nmortalityDifference: 13 fewer per 1000\n(95% CI 23 fewer – 1 fewer) Cardiovascular mortality\n(Mean follow-up 3.4 years) Relative risk: 0.67\n(95% CI 0.40 – 1.11) Based on data from 4372\npatients and 2 studies* 17 per 1000 11 per 1000 Moderate\n(Due to serious risk of bias)\nA lower BP target probably makes little or no difference\non cardiovascular mortalityDifference: 6 fewer per 1000\n(95% CI 10 fewer – 2 more) End-stage kidney disease\nor >50% loss of GFR (Mean follow-up 3.26 years)\nRelative risk: 0.93 (95% CI 0.46 – 1.87)\nBased on data from 2646 patients and 1 study†\n12 per 1000 11 per 1000 Low (Due to serious risk of\nbias; Due to serious imprecision)\nA lower BP target probably may have little or no effect\non end-stage kidney disease or >50% loss of\nGFR\nDifference: 1 fewer per 1000 (95% CI 6 fewer – 10 more)\nAcute kidney injury (Mean follow-up 3.26 years)\nRelative risk: 1.45 (95% CI 1.10 – 1.91)\nBased on data from 2646 patients and 1 study†\n33 per 1000 48 per 1000 Low (Due to serious risk of\nbias; Due to serious imprecision)\nA lower BP target may increase acute kidney injuryDifference: 15 more per 1000\n(95% CI 3 more – 30 more) META-ANALYSIS OF TRIALS OF INTENSIVE VS. LESS-INTENSIVE"
+      ]
+    },
+    {
+      "heading": "BP LOWERING IN CKD ON MORTALITY OUTCOME",
+      "level": 2,
+      "paragraphs": [
+        "Malhotra R. JAMA Int Med 2017: 177: 1-8\n• Intensive BP control causes initial drop in GFR, without increase in tubular injury markers, and with reduction in albuminuria – probably due to altered intrarenal hemodynamics.\n• However, overall rate of decline in eGFR was higher with intensive BP control in SPRINT (in both CKD and non-CKD cohorts), ACCORD, and SPS.\n• Difference in rate of decline after initial 6 months in SPRINT: 0.47 vs. 0.32 ml/min/1.73 m2/year in intensive vs. standard: if sustained over 20 y, this would cause only a 3 ml/min difference."
+      ]
+    },
+    {
+      "heading": "OR WITHOUT DIABETES, NOT RECEIVING DIALYSIS",
+      "level": 2,
+      "paragraphs": [
+        "Practice Point 3.1.1: It is potentially hazardous to apply the recommended SBP target\nof <120 mm Hg to BP measurements obtained in a non-standardized manner.\nPractice Point 3.1.2: Clinicians can reasonably offer less intensive BP-lowering\ntherapy in patients with very limited life expectancy or symptomatic postural\nhypotension."
+      ]
+    },
+    {
+      "heading": "CHALLENGES FOR IMPLEMENTATION OF SBP TARGET",
+      "level": 2,
+      "paragraphs": [
+        "• SBP <120 mm Hg conflicts with some, but not all national and international guidelines\n• Resource implications\n• Standardized office BP measurement (supplemented by ABPM or HBPM)\n• Costs of intensive BP control\n• Direct costs of drug therapy\n• Indirect costs – e.g. electrolyte monitoring"
+      ]
+    },
+    {
+      "heading": "OR WITHOUT DIABETES, NOT RECEIVING DIALYSIS",
+      "level": 2,
+      "paragraphs": [
+        "Recommendation 3.2.1: We recommend starting renin-angiotensin-system\ninhibitors (RASi) (angiotensin-converting enzyme inhibitor [ACEi] or angiotensin\nII receptor blocker [ARB]) for people with high BP, CKD, and severely increased\nalbuminuria (G1-G4, A3) without diabetes (1B).\nCardiovascular events in patients with CKD G3-G4, A3 without diabetes",
+        "BLOOD PRESSURE MANAGEMENT IN PATIENTS WITH CKD, WITH\nOR WITHOUT DIABETES, NOT RECEIVING DIALYSIS\nRecommendation 3.2.2: We suggest starting RASi (ACEi or ARB) for people with\nhigh BP, CKD, and moderately increased albuminuria (G1-G4, A2) without\ndiabetes (2C). Recommendation 3.2.3: We recommend starting RASi (ACEi or ARB) for people\nwith high BP, CKD, and moderately-to-severely increased albuminuria (G1 to\nG4, A2 and A3) with diabetes (1B)."
+      ]
+    },
+    {
+      "heading": "SPRINT",
+      "level": 2,
+      "paragraphs": [
+        "protocol BLOOD PRESSURE MANAGEMENT IN PATIENTS WITH CKD, WITH\nOR WITHOUT DIABETES, NOT RECEIVING DIALYSIS\nPractice Point 3.2.1: It may be reasonable to treat people with high BP , CKD, and\nno albuminuria, with or without diabetes, with RASi (ACEi or ARB).\nPractice Point 3.2.2: RASi (ACEi or ARB) should be administered using the highest\napproved dose that is tolerated to achieve the benefits described because the proven\nbenefits were achieved in trials using these doses.\nPractice Point 3.2.3: Changes in BP , serum creatinine, and serum potassium should be\nchecked within 2-4 weeks of initiation or increase in the dose of a RASi, depending on\nthe current GFR and serum potassium.\nPractice Point 3.2.4: Hyperkalemia associated with use of RASi can often be managed by\nmeasures to reduce the serum potassium levels rather than decreasing the dose or\nstopping RASi."
+      ]
+    },
+    {
+      "heading": "WITH OR WITHOUT DIABETES, NOT RECEIVING DIALYSIS",
+      "level": 2,
+      "paragraphs": [
+        "Practice Point 3.2.5: Continue ACEi or ARB therapy unless serum creatinine rises\nby more than 30% within 4 weeks following initiation of treatment or an increase\nin dose. Practice Point 3.2.6: Consider reducing the dose or discontinuing ACEi or ARB in the\nsetting of either symptomatic hypotension or uncontrolled hyperkalemia despite\nmedical treatment, or to reduce uremic symptoms while treating kidney failure\n(estimated glomerular filtration rate [eGFR] <15 ml/min per 1.73 m2).\nPractice Point 3.2.7: Mineralocorticoid receptor antagonists are effective for\nmanagement of refractory hypertension but may cause hyperkalemia or a reversible\ndecline in kidney function, particularly among patients with low eGFR.",
+        "Recommendation 3.3.1: We recommend avoiding any combination of ACEi,\nARB, and direct renin inhibitor (DRI) therapy in patients with CKD, with or\nwithout diabetes (1B)."
+      ]
+    },
+    {
+      "heading": "BLOOD PRESSURE MANAGEMENT IN KIDNEY TRANSPLANT",
+      "level": 2,
+      "paragraphs": [
+        "RECIPIENTS (CKD G1T-G5T)\nPractice Point 4.1. Treat adult kidney transplant recipients with high BP to a target BP\nof <130 mm Hg systolic and <80 mm Hg diastolic using standardized office BP\nmeasurement (see Recommendation 1.1.).\nRecommendation 4.1. We recommend that a dihydropyridine calcium channel\nblocker (CCB) or an ARB be used as the first-line antihypertensive agent in adult\nkidney transplant recipients (1C)."
+      ]
+    },
+    {
+      "heading": "TRANSPLANT",
+      "level": 2,
+      "paragraphs": [
+        "• No informative RCT evidence for optimal BP target in Kidney Transplant Recipients (KTRs).\n• KTRs value graft survival highly, and many would value death with a functioning graft more highly than return to dialysis.1\n• Intensive BP control associated with a higher (albeit slightly) rate of loss of GFR over time in SPRINT and a higher risk of “AKI” (single, denervated kidneys may be at higher risk).\n1Tong A. Transplantation 2017; 101: 1887-1896\nCCB VS. PLACEBO/NO TREATMENT FOR THE OUTCOME OF GRAFT LOSS\nNon-dihydropyridine Dihydropyridine"
+      ]
+    },
+    {
+      "heading": "BLOOD PRESSURE MANAGEMENT IN CHILDREN WITH CKD",
+      "level": 2,
+      "paragraphs": [
+        "Recommendation 5.1: We suggest that in children with CKD, 24-hour mean arterial\npressure (MAP) by ABPM should be lowered to ≤50th percentile for age, sex, and\nheight (2C). Practice Point 5.1: We suggest monitoring BP once a year with ABPM, and\nmonitoring every 3–6 months with standardized auscultatory office BP in children\nwith CKD. Practice Point 5.2: In children with high BP and CKD, when ABPM is not available,\nmanual auscultatory office BP obtained in a protocol-driven standardized setting\ntargeting achieved SBP <90th percentile for age, sex, and height of normal children is\na reasonable approach. Practice Point 5.3: Use ACEi or ARB as first-line therapy for high BP in children with\nCKD. These drugs lower proteinuria and are usually well tolerated, but they carry the\nrisk of hyperkalemia and have adverse fetal risks for pregnant women.\n• Rests heavily on ESCAPE trial:\n• Probable benefit in slowing CKD progression, and reducing left ventricular hypertrophy, with no increased risk of adverse events.\n• Children with proteinuria may benefit more; risks may be higher in those with salt-wasting disease."
+      ]
+    },
+    {
+      "heading": "RATIONALE FOR BP TARGET RECOMMENDATION IN CHILDREN",
+      "level": 2,
+      "paragraphs": [
+        "Escape Trial Study Group. NEJM 2009: 361: 1639-1650\nTOP 10 KEY TAKEAWAYSFOR CLINICIANS"
+      ]
+    },
+    {
+      "heading": "OVERALL SUMMARY",
+      "level": 2,
+      "paragraphs": [
+        "• Update to 2012 KDIGO guideline on BP Management in CKD\n• Provide recommendations and practice points on:\n• BP measurement\n• Lifestyle interventions for lowering BP in patients with CKD not receiving dialysis\n• BP management in patients with CKD, with or without diabetes, not receiving dialysis; in kidney transplant recipients (CKD G1T-G5T); and in children in CKD\n• Standardized blood pressure measurement is consistent with large clinical trials with clinically important outcomes that used this measurement technique to define BP targets.\n• CKD patients with high BP should limit their salt intake and undertake moderate intensity physical activity.\n• CKD patients with high BP should be treated to a SBP target of <120 mm Hg using standardized office BP measurement. Individualization is KEY!\n• RASi (ACEi or ARB) should be used in patients with CKD and increased albuminuria, with or without diabetes. the recommendation and evidence in those with severely increased albuminuria and in diabetic patients with moderately increased albuminuria are particularly strong.\n• Kidney transplant recipients should be treated to a target of <130/<80 using standardized office BP measurement.\n• Children with CKD should be treated to lower 24h MAP by ABPM to ≤50th percentile for age, sex, and height."
+      ]
+    },
+    {
+      "heading": "POTENTIAL IMPLICATIONS",
+      "level": 2,
+      "paragraphs": [
+        "Kidney International 2021 99686-695DOI: (10.1016/j.kint.2020.12.019)"
+      ]
+    }
+  ],
+  "references_external": [],
+  "_raw": {
+    "sections": [
+      {
+        "heading": "본문",
+        "level": 2,
+        "paragraphs": [
+          "KDIGO 2021 CLINICAL PRACTICE GUIDELINE FOR"
+        ]
+      },
+      {
+        "heading": "THE MANAGEMENT OF BLOOD PRESSURE IN CKD",
+        "level": 2,
+        "paragraphs": [
+          "KDIGO Guideline Co-Chairs:\nAlfred K. Cheung, MD\nJohannes F.E. Mann, MD\nGuideline: Kidney Disease: Improving Global Outcomes (KDIGO) Blood Pressure Work Group. KDIGO 2021 Clinical Practice Guideline for the Management of Blood\nPressure in Chronic Kidney Disease. Kidney Int. 2021;99(3S):S1–S87\nExecutive Summary: Cheung AK. Chang TI, Cushman WC, et al. Executive summary of the KDIGO 2021 Clinical Practice Guideline for the Management of Blood\nPressure in Chronic Kidney Disease. Kidney Int. 2021; 99(3): 559–569"
+        ]
+      },
+      {
+        "heading": "TABLE OF CONTENTS",
+        "level": 2,
+        "paragraphs": [
+          "• Introduction\n• Guideline development process:\n• Evidence review\n• Guideline format\n• Guideline statements and rationale from:\n• Chapter 1. Blood pressure measurement\n• Chapter 2. Lifestyle interventions for lowering blood pressure in patients with CKD not receiving\ndialysis\n• Chapter 3. Blood pressure management in patients with CKD, with and without diabetes, not\nreceiving dialysis\n• Chapter 4. Blood pressure management in kidney transplant recipients (CKD G1T-G5T)\n• Chapter 5. Blood pressure management in children with CKD\n• Question and answer\nGuidelines\n• KDIGO’s core mission. KDIGO is the only organization developing global guidelines in nephrology.\nControversies Conferences\n• International Conferences that examine significant topics in nephrology and related disciplines that are\nnot fully resolved. Results in a published paper, usually in Kidney International. Often a Controversies\nConference will prompt development of a guideline or a guideline update.\nImplementation Activities\n• Dissemination and Implementation of KDIGO Guidelines\n• Controversies Conference Reports and Observations\n• Live Clinical Practice Conferences – usually with a nephrology society to bring global KDIGO’s work to\nlocal audiences, using case studies\n• Implementation Summits bring local experts together to discuss local or regional barriers and\nopportunities\n• Core Implementation Kits – educational materials including Speaker’s Guides, Reference Tools, and Case\nStudies to assist with implementation of all KDIGO publications"
+        ]
+      },
+      {
+        "heading": "KDIGO CONTROVERSIES CONFERENCE ON BP IN CKD",
+        "level": 2,
+        "paragraphs": [
+          "• September 2017 (Edinburgh, Scotland)\n• Topics:\n• BP Measurement\n• Management of Hypertension in CKD Patients\nwith Diabetes vs. without Diabetes\n• Management of Hypertension in CKD among\nElderly and Individuals with Previous Stroke\n• Management of Hypertension in CKD in\nTransplant and Pediatric Populations\n• Report published in Kidney International (2019)\n• Led to initiation of an update of the KDIGO BP\nclinical practice guideline"
+        ]
+      },
+      {
+        "heading": "TIMELINE OF GUIDELINE FOR BP MANAGEMENT IN CKD",
+        "level": 2,
+        "paragraphs": [
+          "KDIGO 2012 GUIDELINE: THE BEGINNING"
+        ]
+      },
+      {
+        "heading": "SCOPE OF THE CLINICAL PRACTICE GUIDELINE",
+        "level": 2,
+        "paragraphs": [
+          "Include:\n• Patients, adults and children, with\nCKD not receiving dialysis\n• All CKD not receiving dialysis\n• Kidney transplant recipients\n• BP measurement techniques\n• Interventions addressed with\nrigorous data (RCTs)\n• Lifestyle\n• Targets\n• Pharmacotherapy\nExclude:\n• Dialysis patients\n• Interventions covered elsewhere\n• For example, lipids and BP in patients\nreceiving dialysis\n• Topics with insufficient data on the\nrisks or benefits on BP in CKD\n• Weight loss\n• Reduction in alcohol consumption\n• Emerging & pipeline therapies"
+        ]
+      },
+      {
+        "heading": "GUIDELINE GOALS",
+        "level": 2,
+        "paragraphs": [
+          "• Generate a useful resource for clinicians and patients\n• Address relevant questions with actionable recommendations\n• Take on controversial topics when sufficient evidence\n• Communicate clearly\n• Stay true to evidence\n• Target audience: Primarily clinicians treating CKD patients, kidney\ntransplant recipients, and children with high blood pressure\n• Be mindful of implications for policy and payment\n• Propose research questions"
+        ]
+      },
+      {
+        "heading": "WORK GROUP",
+        "level": 2,
+        "paragraphs": [
+          "• Worldwide scope\n• Prior GL WG Members\n• Deep experience\n• Evidence Review Team"
+        ]
+      },
+      {
+        "heading": "WORK GROUP MEMBERSHIP",
+        "level": 2,
+        "paragraphs": [
+          "Work Group Co-Chairs\nAlfred K. Cheung, MD\nUniversity of Utah\nSalt Lake City, UT, USA\nJohannes F.E. Mann, MD\nKfH Kidney Center\nUniversity Hospital, Friedrich-Alexander University\nErlangen-Nuremberg, Germany\nWork Group\nTara I. Chang, MD, MS\nStanford University\nPalo Alto, CA, USA",
+          "William C. Cushman, MD\nUniversity of Tennessee Health Science Center\nMemphis, TN, USA",
+          "Susan L. Furth, MD, PhD\nPerelman School of Medicine, University of Pennsylvania\nThe Children’s Hospital of Philadelphia\nPhiladelphia, PA, USA",
+          "Joachim H. Ix, MD, MAS\nUniversity of California San Diego\nVeterans Affairs San Diego Healthcare System\nSan Diego, CA, USA",
+          "Fan Fan Hou, MD, PhD\nNanfang Hospital\nSouthern Medical University\nGuangzhou, Guangdong, China",
+          "Gregory A. Knoll, MD, MSc, FRCPC\nThe Ottawa Hospital\nOttawa Hospital Research Institute\nOttawa, Canada\nPaul Muntner, PhD MHS, FASH, FAHA\nUniversity of Alabama at Birmingham\nBirmingham, AL, USA",
+          "Roberto Pecoits-Filho, MD, PhD, FASN, FACP\nArbor Research Institute\nAnn Arbor, MI, USA\nPontificia Universidade Catolica do Paraná\nRua Imaculada Conceição Curitiba PR, Brazil",
+          "Mark J. Sarnak, MD, MS\nTufts University\nBoston, MA, USA",
+          "Sheldon W. Tobe, MD, FRCPC, FRCP, FACP,\nFASH, MScCH (HPTE)\nUniversity of Toronto\nToronto, Ontario, Canada\nNorthern Ontario School of Medicine\nSudbury, Ontario, Canada",
+          "Charles R.V. Tomson, DM, FRCP\nFreelance Nephrologist\nNewcastle upon Tyne, UK\nEvidence Review Team\nCochrane Kidney and Transplant, Sydney, Australia\nJonathan Craig, MBChB, DipCH, FRACP, M Med (Clin Epi), PhD, Evidence Review Team Director\nMartin Howell, PhD, Assistant Project Director\nDavid Tunnicliffe, PhD, Evidence Review Project Team Leader and Project Manager"
+        ]
+      },
+      {
+        "heading": "WORK GROUP",
+        "level": 2,
+        "paragraphs": [
+          "Missing from photo: Susan Furth, Sheldon Tobe",
+          "WHAT IS NEW SINCE THE 2012 KIDGO GUIDELINE\n• More work and emphasis on techniques of BP Measurement\n• SPRINT (Systolic Blood Pressure Intervention Trial) and SPRINT-\nMIND\n• Joint analysis of SPRINT and ACCORD; more subgroup analyses of"
+        ]
+      },
+      {
+        "heading": "ACCORD",
+        "level": 2,
+        "paragraphs": [
+          "• Large meta-analysis in CKD or non-CKD population"
+        ]
+      },
+      {
+        "heading": "EVIDENCE REVIEW",
+        "level": 2,
+        "paragraphs": [
+          "• ERT - Cochrane Kidney Transplant\n• Existing PICO questions and new PICO questions developed\n• Clinical and important outcomes identified\nCritical outcomes Important outcomes\nAll-cause mortality Doubling serum creatinine\nCardiovascular mortality Acute kidney injury\nKidney failure (ESKD) Falls\nCardiovascular events - myocardial\ninfarction, stroke, heart failure\nFatigue\nDementia or cognitive impairment Body weight/Body mass index (BMI)\nBlood pressure"
+        ]
+      },
+      {
+        "heading": "PICO QUESTIONS",
+        "level": 2,
+        "paragraphs": [
+          "Population Intervention Comparator Outcome\nBlood Pressure Measurement\n• Patients with CKD\n(CKD G1-G5, including\ntransplant)\n• General population\nOscillometric (office-\nbased) BP (unattended\nor attended),\nambulatory BP , home\noscillometric monitors\nAuscultatory office-\nbased BP monitoring\nSensitivity, specificity,\nnegative predictive\nvalue, positive predictive\nvalue; Cost-effectiveness\n• Focus on RCTs - mapped to existing Cochrane Systematic reviews\n• New systematic reviews undertaken as required\n• Some focused observational studies reviews\n• General population - Existing systematic reviews\nPopulation Intervention Comparator Outcome\nLifestyle Interventions\n• Adults with CKD (CKD\nG1-G5) with and without\ndiabetes\n• Low protein diet • Usual protein diet • Critical and important\noutcomes\n• Adults with CKD (CKD\nG1-G5) with and without\ndiabetes (T1D or T2D)\n• Low salt diet • Usual salt diet • Critical and important\noutcomes, urinary\nsodium excretion, SCr,\nBMI\n• Adults with CKD • Dietary modifications\n(including dietary\nadvice or lifestyle\nmanagement)\n• Standard of care\n(including lifestyle\nadvice) or any other\ndietary pattern\n• Critical and important\noutcomes\n• Adults with CKD (CKD\nG1-G5) and high BP\n• Any exercise\nintervention >8 weeks\nduration\n• Standard of care • Critical and important\noutcomes, fat mass,\nquality of life\nPopulation Intervention Comparator Outcome\nBP Management in Patients with CKD, with and without Diabetes, not Receiving Dialysis\n• Adults with CKD (CKD\nG1-G5) with and without\ndiabetes (T1D or T2D)\n• Low BP target • Standard BP target • Critical and important\noutcomes\n• Adults with CKD (CKD\nG1-G5) with and without\ndiabetes (T1D or T2D)\n• ACEi, ARB, aldosterone\nantagonists\n• Placebo or standard of\ncare\n• Critical and important\noutcomes\n• Adults with CKD (CKD\nG1-G5) with and without\ndiabetes (T1D or T2D)\n• Non-RAS inhibitors\n(alpha blockers, beta-\nblockers, CCB, DRI,\ndiuretics)\n• Placebo or RASi • Critical and important\noutcomes\n• Adults with CKD (CKD\nG1-G5) with and without\ndiabetes (T1D or T2D)\n• Dual RASi • Mono RASi • Critical and important\noutcomes\n• Adults with CKD (CKD\nG1-G5) with chronic\nhyperkalemia\n• Potassium binders • Placebo or standard of\ncare\n• Critical and important\noutcomes,\nhospitalization,\nhypokalemia\nPopulation Intervention Comparator Outcome\nBP Management in Kidney Transplant Recipients\n• Kidney transplant\nrecipients (G1T-G5T)\n• Low protein diet • Usual protein diet • Critical and important\noutcomes\n• Kidney transplant\nrecipients (G1T-G5T)\n• Low salt diet • Normal salt diet • Critical and important\noutcomes, sodium\nexcretion, SCr\n• Kidney transplant\nrecipients (G1T-G5T)\n• Dietary modification\n(including dietary\nadvice or lifestyle\nmanagement)\n• Standard of care\n(including lifestyle\nadvice) or any other\ndietary pattern\n• Critical and important\noutcomes\n• Kidney transplant\nrecipients (G1T-G5T) and\nhigh BP\n• Any exercise\nintervention >8 weeks\nduration\n• Standard of care • Critical and important\noutcomes, BMI, quality\nof life\nPopulation Intervention Comparator Outcome\nBP Management in Kidney Transplant Recipients\n• Adults and children\nkidney transplant\nrecipients (G1T-G5T)\n• Low BP target • Standard BP target • Critical and important\noutcomes\n• Adults and children\nkidney transplant\nrecipients (G1T-G5T)\n• RAS inhibitors (ACEi,\nARB, aldosterone\nantagonists) or non-\nRAS inhibitors (alpha\nblockers, beta-blockers,\nCCB, DRI, diuretics)\n• Placebo or standard of\ncare\n• Critical and important\noutcomes\n• Kidney transplant\nrecipients (G1T-G5T)\nwith chronic\nhyperkalemia\n• Potassium binders • Placebo or standard of\ncare\n• Critical and important\noutcomes,\nhospitalization,\nhypokalemia\nPopulation Intervention Comparator Outcome\nBP Management in Children with CKD\n• Children with CKD (CKD\nG1-G5)\n• Low BP target • Standard BP target • Critical and important\noutcomes\n• Children with CKD (CKD\nG1-G5)\n• RAS inhibitors (ACEi,\nARB, aldosterone\nantagonists) or non-\nRAS inhibitors (alpha\nblockers, beta-blockers,\nCCB, DRI, diuretics)\n• Placebo or standard of\ncare\n• Critical and important\noutcomes, SCr"
+        ]
+      },
+      {
+        "heading": "SEARCH",
+        "level": 2,
+        "paragraphs": [
+          "OCTOBER 2018; FEBRUARY\n2019, AND FINAL UPDATE IN\nAPRIL 2020"
+        ]
+      },
+      {
+        "heading": "EVIDENCE SYNTHESIS",
+        "level": 2,
+        "paragraphs": [
+          "• Standard Cochrane methods – Two independent reviewers\n• Data abstraction\n• Critical appraisal – using validated tools\n• Data-analysis\n• Random effects meta-analysis and generic inverse variance\n• Relative risk for dichotomous outcomes\n• Mean difference for continuous outcomes\n• Heterogeneity assessed using the I2 statistic\nRisk of bias graph example\nForest plot example – BP target – CV Mortality"
+        ]
+      },
+      {
+        "heading": "GRADING RECOMMENDATIONS",
+        "level": 2,
+        "paragraphs": [
+          "• GRADE methodology\n• The quality of the evidence – Level A, B, C, D\n• Study limitations\n• Inconsistency\n• Indirectness\n• Imprecision\n• Publication bias\n• Strength of the recommendation – Level 1, “We recommend” or Level 2, “We suggest”\n• One face-to-face meeting – New Orleans Jan 2019\n• Balance of benefits and harms\n• Quality of the evidence\n• Patient values and preferences\n• Resources and other considerations"
+        ]
+      },
+      {
+        "heading": "GUIDELINE FORMAT",
+        "level": 2,
+        "paragraphs": [
+          "MAGICAPP (MAKING GRADE THE IRRESISTIBLE CHOICE)\n• Electronic guideline publishing software\n• KDIGO is piloting this online platform to:\n• directly link evidence to recommendations\n• increase transparency of guideline process\n• improve accessibility of guidelines through digital publishing\n• create “living guidelines” that ease update process\n• allow generation of patient decision aids\nwww.magicevidence.org; www.magicapp.org\nMAGICAPP – EVIDENCE TO RECOMMENDATION\n• Summary of findings tables presented in MAGICapp\n• Tables are linked directly to recommendations - transparency\nMAGICAPP – EVIDENCE TO RECOMMENDATION\n• Studies and references linked directly to tables\n• Ease of updating – new studies added to existing evidence"
+        ]
+      },
+      {
+        "heading": "BLOOD PRESSURE IN CKD GUIDELINE CONTENTS",
+        "level": 2,
+        "paragraphs": [
+          "• Chapter 1. Blood pressure measurement\n• Chapter 2. Lifestyle interventions for\nlowering blood pressure in patients with\nCKD not receiving dialysis\n• Sodium intake\n• Physical activity\n• Chapter 3. Blood pressure management in\npatients with CKD, with or without\ndiabetes, not receiving dialysis\n• Blood pressure targets\n• Treatment with antihypertensive\ndrugs, including RAS inhibitors (RASi)\n• Role of dual therapy with RASi\n• Chapter 4. Blood pressure management\nin kidney transplant recipients (CKD G1T-\nG5T)\n• Chapter 5. Blood pressure management\nin children with CKD"
+        ]
+      },
+      {
+        "heading": "BLOOD PRESSURE MEASUREMENT",
+        "level": 2,
+        "paragraphs": [
+          "Recommendation 1.1. We recommend standardized office BP measurement in\npreference to routine office BP measurement for the management of high BP in\nadults (1B)."
+        ]
+      },
+      {
+        "heading": "STANDARDIZED BP MEASUREMENT",
+        "level": 2,
+        "paragraphs": [
+          "• Key is proper preparations\n• Abstinence from caffeine, exercise and smoking for >30 min\n• Feet on floor; arm and back supported\n• Keep quiet (and not talked to) and relaxed for >5 min\n• Use validated equipment\n• Correct cuff size and position\n• Advantages\n• Employed in large RCTs (e.g., ACCORD and SPRINT)\n• Minimizes misclassification and over-treatment or under-treatment of high BP\n• Disadvantages\n• Requires staff training and retraining\n• Requires more time of patients, providers and staff"
+        ]
+      },
+      {
+        "heading": "BLOOD PRESSURE MEASUREMENT",
+        "level": 2,
+        "paragraphs": [
+          "Practice Point 1.1: An oscillometric BP device may be preferable to a manual BP\ndevice for standardized office BP measurement; however, standardization emphasizes\nadequate preparations for BP measurement, not the type of equipment.\nPractice Point 1.2: Automated office BP (AOBP), either attended or unattended, may\nbe the preferred method of standardized office BP measurement.\nPractice Point 1.3: Oscillometric devices can be used to measure BP among patients\nwith atrial fibrillation.\n• May increase likelihood of adherence to proper BP measurement protocols\n• Removes potential sources of inaccuracies with manual measurement\n• May reduce white-coat effect\n• Frees staff to complete other duties\n• Used in prior RCTs and prospective cohort studies\nBut, probably not as important as proper preparations"
+        ]
+      },
+      {
+        "heading": "STUDIES",
+        "level": 2,
+        "paragraphs": [
+          "BLOOD PRESSURE MEASUREMENT\nRecommendation 1.2: We suggest that out-of-office BP measurements with\nambulatory BP monitoring (ABPM) or home BP monitoring (HBPM) be used to\ncomplement standardized office BP readings for the management of high BP\n(2B)."
+        ]
+      },
+      {
+        "heading": "WITH CKD NOT RECEIVING DIALYSIS",
+        "level": 2,
+        "paragraphs": [
+          "Recommendation 2.1.1: We suggest targeting a sodium intake <2 g of sodium\nper day (or <90 mmol of sodium per day, or <5 g of sodium chloride per day) in\npatients with high BP and CKD (2C).\nPractice Point 2.1.1: Dietary sodium restriction is usually not appropriate for\npatients with sodium-wasting nephropathy.\nPractice Point 2.1.2: The Dietary Approaches to Stop Hypertension (DASH)-type\ndiet or use of salt substitutes that are rich in potassium may not be appropriate\nfor patients with advanced CKD or those with hyporeninemic hypoaldosteronism\nor other causes of impaired potassium excretion because of the potential for\nhyperkalemia."
+        ]
+      },
+      {
+        "heading": "WITH CKD NOT RECEIVING DIALYSIS",
+        "level": 2,
+        "paragraphs": [
+          "Recommendation 2.2.1: We suggest that patients with high BP and CKD be\nadvised to undertake moderate-intensity physical activity for a cumulative\nduration of at least 150 minutes per week, or to a level compatible with their\ncardiovascular and physical tolerance (2C).\nPractice Point 2.2.1: Consider the cardiorespiratory fitness status, physical\nlimitations, cognitive function, and risk of falls when deciding on the\nimplementation and intensity of physical activity interventions in individual\npatients.\nPractice Point 2.2.2: The form and intensity of physical activity should be\nconsidered and modified as necessary in individual patients. There may still be\nimportant health benefits even if physical activity falls below targets proposed\nfor the general population."
+        ]
+      },
+      {
+        "heading": "OR WITHOUT DIABETES, NOT RECEIVING DIALYSIS",
+        "level": 2,
+        "paragraphs": [
+          "• CKD G4 and G5\n• Diabetes\n• Individuals with SBP 120-129 mm Hg\n• Patients with very low baseline\ndiastolic BP , particularly in the\npresence of coronary artery disease\n• Specific etiology of CKD\n• Severely increased proteinuria\n• Older age\n• Younger age\n• Very frail\n• “White coat” hypertension\n• Severe hypertension\nRecommendation 3.1.1: We suggest that adults with high BP and CKD be treated\nwith a target systolic blood pressure (SBP) of <120 mm Hg, using standardized\noffice BP measurement (2B).\nThis recommendation is weak according to GRADE because there is less certainty\nthat the benefits outweigh the harms in the following scenarios:\nRATIONALE FOR TARGET SBP <120 MM HG IN CKD\n• For most patients with CKD, a cardiovascular event is a more likely outcome than\nESKD.1\n• SPRINT confirmed cardiovascular and survival benefits in non-diabetic CKD.2\n• ACCORD showed marked reduction in stroke in diabetes, but only included 401\npatients with eGFR <60 ml/min/1.73m2; nonetheless, benefits of SBP <120 mm\nHg in the standard glycemia arm similar to those seen in SPRINT.3,4\n• Meta-analyses demonstrate reduction of CV risk proportional to BP lowering,\nthough some show lower proportional risk reduction in the presence of CKD and\nof DM.5,6,7\n1O’Hare J Am Soc Nephrol 2007;18: 2758. 2Cheung JASN 2017; 28: 2812. 3Papademetriou Am J Nephrol 2016; 43: 271. 4Tsuijimoto Hypertension 2018;72;323. 5BPLTC BMJ\n2013;347:f5680; 6Ettehad Lancet 2016;387:435; 7Malhotra JAMA Int Med 2017;177:1498\nLOW BP TARGET (<120 MM HG) VS. STANDARD BP TARGET\n(<140 MM HG)\nOutcome\nTimeframe\nStudy results and\nmeasurements\nAbsolute effect estimates\nCertainty of evidence\n(Quality of evidence) Plain text summaryStandard BP target\n(<140 mm Hg)\nLow BP target\n(<120 mm Hg)\nAll-cause mortality\n(Mean follow-up 3.4 years)\nRelative risk: 0.75\n(95% CI 0.57 – 0.99)\nBased on data from 4372\npatients and 2 studies*\n53 per 1000 40 per 1000 Moderate\n(Due to serious risk of\nbias)\nA lower BP target probably\ndecreased all-cause\nmortalityDifference: 13 fewer per 1000\n(95% CI 23 fewer – 1 fewer)\nCardiovascular mortality\n(Mean follow-up 3.4 years)\nRelative risk: 0.67\n(95% CI 0.40 – 1.11)\nBased on data from 4372\npatients and 2 studies*\n17 per 1000 11 per 1000 Moderate\n(Due to serious risk of\nbias)\nA lower BP target probably\nmakes little or no difference\non cardiovascular mortalityDifference: 6 fewer per 1000\n(95% CI 10 fewer – 2 more)\nEnd-stage kidney disease\nor >50% loss of GFR\n(Mean follow-up 3.26 years)\nRelative risk: 0.93\n(95% CI 0.46 – 1.87)\nBased on data from 2646\npatients and 1 study†\n12 per 1000 11 per 1000 Low\n(Due to serious risk of\nbias; Due to serious\nimprecision)\nA lower BP target probably\nmay have little or no effect\non end-stage kidney\ndisease or >50% loss of\nGFR\nDifference: 1 fewer per 1000\n(95% CI 6 fewer – 10 more)\nAcute kidney injury\n(Mean follow-up 3.26 years)\nRelative risk: 1.45\n(95% CI 1.10 – 1.91)\nBased on data from 2646\npatients and 1 study†\n33 per 1000 48 per 1000 Low\n(Due to serious risk of\nbias; Due to serious\nimprecision)\nA lower BP target may\nincrease acute kidney injuryDifference: 15 more per 1000\n(95% CI 3 more – 30 more)\n*Cheung AK, Rahman M, Reboussin DM, et al. Effects of Intensive BP Control in CKD. Journal of the American Society of Nephrology. 2017;28(9):2812-2823; Cushman WC, Evans GW, Byington RP, et al. Effects of\nintensive blood-pressure control in type 2 diabetes mellitus. The New England Journal of Medicine. 2010;362(17):1575-1585\n†Cheung AK, Rahman M, Reboussin DM, et al. Effects of Intensive BP Control in CKD. Journal of the American Society of Nephrology. 2017;28(9):2812-2823\nMETA-ANALYSIS OF TRIALS OF INTENSIVE VS. LESS-INTENSIVE"
+        ]
+      },
+      {
+        "heading": "BP LOWERING IN CKD ON MORTALITY OUTCOME",
+        "level": 2,
+        "paragraphs": [
+          "Malhotra R. JAMA Int Med 2017: 177: 1-8\n• Intensive BP control causes initial drop in GFR, without increase in tubular injury\nmarkers, and with reduction in albuminuria – probably due to altered intrarenal\nhemodynamics.\n• However, overall rate of decline in eGFR was higher with intensive BP control in\nSPRINT (in both CKD and non-CKD cohorts), ACCORD, and SPS.\n• Difference in rate of decline after initial 6 months in SPRINT: 0.47 vs. 0.32\nml/min/1.73 m2/year in intensive vs. standard: if sustained over 20 y, this would cause\nonly a 3 ml/min difference."
+        ]
+      },
+      {
+        "heading": "OR WITHOUT DIABETES, NOT RECEIVING DIALYSIS",
+        "level": 2,
+        "paragraphs": [
+          "Practice Point 3.1.1: It is potentially hazardous to apply the recommended SBP target\nof <120 mm Hg to BP measurements obtained in a non-standardized manner.\nPractice Point 3.1.2: Clinicians can reasonably offer less intensive BP-lowering\ntherapy in patients with very limited life expectancy or symptomatic postural\nhypotension."
+        ]
+      },
+      {
+        "heading": "CHALLENGES FOR IMPLEMENTATION OF SBP TARGET",
+        "level": 2,
+        "paragraphs": [
+          "• SBP <120 mm Hg conflicts with some, but not all national and international\nguidelines\n• Resource implications\n• Standardized office BP measurement (supplemented by ABPM or HBPM)\n• Costs of intensive BP control\n• Direct costs of drug therapy\n• Indirect costs – e.g. electrolyte monitoring"
+        ]
+      },
+      {
+        "heading": "OR WITHOUT DIABETES, NOT RECEIVING DIALYSIS",
+        "level": 2,
+        "paragraphs": [
+          "Recommendation 3.2.1: We recommend starting renin-angiotensin-system\ninhibitors (RASi) (angiotensin-converting enzyme inhibitor [ACEi] or angiotensin\nII receptor blocker [ARB]) for people with high BP, CKD, and severely increased\nalbuminuria (G1-G4, A3) without diabetes (1B).\nCardiovascular events in patients with CKD G3-G4, A3 without diabetes",
+          "BLOOD PRESSURE MANAGEMENT IN PATIENTS WITH CKD, WITH\nOR WITHOUT DIABETES, NOT RECEIVING DIALYSIS\nRecommendation 3.2.2: We suggest starting RASi (ACEi or ARB) for people with\nhigh BP, CKD, and moderately increased albuminuria (G1-G4, A2) without\ndiabetes (2C).\nRecommendation 3.2.3: We recommend starting RASi (ACEi or ARB) for people\nwith high BP, CKD, and moderately-to-severely increased albuminuria (G1 to\nG4, A2 and A3) with diabetes (1B).",
+          "BLOOD PRESSURE MANAGEMENT IN PATIENTS WITH CKD,"
+        ]
+      },
+      {
+        "heading": "SPRINT",
+        "level": 2,
+        "paragraphs": [
+          "protocol\nBLOOD PRESSURE MANAGEMENT IN PATIENTS WITH CKD, WITH\nOR WITHOUT DIABETES, NOT RECEIVING DIALYSIS\nPractice Point 3.2.1: It may be reasonable to treat people with high BP , CKD, and\nno albuminuria, with or without diabetes, with RASi (ACEi or ARB).\nPractice Point 3.2.2: RASi (ACEi or ARB) should be administered using the highest\napproved dose that is tolerated to achieve the benefits described because the proven\nbenefits were achieved in trials using these doses.\nPractice Point 3.2.3: Changes in BP , serum creatinine, and serum potassium should be\nchecked within 2-4 weeks of initiation or increase in the dose of a RASi, depending on\nthe current GFR and serum potassium.\nPractice Point 3.2.4: Hyperkalemia associated with use of RASi can often be managed by\nmeasures to reduce the serum potassium levels rather than decreasing the dose or\nstopping RASi.\nBLOOD PRESSURE MANAGEMENT IN PATIENTS WITH CKD,"
+        ]
+      },
+      {
+        "heading": "WITH OR WITHOUT DIABETES, NOT RECEIVING DIALYSIS",
+        "level": 2,
+        "paragraphs": [
+          "Practice Point 3.2.5: Continue ACEi or ARB therapy unless serum creatinine rises\nby more than 30% within 4 weeks following initiation of treatment or an increase\nin dose.\nPractice Point 3.2.6: Consider reducing the dose or discontinuing ACEi or ARB in the\nsetting of either symptomatic hypotension or uncontrolled hyperkalemia despite\nmedical treatment, or to reduce uremic symptoms while treating kidney failure\n(estimated glomerular filtration rate [eGFR] <15 ml/min per 1.73 m2).\nPractice Point 3.2.7: Mineralocorticoid receptor antagonists are effective for\nmanagement of refractory hypertension but may cause hyperkalemia or a reversible\ndecline in kidney function, particularly among patients with low eGFR.\nBLOOD PRESSURE MANAGEMENT IN PATIENTS WITH CKD,"
+        ]
+      },
+      {
+        "heading": "WITH OR WITHOUT DIABETES, NOT RECEIVING DIALYSIS",
+        "level": 2,
+        "paragraphs": [
+          "Recommendation 3.3.1: We recommend avoiding any combination of ACEi,\nARB, and direct renin inhibitor (DRI) therapy in patients with CKD, with or\nwithout diabetes (1B)."
+        ]
+      },
+      {
+        "heading": "BLOOD PRESSURE MANAGEMENT IN KIDNEY TRANSPLANT",
+        "level": 2,
+        "paragraphs": [
+          "RECIPIENTS (CKD G1T-G5T)\nPractice Point 4.1. Treat adult kidney transplant recipients with high BP to a target BP\nof <130 mm Hg systolic and <80 mm Hg diastolic using standardized office BP\nmeasurement (see Recommendation 1.1.).\nRecommendation 4.1. We recommend that a dihydropyridine calcium channel\nblocker (CCB) or an ARB be used as the first-line antihypertensive agent in adult\nkidney transplant recipients (1C)."
+        ]
+      },
+      {
+        "heading": "TRANSPLANT",
+        "level": 2,
+        "paragraphs": [
+          "• No informative RCT evidence for optimal BP target in Kidney Transplant Recipients\n(KTRs).\n• KTRs value graft survival highly, and many would value death with a functioning graft\nmore highly than return to dialysis.1\n• Intensive BP control associated with a higher (albeit slightly) rate of loss of GFR over\ntime in SPRINT and a higher risk of “AKI” (single, denervated kidneys may be at higher risk).\n1Tong A. Transplantation 2017; 101: 1887-1896\nCCB VS. PLACEBO/NO TREATMENT FOR THE OUTCOME OF GRAFT LOSS\nNon-dihydropyridine\nDihydropyridine"
+        ]
+      },
+      {
+        "heading": "BLOOD PRESSURE MANAGEMENT IN CHILDREN WITH CKD",
+        "level": 2,
+        "paragraphs": [
+          "Recommendation 5.1: We suggest that in children with CKD, 24-hour mean arterial\npressure (MAP) by ABPM should be lowered to ≤50th percentile for age, sex, and\nheight (2C).\nPractice Point 5.1: We suggest monitoring BP once a year with ABPM, and\nmonitoring every 3–6 months with standardized auscultatory office BP in children\nwith CKD.\nPractice Point 5.2: In children with high BP and CKD, when ABPM is not available,\nmanual auscultatory office BP obtained in a protocol-driven standardized setting\ntargeting achieved SBP <90th percentile for age, sex, and height of normal children is\na reasonable approach.\nPractice Point 5.3: Use ACEi or ARB as first-line therapy for high BP in children with\nCKD. These drugs lower proteinuria and are usually well tolerated, but they carry the\nrisk of hyperkalemia and have adverse fetal risks for pregnant women.\n• Rests heavily on ESCAPE trial:\n• Probable benefit in slowing CKD progression, and reducing left ventricular\nhypertrophy, with no increased risk of adverse events.\n• Children with proteinuria may benefit more; risks may be higher in those\nwith salt-wasting disease."
+        ]
+      },
+      {
+        "heading": "RATIONALE FOR BP TARGET RECOMMENDATION IN CHILDREN",
+        "level": 2,
+        "paragraphs": [
+          "Escape Trial Study Group. NEJM 2009: 361: 1639-1650\nTOP 10 KEY TAKEAWAYSFOR CLINICIANS"
+        ]
+      },
+      {
+        "heading": "OVERALL SUMMARY",
+        "level": 2,
+        "paragraphs": [
+          "• Update to 2012 KDIGO guideline on BP Management in CKD\n• Provide recommendations and practice points on:\n• BP measurement\n• Lifestyle interventions for lowering BP in patients with CKD not receiving dialysis\n• BP management in patients with CKD, with or without diabetes, not receiving dialysis; in kidney\ntransplant recipients (CKD G1T-G5T); and in children in CKD\n• Standardized blood pressure measurement is consistent with large clinical trials with clinically important\noutcomes that used this measurement technique to define BP targets.\n• CKD patients with high BP should limit their salt intake and undertake moderate intensity physical activity.\n• CKD patients with high BP should be treated to a SBP target of <120 mm Hg using standardized office BP\nmeasurement. Individualization is KEY!\n• RASi (ACEi or ARB) should be used in patients with CKD and increased albuminuria, with or without\ndiabetes. the recommendation and evidence in those with severely increased albuminuria and in diabetic\npatients with moderately increased albuminuria are particularly strong.\n• Kidney transplant recipients should be treated to a target of <130/<80 using standardized office BP\nmeasurement.\n• Children with CKD should be treated to lower 24h MAP by ABPM to ≤50th percentile for age, sex, and height."
+        ]
+      },
+      {
+        "heading": "POTENTIAL IMPLICATIONS",
+        "level": 2,
+        "paragraphs": [
+          "Kidney International 2021 99686-695DOI: (10.1016/j.kint.2020.12.019)"
+        ]
+      }
+    ]
+  },
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:07:53Z",
+  "_clean_stats": {
+    "hyphens_joined": 3,
+    "boilerplate_stripped": 3,
+    "ref_lines_dropped": 4,
+    "paragraphs_before": 50,
+    "paragraphs_after": 59,
+    "chars_before": 26464,
+    "chars_after": 25676,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 38,
+    "sections_after": 36,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 0,
+    "pua_sections_dropped": 0
+  },
+  "pdf_url": "/static/assets/INT_E13/KDIGO-2021-BP-Guideline-Speakers-Guide.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0,
+      "level": 2
+    },
+    {
+      "heading": "THE MANAGEMENT OF BLOOD PRESSURE IN CKD",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "TABLE OF CONTENTS",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "KDIGO CONTROVERSIES CONFERENCE ON BP IN CKD",
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "TIMELINE OF GUIDELINE FOR BP MANAGEMENT IN CKD",
+      "page": 5,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "SCOPE OF THE CLINICAL PRACTICE GUIDELINE",
+      "page": 7,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "GUIDELINE GOALS",
+      "page": 8,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "WORK GROUP",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "WORK GROUP MEMBERSHIP",
+      "page": 9,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "WORK GROUP",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "ACCORD",
+      "page": 11,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "EVIDENCE REVIEW",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "PICO QUESTIONS",
+      "page": 12,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "SEARCH",
+      "page": 8,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "EVIDENCE SYNTHESIS",
+      "page": 20,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "GRADING RECOMMENDATIONS",
+      "page": 21,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "GUIDELINE FORMAT",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "BLOOD PRESSURE IN CKD GUIDELINE CONTENTS",
+      "page": 27,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "BLOOD PRESSURE MEASUREMENT",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "STANDARDIZED BP MEASUREMENT",
+      "page": 30,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "BLOOD PRESSURE MEASUREMENT",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "STUDIES",
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "WITH CKD NOT RECEIVING DIALYSIS",
+      "page": 34,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "OR WITHOUT DIABETES, NOT RECEIVING DIALYSIS",
+      "page": 36,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "BP LOWERING IN CKD ON MORTALITY OUTCOME",
+      "page": 39,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "OR WITHOUT DIABETES, NOT RECEIVING DIALYSIS",
+      "page": 36,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "CHALLENGES FOR IMPLEMENTATION OF SBP TARGET",
+      "page": 42,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "OR WITHOUT DIABETES, NOT RECEIVING DIALYSIS",
+      "page": 36,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "SPRINT",
+      "page": 11,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "WITH OR WITHOUT DIABETES, NOT RECEIVING DIALYSIS",
+      "page": 45,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "BLOOD PRESSURE MANAGEMENT IN KIDNEY TRANSPLANT",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "TRANSPLANT",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "BLOOD PRESSURE MANAGEMENT IN CHILDREN WITH CKD",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "RATIONALE FOR BP TARGET RECOMMENDATION IN CHILDREN",
+      "page": 53,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "OVERALL SUMMARY",
+      "page": 57,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "POTENTIAL IMPLICATIONS",
+      "page": 59,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    }
+  ],
+  "tier": 1,
+  "is_embed": false,
+  "recommendations": [],
+  "quick_ref": {
+    "top_recs": [],
+    "drugs": [],
+    "scores": [
+      "Wells Score",
+      "eGFR",
+      "KDIGO",
+      "BMI"
+    ]
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 60,
+  "_cmap_pua_count": 0
+}

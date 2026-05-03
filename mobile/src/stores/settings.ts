@@ -4,14 +4,78 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 export type Lang = 'ko' | 'en';
 export type Theme = 'dark' | 'light' | 'system';
+/**
+ * Guideline body view mode.
+ *   'text'  — structured section accordion (default)
+ *   'pdf'   — PDF.js canvas viewer (Tier 1 + has-PDF only)
+ *   'split' — side-by-side text / PDF (wide screens only)
+ */
+export type BodyViewMode = 'text' | 'pdf' | 'split';
+
+/**
+ * Round 47 — Pattern C reading mode.
+ *   'normal'  — standard layout with all sidebars visible (default)
+ *   'reading' — full-screen distraction-free mode: hides community notes,
+ *               research section, and metadata; widens body; larger font.
+ */
+export type BodyReadingMode = 'normal' | 'reading';
+
+/** Valid memo lockout durations in minutes (F2). */
+export type MemoLockoutMin = 1 | 3 | 5 | 10 | 15;
+/** Valid app lockout durations in minutes (F2). */
+export type AppLockoutMin = 5 | 15 | 30 | 60;
 
 export interface SettingsState {
   lang: Lang;
   theme: Theme;
   fontScale: number;
+  /** EMR Vision PoC — gated off by default, opt-in only. See SPEC_EMR_VISION.md */
+  emrVisionEnabled: boolean;
+  /**
+   * Round 44 — Preferred guideline body view mode.
+   * Persisted so the user's last choice is remembered across sessions.
+   */
+  bodyViewMode: BodyViewMode;
+  /**
+   * Round 46 — F2 auto-lockout settings.
+   * memoLockoutEnabled: toggle memo blur after idle.
+   * memoLockoutMin: idle minutes before memo blur (default 5).
+   * appLockoutMin: idle minutes before full-app lock (default 30).
+   */
+  memoLockoutEnabled: boolean;
+  memoLockoutMin: MemoLockoutMin;
+  appLockoutMin: AppLockoutMin;
+  /**
+   * Round 47 — Pattern C reading mode.
+   * Persisted so users land in the mode they last chose.
+   */
+  bodyReadingMode: BodyReadingMode;
+  /**
+   * Round 47 — Font size multiplier within reading mode.
+   * Base is 1.0 (same as system font scale). Reading mode default 1.2.
+   * Adjustable with +/- buttons in the reading chip.
+   * Range 0.8 – 2.0.
+   */
+  readingFontScale: number;
+  /**
+   * Round 48 — Pattern E AI summary opt-in.
+   * When enabled (and Anthropic API key set), the guideline detail screen
+   * surfaces the AiSummaryCard above the body. Default off — user must
+   * acknowledge cost + hallucination disclaimer before enabling.
+   * See docs/SPEC_AI_SUMMARY.md.
+   */
+  aiSummaryEnabled: boolean;
   setLang: (lang: Lang) => void;
   setTheme: (theme: Theme) => void;
   setFontScale: (fontScale: number) => void;
+  setEmrVisionEnabled: (v: boolean) => void;
+  setBodyViewMode: (mode: BodyViewMode) => void;
+  setMemoLockoutEnabled: (v: boolean) => void;
+  setMemoLockoutMin: (v: MemoLockoutMin) => void;
+  setAppLockoutMin: (v: AppLockoutMin) => void;
+  setBodyReadingMode: (mode: BodyReadingMode) => void;
+  setReadingFontScale: (scale: number) => void;
+  setAiSummaryEnabled: (v: boolean) => void;
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -20,14 +84,52 @@ export const useSettingsStore = create<SettingsState>()(
       lang: 'ko',
       theme: 'light',
       fontScale: 1.0,
+      emrVisionEnabled: false,
+      // Round 53c — 'text' → 'pdf' (사용자 요청 "PDF 먼저 텍스트 나중").
+      // 진짜 진료지침 = PDF 원본. 텍스트는 OCR/CMap 한계로 보조용.
+      bodyViewMode: 'pdf',
+      memoLockoutEnabled: true,
+      memoLockoutMin: 5,
+      appLockoutMin: 30,
+      bodyReadingMode: 'normal',
+      readingFontScale: 1.2,
+      aiSummaryEnabled: false,
       setLang: (lang) => set({ lang }),
       setTheme: (theme) => set({ theme }),
       setFontScale: (fontScale) => set({ fontScale }),
+      setEmrVisionEnabled: (emrVisionEnabled) => set({ emrVisionEnabled }),
+      setBodyViewMode: (bodyViewMode) => set({ bodyViewMode }),
+      setMemoLockoutEnabled: (memoLockoutEnabled) => set({ memoLockoutEnabled }),
+      setMemoLockoutMin: (memoLockoutMin) => set({ memoLockoutMin }),
+      setAppLockoutMin: (appLockoutMin) => set({ appLockoutMin }),
+      setBodyReadingMode: (bodyReadingMode) => set({ bodyReadingMode }),
+      setReadingFontScale: (readingFontScale) =>
+        set({ readingFontScale: Math.min(2.0, Math.max(0.8, readingFontScale)) }),
+      setAiSummaryEnabled: (aiSummaryEnabled) => set({ aiSummaryEnabled }),
     }),
     {
       name: 'go.settings',
       storage: createJSONStorage(() => AsyncStorage),
-      version: 1,
+      version: 6,
+      migrate: (persistedState, _version) => {
+        const s = (persistedState ?? {}) as Partial<SettingsState>;
+        // v1 → v2: emrVisionEnabled 추가.
+        // v2 → v3: bodyViewMode 추가.
+        // v3 → v4: memoLockoutEnabled, memoLockoutMin, appLockoutMin 추가 (F2).
+        // v4 → v5: bodyReadingMode, readingFontScale 추가 (Round 47 Pattern C).
+        // v5 → v6: aiSummaryEnabled 추가 (Round 48 Pattern E LLM smart summary).
+        return {
+          ...s,
+          emrVisionEnabled: s.emrVisionEnabled ?? false,
+          bodyViewMode: s.bodyViewMode ?? 'pdf',
+          memoLockoutEnabled: s.memoLockoutEnabled ?? true,
+          memoLockoutMin: s.memoLockoutMin ?? 5,
+          appLockoutMin: s.appLockoutMin ?? 30,
+          bodyReadingMode: s.bodyReadingMode ?? 'normal',
+          readingFontScale: s.readingFontScale ?? 1.2,
+          aiSummaryEnabled: s.aiSummaryEnabled ?? false,
+        } as SettingsState;
+      },
     },
   ),
 );

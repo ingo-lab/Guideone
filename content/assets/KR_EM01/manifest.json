@@ -1,0 +1,32 @@
+{
+  "guideline_id": "KR_EM01",
+  "official_url": "https://www.kacpr.org/",
+  "fetched_at": "2026-05-01T08:07:20Z",
+  "html_status": "ok",
+  "subpages_followed": 5,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://www.kacpr.org/download/2025년 한국 심폐소생술 가이드라인_260209.pdf",
+      "text": "다운로드",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: InvalidURL"
+    },
+    {
+      "url": "https://www.kacpr.org/download/(2026)연구비집행지침.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": "https://www.kacpr.org/board/bbs_list.php?boardT=v&page_idx=1128&category_idx=61&category1_code=1411632360&code=notice&board_data=aWR4PTc2Mjk0JnN0YXJ0UGFnZT0wJmxpc3RObz01NTQmdGFibGU9Y3NfYmJzX2RhdGEmY29kZT1ub3RpY2Umc2VhcmNoX2l0ZW09JnNlYXJjaF9vcmRlcj0=||&search_items=Y29kZT1ub3RpY2Umc2VhcmNoX2l0ZW09JnNlYXJjaF9vcmRlcj0mdW5zaW5nY29kZTE9JnVuc2luZ2NvZGUyPSZjYXRlPSZwd2Q9||",
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: UnicodeEncodeError"
+    }
+  ]
+}

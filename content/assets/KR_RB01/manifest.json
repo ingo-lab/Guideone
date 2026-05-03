@@ -1,0 +1,41 @@
+{
+  "guideline_id": "KR_RB01",
+  "official_url": "https://e-bnr.org/DOIx.php?id=10.12786/bn.2023.16.e18",
+  "fetched_at": "2026-05-01T08:05:33Z",
+  "html_status": "ok",
+  "subpages_followed": 1,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://e-bnr.org/search.php?where=asummary&id=16354&code=0176BN",
+      "text": "v.16(2);&nbsp;Jul 2023",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://e-bnr.org/DownloadSupplMaterial.php?id=10.12786/bn.2023.16.e18&amp;fn=bn-16-e18-s001.pdf",
+      "text": "Click here to view.",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: got-html-not-pdf"
+    },
+    {
+      "url": "https://e-bnr.org/DownloadSupplMaterial.php?id=10.12786/bn.2023.16.e18&amp;fn=bn-16-e18-s002.pdf",
+      "text": "Click here to view.",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: URLError"
+    }
+  ]
+}

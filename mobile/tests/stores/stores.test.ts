@@ -81,9 +81,13 @@ describe('authStore', () => {
     expect(useAuthStore.getState().user?.segment).toBe('r1');
   });
 
-  it('setSegment is a no-op when no user is signed in', () => {
+  it('setSegment creates a lazy demo user when no user is signed in (Round 32 behaviour)', () => {
     useAuthStore.getState().setSegment('r1');
-    expect(useAuthStore.getState().user).toBeNull();
+    // Round 32: setSegment lazily creates a demo user rather than silently no-op-ing
+    const u = useAuthStore.getState().user;
+    expect(u).not.toBeNull();
+    expect(u?.segment).toBe('r1');
+    expect(u?.kind).toBe('demo');
   });
 
   it('signOut clears the user', () => {

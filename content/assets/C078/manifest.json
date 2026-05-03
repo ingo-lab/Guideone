@@ -1,0 +1,30 @@
+{
+  "guideline_id": "C078",
+  "official_url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/screening-depression-suicide-risk-adults",
+  "fetched_at": "2026-05-02T23:20:54Z",
+  "html_status": "ok",
+  "wayback_used": false,
+  "wayback_url": null,
+  "items": [
+    {
+      "url": "https://sites.jamanetwork.com/spanish-patient-pages/2023/hoja-para-el-paciente-de-jama-230620.pdf",
+      "filename": "hoja-para-el-paciente-de-jama-230620.pdf",
+      "size_bytes": 737657,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "Deteccion de depresion y riesgo de suicidio en adultos"
+    },
+    {
+      "url": "https://www.cdc.gov/nchs/data/vsrr/VSRR016.pdf",
+      "filename": "VSRR016.pdf",
+      "size_bytes": 473704,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "https://www.cdc.gov/nchs/data/vsrr/VSRR016.pdf"
+    }
+  ]
+}

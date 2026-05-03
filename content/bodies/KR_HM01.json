@@ -1,0 +1,34 @@
+{
+  "_status": "stub-auto",
+  "_comment": "Round 32 — Tier 2 iframe-embed stub. 본문은 학회 공식 페이지에 임베드되어 표시됩니다. 모바일 reader 가 embed_url 을 iframe 으로 렌더합니다 (web). native 는 외부 브라우저 fallback.",
+  "_generated_at": "2026-05-02",
+  "tier": 2,
+  "is_embed": true,
+  "embed_url": "https://www.ekjm.org/upload/kjm-88-4-406.pdf",
+  "title_ko": "만성골수성백혈병 한국 치료 가이드라인",
+  "title_en": "Korean CML Treatment Guidelines",
+  "publisher": "대한혈액학회 CML",
+  "version": "v2",
+  "sections": [
+    {
+      "heading": "한 줄 요약",
+      "level": 2,
+      "paragraphs": [
+        "대한혈액학회 CML · 2015 · v2",
+        "Korean CML Treatment Guidelines",
+        "키워드: Korean, CML, Treatment, Guidelines, 만성골수성백혈병, 백혈병"
+      ]
+    },
+    {
+      "heading": "본문 임베드",
+      "level": 2,
+      "paragraphs": [
+        "본문은 학회 공식 페이지에서 임베드되어 표시됩니다.",
+        "임베드가 차단되면 아래 '외부에서 열기' 버튼으로 새 창에서 보세요."
+      ]
+    }
+  ],
+  "references_external": [
+    "https://www.ekjm.org/upload/kjm-88-4-406.pdf"
+  ]
+}

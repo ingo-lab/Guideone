@@ -1,0 +1,208 @@
+{
+  "_status": "ingested-pdf",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름. (Round 46: clean-bodies v2.0.0 적용됨)",
+  "_generated_at": "2026-05-03",
+  "_source_pdf": "9789240031593_corrigenda_final_rev_7dec2021.pdf",
+  "_source_pdf_bytes": 629625,
+  "_pages_extracted": 200,
+  "title_ko": "WHO HIV 통합 가이드라인 2021",
+  "title_en": "2021 WHO Consolidated HIV Guideline",
+  "publisher": "WHO (세계보건기구)",
+  "version": "2021",
+  "sections": [
+    {
+      "heading": "본문",
+      "level": 2,
+      "paragraphs": [
+        "CORRIGENDA Consolidated guidelines on HIV prevention, testing, treatment, service delivery and monitoring: recommendations for a public health approach ISBN 978-92-4-003159-3 (electronic version) ISBN 978-92-4-003160-9 (print version) Page xi, lines 24–27 Delete: WHO also acknowledges the contributions of David Back, Alison Boyle, Sara Gibbons, Saye Khoo and Fiona Marra (University of Liverpool, United Kingdom) as well as Catia Marzolini (University Hospital Basel, Switzerland) for developing and providing technical input for the drug–drug interactions in Chapter 4. Insert: WHO also acknowledges the contributions of David Back, Alison Boyle, Sara Gibbons, Saye Khoo and Fiona Marra (University of Liverpool, United Kingdom), as well as Catia Marzolini (University Hospital Basel, Switzerland), for developing and providing technical input for the drug–drug interactions in Chapter 4. In addition, WHO acknowledges the contributions of the WHO Global HIV Quality of Care Technical Working Group members, who provided writing support and technical input for section 7.12. Page xv, lines 3–4 Delete: The symbol represents recommendations or good practice statements developed between 2020 and 2021. Insert: The symbol represents recommendations or good practice statements developed between 2020 and 2021. Critical enablers Good practice statements Laws, legal policies and practices should be reviewed and, where necessary, revised by policy-makers and government leaders, with meaningful engagement of stakeholders from key population groups, to allow and support increased access to services for key populations. Countries should work toward decriminalization of behaviours such as drug use/injecting, sex work, same-sex activity and nonconforming",
+        "gender identities, and toward elimination of the unjust application of\ncivil law and regulations against people who use/inject drugs, sex\nworkers, men who have sex with men and transgender people.",
+        "Countries should work towards implementing and enforcing\nantidiscrimination and protective laws, derived from human rights\nstandards, to eliminate stigma, discrimination and violence against\npeople from key populations.",
+        "Key population-led groups and organizations should be made essential\npartners and leaders in designing, planning, implementing and\nevaluating health services.",
+        "Violence against people from key populations should be prevented and\naddressed in partnership with key population-led organizations. All\nviolence against people from key population groups should be\nmonitored and reported, and redress mechanisms should be established\nto provide justice.",
+        "Page xx, lines 2–6",
+        "Delete: 3.2 Pre-exposure prophylaxis for preventing the acquisition of HIV\n3.2.1 Oral pre-exposure prophylaxis for preventing the acquisition\nof HIV Oral pre-exposure prophylaxis (PrEP) containing TDF should be\noffered as an additional prevention choice for people at substantial risk\nof HIV infectiona as part of combination HIV prevention approaches\n(strong recommendation, high-certainty evidence).",
+        "a See Box 3.2 for reflections on the definition of substantial risk of HIV\ninfection.",
+        "Insert: 3.1 Combination HIV prevention\nCondoms The correct and consistent use of condoms with condom-compatible\nlubricants is recommended for all key populations to prevent sexual\ntransmission of HIV and STIs (strong recommendation, moderatecertainty evidence).",
+        "Harm reduction All individuals from key populations who inject drugs should have\naccess to sterile injecting equipment through needle and syringe\nprogrammes (strong recommendation, low-certainty evidence).",
+        "All people from key populations who are dependent on opioids should\nbe offered opioid substitution therapy in keeping with WHO guidance,\nincluding those in prison and other closed settings (strong\nrecommendation, low-certainty evidence).",
+        "All key populations with harmful alcohol or other substance use should\nhave access to evidence-based interventions, including brief\npsychosocial interventions involving assessment, specific feedback and\nadvice (conditional recommendation, very-low-certainty of evidence).",
+        "People likely to witness an opioid overdose should have access to\nnaloxone and be instructed in its use for emergency management of\nsuspected opioid overdose (strong recommendation, very-low-certainty\nof evidence).",
+        "Voluntary medical male circumcision\nVoluntary medical male circumcision (VMMC) should continue to be\npromoted as an additional efficacious HIV prevention option within\ncombination prevention for adolescents 15 years and older and adult\nmen in settings with generalized epidemics to reduce the risk of\nheterosexually acquired HIV infection (strong recommendation, highcertainty evidence).",
+        "The use of WHO-prequalified male circumcision devices is\nrecommended as additional methods of male circumcision in the\ncontext of HIV prevention for males ages 15 years and older\n(conditional recommendation, moderate-certainty evidence).",
+        "3.2 Pre-exposure prophylaxis for preventing the acquisition of HIV\n3.2.1 Oral pre-exposure prophylaxis for preventing the acquisition\nof HIV Oral pre-exposure prophylaxis (PrEP) containing TDF should be\noffered as an additional prevention choice for people at substantial risk\nof HIV infectiona as part of combination HIV prevention approaches\n(strong recommendation, high-certainty evidence).",
+        "a See Box 3.2 for reflections on the definition of substantial risk of HIV\ninfection.",
+        "Page xxxviii, lines 35–43",
+        "Delete: Good practice statement\nHIV programmes should: provide people-centred care that is focused and organized around the\nhealth needs, preferences and expectations of people and\ncommunities, upholding individual dignity and respect, especially\nfor vulnerable populations, and engage and support people and\nfamilies to play an active role in their own care by informed\ndecision-making; offer safe, acceptable and appropriate clinical and non-clinical\nservices in a timely fashion, aiming to reduce morbidity and\nmortality associated with HIV infection and to improve health\noutcomes and quality of life in general; and\npromote the efficient and effective use of resources.",
+        "Insert: Good practice statement\nHIV programmes should: provide people-centred care that is focused and organized around the\nhealth needs, preferences and expectations of people and\ncommunities, upholding individual dignity and respect, especially\nfor vulnerable populations; engage and support people and families to play an active role in their\nown care by informed decision-making;\noffer safe, acceptable and appropriate clinical and non-clinical\nservices in a timely fashion, aiming to reduce morbidity and\nmortality associated with HIV infection and to improve health\noutcomes and quality of life in general; and\npromote the efficient and effective use of resources.",
+        "Good practice statement Health-care workers should receive appropriate recurrent training and\nsensitization to ensure that they have the skills and understanding to\nprovide services for adults and adolescents from key populations based\non all persons’ right to health, confidentiality and non-discrimination.",
+        "Page 11, line 1",
+        "Delete: Fig. 2.1 Addressing critical enablers for HIV testing services\nprogrammes",
+        "Insert: Fig. 2.1 Addressing critical enablers",
+        "Page 66, lines 27–28",
+        "Delete: Needle and syringe programmes are highly effective in reducing HIV\ntransmission through injecting drug use (4).",
+        "Insert: Needle and syringe programmes are highly effective in reducing HIV\nand hepatitis C transmission through injecting drug use (4).",
+        "Page 66, lines 35–37",
+        "Delete: WHO is developing new recommendations on behavioural\ninterventions to reduce the risk of transmission of HIV, hepatitis and\nsexually transmitted infections through chemsex, which may include\ninjecting drug use.",
+        "Insert: “Chemsex” is an increasingly common phenomenon where individuals\nengage in sexual activity, typically involving multiple participants\nwhile taking drugs (often multiple drugs, us",
+        "…(생략)"
+      ]
+    }
+  ],
+  "references_external": [],
+  "_raw": {
+    "sections": [
+      {
+        "heading": "본문",
+        "level": 2,
+        "paragraphs": [
+          "CORRIGENDA Consolidated guidelines on HIV prevention, testing, treatment, service delivery and monitoring: recommendations for a public health approach ISBN 978-92-4-003159-3 (electronic version) ISBN 978-92-4-003160-9 (print version) Page xi, lines 24–27 Delete: WHO also acknowledges the contributions of David Back, Alison Boyle, Sara Gibbons, Saye Khoo and Fiona Marra (University of Liverpool, United Kingdom) as well as Catia Marzolini (University Hospital Basel, Switzerland) for developing and providing technical input for the drug–drug interactions in Chapter 4. Insert: WHO also acknowledges the contributions of David Back, Alison Boyle, Sara Gibbons, Saye Khoo and Fiona Marra (University of Liverpool, United Kingdom), as well as Catia Marzolini (University Hospital Basel, Switzerland), for developing and providing technical input for the drug–drug interactions in Chapter 4. In addition, WHO acknowledges the contributions of the WHO Global HIV Quality of Care Technical Working Group members, who provided writing support and technical input for section 7.12. Page xv, lines 3–4 Delete: The symbol represents recommendations or good practice statements developed between 2020 and 2021. Insert: The symbol represents recommendations or good practice statements developed between 2020 and 2021. Critical enablers Good practice statements Laws, legal policies and practices should be reviewed and, where necessary, revised by policy-makers and government leaders, with meaningful engagement of stakeholders from key population groups, to allow and support increased access to services for key populations. Countries should work toward decriminalization of behaviours such as drug use/injecting, sex work, same-sex activity and nonconforming",
+          "gender identities, and toward elimination of the unjust application of\ncivil law and regulations against people who use/inject drugs, sex\nworkers, men who have sex with men and transgender people.",
+          "Countries should work towards implementing and enforcing\nantidiscrimination and protective laws, derived from human rights\nstandards, to eliminate stigma, discrimination and violence against\npeople from key populations.",
+          "Key population-led groups and organizations should be made essential\npartners and leaders in designing, planning, implementing and\nevaluating health services.",
+          "Violence against people from key populations should be prevented and\naddressed in partnership with key population-led organizations. All\nviolence against people from key population groups should be\nmonitored and reported, and redress mechanisms should be established\nto provide justice.",
+          "Page xx, lines 2–6",
+          "Delete: 3.2 Pre-exposure prophylaxis for preventing the acquisition of HIV\n3.2.1 Oral pre-exposure prophylaxis for preventing the acquisition\nof HIV\nOral pre-exposure prophylaxis (PrEP) containing TDF should be\noffered as an additional prevention choice for people at substantial risk\nof HIV infectiona as part of combination HIV prevention approaches\n(strong recommendation, high-certainty evidence).",
+          "a See Box 3.2 for reflections on the definition of substantial risk of HIV\ninfection.",
+          "Insert: 3.1 Combination HIV prevention\nCondoms\nThe correct and consistent use of condoms with condom-compatible\nlubricants is recommended for all key populations to prevent sexual\ntransmission of HIV and STIs (strong recommendation, moderate-\ncertainty evidence).",
+          "Harm reduction\nAll individuals from key populations who inject drugs should have\naccess to sterile injecting equipment through needle and syringe\nprogrammes (strong recommendation, low-certainty evidence).",
+          "All people from key populations who are dependent on opioids should\nbe offered opioid substitution therapy in keeping with WHO guidance,\nincluding those in prison and other closed settings (strong\nrecommendation, low-certainty evidence).",
+          "All key populations with harmful alcohol or other substance use should\nhave access to evidence-based interventions, including brief\npsychosocial interventions involving assessment, specific feedback and\nadvice (conditional recommendation, very-low-certainty of evidence).",
+          "People likely to witness an opioid overdose should have access to\nnaloxone and be instructed in its use for emergency management of\nsuspected opioid overdose (strong recommendation, very-low-certainty\nof evidence).",
+          "Voluntary medical male circumcision\nVoluntary medical male circumcision (VMMC) should continue to be\npromoted as an additional efficacious HIV prevention option within\ncombination prevention for adolescents 15 years and older and adult\nmen in settings with generalized epidemics to reduce the risk of\nheterosexually acquired HIV infection (strong recommendation, high-\ncertainty evidence).",
+          "The use of WHO-prequalified male circumcision devices is\nrecommended as additional methods of male circumcision in the\ncontext of HIV prevention for males ages 15 years and older\n(conditional recommendation, moderate-certainty evidence).",
+          "3.2 Pre-exposure prophylaxis for preventing the acquisition of HIV\n3.2.1 Oral pre-exposure prophylaxis for preventing the acquisition\nof HIV\nOral pre-exposure prophylaxis (PrEP) containing TDF should be\noffered as an additional prevention choice for people at substantial risk\nof HIV infectiona as part of combination HIV prevention approaches\n(strong recommendation, high-certainty evidence).",
+          "a See Box 3.2 for reflections on the definition of substantial risk of HIV\ninfection.",
+          "Page xxxviii, lines 35–43",
+          "Delete: Good practice statement\nHIV programmes should:\n provide people-centred care that is focused and organized around the\nhealth needs, preferences and expectations of people and\ncommunities, upholding individual dignity and respect, especially\nfor vulnerable populations, and engage and support people and\nfamilies to play an active role in their own care by informed\ndecision-making;\n offer safe, acceptable and appropriate clinical and non-clinical\nservices in a timely fashion, aiming to reduce morbidity and\nmortality associated with HIV infection and to improve health\noutcomes and quality of life in general; and\n promote the efficient and effective use of resources.",
+          "Insert: Good practice statement\nHIV programmes should:\n provide people-centred care that is focused and organized around the\nhealth needs, preferences and expectations of people and\ncommunities, upholding individual dignity and respect, especially\nfor vulnerable populations;\n engage and support people and families to play an active role in their\nown care by informed decision-making;\n offer safe, acceptable and appropriate clinical and non-clinical\nservices in a timely fashion, aiming to reduce morbidity and\nmortality associated with HIV infection and to improve health\noutcomes and quality of life in general; and\n promote the efficient and effective use of resources.",
+          "Good practice statement\nHealth-care workers should receive appropriate recurrent training and\nsensitization to ensure that they have the skills and understanding to\nprovide services for adults and adolescents from key populations based\non all persons’ right to health, confidentiality and non-discrimination.",
+          "Page 11, line 1",
+          "Delete: Fig. 2.1 Addressing critical enablers for HIV testing services\nprogrammes",
+          "Insert: Fig. 2.1 Addressing critical enablers",
+          "Page 66, lines 27–28",
+          "Delete: Needle and syringe programmes are highly effective in reducing HIV\ntransmission through injecting drug use (4).",
+          "Insert: Needle and syringe programmes are highly effective in reducing HIV\nand hepatitis C transmission through injecting drug use (4).",
+          "Page 66, lines 35–37",
+          "Delete: WHO is developing new recommendations on behavioural\ninterventions to reduce the risk of transmission of HIV, hepatitis and\nsexually transmitted infections through chemsex, which may include\ninjecting drug use.",
+          "Insert: “Chemsex” is an increasingly common phenomenon where individuals\nengage in sexual activity, typically involving multiple participants\nwhile taking drugs (often multiple drugs, us",
+          "…(생략)"
+        ]
+      }
+    ]
+  },
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:08:08Z",
+  "_clean_stats": {
+    "hyphens_joined": 2,
+    "boilerplate_stripped": 0,
+    "ref_lines_dropped": 0,
+    "paragraphs_before": 31,
+    "paragraphs_after": 31,
+    "chars_before": 7947,
+    "chars_after": 7929,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 1,
+    "sections_after": 1,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 14,
+    "pua_sections_dropped": 0,
+    "body_pua_count": 7,
+    "body_pua_fraction": 0.00034
+  },
+  "pdf_url": "/static/assets/INT_W02/9789240031593_corrigenda_final_rev_7dec2021.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0,
+      "level": 2
+    }
+  ],
+  "tier": 1,
+  "is_embed": false,
+  "recommendations": [
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "(strong recommendation, high-certainty evidence).",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "lubricants is recommended for all key populations to prevent sexual",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "transmission of HIV and STIs (strong recommendation, moderatecertainty evidence).",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "programmes (strong recommendation, low-certainty evidence).",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "advice (conditional recommendation, very-low-certainty of evidence).",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "suspected opioid overdose (strong recommendation, very-low-certainty",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "heterosexually acquired HIV infection (strong recommendation, highcertainty evidence).",
+      "section": "본문",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "(conditional recommendation, moderate-certainty evidence).",
+      "section": "본문",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "strong",
+        "grade": null,
+        "text": "(strong recommendation, high-certainty evidence).",
+        "section": "본문"
+      },
+      {
+        "class": "conditional",
+        "grade": null,
+        "text": "(conditional recommendation, moderate-certainty evidence).",
+        "section": "본문"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "Wells Score"
+    ]
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 11,
+  "_cmap_pua_count": 7
+}

@@ -1,0 +1,785 @@
+{
+  "_status": "ingested-pdf",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
+  "_generated_at": "2026-05-03",
+  "_source_pdf": "download.do.pdf",
+  "_source_pdf_bytes": 1320629,
+  "_pages_extracted": 200,
+  "title_ko": "영상진단 정당성 가이드라인 (한국어판 RCR iRefer)",
+  "title_en": "Imaging Referral Justification Guideline (KR adaptation)",
+  "publisher": "대한영상의학회",
+  "version": "2023",
+  "sections": [
+    {
+      "heading": "본문",
+      "level": 2,
+      "paragraphs": [
+        "영상진단 정당성 가이드라인 발 행 년 월 : 2019 년 10 월 발 행 인 : 정 은 경 편집위원장 : 박 옥 질병관리본부 질병예방센터 의료방사선과 : 이현구, 이정열, 이병영, 이정은,\n박요균, 길종원, 김현지 A, 송승기, 임광래, 김재호 발 행 처 : 질병관리본부 전화 (043) 719-7511~18, 7520~22, 7529\nFAX (043) 719-7519\n대한영상의학회(연구책임자: 백정환, 정승은, 용환석) 한국보건의료연구원(연구책임자: 최미영) 임상의가 의료방사선 피폭을 수반하는 임상영상을 의뢰할 경우에 정당성을 확보하여 불필요한 환자 피폭 저감을 위해 노력하고자, 질병관리본부에서 대한영상의학회 및 한국보건의료연구원과 개발하여 본 지침을 제공 하고 있습니다. 본 지침은 임상영상 검사 및 시술에 대한 의사의 의뢰 또는 임상적 결정을 돕기 위해 2017 년에 1 판이 개발되었습니다.\n본 지침이 발간시점에 근거로 입증된 영상검사 또는 시술을 권장할 지라도, 환자 개개인의 상황에 따른 의료인의 판단을 완전히 대신할 수 없음을 알려드립니다.\n저작권 본 지침은 관련 의료인 및 의료종사자면 누구나 자유롭게 공유 가능하며, 각 의료기관의 여건에 맞게 적용될 수 있습니다. 다만, 전재, 복제, 수정 시 질병관리본부의 사전승인을 받으시기 바랍니다.\n본 지침의 전자파일은 질병관리본부 홈페이지(http://www.cdc.go.kr) 내 ‘정책정보 → 의료방사선 안전관리 → 의료방사선게시판 → 교육 및 가이드라인’에서 열람하거나 내려받으실 수 있습니다.\nCopyright (C) 2019 Korea Centers for Disease Control and Prevention (KCDC)\nthe Korean Society of Radiology (KSR)\n대한의학회 진료지침 인정 제 2016-1802 호, 2016 년 12 월 14 일(2016) 제 2018-1802 호, 2018 년 3 월 13 일(2017) 제 2019-1804 호, 2019 년 9 월 10 일(2018) 1st Edition, 2019 발 행 인 정 은 경 ( 질 병 관 리 본 부 ) 연구책임자 정 승 은, 용 환 석 (대한영상의학회) 발간 목적 연구책임자 2016 년 최미영 한국보건의료연구원 2017 년 정승은 가톨릭대학교 서울성모병원 백정환 울산대학교 서울아산병원 2018 년 용환석 고려대학교 구로병원 지침개발위원(가나다순) 갑상선 김여군 분당서울대학교병원 소아 박지은 경희대학교병원 나동규 휴먼영상의학센터 어 홍 성균관대학교 삼성서울병원 윤인영 성균관대학교 강북삼성병원 유영진 분당서울대학교병원 윤정현 연세대학교 신촌세브란스병원 이소미 칠곡경북대학교병원 임현경 순천향대학교병원 정아영 울산대학교 서울아산병원 최영준 울산대학교 서울아산병원 조연진 서울대학교 어린이병원 하은주 아주대학교병원 천정은 서울대학교병원 근골격 강유선 분당서울대학교병원 황재연 양산부산대학교병원 김나라 건국대학교병원 신경두경부 김수진 서울대학교 강남건진센터 류혜진 서울대학교병원 김은희 국립중앙의료원 안경식 고려대학교 안암병원 문원진 건국대학교병원 이근영 중앙대학교병원 백성현 연세대학교 신촌세브란스병원 이승훈 한양대학교병원 신나영 이화여자대학교 목동병원 진 욱 강동경희대학교병원 오세원 순천향대학교 천안병원 황지영 이화여자대학교 목동병원 장진희 가톨릭대학교 서울성모병원 복부 강태욱 성균관대학교 삼성서울병원 정조성 순천향대학교 천안병원 박양신 고려대학교 구로병원 최치훈 충북대학교병원 신청일 서울대학교병원 심장 김여군 분당서울대학교병원 임상혁 한양대학교 구리병원 김정아 인제대학교 일산백병원 정승은 가톨릭대학교 서울성모병원 박철환 연세대학교 강남세브란스병원 조은석 연세대학교 강남세브란스병원 백경민 가톨릭대학교 서울성모병원 최상현 울산대학교 서울아산병원 용환석 고려대학교 구로병원 최준일 가톨릭대학교 서울성모병원 임동진 연세대학교 신촌세브란스병원 하홍일 한림대학교 성심병원 홍수진 한양대학교 구리병원 허보윤 국립암센터 홍유진 연세대학교 신촌세브란스병원 비뇨생식기 나성은 가톨릭대학교 서울성모병원 유방 고경란 국립암센터 박성윤 연세대학교 신촌세브란스병원 김민정 연세대학교 신촌세브란스병원 박정재 성균관대학교 삼성서울병원 박창숙 가톨릭대학교 인천성모병원 심영섭 가천대학교 길병원 윤정현 연세대학교 신촌세브란스병원 이명석 서울대학교병원 이 안 서울대학교병원 정성일 건국대학교병원 장정민 서울대학교병원 지침개발위원(가나다순, 계속) 유방 차주희 울산대학교 서울아산병원 흉부 김채리 고려대학교 안산병원 최나미 건국대학교병원 신경민 칠곡경북대학교병원 황지영 한림대학교 강남성심병원 심성신 이화여자대학교 목동병원 인터벤션 이웅희 순천향대학교 천안병원 이계호 단국대학교병원 전용선 인하대학교병원 이현주 울산대학교 서울아산병원 조성범 고려대학교 안암병원 정정임 가톨릭대학교 서울성모병원 허세범 서울대학교병원 차윤기 동국대학교 일산병원 치과 김경아 전북대학교 치과병원 황성호 고려대학교 안암병원 김은경 단국대학교 치과병원 지침개발 김민정 한국보건의료연구원 김조은 서울대학교 치과병원 김지민 한국보건의료연구원 안서영 경북대학교 치의학전문대학원 영상치의학교실 도경현 울산대학교 서울아산병원 마현경 대한영상의학회 이병도 원광대학교 치과병원 백정환 울산대학교 서울아산병원 이삼선 서울대학교 치과병원 성민호 한국보건의료연구원 이채나 서울대학교 치과병원 신승수 아주대학교병원 최항문 강릉원주대학교 치과병원 용환석 고려대학교 구로병원 한상선 연세대학교 치과대학병원 이 민 한국보건의료연구원 한원정 단국대학교 치과병원 이진이 한국보건의료연구원 핵의학 전태주 연세대학교 강남세브란스병원 정승은 가톨릭대학교 서울성모병원 천기정 서울대학교병원 정우경 성균관대학교 삼성서울병원 흉부 강미진 인제대학교 상계백병원 조애정 한국보건의료연구원 김성수 충남대학교병원 조창희 대한영상의학회 김윤경 가천대학교 길병원 최미영 한국보건의료연구원 김정임 강동경희대학교병원 최솔지 한국보건의료연구원 김진환 충남대학교병원 최진아 한국보건의료연구원 자문위원(가나다순) 대한갑상선두경부외과학회 대한비뇨기과학회 이호준 인제대학교 해운대백병원 여정균 인제대학교 서울백병원 대한갑상선영상의학회 정병창 성균관대학교 삼성서울병원 성진용 대림성모병원 정창욱 서울대학교병원 대한갑상선학회 대한산부인과학회 김태용 울산대학교 서울아산병원 김민정 가톨릭대학교 부천성모병원 박원서 경희대학교 의과대학 윤주희 가톨릭대학교 성빈센트병원 성태연 울산대학교 서울아산병원 최영식 연세대학교 신촌세브란스병원 신동엽 연세대학교 의과대학 대한소아영상의학회 대한검진의학회 최영훈 서울대학교병원 석을혜 스마일 영상의학과 대한소아응급의학회 홍주희 대한검진의학회 강영준 제주대학교병원 대한결핵 및 호흡기학회 이정용 울산대학교 서울아산병원 송진우 울산대학교 서울아산병원 이진희 분당서울대학교병원 심윤수 한림대학교 강남성심병원 대한소아이비인후과학회 안진영 충북대학교병원 김수환 가톨릭대학교 서울성모병원 대한교정학회 대한소아정형외과학회 안석준 서울대학교 치과병원 신용운 인제대학교 상계백병원 대한구강악안면외과학회 대한소아치과학회 한세진 단국대학교 치과대학 김영재 서울대학교 치과병원 대한근골격영상의학회 안석준 서울대학교 치과병원 이승훈 한양대학교병원 양연미 전북대학교 치과병원 대한내분비학회 대한소화기학회 김정희 서울대학교병원 김병욱 가톨릭대학교 인천성모병원 박영주 서울대학교병원 신운건 한림대학교 강동성심병원 황유철 강동경희대학교병원 조영석 가톨릭대학교 서울성모병원 대한뇌졸중학회 대한신경과학회 김영서 한양대학교병원 김병건 을지대학교 노원을지병원 대한마취통증의학회 박건우 고려대학교 안암병원 신화용 중앙대학교병원 대한신경두경부영상의학회 여진석 칠곡경북대학교병원 이호준 인제대학교 해운대백병원 대한비과학회 대한신경외과학회 김태훈 고려대학교 안암병원 김태곤 차의과학대학교 분당차병원 박정율 고려대학교 안암병원 자문위원(가나다순, 계속) 대한심장학회 대한재활의학회 나진오 고려대학교 구로병원 범재원 중앙대학교병원 윤연이 분당서울대학교병원 최경효 울산대학교 서울아산병원 정우영 서울대학교 의과대학 대한정형외과학회 정욱진 가천대학교 인천길병원 김형민 서울대학교병원 대한심장혈관영상의학회 정비오 경희대학교병원 강은주 동아대학교병원 천용민 연세대학교 신촌세브란스병원 추기석 양산부산대학교병원 한혁수 서울대학교병원 대한안면통증구강내과학회 대한척추신경외과학회 고홍섭 서울대학교 치과병원 오재근 한림대학교 평촌성심병원 임현대 원광대학교 치과병원 현승재 분당서울대학교병원 대한외과학회 대한척추외과학회 강원경 가톨릭대학교 여의도성모병원 김동준 이화여자대학교 목동병원 김재홍 더더블유외과 서준영 제주대학교병원 김준호 김준호 유외과 대한치과근관치료학회 노혜원 바른유외과 김현철 부산대학교 치과병원 박희붕 박희붕 외과 대한치과보존학회 엄태익 하이유 외과 송민주 단국대학교 치과병원 이동석 분홍빛으로병원 이인복 서울대학교 치과병원 천재희 연세대학교 신촌세브란스병원 대한치주과학회 최성일 강동경희대학교병원 양승민 성균관대학교 삼성서울병원 대한유방암학회 대한통증의학회 민준원 단국대학교병원 최종범 아주대학교병원 이종원 울산대학교 서울아산병원 대한폐암학회 장정민 서울대학교병원 김희정 건국대학교병원 허민희 제일병원 장윤수 연세대학교 신촌세브란스병원 대한유방영상의학회 대한핵의학회 이수현 서울대학교병원 김용일 울산대학교 서울아산병원 대한응급의학회 오주현 가톨릭대학교 서울성모병원 하영록 분당제생병원 최준영 성균관대학교 삼성서울병원 대한이비인후과학회 송재준 고려대학교 구로병원 자문위원(가나다순, 계속) 분야별: 갑상선 분야별: 소아 서상일 고려대학교 구로병원 이창희 고려대학교 구로병원 유인선 고려대학교 구로병원 분야별: 신경두경부 분야별: 근골격 정혜나 고려대학교 구로병원 홍석주 고려대학교 구로병원 채수영 고려대학교 구로병원 분야별: 방법론 분야별: 심장 김수영 한림대학교 강동성심병원 김영진 연세대학교 신촌세브란스병원 신승수 아주대학교병원 분야별: 심장, 흉부 분야별: 복부 신성호 을지대학교 을지병원 이현지 고려대학교 구로병원 최세훈 울산대학교 서울아산병원 최재웅 고려대학교 구로병원 분야별: 유방 분야별: 비뇨기계 신혜선 고려대학교 구로병원 박민구 인제대학교 서울백병원 분야별: 치과 이승환 연세대학교 강남세브란스병원 안석준 서울대학교 치과병원 분야별: 비뇨생식기 분야별: 핵의학 김경아 고려대학교 구로병원 어재선 고려대학교 구로병원 이종미 고려대학교 구로병원 이은성 고려대학교 구로병원 분야별: 비뇨, 신경두경부 양정인 아주대학교병원 서문 1 . 배 경 ······································································································································ i 2 . 근 거 수 준 및 권 고 등 급 설 정 ································································································ i i 2 . 1 . 방 사 선 량 평 가 및 표 기 ······························································································· i i i 분과별 권고문 요약 및 권고문 1 . 갑 상 선 분 과 ························································································································ 1 2 . 근 골 격 분 과 ······················································································································ 31 3 . 복 부 분 과 ························································································································· 7 8\n4. 비뇨 ･생 식 기 분 과 ··········································································································· 1 2 6 5 . 소 아 분 과 ······················································································································· 157 6 . 신 경 두 경 부 분 과 ············································································································· 2 0 0 7 . 심 장 분 과 ························································································································· 2 3 6 8 . 유 방 분 과 ······················································································································· 278 9 . 인 터 벤 션 분 과 ················································································································ 3 3 1 1 0 . 치 과 분 과 ····················································································································· 343 1 1 . 핵 의 학 분 과 ················································································································· 3 90 1 2 . 흉 부 분 과 ····················································································································· 398\n목차",
+        "서문 영상진단 정당성 가이드라인"
+      ]
+    },
+    {
+      "heading": "배경 1",
+      "level": 2,
+      "paragraphs": [
+        "의료방사선은 건강상의 유익한 목적을 위하여 인위적인 전리방사선을 의료분야에서 사용하는 것으로 의료적 진단이나 치료, 건강검진 프로그램 등에서 사용되고 있고 현대 의료에서 중요성과 활용 범위는 점차 증대되고 있다. 이에 불필요한 의료방사선 노출을 줄이고 적절하고 안전한 사용을 위하여, 국제원자력기구 (International Atomic Energy Agency, 이하 IAEA), 국제방사선방어위원회(Inter national Commission on Radiological Protection, 이하 ICRP) 등의 주요 국제 방사선 관리 기구와 전문가 단체 에서는 정당화와 최적화 원칙을 준수할 것을 제안했다(International Basic Safety Standard, 2014).\n내용 정당화 원칙 방사선 피폭상황의 변화를 초래하는 모든 결정은 해로움보다 이로움이 더 커야 함.\n반드시 필요한 검사만을 실시해야 함. 최적화 원칙 피폭 발생 가능성, 피폭자 수 및 개인선량 크기는 경제적, 사회적 인자를 고려하여 합리적으로 달성할 수 있는 범위에서 낮게 유지되어야 함, 검사 수행 시 가능한 합리적인 수준에서 최대한 방사선을 적게 사용해야 함.\n<표 1> 의료방사선 안전관리 원칙 지난 20 년에 걸쳐 최적화 개념을 발전시키고 강화하기 위한 많은 일들이 성공적으로 이루어졌으나, 정당화 개념은 문제로 인식되지 않아 상대적으로 적은 노력을 기울였다. 정당화 원칙은 최적화 원칙 이전에 먼저 고려 되어야 하며 의료피폭에서 불필요한 방사선 피폭 여부를 결정하는 중요한 단계이다. 하지만, 전문가의 판단이 작용하는 영역으로 임상 전문가의 의료행위에 대한 자율권의 문제와 규제기관의 실질적인 개입이 상충할 수 있는 부분으로 최적화 대비 현실적으로 구현하기 어려우며 영상의학 분야만의 노력으로는 달성하기 어려운 영역이다.\n정당화 원칙의 액션 플랜(3As)에는 의료방사선 피폭의 위험성 인지(awareness), 검사나 시술의 적정성 (appropriateness) 확보, 감사(audit)가 포함된다. 위험성 인지를 높이기 위해서 전문가 교육 및 훈련, 환자에게 정보 제공, 사전 동의(informed consent) 등이 이루어져야 하며 적정성 확보를 위해 임상 의뢰/결정 지원 지침 개발 및 적용이 필요하다. 또한, 정당화 이행에 대한 임상적 감사(clinical audit)가 실시되어야 한다.\n질병관리본부는 의료환경에서 정당화 원칙이 확보될 수 있는 기반을 마련하고자, ‘영상진단 정당성 가이드 라인’을 마련하는 정책연구를 ‘17 년부터 수행하였으며, 한국보건의료연구원과 대한영상의학회에서 실시한 ’16 년 연구결과를 포함하여 12 개 분과에 걸쳐 105 개 핵심질문과 202 개 권고문을 설정하였다.\ni 근거수준 및 권고등급 설정 2 본 진료지침에서는 기존 주요 지침(ACR, RCR, 일본 임상영상가이드라인 등) 및 GRADE (the Gradi ng of Recommendations, Assessment, Development and Evaluation) 방법론을 검토한 후 자체 근거수준 및 권고등급 결정 체계를 마련하였다.\n국외 지침의 근거수준과 권고등급 체계를 검토한 결과 본 연구에서는 다음과 같이 결정하였다. 근거수준은 문헌별로는 연구 설계와 각 연구별 비뚤림 위험을 고려하고, 핵심질문별 종합 근거수준을 결정하기로 하였다.\n권고등급은 근거수준과 이득(benefit) 및 위해(harm), 그리고 국내의 수용성 및 적용성을 고려하여 권고의 강도와 방향성을 최종 결정하였다.\n문헌별 근거수준 종합 근거수준(핵심질문별) KCIG 내용 등급 의미 아래의 3 가지를 조건을 모두 만족하는 연구"
+      ]
+    },
+    {
+      "heading": "Good reference standard",
+      "level": 2,
+      "paragraphs": [
+        "2) Consecutive patients study"
+      ]
+    },
+    {
+      "heading": "Blind interpretation",
+      "level": 2,
+      "paragraphs": [
+        "Level 1 수준의 체계적 문헌고찰 중재/참고표준 검사를 적용하여 결과를 비교관찰한 무작위임상시험연구, 단면코호트 연구\nⅠ (높음) 적절한 연구 설계 및 비뚤림 위험이 낮은 연구로부터 추정된 결과이다.\n아래의 2 가지 조건을 만족하는 연구"
+      ]
+    },
+    {
+      "heading": "Good reference standard",
+      "level": 2,
+      "paragraphs": [
+        "2) Consecutive patients study 또는 Blind interpretation Level 2 수준의 체계적 문헌고찰 중재/참고표준 검사를 적용하여 결과를 비교관찰한 비교연구(전향적 코호트, 후향적 코호트, Quasi-RCT)\nⅡ (중등도) 적절한 연구 설계 및 비뚤림 위험이 중등도인 연구들로부터 추정된 결과이다.\n3 Without consistently applied reference\nstandards\nⅢ (낮음) 연구 설계가 부적절하거나, 비뚤림 위험이 높은 연구들로부터 추정된 결과이다.\nCase-control study Poor or non-independent reference\nstandard\nⅣ (매우낮음) 연구 설계가 부적절하거나 비뚤림 위험이 높은 연구들로부터 추정된 결과이다.\n5 Expert opinion [그림 1] 영상진단 정당성 가이드라인의 근거수준 ii 고려요인 내 용"
+      ]
+    },
+    {
+      "heading": "근거수준",
+      "level": 2,
+      "paragraphs": [
+        "(level of evidence) ∙ 핵심질문 별로 종합적인 근거수준(4 단계)을 내림\n• 높음(I), 중등도(II), 낮음(III),매우 낮음 (IV)"
+      ]
+    },
+    {
+      "heading": "이득(benefit)",
+      "level": 2,
+      "paragraphs": [
+        "∙ 진단정확성 ∙ 임상적 유효성\n• 임상적 예후에 미치는 긍정적인 영향 : 치료효과, 치료방향의 변화 등\n• 불필요한 자원 이용의 감소 : 재원일수 감소, 침습적인 수술 또는 시술(검사)의 감소, 인력/비용/시설 이용 등의 감소 등 ∙ 환자 만족도 증가, 삶의 질 향상 등에 대한 근거가 있는 경우"
+      ]
+    },
+    {
+      "heading": "위해(harm)",
+      "level": 2,
+      "paragraphs": [
+        "∙ 방사선량 : 무증상, 소아, 임산부 등 고려가 필요한 대상 집단의 경우만 고려함\n∙ 검사(시술) 조영제 관련 부작용 ∙ 침습적인 검사(시술)의 경우 합병증, 부작용 등 ∙ 자원이용 증가\n• 불필요한 자원 이용의 증가 등에 대한 근거가 있는 경우 ∙ 환자 만족도 또는 삶의 질 감소 등에 대한 근거가 있는 경우 <표 2> 영상진단 정당성 가이드라인의 권고 고려 요인\n등급 내용 의미 A 시행하는 것을 권고함 해당 중재(검사)는 원하는 효과에 대한 충분한 근거가 있어 시행할 것을"
+      ]
+    },
+    {
+      "heading": "권고함",
+      "level": 2,
+      "paragraphs": [
+        "B (조건부) 시행하는 것을 권고함 해당 중재(검사)의 원하는 효과에 대한 근거는 중등도와 충분한 사이임.\n중재(검사)를 선택적으로 제공하거나, 전문가 판단에 따라 특정개인에게 시행할 것을 권고함\nC 시행하지 않는 것을 권고함 해당 중재(검사)의 원하지 않는 효과에 대한 충분한 근거가 있어, 시행 하는 것을 권고하지 않음(시행하지 않는 것을 권고함) I 권고 없음\n(no recommendation) 해당중재(검사)의 효과가 있다거나 없다는 것에 대한 근거는 불충분하고,\n효과에 대한 추가적인 연구가 필요함.\n• 해당중재(검사)의 효과에 대한 확신도가 매우 낮아 권고등급 결정 자체가 의미 없다고 판단되는 경우 <표 3> 영상진단 정당성 가이드라인의 권고등급 체계"
+      ]
+    },
+    {
+      "heading": "방사선량 평가에 대한 개요",
+      "level": 2,
+      "paragraphs": [
+        "다양한 영상검사의 다양한 방사선량에 대한 상대적 수준(Relative Radiation Level, RRL)이 여러 지침에서 사용되고 있다. RLL 은 유효선량을 기반으로 정리하였으며 유효선량은 한 영상검사와 관련한 인구 전체의 추정 방사선 위험도를 나타내는 양으로 mSv 의 단위를 사용한다. 하지만 이는 나이와 성별에 따른 다른 위험도를 반영하지는 않았다. American College of Radiology 의 ACR Appropriateness C riteriaⓇ, Royal College of Radiologists. iRefer 7th edition, 서호주의 Diagnostic imaging pathways 의 내용과 최근의 iii 문헌들을 검토하여 영상진단 정당성 가이드라인에서 사용한 방사선량의 상대적 수준을 나타내었으며, 특히 우리나라에서 실시한 선량조사 결과를 반영하여 개발하였다."
+      ]
+    },
+    {
+      "heading": "방사선량 정보의 표기",
+      "level": 2,
+      "paragraphs": [
+        "개발된 근거기반 영상의학검사 진료지침에 사용된 방사선량의 상대적 수준과 예시는 아래의 표와 같다. 본 연구에서는 각 권고문에서 권고 고려사항 중 방사선량 항목에 권고에서 언급된 임상영상 검사별로 검사명과 해당되는 선량을 기호를 사용하여 알기 쉽게 표기하였다.\n기호 방사선량의 상대적 수준 (Relative Radiation Level, RRL) 검사(중재) 예시 0 0 초음파 검사, 자기공명영상검사(MRI) < 1 mSv 흉부 X 선검사, 일반촬영검사, 유방촬영검사 1~5 mSv 요로조영검사(IVU), 상부위장관검사(UGIS), 저선량 흉부 CT(LDCT), 두부 CT, 뇌혈관조영 CT 5~10 mSv 흉부 CT, 복부 CT, 관상동맥 CT > 10 mSv 복부 3 중시기 CT(3 Phase dynamic CT) <표 4> 방사선량의 상대적 수준과 예시 iv 근골격 분과 영상진단 정당성 가이드라인"
+      ]
+    },
+    {
+      "heading": "권고문 요약",
+      "level": 2,
+      "paragraphs": [
+        "번호 핵심질문 권고문 권고 등급 근거 수준 방사선량\nKQ 1\n천장골 주변의 통증을 호소하며 병원에 처음 내원한 성인에서 혈청음성 척추관절염(또는 혈청음성 척추관절 병증) 진단을 위한 적절한 영상검사는 무엇인가?\n권고 1-1. 척추관절염의 조기 진단을 위해서, 일반방사선검사 에서 명백한 천장관절염이 있을 경우 추가적인 영상검사는 권고하지 않는다.\nC Ⅱ 일반방사선검사 권고 1-2. 일반방사선검사에서 소견이 정상이거나 모호한 경우, 천장관절과 척추의 염증성 변화를 발견하기\n위해서는 MRI 를 가장 적절한 검사로 권고한다. A Ⅱ MRI 0\n권고 1-3. CT 는 천장관절의 구조적 변화를 발견하기에 민감한 도구이지만 방사선 노출의 위험성을 고려할 것을 권고한다.\nB Ⅱ 골반 CT KQ 2 만져지는 연부조직 종괴를 주호소로 내원한 성인에서 연부조직 종양진단을 위한 적절한 영상검사는 무엇인가?\n권고 1-1. 만져지는 연부조직 종괴를 주소로 내원한 성인 에서 연부조직 종양진단을 위한 첫 번째 영상 검사로는 일반방사선검사를 권고한다.\nA Ⅱ 일반방사선검사 권고 1-2. 만약 임상소견에서 해당 종괴가 단순 지방종 (lipoma)이나 결정종(ganglion)이 의심되는 상황 이라면 첫 번째 영상 검사로 초음파 검사를 고려할 수 있다.\nB Ⅱ 초음파검사 0 권고 1-3. 일반방사선검사만으로 정확한 진단에 이르기 어려운 경우, 추가검사로 MRI 을 권고한다. A Ⅱ MRI 0 KQ 3 비외상성 무릎 통증을 호소하는 어른 환자에서 통증의 원인을 규명하기 위한 적절한 영상검사는 무엇인가?\n권고 1. 비외상성 무릎 통증을 호소하는 성인 환자에서 일반 방사선검사에서 이상소견이 없을 경우 통증의 원인을 규명하기 위한 다음 영상 검사로 MRI 를 권고한다.\nB Ⅱ MRI 0 번호 핵심질문 권고문 권고 등급 근거 수준 방사선량 KQ 4 흉요추 부위의 척추 외상 환자에서 척추 손상을 진단 하기 위한 첫번째 검사로 적절한 영상검사는 무엇인가?\n권고 1. 흉요추 부위의 척추 외상 성인 환자에서 척추 손상을"
+      ]
+    },
+    {
+      "heading": "진단하기 위한 첫번째 검사로는 조영증강을 하지 않은",
+      "level": 2,
+      "paragraphs": [
+        "흉요추 CT 검사(thoracic and lumbar spine CT without IV contrast)를 권고할 수 있다.\nB Ⅱ 척추 CT (조영증강 없음)\nKQ 5\n무릎 외상 후에 무릎 통증을 주소로 내원한 성인 환자 에서 통증의 원인을 규명하기 위한 적절한 영상검사는 무엇인가?\n권고 1-1. 외상 후 무릎 통증을 주소로 내원한 성인 환자 에서, 4 보 이상 보행이 불가한 경우, 비골두나 슬개골에 국소 압통이 있는 경우, 무릎을 90 도 이상 굽힐 수 없는 경우 중 어느 한가지라도 해당 되는 경우, 첫 번째 검사로 일반방사선검사를 권고할 수 있다.\nB Ⅱ 일반 방사선검사 권고 1-2. 외상 후 무릎 통증을 주소로 내원하여 무릎의 내이상(internal derangement of knee)이 의심 되는 성인에서 시행한 일반방사선검사에서 특이 소견이 없을 때, 다음 영상 검사로 MRI 를 권고 할 수 있다.\nB Ⅱ 슬관절 MRI 0 KQ 6 급성 어깨 통증을 호소하는 성인에서 통증의 원인을 규명하기 위한 적절한 영상 검사는 무엇인가?\n권고 1-1. 4 주 미만의 비외상성 급성 어깨 통증을 주소로 내원한 성인에서 석회성 건염의 가능성이 없는 경우 첫번째 검사로 일반방사선검사는 권고하지 않는다.\nC Ⅱ 일반 방사선검사 권고 1-2. 비외상성 어깨 통증이 4 주 이상 지속되거나 수술적"
+      ]
+    },
+    {
+      "heading": "치료가 필요한 회전근개 손상(rotator cuff tear)",
+      "level": 2,
+      "paragraphs": [
+        "이 의심되는 성인 환자에서 첫번째 검사로 비조영 증강 MRI 검사를 권고할 수 있다.\nB Ⅱ 비조영 관절\nMRI 0\n권고 1-3. 외상성 급성 어깨 통증이나 습관성 어깨 탈구로 내원하여 관절와순 파열 (labral tear)이 의심되는 성인 환자에서 첫번째 검사로 일반방사선검사를 B Ⅲ 비조영 관절\nMRI 0\n번호 핵심질문 권고문 권고 등급 근거 수준 방사선량"
+      ]
+    },
+    {
+      "heading": "권고하며 다음 검사로 비조영증강 MRI 를 권고할",
+      "level": 2,
+      "paragraphs": [
+        "수 있다. KQ 7 적신호 증후가 없는 비외상성 요통을 주소로 내원한 성인 환자에게 일차적으로 영상검사가 필요한가?\n권고 1. 급성 비외상성 요통의 증상 기간이 6 주 이내이고\n적신호 증후가 없는 환자에서 일차적으로 보존적"
+      ]
+    },
+    {
+      "heading": "치료를 하고 개별적인 의료상황에서의 진료의사의",
+      "level": 2,
+      "paragraphs": [
+        "판단에 따라 X-ray 검사를 고려할 수 있다. B Ⅲ 일반 방사선검사\nKQ 8\n요통이 있어 내원한 암 진단 또는 의심환자 X-ray 에서 특이소견이 없을 때 다음 검사로 적절한 영상검사는 무엇인가?\n권고 1. 암 진단 혹은 의심환자에서 요통이 있는 경우 X-ray 에서 특이소견이 없을 때 조영증강 MRI 검사를 권고한다.\nA Ⅱ MRI 0\nKQ 9\n발열을 동반한 요통이 있어 내원한 척추염 의심환자 X-ray 에서 특이소견이 없을 때 다음 검사로 적절한 영상검사는 무엇인가?\n권고 1. 발열을 동반한 요통을 호소하는 성인 환자에서 척추염 진단을 위한 검사로 조영증강 MRI 를 권고한다. A Ⅱ MRI 0\nKQ 10\n진행하는 배뇨장애나 하지무력감 등 신경학적 이상을 동반한 요통이 있어 내원한 환자에게 첫 번째 검사로 적절한 영상검사는 무엇인가?\n권고 1. 진행하는 배뇨장애나 하지 무력감 등 신경학적 이상을 동반한 요통이 있어 내원한 환자에게 첫 번째 영상 검사로 비 조영증강 MRI 를 권고한다.\nA Ⅱ MRI 0 권고 2. MRI 금기증이 있거나 MRI 상에서 이상소견이 발견 되 지 않 은 경 우 척 수 조 영 술 후 C T 를 고 려 할 수 있 다 .B Ⅱ CT\nKQ 11\n척추수술 또는 시술을 받은 후 새로 발생하거나 진행 하는 요통이 있어 내원한 환자에게 첫 번째 검사로 적절한 영상검사는 무엇인가?\n권고 1. 척추수술 또는 시술을 받은 후 새로 발생하거나 진행 하는 요통이 있어 내원한 환자에게 신경학적 이상 및 합병증 의심소견이 있으면 첫 번째 검사로 조영 증강 MRI 를 시행할 것을 권고한다.\nA Ⅱ MRI 0 권고 2. 척추수술 또는 시술을 받은 후 새로 발생하거나 진행 하는 요통이 있어 내원한 환자가 MRI 금기증이 있는 경우, 요추부의 조영증강 CT 또는 척수조영술 후 CT 를 고려할 수 있다.\nB Ⅱ CT"
+      ]
+    },
+    {
+      "heading": "권고문",
+      "level": 2,
+      "paragraphs": [
+        "KQ 1. 천장관절주변의 통증(sacroiliac joint pain) 혹은 아래허리통증(Lower back pa in)을 호소 하며 병원에 처음 내원한 성인에서 혈청음성 척추관절염(or 혈청음성 척추관절병증 진단을 위한 적절한 영상의학검사 또는 핵의학검사는 무엇인가?\n권고 1-1. 척추관절염의 조기 진단을 위해서, 일반방사선검사에서 명백한 천장관절염이 있을 경우 추가 적인 영상검사는 권고하지 않는다. (권고등급 C, 근거수준 Ⅱ) 권고 1-2 . 일반방사선검사에서 소견이 정상이거나 모호한 경우, 천장관절과 척추의 염증성 변화를 발견 하기 위해서는 MRI 를 가장 적절한 검사로 권고한다.\n(권고등급 A, 근거수준 Ⅱ) 권고 1-3. CT 는 천장관절의 구조적 변화를 발견하기에 민감한 도구이지만 방사선 노출의 위험성을 고려할 것을 권고한다. (권고등급 B, 근거수준 Ⅱ) 근거요약 혈청음성 척추관절염(spondyloarthritis, SpA, 이하 척추관절염)은 혈액에서 류마티스 인자는 발견되 지 않으며 HLA-B27 항원의 발현율이 높은 만성 염증성 관절염의 한 종류이다(1-6). 척추관절염은 특징적으로 천장관절염(sacroiliitis), 척추염(spondylitis)을 일으키며 부착부염(enthesopathy)을 일으키는 속성과 함께 포도막염(uveitis) 등의 관절 외 이상을 동반하는 질환군이다. 척추관절염은 임상적 특징에 따라 강직성 척추염 (ankylosing spondylitis, AS), 건선관절 염(psoriatic arthritis, PsA), 반응관절염/라이터증후군(reactive arthritis/Reiter’s arthritis, ReA/RD), 염증 장질환 관련 관절염(inflammato r y b o w e l d i s e a s e r e l a t e d arthritis, IBD-A), 미분화 척추관절염(undifferentiated spondyloarthritis, uSpA) 등 5 가지 질환으로 나누어 지며, 임상적 침범부위에 따라 천장관절과 척추를 주로 침범하는 축성 척추관절염(axial spondyloarthritis)의 형태로 나타나거나 말초관절을 주로 침범하는 말초 척추관절염(peripheral spondyloarthritis)의 형태로 나타난다.\n척추관절염에서 발생하는 만성염증, 골파괴, 비정상적인 골형성은 결국 류마티스 관절염의 장애와 비교할 만한 심각한 장애를 유발하게 된다(7). 척추관절염은 다소 이질적인 질환으로 환자들은 천장관절이나 척추만 침범할 수 있고, 때로는 말초의 사지 관절이나 포도막염과 같은 관절 외 증상을 보일 수 있다. 이러한 질환의 이질성이 실제 임상진료 시에 질환의 활동성의 정도나 중증도등을 명확히 평가하지 못하게 한다. 척추관절염의 진단에 중요한 두 가지 요소인 척추관절 운동의 제한이 있거나, 영상검사에서 천장관절염이 명확한 경우는 실제 질환의 초기에는 나타나지 않을 수 있어 질환의 진단을 지연시킨다(8).\n척추관절염의 조기 진단은 다음과 같은 이유로 매우 중요하다. 첫 번째, 불필요한 검사나 부적당한 치료를 피할 수 있다. 두 번째, 비방사선학적 축성척추관절염과 같은 질환의 초기에도 나중 단계와 같은 질환의 활동성 이나 통증을 갖는다(9). 세 번째, NSAIDs 를 사용하는 치료는 증상이 있는 환자에서는 진단이 되면 바로 시작 해야 하고, 계속 복용을 유지해야 한다. 결국, 조기 진단이 조기 치료를 촉진시킨다(10). 마지막으로 네 번째,\n기존의 치료에 반응하지 않는 환자들은 TNF blockers 에 반응을 잘하며(11-13), 아마도 질환의 초기에 사용 하면 더 좋을 것이다(14,15).\n방사선학적 천장관절염은 처음 증상이 발생하고 수년이 지난 후에야 정상적으로 발견이 가능하여, modified New York criteria 를 적용하여 진단하는 경우 지연이 발생할 수 있다(16). 이러한 기준의 경우, 방 사선학적 천장관절염을 진단하려면 양측에 등급 2 가 있거나 편측에 등급 3 이상이 필수이다(17). 최근 몇 년 동안 MRI 를 사용하여 급성기의 천장관절염과 척추염을 발견하려는 연구가 많았는데(18), 이것은 비방사선학적 척추관절염의 단계에서 염증이 지속되면 방사선학적 척추관절염으로 진행하기 때문이다(16,19). CT 검사는 천장관절의 구조적 변화를 평가하는 가장 특이도가 높은 검사로 고려된다(20,21). 기존의 일반방사선검사와 비교하여 CT 검사는 천장관절의 경계면을 따라 발생하는 구조적 변화를 관찰하는 것이 정확하여, 강직성 척추염 환자에서 높은 등급의 천장관절염을 발견하는 데 유용하다(22). 하지만 MR 과 달리 CT 는 방사선 피폭의 문제가 발생하고,\n활동성 염증을 평가하지 못한다는 단점이 있다(23)."
+      ]
+    },
+    {
+      "heading": "권고 고려사항",
+      "level": 2,
+      "paragraphs": [
+        "천장관절주변의 통증(sacroiliac joint pain) 혹은 아래허리통증을(Lower back pain) 호 소하는 젊은 성인 에서 일차적인 검사는 일반방사선검사이지만, 일반방사선검사의 경우는 골미란이나 골경화의 소견이 뚜렷할 때까지는 발견이 어렵고, 판독자에 따라 판독결과가 상이할 수 있다. CT 는 국내의 대부분의 병원이 보유하고 있어 검사는 쉬우나 방사선 피폭의 위험을 감수해야 하며, 일반방사선검사에 비해서는 덜하지만 판독자에 따라 상이한 결과를 보여주고, 비방사선학적 축성척추관절염의 진단은 어려운 점이 있어 이를 고려해야 한다. MRI 는 CT 에 비해서 쉽게 이용하기 어렵고 고가인 단점이 있으나, 방사선 피폭이 없고, 골미란이나 골경화 소견과 같은 척추관절염의 구조적 변화가 오기 전에 천장관절의 연골하 골수부종, 골염, 부착부염, 관절낭염과 같은 급성 활동성 염증병변을 특징적으로 보여주기 때문에 조기 진단을 위해 먼저 고려한다."
+      ]
+    },
+    {
+      "heading": "국내 수용성과 적용성",
+      "level": 2,
+      "paragraphs": [
+        "진료지침의 국내 수용성과 적용성은 평가결과 큰 무리가 없는 것으로 판단되었다.\n<표 5> 근골격 핵심질문 1 수용성과 적용성 평가결과 구분 평가항목 지침 A 지침 B 수용성 인구 집단(유병률, 발생률 등)이 유사하다. 아니오 예 가치와 선호도가 유사하다. 아니오 예 권고로 인한 이득은 유사하다. 아니오 예 해당권고는 수용할 만하다. 아니오 예 적용성 해당 중재 및 장비는 이용가능하다. 아니오 예 필수적인 전문기술이 이용가능하다. 아니오 예 법률적/제도적 장벽이 없다. 아니오 예 해당권고는 적용할 만하다. 아니오 예 지침 A: Referral strategy for early recognition of axial spondyloa rthritis: Consensus recommendations from the Hong Kong Society of Rheumatology(2013) 지침 B: Evidence-based recommendations for the management of ankyl osing spondylitis: systematic literature search of the 3E Initiative in Rheumatology involving a broad p anel of experts and practising rheumatologists(2008)\nMRI 0\n골반 CT"
+      ]
+    },
+    {
+      "heading": "참고문헌",
+      "level": 2,
+      "paragraphs": [
+        "1. Van der Linden S, Valkenburg HA, Cats A. Evaluation of diagn ostic criteria for ankylosing spondylitis: a proposal for modification of the New York criter ia. Arthritis Rheum 1984;27:361-8.\nSpondyloarthritis Study Group preliminary criteria for the clas sification of spondyloarthritis.\nArthritis Rheum 1991;34:1218-27.\n267-315. 1996:877-910.\nRheum Dis Clin North Am 1998;24:697-735.\nconditions. Radiology 2008;248:378-89.\nankylosing spondylitis —results from the German rheum atological database. German\nCollaborative Arthritis Cente rs. J Rheumatol 2000;27:613 –22.\nmanagement of ankylosing spondylit is: systematic literature sea rch of the 3E Initiative in\nRheumatology involving a broad panel of experts and practising rheumatologists.\nRheumatology 2008;47:355–361. disease in patients with ankylosing spondylitis and preradiogra phic axial spondyloarthritis is\nsimilar. Arthritis and Rheumatism 2004;50:S211.\nConventional treatments for ankylosing spondylitis. Ann Rheum D is. 2002;61(Suppl 3):iii40\n–50. a randomised controlled multicentre trial. Lancet 2002;359:1187 –93.\nwith ankylosing spondylitis: Results of a multicenter, randomiz ed, double-blind, placebocontrolled trial. Arthritis Rheum 2006;54:2136 –46.\nreceptor (etanercept) for treating ankylosing spondylitis: a ra ndomized, controlled trial.\nArthritis Rheum 2003;48:3230 –6.\n(BASDAI 50) to tumour necrosis factor alpha blockers in ankylosing spondylitis. Ann Rheum\nDis 2004;63:665–70. necrosis factor blockers? Ann Rheum Dis, 2005;64(Suppl 4), iv61 –4.\nankylosing spondylitis: do we need new criteria? Arthritis Rheu m 2005;52:1000–8.\n17. van der Linden S, Valkenburg HA, Cats A. Evaluation of diag nostic criteria for ankylosing spondylitis. A proposal for modification of the New York criter ia. Arthritis Rheum 1984;27:361–8.\nresonance imaging with fast imaging in the detection of early a nd advanced sacroiliitis in\nspondylarthropathy patients. Arthritis Rheum1994;37:1039 –45.\nresonance imaging and subsequent development of sacroiliitis on plain radiography. A\nprospective, longitudinal study. J Rheumatol 1999;26:1953 –8.\n2 0 .C a r r e r a G F , F o l e y W D , K o z i n F , R y a n L , L a w s o n T L . C T o f s a c roiliitis. AJR Am J\nRoentgenol 1981;136:41–6. of sacroiliitis. Arthritis Rheum 1981;24:1479 –85.\nof early ankylosing spondylitis. Arthritis Rheum 1985;28:930 –7.\nspondylarthropathy: assessment of abnormalities by MR in compar ison with radiography\nKQ 2. 만져지는 연부조직 종괴를 주호소로 내원한 성인에서 연부조직 종양진단을 위한 적절한 영상검사는 무엇인가?\n권고 1-1. 만져지는 연부조직 종괴를 주소로 내원한 성인에서 연부조직 종양진단을 위한 첫번째 영상 검사로는 일반방사선검사를 권고한다.\n(권고등급 A, 근거수준 Ⅱ) 권고 1-2. 만약 임상소견에서 해당 종괴가 단순 지방종(lipoma)이나 결정종(ganglion)이 의심되는 상황 이라면 첫 번째 영상 검사로 초음파 검사를 고려할 수 있다. (권고등급 B, 근거수준 Ⅱ) 권고 1-3. 일반방사선검사만으로 정확한 진단에 이르기 어려운 경우, 추가검사로 MRI 를 권고한다.\n(권고등급 A, 근거수준 Ⅱ) 근거요약 만져지는 연부조직 종괴를 주소로 내원한 환자의 영상진단에 대한 가이드라인은 검색 후 5 개의 가이드라인이 선택되었다. 대부분의 가이드라인은 종괴의 양, 악성의 감별, 혹은 양성 종양/종양유사병변의 진단을 위해 시행해야 할 영상검사 선택에 대한 지침을 주었다. 따라서 본 가이드라인은 만져지는 종괴의 위치와 환자의 증상을 포함한 임상적 소견을 바탕으로 1 차 진단검사 선택에 중점을 두어 작성되었다.\n임상적으로 만져지는 종괴가 있는 경우 일반방사선검사를 통해 뼈의 병변의 만져지는 것은 아닌지 먼저 확인하고, 종괴 내의 석회화 여부를 확인한다(1). 일반방사선검사에서 특이소견이 발견되지 않으면서 동시에 임상적으로 악성 종양의 가능성을 배제할 수 없는 경우에는 자기공명영상(Magnetic Resonance Imagi ng) 이 권장된다(2-4). 단, 임상적으로 지방종이나 결절종이 의심되는 경우에는 초음파 검사를 권고한다(5-7).\n자기공명영상 (Magnetic Resonance Imaging)은 연부조직 대조도가 높고 다양한 영상단면을 얻을 수 있어서 연부종괴의 발견(lesion conspicuity), 진단 (characterization, and local s taging)에 이점을 가진다\n(8-15). 또한 자기공명영상은 인접한 신경혈관조직(8)이나 골수조직(marrow)의 침범여부를 판단하는데 전산화 단층촬영(Computed Tomography) 검사보다 더 우월한 것으로 보고되어 있다(16). 그러나 자기공명영상으로 발견된 종괴의 양, 악성을 판별하는 것에는 여전히 이견이 존재하는데(14,16-26), 그 정확도는 24 %에서 90 %까지 다양하게 보고되어 있다. 그러나 양악성의 감별에 대한 다변량 해석의 결과에서는, 악성종양 진단을 내린다고 했을 때 가장 감도가 높은 조합은 T2 강조영상에서의 고강도 신호, 3.3 cm 이상의 크기, T1 강조영상 앙에서의 불균일한 신호라고 보고되어 있으며, 한편 가장 특이도가 높은 조합은 종양괴사, 뼈 또는 신경혈관다발 침윤, 6.6 cm 이상의 크기라고 알려져 있다(27-33). 질적 진단 연구에서는 양성종양의 24~54 %, 악성종양의 0~38 %에서 질적 진단이 가능하다고 하였으며(27,31,33), 악성병변보다는 양성병변의 진단능이 높다고 보고 하였다(30, 32, 34-36). 조영제 사용이 일부 종양에서는 양, 악성 판별에 부분적으로 도움을 준다는 보고 도 있으나(21,22), 여전히 양, 악성 종양의 소견이 겹치는 부분이 많아 제한점을 가진다(23,24)."
+      ]
+    },
+    {
+      "heading": "권고 고려사항",
+      "level": 2,
+      "paragraphs": [
+        "만져지는 연부조직 종괴가 지방종이 의심되거나, 일반방사선검사에서 석회화가 발견된 경우, 외상 후 이소성 석회화(heterotopic ossification)가 의심되는 경우에는 일차검사로 조영증강 CT 검사가 사용될 수 있다. 또한 매우 체구가 큰 환자나 심박동기를 가지고 있어서 자기공명영상 촬영이 불가능한 환자에서는 일차검사로 CT 검사가 유용하다. 일부 연구에서는 자기공명영상과 조영증강 CT 검사가 종괴의 크기 측정, 인접한 구조물로의 침범여부를 확인하는데 동등한 유용성을 가진다고 보고하고 있다(18). 그러나 방사선 피폭이 있고, 연부조직의 대조도가 낮아서 주변 부종이나 혈관성 등을 보여주지 못한다는 단점이 있다.\n조영제 사용에 대해서도 촬영시간과 비용이 늘어난다는 점에서 의견이 분분한데, 조영증강 자기공명영상을 추가해도 양, 악성 감별의 진단능이 그다지 향상되지 않는다는 보고가 있다(34,35). 그러나 또 한편에서는 조영증강 검사를 추가함으로써 양성종양의 질적 진단능이 향상되고(36), 고분화지방육종, 점액성분을 가진 육종의 진단에 도움이 되는 소견이 보고되어 있기도 하다(37,38,39). 따라서 촬영시간과 비용측면을 고려할 때,\n조영증강 자기공명영상을 일상적으로 시행할 필요성은 낮으나 양, 악성 감별에 도움이 되는 경우도 있으므로 선별적으로 시행할 것을 고려해야겠다."
+      ]
+    },
+    {
+      "heading": "국내 수용성과 적용성",
+      "level": 2,
+      "paragraphs": [
+        "5 개 진료 가이드라인의 국내 수용성과 적용성을 평가한 결과 연부조직 종괴 진단을 위한 일차적 검사로써 자기공명영상의 유용성에 대해서는 대부분의 진료지침이 일치하였다. 그러나, CT 와 초음파 검사에 대해서는 진료 가이드라인에 따라 다른 결론을 내리고 있었다. 국가별 검사 장비의 보급, 검사자 숙련도의 차이, 그리고 보험 적용 여부 및 검사로 인해 발생하는 의료비의 차이로 나타나는 현상으로 생각되고 이의 국내 수용성과 적용성은 평가결과 큰 무리가 없는 것으로 판단하였다.\n<표 6> 근골격 핵심질문 2 수용성과 적용성 평가결과 구분 평가항목 지침 A 지침 B 지침 C 지침 D 지침 E 수용성 인구 집단(유병률, 발생률 등)이 유사하다. 불확실 불확실 불확실 불확실 불확실 가 치 와 선 호 도 가 유 사 하 다 . 예예예예예 권 고 로 인 한 이 득 은 유 사 하 다 . 예예예예예 해 당 권 고 는 수 용 할 만 하 다 . 예예예예예 적용성 해 당 중 재 및 장 비 는 이 용 가 능 하 다 . 예예예예예 필 수 적 인 전 문 기 술 이 이 용 가 능 하 다 . 예예예예예 법 률 적 / 제 도 적 장 벽 이 없 다 . 예예예예예 해 당 권 고 는 적 용 할 만 하 다 . 예예예예예 지침 A: Soft Tissue Sarcomas: ESMO Clinical Practice Guidelines fo r diagnosis, treatment and follow-up(2010) 지침 B: Soft tissue and visceral sarcomas: ESMO Clinical Practice Guidelines for diagnosis, treatment and follow-up(2014) 지침 C: Guidelines for the Management of Soft Tissue Sarcomas(2010 ) 지침 D: ACR_Soft-Tissue Masses(2012) 지침 E: 일본지침 CQ152 Is MRI appropriate for the diagnosis of soft ti ssue tumors/tumor-like lesions? Is contrast-enhanced MRI necessary?\n초음파 검사 0\nMRI 0"
+      ]
+    },
+    {
+      "heading": "참고문헌",
+      "level": 2,
+      "paragraphs": [
+        "http://www.acr.org/~/link.aspx?_id=29C40D1FE0EC4E5EAB6861BD213793E5&amp;_z=z.\n2 . T h e E S M O / E u r o p e a n S a r c o m a N e t w o r k W o r k i n g G r o u p . S o f t t i s s u e and visceral sarcomas:\nESMO Clinical Practice Guidelines for diagnosis, treatment and follow-up. Annals of\nOncology25 (Supplement 3): iii102 –iii112, 2014\n3. P . G . C as ali, & J.- Y. B lay. Soft tissue sarcomas: ESMO Clini cal Practice Guidelines. Annals of Oncology21 (Supplement 5): v198 –v203, 2010 Management of Soft Tissue Sarcomas. Sarcoma. 2010; 2010: 506182 .\n237-248\nsoft-tissue tumors help predict tumour malignancy? Clin Radiol 2004:5994):369-375\ntriage of clinically suspecious soft-tissue masses. Clin Radiol 2009,64(6):615-621\n9 . V a n e l D , S h a p e e r o L G , D e B a e r e T , e t a l . M R i m a g i n g i n t h e follow-up of malignant and\n345-352\n1 1 .C o h e n E K . K r e s s l e H Y , P e r o s i o T , e t a l . M R i m a g i n g o f s o f t - tissue hemangiomas:\nMR imaging: cab benign masses be differentiated from malignant ones? Radiology\nreview of the imaging and cilinical features with histopatholog ic correlation. AJR\ncharacterization with MR imaging. AJR 1990; 154(2):323-326\nprimary malignant musculoskeletal neoplasms: Repor t o f t h e R a d iology Diagnostic\nof soft tissue tumors and tumor-like lesions, A prespective stu dy in 548 patients. Eur\nsoft-tissue masses: diagnotic efficucy and value of distinguish ing between benign and\n2 1 .P a n z a r e l l a M J , N a q v i A H , C o h e n H E , D a m r o n T A . P r e d i c t i v e v a lue of gadolinium\nenhancement in differentiating ALT/WD liposarcomas from benign fatty tumors. Skeletal\n23. Van der Woude HJ, Verstaete KL, Hogendoorn PC, Taminiau AH, H e r m a n s J , B l o e m J L . Musculoskeletal tumors: does fast dynamic contrast-enhanced sub traction MR imaging and dynamic gadopentetate dimeglumine-enhanced MR imaging in pr ediction of 15(3):302-307 2 6 . W a n g C K , L i C W , H s i e h T J , C h i e n S H . L i u G C , T s a i K B . C h a r a c terization of bon and\n599-605\nmasses: study of 95 lesions. AJR 155:1251-1255, 1990\ndifferentiated from malignant ones? Radiology 185:581-586, 1992\npitfalls with MR imaging. Radiographics 15:349-366, 1995\nl e s i o n s . A p r o s p e c t i v e s t u d y i n 5 4 8 p a t i e n t s . E u r R a d i o l 1 4 : 2 3 20-2330, 2004\nsoft tissue masses. Rofo 156:587-591, 1992\ndistinguishiung between benign and malignant lesions. AJR 164:1 191-1199, 1995\nintravenous gadolinium: experience with 242 patients. Skeletal Radiol 26:2-15, 1997\nSemin Ultrasound CT MR 18:251-268, 1997\n3 6 . v a n R i j s w i j k C S e t a l . S o f t - t i s s u e t u m o r s : v a l u e o f s t a t i c and dynamic gadopentetate\ndimeglumine-enhanced MR imaging in prediction of malignancy. Ra diology 233:493-502.\nliposarcomas from benign fatty t umors. Skeletal Radiol 34 :272- 278, 2005\ncontrast-enhanced MR imaging and its possibility when monitorin g the response to\npreoperative chemotherapy-work in pogress. Radiat Med 25:94-105 , 2007\nenhanced spin-echo MRI. J Comput Assist Tomogr 16 : 120-125, 19 92\nKQ 3. 비외상성 무릎 통증을 호소하는 어른 환 자에서 통증의 원인을 규명하 기 위한 적절한 영상 검사는 무엇인가?\n권고 1. 비외상성 무릎 통증을 호소하는 성인 환자에서 일반방사선검사에서 이상소견이 없을 경우 통증의 원인을 규명하기 위한 다음 영상 검사로 MRI 를 권고한다. (권고등급 B, 근거수준 Ⅱ) 근거요약 성인에서 가장 흔한 비외상성 무릎 통증의 원인은 골관절염(osteoarthritis)이다(1). 그 밖에도 슬내장 증 (internal derangement of knee), 연골하긴장골절(subchondral stress frac ture), 염증성 관절염 (inflammatory arthritis), 박리성 골연골염(osteochondritis dissecans), 일과성 골다공증(transient osteoporosis), 슬개건-외측대퇴과 마찰증후군(patellar tendon –lateral femoral condyle friction syndrome), 장경골인대 마찰증후군(iliotibial band friction syndrome) 등 다양한 원 인 이 통 증 을 유 발 할 수 있다(2-10).\n일반 촬영은 유용한 일차 영상 검사이지만 제한점이 있고 이상 소견이 없을 경우 다음 단계의 검사가 필요하다\n(11-14). 일반 촬영 결과가 진단적이지 않고 증상이 지속된다면 혹은 치료 시작 전 추가 정보가 필요하다면 MRI 가 적응증이 된다(15). MRI 를 통해 관절액, 오금낭종, 활액막의 변화, 골증식, 연골하낭종, 연골 이상 ,\n반월연골 혹은 인대의 손상이나 퇴행성 변화, 골수 부종, 골절, 골괴사 등을 높은 민감도로 확인할 수 있다\n(16-23). 하지만 MRI 검사는 항상 이학적 검사와 일반 촬영 이후 고려되어야 하며 일반 촬영에서 변화가 뚜렷한 골관절염, 염증성 관절염, 긴장골절에서는 추가 영상 검사가 치료방침에 영향을 주지 않는다면 권장되지 않는다(2",
+        "…(생략)"
+      ]
+    },
+    {
+      "heading": "권고 고려사항",
+      "level": 2,
+      "paragraphs": [
+        "MRI 는 접근성이 낮고 고가인 단점이 있으나, 방사선 피폭이 없고, 무릎 내부의 여러 구조물들을 한 번에 확인할 수 있다는 장점이 있다. 이를 통해 무릎통증을 일으킬 수 있는 다양한 원인을 진단하거나 배제할 수 있다. MRI 는 비외상성 무릎 통증의 원인을 규명하는데 CT 나 초음파에 비해 우수하지만 일차 검사로 시행하는 데에는 충분한 근거가 확립되지 않았으며 일반 촬영이 진단적이지 않을 경우에 한해 다음 영상 검사로 고려할 수 있다."
+      ]
+    },
+    {
+      "heading": "국내 수용성과 적용성",
+      "level": 2,
+      "paragraphs": [
+        "진료지침의 국내 수용성과 적용성은 평가결과 큰 무리가 없는 것으로 판단되었다.\n<표 7> 근골격 핵심질문 3 수용성과 적용성 평가결과 구분 평가항목 지침 A 지침 B 지침 C 지침 D 지침 E 지침 F 지침 G 지침 H 수 용 성 인구 집단(유병률, 발생률 등)이 유사 하다. 예예 예예예예예 가치와 선호도가 유사하다. 예 예 예 예 예 예 예 권고로 인한 이득은 유사하다. 예 예 예 예 예 예 예 해당권고는 수용할 만하다. 예 예 예 예 예 예 예 적 용 성 해당 중재 및 장비는 이용가능하다. 예 예 예 예 예 예 예 필수적인 전문기술이 이용가능하다. 예 예 예 예 예 예 예 법률적/제도적 장벽이 없다. 예 예 예 예 예 예 예 해당권고는 적용할 만하다. 예 예 예 예 예 예 예 지침 A: VA/DoD clinical practice guideline for the non-surgical ma nagement of hip and knee osteoarthritis 지침 B: Summary and recommendations of the OARSI FDA osteoarthriti s Assessment of Structural Change Working Group(2011) 지침 C: Recommendations for musculoskeletal ultrasonography by rhe umatologists: setting global standards for best practice by expert consensus(2005) 지침 D: Diagnosis and treatment of osteochondritis dissecans(2011) 지침 E: ACR&ndash;SSR practice guideline for the performance and i nterpretation of magnetic resonance imaging (MRI) of the knee 지침 F: AAOS clinical practice guideline: Diagnosis and treatment of osteochondritis dissecans(2011) 지침 G: ACR_Nontraumatic Knee Pain(2012) 지침 H: 일본가이드라인 CQ 150 Is MRI appropriate for the diagnosis of men iscus/cruciate ligament tears of the knee?\nMRI 0"
+      ]
+    },
+    {
+      "heading": "참고문헌",
+      "level": 2,
+      "paragraphs": [
+        "community burden and current use of primary health care. Annals of the rheumatic\ndiseases 2001;60:91-97. 2 . L e G a r s L , S a v y J M , O r c e l P , L i o t e F , K u n t z D , T u b i a n a J M e t al. Osteonecrosis-like\nsyndrome of the medial tibial plateau can be due to a stress fr acture. Mr findings in 13\npatients. Revue du rhumatisme ( English ed.) 1999;66:323-330.\nsubchondral insufficiency fracture. The Journal of bone and joi nt surgery. American volume\n2000;82:858-866. osteoporosis, transient bone marrow edema syndrome, or osteonec rosis. Radiographics : a\nr e v i e w p u b l i c a t i o n o f t h e R a d i o l o g i c a l S o c i e t y o f N o r t h A m e r i c a, Inc 1993;13:1001-1011;\ndiscussion 1012.\n5. O'Connor MA, Palaniappan M, Khan N, Bruce CE. Osteochondriti s dissecans of the knee in children. A comparison of mri and arthroscopic findings. The Jo urnal of bone and joint surgery. British volume 2002;84:258-262.\nosteochondritis dissecans of the knee: Appropriate mr imaging c riteria for instability.\nRadiology 2008;248:571-578. 7 . L o G H , H u n t e r D J , N e v i t t M , L y n c h J , M c A l i n d o n T E . S t r o n g a ssociation of mri meniscal\nderangement and bone marrow lesions in knee osteoarthritis: Dat a from the osteoarthritis\ninitiative. Osteoarthritis and cartilage / OARS, Osteoarthritis Research Society 2009;17:\n743-747. findings on knee mri in middle-aged and elderly persons. The Ne w England journal of\nmedicine 2008;359:1108-1115. condyle friction syndrome: Mr imaging in 42 patients. Skeletal radiology 2001;30:694-697.\nfriction in patients with isolated medial compartment osteoarth ritis of the knee. Skeletal\nradiology 2009;38:871-875. imaging techniques. Radiographics : a review publication of the Radiological Society of\nNorth America, Inc 1992;12:409-428.\nosteoarthritis: Relation of the kellgren and lawrence grade to a grade based on joint space\nnarrowing, and correlation with arthroscopic evidence of articu lar cartilage degeneration.\nArthritis and rheumatism 1991;34:1381-1386.\nradiographic grading scales of osteoarthritis of the tibiofemoral joint. AJR. American journal\nof roentgenology 2006;187:794-799.\nThe Journal of bone and joint surgery. British volume 1990;72:6 39-640.\nMr imaging: Effectiveness and costs at triage of patients with nonacute knee symptoms.\nRadiology 2007;242:85-93.\n16. McAlindon TE, Watt I, McCrae F, Goddard P, Dieppe PA. Magne tic resonance imaging in osteoarthritis of the knee: Corre lation with radiographic and s cintigraphic findings. Annals of the rheumatic diseases 1991;50:14-19.\nmagnetic resonance imaging. European Radiology;2:87-94.\nwith gross pathology using an experimental model. Journal of or thopaedic research :\nofficial publication of the Orthopaedic Research Society 1987;5 :164-172.\ngradient-echo water-fat separation for rapid assessment of cart ilage volume at 1.5 t:\nInitial experience. Radiology 2009;252:561-567.\nimaging of the knee: Preliminary results with a 3dft grass puls e sequence. AJR. American\njournal of roentgenology 1988;150:597-603.\n2 1 . K o n i g H , S a u t e r R , D e i m l i n g M , V o g t M . C a r t i l a g e d i s o r d e r s : Comparison of spin-echo,\nchess, and flash sequence mr images. Radiology 1987;164:753-758 .\nAmerica 1992;23:523-543. and magnetic resonance imaging for the diagnosis of chondromala cia patellae. The Journal\nof bone and joint surgery. American volume 2010;92:927-934\nand joint effusion are strongly and independently associated wi th weight-bearing pain in\nknee osteoarthritis: Data from t he osteoarthritis initiative. O steoarthritis and cartilage/\nOARS, Osteoarthritis Research Society 2009;17:1562-1569.\nof baker's cysts: Comparison with mr imaging. AJR. American jou rnal of roentgenology\n2001;176:373-380. KQ 4. 흉요추 부위의 척추 외상 환자에서 척추 손상을 진단하기 위한 첫번째 검사로 적절한 영상 검사는 무엇인가?\n권고 1. 흉요추 부위의 척추 외상 성인 환자에서 척추 손상을 진단하기 위한 첫번째 검사로는 조영증강을 하지 않은 흉요추 CT 검사(thoracic and lumbar spine CT without IV contras t)를 권고할 수 있다. (권고등급 B, 근거수준 Ⅱ) 근거요약 흉요추 부위의 척추 손상이 의심되는 성인환자의 영상진단에 대한 가이드라인은 검색을 통해 최종적으로 3 개의 가이드라인이 선정되었다(1, 2, 3). 이전 연구에서 다음과 같은 경우에는 흉요추 척추 손상이 의심되므로 영상검사를 시행토록 권하고 있다: 허리 통증 혹은 압통이 있는 경우, 흉요추 손상을 의심케 하는 국소부위 징후가 있는 경우, 신경학적 이상 소견이 있는 경우, 경추의 골절이 있는 경우, GCS (Glasgow coma scale) 이 15 점 미만인 경우, 중증 신전 손상 (major distracting injury)인 경우, 알코올 혹은 약물 중독 환자인 경우 (4-6). 흉요추 척추 손상에 대한 이전 연구에서 일반방사선검사에 비해 CT 가 정확하며 (7-14), 몇몇 연구들에 따르면 CT 에 비해 일반방사선검사는 흉요추 골절 진단의 민감도가 약 0.49-0.82, 특이도가 약 0.55-0 .93 으로 보고되었다(7, 8, 12, 15-23). 흉부 CT 나 복부 CT 검사 (chest-abdomen-pelv is CT)에서 촬영된 축상면 영상 (axial image) 을 재구성한 영상 (reformatted image)이 유용하다고 하였다(9 , 12, 14, 17,\n22-28). 또한 여러 군데의 척추 골절이 함께 동반되어 있는 경우가 흔하여 여러 연구에서 MDCT (multidetector CT) 가 첫번째 영상검사로 유용하다고 언급되었다(10-12, 14, 27-30). 흉요추 골절이 없는 불안정 인대 손상 (isolated unstable ligamentous injury) 는 매우 드물어, CT 검사에서 정상인 경우 추가적인 MRI 검사는 권하지 않는다(31-33). 척수 손상을 제외한 연부조직 손상에 대해서 MRI 와 비교하였을 때 CT 는 민감도 약 0-0.88, 특이도 0.94-1.0 을 나타냈다(34-37) 권고 고려사항 흉요추 손상을 평가하기 위해 MDCT 검사를 첫번째 진단검사로 사용하는 경우 일반방사선검사에 비해 진단의 정확도가 높은 대신 방사선 피폭의 위험성이 좀 더 크다. 있다. 만약 환자가 흉부 혹은 복부나 골반의 손상을 의심하여 해당 부위의 CT 검사를 시행하였다면 이를 재구성한 영상으로 추가 촬영 없이 흉요추 손상을 평가할 수 있다.\n2. 국내 수용성과 적용성 CT 는 국내의 대부분의 병원이 보유하고 있어 검사가 용이하며, 검사 시간이 짧고 조영제를 사용하지 않아도 되므로 금식 등 검사 전 특별한 준비 사항이 없다. 따라서 진료지침의 국내 수용성과 적용성은 평가결과 큰 무리가 없는 것으로 판단되었다.\n<표 8> 근골격 핵심질문 4 수용성과 적용성 평가결과 구분 평가항목 지침 A 지침 B 지침 C 수용성 인구 집단(유병률, 발생률 등)이 유사하다. 예 예 예 가치와 선호도가 유사하다. 예 예 예 권고로 인한 이득은 유사하다. 예 예 예 해당권고는 수용할 만하다. 예 예 예 적용성 해당 중재 및 장비는 이용가능하다. 예 예 예 필수적인 전문기술이 이용가능하다. 예 예 예 법률적/제도적 장벽이 없다. 예 예 예 해당권고는 적용할 만하다. 예 예 예 지침 A: ACR Appropriateness Criteria Myelopathy(2016) 지침 B: ACR Appropriateness Criteria; suspected spine trauma(2012) 지침 C: Spinal injury: assessment and initial management(2016) 척추 CT(조영증강 없음) 척추 MRI 0\n1. ACR Appropriateness Criteria Myelopathy\n2. ACR Appropriateness Criteria; suspected spine trauma\n3. Spinal injury: assessment and initial management",
+        "…(생략)"
+      ]
+    },
+    {
+      "heading": "진단 할 수 있으나 만성적인 재발성 탈구의 경우 MR 관절조영술이 가장 진단 정확도가 높은 것으로 알려져",
+      "level": 2,
+      "paragraphs": [
+        "있다(1, 7, 8, 16, 17). 비조영증강 MRI 검사의 관절와순 파열 진단 정확도를 관절내시경 소견과 비교한 연구에 의하면 민감도 88-98 %, 특이도 89.5-96 %, 정확도 94-95.7 %로 보고 되었다(18, 19). MR 관절조영술을 시행하면 관절와순 병변을 더 정확하게 진단 할 수 있지만 침습적 검사 방법이고 방사선 피폭이 있다는 점에서 선택적으로 시행하여야 한다(20-24).\n권고 고려사항 비외상성 급성 어깨 통증을 호소하는 환자의 상당수는 골병변이 없이 어깨 내부의 연부조직 손상을 보인다는 점에서 일차적인 검사는 MRI 검사이며 MRI 는 접근성이 낮고 고가인 단점이 있으나, 방사선 피폭이 없고,\n어깨 내부의 회전근개를 포함한 여러 구조물들을 한 번에 확인할 수 있다는 장점이 있다. 초음파 검사는 MRI 검사에 비하여 검사비 측면에서 경제적이므로 숙련된 의사가 시행할 경우 초음파 검사도 고려할 수 있다.\n어깨불안정성을 보이는 어깨 통증 환자에서 권고되는 일차 검사는 비조영증강 MRI 검사이나 관절 내부의 작은 구조물인 관절와순이나 인대 병변을 확인하는데 MR 관절조영술이 진단적으로 더 우수하다. 그러나 MR 관절조영술은 직접 환자의 관절 내로 주사해야 하는 침습적 검사 방법이고 방사선 피폭이 있다는 점에서 환자 에게 위해 할 수 있으므로 선택적으로 시행하여야 한다.\n2. 국내 수용성과 적용성 3 개 진료 가이드라인의 국내 수용성과 적용성을 평가한 결과 급성 어깨 통증 원인 진단을 위한 일차적 검사로써 자기공명영상의 유용성에 대해서는 대부분의 진료지침이 일치하였다. 그러나, 일반방사선검사와 초음파 검사에 대해서는 진료 가이드라인에 따라 다른 결론을 내리고 있었다. 국가별 검사 장비의 보급, 검사자 숙련도의 차이, 그리고 보험 적용 여부 및 검사로 인해 발생하는 의료비의 차이로 나타나는 현상으로 생각되고 이의 국내 수용성과 적용성은 평가결과 큰 무리가 없는 것으로 판단하였다.\n<표 10> 근골격 핵심질문 6 수용성과 적용성 평가결과 구분 평가항목 지침 A 지침 B 지침 C 수용성 인구 집단(유병률, 발생률 등)이 유사하다. 예 예 예 가치와 선호도가 유사하다. 예 예 예 권고로 인한 이득은 유사하다. 예 예 예 해당권고는 수용할 만하다. 예 예 예 적용성 해당 중재 및 장비는 이용가능하다. 예 예 예 필수적인 전문기술이 이용가능하다. 예 예 예 법률적/제도적 장벽이 없다. 예 예 예 해당권고는 적용할 만하다. 예 예 예 지침 A: Diagnostic Imaging Guideline for Musculoskeletal Complaint s in Adults-An Evidence-Based Approach-\nPart 2: Upper Extremity Disorders(2008)\n지침 B: Shoulder conditions diagnosis and treatment guideline(2013 ) 지침 C: JCR The Japanese Imaging Guideline(2013) 비조영 관절 MRI 0 MR 관절 조영술 (조영제 주입시 사용하는 투시 검사에 의한 방사선량)\n1. AE Bussi ères, C Perterson, JAM Taylor. Diagnostic Imaging Guideline for Musculoskeletal Complaints in Adults-An Evidence-Based Approach-Part 2: Upper E xtremity Disorders. J\n2. RCR Working Party. Making the Best Use of a Department of Cl inical Radiology: Guidelines for Doctors. 5th ed. London: Royal college of Radiologists; 200 3. Available from:\nhttp://www.rcr.ac.uk. Musculoskeletal Pain Guidelines Group. Evidence-based management of acute musculoskeletal\npain. Brisbane: Austrailian Acade mic Press; 2003. Available at: http://www.nhmrc.gov.au.\nselective use of plain radiographs in the initial evaluation of shoulder pain. J Rheumatol\n2000;27: 200-4. BMJ 2005;331:1124-8.\n6. DeBerardino TM. Shoulder impingement syndrome. [database on the internet]; emedicine, [updated: 2006, Jun 8; cited 2006 Oct 10]. Available from:www.e Medicine.com.\n7. C. National Guideline. Shoulder conditions diagnosis and treatment guideline. 2013. Available from: https://www.guideline.gov\n8. JRS, JCR. Japanese imaging guideline. 2013.\n9. de Jesus JO, Parker L, Frango s AJ, Nazarian LN. Accuracy of MRI, MR arthrography, and ultrasound in the diagnosis of rotator cuff tears: a meta-analy sis. AJR 2009;192: 1701- 1707.\nassessment of shoulder pain due to soft tissue disorders: a sys tematic review. Health\nTechnol Assess 2003;7:1-166. of US and MR arthrography with surgical correlation. Eur Radiol 2002;12:1211-7.\narthrography in onehundred-and-ninety consecutive cases. Acta R adiol 2005;46:858-65.\n13. Vlychou, M., Dailiana, Z., Fotiadou, A., Papanagiotou, M., Fezoulidis, I.V., and Malizos, K., Symptomatic partial rotator cuff tears: diagnostic performance of ultrasound and magnetic resonance imaging with surgical correlation. Acta Radiol, 2009. 50(1).\n14. Gazzola, S. and Bleakney, R.R., Current imaging of the rota tor cuff. Sports Med Arthrosc, 2011. 19(3): p. 300-9.\nshoulder function and general health associated with sixteen co mmon shoulder diagnoses:\na study of 2674 patients. J Shoulder Elbow Surg 2006;15:30-9.\nNorth Am 2002;40:235-49. lesions at MR arthrography of the shoulder. Clin Radiol 2006;61 :805-21.\ncases confirmed at arthroscopic surgery. Am J Sports Med 27: 20 8-213, 1999.\nthe shoulder. Radiology 200: 519-524, 1996.\n20. Fallahi, F., Green, N., Gadde, S., Jeavons, L., Armstrong, P., and Jonker, L. Indirect magnetic resonance arthrography o f the shoulder; a reliable dia gnostic tool for investigation of suspected labral pathology. Skeletal Radiol, 2 013. 42(9): p. 1225-33.\n21. Magee, T., Williams, D., and Mani, N. Shoulder MR arthrogra phy: which patient group benefits most? AJR Am J Roentgenol, 2004. 183(4): p. 969-74.\n22. Jee, W.H., McCauley, T.R., Katz, L.D., Matheny, J.M., Ruwe, P.A., and Daigneault, J.P. Superior labral anterior posterior (SLAP) lesions of the glenoi d labrum: reliability and accuracy of MR arthrography for diagnosis. Radiology, 2001. 218 (1): p. 127-32.\n23. Phillips, J.C., Cook, C., Beaty, S., Kissenberth, M.J., Sif fri, P., and Hawkins, R.J. Validity of noncontrast magnetic resonance imaging in diagnosing superio r labrum anteriorposterior tears. J Shoulder Elbow Surg, 2013. 22(1): p. 3-8.\n24. Amin, M.F. and Youssef, A.O. The diagnostic value of magneti c resonance arthrography of the shoulder in detection and grading of SLAP lesions: compa rison with arthroscopic findings. Eur J Radiol, 2012. 81(9): p. 2343-7.\nKQ 7. 적신호 증후가 없는 비외상성 요통을 주소로 내원한 성인 환자에게 일차적으로 영상 검사가 필요한가?\n권고 1. 급성 비외상성 요통의 증상 기간이 6 주 이내이고 적신호 증후가 없는 환자에서 일차적으로 보존적 치료를 하고 개별적인 의료상황에서의 진료의사의 판단에 따라 X-ray 검사를 고려할 수 있다.\n(권고등급 B, 근거수준 Ⅲ) 근거요약 적신호 증후가 없는 비외상성 요통을 주소로 내원한 성인 환자에서 일차적인 영상 검사의 필요성을 규명하기\n위한 적절한 영상 진단에 대한 가이드라인은 검색 후 2 개의 진료지침이 선택되었다(1,2). 검색된 가이드라인에 따르면 6 주 미만 기간의 급성 비외상성 요통과 적신호 증상이 없는 경우 영상 검사는 임상적 이득이 없으며 적신호 증후가 없는 만성 요통 환자에서도 일차적으로 보존적 치료를 하고 무분별한 영상 검사는 권고하지 않는다(3, 4). 여기서 적신호 증후라 함은 마미증후군, 암, 골절, 또는 감염과 같은 심각한 기저 질환을 의심 할 수 있는 상황으로 다음과 같다. 암 과거력, 설명되지 않는 체중 감소, 면역억제상태, 요로 감염, 정맥내 투여 약제 복용, 만성적인 스테로이드제 복용, 보존적 치료로 호전되지 않는 요통, 심각한 외상력, 골다공증이 의심되거나 고령의 환자에서 비교적 가벼운 낙상이나 무거운 짐을 들었던 과거력, 급성 요폐색, 급성 범람요실금,\n항문조임근 긴장 소실, 변실금, 안장 무감각, 전반적이거나 진행하는 하지 무력감 등이다. 증상 발현 기간과 관련하여 여러 가지 정의가 있으나 이 진료지침에서는 6 주 내에 증상이 호전되는 경우를 급성, 6 주에서 12 주 내의 경우 아급성, 12 주 이상 증상이 호전되지 않는 경우를 만성으로 분류하였다.\n여러 연구에서 일상적인 영상 검사는 임상적 이득이 없다는 연구 결과들이 보고되었다. 대부분의 디스크 탈출증은 증상이 발생한지 8 주 내에 재흡수되거나 퇴행한다(5). 요통이 발생하기 전에 시행한 요추 영상 검사 에서 비정상 소견을 보이는 환자들 중, 84 % 환자들은 증상이 발생한 후에도 영상 소견이 변화 없거나 호전 되었다. 이와 더불어 요추 MRI, CT, 척수조영술등에서 비특이적인 요추 디스크 병변이 무증상 환자에서도 빈번히 관찰되었다(4). 최근 33 개의 연구 논문을 체계적 문헌고찰한 결과 무증상 환자에서 연령이 증가할수록 퇴행성 척추 병변의 유병률이 증가함을 보였다. 예를 들어, 디스크 돌출증 유병률은 무증상 환자에서 20 세에 29 %에서 80 세에 43 %로 증가하였다(5).\n비특이적인 요통을 호소하는 환자에서 일상적인 요추 X-ray 검사와 환자의 임상경과 호전과의 연관성에 관한 근거는 없다(8-10). 일상적인 요추 X-ray 검사에 의해 환자들이 불필요한 방사선에 노출되는 것을 지양 해야 한다. 이는 특별히 젊은 여성에서 더욱 문제가 되는데 2 개의 평면 영상을 포함하는 1 회의 요추 X-ray 검사에서 발생하는 생식선에 노출되는 방사선 조사량은 1 년 이상 매일 촬영한 흉부 X-ray 검사에서 발생하는 방사선 조사량과 동일하다고 알려져 있다(11). CT 또는 MRI 와 같은 최신영상검사라도 일상적으로 시행하는 것은 환자의 임상경과 호전과 관계 없으며(12) 많은 X-ray 검사가 환자에게 불필요한 추가적인 시술을 야기한다\n(3, 13). 요추 X-ray 검사는 척추 압박골절의 가능성이 있는 골다공증이나 스테로이드제 복용력이 있는 선택된 고위험군의 환자에서 일차 검사로 추천된다(14). 환자의 증상이 신경근병증이나 척추관협착증을 시사하지 않고 1-2 개월 이상의 표준치료에 반응하지 않을 경우, 적절한 근거 기반 영상 검사 가이드라인은 알려진 바가 없으나 요추 X-ray 검사가 초기 영상 검사로 합리적인 선택일 수 있겠다(2). 그러나 유관학회의 임상전문가의 델파이 기법에 의거한 권고문 동의정도와 공개발표회를 통한 임상전문가, 환자, 소비자단체, 이해관계자의 의견을 수렴한 결과 외국의 진료환경과 다른 국내의 의료환경에서 x-선 검사를 포함한 영",
+        "…(생략)"
+      ]
+    }
+  ],
+  "references_external": [],
+  "_raw": {
+    "sections": [
+      {
+        "heading": "본문",
+        "level": 2,
+        "paragraphs": [
+          "영상진단 정당성 가이드라인\n발 행 년 월 : 2019년 10월\n발 행 인 : 정 은 경\n편집위원장 : 박 옥\n질병관리본부 질병예방센터 의료방사선과 : 이현구, 이정열, 이병영, 이정은,\n박요균, 길종원, 김현지A, 송승기,\n임광래, 김재호\n발 행 처 : 질병관리본부\n전화 (043) 719-7511~18, 7520~22, 7529\nFAX (043) 719-7519\n대한영상의학회(연구책임자: 백정환, 정승은, 용환석)\n한국보건의료연구원(연구책임자: 최미영)\n임상의가 의료방사선 피폭을 수반하는 임상영상을 의뢰할 경우에 정당성을 확보하여 불필요한 환자 피폭\n저감을 위해 노력하고자, 질병관리본부에서 대한영상의학회 및 한국보건의료연구원과 개발하여 본 지침을 제공\n하고 있습니다. 본 지침은 임상영상 검사 및 시술에 대한 의사의 의뢰 또는 임상적 결정을 돕기 위해 2017년에\n1판이 개발되었습니다.\n본 지침이 발간시점에 근거로 입증된 영상검사 또는 시술을 권장할 지라도, 환자 개개인의 상황에 따른 의료인의\n판단을 완전히 대신할 수 없음을 알려드립니다.\n저작권\n본 지침은 관련 의료인 및 의료종사자면 누구나 자유롭게 공유 가능하며, 각 의료기관의 여건에 맞게 적용될\n수 있습니다. 다만, 전재, 복제, 수정 시 질병관리본부의 사전승인을 받으시기 바랍니다.\n본 지침의 전자파일은 질병관리본부 홈페이지(http://www.cdc.go.kr) 내 ‘정책정보 → 의료방사선 안전관리\n→ 의료방사선게시판 → 교육 및 가이드라인’에서 열람하거나 내려받으실 수 있습니다.\nCopyright (C) 2019\nKorea Centers for Disease Control and Prevention (KCDC)\nthe Korean Society of Radiology (KSR)\n대한의학회 진료지침 인정 제 2016-1802 호, 2016년 12월 14일(2016)\n제 2018-1802 호, 2018년 3월 13일(2017)\n제 2019-1804 호, 2019년 9월 10일(2018)\n1st Edition, 2019\n발 행 인 정 은 경 ( 질 병 관 리 본 부 )\n연구책임자 정 승 은, 용 환 석 (대한영상의학회)\n발간 목적\n연구책임자\n2016년 최미영 한국보건의료연구원 2017년 정승은 가톨릭대학교 서울성모병원\n백정환 울산대학교 서울아산병원 2018년 용환석 고려대학교 구로병원\n지침개발위원(가나다순)\n갑상선 김여군 분당서울대학교병원 소아 박지은 경희대학교병원\n나동규 휴먼영상의학센터 어 홍 성균관대학교 삼성서울병원\n윤인영 성균관대학교 강북삼성병원 유영진 분당서울대학교병원\n윤정현 연세대학교 신촌세브란스병원 이소미 칠곡경북대학교병원\n임현경 순천향대학교병원 정아영 울산대학교 서울아산병원\n최영준 울산대학교 서울아산병원 조연진 서울대학교 어린이병원\n하은주 아주대학교병원 천정은 서울대학교병원\n근골격 강유선 분당서울대학교병원 황재연 양산부산대학교병원\n김나라 건국대학교병원 신경두경부 김수진 서울대학교 강남건진센터\n류혜진 서울대학교병원 김은희 국립중앙의료원\n안경식 고려대학교 안암병원 문원진 건국대학교병원\n이근영 중앙대학교병원 백성현 연세대학교 신촌세브란스병원\n이승훈 한양대학교병원 신나영 이화여자대학교 목동병원\n진 욱 강동경희대학교병원 오세원 순천향대학교 천안병원\n황지영 이화여자대학교 목동병원 장진희 가톨릭대학교 서울성모병원\n복부 강태욱 성균관대학교 삼성서울병원 정조성 순천향대학교 천안병원\n박양신 고려대학교 구로병원 최치훈 충북대학교병원\n신청일 서울대학교병원 심장 김여군 분당서울대학교병원\n임상혁 한양대학교 구리병원 김정아 인제대학교 일산백병원\n정승은 가톨릭대학교 서울성모병원 박철환 연세대학교 강남세브란스병원\n조은석 연세대학교 강남세브란스병원 백경민 가톨릭대학교 서울성모병원\n최상현 울산대학교 서울아산병원 용환석 고려대학교 구로병원\n최준일 가톨릭대학교 서울성모병원 임동진 연세대학교 신촌세브란스병원\n하홍일 한림대학교 성심병원 홍수진 한양대학교 구리병원\n허보윤 국립암센터 홍유진 연세대학교 신촌세브란스병원\n비뇨생식기 나성은 가톨릭대학교 서울성모병원 유방 고경란 국립암센터\n박성윤 연세대학교 신촌세브란스병원 김민정 연세대학교 신촌세브란스병원\n박정재 성균관대학교 삼성서울병원 박창숙 가톨릭대학교 인천성모병원\n심영섭 가천대학교 길병원 윤정현 연세대학교 신촌세브란스병원\n이명석 서울대학교병원 이 안 서울대학교병원\n정성일 건국대학교병원 장정민 서울대학교병원\n지침개발위원(가나다순, 계속)\n유방 차주희 울산대학교 서울아산병원 흉부 김채리 고려대학교 안산병원\n최나미 건국대학교병원 신경민 칠곡경북대학교병원\n황지영 한림대학교 강남성심병원 심성신 이화여자대학교 목동병원\n인터벤션 이웅희 순천향대학교 천안병원 이계호 단국대학교병원\n전용선 인하대학교병원 이현주 울산대학교 서울아산병원\n조성범 고려대학교 안암병원 정정임 가톨릭대학교 서울성모병원\n허세범 서울대학교병원 차윤기 동국대학교 일산병원\n치과 김경아 전북대학교 치과병원 황성호 고려대학교 안암병원\n김은경 단국대학교 치과병원 지침개발 김민정 한국보건의료연구원\n김조은 서울대학교 치과병원 김지민 한국보건의료연구원\n안서영 경북대학교 치의학전문대학원\n영상치의학교실\n도경현 울산대학교 서울아산병원\n마현경 대한영상의학회\n이병도 원광대학교 치과병원 백정환 울산대학교 서울아산병원\n이삼선 서울대학교 치과병원 성민호 한국보건의료연구원\n이채나 서울대학교 치과병원 신승수 아주대학교병원\n최항문 강릉원주대학교 치과병원 용환석 고려대학교 구로병원\n한상선 연세대학교 치과대학병원 이 민 한국보건의료연구원\n한원정 단국대학교 치과병원 이진이 한국보건의료연구원\n핵의학 전태주 연세대학교 강남세브란스병원 정승은 가톨릭대학교 서울성모병원\n천기정 서울대학교병원 정우경 성균관대학교 삼성서울병원\n흉부 강미진 인제대학교 상계백병원 조애정 한국보건의료연구원\n김성수 충남대학교병원 조창희 대한영상의학회\n김윤경 가천대학교 길병원 최미영 한국보건의료연구원\n김정임 강동경희대학교병원 최솔지 한국보건의료연구원\n김진환 충남대학교병원 최진아 한국보건의료연구원\n자문위원(가나다순)\n대한갑상선두경부외과학회 대한비뇨기과학회\n이호준 인제대학교 해운대백병원 여정균 인제대학교 서울백병원\n대한갑상선영상의학회 정병창 성균관대학교 삼성서울병원\n성진용 대림성모병원 정창욱 서울대학교병원\n대한갑상선학회 대한산부인과학회\n김태용 울산대학교 서울아산병원 김민정 가톨릭대학교 부천성모병원\n박원서 경희대학교 의과대학 윤주희 가톨릭대학교 성빈센트병원\n성태연 울산대학교 서울아산병원 최영식 연세대학교 신촌세브란스병원\n신동엽 연세대학교 의과대학 대한소아영상의학회\n대한검진의학회 최영훈 서울대학교병원\n석을혜 스마일 영상의학과 대한소아응급의학회\n홍주희 대한검진의학회 강영준 제주대학교병원\n대한결핵 및 호흡기학회 이정용 울산대학교 서울아산병원\n송진우 울산대학교 서울아산병원 이진희 분당서울대학교병원\n심윤수 한림대학교 강남성심병원 대한소아이비인후과학회\n안진영 충북대학교병원 김수환 가톨릭대학교 서울성모병원\n대한교정학회 대한소아정형외과학회\n안석준 서울대학교 치과병원 신용운 인제대학교 상계백병원\n대한구강악안면외과학회 대한소아치과학회\n한세진 단국대학교 치과대학 김영재 서울대학교 치과병원\n대한근골격영상의학회 안석준 서울대학교 치과병원\n이승훈 한양대학교병원 양연미 전북대학교 치과병원\n대한내분비학회 대한소화기학회\n김정희 서울대학교병원 김병욱 가톨릭대학교 인천성모병원\n박영주 서울대학교병원 신운건 한림대학교 강동성심병원\n황유철 강동경희대학교병원 조영석 가톨릭대학교 서울성모병원\n대한뇌졸중학회 대한신경과학회\n김영서 한양대학교병원 김병건 을지대학교 노원을지병원\n대한마취통증의학회 박건우 고려대학교 안암병원\n신화용 중앙대학교병원 대한신경두경부영상의학회\n여진석 칠곡경북대학교병원 이호준 인제대학교 해운대백병원\n대한비과학회 대한신경외과학회\n김태훈 고려대학교 안암병원 김태곤 차의과학대학교 분당차병원\n박정율 고려대학교 안암병원\n자문위원(가나다순, 계속)\n대한심장학회 대한재활의학회\n나진오 고려대학교 구로병원 범재원 중앙대학교병원\n윤연이 분당서울대학교병원 최경효 울산대학교 서울아산병원\n정우영 서울대학교 의과대학 대한정형외과학회\n정욱진 가천대학교 인천길병원 김형민 서울대학교병원\n대한심장혈관영상의학회 정비오 경희대학교병원\n강은주 동아대학교병원 천용민 연세대학교 신촌세브란스병원\n추기석 양산부산대학교병원 한혁수 서울대학교병원\n대한안면통증구강내과학회 대한척추신경외과학회\n고홍섭 서울대학교 치과병원 오재근 한림대학교 평촌성심병원\n임현대 원광대학교 치과병원 현승재 분당서울대학교병원\n대한외과학회 대한척추외과학회\n강원경 가톨릭대학교 여의도성모병원 김동준 이화여자대학교 목동병원\n김재홍 더더블유외과 서준영 제주대학교병원\n김준호 김준호 유외과 대한치과근관치료학회\n노혜원 바른유외과 김현철 부산대학교 치과병원\n박희붕 박희붕 외과 대한치과보존학회\n엄태익 하이유 외과 송민주 단국대학교 치과병원\n이동석 분홍빛으로병원 이인복 서울대학교 치과병원\n천재희 연세대학교 신촌세브란스병원 대한치주과학회\n최성일 강동경희대학교병원 양승민 성균관대학교 삼성서울병원\n대한유방암학회 대한통증의학회\n민준원 단국대학교병원 최종범 아주대학교병원\n이종원 울산대학교 서울아산병원 대한폐암학회\n장정민 서울대학교병원 김희정 건국대학교병원\n허민희 제일병원 장윤수 연세대학교 신촌세브란스병원\n대한유방영상의학회 대한핵의학회\n이수현 서울대학교병원 김용일 울산대학교 서울아산병원\n대한응급의학회 오주현 가톨릭대학교 서울성모병원\n하영록 분당제생병원 최준영 성균관대학교 삼성서울병원\n대한이비인후과학회\n송재준 고려대학교 구로병원\n자문위원(가나다순, 계속)\n분야별: 갑상선 분야별: 소아\n서상일 고려대학교 구로병원 이창희 고려대학교 구로병원\n유인선 고려대학교 구로병원 분야별: 신경두경부\n분야별: 근골격 정혜나 고려대학교 구로병원\n홍석주 고려대학교 구로병원 채수영 고려대학교 구로병원\n분야별: 방법론 분야별: 심장\n김수영 한림대학교 강동성심병원 김영진 연세대학교 신촌세브란스병원\n신승수 아주대학교병원 분야별: 심장, 흉부\n분야별: 복부 신성호 을지대학교 을지병원\n이현지 고려대학교 구로병원 최세훈 울산대학교 서울아산병원\n최재웅 고려대학교 구로병원 분야별: 유방\n분야별: 비뇨기계 신혜선 고려대학교 구로병원\n박민구 인제대학교 서울백병원 분야별: 치과\n이승환 연세대학교 강남세브란스병원 안석준 서울대학교 치과병원\n분야별: 비뇨생식기 분야별: 핵의학\n김경아 고려대학교 구로병원 어재선 고려대학교 구로병원\n이종미 고려대학교 구로병원 이은성 고려대학교 구로병원\n분야별: 비뇨, 신경두경부\n양정인 아주대학교병원\n서문\n1 . 배 경 ······································································································································ i\n2 . 근 거 수 준 및 권 고 등 급 설 정 ································································································ i i\n2 . 1 . 방 사 선 량 평 가 및 표 기 ······························································································· i i i\n분과별 권고문 요약 및 권고문\n1 . 갑 상 선 분 과 ························································································································ 1\n2 . 근 골 격 분 과 ······················································································································ 31\n3 . 복 부 분 과 ························································································································· 7 8\n4. 비뇨 ･생 식 기 분 과 ··········································································································· 1 2 6\n5 . 소 아 분 과 ······················································································································· 157\n6 . 신 경 두 경 부 분 과 ············································································································· 2 0 0\n7 . 심 장 분 과 ························································································································· 2 3 6\n8 . 유 방 분 과 ······················································································································· 278\n9 . 인 터 벤 션 분 과 ················································································································ 3 3 1\n1 0 . 치 과 분 과 ····················································································································· 343\n1 1 . 핵 의 학 분 과 ················································································································· 3 90\n1 2 . 흉 부 분 과 ····················································································································· 398\n목차",
+          "서문\n영상진단 정당성\n가이드라인"
+        ]
+      },
+      {
+        "heading": "배경1",
+        "level": 2,
+        "paragraphs": [
+          "의료방사선은 건강상의 유익한 목적을 위하여 인위적인 전리방사선을 의료분야에서 사용하는 것으로 의료적\n진단이나 치료, 건강검진 프로그램 등에서 사용되고 있고 현대 의료에서 중요성과 활용 범위는 점차 증대되고\n있다. 이에 불필요한 의료방사선 노출을 줄이고 적절하고 안전한 사용을 위하여, 국제원자력기구\n(International Atomic Energy Agency, 이하 IAEA), 국제방사선방어위원회(Inter national Commission\non Radiological Protection, 이하 ICRP) 등의 주요 국제 방사선 관리 기구와 전문가 단체 에서는 정당화와\n최적화 원칙을 준수할 것을 제안했다(International Basic Safety Standard, 2014).\n내용\n정당화 원칙 방사선 피폭상황의 변화를 초래하는 모든 결정은 해로움보다 이로움이 더 커야 함.\n반드시 필요한 검사만을 실시해야 함.\n최적화 원칙\n피폭 발생 가능성, 피폭자 수 및 개인선량 크기는 경제적, 사회적 인자를 고려하여\n합리적으로 달성할 수 있는 범위에서 낮게 유지되어야 함, 검사 수행 시 가능한 합리적인\n수준에서 최대한 방사선을 적게 사용해야 함.\n<표 1> 의료방사선 안전관리 원칙\n지난 20년에 걸쳐 최적화 개념을 발전시키고 강화하기 위한 많은 일들이 성공적으로 이루어졌으나, 정당화\n개념은 문제로 인식되지 않아 상대적으로 적은 노력을 기울였다. 정당화 원칙은 최적화 원칙 이전에 먼저 고려\n되어야 하며 의료피폭에서 불필요한 방사선 피폭 여부를 결정하는 중요한 단계이다. 하지만, 전문가의 판단이\n작용하는 영역으로 임상 전문가의 의료행위에 대한 자율권의 문제와 규제기관의 실질적인 개입이 상충할 수\n있는 부분으로 최적화 대비 현실적으로 구현하기 어려우며 영상의학 분야만의 노력으로는 달성하기 어려운\n영역이다.\n정당화 원칙의 액션 플랜(3As)에는 의료방사선 피폭의 위험성 인지(awareness), 검사나 시술의 적정성\n(appropriateness) 확보, 감사(audit)가 포함된다. 위험성 인지를 높이기 위해서 전문가 교육 및 훈련, 환자에게\n정보 제공, 사전 동의(informed consent) 등이 이루어져야 하며 적정성 확보를 위해 임상 의뢰/결정 지원\n지침 개발 및 적용이 필요하다. 또한, 정당화 이행에 대한 임상적 감사(clinical audit)가 실시되어야 한다.\n질병관리본부는 의료환경에서 정당화 원칙이 확보될 수 있는 기반을 마련하고자, ‘영상진단 정당성 가이드\n라인’을 마련하는 정책연구를 ‘17년부터 수행하였으며, 한국보건의료연구원과 대한영상의학회에서 실시한\n’16년 연구결과를 포함하여 12개 분과에 걸쳐 105개 핵심질문과 202개 권고문을 설정하였다.\ni\n근거수준 및 권고등급 설정2\n본 진료지침에서는 기존 주요 지침(ACR, RCR, 일본 임상영상가이드라인 등) 및 GRADE (the Gradi ng\nof Recommendations, Assessment, Development and Evaluation) 방법론을 검토한 후 자체 근거수준\n및 권고등급 결정 체계를 마련하였다.\n국외 지침의 근거수준과 권고등급 체계를 검토한 결과 본 연구에서는 다음과 같이 결정하였다. 근거수준은\n문헌별로는 연구 설계와 각 연구별 비뚤림 위험을 고려하고, 핵심질문별 종합 근거수준을 결정하기로 하였다.\n권고등급은 근거수준과 이득(benefit) 및 위해(harm), 그리고 국내의 수용성 및 적용성을 고려하여 권고의\n강도와 방향성을 최종 결정하였다.\n문헌별 근거수준 종합 근거수준(핵심질문별)\nKCIG 내용 등급 의미\n1\n아래의 3가지를 조건을 모두 만족하는\n연구"
+        ]
+      },
+      {
+        "heading": "Good reference standard",
+        "level": 2,
+        "paragraphs": [
+          "2) Consecutive patients study"
+        ]
+      },
+      {
+        "heading": "Blind interpretation",
+        "level": 2,
+        "paragraphs": [
+          "Level 1 수준의 체계적 문헌고찰\n중재/참고표준 검사를 적용하여 결과를\n비교관찰한 무작위임상시험연구, 단면코호트\n연구\nⅠ\n(높음)\n적절한 연구 설계 및 비뚤림 위험이 낮은\n연구로부터 추정된 결과이다.\n2\n아래의 2가지 조건을 만족하는 연구"
+        ]
+      },
+      {
+        "heading": "Good reference standard",
+        "level": 2,
+        "paragraphs": [
+          "2) Consecutive patients study 또는\nBlind interpretation\nLevel 2 수준의 체계적 문헌고찰\n중재/참고표준 검사를 적용하여 결과를\n비교관찰한 비교연구(전향적 코호트, 후향적\n코호트, Quasi-RCT)\nⅡ\n(중등도)\n적절한 연구 설계 및 비뚤림 위험이\n중등도인 연구들로부터 추정된 결과이다.\n3 Without consistently applied reference\nstandards\nⅢ\n(낮음)\n연구 설계가 부적절하거나, 비뚤림 위험이\n높은 연구들로부터 추정된 결과이다.\n4\nCase-control study\nPoor or non-independent reference\nstandard\nⅣ\n(매우낮음)\n연구 설계가 부적절하거나 비뚤림 위험이\n높은 연구들로부터 추정된 결과이다.\n5 Expert opinion\n[그림 1] 영상진단 정당성 가이드라인의 근거수준\nii\n고려요인 내 용"
+        ]
+      },
+      {
+        "heading": "근거수준",
+        "level": 2,
+        "paragraphs": [
+          "(level of evidence)\n∙ 핵심질문 별로 종합적인 근거수준(4단계)을 내림\n- 높음(I), 중등도(II), 낮음(III),매우 낮음 (IV)"
+        ]
+      },
+      {
+        "heading": "이득(benefit)",
+        "level": 2,
+        "paragraphs": [
+          "∙ 진단정확성\n∙ 임상적 유효성\n- 임상적 예후에 미치는 긍정적인 영향 : 치료효과, 치료방향의 변화 등\n- 불필요한 자원 이용의 감소 : 재원일수 감소, 침습적인 수술 또는 시술(검사)의\n감소, 인력/비용/시설 이용 등의 감소 등\n∙ 환자 만족도 증가, 삶의 질 향상 등에 대한 근거가 있는 경우"
+        ]
+      },
+      {
+        "heading": "위해(harm)",
+        "level": 2,
+        "paragraphs": [
+          "∙ 방사선량 : 무증상, 소아, 임산부 등 고려가 필요한 대상 집단의 경우만 고려함\n∙ 검사(시술) 조영제 관련 부작용\n∙ 침습적인 검사(시술)의 경우 합병증, 부작용 등\n∙ 자원이용 증가\n- 불필요한 자원 이용의 증가 등에 대한 근거가 있는 경우\n∙ 환자 만족도 또는 삶의 질 감소 등에 대한 근거가 있는 경우\n<표 2> 영상진단 정당성 가이드라인의 권고 고려 요인\n등급 내용 의미\nA 시행하는 것을 권고함 해당 중재(검사)는 원하는 효과에 대한 충분한 근거가 있어 시행할 것을"
+        ]
+      },
+      {
+        "heading": "권고함",
+        "level": 2,
+        "paragraphs": [
+          "B (조건부)\n시행하는 것을 권고함\n해당 중재(검사)의 원하는 효과에 대한 근거는 중등도와 충분한 사이임.\n중재(검사)를 선택적으로 제공하거나, 전문가 판단에 따라 특정개인에게\n시행할 것을 권고함\nC 시행하지 않는 것을 권고함 해당 중재(검사)의 원하지 않는 효과에 대한 충분한 근거가 있어, 시행\n하는 것을 권고하지 않음(시행하지 않는 것을 권고함)\nI 권고 없음\n(no recommendation)\n해당중재(검사)의 효과가 있다거나 없다는 것에 대한 근거는 불충분하고,\n효과에 대한 추가적인 연구가 필요함.\n- 해당중재(검사)의 효과에 대한 확신도가 매우 낮아 권고등급 결정\n자체가 의미 없다고 판단되는 경우\n<표 3> 영상진단 정당성 가이드라인의 권고등급 체계"
+        ]
+      },
+      {
+        "heading": "방사선량 평가에 대한 개요",
+        "level": 2,
+        "paragraphs": [
+          "다양한 영상검사의 다양한 방사선량에 대한 상대적 수준(Relative Radiation Level, RRL)이 여러 지침에서\n사용되고 있다. RLL은 유효선량을 기반으로 정리하였으며 유효선량은 한 영상검사와 관련한 인구 전체의 추정\n방사선 위험도를 나타내는 양으로 mSv의 단위를 사용한다. 하지만 이는 나이와 성별에 따른 다른 위험도를\n반영하지는 않았다. American College of Radiology의 ACR Appropriateness C riteriaⓇ, Royal\nCollege of Radiologists. iRefer 7th edition, 서호주의 Diagnostic imaging pathways의 내용과 최근의\niii\n문헌들을 검토하여 영상진단 정당성 가이드라인에서 사용한 방사선량의 상대적 수준을 나타내었으며, 특히\n우리나라에서 실시한 선량조사 결과를 반영하여 개발하였다."
+        ]
+      },
+      {
+        "heading": "방사선량 정보의 표기",
+        "level": 2,
+        "paragraphs": [
+          "개발된 근거기반 영상의학검사 진료지침에 사용된 방사선량의 상대적 수준과 예시는 아래의 표와 같다. 본\n연구에서는 각 권고문에서 권고 고려사항 중 방사선량 항목에 권고에서 언급된 임상영상 검사별로 검사명과\n해당되는 선량을 기호를 사용하여 알기 쉽게 표기하였다.\n기호\n방사선량의 상대적 수준\n(Relative Radiation\nLevel, RRL)\n검사(중재) 예시\n0 0 초음파 검사, 자기공명영상검사(MRI)\n< 1 mSv 흉부 X선검사, 일반촬영검사, 유방촬영검사\n1~5 mSv 요로조영검사(IVU), 상부위장관검사(UGIS), 저선량\n흉부 CT(LDCT), 두부 CT, 뇌혈관조영 CT\n5~10 mSv 흉부 CT, 복부 CT, 관상동맥 CT\n> 10 mSv 복부 3중시기 CT(3 Phase dynamic CT)\n<표 4> 방사선량의 상대적 수준과 예시\niv\n2\n근골격 분과\n영상진단 정당성\n가이드라인"
+        ]
+      },
+      {
+        "heading": "권고문 요약",
+        "level": 2,
+        "paragraphs": [
+          "번호 핵심질문 권고문 권고\n등급\n근거\n수준\n방사선량\nKQ 1\n천장골 주변의 통증을 호소하며 병원에 처음 내원한\n성인에서 혈청음성 척추관절염(또는 혈청음성 척추관절\n병증) 진단을 위한 적절한 영상검사는 무엇인가?\n권고 1-1. 척추관절염의 조기 진단을 위해서, 일반방사선검사\n에서 명백한 천장관절염이 있을 경우 추가적인\n영상검사는 권고하지 않는다.\nC Ⅱ 일반방사선검사\n권고 1-2. 일반방사선검사에서 소견이 정상이거나 모호한\n경우, 천장관절과 척추의 염증성 변화를 발견하기\n위해서는 MRI를 가장 적절한 검사로 권고한다.\nA Ⅱ MRI 0\n권고 1-3. CT는 천장관절의 구조적 변화를 발견하기에 민감한\n도구이지만 방사선 노출의 위험성을 고려할 것을\n권고한다.\nB Ⅱ 골반 CT\nKQ 2 만져지는 연부조직 종괴를 주호소로 내원한 성인에서\n연부조직 종양진단을 위한 적절한 영상검사는 무엇인가?\n권고 1-1. 만져지는 연부조직 종괴를 주소로 내원한 성인\n에서 연부조직 종양진단을 위한 첫 번째 영상\n검사로는 일반방사선검사를 권고한다.\nA Ⅱ 일반방사선검사\n권고 1-2. 만약 임상소견에서 해당 종괴가 단순 지방종\n(lipoma)이나 결정종(ganglion)이 의심되는 상황\n이라면 첫 번째 영상 검사로 초음파 검사를 고려할\n수 있다.\nB Ⅱ 초음파검사 0\n권고 1-3. 일반방사선검사만으로 정확한 진단에 이르기 어려운\n경우, 추가검사로 MRI을 권고한다. A Ⅱ MRI 0\nKQ 3 비외상성 무릎 통증을 호소하는 어른 환자에서 통증의\n원인을 규명하기 위한 적절한 영상검사는 무엇인가?\n권고 1. 비외상성 무릎 통증을 호소하는 성인 환자에서 일반\n방사선검사에서 이상소견이 없을 경우 통증의 원인을\n규명하기 위한 다음 영상 검사로 MRI를 권고한다.\nB Ⅱ MRI 0\n번호 핵심질문 권고문 권고\n등급\n근거\n수준\n방사선량\nKQ 4 흉요추 부위의 척추 외상 환자에서 척추 손상을 진단\n하기 위한 첫번째 검사로 적절한 영상검사는 무엇인가?\n권고 1. 흉요추 부위의 척추 외상 성인 환자에서 척추 손상을"
+        ]
+      },
+      {
+        "heading": "진단하기 위한 첫번째 검사로는 조영증강을 하지 않은",
+        "level": 2,
+        "paragraphs": [
+          "흉요추 CT 검사(thoracic and lumbar spine CT\nwithout IV contrast)를 권고할 수 있다.\nB Ⅱ\n척추 CT\n(조영증강\n없음)\nKQ 5\n무릎 외상 후에 무릎 통증을 주소로 내원한 성인 환자\n에서 통증의 원인을 규명하기 위한 적절한 영상검사는\n무엇인가?\n권고 1-1. 외상 후 무릎 통증을 주소로 내원한 성인 환자\n에서, 4보 이상 보행이 불가한 경우, 비골두나\n슬개골에 국소 압통이 있는 경우, 무릎을 90도\n이상 굽힐 수 없는 경우 중 어느 한가지라도 해당\n되는 경우, 첫 번째 검사로 일반방사선검사를\n권고할 수 있다.\nB Ⅱ 일반\n방사선검사\n권고 1-2. 외상 후 무릎 통증을 주소로 내원하여 무릎의\n내이상(internal derangement of knee)이 의심\n되는 성인에서 시행한 일반방사선검사에서 특이\n소견이 없을 때, 다음 영상 검사로 MRI를 권고\n할 수 있다.\nB Ⅱ 슬관절 MRI 0\nKQ 6 급성 어깨 통증을 호소하는 성인에서 통증의 원인을\n규명하기 위한 적절한 영상 검사는 무엇인가?\n권고 1-1. 4주 미만의 비외상성 급성 어깨 통증을 주소로\n내원한 성인에서 석회성 건염의 가능성이 없는\n경우 첫번째 검사로 일반방사선검사는 권고하지\n않는다.\nC Ⅱ 일반\n방사선검사\n권고 1-2. 비외상성 어깨 통증이 4주 이상 지속되거나 수술적"
+        ]
+      },
+      {
+        "heading": "치료가 필요한 회전근개 손상(rotator cuff tear)",
+        "level": 2,
+        "paragraphs": [
+          "이 의심되는 성인 환자에서 첫번째 검사로 비조영\n증강 MRI 검사를 권고할 수 있다.\nB Ⅱ 비조영 관절\nMRI 0\n권고 1-3. 외상성 급성 어깨 통증이나 습관성 어깨 탈구로\n내원하여 관절와순 파열 (labral tear)이 의심되는\n성인 환자에서 첫번째 검사로 일반방사선검사를\nB Ⅲ 비조영 관절\nMRI 0\n번호 핵심질문 권고문 권고\n등급\n근거\n수준\n방사선량"
+        ]
+      },
+      {
+        "heading": "권고하며 다음 검사로 비조영증강MRI를 권고할",
+        "level": 2,
+        "paragraphs": [
+          "수 있다.\nKQ 7 적신호 증후가 없는 비외상성 요통을 주소로 내원한\n성인 환자에게 일차적으로 영상검사가 필요한가?\n권고 1. 급성 비외상성 요통의 증상 기간이 6주 이내이고\n적신호 증후가 없는 환자에서 일차적으로 보존적"
+        ]
+      },
+      {
+        "heading": "치료를 하고 개별적인 의료상황에서의 진료의사의",
+        "level": 2,
+        "paragraphs": [
+          "판단에 따라 X-ray검사를 고려할 수 있다.\nB Ⅲ 일반\n방사선검사\nKQ 8\n요통이 있어 내원한 암 진단 또는 의심환자 X-ray에서\n특이소견이 없을 때 다음 검사로 적절한 영상검사는\n무엇인가?\n권고 1. 암 진단 혹은 의심환자에서 요통이 있는 경우\nX-ray에서 특이소견이 없을 때 조영증강 MRI\n검사를 권고한다.\nA Ⅱ MRI 0\nKQ 9\n발열을 동반한 요통이 있어 내원한 척추염 의심환자\nX-ray에서 특이소견이 없을 때 다음 검사로 적절한\n영상검사는 무엇인가?\n권고 1. 발열을 동반한 요통을 호소하는 성인 환자에서 척추염\n진단을 위한 검사로 조영증강 MRI를 권고한다. A Ⅱ MRI 0\nKQ 10\n진행하는 배뇨장애나 하지무력감 등 신경학적 이상을\n동반한 요통이 있어 내원한 환자에게 첫 번째 검사로\n적절한 영상검사는 무엇인가?\n권고 1. 진행하는 배뇨장애나 하지 무력감 등 신경학적 이상을\n동반한 요통이 있어 내원한 환자에게 첫 번째 영상\n검사로 비 조영증강 MRI를 권고한다.\nA Ⅱ MRI 0\n권고 2. MRI 금기증이 있거나 MRI상에서 이상소견이 발견\n되 지 않 은 경 우 척 수 조 영 술 후 C T 를 고 려 할 수 있 다 .B Ⅱ CT\nKQ 11\n척추수술 또는 시술을 받은 후 새로 발생하거나 진행\n하는 요통이 있어 내원한 환자에게 첫 번째 검사로\n적절한 영상검사는 무엇인가?\n권고 1. 척추수술 또는 시술을 받은 후 새로 발생하거나 진행\n하는 요통이 있어 내원한 환자에게 신경학적 이상\n및 합병증 의심소견이 있으면 첫 번째 검사로 조영\n증강 MRI를 시행할 것을 권고한다.\nA Ⅱ MRI 0\n권고 2. 척추수술 또는 시술을 받은 후 새로 발생하거나 진행\n하는 요통이 있어 내원한 환자가 MRI 금기증이\n있는 경우, 요추부의 조영증강CT 또는 척수조영술\n후 CT를 고려할 수 있다.\nB Ⅱ CT",
+          "35"
+        ]
+      },
+      {
+        "heading": "권고문",
+        "level": 2,
+        "paragraphs": [
+          "KQ 1. 천장관절주변의 통증(sacroiliac joint pain) 혹은 아래허리통증(Lower back pa in)을 호소\n하며 병원에 처음 내원한 성인에서 혈청음성 척추관절염(or 혈청음성 척추관절병증 진단을\n위한 적절한 영상의학검사 또는 핵의학검사는 무엇인가?\n권고 1-1. 척추관절염의 조기 진단을 위해서, 일반방사선검사에서 명백한 천장관절염이 있을 경우 추가\n적인 영상검사는 권고하지 않는다. (권고등급 C, 근거수준 Ⅱ)\n권고 1-2 . 일반방사선검사에서 소견이 정상이거나 모호한 경우, 천장관절과 척추의 염증성 변화를 발견\n하기 위해서는 MRI를 가장 적절한 검사로 권고한다.\n(권고등급 A, 근거수준 Ⅱ)\n권고 1-3. CT는 천장관절의 구조적 변화를 발견하기에 민감한 도구이지만 방사선 노출의 위험성을 고려할\n것을 권고한다. (권고등급 B, 근거수준 Ⅱ)\n근거요약\n혈청음성 척추관절염(spondyloarthritis, SpA, 이하 척추관절염)은 혈액에서 류마티스 인자는 발견되 지\n않으며 HLA-B27 항원의 발현율이 높은 만성 염증성 관절염의 한 종류이다(1-6). 척추관절염은 특징적으로\n천장관절염(sacroiliitis), 척추염(spondylitis)을 일으키며 부착부염(enthesopathy)을 일으키는 속성과 함께\n포도막염(uveitis) 등의 관절 외 이상을 동반하는 질환군이다. 척추관절염은 임상적 특징에 따라 강직성 척추염\n(ankylosing spondylitis, AS), 건선관절 염(psoriatic arthritis, PsA), 반응관절염/라이터증후군(reactive\narthritis/Reiter’s arthritis, ReA/RD), 염증 장질환 관련 관절염(inflammato r y b o w e l d i s e a s e r e l a t e d\narthritis, IBD-A), 미분화 척추관절염(undifferentiated spondyloarthritis, uSpA) 등 5가지 질환으로 나누어\n지며, 임상적 침범부위에 따라 천장관절과 척추를 주로 침범하는 축성 척추관절염(axial spondyloarthritis)의\n형태로 나타나거나 말초관절을 주로 침범하는 말초 척추관절염(peripheral spondyloarthritis)의 형태로 나타난다.\n척추관절염에서 발생하는 만성염증, 골파괴, 비정상적인 골형성은 결국 류마티스 관절염의 장애와 비교할\n만한 심각한 장애를 유발하게 된다(7). 척추관절염은 다소 이질적인 질환으로 환자들은 천장관절이나 척추만\n침범할 수 있고, 때로는 말초의 사지 관절이나 포도막염과 같은 관절 외 증상을 보일 수 있다. 이러한 질환의\n이질성이 실제 임상진료 시에 질환의 활동성의 정도나 중증도등을 명확히 평가하지 못하게 한다. 척추관절염의\n진단에 중요한 두 가지 요소인 척추관절 운동의 제한이 있거나, 영상검사에서 천장관절염이 명확한 경우는\n실제 질환의 초기에는 나타나지 않을 수 있어 질환의 진단을 지연시킨다(8).\n척추관절염의 조기 진단은 다음과 같은 이유로 매우 중요하다. 첫 번째, 불필요한 검사나 부적당한 치료를\n피할 수 있다. 두 번째, 비방사선학적 축성척추관절염과 같은 질환의 초기에도 나중 단계와 같은 질환의 활동성\n이나 통증을 갖는다(9). 세 번째, NSAIDs를 사용하는 치료는 증상이 있는 환자에서는 진단이 되면 바로 시작\n36\n해야 하고, 계속 복용을 유지해야 한다. 결국, 조기 진단이 조기 치료를 촉진시킨다(10). 마지막으로 네 번째,\n기존의 치료에 반응하지 않는 환자들은 TNF blockers에 반응을 잘하며(11-13), 아마도 질환의 초기에 사용\n하면 더 좋을 것이다(14,15).\n방사선학적 천장관절염은 처음 증상이 발생하고 수년이 지난 후에야 정상적으로 발견이 가능하여, modified\nNew York criteria를 적용하여 진단하는 경우 지연이 발생할 수 있다(16). 이러한 기준의 경우, 방 사선학적\n천장관절염을 진단하려면 양측에 등급 2가 있거나 편측에 등급 3이상이 필수이다(17). 최근 몇 년 동안 MRI를\n사용하여 급성기의 천장관절염과 척추염을 발견하려는 연구가 많았는데(18), 이것은 비방사선학적 척추관절염의\n단계에서 염증이 지속되면 방사선학적 척추관절염으로 진행하기 때문이다(16,19). CT 검사는 천장관절의\n구조적 변화를 평가하는 가장 특이도가 높은 검사로 고려된다(20,21). 기존의 일반방사선검사와 비교하여 CT\n검사는 천장관절의 경계면을 따라 발생하는 구조적 변화를 관찰하는 것이 정확하여, 강직성 척추염 환자에서\n높은 등급의 천장관절염을 발견하는 데 유용하다(22). 하지만 MR과 달리 CT는 방사선 피폭의 문제가 발생하고,\n활동성 염증을 평가하지 못한다는 단점이 있다(23)."
+        ]
+      },
+      {
+        "heading": "권고 고려사항",
+        "level": 2,
+        "paragraphs": [
+          "1 . 이 득 과 위 해\n천장관절주변의 통증(sacroiliac joint pain) 혹은 아래허리통증을(Lower back pain) 호 소하는 젊은 성인\n에서 일차적인 검사는 일반방사선검사이지만, 일반방사선검사의 경우는 골미란이나 골경화의 소견이 뚜렷할\n때까지는 발견이 어렵고, 판독자에 따라 판독결과가 상이할 수 있다. CT는 국내의 대부분의 병원이 보유하고\n있어 검사는 쉬우나 방사선 피폭의 위험을 감수해야 하며, 일반방사선검사에 비해서는 덜하지만 판독자에 따라\n상이한 결과를 보여주고, 비방사선학적 축성척추관절염의 진단은 어려운 점이 있어 이를 고려해야 한다. MRI는\nCT에 비해서 쉽게 이용하기 어렵고 고가인 단점이 있으나, 방사선 피폭이 없고, 골미란이나 골경화 소견과\n같은 척추관절염의 구조적 변화가 오기 전에 천장관절의 연골하 골수부종, 골염, 부착부염, 관절낭염과 같은\n급성 활동성 염증병변을 특징적으로 보여주기 때문에 조기 진단을 위해 먼저 고려한다."
+        ]
+      },
+      {
+        "heading": "국내 수용성과 적용성",
+        "level": 2,
+        "paragraphs": [
+          "진료지침의 국내 수용성과 적용성은 평가결과 큰 무리가 없는 것으로 판단되었다.\n37\n<표 5> 근골격 핵심질문1 수용성과 적용성 평가결과\n구분 평가항목 지침A 지침B\n수용성\n인구 집단(유병률, 발생률 등)이 유사하다. 아니오 예\n가치와 선호도가 유사하다. 아니오 예\n권고로 인한 이득은 유사하다. 아니오 예\n해당권고는 수용할 만하다. 아니오 예\n적용성\n해당 중재 및 장비는 이용가능하다. 아니오 예\n필수적인 전문기술이 이용가능하다. 아니오 예\n법률적/제도적 장벽이 없다. 아니오 예\n해당권고는 적용할 만하다. 아니오 예\n지침A: Referral strategy for early recognition of axial spondyloa rthritis: Consensus recommendations from the\nHong Kong Society of Rheumatology(2013)\n지침B: Evidence-based recommendations for the management of ankyl osing spondylitis: systematic literature\nsearch of the 3E Initiative in Rheumatology involving a broad p anel of experts and practising\nrheumatologists(2008)\n3 . 검 사 별 방 사 선 량\n일반방사선검사\nMRI 0\n골반 CT"
+        ]
+      },
+      {
+        "heading": "참고문헌",
+        "level": 2,
+        "paragraphs": [
+          "1. Van der Linden S, Valkenburg HA, Cats A. Evaluation of diagn ostic criteria for ankylosing\nspondylitis: a proposal for modification of the New York criter ia. Arthritis Rheum\n1984;27:361-8.\n2. Dougados M, vander Linden S, Juhlin R, Huitfeldt B, Amor B, C alin A, et al. The Euro pean\nSpondyloarthritis Study Group preliminary criteria for the clas sification of spondyloarthritis.\nArthritis Rheum 1991;34:1218-27.\n3. Resnick D, Kransdorf MJ. Bone and Joint Imaging, 3rd ed. Els evier Saunders, 2005:\n267-315.\n4. Yochum TR, Rowe LJ. Essentials of skeletal radiology, 2nd ed . Williams and Wilkins,\n1996:877-910.\n5. Braun J, Bollow M, Sieper J. Radiologic diagnosis and pathology of the spondyloarthropathies.\nRheum Dis Clin North Am 1998;24:697-735.\n38\n6. Jacobson JA, Girish G, Jiang Y, Resnick D. Radiographic eval uation of arthritis: inflammatory\nconditions. Radiology 2008;248:378-89.\n7. Zink A, Braun J, Listing J, Wollenhaupt J. Disability and ha ndicap in rheumatoid arthritis and\nankylosing spondylitis —results from the German rheum atological database. German\nCollaborative Arthritis Cente rs. J Rheumatol 2000;27:613 –22.\n8. Sidiropoulos PI, Hatemi G, Song IH, et al. Evidence-based rec ommendations for the\nmanagement of ankylosing spondylit is: systematic literature sea rch of the 3E Initiative in\nRheumatology involving a broad panel of experts and practising rheumatologists.\nRheumatology 2008;47:355–361.\n9. Rudwaleit M, Listing J, Maerker-Hermann E, Zeidler H, Braun J , S i e p e r J . T h e b u r d e n o f\ndisease in patients with ankylosing spondylitis and preradiogra phic axial spondyloarthritis is\nsimilar. Arthritis and Rheumatism 2004;50:S211.\n10. Dougados M, Dijkmans B, Khan M, Maksymowych W, van der Linde n S, Brandt J.\nConventional treatments for ankylosing spondylitis. Ann Rheum D is. 2002;61(Suppl 3):iii40\n–50.\n11. Braun J, Brandt J, Listing J, et al. Treatment of active ank ylosing spondylitis with infliximab:\na randomised controlled multicentre trial. Lancet 2002;359:1187 –93.\n12. van der Heijde D, Kivitz A, Schiff MH, et al. Efficacy and safety of adalimumab in patients\nwith ankylosing spondylitis: Results of a multicenter, randomiz ed, double-blind, placebo-\ncontrolled trial. Arthritis Rheum 2006;54:2136 –46.\n13. D avis JC Jr, Van D er H eijde D , Braun J, et al. Reco m binant human tumor necrosis factor\nreceptor (etanercept) for treating ankylosing spondylitis: a ra ndomized, controlled trial.\nArthritis Rheum 2003;48:3230 –6.\n14. Rudwaleit M, Listing J, Brandt J, Braun J, Sieper J. Predic tion of a major clinical response\n(BASDAI 50) to tumour necrosis factor alpha blockers in ankylosing spondylitis. Ann Rheum\nDis 2004;63:665–70.\n15. Sieper J, Rudwaleit M. How early should ankylosing spondyli tis be treated with tumour\nnecrosis factor blockers? Ann Rheum Dis, 2005;64(Suppl 4), iv61 –4.\n16. Rudwaleit M, Khan MA, Sieper J. The challenge of diagnosis and classification in early\nankylosing spondylitis: do we need new criteria? Arthritis Rheu m 2005;52:1000–8.\n17. van der Linden S, Valkenburg HA, Cats A. Evaluation of diag nostic criteria for ankylosing\nspondylitis. A proposal for modification of the New York criter ia. Arthritis Rheum\n1984;27:361–8.\n18. Braun J, Bollow M, Eggens U, Konig H, Distler A, Sieper J. Use of dynamic magnetic\nresonance imaging with fast imaging in the detection of early a nd advanced sacroiliitis in\nspondylarthropathy patients. Arthritis Rheum1994;37:1039 –45.\n39\n19. Oostveen J, Prevo R, den Boer J, van de Laar M. Early detec tion of sacroiliitis on magnetic\nresonance imaging and subsequent development of sacroiliitis on plain radiography. A\nprospective, longitudinal study. J Rheumatol 1999;26:1953 –8.\n2 0 .C a r r e r a G F , F o l e y W D , K o z i n F , R y a n L , L a w s o n T L . C T o f s a c roiliitis. AJR Am J\nRoentgenol 1981;136:41–6.\n21. Kozin F, Carrera GF, Ryan LM, Foley D, Lawson T. Computed t omography in the diagnosis\nof sacroiliitis. Arthritis Rheum 1981;24:1479 –85.\n22. Fam AG, Rubenstein JD, Chin-Sang H, Leung FY. Computed tomo graphy in the diagnosis\nof early ankylosing spondylitis. Arthritis Rheum 1985;28:930 –7.\n23. Puhakka KB, Jurik AG, Egund N, et al. Imaging of sacroiliit is in early seronegative\nspondylarthropathy: assessment of abnormalities by MR in compar ison with radiography\nand CT. Acta Radiol 2003;44(2): 218 –229.\n40\nKQ 2. 만져지는 연부조직 종괴를 주호소로 내원한 성인에서 연부조직 종양진단을 위한 적절한\n영상검사는 무엇인가?\n권고 1-1. 만져지는 연부조직 종괴를 주소로 내원한 성인에서 연부조직 종양진단을 위한 첫번째 영상\n검사로는 일반방사선검사를 권고한다.\n(권고등급 A, 근거수준 Ⅱ)\n권고 1-2. 만약 임상소견에서 해당 종괴가 단순 지방종(lipoma)이나 결정종(ganglion)이 의심되는 상황\n이라면 첫 번째 영상 검사로 초음파 검사를 고려할 수 있다. (권고등급 B, 근거수준 Ⅱ)\n권고 1-3. 일반방사선검사만으로 정확한 진단에 이르기 어려운 경우, 추가검사로 MRI를 권고한다.\n(권고등급 A, 근거수준 Ⅱ)\n근거요약\n만져지는 연부조직 종괴를 주소로 내원한 환자의 영상진단에 대한 가이드라인은 검색 후 5개의 가이드라인이\n선택되었다. 대부분의 가이드라인은 종괴의 양, 악성의 감별, 혹은 양성 종양/종양유사병변의 진단을 위해\n시행해야 할 영상검사 선택에 대한 지침을 주었다. 따라서 본 가이드라인은 만져지는 종괴의 위치와 환자의\n증상을 포함한 임상적 소견을 바탕으로 1차 진단검사 선택에 중점을 두어 작성되었다.\n임상적으로 만져지는 종괴가 있는 경우 일반방사선검사를 통해 뼈의 병변의 만져지는 것은 아닌지 먼저\n확인하고, 종괴 내의 석회화 여부를 확인한다(1). 일반방사선검사에서 특이소견이 발견되지 않으면서 동시에\n임상적으로 악성 종양의 가능성을 배제할 수 없는 경우에는 자기공명영상(Magnetic Resonance Imagi ng)\n이 권장된다(2-4). 단, 임상적으로 지방종이나 결절종이 의심되는 경우에는 초음파 검사를 권고한다(5-7).\n자기공명영상 (Magnetic Resonance Imaging)은 연부조직 대조도가 높고 다양한 영상단면을 얻을 수 있어서\n연부종괴의 발견(lesion conspicuity), 진단 (characterization, and local s taging)에 이점을 가진다\n(8-15). 또한 자기공명영상은 인접한 신경혈관조직(8)이나 골수조직(marrow)의 침범여부를 판단하는데 전산화\n단층촬영(Computed Tomography) 검사보다 더 우월한 것으로 보고되어 있다(16). 그러나 자기공명영상으로\n발견된 종괴의 양, 악성을 판별하는 것에는 여전히 이견이 존재하는데(14,16-26), 그 정확도는 24 %에서\n90 %까지 다양하게 보고되어 있다. 그러나 양악성의 감별에 대한 다변량 해석의 결과에서는, 악성종양 진단을\n내린다고 했을 때 가장 감도가 높은 조합은 T2강조영상에서의 고강도 신호, 3.3 cm 이상의 크기, T1 강조영상\n앙에서의 불균일한 신호라고 보고되어 있으며, 한편 가장 특이도가 높은 조합은 종양괴사, 뼈 또는 신경혈관다발\n침윤, 6.6 cm 이상의 크기라고 알려져 있다(27-33). 질적 진단 연구에서는 양성종양의 24~54 %, 악성종양의\n0~38 %에서 질적 진단이 가능하다고 하였으며(27,31,33), 악성병변보다는 양성병변의 진단능이 높다고 보고\n하였다(30, 32, 34-36). 조영제 사용이 일부 종양에서는 양, 악성 판별에 부분적으로 도움을 준다는 보고 도\n있으나(21,22), 여전히 양, 악성 종양의 소견이 겹치는 부분이 많아 제한점을 가진다(23,24).\n41"
+        ]
+      },
+      {
+        "heading": "권고 고려사항",
+        "level": 2,
+        "paragraphs": [
+          "1 . 이 득 과 위 해\n만져지는 연부조직 종괴가 지방종이 의심되거나, 일반방사선검사에서 석회화가 발견된 경우, 외상 후 이소성\n석회화(heterotopic ossification)가 의심되는 경우에는 일차검사로 조영증강 CT 검사가 사용될 수 있다. 또한\n매우 체구가 큰 환자나 심박동기를 가지고 있어서 자기공명영상 촬영이 불가능한 환자에서는 일차검사로 CT\n검사가 유용하다. 일부 연구에서는 자기공명영상과 조영증강 CT 검사가 종괴의 크기 측정, 인접한 구조물로의\n침범여부를 확인하는데 동등한 유용성을 가진다고 보고하고 있다(18). 그러나 방사선 피폭이 있고, 연부조직의\n대조도가 낮아서 주변 부종이나 혈관성 등을 보여주지 못한다는 단점이 있다.\n조영제 사용에 대해서도 촬영시간과 비용이 늘어난다는 점에서 의견이 분분한데, 조영증강 자기공명영상을\n추가해도 양, 악성 감별의 진단능이 그다지 향상되지 않는다는 보고가 있다(34,35). 그러나 또 한편에서는\n조영증강 검사를 추가함으로써 양성종양의 질적 진단능이 향상되고(36), 고분화지방육종, 점액성분을 가진\n육종의 진단에 도움이 되는 소견이 보고되어 있기도 하다(37,38,39). 따라서 촬영시간과 비용측면을 고려할 때,\n조영증강 자기공명영상을 일상적으로 시행할 필요성은 낮으나 양, 악성 감별에 도움이 되는 경우도 있으므로\n선별적으로 시행할 것을 고려해야겠다."
+        ]
+      },
+      {
+        "heading": "국내 수용성과 적용성",
+        "level": 2,
+        "paragraphs": [
+          "5개 진료 가이드라인의 국내 수용성과 적용성을 평가한 결과 연부조직 종괴 진단을 위한 일차적 검사로써\n자기공명영상의 유용성에 대해서는 대부분의 진료지침이 일치하였다. 그러나, CT와 초음파 검사에 대해서는\n진료 가이드라인에 따라 다른 결론을 내리고 있었다. 국가별 검사 장비의 보급, 검사자 숙련도의 차이, 그리고\n보험 적용 여부 및 검사로 인해 발생하는 의료비의 차이로 나타나는 현상으로 생각되고 이의 국내 수용성과\n적용성은 평가결과 큰 무리가 없는 것으로 판단하였다.\n<표 6> 근골격 핵심질문2 수용성과 적용성 평가결과\n구분 평가항목 지침A 지침B 지침C 지침D 지침E\n수용성\n인구 집단(유병률, 발생률 등)이 유사하다. 불확실 불확실 불확실 불확실 불확실\n가 치 와 선 호 도 가 유 사 하 다 . 예예예예예\n권 고 로 인 한 이 득 은 유 사 하 다 . 예예예예예\n해 당 권 고 는 수 용 할 만 하 다 . 예예예예예\n적용성\n해 당 중 재 및 장 비 는 이 용 가 능 하 다 . 예예예예예\n필 수 적 인 전 문 기 술 이 이 용 가 능 하 다 . 예예예예예\n법 률 적 / 제 도 적 장 벽 이 없 다 . 예예예예예\n해 당 권 고 는 적 용 할 만 하 다 . 예예예예예\n지침A: Soft Tissue Sarcomas: ESMO Clinical Practice Guidelines fo r diagnosis, treatment and follow-up(2010)\n지침B: Soft tissue and visceral sarcomas: ESMO Clinical Practice Guidelines for diagnosis, treatment and\nfollow-up(2014)\n지침C: Guidelines for the Management of Soft Tissue Sarcomas(2010 )\n지침D: ACR_Soft-Tissue Masses(2012)\n지침E: 일본지침 CQ152 Is MRI appropriate for the diagnosis of soft ti ssue tumors/tumor-like lesions? Is\ncontrast-enhanced MRI necessary?\n42\n3 . 검 사 별 방 사 선 량\n일반방사선검사\n초음파 검사 0\nMRI 0"
+        ]
+      },
+      {
+        "heading": "참고문헌",
+        "level": 2,
+        "paragraphs": [
+          "1. American College of Radiology . Manual on Contrast Media. Avai lable at:\nhttp://www.acr.org/~/link.aspx?_id=29C40D1FE0EC4E5EAB6861BD213793E5&amp;_z=z.\n2 . T h e E S M O / E u r o p e a n S a r c o m a N e t w o r k W o r k i n g G r o u p . S o f t t i s s u e and visceral sarcomas:\nESMO Clinical Practice Guidelines for diagnosis, treatment and follow-up. Annals of\nOncology25 (Supplement 3): iii102 –iii112, 2014\n3. P . G . C as ali, & J.- Y. B lay. Soft tissue sarcomas: ESMO Clini cal Practice Guidelines. Annals\nof Oncology21 (Supplement 5): v198 –v203, 2010\n4. Robert Grimer, Ian Judson, David Peake., nd Beatrice Seddon. Guidelines for the\nManagement of Soft Tissue Sarcomas. Sarcoma. 2010; 2010: 506182 .\n5. Sundaram M, McGuire MH, Herbold DR. Magnetic resonance imaging of soft tissue masses:\nan evaluation of fifty-three histologically proven tumors. Magn Reson Imaging 1988;6(3):\n237-248\n6. Griffith JF, Can DP, Kumta SM, Chow LT, Ahuja AT. Does Doppler analysis of musculoskeletal\nsoft-tissue tumors help predict tumour malignancy? Clin Radiol 2004:5994):369-375\n7. Lakkaraju A, Sinha R, Garikipati R, Edward S, Robison P. Ult rasound for initial evaluation and\ntriage of clinically suspecious soft-tissue masses. Clin Radiol 2009,64(6):615-621\n8. Jelinek JS, Kransdorf MJ, Shmookler BM, Aboulafia AJ, Malawe r MM. Liposarcoma of the\nextremities: MR and CT findings in the histologic subtypes. Rad iology 1993;186(2):455-459\n9 . V a n e l D , S h a p e e r o L G , D e B a e r e T , e t a l . M R i m a g i n g i n t h e follow-up of malignant and\naggressive soft-tissue tumors: results of 511 examinations. Rad iology 1994;190(1)263-268\n10. Weekes RG, Berquist TH, McLeod RA, Zimmer WD. Magnetic reson ance imaging of soft-\ntissue tumors: comparison with computed tomography. Magn Reson Imaging 1985;3(4):\n345-352\n1 1 .C o h e n E K . K r e s s l e H Y , P e r o s i o T , e t a l . M R i m a g i n g o f s o f t - tissue hemangiomas:\ncorrelation with pathologic findings. AJR 1988;150(5):1079-1081\n12. Crim JR, Seeger LL, Yao L, Chandnani V, Eckardt JJ. Diagnos is of soft-tissue masses with\nMR imaging: cab benign masses be differentiated from malignant ones? Radiology\n43\n1992;185(2):581-586\n13. De Schepper AM, Ramon FA, Degreyse HR. Magnetic resonance i maging of soft-tissue\ntumors. J Belge Radiol 1992;75(4):286-296\n14. Jones BC, Sundaram M, Kransd orf MJ. Synovial sarcoma: MR im aging findings in 34\npatients. AJR 1993;164(4):827-830\n15. Wignall OJ, Moskovic EC, Thway K, Thomas JM. Solitary fibrous tumors of the soft tissues:\nreview of the imaging and cilinical features with histopatholog ic correlation. AJR\n2010;195(1):W55-62\n16. White LM, Wunder JS, Bell RS, et al. Histologic assessment of peritumoral edema in soft\ntissue sarcoma. Int J Radiat Oncol Biol Phys 2005;61(5):1439-14 45\n17. Binkovitz LA, Berquist TH, McLeod RA. Masses of the hand an d wrist: detection and\ncharacterization with MR imaging. AJR 1990; 154(2):323-326\n18. Panicek DM, Gatsonis C, Rosenthal DI, et al. CT and MR imag ing in the local staging of\nprimary malignant musculoskeletal neoplasms: Repor t o f t h e R a d iology Diagnostic\nOncology Group. Radiology 1997;202(1):237-246\n19. Gielen JL, De Schepper AM, Vanhoenacker F, et al. Accuracy of MRI in characterization\nof soft tissue tumors and tumor-like lesions, A prespective stu dy in 548 patients. Eur\nRadiol 2004;14(12):2320-2330\n20. Moulton JS, Blebea JS, Dunco DM, Braley SE, Bisset GS, 3rd, Em ery K H . M R im aging of\nsoft-tissue masses: diagnotic efficucy and value of distinguish ing between benign and\nmalignant lesions. AJR 1995;164(5):1191-1199\n2 1 .P a n z a r e l l a M J , N a q v i A H , C o h e n H E , D a m r o n T A . P r e d i c t i v e v a lue of gadolinium\nenhancement in differentiating ALT/WD liposarcomas from benign fatty tumors. Skeletal\nRadiol 2005;34(5):272-278\n22. Teo EL, Strouse PJ, Hernandez RJ. MR imaging differentiatio n of soft-tissue hemangiomas\nfrom malignant soft-tissue masse s. AJR 2000;174(6):1623-1628\n23. Van der Woude HJ, Verstaete KL, Hogendoorn PC, Taminiau AH, H e r m a n s J , B l o e m J L .\nMusculoskeletal tumors: does fast dynamic contrast-enhanced sub traction MR imaging\ncontribute to the characterizat ion? Radiology 1998;208(3):821-828\n24. Van Rijswijk CS, Geirnaerdt MJ, hogendoorn PC, et al. Soft-t issue tumors: value of static\nand dynamic gadopentetate dimeglumine-enhanced MR imaging in pr ediction of\nmalignancy. Radiology 2004;233(2):493-502\n25. Van Rijswijk CS, Kunz P, Hogendoorn PC, Taminiau AK, Doornbo s J, Bloem JL. Diffusion-\nweighted MRI in the characterization of soft-tissue tumors. Jma gn Reson Imaging 2002,\n15(3):302-307\n2 6 . W a n g C K , L i C W , H s i e h T J , C h i e n S H . L i u G C , T s a i K B . C h a r a c terization of bon and\n44\nsoft-tissue tumors with in vivo 1H MR spectroscopy: initial res ults. Radiology 2004;232(2):\n599-605\n27. Kransdort MJ et al. Soft-tissue masses : diagnosis using MR imaging. AJR 153:541-547,\n1989\n28. Berquit TH et al. Value of MR imaging in differentiating be nign from malignant soft-tissue\nmasses: study of 95 lesions. AJR 155:1251-1255, 1990\n29. Crim JR et al. Diagnosis of soft-tissue masses with MR imag ing : can benign masses be\ndifferentiated from malignant ones? Radiology 185:581-586, 1992\n30. Ma LD et al. Differentiation of benign and malignant muscul oskeletal tumors: potential\npitfalls with MR imaging. Radiographics 15:349-366, 1995\n31. Gielen JL et al. Accuracy of MRI in characterization of sof t tissue tumors and tumor-like\nl e s i o n s . A p r o s p e c t i v e s t u d y i n 5 4 8 p a t i e n t s . E u r R a d i o l 1 4 : 2 3 20-2330, 2004\n32. De Schepper AM et al. Statistical analysis of MRI parameter s predicting malignancy in 141\nsoft tissue masses. Rofo 156:587-591, 1992\n33. Moulton JS et al. MR imaging of soft-tissue masses : diagno stic efficacy and value of\ndistinguishiung between benign and malignant lesions. AJR 164:1 191-1199, 1995\n34. May DA et al. MR imaging of musculoskeletal tumors and tumor mimickers with\nintravenous gadolinium: experience with 242 patients. Skeletal Radiol 26:2-15, 1997\n35. Kransdorf MJ et al. The use of gadolinium in the MR evaluat ion of soft tissue tumors.\nSemin Ultrasound CT MR 18:251-268, 1997\n3 6 . v a n R i j s w i j k C S e t a l . S o f t - t i s s u e t u m o r s : v a l u e o f s t a t i c and dynamic gadopentetate\ndimeglumine-enhanced MR imaging in prediction of malignancy. Ra diology 233:493-502.\n2004\n37. Panzarella MJ et al. Predictive value of gadoliniun enhance ment in differentiaing ALT/WD\nliposarcomas from benign fatty t umors. Skeletal Radiol 34 :272- 278, 2005\n38. Kajhara M et al. Evaluation of tumor blood flow in musculosk eletal lesions: dynamic\ncontrast-enhanced MR imaging and its possibility when monitorin g the response to\npreoperative chemotherapy-work in pogress. Radiat Med 25:94-105 , 2007\n39. Mirowitz SA et al. Characterization in musculoskeletal mass es using dynamic Gd-DTPA\nenhanced spin-echo MRI. J Comput Assist Tomogr 16 : 120-125, 19 92\n45\nKQ 3. 비외상성 무릎 통증을 호소하는 어른 환 자에서 통증의 원인을 규명하 기 위한 적절한 영상\n검사는 무엇인가?\n권고 1. 비외상성 무릎 통증을 호소하는 성인 환자에서 일반방사선검사에서 이상소견이 없을 경우 통증의\n원인을 규명하기 위한 다음 영상 검사로 MRI를 권고한다. (권고등급 B, 근거수준 Ⅱ)\n근거요약\n성인에서 가장 흔한 비외상성 무릎 통증의 원인은 골관절염(osteoarthritis)이다(1). 그 밖에도 슬내장 증\n(internal derangement of knee), 연골하긴장골절(subchondral stress frac ture), 염증성 관절염\n(inflammatory arthritis), 박리성 골연골염(osteochondritis dissecans), 일과성 골다공증(transient\nosteoporosis), 슬개건-외측대퇴과 마찰증후군(patellar tendon –lateral femoral condyle friction\nsyndrome), 장경골인대 마찰증후군(iliotibial band friction syndrome) 등 다양한 원 인 이 통 증 을 유 발 할\n수 있다(2-10).\n일반 촬영은 유용한 일차 영상 검사이지만 제한점이 있고 이상 소견이 없을 경우 다음 단계의 검사가 필요하다\n(11-14). 일반 촬영 결과가 진단적이지 않고 증상이 지속된다면 혹은 치료 시작 전 추가 정보가 필요하다면\nMRI가 적응증이 된다(15). MRI를 통해 관절액, 오금낭종, 활액막의 변화, 골증식, 연골하낭종, 연골 이상 ,\n반월연골 혹은 인대의 손상이나 퇴행성 변화, 골수 부종, 골절, 골괴사 등을 높은 민감도로 확인할 수 있다\n(16-23). 하지만 MRI 검사는 항상 이학적 검사와 일반 촬영 이후 고려되어야 하며 일반 촬영에서 변화가\n뚜렷한 골관절염, 염증성 관절염, 긴장골절에서는 추가 영상 검사가 치료방침에 영향을 주지 않는다면 권장되지\n않는다(2",
+          "…(생략)"
+        ]
+      },
+      {
+        "heading": "권고 고려사항",
+        "level": 2,
+        "paragraphs": [
+          "1 . 이 득 과 위 해\nMRI는 접근성이 낮고 고가인 단점이 있으나, 방사선 피폭이 없고, 무릎 내부의 여러 구조물들을 한 번에\n확인할 수 있다는 장점이 있다. 이를 통해 무릎통증을 일으킬 수 있는 다양한 원인을 진단하거나 배제할 수\n있다. MRI는 비외상성 무릎 통증의 원인을 규명하는데 CT나 초음파에 비해 우수하지만 일차 검사로 시행하는\n데에는 충분한 근거가 확립되지 않았으며 일반 촬영이 진단적이지 않을 경우에 한해 다음 영상 검사로 고려할\n수 있다.\n46"
+        ]
+      },
+      {
+        "heading": "국내 수용성과 적용성",
+        "level": 2,
+        "paragraphs": [
+          "진료지침의 국내 수용성과 적용성은 평가결과 큰 무리가 없는 것으로 판단되었다.\n<표 7> 근골격 핵심질문3 수용성과 적용성 평가결과\n구분 평가항목 지침A 지침B 지침C 지침D 지침E 지침F 지침G 지침H\n수\n용\n성\n인구 집단(유병률, 발생률 등)이 유사\n하다. 예예 예예예예예\n가치와 선호도가 유사하다. 예 예 예 예 예 예 예\n권고로 인한 이득은 유사하다. 예 예 예 예 예 예 예\n해당권고는 수용할 만하다. 예 예 예 예 예 예 예\n적\n용\n성\n해당 중재 및 장비는 이용가능하다. 예 예 예 예 예 예 예\n필수적인 전문기술이 이용가능하다. 예 예 예 예 예 예 예\n법률적/제도적 장벽이 없다. 예 예 예 예 예 예 예\n해당권고는 적용할 만하다. 예 예 예 예 예 예 예\n지침A: VA/DoD clinical practice guideline for the non-surgical ma nagement of hip and knee osteoarthritis\n지침B: Summary and recommendations of the OARSI FDA osteoarthriti s Assessment of Structural Change\nWorking Group(2011)\n지침C: Recommendations for musculoskeletal ultrasonography by rhe umatologists: setting global standards for\nbest practice by expert consensus(2005)\n지침D: Diagnosis and treatment of osteochondritis dissecans(2011)\n지침E: ACR&ndash;SSR practice guideline for the performance and i nterpretation of magnetic resonance\nimaging (MRI) of the knee\n지침F: AAOS clinical practice guideline: Diagnosis and treatment of osteochondritis dissecans(2011)\n지침G: ACR_Nontraumatic Knee Pain(2012)\n지침H: 일본가이드라인 CQ 150 Is MRI appropriate for the diagnosis of men iscus/cruciate ligament tears of the\nknee?\n3 . 검 사 별 방 사 선 량\n일반방사선검사\nMRI 0"
+        ]
+      },
+      {
+        "heading": "참고문헌",
+        "level": 2,
+        "paragraphs": [
+          "1. Peat G, McCarney R, Croft P. Knee pain and osteoarthritis in older adults: A review of\ncommunity burden and current use of primary health care. Annals of the rheumatic\ndiseases 2001;60:91-97.\n2 . L e G a r s L , S a v y J M , O r c e l P , L i o t e F , K u n t z D , T u b i a n a J M e t al. Osteonecrosis-like\nsyndrome of the medial tibial plateau can be due to a stress fr acture. Mr findings in 13\npatients. Revue du rhumatisme ( English ed.) 1999;66:323-330.\n47\n3. Yamamoto T, Bullough PG. Spontaneous osteonecrosis of the kne e: The result of\nsubchondral insufficiency fracture. The Journal of bone and joi nt surgery. American volume\n2000;82:858-866.\n4. Hayes CW, Conway WF, Daniel WW. Mr imaging of bone marrow ed ema pattern: Transient\nosteoporosis, transient bone marrow edema syndrome, or osteonec rosis. Radiographics : a\nr e v i e w p u b l i c a t i o n o f t h e R a d i o l o g i c a l S o c i e t y o f N o r t h A m e r i c a, Inc 1993;13:1001-1011;\ndiscussion 1012.\n5. O'Connor MA, Palaniappan M, Khan N, Bruce CE. Osteochondriti s dissecans of the knee in\nchildren. A comparison of mri and arthroscopic findings. The Jo urnal of bone and joint\nsurgery. British volume 2002;84:258-262.\n6. Kijowski R, Blankenbaker DG, Shinki K, Fine JP, Graf BK, De Smet AA. Juvenile versus adult\nosteochondritis dissecans of the knee: Appropriate mr imaging c riteria for instability.\nRadiology 2008;248:571-578.\n7 . L o G H , H u n t e r D J , N e v i t t M , L y n c h J , M c A l i n d o n T E . S t r o n g a ssociation of mri meniscal\nderangement and bone marrow lesions in knee osteoarthritis: Dat a from the osteoarthritis\ninitiative. Osteoarthritis and cartilage / OARS, Osteoarthritis Research Society 2009;17:\n743-747.\n8. Englund M, Guermazi A, Gale D, Hunter DJ, Aliabadi P, Clancy M et al. Incidental meniscal\nfindings on knee mri in middle-aged and elderly persons. The Ne w England journal of\nmedicine 2008;359:1108-1115.\n9. Chung CB, Skaf A, Roger B, Campos J, Stump X, Resnick D. Pat ellar tendon-lateral femoral\ncondyle friction syndrome: Mr imaging in 42 patients. Skeletal radiology 2001;30:694-697.\n10. Vasilevska V, Szeimies U, Stabler A. Magnetic resonance ima ging signs of iliotibial band\nfriction in patients with isolated medial compartment osteoarth ritis of the knee. Skeletal\nradiology 2009;38:871-875.\n11. Hayes CW, Conway WF. Evaluation of articular cartilage: Rad iographic and cross-sectional\nimaging techniques. Radiographics : a review publication of the Radiological Society of\nNorth America, Inc 1992;12:409-428.\n12. Brandt KD, Fife RS, Braunste in EM, Katz B. Radiographic gra ding of the severity of knee\nosteoarthritis: Relation of the kellgren and lawrence grade to a grade based on joint space\nnarrowing, and correlation with arthroscopic evidence of articu lar cartilage degeneration.\nArthritis and rheumatism 1991;34:1381-1386.\n13. Kijowski R, Blankenbaker D, Stanton P, Fine J, De Smet A. A rthroscopic validation of\nradiographic grading scales of osteoarthritis of the tibiofemoral joint. AJR. American journal\nof roentgenology 2006;187:794-799.\n14. Messieh SS, Fowler PJ, Munro T. Anteroposterior radiographs of the osteoarthritic knee.\n48\nThe Journal of bone and joint surgery. British volume 1990;72:6 39-640.\n15. Vincken PW, ter Braak AP, van Erkel AR, Coerkamp EG, de Roo y TP, de Lange S et al.\nMr imaging: Effectiveness and costs at triage of patients with nonacute knee symptoms.\nRadiology 2007;242:85-93.\n16. McAlindon TE, Watt I, McCrae F, Goddard P, Dieppe PA. Magne tic resonance imaging in\nosteoarthritis of the knee: Corre lation with radiographic and s cintigraphic findings. Annals\nof the rheumatic diseases 1991;50:14-19.\n17. Reiser MF, Vahlensieck M, Sch üller H. Imaging of the knee joint with emphasis on\nmagnetic resonance imaging. European Radiology;2:87-94.\n18. Sabiston CP, Adams ME, Li DK. Magnetic resonance imaging of osteoarthritis: Correlation\nwith gross pathology using an experimental model. Journal of or thopaedic research :\nofficial publication of the Orthopaedic Research Society 1987;5 :164-172.\n19. Chen CA, Lu W, John CT, Hargreaves BA, Reeder SB, Delp SL e t al. Multiecho ideal\ngradient-echo water-fat separation for rapid assessment of cart ilage volume at 1.5 t:\nInitial experience. Radiology 2009;252:561-567.\n20. Spritzer CE, Vogler JB, Martinez S, Garrett WE, Jr., Johnso n G A, M cN am ara M J et al. M r\nimaging of the knee: Preliminary results with a 3dft grass puls e sequence. AJR. American\njournal of roentgenology 1988;150:597-603.\n2 1 . K o n i g H , S a u t e r R , D e i m l i n g M , V o g t M . C a r t i l a g e d i s o r d e r s : Comparison of spin-echo,\nchess, and flash sequence mr images. Radiology 1987;164:753-758 .\n22. Ghelman B, Hodge JC. Imaging of the patellofemoral joint. T he Orthopedic clinics of North\nAmerica 1992;23:523-543.\n23. Pihlajamaki HK, Kuikka PI, Leppanen VV, Kiuru MJ, Mattila V M. Reliability of clinical findings\nand magnetic resonance imaging for the diagnosis of chondromala cia patellae. The Journal\nof bone and joint surgery. American volume 2010;92:927-934\n2 4 . L o G H , M c A l i n d o n T E , N i u J , Z h a n g Y , B e a l s C , D a b r o w s k i C et al. Bone marrow lesions\nand joint effusion are strongly and independently associated wi th weight-bearing pain in\nknee osteoarthritis: Data from t he osteoarthritis initiative. O steoarthritis and cartilage/\nOARS, Osteoarthritis Research Society 2009;17:1562-1569.\n25. Ward EE, Jacobson JA, Fessell DP, Hayes CW, van Holsbeeck M . Sonographic detection\nof baker's cysts: Comparison with mr imaging. AJR. American jou rnal of roentgenology\n2001;176:373-380.\n49\nKQ 4. 흉요추 부위의 척추 외상 환자에서 척추 손상을 진단하기 위한 첫번째 검사로 적절한 영상\n검사는 무엇인가?\n권고 1. 흉요추 부위의 척추 외상 성인 환자에서 척추 손상을 진단하기 위한 첫번째 검사로는 조영증강을\n하지 않은 흉요추 CT 검사(thoracic and lumbar spine CT without IV contras t)를 권고할\n수 있다. (권고등급 B, 근거수준 Ⅱ)\n근거요약\n흉요추 부위의 척추 손상이 의심되는 성인환자의 영상진단에 대한 가이드라인은 검색을 통해 최종적으로\n3개의 가이드라인이 선정되었다(1, 2, 3). 이전 연구에서 다음과 같은 경우에는 흉요추 척추 손상이 의심되므로\n영상검사를 시행토록 권하고 있다: 허리 통증 혹은 압통이 있는 경우, 흉요추 손상을 의심케 하는 국소부위\n징후가 있는 경우, 신경학적 이상 소견이 있는 경우, 경추의 골절이 있는 경우, GCS (Glasgow coma scale) 이\n15점 미만인 경우, 중증 신전 손상 (major distracting injury)인 경우, 알코올 혹은 약물 중독 환자인 경우\n(4-6). 흉요추 척추 손상에 대한 이전 연구에서 일반방사선검사에 비해 CT 가 정확하며 (7-14), 몇몇 연구들에\n따르면 CT 에 비해 일반방사선검사는 흉요추 골절 진단의 민감도가 약 0.49-0.82, 특이도가 약 0.55-0 .93\n으로 보고되었다(7, 8, 12, 15-23). 흉부 CT 나 복부 CT 검사 (chest-abdomen-pelv is CT)에서 촬영된\n축상면 영상 (axial image) 을 재구성한 영상 (reformatted image)이 유용하다고 하였다(9 , 12, 14, 17,\n22-28). 또한 여러 군데의 척추 골절이 함께 동반되어 있는 경우가 흔하여 여러 연구에서 MDCT\n(multidetector CT) 가 첫번째 영상검사로 유용하다고 언급되었다(10-12, 14, 27-30). 흉요추 골절이 없는\n불안정 인대 손상 (isolated unstable ligamentous injury) 는 매우 드물어, CT 검사에서 정상인 경우 추가적인\nMRI 검사는 권하지 않는다(31-33). 척수 손상을 제외한 연부조직 손상에 대해서 MRI 와 비교하였을 때 CT는\n민감도 약 0-0.88, 특이도 0.94-1.0을 나타냈다(34-37)\n권고 고려사항\n1 . 이 득 과 위 해\n흉요추 손상을 평가하기 위해 MDCT검사를 첫번째 진단검사로 사용하는 경우 일반방사선검사에 비해 진단의\n정확도가 높은 대신 방사선 피폭의 위험성이 좀 더 크다. 있다. 만약 환자가 흉부 혹은 복부나 골반의 손상을\n의심하여 해당 부위의 CT 검사를 시행하였다면 이를 재구성한 영상으로 추가 촬영 없이 흉요추 손상을 평가할\n수 있다.\n2. 국내 수용성과 적용성\nCT는 국내의 대부분의 병원이 보유하고 있어 검사가 용이하며, 검사 시간이 짧고 조영제를 사용하지 않아도\n50\n되므로 금식 등 검사 전 특별한 준비 사항이 없다. 따라서 진료지침의 국내 수용성과 적용성은 평가결과 큰\n무리가 없는 것으로 판단되었다.\n<표 8> 근골격 핵심질문4 수용성과 적용성 평가결과\n구분 평가항목 지침A 지침B 지침C\n수용성\n인구 집단(유병률, 발생률 등)이 유사하다. 예 예 예\n가치와 선호도가 유사하다. 예 예 예\n권고로 인한 이득은 유사하다. 예 예 예\n해당권고는 수용할 만하다. 예 예 예\n적용성\n해당 중재 및 장비는 이용가능하다. 예 예 예\n필수적인 전문기술이 이용가능하다. 예 예 예\n법률적/제도적 장벽이 없다. 예 예 예\n해당권고는 적용할 만하다. 예 예 예\n지침A: ACR Appropriateness Criteria Myelopathy(2016)\n지침B: ACR Appropriateness Criteria; suspected spine trauma(2012)\n지침C: Spinal injury: assessment and initial management(2016)\n3 . 검 사 별 방 사 선 량\n일반방사선검사\n척추CT(조영증강 없음)\n척추MRI 0\n참고문헌\n1. ACR Appropriateness Criteria Myelopathy\n2. ACR Appropriateness Criteria; suspected spine trauma\n3. Spinal injury: assessment and initial management\n4. Chang CH, Holmes JF, Mower WR, Panacek EA. Distracting injur ies in patients with\nvertebral injuries. J Emerg Med. 2005;28(2):147-152.\n5. Dai LY, Yao WF, Cui YM, Zhou Q. Thoracolumbar fractures ",
+          "…(생략)"
+        ]
+      },
+      {
+        "heading": "진단 할 수 있으나 만성적인 재발성 탈구의 경우 MR 관절조영술이 가장 진단 정확도가 높은 것으로 알려져",
+        "level": 2,
+        "paragraphs": [
+          "있다(1, 7, 8, 16, 17). 비조영증강 MRI 검사의 관절와순 파열 진단 정확도를 관절내시경 소견과 비교한 연구에\n의하면 민감도 88-98 %, 특이도 89.5-96 %, 정확도 94-95.7 %로 보고 되었다(18, 19). MR 관절조영술을\n시행하면 관절와순 병변을 더 정확하게 진단 할 수 있지만 침습적 검사 방법이고 방사선 피폭이 있다는 점에서\n선택적으로 시행하여야 한다(20-24).\n권고 고려사항\n1 . 이 득 과 위 해\n비외상성 급성 어깨 통증을 호소하는 환자의 상당수는 골병변이 없이 어깨 내부의 연부조직 손상을 보인다는\n점에서 일차적인 검사는 MRI 검사이며 MRI는 접근성이 낮고 고가인 단점이 있으나, 방사선 피폭이 없고,\n어깨 내부의 회전근개를 포함한 여러 구조물들을 한 번에 확인할 수 있다는 장점이 있다. 초음파 검사는 MRI\n검사에 비하여 검사비 측면에서 경제적이므로 숙련된 의사가 시행할 경우 초음파 검사도 고려할 수 있다.\n어깨불안정성을 보이는 어깨 통증 환자에서 권고되는 일차 검사는 비조영증강 MRI 검사이나 관절 내부의\n작은 구조물인 관절와순이나 인대 병변을 확인하는데 MR 관절조영술이 진단적으로 더 우수하다. 그러나 MR\n관절조영술은 직접 환자의 관절 내로 주사해야 하는 침습적 검사 방법이고 방사선 피폭이 있다는 점에서 환자\n에게 위해 할 수 있으므로 선택적으로 시행하여야 한다.\n2. 국내 수용성과 적용성\n3개 진료 가이드라인의 국내 수용성과 적용성을 평가한 결과 급성 어깨 통증 원인 진단을 위한 일차적 검사로써\n자기공명영상의 유용성에 대해서는 대부분의 진료지침이 일치하였다. 그러나, 일반방사선검사와 초음파 검사에\n대해서는 진료 가이드라인에 따라 다른 결론을 내리고 있었다. 국가별 검사 장비의 보급, 검사자 숙련도의\n차이, 그리고 보험 적용 여부 및 검사로 인해 발생하는 의료비의 차이로 나타나는 현상으로 생각되고 이의\n국내 수용성과 적용성은 평가결과 큰 무리가 없는 것으로 판단하였다.\n60\n<표 10> 근골격 핵심질문6 수용성과 적용성 평가결과\n구분 평가항목 지침A 지침B 지침C\n수용성\n인구 집단(유병률, 발생률 등)이 유사하다. 예 예 예\n가치와 선호도가 유사하다. 예 예 예\n권고로 인한 이득은 유사하다. 예 예 예\n해당권고는 수용할 만하다. 예 예 예\n적용성\n해당 중재 및 장비는 이용가능하다. 예 예 예\n필수적인 전문기술이 이용가능하다. 예 예 예\n법률적/제도적 장벽이 없다. 예 예 예\n해당권고는 적용할 만하다. 예 예 예\n지침A: Diagnostic Imaging Guideline for Musculoskeletal Complaint s in Adults-An Evidence-Based Approach-\nPart 2: Upper Extremity Disorders(2008)\n지침B: Shoulder conditions diagnosis and treatment guideline(2013 )\n지침C: JCR The Japanese Imaging Guideline(2013)\n3 . 검 사 별 방 사 선 량\n일반방사선검사\n비조영 관절 MRI 0\nMR 관절 조영술\n(조영제 주입시 사용하는 투시 검사에 의한 방사선량)\n참고문헌\n1. AE Bussi ères, C Perterson, JAM Taylor. Diagnostic Imaging Guideline for Musculoskeletal\nComplaints in Adults-An Evidence-Based Approach-Part 2: Upper E xtremity Disorders. J\nManipulative Physiol Ther 2008;3(1):2-32.\n2. RCR Working Party. Making the Best Use of a Department of Cl inical Radiology: Guidelines\nfor Doctors. 5th ed. London: Royal college of Radiologists; 200 3. Available from:\nhttp://www.rcr.ac.uk.\n3. Brooks P, March L, Bogduk N, Bellamy N, Spearing N, Fraser M , e t a l . A c u t e A u s t r a l i a n\nMusculoskeletal Pain Guidelines Group. Evidence-based management of acute musculoskeletal\npain. Brisbane: Austrailian Acade mic Press; 2003. Available at: http://www.nhmrc.gov.au.\n4. Fraenkel L, Shearer P, Mitchell P, LaValley M, Feldman J, Fe l s o n D T . I m p r o v i n g t h e\nselective use of plain radiographs in the initial evaluation of shoulder pain. J Rheumatol\n2000;27: 200-4.\n5. Mitchell C, Adebajo A, Carr A. Shoulder pain: diagnosis and management in general practice.\n61\nBMJ 2005;331:1124-8.\n6. DeBerardino TM. Shoulder impingement syndrome. [database on the internet]; emedicine,\n[updated: 2006, Jun 8; cited 2006 Oct 10]. Available from:www.e Medicine.com.\n7. C. National Guideline. Shoulder conditions diagnosis and treatment guideline. 2013. Available\nfrom: https://www.guideline.gov\n8. JRS, JCR. Japanese imaging guideline. 2013.\n9. de Jesus JO, Parker L, Frango s AJ, Nazarian LN. Accuracy of MRI, MR arthrography, and\nultrasound in the diagnosis of rotator cuff tears: a meta-analy sis. AJR 2009;192: 1701-\n1707.\n10. Dinnes J, Loveman E, McIntyre L, Waugh N. The effectiveness of diagnostic tests for the\nassessment of shoulder pain due to soft tissue disorders: a sys tematic review. Health\nTechnol Assess 2003;7:1-166.\n11. Ferrari FS, Governi S, Burresi F, Vigni F, Stefani P. Supra spinatus tendon tears: comparison\nof US and MR arthrography with surgical correlation. Eur Radiol 2002;12:1211-7.\n12. Milosavljevic J, Elvin A, Rahme H. Ultrasonography of the r otator cuff: a comparison with\narthrography in onehundred-and-ninety consecutive cases. Acta R adiol 2005;46:858-65.\n13. Vlychou, M., Dailiana, Z., Fotiadou, A., Papanagiotou, M., Fezoulidis, I.V., and Malizos, K.,\nSymptomatic partial rotator cuff tears: diagnostic performance of ultrasound and magnetic\nresonance imaging with surgical correlation. Acta Radiol, 2009. 50(1).\n14. Gazzola, S. and Bleakney, R.R., Current imaging of the rota tor cuff. Sports Med Arthrosc,\n2011. 19(3): p. 300-9.\n15. Largacha M, Parsons IMT, Campbell B, Titelman RM, Smith KL, Matsen F. Deficits in\nshoulder function and general health associated with sixteen co mmon shoulder diagnoses:\na study of 2674 patients. J Shoulder Elbow Surg 2006;15:30-9.\n16. Farber JM, Buckwalter KA. Sports-related injuries of the sh oulder: instability. Radiol Clin\nNorth Am 2002;40:235-49.\n17. Robinson G, Ho Y, Finlay K, Friedman L, Harish S. Normal an atomy and common labral\nlesions at MR arthrography of the shoulder. Clin Radiol 2006;61 :805-21.\n18. Connell DA et al: Noncontrast magnetic resonance imaging of superior labral lesions. 102\ncases confirmed at arthroscopic surgery. Am J Sports Med 27: 20 8-213, 1999.\n19. Gusmer PB et al: Labral injuries: accuracy of detection wit h unenhanced MR imaging of\nthe shoulder. Radiology 200: 519-524, 1996.\n20. Fallahi, F., Green, N., Gadde, S., Jeavons, L., Armstrong, P., and Jonker, L. Indirect\nmagnetic resonance arthrography o f the shoulder; a reliable dia gnostic tool for\ninvestigation of suspected labral pathology. Skeletal Radiol, 2 013. 42(9): p. 1225-33.\n21. Magee, T., Williams, D., and Mani, N. Shoulder MR arthrogra phy: which patient group\n62\nbenefits most? AJR Am J Roentgenol, 2004. 183(4): p. 969-74.\n22. Jee, W.H., McCauley, T.R., Katz, L.D., Matheny, J.M., Ruwe, P.A., and Daigneault, J.P.\nSuperior labral anterior posterior (SLAP) lesions of the glenoi d labrum: reliability and\naccuracy of MR arthrography for diagnosis. Radiology, 2001. 218 (1): p. 127-32.\n23. Phillips, J.C., Cook, C., Beaty, S., Kissenberth, M.J., Sif fri, P., and Hawkins, R.J. Validity\nof noncontrast magnetic resonance imaging in diagnosing superio r labrum anterior-\nposterior tears. J Shoulder Elbow Surg, 2013. 22(1): p. 3-8.\n24. Amin, M.F. and Youssef, A.O. The diagnostic value of magneti c resonance arthrography\nof the shoulder in detection and grading of SLAP lesions: compa rison with arthroscopic\nfindings. Eur J Radiol, 2012. 81(9): p. 2343-7.\n63\nKQ 7. 적신호 증후가 없는 비외상성 요통을 주소로 내원한 성인 환자에게 일차적으로 영상 검사가\n필요한가?\n권고 1. 급성 비외상성 요통의 증상 기간이 6주 이내이고 적신호 증후가 없는 환자에서 일차적으로 보존적\n치료를 하고 개별적인 의료상황에서의 진료의사의 판단에 따라 X-ray검사를 고려할 수 있다.\n(권고등급 B, 근거수준 Ⅲ)\n근거요약\n적신호 증후가 없는 비외상성 요통을 주소로 내원한 성인 환자에서 일차적인 영상 검사의 필요성을 규명하기\n위한 적절한 영상 진단에 대한 가이드라인은 검색 후 2개의 진료지침이 선택되었다(1,2). 검색된 가이드라인에\n따르면 6주 미만 기간의 급성 비외상성 요통과 적신호 증상이 없는 경우 영상 검사는 임상적 이득이 없으며\n적신호 증후가 없는 만성 요통 환자에서도 일차적으로 보존적 치료를 하고 무분별한 영상 검사는 권고하지\n않는다(3, 4). 여기서 적신호 증후라 함은 마미증후군, 암, 골절, 또는 감염과 같은 심각한 기저 질환을 의심\n할 수 있는 상황으로 다음과 같다. 암 과거력, 설명되지 않는 체중 감소, 면역억제상태, 요로 감염, 정맥내\n투여 약제 복용, 만성적인 스테로이드제 복용, 보존적 치료로 호전되지 않는 요통, 심각한 외상력, 골다공증이\n의심되거나 고령의 환자에서 비교적 가벼운 낙상이나 무거운 짐을 들었던 과거력, 급성 요폐색, 급성 범람요실금,\n항문조임근 긴장 소실, 변실금, 안장 무감각, 전반적이거나 진행하는 하지 무력감 등이다. 증상 발현 기간과\n관련하여 여러 가지 정의가 있으나 이 진료지침에서는 6주 내에 증상이 호전되는 경우를 급성, 6주에서 12주\n내의 경우 아급성, 12주 이상 증상이 호전되지 않는 경우를 만성으로 분류하였다.\n여러 연구에서 일상적인 영상 검사는 임상적 이득이 없다는 연구 결과들이 보고되었다. 대부분의 디스크\n탈출증은 증상이 발생한지 8주 내에 재흡수되거나 퇴행한다(5). 요통이 발생하기 전에 시행한 요추 영상 검사\n에서 비정상 소견을 보이는 환자들 중, 84 % 환자들은 증상이 발생한 후에도 영상 소견이 변화 없거나 호전\n되었다. 이와 더불어 요추 MRI, CT, 척수조영술등에서 비특이적인 요추 디스크 병변이 무증상 환자에서도\n빈번히 관찰되었다(4). 최근 33개의 연구 논문을 체계적 문헌고찰한 결과 무증상 환자에서 연령이 증가할수록\n퇴행성 척추 병변의 유병률이 증가함을 보였다. 예를 들어, 디스크 돌출증 유병률은 무증상 환자에서 20세에\n29 %에서 80세에 43 %로 증가하였다(5).\n비특이적인 요통을 호소하는 환자에서 일상적인 요추 X-ray 검사와 환자의 임상경과 호전과의 연관성에\n관한 근거는 없다(8-10). 일상적인 요추 X-ray 검사에 의해 환자들이 불필요한 방사선에 노출되는 것을 지양\n해야 한다. 이는 특별히 젊은 여성에서 더욱 문제가 되는데 2개의 평면 영상을 포함하는 1회의 요추 X-ray\n검사에서 발생하는 생식선에 노출되는 방사선 조사량은 1년 이상 매일 촬영한 흉부 X-ray 검사에서 발생하는\n방사선 조사량과 동일하다고 알려져 있다(11). CT 또는 MRI와 같은 최신영상검사라도 일상적으로 시행하는\n것은 환자의 임상경과 호전과 관계 없으며(12) 많은 X-ray 검사가 환자에게 불필요한 추가적인 시술을 야기한다\n(3, 13). 요추 X-ray 검사는 척추 압박골절의 가능성이 있는 골다공증이나 스테로이드제 복용력이 있는 선택된\n고위험군의 환자에서 일차 검사로 추천된다(14). 환자의 증상이 신경근병증이나 척추관협착증을 시사하지 않고\n64\n1-2개월 이상의 표준치료에 반응하지 않을 경우, 적절한 근거 기반 영상 검사 가이드라인은 알려진 바가 없으나\n요추 X-ray검사가 초기 영상 검사로 합리적인 선택일 수 있겠다(2). 그러나 유관학회의 임상전문가의 델파이\n기법에 의거한 권고문 동의정도와 공개발표회를 통한 임상전문가, 환자, 소비자단체, 이해관계자의 의견을\n수렴한 결과 외국의 진료환경과 다른 국내의 의료환경에서 x-선 검사를 포함한 영",
+          "…(생략)"
+        ]
+      }
+    ]
+  },
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:07:10Z",
+  "_clean_stats": {
+    "hyphens_joined": 4,
+    "boilerplate_stripped": 15,
+    "ref_lines_dropped": 106,
+    "paragraphs_before": 32,
+    "paragraphs_after": 31,
+    "chars_before": 51043,
+    "chars_after": 41959,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 27,
+    "sections_after": 27,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 0,
+    "pua_sections_dropped": 0
+  },
+  "tier": 1,
+  "is_embed": false,
+  "pdf_url": "/static/assets/C037/download.do.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0,
+      "level": 2
+    },
+    {
+      "heading": "배경 1",
+      "page": 12,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Good reference standard",
+      "page": 13,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Blind interpretation",
+      "page": 13,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Good reference standard",
+      "page": 13,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "근거수준",
+      "page": 13,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "이득(benefit)",
+      "page": 13,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "위해(harm)",
+      "page": 13,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고함",
+      "page": 14,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "방사선량 평가에 대한 개요",
+      "page": 14,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "방사선량 정보의 표기",
+      "page": 15,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고문 요약",
+      "page": 9,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "진단하기 위한 첫번째 검사로는 조영증강을 하지 않은",
+      "page": 18,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "치료가 필요한 회전근개 손상(rotator cuff tear)",
+      "page": 18,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고하며 다음 검사로 비조영증강 MRI 를 권고할",
+      "page": 19,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "치료를 하고 개별적인 의료상황에서의 진료의사의",
+      "page": 19,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고문",
+      "page": 9,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고 고려사항",
+      "page": 15,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "국내 수용성과 적용성",
+      "page": 21,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "참고문헌",
+      "page": 22,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고 고려사항",
+      "page": 15,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "국내 수용성과 적용성",
+      "page": 21,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "참고문헌",
+      "page": 22,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "권고 고려사항",
+      "page": 15,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "국내 수용성과 적용성",
+      "page": 21,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "참고문헌",
+      "page": 22,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "진단 할 수 있으나 만성적인 재발성 탈구의 경우 MR 관절조영술이 가장 진단 정확도가 높은 것으로 알려져",
+      "page": 44,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    }
+  ],
+  "recommendations": [
+    {
+      "class": "against",
+      "grade": null,
+      "text": "C 시행하지 않는 것을 권고함 해당 중재(검사)의 원하지 않는 효과에 대한 충분한 근거가 있어, 시행 하는 것을 권고하지 않음(시행하지 않는 것을 권고함) I 권고 없음",
+      "section": "권고함",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "RLL 은 유효선량을 기반으로 정리하였으며 유효선량은 한 영상검사와 관련한 인구 전체의 추정 방사선 위험도를 나타내는 양으로 mSv 의 단위를 사용한다.",
+      "section": "방사선량 평가에 대한 개요",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "위해서는 MRI 를 가장 적절한 검사로 권고한다.",
+      "section": "권고문 요약",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "CT 는 천장관절의 구조적 변화를 발견하기에 민감한 도구이지만 방사선 노출의 위험성을 고려할 것을 권고한다.",
+      "section": "권고문 요약",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "만져지는 연부조직 종괴를 주소로 내원한 성인 에서 연부조직 종양진단을 위한 첫 번째 영상 검사로는 일반방사선검사를 권고한다.",
+      "section": "권고문 요약",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "만약 임상소견에서 해당 종괴가 단순 지방종 (lipoma)이나 결정종(ganglion)이 의심되는 상황 이라면 첫 번째 영상 검사로 초음파 검사를 고려할 수 있다.",
+      "section": "권고문 요약",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "일반방사선검사만으로 정확한 진단에 이르기 어려운 경우, 추가검사로 MRI 을 권고한다.",
+      "section": "권고문 요약",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "비외상성 무릎 통증을 호소하는 성인 환자에서 일반 방사선검사에서 이상소견이 없을 경우 통증의 원인을 규명하기 위한 다음 영상 검사로 MRI 를 권고한다.",
+      "section": "권고문 요약",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "흉요추 CT 검사(thoracic and lumbar spine CT without IV contrast)를 권고할 수 있다.",
+      "section": "진단하기 위한 첫번째 검사로는 조영증강을 하지 않은",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "외상 후 무릎 통증을 주소로 내원한 성인 환자 에서, 4 보 이상 보행이 불가한 경우, 비골두나 슬개골에 국소 압통이 있는 경우, 무릎을 90 도 이상 굽힐 수 없는 경우 중 어느 한가지라도 해당 되는 경우, 첫 번째 검사로 일반방사선검사를 권고할 수 있다.",
+      "section": "진단하기 위한 첫번째 검사로는 조영증강을 하지 않은",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "외상 후 무릎 통증을 주소로 내원하여 무릎의 내이상(internal derangement of knee)이 의심 되는 성인에서 시행한 일반방사선검사에서 특이 소견이 없을 때, 다음 영상 검사로 MRI 를 권고 할 수 있다.",
+      "section": "진단하기 위한 첫번째 검사로는 조영증강을 하지 않은",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "이 의심되는 성인 환자에서 첫번째 검사로 비조영 증강 MRI 검사를 권고할 수 있다.",
+      "section": "치료가 필요한 회전근개 손상(rotator cuff tear)",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "판단에 따라 X-ray 검사를 고려할 수 있다.",
+      "section": "치료를 하고 개별적인 의료상황에서의 진료의사의",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "암 진단 혹은 의심환자에서 요통이 있는 경우 X-ray 에서 특이소견이 없을 때 조영증강 MRI 검사를 권고한다.",
+      "section": "치료를 하고 개별적인 의료상황에서의 진료의사의",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "발열을 동반한 요통을 호소하는 성인 환자에서 척추염 진단을 위한 검사로 조영증강 MRI 를 권고한다.",
+      "section": "치료를 하고 개별적인 의료상황에서의 진료의사의",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "진행하는 배뇨장애나 하지 무력감 등 신경학적 이상을 동반한 요통이 있어 내원한 환자에게 첫 번째 영상 검사로 비 조영증강 MRI 를 권고한다.",
+      "section": "치료를 하고 개별적인 의료상황에서의 진료의사의",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "척추수술 또는 시술을 받은 후 새로 발생하거나 진행 하는 요통이 있어 내원한 환자에게 신경학적 이상 및 합병증 의심소견이 있으면 첫 번째 검사로 조영 증강 MRI 를 시행할 것을 권고한다.",
+      "section": "치료를 하고 개별적인 의료상황에서의 진료의사의",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "척추수술 또는 시술을 받은 후 새로 발생하거나 진행 하는 요통이 있어 내원한 환자가 MRI 금기증이 있는 경우, 요추부의 조영증강 CT 또는 척수조영술 후 CT 를 고려할 수 있다.",
+      "section": "치료를 하고 개별적인 의료상황에서의 진료의사의",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "일반방사선검사에서 소견이 정상이거나 모호한 경우, 천장관절과 척추의 염증성 변화를 발견 하기 위해서는 MRI 를 가장 적절한 검사로 권고한다.",
+      "section": "권고문",
+      "page": null
+    },
+    {
+      "class": "IIa",
+      "grade": null,
+      "text": "이러한 기준의 경우, 방 사선학적 천장관절염을 진단하려면 양측에 등급 2 가 있거나 편측에 등급 3 이상이 필수이다(17).",
+      "section": "권고문",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "IIa",
+        "grade": null,
+        "text": "이러한 기준의 경우, 방 사선학적 천장관절염을 진단하려면 양측에 등급 2 가 있거나 편측에 등급 3 이상이 필수이다(17).",
+        "section": "권고문"
+      },
+      {
+        "class": "against",
+        "grade": null,
+        "text": "C 시행하지 않는 것을 권고함 해당 중재(검사)의 원하지 않는 효과에 대한 충분한 근거가 있어, 시행 하는 것을 권고하지 않음(시행하지 않는 것을 권고함) I 권고 없음",
+        "section": "권고함"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "GCS"
+    ]
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 63,
+  "_cmap_pua_count": 0
+}

@@ -1,0 +1,19 @@
+{
+  "guideline_id": "KR_AL05",
+  "official_url": "https://e-aair.org/DOIx.php?id=10.4168/aair.2020.12.4.563",
+  "fetched_at": "2026-05-01T08:03:58Z",
+  "html_status": "ok",
+  "subpages_followed": 2,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://e-aair.org/search.php?where=asummary&id=13068&code=9999AAIR",
+      "text": "v.12(4);&nbsp;Jul 2020",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "status": "link-only"
+    }
+  ]
+}

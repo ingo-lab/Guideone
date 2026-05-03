@@ -1,0 +1,34 @@
+{
+  "_status": "stub-auto",
+  "_comment": "Round 32 — Tier 2 iframe-embed stub. 본문은 학회 공식 페이지에 임베드되어 표시됩니다. 모바일 reader 가 embed_url 을 iframe 으로 렌더합니다 (web). native 는 외부 브라우저 fallback.",
+  "_generated_at": "2026-05-02",
+  "tier": 2,
+  "is_embed": true,
+  "embed_url": "https://www.guideline.or.kr/guide/view.php?number=161&cate=B",
+  "title_ko": "유소아 중이염 진료지침",
+  "title_en": "Pediatric Otitis Media Clinical Guideline",
+  "publisher": "대한이비인후과학회",
+  "version": "2014 revised",
+  "sections": [
+    {
+      "heading": "한 줄 요약",
+      "level": 2,
+      "paragraphs": [
+        "대한이비인후과학회 · 2014 · 2014 revised",
+        "Pediatric Otitis Media Clinical Guideline",
+        "키워드: 중이염, 유소아, 아목시실린, 고막, otitis media"
+      ]
+    },
+    {
+      "heading": "본문 임베드",
+      "level": 2,
+      "paragraphs": [
+        "본문은 학회 공식 페이지에서 임베드되어 표시됩니다.",
+        "임베드가 차단되면 아래 '외부에서 열기' 버튼으로 새 창에서 보세요."
+      ]
+    }
+  ],
+  "references_external": [
+    "https://www.guideline.or.kr/guide/view.php?number=161&cate=B"
+  ]
+}

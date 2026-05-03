@@ -1,0 +1,467 @@
+{
+  "_status": "ingested-pdf",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름. (Round 46: clean-bodies v2.0.0 적용됨)",
+  "_generated_at": "2026-05-03",
+  "_source_pdf": "acc-2024-00920.pdf",
+  "_source_pdf_bytes": 2147759,
+  "_pages_extracted": 200,
+  "title_ko": "패혈증 가이드라인 (Korean Sepsis Alliance)",
+  "title_en": "Korean Sepsis Alliance Sepsis Guideline",
+  "publisher": "Korean Sepsis Alliance",
+  "version": "2024",
+  "sections": [
+    {
+      "heading": "본문",
+      "level": 2,
+      "paragraphs": [
+        "© 2024 The Korean Society of Critical Care Medicine\nThis is an Open Access article distributed under\nthe terms of Creative Attributions Non-Commercial License (https://creativecommons.org/\nli-censes/by-nc/4.0/) which permits unrestricted\nnoncommercial use, distribution, and reproduction in any medium, provided the original work is\nproperly cited. 445https://www.accjournal.org\n| pISSN 2586-6052 | eISSN 2586-6060\nBackground: Despite recent advances and global improvements in sepsis recognition and supportive care, mortality rates remain high, and adherence to sepsis bundle components in Korea is low.\nTo address this, the Korean Sepsis Alliance, affiliated with the Korean Society of Critical Care Medicine, developed the first sepsis treatment guidelines for Korea based on a comprehensive systematic review and meta-analysis.\nMethods: A de novo method was used to develop the guidelines. Methodologies included determining key questions, conducting a literature search and selection, assessing the risk of bias, synthesizing evidence, and developing recommendations. The certainty of evidence and the strength\nof recommendations were determined using the Grading of Recommendations, Assessment, Development, and Evaluations approach. Draft recommendations underwent internal and external review processes and public hearings. The development of these guidelines was supported by a research grant from the Korean Disease Control and Prevention Agency.\nResults: In these guidelines, we focused on early treatments for adult patients with sepsis and\nseptic shock. Through the guideline development process, 12 key questions and their respective\nrecommendations were formulated. These include lactate measurement, fluid therapies, target\nblood pressure, antibiotic administration, use of vasopressors and dobutamine, extracorporeal\nmembrane oxygenation, and echocardiography.\nConclusions: These guidelines aim to support medical professionals in making appropriate decisions about treating adult sepsis and septic shock. We hope these guidelines will increase awareness of sepsis and reduce its mortality rate.\nKey Words: guidelines; outcome; sepsis; septic shock; treatment\nEarly management of adult sepsis and septic shock:\nKorean clinical practice guidelines\nChul Park , Nam Su Ku\n, Dae Won Park , Joo Hyun Park\n, Tae Sun Ha , Do Wan Kim\n, So Young Park , Youjin Chang\n, Kwang Wook Jo\n, Moon Seong Baek , Yijun Seo\n, Tae Gun Shin , Gina Yu\n, Jongmin Lee , Yong Jun Choi\n, Ji Young Jang\n, Yun Tae Jung , Inseok Jeong\n, Hwa Jin Cho , Ala Woo\n, Sua Kim , Dae-Hwan Bae\n21,22 ,\nSung Wook Kang , Sun Hyo Park\n, Gee Young Suh , Sunghoon Park",
+        "For further information on the authors’ affiliations, see Additional Information.\nReceived: August 3, 2024 Revised: September 6, 2024\nAccepted: September 9, 2024 Corresponding author\nSunghoon Park Department of Pulmonary, Allergy and\nCritical Care Medicine, Hallym\nUniversity Sacred Heart Hospital, 22\nGwanpyeong-ro 170beon-gil, Dongan-gu, Anyang 14068, Korea\nTel: +82-31-380-3715 Fax: +82-31-380-3973\nEmail: f2000tj@gmail.com Guideline\nAcute and Critical Care 2024 November 39(4):445-472\nhttps://doi.org/10.4266/acc.2024.00920"
+      ]
+    },
+    {
+      "heading": "INTRODUCTION",
+      "level": 2,
+      "paragraphs": [
+        "Sepsis is a life-threatening condition characterized by a dysregulated host response to in -\nfection, leading to organ dysfunction. It is a significant global health issue, affecting approximately 50 million individuals annually and causing at least 11 million deaths worldwide [1,2].\nIn recent decades, advances in sepsis recognition and supportive care have led to improved",
+        "446 https://www.accjournal.org Acute and Critical Care 2024 November 39(4):445-472\noutcomes. However, studies indicate that mortality rates in Korea remain higher than in Western countries, and compliance\nwith sepsis bundle components is notably low across Asia [3,4].\nSpecifically, a Korean Sepsis Alliance (KSA) report highlights\nsignificant regional and hospital-level variations in sepsis\nmortality and bundle compliance within Korea [5]. This underscores the growing awareness of the need for standardized\nsepsis treatment protocols and performance improvements.\nTwo decades ago, the European Society of Intensive Care\nMedicine and the Society of Critical Care Medicine consor -\ntium developed the Surviving Sepsis Campaign (SSC) inter -\nnational guidelines, which are revised every 4 years [6]. The\nUnited Kingdom also has the National Institute for Health and\nCare Excellence guidelines on sepsis management [7]. Among\nAsian countries, Japan developed a version of sepsis guidelines\nin 2016 and 2020 [8,9]. However, sepsis guidelines incorporating comprehensive systematic review and meta-analysis had\nyet to be developed in Korea. Hence, in recognition of the clinical circumstances in Korea, the KSA, an organization affiliated\nwith the Korean Society of Critical Care Medicine (KSCCM),\napplied for research funding from the Korean Disease Control\nand Prevention Agency and developed the first sepsis treat -\nment guidelines with a comprehensive systematic review and\nmeta-analysis, involving multidisciplinary departments.\nThe present guidelines comprise 12 key questions (KQs)\nand their recommendations, focusing mainly on early sepsis\ntreatments such as fluids, vasopressors, and prompt antibi -\notic administration. Diagnostic methods, management after\ninitial resuscitation, and adjunctive therapies are not covered.\nEarly recognition is crucial, but the topic could not be covered\nin these guidelines because of constraints. These guidelines\nare intended to support medical professionals in making appropriate decisions for treating sepsis and septic shock. The\noriginal Korean version of the guidelines obtained approvals\nfrom the KCDA and KSCCM and was subsequently endorsed\nby seven academic societies. The Korean version was first\nreleased on the official website of the KSCCM (https://www.\nksccm.org/html/)."
+      ]
+    },
+    {
+      "heading": "MATERIALS AND METHODS",
+      "level": 2,
+      "paragraphs": [
+        "For development of the guidelines, we employed a de novo\nmethod to account for the unique epidemiological and clinical\ncharacteristics of sepsis patients in Korea. Supplementary Material 1 provides detailed processes, and Table 1 summarizes\nthe recommendations. Organization of Committee Members\nThe guideline committees consisted of a steering committee\n(n=9), a working committee (n=24 from 9 departments), an advisory committee (external consultants, n=2; from the National\nEvidence-based Healthcare Collaborating Agency [NECA] and\nKorean Society of Anesthesiologists), and external reviewers\n(n=9). Guideline development was carried out through regular\nonline meetings. Key Questions and PICO\nAfter an initial survey of landmark articles and international\nguidelines, the working committee identified 14 candidate\nKQs deemed most urgent and essential for treating sepsis\nand septic shock in the Korean clinical context. The 12 KQs\nwith the highest votes from the working group members were\nselected from these. In a single working group, two members\nwere assigned to each KQ and established the PICO (patients,\nintervention, comparator, and outcomes). For each PICO, the\nworking group classified outcomes as either “critical” or “important. ”\nLiterature Search and Selection\nWe collaborated with a professional literature search agency\nfor a comprehensive literature search. A literature search was\nperformed using PubMed, Embase, Cochrane Library, and\nKMbase and was supplemented by a manual search and reference assessment. The literature search was performed through\nDecember 2022. The inclusion and exclusion criteria for study\nselection was based on the PICO elements and study design\nof each KQ. Screening was initially performed using titles and\nabstracts by two members of each KQ group. Thereafter, the\ntwo members independently conducted a full-text review and\nreached a consensus. Disagreements were resolved by a third\nmember or by discussion with the steering committee.\nAssessment of Risk of Bias (Quality)\nFor the selected articles, two working members independently assessed the risk of bias and reached a consensus. In the\nevent of disagreements, an external consultant (e.g., a NECA\nmethodologist) was involved. For randomized controlled trials\n(RCTs), the Cochrane risk of bias (RoB) tool was used, and for\nnon-RCTs, RoB for nonrandomized studies 2.0 (RoBANS 2.0)\nwas used. Level of Evidence and Grade of Recommendations\nA meta-analysis was performed if quantitative synthesis was\n447https://www.accjournal.orgAcute and Critical Care 2024 November 39(4):445-472\nTable 1. Summary of recommendations\nKQ Subject Recommendation Recommendation strength Quality of evidence\n1 Lactate clearance When performing fluid resuscitation in patients with sepsis or\nseptic shock, the use of lactate clearance is suggested as an\nindicator rather than central venous oxygen saturation (ScvO2).\nB, conditional recommendation for\nintervention Moderate\n2 Fluid resuscitation In adult patients with sepsis or septic shock accompanied by\nhypotension or hypoperfusion, administration of 30 ml/kg of\ncrystalloid fluids within the first 3 hours is suggested.\nB, conditional recommendation for\nintervention Low\n3 Fluid types Balanced crystalloids or saline (0.9% saline) can be used during\nfluid resuscitation in sepsis patients.\nB, conditional recommendation for\nintervention Moderate\n4 Target blood pressure In adult patients with septic shock, we suggest a target MAP be\n≥65 mm Hg over higher MAP targets.\nB, conditional recommendation for\nintervention Moderate\n5 Dynamic parameters If additional fluids are required after the initial fluid resuscitation\nin adult patients with sepsis or septic shock, fluid therapy using\ndynamic parameters is suggested.\nB, conditional recommendation for\nintervention Moderate\n6-1 Antibiotics In adult patients with septic shock, we suggest administering\nantibiotics within 1 hour of septic shock recognition.\nB, conditional recommendation for\nintervention Low\n6-2 Antibiotics In adult patients with sepsis, we suggest administering antibiotics\nwithin 3 hours of sepsis recognition.\nE, expert consensus Very low 7 Timing of vasopressors In adult patients with septic shock, early administration of\nvasopressors is suggested if necessary to ensure hemodynamic\nstability during the initial fluid therapy.\nB, conditional recommendation for\nintervention Moderate\n8 Vasopressor types We recommend that norepinephrine be used in preference to\nother vasopressors in adult patients with septic shock.\nA, strong recommendation for intervention\nHigh (vs. dopamine) 9 Vasopressin In adult patients with septic shock, when appropriate MAP is not\nmaintained despite the use of the usual dose of norepinephrine,\nwe suggest adding vasopressin rather than increasing\nnorepinephrine dose. b)\nB, conditional recommendation for\nintervention Moderate\n10 Dobutamine In adult septic shock patients with decreased cardiac function and\nhypoperfusion, the use of dobutamine may be considered.\nE, expert consensus Very low 11-1 VV-ECMO In patients with acute respiratory distress syndrome due to sepsis\nwho do not respond to existing standard treatments, we suggest\nperforming veno-vneous ECMO. c)\nE, expert consensus None 11-2 VA-ECMO In patients with septic shock and decreased cardiac function\nwho does not respond to existing standard treatments, venousarterial ECMO can be applied.\nc) B, conditional\nrecommendation for intervention\nLow 12 ECHO We suggest performing echocardiography to assess cardiac\nfunction and hemodynamics in adult patients with sepsis.\nB, conditional recommendation for\nintervention Very low\nKQ: key question; MAP: mean arterial pressure; VV: veno-venous; ECMO: extracorporeal membrane oxygenation; VA: veno-arterial; ECHO: echocardiography.\na) In clinical practice, the recommendation to administer antibiotics within 1 hour may still be difficult to apply. However, it is advisable to administer empiric\nantibiotics as soon as possible after recognizing sepsis or septic shock, and when the causative organisms are identified, it is necessary to adjust antibiotics\naccording to susceptibility results; b) Additional research is needed on the timing of vasopressin administration, but based on the results of past randomization\nstudies, it seems appropriate to consider adding vasopressin when the norepinephrine administration concentration exceeds 0.25 μg/kg/min; c) (1) Before\nperforming ECMO, the benefits and risks to the patient must be considered. (2) ECMO is not recommended for patients with septic shock accompanied by multiorgan failure.\npossible, and qualitative description was used if meta-analysis\nwas not possible. A random-effects model was applied when\nheterogeneity was high. Publication bias was assessed using\nEgger’s test and the trim-and-fill method when the number of\nincluded studies was 10 or more. In these guidelines, Review\nManager (RevMan) version 5.4 (The Nordic Cochrane Center)\nwas used for meta-analyses [10]. The certainty of evidence was\nassessed using the Grading of Recommendations Assessment,\nDevelopment and Evaluation (GRADE) approach, where the\nlevel was rated as “high, ” “moderate, ” “low, ” or “very low” [11].\nThe direction and strength of the recommendations were determined from four factors: “certainty of evidence, ” “magnitude\n448 https://www.accjournal.org Acute and Critical Care 2024 November 39(4):445-472\nof effects (benefits and harms), ” “patient values and prefer -\nences, ” and “resources used. ” Definitions for the certainty of\nevidence and grade of recommendations are summarized in\nTables 2 and 3. Drafting of Recommendation and Consensus Process\nThe working group members in each KQ drafted the recom -\nmendations. Subsequently, consensus was reached through\nonline meetings attended by the majority of working group\nmembers. In cases of disagreement, the steering",
+        "…(생략)"
+      ]
+    },
+    {
+      "heading": "KEY QUESTIONS AND RECOMMENDATIONS",
+      "level": 2,
+      "paragraphs": [
+        "The guidelines present 12 KQs along with their respective recommendations. For each recommendation, background information, a summary of evidence, and relevant comments are\nprovided. However, due to space constraints, the summary of\nfindings (tables), the assessment of RoB, and the meta-analyses (e.g., forest plots), are presented in Supplementary Material\n1. Some data accompanying KQ 7 (e.g., timing of vasopressors) were previously reported in another article [12].\nKQ 1. Lactate clearance When performing fluid resuscitation in patients with sepsis\nor septic shock, is the use of lactate clearance recommended\nas an indicator rather than central venous oxygen saturation\n(ScvO2)? Recommendation\nWhen performing fluid resuscitation in patients with sepsis\nor septic shock, the use of lactate clearance is suggested as\nan indicator rather than ScvO2 (Recommendation strength B,\nTable 2. Significance of the four levels of evidence by GRADE\nLevel of evidence Recommendations\nHigh We are very confident that the true effect lies close to\nthat of the estimated effect. Moderate We are moderately confident in the estimated effect.\nThe true effect is likely to be close to the estimated\neffect, but there is a possibility that it is substantially\ndifferent. Low There is limited confidence in the estimated effect: the\ntrue effect might be substantially different from the\nestimated effect. Very low We have very little confidence in the estimated effect:\nthe true effect is likely to be substantially different\nfrom the estimated effect. GRADE: Grading of Recommendations Assessment, Development and\nEvaluation.\nTable 3. Grade of recommendation by GRADE approach\nGrade of recommendation Definition\nEvidence-based A Strongly recommended We strongly recommend this intervention under most clinical situations considering the\nbenefits and harms of the intervention, level of evidence, patients’ values and preferences,\nand resources used. B Conditionally\nrecommended We recommend selective or collective use since this intervention may vary depending on the\nclinical situations or patient/social values.\nC Conditionally against We recommend against this intervention under some situations or conditions since this\nintervention may result in more harms than benefits and when considering the clinical\nsituations or patient/social values.\nD Strongly against We recommend against this intervention under most clinical situations since this intervention\nyields more harms than benefits and when considering the clinical situations or patient/social\nvalues. I Inconclusive Considering the benefits and harms of the intervention, level of evidence, patients’ values\nand preferences, and resources used, we cannot decide whether this intervention should be\nimplemented or not due to the low level of evidence, uncertainty in the balance between\nbenefits and harms, and large variability. This means that the recommendation can be for\nor against this intervention, and we recommend that you follow the decision made by the\nclinician. Expert consensus E Expert consensus Despite the lack of clinical evidence in literature, we recommend the use of this intervention\nbased on clinical experience and expert consensus considering the benefits and harms of the\nintervention, level of evidence, patients’ values and preferences, and resources used.\nGRADE: Grading of Recommendations Assessment, Development and Evaluation.\n449https://www.accjournal.orgAcute and Critical Care 2024 November 39(4):445-472\nconditional recommendation for intervention; Certainty of evidence: moderate).\nBackground Lactate is a marker of metabolic stress and tissue hypoxia,\nwhile ScvO2 reflects the balance between oxygen delivery and\nconsumption (e.g., the amount of oxygen remaining in the\nblood after circulating through the tissues). Previously, ScvO2\nwas used as a target for quantitative resuscitation of sepsis\npatients in the early SSC international guidelines [13]. However, there are some barriers to using ScvO2 as a quantitative\nresuscitation goal, such as time, technology, and need for\nmeasurement equipment [14,15]. Of note, protocoled quan -\ntitative resuscitation, known as early goal-directed therapy\n(EGDT), failed to show a reduction in mortality in subsequent\nlarge multicenter RCTs and was removed from the recommendations when the SSC guidelines were revised in 2016 [16-18].\nHowever, the relationship between lactate concentration and\nmortality in sepsis patients is well known [19,20], and lactate\nmeasurement is recommended as a component of the Hour-\n1 bundle by the SSC guideline. Elevated levels of lactate (>2\nmmol/L) are also included as a criterion for septic shock in the\nSepsis-3 definition [21]. Summary of Evidence\nOf 16,822 articles found through the initial literature search,\n12,462 were screened. Seventy-five full-text articles were re -\nviewed, and four RCTs were finally selected [15,22-24]. All four\nstudies looked at in-hospital mortality as the primary clinical\noutcome, and the lengths of intensive care unit (ICU) days and\nmechanical ventilation (MV) were confirmed in two studies\neach. In the studies, the lactate clearance and ScvO2 measurement groups were compared during initial fluid resuscitation.\nThe meta-analysis showed that the lactate clearance group,\ncompared to the ScvO2 group, had a significantly lower in-hospital mortality rate (risk ratio [RR], 0.74; 95% CI, 0.59–0.93). No\nsignificant differences were observed between the two groups\nin the periods of MV application and length of ICU stay, but\nthe period of MV application tended to be lower in the lactate\nclearance group (mean difference [MD], 10.74 hours; 95% CI,\n23.86 to 2.38). Despite unclear information about the concealment of group allocation in two studies, the RoB in other areas\nwas low, and the level of evidence was moderate in all four\nRCTs. The overall level of evidence was determined as mod -\nerate, considering the level of in-hospital mortality, which is\na crucial outcome indicator. The benefits are higher than the\nrisks because lactate levels can be measured quickly without\ninserting a central venous catheter.\nComments In a KSA survey on obstacles to performing the sepsis bundle,\nthe most common reason for difficulty or delay in measuring\nlactate levels was a shortage of doctors or nurses (43.6%). The\nsecond most common reason was a lack of awareness among\nmedical staff regarding the importance of lactate measurement\n(21.5%) [25]. Therefore, continuous promotion and education\non the importance of lactate measurement remain essential.\nEmphasis should be placed on lactate clearance, rather than\njust measuring lactate levels. Additionally, clinicians should be\naware of other conditions involving increase in lactate levels,\nsuch as medications (metformin, epinephrine, etc.), excessive\nexercise, alcohol, convulsions, liver disease, and tumors. In -\nterestingly, recent studies on resuscitation using capillary refill\ntime showed a trend toward a lower 28-day mortality rate and\nimprovement in major organ function at three days compared\nto lactate levels [26,27]. Thus, capillary refill time may be helpful in resource-limited countries where a prompt lactate measurement is not feasible.\nKQ 2. Fluid resuscitation Should at least 30 ml/kg of crystalloid fluids be administered\nwithin 3 hours of starting resuscitation in adult patients with\nsepsis or septic shock and hypoperfusion?\nRecommendation In adult patients with sepsis or septic shock accompanied by\nhypotension or hypoperfusion, administration of 30 ml/kg of\ncrystalloid fluids within the first 3 hours is suggested (Recommendation strength B, conditional recommendation for intervention; Certainty of evidence: low).\nBackground Fluid therapy is essential to early sepsis resuscitation, increasing circulating blood volume and cardiac output. The 2021 SSC\ninternational guidelines recommend administering 30 ml/kg\nof crystalloid fluid",
+        "…(생략)"
+      ]
+    },
+    {
+      "heading": "ADDITIONAL INFORMATION",
+      "level": 2,
+      "paragraphs": [
+        "Division of Pulmonary and Critical Care Medicine, Department of Internal\nMedicine, Ulsan University Hospital, Ulsan, Korea\nDivision of Infective Diseases, Department of Internal Medicine and AIDS\nResearch Institute, Yonsei University College of Medicine, Seoul, Korea\nDivision of Infectious Diseases, Department of Internal Medicine, Korea\nUniversity Ansan Hospital, Ansan, Korea\nRespiratory Medicine, Department of Internal Medicine, Seoul Metropolitan\nSeonam Hospital, Seoul, Korea Department of Surgery, Soonchunhyang University Bucheon Hospital,\nSoonchunhyang University College of Medicine, Bucheon, Korea\nDepartment of Thoracic and Cardiovascular Surgery, Chonnam National\nUniversity Hospital and Medical School, Gwangju, Korea\nDivision of Pulmonary, Allergy and Critical Care Medicine, Department of\nInternal Medicine, Kangdong Sacred Heart Hospital, Hallym University\nCollege of Medicine, Seoul, Korea\nDivision of Pulmonary and Critical Care Medicine, Department of Internal\nMedicine, Inje University Sanggye Paik Hospital, College of Medicine, Inje\nUniversity Seoul, Korea Department of Neurosurgery, Bucheon St. Mary’s Hospital, College of\nMedicine, The Catholic University of Korea, Bucheon, Korea\nDivision of Pulmonary and Critical Care Medicine, Department of Internal\nMedicine, Chung-Ang University Hospital, Chung-Ang University College of\nMedicine, Seoul, Korea Department of Anesthesiology and Pain Medicine, and Anesthesia and Pain\nResearch Institute, Yonsei University College of Medicine, Seoul, Korea\nDepartment of Emergency Medicine, Samsung Medical Center,\nSungkyunkwan University School of Medicine, Seoul, Korea\nDepartment of Emergency Medicine, Gangnam Severance Hospital, Yonsei\nUniversity College of Medicine, Seoul, Korea\nDivision of Pulmonary and Critical Care Medicine, Department of Internal\nMedicine, Seoul St. Mary’s Hospital, College of Medicine, The Catholic\nUniversity of Korea, Seoul, Korea\nDivision of Pulmonary and Critical Care Medicine, Department of Internal\nMedicine, Gangnam Severance Hospital, Yonsei University College of\nMedicine, Seoul, Korea Department of Surgery, National Health Insurance Service Ilsan Hospital,\nGoyang, Korea Department of Surgery, Gangneung Asan Hospital, Gangneung, Korea\nDepartment of Pediatrics, Chonnam National University Children’s Hospital,\nChonnam National University Medical School, Gwangju, Korea\nDivision of Pulmonary and Critical Care Medicine, Department of Internal\nMedicine, Severance Hospital, Yonsei University College of Medicine, Seoul,\nKorea Department of Critical Care Medicine, Korea University Ansan Hospital,\nKorea University College of Medicine, Ansan, Korea\nDivision of Cardiology, Department of Internal Medicine, Chungbuk\nNational University Hospital, Cheongju, Korea\nDivision of Cardiology, Department of Internal Medicine, Bucheon Sejong\nHospital, Bucheon, Korea Department of Pulmonary and Critical Care Medicine, Kyung Hee University\nHospital at Gangdong, Seoul, Korea\nDivision of Pulmonary and Critical Care Medicine, Department of Internal\nMedicine, Keimyung University Dongsan Hospital, Daegu, Korea\nDepartment of Critical Care Medicine, Division of Pulmonary and Critical\nCare Medicine, Department of Medicine, Samsung Medical Center,\nSungkyunkwan University School of Medicine, Seoul, Korea\nDepartment of Pulmonary, Allergy and Critical Care Medicine, Hallym\nUniversity Sacred Heart Hospital, Anyang, Korea"
+      ]
+    },
+    {
+      "heading": "CONFLICT OF INTEREST",
+      "level": 2,
+      "paragraphs": [
+        "No potential conflict of interest relevant to this article was reported."
+      ]
+    },
+    {
+      "heading": "FUNDING",
+      "level": 2,
+      "paragraphs": [
+        "This work was supported by the Research Program funded by\n464 https://www.accjournal.org Acute and Critical Care 2024 November 39(4):445-472\nthe Korea Disease Control and Prevention Agency (fund code\n2022-10-016) and by the Korean Society of Critical Care Medicine. This support did not influence the independence of the\nguideline development."
+      ]
+    },
+    {
+      "heading": "ACKNOWLEDGMENTS",
+      "level": 2,
+      "paragraphs": [
+        "We would like to acknowledge Suk-Kyung Hong (Asan Medical Center, University of Ulsan College of Medicine), Sang-\nBum Hong (Asan Medical Center, University of Ulsan College\nof Medicine), Ryoung-Eun Ko (Samsung Medical Center,\nSungkyunkwan University School of Medicine), and Young\nKyun Kim (Hallym University Sacred Heart Hospital) for their\nparticipation in the steering committee. We also would like to\nacknowledge Miyoung Choi (Division of Healthcare Technology Assessment Research, National Evidence-based Healthcare\nCollaborating Agency) and Hyung Kang (Chung-Ang Uni -\nversity Hospital) for sharing their methodology expertise and\ninvaluable help in the development of the guidelines.\nORCID\nChul Park https://orcid.org/0000-0002-6031-009X\nNam Su Ku https://orcid.org/0000-0002-9717-4327\nDae Won Park https://orcid.org/0000-0002-7653-686X\nJoo Hyun Park https://orcid.org/0000-0002-6382-0642\nTae Sun Ha https://orcid.org/0000-0003-3683-6929\nDo Wan Kim https://orcid.org/0000-0003-2262-2882\nSo Young Park https://orcid.org/0000-0003-2718-0518\nYoujin Chang https://orcid.org/0000-0002-4838-466X\nKwang Wook Jo https://orcid.org/0000-0001-7993-3409\nMoon Seong Baek https://orcid.org/0000-0001-6455-0376\nYijun Seo https://orcid.org/0000-0003-3845-0907\nTae Gun Shin https://orcid.org/0000-0001-9657-1040\nGina Yu https://orcid.org/0000-0002-7484-405X\nJongmin Lee https://orcid.org/0000-0002-0165-5856\nYong Jun Choi https://orcid.org/0000-0002-6114-2059\nJi Young Jang https://orcid.org/0000-0001-6372-4194\nYun Tae Jung https://orcid.org/0000-0002-3583-7105\nInseok Jeong https://orcid.org/0000-0002-2249-0667\nHwa Jin Cho https://orcid.org/0000-0002-2458-8529\nAla Woo https://orcid.org/0000-0002-8818-6115\nSua Kim https://orcid.org/0000-0003-3513-7261\nDae-Hwan Bae https://orcid.org/0000-0002-4464-8613\nSung Wook Kang https://orcid.org/0000-0002-3062-2527\nSun Hyo Park https://orcid.org/0000-0002-9464-0652\nGee Young Suh https://orcid.org/0000-0001-5473-1712\nSunghoon Park https://orcid.org/0000-0001-7004-6985"
+      ]
+    },
+    {
+      "heading": "AUTHOR CONTRIBUTIONS",
+      "level": 2,
+      "paragraphs": [
+        "Conceptualization: GYS, SP . Methodology: CP , SP . Formal analysis: all authors. Data curation: CP . Visualization: all authors.\nProject administration: GYS, SP . Funding acquisition: GYS, SP .\nWriting - original draft: all authors. Writing - review & editing:\nGYS, SP . All authors read and agreed to the published version\nof the manuscript."
+      ]
+    },
+    {
+      "heading": "SUPPLEMENTARY MATERIALS",
+      "level": 2,
+      "paragraphs": [
+        "Supplementary materials can be found via https://doi.\norg/10.4266/acc.2024.00920."
+      ]
+    },
+    {
+      "heading": "REFERENCES",
+      "level": 2,
+      "paragraphs": [
+        "Global Sepsis Alliance; 2024 [cited 2024 Sep 15]. Available from:\nhttps://globalsepsisalliance.org/sepsis#:~:text=Sepsis%20is%20\na%20global%20health,the%20rest%20of%20their%20lives\nPinsky MR. Epidemiology of severe sepsis in the United States:\nanalysis of incidence, outcome, and associated costs of care.\nCrit Care Med 2001;29:1303-10.\ncare units: prospective cohort study. BMJ 2011;342:d3245.\namong adult patients with sepsis and septic shock in Korea:\na systematic review and meta-analysis. Clin Exp Emerg Med\n2023;10:157-71. sepsis: a multicenter cohort study in Korea. Acute Crit Care\n2019;34:179-91. of severe sepsis and septic shock. Crit Care Med 2004;32:858-73.\n7. Tavaré A, O’Flynn N. Recognition, diagnosis, and early management of sepsis: NICE guideline. Br J Gen Pract 2017;67:185-6. The Japanese Clinical Practice Guidelines for Management of Sepsis and Septic Shock 2016 (J-SSCG 2016). J Intensive Care 465https://www.accjournal.orgAcute and Critical Care 2024 November 39(4):445-472 2018;6:7.\nSeptic Shock 2020 (J-SSCG 2020). J Intensive Care 2021;9:53.\nAvailable from: https://training.cochrane.org/online-learning/\ncore-software/revman\n11. GRADE Working Group. GRADEpro GDT: GRADEpro Guideline Development Tool [Internet]. McMaster University; 2023 [cited 2024 Sep 15]. Available from: https://www.gradepro.org/ early and late norepinephrine administration in patients with septic shock: a systematic review and meta-analysis. Chest 2024 Jul 5 [Epub]. https://doi.org/10.1016/j.chest.2024.05.042 management of severe sepsis and septic shock: 2008. Crit Care Med 2008;36:296-327.\nresults of a national survey. Crit Care Med 2007;35:2525-32.\ntrial. JAMA 2010;303:739-46.\n16. ARISE Investigators; ANZICS Clinical Trials Group; Peake suscitation for patients with early septic shock. N Engl J Med 2014;371:1496-506.\ncare for early septic shock. N Engl J Med 2014;370:1683-93.\nfor septic shock. N Engl J Med 2015;372:1301-11.\nAnn Clin Biochem 2012;49(Pt 4):391-4.\nguidelines for management of sepsis and septic shock 2021. Intensive Care Med 2021;47:1181-247.\nsus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA\n2016;315:801-10. early sepsis resuscitation. Acad Emerg Med 2012;19:252-8.\nhyperlactatemia. Crit Care 2017;21:33.\nresuscitation of elderly septic patients. J Intensive Care Med\n2022;37:686-92. Sepsis Alliance (KSA) Investigators. Serial evaluation of the\nserum lactate level with the SOFA score to predict mortality in\npatients with sepsis. Sci Rep 2023;13:6351.\n26. Hernández G, Ospina-Tascón GA, Damiani LP , Estenssoro E, mortality among patients with septic shock: the ANDROME- DA-SHOCK Randomized Clinical Trial. JAMA 2019;321:654-64.\nresuscitation on regional, microcirculatory and hypoxia-related\nperfusion parameters in septic shock: a randomized controlled\ntrial. Ann Intensive Care 2020;10:150.\ncentral venous pressure are associated with increased mortality.\nCrit Care Med 2011;39:259-65. sepsis: results from a large international audit. Crit Care Med\n2017;45:386-94. Fluid administration in severe sepsis and septic shock, patterns\nand outcomes: an analysis of a large national database. Intensive Care Med 2017;43:625-32.\nin patients with severe sepsis and septic shock. Crit Care Med\n2019;47:1582-90. 466 https://www.accjournal.org Acute and Critical Care 2024 November 39(4):445-472\n44. in-hospital mortality among adults with sepsis and hypotension: a randomized clinical trial. JAMA 2017;318:1233-40.\nARISE, ProMISe): what is optimal resuscitation? Crit Care Clin\n2017;33:323-44.\n37. Kjær MN, Meyhoff TS, Sivapalan P , Granholm A, Hjortrup PB,",
+        "…(생략)"
+      ]
+    }
+  ],
+  "references_external": [],
+  "_raw": {
+    "sections": [
+      {
+        "heading": "본문",
+        "level": 2,
+        "paragraphs": [
+          "© 2024 The Korean Society of Critical Care Medicine\nThis is an Open Access article distributed under\nthe terms of Creative Attributions Non-Com-\nmercial License (https://creativecommons.org/\nli-censes/by-nc/4.0/) which permits unrestricted\nnoncommercial use, distribution, and reproduc-\ntion in any medium, provided the original work is\nproperly cited.\n445https://www.accjournal.org\n| pISSN 2586-6052 | eISSN 2586-6060\nBackground: Despite recent advances and global improvements in sepsis recognition and support-\nive care, mortality rates remain high, and adherence to sepsis bundle components in Korea is low.\nTo address this, the Korean Sepsis Alliance, affiliated with the Korean Society of Critical Care Med-\nicine, developed the first sepsis treatment guidelines for Korea based on a comprehensive system-\natic review and meta-analysis.\nMethods: A de novo method was used to develop the guidelines. Methodologies included deter-\nmining key questions, conducting a literature search and selection, assessing the risk of bias, syn-\nthesizing evidence, and developing recommendations. The certainty of evidence and the strength\nof recommendations were determined using the Grading of Recommendations, Assessment, Devel-\nopment, and Evaluations approach. Draft recommendations underwent internal and external re-\nview processes and public hearings. The development of these guidelines was supported by a re-\nsearch grant from the Korean Disease Control and Prevention Agency.\nResults: In these guidelines, we focused on early treatments for adult patients with sepsis and\nseptic shock. Through the guideline development process, 12 key questions and their respective\nrecommendations were formulated. These include lactate measurement, fluid therapies, target\nblood pressure, antibiotic administration, use of vasopressors and dobutamine, extracorporeal\nmembrane oxygenation, and echocardiography.\nConclusions: These guidelines aim to support medical professionals in making appropriate deci-\nsions about treating adult sepsis and septic shock. We hope these guidelines will increase aware-\nness of sepsis and reduce its mortality rate.\nKey Words: guidelines; outcome; sepsis; septic shock; treatment\nEarly management of adult sepsis and septic shock:\nKorean clinical practice guidelines\nChul Park\n1\n, Nam Su Ku\n2\n, Dae Won Park\n3\n, Joo Hyun Park\n4\n, Tae Sun Ha\n5\n, Do Wan Kim\n6\n, So Young Park\n7\n, Youjin Chang\n8\n,\nKwang Wook Jo\n9\n, Moon Seong Baek\n10\n, Yijun Seo\n11\n, Tae Gun Shin\n12\n, Gina Yu\n13\n, Jongmin Lee\n14\n, Yong Jun Choi\n15\n,\nJi Young Jang\n16\n, Yun Tae Jung\n17\n, Inseok Jeong\n6\n, Hwa Jin Cho\n18\n, Ala Woo\n19\n, Sua Kim\n20\n, Dae-Hwan Bae\n21,22\n,\nSung Wook Kang\n23\n, Sun Hyo Park\n24\n, Gee Young Suh\n25\n, Sunghoon Park\n26",
+          "For further information on the authors’ affiliations, see Additional Information.\nReceived: August 3, 2024\nRevised: September 6, 2024\nAccepted: September 9, 2024\nCorresponding author\nSunghoon Park\nDepartment of Pulmonary, Allergy and\nCritical Care Medicine, Hallym\nUniversity Sacred Heart Hospital, 22\nGwanpyeong-ro 170beon-gil,\nDongan-gu, Anyang 14068, Korea\nTel: +82-31-380-3715\nFax: +82-31-380-3973\nEmail: f2000tj@gmail.com\nGuideline\nAcute and Critical Care 2024 November 39(4):445-472\nhttps://doi.org/10.4266/acc.2024.00920"
+        ]
+      },
+      {
+        "heading": "INTRODUCTION",
+        "level": 2,
+        "paragraphs": [
+          "Sepsis is a life-threatening condition characterized by a dysregulated host response to in -\nfection, leading to organ dysfunction. It is a significant global health issue, affecting approxi-\nmately 50 million individuals annually and causing at least 11 million deaths worldwide [1,2].\nIn recent decades, advances in sepsis recognition and supportive care have led to improved",
+          "446 https://www.accjournal.org Acute and Critical Care 2024 November 39(4):445-472\nPark C, et al. Management of adult sepsis and septic shock\noutcomes. However, studies indicate that mortality rates in Ko-\nrea remain higher than in Western countries, and compliance\nwith sepsis bundle components is notably low across Asia [3,4].\nSpecifically, a Korean Sepsis Alliance (KSA) report highlights\nsignificant regional and hospital-level variations in sepsis\nmortality and bundle compliance within Korea [5]. This un-\nderscores the growing awareness of the need for standardized\nsepsis treatment protocols and performance improvements.\nTwo decades ago, the European Society of Intensive Care\nMedicine and the Society of Critical Care Medicine consor -\ntium developed the Surviving Sepsis Campaign (SSC) inter -\nnational guidelines, which are revised every 4 years [6]. The\nUnited Kingdom also has the National Institute for Health and\nCare Excellence guidelines on sepsis management [7]. Among\nAsian countries, Japan developed a version of sepsis guidelines\nin 2016 and 2020 [8,9]. However, sepsis guidelines incorporat-\ning comprehensive systematic review and meta-analysis had\nyet to be developed in Korea. Hence, in recognition of the clin-\nical circumstances in Korea, the KSA, an organization affiliated\nwith the Korean Society of Critical Care Medicine (KSCCM),\napplied for research funding from the Korean Disease Control\nand Prevention Agency and developed the first sepsis treat -\nment guidelines with a comprehensive systematic review and\nmeta-analysis, involving multidisciplinary departments.\nThe present guidelines comprise 12 key questions (KQs)\nand their recommendations, focusing mainly on early sepsis\ntreatments such as fluids, vasopressors, and prompt antibi -\notic administration. Diagnostic methods, management after\ninitial resuscitation, and adjunctive therapies are not covered.\nEarly recognition is crucial, but the topic could not be covered\nin these guidelines because of constraints. These guidelines\nare intended to support medical professionals in making ap-\npropriate decisions for treating sepsis and septic shock. The\noriginal Korean version of the guidelines obtained approvals\nfrom the KCDA and KSCCM and was subsequently endorsed\nby seven academic societies. The Korean version was first\nreleased on the official website of the KSCCM (https://www.\nksccm.org/html/)."
+        ]
+      },
+      {
+        "heading": "MATERIALS AND METHODS",
+        "level": 2,
+        "paragraphs": [
+          "For development of the guidelines, we employed a de novo\nmethod to account for the unique epidemiological and clinical\ncharacteristics of sepsis patients in Korea. Supplementary Ma-\nterial 1 provides detailed processes, and Table 1 summarizes\nthe recommendations.\nOrganization of Committee Members\nThe guideline committees consisted of a steering committee\n(n=9), a working committee (n=24 from 9 departments), an ad-\nvisory committee (external consultants, n=2; from the National\nEvidence-based Healthcare Collaborating Agency [NECA] and\nKorean Society of Anesthesiologists), and external reviewers\n(n=9). Guideline development was carried out through regular\nonline meetings.\nKey Questions and PICO\nAfter an initial survey of landmark articles and international\nguidelines, the working committee identified 14 candidate\nKQs deemed most urgent and essential for treating sepsis\nand septic shock in the Korean clinical context. The 12 KQs\nwith the highest votes from the working group members were\nselected from these. In a single working group, two members\nwere assigned to each KQ and established the PICO (patients,\nintervention, comparator, and outcomes). For each PICO, the\nworking group classified outcomes as either “critical” or “im-\nportant. ”\nLiterature Search and Selection\nWe collaborated with a professional literature search agency\nfor a comprehensive literature search. A literature search was\nperformed using PubMed, Embase, Cochrane Library, and\nKMbase and was supplemented by a manual search and refer-\nence assessment. The literature search was performed through\nDecember 2022. The inclusion and exclusion criteria for study\nselection was based on the PICO elements and study design\nof each KQ. Screening was initially performed using titles and\nabstracts by two members of each KQ group. Thereafter, the\ntwo members independently conducted a full-text review and\nreached a consensus. Disagreements were resolved by a third\nmember or by discussion with the steering committee.\nAssessment of Risk of Bias (Quality)\nFor the selected articles, two working members independent-\nly assessed the risk of bias and reached a consensus. In the\nevent of disagreements, an external consultant (e.g., a NECA\nmethodologist) was involved. For randomized controlled trials\n(RCTs), the Cochrane risk of bias (RoB) tool was used, and for\nnon-RCTs, RoB for nonrandomized studies 2.0 (RoBANS 2.0)\nwas used.\nLevel of Evidence and Grade of Recommendations\nA meta-analysis was performed if quantitative synthesis was\n447https://www.accjournal.orgAcute and Critical Care 2024 November 39(4):445-472\nPark C, et al. Management of adult sepsis and septic shock\nTable 1. Summary of recommendations\nKQ Subject Recommendation Recommendation strength Quality of evidence\n1 Lactate clearance When performing fluid resuscitation in patients with sepsis or\nseptic shock, the use of lactate clearance is suggested as an\nindicator rather than central venous oxygen saturation (ScvO2).\nB, conditional\nrecommendation for\nintervention\nModerate\n2 Fluid resuscitation In adult patients with sepsis or septic shock accompanied by\nhypotension or hypoperfusion, administration of 30 ml/kg of\ncrystalloid fluids within the first 3 hours is suggested.\nB, conditional\nrecommendation for\nintervention\nLow\n3 Fluid types Balanced crystalloids or saline (0.9% saline) can be used during\nfluid resuscitation in sepsis patients.\nB, conditional\nrecommendation for\nintervention\nModerate\n4 Target blood pressure In adult patients with septic shock, we suggest a target MAP be\n≥65 mm Hg over higher MAP targets.\nB, conditional\nrecommendation for\nintervention\nModerate\n5 Dynamic parameters If additional fluids are required after the initial fluid resuscitation\nin adult patients with sepsis or septic shock, fluid therapy using\ndynamic parameters is suggested.\nB, conditional\nrecommendation for\nintervention\nModerate\n6-1 Antibiotics In adult patients with septic shock, we suggest administering\nantibiotics within 1 hour of septic shock recognition.\nB, conditional\nrecommendation for\nintervention\nLow\n6-2 Antibiotics In adult patients with sepsis, we suggest administering antibiotics\nwithin 3 hours of sepsis recognition.\nE, expert consensus Very low\n7 Timing of vasopressors In adult patients with septic shock, early administration of\nvasopressors is suggested if necessary to ensure hemodynamic\nstability during the initial fluid therapy.\nB, conditional\nrecommendation for\nintervention\nModerate\n8 Vasopressor types We recommend that norepinephrine be used in preference to\nother vasopressors in adult patients with septic shock.\nA, strong recommendation\nfor intervention\nHigh (vs. dopamine)\n9 Vasopressin In adult patients with septic shock, when appropriate MAP is not\nmaintained despite the use of the usual dose of norepinephrine,\nwe suggest adding vasopressin rather than increasing\nnorepinephrine dose.\nb)\nB, conditional\nrecommendation for\nintervention\nModerate\n10 Dobutamine In adult septic shock patients with decreased cardiac function and\nhypoperfusion, the use of dobutamine may be considered.\nE, expert consensus Very low\n11-1 VV-ECMO In patients with acute respiratory distress syndrome due to sepsis\nwho do not respond to existing standard treatments, we suggest\nperforming veno-vneous ECMO.\nc)\nE, expert consensus None\n11-2 VA-ECMO In patients with septic shock and decreased cardiac function\nwho does not respond to existing standard treatments, venous-\narterial ECMO can be applied.\nc)\nB, conditional\nrecommendation for\nintervention\nLow\n12 ECHO We suggest performing echocardiography to assess cardiac\nfunction and hemodynamics in adult patients with sepsis.\nB, conditional\nrecommendation for\nintervention\nVery low\nKQ: key question; MAP: mean arterial pressure; VV: veno-venous; ECMO: extracorporeal membrane oxygenation; VA: veno-arterial; ECHO: echocardiography.\na) In clinical practice, the recommendation to administer antibiotics within 1 hour may still be difficult to apply. However, it is advisable to administer empiric\nantibiotics as soon as possible after recognizing sepsis or septic shock, and when the causative organisms are identified, it is necessary to adjust antibiotics\naccording to susceptibility results; b) Additional research is needed on the timing of vasopressin administration, but based on the results of past randomization\nstudies, it seems appropriate to consider adding vasopressin when the norepinephrine administration concentration exceeds 0.25 μg/kg/min; c) (1) Before\nperforming ECMO, the benefits and risks to the patient must be considered. (2) ECMO is not recommended for patients with septic shock accompanied by multi-\norgan failure.\npossible, and qualitative description was used if meta-analysis\nwas not possible. A random-effects model was applied when\nheterogeneity was high. Publication bias was assessed using\nEgger’s test and the trim-and-fill method when the number of\nincluded studies was 10 or more. In these guidelines, Review\nManager (RevMan) version 5.4 (The Nordic Cochrane Center)\nwas used for meta-analyses [10]. The certainty of evidence was\nassessed using the Grading of Recommendations Assessment,\nDevelopment and Evaluation (GRADE) approach, where the\nlevel was rated as “high, ” “moderate, ” “low, ” or “very low” [11].\nThe direction and strength of the recommendations were de-\ntermined from four factors: “certainty of evidence, ” “magnitude\n448 https://www.accjournal.org Acute and Critical Care 2024 November 39(4):445-472\nPark C, et al. Management of adult sepsis and septic shock\nof effects (benefits and harms), ” “patient values and prefer -\nences, ” and “resources used. ” Definitions for the certainty of\nevidence and grade of recommendations are summarized in\nTables 2 and 3.\nDrafting of Recommendation and Consensus Process\nThe working group members in each KQ drafted the recom -\nmendations. Subsequently, consensus was reached through\nonline meetings attended by the majority of working group\nmembers. In cases of disagreement, the steering ",
+          "…(생략)"
+        ]
+      },
+      {
+        "heading": "KEY QUESTIONS AND RECOMMENDATIONS",
+        "level": 2,
+        "paragraphs": [
+          "The guidelines present 12 KQs along with their respective rec-\nommendations. For each recommendation, background infor-\nmation, a summary of evidence, and relevant comments are\nprovided. However, due to space constraints, the summary of\nfindings (tables), the assessment of RoB, and the meta-analy-\nses (e.g., forest plots), are presented in Supplementary Material\n1. Some data accompanying KQ 7 (e.g., timing of vasopressors)\nwere previously reported in another article [12].\nKQ 1. Lactate clearance\nWhen performing fluid resuscitation in patients with sepsis\nor septic shock, is the use of lactate clearance recommended\nas an indicator rather than central venous oxygen saturation\n(ScvO2)?\nRecommendation\nWhen performing fluid resuscitation in patients with sepsis\nor septic shock, the use of lactate clearance is suggested as\nan indicator rather than ScvO2 (Recommendation strength B,\nTable 2. Significance of the four levels of evidence by GRADE\nLevel of\nevidence Recommendations\nHigh We are very confident that the true effect lies close to\nthat of the estimated effect.\nModerate We are moderately confident in the estimated effect.\nThe true effect is likely to be close to the estimated\neffect, but there is a possibility that it is substantially\ndifferent.\nLow There is limited confidence in the estimated effect: the\ntrue effect might be substantially different from the\nestimated effect.\nVery low We have very little confidence in the estimated effect:\nthe true effect is likely to be substantially different\nfrom the estimated effect.\nGRADE: Grading of Recommendations Assessment, Development and\nEvaluation.\nTable 3. Grade of recommendation by GRADE approach\nGrade of recommendation Definition\nEvidence-based A Strongly recommended We strongly recommend this intervention under most clinical situations considering the\nbenefits and harms of the intervention, level of evidence, patients’ values and preferences,\nand resources used.\nB Conditionally\nrecommended\nWe recommend selective or collective use since this intervention may vary depending on the\nclinical situations or patient/social values.\nC Conditionally against We recommend against this intervention under some situations or conditions since this\nintervention may result in more harms than benefits and when considering the clinical\nsituations or patient/social values.\nD Strongly against We recommend against this intervention under most clinical situations since this intervention\nyields more harms than benefits and when considering the clinical situations or patient/social\nvalues.\nI Inconclusive Considering the benefits and harms of the intervention, level of evidence, patients’ values\nand preferences, and resources used, we cannot decide whether this intervention should be\nimplemented or not due to the low level of evidence, uncertainty in the balance between\nbenefits and harms, and large variability. This means that the recommendation can be for\nor against this intervention, and we recommend that you follow the decision made by the\nclinician.\nExpert consensus E Expert consensus Despite the lack of clinical evidence in literature, we recommend the use of this intervention\nbased on clinical experience and expert consensus considering the benefits and harms of the\nintervention, level of evidence, patients’ values and preferences, and resources used.\nGRADE: Grading of Recommendations Assessment, Development and Evaluation.\n449https://www.accjournal.orgAcute and Critical Care 2024 November 39(4):445-472\nPark C, et al. Management of adult sepsis and septic shock\nconditional recommendation for intervention; Certainty of ev-\nidence: moderate).\nBackground\nLactate is a marker of metabolic stress and tissue hypoxia,\nwhile ScvO2 reflects the balance between oxygen delivery and\nconsumption (e.g., the amount of oxygen remaining in the\nblood after circulating through the tissues). Previously, ScvO2\nwas used as a target for quantitative resuscitation of sepsis\npatients in the early SSC international guidelines [13]. How-\never, there are some barriers to using ScvO2 as a quantitative\nresuscitation goal, such as time, technology, and need for\nmeasurement equipment [14,15]. Of note, protocoled quan -\ntitative resuscitation, known as early goal-directed therapy\n(EGDT), failed to show a reduction in mortality in subsequent\nlarge multicenter RCTs and was removed from the recommen-\ndations when the SSC guidelines were revised in 2016 [16-18].\nHowever, the relationship between lactate concentration and\nmortality in sepsis patients is well known [19,20], and lactate\nmeasurement is recommended as a component of the Hour-\n1 bundle by the SSC guideline. Elevated levels of lactate (>2\nmmol/L) are also included as a criterion for septic shock in the\nSepsis-3 definition [21].\nSummary of Evidence\nOf 16,822 articles found through the initial literature search,\n12,462 were screened. Seventy-five full-text articles were re -\nviewed, and four RCTs were finally selected [15,22-24]. All four\nstudies looked at in-hospital mortality as the primary clinical\noutcome, and the lengths of intensive care unit (ICU) days and\nmechanical ventilation (MV) were confirmed in two studies\neach. In the studies, the lactate clearance and ScvO2 measure-\nment groups were compared during initial fluid resuscitation.\nThe meta-analysis showed that the lactate clearance group,\ncompared to the ScvO2 group, had a significantly lower in-hos-\npital mortality rate (risk ratio [RR], 0.74; 95% CI, 0.59–0.93). No\nsignificant differences were observed between the two groups\nin the periods of MV application and length of ICU stay, but\nthe period of MV application tended to be lower in the lactate\nclearance group (mean difference [MD], 10.74 hours; 95% CI,\n23.86 to 2.38). Despite unclear information about the conceal-\nment of group allocation in two studies, the RoB in other areas\nwas low, and the level of evidence was moderate in all four\nRCTs. The overall level of evidence was determined as mod -\nerate, considering the level of in-hospital mortality, which is\na crucial outcome indicator. The benefits are higher than the\nrisks because lactate levels can be measured quickly without\ninserting a central venous catheter.\nComments\nIn a KSA survey on obstacles to performing the sepsis bundle,\nthe most common reason for difficulty or delay in measuring\nlactate levels was a shortage of doctors or nurses (43.6%). The\nsecond most common reason was a lack of awareness among\nmedical staff regarding the importance of lactate measurement\n(21.5%) [25]. Therefore, continuous promotion and education\non the importance of lactate measurement remain essential.\nEmphasis should be placed on lactate clearance, rather than\njust measuring lactate levels. Additionally, clinicians should be\naware of other conditions involving increase in lactate levels,\nsuch as medications (metformin, epinephrine, etc.), excessive\nexercise, alcohol, convulsions, liver disease, and tumors. In -\nterestingly, recent studies on resuscitation using capillary refill\ntime showed a trend toward a lower 28-day mortality rate and\nimprovement in major organ function at three days compared\nto lactate levels [26,27]. Thus, capillary refill time may be help-\nful in resource-limited countries where a prompt lactate mea-\nsurement is not feasible.\nKQ 2. Fluid resuscitation\nShould at least 30 ml/kg of crystalloid fluids be administered\nwithin 3 hours of starting resuscitation in adult patients with\nsepsis or septic shock and hypoperfusion?\nRecommendation\nIn adult patients with sepsis or septic shock accompanied by\nhypotension or hypoperfusion, administration of 30 ml/kg of\ncrystalloid fluids within the first 3 hours is suggested (Recom-\nmendation strength B, conditional recommendation for inter-\nvention; Certainty of evidence: low).\nBackground\nFluid therapy is essential to early sepsis resuscitation, increas-\ning circulating blood volume and cardiac output. The 2021 SSC\ninternational guidelines recommend administering 30 ml/kg\nof crystalloid fluid",
+          "…(생략)"
+        ]
+      },
+      {
+        "heading": "ADDITIONAL INFORMATION",
+        "level": 2,
+        "paragraphs": [
+          "1\nDivision of Pulmonary and Critical Care Medicine, Department of Internal\nMedicine, Ulsan University Hospital, Ulsan, Korea\n2\nDivision of Infective Diseases, Department of Internal Medicine and AIDS\nResearch Institute, Yonsei University College of Medicine, Seoul, Korea\n3\nDivision of Infectious Diseases, Department of Internal Medicine, Korea\nUniversity Ansan Hospital, Ansan, Korea\n4\nRespiratory Medicine, Department of Internal Medicine, Seoul Metropolitan\nSeonam Hospital, Seoul, Korea\n5\nDepartment of Surgery, Soonchunhyang University Bucheon Hospital,\nSoonchunhyang University College of Medicine, Bucheon, Korea\n6\nDepartment of Thoracic and Cardiovascular Surgery, Chonnam National\nUniversity Hospital and Medical School, Gwangju, Korea\n7\nDivision of Pulmonary, Allergy and Critical Care Medicine, Department of\nInternal Medicine, Kangdong Sacred Heart Hospital, Hallym University\nCollege of Medicine, Seoul, Korea\n8\nDivision of Pulmonary and Critical Care Medicine, Department of Internal\nMedicine, Inje University Sanggye Paik Hospital, College of Medicine, Inje\nUniversity Seoul, Korea\n9\nDepartment of Neurosurgery, Bucheon St. Mary’s Hospital, College of\nMedicine, The Catholic University of Korea, Bucheon, Korea\n10\nDivision of Pulmonary and Critical Care Medicine, Department of Internal\nMedicine, Chung-Ang University Hospital, Chung-Ang University College of\nMedicine, Seoul, Korea\n11\nDepartment of Anesthesiology and Pain Medicine, and Anesthesia and Pain\nResearch Institute, Yonsei University College of Medicine, Seoul, Korea\n12\nDepartment of Emergency Medicine, Samsung Medical Center,\nSungkyunkwan University School of Medicine, Seoul, Korea\n13\nDepartment of Emergency Medicine, Gangnam Severance Hospital, Yonsei\nUniversity College of Medicine, Seoul, Korea\n14\nDivision of Pulmonary and Critical Care Medicine, Department of Internal\nMedicine, Seoul St. Mary’s Hospital, College of Medicine, The Catholic\nUniversity of Korea, Seoul, Korea\n15\nDivision of Pulmonary and Critical Care Medicine, Department of Internal\nMedicine, Gangnam Severance Hospital, Yonsei University College of\nMedicine, Seoul, Korea\n16\nDepartment of Surgery, National Health Insurance Service Ilsan Hospital,\nGoyang, Korea\n17\nDepartment of Surgery, Gangneung Asan Hospital, Gangneung, Korea\n18\nDepartment of Pediatrics, Chonnam National University Children’s Hospital,\nChonnam National University Medical School, Gwangju, Korea\n19\nDivision of Pulmonary and Critical Care Medicine, Department of Internal\nMedicine, Severance Hospital, Yonsei University College of Medicine, Seoul,\nKorea\n20\nDepartment of Critical Care Medicine, Korea University Ansan Hospital,\nKorea University College of Medicine, Ansan, Korea\n21\nDivision of Cardiology, Department of Internal Medicine, Chungbuk\nNational University Hospital, Cheongju, Korea\n22\nDivision of Cardiology, Department of Internal Medicine, Bucheon Sejong\nHospital, Bucheon, Korea\n23\nDepartment of Pulmonary and Critical Care Medicine, Kyung Hee University\nHospital at Gangdong, Seoul, Korea\n24\nDivision of Pulmonary and Critical Care Medicine, Department of Internal\nMedicine, Keimyung University Dongsan Hospital, Daegu, Korea\n25\nDepartment of Critical Care Medicine, Division of Pulmonary and Critical\nCare Medicine, Department of Medicine, Samsung Medical Center,\nSungkyunkwan University School of Medicine, Seoul, Korea\n26\nDepartment of Pulmonary, Allergy and Critical Care Medicine, Hallym\nUniversity Sacred Heart Hospital, Anyang, Korea"
+        ]
+      },
+      {
+        "heading": "CONFLICT OF INTEREST",
+        "level": 2,
+        "paragraphs": [
+          "No potential conflict of interest relevant to this article was re-\nported."
+        ]
+      },
+      {
+        "heading": "FUNDING",
+        "level": 2,
+        "paragraphs": [
+          "This work was supported by the Research Program funded by\n464 https://www.accjournal.org Acute and Critical Care 2024 November 39(4):445-472\nPark C, et al. Management of adult sepsis and septic shock\nthe Korea Disease Control and Prevention Agency (fund code\n2022-10-016) and by the Korean Society of Critical Care Med-\nicine. This support did not influence the independence of the\nguideline development."
+        ]
+      },
+      {
+        "heading": "ACKNOWLEDGMENTS",
+        "level": 2,
+        "paragraphs": [
+          "We would like to acknowledge Suk-Kyung Hong (Asan Med-\nical Center, University of Ulsan College of Medicine), Sang-\nBum Hong (Asan Medical Center, University of Ulsan College\nof Medicine), Ryoung-Eun Ko (Samsung Medical Center,\nSungkyunkwan University School of Medicine), and Young\nKyun Kim (Hallym University Sacred Heart Hospital) for their\nparticipation in the steering committee. We also would like to\nacknowledge Miyoung Choi (Division of Healthcare Technolo-\ngy Assessment Research, National Evidence-based Healthcare\nCollaborating Agency) and Hyung Kang (Chung-Ang Uni -\nversity Hospital) for sharing their methodology expertise and\ninvaluable help in the development of the guidelines.\nORCID\nChul Park https://orcid.org/0000-0002-6031-009X\nNam Su Ku https://orcid.org/0000-0002-9717-4327\nDae Won Park https://orcid.org/0000-0002-7653-686X\nJoo Hyun Park https://orcid.org/0000-0002-6382-0642\nTae Sun Ha https://orcid.org/0000-0003-3683-6929\nDo Wan Kim https://orcid.org/0000-0003-2262-2882\nSo Young Park https://orcid.org/0000-0003-2718-0518\nYoujin Chang https://orcid.org/0000-0002-4838-466X\nKwang Wook Jo https://orcid.org/0000-0001-7993-3409\nMoon Seong Baek https://orcid.org/0000-0001-6455-0376\nYijun Seo https://orcid.org/0000-0003-3845-0907\nTae Gun Shin https://orcid.org/0000-0001-9657-1040\nGina Yu https://orcid.org/0000-0002-7484-405X\nJongmin Lee https://orcid.org/0000-0002-0165-5856\nYong Jun Choi https://orcid.org/0000-0002-6114-2059\nJi Young Jang https://orcid.org/0000-0001-6372-4194\nYun Tae Jung https://orcid.org/0000-0002-3583-7105\nInseok Jeong https://orcid.org/0000-0002-2249-0667\nHwa Jin Cho https://orcid.org/0000-0002-2458-8529\nAla Woo https://orcid.org/0000-0002-8818-6115\nSua Kim https://orcid.org/0000-0003-3513-7261\nDae-Hwan Bae https://orcid.org/0000-0002-4464-8613\nSung Wook Kang https://orcid.org/0000-0002-3062-2527\nSun Hyo Park https://orcid.org/0000-0002-9464-0652\nGee Young Suh https://orcid.org/0000-0001-5473-1712\nSunghoon Park https://orcid.org/0000-0001-7004-6985"
+        ]
+      },
+      {
+        "heading": "AUTHOR CONTRIBUTIONS",
+        "level": 2,
+        "paragraphs": [
+          "Conceptualization: GYS, SP . Methodology: CP , SP . Formal anal-\nysis: all authors. Data curation: CP . Visualization: all authors.\nProject administration: GYS, SP . Funding acquisition: GYS, SP .\nWriting - original draft: all authors. Writing - review & editing:\nGYS, SP . All authors read and agreed to the published version\nof the manuscript."
+        ]
+      },
+      {
+        "heading": "SUPPLEMENTARY MATERIALS",
+        "level": 2,
+        "paragraphs": [
+          "Supplementary materials can be found via https://doi.\norg/10.4266/acc.2024.00920."
+        ]
+      },
+      {
+        "heading": "REFERENCES",
+        "level": 2,
+        "paragraphs": [
+          "1. Global Sepsis Alliance. Sepsis: a global health crisis [Internet].\nGlobal Sepsis Alliance; 2024 [cited 2024 Sep 15]. Available from:\nhttps://globalsepsisalliance.org/sepsis#:~:text=Sepsis%20is%20\na%20global%20health,the%20rest%20of%20their%20lives\n2. Angus DC, Linde-Zwirble WT , Lidicker J, Clermont G, Carcillo J,\nPinsky MR. Epidemiology of severe sepsis in the United States:\nanalysis of incidence, outcome, and associated costs of care.\nCrit Care Med 2001;29:1303-10.\n3. Phua J, Koh Y, Du B, Tang YQ, Divatia JV , Tan CC, et al. Manage-\nment of severe sepsis in patients admitted to Asian intensive\ncare units: prospective cohort study. BMJ 2011;342:d3245.\n4. Namgung M, Ahn C, Park Y, Kwak IY, Lee J, Won M. Mortality\namong adult patients with sepsis and septic shock in Korea:\na systematic review and meta-analysis. Clin Exp Emerg Med\n2023;10:157-71.\n5. Jeon K, Na SJ, Oh DK, Park S, Choi EY, Kim SC, et al. Charac-\nteristics, management and clinical outcomes of patients with\nsepsis: a multicenter cohort study in Korea. Acute Crit Care\n2019;34:179-91.\n6. Dellinger RP , Carlet JM, Masur H, Gerlach H, Calandra T , Cohen\nJ, et al. Surviving Sepsis Campaign guidelines for management\nof severe sepsis and septic shock. Crit Care Med 2004;32:858-73.\n7. Tavaré A, O’Flynn N. Recognition, diagnosis, and early manage-\nment of sepsis: NICE guideline. Br J Gen Pract 2017;67:185-6.\n8. Nishida O, Ogura H, Egi M, Fujishima S, Hayashi Y, Iba T , et al.\nThe Japanese Clinical Practice Guidelines for Management of\nSepsis and Septic Shock 2016 (J-SSCG 2016). J Intensive Care\n465https://www.accjournal.orgAcute and Critical Care 2024 November 39(4):445-472\nPark C, et al. Management of adult sepsis and septic shock\n2018;6:7.\n9. Egi M, Ogura H, Yatabe T , Atagi K, Inoue S, Iba T , et al. The Japa-\nnese Clinical Practice Guidelines for Management of Sepsis and\nSeptic Shock 2020 (J-SSCG 2020). J Intensive Care 2021;9:53.\n10. The Cochrane Collaboration. Review Manager (RevMan) [In-\nternet]. The Cochrane Collaboration; 2020 [cited 2024 Sep 15].\nAvailable from: https://training.cochrane.org/online-learning/\ncore-software/revman\n11. GRADE Working Group. GRADEpro GDT: GRADEpro Guide-\nline Development Tool [Internet]. McMaster University; 2023\n[cited 2024 Sep 15]. Available from: https://www.gradepro.org/\n12. Ahn C, Yu G, Shin TG, Cho Y, Park S, Suh GY. Comparison of\nearly and late norepinephrine administration in patients with\nseptic shock: a systematic review and meta-analysis. Chest 2024\nJul 5 [Epub]. https://doi.org/10.1016/j.chest.2024.05.042\n13. Dellinger RP , Levy MM, Carlet JM, Bion J, Parker MM, Jaeschke\nR, et al. Surviving Sepsis Campaign: international guidelines for\nmanagement of severe sepsis and septic shock: 2008. Crit Care\nMed 2008;36:296-327.\n14. Carlbom DJ, Rubenfeld GD. Barriers to implementing proto-\ncol-based sepsis resuscitation in the emergency department:\nresults of a national survey. Crit Care Med 2007;35:2525-32.\n15. Jones AE, Shapiro NI, Trzeciak S, Arnold RC, Claremont HA,\nKline JA, et al. Lactate clearance vs central venous oxygen sat-\nuration as goals of early sepsis therapy: a randomized clinical\ntrial. JAMA 2010;303:739-46.\n16. ARISE Investigators; ANZICS Clinical Trials Group; Peake\nSL, Delaney A, Bailey M, Bellomo R, et al. Goal-directed re -\nsuscitation for patients with early septic shock. N Engl J Med\n2014;371:1496-506.\n17. ProCESS Investigators; Yealy DM, Kellum JA, Huang DT , Barna-\nto AE, Weissfeld LA, et al. A randomized trial of protocol-based\ncare for early septic shock. N Engl J Med 2014;370:1683-93.\n18. Mouncey PR, Osborn TM, Power GS, Harrison DA, Sadique\nMZ, Grieve RD, et al. Trial of early, goal-directed resuscitation\nfor septic shock. N Engl J Med 2015;372:1301-11.\n19. Borthwick HA, Brunt LK, Mitchem KL, Chaloner C. Does lac-\ntate measurement performed on admission predict clinical out-\ncome on the intensive care unit?: a concise systematic review.\nAnn Clin Biochem 2012;49(Pt 4):391-4.\n20. Evans L, Rhodes A, Alhazzani W, Antonelli M, Coopersmith\nCM, French C, et al. Surviving sepsis campaign: international\nguidelines for management of sepsis and septic shock 2021. In-\ntensive Care Med 2021;47:1181-247.\n21. Singer M, Deutschman CS, S eymour CW, Shankar-Hari M,\nAnnane D, Bauer M, et al. The Third International Consen -\nsus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA\n2016;315:801-10.\n22. Puskarich MA, Trzeciak S, Shapiro NI, Arnold RC, Heffner AC,\nKline JA, et al. Prognostic value and agreement of achieving lac-\ntate clearance or central venous oxygen saturation goals during\nearly sepsis resuscitation. Acad Emerg Med 2012;19:252-8.\n23. Zhou X, Liu D, Su L, Yao B, Long Y, Wang X, et al. Use of step-\nwise lactate kinetics-oriented hemodynamic therapy could im-\nprove the clinical outcomes of patients with sepsis-associated\nhyperlactatemia. Crit Care 2017;21:33.\n24. Chen H, Xu J, Wang X, Wang Y, Tong F . Early lactate-guided\nresuscitation of elderly septic patients. J Intensive Care Med\n2022;37:686-92.\n25. Park H, Lee J, Oh DK, Park MH, Lim CM, Lee SM, et al.; Korean\nSepsis Alliance (KSA) Investigators. Serial evaluation of the\nserum lactate level with the SOFA score to predict mortality in\npatients with sepsis. Sci Rep 2023;13:6351.\n26. Hernández G, Ospina-Tascón GA, Damiani LP , Estenssoro E,\nDubin A, Hurtado J, et al. Effect of a resuscitation strategy target-\ning peripheral perfusion status vs serum lactate levels on 28-day\nmortality among patients with septic shock: the ANDROME-\nDA-SHOCK Randomized Clinical Trial. JAMA 2019;321:654-64.\n27. Castro R, Kattan E, Ferri G, Pairumani R, Valenzuela ED, Alegría\nL, et al. Effects of capillary refill time-vs. lactate-targeted fluid\nresuscitation on regional, microcirculatory and hypoxia-related\nperfusion parameters in septic shock: a randomized controlled\ntrial. Ann Intensive Care 2020;10:150.\n28. Boyd JH, Forbes J, Nakada TA, Walley KR, Russell JA. Fluid re-\nsuscitation in septic shock: a positive fluid balance and elevated\ncentral venous pressure are associated with increased mortality.\nCrit Care Med 2011;39:259-65.\n29. Sakr Y, Rubatto Birri PN, Kotfis K, Nanchal R, Shah B, Kluge\nS, et al. Higher fluid balance increases the risk of death from\nsepsis: results from a large international audit. Crit Care Med\n2017;45:386-94.\n30. Marik PE, Linde-Zwirble WT , Bittner EA, Sahatjian J, Hansell D.\nFluid administration in severe sepsis and septic shock, patterns\nand outcomes: an analysis of a large national database. Inten-\nsive Care Med 2017;43:625-32.\n31. Kuttab HI, Lykins JD, Hughes MD, Wroblewski K, Keast EP ,\nKukoyi O, et al. Evaluation and predictors of fluid resuscitation\nin patients with severe sepsis and septic shock. Crit Care Med\n2019;47:1582-90.\n32. Seymour CW, Gesten F , Prescott HC, Friedrich ME, Iwashyna TJ,\nPhillips GS, et al. Time to treatment and mortality during man-\ndated emergency care for sepsis. N Engl J Med 2017;376:2235-\n466 https://www.accjournal.org Acute and Critical Care 2024 November 39(4):445-472\nPark C, et al. Management of adult sepsis and septic shock\n44.\n33. Rivers E, Nguyen B, Havstad S, Ressler J, Muzzin A, Knoblich B,\net al. Early goal-directed therapy in the treatment of severe sep-\nsis and septic shock. N Engl J Med 2001;345:1368-77.\n34. Andrews B, Semler MW, Muchemwa L, Kelly P , Lakhi S, Heim-\nburger DC, et al. Effect of an early resuscitation protocol on\nin-hospital mortality among adults with sepsis and hypoten-\nsion: a randomized clinical trial. JAMA 2017;318:1233-40.\n35. Osborn TM. Severe sepsis and septic shock trials (ProCESS,\nARISE, ProMISe): what is optimal resuscitation? Crit Care Clin\n2017;33:323-44.\n36. Meyhoff TS, Hjortrup PB, Wetterslev J, Sivapalan P , Laake JH,\nCronhjort M, et al. Restriction of intravenous fluid in ICU pa-\ntients with septic shock. N Engl J Med 2022;386:2459-70.\n37. Kjær MN, Meyhoff TS, Sivapalan P , Granholm A, Hjortrup PB,\nMadsen MB, et al. Long-term effects of restriction of intrave-\nnous fluid in adult ICU patients w",
+          "…(생략)"
+        ]
+      }
+    ]
+  },
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:07:19Z",
+  "_clean_stats": {
+    "hyphens_joined": 69,
+    "boilerplate_stripped": 7,
+    "ref_lines_dropped": 48,
+    "paragraphs_before": 16,
+    "paragraphs_after": 16,
+    "chars_before": 36439,
+    "chars_after": 31514,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 11,
+    "sections_after": 11,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 0,
+    "pua_sections_dropped": 0
+  },
+  "tier": 1,
+  "is_embed": false,
+  "pdf_url": "/static/assets/I08/acc-2024-00920.pdf",
+  "section_anchors": [
+    {
+      "heading": "INTRODUCTION",
+      "page": 1,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "MATERIALS AND METHODS",
+      "page": 2,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Organization of Committee Members",
+      "page": 2,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Key Questions and PICO",
+      "page": 2,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Literature Search and Selection",
+      "page": 2,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Assessment of Risk of Bias (Quality)",
+      "page": 2,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Level of Evidence and Grade of Recommendations",
+      "page": 2,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Drafting of Recommendation and Consensus Process",
+      "page": 4,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KEY QUESTIONS AND RECOMMENDATIONS",
+      "page": 4,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "KQ 1. Lactate clearance",
+      "page": 4,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 2. Fluid resuscitation",
+      "page": 5,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 3. Fluid type",
+      "page": 6,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 4. Target blood pressure",
+      "page": 8,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 5. Dynamic parameters",
+      "page": 8,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 6-1. Antibiotics",
+      "page": 10,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 6-2. Antibiotics",
+      "page": 10,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 7. Timing of vasopressors",
+      "page": 11,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 8. Vasopressor type",
+      "page": 12,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 9. Vasopressin",
+      "page": 14,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 10. Dobutamine",
+      "page": 16,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 11. Extracorporeal membrane oxygenation (ECMO)",
+      "page": 17,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "KQ 12. Echocardiography",
+      "page": 18,
+      "source": "pdf-outline",
+      "level": 2
+    },
+    {
+      "heading": "Additional information",
+      "page": 19,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "CONFLICT OF INTEREST",
+      "page": 19,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "FUNDING",
+      "page": 19,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "ACKNOWLEDGMENTS",
+      "page": 20,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "ORCID",
+      "page": 20,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "AUTHOR CONTRIBUTIONS",
+      "page": 20,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "SUPPLEMENTARY MATERIALS",
+      "page": 20,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "REFERENCES",
+      "page": 20,
+      "source": "pdf-outline",
+      "level": 1
+    }
+  ],
+  "recommendations": [
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "B, conditional recommendation for",
+      "section": "MATERIALS AND METHODS",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "A, strong recommendation for intervention",
+      "section": "MATERIALS AND METHODS",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "(2) ECMO is not recommended for patients with septic shock accompanied by multiorgan failure.",
+      "section": "MATERIALS AND METHODS",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "Evidence-based A Strongly recommended We strongly recommend this intervention under most clinical situations considering the",
+      "section": "KEY QUESTIONS AND RECOMMENDATIONS",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "conditional recommendation for intervention; Certainty of evidence: moderate).",
+      "section": "KEY QUESTIONS AND RECOMMENDATIONS",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "measurement is recommended as a component of the Hour-",
+      "section": "KEY QUESTIONS AND RECOMMENDATIONS",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "crystalloid fluids within the first 3 hours is suggested (Recommendation strength B, conditional recommendation for intervention; Certainty of evidence: low).",
+      "section": "KEY QUESTIONS AND RECOMMENDATIONS",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "strong",
+        "grade": null,
+        "text": "A, strong recommendation for intervention",
+        "section": "MATERIALS AND METHODS"
+      },
+      {
+        "class": "against",
+        "grade": null,
+        "text": "(2) ECMO is not recommended for patients with septic shock accompanied by multiorgan failure.",
+        "section": "MATERIALS AND METHODS"
+      }
+    ],
+    "drugs": [
+      "도파민",
+      "노르에피네프린",
+      "항생제"
+    ],
+    "scores": [
+      "Wells Score",
+      "SOFA"
+    ]
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 28,
+  "_cmap_pua_count": 0
+}

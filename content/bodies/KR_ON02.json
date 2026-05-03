@@ -1,0 +1,34 @@
+{
+  "_status": "stub-auto",
+  "_comment": "Round 32 — Tier 2 iframe-embed stub. 본문은 학회 공식 페이지에 임베드되어 표시됩니다. 모바일 reader 가 embed_url 을 iframe 으로 렌더합니다 (web). native 는 외부 브라우저 fallback.",
+  "_generated_at": "2026-05-02",
+  "tier": 2,
+  "is_embed": true,
+  "embed_url": "https://ilsan.m.chamc.co.kr/asset/file/%EC%9C%A0%EB%B0%A9%EC%95%94_%EC%A7%84%EB%A3%8C%EA%B6%8C%EA%B3%A0%EC%95%88(2023).pdf",
+  "title_ko": "제10차 한국 유방암 진료권고안",
+  "title_en": "10th Korean Breast Cancer Guidelines",
+  "publisher": "한국유방암학회",
+  "version": "v10",
+  "sections": [
+    {
+      "heading": "한 줄 요약",
+      "level": 2,
+      "paragraphs": [
+        "한국유방암학회 · 2023 · v10",
+        "10th Korean Breast Cancer Guidelines",
+        "키워드: 10th, Korean, Breast, Cancer, Guidelines, 유방암, breast cancer"
+      ]
+    },
+    {
+      "heading": "본문 임베드",
+      "level": 2,
+      "paragraphs": [
+        "본문은 학회 공식 페이지에서 임베드되어 표시됩니다.",
+        "임베드가 차단되면 아래 '외부에서 열기' 버튼으로 새 창에서 보세요."
+      ]
+    }
+  ],
+  "references_external": [
+    "https://ilsan.m.chamc.co.kr/asset/file/%EC%9C%A0%EB%B0%A9%EC%95%94_%EC%A7%84%EB%A3%8C%EA%B6%8C%EA%B3%A0%EC%95%88(2023).pdf"
+  ]
+}

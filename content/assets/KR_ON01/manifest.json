@@ -1,0 +1,54 @@
+{
+  "guideline_id": "KR_ON01",
+  "official_url": "https://www.lungca.or.kr/bbs/?number=913&mode=view&code=guideline",
+  "fetched_at": "2026-05-01T08:05:07Z",
+  "html_status": "ok",
+  "subpages_followed": 4,
+  "leaf_pages_resolved": 1,
+  "items": [
+    {
+      "url": "https://www.lungca.or.kr/upload/LungCancer_Clinical_Practice_Guideline_2011.pdf",
+      "text": "대한폐암학회[2011년 폐암진료지침2]",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": "https://www.lungca.or.kr/bbs/?code=guideline",
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError"
+    },
+    {
+      "url": "https://www.lungca.or.kr/general/upload/file/lungca_ebook_v4.pdf",
+      "text": "폐암,무엇이든 물어보세요!",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.lungca.or.kr/general/",
+      "from_leaf": false,
+      "filename": "lungca_ebook_v4.pdf",
+      "size_bytes": 10463448,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.lungca.or.kr/general/upload/file/한국인 비흡연폐암(3판)_최종파일.pdf",
+      "text": "비흡연인 폐암",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": "https://www.lungca.or.kr/general/",
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: InvalidURL"
+    },
+    {
+      "url": "https://www.lungca.or.kr/bbs/skin/guideline/download.php?code=guideline&number=4293",
+      "text": "Lung cancer fact sheet in Korea 2024 발간 안내 · Lung cancer fact sheet_.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.lungca.or.kr/bbs/?number=1070&mode=view&code=guideline&keyfield=&keyword=&category=&gubun=&orderfield=",
+      "from_leaf": true,
+      "filename": "download.php.pdf",
+      "size_bytes": 6094300,
+      "status": "downloaded"
+    }
+  ]
+}

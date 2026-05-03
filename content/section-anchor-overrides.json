@@ -1,0 +1,46 @@
+{
+  "_comment": "Round 46+51 — manual section_anchor overrides. Used by scripts/enrich-pdf-pages.py + scripts/extract-pdf-outline.py. When a heading appears here, the override page replaces the heuristic match. Entries with `inject: true` get APPENDED to section_anchors even when no body.sections[i].heading matches — used for PDFs whose body parser failed (e.g. C01 CMap corrupted). See docs/SECTION_ANCHOR_AUDIT.md.",
+  "_schema": {
+    "<guideline_id>": [
+      { "heading": "string — must match body.sections[i].heading exactly UNLESS inject:true", "page": "1-based PDF page number", "source": "manual", "level": "1=chapter, 2=section, 3+=subsection (optional, default 2)", "inject": "true → append even without matching body.section (default false)" }
+    ]
+  },
+  "_revised_at": "2026-05-03",
+  "C01": [
+    { "heading": "제 1장. 고혈압의 역학", "page": 11, "source": "manual", "level": 1, "inject": true },
+    { "heading": "1. 고혈압의 정의와 혈압의 분류", "page": 11, "source": "manual", "level": 2, "inject": true },
+    { "heading": "2. 고혈압의 중요성", "page": 12, "source": "manual", "level": 2, "inject": true },
+    { "heading": "3. 고혈압의 유병률과 혈압의 분포", "page": 14, "source": "manual", "level": 2, "inject": true },
+    { "heading": "4. 고혈압의 분류 표현", "page": 17, "source": "manual", "level": 2, "inject": true },
+    { "heading": "5. 백의고혈압과 가면고혈압", "page": 19, "source": "manual", "level": 2, "inject": true },
+    { "heading": "제 2장. 고혈압의 임상평가", "page": 21, "source": "manual", "level": 1, "inject": true },
+    { "heading": "6. 혈압 측정", "page": 21, "source": "manual", "level": 2, "inject": true },
+    { "heading": "7. 환자의 평가", "page": 33, "source": "manual", "level": 2, "inject": true },
+    { "heading": "제 3장. 고혈압의 치료", "page": 43, "source": "manual", "level": 1, "inject": true },
+    { "heading": "8. 고혈압 치료의 일반적 원칙", "page": 43, "source": "manual", "level": 2, "inject": true },
+    { "heading": "9. 비약물 치료 및 생활요법", "page": 53, "source": "manual", "level": 2, "inject": true },
+    { "heading": "10. 약물치료", "page": 59, "source": "manual", "level": 2, "inject": true },
+    { "heading": "11. 특수 고혈압 치료", "page": 70, "source": "manual", "level": 2, "inject": true },
+    { "heading": "이해상충", "page": 91, "source": "manual", "level": 1, "inject": true },
+    { "heading": "신구 대비표", "page": 94, "source": "manual", "level": 1, "inject": true },
+    { "heading": "참고문헌", "page": 96, "source": "manual", "level": 1, "inject": true }
+  ],
+  "C02": [
+    { "heading": "참고문헌 (continued 2)", "page": 91, "source": "manual" },
+    { "heading": "새로운 한국인에서의 치료 기준 (continued 2)", "page": 6, "source": "manual" },
+    { "heading": "고중성지방혈증 (continued 2)", "page": 7, "source": "manual" }
+  ],
+  "C055": [
+    { "heading": "권고사항 권고수준 근거수준 (continued 2)", "page": 9, "source": "manual" },
+    { "heading": "권고사항 권고수준 근거수준 (continued 3)", "page": 9, "source": "manual" }
+  ],
+  "I02": [
+    { "heading": "머리말 (continued 2)", "page": 24, "source": "manual" }
+  ],
+  "INT_H02": [
+    { "heading": "VTE diagnosis (continued 2)", "page": 3, "source": "manual" }
+  ],
+  "INT_H08": [
+    { "heading": "Other ITP therapies (continued 2)", "page": 3, "source": "manual" }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "guideline_id": "C088",
+  "official_url": "https://www.cdc.gov/std/treatment-guidelines/default.htm",
+  "fetched_at": "2026-05-02T23:21:21Z",
+  "html_status": "ok",
+  "wayback_used": false,
+  "wayback_url": null,
+  "items": [
+    {
+      "url": "https://www.cdc.gov/std/treatment-guidelines/STI-Guidelines-2021.pdf",
+      "filename": "STI-Guidelines-2021.pdf",
+      "size_bytes": 4448203,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "Print Version: Full STI Treatment Guidelines, 2021[PDF - 4 MB]"
+    }
+  ]
+}

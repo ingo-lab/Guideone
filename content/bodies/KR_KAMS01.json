@@ -43,5 +43,8 @@
   "references_external": [
     "원문 PDF: https://www.guideline.or.kr/guide/view.php?number=44&cate=B",
     "라이선스 정책: docs/GUIDELINE_LICENSE_TIERS.md"
-  ]
+  ],
+  "tier": 1,
+  "is_embed": false,
+  "recommendations": []
 }

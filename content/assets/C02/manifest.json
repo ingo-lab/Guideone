@@ -1,0 +1,140 @@
+{
+  "guideline_id": "C02",
+  "official_url": "https://www.lipid.or.kr/reference/guideline.php",
+  "fetched_at": "2026-05-01T07:17:32Z",
+  "html_status": "ok",
+  "subpages_followed": 5,
+  "leaf_pages_resolved": 1,
+  "items": [
+    {
+      "url": "https://www.lipid.or.kr/reference/factsheets.php",
+      "text": "Fact sheets",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://www.lipid.or.kr/uploaded/board/publication/_fb65446f1e7f4ee9408ffc7f81d8d1541.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.lipid.or.kr/conferences_journals/publication.php",
+      "from_leaf": false,
+      "filename": "_fb65446f1e7f4ee9408ffc7f81d8d1541.pdf",
+      "size_bytes": 8172993,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.lipid.or.kr/uploaded/board/publication/_e807d5ae50dcd2297352897a3ec61cf11.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.lipid.or.kr/conferences_journals/publication.php",
+      "from_leaf": false,
+      "filename": "_e807d5ae50dcd2297352897a3ec61cf11.pdf",
+      "size_bytes": 9078422,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.lipid.or.kr/uploaded/board/publication/_8b0e48cf2ebc98612593603a210cea721.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.lipid.or.kr/conferences_journals/publication.php",
+      "from_leaf": false,
+      "filename": "_8b0e48cf2ebc98612593603a210cea721.pdf",
+      "size_bytes": 1548286,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.lipid.or.kr/uploaded/board/publication/_fafa6f2fe86f9cc06ea76499d18c421f1.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.lipid.or.kr/conferences_journals/publication.php",
+      "from_leaf": false,
+      "filename": "_fafa6f2fe86f9cc06ea76499d18c421f1.pdf",
+      "size_bytes": 1195124,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.lipid.or.kr/uploaded/board/publication/_bbb396e1d8594def75b2cf3a0c4783511.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.lipid.or.kr/conferences_journals/publication.php",
+      "from_leaf": false,
+      "filename": "_bbb396e1d8594def75b2cf3a0c4783511.pdf",
+      "size_bytes": 1185481,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.lipid.or.kr/uploaded/board/publication/_fa168371b4128e66d65ce6c008d31d6c1.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.lipid.or.kr/conferences_journals/publication.php",
+      "from_leaf": false,
+      "filename": "_fa168371b4128e66d65ce6c008d31d6c1.pdf",
+      "size_bytes": 1494640,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.lipid.or.kr/uploaded/board/publication/_0004d8e7cb06d09b69d0855736cae4b91.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.lipid.or.kr/conferences_journals/publication.php",
+      "from_leaf": false,
+      "filename": "_0004d8e7cb06d09b69d0855736cae4b91.pdf",
+      "size_bytes": 1324462,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.lipid.or.kr/uploaded/board/publication/_3318867bfeaa9c932e1d6c5d657276081.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.lipid.or.kr/conferences_journals/publication.php",
+      "from_leaf": false,
+      "filename": "_3318867bfeaa9c932e1d6c5d657276081.pdf",
+      "size_bytes": 831313,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.lipid.or.kr/uploaded/board/publication/_b0e6a8be24d28b77d1f4824ffc7d42d41.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.lipid.or.kr/conferences_journals/publication.php",
+      "from_leaf": false,
+      "filename": "_b0e6a8be24d28b77d1f4824ffc7d42d41.pdf",
+      "size_bytes": 1108084,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.lipid.or.kr/uploaded/board/publication/_0d791a80a4805a32c4a7c32c4ea80bdf1.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.lipid.or.kr/conferences_journals/publication.php",
+      "from_leaf": false,
+      "filename": "_0d791a80a4805a32c4a7c32c4ea80bdf1.pdf",
+      "size_bytes": 1607142,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.lipid.or.kr/uploaded/board/guideline/_1a7ae031a2cd9f52162f9dfc8bfcbcc41.pdf",
+      "text": "이상지질혈증 치료지침 제3판 (요약본) · 이상지질혈증 치료지침 요약본.pdf",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&mode=view&idx=655&sk=&sw=&offset=&category=",
+      "from_leaf": true,
+      "filename": "_1a7ae031a2cd9f52162f9dfc8bfcbcc41.pdf",
+      "size_bytes": 1548235,
+      "status": "downloaded"
+    }
+  ]
+}

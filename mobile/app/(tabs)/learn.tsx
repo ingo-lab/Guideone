@@ -1,63 +1,391 @@
-import { Redirect } from 'expo-router';
-import { BookOpen } from 'lucide-react-native';
-import { Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import {
+  ArrowRight,
+  BookOpen,
+  Check,
+  ChevronLeft,
+  Eye,
+  RefreshCw,
+  Sparkles,
+  X,
+} from 'lucide-react-native';
+import { useMemo, useState } from 'react';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { useAuthStore } from '@/stores/auth';
 
 /**
- * 학습 탭 stub — student segment 전용 (F-030).
+ * 학습 모드 — Round 16 활성화. 학생 segment 전용 (F-030, UQ-2 가드).
  *
- * 실제 구현은 시험 후 활성 예정:
- *   - flashcard 뷰어
- *   - Anki export
- *   - KMLE 출제 빈도
+ * Phase 0 deck = 10 임상 시나리오 flashcards.
  *
- * 이 탭은 (tabs)/_layout.tsx 에서 segment === 'student' 일 때만 노출.
- * 단, `href: null` 은 탭 표시만 숨길 뿐 직접 URL `/learn` 으로는 진입 가능 →
- * 컴포넌트 단에서 segment 가드 추가 (UQ-2 from review).
+ * 디자인 원칙:
+ *   - 카드 본문(권고 내용) 표시 X — 출처와 점수 도구 이름까지만 (저작권/SaMD 회피)
+ *   - Front: 임상 시나리오 또는 키워드 질문
+ *   - Back: 정답 키워드 + 학회 + 도구 deep link
+ *   - Known/Unknown 자가평가 → 진행률
+ *   - Anki TSV export 는 placeholder (시험 후 실제 export)
+ *
+ * v1.0 에서 KMLE 출제빈도 + segment 별 deck + Spaced Repetition 추가 예정.
  */
-export default function LearnScreen() {
-  const segment = useAuthStore((s) => s.user?.segment);
-  const hasHydrated = useAuthStore((s) => s._hasHydrated);
 
-  // Wait for auth rehydration before deciding — otherwise student users get
-  // a flash redirect on cold start.
-  if (hasHydrated && segment !== 'student') {
-    return <Redirect href="/(tabs)" />;
+interface FlashCard {
+  id: string;
+  front: string;
+  frontHint?: string;
+  back: {
+    keyword: string;
+    society: string;
+    deepLink?: { label: string; href: string };
+  };
+}
+
+const DECK: FlashCard[] = [
+  {
+    id: 'fc_curb65',
+    front: '55세 남자, CAP 입원 vs 외래 결정에 쓰는 점수?',
+    frontHint: '5개 항목 · 의식·BUN·호흡수·혈압·나이',
+    back: {
+      keyword: 'CURB-65',
+      society: 'ATS / IDSA 2019',
+      deepLink: { label: 'CURB-65 계산기 열기', href: '/scores/curb65' },
+    },
+  },
+  {
+    id: 'fc_qsofa',
+    front: '병동 호출 — 패혈증 빠른 선별 도구?',
+    frontHint: '3개 bedside 항목',
+    back: {
+      keyword: 'qSOFA',
+      society: 'SCCM 2021',
+      deepLink: { label: 'qSOFA 계산기 열기', href: '/scores/qsofa' },
+    },
+  },
+  {
+    id: 'fc_wells',
+    front: '하지 부종, DVT 의심 — 전검사 확률 도구?',
+    frontHint: '9-point clinical decision rule',
+    back: {
+      keyword: 'Wells score (DVT)',
+      society: 'AHA 2020',
+      deepLink: { label: 'Wells DVT 계산기 열기', href: '/scores/wells_dvt' },
+    },
+  },
+  {
+    id: 'fc_meld',
+    front: '간이식 대기 우선순위 점수?',
+    frontHint: 'INR · Cr · Bili · Na',
+    back: {
+      keyword: 'MELD-Na',
+      society: 'OPTN/UNOS',
+      deepLink: { label: 'MELD-Na 계산기 열기', href: '/calc/meld_na' },
+    },
+  },
+  {
+    id: 'fc_egfr',
+    front: '신기능 평가 — 표준 추정 사구체여과율 공식?',
+    frontHint: '2021 race-free 버전',
+    back: {
+      keyword: 'eGFR (CKD-EPI 2021)',
+      society: 'KDIGO 2024',
+      deepLink: { label: 'eGFR 계산기 열기', href: '/calc/egfr-ckd-epi' },
+    },
+  },
+  {
+    id: 'fc_cha2ds2',
+    front: 'AF 환자 — 항응고제 결정 위험 점수?',
+    frontHint: '7-항목 stroke risk',
+    back: {
+      keyword: 'CHA₂DS₂-VASc',
+      society: 'ESC 2024',
+    },
+  },
+  {
+    id: 'fc_anion',
+    front: 'HAGMA 산증 — 첫 평가 공식?',
+    frontHint: 'Na · Cl · HCO3',
+    back: {
+      keyword: 'Anion Gap',
+      society: 'Standard formula',
+      deepLink: { label: 'Anion Gap 계산기 열기', href: '/calc/anion_gap' },
+    },
+  },
+  {
+    id: 'fc_gcs',
+    front: '의식 저하 환자 — 신경학적 의식 평가 점수?',
+    frontHint: 'Eye / Verbal / Motor — 3-15점',
+    back: {
+      keyword: 'GCS',
+      society: 'Teasdale & Jennett 1974',
+      deepLink: { label: 'GCS 계산기 열기', href: '/calc/gcs' },
+    },
+  },
+  {
+    id: 'fc_aagrad',
+    front: '저산소증 감별 — 폐포-동맥 산소 차?',
+    frontHint: 'PAO2 - PaO2 · 정상 < 15',
+    back: {
+      keyword: 'A-a Gradient',
+      society: 'Standard formula',
+      deepLink: { label: 'A-a Gradient 계산기 열기', href: '/calc/a_a_gradient' },
+    },
+  },
+  {
+    id: 'fc_holliday',
+    front: '소아 유지수액 계산 — 4/2/1 rule?',
+    frontHint: '체중 기반 mL/hr',
+    back: {
+      keyword: 'Holliday-Segar',
+      society: 'Pediatrics 1957',
+      deepLink: { label: 'Holliday-Segar 계산기 열기', href: '/calc/holliday_segar' },
+    },
+  },
+];
+
+type CardState = 'unseen' | 'known' | 'unknown';
+
+export default function LearnScreen() {
+  const router = useRouter();
+
+  // Hooks must run unconditionally — keep state declarations above the
+  // segment redirect to avoid hooks-order violations on rehydrate.
+  const [idx, setIdx] = useState(0);
+  const [revealed, setRevealed] = useState(false);
+  const [states, setStates] = useState<Record<string, CardState>>({});
+
+  const total = DECK.length;
+  const knownCount = useMemo(
+    () => Object.values(states).filter((s) => s === 'known').length,
+    [states],
+  );
+  const unknownCount = useMemo(
+    () => Object.values(states).filter((s) => s === 'unknown').length,
+    [states],
+  );
+  const progress = (knownCount + unknownCount) / total;
+  const card = DECK[idx];
+  const isLastCard = idx === total - 1;
+  const allReviewed = knownCount + unknownCount === total;
+
+  // Round 33: segment guard 제거 — 학습 탭은 발견 빠른 진입에서만 접근,
+  // 모든 사용자에게 열림 (학생 한정 X).
+
+  function mark(state: 'known' | 'unknown') {
+    setStates((prev) => ({ ...prev, [card.id]: state }));
+    if (!isLastCard) {
+      setIdx((i) => i + 1);
+      setRevealed(false);
+    } else {
+      setRevealed(true);
+    }
+  }
+
+  function reset() {
+    setIdx(0);
+    setRevealed(false);
+    setStates({});
+  }
+
+  if (allReviewed) {
+    return (
+      <View className="flex-1 bg-bg-primary">
+        <SafeAreaView edges={['top']} className="flex-1">
+          <ScrollView contentContainerClassName="px-5 pb-32" showsVerticalScrollIndicator={false}>
+            <View className="flex-row items-center pt-1 pb-3">
+              <Pressable
+                onPress={() => router.replace('/(tabs)')}
+                className="p-3 active:opacity-60"
+              >
+                <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
+              </Pressable>
+              <Text className="text-fg-primary text-base font-extrabold ml-1">학습 결과</Text>
+            </View>
+
+            <View className="items-center mt-6 mb-8">
+              <View className="w-20 h-20 rounded-3xl bg-accent-50 items-center justify-center mb-5">
+                <Sparkles size={36} color="#059669" strokeWidth={1.8} />
+              </View>
+              <Text className="text-fg-primary text-3xl font-extrabold tracking-tight">
+                오늘 학습 완료
+              </Text>
+              <Text className="text-fg-secondary text-sm mt-2 text-center">
+                {total}장 모두 한 번씩 보셨어요.
+              </Text>
+            </View>
+
+            <View className="bg-white border border-bg-tertiary rounded-2xl p-5 shadow-sm mb-4">
+              <View className="flex-row">
+                <View className="flex-1 items-center">
+                  <Text className="text-accent-600 text-3xl font-extrabold tabular-nums">
+                    {knownCount}
+                  </Text>
+                  <Text className="text-fg-tertiary text-2xs font-bold mt-1">알아요</Text>
+                </View>
+                <View className="w-px bg-bg-tertiary" />
+                <View className="flex-1 items-center">
+                  <Text className="text-orange-500 text-3xl font-extrabold tabular-nums">
+                    {unknownCount}
+                  </Text>
+                  <Text className="text-fg-tertiary text-2xs font-bold mt-1">다시 볼래요</Text>
+                </View>
+              </View>
+            </View>
+
+            <Pressable
+              onPress={reset}
+              className="bg-accent-500 active:bg-accent-600 rounded-2xl py-4 items-center shadow-sm flex-row justify-center mb-3"
+            >
+              <RefreshCw size={16} color="#FFFFFF" strokeWidth={2.4} />
+              <Text className="text-white text-base font-extrabold ml-2">다시 학습</Text>
+            </Pressable>
+
+            <Pressable
+              onPress={() => router.replace('/(tabs)')}
+              className="bg-white border border-bg-tertiary rounded-2xl py-4 items-center active:bg-bg-secondary"
+            >
+              <Text className="text-fg-secondary text-base font-bold">홈으로</Text>
+            </Pressable>
+
+            <Text className="text-fg-tertiary text-2xs text-center mt-6 px-4 leading-4">
+              Phase 0 · 10장 데모 deck · Anki TSV export 와 segment 별 deck · KMLE 출제빈도는 v1.0
+              에서 활성됩니다.
+            </Text>
+          </ScrollView>
+        </SafeAreaView>
+
+        <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
+          <Text className="text-fg-tertiary text-2xs text-center leading-4">
+            교육·참고용 · 진료 판단은 의료진의 책임입니다
+          </Text>
+        </View>
+      </View>
+    );
   }
 
   return (
     <View className="flex-1 bg-bg-primary">
-      <SafeAreaView edges={['top']} className="flex-1 items-center justify-center px-8">
-        <View className="w-20 h-20 rounded-3xl bg-accent-50 items-center justify-center mb-6">
-          <BookOpen size={36} color="#059669" strokeWidth={1.8} />
-        </View>
-        <Text className="text-fg-primary text-2xl font-extrabold tracking-tight text-center">
-          학습 모드
-        </Text>
-        <Text className="text-fg-secondary text-base mt-3 text-center leading-6">
-          학습 모드는 시험 후 활성됩니다.
-        </Text>
-        <Text className="text-fg-tertiary text-sm mt-2 text-center leading-5">
-          가이드라인 카드 → Flashcard 변환{'\n'}
-          Anki export · KMLE 출제 빈도{'\n'}
-          — 모두 v1.0 에서 오픈 예정
-        </Text>
-
-        <View className="mt-8 bg-accent-50 border border-accent-100 rounded-2xl px-5 py-4">
-          <Text className="text-accent-700 text-2xs font-bold text-center">
-            Phase 0 · 본과생 segment 전용 탭
+      <SafeAreaView edges={['top']} className="flex-1">
+        {/* Header */}
+        <View className="flex-row items-center px-2 pt-1 pb-3">
+          <Pressable
+            onPress={() => router.replace('/(tabs)')}
+            className="p-3 active:opacity-60"
+          >
+            <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
+          </Pressable>
+          <Text className="text-fg-primary text-base font-extrabold ml-1">학습 모드</Text>
+          <View className="flex-1" />
+          <Text className="text-fg-tertiary text-xs tabular-nums mr-4">
+            {idx + 1} / {total}
           </Text>
         </View>
+
+        {/* Progress bar */}
+        <View className="px-5">
+          <View className="h-1 bg-bg-tertiary rounded-full overflow-hidden">
+            <View
+              className="h-full bg-accent-500"
+              style={{ width: `${Math.max(progress * 100, 4)}%` }}
+            />
+          </View>
+        </View>
+
+        <ScrollView contentContainerClassName="px-5 pt-6 pb-44" showsVerticalScrollIndicator={false}>
+          {/* Eyebrow */}
+          <View className="flex-row items-center mb-4">
+            <BookOpen size={12} color="#0F7575" strokeWidth={2.4} />
+            <Text className="text-brand-700 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+              Flashcard #{idx + 1}
+            </Text>
+          </View>
+
+          {/* Question card */}
+          <View className="bg-white border border-bg-tertiary rounded-3xl p-6 shadow-sm min-h-[280px]">
+            {!revealed ? (
+              <>
+                <Text className="text-fg-primary text-2xl font-extrabold tracking-tight leading-8">
+                  {card.front}
+                </Text>
+                {card.frontHint ? (
+                  <View className="mt-4 bg-bg-secondary rounded-xl px-4 py-3">
+                    <Text className="text-fg-tertiary text-2xs font-bold tracking-wide uppercase mb-1">
+                      힌트
+                    </Text>
+                    <Text className="text-fg-secondary text-sm leading-5">{card.frontHint}</Text>
+                  </View>
+                ) : null}
+              </>
+            ) : (
+              <>
+                <Text className="text-fg-tertiary text-2xs font-bold tracking-widest uppercase mb-2">
+                  정답
+                </Text>
+                <Text className="text-accent-600 text-3xl font-extrabold tracking-tight leading-9">
+                  {card.back.keyword}
+                </Text>
+                <View className="h-px bg-bg-tertiary my-4" />
+                <Text className="text-fg-tertiary text-2xs font-bold tracking-widest uppercase mb-1">
+                  출처
+                </Text>
+                <Text className="text-fg-primary text-sm font-semibold">{card.back.society}</Text>
+
+                {card.back.deepLink ? (
+                  <Pressable
+                    onPress={() => router.push(card.back.deepLink!.href as never)}
+                    className="mt-5 bg-brand-50 border border-brand-100 rounded-xl px-4 py-3 flex-row items-center active:opacity-80"
+                  >
+                    <Text className="text-brand-700 text-sm font-bold flex-1">
+                      {card.back.deepLink.label}
+                    </Text>
+                    <ArrowRight size={16} color="#0F7575" strokeWidth={2.4} />
+                  </Pressable>
+                ) : null}
+              </>
+            )}
+          </View>
+
+          {/* Reveal button */}
+          {!revealed ? (
+            <Pressable
+              onPress={() => setRevealed(true)}
+              className="mt-6 bg-fg-primary active:opacity-90 rounded-2xl py-4 items-center flex-row justify-center"
+              accessibilityRole="button"
+              accessibilityLabel="정답 보기"
+            >
+              <Eye size={16} color="#FFFFFF" strokeWidth={2.4} />
+              <Text className="text-white text-base font-extrabold ml-2">정답 보기</Text>
+            </Pressable>
+          ) : null}
+        </ScrollView>
+
+        {/* Sticky action bar — only when revealed */}
+        {revealed ? (
+          <View className="absolute bottom-12 left-0 right-0 px-5">
+            <View className="flex-row gap-3">
+              <Pressable
+                onPress={() => mark('unknown')}
+                className="flex-1 bg-white border border-orange-300 rounded-2xl py-4 items-center flex-row justify-center active:bg-orange-50 shadow-sm"
+                accessibilityRole="button"
+                accessibilityLabel="다시 볼래요"
+              >
+                <X size={16} color="#F97316" strokeWidth={2.6} />
+                <Text className="text-orange-600 text-base font-extrabold ml-2">다시</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => mark('known')}
+                className="flex-1 bg-accent-500 active:bg-accent-600 rounded-2xl py-4 items-center flex-row justify-center shadow-sm"
+                accessibilityRole="button"
+                accessibilityLabel="알아요"
+              >
+                <Check size={16} color="#FFFFFF" strokeWidth={2.6} />
+                <Text className="text-white text-base font-extrabold ml-2">알아요</Text>
+              </Pressable>
+            </View>
+          </View>
+        ) : null}
       </SafeAreaView>
 
-      {/* F120 sticky disclaimer */}
-      <View
-        className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3"
-        accessibilityLabel="교육·참고용 · 진료 판단은 의료진의 책임입니다"
-        accessibilityRole="text"
-      >
+      <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
         <Text className="text-fg-tertiary text-2xs text-center leading-4">
           교육·참고용 · 진료 판단은 의료진의 책임입니다
         </Text>

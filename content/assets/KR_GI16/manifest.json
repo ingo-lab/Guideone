@@ -1,0 +1,65 @@
+{
+  "guideline_id": "KR_GI16",
+  "official_url": "https://www.kpba.kr/html/?pmode=guideline",
+  "fetched_at": "2026-05-01T07:59:05Z",
+  "html_status": "ok",
+  "subpages_followed": 1,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://cdn.medsoft.co.kr/93/guideline/guideline_간외담관암.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: UnicodeEncodeError"
+    },
+    {
+      "url": "https://cdn.medsoft.co.kr/93/guideline/한국 췌장암 진료 가이드라인 2021.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: InvalidURL"
+    },
+    {
+      "url": "https://nanets.net/images/guidelines/2020_NANETS_Guidelines_2020_Surveillance_and_Medical_Management_of_Pancreatic_Neuroendocrine_Tumors.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "2020_NANETS_Guidelines_2020_Surveillance_and_Medical_Management_of_Pancreatic_Neuroendocrine_Tumors.pdf",
+      "size_bytes": 381583,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://gut.bmj.com/content/gutjnl/69/1/7.full.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError"
+    },
+    {
+      "url": "https://cdn.medsoft.co.kr/93/guideline/전임의를 위한 내시경역행담췌관조영술 교육 가이드라인.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: InvalidURL"
+    }
+  ]
+}

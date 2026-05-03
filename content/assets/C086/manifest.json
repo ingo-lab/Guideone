@@ -1,0 +1,30 @@
+{
+  "guideline_id": "C086",
+  "official_url": "https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-age.html",
+  "fetched_at": "2026-05-02T23:21:07Z",
+  "html_status": "ok",
+  "wayback_used": false,
+  "wayback_url": null,
+  "items": [
+    {
+      "url": "https://www.cdc.gov/vaccines/hcp/imz-schedules/downloads/adult/adult-combined-schedule.pdf",
+      "filename": "adult-combined-schedule.pdf",
+      "size_bytes": 384658,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "Print the schedule, color"
+    },
+    {
+      "url": "https://www.cdc.gov/vaccines/hcp/imz-schedules/downloads/adult/adult-combined-schedule-bw.pdf",
+      "filename": "adult-combined-schedule-bw.pdf",
+      "size_bytes": 481695,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "Print the schedule, black &amp; white"
+    }
+  ]
+}

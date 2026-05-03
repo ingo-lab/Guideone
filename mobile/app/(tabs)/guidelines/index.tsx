@@ -1,22 +1,24 @@
-import { useQuery } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import {
   Activity,
   AlertCircle,
-  BookOpen,
-  ChevronRight,
-  Globe,
+  Archive,
   HeartPulse,
   ShieldCheck,
   Wind,
 } from 'lucide-react-native';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { fetchGuidelinesIndex, type GuidelineIndexEntry } from '@/lib/api';
+import { type GuidelineIndexEntry } from '@/lib/api';
+import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
+import { useResponsive } from '@/lib/useResponsive';
+import { useAuthStore } from '@/stores/auth';
 import { useSettingsStore } from '@/stores/settings';
-import { LicenseBadge } from '@/ui/molecules/LicenseBadge';
+import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
+import { GuidelineRow } from '@/ui/molecules/GuidelineRow';
+import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 import { SubTabBar, type SubTab } from '@/ui/molecules/SubTabBar';
 
 interface SpecialtyMeta {
@@ -34,26 +36,37 @@ const SPECIALTIES: SpecialtyMeta[] = [
   { key: 'critical_care', labelKo: '중환자', labelEn: 'Critical care', Icon: AlertCircle },
 ];
 
-type RegionKey = 'all' | 'kr' | 'intl';
+type RegionKey = 'all' | 'kr' | 'us' | 'eu' | 'jp' | 'global';
 
 interface RegionMeta {
   key: RegionKey;
   labelKo: string;
   labelEn: string;
+  emoji: string;
 }
 
+// Round 33+: 한국 / 미국 / 유럽 / 일본 / 글로벌 5분리
 const REGIONS: RegionMeta[] = [
-  { key: 'all', labelKo: '전체', labelEn: 'All' },
-  { key: 'kr', labelKo: '한국', labelEn: 'Korea' },
-  { key: 'intl', labelKo: '해외', labelEn: 'International' },
+  { key: 'all', labelKo: '전체', labelEn: 'All', emoji: '🌐' },
+  { key: 'kr', labelKo: '한국', labelEn: 'Korea', emoji: '🇰🇷' },
+  { key: 'us', labelKo: '미국', labelEn: 'US', emoji: '🇺🇸' },
+  { key: 'eu', labelKo: '유럽', labelEn: 'Europe', emoji: '🇪🇺' },
+  { key: 'jp', labelKo: '일본', labelEn: 'Japan', emoji: '🇯🇵' },
+  { key: 'global', labelKo: '글로벌', labelEn: 'Global', emoji: '🌍' },
 ];
+
+// O(1) region lookup — replaces per-row REGIONS.find() (was O(n*r) total).
+const REGION_BY_KEY: Record<string, RegionMeta | undefined> = REGIONS.reduce(
+  (acc, r) => ({ ...acc, [r.key]: r }),
+  {} as Record<string, RegionMeta | undefined>,
+);
 
 const COPY = {
   ko: {
     eyebrow: '가이드라인',
     heroPrefix: '임상 가이드라인',
     heroSuffix: '개',
-    subtitle: '학회 공식 페이지로 직진. 본문 X · 메타데이터 + 링크 (spec §1.1).',
+    subtitle: '🇰🇷 한국 · 🇺🇸 미국 · 🇪🇺 유럽 · 🇯🇵 일본 · 🌍 글로벌 — 분과/지역/검색으로 빠르게.',
     loading: '불러오는 중…',
     errorTitle: '불러오지 못함',
     errorBody: "Backend 응답 없음. 홈 좌상단 'Backend OK' pill 확인.",
@@ -74,7 +87,7 @@ const COPY = {
     eyebrow: 'Guidelines',
     heroPrefix: 'Clinical guidelines',
     heroSuffix: '',
-    subtitle: 'Direct links to society pages. Metadata + link only (spec §1.1).',
+    subtitle: 'KR · US · EU · JP · Global — filter by specialty, region, search.',
     loading: 'Loading…',
     errorTitle: 'Could not load',
     errorBody: "Backend not responding. Check the 'Backend OK' pill on Home.",
@@ -98,16 +111,50 @@ export default function GuidelinesTab() {
   const lang = useSettingsStore((s) => s.lang);
   const isEn = lang === 'en';
   const t = isEn ? COPY.en : COPY.ko;
+  const { isTablet, isWide, columns } = useResponsive();
 
   const [activeRegion, setActiveRegion] = useState<RegionKey>('all');
   const [activeSpecialty, setActiveSpecialty] = useState<string>('all');
+  const [query, setQuery] = useState<string>('');
+  // Round 39: 최신만 / 아카이브 포함. Default = 최신만.
+  // Catalog rows are inherently latest; this controls future-state where
+  // archived editions surface as their own rows.
+  const [includeArchived, setIncludeArchived] = useState<boolean>(false);
 
-  const guidelinesQ = useQuery({
-    queryKey: ['guidelines-index'],
-    queryFn: fetchGuidelinesIndex,
-  });
+  const guidelinesQ = useGuidelinesIndex();
 
-  const all = guidelinesQ.data?.guidelines ?? [];
+  const allRawUnfiltered = guidelinesQ.data?.guidelines ?? [];
+  // Round 39: drop archived rows unless toggle is on.
+  const allRaw = useMemo(
+    () =>
+      includeArchived
+        ? allRawUnfiltered
+        : allRawUnfiltered.filter((g) => g.version_status !== 'archived'),
+    [allRawUnfiltered, includeArchived],
+  );
+
+  // Search filter applied first — title (ko/en) + society + keywords + ICD
+  const all = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return allRaw;
+    return allRaw.filter((g) => {
+      const haystack = [
+        g.title_ko,
+        g.title_en,
+        g.society?.name_ko,
+        g.society?.name_en,
+        g.specialty,
+        g.specialty_ko,
+        ...(g.keywords_ko ?? []),
+        ...(g.icd10_codes ?? []),
+        String(g.publication_year ?? ''),
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [allRaw, query]);
 
   // ── Region-filtered base set (everything below honors this) ────────
   const regionFiltered = useMemo(() => {
@@ -115,12 +162,12 @@ export default function GuidelinesTab() {
     return all.filter((g) => (g.region ?? 'kr') === activeRegion);
   }, [all, activeRegion]);
 
-  // ── Counts ────────────────────────────────────────────────────────
+  // ── Counts (Round 33+: 5분리) ──────────────────────────────────────
   const regionCounts = useMemo(() => {
-    const c = { all: all.length, kr: 0, intl: 0 } as Record<RegionKey, number>;
+    const c = { all: all.length, kr: 0, us: 0, eu: 0, jp: 0, global: 0 } as Record<RegionKey, number>;
     for (const g of all) {
       const r = (g.region ?? 'kr') as RegionKey;
-      if (r === 'kr' || r === 'intl') c[r] += 1;
+      if (r in c) c[r] += 1;
     }
     return c;
   }, [all]);
@@ -145,14 +192,27 @@ export default function GuidelinesTab() {
     return regionFiltered.filter((g) => g.specialty === activeSpecialty);
   }, [regionFiltered, activeSpecialty]);
 
-  // Within each specialty, sort: priority desc → year desc
+  // User's preferred specialty (Round 27) — used to surface those
+  // guidelines first when 'all' specialty is selected.
+  const userSpecialty = useAuthStore((s) => s.user?.specialty || '');
+
+  // Within each specialty, sort: user-specialty match → priority desc → year desc
   const sortedFiltered = useMemo(() => {
     return [...filtered].sort((a, b) => {
+      const aMine = userSpecialty && a.specialty === userSpecialty ? 1 : 0;
+      const bMine = userSpecialty && b.specialty === userSpecialty ? 1 : 0;
+      if (aMine !== bMine) return bMine - aMine;
       const p = (b.priority ?? 0) - (a.priority ?? 0);
       if (p !== 0) return p;
       return b.publication_year - a.publication_year;
     });
-  }, [filtered]);
+  }, [filtered, userSpecialty]);
+
+  // Split out user's specialty for a dedicated top section in 'all' view
+  const myGuidelines = useMemo(() => {
+    if (!userSpecialty || activeSpecialty !== 'all') return [];
+    return sortedFiltered.filter((g) => g.specialty === userSpecialty);
+  }, [sortedFiltered, userSpecialty, activeSpecialty]);
 
   // When showing 'all' specialty, group by specialty for visual structure
   const groupedAll = useMemo(() => {
@@ -179,97 +239,125 @@ export default function GuidelinesTab() {
     return isEn ? spec.labelEn : spec.labelKo;
   }
 
-  function openDetail(g: GuidelineIndexEntry) {
-    // Push to nested stack — keeps the bottom tab bar visible during transition.
-    router.push(`/(tabs)/guidelines/${g.id}`);
-  }
+  // Stable handler: lets memoized GuidelineRow skip re-renders when only
+  // unrelated state (e.g. search query) changes.
+  const openDetail = useCallback(
+    (g: GuidelineIndexEntry) => {
+      // Push to nested stack — keeps the bottom tab bar visible during transition.
+      router.push(`/(tabs)/guidelines/${g.id}`);
+    },
+    [router],
+  );
 
   function renderRow(g: GuidelineIndexEntry, isLast: boolean) {
-    const title = titleOf(g);
-    const society = societyOf(g);
-    const isIntl = (g.region ?? 'kr') === 'intl';
-
+    const region = (g.region ?? 'kr') as RegionKey;
     return (
-      <Pressable
+      <GuidelineRow
         key={g.id}
-        onPress={() => openDetail(g)}
-        accessibilityRole="link"
-        accessibilityLabel={`${title}, ${society} ${g.publication_year}`}
-        className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary ${
-          !isLast ? 'border-b border-bg-tertiary' : ''
-        }`}
-      >
-        <View
-          className={`w-9 h-9 rounded-full items-center justify-center mr-3 mt-0.5 ${
-            isIntl ? 'bg-accent-50' : 'bg-brand-50'
-          }`}
-        >
-          {isIntl ? (
-            <Globe size={16} color="#059669" strokeWidth={2.2} />
-          ) : (
-            <BookOpen size={16} color="#0F7575" strokeWidth={2.2} />
-          )}
-        </View>
-        <View className="flex-1 mr-2">
-          <View className="flex-row items-center mb-1 gap-2 flex-wrap">
-            <View className={`px-2 py-0.5 rounded-md ${isIntl ? 'bg-accent-50' : 'bg-brand-50'}`}>
-              <Text
-                className={`text-2xs font-extrabold ${isIntl ? 'text-accent-700' : 'text-brand-700'}`}
-              >
-                {society}
-              </Text>
-            </View>
-            {isIntl && g.region_label_ko ? (
-              <View className="bg-bg-secondary px-1.5 py-0.5 rounded-md">
-                <Text className="text-fg-tertiary text-2xs font-bold">
-                  {isEn ? 'Intl' : g.region_label_ko}
-                </Text>
-              </View>
-            ) : null}
-            <Text className="text-fg-tertiary text-2xs font-bold tabular-nums">
-              {g.publication_year}
-            </Text>
-            {g.license_type ? <LicenseBadge license={g.license_type} compact /> : null}
-          </View>
-          <Text className="text-fg-primary text-base font-semibold" numberOfLines={2}>
-            {title}
-          </Text>
-          {g.keywords_ko && g.keywords_ko.length > 0 ? (
-            <Text className="text-fg-tertiary text-2xs mt-1" numberOfLines={1}>
-              {g.keywords_ko.slice(0, 4).join(' · ')}
-            </Text>
-          ) : null}
-        </View>
-        <ExternalLink size={16} color={isIntl ? '#059669' : '#0F7575'} strokeWidth={2.2} />
-      </Pressable>
+        guideline={g}
+        isLast={isLast}
+        isEn={isEn}
+        regionMeta={REGION_BY_KEY[region]}
+        title={titleOf(g)}
+        society={societyOf(g)}
+        onPress={openDetail}
+      />
     );
   }
+
+  // Heading scale: h1 grows on wider screens
+  const headingClass = isWide
+    ? 'text-4xl'
+    : isTablet
+    ? 'text-3xl'
+    : 'text-2xl';
 
   return (
     <View className="flex-1 bg-bg-primary">
       <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+        <ResponsiveContainer>
         <ScrollView contentContainerClassName="pb-24" showsVerticalScrollIndicator={false}>
-          {/* Hero */}
-          <View className="px-5 pt-4 pb-2">
-            <View className="bg-brand-50 self-start px-2.5 py-1 rounded-full mb-3">
+          {/* Compact breadcrumb header — Round 28: hero 제거, 공간 절약 */}
+          <View className="px-5 pt-3 pb-2 flex-row items-center justify-between">
+            <View className="flex-row items-center flex-wrap">
               <Text className="text-brand-700 text-2xs font-extrabold tracking-widest uppercase">
                 {t.eyebrow}
               </Text>
+              <Text className="text-fg-tertiary text-2xs mx-1.5">›</Text>
+              <Text className="text-fg-secondary text-2xs font-bold">
+                {REGIONS.find((r) => r.key === activeRegion)?.labelKo ?? '전체'}
+              </Text>
+              {activeSpecialty !== 'all' ? (
+                <>
+                  <Text className="text-fg-tertiary text-2xs mx-1.5">›</Text>
+                  <Text className="text-fg-secondary text-2xs font-bold">
+                    {SPECIALTIES.find((s) => s.key === activeSpecialty)?.labelKo ?? activeSpecialty}
+                  </Text>
+                </>
+              ) : null}
             </View>
-            <Text className="text-fg-primary text-3xl font-extrabold tracking-tight leading-9">
-              {t.heroPrefix}{' '}
-              <Text className="text-accent-600 tabular-nums">{regionCounts.all || '…'}</Text>
-              {t.heroSuffix}
+            <Text className="text-accent-600 text-2xs font-extrabold tabular-nums">
+              {sortedFiltered.length}건
             </Text>
-            <Text className="text-fg-secondary text-sm mt-2 leading-5">{t.subtitle}</Text>
           </View>
 
-          {/* Region pill row (primary axis) */}
-          <View className="pt-3 pb-1 flex-row px-5 gap-2">
+          {/* Inline search bar */}
+          <View className="px-5">
+            <InlineSearchBar
+              value={query}
+              onChange={setQuery}
+              placeholder="가이드라인 / 학회 / 키워드 / ICD-10 검색"
+              accessibilityLabel="가이드라인 검색"
+            />
+          </View>
+
+          {/* Round 39: 최신만 / 아카이브 포함 toggle */}
+          <View className="px-5 pt-2 flex-row items-center">
+            <View className="flex-row bg-bg-secondary rounded-full p-0.5 border border-bg-tertiary">
+              {[
+                { key: false, ko: '최신만', en: 'Latest only' },
+                { key: true, ko: '아카이브 포함', en: 'Include archive' },
+              ].map((opt) => {
+                const isActive = includeArchived === opt.key;
+                return (
+                  <Pressable
+                    key={String(opt.key)}
+                    onPress={() => setIncludeArchived(opt.key)}
+                    accessibilityRole="tab"
+                    accessibilityState={{ selected: isActive }}
+                    className={`px-3 py-1 rounded-full flex-row items-center active:opacity-80 ${
+                      isActive ? 'bg-white' : ''
+                    }`}
+                  >
+                    {opt.key ? (
+                      <Archive
+                        size={11}
+                        color={isActive ? '#0F7575' : '#8B95A1'}
+                        strokeWidth={2.4}
+                      />
+                    ) : null}
+                    <Text
+                      className={`text-2xs font-extrabold ${opt.key ? 'ml-1' : ''} ${
+                        isActive ? 'text-brand-700' : 'text-fg-tertiary'
+                      }`}
+                    >
+                      {isEn ? opt.en : opt.ko}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+
+          {/* Region pill row (Round 33+: horizontal scroll, 6 pills) */}
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerClassName="pt-3 pb-1 px-5 gap-2"
+          >
             {REGIONS.map((r) => {
               const isActive = activeRegion === r.key;
-              const count =
-                r.key === 'all' ? regionCounts.all : r.key === 'kr' ? regionCounts.kr : regionCounts.intl;
+              const count = regionCounts[r.key] ?? 0;
               return (
                 <Pressable
                   key={r.key}
@@ -283,6 +371,7 @@ export default function GuidelinesTab() {
                     isActive ? 'bg-accent-600' : 'bg-white border border-bg-tertiary'
                   }`}
                 >
+                  <Text className="text-base mr-1">{r.emoji}</Text>
                   <Text
                     className={`text-xs font-extrabold ${
                       isActive ? 'text-white' : 'text-fg-secondary'
@@ -300,7 +389,7 @@ export default function GuidelinesTab() {
                 </Pressable>
               );
             })}
-          </View>
+          </ScrollView>
 
           {/* Specialty sub-tabs (secondary axis) */}
           <View className="pt-3 pb-1">
@@ -346,47 +435,109 @@ export default function GuidelinesTab() {
             </View>
           ) : null}
 
-          {/* Content — grouped if 'all', flat if specialty selected */}
-          {groupedAll ? (
-            // 'all' view: group by specialty
-            SPECIALTIES.filter((s) => groupedAll.has(s.key)).map((spec) => {
-              const list = groupedAll.get(spec.key)!;
-              return (
-                <View key={spec.key} className="mt-6 px-5">
-                  <View className="flex-row items-center mb-3">
-                    <spec.Icon size={14} color="#8B95A1" strokeWidth={2.2} />
-                    <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                      {specialtyLabelOf(spec)}
-                    </Text>
-                    <Text className="text-fg-tertiary text-2xs ml-2">·</Text>
-                    <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">
-                      {list.length}
-                      {t.countSuffix}
-                    </Text>
-                  </View>
-                  <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-                    {list.map((g, i) => renderRow(g, i === list.length - 1))}
-                  </View>
-                </View>
-              );
-            })
-          ) : sortedFiltered.length > 0 ? (
-            // single specialty: flat list
+          {/* Round 31: 내 분과 우선 섹션 — user.specialty 설정됐을 때만 */}
+          {myGuidelines.length > 0 && activeSpecialty === 'all' && !query.trim() ? (
             <View className="mt-4 px-5">
-              <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-                {sortedFiltered.map((g, i) => renderRow(g, i === sortedFiltered.length - 1))}
+              <View className="flex-row items-center justify-between mb-3">
+                <View className="flex-row items-center">
+                  <Text className="text-2xl mr-2">⭐</Text>
+                  <Text className="text-accent-700 text-2xs font-extrabold tracking-widest uppercase">
+                    내 분과
+                  </Text>
+                  <Text className="text-fg-tertiary text-2xs ml-2">·</Text>
+                  <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">
+                    {myGuidelines.length}
+                    {t.countSuffix}
+                  </Text>
+                </View>
+                <Pressable
+                  onPress={() => router.push('/profile/specialty')}
+                  className="active:opacity-60"
+                >
+                  <Text className="text-accent-600 text-2xs font-bold">분과 변경</Text>
+                </Pressable>
+              </View>
+              <View className="bg-accent-50 border border-accent-200 rounded-2xl overflow-hidden">
+                {myGuidelines.slice(0, 8).map((g, i) =>
+                  renderRow(g, i === Math.min(myGuidelines.length, 8) - 1),
+                )}
               </View>
             </View>
           ) : null}
 
-          {/* Spec compliance footer */}
-          <View className="mt-7 mx-5 bg-bg-secondary rounded-2xl p-5">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
-              {t.licenseTitle}
-            </Text>
-            <Text className="text-fg-secondary text-sm leading-6">{t.licenseBody}</Text>
-          </View>
+          {/* Content — grouped if 'all', flat if specialty selected */}
+          {groupedAll ? (
+            // 'all' view: group by specialty
+            // On tablet/wide: render specialty groups side-by-side in a flex-wrap grid
+            <View
+              className="px-5 mt-2"
+              style={
+                columns > 1
+                  ? { flexDirection: 'row', flexWrap: 'wrap', gap: 16 }
+                  : undefined
+              }
+            >
+              {SPECIALTIES.filter((s) => groupedAll.has(s.key)).map((spec) => {
+                const list = groupedAll.get(spec.key)!;
+                return (
+                  <View
+                    key={spec.key}
+                    className="mt-4"
+                    style={
+                      columns >= 3
+                        ? ({ flexBasis: 'calc(33.33% - 11px)' as unknown as number, flexShrink: 1, flexGrow: 1 } as object)
+                        : columns === 2
+                        ? ({ flexBasis: 'calc(50% - 8px)' as unknown as number, flexShrink: 1, flexGrow: 1 } as object)
+                        : { width: '100%' }
+                    }
+                  >
+                    <View className="flex-row items-center mb-3">
+                      <spec.Icon size={14} color="#8B95A1" strokeWidth={2.2} />
+                      <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                        {specialtyLabelOf(spec)}
+                      </Text>
+                      <Text className="text-fg-tertiary text-2xs ml-2">·</Text>
+                      <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">
+                        {list.length}
+                        {t.countSuffix}
+                      </Text>
+                    </View>
+                    <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                      {list.map((g, i) => renderRow(g, i === list.length - 1))}
+                    </View>
+                  </View>
+                );
+              })}
+            </View>
+          ) : sortedFiltered.length > 0 ? (
+            // single specialty: flat list, rows also split into columns on wider screens
+            <View className="mt-4 px-5">
+              {columns > 1 ? (
+                // Split flat list into column chunks
+                <View style={{ flexDirection: 'row', gap: 16, alignItems: 'flex-start' }}>
+                  {Array.from({ length: columns }).map((_, colIdx) => {
+                    const colItems = sortedFiltered.filter((_, i) => i % columns === colIdx);
+                    return (
+                      <View
+                        key={colIdx}
+                        style={{ flex: 1 }}
+                        className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm"
+                      >
+                        {colItems.map((g, i) => renderRow(g, i === colItems.length - 1))}
+                      </View>
+                    );
+                  })}
+                </View>
+              ) : (
+                <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                  {sortedFiltered.map((g, i) => renderRow(g, i === sortedFiltered.length - 1))}
+                </View>
+              )}
+            </View>
+          ) : null}
+
         </ScrollView>
+        </ResponsiveContainer>
       </SafeAreaView>
 
       {/* Sticky disclaimer */}

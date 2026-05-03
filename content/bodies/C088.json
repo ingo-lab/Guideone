@@ -1,0 +1,309 @@
+{
+  "_status": "ingested-pdf",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
+  "_generated_at": "2026-05-03",
+  "_source_pdf": "STI-Guidelines-2021.pdf",
+  "_source_pdf_bytes": 4448203,
+  "_pages_extracted": 200,
+  "title_ko": "CDC STI 치료 가이드라인 2021",
+  "title_en": "CDC Sexually Transmitted Infections Treatment Guidelines",
+  "publisher": "미국 질병통제예방센터",
+  "version": "2021",
+  "sections": [
+    {
+      "heading": "본문",
+      "level": 2,
+      "paragraphs": [
+        "Morbidity and Mortality Weekly Report\nRecommendations and Reports / Vol. 70 / No. 4 July 23, 2021\nSexually Transmitted Infections Treatment\nGuidelines, 2021 U.S. Department of Health and Human Services\nCenters for Disease Control and Prevention\nThe MMWR series of publications is published by the Center for Surveillance, Epidemiology, and Laboratory Services, Centers for Disease Control and Prevention (CDC),\nU.S. Department of Health and Human Services, Atlanta, GA 30329-4027.\nCenters for Disease Control and Prevention\nRochelle P . Walensky, MD, MPH, Director\nDebra Houry, MD, MPH, Acting Principal Deputy Director\nDaniel B. Jernigan, MD, MPH, Acting Deputy Director for Public Health Science and Surveillance\nRebecca Bunnell, PhD, MEd, Director, Office of Science\nJennifer Layden, MD, PhD, Deputy Director, Office of Science\nMichael F . Iademarco, MD, MPH, Director, Center for Surveillance, Epidemiology, and Laboratory Services\nMMWR Editorial and Production Staff (Serials)\nCharlotte K. Kent, PhD, MPH, Editor in Chief\nChristine G. Casey, MD, Editor\nMary Dott, MD, MPH, Online Editor\nT erisa F . Rutledge, Managing Editor\nDavid C. Johnson, Lead T echnical Writer-Editor\nMarella Meadows, Project Editor\nMartha F . Boyd, Lead Visual Information Specialist\nAlexander J. Gottardy, Maureen A. Leahy,\nJulia C. Martinroe, Stephen R. Spriggs, T ong Yang,\nVisual Information Specialists\nQuang M. Doan, MBA, Phyllis H. King,\nT erraye M. Starr, Moua Yang, Information T echnology Specialists\nMMWR Editorial Board Timothy F . Jones, MD, Chairman\nMatthew L. Boulton, MD, MPH Carolyn Brooks, ScD, MA\nJay C. Butler, MD Virginia A. Caine, MD\nJonathan E. Fielding, MD, MPH, MBA\nDavid W . Fleming, MD William E. Halperin, MD, DrPH, MPH\nJewel Mullen, MD, MPH, MPA Jeff Niederdeppe, PhD\nCeleste Philip, MD, MPH Patricia Quinlisk, MD, MPH\nPatrick L. Remington, MD, MPH Carlos Roig, MS, MA\nWilliam Schaffner, MD Nathaniel Smith, MD, MPH\nMorgan Bobb Swanson, BS Abbigail T umpey, MPH\nIan Branam, MA, Acting Lead Health Communication Specialist\nShelton Bartley, MPH, Lowery Johnson, Amanda Ray,\nJacqueline N. Sanchez, MS, Health Communication Specialists\nWill Yang, MA, Visual Information Specialist\nRecommendations and Reports\nCONTENTS\nIntroduction ............................................................................................................1\nMethods ....................................................................................................................1\nClinical Prevention Guidance ............................................................................2\nSTI Detection Among Special Populations ............................................... 11\nHIV Infection .........................................................................................................24\nDiseases Characterized by Genital, Anal, or Perianal Ulcers ............... 27\nSyphilis ................................................................................................................... 39\nManagement of Persons Who Have a History of Penicillin Allergy .. 56\nDiseases Characterized by Urethritis and Cervicitis ...............................60\nChlamydial Infections ....................................................................................... 65\nGonococcal Infections ...................................................................................... 71\nMycoplasma genitalium .................................................................................... 80\nDiseases Characterized by Vulvovaginal Itching, Burning, Irritation,\nOdor, or Discharge ........................................................................................... 82\nPelvic Inflammatory Disease .......................................................................... 94\nEpididymitis ..........................................................................................................98\nHuman Papillomavirus Infections ..............................................................100\nViral Hepatitis .....................................................................................................113\nProctitis, Proctocolitis, and Enteritis ..........................................................124\nEctoparasitic Infections ..................................................................................126\nSexual Assault and Abuse and STIs ............................................................128\nReferences ...........................................................................................................135\nRecommendations and Reports MMWR / July 23, 2021 / Vol. 70 / No. 4 1\nUS Department of Health and Human Services/Centers for Disease Control and Prevention\nSexually Transmitted Infections Treatment Guidelines, 2021\nKimberly A. Workowski, MD1,2; Laura H. Bachmann, MD1; Philip A. Chan, MD1,3; Christine M. Johnston, MD1,4; Christina A. Muzny, MD1,5;\nIna Park, MD1,6; Hilary Reno, MD1,7; Jonathan M. Zenilman, MD1,8; Gail A. Bolan, MD1\n1Division of STD Prevention, National Center for HIV/AIDS, Viral Hepatitis, STD, and TB Prevention, CDC, Atlanta, Georgia; 2Emory University, Atlanta, Georgia;\n3Brown University, Providence, Rhode Island; 4University of Washington, Seattle, Washington; 5University of Alabama at Birmingham, Birmingham, Alabama;\n6University of California San Francisco, San Francisco, California; 7Washington University, St. Louis, Missouri; 8Johns Hopkins University, Baltimore, Maryland\nSummary These guidelines for the treatment of persons who have or are at risk for sexually transmitted infections (STIs) were updated by\nCDC after consultation with professionals knowledgeable in the field of STIs who met in Atlanta, Georgia, June 11–14, 2019.\nThe information in this report updates the 2015 guidelines. These guidelines discuss 1) updated recommendations for treatment of\nNeisseria gonorrhoeae, Chlamydia trachomatis, and T richomonas vaginalis; 2) addition of metronidazole to the recommended\ntreatment regimen for pelvic inflammatory disease; 3) alternative treatment options for bacterial vaginosis; 4) management of\nMycoplasma genitalium; 5) human papillomavirus vaccine recommendations and counseling messages; 6) expanded risk factors\nfor syphilis testing among pregnant women; 7) one-time testing for hepatitis C infection; 8) evaluation of men who have sex with\nmen after sexual assault; and 9) two-step testing for serologic diagnosis of genital herpes simplex virus. Physicians and other health\ncare providers can use these guidelines to assist in prevention and treatment of STIs.\nCorresponding preparer: Kimberly A. Workowski, MD, Division of\nSTD Prevention, National Center for HIV/AIDS, Viral Hepatitis,\nSTD, and TB Prevention, CDC. T elephone: 404-639-1898; Email:\nkgw2@cdc.gov. Introduction\nThe term “sexually transmitted infection” (STI) refers to\na pathogen that causes infection through sexual contact,\nwhereas the term “sexually transmitted disease” (STD) refers\nto a recognizable disease state that has developed from an\ninfection. Physicians and other health care providers have a\ncrucial role in preventing and treating STIs. These guidelines\nare intended to assist with that effort. Although the guidelines\nemphasize treatment, prevention strategies and diagnostic\nrecommendations also are discussed.\nThis report updates Sexually Transmitted Diseases Treatment\nGuidelines, 2015 (1) and should be regarded as a source of\nclinical guidance rather than prescriptive standards. Health care\nproviders should always consider the clinical circumstances of\neach person in the context of local disease prevalence. These\nguidelines are applicable to any patient care setting that serves\npersons at risk for STIs, including family planning clinics,\nHIV care clinics, correctional health care settings, private\nphysicians’ offices, Federally Qualified Health Centers",
+        "…(생략)"
+      ]
+    },
+    {
+      "heading": "Partners",
+      "level": 2,
+      "paragraphs": [
+        "• “Are you currently having sex of any kind?”\n• “What is the gender(s) of your partner(s)?”"
+      ]
+    },
+    {
+      "heading": "Practices",
+      "level": 2,
+      "paragraphs": [
+        "• “T o understand any risks for sexually transmitted infections (STIs), I need to ask more specific questions about the kind of sex you have had recently.”\n• “What kind of sexual contact do you have or have you had?” ű “Do you have vaginal sex, meaning ‘penis in vagina’ sex?” ű “Do you have anal sex, meaning ‘penis in rectum/anus’\nsex?” ű “Do you have oral sex, meaning ‘mouth on penis/vagina’?”"
+      ]
+    },
+    {
+      "heading": "Protection from STIs",
+      "level": 2,
+      "paragraphs": [
+        "• “Do you and your partner(s) discuss prevention of STIs and human immunodeficiency virus (HIV)?”\n• “Do you and your partner(s) discuss getting tested?”\n• For condoms: ű “What protection methods do you use? In what situations do you use condoms?”"
+      ]
+    },
+    {
+      "heading": "Past history of STIs",
+      "level": 2,
+      "paragraphs": [
+        "• “Have you ever been tested for STIs and HIV?”\n• “Have you ever been diagnosed with an STI in the past?”\n• “Have any of your partners had an STI?” Additional questions for identifying HIV and viral hepatitis risk:\n• “Have you or any of your partner(s) ever injected drugs?”\n• “Is there anything about your sexual health that you have questions about?”"
+      ]
+    },
+    {
+      "heading": "Pregnancy intention",
+      "level": 2,
+      "paragraphs": [
+        "• “Do you think you would like to have (more) children in the future?”\n• “How important is it to you to prevent pregnancy (until then)?”\n• “Are you or your partner using contraception or practicing any form of birth control?”\n• “Would you like to talk about ways to prevent pregnancy?” Recommendations and Reports 4 MMWR / July 23, 2021 / Vol. 70 / No. 4 US Department of Health and Human Services/Centers for Disease Control and Prevention trichomoniasis, Mycoplasma genitalium, and HPV) that are available but not being performed and reasons why they are not always indicated. Persons should be informed of their test results and recommendations for future testing. Efforts should be made to ensure that all persons receive STI care regardless of personal circumstances (e.g., ability to pay, citizenship or immigration status, gender identity, language spoken, or specific sex practices).\nSTI and HIV Infection Prevention Counseling\nAfter obtaining a sexual history from their patients, all\nproviders should encourage risk reduction by offering\nprevention counseling. Prevention counseling is most effective\nif provided in a nonjudgmental and empathetic manner\nappropriate to the patient’s culture, language, sex and gender\nidentity, sexual orientation, age, and developmental level.\nPrevention counseling for STIs and HIV should be offered\nto all sexually active adolescents and to all adults who have\nreceived an STI diagnosis, have had an STI during the\nprevious year, or have had multiple sex partners. USPSTF\nrecommends intensive behavioral counseling for all sexually\nactive adolescents and for adults at increased risk for STIs and\nHIV (4). Such interactive counseling, which can be resource\nintensive, is directed at a person’s risk, the situations in which\nrisk occurs, and the use of personalized goal-setting strategies.\nOne such approach, known as client-centered STI and HIV\nprevention counseling, involves tailoring a discussion of risk\nreduction to the person’s situation. Although one large study in\nSTI clinics (Project RESPECT) demonstrated that this approach\nwas associated with lower acquisition of curable STIs (e.g.,\ntrichomoniasis, chlamydia, gonorrhea, and syphilis) (5), another\nstudy conducted 10 years later in the same settings but different\ncontexts (Project AWARE) did not replicate this result (6).\nWith the challenges that intensive behavioral counseling poses,\nhealth care professionals might find brief prevention messages\nand those delivered through video or in a group session to be\nmore accessible for the client. A review of 11 studies evaluated\nbrief prevention messages delivered by providers and health\ncounselors and reported them to be feasible and to decrease\nsubsequent STIs in STD clinic settings ( 7) and HIV care\nsettings (8). Other approaches use motivational interviewing\nto move clients toward achievable risk-reduction goals. Clientcentered counseling and motivational interviewing can be used\neffectively by clinicians and staff trained in these approaches.\nCDC provides additional information on these and other\neffective behavioral interventions at https://www.cdc.gov/\nstd/program/interventions.htm . T raining in client-centered\ncounseling and motivational interviewing is available through\nthe STD National Network of Prevention T raining Centers\n(https://www.nnptc.org). In addition to one-on-one STI and HIV prevention\ncounseling, videos and large group presentations can provide\nexplicit information concerning STIs and reducing disease\ntransmission (e.g., how to use condoms consistently and\ncorrectly and the importance of routine screening). Groupbased strategies have been effective in reducing the occurrence\nof STIs among persons at risk, including those attending\nSTD clinics (9). Brief, online, electronic-learning modules for\nyoung MSM have been reported to be effective in reducing\nincident STIs and offer a convenient client platform for\neffective interventions (10). Because the incidence of certain\nSTIs, most notably syphilis, is higher among persons with\nHIV infection, use of client-centered STI counseling for\npersons with HIV continues to be encouraged by public health\nagencies and other health organizations ( https://www.cdc.gov/\nstd/statistics/2019/default.htm). A 2014 guideline from CDC,\nthe Health Resources and Services Administration, and the\nNational Institutes of Health recommends that clinical and\nnonclinical providers assess a person’s behavioral and biologic\nrisks for acquiring or transmitting STIs and HIV , including\nhaving sex without condoms, having recent STIs, and having\npartners recently treated for STIs ( https://stacks.cdc.gov/\nview/cdc/44064). That federal guideline is for clinical and\nnonclinical providers to offer or make referral for regular\nscreening for multiple STIs, on-site STI treatment when\nindicated, and risk-reduction interventions tailored to the\nperson’s risks. Brief risk-reduction counseling delivered by\nmedical providers during HIV primary care visits, coupled\nwith routine STI screening, has been reported to reduce STI\nincidence among persons with HIV infection ( 8). Other\nspecific methods have been designed for the HIV care setting\n(https://www.cdc.gov/hiv/effective-interventions/index.html).\nPrimary Prevention Methods Pre-Exposure Vaccination\nPre-exposure vaccination is one of the most effective methods\nfor preventing transmission of HPV , HAV , and HBV , all\nof which can be sexually transmitted. HPV vaccination is\nrecommended routinely for males and females aged 11 or\n12 years and can be administered beginning at age 9 years.\nHPV vaccination is recommended through age 26 years for\nthose not previously vaccinated (11). Sharing clinical decisionmaking about HPV vaccination is recommended for certain\nadults aged 27–45 years who are not adequately vaccinated\nin accordance with existing guidance ( https://www.cdc.gov/\nvaccines/hcp/acip-recs/vacc-specific/hpv.html).\nRecommendations and Reports MMWR / July 23, 2021 / Vol. 70 / No. 4 5\nUS Department of Health and Human Services/Centers for Disease Control and Prevention\nHepatitis B vaccination is recommended for all unvaccinated,\nuninfected persons who are sexually active with more than\none partner or are being evaluated or treated for an STI (12).\nIn addition, hepatitis A and B vaccines are recommended for\nMSM, persons who inject drugs, persons with chronic liver\ndisease, and persons with HIV or hepatitis C infections who\nhave not had hepatitis A or hepatitis B ( 12). HAV vaccine is\nalso recommended for persons who are homeless (13). Details\nregarding HAV and HBV vaccination, including routine\nchildhood vaccination, are available at https://www.cdc.gov/\nhepatitis and at the ACIP website ( https://www.cdc.gov/\nvaccines/hcp/acip-recs/vacc-specific/index.html).\nCondoms External Condoms\nWhen used consistently and correctly, external latex\ncondoms, also known as male condoms, are effective in\npreventing the sexual transmission of HIV infection ( http://\nwww.ashasexualhealth.org/pdfs/Male_and_Female_Condoms.\npdf). In heterosexual HIV mixed-status relationships (i.e., those\ninvolving one infected and one uninfected partner) in which\ncondoms were used consistently, HIV-negative partners were\n71%–80% less likely to become infected with HIV , compared\nwith persons in similar relationships in which condoms were\nnot used (14,15). T wo analyses of MSM mixed-status couple\nstudies estimated the protective effect of condom use to be 70%\nand 91%, respectively (16,17). Moreover, studies demonstrate\nthat consistent condom use reduces the risk for other STIs,\nincluding chlamydia, gonorrhea, hepatitis B, and trichomoniasis\n(18–21). By limiting lower genital tract infections, condoms\nalso might reduce the risk for pelvic inflammatory disease\n(PID) among women (22). In addition, consistent and correct\nuse of latex condoms reduces the risk for HPV infection\nand HPV-associated diseases, genital herpes, syphilis, and\nchancroid when the infected area or site of potential exposure\nis",
+        "…(생략)"
+      ]
+    }
+  ],
+  "references_external": [],
+  "_raw": {
+    "sections": [
+      {
+        "heading": "본문",
+        "level": 2,
+        "paragraphs": [
+          "Morbidity and Mortality Weekly Report\nRecommendations and Reports / Vol. 70 / No. 4 July 23, 2021\nSexually Transmitted Infections Treatment\nGuidelines, 2021\nU.S. Department of Health and Human Services\nCenters for Disease Control and Prevention\nThe MMWR series of publications is published by the Center for Surveillance, Epidemiology, and Laboratory Services, Centers for Disease Control and Prevention (CDC),\nU.S. Department of Health and Human Services, Atlanta, GA 30329-4027.\nSuggested citation: [Author names; first three, then et al., if more than six.] [Title]. MMWR Recomm Rep 2021;70(No. RR-#):[inclusive page numbers].\nCenters for Disease Control and Prevention\nRochelle P . Walensky, MD, MPH, Director\nDebra Houry, MD, MPH, Acting Principal Deputy Director\nDaniel B. Jernigan, MD, MPH, Acting Deputy Director for Public Health Science and Surveillance\nRebecca Bunnell, PhD, MEd, Director, Office of Science\nJennifer Layden, MD, PhD, Deputy Director, Office of Science\nMichael F . Iademarco, MD, MPH, Director, Center for Surveillance, Epidemiology, and Laboratory Services\nMMWR Editorial and Production Staff (Serials)\nCharlotte K. Kent, PhD, MPH, Editor in Chief\nChristine G. Casey, MD, Editor\nMary Dott, MD, MPH, Online Editor\nT erisa F . Rutledge, Managing Editor\nDavid C. Johnson, Lead T echnical Writer-Editor\nMarella Meadows, Project Editor\nMartha F . Boyd, Lead Visual Information Specialist\nAlexander J. Gottardy, Maureen A. Leahy,\nJulia C. Martinroe, Stephen R. Spriggs, T ong Yang,\nVisual Information Specialists\nQuang M. Doan, MBA, Phyllis H. King,\nT erraye M. Starr, Moua Yang,\nInformation T echnology Specialists\nMMWR Editorial Board\nTimothy F . Jones, MD, Chairman\nMatthew L. Boulton, MD, MPH\nCarolyn Brooks, ScD, MA\nJay C. Butler, MD\nVirginia A. Caine, MD\nJonathan E. Fielding, MD, MPH, MBA\nDavid W . Fleming, MD\nWilliam E. Halperin, MD, DrPH, MPH\nJewel Mullen, MD, MPH, MPA\nJeff Niederdeppe, PhD\nCeleste Philip, MD, MPH\nPatricia Quinlisk, MD, MPH\nPatrick L. Remington, MD, MPH\nCarlos Roig, MS, MA\nWilliam Schaffner, MD\nNathaniel Smith, MD, MPH\nMorgan Bobb Swanson, BS\nAbbigail T umpey, MPH\nIan Branam, MA, Acting Lead\nHealth Communication Specialist\nShelton Bartley, MPH,\nLowery Johnson, Amanda Ray,\nJacqueline N. Sanchez, MS,\nHealth Communication Specialists\nWill Yang, MA,\nVisual Information Specialist\nRecommendations and Reports\nCONTENTS\nIntroduction ............................................................................................................1\nMethods ....................................................................................................................1\nClinical Prevention Guidance ............................................................................2\nSTI Detection Among Special Populations ............................................... 11\nHIV Infection .........................................................................................................24\nDiseases Characterized by Genital, Anal, or Perianal Ulcers ............... 27\nSyphilis ................................................................................................................... 39\nManagement of Persons Who Have a History of Penicillin Allergy .. 56\nDiseases Characterized by Urethritis and Cervicitis ...............................60\nChlamydial Infections ....................................................................................... 65\nGonococcal Infections ...................................................................................... 71\nMycoplasma genitalium .................................................................................... 80\nDiseases Characterized by Vulvovaginal Itching, Burning, Irritation,\nOdor, or Discharge ........................................................................................... 82\nPelvic Inflammatory Disease .......................................................................... 94\nEpididymitis ..........................................................................................................98\nHuman Papillomavirus Infections ..............................................................100\nViral Hepatitis .....................................................................................................113\nProctitis, Proctocolitis, and Enteritis ..........................................................124\nEctoparasitic Infections ..................................................................................126\nSexual Assault and Abuse and STIs ............................................................128\nReferences ...........................................................................................................135\nRecommendations and Reports\nMMWR / July 23, 2021 / Vol. 70 / No. 4 1\nUS Department of Health and Human Services/Centers for Disease Control and Prevention\nSexually Transmitted Infections Treatment Guidelines, 2021\nKimberly A. Workowski, MD1,2; Laura H. Bachmann, MD1; Philip A. Chan, MD1,3; Christine M. Johnston, MD1,4; Christina A. Muzny, MD1,5;\nIna Park, MD1,6; Hilary Reno, MD1,7; Jonathan M. Zenilman, MD1,8; Gail A. Bolan, MD1\n1Division of STD Prevention, National Center for HIV/AIDS, Viral Hepatitis, STD, and TB Prevention, CDC, Atlanta, Georgia; 2Emory University, Atlanta, Georgia;\n3Brown University, Providence, Rhode Island; 4University of Washington, Seattle, Washington; 5University of Alabama at Birmingham, Birmingham, Alabama;\n6University of California San Francisco, San Francisco, California; 7Washington University, St. Louis, Missouri; 8Johns Hopkins University, Baltimore, Maryland\nSummary\nThese guidelines for the treatment of persons who have or are at risk for sexually transmitted infections (STIs) were updated by\nCDC after consultation with professionals knowledgeable in the field of STIs who met in Atlanta, Georgia, June 11–14, 2019.\nThe information in this report updates the 2015 guidelines. These guidelines discuss 1) updated recommendations for treatment of\nNeisseria gonorrhoeae, Chlamydia trachomatis, and T richomonas vaginalis; 2) addition of metronidazole to the recommended\ntreatment regimen for pelvic inflammatory disease; 3) alternative treatment options for bacterial vaginosis; 4) management of\nMycoplasma genitalium; 5) human papillomavirus vaccine recommendations and counseling messages; 6) expanded risk factors\nfor syphilis testing among pregnant women; 7) one-time testing for hepatitis C infection; 8) evaluation of men who have sex with\nmen after sexual assault; and 9) two-step testing for serologic diagnosis of genital herpes simplex virus. Physicians and other health\ncare providers can use these guidelines to assist in prevention and treatment of STIs.\nCorresponding preparer: Kimberly A. Workowski, MD, Division of\nSTD Prevention, National Center for HIV/AIDS, Viral Hepatitis,\nSTD, and TB Prevention, CDC. T elephone: 404-639-1898; Email:\nkgw2@cdc.gov.\nIntroduction\nThe term “sexually transmitted infection” (STI) refers to\na pathogen that causes infection through sexual contact,\nwhereas the term “sexually transmitted disease” (STD) refers\nto a recognizable disease state that has developed from an\ninfection. Physicians and other health care providers have a\ncrucial role in preventing and treating STIs. These guidelines\nare intended to assist with that effort. Although the guidelines\nemphasize treatment, prevention strategies and diagnostic\nrecommendations also are discussed.\nThis report updates Sexually Transmitted Diseases Treatment\nGuidelines, 2015 (1) and should be regarded as a source of\nclinical guidance rather than prescriptive standards. Health care\nproviders should always consider the clinical circumstances of\neach person in the context of local disease prevalence. These\nguidelines are applicable to any patient care setting that serves\npersons at risk for STIs, including family planning clinics,\nHIV care clinics, correctional health care settings, private\nphysicians’ offices, Federally Qualified Health Centers",
+          "…(생략)"
+        ]
+      },
+      {
+        "heading": "Partners",
+        "level": 2,
+        "paragraphs": [
+          "• “Are you currently having sex of any kind?”\n• “What is the gender(s) of your partner(s)?”"
+        ]
+      },
+      {
+        "heading": "Practices",
+        "level": 2,
+        "paragraphs": [
+          "• “T o understand any risks for sexually transmitted\ninfections (STIs), I need to ask more specific questions\nabout the kind of sex you have had recently.”\n• “What kind of sexual contact do you have or have you had?”\nű “Do you have vaginal sex, meaning ‘penis in vagina’ sex?”\nű “Do you have anal sex, meaning ‘penis in rectum/anus’\nsex?”\nű “Do you have oral sex, meaning ‘mouth on penis/vagina’?”"
+        ]
+      },
+      {
+        "heading": "Protection from STIs",
+        "level": 2,
+        "paragraphs": [
+          "• “Do you and your partner(s) discuss prevention of STIs\nand human immunodeficiency virus (HIV)?”\n• “Do you and your partner(s) discuss getting tested?”\n• For condoms:\nű “What protection methods do you use? In what\nsituations do you use condoms?”"
+        ]
+      },
+      {
+        "heading": "Past history of STIs",
+        "level": 2,
+        "paragraphs": [
+          "• “Have you ever been tested for STIs and HIV?”\n• “Have you ever been diagnosed with an STI in the past?”\n• “Have any of your partners had an STI?”\nAdditional questions for identifying HIV and viral\nhepatitis risk:\n• “Have you or any of your partner(s) ever injected drugs?”\n• “Is there anything about your sexual health that you\nhave questions about?”"
+        ]
+      },
+      {
+        "heading": "Pregnancy intention",
+        "level": 2,
+        "paragraphs": [
+          "• “Do you think you would like to have (more) children\nin the future?”\n• “How important is it to you to prevent pregnancy\n(until then)?”\n• “Are you or your partner using contraception or\npracticing any form of birth control?”\n• “Would you like to talk about ways to prevent\npregnancy?”\nRecommendations and Reports\n4 MMWR / July 23, 2021 / Vol. 70 / No. 4\nUS Department of Health and Human Services/Centers for Disease Control and Prevention\ntrichomoniasis, Mycoplasma genitalium, and HPV) that are\navailable but not being performed and reasons why they are\nnot always indicated. Persons should be informed of their test\nresults and recommendations for future testing. Efforts should\nbe made to ensure that all persons receive STI care regardless\nof personal circumstances (e.g., ability to pay, citizenship\nor immigration status, gender identity, language spoken, or\nspecific sex practices).\nSTI and HIV Infection\nPrevention Counseling\nAfter obtaining a sexual history from their patients, all\nproviders should encourage risk reduction by offering\nprevention counseling. Prevention counseling is most effective\nif provided in a nonjudgmental and empathetic manner\nappropriate to the patient’s culture, language, sex and gender\nidentity, sexual orientation, age, and developmental level.\nPrevention counseling for STIs and HIV should be offered\nto all sexually active adolescents and to all adults who have\nreceived an STI diagnosis, have had an STI during the\nprevious year, or have had multiple sex partners. USPSTF\nrecommends intensive behavioral counseling for all sexually\nactive adolescents and for adults at increased risk for STIs and\nHIV (4). Such interactive counseling, which can be resource\nintensive, is directed at a person’s risk, the situations in which\nrisk occurs, and the use of personalized goal-setting strategies.\nOne such approach, known as client-centered STI and HIV\nprevention counseling, involves tailoring a discussion of risk\nreduction to the person’s situation. Although one large study in\nSTI clinics (Project RESPECT) demonstrated that this approach\nwas associated with lower acquisition of curable STIs (e.g.,\ntrichomoniasis, chlamydia, gonorrhea, and syphilis) (5), another\nstudy conducted 10 years later in the same settings but different\ncontexts (Project AWARE) did not replicate this result (6).\nWith the challenges that intensive behavioral counseling poses,\nhealth care professionals might find brief prevention messages\nand those delivered through video or in a group session to be\nmore accessible for the client. A review of 11 studies evaluated\nbrief prevention messages delivered by providers and health\ncounselors and reported them to be feasible and to decrease\nsubsequent STIs in STD clinic settings ( 7) and HIV care\nsettings (8). Other approaches use motivational interviewing\nto move clients toward achievable risk-reduction goals. Client-\ncentered counseling and motivational interviewing can be used\neffectively by clinicians and staff trained in these approaches.\nCDC provides additional information on these and other\neffective behavioral interventions at https://www.cdc.gov/\nstd/program/interventions.htm . T raining in client-centered\ncounseling and motivational interviewing is available through\nthe STD National Network of Prevention T raining Centers\n(https://www.nnptc.org).\nIn addition to one-on-one STI and HIV prevention\ncounseling, videos and large group presentations can provide\nexplicit information concerning STIs and reducing disease\ntransmission (e.g., how to use condoms consistently and\ncorrectly and the importance of routine screening). Group-\nbased strategies have been effective in reducing the occurrence\nof STIs among persons at risk, including those attending\nSTD clinics (9). Brief, online, electronic-learning modules for\nyoung MSM have been reported to be effective in reducing\nincident STIs and offer a convenient client platform for\neffective interventions (10). Because the incidence of certain\nSTIs, most notably syphilis, is higher among persons with\nHIV infection, use of client-centered STI counseling for\npersons with HIV continues to be encouraged by public health\nagencies and other health organizations ( https://www.cdc.gov/\nstd/statistics/2019/default.htm). A 2014 guideline from CDC,\nthe Health Resources and Services Administration, and the\nNational Institutes of Health recommends that clinical and\nnonclinical providers assess a person’s behavioral and biologic\nrisks for acquiring or transmitting STIs and HIV , including\nhaving sex without condoms, having recent STIs, and having\npartners recently treated for STIs ( https://stacks.cdc.gov/\nview/cdc/44064). That federal guideline is for clinical and\nnonclinical providers to offer or make referral for regular\nscreening for multiple STIs, on-site STI treatment when\nindicated, and risk-reduction interventions tailored to the\nperson’s risks. Brief risk-reduction counseling delivered by\nmedical providers during HIV primary care visits, coupled\nwith routine STI screening, has been reported to reduce STI\nincidence among persons with HIV infection ( 8). Other\nspecific methods have been designed for the HIV care setting\n(https://www.cdc.gov/hiv/effective-interventions/index.html).\nPrimary Prevention Methods\nPre-Exposure Vaccination\nPre-exposure vaccination is one of the most effective methods\nfor preventing transmission of HPV , HAV , and HBV , all\nof which can be sexually transmitted. HPV vaccination is\nrecommended routinely for males and females aged 11 or\n12 years and can be administered beginning at age 9 years.\nHPV vaccination is recommended through age 26 years for\nthose not previously vaccinated (11). Sharing clinical decision-\nmaking about HPV vaccination is recommended for certain\nadults aged 27–45 years who are not adequately vaccinated\nin accordance with existing guidance ( https://www.cdc.gov/\nvaccines/hcp/acip-recs/vacc-specific/hpv.html).\nRecommendations and Reports\nMMWR / July 23, 2021 / Vol. 70 / No. 4 5\nUS Department of Health and Human Services/Centers for Disease Control and Prevention\nHepatitis B vaccination is recommended for all unvaccinated,\nuninfected persons who are sexually active with more than\none partner or are being evaluated or treated for an STI (12).\nIn addition, hepatitis A and B vaccines are recommended for\nMSM, persons who inject drugs, persons with chronic liver\ndisease, and persons with HIV or hepatitis C infections who\nhave not had hepatitis A or hepatitis B ( 12). HAV vaccine is\nalso recommended for persons who are homeless (13). Details\nregarding HAV and HBV vaccination, including routine\nchildhood vaccination, are available at https://www.cdc.gov/\nhepatitis and at the ACIP website ( https://www.cdc.gov/\nvaccines/hcp/acip-recs/vacc-specific/index.html).\nCondoms\nExternal Condoms\nWhen used consistently and correctly, external latex\ncondoms, also known as male condoms, are effective in\npreventing the sexual transmission of HIV infection ( http://\nwww.ashasexualhealth.org/pdfs/Male_and_Female_Condoms.\npdf). In heterosexual HIV mixed-status relationships (i.e., those\ninvolving one infected and one uninfected partner) in which\ncondoms were used consistently, HIV-negative partners were\n71%–80% less likely to become infected with HIV , compared\nwith persons in similar relationships in which condoms were\nnot used (14,15). T wo analyses of MSM mixed-status couple\nstudies estimated the protective effect of condom use to be 70%\nand 91%, respectively (16,17). Moreover, studies demonstrate\nthat consistent condom use reduces the risk for other STIs,\nincluding chlamydia, gonorrhea, hepatitis B, and trichomoniasis\n(18–21). By limiting lower genital tract infections, condoms\nalso might reduce the risk for pelvic inflammatory disease\n(PID) among women (22). In addition, consistent and correct\nuse of latex condoms reduces the risk for HPV infection\nand HPV-associated diseases, genital herpes, syphilis, and\nchancroid when the infected area or site of potential exposure\nis ",
+          "…(생략)"
+        ]
+      }
+    ]
+  },
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:07:15Z",
+  "_clean_stats": {
+    "hyphens_joined": 3,
+    "boilerplate_stripped": 0,
+    "ref_lines_dropped": 1,
+    "paragraphs_before": 8,
+    "paragraphs_after": 8,
+    "chars_before": 17096,
+    "chars_after": 16940,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 6,
+    "sections_after": 6,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 0,
+    "pua_sections_dropped": 0
+  },
+  "tier": 1,
+  "is_embed": false,
+  "pdf_url": "/static/assets/C088/STI-Guidelines-2021.pdf",
+  "section_anchors": [
+    {
+      "heading": "Sexually Transmitted Infections Treatment Guidelines, 2021",
+      "page": 1,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Introduction",
+      "page": 3,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Methods",
+      "page": 3,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Clinical Prevention Guidance",
+      "page": 4,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "STI Detection Among Special Populations",
+      "page": 13,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "HIV Infection",
+      "page": 26,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Diseases Characterized by Genital, Anal, or Perianal Ulcers",
+      "page": 29,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Syphilis",
+      "page": 41,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Management of Persons Who Have a History of Penicillin Allergy",
+      "page": 58,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Diseases Characterized by Urethritis and Cervicitis",
+      "page": 62,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Chlamydial Infections",
+      "page": 67,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Gonococcal Infections",
+      "page": 73,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Mycoplasma genitalium",
+      "page": 82,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Diseases Characterized by Vulvovaginal Itching, Burning, Irritation, Odor, or Discharge",
+      "page": 84,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Pelvic Inflammatory Disease",
+      "page": 96,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Epididymitis",
+      "page": 100,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Human Papillomavirus Infections",
+      "page": 102,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Viral Hepatitis",
+      "page": 115,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Proctitis, Proctocolitis, and Enteritis",
+      "page": 126,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Ectoparasitic Infections",
+      "page": 128,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Sexual Assault and Abuse and STIs",
+      "page": 130,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "References",
+      "page": 137,
+      "source": "pdf-outline",
+      "level": 1
+    }
+  ],
+  "recommendations": [
+    {
+      "class": null,
+      "grade": null,
+      "text": "HPV vaccination is recommended through age 26 years for",
+      "section": "Pregnancy intention",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "Sharing clinical decisionmaking about HPV vaccination is recommended for certain",
+      "section": "Pregnancy intention",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "Hepatitis B vaccination is recommended for all unvaccinated,",
+      "section": "Pregnancy intention",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "In addition, hepatitis A and B vaccines are recommended for",
+      "section": "Pregnancy intention",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": null,
+        "grade": null,
+        "text": "HPV vaccination is recommended through age 26 years for",
+        "section": "Pregnancy intention"
+      }
+    ],
+    "drugs": [],
+    "scores": []
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 192,
+  "_cmap_pua_count": 0
+}

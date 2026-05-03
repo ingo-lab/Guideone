@@ -1,0 +1,19 @@
+{
+  "guideline_id": "KR_OG04",
+  "official_url": "https://www.ksmfm.or.kr/",
+  "fetched_at": "2026-05-01T07:54:30Z",
+  "html_status": "ok",
+  "subpages_followed": 5,
+  "leaf_pages_resolved": 1,
+  "items": [
+    {
+      "url": "https://www.ksmfm.or.kr/bbs/skin/notice_popup/download.php?code=notice&number=556",
+      "text": "대한모체태아 보조생식학회 Factsheet.pdf",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://www.ksmfm.or.kr/bbs/?code=notice",
+      "from_leaf": false,
+      "status": "link-only"
+    }
+  ]
+}

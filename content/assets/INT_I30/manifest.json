@@ -1,0 +1,32 @@
+{
+  "guideline_id": "INT_I30",
+  "official_url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/",
+  "fetched_at": "2026-05-01T07:29:25Z",
+  "html_status": "ok",
+  "subpages_followed": 5,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://www.idsociety.org/globalassets/idsa/practice-guidelines/streptococcal-pharyngitits/grade-figure.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "grade-figure.pdf",
+      "size_bytes": 387647,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.idsociety.org/globalassets/idsa/practice-guidelines/streptococcal-pharyngitits/gas-pharyngitis-pico-a-b-supplement.pdf",
+      "text": "View supplemental material here",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "gas-pharyngitis-pico-a-b-supplement.pdf",
+      "size_bytes": 1051510,
+      "status": "already-cached"
+    }
+  ]
+}

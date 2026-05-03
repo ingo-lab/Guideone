@@ -1,0 +1,162 @@
+{
+  "guideline_id": "INT_R02",
+  "official_url": "https://www.thoracic.org/statements/guideline-implementation-tools/matrix-guidelines-and-derivatives-ipf-update.php",
+  "fetched_at": "2026-05-01T07:42:44Z",
+  "html_status": "ok",
+  "subpages_followed": 5,
+  "leaf_pages_resolved": 1,
+  "items": [
+    {
+      "url": "https://www.thoracic.org/statements/resources/interstitial-lung-disease/IPF-Full-length.pdf",
+      "text": "Idiopathic Pulmonary Fibrosis (an Update) and Progressive Pulmonary Fibrosis 2022 — ATS/ERS/JRS/ALAT CPG (full-length)",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "IPF-Full-length.pdf",
+      "size_bytes": 664096,
+      "status": "downloaded-r50b",
+      "_round": "50b-recanonical"
+    },
+    {
+      "url": "https://www.thoracic.org/patients/patient-resources/topic-specific/",
+      "text": "Fact Sheets: Topic Specific",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://www.atsjournals.org/doi/abs/10.1513/AnnalsATS.202211-924CME",
+      "text": "Summary for Clinicians: Idiopathic Pulmonary Fibrosis (an Update) and Progressive Pulmonary Fibrosis in Adults.&#160;",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://www.thoracic.org/patients/patient-resources/resources/idiopathic-pulmonary-fibrosis-pt1.pdf",
+      "text": "What is Idiopathic Pulmonary Fibrosis? Part 1",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "idiopathic-pulmonary-fibrosis-pt1.pdf",
+      "size_bytes": 642776,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.thoracic.org/patients/patient-resources/resources/ipf-pt2-medications.pdf",
+      "text": "Idiopathic Pulmonary Fibrosis. Part 2, Medications",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "ipf-pt2-medications.pdf",
+      "size_bytes": 371015,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.thoracic.org/patients/patient-resources/resources/ipf-pt3-nondrug-treatments.pdf",
+      "text": "Idiopathic Pulmonary Fibrosis. Part 3 Nondrug Treatments",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "ipf-pt3-nondrug-treatments.pdf",
+      "size_bytes": 500107,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://craftprd1.blob.core.windows.net/documents/about/financials/AnnualReport-Final-22.pdf",
+      "text": "Annual Report ﻿2022",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.thoracic.org/about/annual-report.php",
+      "from_leaf": false,
+      "filename": "AnnualReport-Final-22.pdf",
+      "size_bytes": 5563015,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.thoracic.org/about/resources/ajrccm-reiss-collaboration.pdf",
+      "text": "Collaborative Science and the American Thoracic Society: Cooperation in Harmony with Conflict of Interest",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.thoracic.org/about/industry-resources/value-of-collaboration/",
+      "from_leaf": false,
+      "filename": "ajrccm-reiss-collaboration.pdf",
+      "size_bytes": 173460,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.thoracic.org/about/resources/annals-2-13-rosenblatt.pdf",
+      "text": "How Academia and the Pharmaceutical Industry Can Work Together: The President's Lecture at the ATS 2012 International Conference",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.thoracic.org/about/industry-resources/value-of-collaboration/",
+      "from_leaf": false,
+      "filename": "annals-2-13-rosenblatt.pdf",
+      "size_bytes": 2516088,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.thoracic.org/about/industry-resources/value-of-collaboration/ats-collaboration-principles.pdf",
+      "text": "ATS Principles to Foster Greater Inclusiveness and Collaboration",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.thoracic.org/about/industry-resources/value-of-collaboration/",
+      "from_leaf": false,
+      "filename": "ats-collaboration-principles.pdf",
+      "size_bytes": 184111,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://craftprd1.blob.core.windows.net/documents/advocacy-patients/patient-resources/pe-acute-treatment.pdf",
+      "text": "Fact Sheets: A-Z · English",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.thoracic.org/patients/patient-resources/fact-sheets-az.php",
+      "from_leaf": true,
+      "filename": "pe-acute-treatment.pdf",
+      "size_bytes": 3430188,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://craftprd1.blob.core.windows.net/documents/advocacy-patients/patient-resources/asv.pdf",
+      "text": "Fact Sheets: A-Z · English",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.thoracic.org/patients/patient-resources/fact-sheets-az.php",
+      "from_leaf": true,
+      "filename": "asv.pdf",
+      "size_bytes": 258937,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://craftprd1.blob.core.windows.net/documents/advocacy-patients/patient-resources/adenovirus.pdf",
+      "text": "Fact Sheets: A-Z · English",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.thoracic.org/patients/patient-resources/fact-sheets-az.php",
+      "from_leaf": true,
+      "filename": "adenovirus.pdf",
+      "size_bytes": 504043,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://craftprd1.blob.core.windows.net/documents/advocacy-patients/patient-resources/outdoor-air-pollution.pdf",
+      "text": "Fact Sheets: A-Z · English",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.thoracic.org/patients/patient-resources/fact-sheets-az.php",
+      "from_leaf": true,
+      "filename": "outdoor-air-pollution.pdf",
+      "size_bytes": 442983,
+      "status": "downloaded"
+    }
+  ],
+  "fetched_at_r50b": "2026-05-03T09:54:22.928144+00:00"
+}

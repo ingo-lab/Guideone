@@ -26,13 +26,18 @@ export class ApiError extends Error {
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const url = `${API_URL}${path}`;
-  const res = await fetch(url, {
-    ...init,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(init?.headers ?? {}),
-    },
-  });
+  // Round 38 — GET 요청에는 Content-Type 헤더를 붙이지 않는다.
+  // GET + Content-Type:application/json 은 simple-request 가 아니라
+  // CORS preflight (OPTIONS) 를 trigger 함. backend OPTIONS 처리가
+  // 잠깐 405 를 돌려준 적이 있어 일부 브라우저가 preflight failure 를
+  // 캐시 → 실제 GET 이 차단됨. POST/PUT 등 body 가 있는 요청에서만 명시.
+  const method = (init?.method ?? 'GET').toUpperCase();
+  const hasBody = init?.body != null;
+  const headers: Record<string, string> = { ...(init?.headers as Record<string, string> | undefined) };
+  if (hasBody && method !== 'GET' && method !== 'HEAD' && !headers['Content-Type']) {
+    headers['Content-Type'] = 'application/json';
+  }
+  const res = await fetch(url, { ...init, headers });
   if (!res.ok) {
     throw new ApiError(res.status, `${res.status} ${res.statusText}`);
   }
@@ -85,6 +90,8 @@ export type LicenseType =
 
 export interface CardDto {
   id: string;
+  /** Backend supplies this for multi-guideline cards (Round 21+). */
+  guideline_id?: string;
   card_type: 'diagnosis' | 'treatment' | 'drug' | 'score' | 'caution';
   order_idx: number;
   recommendation: string | null;
@@ -121,7 +128,11 @@ export interface CardResponse {
 }
 
 export interface CardsResponse {
+  /** Legacy: kept for backwards compat — first guideline (STEMI). */
   guideline: GuidelineDto;
+  /** All guidelines that have cards. New in Round 21. */
+  guidelines?: GuidelineDto[];
+  /** Cards across all guidelines. Each carries `guideline_id` since R21. */
   cards: CardDto[];
 }
 
@@ -158,25 +169,166 @@ export async function fetchInsurance(code: string): Promise<{ insurance_card: In
   return request<{ insurance_card: InsuranceDto }>(`/insurance/${encodeURIComponent(code)}`);
 }
 
+// ─── Round 23: guideline assets (PDF / fact sheet / drive links) ──────
+
+export interface GuidelineAssetItem {
+  url: string;
+  text: string;
+  category: 'pdf' | 'drive' | 'factsheet' | 'algorithm';
+  downloaded: boolean;
+  filename?: string;
+  size_bytes?: number;
+  status?: string;
+  local_url?: string;
+}
+
+export interface GuidelineAssetsResponse {
+  guideline_id: string;
+  official_url?: string;
+  fetched_at?: string;
+  html_status: 'ok' | 'fetch-failed' | 'no-url' | 'not-crawled' | 'skipped';
+  items: GuidelineAssetItem[];
+}
+
+export async function fetchGuidelineAssets(
+  guidelineId: string,
+): Promise<GuidelineAssetsResponse> {
+  return request<GuidelineAssetsResponse>(
+    `/guidelines/${encodeURIComponent(guidelineId)}/assets`,
+  );
+}
+
+/** Returns absolute URL for a downloaded asset's local_url */
+export function assetAbsoluteUrl(localUrl: string): string {
+  // strip /api/v1 from API_URL since assets are at root /static/assets/...
+  const base = API_URL.replace(/\/api\/v1\/?$/, '');
+  return `${base}${localUrl}`;
+}
+
 export async function fetchInsuranceList(): Promise<{ insurance_cards: InsuranceDto[] }> {
   return request<{ insurance_cards: InsuranceDto[] }>('/insurance');
+}
+
+// ─── Round 44: PDF URL endpoint ───────────────────────────────────
+
+export interface PdfUrlResponse {
+  guideline_id: string;
+  pdf_url: string;
+  filename: string;
+  /** Round 46 — license metadata returned by the gate */
+  license_type?: string;
+  /** 0 = personal-use, 1 = production strict gate */
+  phase?: number;
+  /** true when the gate ran AND allowed; false when Phase 0 short-circuit */
+  gated?: boolean;
+}
+
+/**
+ * Round 46 — backend returns 403 with this shape when the license gate
+ * blocks access. Mobile renders the empty state in PdfViewer.
+ */
+export interface PdfUrlBlockedResponse {
+  reason: 'license-unknown' | 'license-proprietary';
+  message: string;
+  official_url?: string;
+  license_type?: string;
+  phase?: number;
+}
+
+/**
+ * 3-state result for the PDF URL fetch:
+ *   - kind: 'ok'      — gate passed, pdf_url usable
+ *   - kind: 'blocked' — license gate said no (403)
+ *   - kind: 'missing' — no asset on disk (404)
+ */
+export type PdfUrlResult =
+  | { kind: 'ok'; data: PdfUrlResponse }
+  | { kind: 'blocked'; data: PdfUrlBlockedResponse }
+  | { kind: 'missing' };
+
+/**
+ * Fetch the absolute PDF URL for a guideline.
+ *
+ * Returns a discriminated union — callers should branch on `kind`.
+ * 404 → 'missing' (no PDF on disk).
+ * 403 → 'blocked' (license gate fired in Phase 1).
+ * Other errors propagate.
+ */
+export async function fetchGuidelinePdfUrl(
+  guidelineId: string,
+): Promise<PdfUrlResult> {
+  const url = `${API_URL}/guidelines/${encodeURIComponent(guidelineId)}/pdf-url`;
+  const res = await fetch(url);
+  if (res.status === 404) return { kind: 'missing' };
+  if (res.status === 403) {
+    let body: PdfUrlBlockedResponse;
+    try {
+      body = (await res.json()) as PdfUrlBlockedResponse;
+    } catch {
+      body = {
+        reason: 'license-unknown',
+        message: '본 PDF 의 재배포 라이선스 검토 중입니다.',
+      };
+    }
+    return { kind: 'blocked', data: body };
+  }
+  if (!res.ok) {
+    throw new ApiError(res.status, `${res.status} ${res.statusText}`);
+  }
+  const data = (await res.json()) as PdfUrlResponse;
+  return { kind: 'ok', data };
 }
 
 /**
  * Compact metadata describing a guideline catalog entry. Spec §1.1 link-only —
  * no body content, the user follows official_url for full text.
  *
- * `region` distinguishes Korean (`kr`) vs international (`intl`) entries so
- * the catalog UI can offer a 한국 / 해외 axis on top of specialty filtering.
- * `region_label_ko` is a free-form sub-region tag for intl entries (e.g. 미국,
- * 유럽, 국제) shown in the row chip — purely cosmetic, not used for filtering.
+ * Round 34: 5-region split — `kr` (한국) / `us` (미국) / `eu` (유럽) /
+ * `jp` (일본) / `global` (WHO·KDIGO·GOLD 등 다국적 협의). `intl` 은 폐기.
+ * region_label_ko 는 호환 위해 남겨두지만 신규 entries 에서는 사용하지
+ * 않음 (region 자체가 구조화 값이므로 직접 라벨 lookup).
  */
+/**
+ * Round 39 — version history & ancillary references.
+ *
+ * Catalog rows always represent the LATEST edition. Older editions ride
+ * along under `previous_versions` (most recent first). When a society
+ * publishes a new version, current row's metadata gets pushed onto
+ * `previous_versions`, the new edition replaces the top-level fields,
+ * and `version_status` stays 'latest'.
+ *
+ * `ancillary_refs` are non-CPG materials from the same society for the
+ * same topic — handbooks, pocket cards, position statements, special
+ * reports, treatment protocols.
+ */
+export type AncillaryKind =
+  | 'handbook'
+  | 'protocol'
+  | 'position'
+  | 'special_report'
+  | 'pocket_card';
+
+export interface PreviousVersion {
+  version: string;
+  year: number;
+  url: string;
+  archived_at: string;
+}
+
+export interface AncillaryRef {
+  kind: AncillaryKind;
+  title_ko: string;
+  title_en?: string;
+  url: string;
+  year?: number;
+}
+
 export interface GuidelineIndexEntry {
   id: string;
   title_ko: string;
   title_en?: string;
   society: { code: string; name_ko: string; name_en: string };
-  region?: 'kr' | 'intl';
+  region?: 'kr' | 'us' | 'eu' | 'jp' | 'global';
   region_label_ko?: string;
   specialty: string;
   specialty_ko: string;
@@ -188,8 +340,27 @@ export interface GuidelineIndexEntry {
   priority?: number;
   icd10_codes?: string[];
   keywords_ko?: string[];
+  /** Round 39 — defaults to 'latest' when unset. */
+  version_status?: 'latest' | 'archived';
+  /** Round 39 — older editions, most recent first. */
+  previous_versions?: PreviousVersion[];
+  /** Round 39 — handbooks/pocket-cards/position papers from same society. */
+  ancillary_refs?: AncillaryRef[];
 }
 
 export async function fetchGuidelinesIndex(): Promise<{ guidelines: GuidelineIndexEntry[] }> {
   return request<{ guidelines: GuidelineIndexEntry[] }>('/guidelines');
+}
+
+/**
+ * Round 39 — pure helper. Returns archived versions for the given guideline
+ * id from the in-memory catalog query result, or [] if none.
+ */
+export function getArchivedFor(
+  entries: GuidelineIndexEntry[] | undefined,
+  id: string,
+): PreviousVersion[] {
+  if (!entries) return [];
+  const e = entries.find((g) => g.id === id);
+  return e?.previous_versions ?? [];
 }

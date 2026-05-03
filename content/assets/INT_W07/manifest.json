@@ -1,0 +1,50 @@
+{
+  "guideline_id": "INT_W07",
+  "official_url": "https://www.who.int/publications/i/item/9789241549912",
+  "fetched_at": "2026-05-01T07:49:47Z",
+  "html_status": "ok",
+  "subpages_followed": 5,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://www.who.int/mega-menu/health-topics/resources/fact-sheets",
+      "text": "Fact sheets",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://apps.who.int/iris/bitstream/handle/10665/250796/9789241549912-webannexes-eng.pdf?sequence=5&amp;isAllowed=y",
+      "text": "Web annexes",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: got-html-not-pdf"
+    },
+    {
+      "url": "https://apps.who.int/iris/bitstream/handle/10665/250796/9789241549912-websupplement-eng.pdf?sequence=8&amp;isAllowed=y",
+      "text": "Web supplement: evidence base",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: got-html-not-pdf"
+    },
+    {
+      "url": "https://www.who.int/news-room/fact-sheets",
+      "text": "Fact sheets\r\n\r\n                        \r\n                    \r\n                    \r\n                            \r\n                         ",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://www.who.int/mega-menu/health-topics/resources",
+      "from_leaf": false,
+      "status": "link-only"
+    }
+  ]
+}

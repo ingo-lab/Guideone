@@ -1,0 +1,87 @@
+{
+  "guideline_id": "INT_I15",
+  "official_url": "https://www.idsociety.org/practice-guideline/histoplasmosis-2025/",
+  "fetched_at": "2026-05-01T07:27:49Z",
+  "html_status": "ok",
+  "subpages_followed": 5,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://academic.oup.com/cid/advance-article-pdf/doi/10.1093/cid/ciaf256/63774372/ciaf256.pdf",
+      "text": "Download PDF",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: HTTPError"
+    },
+    {
+      "url": "https://www.idsociety.org/globalassets/idsa/practice-guidelines/histo-2025/histo-figures_-final-1.pdf#page=1",
+      "text": "",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "histo-figures_-final-1.pdf",
+      "size_bytes": 356533,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.idsociety.org/globalassets/idsa/practice-guidelines/histo-2025/figure-1.pdf",
+      "text": "Figure 1",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "figure-1.pdf",
+      "size_bytes": 190422,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.idsociety.org/globalassets/idsa/practice-guidelines/histo-2025/histo-figures_-final-1.pdf#page=2",
+      "text": "",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "histo-figures_-final-1.pdf",
+      "size_bytes": 356533,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.idsociety.org/globalassets/idsa/practice-guidelines/histo-2025/histo-figures_-final-1.pdf#page=3",
+      "text": "",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "histo-figures_-final-1.pdf",
+      "size_bytes": 356533,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.idsociety.org/globalassets/idsa/practice-guidelines/histo-2025/histo-figures_-final-1.pdf#page=5",
+      "text": "",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "histo-figures_-final-1.pdf",
+      "size_bytes": 356533,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.idsociety.org/globalassets/idsa/practice-guidelines/histo-2025/histo-figures_-final-1.pdf#page=6",
+      "text": "",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "histo-figures_-final-1.pdf",
+      "size_bytes": 356533,
+      "status": "already-cached"
+    }
+  ]
+}

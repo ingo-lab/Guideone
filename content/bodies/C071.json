@@ -1,0 +1,90 @@
+{
+  "_status": "ingested-pdf",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름. (Round 46: clean-bodies v2.0.0 적용됨)",
+  "_generated_at": "2026-05-03",
+  "_source_pdf": "hoja-para-el-paciente-de-jama-210427.pdf",
+  "_source_pdf_bytes": 118073,
+  "_pages_extracted": 200,
+  "title_ko": "성인 고혈압 선별 검사",
+  "title_en": "Screening for Hypertension in Adults",
+  "publisher": "미국 예방서비스 태스크포스",
+  "version": "2021",
+  "sections": [
+    {
+      "heading": "본문",
+      "level": 2,
+      "paragraphs": [
+        "PARA OBTENER MÁS INFORMACIÓN Grupo de Trabajo de Servicios Preventivos de los EE. UU.\nhttps://www.uspreventiveservicestaskforce.org/uspstf/topic_\nsearch_results?topic_status=P Para encontrar esta y otras hojas para el paciente de\nJAMA, visite la colección de información para pacientes en\njamanetworkpatientpages.com."
+      ]
+    },
+    {
+      "heading": "HOJA PARA EL PACIENTE DE JAMA",
+      "level": 2,
+      "paragraphs": [
+        "Detección de la hipertensión en adultos\nLa hipertensión, o presión arterial alta, es una afección frecuente y tratable\nen adultos que aumenta el riesgo de enfermedad cardiovascular, incluidos el\ninfarto de miocardio y el accidente cerebrovascular.\nPoblación Adultos de 18 años o más que todavía no tienen un\ndiagnóstico de presión arterial alta.\nRecomendación del USPSTF El USPSTF recomienda la detección de la hipertensión en\nadultos de 18 años o más a través de la presión arterial\nmedida en el consultorio. El USPSTF recomienda obtener\nmediciones de la presión arterial fuera del entorno\nclínico para la confirmación del diagnóstico antes de\niniciar el tratamiento. Detección de la hipertensión en adultos\nEl Grupo de Trabajo de Servicios Preventivos de los EE. UU. (US Preventive Services Task Force, USPSTF)\npublicó recientemente recomendaciones sobre la detección de la presión arterial alta en adultos.\n¿Qué es la presión arterial alta?\nLa presión arterial alta, o hipertensión, es una afección frecuente\nque afecta a casi la mitad de los adultos estadounidenses. Las\ndiferentes organizaciones utilizan definiciones ligeramente\ndiferentes para la presión arterial alta: los valores de corte para\nlo que se considera “alto” varían de más de 130/80 mm Hg a\nmás de 140/90 mm Hg. Para los fines de este comunicado de\nrecomendación, se revisaron estudios en los que se utilizó\ncualquier valor de corte para definir la hipertensión.\nLa presión arterial alta es un factor de riesgo importante\nde enfermedad cardiovascular (que puede provocar infarto de\nmiocardio y accidente cerebrovascular), así como de nefropatía\ncrónica (que puede dar lugar a insuficiencia renal y diálisis). La\npresión arterial alta debe tratarse inicialmente con cambios en el\nestilo de vida, como una dieta baja en sal, ejercicio regular y pérdida\nde peso para aquellos que tienen sobrepeso u obesidad. Si los\ncambios en el estilo de vida no son suficientes, se pueden utilizar\nmuchos tipos de medicamentos para tratar la presión arterial alta.\n¿Qué pruebas se utilizan para detectar la presión arterial alta?\nLa presión arterial se mide usando un monitor de presión arterial\ncon un manguito inflable que, idealmente, se coloca en la parte\nsuperior del brazo. La detección inicial de la presión arterial\nalta se realiza comprobando la presión arterial en un entorno\nclínico (presión arterial medida en el consultorio). A veces, para\nconfirmar el diagnóstico, se realizan controles adicionales de la\npresión arterial mediante el monitoreo de la presión arterial en\nel hogar (usando su propio monitor en su hogar) o mediante\nel monitoreo ambulatorio de la presión arterial (medición\nconstante de la presión arterial en el hogar durante un período\nde 12 a 24 horas). ¿Cuál es la población de pacientes que se tiene en cuenta\npara la detección de la presión arterial alta?\nEsta recomendación se aplica a adultos de 18 años o más que\ntodavía no tienen un diagnóstico de presión arterial alta.\n¿Cuáles son los posibles beneficios y perjuicios de la\ndetección de la presión arterial alta en adultos?\nEl objetivo de la detección de la presión arterial alta es reducir\nla posibilidad de malos resultados de salud, como infarto de\nmiocardio, accidente cerebrovascular y muerte. La detección\nde la presión arterial alta es una forma precisa de diagnosticar la\npresión arterial alta más temprano que tarde, lo que permite un\ntratamiento temprano. Por lo tanto, aunque la evidencia directa de\nlos estudios es limitada a la hora de establecer vínculos entre la\nAutor: Dra. Jill Jin, MPH Afiliaciones del autor: Editora asociada, JAMA.\nDivulgaciones relacionadas con conflictos de interés: no se informan.\nFuente: US Preventive Services Task Force. Screening for hypertension in adults: US\nPreventive Services Task Force reaffirmation recommendation statement. JAMA.\ndetección de la presión arterial alta y los resultados de salud, como\ninfarto de miocardio, accidente cerebrovascular o muerte, existe\nevidencia convincente de un beneficio importante de la detección,\ndebido a la precisión de las pruebas y a la eficacia del tratamiento.\nLos posibles perjuicios de la prueba de detección son\npequeños e incluyen resultados falsos positivos (lecturas\nincorrectas de presión arterial elevada) que conducen a más\npruebas, como el monitoreo ambulatorio de la presión arterial,\nque puede causar algunas molestias a los pacientes.\n¿Cuán contundente es la recomendación para la detección\nde la presión arterial alta en adultos?\nSegún evidencia reciente, el USPSTF concluye con un alto nivel\nde certeza que los beneficios netos de la detección de la presión\narterial alta en adultos son sustanciales.\nLa hoja para el paciente de JAMA es un servicio público de JAMA. La información y\nlas recomendaciones que aparecen en esta hoja son adecuadas en la mayoría de\nlos casos, pero no reemplazan el diagnóstico médico. Para obtener información\nespecífica relacionada con su afección médica personal, JAMA le sugiere que\nconsulte a su médico. Los médicos y otros profesionales de atención médica pueden\nfotocopiar esta hoja con fines no comerciales para compartirla con los pacientes.\nPara comprar reimpresiones en grandes cantidades, envíe un correo electrónico a\nreprints@jamanetwork.com. 1688 JAMA 27 de abril de 2021 Volumen 325, Número 16 jama.com\n© 2021 American Medical Association. Todos los derechos reservados."
+      ]
+    }
+  ],
+  "references_external": [],
+  "_raw": {
+    "sections": [
+      {
+        "heading": "본문",
+        "level": 2,
+        "paragraphs": [
+          "PARA OBTENER MÁS INFORMACIÓN\nGrupo de Trabajo de Servicios Preventivos de los EE. UU.\nhttps://www.uspreventiveservicestaskforce.org/uspstf/topic_\nsearch_results?topic_status=P\nPara encontrar esta y otras hojas para el paciente de\nJAMA, visite la colección de información para pacientes en\njamanetworkpatientpages.com."
+        ]
+      },
+      {
+        "heading": "HOJA PARA EL PACIENTE DE JAMA",
+        "level": 2,
+        "paragraphs": [
+          "Detección de la hipertensión en adultos\nLa hipertensión, o presión arterial alta, es una afección frecuente y tratable\nen adultos que aumenta el riesgo de enfermedad cardiovascular, incluidos el\ninfarto de miocardio y el accidente cerebrovascular.\nPoblación\nAdultos de 18 años o más que todavía no tienen un\ndiagnóstico de presión arterial alta.\nRecomendación del USPSTF\nEl USPSTF recomienda la detección de la hipertensión en\nadultos de 18 años o más a través de la presión arterial\nmedida en el consultorio. El USPSTF recomienda obtener\nmediciones de la presión arterial fuera del entorno\nclínico para la confirmación del diagnóstico antes de\niniciar el tratamiento.\nDetección de la hipertensión en adultos\nEl Grupo de Trabajo de Servicios Preventivos de los EE. UU. (US Preventive Services Task Force, USPSTF)\npublicó recientemente recomendaciones sobre la detección de la presión arterial alta en adultos.\n¿Qué es la presión arterial alta?\nLa presión arterial alta, o hipertensión, es una afección frecuente\nque afecta a casi la mitad de los adultos estadounidenses. Las\ndiferentes organizaciones utilizan definiciones ligeramente\ndiferentes para la presión arterial alta: los valores de corte para\nlo que se considera “alto” varían de más de 130/80 mm Hg a\nmás de 140/90 mm Hg. Para los fines de este comunicado de\nrecomendación, se revisaron estudios en los que se utilizó\ncualquier valor de corte para definir la hipertensión.\nLa presión arterial alta es un factor de riesgo importante\nde enfermedad cardiovascular (que puede provocar infarto de\nmiocardio y accidente cerebrovascular), así como de nefropatía\ncrónica (que puede dar lugar a insuficiencia renal y diálisis). La\npresión arterial alta debe tratarse inicialmente con cambios en el\nestilo de vida, como una dieta baja en sal, ejercicio regular y pérdida\nde peso para aquellos que tienen sobrepeso u obesidad. Si los\ncambios en el estilo de vida no son suficientes, se pueden utilizar\nmuchos tipos de medicamentos para tratar la presión arterial alta.\n¿Qué pruebas se utilizan para detectar la presión arterial alta?\nLa presión arterial se mide usando un monitor de presión arterial\ncon un manguito inflable que, idealmente, se coloca en la parte\nsuperior del brazo. La detección inicial de la presión arterial\nalta se realiza comprobando la presión arterial en un entorno\nclínico (presión arterial medida en el consultorio). A veces, para\nconfirmar el diagnóstico, se realizan controles adicionales de la\npresión arterial mediante el monitoreo de la presión arterial en\nel hogar (usando su propio monitor en su hogar) o mediante\nel monitoreo ambulatorio de la presión arterial (medición\nconstante de la presión arterial en el hogar durante un período\nde 12 a 24 horas).\n¿Cuál es la población de pacientes que se tiene en cuenta\npara la detección de la presión arterial alta?\nEsta recomendación se aplica a adultos de 18 años o más que\ntodavía no tienen un diagnóstico de presión arterial alta.\n¿Cuáles son los posibles beneficios y perjuicios de la\ndetección de la presión arterial alta en adultos?\nEl objetivo de la detección de la presión arterial alta es reducir\nla posibilidad de malos resultados de salud, como infarto de\nmiocardio, accidente cerebrovascular y muerte. La detección\nde la presión arterial alta es una forma precisa de diagnosticar la\npresión arterial alta más temprano que tarde, lo que permite un\ntratamiento temprano. Por lo tanto, aunque la evidencia directa de\nlos estudios es limitada a la hora de establecer vínculos entre la\nAutor: Dra. Jill Jin, MPH\nAfiliaciones del autor: Editora asociada, JAMA.\nDivulgaciones relacionadas con conflictos de interés: no se informan.\nFuente: US Preventive Services Task Force. Screening for hypertension in adults: US\nPreventive Services Task Force reaffirmation recommendation statement. JAMA.\nPublicado el 27 de abril de 2021. doi:10.1001/jama.2021.4987\ndetección de la presión arterial alta y los resultados de salud, como\ninfarto de miocardio, accidente cerebrovascular o muerte, existe\nevidencia convincente de un beneficio importante de la detección,\ndebido a la precisión de las pruebas y a la eficacia del tratamiento.\nLos posibles perjuicios de la prueba de detección son\npequeños e incluyen resultados falsos positivos (lecturas\nincorrectas de presión arterial elevada) que conducen a más\npruebas, como el monitoreo ambulatorio de la presión arterial,\nque puede causar algunas molestias a los pacientes.\n¿Cuán contundente es la recomendación para la detección\nde la presión arterial alta en adultos?\nSegún evidencia reciente, el USPSTF concluye con un alto nivel\nde certeza que los beneficios netos de la detección de la presión\narterial alta en adultos son sustanciales.\nLa hoja para el paciente de JAMA es un servicio público de JAMA. La información y\nlas recomendaciones que aparecen en esta hoja son adecuadas en la mayoría de\nlos casos, pero no reemplazan el diagnóstico médico. Para obtener información\nespecífica relacionada con su afección médica personal, JAMA le sugiere que\nconsulte a su médico. Los médicos y otros profesionales de atención médica pueden\nfotocopiar esta hoja con fines no comerciales para compartirla con los pacientes.\nPara comprar reimpresiones en grandes cantidades, envíe un correo electrónico a\nreprints@jamanetwork.com.\n1688 JAMA 27 de abril de 2021 Volumen 325, Número 16 jama.com\n© 2021 American Medical Association. Todos los derechos reservados."
+        ]
+      }
+    ]
+  },
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:07:14Z",
+  "_clean_stats": {
+    "hyphens_joined": 0,
+    "boilerplate_stripped": 0,
+    "ref_lines_dropped": 1,
+    "paragraphs_before": 2,
+    "paragraphs_after": 2,
+    "chars_before": 5742,
+    "chars_after": 5681,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 2,
+    "sections_after": 2,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 0,
+    "pua_sections_dropped": 0
+  },
+  "pdf_url": "/static/assets/C071/hoja-para-el-paciente-de-jama-210427.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0,
+      "level": 2
+    },
+    {
+      "heading": "HOJA PARA EL PACIENTE DE JAMA",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    }
+  ],
+  "tier": 1,
+  "is_embed": false,
+  "recommendations": [],
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 1,
+  "_cmap_pua_count": 0
+}

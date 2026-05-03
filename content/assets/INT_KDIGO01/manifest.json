@@ -1,0 +1,40 @@
+{
+  "guideline_id": "INT_KDIGO01",
+  "official_url": "https://kdigo.org/guidelines/ckd-evaluation-and-management/",
+  "fetched_at": "2026-05-02T23:10:54Z",
+  "html_status": "ok",
+  "wayback_used": false,
+  "wayback_url": null,
+  "items": [
+    {
+      "url": "https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2024-CKD-Guideline.pdf",
+      "filename": "KDIGO-2024-CKD-Guideline.pdf",
+      "size_bytes": 5838922,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "KDIGO 2024 CKD Guideline"
+    },
+    {
+      "url": "https://kdigo.org/wp-content/uploads/2017/02/KDIGO-2024-CKD-Guideline-Executive-Summary.pdf",
+      "filename": "KDIGO-2024-CKD-Guideline-Executive-Summary.pdf",
+      "size_bytes": 889463,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "KDIGO 2024 CKD Guideline Executive Summary"
+    },
+    {
+      "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline-Data-Supplement.pdf",
+      "filename": "KDIGO-2024-CKD-Guideline-Data-Supplement.pdf",
+      "size_bytes": 725734,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "KDIGO 2024 CKD Guideline Data Supplement"
+    }
+  ]
+}

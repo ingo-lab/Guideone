@@ -1,0 +1,20 @@
+{
+  "guideline_id": "INT_ESC01",
+  "official_url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/atrial-fibrillation",
+  "fetched_at": "2026-05-02T23:07:36Z",
+  "html_status": "ok",
+  "wayback_used": false,
+  "wayback_url": null,
+  "items": [
+    {
+      "url": "https://yjxzhi.files.cmp.optimizely.com/download/576c994ca03711f0a3426a46441d1d9a",
+      "filename": "576c994ca03711f0a3426a46441d1d9a.pdf",
+      "size_bytes": 605151,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "Download the DOI"
+    }
+  ]
+}

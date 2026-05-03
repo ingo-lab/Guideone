@@ -1,0 +1,153 @@
+{
+  "guideline_id": "KR_ON03",
+  "official_url": "https://www.ksmo.or.kr/Pages/Publication/publication03.aspx",
+  "fetched_at": "2026-05-01T08:05:21Z",
+  "html_status": "ok",
+  "subpages_followed": 4,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://www.ksmo.or.kr/file/한국위암진료가이드라인2024.pdf",
+      "text": "전문보기",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: UnicodeEncodeError"
+    },
+    {
+      "url": "https://www.ksmo.or.kr/file/NGS진료권고안_final.pdf",
+      "text": "전문보기",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: UnicodeEncodeError"
+    },
+    {
+      "url": "https://www.ksmo.or.kr/file/최종_한국간_외담관암_진료가이드.pdf",
+      "text": "전문보기",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: UnicodeEncodeError"
+    },
+    {
+      "url": "https://www.ksmo.or.kr/file/간외_담관암_간략본.pdf",
+      "text": "간략본보기",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: UnicodeEncodeError"
+    },
+    {
+      "url": "https://www.ksmo.or.kr/file/진행성고형암_진료권고안.pdf",
+      "text": "전문보기",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: UnicodeEncodeError"
+    },
+    {
+      "url": "https://www.ksmo.or.kr/file/진행성고형암 진료권고안.pdf",
+      "text": "전문보기",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: InvalidURL"
+    },
+    {
+      "url": "https://www.ksmo.or.kr/file/book1-03.pdf",
+      "text": "전문보기",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "book1-03.pdf",
+      "size_bytes": 2107118,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.ksmo.or.kr/file/2.pdf",
+      "text": "전문보기",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "2.pdf",
+      "size_bytes": 2469325,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.ksmo.or.kr/file/book1-05.pdf",
+      "text": "전문보기",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "book1-05.pdf",
+      "size_bytes": 638556,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.ksmo.or.kr/file/3.pdf",
+      "text": "전문보기",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "3.pdf",
+      "size_bytes": 4655068,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.ksmo.or.kr/file/book1-07.pdf",
+      "text": "전문보기",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "book1-07.pdf",
+      "size_bytes": 1750903,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.ksmo.or.kr/file/book1-08.pdf",
+      "text": "전문보기",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "book1-08.pdf",
+      "size_bytes": 800787,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.ksmo.or.kr/file/book1-10.pdf",
+      "text": "전문보기",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "book1-10.pdf",
+      "size_bytes": 1388828,
+      "status": "downloaded"
+    }
+  ]
+}

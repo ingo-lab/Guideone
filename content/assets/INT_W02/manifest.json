@@ -1,0 +1,39 @@
+{
+  "guideline_id": "INT_W02",
+  "official_url": "https://www.who.int/publications/i/item/9789240031593",
+  "fetched_at": "2026-05-01T07:48:07Z",
+  "html_status": "ok",
+  "subpages_followed": 5,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://www.who.int/mega-menu/health-topics/resources/fact-sheets",
+      "text": "Fact sheets",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://cdn.who.int/media/docs/default-source/hq-hiv-hepatitis-and-stis-library/9789240031593_corrigenda_final_rev_7dec2021.pdf?sfvrsn=d517893c_7",
+      "text": "Corrigendum to the consolidated guidelines on HIV prevention, testing, treatment, service delivery and monitoring, 7 December 2021",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "9789240031593_corrigenda_final_rev_7dec2021.pdf",
+      "size_bytes": 629625,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.who.int/news-room/fact-sheets",
+      "text": "Fact sheets\r\n\r\n                        \r\n                    \r\n                    \r\n                            \r\n                         ",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://www.who.int/mega-menu/health-topics/resources",
+      "from_leaf": false,
+      "status": "link-only"
+    }
+  ]
+}

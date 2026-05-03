@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GuideOne — Pattern B: 가이드라인 비교 뷰 (모바일 목업)</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-primary:    #FFFFFF;
+      --bg-secondary:  #F2F4F6;
+      --bg-tertiary:   #E5E8EB;
+      --fg-primary:    #191F28;
+      --fg-secondary:  #4E5968;
+      --fg-tertiary:   #8B95A1;
+      --brand-700:     #084848;
+      --brand-500:     #0F7575;
+      --brand-50:      #E6F4F4;
+      --accent-600:    #059669;
+      --accent-50:     #ECFDF5;
+      --accent-700:    #047857;
+      --rec-I:         #16A34A;
+      --rec-I-bg:      #F0FDF4;
+      --rec-IIa:       #84CC16;
+      --rec-IIa-bg:    #F7FEE7;
+      --rec-IIb:       #F59E0B;
+      --rec-IIb-bg:    #FFFBEB;
+      --rec-III:       #DC2626;
+      --rec-III-bg:    #FEF2F2;
+      --font:          'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+    }
+    body {
+      font-family: var(--font);
+      background: #D0D5DC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      padding: 32px 16px;
+      min-height: 100vh;
+    }
+    .phone {
+      width: 390px;
+      min-height: 844px;
+      background: var(--bg-primary);
+      border-radius: 44px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.22), 0 0 0 1px rgba(0,0,0,0.06);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .status-bar {
+      height: 54px;
+      background: var(--bg-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 28px 0;
+      font-size: 12px; font-weight: 700;
+      color: var(--fg-primary);
+      flex-shrink: 0;
+    }
+    .status-bar .time { font-size: 15px; }
+    .status-icons { display: flex; gap: 6px; align-items: center; }
+    .screen { flex: 1; overflow-y: auto; padding-bottom: 24px; }
+    .screen::-webkit-scrollbar { width: 4px; }
+    .screen::-webkit-scrollbar-track { background: transparent; }
+    .screen::-webkit-scrollbar-thumb { background: var(--bg-tertiary); border-radius: 2px; }
+
+    /* ── Navigation ─────────────────────── */
+    .nav-bar {
+      display: flex; align-items: center;
+      padding: 12px 8px 6px;
+    }
+    .back-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--fg-primary);
+    }
+    .back-btn:hover { background: var(--bg-secondary); }
+    .nav-title {
+      flex: 1; text-align: center;
+      font-size: 15px; font-weight: 900;
+      color: var(--fg-primary);
+    }
+    .nav-right { width: 40px; }
+
+    /* ── Hero ─────────────────────────── */
+    .hero { padding: 4px 20px 16px; }
+    .hero-eyebrow {
+      font-size: 9.5px; font-weight: 900; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--brand-500);
+      margin-bottom: 6px;
+    }
+    .hero h1 {
+      font-size: 20px; font-weight: 900;
+      color: var(--fg-primary); line-height: 1.3;
+      letter-spacing: -0.02em; margin-bottom: 4px;
+    }
+    .hero-sub { font-size: 13px; color: var(--fg-secondary); }
+
+    /* ── Topic selector ──────────────── */
+    .topic-scroll {
+      padding: 0 20px 12px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .topic-scroll::-webkit-scrollbar { display: none; }
+    .topic-pill {
+      display: inline-flex; align-items: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px; font-weight: 800;
+      cursor: pointer;
+      margin-right: 6px;
+      transition: all 0.15s;
+    }
+    .topic-pill.active {
+      background: var(--accent-600);
+      color: white;
+    }
+    .topic-pill.inactive {
+      background: var(--bg-primary);
+      border: 1px solid var(--bg-tertiary);
+      color: var(--fg-secondary);
+    }
+    .topic-pill:hover { opacity: 0.85; }
+
+    /* ── Society selector ───────────── */
+    .society-bar {
+      display: flex; align-items: center;
+      padding: 0 20px 12px; gap: 8px;
+    }
+    .society-label {
+      font-size: 10px; font-weight: 900; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--fg-tertiary);
+    }
+    .society-check {
+      display: flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--bg-tertiary);
+      background: var(--bg-primary);
+      font-size: 11px; font-weight: 700;
+      color: var(--fg-secondary); cursor: pointer;
+    }
+    .society-check.checked {
+      background: var(--brand-50);
+      border-color: var(--brand-500);
+      color: var(--brand-700);
+    }
+    .society-check .flag { font-size: 12px; }
+
+    /* ── Comparison table ───────────── */
+    .compare-table {
+      margin: 0 12px 16px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--bg-tertiary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    /* Column header row */
+    .col-headers {
+      display: grid;
+      grid-template-columns: 90px 1fr 1fr;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--bg-tertiary);
+    }
+    .col-header {
+      padding: 10px 10px;
+      font-size: 11px; font-weight: 900;
+      color: var(--fg-secondary);
+      border-right: 1px solid var(--bg-tertiary);
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .col-header:last-child { border-right: none; }
+    .col-header .soc-flag { font-size: 14px; }
+    .col-header .soc-name { font-size: 10px; font-weight: 700; color: var(--fg-secondary); }
+    .col-header .soc-year {
+      font-size: 9.5px; font-weight: 700;
+      color: var(--fg-tertiary);
+    }
+    .col-header-row-label {
+      font-size: 10px; font-weight: 900; letter-spacing: 0.07em;
+      text-transform: uppercase; color: var(--fg-tertiary);
+      align-self: flex-end; padding-bottom: 2px;
+    }
+
+    /* Data rows */
+    .compare-row {
+      display: grid;
+      grid-template-columns: 90px 1fr 1fr;
+      border-bottom: 1px solid var(--bg-tertiary);
+    }
+    .compare-row:last-child { border-bottom: none; }
+    .compare-row-label {
+      padding: 10px 10px;
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--bg-tertiary);
+      font-size: 11px; font-weight: 800;
+      color: var(--fg-secondary);
+      display: flex; align-items: center;
+    }
+    .compare-cell {
+      padding: 10px 10px;
+      border-right: 1px solid var(--bg-tertiary);
+      font-size: 12px; font-weight: 500;
+      color: var(--fg-primary); line-height: 1.45;
+    }
+    .compare-cell:last-child { border-right: none; }
+
+    /* Grade inline */
+    .inline-grade {
+      display: inline-flex; align-items: center; gap: 2px;
+      font-size: 9.5px; font-weight: 900;
+      padding: 1.5px 5px; border-radius: 4px;
+      white-space: nowrap; margin-left: 2px;
+      vertical-align: middle;
+    }
+    .inline-grade.I   { background: var(--rec-I-bg);   color: var(--rec-I); }
+    .inline-grade.IIa { background: var(--rec-IIa-bg); color: #5A7A03; }
+    .inline-grade.IIb { background: var(--rec-IIb-bg); color: #92400E; }
+
+    /* Diff highlight */
+    .diff-match  { /* same in both */ }
+    .diff-differ { background: #FEFCE8; border-radius: 4px; padding: 1px 3px; }
+    .diff-new    { background: var(--rec-I-bg); border-radius: 4px; padding: 1px 3px; color: var(--rec-I); font-weight: 700; }
+    .diff-warn   { background: var(--rec-IIb-bg); border-radius: 4px; padding: 1px 3px; color: #92400E; }
+
+    /* ── Compare footer ─────────────── */
+    .compare-footer {
+      margin: 0 12px 16px;
+      padding: 10px 14px;
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      border: 1px solid var(--bg-tertiary);
+    }
+    .compare-footer p {
+      font-size: 11px; color: var(--fg-tertiary); line-height: 1.55;
+    }
+    .compare-footer strong { color: var(--fg-secondary); font-weight: 800; }
+
+    /* ── Diff legend ────────────────── */
+    .diff-legend {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      padding: 0 12px 16px;
+    }
+    .diff-legend-item {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 10px; color: var(--fg-tertiary);
+    }
+    .diff-legend-dot {
+      width: 10px; height: 10px; border-radius: 3px;
+    }
+    .diff-legend-dot.match  { background: #E5E8EB; }
+    .diff-legend-dot.differ { background: #FEF08A; }
+    .diff-legend-dot.new    { background: var(--rec-I-bg); }
+    .diff-legend-dot.warn   { background: var(--rec-IIb-bg); }
+
+    /* ── Add society CTA ──────────── */
+    .add-cta {
+      margin: 0 12px 20px;
+      border: 1.5px dashed var(--bg-tertiary);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex; align-items: center; gap: 10px;
+      cursor: pointer; transition: border-color 0.15s;
+      background: transparent;
+    }
+    .add-cta:hover { border-color: var(--accent-600); }
+    .add-cta-icon {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--accent-50);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .add-cta-icon svg { width: 16px; height: 16px; color: var(--accent-600); }
+    .add-cta-text { font-size: 13px; font-weight: 700; color: var(--fg-secondary); }
+    .add-cta-sub  { font-size: 11px; color: var(--fg-tertiary); margin-top: 1px; }
+
+    /* ── Disclaimer ───────────────── */
+    .disclaimer-bar {
+      margin: 0 12px 12px;
+      padding: 8px 12px;
+      background: var(--bg-secondary);
+      border-radius: 10px;
+      font-size: 10px; color: var(--fg-tertiary);
+      text-align: center; line-height: 1.5;
+    }
+
+    /* ── Label ──────────────────── */
+    .label {
+      font-family: var(--font);
+      font-size: 13px; font-weight: 700;
+      color: #444; text-align: center;
+      max-width: 390px;
+    }
+    .label-sub {
+      font-family: var(--font);
+      font-size: 12px; color: #888; text-align: center;
+      max-width: 390px; margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone">
+  <!-- Status bar -->
+  <div class="status-bar">
+    <span class="time">9:41</span>
+    <div class="status-icons">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+        <rect x="0" y="8" width="3" height="4" rx="0.5"/>
+        <rect x="4" y="5" width="3" height="7" rx="0.5"/>
+        <rect x="8" y="2" width="3" height="10" rx="0.5"/>
+        <rect x="12" y="0" width="3" height="12" rx="0.5" opacity="0.3"/>
+      </svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+        <path d="M8 10a1 1 0 100-2 1 1 0 000 2z"/>
+        <path d="M5 7.5a4.2 4.2 0 016 0" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+        <path d="M2.5 5a7.5 7.5 0 0111 0" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      </svg>
+      <svg width="24" height="12" viewBox="0 0 24 12" fill="currentColor">
+        <rect x="0" y="1" width="20" height="10" rx="2.5" stroke="currentColor" stroke-width="1.3" fill="none"/>
+        <rect x="20.5" y="4" width="2" height="4" rx="1"/>
+        <rect x="1.5" y="2.5" width="15" height="7" rx="1.5"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Screen -->
+  <div class="screen">
+
+    <!-- Nav -->
+    <div class="nav-bar">
+      <div class="back-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </div>
+      <span class="nav-title">가이드라인 비교</span>
+      <div class="nav-right"></div>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-eyebrow">비교 뷰 (Pattern B)</div>
+      <h1>고혈압 치료 가이드라인</h1>
+      <div class="hero-sub">KSC 2022 vs ESC 2023 핵심 권고 비교</div>
+    </div>
+
+    <!-- Topic pills -->
+    <div class="topic-scroll">
+      <span class="topic-pill active">고혈압</span>
+      <span class="topic-pill inactive">심부전</span>
+      <span class="topic-pill inactive">AF</span>
+      <span class="topic-pill inactive">STEMI</span>
+      <span class="topic-pill inactive">당뇨병</span>
+    </div>
+
+    <!-- Society checkboxes -->
+    <div class="society-bar">
+      <span class="society-label">비교 학회</span>
+      <span class="society-check checked">
+        <span class="flag">🇰🇷</span> KSC
+      </span>
+      <span class="society-check checked">
+        <span class="flag">🇪🇺</span> ESC
+      </span>
+      <span class="society-check inactive">
+        <span class="flag">🇺🇸</span> AHA
+      </span>
+    </div>
+
+    <!-- Comparison table -->
+    <div class="compare-table">
+
+      <!-- Column headers -->
+      <div class="col-headers">
+        <div class="col-header">
+          <span class="col-header-row-label">항목</span>
+        </div>
+        <div class="col-header">
+          <span class="soc-flag">🇰🇷</span>
+          <span class="soc-name">대한고혈압학회</span>
+          <span class="soc-year">KSC 2022</span>
+        </div>
+        <div class="col-header">
+          <span class="soc-flag">🇪🇺</span>
+          <span class="soc-name">European Society</span>
+          <span class="soc-year">ESC 2023</span>
+        </div>
+      </div>
+
+      <!-- Row 1: 진단 기준 -->
+      <div class="compare-row">
+        <div class="compare-row-label">진단 기준</div>
+        <div class="compare-cell diff-match">
+          SBP ≥ 140 또는<br>DBP ≥ 90 mmHg<br>
+          <span class="inline-grade I">✓ I–A</span>
+        </div>
+        <div class="compare-cell diff-match">
+          SBP ≥ 140 또는<br>DBP ≥ 90 mmHg<br>
+          <span class="inline-grade I">✓ I–A</span>
+        </div>
+      </div>
+
+      <!-- Row 2: 목표 혈압 — DIFFERENT -->
+      <div class="compare-row">
+        <div class="compare-row-label">목표 혈압</div>
+        <div class="compare-cell">
+          <span class="diff-match">< 140/90 mmHg</span><br>
+          <span class="inline-grade I">✓ I–A</span>
+        </div>
+        <div class="compare-cell">
+          <span class="diff-differ">< 130/80 mmHg</span><br>
+          <span class="inline-grade I">✓ I–A</span>
+        </div>
+      </div>
+
+      <!-- Row 3: 1차 약제 -->
+      <div class="compare-row">
+        <div class="compare-row-label">1차 약제</div>
+        <div class="compare-cell">
+          ARB / ACEi,<br>CCB, 이뇨제<br>
+          <span class="inline-grade I">✓ I–A</span>
+        </div>
+        <div class="compare-cell">
+          ACEi / ARB,<br>CCB, 티아지드<br>
+          <span class="inline-grade I">✓ I–A</span>
+        </div>
+      </div>
+
+      <!-- Row 4: 당뇨 동반 -->
+      <div class="compare-row">
+        <div class="compare-row-label">당뇨 동반</div>
+        <div class="compare-cell">
+          RAAS 억제제 우선<br>
+          <span class="inline-grade I">✓ I–B</span>
+        </div>
+        <div class="compare-cell">
+          RAAS 억제제 우선<br>
+          <span class="inline-grade I">✓ I–A</span>
+        </div>
+      </div>
+
+      <!-- Row 5: 고령 — DIFFERENT -->
+      <div class="compare-row">
+        <div class="compare-row-label">고령 (≥75세)</div>
+        <div class="compare-cell">
+          <span class="diff-warn">130–149 mmHg</span><br>
+          <span class="inline-grade IIb">◇ IIb–C</span>
+        </div>
+        <div class="compare-cell">
+          <span class="diff-differ">< 140 mmHg</span><br>
+          <span class="inline-grade IIa">▲ IIa–B</span>
+        </div>
+      </div>
+
+      <!-- Row 6: 임신 -->
+      <div class="compare-row">
+        <div class="compare-row-label">임신 중</div>
+        <div class="compare-cell">
+          ACEi·ARB <span style="color:#DC2626;font-weight:800;">금기</span><br>
+          Labetalol 또는 Nifedipine
+        </div>
+        <div class="compare-cell">
+          ACEi·ARB <span style="color:#DC2626;font-weight:800;">금기</span><br>
+          <span class="diff-new">Methyldopa 추가</span>
+        </div>
+      </div>
+
+    </div><!-- /.compare-table -->
+
+    <!-- Diff legend -->
+    <div class="diff-legend">
+      <div class="diff-legend-item">
+        <div class="diff-legend-dot match"></div> 동일 권고
+      </div>
+      <div class="diff-legend-item">
+        <div class="diff-legend-dot differ"></div> 수치 차이
+      </div>
+      <div class="diff-legend-item">
+        <div class="diff-legend-dot new"></div> 신규 추가
+      </div>
+      <div class="diff-legend-item">
+        <div class="diff-legend-dot warn"></div> 등급 차이
+      </div>
+    </div>
+
+    <!-- Add society CTA -->
+    <div class="add-cta">
+      <div class="add-cta-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+      </div>
+      <div>
+        <div class="add-cta-text">🇺🇸 AHA 2024 추가하기</div>
+        <div class="add-cta-sub">3개 학회 비교로 확장</div>
+      </div>
+    </div>
+
+    <!-- Footer note -->
+    <div class="compare-footer">
+      <p><strong>비교 데이터 출처</strong>: GuideOne content-curator 작성 · medical reviewer 검수 완료 · 2026-04-20.<br>
+      원문은 각 학회 공식 페이지에서 확인하세요.</p>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer-bar">
+      교육·참고용 · 수치 차이는 임상 맥락에 따라 다를 수 있습니다 · 진료 판단은 의료진의 책임입니다
+    </div>
+
+  </div><!-- /.screen -->
+</div><!-- /.phone -->
+
+<div class="label">Pattern B — Side-by-side 비교 뷰</div>
+<div class="label-sub">KSC vs ESC 핵심 권고 비교 · 색상 diff 강조 · Phase P2 구현 예정</div>
+
+</body>
+</html>

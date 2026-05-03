@@ -1,0 +1,90 @@
+{
+  "_status": "ingested-pdf",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름. (Round 46: clean-bodies v2.0.0 적용됨)",
+  "_generated_at": "2026-05-03",
+  "_source_pdf": "hoja-para-el-paciente-de-jama-220823.pdf",
+  "_source_pdf_bytes": 92570,
+  "_pages_extracted": 200,
+  "title_ko": "심혈관질환 1차 예방 스타틴 사용",
+  "title_en": "Statin Use for the Primary Prevention of CVD in Adults",
+  "publisher": "미국 예방서비스 태스크포스",
+  "version": "2022",
+  "sections": [
+    {
+      "heading": "본문",
+      "level": 2,
+      "paragraphs": [
+        "PARA OBTENER MÁS INFORMACIÓN Grupo de Trabajo de Servicios Preventivos de los EE. UU.\nwww.uspreventiveservicestaskforce.org/uspstf/topic_search_\nresults?topic_status=P"
+      ]
+    },
+    {
+      "heading": "HOJA PARA EL PACIENTE DE JAMA",
+      "level": 2,
+      "paragraphs": [
+        "Estatinas para la prevención de la enfermedad cardiovascular\nLa enfermedad cardiovascular (ECV), incluidos los ataques cardíacos y los\naccidentes cerebrovasculares, puede prevenirse si se tratan y controlan los factores\nde riesgo como la dislipidemia, la presión arterial alta, la diabetes y el tabaquismo.\nDeclaración Población\nAdultos mayores de 40 años sin ECV conocida\nRecomendación del USPSTF El USPSTF recomienda que los médicos receten una\nestatina para la prevención primaria de la ECV en adultos\nde 40 a 75 años que tengan 1 o más factores de riesgo de\nECV y tengan un riesgo estimado a 10 años de un evento\nde ECV del 10 % o más. Los médicos pueden ofrecer selectivamente una estatina\npara la prevención primaria de la ECV en adultos de 40 a\n75 años de edad que tengan 1 o más factores de riesgo\nde ECV y tengan un riesgo estimado a 10 años de un\nevento de ECV del 7,5 % a menos del 10 %.\nEstatinas para la prevención de la enfermedad cardiovascular\nEl Equipo de Trabajo de Servicios Preventivos de los EE. UU. (US Preventive Services Task Force, USPSTF) ha\npublicado recientemente las recomendaciones sobre cómo usar las estatinas para la prevención primaria de la\nenfermedad cardiovascular en adultos.\nLa prevención primaria se refiere al uso de un medicamento\ncon estatinas para tratar a personas a quienes no se les conoce\nenfermedad cardiovascular (ECV) a fin de prevenir ataques\ncardíacos, accidentes cerebrovasculares y la muerte. La enfermedad\ncardiovascular implica la acumulación de placa, lo que provoca\nobstrucciones dentro de importantes vasos sanguíneos del cuerpo,\nincluidas las arterias del corazón (enfermedad cardíaca coronaria)\ny el cerebro (enfermedad cerebrovascular). La enfermedad\ncardiovascular puede provocar ataques cardíacos y accidentes\ncerebrovasculares. Es la causa principal de muerte en los EE. UU. Los\nfactores de riesgo de la ECV incluyen dislipidemia (niveles anormales\nde colesterol y/o grasas en la sangre), presión arterial alta, diabetes\ny tabaquismo. ¿Qué son las estatinas?\nLas estatinas son un grupo de medicamentos que se utilizan para\ntratar la dislipidemia. Las estatinas son eficaces para disminuir los\nniveles del colesterol “malo” (colesterol de lipoproteínas de baja\ndensidad [colesterol LDL]) y triglicéridos (un tipo de grasa) en la\nsangre. ¿Cuál es la población de pacientes que se considera para el\nuso de estatinas para prevenir la ECV?\nEsta recomendación se aplica a adultos de 40 años o más que no\ntienen ECV conocida. Esta recomendación no se aplica a adultos\ncon un nivel de colesterol LDL superior a 190 mg/dl o a aquellos con\nhipercolesterolemia familiar, una afección hereditaria que provoca\nniveles altos de colesterol. ¿Cuáles son los posibles beneficios y daños del uso de\nestatinas para prevenir la ECV?\nLos posibles beneficios del uso de estatinas en personas con mayor\nriesgo de ECV incluyen menor riesgo de ataque cardíaco, accidente\ncerebrovascular y muerte. Los posibles daños de las estatinas incluyen\nefectos secundarios de los medicamentos (como dolores musculares)\ncon la probabilidad de que sean menores.\n¿Qué tan fuerte es la recomendación del uso de estatinas\npara prevenir la ECV? El USPSTF concluye con certeza moderada que el uso de estatinas\npara la prevención de eventos de ECV y la muerte en adultos de 40 a\n75 años de edad sin antecedentes de ECV, 1 o más factores de riesgo\nde ECV (dislipidemia, diabetes, colesterol alto o tabaquismo) y un\nriesgo estimado de eventos de ECV a 10 años del 10 % o más tiene, al\nmenos, un beneficio neto moderado.\nEn el caso de las personas de 40 a 75 años de edad con un riesgo\nde eventos de ECV a 10 años de 7,5 % a menos de 10 %, el USPSTF\nconcluye con certeza moderada que el uso de estatinas tiene, al menos,\nun pequeño beneficio neto. La decisión de iniciar el uso de estatinas\nen este grupo debe depender de la preferencia de cada persona, quien\nequilibrará el posible beneficio pequeño con los posibles daños y las\nmolestias de tomar un medicamento todos los días.\nEn el caso de los adultos de 76 años o más sin ECV conocida, el\nUSPSTF concluye que la evidencia es insuficiente para determinar el\nequilibrio entre los beneficios y los daños del uso de estatinas para la\nprevención de la ECV y la muerte.\n¿En qué se diferencia esto de las recomendaciones\nanteriores del USPSTF? Esta recomendación concuerda con la recomendación de 2016.\nLa hoja para el paciente de JAMA es un servicio público de JAMA. La información y\nlas recomendaciones que aparecen en esta hoja son adecuadas en la mayoría de\nlos casos, pero no reemplazan el diagnóstico médico. Para obtener información\nespecífica relacionada con su afección médica personal, JAMA le sugiere que consulte\na su médico. Los médicos y otros profesionales de atención médica pueden descargar\no fotocopiar esta hoja con fines no comerciales para compartirla con los pacientes.\nPara comprar reimpresiones en grandes cantidades, envíe un correo electrónico a\nreprints@jamanetwork.com. 786 JAMA del 23 al 30 de agosto de 2022 Volumen 328, Número 8 (Reimpresión) jama.com\n© 2022 American Medical Association. Todos los derechos reservados.\nLa evidencia actual es insuficiente para evaluar el\nequilibrio entre los beneficios y los daños de iniciar una\nestatina para la prevención primaria de la ECV en adultos\nmayores de 76 años. Autora: Jill Jin, MD, MPH\nAfiliaciones de la autora: Editora asociada, JAMA.\nDivulgaciones relacionadas con conflictos de intereses: no se informan.\nFuente: US Preventive Services Task Force. Uso de estatinas para la\nprevención primaria de enfermedad cardiovascular en adultos: declaración de\nrecomendaciones del Grupo de Trabajo de Servicios Preventivos de los EE. UU."
+      ]
+    }
+  ],
+  "references_external": [],
+  "_raw": {
+    "sections": [
+      {
+        "heading": "본문",
+        "level": 2,
+        "paragraphs": [
+          "PARA OBTENER MÁS INFORMACIÓN\nGrupo de Trabajo de Servicios Preventivos de los EE. UU.\nwww.uspreventiveservicestaskforce.org/uspstf/topic_search_\nresults?topic_status=P"
+        ]
+      },
+      {
+        "heading": "HOJA PARA EL PACIENTE DE JAMA",
+        "level": 2,
+        "paragraphs": [
+          "Estatinas para la prevención de la enfermedad cardiovascular\nLa enfermedad cardiovascular (ECV), incluidos los ataques cardíacos y los\naccidentes cerebrovasculares, puede prevenirse si se tratan y controlan los factores\nde riesgo como la dislipidemia, la presión arterial alta, la diabetes y el tabaquismo.\nDeclaración\nPoblación\nAdultos mayores de 40 años sin ECV conocida\nRecomendación del USPSTF\nEl USPSTF recomienda que los médicos receten una\nestatina para la prevención primaria de la ECV en adultos\nde 40 a 75 años que tengan 1 o más factores de riesgo de\nECV y tengan un riesgo estimado a 10 años de un evento\nde ECV del 10 % o más.\nLos médicos pueden ofrecer selectivamente una estatina\npara la prevención primaria de la ECV en adultos de 40 a\n75 años de edad que tengan 1 o más factores de riesgo\nde ECV y tengan un riesgo estimado a 10 años de un\nevento de ECV del 7,5 % a menos del 10 %.\nEstatinas para la prevención de la enfermedad cardiovascular\nEl Equipo de Trabajo de Servicios Preventivos de los EE. UU. (US Preventive Services Task Force, USPSTF) ha\npublicado recientemente las recomendaciones sobre cómo usar las estatinas para la prevención primaria de la\nenfermedad cardiovascular en adultos.\nLa prevención primaria se refiere al uso de un medicamento\ncon estatinas para tratar a personas a quienes no se les conoce\nenfermedad cardiovascular (ECV) a fin de prevenir ataques\ncardíacos, accidentes cerebrovasculares y la muerte. La enfermedad\ncardiovascular implica la acumulación de placa, lo que provoca\nobstrucciones dentro de importantes vasos sanguíneos del cuerpo,\nincluidas las arterias del corazón (enfermedad cardíaca coronaria)\ny el cerebro (enfermedad cerebrovascular). La enfermedad\ncardiovascular puede provocar ataques cardíacos y accidentes\ncerebrovasculares. Es la causa principal de muerte en los EE. UU. Los\nfactores de riesgo de la ECV incluyen dislipidemia (niveles anormales\nde colesterol y/o grasas en la sangre), presión arterial alta, diabetes\ny tabaquismo.\n¿Qué son las estatinas?\nLas estatinas son un grupo de medicamentos que se utilizan para\ntratar la dislipidemia. Las estatinas son eficaces para disminuir los\nniveles del colesterol “malo” (colesterol de lipoproteínas de baja\ndensidad [colesterol LDL]) y triglicéridos (un tipo de grasa) en la\nsangre.\n¿Cuál es la población de pacientes que se considera para el\nuso de estatinas para prevenir la ECV?\nEsta recomendación se aplica a adultos de 40 años o más que no\ntienen ECV conocida. Esta recomendación no se aplica a adultos\ncon un nivel de colesterol LDL superior a 190 mg/dl o a aquellos con\nhipercolesterolemia familiar, una afección hereditaria que provoca\nniveles altos de colesterol.\n¿Cuáles son los posibles beneficios y daños del uso de\nestatinas para prevenir la ECV?\nLos posibles beneficios del uso de estatinas en personas con mayor\nriesgo de ECV incluyen menor riesgo de ataque cardíaco, accidente\ncerebrovascular y muerte. Los posibles daños de las estatinas incluyen\nefectos secundarios de los medicamentos (como dolores musculares)\ncon la probabilidad de que sean menores.\n¿Qué tan fuerte es la recomendación del uso de estatinas\npara prevenir la ECV?\nEl USPSTF concluye con certeza moderada que el uso de estatinas\npara la prevención de eventos de ECV y la muerte en adultos de 40 a\n75 años de edad sin antecedentes de ECV, 1 o más factores de riesgo\nde ECV (dislipidemia, diabetes, colesterol alto o tabaquismo) y un\nriesgo estimado de eventos de ECV a 10 años del 10 % o más tiene, al\nmenos, un beneficio neto moderado.\nEn el caso de las personas de 40 a 75 años de edad con un riesgo\nde eventos de ECV a 10 años de 7,5 % a menos de 10 %, el USPSTF\nconcluye con certeza moderada que el uso de estatinas tiene, al menos,\nun pequeño beneficio neto. La decisión de iniciar el uso de estatinas\nen este grupo debe depender de la preferencia de cada persona, quien\nequilibrará el posible beneficio pequeño con los posibles daños y las\nmolestias de tomar un medicamento todos los días.\nEn el caso de los adultos de 76 años o más sin ECV conocida, el\nUSPSTF concluye que la evidencia es insuficiente para determinar el\nequilibrio entre los beneficios y los daños del uso de estatinas para la\nprevención de la ECV y la muerte.\n¿En qué se diferencia esto de las recomendaciones\nanteriores del USPSTF?\nEsta recomendación concuerda con la recomendación de 2016.\nLa hoja para el paciente de JAMA es un servicio público de JAMA. La información y\nlas recomendaciones que aparecen en esta hoja son adecuadas en la mayoría de\nlos casos, pero no reemplazan el diagnóstico médico. Para obtener información\nespecífica relacionada con su afección médica personal, JAMA le sugiere que consulte\na su médico. Los médicos y otros profesionales de atención médica pueden descargar\no fotocopiar esta hoja con fines no comerciales para compartirla con los pacientes.\nPara comprar reimpresiones en grandes cantidades, envíe un correo electrónico a\nreprints@jamanetwork.com.\n786 JAMA del 23 al 30 de agosto de 2022 Volumen 328, Número 8 (Reimpresión) jama.com\n© 2022 American Medical Association. Todos los derechos reservados.\nLa evidencia actual es insuficiente para evaluar el\nequilibrio entre los beneficios y los daños de iniciar una\nestatina para la prevención primaria de la ECV en adultos\nmayores de 76 años.\nAutora: Jill Jin, MD, MPH\nAfiliaciones de la autora: Editora asociada, JAMA.\nDivulgaciones relacionadas con conflictos de intereses: no se informan.\nFuente: US Preventive Services Task Force. Uso de estatinas para la\nprevención primaria de enfermedad cardiovascular en adultos: declaración de\nrecomendaciones del Grupo de Trabajo de Servicios Preventivos de los EE. UU.\nJAMA. Publicado el 23 de agosto de 2022. doi:10.1001/jama.2022.13044"
+        ]
+      }
+    ]
+  },
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:07:14Z",
+  "_clean_stats": {
+    "hyphens_joined": 0,
+    "boilerplate_stripped": 0,
+    "ref_lines_dropped": 1,
+    "paragraphs_before": 2,
+    "paragraphs_after": 2,
+    "chars_before": 5912,
+    "chars_after": 5843,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 2,
+    "sections_after": 2,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 0,
+    "pua_sections_dropped": 0
+  },
+  "pdf_url": "/static/assets/C077/hoja-para-el-paciente-de-jama-220823.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0,
+      "level": 2
+    },
+    {
+      "heading": "HOJA PARA EL PACIENTE DE JAMA",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    }
+  ],
+  "tier": 1,
+  "is_embed": false,
+  "recommendations": [],
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 1,
+  "_cmap_pua_count": 0
+}

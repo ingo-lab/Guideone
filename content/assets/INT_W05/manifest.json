@@ -1,0 +1,144 @@
+{
+  "guideline_id": "INT_W05",
+  "official_url": "https://www.who.int/publications/i/item/9789240062382",
+  "fetched_at": "2026-05-01T07:48:38Z",
+  "html_status": "ok",
+  "subpages_followed": 5,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://iris.who.int/bitstreams/61517f8b-3a34-413c-ae36-67a059ebe485/download",
+      "text": "WHO AWaRe Antibiotic Book (IRIS bitstreams)",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "WHO-AWaRe-antibiotic-book-2022.pdf",
+      "size_bytes": 10323301,
+      "status": "downloaded-r50b",
+      "_round": "50b-recanonical"
+    },
+    {
+      "url": "https://www.who.int/mega-menu/health-topics/resources/fact-sheets",
+      "text": "Fact sheets",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://cdn.who.int/media/docs/default-source/antimicrobial-resistance/surveillance--prevention---control-(spc)/control---response-strategies-(csr)/infections-in-children.pdf?sfvrsn=683ffc7a_1",
+      "text": "Infections in children",
+      "category": "factsheet",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "infections-in-children.pdf",
+      "size_bytes": 181889,
+      "status": "downloaded",
+      "_round": "50b-demoted"
+    },
+    {
+      "url": "https://cdn.who.int/media/docs/default-source/antimicrobial-resistance/surveillance--prevention---control-(spc)/control---response-strategies-(csr)/sexually-transmitted-infections.pdf?sfvrsn=b0f959b7_1",
+      "text": "Sexually transmitted infections",
+      "category": "factsheet",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "sexually-transmitted-infections.pdf",
+      "size_bytes": 170435,
+      "status": "downloaded",
+      "_round": "50b-demoted"
+    },
+    {
+      "url": "https://cdn.who.int/media/docs/default-source/antimicrobial-resistance/surveillance--prevention---control-(spc)/control---response-strategies-(csr)/meningitis.pdf?sfvrsn=1956dda9_1",
+      "text": "Meningitis",
+      "category": "factsheet",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "meningitis.pdf",
+      "size_bytes": 184083,
+      "status": "downloaded",
+      "_round": "50b-demoted"
+    },
+    {
+      "url": "https://cdn.who.int/media/docs/default-source/essential-medicines/corrigendum-aware-book.pdf?sfvrsn=d354fe_3",
+      "text": "Corrigendum - April 2024",
+      "category": "factsheet",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "corrigendum-aware-book.pdf",
+      "size_bytes": 30093,
+      "status": "downloaded",
+      "_round": "50b-demoted"
+    },
+    {
+      "url": "https://iris.who.int/bitstream/handle/10665/369772/9789290210405-in.pdf",
+      "text": "Bahasa Indonesia",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: got-html-not-pdf"
+    },
+    {
+      "url": "https://iris.who.int/bitstream/handle/10665/381611/B09423-chi.pdf",
+      "text": "中文",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: got-html-not-pdf"
+    },
+    {
+      "url": "https://iris.who.int/bitstream/handle/10665/365135/WHO-MHP-HPS-EML-2022.02-eng.pdf",
+      "text": "English",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: got-html-not-pdf"
+    },
+    {
+      "url": "https://iris.who.int/bitstream/handle/10665/375875/WHO-MHP-HPS-EML-2022.02-spa.pdf",
+      "text": "Espa&ntilde;ol",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: got-html-not-pdf"
+    },
+    {
+      "url": "https://iris.who.int/bitstream/handle/10665/375984/WHO-MHP-HPS-EML-2022.02-fre.pdf",
+      "text": "Fran&ccedil;ais",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: got-html-not-pdf"
+    },
+    {
+      "url": "https://www.who.int/news-room/fact-sheets",
+      "text": "Fact sheets\r\n\r\n                        \r\n                    \r\n                    \r\n                            \r\n                         ",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://www.who.int/mega-menu/health-topics/resources",
+      "from_leaf": false,
+      "status": "link-only"
+    }
+  ],
+  "fetched_at_r50b": "2026-05-03T09:54:48.433613+00:00"
+}

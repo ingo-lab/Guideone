@@ -5,6 +5,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
+  NotebookPen,
   RotateCcw,
 } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
@@ -20,6 +21,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { getCalc } from '@/features/calc/registry';
 import type { CalcDef, CalcInputs, CalcResult, Severity } from '@/features/calc/types';
+import { buildCalcMemoPrefill, prefillToNote } from '@/lib/notes/prefill';
+import { useCaseNotesStore } from '@/stores/caseNotes';
+import { ICON_HIT_SLOP, TOUCH_TARGET } from '@/theme/spacing';
+import { StickyBottomCTA } from '@/ui/molecules/StickyBottomCTA';
 
 const TONE: Record<Severity, { bg: string; text: string; dot: string }> = {
   low: { bg: 'bg-info/10', text: 'text-info', dot: 'bg-info' },
@@ -64,6 +69,8 @@ export default function CalcDetailScreen() {
 
 function GenericCalcScreen({ def }: { def: CalcDef }) {
   const router = useRouter();
+  const upsert = useCaseNotesStore((s) => s.upsert);
+
   // Initialize choice inputs to their defaults
   const initialInputs = useMemo(() => {
     const s: CalcInputs = {};
@@ -85,6 +92,16 @@ function GenericCalcScreen({ def }: { def: CalcDef }) {
       return null;
     }
   }, [def, inputs]);
+
+  function saveToNote() {
+    if (!result) {
+      router.push('/notes' as never);
+      return;
+    }
+    const prefill = buildCalcMemoPrefill(def, inputs, result);
+    upsert(prefillToNote(prefill));
+    router.push(`/notes/${prefill.id}` as never);
+  }
 
   const tone = result?.tierSeverity ? TONE[result.tierSeverity] : null;
   const anyTouched = Object.entries(initialInputs).some(
@@ -114,12 +131,19 @@ function GenericCalcScreen({ def }: { def: CalcDef }) {
         <ScrollView contentContainerClassName="pb-44" showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
           {/* Header */}
           <View className="flex-row items-center justify-between px-2 pt-1 pb-2">
-            <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
+            <Pressable
+              onPress={() => router.back()}
+              hitSlop={ICON_HIT_SLOP}
+              accessibilityRole="button"
+              accessibilityLabel="뒤로"
+              className="p-3 active:opacity-60"
+            >
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
             <Pressable
               onPress={reset}
               disabled={!anyTouched}
+              hitSlop={ICON_HIT_SLOP}
               className={`flex-row items-center px-3 py-2 rounded-full mr-2 ${anyTouched ? 'bg-bg-secondary active:opacity-70' : 'opacity-40'}`}
             >
               <RotateCcw size={14} color="#4E5968" strokeWidth={2.2} />
@@ -204,7 +228,8 @@ function GenericCalcScreen({ def }: { def: CalcDef }) {
                             accessibilityRole="radio"
                             accessibilityState={{ selected: active }}
                             accessibilityLabel={opt.labelKo}
-                            className={`px-4 py-2 rounded-full border ${
+                            style={{ minHeight: TOUCH_TARGET.calc }}
+                            className={`px-4 justify-center rounded-full border ${
                               active
                                 ? 'bg-fg-primary border-fg-primary'
                                 : 'bg-white border-bg-tertiary active:bg-bg-secondary'
@@ -317,12 +342,13 @@ function GenericCalcScreen({ def }: { def: CalcDef }) {
         </ScrollView>
       </SafeAreaView>
 
-      {/* Sticky disclaimer */}
-      <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
-        <Text className="text-fg-tertiary text-2xs text-center leading-4">
-          교육·참고용 · 진료 판단은 의료진의 책임입니다
-        </Text>
-      </View>
+      {/* Sticky CTA — "메모에 저장" (B4) — pre-populates note when result exists */}
+      <StickyBottomCTA
+        label="메모에 저장"
+        icon={NotebookPen}
+        onPress={saveToNote}
+        accessibilityLabel="계산 결과를 메모에 저장"
+      />
     </View>
   );
 }

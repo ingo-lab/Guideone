@@ -1,0 +1,312 @@
+{
+  "guideline_id": "INT_H07",
+  "official_url": "https://www.hematology.org/education/clinicians/guidelines-and-quality-care/clinical-practice-guidelines/sickle-cell-disease-guidelines",
+  "fetched_at": "2026-05-01T07:41:31Z",
+  "html_status": "ok",
+  "subpages_followed": 4,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/education/clinicians/guidelines-quality/documents/ash-understanding-scd-infographic_2019.pdf",
+      "text": "Understanding SCD",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "ash-understanding-scd-infographic_2019.pdf",
+      "size_bytes": 5411929,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/vte/ash-vte-guidelines_snapshot-set-2023-updated.pdf",
+      "text": "SCD Guidelines Snapshot",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "ash-vte-guidelines_snapshot-set-2023-updated.pdf",
+      "size_bytes": 1798964,
+      "status": "downloaded"
+    },
+    {
+      "url": "http:///-/media/hematology/files/education/clinicians/guidelines-quality/documents/ash_scd-guideline-methodology-infographic_2019.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: URLError"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/guidelines-update-08_2023/ash-teaching-slide-setscdcpkdpdffinal71923-1.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "ash-teaching-slide-setscdcpkdpdffinal71923-1.pdf",
+      "size_bytes": 2560550,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/guidelines-update-08_2023/ash-teaching-slide-setscdtransfusionpdffinal71923-1.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "ash-teaching-slide-setscdtransfusionpdffinal71923-1.pdf",
+      "size_bytes": 2649433,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/ash-teaching-slide-setscdcerebropdffinal71923.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "ash-teaching-slide-setscdcerebropdffinal71923.pdf",
+      "size_bytes": 1771408,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/guidelines-update-08_2023/ash-teaching-slide-setscdpainpdffinal71923-1.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "ash-teaching-slide-setscdpainpdffinal71923-1.pdf",
+      "size_bytes": 3695424,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/guidelines-update-08_2023/ash-teaching-slide-setscdtransplantpdffinal71923-1.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "ash-teaching-slide-setscdtransplantpdffinal71923-1.pdf",
+      "size_bytes": 2152522,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/education/clinicians/guidelines-quality/documents/watermarked-pocket-guides/watermark-ash-scd-cpkd-pocket-guide.pdf",
+      "text": "Download PDF - not for distribution",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "watermark-ash-scd-cpkd-pocket-guide.pdf",
+      "size_bytes": 1654256,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/education/clinicians/guidelines-quality/documents/watermarked-pocket-guides/watermarked-ash-scd-transfusion-pocket-guide.pdf",
+      "text": "Download PDF - not for distribution",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "watermarked-ash-scd-transfusion-pocket-guide.pdf",
+      "size_bytes": 4705403,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/education/clinicians/guidelines-quality/documents/watermarked-pocket-guides/watermark-sickle-cell-chronic.pdf",
+      "text": "Download PDF - not for distribution",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "watermark-sickle-cell-chronic.pdf",
+      "size_bytes": 857844,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/education/clinicians/guidelines-quality/documents/watermarked-pocket-guides/watermark-sickle-cell-hydroxyurea.pdf",
+      "text": "Download PDF - not for distribution",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "watermark-sickle-cell-hydroxyurea.pdf",
+      "size_bytes": 888719,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/about/request-for-proposals--mixedmethods-guideline-impact-research-extended-deadline-1.pdf",
+      "text": "View Request",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.hematology.org/education/clinicians/guidelines-and-quality-care",
+      "from_leaf": false,
+      "filename": "request-for-proposals--mixedmethods-guideline-impact-research-extended-deadline-1.pdf",
+      "size_bytes": 205499,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/vte/2018ash_clinical_practice_guidelinesvte_snapshotanticoagulation.pdf",
+      "text": "",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.hematology.org/education/clinicians/guidelines-and-quality-care/clinical-practice-guidelines/venous-thromboembolism-guidelines/anticoagulation-therapy",
+      "from_leaf": false,
+      "filename": "2018ash_clinical_practice_guidelinesvte_snapshotanticoagulation.pdf",
+      "size_bytes": 216869,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/ash-vte-guidelines_snapshot_1pgr_anticoag.pdf",
+      "text": "Download the PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.hematology.org/education/clinicians/guidelines-and-quality-care/clinical-practice-guidelines/venous-thromboembolism-guidelines/anticoagulation-therapy",
+      "from_leaf": false,
+      "filename": "ash-vte-guidelines_snapshot_1pgr_anticoag.pdf",
+      "size_bytes": 245017,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/ash-vte-guidelines_snapshot-set-2023.pdf",
+      "text": "snapshot of the full VTE guidelines",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.hematology.org/education/clinicians/guidelines-and-quality-care/clinical-practice-guidelines/venous-thromboembolism-guidelines/anticoagulation-therapy",
+      "from_leaf": false,
+      "filename": "ash-vte-guidelines_snapshot-set-2023.pdf",
+      "size_bytes": 2050756,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://itunes.apple.com/us/app/ash-pocket-guides/id1055482799?mt=8",
+      "text": "iOS",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://www.hematology.org/education/clinicians/guidelines-and-quality-care/clinical-practice-guidelines/venous-thromboembolism-guidelines/anticoagulation-therapy",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://play.google.com/store/apps/details?id=org.hematology.pocketguides",
+      "text": "Android",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://www.hematology.org/education/clinicians/guidelines-and-quality-care/clinical-practice-guidelines/venous-thromboembolism-guidelines/anticoagulation-therapy",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "http://ashpocketguides.hematology.org/#/app/home",
+      "text": "the web",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": "https://www.hematology.org/education/clinicians/guidelines-and-quality-care/clinical-practice-guidelines/venous-thromboembolism-guidelines/anticoagulation-therapy",
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/education/clinicians/guidelines-quality/documents/watermarked-pocket-guides/watermark-ash-vte-anticoagulation-pocket-guide.pdf",
+      "text": "Download PDF - not for distribution",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.hematology.org/education/clinicians/guidelines-and-quality-care/clinical-practice-guidelines/venous-thromboembolism-guidelines/anticoagulation-therapy",
+      "from_leaf": false,
+      "filename": "watermark-ash-vte-anticoagulation-pocket-guide.pdf",
+      "size_bytes": 1499049,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/vte/ashslideset-optimalanticoagulation5-17.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.hematology.org/education/clinicians/guidelines-and-quality-care/clinical-practice-guidelines/venous-thromboembolism-guidelines/anticoagulation-therapy",
+      "from_leaf": false,
+      "filename": "ashslideset-optimalanticoagulation5-17.pdf",
+      "size_bytes": 620178,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/vte/ash-teaching-slide-setvteanticoagulationtherapypdffinal71923.pdf",
+      "text": "PDF",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.hematology.org/education/clinicians/guidelines-and-quality-care/clinical-practice-guidelines/venous-thromboembolism-guidelines/anticoagulation-therapy",
+      "from_leaf": false,
+      "filename": "ash-teaching-slide-setvteanticoagulationtherapypdffinal71923.pdf",
+      "size_bytes": 1543948,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/vte/2023_monitoring-23-12.pdf",
+      "text": "VTE Anticoagulation",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.hematology.org/education/clinicians/guidelines-and-quality-care/clinical-practice-guidelines/venous-thromboembolism-guidelines/anticoagulation-therapy",
+      "from_leaf": false,
+      "filename": "2023_monitoring-23-12.pdf",
+      "size_bytes": 1424012,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/2023_ash-cpg-pregnancy-brochure-0626.pdf",
+      "text": "Blood clots when you are pregnant or breastfeeding",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.hematology.org/education/clinicians/guidelines-and-quality-care/clinical-practice-guidelines/venous-thromboembolism-guidelines/anticoagulation-therapy",
+      "from_leaf": false,
+      "filename": "2023_ash-cpg-pregnancy-brochure-0626.pdf",
+      "size_bytes": 230749,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/2023_ash-cpg-hit-patient-brochure-0626.pdf",
+      "text": "Heparin-induced thrombocytopenia",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.hematology.org/education/clinicians/guidelines-and-quality-care/clinical-practice-guidelines/venous-thromboembolism-guidelines/anticoagulation-therapy",
+      "from_leaf": false,
+      "filename": "2023_ash-cpg-hit-patient-brochure-0626.pdf",
+      "size_bytes": 283352,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/2023_ash-cpg-prevention-brochure-0626.pdf",
+      "text": "Preventing a blood clot",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.hematology.org/education/clinicians/guidelines-and-quality-care/clinical-practice-guidelines/venous-thromboembolism-guidelines/anticoagulation-therapy",
+      "from_leaf": false,
+      "filename": "2023_ash-cpg-prevention-brochure-0626.pdf",
+      "size_bytes": 252441,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/2023_ash-cpg-testing-patient-brochure-0626.pdf",
+      "text": "Testing for blood clots",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.hematology.org/education/clinicians/guidelines-and-quality-care/clinical-practice-guidelines/venous-thromboembolism-guidelines/anticoagulation-therapy",
+      "from_leaf": false,
+      "filename": "2023_ash-cpg-testing-patient-brochure-0626.pdf",
+      "size_bytes": 306052,
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/2023_ash-cpg-monitoring-patient-brochure-0627b.pdf",
+      "text": "Things to know if you are taking a blood thinner to prevent blood clots",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": "https://www.hematology.org/education/clinicians/guidelines-and-quality-care/clinical-practice-guidelines/venous-thromboembolism-guidelines/anticoagulation-therapy",
+      "from_leaf": false,
+      "filename": "2023_ash-cpg-monitoring-patient-brochure-0627b.pdf",
+      "size_bytes": 251384,
+      "status": "downloaded"
+    }
+  ]
+}

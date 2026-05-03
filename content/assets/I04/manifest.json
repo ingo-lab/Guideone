@@ -1,0 +1,74 @@
+{
+  "guideline_id": "I04",
+  "official_url": "https://www.uti.or.kr/",
+  "fetched_at": "2026-05-01T07:18:54Z",
+  "html_status": "ok",
+  "subpages_followed": 4,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://www.uti.or.kr/include/pdf/simple-guid-2016.pdf",
+      "text": "단순요로감염가이드라인",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "simple-guid-2016.pdf",
+      "size_bytes": 3089963,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.uti.or.kr/include/pdf/KOREAN_STI_GUIDELINES_2023.pdf",
+      "text": "성매개감염진료지침2023",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "KOREAN_STI_GUIDELINES_2023.pdf",
+      "size_bytes": 2932543,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.uti.or.kr/include/pdf/KOREAN_STI_GUIDELINES_2016_SUMMARY.pdf",
+      "text": "요약본",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "KOREAN_STI_GUIDELINES_2016_SUMMARY.pdf",
+      "size_bytes": 11411197,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.uti.or.kr/include/pdf/antibiotic-use-2018.pdf",
+      "text": "요로 감염 항생제사용지침2018",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "antibiotic-use-2018.pdf",
+      "size_bytes": 2657855,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://www.uti.or.kr/include/pdf/guideline_220222.pdf",
+      "text": "배뇨관리 설명서2022",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "guideline_220222.pdf",
+      "size_bytes": 3394615,
+      "status": "already-cached"
+    },
+    {
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSdPtwSQ6pGNQSDN4bMa36NaoosZhIONYh0f9LH2rHYnduL_lw/viewform?usp=publish-editor",
+      "text": "",
+      "category": "drive",
+      "downloaded": false,
+      "from_subpage": "https://www.uti.or.kr/content/board/notice_view.php?id=1736705",
+      "from_leaf": false,
+      "status": "link-only"
+    }
+  ]
+}

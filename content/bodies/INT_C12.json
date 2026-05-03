@@ -1,0 +1,32 @@
+{
+  "_status": "stub-auto",
+  "_comment": "Round 32 — Tier 3 link-only stub. 학회 페이지가 임베드를 차단하거나 공식 링크가 없어 외부 페이지로만 안내합니다.",
+  "_generated_at": "2026-05-02",
+  "tier": 3,
+  "is_embed": false,
+  "title_ko": "만성 관상동맥질환 — 2023 AHA/ACC Chronic Coronary Disease Guideline",
+  "title_en": "2023 AHA/ACC Chronic Coronary Disease Guideline",
+  "publisher": "American Heart Association / American College of Cardiology",
+  "version": "2023",
+  "sections": [
+    {
+      "heading": "한 줄 요약",
+      "level": 2,
+      "paragraphs": [
+        "American Heart Association / American College of Cardiology · 2023 · 2023",
+        "2023 AHA/ACC Chronic Coronary Disease Guideline"
+      ]
+    },
+    {
+      "heading": "외부 링크에서 열람",
+      "level": 2,
+      "paragraphs": [
+        "이 가이드라인은 학회 공식 페이지에서 직접 열람하세요.",
+        "(학회 사이트가 인앱 임베드를 차단해 외부 브라우저로 안내합니다.)"
+      ]
+    }
+  ],
+  "references_external": [
+    "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001168"
+  ]
+}

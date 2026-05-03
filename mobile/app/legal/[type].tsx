@@ -1,51 +1,254 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { ChevronLeft } from 'lucide-react-native';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { ChevronLeft, Search, X } from 'lucide-react-native';
+import { useMemo, useState } from 'react';
+import {
+  Linking,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-const CONTENT: Record<string, { title: string; updated: string; body: string[] }> = {
-  privacy: {
-    title: 'Privacy Policy',
-    updated: '2026-04-26',
-    body: [
-      'GuideOne 은 한국 PIPA 기준에 따라 사용자 정보를 처리합니다.',
-      '수집 항목: 이메일, segment(본과생/인턴/전공의/연구자), 사용 history (즐겨찾기·검색).',
-      '보관 기간: 계정 유지 동안. 탈퇴 시 30일 grace 후 영구 삭제.',
-      '제3자 제공: 없음. 학회·의국과 통계·anonymized 결과만 공유 가능 (사전 옵트인 시).',
-      '14세 미만 가입 불가.',
-      '본 정책의 정식 버전은 변호사 자문 후 시험 종료 시점 (2026-05) 에 v1 으로 갱신됩니다.',
-    ],
-  },
-  terms: {
-    title: 'Terms of Service',
-    updated: '2026-04-26',
-    body: [
-      'GuideOne 은 학회 가이드라인을 인용·요약하는 교육·참고 도구입니다.',
-      '본 앱은 의료기기가 아니며 진단·치료 결정 도구가 아닙니다.',
-      '모든 임상 판단은 자격 있는 의료진의 책임입니다.',
-      '본 앱의 콘텐츠는 학회·정부 고시의 인용·요약으로, 출시 전 의학 reviewer 사인오프를 거칩니다.',
-      '사용자가 입력한 환자 정보는 자동 익명화되나, 가능하면 식별 정보 입력은 권장하지 않습니다.',
-      '서비스 가용성 99.5% 목표. SLA 별도 합의 시 변경 가능.',
-    ],
-  },
-  disclaimer: {
-    title: '의료 면책',
-    updated: '2026-04-26',
-    body: [
-      '본 앱은 학회 가이드라인을 인용·요약하는 교육·참고 도구입니다.',
-      '본 앱은 의료기기가 아닙니다. 진단·치료를 직접 권고하지 않습니다.',
-      '모든 임상 판단은 환자를 직접 진료하는 의료진의 책임입니다.',
-      '가이드라인은 자주 개정됩니다. 카드 하단의 검수일을 항상 확인하세요.',
-      '보험 정보는 참고용이며, 정확한 처리는 원무과 또는 건강보험심사평가원 (HIRA) 에 확인이 필요합니다.',
-      '약 용량·금기·상호작용은 처방 전 약전·DUR 시스템에서 별도 확인이 필요합니다.',
-    ],
-  },
-};
+import { LEGAL_DOCS, type LegalKey } from '../../src/legal/content';
+import { parseMarkdown, plainText, type Block, type InlineSpan } from '../../src/legal/markdown';
+
+const isLegalKey = (s: string | undefined): s is LegalKey =>
+  s === 'privacy' || s === 'terms' || s === 'disclaimer';
+
+function highlight(text: string, query: string) {
+  if (!query) return <Text>{text}</Text>;
+  const q = query.toLowerCase();
+  const segments: { text: string; hit: boolean }[] = [];
+  let i = 0;
+  const lower = text.toLowerCase();
+  while (i < text.length) {
+    const idx = lower.indexOf(q, i);
+    if (idx === -1) {
+      segments.push({ text: text.slice(i), hit: false });
+      break;
+    }
+    if (idx > i) segments.push({ text: text.slice(i, idx), hit: false });
+    segments.push({ text: text.slice(idx, idx + query.length), hit: true });
+    i = idx + query.length;
+  }
+  return (
+    <Text>
+      {segments.map((s, k) =>
+        s.hit ? (
+          <Text key={k} className="bg-yellow-200 text-fg-primary">
+            {s.text}
+          </Text>
+        ) : (
+          <Text key={k}>{s.text}</Text>
+        ),
+      )}
+    </Text>
+  );
+}
+
+function Spans({ spans, query }: { spans: InlineSpan[]; query: string }) {
+  return (
+    <>
+      {spans.map((s, i) => {
+        if (s.type === 'bold') {
+          return (
+            <Text key={i} className="font-bold">
+              {highlight(s.text, query)}
+            </Text>
+          );
+        }
+        if (s.type === 'code') {
+          return (
+            <Text key={i} className="font-mono text-xs bg-bg-tertiary px-1 rounded">
+              {s.text}
+            </Text>
+          );
+        }
+        if (s.type === 'link') {
+          return (
+            <Text
+              key={i}
+              className="text-brand-600 underline"
+              onPress={() => Linking.openURL(s.href).catch(() => null)}
+            >
+              {highlight(s.text, query)}
+            </Text>
+          );
+        }
+        return <Text key={i}>{highlight(s.text, query)}</Text>;
+      })}
+    </>
+  );
+}
+
+function BlockView({ block, query }: { block: Block; query: string }) {
+  switch (block.type) {
+    case 'h1':
+      return null; // title rendered separately
+    case 'h2':
+      return (
+        <Text className="text-fg-primary text-lg font-extrabold mt-7 mb-2">
+          {highlight(block.text, query)}
+        </Text>
+      );
+    case 'h3':
+      return (
+        <Text className="text-fg-primary text-base font-bold mt-5 mb-1.5">
+          {highlight(block.text, query)}
+        </Text>
+      );
+    case 'p':
+      return (
+        <Text className="text-fg-primary text-sm leading-6 mt-2">
+          <Spans spans={block.spans} query={query} />
+        </Text>
+      );
+    case 'blockquote':
+      return (
+        <View className="mt-3 mb-2 pl-3 border-l-4 border-brand-200 bg-brand-50/40 py-2 pr-3 rounded-r">
+          <Text className="text-fg-secondary text-sm leading-6">
+            <Spans spans={block.spans} query={query} />
+          </Text>
+        </View>
+      );
+    case 'ul':
+      return (
+        <View className="mt-2">
+          {block.items.map((item, i) => (
+            <View key={i} className="flex-row mt-1">
+              <Text className="text-fg-secondary text-sm leading-6 w-4">•</Text>
+              <Text className="text-fg-primary text-sm leading-6 flex-1">
+                <Spans spans={item} query={query} />
+              </Text>
+            </View>
+          ))}
+        </View>
+      );
+    case 'ol':
+      return (
+        <View className="mt-2">
+          {block.items.map((item, i) => (
+            <View key={i} className="flex-row mt-1">
+              <Text className="text-fg-secondary text-sm leading-6 w-6">{i + 1}.</Text>
+              <Text className="text-fg-primary text-sm leading-6 flex-1">
+                <Spans spans={item} query={query} />
+              </Text>
+            </View>
+          ))}
+        </View>
+      );
+    case 'table':
+      return (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mt-3">
+          <View className="border border-bg-tertiary rounded-lg">
+            <View className="flex-row bg-bg-secondary">
+              {block.header.map((c, i) => (
+                <View
+                  key={i}
+                  className="px-3 py-2 border-r border-bg-tertiary min-w-[120px]"
+                  style={{ minWidth: 140 }}
+                >
+                  <Text className="text-fg-primary text-xs font-bold">
+                    {highlight(c, query)}
+                  </Text>
+                </View>
+              ))}
+            </View>
+            {block.rows.map((row, ri) => (
+              <View key={ri} className="flex-row border-t border-bg-tertiary">
+                {row.map((c, ci) => (
+                  <View
+                    key={ci}
+                    className="px-3 py-2 border-r border-bg-tertiary"
+                    style={{ minWidth: 140 }}
+                  >
+                    <Text className="text-fg-primary text-xs leading-5">
+                      {highlight(c, query)}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+            ))}
+          </View>
+        </ScrollView>
+      );
+    case 'hr':
+      return <View className="h-px bg-bg-tertiary my-5" />;
+    default:
+      return null;
+  }
+}
+
+function blockMatchesQuery(block: Block, q: string): boolean {
+  if (!q) return true;
+  const ql = q.toLowerCase();
+  const test = (s: string) => s.toLowerCase().includes(ql);
+  switch (block.type) {
+    case 'h1':
+    case 'h2':
+    case 'h3':
+      return test(block.text);
+    case 'p':
+    case 'blockquote':
+      return test(plainText(block.spans));
+    case 'ul':
+    case 'ol':
+      return block.items.some((it) => test(plainText(it)));
+    case 'table':
+      return (
+        block.header.some(test) || block.rows.some((r) => r.some(test))
+      );
+    default:
+      return false;
+  }
+}
 
 export default function LegalScreen() {
   const router = useRouter();
   const { type } = useLocalSearchParams<{ type: string }>();
-  const data = CONTENT[type] ?? CONTENT.disclaimer;
+  const key: LegalKey = isLegalKey(type) ? type : 'disclaimer';
+  const doc = LEGAL_DOCS[key];
+
+  const blocks = useMemo(() => parseMarkdown(doc.markdown), [doc.markdown]);
+  const [query, setQuery] = useState('');
+  const [progress, setProgress] = useState(0);
+
+  // Filter to sections that match query (keep section headings + their following blocks visible).
+  const visibleBlocks = useMemo(() => {
+    if (!query.trim()) return blocks;
+    const q = query.trim();
+    // Determine which H2-bounded sections contain a match.
+    type Section = { headerIdx: number; blockIdxs: number[]; matches: boolean };
+    const sections: Section[] = [];
+    let cur: Section | null = null;
+    blocks.forEach((b, idx) => {
+      if (b.type === 'h2') {
+        cur = { headerIdx: idx, blockIdxs: [idx], matches: blockMatchesQuery(b, q) };
+        sections.push(cur);
+      } else {
+        if (!cur) {
+          cur = { headerIdx: -1, blockIdxs: [], matches: false };
+          sections.push(cur);
+        }
+        cur.blockIdxs.push(idx);
+        if (blockMatchesQuery(b, q)) cur.matches = true;
+      }
+    });
+    const keep = new Set<number>();
+    sections.filter((s) => s.matches).forEach((s) => s.blockIdxs.forEach((i) => keep.add(i)));
+    return blocks.filter((_, i) => keep.has(i));
+  }, [blocks, query]);
+
+  const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
+    const max = Math.max(1, contentSize.height - layoutMeasurement.height);
+    const p = Math.min(1, Math.max(0, contentOffset.y / max));
+    setProgress(p);
+  };
 
   return (
     <View className="flex-1 bg-bg-primary">
@@ -57,37 +260,76 @@ export default function LegalScreen() {
         }}
       />
       <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
-        <ScrollView contentContainerClassName="pb-24" showsVerticalScrollIndicator={false}>
-          {/* Header */}
-          <View className="flex-row items-center px-2 pt-1 pb-3">
-            <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
-              <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
-            </Pressable>
-          </View>
+        {/* Progress bar */}
+        <View className="h-0.5 bg-bg-tertiary">
+          <View
+            className="h-full bg-brand-500"
+            style={{ width: `${Math.round(progress * 100)}%` }}
+          />
+        </View>
 
-          {/* Title */}
+        {/* Header */}
+        <View className="flex-row items-center px-2 pt-1 pb-2">
+          <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
+            <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
+          </Pressable>
+          <Text className="flex-1 text-center text-fg-primary text-sm font-bold pr-12">
+            {doc.title}
+          </Text>
+        </View>
+
+        {/* Search */}
+        <View className="mx-5 mb-3 flex-row items-center bg-bg-secondary rounded-xl px-3 py-2">
+          <Search size={16} color="#8B95A1" strokeWidth={2.4} />
+          <TextInput
+            value={query}
+            onChangeText={setQuery}
+            placeholder="문서 내 검색"
+            placeholderTextColor="#8B95A1"
+            className="flex-1 ml-2 text-fg-primary text-sm"
+            autoCapitalize="none"
+            autoCorrect={false}
+          />
+          {query.length > 0 && (
+            <Pressable onPress={() => setQuery('')} hitSlop={8}>
+              <X size={16} color="#8B95A1" strokeWidth={2.4} />
+            </Pressable>
+          )}
+        </View>
+
+        <ScrollView
+          contentContainerClassName="pb-24"
+          showsVerticalScrollIndicator={false}
+          onScroll={onScroll}
+          scrollEventThrottle={32}
+        >
+          {/* Title block */}
           <View className="px-5">
             <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase">
               약관 · 면책
             </Text>
             <Text className="text-fg-primary text-3xl font-extrabold tracking-tight mt-1.5">
-              {data.title}
+              {doc.title}
             </Text>
             <Text className="text-fg-tertiary text-xs mt-2">
-              마지막 개정 {data.updated}
+              {doc.effective ? `시행일 ${doc.effective} · ` : ''}최종 개정 {doc.updated || '-'}
             </Text>
           </View>
 
           {/* Body */}
-          <View className="mt-7 mx-5 bg-white border border-bg-tertiary rounded-2xl p-5 shadow-sm">
-            {data.body.map((para, i) => (
-              <View key={i} className={i > 0 ? 'mt-4 pt-4 border-t border-bg-tertiary' : ''}>
-                <Text className="text-fg-primary text-sm leading-6">
-                  {para}
-                </Text>
-              </View>
-            ))}
+          <View className="mt-5 mx-5 bg-white border border-bg-tertiary rounded-2xl px-5 py-4 shadow-sm">
+            {visibleBlocks.length === 0 ? (
+              <Text className="text-fg-tertiary text-sm py-8 text-center">
+                "{query}"에 해당하는 결과가 없습니다.
+              </Text>
+            ) : (
+              visibleBlocks.map((b, i) => <BlockView key={i} block={b} query={query} />)
+            )}
           </View>
+
+          <Text className="text-fg-tertiary text-2xs text-center mt-6 px-5 leading-4">
+            본 문서의 영문 번역본과 한국어 본 사이에 해석상 차이가 있는 경우 한국어 본이 우선합니다.
+          </Text>
         </ScrollView>
       </SafeAreaView>
 

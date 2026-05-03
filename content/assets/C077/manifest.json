@@ -1,0 +1,30 @@
+{
+  "guideline_id": "C077",
+  "official_url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/statin-use-in-adults-preventive-medication",
+  "fetched_at": "2026-05-02T23:20:42Z",
+  "html_status": "ok",
+  "wayback_used": false,
+  "wayback_url": null,
+  "items": [
+    {
+      "url": "https://sites.jamanetwork.com/spanish-patient-pages/2022/hoja-para-el-paciente-de-jama-220823.pdf",
+      "filename": "hoja-para-el-paciente-de-jama-220823.pdf",
+      "size_bytes": 92570,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "Estatinas para la prevencion de la enfermedad cardiovascular"
+    },
+    {
+      "url": "https://www.cdc.gov/nchs/data/hus/2019/007-508.pdf",
+      "filename": "007-508.pdf",
+      "size_bytes": 92516,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "https://www.cdc.gov/nchs/data/hus/2019/007-508.pdf"
+    }
+  ]
+}

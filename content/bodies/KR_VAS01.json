@@ -1,0 +1,34 @@
+{
+  "_status": "stub-auto",
+  "_comment": "Round 32 — Tier 2 iframe-embed stub. 본문은 학회 공식 페이지에 임베드되어 표시됩니다. 모바일 reader 가 embed_url 을 iframe 으로 렌더합니다 (web). native 는 외부 브라우저 fallback.",
+  "_generated_at": "2026-05-02",
+  "tier": 2,
+  "is_embed": true,
+  "embed_url": "https://www.guideline.or.kr/guide/view.php?number=1154&cate=A",
+  "title_ko": "복부대동맥류 임상진료지침",
+  "title_en": "Abdominal Aortic Aneurysm CPG",
+  "publisher": "대한혈관외과학회",
+  "version": "v1",
+  "sections": [
+    {
+      "heading": "한 줄 요약",
+      "level": 2,
+      "paragraphs": [
+        "대한혈관외과학회 · 2024 · v1",
+        "Abdominal Aortic Aneurysm CPG",
+        "키워드: Abdominal, Aortic, Aneurysm, CPG, 동맥류, 대동맥, 대동맥질환"
+      ]
+    },
+    {
+      "heading": "본문 임베드",
+      "level": 2,
+      "paragraphs": [
+        "본문은 학회 공식 페이지에서 임베드되어 표시됩니다.",
+        "임베드가 차단되면 아래 '외부에서 열기' 버튼으로 새 창에서 보세요."
+      ]
+    }
+  ],
+  "references_external": [
+    "https://www.guideline.or.kr/guide/view.php?number=1154&cate=A"
+  ]
+}

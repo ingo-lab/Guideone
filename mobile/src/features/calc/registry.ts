@@ -2,18 +2,20 @@ import { BMI_DEF } from './bmi';
 import { BSA_MOSTELLER_DEF } from './bsaMosteller';
 import { EGFR_CKD_EPI_DEF } from './egfrCkdEpi';
 import { EXTRA_DEFS } from './extras';
+import { EXTRA_DEFS_2 } from './extras2';
+import { EXTRA_DEFS_3 } from './extras3';
+import { EXTRA_DEFS_4 } from './extras4';
 import type { CalcDef } from './types';
 
 /**
- * All known formula calculators. Adding a new calculator = drop a CalcDef
- * file + add it here. Round 14 expanded the registry from 3 to 13 by
- * including a batch of bread-and-butter clinical calculators (electrolytes,
- * pulm, hepatology, drug-dosing renal, neuro, peds, body composition).
+ * All known formula calculators.
+ * Round 14: 3 → 13. Round 25: +14 = 27. Round 34: +18 = 45 total.
+ * Round 41: +18 = 63 total (NIHSS, SOFA, APACHE II, GRACE, ICH, etc.).
  */
 const BASE: CalcDef[] = [BSA_MOSTELLER_DEF, BMI_DEF, EGFR_CKD_EPI_DEF];
 
 export const CALC_REGISTRY: Record<string, CalcDef> = Object.fromEntries(
-  [...BASE, ...EXTRA_DEFS].map((def) => [def.code, def]),
+  [...BASE, ...EXTRA_DEFS, ...EXTRA_DEFS_2, ...EXTRA_DEFS_3, ...EXTRA_DEFS_4].map((def) => [def.code, def]),
 );
 
 export function getCalc(code: string): CalcDef | null {
@@ -22,11 +24,6 @@ export function getCalc(code: string): CalcDef | null {
 
 export const ALL_CALC_DEFS: CalcDef[] = Object.values(CALC_REGISTRY);
 
-/**
- * Calc codes grouped by category for the /calc index screen. The order here
- * is the order rendered in the UI — most-used first (drug dosing) so first
- * scroll lands on calculators a PGY-1 reaches for daily.
- */
 export interface CalcCategoryGroup {
   key: string;
   labelKo: string;
@@ -34,11 +31,15 @@ export interface CalcCategoryGroup {
 }
 
 export const CALC_GROUPS: CalcCategoryGroup[] = [
+  { key: 'er', labelKo: '응급·중환자 (Triage)', codes: ['mews', 'shock_index', 'curb_65', 'crb_65', 'psi_class', 'wells_pe', 'geneva_pe', 'perc', 'wells_dvt', 'alvarado', 'centor', 'ottawa_ankle', 'nexus_cspine', 'pecarn_head_under2'] },
+  { key: 'cardiology', labelKo: '순환기', codes: ['cha2ds2_vasc', 'has_bled', 'heart_score', 'timi_nstemi', 'grace', 'rcri', 'sgarbossa', 'qtc_bazett', 'map_calc'] },
+  { key: 'nephrology', labelKo: '신장', codes: ['egfr-ckd-epi', 'crcl_cg', 'fena', 'feurea', 'bun_cr_ratio'] },
+  { key: 'electrolytes', labelKo: '전해질', codes: ['anion_gap', 'corrected_na', 'corrected_na_hyperglycemia', 'corrected_ca', 'fwd', 'serum_osm', 'osmolar_gap'] },
+  { key: 'pulmonary', labelKo: '호흡', codes: ['a_a_gradient', 'fev1_pred'] },
+  { key: 'hepatology', labelKo: '간/소화기', codes: ['meld_na', 'child_pugh', 'maddrey_df', 'ranson', 'glasgow_imrie', 'glasgow_blatchford'] },
+  { key: 'neurology', labelKo: '신경', codes: ['gcs', 'nihss', 'ich_score', 'abcd2'] },
+  { key: 'critical_care', labelKo: '중환자', codes: ['news2', 'sofa', 'apache_ii', 'cam_icu', 'caprini', 'padua', 'parkland'] },
+  { key: 'pediatrics', labelKo: '소아·수액', codes: ['apgar', 'holliday_segar', 'maint_fluid_421', 'ped_weight_age'] },
   { key: 'drug_dosing', labelKo: '약물·공식', codes: ['bsa-mosteller', 'bmi', 'ibw_devine'] },
-  { key: 'nephrology', labelKo: '신장', codes: ['egfr-ckd-epi', 'crcl_cg'] },
-  { key: 'electrolytes', labelKo: '전해질', codes: ['anion_gap', 'corrected_na', 'fwd'] },
-  { key: 'pulmonary', labelKo: '호흡', codes: ['a_a_gradient'] },
-  { key: 'hepatology', labelKo: '간', codes: ['meld_na', 'child_pugh'] },
-  { key: 'neurology', labelKo: '신경', codes: ['gcs'] },
-  { key: 'pediatrics', labelKo: '소아·수액', codes: ['holliday_segar'] },
+  { key: 'anesthesia', labelKo: '마취', codes: ['asa_status', 'stop_bang'] },
 ];

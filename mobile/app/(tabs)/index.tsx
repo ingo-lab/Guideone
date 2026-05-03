@@ -16,8 +16,15 @@ import { useMemo } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { GUIDELINE_UPDATES } from '@/data/guidelineUpdates';
+import { t } from '@/i18n/strings';
 import { API_URL } from '@/lib/api';
 import { useBackendHealth } from '@/lib/useBackendHealth';
+import { useResponsive } from '@/lib/useResponsive';
+import { useAuthStore } from '@/stores/auth';
+import { useNotificationsStore } from '@/stores/notifications';
+import { useSettingsStore } from '@/stores/settings';
+import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 
 /**
  * Toss/배민 스타일 GuideOne Home
@@ -33,21 +40,45 @@ import { useBackendHealth } from '@/lib/useBackendHealth';
 
 // 시간대 인지 인사말
 function useGreeting() {
+  const lang = useSettingsStore((s) => s.lang);
   return useMemo(() => {
     const h = new Date().getHours();
-    if (h >= 23 || h < 6) return { hello: '당직 잘 보내고 계세요?', sub: '흉통부터 빠르게 볼까요?' };
-    if (h < 12) return { hello: '오늘도 좋은 진료 되세요', sub: '오늘 18개 카드가 새로 검수됐어요.' };
-    if (h < 18) return { hello: '오후에도 화이팅이에요', sub: '잠깐 본 카드 마저 살펴볼까요?' };
-    return { hello: '오늘 하루 수고 많으셨어요', sub: '내일 회진 전에 짧게 정리하실래요?' };
-  }, []);
+    if (h >= 23 || h < 6) return { hello: t(lang, 'home.greeting.night'), sub: '' };
+    if (h < 12) return { hello: t(lang, 'home.greeting.morning'), sub: '' };
+    if (h < 18) return { hello: t(lang, 'home.greeting.afternoon'), sub: '' };
+    return { hello: t(lang, 'home.greeting.evening'), sub: '' };
+  }, [lang]);
 }
 
-const QUICK_ACTIONS = [
-  { emoji: '🩺', label: '증상으로', sub: '검색어 입력', href: '/search' },
-  { emoji: '💊', label: '약 + 보험', sub: 'EDI·KDC', href: '/search?docType=insurance' },
-  { emoji: '📊', label: '점수 계산', sub: 'Wells·qSOFA', href: '/scores' },
-  { emoji: '🩻', label: '분과별 가이드라인', sub: '25개 catalog', href: '/(tabs)/guidelines' },
-] as const;
+// Round 44 — segment-aware quick actions. Student/intern get 학습/준비 우선,
+// resident/fellow는 specialty 가이드라인 + 보험 우선, attending은 알림+연구.
+// Round 44: 'symptom' action added — routes to /match/symptom for section-level matching.
+function quickActionsForSegment(segment: string | undefined, lang: 'ko' | 'en') {
+  const COMMON = {
+    search: { emoji: '🩺', label: t(lang, 'qa.search'), sub: t(lang, 'qa.search.sub'), href: '/search' },
+    insurance: { emoji: '💊', label: t(lang, 'qa.insurance'), sub: 'EDI·KDC', href: '/(tabs)/insurance' },
+    calc: { emoji: '🧮', label: t(lang, 'qa.calc'), sub: '27+ scores', href: '/calc' },
+    prepare: { emoji: '🎓', label: t(lang, 'qa.prepare'), sub: lang === 'en' ? 'Suggestions' : '제안 모음', href: '/prepare' },
+    notes: { emoji: '📝', label: t(lang, 'qa.notes'), sub: lang === 'en' ? 'Local journal' : '내 환자 기록', href: '/(tabs)/notes' },
+    community: { emoji: '👥', label: t(lang, 'qa.community'), sub: lang === 'en' ? 'By hospital' : '병원별 팁', href: '/(tabs)/community' },
+    research: { emoji: '🔬', label: t(lang, 'qa.research'), sub: 'PubMed·IF', href: '/research' },
+    updates: { emoji: '🔔', label: t(lang, 'qa.updates'), sub: lang === 'en' ? 'Society updates' : '학회별 변경', href: '/updates' },
+    learn: { emoji: '📚', label: t(lang, 'qa.learn'), sub: 'Flashcard', href: '/(tabs)/learn' },
+    guidelines: { emoji: '📖', label: t(lang, 'qa.guidelines'), sub: lang === 'en' ? 'Related' : '관련 가이드', href: '/(tabs)/guidelines' },
+    symptom: { emoji: '🔎', label: lang === 'en' ? 'Symptom Search' : '증상으로 검색', sub: lang === 'en' ? 'Section match' : '가이드라인 섹션', href: '/match/symptom' },
+  } as const;
+  if (segment === 'student') {
+    return [COMMON.search, COMMON.symptom, COMMON.learn, COMMON.calc, COMMON.notes, COMMON.community];
+  }
+  if (segment === 'intern') {
+    return [COMMON.search, COMMON.symptom, COMMON.calc, COMMON.notes, COMMON.community, COMMON.insurance];
+  }
+  if (segment === 'attending' || segment === 'fellow' || segment === 'researcher') {
+    return [COMMON.search, COMMON.symptom, COMMON.guidelines, COMMON.research, COMMON.notes, COMMON.community];
+  }
+  // r1/r2/r3/r4 default — specialty 가이드라인 + 보험 + 메모
+  return [COMMON.search, COMMON.symptom, COMMON.guidelines, COMMON.insurance, COMMON.notes, COMMON.community];
+}
 
 const PEER_TRENDING = [
   { rank: 1, title: 'STEMI 재관류 결정', count: 142, society: 'ESC 2023', tag: 'Class I' },
@@ -60,6 +91,12 @@ export default function HomeScreen() {
   const router = useRouter();
   const { hello, sub } = useGreeting();
   const health = useBackendHealth();
+  const unreadUpdates = useNotificationsStore((s) => s.unreadCount(GUIDELINE_UPDATES));
+  const segment = useAuthStore((s) => s.user?.segment);
+  const lang = useSettingsStore((s) => s.lang);
+  const QUICK_ACTIONS = useMemo(() => quickActionsForSegment(segment, lang), [segment, lang]);
+  const { isTablet, isWide, columns } = useResponsive();
+  const headingClass = isWide ? 'text-4xl' : isTablet ? 'text-3xl' : 'text-3xl';
 
   function showBackendDetails() {
     const lines = [
@@ -94,6 +131,7 @@ export default function HomeScreen() {
   return (
     <View className="flex-1 bg-bg-primary">
       <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+        <ResponsiveContainer>
         <ScrollView
           contentContainerClassName="pb-24"
           showsVerticalScrollIndicator={false}
@@ -110,16 +148,27 @@ export default function HomeScreen() {
               </Text>
             </Pressable>
             <Pressable
-              onPress={() => router.push('/(tabs)/profile')}
-              className="active:opacity-60"
+              onPress={() => router.push('/updates' as never)}
+              className="active:opacity-60 p-1 -m-1"
+              accessibilityRole="button"
+              accessibilityLabel={`개정 알림${unreadUpdates > 0 ? `, ${unreadUpdates}건 읽지 않음` : ''}`}
             >
-              <Bell size={22} color="#4E5968" strokeWidth={1.8} />
+              <View>
+                <Bell size={22} color="#4E5968" strokeWidth={1.8} />
+                {unreadUpdates > 0 ? (
+                  <View className="absolute -right-1 -top-1 min-w-[16px] h-[16px] px-1 rounded-full bg-rose-500 items-center justify-center">
+                    <Text className="text-white text-[10px] font-extrabold tabular-nums leading-[16px]">
+                      {unreadUpdates > 9 ? '9+' : unreadUpdates}
+                    </Text>
+                  </View>
+                ) : null}
+              </View>
             </Pressable>
           </View>
 
           {/* Greeting */}
           <View className="px-5 pt-6 pb-2">
-            <Text className="text-fg-primary text-3xl font-extrabold tracking-tight">
+            <Text className={`text-fg-primary ${headingClass} font-extrabold tracking-tight`}>
               안녕하세요, Darren님
             </Text>
             <Text className="text-fg-secondary text-base mt-1.5">
@@ -140,18 +189,28 @@ export default function HomeScreen() {
             </Pressable>
           </Link>
 
-          {/* Quick actions */}
+          {/* Quick actions — tablet+: all 6 in one row; mobile: 3-per-row wrap */}
           <View className="mt-8 px-5">
             <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
               빠른 진입
             </Text>
-            <View className="flex-row gap-3">
+            <View
+              className="flex-row flex-wrap gap-2.5"
+              style={isTablet || isWide ? { flexWrap: 'nowrap' } : undefined}
+            >
               {QUICK_ACTIONS.map((q) => (
                 <Link key={q.label} href={q.href as any} asChild>
-                  <Pressable className="flex-1 bg-white border border-bg-tertiary rounded-2xl py-4 px-2 items-center active:bg-bg-secondary shadow-sm">
-                    <Text className="text-3xl mb-1.5">{q.emoji}</Text>
-                    <Text className="text-fg-primary text-xs font-bold">{q.label}</Text>
-                    <Text className="text-fg-tertiary text-2xs mt-0.5">{q.sub}</Text>
+                  <Pressable
+                    className="bg-white border border-bg-tertiary rounded-2xl py-3.5 px-2 items-center active:bg-bg-secondary shadow-sm"
+                    style={
+                      isTablet || isWide
+                        ? { flex: 1, minWidth: 0 }
+                        : { flexBasis: '31%', flexGrow: 1 }
+                    }
+                  >
+                    <Text className="text-2xl mb-1">{q.emoji}</Text>
+                    <Text className="text-fg-primary text-xs font-bold" numberOfLines={1}>{q.label}</Text>
+                    <Text className="text-fg-tertiary text-2xs mt-0.5" numberOfLines={1}>{q.sub}</Text>
                   </Pressable>
                 </Link>
               ))}
@@ -203,95 +262,101 @@ export default function HomeScreen() {
             </Link>
           </View>
 
-          {/* Clinical calculators — featured 3 + 전체 보기 (Round 13/14) */}
-          <View className="mt-8 px-5">
-            <View className="flex-row items-center justify-between mb-3">
-              <View className="flex-row items-center">
-                <Calculator size={14} color="#7A8497" strokeWidth={2} />
-                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                  임상 계산기
-                </Text>
-              </View>
-              <Pressable
-                onPress={() => router.push('/calc')}
-                accessibilityRole="link"
-                className="active:opacity-60 flex-row items-center"
-              >
-                <Text className="text-accent-600 text-2xs font-bold">전체 13개</Text>
-                <ChevronRight size={12} color="#059669" strokeWidth={2.6} />
-              </Pressable>
-            </View>
-            <View className="flex-row gap-2">
-              {[
-                { code: 'bsa-mosteller', emoji: '🧮', label: 'BSA', sub: 'Mosteller', Icon: Ruler },
-                { code: 'crcl_cg', emoji: '💊', label: 'CrCl', sub: 'Cockcroft-Gault', Icon: Activity },
-                { code: 'meld_na', emoji: '🩸', label: 'MELD-Na', sub: '간이식 우선순위', Icon: Scale },
-              ].map((c) => (
+          {/* Clinical calculators — 3 tiles; on tablet+ pair with peer-trending in a 2-col layout */}
+          <View
+            className="mt-8 px-5"
+            style={isTablet || isWide ? { flexDirection: 'row', gap: 16, alignItems: 'flex-start' } : undefined}
+          >
+            {/* Calc tiles */}
+            <View style={isTablet || isWide ? { flex: 1 } : undefined}>
+              <View className="flex-row items-center justify-between mb-3">
+                <View className="flex-row items-center">
+                  <Calculator size={14} color="#7A8497" strokeWidth={2} />
+                  <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                    임상 계산기
+                  </Text>
+                </View>
                 <Pressable
-                  key={c.code}
-                  onPress={() => router.push(`/calc/${c.code}`)}
-                  accessibilityRole="button"
-                  accessibilityLabel={`${c.label} 계산기, ${c.sub}`}
-                  className="flex-1 bg-white border border-bg-tertiary rounded-2xl p-4 active:bg-bg-secondary shadow-sm"
+                  onPress={() => router.push('/calc')}
+                  accessibilityRole="link"
+                  className="active:opacity-60 flex-row items-center"
                 >
-                  <View className="flex-row items-center justify-between mb-2">
-                    <Text className="text-2xl">{c.emoji}</Text>
-                    <c.Icon size={14} color="#8B95A1" strokeWidth={2.2} />
-                  </View>
-                  <Text className="text-fg-primary text-base font-extrabold tracking-tight">
-                    {c.label}
-                  </Text>
-                  <Text className="text-fg-tertiary text-2xs mt-0.5" numberOfLines={1}>
-                    {c.sub}
-                  </Text>
+                  <Text className="text-accent-600 text-2xs font-bold">전체 13개</Text>
+                  <ChevronRight size={12} color="#059669" strokeWidth={2.6} />
                 </Pressable>
-              ))}
-            </View>
-          </View>
-
-          {/* Peer trending */}
-          <View className="mt-8 px-5">
-            <View className="flex-row items-center justify-between mb-3">
-              <View className="flex-row items-center">
-                <Sparkles size={14} color="#7A8497" strokeWidth={2} />
-                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                  이번 주 인턴이 많이 본
-                </Text>
               </View>
-              <Pressable className="active:opacity-60">
-                <Text className="text-accent-600 text-2xs font-bold">더보기</Text>
-              </Pressable>
+              <View className="flex-row gap-2">
+                {[
+                  { code: 'bsa-mosteller', emoji: '🧮', label: 'BSA', sub: 'Mosteller', Icon: Ruler },
+                  { code: 'crcl_cg', emoji: '💊', label: 'CrCl', sub: 'Cockcroft-Gault', Icon: Activity },
+                  { code: 'meld_na', emoji: '🩸', label: 'MELD-Na', sub: '간이식 우선순위', Icon: Scale },
+                ].map((c) => (
+                  <Pressable
+                    key={c.code}
+                    onPress={() => router.push(`/calc/${c.code}`)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${c.label} 계산기, ${c.sub}`}
+                    className="flex-1 bg-white border border-bg-tertiary rounded-2xl p-4 active:bg-bg-secondary shadow-sm"
+                  >
+                    <View className="flex-row items-center justify-between mb-2">
+                      <Text className="text-2xl">{c.emoji}</Text>
+                      <c.Icon size={14} color="#8B95A1" strokeWidth={2.2} />
+                    </View>
+                    <Text className="text-fg-primary text-base font-extrabold tracking-tight">
+                      {c.label}
+                    </Text>
+                    <Text className="text-fg-tertiary text-2xs mt-0.5" numberOfLines={1}>
+                      {c.sub}
+                    </Text>
+                  </Pressable>
+                ))}
+              </View>
             </View>
 
-            <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-              {PEER_TRENDING.map((item, i) => (
-                <Pressable
-                  key={item.rank}
-                  className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary ${
-                    i < PEER_TRENDING.length - 1 ? 'border-b border-bg-tertiary' : ''
-                  }`}
-                >
-                  <Text className="text-accent-600 text-base font-extrabold w-7">
-                    {item.rank}
+            {/* Peer trending — inlined into the 2-col container on tablet+ */}
+            <View style={isTablet || isWide ? { flex: 1 } : { marginTop: 32 }}>
+              <View className="flex-row items-center justify-between mb-3">
+                <View className="flex-row items-center">
+                  <Sparkles size={14} color="#7A8497" strokeWidth={2} />
+                  <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                    이번 주 인턴이 많이 본
                   </Text>
-                  <View className="flex-1 mr-2">
-                    <Text className="text-fg-primary text-base font-semibold" numberOfLines={1}>
-                      {item.title}
-                    </Text>
-                    <Text className="text-fg-tertiary text-2xs mt-0.5">
-                      {item.society} · {item.tag}
-                    </Text>
-                  </View>
-                  <View className="flex-row items-center">
-                    <Eye size={12} color="#8B95A1" strokeWidth={2} />
-                    <Text className="text-fg-tertiary text-xs ml-1 tabular-nums">
-                      {item.count}
-                    </Text>
-                  </View>
+                </View>
+                <Pressable className="active:opacity-60">
+                  <Text className="text-accent-600 text-2xs font-bold">더보기</Text>
                 </Pressable>
-              ))}
+              </View>
+
+              <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                {PEER_TRENDING.map((item, i) => (
+                  <Pressable
+                    key={item.rank}
+                    className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary ${
+                      i < PEER_TRENDING.length - 1 ? 'border-b border-bg-tertiary' : ''
+                    }`}
+                  >
+                    <Text className="text-accent-600 text-base font-extrabold w-7">
+                      {item.rank}
+                    </Text>
+                    <View className="flex-1 mr-2">
+                      <Text className="text-fg-primary text-base font-semibold" numberOfLines={1}>
+                        {item.title}
+                      </Text>
+                      <Text className="text-fg-tertiary text-2xs mt-0.5">
+                        {item.society} · {item.tag}
+                      </Text>
+                    </View>
+                    <View className="flex-row items-center">
+                      <Eye size={12} color="#8B95A1" strokeWidth={2} />
+                      <Text className="text-fg-tertiary text-xs ml-1 tabular-nums">
+                        {item.count}
+                      </Text>
+                    </View>
+                  </Pressable>
+                ))}
+              </View>
             </View>
-          </View>
+          </View>{/* end calc+trending 2-col container */}
 
           {/* Personal stats card (Toss 잔액 카드 패턴) — Hero accent */}
           <View className="mt-8 px-5">
@@ -330,6 +395,7 @@ export default function HomeScreen() {
           {/* Tail breathing space */}
           <View className="h-8" />
         </ScrollView>
+        </ResponsiveContainer>
       </SafeAreaView>
 
       {/* Sticky disclaimer (F120) */}

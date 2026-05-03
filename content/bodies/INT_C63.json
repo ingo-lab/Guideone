@@ -1,0 +1,450 @@
+{
+  "_status": "ingested-pdf",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름. (Round 46: clean-bodies v2.0.0 적용됨)",
+  "_generated_at": "2026-05-03",
+  "_source_pdf": "padis.pdf",
+  "_source_pdf_bytes": 622303,
+  "_pages_extracted": 200,
+  "title_ko": "SCCM PADIS 2025 부분 업데이트",
+  "title_en": "SCCM PADIS 2025 Focused Update",
+  "publisher": "SCCM (미국중환자의학회)",
+  "version": "2025",
+  "sections": [
+    {
+      "heading": "본문",
+      "level": 2,
+      "paragraphs": [
+        "Guidelines for the Management of Pain, Agitation/Anxiety and Delirium in\nMechanically Ventilated Adult ICU Patients\nDocument Reference #: 3877 Version #: 4\nOriginally Issued: Not Set Last Revision: 03/10/2022\nLast Review: 06/18/2022 Next Review: 06/18/2025\nApproved: 06/18/2022",
+        "Printed copies are for reference only. Please refer to the electronic copy for the latest version",
+        "Pharmacy & Therapeutics (P&T) Committee Approval Date: 2/22/2022\nNurse Executive Council (NEC) Approval Date:\nMedical Executive Committee (MEC) Approval Date: 3/14/2022\nPage 1 of 11"
+      ]
+    },
+    {
+      "heading": "PURPOSE & RECOMMENDATION SUMMARY",
+      "level": 2,
+      "paragraphs": [
+        "The purpose of this guideline is to provide recommendations to staff for optimal management of pain, agitation\nand delirium in the adult intensive care units (ICU). The general goals of ICU analgesia and sedation are to facilitate\nmechanical ventilation, prevent patient and caregiver injury and avoid the psychological and physiologic\nconsequences of inadequate treatment of pain, agitation and delirium. 1 Pain occurs commonly in adult ICU\npatients, regardless of the admitting diagnosis, through routine and interventional care. 2 Therefore, frequent\nassessment of pain and administration of analgesic medications are important. Once pain is addressed,\nanxiolytic/sedative medications can be utilized to treat agitation and anxiety , with the goal to maintain a light level\nof sedation. Non-benzodiazepine based sedation is recommended as benzodiazepines are associated with many\nadverse clinical outcomes.1 Delirium should be treated by addressing the cause (i.e., pain, withdrawal) and utilizing\nnon-pharmacologic measures first before pharmacologic agents. This guideline provides evidence -based\nrecommendations on the use of bedside assessment tools and pharmacologic interventions that are associated\nwith improved clinical outcomes for adult patients on mechanical ventilation.1"
+      ]
+    },
+    {
+      "heading": "PRESCRIBING/ORDERING",
+      "level": 2,
+      "paragraphs": [
+        "1. The “Critical Care IV Sedation / Pain Agitation Delirium Adult” PowerPlan should be initiated in patients who have a secure airway and require invasive mechanical ventilation.\n2. The provider determines the appropriate medications used for analgesia, anxiety and delirium.\n3. Analgesia and sedative agents are titrated to goals determined by the provider.\n4. Upon receipt of an order for fentanyl, ketamine, dexmedetomidine, or propofol continuous infus ion, the pharmacist will modify the dosing weight in the order from actual body weight to ideal body weight. As an alternative, an adjusted body weight may be used based on patient -specific clinical response.",
+        "PAIN"
+      ]
+    },
+    {
+      "heading": "Assessment",
+      "level": 2,
+      "paragraphs": [
+        "a. In the ICU, pain is monitored using the Numeric Rating Scale (NRS) or Critical Care Pain\nObservation Tool (CPOT). b. NRS is the gold standard of pain assessment (Table 1).",
+        "Page 2 of 11",
+        "Guidelines for the Management of Pain, Agitation/Anxiety and Delirium in Mechanically Ventilated Adult ICU Patients, #3877",
+        "i. Criteria for using NRS:\n1. RASS greater than -2, and\n2. Ability to tighten the hand grip upon request ii. Exclusion criteria:"
+      ]
+    },
+    {
+      "heading": "Quadriplegia",
+      "level": 2,
+      "paragraphs": [
+        "3. Severe dementia or intellectual disability",
+        "Table 1. Numeric Rating Scale 1\nScore Severity 0 None\nMild 2 Moderate 5\nSevere 8",
+        "c. If the patient is unable to communicate pain level, the nurse can assess non-verbal indicators\n(e.g., facial grimacing, moaning, tachypnea, hypertension) and conduct further assessment using\nCPOT (Table 2; Appendix A for details).",
+        "Table 2. Critical Care Pain Observation Tool1,3",
+        "Subscale Description Score Facial Expression",
+        "Relaxed, neutral 0 Tense 1",
+        "Grimacing 2 Body movements",
+        "Absence of movements 0 Protection 1",
+        "Restlessness 2 Muscle tension",
+        "Relaxed 0 Tense, rigid 1",
+        "Very tense or rigid 2 Compliance with ventilation",
+        "OR",
+        "Vocalization (extubated patients)",
+        "Tolerating ventilator or movement 0",
+        "Coughing but tolerating 1 Fighting ventilator 2",
+        "Talking in normal tone or no sound 0",
+        "Sighing, moaning 1 Crying out, sobbing 2",
+        "Total Score ≥3 indicates significant pain 0-8",
+        "d. Nurse should conduct pain assessment every 4 hours at minimum and additional times as\nneeded whenever new signs of agitation or discomfort are observed. Pain should be reassessed\n30 minutes after the administration of an analgesic agent.",
+        "Page 3 of 11",
+        "Guidelines for the Management of Pain, Agitation/Anxiety and Delirium in Mechanically Ventilated Adult ICU Patients, #3877"
+      ]
+    },
+    {
+      "heading": "Management",
+      "level": 2,
+      "paragraphs": [
+        "a. Bolus doses of analgesic should be used for signs of pain. Treatment of pain is indicated for NRS ≥\n4 and/or CPOT ≥ 3. b. Mechanically ventilated patients should receive analgesia first sedation, also known as\nanalgosedation. The primary goal of this strategy is to address pain and discomfort first then, if\nnecessary, add an anxiolytic agent.1,4\nc. Analgesia first sedation has the following benefits:\ni. Reduction of dose requirement of anxiolytic agents\nii. Decreased duration of mechanical ventilation\niii. Decreased incidence of ventilator associated pneumonia\niv. Improvement in the probability of successful extubation\nv. Shortened ICU length of stay\nd. Treatment of the primary disorder with anxiolytic or antipsychotic agents are sometimes\npreferred over analgesia first sedation in the following select situations:\ni. Alcohol withdrawal ii. Drug induced agitation (i.e., serotonin syndrome, neuroleptic malignant syndrome,\ndelirium)\n1. Note: Opioids should be avoided in serotonin syndrome e. Analgesic options for mechanically ventilated patients include:\ni. Fentanyl: Drug of choice for patients requiring continuous infusion. Intermittent bolus\ndoses (at least 3) should be attempted first before starting infusion.\nii. Hydromorphone: Continuous infusions may be used as an alternative to fentanyl\ninfusions in times of low drug supply of fentanyl or when tachyphylaxis to fentanyl is\nsuspected.\n1. Note: Use with caution in opioid naïve patients (dose equivalence: 1.5 mg IV hydromorphone = 100 mcg fentanyl).\niii. Ketamine: A continuous infusion may be used as an adjunct agent when patient is on an\nintravenous opioid and CPOT is not within goal range.\niv. Morphine: Intermittent doses may be considered for those without renal dysfunction\nand who are hemodynamically stable (i.e., SBP > 100 mmHg, MAP > 65 mmHg and/or\nnot requiring vasopressor support). Continuous infusions of morphine may be\nconsidered for patients who are receiving comfort care.\nf. Oral agents may be used to reduce IV opioid requirements or to transition patients to an oral\nregimen who have developed opioid dependence as a result of prolonged exposure to IV opioids.\ni. Oral methadone 5-40mg q8h is preferred for patients with normal QTc < 500 msec.\nii. Oral oxycodone 10-40mg q4h or oral hydromorphone 4-16mg q4h may be used for\npatients with elevated QTc > 500 msec.",
+        "Table 3. Recommended Opioid Continuous Infusion Titration for CPOT < 3 and RASS Goal 0 to -2\nRASS Score Infusion Rate Change Bolus\n≥ 1 Increase the infusion rate* in a stepwise fashion every\n30 minutes Once infusion begins, continue with bolus** IV\nevery 5 minutes as needed until CPOT < 3. If 3\nboluses are given within one hour without reaching\ntarget CPOT and RASS, increase infusion rate.\n0 to -2 No change No bolus -3 to -5\n1. Reduce sedation medication per Tables 6-10 if applicable and reassess in one hour\n2. If still not at goal, reduce opioid infusion by 25% and reassess in one hour\nNo bolus *Fentanyl infusion titration by 0.5mcg/kg/min and hydromorphone infusion titration by 0.5mg/hr\n**Fentanyl bolus defaults to 50mcg, and hydromorphone bolus defaults to 0.5mg",
+        "Page 4 of 11",
+        "Guidelines for the Management of Pain, Agitation/Anxiety and Delirium in Mechanically Ventilated Adult ICU Patients, #3877",
+        "Table 4. Recommended Opioid Continuous Infusion Titration for RASS Goal -4 to -5\nRASS Score Infusion Rate Change Bolus\n≥ -3 Increase the infusion rate* in a stepwise fashion every\n30 minutes Once infusion begins, continue\nwith bolus** IV every 5 minutes as\nneeded until CPOT < 3. If 3 boluses\nare given within one hour without\nreaching target CPOT and RASS,\nincrease infusion rate. -4 to -5 No change No bolus\n*Fentanyl infusion titration by 0.5mcg/kg/min and hydromorphone infusion titration by 0.5mg/hr\n**Fentanyl bolus defaults to 50mcg, and hydromorphone bolus defaults to 0.5mg"
+      ]
+    },
+    {
+      "heading": "Assessment",
+      "level": 2,
+      "paragraphs": [
+        "a. The level of sedation/agitation is monitored using the Richmond Agitation Sedation Scale (RASS)\n(Table 5).",
+        "Table 5. Richmond Agitation Sedation Scale1\nScore Classification Description\n+4 Combative Overtly combative or violent; immediate danger to staff\n+3 Very agitated Pulls on or removes tube(s) or catheter(s) or has aggressive behavior\ntoward staff +2 Agitated Frequent nonpurposeful movement or patient–ventilator dyssynchrony\n+1 Restless Anxious or apprehensive but movements not aggressive or vigorous\n0 Alert and calm -1 Drowsy Not fully alert, but has sustained (more than 10 seconds) awakening,\nwith eye contact, to voice -2 Light sedation Briefly (less than 10 seconds) awakens with eye contact to voice\n-3 Moderate sedation\nAny movement (but no eye contact) to voice\n-4 Deep sedation No response to voice, but any movement to physical stimulation\n-5 Unarousable No response to voice or physical stimulation",
+        "b. Goal RASS for most ICU patients is 0 to -2 (light level of sedation), unless otherwise specified by\nthe provider. c. Nurse should conduct RASS every 4 hours at minimum and additional times as needed.\nd. If RASS is outside of goal range, refer to treatment algorithm for appropriate intervention, unless\notherwise specified by the provider.\ne. Patients requiring neuromuscular blockade must have continuous infusions of analgesic and\namnestic sedative agents at all time, with a deeper RASS goal (-4 to -5). Refer to the Guidelines\nfor the Use of Continuous Infusion Neuromuscular Blocking Agents in Adults ."
+      ]
+    },
+    {
+      "heading": "Management",
+      "level": 2,
+      "paragraphs": [
+        "a. Address possible underlying causes of agitation and anxiety, such as:\na. Pain b. Delirium\nc. Hypoxemia d. Hypotension\ne. Withdrawal from alcohol or drugs",
+        "Page 5 of 11",
+        "Guidelines for the Management of Pain, Agitation/Anxiety and Delirium in Mechanically Ventilated Adult ICU Patients, #3877",
+        "b. Analgesia first sedation should be attempted first to manage pain and provide sedation in\nappropriate patients. Analgesia alone may be adequate to reach RASS goal of 0 to -2.\nAnxiolytic/sedative agents should be considered if the patient remains agitated despite adequate\nanalgesia (i.e., CPOT is at goal, but RASS is not at goal). 1\nc. A non-benzodiazepine anxiolytic agent, such as propofol or dexmedetomidine, is preferred due\nto negative outcomes associated with benzodiazepines, such as 1:\na. Delirium b. Oversedation\nc. Delayed extubation d. Longer time to discharge\nd. The choice of anxiolytic agents should be based on the desired level of sedation (i.e., light or\ndeep sedation). Medications to maintain light sedation (RASS 0 to -2) include:\na. Propofol: Drug of choice for most ICU patients requiring an anxiolytic. Propofol has a\nquick onset (1-2 minutes) and offset action, facilitating frequent neurological\nassessment and liberation from mechanical ventilator. 5\nb. Dexmedetomidine: An option for hemodynamically stable patients (i.e., SBP > 100\nmmHg, MAP > 65 mmHg, HR > 60 bpm and/or not requiring vasopressor support). It\nallows for more awake, interactive status of the patient and is associated with less\ndelirium.6,7 Recommended for patients who are intolerant to propofol and/or\nbenzodiazepine or those with planned extubation who do not tolerate reduction of\nventilator support without sedation.\n1. Note: Dexmedetomidine by itself does not provide adequate level of analgesia for ICU patients. Concomitant infusion of an intravenous opioid is recommended.\nc. Ketamine: Continuous infusions have both anxiolytic and analgesic properties and may\nbe used as an adjunct agent for patients whose CPOT and/or RASS is not within goal.\nd. Benzodiazepine: Intermittent doses may be considered for light sedation. Midazolam is\nthe preferred agent due to short onset of action (2-5 minutes). Intermittent doses of\nlorazepam may also be considered if longer duration of action is desired.\ne. Oral agents may be used as adjunct agents to minimize use of IV anxiolytic agents.\na. Oral phenobarbital 60-200mg q6h may be used to reduce IV anxiolytic use.\nb. Oral clonidine may be used to reduce IV dexmedetomidine use, especially in patients\nwho have received dexmedetomidine for >1 week and may have developed dependency\n1. Consider 0.2 mg every 6 hours for dexmedetomidine doses < 0.7 mcg/kg/hr, BMI < 100 kg, or older patients\n2. Consider 0.3 mg every 6 hours for dexmedetomidine doses of ≥ 0.7 mcg/kg/hr, BMI ≥ 100 kg, or younger patients f. The concurrent use of propofol and dexmedetomidine is not recommended due to increased risk for adverse events (i.e. bradycardia).\ng. For patients who require deep level of sedation (RASS -4 to -5):\na. Propofol: Continues to be the first line option\nb. Benzodiazepine: Infusion may be considered as a second line option if the patient is\nhemodynamically unstable. May also be considered as second line if patient is unable to\ntolerate other anxiolytic agents (i.e., propofol related infusion syndrome). Use\nmidazolam infusion with caution in patients who are obese and/or with renal/hepatic\ndysfunction due to the risk of metabolite accumulation.\nh. The use of benzodiazepines as the first line anxiolytic should be reserved for select situations,\nsuch as: a. Alcohol/benzodiazepine withdrawal\nb. Seizure c. Allergy or intolerance to other anxiolytic agents\ni. The use lorazepam continuous infusion should be avoided due to the risk for metabolic acidosis\nand acute kidney injury caused by propylene glycol (diluent) toxicity. 1",
+        "Page 6 of 11",
+        "Guidelines for the Management of Pain, Agitation/Anxiety and Delirium in Mechanically Ventilated Adult ICU Patients, #3877",
+        "a. For dosing titration instruction for lorazepam, follow the instructions for midazolam\ntitration in Tables 7 and 10 (the two drugs are equivalent in dosing).\nj. Anxiolytic infusion titration recommendations:\na. Fentanyl infusion must be at least 1 mcg/kg/hr prior to administering an anxiolytic\nagent. b. Initiate anxiolytic infusion(s) at the following initial rate unless otherwise specified by\nthe provider. Any change from the recommended starting rate should be reflected in\nthe order: c. For RASS goal range of 0 to -2, titrate propofol per Table 6, midazolam per Table 7 and\ndexmedetomidine per Table 8. See Guidelines for the Use of Ketamine Continuous\nInfusion for Adjunctive Analgesia and Sedation in Critically Ill, Mechanically Ventilated\nAdults for ketamine titrations.",
+        "Table 6. Recommended Propofol Continuous Infusion Titration for RASS Goal 0 to -2\nRASS Score Infusion Rate Change Bolus\n≥ 1 Increase the infusion rate by 5 mcg/kg/min\nevery 30 minutes* (Max: 80 mcg/kg/min)\nBolus with sedative of choice (see Table\n11). If RASS still not at goal after maximum\ndose received, may use alternative bolus\nsedative.",
+        "NO propofol bolus 0 to -2 No change No bolus\n-3 to -5 Reduce by 5 mcg/kg/min and reassess in one\nhour No bolus *If significant hypotension (MAP < 60 mmHg) occurs, do not titrate any further and notify provider.",
+        "Table 7. Recommended Midazolam Continuous Infusion Titration for RASS Goal 0 to -2\nRASS Score Infusion Rate Change Bolus\n≥ 1 Increase the infusion rate by 1 mg/hr every\n60 minutes (Maximum: 20 mg/hr, but notify physician if\nadequate sedation not reached at 10 mg/hr)\nBolus midazolam 2 mg IV Q5MIN until goal\nRASS achieved (if more than 3 doses are\nneeded in one hour, then start midazolam\ncontinuous infusion).",
+        "Once infusion begins, continue bolus\ndoses Q5MIN as needed. If 3 boluses are\ngiven within one hour without reaching\ntarget sedation, increase infusion rate.\n0 to -2 No change No bolus -3 to -5 Reduce by 1 mg/hr and reassess in one hour No bolus",
+        "Page 7 of 11",
+        "Guidelines for the Management of Pain, Agitation/Anxiety and Delirium in Mechanically Ventilated Adult ICU Patients, #3877",
+        "Table 8. Recommended Dexmedetomidine Continuous Infusion Titration for RASS Goal 0 to -2\nRASS Score Infusion Rate Change Bolus\n≥ 1 Increase the infusion rate by 0.1 mcg/kg/hr\nevery 30 minutes* (Max: 1.5 mcg/kg/hr)\nBolus with sedative of choice (see Table\n11). If RASS still not at goal after maximum\ndose received, may use alternative bolus\nsedative.",
+        "NO dexmedetomidine bolus 0 to -2 No change No bolus\n-3 to -5 Reduce by 0.1 mcg/kg/hr and reassess in one\nhour No bolus *If significant hypotension (MAP < 60 mmHg) or bradycardia (HR < 60 bpm) occurs, do not titrate any\nfurther and notify provider.",
+        "d. For RASS goal range of -4 to -5, titrate propofol per Table 9 and midazolam per Table 10.",
+        "Table 9. Recommended Propofol Continuous Infusion Titration for RASS Goal -4 to -5\nRASS Score Infusion Rate Change Bolus\n≥ -3 Increase the infusion rate by 5 mcg/kg/min\nevery 30 minutes* (Max: 80 mcg/kg/min)\nBolus with sedative of choice (see Table\n11). If RASS still not at goal after maximum\ndose received, may use alternative bolus\nsedative.",
+        "NO propofol bolus -4 to -5 No change No bolus\n*If significant hypotension (MAP < 60 mmHg) occurs, do not titrate any further and notify provider.",
+        "Table 10. Recommended Midazolam Continuous Infusion Titration for RASS Goal -4 to -5\nRASS Score Infusion Rate Change Bolus\n≥ -3 Increase the infusion rate by 0.5 mg/hr every 30\nminutes (Max: 20 mg/hr, but notify physician if adequate\nsedation not reached at 10 mg/hr)\nBolus midazolam 2 mg IV Q5MIN until goal\nRASS achieved (if more than 3 doses are\nneeded in one hour, then start midazolam\ncontinuous infusion).",
+        "Once infusion begins, continue bolus\ndoses Q5MI",
+        "…(생략)"
+      ]
+    },
+    {
+      "heading": "Assessment",
+      "level": 2,
+      "paragraphs": [
+        "a. Delirium is assessed using the Confusion Assessment Method for the ICU (CAM-ICU) (Figure 1).\nb. Nurse should conduct CAM-ICU every 12 hours (once per shift) and at additional times as\nneeded. c. Delirium should be assessed in all patients with RASS -3 or higher.",
+        "Page 9 of 11",
+        "Guidelines for the Management of Pain, Agitation/Anxiety and Delirium in Mechanically Ventilated Adult ICU Patients, #3877",
+        "Figure 1. Confusion Assessment Method for the ICU (CAM-ICU)1"
+      ]
+    },
+    {
+      "heading": "Management",
+      "level": 2,
+      "paragraphs": [
+        "a. If CAM-ICU is positive, the possible causes of delirium should be addressed:\ni. Disease: Sepsis, COPD, CHF, withdrawal\nii. Medication: Benzodiazepine, narcotics\niii. Environment: Immobilization, day/night cycle, need for hearing aids or glasses, noise\nb. Pain management should be optimized first.\nc. No pharmacologic therapies have demonstrated the ability to effectively prevent or reduce the\nincidence of delirium.9 d. The following non-pharmacologic interventions have been shown to reduce the incidence and\nduration of delirium:1,10 i. Environmental changes (i.e., noise reduction)\nii. Sensory aids (i.e., glasses)\niii. Reorientation and cognitive stimulation\niv. Sleep preservation and enhancement\nv. Early mobilization (i.e., range of motion exercises, dangling on side of bed, chair\nposition) e. In patients with delirium not related to benzodiazepine or alcohol withdrawal, dexmedetomidine\nshould be administered to reduce the duration of delirium.\nf. Antipsychotics may be considered if non-pharmacological interventions have been tried and\nfailed, although the data are insufficient. Monitor QTc while patients are on these agents:\ni. Quetiapine 50 mg PO Q12H initially, then increased by provider up t o quetiapine 400 mg\ndaily in divided doses11 ii. Haloperidol 5 mg (maximum of 10 mg) IV/IM over 1 minute, may repeat every 15\nminutes until calm; then haloperidol 2.5 mg (maximum of 10 mg) IV/IM/PO no more\nfrequently than every 4 hours with PRN doses\ng. The following sleep aid can be utilized to promote sleep:\ni. Melatonin 3-10 mg enterally every night at bedtime.",
+        "Page 10 of 11",
+        "Guidelines for the Management of Pain, Agitation/Anxiety and Delirium in Mechanically Ventilated Adult ICU Patients, #3877"
+      ]
+    },
+    {
+      "heading": "SUPPORTIVE CARE",
+      "level": 2,
+      "paragraphs": [
+        "1. All mechanically ventilated patients should be initiated on the following supportive care: a. Bowel regimen components:\ni. Docusate 100 mg via feeding tube Q12H\nii. Senna 187 mg via feeding tube daily\nb. Chlorhexidine 15 mL buccal Q12H to prevent ventilator-associated pneumonia\nc. Stress ulcer prophylaxis (choice of either an H2 receptor antagonist or proton pump inhibitor):\ni. Famotidine 20 mg IV or via feeding tube Q12H preferred\n1. If patient has renal dysfunction (CrCl < 50 mL/min), decrease dose to 20 mg\nQ24H\nii. If patient was taking a proton pump inhibitor at home, pantoprazole 40 mg IV or via\nfeeding tube daily may be considered\nd. Venous thrombosis prophylaxis (choice of one of the following):\ni. Enoxaparin 40 mg SQ daily (may require renal adjustment)\nii. Heparin 5000 units SQ Q8H\n2. Chlorhexidine should be discontinued when patient is extubated. Stress ulcer prophylaxis should also be discontinued at the time of extubation, unless the patient has a compelling indication (i.e.,\ncoagulopathy or past medical history of gastroesophageal reflux disease)."
+      ]
+    },
+    {
+      "heading": "REFERENCES",
+      "level": 2,
+      "paragraphs": [
+        "Pain, Agitation/Sedation, Delirium, Immobility, and Sleep Disruption in Adult Patients in the ICU. Crit Care\nMed. 2012;185:486-497.\n3. Gélinas C, Fillion L, Puntillo KA, Viens C, Fortier M. Validation of the critical-care pain observation tool in adult patients. Am J Crit Care. 2006. Jul;15(4):420-427.\nsedation practice. Ann Pharmacother. 2012;46:530-540.\nInterruption in mechanically ventilated patients. Crit Care Med. 2006;34:1326-1332.\nprotocol for mechanically ventilated patients in intensive care (Awakening and Breathing Controlled trial):\na randomised controlled trial. Lancet. 2008; 371: 126-34.\napproach. Curr Opin Crit Care. 2011;17:43-49.",
+        "Page 11 of 11",
+        "Guidelines for the Management of Pain, Agitation/Anxiety and Delirium in Mechanically Ventilated Adult ICU Patients, #3877",
+        "APPENDIX A: The Critical-Care Pain Observation Tool Score Sheet",
+        "Table 1. Critical Care Pain Observation Tool (CPOT)3\nSubscale Description Score Description\nFacial Expression\nRelaxed, neutral 0 No muscle tension observed\nTense 1 Presence of frowning, brow lowering, orbit\ntightening and levator contraction or any other\nchange (e.g., opening eyes or tearing during\nnociceptive procedures) Grimacing 2\nAll previous facial movements plus eyelid tightly\nclosed (the patient may present with mouth open or\nbiting the endotracheal tube) Body\nmovements Absence of movements 0\nDoes not move at all (doesn’t necessarily mean\nabsence of pain) or normal position (movements not\naimed toward the pain site or not made for the\npurpose of protection) Protection 1 Slow, cautious movements, touching or rubbing the\npain site, seeking attention through movements\nRestlessness 2 Pulling tube, attempting to sit up, moving\nlimbs/thrashing, not following commands, striking\nat staff, trying to climb out of bed\nMuscle tension Relaxed 0 No resistance to passive movements\nTense, rigid 1 Resistance to passive movements\nVery tense or rigid 2 Strong resistance to passive movements or\nincapacity to complete them Compliance\nwith ventilation",
+        "OR",
+        "Vocalization (extubated\npatients) Tolerating ventilator or\nmovement 0 Alarms not activated, easy ventilation\nCoughing but tolerating 1 Coughing, alarms may be activated but stop\nspontaneously Fighting ventilator 2 Asynchrony: blocking ventilation, alarms frequently\nactivated Talking in normal tone\nor no sound 0 Talking in normal tone or no sound\nSighing, moaning 1 Sighing, moaning\nCrying out, sobbing 2 Crying out, sobbing\nTotal Score",
+        "____ / 8"
+      ]
+    }
+  ],
+  "references_external": [],
+  "_raw": {
+    "sections": [
+      {
+        "heading": "본문",
+        "level": 2,
+        "paragraphs": [
+          "Guidelines for the Management of Pain, Agitation/Anxiety and Delirium in\nMechanically Ventilated Adult ICU Patients\nDocument Reference #: 3877\nVersion #: 4\nOriginally Issued: Not Set\nLast Revision: 03/10/2022\nLast Review: 06/18/2022\nNext Review: 06/18/2025\nApproved: 06/18/2022",
+          "Printed copies are for reference only. Please refer to the electronic copy for the latest version",
+          "Pharmacy & Therapeutics (P&T) Committee Approval Date: 2/22/2022\nNurse Executive Council (NEC) Approval Date:\nMedical Executive Committee (MEC) Approval Date: 3/14/2022\nPage 1 of 11\nGuideline"
+        ]
+      },
+      {
+        "heading": "PURPOSE & RECOMMENDATION SUMMARY",
+        "level": 2,
+        "paragraphs": [
+          "The purpose of this guideline is to provide recommendations to staff for optimal management of pain, agitation\nand delirium in the adult intensive care units (ICU). The general goals of ICU analgesia and sedation are to facilitate\nmechanical ventilation, prevent patient and caregiver injury and avoid the psychological and physiologic\nconsequences of inadequate treatment of pain, agitation and delirium. 1 Pain occurs commonly in adult ICU\npatients, regardless of the admitting diagnosis, through routine and interventional care. 2 Therefore, frequent\nassessment of pain and administration of analgesic medications are important. Once pain is addressed,\nanxiolytic/sedative medications can be utilized to treat agitation and anxiety , with the goal to maintain a light level\nof sedation. Non-benzodiazepine based sedation is recommended as benzodiazepines are associated with many\nadverse clinical outcomes.1 Delirium should be treated by addressing the cause (i.e., pain, withdrawal) and utilizing\nnon-pharmacologic measures first before pharmacologic agents. This guideline provides evidence -based\nrecommendations on the use of bedside assessment tools and pharmacologic interventions that are associated\nwith improved clinical outcomes for adult patients on mechanical ventilation.1"
+        ]
+      },
+      {
+        "heading": "PRESCRIBING/ORDERING",
+        "level": 2,
+        "paragraphs": [
+          "1. The “Critical Care IV Sedation / Pain Agitation Delirium Adult” PowerPlan should be initiated in patients\nwho have a secure airway and require invasive mechanical ventilation.\n2. The provider determines the appropriate medications used for analgesia, anxiety and delirium.\n3. Analgesia and sedative agents are titrated to goals determined by the provider.\n4. Upon receipt of an order for fentanyl, ketamine, dexmedetomidine, or propofol continuous infus ion, the\npharmacist will modify the dosing weight in the order from actual body weight to ideal body weight. As an\nalternative, an adjusted body weight may be used based on patient -specific clinical response.",
+          "PAIN"
+        ]
+      },
+      {
+        "heading": "Assessment",
+        "level": 2,
+        "paragraphs": [
+          "a. In the ICU, pain is monitored using the Numeric Rating Scale (NRS) or Critical Care Pain\nObservation Tool (CPOT).\nb. NRS is the gold standard of pain assessment (Table 1).",
+          "Page 2 of 11",
+          "Guideline\nGuidelines for the Management of Pain, Agitation/Anxiety and Delirium in Mechanically Ventilated Adult ICU Patients, #3877",
+          "i. Criteria for using NRS:\n1. RASS greater than -2, and\n2. Ability to tighten the hand grip upon request\nii. Exclusion criteria:"
+        ]
+      },
+      {
+        "heading": "Quadriplegia",
+        "level": 2,
+        "paragraphs": [
+          "3. Severe dementia or intellectual disability",
+          "Table 1. Numeric Rating Scale 1\nScore Severity\n0 None\n1\nMild 2\n3\n4\nModerate 5\n6\n7\nSevere 8\n9\n10",
+          "c. If the patient is unable to communicate pain level, the nurse can assess non-verbal indicators\n(e.g., facial grimacing, moaning, tachypnea, hypertension) and conduct further assessment using\nCPOT (Table 2; Appendix A for details).",
+          "Table 2. Critical Care Pain Observation Tool1,3\nSubscale Description Score\nFacial Expression\nRelaxed, neutral 0\nTense 1\nGrimacing 2\nBody movements\nAbsence of movements 0\nProtection 1\nRestlessness 2\nMuscle tension\nRelaxed 0\nTense, rigid 1\nVery tense or rigid 2\nCompliance with ventilation\nOR\nVocalization\n(extubated patients)\nTolerating ventilator or movement 0\nCoughing but tolerating 1\nFighting ventilator 2\nTalking in normal tone or no sound 0\nSighing, moaning 1\nCrying out, sobbing 2\nTotal Score ≥3 indicates significant pain 0-8",
+          "d. Nurse should conduct pain assessment every 4 hours at minimum and additional times as\nneeded whenever new signs of agitation or discomfort are observed. Pain should be reassessed\n30 minutes after the administration of an analgesic agent.",
+          "Page 3 of 11",
+          "Guideline\nGuidelines for the Management of Pain, Agitation/Anxiety and Delirium in Mechanically Ventilated Adult ICU Patients, #3877"
+        ]
+      },
+      {
+        "heading": "Management",
+        "level": 2,
+        "paragraphs": [
+          "a. Bolus doses of analgesic should be used for signs of pain. Treatment of pain is indicated for NRS ≥\n4 and/or CPOT ≥ 3.\nb. Mechanically ventilated patients should receive analgesia first sedation, also known as\nanalgosedation. The primary goal of this strategy is to address pain and discomfort first then, if\nnecessary, add an anxiolytic agent.1,4\nc. Analgesia first sedation has the following benefits:\ni. Reduction of dose requirement of anxiolytic agents\nii. Decreased duration of mechanical ventilation\niii. Decreased incidence of ventilator associated pneumonia\niv. Improvement in the probability of successful extubation\nv. Shortened ICU length of stay\nd. Treatment of the primary disorder with anxiolytic or antipsychotic agents are sometimes\npreferred over analgesia first sedation in the following select situations:\ni. Alcohol withdrawal\nii. Drug induced agitation (i.e., serotonin syndrome, neuroleptic malignant syndrome,\ndelirium)\n1. Note: Opioids should be avoided in serotonin syndrome\ne. Analgesic options for mechanically ventilated patients include:\ni. Fentanyl: Drug of choice for patients requiring continuous infusion. Intermittent bolus\ndoses (at least 3) should be attempted first before starting infusion.\nii. Hydromorphone: Continuous infusions may be used as an alternative to fentanyl\ninfusions in times of low drug supply of fentanyl or when tachyphylaxis to fentanyl is\nsuspected.\n1. Note: Use with caution in opioid naïve patients (dose equivalence: 1.5 mg IV\nhydromorphone = 100 mcg fentanyl).\niii. Ketamine: A continuous infusion may be used as an adjunct agent when patient is on an\nintravenous opioid and CPOT is not within goal range.\niv. Morphine: Intermittent doses may be considered for those without renal dysfunction\nand who are hemodynamically stable (i.e., SBP > 100 mmHg, MAP > 65 mmHg and/or\nnot requiring vasopressor support). Continuous infusions of morphine may be\nconsidered for patients who are receiving comfort care.\nf. Oral agents may be used to reduce IV opioid requirements or to transition patients to an oral\nregimen who have developed opioid dependence as a result of prolonged exposure to IV opioids.\ni. Oral methadone 5-40mg q8h is preferred for patients with normal QTc < 500 msec.\nii. Oral oxycodone 10-40mg q4h or oral hydromorphone 4-16mg q4h may be used for\npatients with elevated QTc > 500 msec.",
+          "Table 3. Recommended Opioid Continuous Infusion Titration for CPOT < 3 and RASS Goal 0 to -2\nRASS Score Infusion Rate Change Bolus\n≥ 1 Increase the infusion rate* in a stepwise fashion every\n30 minutes\nOnce infusion begins, continue with bolus** IV\nevery 5 minutes as needed until CPOT < 3. If 3\nboluses are given within one hour without reaching\ntarget CPOT and RASS, increase infusion rate.\n0 to -2 No change No bolus\n-3 to -5\n1. Reduce sedation medication per Tables 6-10 if\napplicable and reassess in one hour\n2. If still not at goal, reduce opioid infusion by 25% and\nreassess in one hour\n3. Repeat Step 1-2 as needed until at goal\nNo bolus\n*Fentanyl infusion titration by 0.5mcg/kg/min and hydromorphone infusion titration by 0.5mg/hr\n**Fentanyl bolus defaults to 50mcg, and hydromorphone bolus defaults to 0.5mg",
+          "Page 4 of 11",
+          "Guideline\nGuidelines for the Management of Pain, Agitation/Anxiety and Delirium in Mechanically Ventilated Adult ICU Patients, #3877",
+          "Table 4. Recommended Opioid Continuous Infusion Titration for RASS Goal -4 to -5\nRASS Score Infusion Rate Change Bolus\n≥ -3 Increase the infusion rate* in a stepwise fashion every\n30 minutes\nOnce infusion begins, continue\nwith bolus** IV every 5 minutes as\nneeded until CPOT < 3. If 3 boluses\nare given within one hour without\nreaching target CPOT and RASS,\nincrease infusion rate.\n-4 to -5 No change No bolus\n*Fentanyl infusion titration by 0.5mcg/kg/min and hydromorphone infusion titration by 0.5mg/hr\n**Fentanyl bolus defaults to 50mcg, and hydromorphone bolus defaults to 0.5mg"
+        ]
+      },
+      {
+        "heading": "Assessment",
+        "level": 2,
+        "paragraphs": [
+          "a. The level of sedation/agitation is monitored using the Richmond Agitation Sedation Scale (RASS)\n(Table 5).",
+          "Table 5. Richmond Agitation Sedation Scale1\nScore Classification Description\n+4 Combative Overtly combative or violent; immediate danger to staff\n+3 Very agitated Pulls on or removes tube(s) or catheter(s) or has aggressive behavior\ntoward staff\n+2 Agitated Frequent nonpurposeful movement or patient–ventilator dyssynchrony\n+1 Restless Anxious or apprehensive but movements not aggressive or vigorous\n0 Alert and calm\n-1 Drowsy Not fully alert, but has sustained (more than 10 seconds) awakening,\nwith eye contact, to voice\n-2 Light sedation Briefly (less than 10 seconds) awakens with eye contact to voice\n-3 Moderate\nsedation\nAny movement (but no eye contact) to voice\n-4 Deep sedation No response to voice, but any movement to physical stimulation\n-5 Unarousable No response to voice or physical stimulation",
+          "b. Goal RASS for most ICU patients is 0 to -2 (light level of sedation), unless otherwise specified by\nthe provider.\nc. Nurse should conduct RASS every 4 hours at minimum and additional times as needed.\nd. If RASS is outside of goal range, refer to treatment algorithm for appropriate intervention, unless\notherwise specified by the provider.\ne. Patients requiring neuromuscular blockade must have continuous infusions of analgesic and\namnestic sedative agents at all time, with a deeper RASS goal (-4 to -5). Refer to the Guidelines\nfor the Use of Continuous Infusion Neuromuscular Blocking Agents in Adults ."
+        ]
+      },
+      {
+        "heading": "Management",
+        "level": 2,
+        "paragraphs": [
+          "a. Address possible underlying causes of agitation and anxiety, such as:\na. Pain\nb. Delirium\nc. Hypoxemia\nd. Hypotension\ne. Withdrawal from alcohol or drugs",
+          "Page 5 of 11",
+          "Guideline\nGuidelines for the Management of Pain, Agitation/Anxiety and Delirium in Mechanically Ventilated Adult ICU Patients, #3877",
+          "b. Analgesia first sedation should be attempted first to manage pain and provide sedation in\nappropriate patients. Analgesia alone may be adequate to reach RASS goal of 0 to -2.\nAnxiolytic/sedative agents should be considered if the patient remains agitated despite adequate\nanalgesia (i.e., CPOT is at goal, but RASS is not at goal). 1\nc. A non-benzodiazepine anxiolytic agent, such as propofol or dexmedetomidine, is preferred due\nto negative outcomes associated with benzodiazepines, such as 1:\na. Delirium\nb. Oversedation\nc. Delayed extubation\nd. Longer time to discharge\nd. The choice of anxiolytic agents should be based on the desired level of sedation (i.e., light or\ndeep sedation). Medications to maintain light sedation (RASS 0 to -2) include:\na. Propofol: Drug of choice for most ICU patients requiring an anxiolytic. Propofol has a\nquick onset (1-2 minutes) and offset action, facilitating frequent neurological\nassessment and liberation from mechanical ventilator. 5\nb. Dexmedetomidine: An option for hemodynamically stable patients (i.e., SBP > 100\nmmHg, MAP > 65 mmHg, HR > 60 bpm and/or not requiring vasopressor support). It\nallows for more awake, interactive status of the patient and is associated with less\ndelirium.6,7 Recommended for patients who are intolerant to propofol and/or\nbenzodiazepine or those with planned extubation who do not tolerate reduction of\nventilator support without sedation.\n1. Note: Dexmedetomidine by itself does not provide adequate level of analgesia\nfor ICU patients. Concomitant infusion of an intravenous opioid is\nrecommended.\nc. Ketamine: Continuous infusions have both anxiolytic and analgesic properties and may\nbe used as an adjunct agent for patients whose CPOT and/or RASS is not within goal.\nd. Benzodiazepine: Intermittent doses may be considered for light sedation. Midazolam is\nthe preferred agent due to short onset of action (2-5 minutes). Intermittent doses of\nlorazepam may also be considered if longer duration of action is desired.\ne. Oral agents may be used as adjunct agents to minimize use of IV anxiolytic agents.\na. Oral phenobarbital 60-200mg q6h may be used to reduce IV anxiolytic use.\nb. Oral clonidine may be used to reduce IV dexmedetomidine use, especially in patients\nwho have received dexmedetomidine for >1 week and may have developed dependency\n1. Consider 0.2 mg every 6 hours for dexmedetomidine doses < 0.7 mcg/kg/hr,\nBMI < 100 kg, or older patients\n2. Consider 0.3 mg every 6 hours for dexmedetomidine doses of ≥ 0.7 mcg/kg/hr,\nBMI ≥ 100 kg, or younger patients\nf. The concurrent use of propofol and dexmedetomidine is not recommended due to increased risk\nfor adverse events (i.e. bradycardia).\ng. For patients who require deep level of sedation (RASS -4 to -5):\na. Propofol: Continues to be the first line option\nb. Benzodiazepine: Infusion may be considered as a second line option if the patient is\nhemodynamically unstable. May also be considered as second line if patient is unable to\ntolerate other anxiolytic agents (i.e., propofol related infusion syndrome). Use\nmidazolam infusion with caution in patients who are obese and/or with renal/hepatic\ndysfunction due to the risk of metabolite accumulation.\nh. The use of benzodiazepines as the first line anxiolytic should be reserved for select situations,\nsuch as:\na. Alcohol/benzodiazepine withdrawal\nb. Seizure\nc. Allergy or intolerance to other anxiolytic agents\ni. The use lorazepam continuous infusion should be avoided due to the risk for metabolic acidosis\nand acute kidney injury caused by propylene glycol (diluent) toxicity. 1",
+          "Page 6 of 11",
+          "Guideline\nGuidelines for the Management of Pain, Agitation/Anxiety and Delirium in Mechanically Ventilated Adult ICU Patients, #3877",
+          "a. For dosing titration instruction for lorazepam, follow the instructions for midazolam\ntitration in Tables 7 and 10 (the two drugs are equivalent in dosing).\nj. Anxiolytic infusion titration recommendations:\na. Fentanyl infusion must be at least 1 mcg/kg/hr prior to administering an anxiolytic\nagent.\nb. Initiate anxiolytic infusion(s) at the following initial rate unless otherwise specified by\nthe provider. Any change from the recommended starting rate should be reflected in\nthe order:\n1. Propofol IV infusion at 5 mcg/kg/min\n2. Midazolam IV infusion at 1 mg/hr\n3. Dexmedetomidine IV infusion at 0.2 mcg/kg/hr\n4. Ketamine IV infusion at 1 mcg/kg/min\nc. For RASS goal range of 0 to -2, titrate propofol per Table 6, midazolam per Table 7 and\ndexmedetomidine per Table 8. See Guidelines for the Use of Ketamine Continuous\nInfusion for Adjunctive Analgesia and Sedation in Critically Ill, Mechanically Ventilated\nAdults for ketamine titrations.",
+          "Table 6. Recommended Propofol Continuous Infusion Titration for RASS Goal 0 to -2\nRASS Score Infusion Rate Change Bolus\n≥ 1\nIncrease the infusion rate by 5 mcg/kg/min\nevery 30 minutes*\n(Max: 80 mcg/kg/min)\nBolus with sedative of choice (see Table\n11). If RASS still not at goal after maximum\ndose received, may use alternative bolus\nsedative.",
+          "NO propofol bolus\n0 to -2 No change No bolus\n-3 to -5 Reduce by 5 mcg/kg/min and reassess in one\nhour No bolus\n*If significant hypotension (MAP < 60 mmHg) occurs, do not titrate any further and notify provider.",
+          "Table 7. Recommended Midazolam Continuous Infusion Titration for RASS Goal 0 to -2\nRASS Score Infusion Rate Change Bolus\n≥ 1\nIncrease the infusion rate by 1 mg/hr every\n60 minutes\n(Maximum: 20 mg/hr, but notify physician if\nadequate sedation not reached at 10 mg/hr)\nBolus midazolam 2 mg IV Q5MIN until goal\nRASS achieved (if more than 3 doses are\nneeded in one hour, then start midazolam\ncontinuous infusion).",
+          "Once infusion begins, continue bolus\ndoses Q5MIN as needed. If 3 boluses are\ngiven within one hour without reaching\ntarget sedation, increase infusion rate.\n0 to -2 No change No bolus\n-3 to -5 Reduce by 1 mg/hr and reassess in one hour No bolus",
+          "Page 7 of 11",
+          "Guideline\nGuidelines for the Management of Pain, Agitation/Anxiety and Delirium in Mechanically Ventilated Adult ICU Patients, #3877",
+          "Table 8. Recommended Dexmedetomidine Continuous Infusion Titration for RASS Goal 0 to -2\nRASS Score Infusion Rate Change Bolus\n≥ 1\nIncrease the infusion rate by 0.1 mcg/kg/hr\nevery 30 minutes*\n(Max: 1.5 mcg/kg/hr)\nBolus with sedative of choice (see Table\n11). If RASS still not at goal after maximum\ndose received, may use alternative bolus\nsedative.",
+          "NO dexmedetomidine bolus\n0 to -2 No change No bolus\n-3 to -5 Reduce by 0.1 mcg/kg/hr and reassess in one\nhour No bolus\n*If significant hypotension (MAP < 60 mmHg) or bradycardia (HR < 60 bpm) occurs, do not titrate any\nfurther and notify provider.",
+          "d. For RASS goal range of -4 to -5, titrate propofol per Table 9 and midazolam per Table 10.",
+          "Table 9. Recommended Propofol Continuous Infusion Titration for RASS Goal -4 to -5\nRASS Score Infusion Rate Change Bolus\n≥ -3\nIncrease the infusion rate by 5 mcg/kg/min\nevery 30 minutes*\n(Max: 80 mcg/kg/min)\nBolus with sedative of choice (see Table\n11). If RASS still not at goal after maximum\ndose received, may use alternative bolus\nsedative.",
+          "NO propofol bolus\n-4 to -5 No change No bolus\n*If significant hypotension (MAP < 60 mmHg) occurs, do not titrate any further and notify provider.",
+          "Table 10. Recommended Midazolam Continuous Infusion Titration for RASS Goal -4 to -5\nRASS Score Infusion Rate Change Bolus\n≥ -3\nIncrease the infusion rate by 0.5 mg/hr every 30\nminutes\n(Max: 20 mg/hr, but notify physician if adequate\nsedation not reached at 10 mg/hr)\nBolus midazolam 2 mg IV Q5MIN until goal\nRASS achieved (if more than 3 doses are\nneeded in one hour, then start midazolam\ncontinuous infusion).",
+          "Once infusion begins, continue bolus\ndoses Q5MI",
+          "…(생략)"
+        ]
+      },
+      {
+        "heading": "Assessment",
+        "level": 2,
+        "paragraphs": [
+          "a. Delirium is assessed using the Confusion Assessment Method for the ICU (CAM-ICU) (Figure 1).\nb. Nurse should conduct CAM-ICU every 12 hours (once per shift) and at additional times as\nneeded.\nc. Delirium should be assessed in all patients with RASS -3 or higher.",
+          "Page 9 of 11",
+          "Guideline\nGuidelines for the Management of Pain, Agitation/Anxiety and Delirium in Mechanically Ventilated Adult ICU Patients, #3877",
+          "Figure 1. Confusion Assessment Method for the ICU (CAM-ICU)1"
+        ]
+      },
+      {
+        "heading": "Management",
+        "level": 2,
+        "paragraphs": [
+          "a. If CAM-ICU is positive, the possible causes of delirium should be addressed:\ni. Disease: Sepsis, COPD, CHF, withdrawal\nii. Medication: Benzodiazepine, narcotics\niii. Environment: Immobilization, day/night cycle, need for hearing aids or glasses, noise\nb. Pain management should be optimized first.\nc. No pharmacologic therapies have demonstrated the ability to effectively prevent or reduce the\nincidence of delirium.9\nd. The following non-pharmacologic interventions have been shown to reduce the incidence and\nduration of delirium:1,10\ni. Environmental changes (i.e., noise reduction)\nii. Sensory aids (i.e., glasses)\niii. Reorientation and cognitive stimulation\niv. Sleep preservation and enhancement\nv. Early mobilization (i.e., range of motion exercises, dangling on side of bed, chair\nposition)\ne. In patients with delirium not related to benzodiazepine or alcohol withdrawal, dexmedetomidine\nshould be administered to reduce the duration of delirium.\nf. Antipsychotics may be considered if non-pharmacological interventions have been tried and\nfailed, although the data are insufficient. Monitor QTc while patients are on these agents:\ni. Quetiapine 50 mg PO Q12H initially, then increased by provider up t o quetiapine 400 mg\ndaily in divided doses11\nii. Haloperidol 5 mg (maximum of 10 mg) IV/IM over 1 minute, may repeat every 15\nminutes until calm; then haloperidol 2.5 mg (maximum of 10 mg) IV/IM/PO no more\nfrequently than every 4 hours with PRN doses\ng. The following sleep aid can be utilized to promote sleep:\ni. Melatonin 3-10 mg enterally every night at bedtime.",
+          "Page 10 of 11",
+          "Guideline\nGuidelines for the Management of Pain, Agitation/Anxiety and Delirium in Mechanically Ventilated Adult ICU Patients, #3877"
+        ]
+      },
+      {
+        "heading": "SUPPORTIVE CARE",
+        "level": 2,
+        "paragraphs": [
+          "1. All mechanically ventilated patients should be initiated on the following supportive care:\na. Bowel regimen components:\ni. Docusate 100 mg via feeding tube Q12H\nii. Senna 187 mg via feeding tube daily\nb. Chlorhexidine 15 mL buccal Q12H to prevent ventilator-associated pneumonia\nc. Stress ulcer prophylaxis (choice of either an H2 receptor antagonist or proton pump inhibitor):\ni. Famotidine 20 mg IV or via feeding tube Q12H preferred\n1. If patient has renal dysfunction (CrCl < 50 mL/min), decrease dose to 20 mg\nQ24H\nii. If patient was taking a proton pump inhibitor at home, pantoprazole 40 mg IV or via\nfeeding tube daily may be considered\nd. Venous thrombosis prophylaxis (choice of one of the following):\ni. Enoxaparin 40 mg SQ daily (may require renal adjustment)\nii. Heparin 5000 units SQ Q8H\n2. Chlorhexidine should be discontinued when patient is extubated. Stress ulcer prophylaxis should also\nbe discontinued at the time of extubation, unless the patient has a compelling indication (i.e.,\ncoagulopathy or past medical history of gastroesophageal reflux disease)."
+        ]
+      },
+      {
+        "heading": "REFERENCES",
+        "level": 2,
+        "paragraphs": [
+          "1. Devlin J, Skrobik Y, Gelinas C, et al. Clinical Practice Guidelines for the Prevention and Management of\nPain, Agitation/Sedation, Delirium, Immobility, and Sleep Disruption in Adult Patients in the ICU. Crit Care\nMed. 2018;46(9):825-873.\n2. Patel SB and Kress JP. Sedation and analgesia in the mechanically ventilated patient. Am J Respir Crit Care\nMed. 2012;185:486-497.\n3. Gélinas C, Fillion L, Puntillo KA, Viens C, Fortier M. Validation of the critical-care pain observation tool in\nadult patients. Am J Crit Care. 2006. Jul;15(4):420-427.\n4. Devabhakthuni S, Armahixer MJ, Dasta JF, et al. Analgosedation: A paradigm shift in intensive care unit\nsedation practice. Ann Pharmacother. 2012;46:530-540.\n5. Carson S, Kress J, Rodgers J, et al. A randomized trial of intermittent lorazepam versus propofol with daily\nInterruption in mechanically ventilated patients. Crit Care Med. 2006;34:1326-1332.\n6. Jakob S, Ruokonen E, Grounds R, et al. Dexmedetomidine vs midazolam or propofol for sedation during\nprolonged mechanical ventilation. JAMA. 2012;307(11):1151-1160.\n7. Riker R, Shehabi Y, Bokesch P, et al. Dexmedetomidine vs midazolam for sedation of critically ill patients.\nJAMA. 2009;301(5):489-499.\n8. Girard TD, Kress, JP, Fuchs BD et al. Efficacy and safety of a paired sedation and ventilator weaning\nprotocol for mechanically ventilated patients in intensive care (Awakening and Breathing Controlled trial):\na randomised controlled trial. Lancet. 2008; 371: 126-34.\n9. Girard T, Pandharipande P, Carson S. Feasibility, efficacy, and safety of antipsychotics for intensive unit\ndelirium: the MIND randomized, placebo-controlled trial. Crit Care Med. 2010;38(2):428-437.\n10. Morandi A, Brummel NE, and Ely EW. Sedation, delirium, and mechanical ventilation: the “ABCDE”\napproach. Curr Opin Crit Care. 2011;17:43-49.\n11. Devlin J, Roberts R, Fong J, et al. Efficacy and safety of quetiapine in critically ill patients with delirium. Crit\nCare Med. 2010;38(2):419-427.",
+          "Page 11 of 11",
+          "Guideline\nGuidelines for the Management of Pain, Agitation/Anxiety and Delirium in Mechanically Ventilated Adult ICU Patients, #3877",
+          "APPENDIX A: The Critical-Care Pain Observation Tool Score Sheet",
+          "Table 1. Critical Care Pain Observation Tool (CPOT)3\nSubscale Description Score Description\nFacial\nExpression\nRelaxed, neutral 0 No muscle tension observed\nTense 1\nPresence of frowning, brow lowering, orbit\ntightening and levator contraction or any other\nchange (e.g., opening eyes or tearing during\nnociceptive procedures)\nGrimacing 2\nAll previous facial movements plus eyelid tightly\nclosed (the patient may present with mouth open or\nbiting the endotracheal tube)\nBody\nmovements\nAbsence of movements 0\nDoes not move at all (doesn’t necessarily mean\nabsence of pain) or normal position (movements not\naimed toward the pain site or not made for the\npurpose of protection)\nProtection 1 Slow, cautious movements, touching or rubbing the\npain site, seeking attention through movements\nRestlessness 2\nPulling tube, attempting to sit up, moving\nlimbs/thrashing, not following commands, striking\nat staff, trying to climb out of bed\nMuscle tension\nRelaxed 0 No resistance to passive movements\nTense, rigid 1 Resistance to passive movements\nVery tense or rigid 2 Strong resistance to passive movements or\nincapacity to complete them\nCompliance\nwith ventilation",
+          "OR",
+          "Vocalization\n(extubated\npatients)\nTolerating ventilator or\nmovement 0 Alarms not activated, easy ventilation\nCoughing but tolerating 1 Coughing, alarms may be activated but stop\nspontaneously\nFighting ventilator 2 Asynchrony: blocking ventilation, alarms frequently\nactivated\nTalking in normal tone\nor no sound 0 Talking in normal tone or no sound\nSighing, moaning 1 Sighing, moaning\nCrying out, sobbing 2 Crying out, sobbing\nTotal Score",
+          "____ / 8"
+        ]
+      }
+    ]
+  },
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:07:49Z",
+  "_clean_stats": {
+    "hyphens_joined": 0,
+    "boilerplate_stripped": 10,
+    "ref_lines_dropped": 20,
+    "paragraphs_before": 62,
+    "paragraphs_after": 76,
+    "chars_before": 24726,
+    "chars_after": 23064,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 12,
+    "sections_after": 12,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 0,
+    "pua_sections_dropped": 0
+  },
+  "tier": 1,
+  "is_embed": false,
+  "pdf_url": "/static/assets/INT_C63/padis.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0,
+      "level": 2
+    },
+    {
+      "heading": "PURPOSE & RECOMMENDATION SUMMARY",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "PRESCRIBING/ORDERING",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Assessment",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Quadriplegia",
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Management",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Assessment",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Management",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Assessment",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "Management",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "SUPPORTIVE CARE",
+      "page": 10,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    },
+    {
+      "heading": "REFERENCES",
+      "page": 10,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    }
+  ],
+  "recommendations": [
+    {
+      "class": null,
+      "grade": null,
+      "text": "Non-benzodiazepine based sedation is recommended as benzodiazepines are associated with many",
+      "section": "PURPOSE & RECOMMENDATION SUMMARY",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "Concomitant infusion of an intravenous opioid is recommended.",
+      "section": "Management",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "The concurrent use of propofol and dexmedetomidine is not recommended due to increased risk for adverse events (i.",
+      "section": "Management",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "against",
+        "grade": null,
+        "text": "The concurrent use of propofol and dexmedetomidine is not recommended due to increased risk for adverse events (i.",
+        "section": "Management"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "BMI"
+    ]
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 11,
+  "_cmap_pua_count": 0
+}

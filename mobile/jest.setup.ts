@@ -48,3 +48,19 @@ jest.mock('expo-secure-store', () => {
     }),
   };
 });
+
+// expo-crypto global mock — used by pin.ts on native path.
+// Provides getRandomBytesAsync (CSPRNG) and digestStringAsync (SHA-256).
+jest.mock('expo-crypto', () => {
+  const nodeCrypto = require('crypto') as typeof import('crypto'); // eslint-disable-line @typescript-eslint/no-require-imports
+  return {
+    CryptoDigestAlgorithm: { SHA256: 'SHA-256' },
+    digestStringAsync: async (_alg: string, value: string): Promise<string> =>
+      nodeCrypto.createHash('sha256').update(value).digest('hex'),
+    getRandomBytesAsync: async (byteCount: number): Promise<Uint8Array> => {
+      const buf = Buffer.alloc(byteCount);
+      nodeCrypto.randomFillSync(buf);
+      return new Uint8Array(buf);
+    },
+  };
+});

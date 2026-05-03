@@ -1,0 +1,34 @@
+{
+  "_status": "stub-auto",
+  "_comment": "Round 32 — Tier 2 iframe-embed stub. 본문은 학회 공식 페이지에 임베드되어 표시됩니다. 모바일 reader 가 embed_url 을 iframe 으로 렌더합니다 (web). native 는 외부 브라우저 fallback.",
+  "_generated_at": "2026-05-02",
+  "tier": 2,
+  "is_embed": true,
+  "embed_url": "https://www.who.int/publications/i/item/9789240119468",
+  "title_ko": "WHO HIV 임상 업데이트 2025",
+  "title_en": "2025 WHO HIV Clinical Update",
+  "publisher": "WHO (세계보건기구)",
+  "version": "2025",
+  "sections": [
+    {
+      "heading": "한 줄 요약",
+      "level": 2,
+      "paragraphs": [
+        "WHO (세계보건기구) · 2025 · 2025",
+        "2025 WHO HIV Clinical Update",
+        "키워드: HIV, injectable ART, WHO, 감염"
+      ]
+    },
+    {
+      "heading": "본문 임베드",
+      "level": 2,
+      "paragraphs": [
+        "본문은 학회 공식 페이지에서 임베드되어 표시됩니다.",
+        "임베드가 차단되면 아래 '외부에서 열기' 버튼으로 새 창에서 보세요."
+      ]
+    }
+  ],
+  "references_external": [
+    "https://www.who.int/publications/i/item/9789240119468"
+  ]
+}

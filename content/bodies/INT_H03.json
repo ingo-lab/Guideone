@@ -1,0 +1,486 @@
+{
+  "_status": "ingested-pdf",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름. (Round 46: clean-bodies v2.0.0 적용됨)",
+  "_generated_at": "2026-05-03",
+  "_source_pdf": "ash-teaching-slide-setvtepreventionsurgicalpdffinal71923.pdf",
+  "_source_pdf_bytes": 2794110,
+  "_pages_extracted": 200,
+  "title_ko": "2019 ASH VTE 수술 환자 예방",
+  "title_en": "2019 ASH VTE Prevention (surgical)",
+  "publisher": "ASH (미국혈액학회)",
+  "version": "2019",
+  "sections": [
+    {
+      "heading": "본문",
+      "level": 2,
+      "paragraphs": [
+        "Prevention of Venous Thromboembolism in\nSurgical Hospitalized Patients\nAn Educational Slide Set American Society of Hematology 2019 Guidelines\nfor Management of Venous Thromboembolism\nSlide Set Authors: Eric Tseng, MD, MScCH (University of Toronto)\nDavid Anderson, MD (Dalhousie University)\nClinical Guidelines American Society of Hematology 2019 guidelines for\nmanagement of venous thromboembolism:\nprevention of venous thromboembolism in surgical\nhospitalized patients David R. Anderson, Gian Paolo Morgano, Carole Bennett, Francesco\nDentali, Charles Francis, David A. Garcia, Susan R. Kahn, Maryam\nRahman, Anita Rajasekhar, Frederick Rogers, Maureen A. Smythe, Kari\nA. O. Tikkinen, Adolph J. Yates, Tejan Baldeh, Sara Balduzzi, Jan L.\nBrożek, Itziar Etxeandia Ikobaltzeta, Herman Johal, Ignacio Neumann,\nWojtek Wiercioch, Juan J. Yepes-Nuñez, Holger J. Schünemann, and\nPhilipp Dahm",
+        "ASH Clinical Practice Guidelines on VTE\n1. Prevention of VTE in Surgical Hospitalized Patients\n2. Prevention of VTE in Medical Hospitalized Patients"
+      ]
+    },
+    {
+      "heading": "Treatment of Acute VTE (DVT and PE)",
+      "level": 2,
+      "paragraphs": [
+        "5. Prevention and Treatment of VTE in Patients with Cancer\n6. Heparin-Induced Thrombocytopenia (HIT)"
+      ]
+    },
+    {
+      "heading": "Pediatric VTE",
+      "level": 2,
+      "paragraphs": [
+        "9. VTE in the Context of Pregnancy"
+      ]
+    },
+    {
+      "heading": "Diagnosis of VTE",
+      "level": 2,
+      "paragraphs": [
+        "How were these ASH guidelines developed?"
+      ]
+    },
+    {
+      "heading": "PANEL FORMATION",
+      "level": 2,
+      "paragraphs": [
+        "Each guideline panel was formed following\nthese key criteria:\n• Balance of expertise (including disciplines beyond hematology,\nand patients)\n• Close attention to minimization and management of conflicts of interest"
+      ]
+    },
+    {
+      "heading": "CLINICAL QUESTIONS",
+      "level": 2,
+      "paragraphs": [
+        "10 to 20 clinicallyrelevant questions\ngenerated in PICO format (population,\nintervention, comparison, outcome)"
+      ]
+    },
+    {
+      "heading": "EVIDENCE SYNTHESIS",
+      "level": 2,
+      "paragraphs": [
+        "Evidence summary generated for each PICO\nquestion via systematic review of health effects\nplus:\n• Resource use\n• Feasibility\n• Acceptability\n• Equity\n• Patient values and preferences Example: PICO question “Should mechanical prophylaxis vs. no prophylaxis be used for patients undergoing major surgery?”"
+      ]
+    },
+    {
+      "heading": "RECOMMENDATIONS",
+      "level": 2,
+      "paragraphs": [
+        "Recommendations made by guideline\npanel members based on evidence for all\nfactors. ASH guidelines are reviewed annually by expert work groups convened by ASH. Resources, such as this\nslide set, derived from guidelines that require updating are removed from the ASH website.\nHow patients and clinicians should use these recommendations\nSTRONG Recommendation (“The panel recommends…”)\nCONDITIONAL Recommendation (“The panel suggests…”)\nFor patients Most individuals would want the\nintervention. A majority would want the intervention,\nbut many would not. For clinicians Most individuals should receive the\nintervention. Different choices will be appropriate for\ndifferent patients, depending on their\nvalues and preferences. Use shared\ndecision making. Objectives\nBy the end of this module, you should be able to\n1. Describe recommendations for VTE prophylaxis after major surgery, including common orthopedic procedures\n3. Describe recommendations for VTE prophylaxis after neurosurgical procedures VTE is common following major surgical procedures Surgery accounts for 25% of VTE in the community, even with current prophylaxis strategies Post-op VTE may cause over 50,000 deaths annually in the United States VTE after surgery often occurs after hospital discharge (particularly with shorter hospital admissions) Post-op VTE risk variable by procedure; higher risk in joint arthroplasty, neurosurgery, vascular surgery, others Patient groups addressed in this chapter Patients undergoing major surgical procedures Includes cancer- and noncancer-related procedures Patients hospitalized for major trauma Includes trauma patients who did or did not undergo surgical procedures There are two major modalities applied for the prevention of post-operative VTE Pharmacologic Prophylaxis\n• Anticoagulants (LMWH, UFH, direct oral anticoagulants, Vitamin K antagonists)\n• Antiplatelet agents\n(ASA) Mechanical Prophylaxis\n• Graduated compression\nstockings\n• Intermittent Pneumatic compression devices\n• IVC filters What clinical outcomes were considered by the panel as critical to decision-making?\nWhere possible, questions were addressed with\nstudies that reported symptomatic outcomes:\n• Mortality\n• Symptomatic VTE: PE, proximal DVT, severe distal DVT\n• Major bleeding\n• Reoperation If symptomatic events not distinguished from asymptomatic,\nmodeling was performed to estimate\nproportion of asymptomatic VTE that\nwould become clinically important\nLess emphasis on asymptomatic VTE\nevents (those detected on screening\nsurveillance tests) The structure of these guidelines\nSome recommendations are applicable to specific types of surgery:\n• Pharmacological prophylaxis vs. no pharmacological prophylaxis\n• Type of pharmacological prophylaxis Other recommendations are applicable across different types of major surgery, in general\n• Pharmacological prophylaxis vs. mechanical prophylaxis\n• Duration of pharmacological prophylaxis\n• Timing of pharmacological prophylaxis Case 1: Total Hip Arthroplasty 69 year old male Past Medical History: Diabetes, Hypertension, Osteoarthritis Medications: Metformin, Ramipril, Lasix Surgery:\n• Elective total hip arthroplasty yesterday under spinal anesthesia\n• Estimated blood loss 100 cc\n• Surgical site looks clean and dry today Your patient is post-operative day #1 following an elective total hip arthroplasty. He has no prior history of thrombosis, and is on no regular antithrombotic therapy.\nWhat would you recommend today for post-operative VTE prophylaxis?\nA. Aspirin B. Direct oral anticoagulant\nC. Low molecular weight heparin (LMWH)\nD. Unfractionated heparin (UFH)\nE. Warfarin For patients undergoing total hip arthroplasty or total knee arthroplasty, the panel suggests\nusing either ASA or anticoagulants (conditional recommendation, very low certainty)\nAspirin compared with anticoagulants:\nOutcomes Relative effect (95% CI)\nAnticipated absolute effects (95% CI)\nRisk with ANTICOAGULANTS Risk difference with ASPIRIN\nMortality RR 2.32 (0.15 to 36.90) 1 per 1,000 1 more death per 1,000\n(1 fewer to 33 more) Symptomatic PE RR 1.49\n(0.37 to 6.09) 6 per 1,000 3 more PE per 1,000\n(4 fewer to 29 more) Symptomatic\nproximal DVT\nRR 1.49\n(0.51 to 4.34) 6 per 1,000 3 more DVT per 1,000\n(3 fewer to 30 more) Major bleeding RR 2.63\n(0.64 to 10.79) 4 per 1,000 6 more bleeds per 1,000\n(1 fewer to 35 more) Very low certainty\nevidence for any net health benefit or harm\nStudies are ongoing comparing these options\nusing clinically relevant endpoints\nQuality of Evidence (GRADE): Low Moderate Strong\nRecommendation For patients undergoing total hip arthroplasty or total knee arthroplasty where anticoagulants are used,\nthe panel suggests using DOACs over LMWH (conditional recommendation, moderate certainty)\nDOACs compared with LMWH: Outcomes Relative effect\n(95% CI) Anticipated absolute effects (95% CI)\nRisk with LMWH Risk difference with DOACs\nMortality RR 0.94 (0.53 to 1.66) 1 per 1,000 0 fewer deaths per 1,000\n(1 fewer to 1 more) Symptomatic PE RR 0.74\n(0.50 to 1.10) 6 per 1,000 1 fewer PE per 1,000\n(3 fewer to 1 more) Symptomatic\nproximal DVT\nRR 0.56\n(0.39 to 0.79) 6 per 1,000 3 fewer DVT per 1,000\n(4 fewer to 1 fewer) Major bleeding RR 1.03\n(0.79 to 1.35) 10 per 1,000 0 fewer bleeds per 1,000\n(2 fewer to 4 more) Use of routine, out-ofhospital prophylaxis\nfavored DOACs over LMWH given the need for\nparenteral administration of LMWH\nRecommendation Quality of Evidence (GRADE): Low Moderate Strong\nIf you decide to use an anticoagulant, any of the approved DOACs\nare reasonable options Recommendation\nFor patients undergoing surgery, the panel suggests using any of the DOACs\napproved for use (conditional recommendation, low certainty)\nThere are no studies comparing:\n• Different DOACs from the same class\n• DOACs from different classes to each other (e.g. Xa inhibitor vs. direct thrombin inhibitor) Benefits and harms appear to be similar for each DOAC, when potential differences were tested by analyzing for subgroup effects.\nOutcomes Relative effect (95% CI)\nAnticipated absolute effects (95% CI)\nRisk with Delayed Risk difference with Early\nSymptomatic PE RR 0.63 (0.23 to 1.72) 8 per 1,000 3 fewer PE per 1,000\n(6 fewer to 6 more) Symptomatic\nproximal DVT\nRR 0.88\n(0.40 to 1.96) 19 per 1,000 2 fewer DVT per 1,000\n(10 fewer to 16 more) Major bleeding RR 1.63\n(0.81 to 3.29) 7 per 1,000 5 more bleeds per 1,000\n(1 fewer to 17 more) Reoperation RR 1.84\n(0.89 to 3.80) 2 per 1,000 2 more re-operation per\n1,000 (0 fewer to 6 more)\nIt’s unclear how quickly antithrombotic prophylaxis should be started after major surgery, in general\nRecommendation For patients undergoing major surgery, the panel suggests using either early or delayed antithrombotic\nprophylaxis (conditional recommendation, very low certainty)\nEarly (<12 hours) compared with Delayed:\nQuality of Evidence (GRADE): Low Moderate Strong\nAfter hearing about the evidence, your patient would prefer to take a DOAC, which is started in the\nmorning of post-operative day 1.\nHow long should he receive post-operative pharmacologic prophylaxis for?\nA. In hospital only B. Short-term duration (4 to 14 days)\nC. Extended duration (19 to 42 days)\nD. Indefinite anticoagulation therapy\nOutcomes Relative effect (95% CI)\nAnticipated absolute effects (95% CI)\nRisk with Short-term Risk difference with Extended\nMortality RR 0.94 (0.64 to 1.39) 16 per 1,000 1 fewer death per 1,000\n(6 fewer to 6 more) Symptomatic PE RR 0.44\n(0.22 to 0.85) 8 per 1,000 4 fewer PE per 1,000\n(6 fewer to 1 fewer) Symptomatic\nproximal DVT\nRR 0.30\n(0.21 to 0.42) 16 per 1,000 12 fewer DVT per 1,000\n(13 fewer to 10 fewer) Major bleeding RR 1.00\n(0.59 to 1.70) 8 per 1,000 0 fewer bleeds per 1,000\n(3 fewer to 6 more) These data are largely\nlimited to two high-risk surgical scenarios (hip\nand knee arthroplasty, cancer general surgical\nprocedures) More studies are needed in\nother surgical scenarios. Recommendation\n• For patients undergoing major surger",
+        "…(생략)"
+      ]
+    }
+  ],
+  "references_external": [],
+  "_raw": {
+    "sections": [
+      {
+        "heading": "본문",
+        "level": 2,
+        "paragraphs": [
+          "Prevention of Venous Thromboembolism in\nSurgical Hospitalized Patients\nAn Educational Slide Set\nAmerican Society of Hematology 2019 Guidelines\nfor Management of Venous Thromboembolism\nSlide Set Authors:\nEric Tseng, MD, MScCH (University of Toronto)\nDavid Anderson, MD (Dalhousie University)\nClinical Guidelines\nAmerican Society of Hematology 2019 guidelines for\nmanagement of venous thromboembolism:\nprevention of venous thromboembolism in surgical\nhospitalized patients\nDavid R. Anderson, Gian Paolo Morgano, Carole Bennett, Francesco\nDentali, Charles Francis, David A. Garcia, Susan R. Kahn, Maryam\nRahman, Anita Rajasekhar, Frederick Rogers, Maureen A. Smythe, Kari\nA. O. Tikkinen, Adolph J. Yates, Tejan Baldeh, Sara Balduzzi, Jan L.\nBrożek, Itziar Etxeandia Ikobaltzeta, Herman Johal, Ignacio Neumann,\nWojtek Wiercioch, Juan J. Yepes-Nuñez, Holger J. Schünemann, and\nPhilipp Dahm",
+          "ASH Clinical Practice Guidelines on VTE\n1. Prevention of VTE in Surgical Hospitalized Patients\n2. Prevention of VTE in Medical Hospitalized Patients"
+        ]
+      },
+      {
+        "heading": "Treatment of Acute VTE (DVT and PE)",
+        "level": 2,
+        "paragraphs": [
+          "4. Optimal Management of Anticoagulation Therapy\n5. Prevention and Treatment of VTE in Patients with Cancer\n6. Heparin-Induced Thrombocytopenia (HIT)"
+        ]
+      },
+      {
+        "heading": "Pediatric VTE",
+        "level": 2,
+        "paragraphs": [
+          "9. VTE in the Context of Pregnancy"
+        ]
+      },
+      {
+        "heading": "Diagnosis of VTE",
+        "level": 2,
+        "paragraphs": [
+          "How were these ASH guidelines developed?"
+        ]
+      },
+      {
+        "heading": "PANEL FORMATION",
+        "level": 2,
+        "paragraphs": [
+          "Each guideline panel\nwas formed following\nthese key criteria:\n• Balance of expertise\n(including disciplines\nbeyond hematology,\nand patients)\n• Close attention to\nminimization and\nmanagement of\nconflicts of interest"
+        ]
+      },
+      {
+        "heading": "CLINICAL QUESTIONS",
+        "level": 2,
+        "paragraphs": [
+          "10 to 20 clinically-\nrelevant questions\ngenerated in PICO\nformat (population,\nintervention,\ncomparison, outcome)"
+        ]
+      },
+      {
+        "heading": "EVIDENCE SYNTHESIS",
+        "level": 2,
+        "paragraphs": [
+          "Evidence summary\ngenerated for each PICO\nquestion via systematic\nreview of health effects\nplus:\n• Resource use\n• Feasibility\n• Acceptability\n• Equity\n• Patient values and\npreferences\nExample: PICO question\n“Should mechanical\nprophylaxis vs. no prophylaxis\nbe used for patients\nundergoing major surgery?”"
+        ]
+      },
+      {
+        "heading": "RECOMMENDATIONS",
+        "level": 2,
+        "paragraphs": [
+          "Recommendations\nmade by guideline\npanel members based\non evidence for all\nfactors.\nASH guidelines are reviewed annually by expert work groups convened by ASH. Resources, such as this\nslide set, derived from guidelines that require updating are removed from the ASH website.\nHow patients and clinicians should use these recommendations\nSTRONG Recommendation\n(“The panel recommends…”)\nCONDITIONAL Recommendation\n(“The panel suggests…”)\nFor patients Most individuals would want the\nintervention.\nA majority would want the intervention,\nbut many would not.\nFor clinicians Most individuals should receive the\nintervention.\nDifferent choices will be appropriate for\ndifferent patients, depending on their\nvalues and preferences. Use shared\ndecision making.\nObjectives\nBy the end of this module, you should be able to\n1. Describe recommendations for VTE prophylaxis after major surgery,\nincluding common orthopedic procedures\n2. Approach VTE prophylaxis in patients with major trauma\n3. Describe recommendations for VTE prophylaxis after neurosurgical\nprocedures\nVTE is common following major surgical procedures\nSurgery accounts for 25% of VTE\nin the community, even with\ncurrent prophylaxis strategies\nPost-op VTE may cause over\n50,000 deaths annually in the\nUnited States\nVTE after surgery often occurs after\nhospital discharge (particularly with\nshorter hospital admissions)\nPost-op VTE risk variable by\nprocedure; higher risk in joint\narthroplasty, neurosurgery, vascular\nsurgery, others\nPatient groups addressed in this chapter\nPatients undergoing\nmajor surgical procedures\nIncludes cancer- and non-\ncancer-related procedures\nPatients hospitalized\nfor major trauma\nIncludes trauma patients\nwho did or did not undergo\nsurgical procedures\nThere are two major modalities applied for the prevention\nof post-operative VTE\nPharmacologic Prophylaxis\n• Anticoagulants\n(LMWH, UFH, direct oral\nanticoagulants, Vitamin\nK antagonists)\n• Antiplatelet agents\n(ASA)\nMechanical Prophylaxis\n• Graduated compression\nstockings\n• Intermittent Pneumatic\ncompression devices\n• IVC filters\nWhat clinical outcomes were considered by the panel as critical\nto decision-making?\nWhere possible, questions were addressed with\nstudies that reported symptomatic outcomes:\n• Mortality\n• Symptomatic VTE: PE, proximal DVT,\nsevere distal DVT\n• Major bleeding\n• Reoperation\nIf symptomatic events not\ndistinguished from asymptomatic,\nmodeling was performed to estimate\nproportion of asymptomatic VTE that\nwould become clinically important\nLess emphasis on asymptomatic VTE\nevents (those detected on screening\nsurveillance tests)\nThe structure of these guidelines\nSome recommendations are applicable to specific types of surgery:\n• Pharmacological prophylaxis vs. no pharmacological prophylaxis\n• Type of pharmacological prophylaxis\nOther recommendations are applicable across different types of major\nsurgery, in general\n• Pharmacological prophylaxis vs. mechanical prophylaxis\n• Duration of pharmacological prophylaxis\n• Timing of pharmacological prophylaxis\nCase 1: Total Hip Arthroplasty\n69 year old male\nPast Medical History: Diabetes, Hypertension, Osteoarthritis\nMedications: Metformin, Ramipril, Lasix\nSurgery:\n• Elective total hip arthroplasty yesterday under spinal anesthesia\n• Estimated blood loss 100 cc\n• Surgical site looks clean and dry today\nYour patient is post-operative day #1 following an elective total hip arthroplasty. He has no prior history\nof thrombosis, and is on no regular antithrombotic therapy.\nWhat would you recommend today for post-operative VTE prophylaxis?\nA. Aspirin\nB. Direct oral anticoagulant\nC. Low molecular weight heparin (LMWH)\nD. Unfractionated heparin (UFH)\nE. Warfarin\nFor patients undergoing total hip arthroplasty or total knee arthroplasty, the panel suggests\nusing either ASA or anticoagulants (conditional recommendation, very low certainty)\nAspirin compared with anticoagulants:\nOutcomes Relative effect\n(95% CI)\nAnticipated absolute effects (95% CI)\nRisk with ANTICOAGULANTS Risk difference with ASPIRIN\nMortality RR 2.32\n(0.15 to 36.90) 1 per 1,000 1 more death per 1,000\n(1 fewer to 33 more)\nSymptomatic PE RR 1.49\n(0.37 to 6.09) 6 per 1,000 3 more PE per 1,000\n(4 fewer to 29 more)\nSymptomatic\nproximal DVT\nRR 1.49\n(0.51 to 4.34) 6 per 1,000 3 more DVT per 1,000\n(3 fewer to 30 more)\nMajor bleeding RR 2.63\n(0.64 to 10.79) 4 per 1,000 6 more bleeds per 1,000\n(1 fewer to 35 more)\nVery low certainty\nevidence for any net\nhealth benefit or harm\nStudies are ongoing\ncomparing these options\nusing clinically relevant\nendpoints\nQuality of Evidence (GRADE): Low Moderate Strong\nRecommendation\nFor patients undergoing total hip arthroplasty or total knee arthroplasty where anticoagulants are used,\nthe panel suggests using DOACs over LMWH (conditional recommendation, moderate certainty)\nDOACs compared with LMWH:\nOutcomes Relative effect\n(95% CI)\nAnticipated absolute effects (95% CI)\nRisk with LMWH Risk difference with DOACs\nMortality RR 0.94\n(0.53 to 1.66) 1 per 1,000 0 fewer deaths per 1,000\n(1 fewer to 1 more)\nSymptomatic PE RR 0.74\n(0.50 to 1.10) 6 per 1,000 1 fewer PE per 1,000\n(3 fewer to 1 more)\nSymptomatic\nproximal DVT\nRR 0.56\n(0.39 to 0.79) 6 per 1,000 3 fewer DVT per 1,000\n(4 fewer to 1 fewer)\nMajor bleeding RR 1.03\n(0.79 to 1.35) 10 per 1,000 0 fewer bleeds per 1,000\n(2 fewer to 4 more)\nUse of routine, out-of-\nhospital prophylaxis\nfavored DOACs over\nLMWH given the need for\nparenteral administration\nof LMWH\nRecommendation\nQuality of Evidence (GRADE): Low Moderate Strong\nIf you decide to use an anticoagulant, any of the approved DOACs\nare reasonable options\nRecommendation\nFor patients undergoing surgery, the panel suggests using any of the DOACs\napproved for use (conditional recommendation, low certainty)\nThere are no studies comparing:\n• Different DOACs from the same class\n• DOACs from different classes to each other (e.g. Xa inhibitor vs. direct thrombin inhibitor)\nBenefits and harms appear to be similar for each DOAC, when potential differences were tested\nby analyzing for subgroup effects.\nOutcomes Relative effect\n(95% CI)\nAnticipated absolute effects (95% CI)\nRisk with Delayed Risk difference with Early\nSymptomatic PE RR 0.63\n(0.23 to 1.72) 8 per 1,000 3 fewer PE per 1,000\n(6 fewer to 6 more)\nSymptomatic\nproximal DVT\nRR 0.88\n(0.40 to 1.96) 19 per 1,000 2 fewer DVT per 1,000\n(10 fewer to 16 more)\nMajor bleeding RR 1.63\n(0.81 to 3.29) 7 per 1,000 5 more bleeds per 1,000\n(1 fewer to 17 more)\nReoperation RR 1.84\n(0.89 to 3.80) 2 per 1,000\n2 more re-operation per\n1,000\n(0 fewer to 6 more)\nIt’s unclear how quickly antithrombotic prophylaxis should be started after major surgery, in general\nRecommendation\nFor patients undergoing major surgery, the panel suggests using either early or delayed antithrombotic\nprophylaxis (conditional recommendation, very low certainty)\nEarly (<12 hours) compared with Delayed:\nQuality of Evidence (GRADE): Low Moderate Strong\nAfter hearing about the evidence, your patient would prefer to take a DOAC, which is started in the\nmorning of post-operative day 1.\nHow long should he receive post-operative pharmacologic prophylaxis for?\nA. In hospital only\nB. Short-term duration (4 to 14 days)\nC. Extended duration (19 to 42 days)\nD. Indefinite anticoagulation therapy\nOutcomes Relative effect\n(95% CI)\nAnticipated absolute effects (95% CI)\nRisk with Short-term Risk difference with Extended\nMortality RR 0.94\n(0.64 to 1.39) 16 per 1,000 1 fewer death per 1,000\n(6 fewer to 6 more)\nSymptomatic PE RR 0.44\n(0.22 to 0.85) 8 per 1,000 4 fewer PE per 1,000\n(6 fewer to 1 fewer)\nSymptomatic\nproximal DVT\nRR 0.30\n(0.21 to 0.42) 16 per 1,000 12 fewer DVT per 1,000\n(13 fewer to 10 fewer)\nMajor bleeding RR 1.00\n(0.59 to 1.70) 8 per 1,000 0 fewer bleeds per 1,000\n(3 fewer to 6 more)\nThese data are largely\nlimited to two high-risk\nsurgical scenarios (hip\nand knee arthroplasty,\ncancer general surgical\nprocedures)\nMore studies are needed in\nother surgical scenarios.\nRecommendation\n• For patients undergoing major surger",
+          "…(생략)"
+        ]
+      }
+    ]
+  },
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:08:00Z",
+  "_clean_stats": {
+    "hyphens_joined": 3,
+    "boilerplate_stripped": 0,
+    "ref_lines_dropped": 2,
+    "paragraphs_before": 10,
+    "paragraphs_after": 10,
+    "chars_before": 9889,
+    "chars_after": 9776,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 8,
+    "sections_after": 8,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 0,
+    "pua_sections_dropped": 0
+  },
+  "tier": 1,
+  "is_embed": false,
+  "pdf_url": "/static/assets/INT_H03/ash-teaching-slide-setvtepreventionsurgicalpdffinal71923.pdf",
+  "section_anchors": [
+    {
+      "heading": "Slide 1: Prevention of Venous Thromboembolism in Surgical Hospitalized Patients",
+      "page": 1,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 2: Clinical Guidelines",
+      "page": 2,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 3: ASH Clinical Practice Guidelines on VTE",
+      "page": 3,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 4: How were these ASH guidelines developed?",
+      "page": 4,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 5: How patients and clinicians should use these recommendations",
+      "page": 5,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 6: Objectives",
+      "page": 6,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 7: VTE is common following major surgical procedures",
+      "page": 7,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 8: Patient groups addressed in this chapter",
+      "page": 8,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 9: There are two major modalities applied for the prevention  of post-operative VTE",
+      "page": 9,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 10: What clinical outcomes were considered by the panel as critical  to decision-making?",
+      "page": 10,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 11: The structure of these guidelines",
+      "page": 11,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 12: Case 1: Total Hip Arthroplasty",
+      "page": 12,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 13",
+      "page": 13,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 14: Recommendation",
+      "page": 14,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 15: Recommendation",
+      "page": 15,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 16: If you decide to use an anticoagulant, any of the approved DOACs  are reasonable options",
+      "page": 16,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 17: It’s unclear how quickly antithrombotic prophylaxis should be started after major surgery, in general",
+      "page": 17,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 18",
+      "page": 18,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 19: Recommendation",
+      "page": 19,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 20: Case 1: Conclusion",
+      "page": 20,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 21: Case 2: Trauma",
+      "page": 21,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 22",
+      "page": 22,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 23: Recommendation",
+      "page": 23,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 24: Trauma patients should receive mechanical prophylaxis while anticoagulants are contraindicated.",
+      "page": 24,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 25",
+      "page": 25,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 26: Recommendation",
+      "page": 26,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 27: Case 2: Conclusion",
+      "page": 27,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 28: Case 3: Neurosurgery",
+      "page": 28,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 29",
+      "page": 29,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 30: Recommendation",
+      "page": 30,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 31: Why is pharmacologic prophylaxis not routinely recommended after neurosurgical procedures?",
+      "page": 31,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 32",
+      "page": 32,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 33: Either of these choices is reasonable as there is very low certainty in the evidence",
+      "page": 33,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 34: Recommendation",
+      "page": 34,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 35: What about prophylactic IVC filter insertion? Not recommended before major surgery, including this case",
+      "page": 35,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 36: Should this patient also receive mechanical prophylaxis? Two additional recommendations",
+      "page": 36,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 37: Should this patient also receive mechanical prophylaxis? Two additional recommendations",
+      "page": 37,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 38: Case 3: Conclusion",
+      "page": 38,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 39: Other procedure-specific recommendations",
+      "page": 39,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 40: Other procedure-specific recommendations",
+      "page": 40,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 41: Identified Areas of Future Investigation",
+      "page": 41,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 42: Back to our Objectives",
+      "page": 42,
+      "source": "pdf-outline",
+      "level": 1
+    },
+    {
+      "heading": "Slide 43: Acknowledgements",
+      "page": 43,
+      "source": "pdf-outline",
+      "level": 1
+    }
+  ],
+  "_re_ingested_at": "2026-05-03",
+  "recommendations": [
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "STRONG Recommendation (“The panel recommends…”)",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "CONDITIONAL Recommendation (“The panel suggests…”)",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "using either ASA or anticoagulants (conditional recommendation, very low certainty)",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "the panel suggests using DOACs over LMWH (conditional recommendation, moderate certainty)",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "approved for use (conditional recommendation, low certainty)",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "prophylaxis (conditional recommendation, very low certainty)",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    }
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "strong",
+        "grade": null,
+        "text": "STRONG Recommendation (“The panel recommends…”)",
+        "section": "RECOMMENDATIONS"
+      },
+      {
+        "class": "conditional",
+        "grade": null,
+        "text": "CONDITIONAL Recommendation (“The panel suggests…”)",
+        "section": "RECOMMENDATIONS"
+      }
+    ],
+    "drugs": [
+      "헤파린"
+    ],
+    "scores": []
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 43,
+  "_cmap_pua_count": 0
+}

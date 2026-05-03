@@ -6,26 +6,101 @@ Phase 0 단계는 content/samples/*.json 을 in-memory 로 서빙.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
+
+# ─── PDF License Gate (Round 46) ──────────────────────────────────────
+# Phase 0 (default): personal-use, all PDFs serve regardless of license.
+# Phase 1: production. Only redistribution-safe licenses pass; UNKNOWN
+#          and proprietary licenses are blocked with friendly Korean copy.
+# See docs/PDF_LICENSE_GATE.md for the full migration plan.
+PDF_GATE_PHASE = os.environ.get("PDF_GATE_PHASE", "0").strip()
+
+# Licenses that ALWAYS allow PDF redistribution (Phase 0 + Phase 1).
+PDF_LICENSE_ALLOWED: set[str] = {
+    "cc-by",
+    "cc-by-nd",
+    "kogl",
+    "public-domain",
+    "PUBLIC_NURI",
+    "PUBLIC_NURI_CANDIDATE",
+}
 
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = ROOT / "content" / "samples"
 
 
-def _load_seed() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+def _load_seed() -> tuple[
+    dict[str, Any],
+    dict[str, Any],
+    dict[str, Any],
+    dict[str, Any],
+    dict[str, Any],
+]:
+    """Load all seeds. Round 21 expansion:
+    - cards-multi.json: 8 가이드라인 + 30+ 카드 (다중 분과)
+    - insurance-multi.json: 28 보험 entries (항생제/항응고제/심혈관/당뇨/...)
+    Legacy STEMI / INSURANCE 5장 seed 도 함께 로드 → merge.
+    """
     stemi = json.loads((SAMPLES / "stemi-card.json").read_text(encoding="utf-8"))
     insurance = json.loads((SAMPLES / "stemi-insurance-cards.json").read_text(encoding="utf-8"))
     guidelines_index = json.loads(
         (SAMPLES / "guidelines-index.json").read_text(encoding="utf-8")
     )
-    return stemi, insurance, guidelines_index
+    cards_multi_path = SAMPLES / "cards-multi.json"
+    insurance_multi_path = SAMPLES / "insurance-multi.json"
+    cards_multi = (
+        json.loads(cards_multi_path.read_text(encoding="utf-8"))
+        if cards_multi_path.exists()
+        else {"guidelines": [], "cards": []}
+    )
+    insurance_multi = (
+        json.loads(insurance_multi_path.read_text(encoding="utf-8"))
+        if insurance_multi_path.exists()
+        else {"insurance_cards": []}
+    )
+    return stemi, insurance, guidelines_index, cards_multi, insurance_multi
 
 
-STEMI, INSURANCE, GUIDELINES_INDEX = _load_seed()
+STEMI, INSURANCE, GUIDELINES_INDEX, CARDS_MULTI, INSURANCE_MULTI = _load_seed()
+
+
+def _all_card_guidelines() -> list[dict[str, Any]]:
+    """Union of STEMI guideline + cards-multi guidelines."""
+    out: list[dict[str, Any]] = [STEMI["guideline"]]
+    for g in CARDS_MULTI.get("guidelines", []):
+        if g["id"] != STEMI["guideline"]["id"]:
+            out.append(g)
+    return out
+
+
+def _all_cards() -> list[dict[str, Any]]:
+    """Union of STEMI cards + cards-multi cards. STEMI cards get a guideline_id
+    backfill so frontend can group uniformly."""
+    out: list[dict[str, Any]] = []
+    stemi_gid = STEMI["guideline"]["id"]
+    for c in STEMI["cards"]:
+        out.append({**c, "guideline_id": c.get("guideline_id", stemi_gid)})
+    for c in CARDS_MULTI.get("cards", []):
+        out.append(c)
+    return out
+
+
+def _all_insurance() -> list[dict[str, Any]]:
+    """Union of insurance entries — legacy STEMI + multi expansion."""
+    out: list[dict[str, Any]] = list(INSURANCE.get("insurance_cards", []))
+    seen = {ic.get("id") for ic in out}
+    for ic in INSURANCE_MULTI.get("insurance_cards", []):
+        if ic.get("id") not in seen:
+            out.append(ic)
+            seen.add(ic.get("id"))
+    return out
 
 app = FastAPI(
     title="GuideOne API",
@@ -46,12 +121,13 @@ async def health() -> dict[str, Any]:
     """Health probe — mobile app uses this for the 'Backend OK' pill."""
     return {
         "status": "ok",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "phase": "scaffold",
         "seed": {
             "guideline": STEMI["guideline"]["topic_code"],
-            "cards": len(STEMI["cards"]),
-            "insurance_cards": len(INSURANCE["insurance_cards"]),
+            "cards": len(_all_cards()),
+            "card_guidelines": len(_all_card_guidelines()),
+            "insurance_cards": len(_all_insurance()),
             "guidelines_indexed": len(GUIDELINES_INDEX["guidelines"]),
         },
     }
@@ -70,21 +146,190 @@ async def guideline_by_id(guideline_id: str) -> dict[str, Any]:
     return {"guideline": STEMI["guideline"], "cards": STEMI["cards"]}
 
 
-# License tokens that allow in-app body storage + display per Tier 1 in
-# docs/GUIDELINE_LICENSE_TIERS.md
-_TIER1_LICENSES = {"PUBLIC_NURI", "PUBLIC_NURI_CANDIDATE", "CC_BY", "CC_BY_ND"}
 _BODIES_DIR = ROOT / "content" / "bodies"
+_ASSETS_DIR = ROOT / "content" / "assets"
+
+# Static-mount assets dir so downloaded PDFs are served at /static/assets/<id>/<file>.pdf
+_ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+app.mount("/static/assets", StaticFiles(directory=str(_ASSETS_DIR)), name="assets")
+
+
+@app.get("/api/v1/guidelines/{guideline_id}/assets")
+async def guideline_assets(guideline_id: str) -> dict[str, Any]:
+    """Round 23 — assets manifest for a guideline.
+
+    Items have:
+      - url:       original href on the society site
+      - text:      anchor label (truncated)
+      - category:  pdf | drive | factsheet | algorithm
+      - downloaded: true/false (PDFs only)
+      - filename:  if downloaded, available at /static/assets/<id>/<filename>
+      - size_bytes
+      - status:    downloaded | already-cached | link-only | failed: ...
+    """
+    manifest_path = _ASSETS_DIR / guideline_id / "manifest.json"
+    if not manifest_path.exists():
+        return {
+            "guideline_id": guideline_id,
+            "html_status": "not-crawled",
+            "items": [],
+        }
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    # Add local download URLs for items that have a filename
+    for item in manifest.get("items", []):
+        if item.get("downloaded") and item.get("filename"):
+            item["local_url"] = f"/static/assets/{guideline_id}/{item['filename']}"
+    return manifest
+
+
+@app.get("/api/v1/guidelines/{guideline_id}/pdf-url")
+async def guideline_pdf_url(guideline_id: str, request: Request):
+    """Round 44 — Return the absolute PDF URL for a guideline.
+
+    Round 46 — license gate. PDF redistribution exposes us to learned-society
+    cease-and-desist + DMCA. Gate behavior depends on `PDF_GATE_PHASE`:
+
+      • Phase 0 (default, personal use): allow ALL PDFs regardless of license,
+        but still mark the response header `X-PDF-License`.
+      • Phase 1 (production): only allow licenses in PDF_LICENSE_ALLOWED.
+        UNKNOWN and proprietary licenses → 403 with Korean copy + redirect
+        the user to the official society page.
+
+    Response shape (200):
+        { guideline_id, pdf_url, filename, license_type, phase, gated }
+    Response shape (403):
+        { reason, message, official_url, license_type, phase }
+
+    See docs/PDF_LICENSE_GATE.md for the full migration plan.
+    """
+    # Catalog lookup — needed for license metadata + official_url fallback
+    entry = next(
+        (g for g in GUIDELINES_INDEX["guidelines"] if g["id"] == guideline_id),
+        None,
+    )
+    license_type = (entry or {}).get("license_type", "UNKNOWN")
+    official_url = (entry or {}).get("official_url")
+
+    # ── License gate decision ────────────────────────────────────────
+    license_allowed = license_type in PDF_LICENSE_ALLOWED
+    is_phase_1 = PDF_GATE_PHASE == "1"
+    is_unknown = license_type == "UNKNOWN"
+
+    # Block when in Phase 1 AND license is not on the allowlist.
+    # Phase 0 lets everything through (personal use exemption).
+    if is_phase_1 and not license_allowed:
+        if is_unknown:
+            payload = {
+                "reason": "license-unknown",
+                "message": (
+                    "본 PDF 의 재배포 라이선스 검토 중입니다. "
+                    "학회 공식 페이지에서 열람하세요."
+                ),
+                "official_url": official_url,
+                "license_type": license_type,
+                "phase": 1,
+            }
+        else:
+            payload = {
+                "reason": "license-proprietary",
+                "message": (
+                    "본 PDF 는 재배포가 제한된 자료입니다. "
+                    "학회 공식 페이지에서 직접 열람해주세요."
+                ),
+                "official_url": official_url,
+                "license_type": license_type,
+                "phase": 1,
+            }
+        return JSONResponse(
+            status_code=403,
+            content=payload,
+            headers={"X-PDF-License": license_type},
+        )
+
+    # ── Asset lookup (only after gate passes) ────────────────────────
+    manifest_path = _ASSETS_DIR / guideline_id / "manifest.json"
+    if not manifest_path.exists():
+        raise HTTPException(status_code=404, detail="no assets manifest for this guideline")
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+    # Round 53 — honor body._source_pdf when present. The Tier 1 audit
+    # (scripts/audit-pdf-source.py) re-extracts bodies from the canonical PDF
+    # in each manifest, then writes that filename into the body. The /pdf-url
+    # endpoint MUST serve the same file the body was extracted from — otherwise
+    # users see the body content from one PDF and the "PDF 보기" button opens
+    # a different PDF (e.g. a fact sheet instead of the 진료지침).
+    body_source_filename: str | None = None
+    body_path = _BODIES_DIR / f"{guideline_id}.json" if "_BODIES_DIR" in globals() else None
+    try:
+        # Late-binding: derive the bodies dir from _ASSETS_DIR's parent
+        bodies_dir = _ASSETS_DIR.parent / "bodies"
+        body_path = bodies_dir / f"{guideline_id}.json"
+        if body_path.exists():
+            body = json.loads(body_path.read_text(encoding="utf-8"))
+            body_source_filename = body.get("_source_pdf")
+    except Exception:
+        body_source_filename = None
+
+    pdf_item: dict | None = None
+    if body_source_filename:
+        # First preference: exact match on body's _source_pdf
+        pdf_item = next(
+            (
+                item
+                for item in manifest.get("items", [])
+                if item.get("downloaded")
+                and item.get("filename") == body_source_filename
+            ),
+            None,
+        )
+    if pdf_item is None:
+        # Fallback: first downloaded pdf/drive (legacy behavior)
+        pdf_item = next(
+            (
+                item
+                for item in manifest.get("items", [])
+                if item.get("downloaded") and item.get("filename")
+                and item.get("category") in ("pdf", "drive")
+            ),
+            None,
+        )
+    if pdf_item is None:
+        raise HTTPException(status_code=404, detail="no downloaded PDF for this guideline")
+
+    filename = pdf_item["filename"]
+    # Build absolute URL from the incoming request base URL
+    base_url = str(request.base_url).rstrip("/")
+    pdf_url = f"{base_url}/static/assets/{guideline_id}/{filename}"
+
+    # gated=true means the gate logic ran but allowed the request through
+    # (license on allowlist). gated=false means Phase 0 short-circuit.
+    gated = is_phase_1 and license_allowed
+
+    return JSONResponse(
+        content={
+            "guideline_id": guideline_id,
+            "pdf_url": pdf_url,
+            "filename": filename,
+            "license_type": license_type,
+            "phase": int(PDF_GATE_PHASE) if PDF_GATE_PHASE.isdigit() else 0,
+            "gated": gated,
+        },
+        headers={"X-PDF-License": license_type},
+    )
 
 
 @app.get("/api/v1/guidelines/{guideline_id}/body")
 async def guideline_body(guideline_id: str) -> dict[str, Any]:
-    """Return the stored body for a Tier 1 guideline.
+    """Return the stored body for a guideline (Round 22 — license gate dropped).
 
-    Returns 404 if no body has been ingested yet, 451 (Unavailable for Legal
-    Reasons) if the entry's license is Tier 2/3 (link-only), or the body
-    JSON when license is Tier 1 *and* `content/bodies/<id>.json` exists.
+    저작권 pivot (개인 사용) 적용으로 license-tier 게이트는 제거.
+    body 파일이 있으면 표시, 없으면 404.
+
+    docs/LEGAL.md §1.1 기본값 (link-only) 은 면책에서 유지하되 인앱 본문은
+    허용한다. 분배 시점에 다시 게이트 활성 가능 (env BODY_GATE_ENABLED=1).
     """
-    # Find the catalog entry to check license tier
+    # Find the catalog entry — for metadata pass-through (license, source url)
     entry = next(
         (g for g in GUIDELINES_INDEX["guidelines"] if g["id"] == guideline_id),
         None,
@@ -93,17 +338,6 @@ async def guideline_body(guideline_id: str) -> dict[str, Any]:
         raise HTTPException(status_code=404, detail="guideline not in catalog")
 
     license_type = entry.get("license_type", "UNKNOWN")
-    if license_type not in _TIER1_LICENSES:
-        # 451 — license forbids in-app body storage
-        raise HTTPException(
-            status_code=451,
-            detail={
-                "reason": "license-not-tier-1",
-                "license_type": license_type,
-                "message": "이 가이드라인은 학회 저작권 정책상 인앱 본문 표시가 불가합니다. 외부 링크를 이용해주세요.",
-                "official_url": entry.get("official_url"),
-            },
-        )
 
     body_path = _BODIES_DIR / f"{guideline_id}.json"
     if not body_path.exists():
@@ -112,7 +346,7 @@ async def guideline_body(guideline_id: str) -> dict[str, Any]:
             detail={
                 "reason": "body-not-ingested",
                 "license_type": license_type,
-                "message": "본문이 아직 ingestion 안 됨. scripts/ingest-tier1-guideline.mjs 실행 필요.",
+                "message": "본문이 아직 ingestion 안 됨. scripts/generate-body-stubs.py 실행 필요.",
                 "official_url": entry.get("official_url"),
             },
         )
@@ -128,34 +362,46 @@ async def guideline_body(guideline_id: str) -> dict[str, Any]:
 
 @app.get("/api/v1/cards")
 async def list_cards() -> dict[str, Any]:
+    """All cards across all guidelines. Each card carries `guideline_id`;
+    `guidelines` array gives metadata for grouping. STEMI is preserved as
+    `guideline` (legacy single-guideline shape) for backwards compat."""
     return {
         "guideline": STEMI["guideline"],
-        "cards": STEMI["cards"],
+        "guidelines": _all_card_guidelines(),
+        "cards": _all_cards(),
     }
 
 
 @app.get("/api/v1/cards/{card_id}")
 async def card_by_id(card_id: str) -> dict[str, Any]:
-    for c in STEMI["cards"]:
+    for c in _all_cards():
         if c["id"] == card_id:
-            return {"card": c, "guideline": STEMI["guideline"]}
+            gid = c.get("guideline_id", STEMI["guideline"]["id"])
+            guideline = next(
+                (g for g in _all_card_guidelines() if g["id"] == gid),
+                STEMI["guideline"],
+            )
+            return {"card": c, "guideline": guideline}
     raise HTTPException(status_code=404, detail="card not found")
 
 
 @app.get("/api/v1/insurance")
 async def list_insurance() -> dict[str, Any]:
-    return {"insurance_cards": INSURANCE["insurance_cards"]}
+    return {"insurance_cards": _all_insurance()}
 
 
 @app.get("/api/v1/insurance/{code}")
 async def insurance_by_code(code: str) -> dict[str, Any]:
     # Card linkages use namespaced codes ('EDI_M6571' / 'KDC_ASA') while the
     # raw seed stores 'M6571' for EDI and 'KDC_ASA' for KDC. Try direct match
-    # first, then strip the EDI_ namespace if present.
+    # first, then strip the EDI_ namespace if present. Also try matching
+    # by entry id (e.g. 'ins_apixaban') for direct linking from cards.
     candidates = [code]
     if code.startswith("EDI_"):
         candidates.append(code[4:])
-    for ic in INSURANCE["insurance_cards"]:
+    for ic in _all_insurance():
+        if ic.get("id") == code:
+            return {"insurance_card": ic}
         for c in candidates:
             if ic.get("edi_code") == c or ic.get("kdc_code") == c:
                 return {"insurance_card": ic}

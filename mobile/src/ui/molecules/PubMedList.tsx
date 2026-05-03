@@ -1,6 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import * as Linking from 'expo-linking';
-import { ExternalLink, Microscope, Sparkles, TrendingUp } from 'lucide-react-native';
+import { useRouter } from 'expo-router';
+import { ChevronRight, ExternalLink, Microscope, Sparkles, TrendingUp } from 'lucide-react-native';
+import { memo } from 'react';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 
 import { searchPubMed, type PubMedPaper } from '@/lib/pubmed';
@@ -10,10 +12,27 @@ interface Props {
   query: string;
   /** Limit results — default 8 (compact list inside detail page) */
   retmax?: number;
-  /** Filter to last N years — default 5 */
+  /** Filter to last N years — default 5. Ignored when `from`/`to` provided. */
   recentYears?: number;
+  /** Year range filter — start year inclusive (overrides recentYears). */
+  from?: number;
+  /** Year range filter — end year inclusive (overrides recentYears). */
+  to?: number;
+  /** PubMed server sort. 'pub_date' (default) or 'relevance'. */
+  serverSort?: 'pub_date' | 'relevance';
   /** Show "PubMed에서 더 보기" link to NCBI search results */
   pubmedSearchHref?: string;
+  /**
+   * Client-side post-sort applied AFTER PubMed returns results.
+   *  - 'pub_date'      = leave as PubMed-returned (NCBI sort)
+   *  - 'impact_factor' = our own JCR snapshot, descending
+   * Default: 'pub_date'
+   */
+  clientSort?: 'pub_date' | 'impact_factor';
+  /** Drop papers with IF below this threshold. null/0 = no filter. */
+  minImpactFactor?: number | null;
+  /** When IF filter is active, show "missing IF" papers as well? Default true (IF unknown shouldn't disappear). */
+  includeUnknownIf?: boolean;
   /** Localized strings — passed in to keep component lang-agnostic */
   copy?: {
     loading: string;
@@ -38,7 +57,13 @@ export function PubMedList({
   query,
   retmax = 8,
   recentYears = 5,
+  from,
+  to,
+  serverSort = 'pub_date',
   pubmedSearchHref,
+  clientSort = 'pub_date',
+  minImpactFactor = null,
+  includeUnknownIf = true,
   copy = {
     loading: 'PubMed 에서 검색 중…',
     error: 'PubMed 에 닿지 못했어요. 잠시 후 다시 시도해주세요.',
@@ -47,13 +72,23 @@ export function PubMedList({
     impactFactor: 'IF',
   },
 }: Props) {
+  // Year range overrides recentYears when provided
+  const useRange = typeof from === 'number' || typeof to === 'number';
   const q = useQuery({
-    queryKey: ['pubmed', query, retmax, recentYears],
-    queryFn: ({ signal }) => searchPubMed({ term: query, retmax, recentYears }, signal),
+    queryKey: ['pubmed', query, retmax, useRange ? `${from}-${to}` : `last-${recentYears}`, serverSort],
+    queryFn: ({ signal }) =>
+      searchPubMed(
+        useRange
+          ? { term: query, retmax, from, to, sort: serverSort }
+          : { term: query, retmax, recentYears, sort: serverSort },
+        signal,
+      ),
     staleTime: 5 * 60_000, // results stay valid 5 min
     enabled: query.length > 0,
     retry: 1,
   });
+
+  const router = useRouter();
 
   if (q.isLoading) {
     return (
@@ -72,7 +107,21 @@ export function PubMedList({
     );
   }
 
-  const papers = q.data ?? [];
+  const rawPapers = q.data ?? [];
+
+  // Client-side filter (IF threshold) + sort (IF desc when requested).
+  // PubMed E-utilities can't sort by IF — that's our own JCR snapshot field.
+  let papers = rawPapers;
+  if (typeof minImpactFactor === 'number' && minImpactFactor > 0) {
+    papers = papers.filter((p) => {
+      if (p.impactFactor == null) return includeUnknownIf;
+      return p.impactFactor >= minImpactFactor;
+    });
+  }
+  if (clientSort === 'impact_factor') {
+    papers = [...papers].sort((a, b) => (b.impactFactor ?? -1) - (a.impactFactor ?? -1));
+  }
+
   if (papers.length === 0) {
     return (
       <View className="bg-bg-secondary rounded-2xl p-5">
@@ -89,6 +138,7 @@ export function PubMedList({
           paper={p}
           isLast={i === papers.length - 1}
           impactLabel={copy.impactFactor}
+          onPress={() => router.push({ pathname: '/paper/[pmid]', params: { pmid: p.pmid } })}
         />
       ))}
       {pubmedSearchHref ? (
@@ -106,21 +156,27 @@ export function PubMedList({
   );
 }
 
-function PaperRow({
+/**
+ * PaperRow — memoized so re-renders of the parent PubMedList (e.g. on parent
+ * scroll, deferred query updates) don't repaint each row.  Round 51 perf.
+ */
+const PaperRow = memo(function PaperRow({
   paper,
   isLast,
   impactLabel,
+  onPress,
 }: {
   paper: PubMedPaper;
   isLast: boolean;
   impactLabel: string;
+  onPress: () => void;
 }) {
   const high = (paper.impactFactor ?? 0) >= 20;
 
   return (
     <Pressable
-      onPress={() => Linking.openURL(paper.pubmedUrl)}
-      accessibilityRole="link"
+      onPress={onPress}
+      accessibilityRole="button"
       accessibilityLabel={`${paper.title}, ${paper.journal} ${paper.year ?? ''}`}
       className={`px-4 py-3 active:bg-bg-secondary ${
         !isLast ? 'border-b border-bg-tertiary' : ''
@@ -164,4 +220,4 @@ function PaperRow({
       </Text>
     </Pressable>
   );
-}
+});

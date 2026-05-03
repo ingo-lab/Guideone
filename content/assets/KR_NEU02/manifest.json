@@ -1,0 +1,52 @@
+{
+  "guideline_id": "KR_NEU02",
+  "official_url": "https://thejcn.com/DOIx.php?id=10.3988/jcn.2025.0177",
+  "fetched_at": "2026-05-01T08:09:58Z",
+  "html_status": "ok",
+  "subpages_followed": 2,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://thejcn.com/search.php?where=asummary&id=18152&code=0145JCN",
+      "text": "v.21(5);&nbsp;Sep&nbsp;2025",
+      "category": "factsheet",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "status": "link-only"
+    },
+    {
+      "url": "https://thejcn.com/DownloadSupplMaterial.php?id=10.3988/jcn.2025.0177&amp;fn=jcn-21-370-s001.pdf",
+      "text": "Click here to view.",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: got-html-not-pdf"
+    },
+    {
+      "url": "https://thejcn.com/DownloadSupplMaterial.php?id=10.3988/jcn.2025.0177&amp;fn=jcn-21-370-s002.pdf",
+      "text": "Click here to view.",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: got-html-not-pdf"
+    },
+    {
+      "url": "https://thejcn.com/DownloadSupplMaterial.php?id=10.3988/jcn.2025.0177&amp;fn=jcn-21-370-s003.pdf",
+      "text": "Click here to view.",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: URLError"
+    }
+  ]
+}

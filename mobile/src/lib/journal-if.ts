@@ -114,7 +114,6 @@ export const JOURNAL_IF: Record<string, number> = {
   'ann surg': 13.3,
   'jama surg': 16.9,
   'br j surg': 9.6,
-  'lancet': 98.4, // dup safe
   'world j surg': 2.4,
   'surg endosc': 3.1,
   'j am coll surg': 3.8,

@@ -1,0 +1,98 @@
+{
+  "_status": "ingested-pdf",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름. (Round 46: clean-bodies v2.0.0 적용됨)",
+  "_generated_at": "2026-05-03",
+  "_source_pdf": "SSC_Children_Quick_Guide_Infographic_2026.01.pdf",
+  "_source_pdf_bytes": 222390,
+  "_pages_extracted": 200,
+  "title_ko": "SCCM 2026 소아 패혈증",
+  "title_en": "SCCM 2026 Pediatric Sepsis (Surviving Sepsis Pediatric)",
+  "publisher": "SCCM/ESICM",
+  "version": "2026",
+  "sections": [
+    {
+      "heading": "본문",
+      "level": 2,
+      "paragraphs": [
+        "F o r s e p t i c s h o c k w i t h h y p o t e n s i o n\ni n h e a l t h c a r e s y s t e m s w i t h N O\ni n t e n s i v e c a r e a v a i l a b i l i t y\nT i m e - l i m i t e d c o u r s e o f r a p i d\ni n v e s t i g a t i o n a n d e v a l u a t i o n\nW i t h i n m a x i m u m o f\n3 h o u r s o f i n i t i a l s u s p i c i o n o f\ns e p s i s D i a g n o s t i c e v a l u a t i o n s u p p o r t s\ns e p s i s - a s s o c i a t e d o r g a n d y s f u n c t i o n\nS e p s i s I m p r o v e m e n t P r o g r a m , I n c l u d i n g S t a n d a r d O p e r a t i n g P r o c e d u r e s f o r T r e a t m e n t\nG P S\nG P S\nW i t h i n m a x i m u m o f\n1 h o u r o f r e c o g n i t i o n o f\ns e p s i s\nG P S\nC o l l e c t b l o o d c u l t u r e\nM e a s u r e l a c t a t e D o n o t u s e :\nFluid bolus therapy Administer 10-20 mL/kg bolus of\nbalanced or buffered crystalloid\nF l u i d i n m L / k g s h o u l d b e d o s e d a s i d e a l b o d y w e i g h t . B o l u s\nv o l u m e m a y b e t a i l o r e d t o i n d i v i d u a l p a t i e n t v u l n e r a b i l i t i e s .\na )\nb )\nc )\nG P S\nVasoactives F o r s e p t i c s h o c k\ni n h e a l t h c a r e s y s t e m s w i t h\ni n t e n s i v e c a r e a v a i l a b i l i t y\nU p t o 4 0 - 6 0 m L / k g : C o n t i n u o u s\nr e a s s e s s m e n t V e n o a r t e r i a l E C M O a s r e s c u e t h e r a p y i f s h o c k r e f r a c t o r y t o a l l o t h e r t r e a t m e n t s\nS h o c k r e q u i r i n g h i g h - d o s e c a t e c h o l a m i n e s :\nA d d v a s o p r e s s i n o r f u r t h e r t i t r a t e c a t e c h o l a m i n e s\nS h o c k a n d e v i d e n c e o f h y p o p e r f u s i o n a n d c a r d i a c d y s f u n c t i o n :\nC o n s i d e r i n o d i l a t o r s *\nI n i t i a t e t h r o u g h p e r i p h e r a l v e n o u s a c c e s s\ni f c e n t r a l a c c e s s i s a b s e n t\nM a y b e i n i t i a t e d a l o n g s i d e f l u i d t h e r a p y i f\ne v i d e n c e o f l i f e - t h r e a t e n i n g e n d - o r g a n\nh y p o p e r f u s i o n S y m b o l K e y\nS t r o n g R e c o m m e n d a t i o n F o r\nC o n d i t i o n a l R e c o m m e n d a t i o n F o r\nG P S\nG o o d P r a c t i c e S t a t e m e n t\n†\nShock\ndevelops Probable Sepsis Suspected Septic Shock"
+      ]
+    },
+    {
+      "heading": "WITH AND WITHOUT SHOCK",
+      "level": 2,
+      "paragraphs": [
+        "† S t r o n g R e c o m m e n d a t i o n ( “ W e r e c o m m e n d ” ) : A l l o r a l m o s t a l l i n f o r m e d p a t i e n t s w o u l d p r e f e r t h e r e c o m m e n d e d t r e at m e n t .\nC o n d i t i o n a l R e c o m m e n d a t i o n ( “ W e s u g g e s t ” ) : M o s t i n f o r m e d p a t i e n t s w o u l d p r e f e r t h e r e c o m m e n d e d t r e a t m e n t , b u t a s u b s t a n t i a l p r o p o r t i o n w o u l d n o t .\nG o o d P r a c t i c e S t a t e m e n t : G e n e r a l l y , m o s t i n f o r m e d p a t i e n t s a r e e x p e c t e d t o p r e f e r t h e t r e a t m e n t s u g g e s t e d b y t h e g o o d p r ac t i c e s t a t e m e n t .\n© 2 0 2 6 t h e S o c i e t y o f C r i t i c a l C a r e M e d i c i n e a n d t h e E u r o p e a n S o c i e t y o f I n t e n s i v e C a r e M e d i c i n e . A l l R i g h t s R e s e r v e d .\nD i s c l a i m e r : T h i s i n f o g r a p h i c i s n o t a v a l i d a t e d c l i n i c a l d e c i s i o n a i d . T h i s i n f o r m a t i o n i s p r o v i d e d w i t h o u t a n y r e p r e s e n t a t i o n s , c o n d i t i o n s , o r w ar r an t i e s t h a t i t i s a c c u r a t e o r u p t o d at e . S C C M , E S I C M , an d i t s l i c e n s o r s as s u m e n o r e s p o n s i b i l i t y f o r\na n y a s p e c t o f t r e a t m e n t a d m i n i s t e r e d w i t h t h e a i d o f t h i s i n f o r m a t i o n . A n y r e l i a n c e p l a c e d o n t h i s i n f o r m a t i o n i s s t r i c t l y a t t h e u s e r ’s o w n r i s k . F o r f u l l d i s c l a i m e r w o r d i n g , s e e S C C M ’s t e r m s an d c o n d i t i o n s at s c c m . o r g / t e r m s an d c o n d i t i o n s .\n* I n O u r P r a c t i c e S t a t e m e n t : N e v e r u s e d t o i s s u e f o r m a l r e c o m m e n d a t i o n s .\nUp to 40 mL/kg: Start/titrate epinephrine or\nnorepinephrine Start empiric broad-spectrum antibiotics\nC a r d i a c & l u n g P O C U S ,\ni f t r a i n i n g / r e s o u r c e s a l l o w\nS c v O ₂ C l i n i c a l m a r k e r s o f\nh e m o d y n a m i c s t a t u s\nS i g n s o f f l u i d o v e r l o a d\nI f s e p t i c s h o c k w i t h o u t h y p o t e n s i o n i n\nh e a l t h c a r e s y s t e m s w i t h n o i n t e n s i v e c a r e\na v a i l a b i l i t y , O R I f f l u i d o v e r l o a d i s p r e s e n t , O R\nI f h y p o p e r f u s i o n i s r e s o l v e d"
+      ]
+    }
+  ],
+  "references_external": [],
+  "_raw": {
+    "sections": [
+      {
+        "heading": "본문",
+        "level": 2,
+        "paragraphs": [
+          "F o r s e p t i c s h o c k\nw i t h h y p o t e n s i o n\ni n h e a l t h c a r e\ns y s t e m s w i t h N O\ni n t e n s i v e c a r e\na v a i l a b i l i t y\nT i m e - l i m i t e d c o u r s e o f r a p i d\ni n v e s t i g a t i o n a n d e v a l u a t i o n\nW i t h i n\nm a x i m u m o f\n3 h o u r s o f i n i t i a l\ns u s p i c i o n o f\ns e p s i s\nD i a g n o s t i c e v a l u a t i o n s u p p o r t s\ns e p s i s - a s s o c i a t e d o r g a n d y s f u n c t i o n\nS e p s i s I m p r o v e m e n t P r o g r a m , I n c l u d i n g S t a n d a r d O p e r a t i n g P r o c e d u r e s f o r T r e a t m e n t\nG P S\nG P S\nW i t h i n\nm a x i m u m o f\n1 h o u r o f\nr e c o g n i t i o n o f\ns e p s i s\nG P S\nC o l l e c t b l o o d c u l t u r e\nM e a s u r e l a c t a t e\nD o n o t u s e :\nFluid bolus therapy\nAdminister 10-20 mL/kg bolus of\nbalanced or buffered crystalloid\nF l u i d i n m L / k g s h o u l d b e d o s e d a s i d e a l b o d y w e i g h t . B o l u s\nv o l u m e m a y b e t a i l o r e d t o i n d i v i d u a l p a t i e n t v u l n e r a b i l i t i e s .\na )\nb )\nc )\nG P S\nVasoactives\nF o r s e p t i c s h o c k\ni n h e a l t h c a r e\ns y s t e m s w i t h\ni n t e n s i v e c a r e\na v a i l a b i l i t y\nU p t o 4 0 - 6 0 m L / k g :\nC o n t i n u o u s\nr e a s s e s s m e n t\nV e n o a r t e r i a l E C M O a s r e s c u e t h e r a p y i f s h o c k r e f r a c t o r y t o a l l o t h e r t r e a t m e n t s\nS h o c k r e q u i r i n g h i g h - d o s e c a t e c h o l a m i n e s :\nA d d v a s o p r e s s i n o r f u r t h e r t i t r a t e c a t e c h o l a m i n e s\nS h o c k a n d e v i d e n c e o f h y p o p e r f u s i o n a n d c a r d i a c d y s f u n c t i o n :\nC o n s i d e r i n o d i l a t o r s *\nI n i t i a t e t h r o u g h p e r i p h e r a l v e n o u s a c c e s s\ni f c e n t r a l a c c e s s i s a b s e n t\nM a y b e i n i t i a t e d a l o n g s i d e f l u i d t h e r a p y i f\ne v i d e n c e o f l i f e - t h r e a t e n i n g e n d - o r g a n\nh y p o p e r f u s i o n\nS y m b o l K e y\nS t r o n g R e c o m m e n d a t i o n F o r\nC o n d i t i o n a l R e c o m m e n d a t i o n F o r\nG P S\nG o o d P r a c t i c e S t a t e m e n t\n†\nShock\ndevelops\nProbable Sepsis Suspected Septic Shock"
+        ]
+      },
+      {
+        "heading": "WITH AND WITHOUT SHOCK",
+        "level": 2,
+        "paragraphs": [
+          "†\nS t r o n g R e c o m m e n d a t i o n ( “ W e r e c o m m e n d ” ) : A l l o r a l m o s t a l l i n f o r m e d p a t i e n t s w o u l d p r e f e r t h e r e c o m m e n d e d t r e at m e n t .\nC o n d i t i o n a l R e c o m m e n d a t i o n ( “ W e s u g g e s t ” ) : M o s t i n f o r m e d p a t i e n t s w o u l d p r e f e r t h e r e c o m m e n d e d t r e a t m e n t , b u t a s u b s t a n t i a l p r o p o r t i o n w o u l d n o t .\nG o o d P r a c t i c e S t a t e m e n t : G e n e r a l l y , m o s t i n f o r m e d p a t i e n t s a r e e x p e c t e d t o p r e f e r t h e t r e a t m e n t s u g g e s t e d b y t h e g o o d p r ac t i c e s t a t e m e n t .\n© 2 0 2 6 t h e S o c i e t y o f C r i t i c a l C a r e M e d i c i n e a n d t h e E u r o p e a n S o c i e t y o f I n t e n s i v e C a r e M e d i c i n e . A l l R i g h t s R e s e r v e d .\nD i s c l a i m e r : T h i s i n f o g r a p h i c i s n o t a v a l i d a t e d c l i n i c a l d e c i s i o n a i d . T h i s i n f o r m a t i o n i s p r o v i d e d w i t h o u t a n y r e p r e s e n t a t i o n s , c o n d i t i o n s , o r w ar r an t i e s t h a t i t i s a c c u r a t e o r u p t o d at e . S C C M , E S I C M , an d i t s l i c e n s o r s as s u m e n o r e s p o n s i b i l i t y f o r\na n y a s p e c t o f t r e a t m e n t a d m i n i s t e r e d w i t h t h e a i d o f t h i s i n f o r m a t i o n . A n y r e l i a n c e p l a c e d o n t h i s i n f o r m a t i o n i s s t r i c t l y a t t h e u s e r ’s o w n r i s k . F o r f u l l d i s c l a i m e r w o r d i n g , s e e S C C M ’s t e r m s an d c o n d i t i o n s at s c c m . o r g / t e r m s an d c o n d i t i o n s .\n* I n O u r P r a c t i c e S t a t e m e n t : N e v e r u s e d t o i s s u e f o r m a l r e c o m m e n d a t i o n s .\nUp to 40 mL/kg:\nStart/titrate epinephrine or\nnorepinephrine\nStart empiric broad-spectrum antibiotics\nC a r d i a c & l u n g P O C U S ,\ni f t r a i n i n g / r e s o u r c e s a l l o w\nS c v O ₂\nC l i n i c a l m a r k e r s o f\nh e m o d y n a m i c s t a t u s\nS i g n s o f f l u i d o v e r l o a d\nI f s e p t i c s h o c k w i t h o u t h y p o t e n s i o n i n\nh e a l t h c a r e s y s t e m s w i t h n o i n t e n s i v e c a r e\na v a i l a b i l i t y , O R\nI f f l u i d o v e r l o a d i s p r e s e n t , O R\nI f h y p o p e r f u s i o n i s r e s o l v e d"
+        ]
+      }
+    ]
+  },
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:07:48Z",
+  "_clean_stats": {
+    "hyphens_joined": 0,
+    "boilerplate_stripped": 0,
+    "ref_lines_dropped": 0,
+    "paragraphs_before": 2,
+    "paragraphs_after": 2,
+    "chars_before": 4704,
+    "chars_after": 4704,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 2,
+    "sections_after": 2,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 0,
+    "pua_sections_dropped": 0
+  },
+  "tier": 1,
+  "is_embed": false,
+  "pdf_url": "/static/assets/INT_C61/SSC_Children_Quick_Guide_Infographic_2026.01.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0,
+      "level": 2
+    },
+    {
+      "heading": "WITH AND WITHOUT SHOCK",
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0,
+      "level": 2
+    }
+  ],
+  "recommendations": [],
+  "quick_ref": {
+    "top_recs": [],
+    "drugs": [
+      "에피네프린",
+      "노르에피네프린"
+    ],
+    "scores": []
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 1,
+  "_cmap_pua_count": 0
+}

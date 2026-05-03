@@ -1,0 +1,20 @@
+{
+  "guideline_id": "C076",
+  "official_url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/screening-for-prediabetes-and-type-2-diabetes",
+  "fetched_at": "2026-05-02T23:20:30Z",
+  "html_status": "ok",
+  "wayback_used": false,
+  "wayback_url": null,
+  "items": [
+    {
+      "url": "https://sites.jamanetwork.com/spanish-patient-pages/2021/hoja-para-el-paciente-de-jama-210824.pdf",
+      "filename": "hoja-para-el-paciente-de-jama-210824.pdf",
+      "size_bytes": 106960,
+      "downloaded": true,
+      "category": "pdf",
+      "status": "downloaded",
+      "source": "official",
+      "text": "Deteccion de la prediabetes y la diabetes tipo 2"
+    }
+  ]
+}

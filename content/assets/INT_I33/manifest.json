@@ -1,0 +1,21 @@
+{
+  "guideline_id": "INT_I33",
+  "official_url": "https://www.idsociety.org/practice-guideline/hepatitis-b/hepatitis-b/",
+  "fetched_at": "2026-05-01T07:29:40Z",
+  "html_status": "ok",
+  "subpages_followed": 5,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://www.aasld.org/sites/default/files/2025-11/CHB%20Educational%20Slide%20Set%20Final%202.pdf",
+      "text": "Practical Application of HBV Guidelines",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "CHB_20Educational_20Slide_20Set_20Final_202.pdf",
+      "size_bytes": 1303693,
+      "status": "already-cached"
+    }
+  ]
+}

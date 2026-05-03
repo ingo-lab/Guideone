@@ -1,0 +1,32 @@
+{
+  "guideline_id": "KR_PSY02",
+  "official_url": "https://www.knpa.or.kr/",
+  "fetched_at": "2026-05-01T08:11:29Z",
+  "html_status": "ok",
+  "subpages_followed": 3,
+  "leaf_pages_resolved": 0,
+  "items": [
+    {
+      "url": "https://www.knpa.or.kr/file/윤리강령.pdf",
+      "text": "자세히 보기",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: UnicodeEncodeError"
+    },
+    {
+      "url": "https://www.knpa.or.kr/file/코로나바이러스감염증-19 확산방지를_위한_추가진단_예외규정_시행방안_개정_안내.pdf",
+      "text": "첨부1) 코로나바이러스감염증-19 확산방지를 위한 추가진단 예외규정 시행방안 개정 안내.pdf",
+      "category": "pdf",
+      "downloaded": false,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": null,
+      "size_bytes": 0,
+      "status": "failed: InvalidURL"
+    }
+  ]
+}

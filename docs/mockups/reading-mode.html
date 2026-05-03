@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GuideOne — Pattern C: 독서 모드 (Reading Mode 목업)</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-primary:    #FFFFFF;
+      --bg-secondary:  #F2F4F6;
+      --bg-tertiary:   #E5E8EB;
+      --fg-primary:    #191F28;
+      --fg-secondary:  #4E5968;
+      --fg-tertiary:   #8B95A1;
+      --brand-700:     #084848;
+      --brand-500:     #0F7575;
+      --brand-50:      #E6F4F4;
+      --accent-500:    #10B981;
+      --accent-600:    #059669;
+      --accent-50:     #ECFDF5;
+      --accent-700:    #047857;
+      --reading-bg:    #FBF7EE;
+      --reading-fg:    #2C2416;
+      --reading-sub:   #5C4F3A;
+      --reading-line:  #D8C9A6;
+      --font:          'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+    }
+    body {
+      font-family: var(--font);
+      background: #D0D5DC;
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 32px;
+      padding: 32px 16px;
+      min-height: 100vh;
+    }
+
+    /* ── Phone chrome ─────────────────── */
+    .phone {
+      width: 390px;
+      min-height: 844px;
+      background: var(--bg-primary);
+      border-radius: 44px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.22), 0 0 0 1px rgba(0,0,0,0.06);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .phone.reading-mode {
+      background: var(--reading-bg);
+    }
+    .status-bar {
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 28px 0;
+      font-size: 12px; font-weight: 700;
+      flex-shrink: 0;
+    }
+    .status-bar.normal { background: var(--bg-primary); color: var(--fg-primary); }
+    .status-bar.reading { background: var(--reading-bg); color: var(--reading-fg); }
+    .status-bar .time { font-size: 15px; }
+    .status-icons { display: flex; gap: 6px; align-items: center; }
+
+    .screen { flex: 1; overflow-y: auto; }
+    .screen::-webkit-scrollbar { width: 4px; }
+    .screen::-webkit-scrollbar-track { background: transparent; }
+    .screen::-webkit-scrollbar-thumb { background: var(--bg-tertiary); border-radius: 2px; }
+    .screen.reading-screen::-webkit-scrollbar-thumb { background: var(--reading-line); }
+
+    /* ── BEFORE: Normal mode ─────────── */
+    .nav-bar {
+      display: flex; align-items: center;
+      padding: 12px 8px 6px;
+      background: var(--bg-primary);
+    }
+    .back-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--fg-primary);
+    }
+    .back-btn:hover { background: var(--bg-secondary); }
+    .nav-spacer { flex: 1; }
+
+    /* Mode toggle bar */
+    .mode-toggle {
+      display: flex; align-items: center;
+      padding: 0 20px 10px;
+    }
+    .mode-toggle-inner {
+      display: flex;
+      background: var(--bg-secondary);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .mode-tab {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px; font-weight: 800;
+      cursor: pointer;
+      color: var(--fg-tertiary);
+      transition: all 0.15s;
+    }
+    .mode-tab.active {
+      background: var(--bg-primary);
+      color: var(--fg-primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .mode-tab.reading-active {
+      background: #FBF7EE;
+      color: #5C4F3A;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    /* Normal body sections */
+    .body-sections-normal {
+      margin: 0 20px 16px;
+    }
+    .section-row-normal {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 12px 14px;
+      background: var(--bg-primary);
+      border: 1px solid var(--bg-tertiary);
+      border-radius: 12px;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .section-num-normal {
+      font-size: 10px; font-weight: 900;
+      color: var(--accent-600);
+      min-width: 22px;
+    }
+    .section-text-normal {
+      font-size: 13px; font-weight: 700;
+      color: var(--fg-primary); flex: 1;
+      line-height: 1.4;
+    }
+
+    /* ── AFTER: Reading mode ─────────── */
+    /* Progress bar */
+    .progress-container {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--reading-bg);
+      padding: 0;
+    }
+    .progress-bar-track {
+      height: 3px;
+      background: var(--reading-line);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--brand-500);
+      width: 48%;
+      border-radius: 0 2px 2px 0;
+    }
+    .progress-info {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 20px 4px;
+    }
+    .progress-label {
+      font-size: 10.5px; font-weight: 700;
+      color: var(--reading-sub);
+    }
+    .progress-exit {
+      display: flex; align-items: center; gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.07);
+      font-size: 10px; font-weight: 800;
+      color: var(--reading-sub);
+      cursor: pointer;
+    }
+    .progress-exit:hover { background: rgba(0,0,0,0.12); }
+
+    /* Reading content */
+    .reading-content {
+      padding: 16px 24px 120px;
+      max-width: 100%;
+    }
+    .reading-section-heading {
+      font-size: 19px; font-weight: 900;
+      color: var(--reading-fg);
+      line-height: 1.3; letter-spacing: -0.015em;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--reading-line);
+    }
+    .reading-para {
+      font-size: 17px;
+      color: var(--reading-fg);
+      line-height: 1.75;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+    .reading-para strong { font-weight: 800; }
+    .reading-para em { font-style: italic; opacity: 0.85; }
+
+    /* Reading inline grade badge */
+    .reading-grade {
+      display: inline-flex; align-items: center; gap: 2px;
+      font-size: 11px; font-weight: 900;
+      padding: 2px 7px; border-radius: 5px;
+      vertical-align: middle; margin: 0 2px;
+    }
+    .reading-grade.I   { background: #E8F8EE; color: #166534; }
+    .reading-grade.IIa { background: #F7FEE7; color: #3D6B08; }
+
+    /* Reading separator */
+    .reading-divider {
+      height: 1px;
+      background: var(--reading-line);
+      margin: 24px 0;
+      opacity: 0.5;
+    }
+
+    /* Reading section nav dots */
+    .reading-nav-dots {
+      display: flex; align-items: center; justify-content: center;
+      gap: 6px;
+      padding: 8px 0 16px;
+    }
+    .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--reading-line);
+      cursor: pointer;
+    }
+    .dot.active { background: var(--brand-500); width: 18px; border-radius: 3px; }
+
+    /* Floating font controls */
+    .font-controls {
+      position: absolute;
+      bottom: 88px; right: 20px;
+      display: flex; flex-direction: column; gap: 2px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid var(--reading-line);
+      border-radius: 12px;
+      padding: 4px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .font-btn {
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 8px;
+      font-weight: 900; color: var(--reading-sub);
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    .font-btn:hover { background: var(--reading-line); }
+    .font-btn-large { font-size: 16px; }
+    .font-btn-small { font-size: 11px; }
+    .font-btn-divider { height: 1px; background: var(--reading-line); margin: 1px 4px; }
+
+    /* Reading sticky bottom */
+    .reading-sticky-bottom {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 10px 20px 24px;
+      background: rgba(251,247,238,0.95);
+      border-top: 1px solid var(--reading-line);
+    }
+    .reading-disclaimer {
+      font-size: 10px; color: var(--reading-sub);
+      text-align: center; opacity: 0.7;
+    }
+
+    /* ── Layout labels ────────────────── */
+    .col-label {
+      font-family: var(--font);
+      font-size: 13px; font-weight: 700;
+      color: #444; text-align: center;
+      width: 390px;
+    }
+    .col-label-sub {
+      font-family: var(--font);
+      font-size: 12px; color: #888; text-align: center;
+      width: 390px; margin-top: 4px;
+    }
+    .arrow-label {
+      font-family: var(--font);
+      font-size: 28px; color: #aaa;
+      align-self: center;
+      padding: 0 8px;
+      padding-top: 120px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- BEFORE: Normal text mode -->
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+  <div class="phone">
+    <div class="status-bar normal">
+      <span class="time">9:41</span>
+      <div class="status-icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="0.5"/><rect x="4" y="5" width="3" height="7" rx="0.5"/><rect x="8" y="2" width="3" height="10" rx="0.5"/><rect x="12" y="0" width="3" height="12" rx="0.5" opacity="0.3"/></svg>
+        <svg width="24" height="12" viewBox="0 0 24 12" fill="currentColor"><rect x="0" y="1" width="20" height="10" rx="2.5" stroke="currentColor" stroke-width="1.3" fill="none"/><rect x="20.5" y="4" width="2" height="4" rx="1"/><rect x="1.5" y="2.5" width="15" height="7" rx="1.5"/></svg>
+      </div>
+    </div>
+    <div class="screen">
+      <!-- Nav -->
+      <div class="nav-bar">
+        <div class="back-btn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </div>
+        <div class="nav-spacer"></div>
+        <div style="margin-right:8px;padding:6px 12px;background:#F2F4F6;border-radius:999px;font-size:11px;font-weight:800;color:#4E5968;border:1px solid #E5E8EB;">알림 받기</div>
+      </div>
+
+      <!-- Hero -->
+      <div style="padding:8px 20px 16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+          <div style="background:#E6F4F4;padding:4px 10px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:0.08em;text-transform:uppercase;color:#084848;">🇰🇷 한국</div>
+          <span style="font-size:10px;font-weight:700;color:#8B95A1;">2022</span>
+        </div>
+        <div style="font-size:20px;font-weight:900;color:#191F28;line-height:1.3;letter-spacing:-0.02em;margin-bottom:4px;">한국 고혈압 진료지침</div>
+        <div style="font-size:13px;color:#4E5968;">대한고혈압학회</div>
+      </div>
+
+      <!-- Mode toggle with "독서" 4th option -->
+      <div class="mode-toggle">
+        <div class="mode-toggle-inner">
+          <div class="mode-tab active">텍스트</div>
+          <div class="mode-tab">PDF</div>
+          <div class="mode-tab">분할</div>
+          <div class="mode-tab" style="color:#059669;font-weight:900;">독서 ▶</div>
+        </div>
+      </div>
+
+      <!-- Search bar -->
+      <div style="margin:0 20px 12px;background:#fff;border:1px solid #E5E8EB;border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:8px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span style="font-size:14px;color:#B0B8C1;">이 가이드라인 내 검색</span>
+      </div>
+
+      <!-- Body sections accordion -->
+      <div class="body-sections-normal">
+        <div style="margin-bottom:6px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:10px 14px;">
+          <div style="font-size:10px;font-weight:900;letter-spacing:0.08em;text-transform:uppercase;color:#047857;margin-bottom:6px;">본문 출처</div>
+          <div style="font-size:12px;color:#4E5968;">대한고혈압학회 · guidelines.ksh.or.kr</div>
+        </div>
+        <div class="section-row-normal">
+          <span class="section-num-normal">01</span>
+          <span class="section-text-normal">개요 및 역학 — 고혈압 유병률 현황</span>
+          <span style="font-size:10px;color:#8B95A1;">4p</span>
+        </div>
+        <div class="section-row-normal" style="background:#F2F4F6;">
+          <span class="section-num-normal">02</span>
+          <span class="section-text-normal">진단 및 분류 기준</span>
+          <span style="font-size:10px;color:#8B95A1;">6p</span>
+        </div>
+        <div class="section-row-normal">
+          <span class="section-num-normal">03</span>
+          <span class="section-text-normal">비약물 치료 (생활습관 개선)</span>
+          <span style="font-size:10px;color:#8B95A1;">5p</span>
+        </div>
+        <div class="section-row-normal">
+          <span class="section-num-normal">04</span>
+          <span class="section-text-normal">약물 치료 원칙 및 약제 선택</span>
+          <span style="font-size:10px;color:#8B95A1;">8p</span>
+        </div>
+        <div class="section-row-normal">
+          <span class="section-num-normal">05</span>
+          <span class="section-text-normal">특수 상황 (임신, 고령, CKD)</span>
+          <span style="font-size:10px;color:#8B95A1;">7p</span>
+        </div>
+      </div>
+
+      <!-- Bottom padding -->
+      <div style="height:80px;"></div>
+    </div>
+    <!-- Sticky bottom normal -->
+    <div style="position:absolute;bottom:0;left:0;right:0;padding:12px 20px 24px;background:rgba(255,255,255,0.96);border-top:1px solid #E5E8EB;">
+      <button style="width:100%;background:#191F28;color:white;border:none;border-radius:18px;padding:15px 20px;font-size:15px;font-weight:900;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        학회 공식 페이지 열기
+      </button>
+    </div>
+  </div>
+  <div class="col-label">일반 텍스트 모드</div>
+  <div class="col-label-sub">"독서 ▶" 탭으로 전환</div>
+</div>
+
+<!-- Arrow -->
+<div class="arrow-label">→</div>
+
+<!-- AFTER: Reading mode -->
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+  <div class="phone reading-mode">
+    <div class="status-bar reading">
+      <span class="time">9:41</span>
+      <div class="status-icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="0.5"/><rect x="4" y="5" width="3" height="7" rx="0.5"/><rect x="8" y="2" width="3" height="10" rx="0.5"/><rect x="12" y="0" width="3" height="12" rx="0.5" opacity="0.3"/></svg>
+        <svg width="24" height="12" viewBox="0 0 24 12" fill="currentColor"><rect x="0" y="1" width="20" height="10" rx="2.5" stroke="currentColor" stroke-width="1.3" fill="none"/><rect x="20.5" y="4" width="2" height="4" rx="1"/><rect x="1.5" y="2.5" width="15" height="7" rx="1.5"/></svg>
+      </div>
+    </div>
+    <div class="screen reading-screen">
+      <!-- Progress bar sticky -->
+      <div class="progress-container">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill"></div>
+        </div>
+        <div class="progress-info">
+          <span class="progress-label">48% · 섹션 3 / 5 — 비약물 치료</span>
+          <div class="progress-exit">
+            ✕ 독서 모드 종료
+          </div>
+        </div>
+      </div>
+
+      <!-- Reading content -->
+      <div class="reading-content">
+        <div class="reading-section-heading">비약물 치료 (생활습관 개선)</div>
+
+        <p class="reading-para">
+          고혈압 전단계 및 1기 고혈압 환자에게는 <strong>약물 치료 이전에 생활습관 개선을 우선</strong> 시행한다.
+          3개월 이상 생활습관 개선 후에도 목표 혈압에 도달하지 못한 경우 약물 치료를 시작한다.
+          <span class="reading-grade I">✓ I–B</span>
+        </p>
+
+        <div class="reading-divider"></div>
+
+        <p class="reading-para">
+          <strong>나트륨 섭취 제한</strong>은 수축기혈압을 2–8 mmHg 낮추는 효과가 있다.
+          하루 나트륨 2,300 mg(소금 약 6 g) 이하로 제한할 것을 권고한다.
+          <span class="reading-grade I">✓ I–A</span>
+        </p>
+
+        <p class="reading-para">
+          DASH 식이 (과일, 채소, 저지방 유제품 풍부, 포화지방 제한) 적용 시
+          수축기혈압이 <em>평균 11 mmHg</em> 감소한다.
+        </p>
+
+        <div class="reading-divider"></div>
+
+        <p class="reading-para">
+          유산소 운동은 <strong>주 5회 이상, 1회 30분 이상</strong>의 중강도 운동을 권고한다.
+          규칙적인 유산소 운동은 수축기혈압을 평균 4–9 mmHg 낮춘다.
+          <span class="reading-grade I">✓ I–A</span>
+        </p>
+
+        <p class="reading-para">
+          체중 감량은 과체중·비만 환자에서 추가로 혈압을 낮출 수 있다.
+          체중 1 kg 감소당 약 1 mmHg 수축기혈압 감소가 기대된다.
+          <span class="reading-grade IIa">▲ IIa–B</span>
+        </p>
+      </div>
+
+      <!-- Section nav dots -->
+      <div class="reading-nav-dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+
+      <div style="height:100px;"></div>
+    </div><!-- /.reading-screen -->
+
+    <!-- Floating font controls -->
+    <div class="font-controls">
+      <div class="font-btn font-btn-large">A</div>
+      <div class="font-btn-divider"></div>
+      <div class="font-btn font-btn-small">A</div>
+    </div>
+
+    <!-- Reading sticky bottom -->
+    <div class="reading-sticky-bottom">
+      <div class="reading-disclaimer">
+        교육·참고용 · 진료 판단은 의료진의 책임입니다
+      </div>
+    </div>
+  </div><!-- /.phone.reading-mode -->
+  <div class="col-label">독서 모드 (Reading Mode)</div>
+  <div class="col-label-sub">Warm tone #FBF7EE · 17px+ 폰트 · 진행 bar · 헤더 숨김</div>
+</div>
+
+</body>
+</html>

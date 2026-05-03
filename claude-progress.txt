@@ -1,0 +1,194 @@
+GuideOne — 진행 기록 (Phase 0)
+================================
+last updated: 2026-05-01
+maintained by: progress-keeper (manual updates 환영)
+
+이 파일은 Claude Code 세션 간 컨텍스트를 잇는 공유 노트. 매 라운드 끝에 한 줄
+이라도 추가. 최신 항목이 위로 올라옴.
+
+
+## 최근 라운드 요약
+
+### 2026-05-01 — Round 19: PubMed Impact Factor 필터/정렬
+- ui/molecules/PubMedList.tsx — 신규 props: `serverSort` (PubMed 서버측
+  pub_date/relevance), `clientSort` (pub_date/impact_factor 클라이언트
+  재정렬), `minImpactFactor` + `includeUnknownIf` (IF 임계 필터, 미상
+  학술지 포함 옵션). PubMed 는 IF 정렬 미지원 → 자체 snapshot 으로 후처리.
+- app/research.tsx — 정렬: 최신순/관련도/IF 높은 순 (3 toggle), IF 필터:
+  전체/IF≥5/IF≥10/IF≥20 (4 tier), 발행 연도: 3/5/10년. IF 정렬 또는
+  필터 활성 시 retmax 20→40 으로 늘려 후처리 풀 확장.
+- 검증: /research?cat=cardiology 에서 IF 높은 순 + IF≥20 동시 적용 시
+  안내 텍스트 + 학술지 IF 미상 paper 도 함께 노출 (includeUnknownIf
+  default true). 콘솔 클린.
+- 사용자 질문 응답: PubMed 결과 = NCBI E-utilities (esearch + esummary)
+  직접 호출 (백엔드 프록시 X). IF 는 우리 자체 snapshot ~120개 학술지
+  매핑 — JCR 은 paywalled, 매년 수동 갱신 필요.
+
+### 2026-05-01 — Round 23 v3: deep-leaf 크롤러 (학회 자료실 추적)
+- scripts/fetch-guideline-assets.py 3-pass 진화:
+  pass 1: official_url 의 직접 링크
+  pass 2: 공지사항/자료실/notice/archive 같은 sub-page 5개 따라가서 candidates 확장
+  pass 3: factsheet/algorithm 카테고리지만 PDF/Drive 직링크 아닌 leaf 페이지
+    (게시글 viewer 등) 12개 fetch → 안의 진짜 PDF/Drive 추출 → 원래 leaf
+    candidate 와 swap.
+- Drive direct-download: drive.google.com/file/d/{ID}/view → uc?export=download&id={ID}
+  변환 + Content-Type "html" reject + %PDF magic byte 검증. KSHS 5.4MB +
+  fact sheet 6장 (2020-2024 국문/영문, 14.6MB+1.4MB+2.1MB+2.0+1.9+2.9MB)
+  자동 다운로드 검증.
+- 271 catalog 전체 크롤 결과:
+  · 156 manifest 저장 (candidates 0개 entry 는 manifest 안 씀)
+  · 810 PDF 다운로드 (~ 2.0 GB)
+  · 209 사이트 ok / 62 fetch-failed (SSL / 인증 / 다운)
+  · 861 sub-pages followed, 1475 candidates 총 추출, 879 다운로드 완료
+- PDF 는 .gitignore 유지 (bulk content). manifest JSON 만 git 추적.
+  재현 명령: python3 scripts/fetch-guideline-assets.py [--kr-only] [--id X]
+
+### 2026-05-01 — Round 18: 임상 연구 (PubMed) 발견 통합
+- src/data/researchTopics.ts — 8 분과 × 3-4 hot topics = 30+ topic 카탈로그
+- app/research.tsx — 전용 화면. 카테고리 strip + 토픽 chips + 자유 검색바 +
+  최신순/관련도 정렬 + 최근 3/5/10년 필터. URL params (?cat / ?topic / ?q)
+- (tabs)/explore.tsx — "임상 연구" 섹션 추가. 큰 카드 ("분과별 최신 논문
+  둘러보기") + 분과 chip 8개 → /research 진입.
+- 검증: /research?cat=cardiology 진입 시 실제 PubMed 결과 (Blood Press,
+  Pediatr Nephrol, Anatol J Cardiol 2026 논문) 정상 렌더링. 콘솔 클린.
+- 진행 문서: claude-progress.txt + docs/ROADMAP.md (저작권 pivot 반영)
+
+### 2026-05-01 — 회귀 fix + 제약 pivot
+- fix(guidelines): ExternalLink import 누락으로 가이드라인 탭 진입 시
+  root unmount 됐던 버그. Round 12 시점부터 미발견. typed-routes 경고와
+  함께 dismiss 됐던 TS2552 가 진짜 런타임 버그였음. 교훈: TS error 는
+  카테고리별로 트리아지하기 — typed-routes 경고는 무시 OK 지만,
+  Cannot find name 류는 항상 차단.
+- pivot(legal): 사용자 결정 — 본 앱은 유포 안 하므로 저작권/SaMD 강제는
+  완화. spec § 1.1 link-only 모드는 옵션. ROADMAP.md 에 새 제약 반영.
+
+### 2026-04-30 — Round 17: 가이드라인 개정 알림 + 학생 6탭
+- UQ-5 (P3 attending 리텐션 가치): /updates feed + 홈 bell unread badge +
+  가이드라인 detail 알림 토글. 7건 데모 feed (KSHS / ESC / KSID / KDA /
+  ADA / KAFS / IDSA) — Phase 1 에서 Supabase + push token 연결 시
+  store API 그대로 swap.
+- UQ-3 (학생 7탭 cramping fix): 학생 segment 일 때 보험 탭 hide,
+  학습 탭이 자리 수령. 보험은 검색·카드상세·URL 로 진입 가능.
+
+### 2026-04-30 — Round 16: Explore 활성화 + Learn flashcard
+- Explore (발견) 탭 부활 — 오늘의 임상 시나리오 (3개 rotation), 분과별
+  bucket (271 메타 자동 그룹), 한국 vs 해외 split, 자주 쓰는 계산기 6,
+  최근 발행 5.
+- Learn (학습) — 10장 flashcard deck (CURB-65/qSOFA/Wells/MELD-Na/eGFR/
+  CHA2DS2-VASc/Anion Gap/GCS/A-a/Holliday-Segar). 자가평가 (알아요/다시) →
+  진행률 + 결과 화면. 학생 segment 가드 유지.
+- 디자이너 팀 (ui-ux-designer agent) DESIGN.md v1 작성 — 16 screens,
+  32 components, 6 미결 UQ.
+
+### 2026-04 이전 라운드 (요약)
+- Round 15: 인앱 가이드라인 reader (Tier 1 본문 + Tier 2/3 iframe + fallback)
+- Round 14: 임상 계산기 3 → 13 + /calc index
+- Round 13: PubMed inline + impact factor + 카드/보험 nested-stack + 홈 calc tiles
+- Round 12: 271 가이드라인 + detail + 연구 deep-link + nested-stack
+- Round 11: 14개 해외 가이드라인 + region/lang 필터
+- Round 10 이전: IA 5탭, 25 메타 카탈로그, hydration fix, branded splash 등
+
+
+## 현재 작동 중인 화면 (검증됨)
+
+| 화면 | 상태 | 비고 |
+|---|---|---|
+| /onboarding | ✅ | 3-step 면책+segment+welcome |
+| /(tabs) (홈) | ✅ | bell badge + 시나리오 카드 + 13 calc + peer trending |
+| /(tabs)/guidelines | ✅ | 271개 + region/specialty 필터 (R17 fix 후) |
+| /(tabs)/guidelines/[id] | ✅ | 알림 토글 + reader Tier 2/3 작동 |
+| /(tabs)/cards | ✅ | STEMI 5장 |
+| /(tabs)/cards/[id] | ✅ | 본문 + 즐겨찾기 |
+| /(tabs)/insurance | ✅ | EDI/KDC 5장 + nested-stack |
+| /(tabs)/explore | ✅ | 발견 — 시나리오/분과/지역/계산기/신규 |
+| /(tabs)/learn | ✅ | 학생 전용 — 10 flashcards |
+| /(tabs)/profile | ✅ | segment 변경 |
+| /search | ✅ | 통합 검색 + 동의어 expand + 최근 검색 |
+| /scores, /scores/[code] | ✅ | 3 점수 + index |
+| /calc, /calc/[code] | ✅ | 13 계산기 + index |
+| /bookmarks | ✅ | 즐겨찾기 list |
+| /updates | ✅ | 개정 알림 feed (R17 신규) |
+| /legal/[type] | ✅ | privacy / terms / disclaimer |
+| /data-export | ✅ | local data 다운로드 |
+
+
+## 데이터 현황 (Phase 0 로컬)
+
+- 가이드라인 메타: 271 entries (한국 161 / 해외 110)
+- 가이드라인 본문: 1 PoC stub (KR_KAMS01) — Tier 1 license 후보 0건
+- 카드: 5 장 (STEMI 시리즈)
+- 보험: 5 장 (EDI/KDC, PCI/Aspirin/Clopidogrel/...)
+- 계산기: 13 (BSA/BMI/eGFR/CrCl/Anion Gap/Corrected Na/FWD/A-a/MELD-Na/
+  Child-Pugh/GCS/Holliday-Segar/IBW Devine)
+- 점수: 3 (Wells DVT / qSOFA / CURB-65)
+- Flashcards: 10 데모 deck
+- 알림 데모 feed: 7 entries (학회별 revised/minor/new)
+
+
+## 알려진 미결 / 이슈
+
+### 디자이너 미결 (DESIGN.md v1)
+- UQ-1: 탭 IA 콘텐츠 종류 → 과업 기반 재편 — 큰 결정, 시험 후
+- UQ-2: Explore 별도 탭 vs 홈 흡수 — 사용자 선택으로 별도 탭 유지
+- UQ-3: 학생 7탭 cramping — Round 17 에서 보험 hide 로 fix ✅
+- UQ-4: 보험 탭 내 검색 부재 — Round 18 후보
+- UQ-5: 개정 알림 진입점 부재 — Round 17 fix ✅
+- UQ-6: fg-tertiary 대비비 AA 부적합 — Round 18 후보 (접근성)
+
+### 코드 품질
+- TS typed-routes 경고들 (~20개) — pre-existing, ship 가능. fix 한 번에
+  routes/ 정리 필요.
+- src/lib/journal-if.ts:117 TS1117 (duplicate property) + pubmed.ts:75
+  TS2411 (index sig conflict) — pre-existing
+- ExternalLink 누락 같은 ReferenceError 가 typed-routes 경고에 묻혀
+  미발견 가능성. "Cannot find name" 카테고리는 별도 차단 트라이아지 필요.
+
+### 콘텐츠
+- Tier 1 라이선스 후보 0건 → reader 의 Tier 1 path 는 PoC stub 하나만
+  실증. 진짜 Tier 1 콘텐츠 ingest 가 다음 콘텐츠 라운드 핵심.
+- 카드 5장 = STEMI 만. 분과 다양화 필요.
+- 보험 5장 = 순환기 (PCI/Aspirin/Clopidogrel) 만. EDI 코드 카탈로그 확장
+  필요.
+
+
+## 핵심 결정 로그
+
+### 2026-05-01 — 저작권 제약 완화
+- 결정: 본 앱은 외부 유포 X (개인/소규모 의국 사용). 저작권 link-only
+  강제 풀고, 본문 inline 표시 옵션 활성화. 학습 자료 내장 가능.
+- 영향: spec §1.1 link-only 는 "기본값" 으로만 두고 override 가능.
+  Tier 1 본문 ingest 가속 가능. SaMD 회피 가드 (recommendationKo: never)
+  도 옵션 — 실제 권고 내용 표시 가능.
+- 미정: 어떤 가드를 풀고 어떤 가드를 유지할지. ROADMAP.md 참고.
+
+### 2026-04-28 — INGO Clinical 스펙 채택
+- 결정: GuideOne ≡ INGO Clinical. 같은 코드베이스, 같은 repo.
+- 영향: 보험 layer + Publish flow 가 features.json 에 추가.
+
+### 2026-04 — Atelier+ 35명 팀 구성
+- 결정: 기존 16명 + 신규 19명 (insurance-data-curator, legal-counsel,
+  vector-search-engineer, partnership-coordinator 등)
+- 현재 활성: orchestrator, product-manager, solution-architect,
+  ui-ux-designer, content-curator, insurance-data-curator,
+  legal-counsel, compliance-officer.
+
+
+## 다음 라운드 후보 (우선순위)
+
+ROADMAP.md 의 v1.0 마일스톤 참고. 짧은 raindrop:
+
+1. **본문 ingest 파이프라인** — 저작권 완화에 따라 진짜 Tier 1 본문
+   카탈로그 5-10개 채우기. KAMS / KMA / 국립암센터 1차 후보.
+2. **카드 콘텐츠 확장** — STEMI 외 분과 (감염/내분비/호흡기) 각 3-5장.
+3. **보험 카드 50개로 확장** — HIRA 검증 보류 중. 확실한 항목부터.
+4. **검색 고도화** — 동의어 사전 확장 + ICD-10 매칭.
+5. **백엔드 본격 wiring** — Supabase 연결 + push token + 진짜 알림.
+6. **접근성 패스** (UQ-6) — fg-tertiary 대비비 AA 통과.
+
+
+## 변경되면 절대 안 되는 것 (CLAUDE.md 와 일치)
+
+- 면책 footer (F120) — 모든 화면 sticky bottom
+- 환자 PHI 자동 마스킹 (auto-redact)
+- Onboarding 동의 3개 (면책 / Privacy / Terms) 필수
+- features.json acceptance criteria 약화 X

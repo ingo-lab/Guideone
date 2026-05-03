@@ -1,0 +1,101 @@
+{
+  "_status": "ingested-pdf",
+  "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
+  "_generated_at": "2026-05-02",
+  "_source_pdf": "glossary_pdf_2024.pdf",
+  "_source_pdf_bytes": 1408741,
+  "_pages_extracted": 200,
+  "title_ko": "지역사회획득 폐렴 진료지침",
+  "title_en": "Community-Acquired Pneumonia Clinical Practice Guideline",
+  "publisher": "대한결핵및호흡기학회",
+  "version": "2024",
+  "sections": [
+    {
+      "heading": "본문",
+      "level": 2,
+      "paragraphs": [
+        "대 한 결 핵 및 호 흡 기 학 회 결핵 및 호흡기학 의학용어집 2024 결 핵 및 호 흡 기\n학 의 학 용 어 집 결핵 및 호흡기학 의학용어집 2024",
+        "발간사 결핵 및 호흡기 의학용어는 대한의사협회의 의학용어와 함께 시대의 변화에 발 맞춰 많은 변천을 해 오면서 오늘날에 이르렀습니다. 새로운 의료 정보 및 기술의 발전, 코로나 팬데믹 발생 및 시대적 언어 변화에 따른 새로운 의학용어 출현이 있었고 최근 의학용어집 6 판의 의학용어 개정이 이루어져서, 2017 년 마지막으로 발간된 결핵 및 호흡기 의학용어집도 개정이 불가피하게 되었습니다. 한글 의학용어는 고정된 것이 아니라 국민이나 환자들이 사용하는 언어의 변화에 따라 계속 변할 수밖에 없습니다. 앞으로도 이런 의학용어 변화는 불가피하게 계속 될 것이므로, 학회원 여러분들은 개정된 의학용어가 다소 생소하더라도 2024 년 결핵 및 호흡기 의학용어 개정판을 참고하여 새로운 의학용어 사용에 적극 나서서 국민들과의 소통을 이루어 나가야 할 것입니다.\n끝으로 어려운 시국에도 본 용어집 발간을 위해 수고를 아끼지 않은 대한결핵 및 호흡기학회 의학용어위원회 위원들과 많은 조언을 주신 학회원 여러분께 깊은 감사 인사를 드립니다.\n2024 년 12 월 대한결핵 및 호흡기학회 회 장 박재용 이사장 정만표"
+      ]
+    },
+    {
+      "heading": "머리말",
+      "level": 2,
+      "paragraphs": [
+        "2024 년 호흡기 의학용어집 발간에 아래와 같은 우리말 의학용어 원칙이 적용되었음을 밝힙니다.\n1. 어려운 의학용어를 일반인도 이해하기 쉬운 용어 또는 우리말 용어로 변경하였으며, 우리나라에서 현재 가장 많이 이용하는 의학용어집(대한의사협회) 제 6 판의 용어 표기\n기준과 2017 년 본 학회 의학용어집 기준을 주로 적용함.\n2. 가능한 제 1 용어만 표시하지만 필요하다고 판단되는 경우 제 2, 제 3 용어를 같이 표기하되 (의미전달이 어려운 경우, 한글 용어 외에 기존 용어 추가), 의미가 같은 경우는 콤마로 구분하고 의미나 용도가 다른 경우는 1, 2, 3 의 번호를 붙임.\n3. 우리말 용어는 전부 붙여쓰기 함.\n4. 명사의 뒤에 붙는 접미사(~상, ~성, ~술, ~양, ~적, ~증, ~형)를 없애는 방향으로 하되, 이런 변경이 익숙하지 않은 경우에 괄호 안에 남기거나, 비슷한 외래어 용어 간의 구분이 안 되는 경우는 제한적으로 유지.\n5. 학명의 경우, 속명이면 (속). 종명이면 (종)을 붙이고 이탤릭 체로 표시.\n6. 형용사 뒤에는 명사와의 구분을 위해 ‘-’를 붙임. 7 . 명사 뒤의 ‘s 는 지움.\n8. 명사 사이의 ‘-’는 삭제하고, 고유명사 사이의 ‘-’ 는 유지.\n9. 이전 판에서 잘 사용하지 않는 용어는 일부 삭제하고, 최근 유행하였던 코로나 19 등 신종 감염병 관련 용어는 질병관리청, Harrison 내과교과서 등을 기준으로 새로 만들어진 의학용어를 추가.\n2024 년 12 월 대한결핵 및 호흡기학회 의학용어위원회 위원: 권용수, 김유일, 김치영, 박영식, 송진우, 윤성훈, 이태훈, 조준성 (가나다순) Content Page A 1 B 8 C 13 D 19 E 23 F 26 G 28 H 30 I 33 J 36 K 37 Page L 38 M 41 N 45 O 47 P 50 R 58 S 61 T 66 U 69 V 70 W 72",
+        "결핵 및 호흡기학 의학용어집 2024 1 abdominal breathing ~ abdominal breathing A abdominal breathing 복식호흡 abdominal respiration 복식호흡 acapnia 이산화탄소결핍 accesory trachea 부기관 accessory bronchus 부기관지 accessory lobe 부폐엽 accessory nasal sinus 부속비강 acid base balance 산염기평형 acid base disturbance 산염기평형이상 acid base equilibrium 산염기평형 acid fast 항산 acid fast bacteria 항산균 acidemia 산혈증 acidosis 산증 acinus 꽈리, 세엽 acommodation to high altitude 고지적응 acquired immunity 후천면역, 획득면역 acrocyanosis 말단청색증 Actinomyces 바퀴살균 동 방선균 actinomycosis 바퀴살균증 동 방선균증 action plan 행동지침 active immunity 능동면역 acute lung injury (ALI) 급성폐손상 acute respiratory distress syndrome (ARDS) 급성호흡곤란증후군 adenocarcinoma 샘암종 adenocarcinoma in situ 제자리샘암종 adenocystic carcinoma 샘낭암종, 선낭암종 adenoma 샘종 adenomatosis 샘종증 adenomatous hyperplasia 샘종증식\nA\n결핵 및 호흡기학 의학용어집 2024 2 대한결핵 및 호흡기학회 adenosine deaminase (ADA) ~ air trapping\nA\nadenosine deaminase (ADA) 아데노신아미노기제거효소, 아데노신탈아미노기효소 adenovirus 아데노바이러스 adhesion 1. 부착, 붙음 2. 유착 adhesive pleurisy 유착가슴막염, 유착흉막염 adjunctive therapy 보조요법, 부가요법 adjuvant chemotherapy 보조화학요법 advanced cancer 진행암 adverse drug reaction 약물유해반응 aeration 1. 환기 2. 통기\naerial infection 공기감염 aerobic 유산소 aeroembolism 공기색전증 aerophagia 공기삼킴증 동 aerophagy aerophilous 호기 aerophobic 혐기 aerosol 공기입자, 에어로졸 aerosol treatment 분무요법 aerotherapy 분무요법 afatinib 아파티닙 afebrile 무열 afibrinogenemia 무섬유소원혈증 agammaglobulinemia 무감마글로불린혈증 agenesis 무발생 agglutination 응집 agglutinin 응집소 aging 1. 노화 2. 노령화 aging process 노화과정 agranulocytosis 무과립구증 air blood barrier 공기혈액장벽 air bronchogram 공기기관지조영상 air conditioner disease 에어컨디션병, 냉방병 air conduction 공기전도 air embolism 공기색전증 air fluid level 공기액체층 air hunger 공기부족, 공기갈구 air leak 공기누출 air pollutant 대기오염물(질) air pollution 대기오염 air trapping 공기걸림\n결핵 및 호흡기학 의학용어집 2024 3 air-borne disease ~ alveolar microlithiasis A air-borne disease 공기매개병 air-borne infection 공기매개감염 airspace 1. 공간 2. 공기량 airway 1. 기도, 숨길 2. 기도유지기\nairway conductance 기도전도도 airway hyperresponsiveness 기도과민성 airway obstruction 기도폐쇄 airway remodeling 기도재형성 airway resistance 기도저항 alkalemia 알칼리혈증 alkali reserve 1. 알칼리예비 2. 알칼리예비력 alkalosis 알칼리증 allergen 알레르기항원, 알레르겐 allergic 알레르기 allergic alveolitis 알레르기 폐포염 allergic asthma 알레르기천식 allergic bronchopulmonary aspergillosis (ABPA) 알레르기기관지폐아스페르길루스증 allergic granuloma 알레르기육아종 allergic skin test 알레르기피부검사 allergy 알레르기\nalpha-1 antitrypsin 알파 1 항트립신 altitude disease 고산병, 고소병 aluminium lung 알루미늄폐 alveolar 1. 폐포-, 허파꽈리- 2. 이틀-, 치조 alveolar air 폐포공기\nalveolar calcification 폐포석회화 alveolar calcinosis 폐포석회증 alveolar cell carcinoma 폐포세포암 alveolar dead space 폐포무용공간, 폐포사강 alveolar duct 폐포관, 꽈리관 alveolar dysplasia 폐포형성이상, 폐포형성장애 alveolar epithelial cell 폐포상피세포 alveolar epithelium 폐포상피 alveolar gas 폐포기체 alveolar gas exchange 폐포기체교환 alveolar hypoventilation 폐포저환기\nalveolar hypoxia 폐포저산소증 alveolar macrophage 폐포대식세포 alveolar microlithiasis 폐포미석증 4 대한결핵 및 호흡기학회 alveolar phagocytes ~ anoxia\nA\nalveolar phagocytes 폐포식세포 alveolar pore 꽈리구멍 alveolar pressure 폐포압, 폐포내압 alveolar proteinosis 폐포단백증 alveolar sac 폐포낭, 꽈리주머니 alveolar saccule 폐포소낭, 꽈리주머니 동 alveolar sac alveolar surfactant 폐포표면활성물질 alveolar ventilation 폐포환기\nalveolar ventilation ratio -> rate 폐포환기율, 허파꽈리환기율 alveolar volume 폐포용적, 허파꽈리용적 alveolar wall cell 폐포벽세포 alveolar-arterial oxygen tension difference ((A-a)DO2) 폐포동맥간산소분압차 alveolar-capillary barrier 폐포모세혈관장벽 alveolar-capillary block syndrome 폐포모세혈관차단증후군 alveolar-capillary membrane 폐포모세혈관막, 허파꽈리모세혈관막 alveolitis 1. 폐포염 2. 이틀염, 치조염 alveolobronchiolar transport mechanism 폐포세기관지수송기전, 폐포세기관지이송기전 alveolus 1. 폐포, 허파꽈리 2. 이틀, 치조 복 alveoli amebic lung abscess 아메바폐농양 amphoric respiration 공동호흡음\namyloid 아밀로이드 amyloid degeneration 아밀로이드 변성 amyloidosis 아밀로이드증 anaerobic 무산소 anaerobic bacteria 혐기균, 무산소균 anaphylaxis 급성중증과민증 anaplasia 역형성 anaplastic carcinoma 역형성암종 anastomosis 연결, 문합 anatomical dead space 해부학무용공간, 해부학사강 anemic anoxia 빈혈무산소증 aneurysm\n1. 동맥류, 동맥꽈리 2. 류, 꽈리 각주 aneurysm 은 동맥뿐 아니라 정맥, 심장에도 생길 수 있어서 우리말을 둘로 나누었음. 류가 권장용어임.\nangiosarcoma 혈관육종 angiotensin-converting enzyme (ACE) 안지오텐신전환효소 angiotensin-converting enzyme inhibitors 안지오텐신전환효소억제제 anoxemia 무산소혈증 anoxia 무산소증 결핵 및 호흡기학 의학용어집 2024 5 anthracosis ~ arrest A anthracosis 석탄가루증 anthrax 탄저 anthrax pneumonia 탄저균폐렴 anti-anaphylaxis 항아나필락시스 antibacterial 항균 antibiotics 항생제 antibody 항체 약 Ab anticancerous 항암성, 항종양성 anticholinergic 1. 항콜린- 2. 항콜린제 antifungal 1. 항곰팡이-, 항진균- 2. 항진균제 antigen 항원 약 Ag antigen antibody reaction 항원항체반응 antigenicity 항원성 antihistamine 항히스타민제 antihistaminic 항히스타민 antimetabolite 항대사약제, 대사길항물질, 항대사물질 antimicrobial 항균작용 antineutrophil cytoplasmic antibody (ANCA) 항중성구세포질항체 antioxidants 항산화제 antiprotease 항단백효소 antiseptic 1. 항패혈- 2. 소독 antitrypsin 항트립신제 antituberculous 항결핵 antituberculous drugs 항결핵제 antitussive 1. 기침완화- 2. 기침약, 진해제 aortic hiatus 대동맥구멍 aorto-pulmonary shunts 대동맥폐동맥단락 apex of the lung 폐꼭대기, 허파꼭대기\napical 1.꼭대기-, 끝-, 첨단- 2. 이뿌리끝-, 치근첨단 apicolysis 폐첨박리(증) aplasia of the lung 폐형성부전 apnea 무호흡 apnea index 무호흡지수 apneusis 지속들숨 apneustic center 지속들숨중추 APUD system APUD 계 apyrexia 무발열 arc welder lung 전기용접공폐 arrest 정지 6 대한결핵 및 호흡기학회 arterial blood ~ autoimmune\nA\narterial blood 동맥혈(액) arterial blood gas analysis 동맥혈가스분석 arterial pressure 1. 동맥(혈)압 2. 혈압 arterialization 동맥혈화 arteriovenous anastomosis 동정맥연결 arteriovenous aneurysm 동정맥류 arteriovenous fistula 동정맥샛길 약 AVF 동 동정맥루 arteriovenous malformation 동정맥기형 약 AVM artificial 인공 artificial breathing 인공호흡 artificial pneumothorax 인공기흉(법) artificial respiration 인공호흡 artificial ventilation 인공환기, 인공호흡 arytenoid cartilage 모뿔연골 asbestos 석면 asbestos body 석면소체 asbestosis 석면증 ascariasis 회충증 aspergilloma 아스페르길루스종 aspergillosis 아스페르길루스증 Aspergillus 아스페르길루스<속> asphyxia 질식 aspiration 흡인 aspiration pneumonia 흡인폐렴 assisted ventilation 보조환기, 보조호흡 asthma 천식 asthma copd overlap (ACO) 천식-만성폐쇄폐질환중복 asthma copd overlap syndrome (ACOS) 천식-만성폐쇄폐질환중복증후군 asthmatic bronchitis 천식기관지염 atelectasis 무기폐, 폐확장부전 atmosphere 1. 대기 2. 기압 3. 분위기\natopy 아토피 atrial 심방 atropine 아트로핀 atypical mycobacteria 비정형항산균, 비정형미코박테리아 atypical mycobacterium 비정형미코박테륨 atypical pneumonia 비정형폐렴 auscultation 청진 autoimmune 자가면역결핵 및 호흡기학 의학용어집 2024 7 autoimmune disorder ~ azygos vein A autoimmune disorder 자가면역질환 autonomic nervous system 자율신경계(통) 약 ANS autophagy 자가포식현상 autoregulation 자동조절 avian flu 조류인플루엔자 avian tuberculosis 조류결핵증 azotemia 질소혈증 azygoesophageal recess 기정맥식도함요, 홑정맥식도오목 azygos lobe 홀허파엽 azygos vein 홀정맥, 기정맥 각주 홑'은 무리의 반대말, '홀'은 짝의 반대말임.\n8 대한결핵 및 호흡기학회 babesiosis ~ babesiosis\nB\nbabesiosis 바베스열원충증 동 babesiasis Bacillus 막대균<속> 동 간균 <속> Bacillus Calmette Guerin (B.C.G.) 칼메트-게랭간균 backache 1. 요통 2. 등통증 동 back pain bacteremia 세균혈증 bacteria 세균 단 bacterium bacterial 세균 bacterial flora 세균무리 bacterial strain 세균주 bactericidal 살균 bacteriocidal 살균 bacteriologic 세균학(상)의 bacteriology 세균학 bacteriophage 박테리오파지 bacterium 세균 복 bacteria bagassosis (bagasscosis) 사탕수수깍지증, 사탕수수진폐증 baroreceptor 압력수용기\nbaroreflex 압력반사 barotrauma 압력손상 barrel chest 술통가슴, 통모양가슴 basal 1. 바닥-, 기저- 2. 기초 basal cell 바닥세포, 기저세포 basal cell carcinoma 바닥세포암종, 기저세포암종 basal metabolic rate 기초대사율 약 BMR base 1. 바닥, 바탕, 기저 2. 염기, 알칼리 3. 기제 base excess 염기과잉 basement membrane 바닥막, 기저막 basophil 1. 호염기- 2. 호염기구 bat wing"
+      ]
+    },
+    {
+      "heading": "머리말 (continued 2)",
+      "level": 2,
+      "paragraphs": [
+        "…(생략)"
+      ]
+    }
+  ],
+  "references_external": [],
+  "tier": 1,
+  "is_embed": false,
+  "_raw": {
+    "sections": [
+      {
+        "heading": "본문",
+        "level": 2,
+        "paragraphs": [
+          "대\n한\n결\n핵\n및\n호\n흡\n기\n학\n회\n결핵 및 호흡기학\n의학용어집 2024\n결\n핵\n및\n호\n흡\n기\n학\n의\n학\n용\n어\n집\n2\n0\n2\n4\n결핵 및 호흡기학\n의학용어집 2024",
+          "발간사\n결핵 및 호흡기 의학용어는 대한의사협회의 의학용어와 함께 시대의 변화에 발 맞춰 많은\n변천을 해 오면서 오늘날에 이르렀습니다. 새로운 의료 정보 및 기술의 발전, 코로나 팬데믹\n발생 및 시대적 언어 변화에 따른 새로운 의학용어 출현이 있었고 최근 의학용어집 6판의\n의학용어 개정이 이루어져서, 2017년 마지막으로 발간된 결핵 및 호흡기 의학용어집도\n개정이 불가피하게 되었습니다. 한글 의학용어는 고정된 것이 아니라 국민이나 환자들이\n사용하는 언어의 변화에 따라 계속 변할 수밖에 없습니다. 앞으로도 이런 의학용어 변화는\n불가피하게 계속 될 것이므로, 학회원 여러분들은 개정된 의학용어가 다소 생소하더라도\n2024년 결핵 및 호흡기 의학용어 개정판을 참고하여 새로운 의학용어 사용에 적극 나서서\n국민들과의 소통을 이루어 나가야 할 것입니다.\n끝으로 어려운 시국에도 본 용어집 발간을 위해 수고를 아끼지 않은 대한결핵 및\n호흡기학회 의학용어위원회 위원들과 많은 조언을 주신 학회원 여러분께 깊은 감사 인사를\n드립니다.\n2024년 12월\n대한결핵 및 호흡기학회\n회 장 박재용\n이사장 정만표"
+        ]
+      },
+      {
+        "heading": "머리말",
+        "level": 2,
+        "paragraphs": [
+          "2024년 호흡기 의학용어집 발간에 아래와 같은 우리말 의학용어 원칙이 적용되었음을\n밝힙니다.\n1. 어려운 의학용어를 일반인도 이해하기 쉬운 용어 또는 우리말 용어로 변경하였으며,\n우리나라에서 현재 가장 많이 이용하는 의학용어집(대한의사협회) 제6판의 용어 표기\n기준과 2017년 본 학회 의학용어집 기준을 주로 적용함.\n2. 가능한 제1용어만 표시하지만 필요하다고 판단되는 경우 제2, 제3용어를 같이 표기하되\n(의미전달이 어려운 경우, 한글 용어 외에 기존 용어 추가), 의미가 같은 경우는 콤마로\n구분하고 의미나 용도가 다른 경우는 1, 2, 3의 번호를 붙임.\n3. 우리말 용어는 전부 붙여쓰기 함.\n4. 명사의 뒤에 붙는 접미사(~상, ~성, ~술, ~양, ~적, ~증, ~형)를 없애는 방향으로 하되,\n이런 변경이 익숙하지 않은 경우에 괄호 안에 남기거나, 비슷한 외래어 용어 간의 구분이\n안 되는 경우는 제한적으로 유지.\n5. 학명의 경우, 속명이면 (속). 종명이면 (종)을 붙이고 이탤릭 체로 표시.\n6. 형용사 뒤에는 명사와의 구분을 위해 ‘-’를 붙임.\n7 . 명사 뒤의 ‘s는 지움.\n8. 명사 사이의 ‘-’는 삭제하고, 고유명사 사이의 ‘-’ 는 유지.\n9. 이전 판에서 잘 사용하지 않는 용어는 일부 삭제하고, 최근 유행하였던 코로나19 등 신종\n감염병 관련 용어는 질병관리청, Harrison내과교과서 등을 기준으로 새로 만들어진\n의학용어를 추가.\n2024년 12월\n대한결핵 및 호흡기학회 의학용어위원회\n위원: 권용수, 김유일, 김치영, 박영식, 송진우, 윤성훈, 이태훈, 조준성 (가나다순)\nContent\nPage\nA 1\nB 8\nC 13\nD 19\nE 23\nF 26\nG 28\nH 30\nI 33\nJ 36\nK 37\nPage\nL 38\nM 41\nN 45\nO 47\nP 50\nR 58\nS 61\nT 66\nU 69\nV 70\nW 72",
+          "결핵 및 호흡기학 의학용어집 2024 1\nabdominal breathing ~ abdominal breathing A\nabdominal breathing 복식호흡\nabdominal respiration 복식호흡\nacapnia 이산화탄소결핍\naccesory trachea 부기관\naccessory bronchus 부기관지\naccessory lobe 부폐엽\naccessory nasal sinus 부속비강\nacid base balance 산염기평형\nacid base disturbance 산염기평형이상\nacid base equilibrium 산염기평형\nacid fast 항산-\nacid fast bacteria 항산균\nacidemia 산혈증\nacidosis 산증\nacinus 꽈리, 세엽\nacommodation to high altitude 고지적응\nacquired immunity 후천면역, 획득면역\nacrocyanosis 말단청색증\nActinomyces 바퀴살균 동 방선균\nactinomycosis 바퀴살균증 동 방선균증\naction plan 행동지침\nactive immunity 능동면역\nacute lung injury (ALI) 급성폐손상\nacute respiratory distress syndrome (ARDS) 급성호흡곤란증후군\nadenocarcinoma 샘암종\nadenocarcinoma in situ 제자리샘암종\nadenocystic carcinoma 샘낭암종, 선낭암종\nadenoma 샘종\nadenomatosis 샘종증\nadenomatous hyperplasia 샘종증식\nA\n결핵 및 호흡기학\n의학용어집 2024\n2 대한결핵 및 호흡기학회\nadenosine deaminase (ADA) ~ air trapping\nA\nadenosine deaminase (ADA) 아데노신아미노기제거효소, 아데노신탈아미노기효소\nadenovirus 아데노바이러스\nadhesion 1. 부착, 붙음 2. 유착\nadhesive pleurisy 유착가슴막염, 유착흉막염\nadjunctive therapy 보조요법, 부가요법\nadjuvant chemotherapy 보조화학요법\nadvanced cancer 진행암\nadverse drug reaction 약물유해반응\naeration 1. 환기 2. 통기\naerial infection 공기감염\naerobic 유산소-\naeroembolism 공기색전증\naerophagia 공기삼킴증 동 aerophagy\naerophilous 호기-\naerophobic 혐기-\naerosol 공기입자, 에어로졸\naerosol treatment 분무요법\naerotherapy 분무요법\nafatinib 아파티닙\nafebrile 무열-\nafibrinogenemia 무섬유소원혈증\nagammaglobulinemia 무감마글로불린혈증\nagenesis 무발생\nagglutination 응집\nagglutinin 응집소\naging 1. 노화 2. 노령화\naging process 노화과정\nagranulocytosis 무과립구증\nair blood barrier 공기혈액장벽\nair bronchogram 공기기관지조영상\nair conditioner disease 에어컨디션병, 냉방병\nair conduction 공기전도\nair embolism 공기색전증\nair fluid level 공기액체층\nair hunger 공기부족, 공기갈구\nair leak 공기누출\nair pollutant 대기오염물(질)\nair pollution 대기오염\nair trapping 공기걸림\n결핵 및 호흡기학 의학용어집 2024 3\nair-borne disease ~ alveolar microlithiasis A\nair-borne disease 공기매개병\nair-borne infection 공기매개감염\nairspace 1. 공간 2. 공기량\nairway 1. 기도, 숨길 2. 기도유지기\nairway conductance 기도전도도\nairway hyperresponsiveness 기도과민성\nairway obstruction 기도폐쇄\nairway remodeling 기도재형성\nairway resistance 기도저항\nalkalemia 알칼리혈증\nalkali reserve 1. 알칼리예비 2. 알칼리예비력\nalkalosis 알칼리증\nallergen 알레르기항원, 알레르겐\nallergic 알레르기-\nallergic alveolitis 알레르기 폐포염\nallergic asthma 알레르기천식\nallergic bronchopulmonary aspergillosis (ABPA) 알레르기기관지폐아스페르길루스증\nallergic granuloma 알레르기육아종\nallergic skin test 알레르기피부검사\nallergy 알레르기\nalpha-1 antitrypsin 알파1항트립신\naltitude disease 고산병, 고소병\naluminium lung 알루미늄폐\nalveolar 1. 폐포-, 허파꽈리- 2. 이틀-, 치조-\nalveolar air 폐포공기\nalveolar calcification 폐포석회화\nalveolar calcinosis 폐포석회증\nalveolar cell carcinoma 폐포세포암\nalveolar dead space 폐포무용공간, 폐포사강\nalveolar duct 폐포관, 꽈리관\nalveolar dysplasia 폐포형성이상, 폐포형성장애\nalveolar epithelial cell 폐포상피세포\nalveolar epithelium 폐포상피\nalveolar gas 폐포기체\nalveolar gas exchange 폐포기체교환\nalveolar hypoventilation 폐포저환기\nalveolar hypoxia 폐포저산소증\nalveolar macrophage 폐포대식세포\nalveolar microlithiasis 폐포미석증\n4 대한결핵 및 호흡기학회\nalveolar phagocytes ~ anoxia\nA\nalveolar phagocytes 폐포식세포\nalveolar pore 꽈리구멍\nalveolar pressure 폐포압, 폐포내압\nalveolar proteinosis 폐포단백증\nalveolar sac 폐포낭, 꽈리주머니\nalveolar saccule 폐포소낭, 꽈리주머니 동 alveolar sac\nalveolar surfactant 폐포표면활성물질\nalveolar ventilation 폐포환기\nalveolar ventilation ratio -> rate 폐포환기율, 허파꽈리환기율\nalveolar volume 폐포용적, 허파꽈리용적\nalveolar wall cell 폐포벽세포\nalveolar-arterial oxygen tension difference ((A-a)DO2) 폐포동맥간산소분압차\nalveolar-capillary barrier 폐포모세혈관장벽\nalveolar-capillary block syndrome 폐포모세혈관차단증후군\nalveolar-capillary membrane 폐포모세혈관막, 허파꽈리모세혈관막\nalveolitis 1. 폐포염 2. 이틀염, 치조염\nalveolobronchiolar transport mechanism 폐포세기관지수송기전, 폐포세기관지이송기전\nalveolus 1. 폐포, 허파꽈리 2. 이틀, 치조 복 alveoli\namebic lung abscess 아메바폐농양\namphoric respiration 공동호흡음\namyloid 아밀로이드\namyloid degeneration 아밀로이드 변성\namyloidosis 아밀로이드증\nanaerobic 무산소-\nanaerobic bacteria 혐기균, 무산소균\nanaphylaxis 급성중증과민증\nanaplasia 역형성\nanaplastic carcinoma 역형성암종\nanastomosis 연결, 문합\nanatomical dead space 해부학무용공간, 해부학사강\nanemic anoxia 빈혈무산소증\naneurysm\n1. 동맥류, 동맥꽈리 2. 류, 꽈리\n각주 aneurysm은 동맥뿐 아니라 정맥, 심장에도 생길 수 있어서\n우리말을 둘로 나누었음. 류가 권장용어임.\nangiosarcoma 혈관육종\nangiotensin-converting enzyme (ACE) 안지오텐신전환효소\nangiotensin-converting enzyme inhibitors 안지오텐신전환효소억제제\nanoxemia 무산소혈증\nanoxia 무산소증\n결핵 및 호흡기학 의학용어집 2024 5\nanthracosis ~ arrest A\nanthracosis 석탄가루증\nanthrax 탄저\nanthrax pneumonia 탄저균폐렴\nanti-anaphylaxis 항아나필락시스\nantibacterial 항균-\nantibiotics 항생제\nantibody 항체 약 Ab\nanticancerous 항암성, 항종양성\nanticholinergic 1. 항콜린- 2. 항콜린제\nantifungal 1. 항곰팡이-, 항진균- 2. 항진균제\nantigen 항원 약 Ag\nantigen antibody reaction 항원항체반응\nantigenicity 항원성\nantihistamine 항히스타민제\nantihistaminic 항히스타민-\nantimetabolite 항대사약제, 대사길항물질, 항대사물질\nantimicrobial 항균작용\nantineutrophil cytoplasmic antibody (ANCA) 항중성구세포질항체\nantioxidants 항산화제\nantiprotease 항단백효소\nantiseptic 1. 항패혈- 2. 소독-\nantitrypsin 항트립신제\nantituberculous 항결핵\nantituberculous drugs 항결핵제\nantitussive 1. 기침완화- 2. 기침약, 진해제\naortic hiatus 대동맥구멍\naorto-pulmonary shunts 대동맥폐동맥단락\napex of the lung 폐꼭대기, 허파꼭대기\napical 1.꼭대기-, 끝-, 첨단- 2. 이뿌리끝-, 치근첨단-\napicolysis 폐첨박리(증)\naplasia of the lung 폐형성부전\napnea 무호흡\napnea index 무호흡지수\napneusis 지속들숨\napneustic center 지속들숨중추\nAPUD system APUD계\napyrexia 무발열\narc welder lung 전기용접공폐\narrest 정지\n6 대한결핵 및 호흡기학회\narterial blood ~ autoimmune\nA\narterial blood 동맥혈(액)\narterial blood gas analysis 동맥혈가스분석\narterial pressure 1. 동맥(혈)압 2. 혈압\narterialization 동맥혈화\narteriovenous anastomosis 동정맥연결\narteriovenous aneurysm 동정맥류\narteriovenous fistula 동정맥샛길 약 AVF 동 동정맥루\narteriovenous malformation 동정맥기형 약 AVM\nartificial 인공-\nartificial breathing 인공호흡\nartificial pneumothorax 인공기흉(법)\nartificial respiration 인공호흡\nartificial ventilation 인공환기, 인공호흡\narytenoid cartilage 모뿔연골\nasbestos 석면\nasbestos body 석면소체\nasbestosis 석면증\nascariasis 회충증\naspergilloma 아스페르길루스종\naspergillosis 아스페르길루스증\nAspergillus 아스페르길루스<속>\nasphyxia 질식\naspiration 흡인\naspiration pneumonia 흡인폐렴\nassisted ventilation 보조환기, 보조호흡\nasthma 천식\nasthma copd overlap (ACO) 천식-만성폐쇄폐질환중복\nasthma copd overlap syndrome (ACOS) 천식-만성폐쇄폐질환중복증후군\nasthmatic bronchitis 천식기관지염\natelectasis 무기폐, 폐확장부전\natmosphere 1. 대기 2. 기압 3. 분위기\natopy 아토피\natrial 심방-\natropine 아트로핀\natypical mycobacteria 비정형항산균, 비정형미코박테리아\natypical mycobacterium 비정형미코박테륨\natypical pneumonia 비정형폐렴\nauscultation 청진\nautoimmune 자가면역-\n결핵 및 호흡기학 의학용어집 2024 7\nautoimmune disorder ~ azygos vein A\nautoimmune disorder 자가면역질환\nautonomic nervous system 자율신경계(통) 약 ANS\nautophagy 자가포식현상\nautoregulation 자동조절\navian flu 조류인플루엔자\navian tuberculosis 조류결핵증\nazotemia 질소혈증\nazygoesophageal recess 기정맥식도함요, 홑정맥식도오목\nazygos lobe 홀허파엽\nazygos vein 홀정맥, 기정맥 각주 홑'은 무리의 반대말, '홀'은 짝의 반대말임.\n8 대한결핵 및 호흡기학회\nbabesiosis ~ babesiosis\nB\nbabesiosis 바베스열원충증 동 babesiasis\nBacillus 막대균<속> 동 간균 <속>\nBacillus Calmette Guerin (B.C.G.) 칼메트-게랭간균\nbackache 1. 요통 2. 등통증 동 back pain\nbacteremia 세균혈증\nbacteria 세균 단 bacterium\nbacterial 세균-\nbacterial flora 세균무리\nbacterial strain 세균주\nbactericidal 살균-\nbacteriocidal 살균-\nbacteriologic 세균학(상)의\nbacteriology 세균학\nbacteriophage 박테리오파지\nbacterium 세균 복 bacteria\nbagassosis (bagasscosis) 사탕수수깍지증, 사탕수수진폐증\nbaroreceptor 압력수용기\nbaroreflex 압력반사\nbarotrauma 압력손상\nbarrel chest 술통가슴, 통모양가슴\nbasal 1. 바닥-, 기저- 2. 기초-\nbasal cell 바닥세포, 기저세포\nbasal cell carcinoma 바닥세포암종, 기저세포암종\nbasal metabolic rate 기초대사율 약 BMR\nbase 1. 바닥, 바탕, 기저 2. 염기, 알칼리 3. 기제\nbase excess 염기과잉\nbasement membrane 바닥막, 기저막\nbasophil 1. 호염기- 2. 호염기구\nbat wing",
+          "…(생략)"
+        ]
+      }
+    ]
+  },
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:07:17Z",
+  "_clean_stats": {
+    "hyphens_joined": 19,
+    "boilerplate_stripped": 0,
+    "ref_lines_dropped": 0,
+    "paragraphs_before": 5,
+    "paragraphs_after": 5,
+    "chars_before": 8651,
+    "chars_after": 8647,
+    "garbled_lines_dropped": 0,
+    "garbled_lines_cleaned": 0,
+    "garbled_paragraphs_dropped": 0,
+    "garbled_sections_dropped": 0,
+    "sections_before": 2,
+    "sections_after": 3,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 0,
+    "pua_sections_dropped": 0
+  },
+  "pdf_url": "/static/assets/I02/glossary_pdf_2024.pdf",
+  "section_anchors": [
+    {
+      "heading": "glossary_pdf_2024",
+      "page": 2,
+      "source": "pdf-outline",
+      "level": 1
+    }
+  ],
+  "recommendations": [],
+  "quick_ref": {
+    "top_recs": [],
+    "drugs": [
+      "항생제"
+    ],
+    "scores": []
+  },
+  "_anchor_pass": "2.0.0",
+  "_pages_extracted_actual": 80,
+  "_cmap_pua_count": 0
+}

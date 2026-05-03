@@ -2,19 +2,26 @@ import { useQuery } from '@tanstack/react-query';
 import * as Linking from 'expo-linking';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
+  Archive,
   AlertTriangle,
+  Bell,
+  BellOff,
   BookOpen,
+  BookMarked,
   ChevronLeft,
   ExternalLink,
   FileText,
-  Globe,
   GraduationCap,
+  GitCompareArrows,
   Microscope,
+  Paperclip,
   Search,
   Stethoscope,
+  Users,
   Workflow,
 } from 'lucide-react-native';
-import { useMemo } from 'react';
+import { ICON_HIT_SLOP } from '@/theme/spacing';
+import { useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -25,17 +32,25 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { fetchGuidelinesIndex, type GuidelineIndexEntry } from '@/lib/api';
+import { fetchCards, type GuidelineIndexEntry } from '@/lib/api';
+import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import {
   clinicalTrialsUrl,
   koreaMedUrl,
   pubmedSearchUrl,
   scholarUrl,
 } from '@/lib/research';
+import { findSiblings, buildCompareUrl } from '@/lib/compare/sameTopic';
+import { useResponsive } from '@/lib/useResponsive';
+import { useNotificationsStore } from '@/stores/notifications';
 import { useSettingsStore } from '@/stores/settings';
+import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
+import { CommunityNotes } from '@/ui/molecules/CommunityNotes';
+import { GuidelineAssets } from '@/ui/molecules/GuidelineAssets';
 import { GuidelineReader } from '@/ui/molecules/GuidelineReader';
-import { LicenseBadge } from '@/ui/molecules/LicenseBadge';
 import { PubMedList } from '@/ui/molecules/PubMedList';
+import { ReadingModeToggle, ReadingModeChip } from '@/ui/molecules/ReadingModeToggle';
+import { SiblingSheet } from '@/ui/molecules/SiblingSheet';
 
 const COPY = {
   ko: {
@@ -45,14 +60,14 @@ const COPY = {
     metaBadgeIntl: '해외',
     metaBadgeKr: '한국',
     sectionOriginal: '원문 (앱 내 뷰어)',
-    sectionOriginalDesc: '본문이 라이선스 허용된 경우 인앱 표시, 그 외엔 학회 페이지 임베드 시도',
+    sectionOriginalDesc: '메타데이터 + 한 줄 요약 + 본문 stub. 본문은 ingest 라운드에서 채워집니다.',
     openOfficial: '학회 공식 페이지 열기',
     openOfficialPdf: 'PDF 열기',
     readerLoadingBody: '본문 가져오는 중…',
     readerBodySource: '본문 출처',
     readerPocBadge: 'PoC',
     readerSectionPending: '본문 ingestion 대기 중 — 학회 페이지를 임베드합니다',
-    readerSectionForbidden: '학회 저작권상 인앱 본문 X — 학회 페이지를 임베드합니다',
+    readerSectionForbidden: '본문 ingest 대기 — 메타데이터만 표시',
     readerIframeFallback: '임베드가 차단되면 우측 버튼으로 새 창에서 열기',
     readerShowInapp: '앱 안에서 보기',
     readerShowExternal: '외부에서 보기',
@@ -99,7 +114,7 @@ const COPY = {
     metaBadgeKr: 'Korea',
     sectionOriginal: 'In-app viewer',
     sectionOriginalDesc:
-      'Inline body if license permits, otherwise embeds the society page',
+      'Metadata + one-line summary + body stub. Real body filled in by ingest rounds.',
     openOfficial: 'Open society page',
     openOfficialPdf: 'Open PDF',
     readerLoadingBody: 'Fetching body…',
@@ -154,19 +169,58 @@ export default function GuidelineDetailScreen() {
   const lang = useSettingsStore((s) => s.lang);
   const isEn = lang === 'en';
   const t = isEn ? COPY.en : COPY.ko;
+  const { isWide } = useResponsive();
 
-  const guidelinesQ = useQuery({
-    queryKey: ['guidelines-index'],
-    queryFn: fetchGuidelinesIndex,
+  // Pattern C — reading mode state
+  const bodyReadingMode = useSettingsStore((s) => s.bodyReadingMode);
+  const readingFontScale = useSettingsStore((s) => s.readingFontScale);
+  const isReading = bodyReadingMode === 'reading';
+  // Pattern F — algorithm flowchart entry button gates on the same flag as
+  // Pattern E (AI summary). Shared opt-in.
+  const aiSummaryEnabled = useSettingsStore((s) => s.aiSummaryEnabled);
+
+  const guidelinesQ = useGuidelinesIndex();
+
+  // Pattern G — fetch cards to compute relatedCardCount for this guideline
+  const cardsQ = useQuery({
+    queryKey: ['cards'],
+    queryFn: fetchCards,
+    staleTime: 10 * 60_000,
   });
+
+  const relatedCardCount = useMemo(() => {
+    if (!id || !cardsQ.data) return 0;
+    return cardsQ.data.cards.filter((c) => c.guideline_id === id).length;
+  }, [cardsQ.data, id]);
+
+  // Pattern B — sibling sheet state
+  const [siblingSheetOpen, setSiblingSheetOpen] = useState(false);
+
+  const isSubscribed = useNotificationsStore((s) => (id ? s.isSubscribed(id) : false));
+  const toggleSubscription = useNotificationsStore((s) => s.toggle);
 
   const guideline: GuidelineIndexEntry | undefined = useMemo(() => {
     if (!guidelinesQ.data) return undefined;
     return guidelinesQ.data.guidelines.find((g) => g.id === id);
   }, [guidelinesQ.data, id]);
 
+  // Pattern B — sibling detection; depends on guideline being defined
+  const siblings = useMemo(() => {
+    if (!guidelinesQ.data || !guideline) return [];
+    return findSiblings(guideline, guidelinesQ.data.guidelines);
+  }, [guidelinesQ.data, guideline]);
+
   const isPdf = guideline?.official_url?.toLowerCase().endsWith('.pdf') ?? false;
-  const isIntl = (guideline?.region ?? 'kr') === 'intl';
+  const region = (guideline?.region ?? 'kr') as 'kr' | 'us' | 'eu' | 'jp' | 'global';
+  const isKr = region === 'kr';
+  const REGION_BADGE: Record<typeof region, { ko: string; en: string; emoji: string }> = {
+    kr: { ko: '한국', en: 'Korea', emoji: '🇰🇷' },
+    us: { ko: '미국', en: 'US', emoji: '🇺🇸' },
+    eu: { ko: '유럽', en: 'Europe', emoji: '🇪🇺' },
+    jp: { ko: '일본', en: 'Japan', emoji: '🇯🇵' },
+    global: { ko: '글로벌', en: 'Global', emoji: '🌍' },
+  };
+  const regionMeta = REGION_BADGE[region];
 
   function titleOf(g: GuidelineIndexEntry): string {
     return isEn ? g.title_en ?? g.title_ko : g.title_ko;
@@ -218,6 +272,24 @@ export default function GuidelineDetailScreen() {
             <Text className="text-fg-secondary text-sm mt-2 text-center leading-5">
               {t.notFoundBody}
             </Text>
+            <Text className="text-fg-tertiary text-2xs mt-3 text-center font-mono">
+              ID: {id ?? 'unknown'}
+            </Text>
+            {/* Round 32: 발견 안 됨 fallback — 카탈로그 + 검색으로 안내 */}
+            <View className="flex-row gap-2 mt-6">
+              <Pressable
+                onPress={() => router.push('/(tabs)/guidelines' as never)}
+                className="bg-accent-500 rounded-full px-4 py-2.5 active:opacity-90"
+              >
+                <Text className="text-white text-xs font-extrabold">전체 카탈로그</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => router.push('/search' as never)}
+                className="bg-white border border-bg-tertiary rounded-full px-4 py-2.5 active:bg-bg-secondary"
+              >
+                <Text className="text-fg-secondary text-xs font-extrabold">검색</Text>
+              </Pressable>
+            </View>
           </View>
         </SafeAreaView>
       </View>
@@ -232,73 +304,135 @@ export default function GuidelineDetailScreen() {
   return (
     <View className="flex-1 bg-bg-primary">
       <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+        {/* Pattern C: Reading mode chip — animated, only visible when active */}
+        {isReading ? <ReadingModeChip /> : null}
+
+        <ResponsiveContainer>
         <ScrollView
           contentContainerClassName="pb-32"
           showsVerticalScrollIndicator={false}
         >
-          {/* Back button */}
+          {/* Back button + subscribe toggle */}
           <View className="flex-row items-center px-2 pt-1 pb-2">
             <Pressable
               onPress={() => router.back()}
               accessibilityRole="button"
               accessibilityLabel={t.back}
+              hitSlop={ICON_HIT_SLOP}
               className="p-3 active:opacity-60"
             >
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
-          </View>
-
-          {/* Hero */}
-          <View className="px-5 pt-2 pb-6">
-            <View className="flex-row items-center gap-2 flex-wrap mb-3">
-              <View
-                className={`px-2.5 py-1 rounded-full flex-row items-center ${
-                  isIntl ? 'bg-accent-50' : 'bg-brand-50'
+            <View className="flex-1" />
+            <Pressable
+              onPress={() => id && toggleSubscription(id)}
+              accessibilityRole="switch"
+              accessibilityState={{ checked: isSubscribed }}
+              accessibilityLabel={isSubscribed ? '개정 알림 켜짐' : '개정 알림 받기'}
+              className={`mr-2 px-3 py-1.5 rounded-full flex-row items-center active:opacity-70 ${
+                isSubscribed ? 'bg-brand-50 border border-brand-100' : 'bg-bg-secondary border border-bg-tertiary'
+              }`}
+            >
+              {isSubscribed ? (
+                <Bell size={14} color="#0F7575" strokeWidth={2.4} fill="#0F7575" />
+              ) : (
+                <BellOff size={14} color="#4E5968" strokeWidth={2.2} />
+              )}
+              <Text
+                className={`text-2xs font-extrabold ml-1.5 ${
+                  isSubscribed ? 'text-brand-700' : 'text-fg-secondary'
                 }`}
               >
-                {isIntl ? (
-                  <Globe size={11} color="#059669" strokeWidth={2.6} />
-                ) : (
-                  <BookOpen size={11} color="#0F7575" strokeWidth={2.6} />
-                )}
-                <Text
-                  className={`text-2xs font-extrabold tracking-widest uppercase ml-1 ${
-                    isIntl ? 'text-accent-700' : 'text-brand-700'
-                  }`}
-                >
-                  {isIntl ? t.metaBadgeIntl : t.metaBadgeKr}
-                  {isIntl && guideline.region_label_ko && !isEn
-                    ? ` · ${guideline.region_label_ko}`
-                    : ''}
-                </Text>
-              </View>
-              <Text className="text-fg-tertiary text-2xs font-bold tabular-nums">
-                {guideline.publication_year}
+                {isSubscribed ? '알림 켜짐' : '알림 받기'}
               </Text>
-              {guideline.license_type ? (
-                <LicenseBadge license={guideline.license_type} compact />
-              ) : null}
-            </View>
-            <Text className="text-fg-primary text-2xl font-extrabold tracking-tight leading-8 mb-2">
-              {title}
-            </Text>
-            <Text className="text-fg-secondary text-sm leading-5">{society}</Text>
+            </Pressable>
           </View>
 
-          {/* Section 1: In-app viewer (Tier 1 body or iframe of society page) */}
-          <View className="mx-5 mb-5">
-            <View className="flex-row items-center mb-2">
-              <FileText size={14} color="#8B95A1" strokeWidth={2.4} />
-              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                {t.sectionOriginal}
+          {/* Hero — hidden in reading mode to maximise body space */}
+          {!isReading ? (
+            <View className="px-5 pt-2 pb-6">
+              <View className="flex-row items-center gap-2 flex-wrap mb-3">
+                <View
+                  className={`px-2.5 py-1 rounded-full flex-row items-center ${
+                    isKr ? 'bg-brand-50' : 'bg-accent-50'
+                  }`}
+                >
+                  <Text className="text-sm mr-1">{regionMeta.emoji}</Text>
+                  <Text
+                    className={`text-2xs font-extrabold tracking-widest uppercase ${
+                      isKr ? 'text-brand-700' : 'text-accent-700'
+                    }`}
+                  >
+                    {isEn ? regionMeta.en : regionMeta.ko}
+                  </Text>
+                </View>
+                <Text className="text-fg-tertiary text-2xs font-bold tabular-nums">
+                  {guideline.publication_year}
+                </Text>
+              </View>
+              <Text className="text-fg-primary text-2xl font-extrabold tracking-tight leading-8 mb-2">
+                {title}
+              </Text>
+              <Text className="text-fg-secondary text-sm leading-5">{society}</Text>
+            </View>
+          ) : (
+            /* Compact header in reading mode — just title */
+            <View className="px-5 pt-2 pb-3">
+              <Text className="text-fg-primary text-base font-extrabold tracking-tight" numberOfLines={1}>
+                {title}
               </Text>
             </View>
-            <Text className="text-fg-secondary text-xs leading-5 mb-3">
-              {t.sectionOriginalDesc}
-            </Text>
+          )}
+
+          {/* Wide layout: 60/40 two-column split. Left = viewer body. Right = sidebar.
+           * Pattern C: in reading mode, single full-width column only.
+           */}
+          <View style={
+            !isReading && isWide
+              ? { flexDirection: 'row', alignItems: 'flex-start', paddingHorizontal: 20, gap: 20 }
+              : undefined
+          }>
+
+          {/* LEFT / full-width column: viewer + archive + ancillary refs + visualization */}
+          <View style={!isReading && isWide ? { flex: 6 } : undefined}>
+
+          {/* Section 1: In-app viewer (Tier 1 body or iframe of society page) */}
+          {/*
+           * Pattern C — reading mode:
+           *   - section header (label + desc) is hidden
+           *   - body width clamped to 720px centred
+           *   - readingFontScale forwarded to GuidelineReader → BodySections
+           */}
+          <View
+            className={!isReading && isWide ? 'mb-5' : !isReading ? 'mx-5 mb-5' : 'mx-5 mb-5'}
+            style={
+              isReading
+                ? {
+                    maxWidth: 720,
+                    alignSelf: 'center',
+                    width: '100%',
+                    paddingTop: 12,
+                  }
+                : undefined
+            }
+          >
+            {!isReading ? (
+              <>
+                <View className="flex-row items-center mb-2">
+                  <FileText size={14} color="#8B95A1" strokeWidth={2.4} />
+                  <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                    {t.sectionOriginal}
+                  </Text>
+                </View>
+                <Text className="text-fg-secondary text-xs leading-5 mb-3">
+                  {t.sectionOriginalDesc}
+                </Text>
+              </>
+            ) : null}
             <GuidelineReader
               guidelineId={guideline.id}
               fallbackUrl={guideline.official_url}
+              readingFontScale={isReading ? readingFontScale : 1.0}
               copy={{
                 loadingBody: t.readerLoadingBody,
                 bodySource: t.readerBodySource,
@@ -310,41 +444,294 @@ export default function GuidelineDetailScreen() {
                 showInapp: t.readerShowInapp,
                 showExternal: t.readerShowExternal,
               }}
+              quickRefNav={!isReading ? {
+                relatedCardCount,
+                onNavigateToCards: () => router.push('/(tabs)/cards' as never),
+                onNavigateToCalc: () => router.push('/(tabs)/explore' as never),
+                onNavigateToInsurance: () => router.push('/(tabs)/insurance' as never),
+                // Body is already visible — no-op; future: scroll to section
+                onScrollToBody: () => undefined,
+              } : undefined}
             />
           </View>
 
-          {/* Section 2: Treatment-step visualization (placeholder) */}
-          <View className="mx-5 mb-5">
-            <View className="flex-row items-center mb-2">
-              <Workflow size={14} color="#8B95A1" strokeWidth={2.4} />
-              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                {t.sectionVisualization}
-              </Text>
-            </View>
-            <View className="bg-bg-secondary rounded-2xl p-5 border border-bg-tertiary">
-              <View className="flex-row items-start">
-                <View className="w-9 h-9 rounded-full bg-brand-50 items-center justify-center mr-3 mt-0.5">
-                  <Stethoscope size={16} color="#0F7575" strokeWidth={2.2} />
-                </View>
-                <View className="flex-1">
-                  <Text className="text-fg-primary text-sm font-bold leading-5">
-                    {t.sectionVisualizationPlaceholder}
+          {/* Pattern F — Algorithm flowchart entry (LLM-generated, opt-in via aiSummaryEnabled) */}
+          {!isReading && aiSummaryEnabled && id ? (
+            <View className={isWide ? 'mb-4' : 'mx-5 mb-4'}>
+              <Pressable
+                onPress={() => router.push(`/algorithm/${id}` as never)}
+                accessibilityRole="link"
+                accessibilityLabel="알고리듬 보기 — AI 가 의사결정 단계를 플로우차트로 시각화"
+                style={({ pressed }) => ({
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 8,
+                  paddingVertical: 11,
+                  paddingHorizontal: 16,
+                  borderRadius: 12,
+                  borderWidth: 1.5,
+                  borderStyle: 'dashed',
+                  borderColor: pressed ? '#0B7285' : '#A7F3D0',
+                  backgroundColor: pressed ? '#D1FAE5' : '#ECFDF5',
+                })}
+              >
+                <Workflow size={15} color="#0B7285" strokeWidth={2.4} />
+                <Text style={{ color: '#0B7285', fontSize: 13, fontWeight: '700' }}>
+                  🌳 알고리듬 보기 (AI 생성)
+                </Text>
+                <View
+                  style={{
+                    backgroundColor: '#0B7285',
+                    borderRadius: 10,
+                    paddingHorizontal: 6,
+                    paddingVertical: 2,
+                  }}
+                >
+                  <Text style={{ color: '#FFFFFF', fontSize: 10, fontWeight: '800' }}>
+                    베타
                   </Text>
+                </View>
+              </Pressable>
+            </View>
+          ) : null}
+
+          {/* Pattern B — Compare button: shown when there are sibling candidates */}
+          {!isReading && siblings.length > 0 ? (
+            <View className={isWide ? 'mb-4' : 'mx-5 mb-4'}>
+              <Pressable
+                onPress={() => setSiblingSheetOpen(true)}
+                accessibilityRole="button"
+                accessibilityLabel={`다른 학회와 비교 (${siblings.length}개 후보)`}
+                style={({ pressed }) => ({
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 8,
+                  paddingVertical: 11,
+                  paddingHorizontal: 16,
+                  borderRadius: 12,
+                  borderWidth: 1.5,
+                  borderStyle: 'dashed',
+                  borderColor: pressed ? '#0F7575' : '#99D6D6',
+                  backgroundColor: pressed ? '#E6F4F4' : '#FAFFFE',
+                })}
+              >
+                <GitCompareArrows size={15} color="#0F7575" strokeWidth={2.4} />
+                <Text style={{ color: '#0F7575', fontSize: 13, fontWeight: '700' }}>
+                  다른 학회와 비교
+                </Text>
+                <View
+                  style={{
+                    backgroundColor: '#0F7575',
+                    borderRadius: 10,
+                    paddingHorizontal: 6,
+                    paddingVertical: 2,
+                  }}
+                >
+                  <Text style={{ color: '#FFFFFF', fontSize: 10, fontWeight: '800' }}>
+                    {siblings.length}
+                  </Text>
+                </View>
+              </Pressable>
+            </View>
+          ) : null}
+
+          {/* Round 39 — Section 1.5: 아카이브 (이전 버전) — hidden in reading mode */}
+          {!isReading && guideline.previous_versions && guideline.previous_versions.length > 0 ? (
+            <View className={isWide ? 'mb-5' : 'mx-5 mb-5'}>
+              <View className="flex-row items-center mb-2">
+                <Archive size={14} color="#8B95A1" strokeWidth={2.4} />
+                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                  {isEn ? 'Archive (older versions)' : '아카이브 (이전 버전)'}
+                </Text>
+                <Text className="text-fg-tertiary text-2xs ml-2">·</Text>
+                <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">
+                  {guideline.previous_versions.length}
+                </Text>
+              </View>
+              <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden">
+                {guideline.previous_versions.map((pv, i, arr) => (
                   <Pressable
-                    onPress={() => router.push('/(tabs)/cards')}
-                    className="self-start mt-3 px-3 py-1.5 rounded-full bg-white border border-bg-tertiary active:opacity-80"
+                    key={`${pv.version}-${pv.year}`}
+                    onPress={() => openExternal(pv.url)}
+                    accessibilityRole="link"
+                    accessibilityLabel={`${pv.version} ${pv.year}`}
+                    className={`px-4 py-3 flex-row items-center active:bg-bg-secondary ${
+                      i !== arr.length - 1 ? 'border-b border-bg-tertiary' : ''
+                    }`}
                   >
-                    <Text className="text-fg-secondary text-xs font-bold">
-                      {t.sectionVisualizationCta}
-                    </Text>
+                    <View className="w-8 h-8 rounded-full bg-bg-secondary items-center justify-center mr-3">
+                      <Archive size={14} color="#4E5968" strokeWidth={2.2} />
+                    </View>
+                    <View className="flex-1 mr-2">
+                      <Text className="text-fg-primary text-sm font-bold">
+                        {pv.version}
+                      </Text>
+                      <Text className="text-fg-tertiary text-2xs mt-0.5 tabular-nums">
+                        {pv.year}
+                      </Text>
+                    </View>
+                    <ExternalLink size={14} color="#8B95A1" strokeWidth={2.2} />
                   </Pressable>
+                ))}
+              </View>
+            </View>
+          ) : null}
+
+          {/* Round 39 — Section 1.6: 관련 참고자료 — hidden in reading mode */}
+          {!isReading && guideline.ancillary_refs && guideline.ancillary_refs.length > 0 ? (
+            <View className={isWide ? 'mb-5' : 'mx-5 mb-5'}>
+              <View className="flex-row items-center mb-2">
+                <BookMarked size={14} color="#8B95A1" strokeWidth={2.4} />
+                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                  {isEn ? 'Related references' : '관련 참고자료'}
+                </Text>
+                <Text className="text-fg-tertiary text-2xs ml-2">·</Text>
+                <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">
+                  {guideline.ancillary_refs.length}
+                </Text>
+              </View>
+              <Text className="text-fg-secondary text-xs leading-5 mb-3">
+                {isEn
+                  ? 'Handbooks, pocket cards, position statements, protocols from the same society.'
+                  : '같은 학회의 핸드북·포켓 카드·권고문·프로토콜 등 보조 자료.'}
+              </Text>
+              {(() => {
+                const KIND_LABEL: Record<string, { ko: string; en: string }> = {
+                  handbook: { ko: '핸드북', en: 'Handbook' },
+                  protocol: { ko: '프로토콜', en: 'Protocol' },
+                  position: { ko: '권고문', en: 'Position' },
+                  special_report: { ko: '특별보고서', en: 'Special report' },
+                  pocket_card: { ko: '포켓 카드', en: 'Pocket card' },
+                };
+                const grouped = new Map<string, typeof guideline.ancillary_refs>();
+                for (const r of guideline.ancillary_refs!) {
+                  if (!grouped.has(r.kind)) grouped.set(r.kind, []);
+                  grouped.get(r.kind)!.push(r);
+                }
+                const order = ['handbook', 'pocket_card', 'protocol', 'position', 'special_report'];
+                const groupKeys = order.filter((k) => grouped.has(k));
+                return (
+                  <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden">
+                    {groupKeys.map((kind, gi) => {
+                      const list = grouped.get(kind)!;
+                      const label = KIND_LABEL[kind] ?? { ko: kind, en: kind };
+                      return (
+                        <View
+                          key={kind}
+                          className={gi !== groupKeys.length - 1 ? 'border-b border-bg-tertiary' : ''}
+                        >
+                          <View className="px-4 pt-3 pb-1.5 bg-bg-secondary/40">
+                            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase">
+                              {isEn ? label.en : label.ko}
+                            </Text>
+                          </View>
+                          {list.map((r, i) => {
+                            const refTitle = isEn ? r.title_en ?? r.title_ko : r.title_ko;
+                            return (
+                              <Pressable
+                                key={`${r.kind}-${i}-${r.url}`}
+                                onPress={() => openExternal(r.url)}
+                                accessibilityRole="link"
+                                accessibilityLabel={refTitle}
+                                className={`px-4 py-3 flex-row items-center active:bg-bg-secondary ${
+                                  i !== list.length - 1 ? 'border-b border-bg-tertiary' : ''
+                                }`}
+                              >
+                                <View className="w-8 h-8 rounded-full bg-brand-50 items-center justify-center mr-3">
+                                  <BookMarked size={14} color="#0F7575" strokeWidth={2.2} />
+                                </View>
+                                <View className="flex-1 mr-2">
+                                  <Text className="text-fg-primary text-sm font-semibold" numberOfLines={2}>
+                                    {refTitle}
+                                  </Text>
+                                  {r.year ? (
+                                    <Text className="text-fg-tertiary text-2xs mt-0.5 tabular-nums">
+                                      {r.year}
+                                    </Text>
+                                  ) : null}
+                                </View>
+                                <ExternalLink size={14} color="#8B95A1" strokeWidth={2.2} />
+                              </Pressable>
+                            );
+                          })}
+                        </View>
+                      );
+                    })}
+                  </View>
+                );
+              })()}
+            </View>
+          ) : null}
+
+          {/* Section 2: Treatment-step visualization — hidden in reading mode */}
+          {!isReading ? (
+            <View className={isWide ? 'mb-5' : 'mx-5 mb-5'}>
+              <View className="flex-row items-center mb-2">
+                <Workflow size={14} color="#8B95A1" strokeWidth={2.4} />
+                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                  {t.sectionVisualization}
+                </Text>
+              </View>
+              <View className="bg-bg-secondary rounded-2xl p-5 border border-bg-tertiary">
+                <View className="flex-row items-start">
+                  <View className="w-9 h-9 rounded-full bg-brand-50 items-center justify-center mr-3 mt-0.5">
+                    <Stethoscope size={16} color="#0F7575" strokeWidth={2.2} />
+                  </View>
+                  <View className="flex-1">
+                    <Text className="text-fg-primary text-sm font-bold leading-5">
+                      {t.sectionVisualizationPlaceholder}
+                    </Text>
+                    <Pressable
+                      onPress={() => router.push('/(tabs)/cards')}
+                      className="self-start mt-3 px-3 py-1.5 rounded-full bg-white border border-bg-tertiary active:opacity-80"
+                    >
+                      <Text className="text-fg-secondary text-xs font-bold">
+                        {t.sectionVisualizationCta}
+                      </Text>
+                    </Pressable>
+                  </View>
                 </View>
               </View>
             </View>
+          ) : null}
+
+          </View>{/* end LEFT col */}
+
+          {/* RIGHT sidebar col: community notes + assets + research + metadata
+           * Pattern C: entire sidebar is hidden while reading mode is active.
+           */}
+          {!isReading ? (
+          <View style={isWide ? { flex: 4 } : undefined}>
+
+          {/* Section 2.4: 의국 노하우 (Round 25) */}
+          <View className={isWide ? 'mb-5' : 'mx-5 mb-5'}>
+            <View className="flex-row items-center mb-2">
+              <Users size={14} color="#8B95A1" strokeWidth={2.4} />
+              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                의국 노하우
+              </Text>
+            </View>
+            <CommunityNotes guidelineId={guideline.id} />
+          </View>
+
+          {/* Section 2.5: 관련 자료 (Round 23) — PDF / fact sheet / drive */}
+          <View className={isWide ? 'mb-5' : 'mx-5 mb-5'}>
+            <View className="flex-row items-center mb-2">
+              <Paperclip size={14} color="#8B95A1" strokeWidth={2.4} />
+              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                관련 자료
+              </Text>
+            </View>
+            <Text className="text-fg-secondary text-xs leading-5 mb-3">
+              학회 페이지에서 자동 수집된 PDF · fact sheet · 알고리즘 · 드라이브 링크.
+            </Text>
+            <GuidelineAssets guidelineId={guideline.id} />
           </View>
 
           {/* Section 3: Related clinical research */}
-          <View className="mx-5 mb-5">
+          <View className={isWide ? 'mb-5' : 'mx-5 mb-5'}>
             <View className="flex-row items-center mb-2">
               <Microscope size={14} color="#8B95A1" strokeWidth={2.4} />
               <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
@@ -455,7 +842,7 @@ export default function GuidelineDetailScreen() {
           </View>
 
           {/* Section 4: Metadata facts */}
-          <View className="mx-5 mb-5">
+          <View className={isWide ? 'mb-5' : 'mx-5 mb-5'}>
             <View className="flex-row items-center mb-2">
               <BookOpen size={14} color="#8B95A1" strokeWidth={2.4} />
               <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
@@ -483,27 +870,39 @@ export default function GuidelineDetailScreen() {
             </View>
           </View>
 
-          {/* Section 5: License notice */}
-          <View className="mx-5 mb-3">
-            <View className="bg-bg-secondary rounded-2xl p-5">
-              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
-                {t.sectionLicense}
-              </Text>
-              <Text className="text-fg-secondary text-sm leading-6">{t.licenseBody}</Text>
-              {guideline.license_notes ? (
-                <Text className="text-fg-tertiary text-xs leading-5 mt-2 italic">
-                  {guideline.license_notes}
-                </Text>
-              ) : null}
-            </View>
+          {/* Round 22: Copyright notice section removed — open-mode personal app. */}
           </View>
+          ) : null}{/* end !isReading sidebar guard */}
+
+          </View>{/* end 2-col wrapper */}
         </ScrollView>
+        </ResponsiveContainer>
       </SafeAreaView>
 
-      {/* Sticky disclaimer */}
+      {/* Pattern C — Reading mode toggle FAB (floating, bottom-right) */}
+      <ReadingModeToggle />
+
+      {/* Round 49b — StickyBottomCTA 제거.
+         GuidelineReader 안에 이미 "학회 공식 페이지 열기" 버튼이 inline
+         배치되어 sticky 가 화면에 *같은 버튼* 을 두 번 노출 → 사용자
+         불만 "계속 홈페이지 링크를 보여주네". 사용자 입력 후 재배치
+         예정 — 일단 disclaimer footer 만 유지. */}
       <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
         <Text className="text-fg-tertiary text-2xs text-center leading-4">{t.disclaimer}</Text>
       </View>
+
+      {/* Pattern B — Sibling comparison sheet */}
+      {id ? (
+        <SiblingSheet
+          currentId={id}
+          siblings={siblings}
+          isVisible={siblingSheetOpen}
+          onClose={() => setSiblingSheetOpen(false)}
+          onCompare={(ids) => {
+            router.push(buildCompareUrl(ids) as never);
+          }}
+        />
+      ) : null}
     </View>
   );
 }
