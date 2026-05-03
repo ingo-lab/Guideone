@@ -4,8 +4,10 @@
 Round 23 v3 가 학회 사이트에서 879 PDF 를 받아왔다 (content/assets/<id>/
 *.pdf). 이 스크립트는 각 가이드라인에 대해:
 
-1. content/assets/<id>/manifest.json 의 downloaded=true 항목 중 가장 큰 PDF
-   하나 선택 (보통 본문 가이드라인)
+1. content/assets/<id>/manifest.json 의 downloaded=true 항목 중 canonical
+   진료지침 PDF 하나 선택 (Round 53 — 크기 기반이 아닌 anchor / category /
+   PDF 본문 마커 점수로 결정. fact sheet 가 진료지침으로 잘못 잡히는 문제
+   방지)
 2. pypdf 로 페이지별 텍스트 추출
 3. 헤딩 (목차/장 표시) 휴리스틱으로 분절
 4. content/bodies/<id>.json 의 stub 을 실제 본문 sections 로 교체
@@ -129,13 +131,223 @@ REFERENCE_NOISE = [
 ]
 
 
-def pick_main_pdf(gid: str) -> Path | None:
+# Round 53 — fact-sheet / non-canonical anchor markers (case-insensitive).
+# Hit anywhere in the anchor text or filename → strong negative signal.
+FACTSHEET_TEXT_MARKERS = (
+    "fact sheet",
+    "factsheet",
+    "fact-sheet",
+    "infographic",
+    "pocket",
+    "요약본",  # "요약" alone is too aggressive; many CPGs have "권고요약"
+    "summary card",
+    "포스터",
+    "리플렛",
+)
+
+# Round 53.1 — non-canonical document types that should be deprioritized but
+# aren't strictly fact sheets. Brochures, supplements, snapshots, exec summaries,
+# patient-facing handouts, slide decks, translations into non-Korean languages.
+SUPPLEMENT_MARKERS_TEXT = (
+    "snapshot",
+    "brochure",
+    "patient-facing",
+    "patient handout",
+    "executive summary",
+    "exec summary",
+    "exec-summary",
+    "supplement",
+    "supplementary",
+    "appendix",
+    "appendices",
+    "teaching slide",
+    "teaching-slide",
+    "slide set",
+    "slide-set",
+    "slide deck",
+    "speaker",
+    "speakers guide",
+    "key takeaways",
+    "key changes",
+    "point counterpoint",
+    "point-counterpoint",
+    "commentary",
+    "translation",
+)
+
+# Filename signals for translation versions (non-Korean → deprioritize since
+# these are Tier 1 typically read in English or Korean).
+TRANSLATION_FILENAME_MARKERS = (
+    "_french", "_german", "_spanish", "_italian", "_japanese", "_chinese",
+    "_russian", "_polish", "_dutch", "_portuguese", "_greek", "_turkish",
+    "_arabic", "_hebrew", "_korean", "_ukrainian",
+    "-french", "-german", "-spanish", "-italian", "-japanese", "-chinese",
+    "-russian", "-polish", "-dutch", "-portuguese", "-greek", "-turkish",
+    "-arabic", "-hebrew", "-korean", "-ukrainian",
+    "guia-", "leitlinie", "diretriz",
+)
+
+# Round 53 — fact-sheet markers in the EXTRACTED PDF TEXT (first ~3 pages).
+# These usually appear in titles or running headers of fact-sheet documents.
+PDF_FACTSHEET_MARKERS = (
+    "FACT SHEET",
+    "FACTSHEET",
+    "FACT-SHEET",
+    "infographic",
+    "epidemiology data",
+    "역학 자료",
+    "역학자료",
+    "추정 유병자수",  # KSH fact sheet header
+)
+
+# Round 53 — canonical CPG markers in extracted text.
+PDF_CPG_MARKERS = (
+    "진료지침",
+    "진료 지침",
+    "임상진료지침",
+    "임상 진료지침",
+    "guideline",
+    "practice guideline",
+    "recommendation",
+    "권고",
+    "권고사항",
+    "권고문",
+    "권고요약",
+    "임상권고",
+    "consensus statement",
+    "expert consensus",
+)
+
+
+def _read_first_page_text(pdf_path: Path, max_pages: int = 3) -> str:
+    """Lightweight first-N-page text extraction for picker-time scoring.
+
+    Lazy-imports pypdf, returns '' on any failure (the picker should still
+    work without text-level signals — they're tie-breakers).
+    """
+    try:
+        from pypdf import PdfReader
+    except Exception:
+        return ""
+    try:
+        reader = PdfReader(str(pdf_path))
+    except Exception:
+        return ""
+    out: list[str] = []
+    for i, page in enumerate(reader.pages):
+        if i >= max_pages:
+            break
+        try:
+            t = page.extract_text() or ""
+        except Exception:
+            t = ""
+        out.append(t)
+    return "\n".join(out)
+
+
+def score_pdf_candidate(
+    item: dict,
+    pdf_path: Path,
+    *,
+    use_text: bool = True,
+) -> tuple[int, list[str]]:
+    """Round 53 — composite score for a candidate PDF.
+
+    Returns (score, reasons[]) so the audit script can explain decisions.
+    The picker is *NOT* size-driven anymore — size is only a tie-breaker
+    (smaller wins for fact-sheet vs CPG; but for full guideline vs snapshot,
+    size matters too — see snapshot/brochure penalty).
+
+    Signal weights (cumulative):
+      +5  from_subpage is None AND from_leaf is False (root official_url)
+      +3  category == 'pdf' (vs 'drive' or 'factsheet')
+      +2  anchor text/filename does NOT contain fact-sheet markers
+      +1  PDF text contains canonical CPG markers (진료지침/guideline/권고)
+      -3  PDF text contains fact-sheet markers (FACT SHEET/FACTSHEET/역학자료)
+      -2  category == 'factsheet'
+      -1  filename matches journal-issue pattern (vNNnNN, full, issue)
+      -2  anchor text/filename has snapshot/brochure/exec-summary marker
+          (Round 53.1 — KDIGO/ASH style supplements that aren't full CPGs)
+      -2  filename has translation marker (_French, _Spanish, etc.)
+          (Round 53.1 — non-English/Korean translations are downstream artifacts)
+    """
+    reasons: list[str] = []
+    score = 0
+    text = (item.get("text") or "").lower()
+    fname = (item.get("filename") or "").lower()
+    cat = item.get("category", "")
+
+    if item.get("from_subpage") is None and item.get("from_leaf") is False:
+        score += 5
+        reasons.append("+5 root-href")
+
+    if cat == "pdf":
+        score += 3
+        reasons.append("+3 category=pdf")
+    elif cat == "factsheet":
+        score -= 2
+        reasons.append("-2 category=factsheet")
+
+    has_factsheet_anchor = any(m in text or m in fname for m in FACTSHEET_TEXT_MARKERS)
+    if not has_factsheet_anchor:
+        score += 2
+        reasons.append("+2 anchor-not-factsheet")
+    else:
+        reasons.append("anchor-factsheet")
+
+    # Filename junk patterns
+    if re.search(r"v\d+n\d+", fname) or any(
+        k in fname for k in ("full.", "_full", "journal", "issue")
+    ):
+        score -= 1
+        reasons.append("-1 journal-issue-fname")
+
+    # Round 53.1 — supplement / snapshot / brochure / exec-summary
+    if any(m in text for m in SUPPLEMENT_MARKERS_TEXT) or any(
+        m in fname for m in (
+            "snapshot", "brochure", "exec-summary", "executive-summary",
+            "supplement", "appendix", "appendices", "key-changes",
+            "key-takeaways", "speakers-guide", "speaker", "teaching-slide",
+            "slide-set", "slide-deck", "patient-handout", "handout",
+            "point-counterpoint", "commentary", "rubric", "watermark-",
+            "fig-", "figure-", "figures",
+        )
+    ):
+        score -= 2
+        reasons.append("-2 supplement-marker")
+
+    # Round 53.1 — non-Korean / non-English translation (filename heuristic)
+    if any(m in fname for m in TRANSLATION_FILENAME_MARKERS):
+        # Allow Korean translation as primary for KR_ entries, but generally
+        # we want the original. Penalize non-Korean translations.
+        if "korean" not in fname:
+            score -= 2
+            reasons.append("-2 translation-fname")
+
+    # Text-level signals (most expensive — gated by use_text)
+    if use_text and pdf_path.exists():
+        head = _read_first_page_text(pdf_path)
+        head_l = head.lower()
+        if any(m.lower() in head_l for m in PDF_FACTSHEET_MARKERS):
+            score -= 3
+            reasons.append("-3 pdf-text-factsheet")
+        if any(m.lower() in head_l for m in PDF_CPG_MARKERS):
+            score += 1
+            reasons.append("+1 pdf-text-cpg")
+
+    return score, reasons
+
+
+def pick_main_pdf(gid: str, *, use_text: bool = True) -> Path | None:
     """Pick the most likely 'main guideline' PDF from manifest.
 
-    Round 31 — multi-article journal PDFs (e.g., agmr_v24n4_full.pdf) are
-    auto-deprioritized. Filename heuristic: contains 'full' / 'journal' /
-    'issue' / 'v\\d+n\\d+' → -50% score. Anchor text containing 'fact sheet'
-    / 'guideline' / '진료지침' / '권고요약' → +50% score.
+    Round 53 — replaces size-driven picker. New algorithm:
+      1. Score every downloaded PDF via score_pdf_candidate().
+      2. Sort by score desc.
+      3. Tie-breaker: prefer files in the 1–10MB sweet-spot for full CPGs.
+         Fact sheets are often 15MB+ infographics; snapshots/brochures often
+         <500KB. Compute distance from 4MB target and pick smallest distance.
+         Falls back to larger-wins for very small files (<200KB likely a fig).
     """
     manifest_path = ASSETS_DIR / gid / "manifest.json"
     if not manifest_path.exists():
@@ -144,7 +356,8 @@ def pick_main_pdf(gid: str) -> Path | None:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except Exception:
         return None
-    pdfs: list[tuple[Path, int, str]] = []
+    SWEET_SPOT_BYTES = 4_000_000  # 4 MB target
+    candidates: list[tuple[Path, int, int, int, dict]] = []
     for item in manifest.get("items", []):
         if not item.get("downloaded") or not item.get("filename"):
             continue
@@ -152,29 +365,19 @@ def pick_main_pdf(gid: str) -> Path | None:
         if not p.exists():
             continue
         size = item.get("size_bytes") or p.stat().st_size
-        text = (item.get("text") or "").lower()
-        fname = (item.get("filename") or "").lower()
-        score = size
-
-        # Negative signals: journal issues, supplements
-        if any(k in fname for k in ("full.", "_full", "journal", "issue")):
-            score = int(score * 0.4)
-        if re.search(r"v\d+n\d+", fname):
-            score = int(score * 0.4)
-        if "supplement" in text or "errata" in text or "supplement" in fname:
-            score = score // 2
-
-        # Positive signals: guideline / fact sheet / 진료지침 / 권고요약
-        for kw in ("guideline", "factsheet", "fact sheet", "진료지침", "권고요약", "권고사항"):
-            if kw in text or kw in fname:
-                score = int(score * 1.5)
-                break
-
-        pdfs.append((p, score, item.get("text", "")))
-    if not pdfs:
+        score, _ = score_pdf_candidate(item, p, use_text=use_text)
+        # Distance from sweet spot — smaller distance = better tie-breaker.
+        # Files <200KB are heavily penalized (likely figures/snapshots).
+        if size < 200_000:
+            tie = SWEET_SPOT_BYTES * 10  # huge distance, lose ties
+        else:
+            tie = abs(size - SWEET_SPOT_BYTES)
+        candidates.append((p, score, tie, size, item))
+    if not candidates:
         return None
-    pdfs.sort(key=lambda x: x[1], reverse=True)
-    return pdfs[0][0]
+    # Sort: score desc, then tie-breaker asc
+    candidates.sort(key=lambda x: (-x[1], x[2]))
+    return candidates[0][0]
 
 
 def extract_text_per_page(pdf_path: Path) -> list[str]:

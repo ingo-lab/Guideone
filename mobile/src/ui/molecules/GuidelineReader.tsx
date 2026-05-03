@@ -22,7 +22,6 @@ import {
 import { useResponsive } from '@/lib/useResponsive';
 import { useSettingsStore, type BodyViewMode } from '@/stores/settings';
 import { PdfViewer, PdfLicenseBlocked } from './PdfViewer';
-import { PdfSectionNav } from './PdfSectionNav';
 
 import { HighlightedText } from './HighlightedText';
 import { InGuidelineSearch } from './InGuidelineSearch';
@@ -467,23 +466,16 @@ function BodyShell({
                 officialUrl={licenseBlocked.official_url ?? officialUrl}
               />
             ) : (
-              <>
-                {sectionAnchors.length > 0 ? (
-                  <PdfSectionNav
-                    sections={sectionAnchors}
-                    currentPage={pdfPage}
-                    onJump={setPdfPage}
-                  />
-                ) : null}
-                <View style={{ marginTop: sectionAnchors.length > 0 ? 8 : 0 }}>
-                  <PdfViewer
-                    pdfUrl={effectivePdfUrl!}
-                    initialPage={pdfPage}
-                    sectionAnchors={sectionAnchors}
-                    searchQuery={query}
-                  />
-                </View>
-              </>
+              // Round 49d — PdfSectionNav 외부 sidebar 제거. PdfViewer 의
+              // 자체 toolbar 의 "≡ 목차" 버튼 + drawer 가 같은 기능을
+              // 담당. 두 컴포넌트 동시 렌더 시 화면에 "목차" UI 가 두 개
+              // 떠서 사용자 혼란 (보고: "목차 뜨는 게 이상하다").
+              <PdfViewer
+                pdfUrl={effectivePdfUrl!}
+                initialPage={pdfPage}
+                sectionAnchors={sectionAnchors}
+                searchQuery={query}
+              />
             )}
           </View>
         </View>
@@ -497,15 +489,7 @@ function BodyShell({
             />
           ) : (
             <>
-              {sectionAnchors.length > 0 ? (
-                <View className="mb-2">
-                  <PdfSectionNav
-                    sections={sectionAnchors}
-                    currentPage={pdfPage}
-                    onJump={setPdfPage}
-                  />
-                </View>
-              ) : null}
+              {/* Round 49d — 외부 PdfSectionNav 제거 (toolbar 의 ≡ 목차 와 중복) */}
               <PdfViewer
                 pdfUrl={effectivePdfUrl!}
                 initialPage={pdfPage}
