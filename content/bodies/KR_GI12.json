@@ -32,12 +32,14 @@
       }
     ]
   },
-  "_clean_pass": "1.0.0",
-  "_cleaned_at": "2026-05-02T14:50:07Z",
+  "_clean_pass": "2.0.0",
+  "_cleaned_at": "2026-05-03T01:39:06Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 0,
     "ref_lines_dropped": 0,
+    "paragraphs_before": 1,
+    "paragraphs_after": 1,
     "chars_before": 188,
     "chars_after": 188
   }

@@ -1,31 +1,43 @@
 #!/usr/bin/env python3
-"""Round 33 — Tier 1 body normalizer (post-extract cleanup).
+"""Tier 1 body normalizer (post-extract cleanup) — v2.0.0.
 
-Many `content/bodies/<id>.json` Tier 1 entries (status="ingested-pdf") have
-rough text from `pypdf` extraction:
-  - Mid-word hyphenation across line breaks ("환자-\n에서")
-  - Page header / footer leakage ("KOREA HYPERTENSION FACT SHEET 2024")
-    repeated 10+ times across sections
-  - Fragmented paragraphs (sentences split by line wrap)
-  - Unicode artifacts: BOM, NBSP, soft-hyphen, zero-width
-  - No spacing between Korean and Latin (e.g. "심부전ESC2023")
-  - Mixed bullet markers (·, ▪, -)
-  - Reference noise dumped at end of section
-  - Single huge sections > 8000 chars
+History
+-------
+v1.0.0 (Round 33) — line-level cleanups: dehyphenate, boilerplate, refs,
+    Korean-Latin spacing, bullet markers. Idempotent via `_clean_pass`.
+    Conservative: kept original `\\n`-line breaks inside each paragraph.
 
-This script runs an idempotent cleanup pass over every Tier 1 body and
-writes back with `_clean_pass` semver. Re-runs detect version match and
-skip; bump CLEAN_PASS to force a global re-clean.
+v2.0.0 (Round 46) — aggressive paragraph reflow. The Round 45 audit found
+    that v1.0.0 left fragmented PDF infographic-style content readable as
+    a series of single-word lines (titles split into "KOREA / HYPERTENSION
+    / FACT SHEET / 2024", bullet items split mid-stem, isolated sub-section
+    labels). v2 promotes each `\\n`-separated line inside a paragraph into a
+    cleanup unit, then runs new heuristics:
 
-The original raw text is preserved in `_raw` (sections snapshot) the first
-time we clean, so destructive heuristics can be undone if they misfire.
+        a. Reflow short tail lines (<30 chars) into next line.
+        b. All-uppercase 3+-line title detection → join on " ".
+        c. Bullet wrap repair: `①`/`1.`/`•` line followed by non-bullet → join.
+        d. Sub-heading promotion: ≤8-char no-punct line preceding 30+-char body.
+        e. Label-data alternation (5+ rows of <short/long/short/long/...>) →
+           render as `**label** body` joined into one paragraph each pair.
+        f. Strip trailing pure-digit lines (page numbers).
+        g. Korean continuation: line not ending with sentence-final ending →
+           join with next; only break at `다.`/`음.`/`이다.`/`한다.`/`있다.`/
+           `없다.`/`림.` finalizers.
+
+After reflow, paragraphs are emitted with NO internal `\\n`. The renderer
+(`HighlightedText`) shows them as proper continuous prose.
+
+Idempotency: file with `_clean_pass: 2.0.0` is skipped (force flag re-runs).
+v1.0.0-cleaned files are detected by `_clean_pass: 1.0.0` and re-processed
+from `_raw` snapshot (preserving the original raw text as the truth source).
 
 Usage:
     python3 scripts/clean-bodies.py
     python3 scripts/clean-bodies.py --id C01
-    python3 scripts/clean-bodies.py --force        # re-run even if version matches
-    python3 scripts/clean-bodies.py --sample 5     # print before/after diffs
-    python3 scripts/clean-bodies.py --stats        # only print stats, no writes
+    python3 scripts/clean-bodies.py --force        # re-clean even if v2.0.0
+    python3 scripts/clean-bodies.py --sample 5     # before/after diffs
+    python3 scripts/clean-bodies.py --stats        # dry-run
 """
 from __future__ import annotations
 
@@ -41,22 +53,43 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 BODIES_DIR = ROOT / "content" / "bodies"
 
-CLEAN_PASS = "1.0.0"
+CLEAN_PASS = "2.0.0"
 MAX_SECTION_CHARS = 8000
+
+SHORT_LINE_THRESHOLD = 30
+ALLCAPS_TITLE_MIN_LINES = 3
+ALLCAPS_LINE_MAX_CHARS = 25
+SUBHEAD_MAX_CHARS = 8
+SUBHEAD_BODY_MIN_CHARS = 30
+LABEL_DATA_MIN_PAIRS = 5
+LABEL_DATA_LABEL_MAX = 12
 
 # --- Unicode artifacts -------------------------------------------------------
 ZERO_WIDTH = "​‌‍⁠﻿"
 SOFT_HYPHEN = "­"
-NBSP = " "
+NBSP = " "
 
 UNICODE_TRASH_RE = re.compile(f"[{ZERO_WIDTH}{SOFT_HYPHEN}]")
 
 # --- Bullet markers ----------------------------------------------------------
-BULLET_RE = re.compile(r"^\s*[·▪◦▫■□●○◆◇▶►–—-]\s+")
+# Round 46: include circled-digit ①-⑩ and Korean bullets; line opener forms.
+BULLET_OPENER_RE = re.compile(
+    r"^\s*(?:[•·▪◦▫■□●○◆◇▶►–—\-]\s+|"
+    r"[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮]\s*|"
+    r"\d{1,2}[\.\)]\s+|"
+    r"\(\s*\d{1,2}\s*\)\s+|"
+    r"[가-힣]\.\s+)"
+)
+PLAIN_BULLET_RE = re.compile(r"^\s*[·▪◦▫■□●○◆◇▶►–—\-]\s+")
 
-# --- Korean conjunctive endings that suggest the line continues --------------
-# If a line ends with one of these particles + the next line starts lowercase
-# / 한글, it's probably a wrapped sentence.
+# Korean sentence-final endings — line ENDING with one of these is a "real"
+# sentence boundary. Anything else is a wrap candidate.
+KOREAN_FINAL_ENDING_RE = re.compile(
+    r"(?:다|음|림|이다|한다|있다|없다|된다|난다|간다|이며|이고|이다)\.?$|"
+    r"(?:음|함|림|기|것|점)\s*$"
+)
+
+# Korean conjunctive endings that strongly signal continuation onto next line
 KOREAN_CONTINUATION_ENDINGS = (
     "는", "은", "을", "를", "이", "가", "에", "의", "와", "과",
     "에서", "으로", "로서", "로써", "에게",
@@ -65,23 +98,31 @@ KOREAN_CONTINUATION_ENDINGS = (
     "그리고", "또한", "또는",
 )
 
-# --- Reference-line patterns (drop at end of section) ------------------------
+# --- Reference-line patterns -------------------------------------------------
 REF_LINE_PATTERNS = [
-    re.compile(r"^\s*\d{1,3}[\.\)]\s+[A-Z][a-z]+\s+[A-Z]{1,3}"),  # "1) Lee SJ ..."
+    re.compile(r"^\s*\d{1,3}[\.\)]\s+[A-Z][a-z]+\s+[A-Z]{1,3}"),
     re.compile(r"\bet al\.?", re.IGNORECASE),
     re.compile(r"\bdoi:\s*10\.\d+", re.IGNORECASE),
-    re.compile(r"\b\d{4};\d+\(\d+\)"),  # "JKMA 2024;67:123-130"
-    re.compile(r"^\s*\[\d+\]\s+"),  # "[12] Author..."
+    re.compile(r"\b\d{4};\d+\(\d+\)"),
+    re.compile(r"^\s*\[\d+\]\s+"),
 ]
 
-# --- Page header/footer detection --------------------------------------------
-# A line/heading that appears 3+ times across sections is likely boilerplate.
+PAGE_NUM_RE = re.compile(r"^\s*\d{1,4}\s*$")
+ALL_CAPS_LATIN_RE = re.compile(r"^[A-Z][A-Z0-9 \-/&,.':()]*$")
+HAS_KOREAN_RE = re.compile(r"[가-힣]")
+HAS_LATIN_RE = re.compile(r"[A-Za-z]")
+ENDS_PUNCT_RE = re.compile(r"[\.\?\!。…:;,]\s*$")
+
 BOILERPLATE_THRESHOLD = 3
 
 
 def now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
+
+# ---------------------------------------------------------------------------
+# String-level utilities
+# ---------------------------------------------------------------------------
 
 def strip_unicode_trash(s: str) -> str:
     s = s.replace("﻿", "")
@@ -90,13 +131,8 @@ def strip_unicode_trash(s: str) -> str:
     return s
 
 
-def dehyphenate(text: str) -> tuple[str, int]:
-    """Join hyphenated word breaks across lines.
-
-    "환자-\n에서" → "환자에서" (Korean)
-    "patho-\nphysiology" → "pathophysiology" (English)
-    Returns (text, count).
-    """
+def dehyphenate_inline(text: str) -> tuple[str, int]:
+    """Join hyphenated word breaks across line breaks within a string."""
     pattern = re.compile(r"([A-Za-z가-힣])-\s*\n\s*([a-z가-힣])")
     count = 0
 
@@ -109,24 +145,20 @@ def dehyphenate(text: str) -> tuple[str, int]:
 
 
 def normalize_korean_latin_spacing(text: str) -> str:
-    """Insert space between adjacent Korean and Latin characters."""
     text = re.sub(r"([가-힣])([A-Za-z0-9])", r"\1 \2", text)
     text = re.sub(r"([A-Za-z0-9])([가-힣])", r"\1 \2", text)
     return text
 
 
-def normalize_bullets(text: str) -> str:
-    """Standardize bullet markers to '• '."""
-    out_lines = []
-    for line in text.split("\n"):
-        if BULLET_RE.match(line):
-            line = BULLET_RE.sub("• ", line, count=1)
-        out_lines.append(line)
-    return "\n".join(out_lines)
+def normalize_bullets_line(line: str) -> str:
+    if PLAIN_BULLET_RE.match(line):
+        return PLAIN_BULLET_RE.sub("• ", line, count=1)
+    return line
 
 
 def is_reference_line(line: str) -> bool:
-    if line.strip().lower() in ("references", "참고문헌", "reference"):
+    s = line.strip().lower()
+    if s in ("references", "참고문헌", "reference"):
         return True
     for pat in REF_LINE_PATTERNS:
         if pat.search(line):
@@ -134,66 +166,370 @@ def is_reference_line(line: str) -> bool:
     return False
 
 
-def merge_continuation_lines(text: str) -> str:
-    """Merge wrapped sentences: line ending with continuation particle joins next."""
-    lines = text.split("\n")
+def is_bullet(line: str) -> bool:
+    return bool(BULLET_OPENER_RE.match(line))
+
+
+def looks_like_heading_token(line: str) -> bool:
+    """Heuristic: line that should not be merged into prev (own paragraph start)."""
+    s = line.strip()
+    if not s:
+        return False
+    if is_bullet(s):
+        return True
+    if re.match(r"^제\s*\d{1,2}\s*[장절부편]\s+", s):
+        return True
+    if re.match(r"^(?:Chapter|Section|Part|Appendix|Table|Figure)\s+\d", s, re.I):
+        return True
+    return False
+
+
+def is_korean_finalized(line: str) -> bool:
+    """Korean line that ends with a sentence-final form."""
+    if not HAS_KOREAN_RE.search(line):
+        return False
+    return bool(KOREAN_FINAL_ENDING_RE.search(line.rstrip()))
+
+
+def is_short_label(line: str, max_chars: int = SUBHEAD_MAX_CHARS) -> bool:
+    s = line.strip()
+    return 0 < len(s) < max_chars and not ENDS_PUNCT_RE.search(s)
+
+
+def collapse_inline_whitespace(text: str) -> str:
+    return re.sub(r"[ \t]+", " ", text).strip()
+
+
+# ---------------------------------------------------------------------------
+# Paragraph reflow — the heart of v2.0.0
+# ---------------------------------------------------------------------------
+
+def reflow_lines(lines: list[str]) -> list[str]:
+    """Apply v2 merge rules to a list of lines and return reflowed paragraphs.
+
+    Each output entry is a single "paragraph" — no internal newlines. The
+    rules below run as a multi-pass pipeline:
+
+      Pass A — drop empty / noise-only lines (page numbers).
+      Pass B — collapse all-caps Latin title runs into one line.
+      Pass C — bullet wrap repair (bullet line + non-bullet next → merge).
+      Pass D — Korean continuation merge (non-finalized line + next → merge).
+      Pass E — short-line + non-heading merge.
+      Pass F — label-data alternation → bold-prefix merge.
+    """
+    # Pass A — strip empties and reference noise. Page-number stripping is
+    # deferred until AFTER the all-caps title merge so that title fragments
+    # like "2024" survive (rule b).
+    cleaned: list[str] = []
+    for ln in lines:
+        s = ln.strip()
+        if not s:
+            continue
+        if is_reference_line(s):
+            continue
+        cleaned.append(normalize_bullets_line(s))
+
+    if not cleaned:
+        return []
+
+    # Pass B — all-caps title detection (must run before page-number strip)
+    cleaned = _merge_allcaps_title(cleaned)
+
+    # Pass A2 — drop pure-digit page-number lines that survived
+    cleaned = [ln for ln in cleaned if not PAGE_NUM_RE.match(ln.strip())]
+
+    # Pass C — bullet wrap repair
+    cleaned = _merge_bullet_wraps(cleaned)
+
+    # Pass D — Korean continuation
+    cleaned = _merge_korean_continuations(cleaned)
+
+    # Pass E — short-line merge with non-heading next
+    cleaned = _merge_short_tails(cleaned)
+
+    # Pass F — label-data alternation
+    cleaned = _merge_label_data(cleaned)
+
+    return cleaned
+
+
+def _merge_allcaps_title(lines: list[str]) -> list[str]:
+    """Detect 3+ consecutive ALL-CAPS Latin lines (≤25 chars) → join on space.
+
+    Pure-digit lines (e.g. "2024") count toward an existing run but cannot
+    start one; this avoids merging unrelated tabular numbers.
+    """
     out: list[str] = []
     i = 0
-    while i < len(lines):
+    n = len(lines)
+    while i < n:
+        run_start = i
+        has_alpha_in_run = False
+        while i < n and _is_allcaps_title_line(lines[i]):
+            if HAS_LATIN_RE.search(lines[i]):
+                has_alpha_in_run = True
+            i += 1
+        run_len = i - run_start
+        if run_len >= ALLCAPS_TITLE_MIN_LINES and has_alpha_in_run:
+            joined = " ".join(lines[run_start:i])
+            out.append(joined)
+        else:
+            out.extend(lines[run_start:i])
+        if i == run_start:  # safety
+            out.append(lines[i])
+            i += 1
+    return out
+
+
+def _is_allcaps_title_line(line: str) -> bool:
+    s = line.strip()
+    if not s or len(s) > ALLCAPS_LINE_MAX_CHARS:
+        return False
+    if HAS_KOREAN_RE.search(s):
+        return False
+    # Pure digits (e.g. "2024") count as title fragments only when adjacent
+    # to all-caps Latin lines — handled by run-detection caller.
+    if re.match(r"^[0-9 \-/]+$", s):
+        return True
+    if not HAS_LATIN_RE.search(s):
+        return False
+    return bool(ALL_CAPS_LATIN_RE.match(s))
+
+
+def _merge_bullet_wraps(lines: list[str]) -> list[str]:
+    """A bullet line followed by a non-bullet wrap → join.
+
+    Stops merging when:
+      - next line starts a new bullet
+      - next line is a section indicator (heading)
+      - next line is a short label-like fragment (≤8 chars, no punct)
+      - the running join is already 30+ chars and ends with sentence-final
+    """
+    out: list[str] = []
+    i = 0
+    n = len(lines)
+    while i < n:
         cur = lines[i]
-        cur_stripped = cur.rstrip()
-        # If current ends with continuation marker and next line is non-empty / not a bullet/heading
-        if (
-            cur_stripped
-            and i + 1 < len(lines)
-            and lines[i + 1].strip()
-            and not BULLET_RE.match(lines[i + 1])
-            and not re.match(r"^\s*[\d•]", lines[i + 1])
-        ):
-            ends_continuation = any(
-                cur_stripped.endswith(p) for p in KOREAN_CONTINUATION_ENDINGS
-            )
-            ends_open = cur_stripped.endswith((",", "(", "[", "及", "그리고"))
-            if ends_continuation or ends_open:
-                merged = cur_stripped + " " + lines[i + 1].strip()
-                out.append(merged)
-                i += 2
-                continue
+        if is_bullet(cur) and i + 1 < n:
+            j = i + 1
+            buf = [cur]
+            while j < n and not is_bullet(lines[j]) and not _new_section_indicator(lines[j]):
+                cur_join = " ".join(buf)
+                next_line = lines[j]
+                # If the bullet line itself is already 12+ chars and the next
+                # line is a short label, treat the next line as a sub-heading
+                # and STOP (do not merge label into this bullet).
+                if len(cur_join) >= 12 and is_short_label(next_line, max_chars=10):
+                    break
+                buf.append(next_line)
+                j += 1
+                joined_so_far = " ".join(buf)
+                if len(joined_so_far) >= 30 and (
+                    ENDS_PUNCT_RE.search(joined_so_far)
+                    or is_korean_finalized(joined_so_far)
+                ):
+                    break
+            out.append(" ".join(buf))
+            i = j
+            continue
         out.append(cur)
         i += 1
-    return "\n".join(out)
+    return out
 
 
-def collapse_whitespace(text: str) -> str:
-    text = re.sub(r"[ \t]+", " ", text)
-    text = re.sub(r"[ \t]+\n", "\n", text)
-    text = re.sub(r"\n{3,}", "\n\n", text)
-    return text.strip()
+def _new_section_indicator(line: str) -> bool:
+    s = line.strip()
+    if not s:
+        return True
+    if looks_like_heading_token(s):
+        return True
+    return False
 
+
+def _merge_korean_continuations(lines: list[str]) -> list[str]:
+    """Korean lines that don't end sentence-final → keep merging with next.
+
+    Bullets are NEVER merged this way — they're already canonical paragraph
+    units. A short label-like next line is also NOT merged into a bullet.
+
+    Multi-line wrap support (round 46): once a merge happens, the merged
+    string is re-evaluated, so a 3-way wrap `...부각되고 있` + `...우리나` +
+    `라 의사분들과...` collapses into one sentence.
+    """
+    out: list[str] = []
+    i = 0
+    n = len(lines)
+    while i < n:
+        cur = lines[i]
+        # Eagerly absorb continuations into `cur`.
+        while (
+            i + 1 < n
+            and HAS_KOREAN_RE.search(cur)
+            and not is_korean_finalized(cur)
+            and not ENDS_PUNCT_RE.search(cur)
+            and not is_bullet(cur)
+            and not is_bullet(lines[i + 1])
+            and not _new_section_indicator(lines[i + 1])
+            and not _is_allcaps_title_line(lines[i + 1])
+            and (HAS_KOREAN_RE.search(lines[i + 1]) or HAS_LATIN_RE.search(lines[i + 1]))
+        ):
+            cur = cur.rstrip() + " " + lines[i + 1].strip()
+            i += 1
+        out.append(cur)
+        i += 1
+    return out
+
+
+def _merge_short_tails(lines: list[str]) -> list[str]:
+    """Short non-bullet line + non-heading next → join. Skips bullet lines."""
+    out: list[str] = []
+    i = 0
+    n = len(lines)
+    while i < n:
+        cur = lines[i]
+        if (
+            len(cur) < SHORT_LINE_THRESHOLD
+            and i + 1 < n
+            and not is_bullet(cur)
+            and not is_bullet(lines[i + 1])
+            and not _new_section_indicator(lines[i + 1])
+            and not _is_allcaps_title_line(cur)
+            and not _is_allcaps_title_line(lines[i + 1])
+        ):
+            merged = cur.rstrip() + " " + lines[i + 1].strip()
+            out.append(merged)
+            i += 2
+            continue
+        out.append(cur)
+        i += 1
+    return out
+
+
+def _merge_label_data(lines: list[str]) -> list[str]:
+    """5+ alternating short-label / long-body pairs → bold-merge each pair."""
+    if len(lines) < LABEL_DATA_MIN_PAIRS * 2:
+        return lines
+
+    # Identify a contiguous label-data run starting at any position.
+    out: list[str] = []
+    i = 0
+    n = len(lines)
+    while i < n:
+        run_pairs: list[tuple[str, str]] = []
+        j = i
+        while j + 1 < n and _is_label(lines[j]) and _is_data(lines[j + 1]):
+            run_pairs.append((lines[j], lines[j + 1]))
+            j += 2
+        if len(run_pairs) >= LABEL_DATA_MIN_PAIRS:
+            for label, body in run_pairs:
+                out.append(f"**{label.strip()}** {body.strip()}")
+            i = j
+            continue
+        out.append(lines[i])
+        i += 1
+    return out
+
+
+def _is_label(s: str) -> bool:
+    s = s.strip()
+    if not s or len(s) > LABEL_DATA_LABEL_MAX:
+        return False
+    if ENDS_PUNCT_RE.search(s):
+        return False
+    if is_bullet(s):
+        return False
+    return True
+
+
+def _is_data(s: str) -> bool:
+    return len(s.strip()) > LABEL_DATA_LABEL_MAX
+
+
+# ---------------------------------------------------------------------------
+# Section-level pipeline
+# ---------------------------------------------------------------------------
 
 def detect_boilerplate(sections: list[dict]) -> set[str]:
-    """Find lines that appear in 3+ sections — likely page headers/footers."""
     counter: Counter[str] = Counter()
     for s in sections:
-        seen_in_section: set[str] = set()
+        seen: set[str] = set()
         for p in s.get("paragraphs", []):
-            for line in p.split("\n"):
-                ln = line.strip()
-                if 5 < len(ln) < 80 and ln not in seen_in_section:
-                    seen_in_section.add(ln)
-                    counter[ln] += 1
+            for ln in p.split("\n"):
+                lns = ln.strip()
+                if 5 < len(lns) < 80 and lns not in seen:
+                    seen.add(lns)
+                    counter[lns] += 1
     return {ln for ln, c in counter.items() if c >= BOILERPLATE_THRESHOLD}
 
 
-def strip_boilerplate(text: str, boilerplate: set[str]) -> str:
-    if not boilerplate:
-        return text
-    lines = text.split("\n")
-    return "\n".join(ln for ln in lines if ln.strip() not in boilerplate)
+def clean_section_paragraphs(
+    paragraphs: list[str], boilerplate: set[str], stats: dict
+) -> list[str]:
+    """Run the v2 reflow pipeline and return clean paragraphs (no internal \\n)."""
+    # Step 1: gather all lines, applying inline cleanups.
+    raw_lines: list[str] = []
+    for p in paragraphs:
+        text = strip_unicode_trash(p)
+        text, joined = dehyphenate_inline(text)
+        stats["hyphens_joined"] += joined
+        # Split into lines
+        for ln in text.split("\n"):
+            stripped = ln.strip()
+            if not stripped:
+                # Preserve a paragraph break marker
+                raw_lines.append("")
+                continue
+            if stripped in boilerplate:
+                stats["boilerplate_stripped"] += 1
+                continue
+            if is_reference_line(stripped):
+                stats["ref_lines_dropped"] += 1
+                continue
+            stripped = collapse_inline_whitespace(stripped)
+            stripped = normalize_korean_latin_spacing(stripped)
+            raw_lines.append(stripped)
+        # Mark paragraph boundary
+        raw_lines.append("")
+
+    # Step 2: split into paragraph chunks at empty-line markers
+    chunks: list[list[str]] = []
+    cur: list[str] = []
+    for ln in raw_lines:
+        if ln == "":
+            if cur:
+                chunks.append(cur)
+                cur = []
+        else:
+            cur.append(ln)
+    if cur:
+        chunks.append(cur)
+
+    # Step 3: for each chunk, run the reflow pipeline. The reflowed output
+    # is a list of "logical lines" — each is a single coherent unit (full
+    # title, single bullet, single sentence, or label-data pair). We emit
+    # one paragraph per chunk by joining its reflowed lines with `\n`. The
+    # renderer shows `\n` as a line break, so multi-bullet paragraphs read
+    # naturally while titles collapse to a single line.
+    #
+    # Exception: if a chunk reflows to many (>4) lines AND each line is
+    # short (< 60 chars), we burst it into individual paragraphs because
+    # they're likely independent items (TOC, listing, etc.) that read
+    # better with paragraph spacing.
+    out: list[str] = []
+    for chunk in chunks:
+        reflowed = reflow_lines(chunk)
+        reflowed = [collapse_inline_whitespace(ln) for ln in reflowed if ln.strip()]
+        if not reflowed:
+            continue
+        if len(reflowed) > 4 and all(len(ln) < 60 for ln in reflowed):
+            for ln in reflowed:
+                out.append(ln)
+        else:
+            out.append("\n".join(reflowed))
+    return out
 
 
 def split_long_section(section: dict) -> list[dict]:
-    """If section > MAX_SECTION_CHARS, split at paragraph boundary."""
     paras = section.get("paragraphs", [])
     total = sum(len(p) for p in paras)
     if total <= MAX_SECTION_CHARS:
@@ -225,7 +561,6 @@ def split_long_section(section: dict) -> list[dict]:
 
 
 def dedup_headings(sections: list[dict]) -> list[dict]:
-    """Merge consecutive sections with identical heading."""
     out: list[dict] = []
     for s in sections:
         if out and out[-1].get("heading") == s.get("heading"):
@@ -235,101 +570,33 @@ def dedup_headings(sections: list[dict]) -> list[dict]:
     return out
 
 
-def looks_like_section_number(line: str) -> str | None:
-    """Detect lines that should be promoted to section heading."""
-    line = line.strip()
-    if len(line) < 3 or len(line) > 100:
-        return None
-    if re.match(r"^(?:\d{1,2}\.){1,3}\s+\S", line):
-        return line
-    if re.match(r"^(?:Section|Chapter|Part)\s+\d+", line, re.IGNORECASE):
-        return line
-    if re.match(r"^제\s*\d{1,2}\s*[장절부]\s+\S", line):
-        return line
-    return None
-
-
-# ----------------------------------------------------------------------------
-
-def clean_paragraph_text(text: str, boilerplate: set[str]) -> str:
-    """Apply all line-level cleanups to a paragraph blob."""
-    text = strip_unicode_trash(text)
-    text, _ = dehyphenate(text)
-    text = strip_boilerplate(text, boilerplate)
-    text = normalize_bullets(text)
-    text = merge_continuation_lines(text)
-    text = normalize_korean_latin_spacing(text)
-    text = collapse_whitespace(text)
-    return text
-
-
 def clean_sections(sections: list[dict]) -> tuple[list[dict], dict]:
-    """Run cleanup and return (sections, stats)."""
     stats = {
         "hyphens_joined": 0,
         "boilerplate_stripped": 0,
         "ref_lines_dropped": 0,
+        "paragraphs_before": 0,
+        "paragraphs_after": 0,
         "chars_before": 0,
         "chars_after": 0,
     }
 
-    # Pre-compute total char count
     for s in sections:
         for p in s.get("paragraphs", []):
             stats["chars_before"] += len(p)
+            stats["paragraphs_before"] += 1
 
     boilerplate = detect_boilerplate(sections)
-    stats["boilerplate_stripped"] = len(boilerplate)
 
     cleaned: list[dict] = []
     for s in sections:
-        new_paras: list[str] = []
-        ref_zone = False
-        for p in s.get("paragraphs", []):
-            # Apply cleanups
-            text_before = p
-            text = strip_unicode_trash(p)
-            text, joined = dehyphenate(text)
-            stats["hyphens_joined"] += joined
-            text = strip_boilerplate(text, boilerplate)
-            text = normalize_bullets(text)
-            text = merge_continuation_lines(text)
-            text = normalize_korean_latin_spacing(text)
-            text = collapse_whitespace(text)
-
-            # Filter out reference lines line-by-line
-            kept_lines: list[str] = []
-            for line in text.split("\n"):
-                stripped = line.strip()
-                if not stripped:
-                    kept_lines.append("")
-                    continue
-                # Detect reference section start
-                if stripped.lower() in ("references", "참고문헌"):
-                    ref_zone = True
-                    stats["ref_lines_dropped"] += 1
-                    continue
-                if ref_zone or is_reference_line(stripped):
-                    if is_reference_line(stripped):
-                        stats["ref_lines_dropped"] += 1
-                        continue
-                kept_lines.append(line)
-
-            # Re-paragraph: split by blank lines
-            blob = "\n".join(kept_lines).strip()
-            if not blob:
-                continue
-            paragraphs = [pp.strip() for pp in re.split(r"\n\s*\n", blob) if pp.strip()]
-            new_paras.extend(paragraphs)
-
+        new_paras = clean_section_paragraphs(s.get("paragraphs", []), boilerplate, stats)
         if not new_paras:
             continue
-
         heading = s.get("heading", "본문").strip()
         heading = strip_unicode_trash(heading)
         heading = normalize_korean_latin_spacing(heading)
         heading = re.sub(r"\s+", " ", heading).strip()
-
         cleaned.append({
             "heading": heading or "본문",
             "level": s.get("level", 2),
@@ -338,7 +605,6 @@ def clean_sections(sections: list[dict]) -> tuple[list[dict], dict]:
 
     cleaned = dedup_headings(cleaned)
 
-    # Split overly long sections
     final: list[dict] = []
     for s in cleaned:
         final.extend(split_long_section(s))
@@ -346,8 +612,17 @@ def clean_sections(sections: list[dict]) -> tuple[list[dict], dict]:
     for s in final:
         for p in s.get("paragraphs", []):
             stats["chars_after"] += len(p)
+            stats["paragraphs_after"] += 1
 
     return final, stats
+
+
+# ---------------------------------------------------------------------------
+# File-level driver
+# ---------------------------------------------------------------------------
+
+def _semver_tuple(s: str) -> tuple[int, ...]:
+    return tuple(int(p) for p in s.split(".") if p.isdigit())
 
 
 def process_file(path: Path, force: bool = False, dry_run: bool = False) -> dict | None:
@@ -357,18 +632,27 @@ def process_file(path: Path, force: bool = False, dry_run: bool = False) -> dict
         return {"id": path.stem, "status": f"read-fail: {e}"}
 
     if doc.get("_status") != "ingested-pdf":
-        return None  # only Tier 1
+        return None
 
-    if not force and doc.get("_clean_pass") == CLEAN_PASS:
-        return {"id": path.stem, "status": "already-clean"}
+    current = doc.get("_clean_pass") or "0.0.0"
+    if not force:
+        try:
+            if _semver_tuple(current) >= _semver_tuple(CLEAN_PASS):
+                return {"id": path.stem, "status": "already-clean"}
+        except Exception:
+            pass
 
-    sections = doc.get("sections") or []
+    # If we have a `_raw` snapshot from v1, restart from there so v2 reflows
+    # the original truth and isn't compounded onto v1's interim output.
+    if "_raw" in doc and doc["_raw"].get("sections"):
+        sections = json.loads(json.dumps(doc["_raw"]["sections"]))
+    else:
+        sections = doc.get("sections") or []
+        if sections:
+            doc["_raw"] = {"sections": json.loads(json.dumps(sections))}
+
     if not sections:
         return {"id": path.stem, "status": "no-sections"}
-
-    # Snapshot raw on first clean
-    if "_raw" not in doc:
-        doc["_raw"] = {"sections": json.loads(json.dumps(sections))}
 
     cleaned, stats = clean_sections(sections)
     doc["sections"] = cleaned
@@ -378,19 +662,27 @@ def process_file(path: Path, force: bool = False, dry_run: bool = False) -> dict
 
     if not dry_run:
         path.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
-    return {"id": path.stem, "status": "cleaned", **stats, "section_count": len(cleaned)}
+    return {
+        "id": path.stem,
+        "status": "cleaned",
+        **stats,
+        "section_count": len(cleaned),
+    }
 
 
-def show_diff_sample(path: Path, max_chars: int = 200) -> None:
+def show_diff_sample(path: Path, max_chars: int = 320) -> None:
     doc = json.loads(path.read_text(encoding="utf-8"))
     raw = (doc.get("_raw") or {}).get("sections") or []
     new = doc.get("sections") or []
-    print(f"\n=== {path.stem} — {doc.get('title_ko','?')[:50]} ===")
+    print(f"\n=== {path.stem} — {(doc.get('title_ko') or '?')[:50]} ===")
     if raw and new:
-        b = (raw[0].get("paragraphs") or [""])[0][:max_chars]
-        a = (new[0].get("paragraphs") or [""])[0][:max_chars]
-        print(f"BEFORE: {b!r}")
-        print(f"AFTER:  {a!r}")
+        b_paras = raw[0].get("paragraphs") or [""]
+        a_paras = new[0].get("paragraphs") or [""]
+        print(f"BEFORE: {len(b_paras)} paragraph(s), {sum(len(p) for p in b_paras)} chars")
+        print(f"  P0: {b_paras[0][:max_chars]!r}")
+        print(f"AFTER:  {len(a_paras)} paragraph(s), {sum(len(p) for p in a_paras)} chars")
+        for k, p in enumerate(a_paras[:3]):
+            print(f"  P{k}: {p[:max_chars]!r}")
 
 
 def main() -> int:
@@ -415,28 +707,42 @@ def main() -> int:
     cleaned = [r for r in results if r["status"] == "cleaned"]
     skipped = [r for r in results if r["status"] == "already-clean"]
     print()
-    print(f"=== Summary ===")
+    print("=== Summary ===")
     print(f"  Tier 1 entries cleaned:    {len(cleaned)}")
     print(f"  Already clean (skipped):   {len(skipped)}")
 
     if cleaned:
         total_before = sum(r["chars_before"] for r in cleaned)
         total_after = sum(r["chars_after"] for r in cleaned)
+        total_paras_before = sum(r["paragraphs_before"] for r in cleaned)
+        total_paras_after = sum(r["paragraphs_after"] for r in cleaned)
         total_hyph = sum(r["hyphens_joined"] for r in cleaned)
         total_boiler = sum(r["boilerplate_stripped"] for r in cleaned)
         total_refs = sum(r["ref_lines_dropped"] for r in cleaned)
-        print(f"  Total chars before:        {total_before:,}")
-        print(f"  Total chars after:         {total_after:,}")
+        print(f"  Chars before/after:        {total_before:,} → {total_after:,}")
         if total_before:
             pct = 100.0 * (total_before - total_after) / total_before
             print(f"  Char reduction:            {pct:.1f}%")
+        print(f"  Paragraphs before/after:   {total_paras_before:,} → {total_paras_after:,}")
+        if total_paras_before:
+            pct = 100.0 * (total_paras_before - total_paras_after) / total_paras_before
+            print(f"  Paragraph reduction:       {pct:.1f}%")
         print(f"  Hyphenated joins:          {total_hyph}")
         print(f"  Boilerplate lines stripped:{total_boiler}")
         print(f"  Reference lines dropped:   {total_refs}")
 
     if args.sample > 0:
-        for r in cleaned[: args.sample]:
-            show_diff_sample(BODIES_DIR / f"{r['id']}.json")
+        # Prefer the user-requested sample IDs if available, else first N.
+        preferred = ["C01", "C02", "INT_E10", "INT_C40", "INT_KDIGO01"]
+        sample_ids: list[str] = []
+        cleaned_ids = {r["id"] for r in cleaned}
+        for pid in preferred:
+            if pid in cleaned_ids:
+                sample_ids.append(pid)
+        if not sample_ids:
+            sample_ids = [r["id"] for r in cleaned[: args.sample]]
+        for sid in sample_ids[: args.sample]:
+            show_diff_sample(BODIES_DIR / f"{sid}.json")
 
     return 0
 

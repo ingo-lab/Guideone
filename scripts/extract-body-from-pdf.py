@@ -10,6 +10,8 @@ Round 23 v3 가 학회 사이트에서 879 PDF 를 받아왔다 (content/assets/
 3. 헤딩 (목차/장 표시) 휴리스틱으로 분절
 4. content/bodies/<id>.json 의 stub 을 실제 본문 sections 로 교체
    ( _status: "ingested-pdf", _generated_at, _source_pdf 메타 추가 )
+5. Round 46 — 추출 직후 clean-bodies v2.0.0 의 reflow pipeline 을 적용해
+   `_clean_pass: 2.0.0` 으로 마킹. 새 entry 도 v2 quality 로 시작.
 
 기존 hand-curated bodies (KR_KAMS01) 또는 이미 ingested 된 entry 는 skip.
 
@@ -23,10 +25,11 @@ Round 23 v3 가 학회 사이트에서 879 PDF 를 받아왔다 (content/assets/
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import re
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -35,6 +38,22 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "content" / "samples" / "guidelines-index.json"
 ASSETS_DIR = ROOT / "content" / "assets"
 BODIES_DIR = ROOT / "content" / "bodies"
+
+
+def _load_clean_bodies():
+    """Round 46 — load clean-bodies.py module so newly-extracted bodies get
+    the v2.0.0 reflow pipeline applied at ingest time.
+    """
+    cb_path = ROOT / "scripts" / "clean-bodies.py"
+    spec = importlib.util.spec_from_file_location("clean_bodies_v2", cb_path)
+    if spec is None or spec.loader is None:
+        return None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+_CB = _load_clean_bodies()
 
 MIN_PAGE_CHARS = 50
 MAX_PAGES = 200  # cap for very large PDFs (text extraction can be slow)
@@ -267,9 +286,9 @@ def split_into_sections(pages_text: list[str]) -> list[dict[str, Any]]:
 
 
 def build_body(entry: dict, pdf_path: Path, sections: list[dict[str, Any]]) -> dict[str, Any]:
-    return {
+    body: dict[str, Any] = {
         "_status": "ingested-pdf",
-        "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름.",
+        "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름. (Round 46: clean-bodies v2.0.0 적용됨)",
         "_generated_at": date.today().isoformat(),
         "_source_pdf": pdf_path.name,
         "_source_pdf_bytes": pdf_path.stat().st_size,
@@ -281,6 +300,24 @@ def build_body(entry: dict, pdf_path: Path, sections: list[dict[str, Any]]) -> d
         "sections": sections,
         "references_external": [],
     }
+
+    # Round 46 — apply clean-bodies v2.0.0 reflow pipeline so new bodies
+    # start with the same quality as the post-cleanup Tier 1 set. The raw
+    # pypdf-extracted sections are preserved in `_raw` for revertability.
+    if _CB is not None:
+        try:
+            body["_raw"] = {"sections": json.loads(json.dumps(sections))}
+            cleaned, stats = _CB.clean_sections(sections)
+            body["sections"] = cleaned
+            body["_clean_pass"] = _CB.CLEAN_PASS
+            body["_cleaned_at"] = datetime.now(timezone.utc).strftime(
+                "%Y-%m-%dT%H:%M:%SZ"
+            )
+            body["_clean_stats"] = stats
+        except Exception as e:
+            print(f"    [clean-bodies-fail] {e}")
+
+    return body
 
 
 def process_entry(entry: dict, force: bool = False) -> str:

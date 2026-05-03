@@ -14,7 +14,7 @@
       "heading": "본문",
       "level": 2,
       "paragraphs": [
-        "BREAST CANCER SCREENING\nSAVES LIVES\nBreast cancer is the second most common cancer in women.\n1 IN 8 WOMEN WILL GET\nBREAST CANCER IN THEIR LIFETIME.\nBLACK WOMEN ARE AT 40% HIGHER RISK OF DYING\nFROM BREAST CANCER THAN WHITE WOMEN.\nThe science is in— fnal recommendation will save more lives.\nALL WOMEN SHOULD GET\nSCREENED FOR BREAST CANCER\nEVERY OTHER YEAR, STARTING AT AGE 40.\n19% MORE LIVES COULD\nBE SAVED BY STARTING\nTO SCREEN ALL WOMEN\nAT AGE 40.\nMore women in their 40s have been getting breast cancer, with rates increasing about 2%\neach year. By starting to screen all women at age 40, we can save nearly 20% more lives from\nbreast cancer. This new approach has even greater potential beneft for Black women, who\nare much more likely to die from breast cancer.\n—Wanda Nicholson, M.D., M.P.H., M.B.A., USPSTF Chair\nMORE scientifc research is needed to answer outstanding questions:\nHOW BEST TO ADDRESS THE\nRACIAL & ETHNIC DISPARITIES\nIN BREAST HEALTH?\nHOW CAN ADDITIONAL\nSCREENING HELP WOMEN WITH\nDENSE BREASTS STAY HEALTHY?\nWHAT ARE THE BENEFITS\nAND HARMS OF SCREENING\nWOMEN AGE 75 & OLDER?\nLearn more about this fnal recommendation.\nwww.uspreventiveservicestaskforce.org"
+        "BREAST CANCER SCREENING\nSAVES LIVES\nBreast cancer is the second most common cancer in women.\n1 IN 8 WOMEN WILL GET BREAST CANCER IN THEIR LIFETIME.\nBLACK WOMEN ARE AT 40% HIGHER RISK OF DYING\nFROM BREAST CANCER THAN WHITE WOMEN.\nThe science is in— fnal recommendation will save more lives.\nALL WOMEN SHOULD GET\nSCREENED FOR BREAST CANCER\nEVERY OTHER YEAR,\nSTARTING AT AGE 40.\n19% MORE LIVES COULD BE SAVED BY STARTING TO SCREEN ALL WOMEN AT AGE 40.\nMore women in their 40s have been getting breast cancer, with rates increasing about 2%\neach year. By starting to screen all women at age 40, we can save nearly 20% more lives from\nbreast cancer. This new approach has even greater potential beneft for Black women, who\nare much more likely to die from breast cancer.\n—Wanda Nicholson, M.D., M.P.H., M.B.A., USPSTF Chair\nMORE scientifc research is needed to answer outstanding questions:\nHOW BEST TO ADDRESS THE\nRACIAL & ETHNIC DISPARITIES IN BREAST HEALTH?\nHOW CAN ADDITIONAL\nSCREENING HELP WOMEN WITH\nDENSE BREASTS STAY HEALTHY?\nWHAT ARE THE BENEFITS\nAND HARMS OF SCREENING\nWOMEN AGE 75 & OLDER? Learn more about this fnal recommendation.\nwww.uspreventiveservicestaskforce.org"
       ]
     }
   ],
@@ -30,12 +30,14 @@
       }
     ]
   },
-  "_clean_pass": "1.0.0",
-  "_cleaned_at": "2026-05-02T23:24:00Z",
+  "_clean_pass": "2.0.0",
+  "_cleaned_at": "2026-05-03T01:39:06Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 0,
     "ref_lines_dropped": 0,
+    "paragraphs_before": 1,
+    "paragraphs_after": 1,
     "chars_before": 1176,
     "chars_after": 1176
   },
