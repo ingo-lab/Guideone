@@ -205,7 +205,7 @@
     ]
   },
   "_clean_pass": "2.4.0",
-  "_cleaned_at": "2026-05-03T16:04:20Z",
+  "_cleaned_at": "2026-05-03T16:08:13Z",
   "_clean_stats": {
     "hyphens_joined": 145,
     "boilerplate_stripped": 20,
@@ -385,5 +385,25 @@
       "section": "RECOMMENDATION",
       "page": null
     }
-  ]
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "strong",
+        "grade": null,
+        "text": "Statement 2 In patients with moderate-to-severe UC who achieve a clinical response or remission with infliximab, adalimumab, golimumab, vedolizumab, ustekinumab, or tofacitinib, we recommend continuin…",
+        "section": "RECOMMENDATION"
+      },
+      {
+        "class": "against",
+        "grade": null,
+        "text": "Episodic injection of anti-TNF agents is not recommended",
+        "section": "RECOMMENDATION"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "CRP"
+    ]
+  }
 }

@@ -33,7 +33,7 @@
     ]
   },
   "_clean_pass": "2.4.0",
-  "_cleaned_at": "2026-05-03T16:04:19Z",
+  "_cleaned_at": "2026-05-03T16:08:09Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 0,
@@ -50,7 +50,9 @@
     "sections_after": 1,
     "pua_lines_dropped": 0,
     "pua_chars_stripped": 0,
-    "pua_sections_dropped": 0
+    "pua_sections_dropped": 0,
+    "body_pua_count": 129,
+    "body_pua_fraction": 0.00147
   },
   "pdf_url": "/static/assets/INT_W06/EMROPUB_2019_2606_AR.pdf",
   "section_anchors": [
@@ -62,10 +64,13 @@
       "level": 2
     }
   ],
-  "tier": 1,
-  "is_embed": false,
+  "tier": 2,
+  "is_embed": true,
   "recommendations": [],
   "_anchor_pass": "2.0.0",
   "_pages_extracted_actual": 174,
-  "_cmap_pua_count": 0
+  "_cmap_pua_count": 129,
+  "embed_url": "https://www.who.int/publications/i/item/9789241549790",
+  "_garbled_downgrade": true,
+  "_garbled_downgrade_reason": "CMap garbled chars 129 (0.15%) >= threshold 200 or 0.1% — Round 51 BUG-R51-004 body downgrade (source PDF measurement)."
 }

@@ -95,7 +95,7 @@
     ]
   },
   "_clean_pass": "2.4.0",
-  "_cleaned_at": "2026-05-03T16:04:14Z",
+  "_cleaned_at": "2026-05-03T16:07:14Z",
   "_clean_stats": {
     "hyphens_joined": 2,
     "boilerplate_stripped": 7,
@@ -113,8 +113,8 @@
     "pua_lines_dropped": 4,
     "pua_chars_stripped": 18,
     "pua_sections_dropped": 0,
-    "body_pua_count": 41,
-    "body_pua_fraction": 0.00113
+    "body_pua_count": 59,
+    "body_pua_fraction": 0.00067
   },
   "pdf_url": "/static/assets/C087/0-18yrs-combined-schedule-bw.pdf",
   "section_anchors": [
@@ -154,8 +154,8 @@
       "level": 2
     }
   ],
-  "tier": 1,
-  "is_embed": false,
+  "tier": 2,
+  "is_embed": true,
   "recommendations": [
     {
       "class": "against",
@@ -200,5 +200,8 @@
   },
   "_anchor_pass": "2.0.0",
   "_pages_extracted_actual": 18,
-  "_cmap_pua_count": 41
+  "_cmap_pua_count": 59,
+  "embed_url": "https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-age.html",
+  "_garbled_downgrade": true,
+  "_garbled_downgrade_reason": "CMap garbled chars 59 (0.07%) >= threshold 200 or 0.1% — Round 51 BUG-R51-004 body downgrade (source PDF measurement)."
 }

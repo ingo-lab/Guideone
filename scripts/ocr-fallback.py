@@ -449,8 +449,18 @@ def process(
         return "skip-no-pdf", {"reason": "could not locate source PDF"}
 
     # Pre-OCR Korean baseline from existing _raw (truthful raw pypdf source).
-    raw_sections = (doc.get("_raw") or {}).get("sections") or doc.get("sections") or []
-    korean_before = korean_char_ratio_from_sections(raw_sections)
+    # If the body has already been OCR-upgraded once, the stored
+    # `_ocr_korean_ratio_before` is the original pypdf baseline — keep using
+    # it rather than re-deriving from the current (now-OCR) `_raw`.
+    if doc.get("_ocr_attempted") and isinstance(
+        doc.get("_ocr_korean_ratio_before"), (int, float)
+    ):
+        korean_before = float(doc["_ocr_korean_ratio_before"])
+    else:
+        raw_sections = (
+            (doc.get("_raw") or {}).get("sections") or doc.get("sections") or []
+        )
+        korean_before = korean_char_ratio_from_sections(raw_sections)
 
     cache_dir = OCR_CACHE_DIR / gid
     print(
@@ -472,22 +482,27 @@ def process(
         if (i + 1) % 25 == 0:
             print(f"    OCR progress {i+1}/{len(pngs)}")
 
-    korean_after = korean_char_ratio_from_pages(pages_text)
-    gain = korean_after - korean_before
-
     # Reconstruct sections via the same heading splitter used by extract-body.
     if _EBFP is None:
         return "fail-helper-missing", {"reason": "extract-body-from-pdf import failed"}
     sections = _EBFP.split_into_sections(pages_text)
 
+    # Measure korean_after from the SECTION-SPLIT representation so it's
+    # apples-to-apples with korean_before (which reads from `_raw.sections`).
+    korean_after = korean_char_ratio_from_sections(sections)
+    korean_after_pages = korean_char_ratio_from_pages(pages_text)
+    gain = korean_after - korean_before
+
     print(
         f"  → 한글 비율 변화: {korean_before*100:.1f}% → {korean_after*100:.1f}% "
-        f"(Δ {gain*100:+.1f}pp), {len(sections)} sections"
+        f"(Δ {gain*100:+.1f}pp), {len(sections)} sections, "
+        f"page-level after={korean_after_pages*100:.1f}%"
     )
 
     info: dict[str, Any] = {
         "korean_before": korean_before,
         "korean_after": korean_after,
+        "korean_after_pages": korean_after_pages,
         "gain_pp": gain * 100,
         "sections": len(sections),
         "pages": len(pngs),

@@ -821,7 +821,7 @@
     ]
   },
   "_clean_pass": "2.4.0",
-  "_cleaned_at": "2026-05-03T16:04:16Z",
+  "_cleaned_at": "2026-05-03T16:07:51Z",
   "_clean_stats": {
     "hyphens_joined": 201,
     "boilerplate_stripped": 126,
@@ -839,8 +839,8 @@
     "pua_lines_dropped": 0,
     "pua_chars_stripped": 0,
     "pua_sections_dropped": 0,
-    "body_pua_count": 61,
-    "body_pua_fraction": 0.00044
+    "body_pua_count": 75,
+    "body_pua_fraction": 0.00041
   },
   "tier": 1,
   "is_embed": false,
@@ -1965,7 +1965,7 @@
   ],
   "_anchor_pass": "2.0.0",
   "_pages_extracted_actual": 128,
-  "_cmap_pua_count": 61,
+  "_cmap_pua_count": 75,
   "recommendations": [
     {
       "class": "against",
@@ -1995,5 +1995,31 @@
       "section": "In a pre-",
       "page": null
     }
-  ]
+  ],
+  "quick_ref": {
+    "top_recs": [
+      {
+        "class": "I",
+        "grade": null,
+        "text": "The 2019 ESC guideline provided a Class I recommendation to use SGL T2i for patients with T2D and ASCVD or at",
+        "section": "The"
+      },
+      {
+        "class": "against",
+        "grade": null,
+        "text": "Not recommended with eGFR <15 No dosage adjustment",
+        "section": "Metformin"
+      }
+    ],
+    "drugs": [],
+    "scores": [
+      "TIMI",
+      "Wells Score",
+      "eGFR",
+      "KDIGO",
+      "BMI",
+      "HbA1c",
+      "ASCVD"
+    ]
+  }
 }

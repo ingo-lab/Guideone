@@ -429,7 +429,7 @@
     ]
   },
   "_clean_pass": "2.4.0",
-  "_cleaned_at": "2026-05-03T16:00:11Z",
+  "_cleaned_at": "2026-05-03T16:08:20Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 163,
@@ -446,7 +446,9 @@
     "sections_after": 28,
     "pua_lines_dropped": 0,
     "pua_chars_stripped": 0,
-    "pua_sections_dropped": 0
+    "pua_sections_dropped": 0,
+    "body_pua_count": 17,
+    "body_pua_fraction": 0.00057
   },
   "pdf_url": "/static/assets/KR_ON01/lungca_ebook_v4.pdf",
   "section_anchors": [
@@ -650,5 +652,5 @@
   "recommendations": [],
   "_anchor_pass": "2.0.0",
   "_pages_extracted_actual": 204,
-  "_cmap_pua_count": 0
+  "_cmap_pua_count": 17
 }

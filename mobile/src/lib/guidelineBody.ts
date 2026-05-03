@@ -76,9 +76,22 @@ export interface GuidelineBodyDoc {
    * Round 50e — set by clean-bodies v2.3.0 when ≥50% of source sections were
    * dropped as garbled. Body was auto-downgraded from Tier 1 → Tier 2.
    * UI surfaces a friendly notice explaining why PDF mode is recommended.
+   *
+   * Round 51 (BUG-R51-004) — also set by clean-bodies v2.4.0 when the source
+   * PDF contains heavy CMap-failure residue (PUA + control + replacement
+   * chars >= 200, or absolute >= 30 with fraction >= 0.05%). Plus manual
+   * override for KR_NS02/KR_NS03 where the only available PDF is a
+   * non-clinical society document (BUG-R51-002).
    */
   _garbled_downgrade?: boolean;
   _garbled_downgrade_reason?: string;
+  /**
+   * Round 51 — diagnostic counter for CMap-garbled chars in the source PDF
+   * (PUA + control + replacement). Stamped by clean-bodies v2.4.0 on every
+   * body so the audit can see it. UI is not yet wired to this field; it's
+   * exposed for future debug pages and the QA report.
+   */
+  _cmap_pua_count?: number;
   /**
    * OCR fallback (scripts/ocr-fallback.py) — extraction provenance.
    *   'pypdf'         — default pypdf text extraction (no marker emitted)

@@ -5599,7 +5599,7 @@
       }
     ]
   },
-  "_cleaned_at": "2026-05-03T16:04:12Z",
+  "_cleaned_at": "2026-05-03T16:15:30Z",
   "_clean_stats": {
     "hyphens_joined": 2,
     "boilerplate_stripped": 94,
@@ -5616,7 +5616,9 @@
     "sections_after": 144,
     "pua_lines_dropped": 0,
     "pua_chars_stripped": 0,
-    "pua_sections_dropped": 0
+    "pua_sections_dropped": 0,
+    "body_pua_count": 4573,
+    "body_pua_fraction": 0.11642
   },
   "tier": 1,
   "is_embed": false,
@@ -5912,15 +5914,14 @@
     ]
   },
   "_garbled_downgrade": false,
-  "_garbled_downgrade_reason": "17/23 sections garbled (74%) — flipped to Tier 2 iframe view.",
   "_anchor_pass": "2.0.0",
   "_pages_extracted_actual": 111,
-  "_cmap_pua_count": 0,
+  "_cmap_pua_count": 4573,
   "_extraction_method": "ocr-tesseract",
   "_ocr_attempted": true,
-  "_ocr_attempted_at": "2026-05-03T16:04:10Z",
+  "_ocr_attempted_at": "2026-05-03T16:10:49Z",
   "_ocr_korean_ratio_before": 0.0147,
-  "_ocr_korean_ratio_after": 0.3522,
+  "_ocr_korean_ratio_after": 0.712,
   "_ocr_engine_version": "tesseract 5.2.0",
   "_ocr_pages_processed": 111,
   "_ocr_quality": "good",

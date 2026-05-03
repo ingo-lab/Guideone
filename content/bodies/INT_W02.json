@@ -91,7 +91,7 @@
     ]
   },
   "_clean_pass": "2.4.0",
-  "_cleaned_at": "2026-05-03T16:04:19Z",
+  "_cleaned_at": "2026-05-03T16:08:08Z",
   "_clean_stats": {
     "hyphens_joined": 2,
     "boilerplate_stripped": 0,
@@ -110,7 +110,7 @@
     "pua_chars_stripped": 14,
     "pua_sections_dropped": 0,
     "body_pua_count": 7,
-    "body_pua_fraction": 0.00088
+    "body_pua_fraction": 0.00034
   },
   "pdf_url": "/static/assets/INT_W02/9789240031593_corrigenda_final_rev_7dec2021.pdf",
   "section_anchors": [

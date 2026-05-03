@@ -240,12 +240,16 @@ def body_garbled_ratio(sections: list[dict]) -> float:
 # 있음 → 사용자 시야에 195개 정도 깔린 ◌, ⌧, U+F0xx 가 보임).
 #
 # Threshold (BUG-R51-004):
-#   - PUA_DOWNGRADE_ABSOLUTE     = 200    (절대량)
-#   - PUA_DOWNGRADE_FRACTION     = 0.005  (총 char 의 0.5%)
-#   - 둘 중 하나라도 만족하면 본문 다운그레이드 후보.
+#   - PUA_DOWNGRADE_ABSOLUTE        = 200    (절대량 — 무조건 강등)
+#   - PUA_DOWNGRADE_MIN_ABSOLUTE    = 30     (최소 절대량 — fraction 검사 시)
+#   - PUA_DOWNGRADE_FRACTION        = 0.0005 (총 char 의 0.05% — fraction trigger)
+#   - 절대 200+ → trigger
+#   - 또는 (절대 30+ AND fraction 0.05%+) → trigger
+#   - 작은 paragraph 에 garbled 1–2개만 있는 정상 entry 는 trigger 안 됨.
 
 PUA_DOWNGRADE_ABSOLUTE = 200
-PUA_DOWNGRADE_FRACTION = 0.005
+PUA_DOWNGRADE_MIN_ABSOLUTE = 30
+PUA_DOWNGRADE_FRACTION = 0.0005
 
 # PUA ranges (BMP + supplementary planes A and B)
 _PUA_RANGES: tuple[tuple[int, int], ...] = (
@@ -342,6 +346,7 @@ def should_downgrade_body_pua(
     sections: list[dict],
     abs_threshold: int = PUA_DOWNGRADE_ABSOLUTE,
     frac_threshold: float = PUA_DOWNGRADE_FRACTION,
+    min_abs: int = PUA_DOWNGRADE_MIN_ABSOLUTE,
 ) -> tuple[bool, int, float]:
     """Round 51 — body-level CMap-garbled downgrade decision.
 
@@ -352,11 +357,19 @@ def should_downgrade_body_pua(
     Returns (should_downgrade, total_garbled_count, fraction_of_chars).
     Trigger if either:
       - Absolute count >= abs_threshold (default 200), OR
-      - Fraction of total chars >= frac_threshold (default 0.5%)
+      - (Absolute >= min_abs AND fraction >= frac_threshold)
+
+    Conservative: a small paragraph with 1–2 incidental garbled chars
+    won't trigger because min_abs guards against it.
     """
     total_g, total_chars = body_cmap_garbled_count(sections)
     fraction = (total_g / total_chars) if total_chars > 0 else 0.0
-    triggered = (total_g >= abs_threshold) or (fraction >= frac_threshold)
+    if total_g >= abs_threshold:
+        triggered = True
+    elif total_g >= min_abs and fraction >= frac_threshold:
+        triggered = True
+    else:
+        triggered = False
     return triggered, total_g, fraction
 
 
@@ -401,4 +414,5 @@ __all__ = [
     "GARBLED_BODY_DOWNGRADE_THRESHOLD",
     "PUA_DOWNGRADE_ABSOLUTE",
     "PUA_DOWNGRADE_FRACTION",
+    "PUA_DOWNGRADE_MIN_ABSOLUTE",
 ]

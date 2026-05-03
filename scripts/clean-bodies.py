@@ -88,6 +88,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 BODIES_DIR = ROOT / "content" / "bodies"
+ASSETS_DIR = ROOT / "content" / "assets"
 CATALOG_PATH = ROOT / "content" / "samples" / "guidelines-index.json"
 
 
@@ -118,9 +119,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 from glyph_quality import (  # noqa: E402
     garbled_ratio,
     clean_garbled,
+    cmap_garbled_count,
     section_garbled_ratio,
     body_garbled_ratio,
     body_pua_count,
+    body_cmap_garbled_count,
     paragraph_pua_too_dense,
     pua_count,
     should_downgrade_body_pua,
@@ -129,7 +132,48 @@ from glyph_quality import (  # noqa: E402
     GARBLED_BODY_DOWNGRADE_THRESHOLD,
     PUA_DOWNGRADE_ABSOLUTE,
     PUA_DOWNGRADE_FRACTION,
+    PUA_DOWNGRADE_MIN_ABSOLUTE,
 )
+
+
+def _source_pdf_cmap_count(gid: str, source_pdf: str | None, max_pages: int = 50) -> tuple[int, int]:
+    """Compute CMap-garbled char count directly from the source PDF.
+
+    Used by Round 51 body-level downgrade signal so it doesn't depend on
+    the partially-cleaned `_raw` snapshot. Returns (garbled_count, total_chars).
+    Returns (0, 0) on any error.
+    """
+    if not source_pdf:
+        return (0, 0)
+    pdf_path = ASSETS_DIR / gid / source_pdf
+    if not pdf_path.exists():
+        return (0, 0)
+    try:
+        from pypdf import PdfReader  # type: ignore
+    except Exception:
+        return (0, 0)
+    try:
+        reader = PdfReader(str(pdf_path))
+    except Exception:
+        try:
+            reader = PdfReader(str(pdf_path), strict=False)
+        except Exception:
+            return (0, 0)
+    total_text = []
+    try:
+        for i, page in enumerate(reader.pages):
+            if i >= max_pages:
+                break
+            try:
+                t = page.extract_text() or ""
+            except Exception:
+                t = ""
+            total_text.append(t)
+    except Exception:
+        pass
+    text = "\n".join(total_text)
+    cnt = cmap_garbled_count(text)
+    return cnt, len(text)
 
 CLEAN_PASS = "2.4.0"
 MAX_SECTION_CHARS = 8000
@@ -886,12 +930,36 @@ def process_file(path: Path, force: bool = False, dry_run: bool = False) -> dict
         downgraded = True
 
     # Round 51 — body-level CMap-garbled downgrade. Independent signal: even
-    # if section drop didn't trigger, an entry with hundreds of residual
-    # PUA / control / replacement chars in its raw body is unreadable.
-    # Use the broader `cmap_garbled_count` so KR_NM01-style ctrl-char
-    # contamination is caught alongside PUA-heavy entries.
-    raw_for_pua = (doc.get("_raw") or {}).get("sections") or sections
-    pua_trigger, pua_total, pua_frac = should_downgrade_body_pua(raw_for_pua)
+    # if section drop didn't trigger, an entry whose source PDF has hundreds
+    # of PUA / control / replacement chars is unreadable in text mode.
+    # Compute from the source PDF directly so the signal isn't muted by
+    # earlier cleanup passes that already stripped some of the residue.
+    #
+    # Round 50f — BYPASS for OCR-extracted bodies. If the body was re-extracted
+    # via tesseract/Claude vision, the source-PDF CMap garbled count no longer
+    # reflects the body content (we recovered it through image OCR). Treat OCR
+    # bodies as exempt from the source-PDF measurement; the body-level garbled
+    # ratio (computed above from the actual paragraphs) still applies.
+    src_pdf = doc.get("_source_pdf")
+    extraction_method = doc.get("_extraction_method")
+    is_ocr_body = (
+        isinstance(extraction_method, str) and extraction_method.startswith("ocr-")
+    )
+    src_g_count, src_g_chars = _source_pdf_cmap_count(path.stem, src_pdf)
+    src_g_frac = (src_g_count / src_g_chars) if src_g_chars > 0 else 0.0
+    if is_ocr_body:
+        pua_trigger = False
+    elif src_g_count >= PUA_DOWNGRADE_ABSOLUTE:
+        pua_trigger = True
+    elif (
+        src_g_count >= PUA_DOWNGRADE_MIN_ABSOLUTE
+        and src_g_frac >= PUA_DOWNGRADE_FRACTION
+    ):
+        pua_trigger = True
+    else:
+        pua_trigger = False
+    pua_total = src_g_count
+    pua_frac = src_g_frac
     # Stamp the diagnostic counter on every body so the audit can see it.
     doc["_cmap_pua_count"] = pua_total
     if pua_total > 0:
@@ -899,9 +967,10 @@ def process_file(path: Path, force: bool = False, dry_run: bool = False) -> dict
         stats["body_pua_fraction"] = round(pua_frac, 5)
     if pua_trigger and not downgraded:
         downgrade_reason = (
-            f"CMap garbled chars {pua_total} ({pua_frac*100:.2f}%) >= "
-            f"threshold {PUA_DOWNGRADE_ABSOLUTE} or {PUA_DOWNGRADE_FRACTION*100:.1f}% "
-            f"— Round 51 BUG-R51-004 body downgrade."
+            f"CMap garbled chars {pua_total} ({pua_frac*100:.3f}%) — "
+            f"Round 51 BUG-R51-004 body downgrade (source PDF measurement). "
+            f"Triggered: abs >= {PUA_DOWNGRADE_ABSOLUTE} OR (abs >= "
+            f"{PUA_DOWNGRADE_MIN_ABSOLUTE} AND frac >= {PUA_DOWNGRADE_FRACTION*100:.3f}%)."
         )
         downgraded = True
 

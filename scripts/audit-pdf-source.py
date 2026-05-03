@@ -169,7 +169,17 @@ def reason_summary(top: dict, current: dict | None) -> str:
 
 
 def audit_one(gid: str, body: dict) -> dict | None:
-    """Audit a single Tier 1 body. Returns mismatch record or None."""
+    """Audit a single Tier 1 body. Returns mismatch record or None.
+
+    Round 51 — respect manual override file (`source-pdf-overrides.json`).
+    If `gid` is overridden and current `_source_pdf` matches, skip mismatch
+    reporting — the override is intentional.
+    """
+    # Check override first — if applied, current file is canonical-by-decree.
+    overrides = getattr(_EX, "_SOURCE_OVERRIDES", {}) or {}
+    override_filename = overrides.get(gid)
+    if override_filename and body.get("_source_pdf") == override_filename:
+        return None
     candidates = score_manifest(gid, catalog_version=str(body.get("version") or ""))
     if not candidates:
         return None

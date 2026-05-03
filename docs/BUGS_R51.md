@@ -5,6 +5,43 @@
 
 총 발견 버그: **14개** (P0: 5, P1: 6, P2: 3)
 
+## P0 fix 진척 (2026-05-03 마감)
+
+| Bug | Status | 작업 요약 |
+|---|---|---|
+| BUG-R51-001 | Pending OCR | C01 이미 `_garbled_downgrade=true` (Round 50e) → Tier 2 iframe 강등 진행 중. OCR fallback 재추출은 별도 라운드. |
+| BUG-R51-002 | Pending crawl | KR_NS02·KR_NS03: `_garbled_downgrade=true` + `embed_url=신경외과학회 공식` 으로 임시 강등. 학회 사이트에 공개 진료지침 PDF 미존재 — Round 52 deep crawl 필요. |
+| BUG-R51-003 | **Fixed** | INT_H02: `_source_pdf` 를 `ash-teaching-slide-setvteprophylaxismedpdffinal71923.pdf` (ASH 2018 VTE 슬라이드셋) 으로 swap. 9 sections + 7 recommendations. |
+| BUG-R51-004 | **Fixed** | clean-bodies v2.4.0 + glyph_quality.py 에 PUA + ctrl + replacement char body 단위 검사 추가. abs ≥ 200 OR (abs ≥ 30 AND frac ≥ 0.05%) → `_garbled_downgrade=true`. 6 entries 추가 강등 (C073, C086, C087, INT_C62, INT_E17, INT_W06) + 2 manual override (KR_NS02/03) = 총 8 downgraded. OCR bypass 적용된 C01·KR_NM01 (extraction_method=ocr-tesseract) 은 본문이 이미 복구된 상태라 Tier 1 유지. |
+| BUG-R51-005 | Pending legal-counsel | License audit (Round 49) 후속 작업. 기존 P0 그대로. |
+| BUG-R51-010 | **Fixed** | KR_GI08: `content/samples/source-pdf-overrides.json` 추가 + `ir-2022-00007.pdf` (KASID 공식 진료지침) 다운로드 후 `_source_pdf` swap. 12 sections + 5 recommendations. |
+
+### 적용 파이프라인
+1. `scripts/lib/glyph_quality.py` → `pua_count`, `cmap_garbled_count`, `body_cmap_garbled_count`, `should_downgrade_body_pua` 추가 (Round 51).
+2. `scripts/clean-bodies.py` → v2.4.0. paragraph-단위 PUA drop (`paragraph_pua_too_dense`) + 섹션-단위 PUA drop (≥1% or ≥100 chars) + body 단위 PUA downgrade (source PDF 측정).
+3. `scripts/extract-body-from-pdf.py` → `_SOURCE_OVERRIDES` 로딩 + `pick_main_pdf` 에서 override 우선 적용.
+4. `scripts/audit-pdf-source.py` → override 적용된 entry 는 mismatch 보고 skip.
+5. 모든 99 ingested 본문 재 clean-bodies, recommendations / quick_ref 재추출.
+
+### Round 51 → 실제 garbled count 차이 (참고)
+QA report 가 참조한 PUA 1075/726/518 등의 수치는 Round 50 swap 이전의 source PDF 기준. Round 51 시점에는:
+- INT_E10·INT_E11·INT_E15·INT_E19 → 모두 `KDIGO-...-Guideline-English.pdf` 로 swap 되어 source PDF garbled = 0.
+- C05·INT_KDIGO01 → swap 후 source garbled = 0.
+- INT_E12 → 75 garbled (frac 0.04%) — threshold 미만, Tier 1 유지.
+- 결과: QA 26 list 중 6개만 Round 51 에서 강등 trigger (나머지는 source 가 이미 clean 또는 OCR-recovered).
+
+### Verify (backend localhost:8000)
+- `/pdf-url/KR_GI08` → `ir-2022-00007.pdf` ✓
+- `/pdf-url/INT_H02` → `ash-teaching-slide-setvteprophylaxismedpdffinal71923.pdf` ✓
+- `/body/KR_NS02` → `tier=2`, `_garbled_downgrade=true`, `embed_url=https://www.neurosurgery.or.kr/` ✓
+- `/body/KR_NS03` → 동일 ✓
+- `/body/KR_GI08` → `tier=1`, sections=12, recommendations=5 (KASID UC) ✓
+- `/body/INT_H02` → `tier=1`, sections=9, recommendations=7 (ASH 2018 VTE) ✓
+
+### Mobile
+- `mobile/src/lib/guidelineBody.ts` → `_cmap_pua_count?: number` 필드 추가 (TS clean).
+- `GarbledDowngradeNotice` 컴포넌트는 이미 존재하며 `_garbled_downgrade=true` 시 자동 표시 (Round 50e).
+
 ---
 
 ## P0 — Blocking (사용자가 핵심 기능을 사용할 수 없음)
@@ -29,7 +66,7 @@
 
 ---
 
-### BUG-R51-002
+### BUG-R51-002 — **Pending crawl** (Round 51 임시 강등 적용)
 **제목**: KR_NS02 / KR_NS03 — 뇌졸중·뇌출혈 진료지침 body가 학회 비전문서
 
 **경로**: `/(tabs)/guidelines/KR_NS02`, `/(tabs)/guidelines/KR_NS03`
@@ -49,7 +86,7 @@
 
 ---
 
-### BUG-R51-003
+### BUG-R51-003 — **Fixed** (Round 51)
 **제목**: INT_H02 — ASH VTE 예방 본문이 임상의용 아닌 환자 리플렛
 
 **경로**: `/(tabs)/guidelines/INT_H02`
@@ -66,7 +103,7 @@
 
 ---
 
-### BUG-R51-004
+### BUG-R51-004 — **Fixed** (Round 51 — 6 신규 PUA-trigger + 2 manual KR_NS = 8 downgraded; OCR-recovered C01/KR_NM01 은 Tier 1 유지)
 **제목**: 26개 ingested-pdf 파일에서 CMap 손상 (PUA/제어문자) — C05, INT_E10, INT_E11 등 핵심 포함
 
 **경로**: `/(tabs)/guidelines/C05`, `/(tabs)/guidelines/INT_E10` 등 26개
@@ -162,7 +199,7 @@ KR_ON03(34), INT_H02(32), INT_GOLD01(32), INT_R05(32), C086(22), ...
 
 ---
 
-### BUG-R51-010
+### BUG-R51-010 — **Fixed** (Round 51)
 **제목**: KR_GI08 — KASID 궤양성 대장염 body가 Xeljanz FDA 처방 정보
 
 **경로**: `/(tabs)/guidelines/KR_GI08`

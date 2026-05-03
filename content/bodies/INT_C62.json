@@ -891,7 +891,7 @@
     ]
   },
   "_clean_pass": "2.4.0",
-  "_cleaned_at": "2026-05-03T16:04:15Z",
+  "_cleaned_at": "2026-05-03T16:07:48Z",
   "_clean_stats": {
     "hyphens_joined": 8,
     "boilerplate_stripped": 66,
@@ -909,11 +909,11 @@
     "pua_lines_dropped": 0,
     "pua_chars_stripped": 0,
     "pua_sections_dropped": 0,
-    "body_pua_count": 24,
-    "body_pua_fraction": 0.0002
+    "body_pua_count": 493,
+    "body_pua_fraction": 0.00212
   },
-  "tier": 1,
-  "is_embed": false,
+  "tier": 2,
+  "is_embed": true,
   "pdf_url": "/static/assets/INT_C62/PADIS-Guidelines-Korean.pdf",
   "section_anchors": [
     {
@@ -1512,5 +1512,8 @@
   },
   "_anchor_pass": "2.0.0",
   "_pages_extracted_actual": 48,
-  "_cmap_pua_count": 24
+  "_cmap_pua_count": 493,
+  "embed_url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/guidelines-for-the-prevention-and-management-of-pa",
+  "_garbled_downgrade": true,
+  "_garbled_downgrade_reason": "CMap garbled chars 493 (0.21%) >= threshold 200 or 0.5% — Round 51 BUG-R51-004 body downgrade (source PDF measurement)."
 }

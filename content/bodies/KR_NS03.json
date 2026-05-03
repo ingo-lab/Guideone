@@ -55,7 +55,7 @@
     ]
   },
   "_clean_pass": "2.4.0",
-  "_cleaned_at": "2026-05-03T16:00:11Z",
+  "_cleaned_at": "2026-05-03T16:08:20Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 0,
@@ -101,5 +101,12 @@
   "_garbled_downgrade_reason": "Round 51 BUG-R51-002 — manifest 의 유일한 PDF 가 학회 비전문서이며 진료지침이 아님. 학회 사이트에 공개 진료지침 PDF 미존재 → Tier 2 iframe view (official_url) 로 강등. Pending crawl: 학회별 진료지침 page 발견 시 manifest 갱신 필요.",
   "_round51_pending_crawl": true,
   "_round51_marked_at": "2026-05-03T15:59:59Z",
-  "_cmap_pua_count": 0
+  "_cmap_pua_count": 0,
+  "_ocr_attempted": true,
+  "_ocr_attempted_at": "2026-05-03T16:06:48Z",
+  "_ocr_korean_ratio_before": 0.7053,
+  "_ocr_korean_ratio_after": 0.6361,
+  "_ocr_engine_version": "tesseract 5.2.0",
+  "_ocr_pages_processed": 5,
+  "_ocr_quality": "insufficient"
 }
