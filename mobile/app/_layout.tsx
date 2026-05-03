@@ -199,6 +199,11 @@ export default function RootLayout() {
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
           <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+          {/* Pattern B — guideline comparison */}
+          <Stack.Screen
+            name="compare"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
         </Stack>
         <StatusBar style={isDark ? 'light' : 'dark'} />
       </ThemeProvider>

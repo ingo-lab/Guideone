@@ -65,6 +65,16 @@ function pdfjsWorkerUrl(version: string): string {
   return `https://unpkg.com/pdfjs-dist@${version}/build/pdf.worker.min.mjs`;
 }
 
+// Round 50c — CJK glyph 렌더링. pdfjs 의 기본 CJK 폰트 매핑 (cMap) +
+// Adobe 표준 14 폰트 데이터를 fetch 해야 한국어 PDF 의 한글 + 표 cell
+// 라벨 이 정상 렌더. 없으면 *수치만 보임* 회귀 (사용자 보고).
+function pdfjsCmapUrl(version: string): string {
+  return `https://unpkg.com/pdfjs-dist@${version}/cmaps/`;
+}
+function pdfjsStandardFontUrl(version: string): string {
+  return `https://unpkg.com/pdfjs-dist@${version}/standard_fonts/`;
+}
+
 // ─── 검색 히트 위치 타입 ─────────────────────────────────────────────
 interface SearchHitRect {
   left: number;   // px relative to canvas
@@ -105,6 +115,7 @@ function ensureSpinnerKeyframe() {
 function WebPdfViewer({
   pdfUrl,
   initialPage = 1,
+  sectionAnchors,
   searchQuery = '',
 }: PdfViewerProps) {
   const [totalPages, setTotalPages] = useState(0);
@@ -144,7 +155,16 @@ function WebPdfViewer({
       const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs' as string);
       const version = (pdfjs as any).version || '5.7.284';
       (pdfjs as any).GlobalWorkerOptions.workerSrc = pdfjsWorkerUrl(version);
-      const doc = await (pdfjs as any).getDocument({ url: pdfUrl }).promise;
+      const doc = await (pdfjs as any).getDocument({
+        url: pdfUrl,
+        // Round 50c — CJK glyph rendering. 한국어 PDF 의 표/본문 한글이
+        // 빈칸으로 보이는 회귀 fix.
+        cMapUrl: pdfjsCmapUrl(version),
+        cMapPacked: true,
+        standardFontDataUrl: pdfjsStandardFontUrl(version),
+        // 임베드 폰트가 부분 (subset) 인 경우 OS 폰트로 fallback 허용
+        useSystemFonts: true,
+      }).promise;
       pdfDocRef.current = doc;
       setTotalPages(doc.numPages);
       setCurrentPage(initialPage);
@@ -667,6 +687,107 @@ function WebPdfViewer({
         },
       }),
     ),
+
+    // ── Round 50c — TOC drawer (목차) ─────────────────────────────
+    // 사용자 보고: "목차 버튼 눌러도 목차 안 뜨네" — state 만 있고
+    // drawer JSX 누락이었음. 클릭 → sectionAnchors 리스트 + 페이지 점프.
+    tocOpen && sectionAnchors && sectionAnchors.length > 0
+      ? createElement(
+          'div',
+          {
+            role: 'dialog',
+            'aria-modal': 'true',
+            'aria-label': '목차',
+            onClick: (e: MouseEvent) => {
+              const target = e.target as HTMLElement;
+              if (target.getAttribute('data-pdf-overlay') === 'true') {
+                setTocOpen(false);
+              }
+            },
+            'data-pdf-overlay': 'true',
+            style: {
+              position: 'absolute',
+              inset: 0,
+              background: 'rgba(0,0,0,0.4)',
+              display: 'flex',
+              alignItems: 'flex-start',
+              justifyContent: 'flex-start',
+              zIndex: 49,
+            },
+          },
+          createElement(
+            'div',
+            {
+              style: {
+                background: '#FFFFFF',
+                borderRadius: '0 14px 14px 0',
+                padding: '14px 0 14px 0',
+                width: 280,
+                maxHeight: '100%',
+                boxShadow: '4px 0 16px rgba(0,0,0,0.15)',
+                overflowY: 'auto',
+                display: 'flex',
+                flexDirection: 'column',
+              },
+            },
+            createElement(
+              'div',
+              {
+                style: {
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  padding: '0 16px 12px 16px',
+                  borderBottom: '1px solid #E5E8EB',
+                },
+              },
+              createElement('span', {
+                style: { fontWeight: 800, fontSize: 14, color: '#191F28' },
+              }, `목차 (${sectionAnchors.length})`),
+              createElement('button', {
+                onClick: () => setTocOpen(false),
+                'aria-label': '닫기',
+                style: {
+                  border: 'none',
+                  background: 'transparent',
+                  fontSize: 18,
+                  cursor: 'pointer',
+                  color: '#8B95A1',
+                  padding: 4,
+                },
+              }, '×'),
+            ),
+            ...(sectionAnchors ?? []).map((a: SectionAnchor, i: number) => createElement(
+              'button',
+              {
+                key: i,
+                onClick: () => {
+                  setCurrentPage(a.page);
+                  setTocOpen(false);
+                },
+                style: {
+                  textAlign: 'left',
+                  border: 'none',
+                  background: a.page === currentPage ? '#E6F4F4' : 'transparent',
+                  borderLeft: a.page === currentPage ? '3px solid #0F7575' : '3px solid transparent',
+                  padding: '10px 16px',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 2,
+                  fontSize: 13,
+                  color: a.page === currentPage ? '#0F7575' : '#191F28',
+                  fontWeight: a.page === currentPage ? 700 : 500,
+                },
+              },
+              createElement('span', { style: { fontSize: 13, lineHeight: 1.4 } }, a.heading || `섹션 ${i + 1}`),
+              createElement('span', {
+                style: { fontSize: 11, color: '#8B95A1', fontWeight: 400 },
+              }, `${a.page}p${a.source === 'heuristic' && (a.match_score ?? 1) < 0.5 ? ' · 추정' : ''}`),
+            )),
+          ),
+        )
+      : null,
 
     // ── Keyboard shortcuts help modal ─────────────────────────────
     showShortcuts

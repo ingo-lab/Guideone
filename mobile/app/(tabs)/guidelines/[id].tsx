@@ -12,6 +12,7 @@ import {
   ExternalLink,
   FileText,
   GraduationCap,
+  GitCompareArrows,
   Microscope,
   Paperclip,
   Search,
@@ -20,7 +21,7 @@ import {
   Workflow,
 } from 'lucide-react-native';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -38,6 +39,7 @@ import {
   pubmedSearchUrl,
   scholarUrl,
 } from '@/lib/research';
+import { findSiblings, buildCompareUrl } from '@/lib/compare/sameTopic';
 import { useResponsive } from '@/lib/useResponsive';
 import { useNotificationsStore } from '@/stores/notifications';
 import { useSettingsStore } from '@/stores/settings';
@@ -47,6 +49,7 @@ import { GuidelineAssets } from '@/ui/molecules/GuidelineAssets';
 import { GuidelineReader } from '@/ui/molecules/GuidelineReader';
 import { PubMedList } from '@/ui/molecules/PubMedList';
 import { ReadingModeToggle, ReadingModeChip } from '@/ui/molecules/ReadingModeToggle';
+import { SiblingSheet } from '@/ui/molecules/SiblingSheet';
 
 const COPY = {
   ko: {
@@ -189,6 +192,9 @@ export default function GuidelineDetailScreen() {
     return cardsQ.data.cards.filter((c) => c.guideline_id === id).length;
   }, [cardsQ.data, id]);
 
+  // Pattern B — sibling sheet state
+  const [siblingSheetOpen, setSiblingSheetOpen] = useState(false);
+
   const isSubscribed = useNotificationsStore((s) => (id ? s.isSubscribed(id) : false));
   const toggleSubscription = useNotificationsStore((s) => s.toggle);
 
@@ -196,6 +202,12 @@ export default function GuidelineDetailScreen() {
     if (!guidelinesQ.data) return undefined;
     return guidelinesQ.data.guidelines.find((g) => g.id === id);
   }, [guidelinesQ.data, id]);
+
+  // Pattern B — sibling detection; depends on guideline being defined
+  const siblings = useMemo(() => {
+    if (!guidelinesQ.data || !guideline) return [];
+    return findSiblings(guideline, guidelinesQ.data.guidelines);
+  }, [guidelinesQ.data, guideline]);
 
   const isPdf = guideline?.official_url?.toLowerCase().endsWith('.pdf') ?? false;
   const region = (guideline?.region ?? 'kr') as 'kr' | 'us' | 'eu' | 'jp' | 'global';
