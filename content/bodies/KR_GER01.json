@@ -822,8 +822,8 @@
       }
     ]
   },
-  "_clean_pass": "2.3.0",
-  "_cleaned_at": "2026-05-03T10:27:40Z",
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:00:11Z",
   "_clean_stats": {
     "hyphens_joined": 784,
     "boilerplate_stripped": 91,
@@ -837,7 +837,10 @@
     "garbled_paragraphs_dropped": 0,
     "garbled_sections_dropped": 0,
     "sections_before": 55,
-    "sections_after": 53
+    "sections_after": 53,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 0,
+    "pua_sections_dropped": 0
   },
   "pdf_url": "/static/assets/KR_GER01/agmr_v24n4_full.pdf",
   "section_anchors": [
@@ -884,5 +887,6 @@
   "_audit_reason": "양쪽 다 AGMR 학술지 issue 통권 PDF (v24n4 vs v27n1). 근감소증 CPG는 issue 내부 한 article — 현재 monolithic 추출은 issue 전체. page-level 추출 또는 단일 article PDF 확보 필요. 현재 유지하고 후속 라운드",
   "_re_ingested_at": "2026-05-03-medium-pass",
   "_anchor_pass": "2.0.0",
-  "_pages_extracted_actual": 115
+  "_pages_extracted_actual": 115,
+  "_cmap_pua_count": 0
 }

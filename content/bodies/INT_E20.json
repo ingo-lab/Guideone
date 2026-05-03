@@ -144,8 +144,8 @@
       }
     ]
   },
-  "_clean_pass": "2.3.0",
-  "_cleaned_at": "2026-05-03T10:27:38Z",
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:00:08Z",
   "_clean_stats": {
     "hyphens_joined": 48,
     "boilerplate_stripped": 14,
@@ -159,7 +159,10 @@
     "garbled_paragraphs_dropped": 0,
     "garbled_sections_dropped": 0,
     "sections_before": 8,
-    "sections_after": 8
+    "sections_after": 8,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 0,
+    "pua_sections_dropped": 0
   },
   "pdf_url": "/static/assets/INT_E20/KDIGO-2025-ADPKD-Guideline-Spanish.pdf",
   "section_anchors": [
@@ -229,5 +232,6 @@
     ]
   },
   "_anchor_pass": "2.0.0",
-  "_pages_extracted_actual": 152
+  "_pages_extracted_actual": 152,
+  "_cmap_pua_count": 0
 }

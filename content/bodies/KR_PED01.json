@@ -288,8 +288,8 @@
       }
     ]
   },
-  "_clean_pass": "2.3.0",
-  "_cleaned_at": "2026-05-03T10:27:40Z",
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:00:11Z",
   "_clean_stats": {
     "hyphens_joined": 109,
     "boilerplate_stripped": 0,
@@ -303,7 +303,10 @@
     "garbled_paragraphs_dropped": 0,
     "garbled_sections_dropped": 0,
     "sections_before": 17,
-    "sections_after": 18
+    "sections_after": 18,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 0,
+    "pua_sections_dropped": 0
   },
   "pdf_url": "/static/assets/KR_PED01/ckd_v26n2_full.pdf",
   "section_anchors": [
@@ -391,5 +394,6 @@
   "_audit_reason": "양쪽 다 CKD(Childhood Kidney Disease) 학술지 issue PDF. 소아 UTI 2차 개정 CPG는 단일 article. 현재 유지하고 후속 라운드",
   "_re_ingested_at": "2026-05-03-medium-pass",
   "_anchor_pass": "2.0.0",
-  "_pages_extracted_actual": 66
+  "_pages_extracted_actual": 66,
+  "_cmap_pua_count": 0
 }

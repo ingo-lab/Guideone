@@ -40,6 +40,25 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "content" / "samples" / "guidelines-index.json"
 ASSETS_DIR = ROOT / "content" / "assets"
 BODIES_DIR = ROOT / "content" / "bodies"
+OVERRIDES_PATH = ROOT / "content" / "samples" / "source-pdf-overrides.json"
+
+
+def _load_source_overrides() -> dict[str, str]:
+    """Round 51 — load manual `_source_pdf` overrides.
+
+    JSON shape: {"overrides": {"<id>": "<pdf-filename>"}}. The picker checks
+    this first; if a guideline ID is listed and the file exists in the
+    asset dir, that file wins regardless of score. Used for cases where the
+    auto-picker selects non-canonical PDFs (drug label, environment table).
+    """
+    try:
+        data = json.loads(OVERRIDES_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    return data.get("overrides") or {}
+
+
+_SOURCE_OVERRIDES = _load_source_overrides()
 
 
 def _load_clean_bodies():
@@ -396,6 +415,11 @@ def pick_main_pdf(
 ) -> Path | None:
     """Pick the most likely 'main guideline' PDF from manifest.
 
+    Round 51 — manual override hook. If `gid` is in source-pdf-overrides.json
+    and the file exists, return that file directly. Bypasses the score-based
+    picker for entries where the auto-picker is known to fail (drug label,
+    supplementary tables, fact sheets ranked above the canonical CPG).
+
     Round 53 — replaces size-driven picker. New algorithm:
       1. Score every downloaded PDF via score_pdf_candidate().
       2. Sort by score desc.
@@ -404,6 +428,13 @@ def pick_main_pdf(
          <500KB. Compute distance from 4MB target and pick smallest distance.
          Falls back to larger-wins for very small files (<200KB likely a fig).
     """
+    # Round 51 — manual override (highest priority)
+    override_filename = _SOURCE_OVERRIDES.get(gid)
+    if override_filename:
+        override_path = ASSETS_DIR / gid / override_filename
+        if override_path.exists():
+            return override_path
+
     manifest_path = ASSETS_DIR / gid / "manifest.json"
     if not manifest_path.exists():
         return None

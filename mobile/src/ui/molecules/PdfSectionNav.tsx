@@ -54,6 +54,15 @@ function isLowConfidence(s: SectionAnchor): boolean {
   );
 }
 
+/**
+ * Round 51b — 큐레이터 수동 검수된 anchor 판정.
+ * `source === 'manual'` 인 경우 true → "검수됨" 배지 표시.
+ * 자동 휴리스틱 (CMap 손상 시 등) 대신 사람이 TOC 보고 직접 입력한 항목.
+ */
+function isVerified(s: SectionAnchor): boolean {
+  return s.source === 'manual';
+}
+
 // ─── Web 사이드바 ────────────────────────────────────────────────────
 
 function WebSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps) {
@@ -277,6 +286,28 @@ function WebSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps) {
                   '추정',
                 )
               : null,
+            // Round 51b — 큐레이터 수동 검수 anchor 에 "검수됨" 배지
+            isVerified(s)
+              ? createElement(
+                  'span',
+                  {
+                    style: {
+                      marginLeft: 6,
+                      padding: '1px 5px',
+                      fontSize: 9,
+                      color: '#047857',
+                      background: '#ECFDF5',
+                      border: '1px solid #A7F3D0',
+                      borderRadius: 4,
+                      fontWeight: 600,
+                      whiteSpace: 'nowrap',
+                      verticalAlign: 'middle',
+                    },
+                    title: '검수됨 — 큐레이터가 수동으로 확인한 위치',
+                  },
+                  '검수됨',
+                )
+              : null,
           ),
           );
         }),
@@ -338,6 +369,7 @@ function NativeSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps)
           {sections.map((s, i) => {
             const isActive = i === currentIdx;
             const lowConfidence = isLowConfidence(s);
+            const verified = isVerified(s);
             return (
               <Pressable
                 key={i}
@@ -349,7 +381,9 @@ function NativeSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps)
                 accessibilityLabel={
                   lowConfidence
                     ? `${s.heading} ${s.page}페이지로 이동 (추정)`
-                    : `${s.heading} ${s.page}페이지로 이동`
+                    : verified
+                      ? `${s.heading} ${s.page}페이지로 이동 (검수됨)`
+                      : `${s.heading} ${s.page}페이지로 이동`
                 }
               >
                 <Text className="text-fg-tertiary text-2xs font-extrabold w-8 tabular-nums mt-0.5">
@@ -368,6 +402,14 @@ function NativeSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps)
                   <View className="ml-2 px-1.5 py-0.5 bg-bg-secondary border border-bg-tertiary rounded">
                     <Text className="text-fg-tertiary text-[9px] font-extrabold">
                       추정
+                    </Text>
+                  </View>
+                ) : null}
+                {/* Round 51b — 큐레이터 검수됨 배지 */}
+                {verified ? (
+                  <View className="ml-2 px-1.5 py-0.5 bg-accent-50 border border-accent-200 rounded">
+                    <Text className="text-accent-700 text-[9px] font-extrabold">
+                      검수됨
                     </Text>
                   </View>
                 ) : null}

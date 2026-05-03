@@ -239,6 +239,38 @@ def enrich_body(
             }
         )
 
+    # Round 51b — apply manual `inject:true` overrides. For PDFs whose body
+    # parser produced unusable section headings (e.g. C01 CMap corruption)
+    # but a curator wrote out the real TOC by hand. Behavior mirrors
+    # extract-pdf-outline.py: replace if heading exists, else append.
+    inject_overrides = [o for o in overrides_for_id if o.get("inject") is True]
+    if inject_overrides:
+        def _key(s: str) -> str:
+            return re.sub(r"\s+", " ", (s or "").strip()).lower()
+        existing_idx: dict[str, int] = {_key(a.get("heading", "")): i for i, a in enumerate(anchors)}
+        injected_count = 0
+        for o in inject_overrides:
+            heading = (o.get("heading") or "").strip()
+            page = o.get("page")
+            if not heading or not isinstance(page, int) or page < 1:
+                continue
+            entry = {
+                "heading": heading,
+                "page": min(page, total_pages) if total_pages else page,
+                "source": "manual",
+                "level": int(o.get("level", 2)) if isinstance(o.get("level"), int) else 2,
+            }
+            k = _key(heading)
+            if k in existing_idx:
+                anchors[existing_idx[k]] = entry
+            else:
+                anchors.append(entry)
+                existing_idx[k] = len(anchors) - 1
+            injected_count += 1
+        if injected_count:
+            anchors.sort(key=lambda a: (a.get("page", 0), a.get("level", 2)))
+            manual_count += injected_count
+
     matched = sum(1 for a in anchors if a["page"] > 1)
     print(
         f"    Anchors: {len(anchors)} total · "

@@ -21,7 +21,7 @@
       "heading": "NATIONAL COMPREHENSIVE CANCER NETWORK",
       "level": 2,
       "paragraphs": [
-        "® Cancer care recommendations from leading experts at the\nNational Comprehensive Cancer Network® (NCCN®)\nAvailable online at NCCN.org/patientguidelines\n Lung Cancer Screening\nThe essential guide for people facing cancer.\nBased on care recommendations from leading cancer experts.\nExplains high-quality cancer care provided at\nstate-of-the-art cancer centers.\nReviewed and revised every year.\nDid you know that top cancer centers across the United States work together to\nimprove cancer care? This alliance of leading cancer centers is called the National\nComprehensive Cancer Network® (NCCN®).\nBecause cancer care is always evolving, NCCN develops and frequently updates\nevidence-based cancer care recommendations used by health care providers\nworldwide. These recommendations are known as the NCCN Clinical Practice\nGuidelines in Oncology (NCCN Guidelines®).\nThe NCCN Guidelines for Patients plainly explain these expert recommendations,\nso you can talk with your care team about the best care for you.\nThese NCCN Guidelines for Patients are based on the NCCN Guidelines®\nfor Lung Cancer Screening Version 1.2026 — September 16, 2025.\nView the NCCN Guidelines for\nPatients free online: NCCN.org/\npatientguidelines Find an NCCN\nCancer Center near you:\nNCCN.org/ cancercenters\nLearn how the NCCN Guidelines\nfor Patients are developed:\nNCCN.org/patientguidelines-process\nConnect with us @NCCNorg @NCCNVideo NCCN @NCCNorg\nLung Cancer Screening Supporters\nNCCN Guidelines for Patients are supported by funding from the\nNCCN Foundation® NCCN Foundation gratefully acknowledges the following corporate\nsupporters for helping to make available these NCCN Guidelines\nfor Patients: AstraZeneca and Lilly.",
+        "® Cancer care recommendations from leading experts at the\nNational Comprehensive Cancer Network® (NCCN®)\nAvailable online at NCCN.org/patientguidelines\nLung Cancer Screening The essential guide for people facing cancer.\nBased on care recommendations from leading cancer experts.\nExplains high-quality cancer care provided at\nstate-of-the-art cancer centers.\nReviewed and revised every year.\nDid you know that top cancer centers across the United States work together to\nimprove cancer care? This alliance of leading cancer centers is called the National\nComprehensive Cancer Network® (NCCN®).\nBecause cancer care is always evolving, NCCN develops and frequently updates\nevidence-based cancer care recommendations used by health care providers\nworldwide. These recommendations are known as the NCCN Clinical Practice\nGuidelines in Oncology (NCCN Guidelines®).\nThe NCCN Guidelines for Patients plainly explain these expert recommendations,\nso you can talk with your care team about the best care for you.\nThese NCCN Guidelines for Patients are based on the NCCN Guidelines®\nfor Lung Cancer Screening Version 1.2026 — September 16, 2025.\nView the NCCN Guidelines for\nPatients free online: NCCN.org/\npatientguidelines Find an NCCN\nCancer Center near you:\nNCCN.org/ cancercenters\nLearn how the NCCN Guidelines\nfor Patients are developed:\nNCCN.org/patientguidelines-process\nConnect with us @NCCNorg @NCCNVideo NCCN @NCCNorg\nLung Cancer Screening Supporters\nNCCN Guidelines for Patients are supported by funding from the\nNCCN Foundation® NCCN Foundation gratefully acknowledges the following corporate\nsupporters for helping to make available these NCCN Guidelines\nfor Patients: AstraZeneca and Lilly.",
         "NCCN independently adapts, updates, and hosts the NCCN Guidelines for\nPatients. Our corporate supporters do not participate in the development of\nthe NCCN Guidelines for Patients and are not responsible for the content and\nrecommendations contained therein."
       ]
     },
@@ -108,8 +108,8 @@
       }
     ]
   },
-  "_clean_pass": "2.3.0",
-  "_cleaned_at": "2026-05-03T10:27:35Z",
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:00:05Z",
   "_clean_stats": {
     "hyphens_joined": 1,
     "boilerplate_stripped": 38,
@@ -117,13 +117,18 @@
     "paragraphs_before": 10,
     "paragraphs_after": 10,
     "chars_before": 26284,
-    "chars_after": 25122,
-    "garbled_lines_dropped": 0,
+    "chars_after": 25120,
+    "garbled_lines_dropped": 1,
     "garbled_lines_cleaned": 0,
     "garbled_paragraphs_dropped": 0,
     "garbled_sections_dropped": 0,
     "sections_before": 6,
-    "sections_after": 6
+    "sections_after": 6,
+    "pua_lines_dropped": 1,
+    "pua_chars_stripped": 0,
+    "pua_sections_dropped": 0,
+    "body_pua_count": 1,
+    "body_pua_fraction": 4e-05
   },
   "pdf_url": "/static/assets/C073/lung_screening-patient.pdf",
   "section_anchors": [
@@ -512,5 +517,6 @@
     "scores": []
   },
   "_anchor_pass": "2.0.0",
-  "_pages_extracted_actual": 58
+  "_pages_extracted_actual": 58,
+  "_cmap_pua_count": 1
 }

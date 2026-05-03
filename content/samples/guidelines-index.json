@@ -2982,7 +2982,7 @@
     {
       "region": "global",
       "region_label_ko": "국제",
-      "license_type": "UNKNOWN",
+      "license_type": "CC_BY_NC_ND",
       "id": "INT_E10",
       "title_en": "KDIGO 2012 AKI",
       "title_ko": "급성신손상 — KDIGO 2012 AKI",
@@ -3007,7 +3007,7 @@
     {
       "region": "global",
       "region_label_ko": "국제",
-      "license_type": "UNKNOWN",
+      "license_type": "CC_BY_NC_ND",
       "id": "INT_E11",
       "title_en": "KDIGO 2021 Glomerular Diseases",
       "title_ko": "사구체질환 — KDIGO 2021 Glomerular Diseases",
@@ -3033,7 +3033,7 @@
     {
       "region": "global",
       "region_label_ko": "국제",
-      "license_type": "UNKNOWN",
+      "license_type": "CC_BY_NC_ND",
       "id": "INT_E12",
       "title_en": "KDIGO 2022 Diabetes in CKD",
       "title_ko": "당뇨병 — KDIGO 2022 Diabetes in CKD",
@@ -3062,7 +3062,7 @@
     {
       "region": "global",
       "region_label_ko": "국제",
-      "license_type": "UNKNOWN",
+      "license_type": "CC_BY_NC_ND",
       "id": "INT_E13",
       "title_en": "KDIGO 2021 BP in CKD",
       "title_ko": "만성신장병 — KDIGO 2021 BP in CKD",
@@ -3090,7 +3090,7 @@
     {
       "region": "global",
       "region_label_ko": "국제",
-      "license_type": "UNKNOWN",
+      "license_type": "CC_BY_NC_ND",
       "id": "INT_E14",
       "title_en": "KDIGO 2017 CKD-MBD Update",
       "title_ko": "만성신장병 무기질골질환 — KDIGO 2017 CKD-MBD Update",
@@ -3118,7 +3118,7 @@
     {
       "region": "global",
       "region_label_ko": "국제",
-      "license_type": "UNKNOWN",
+      "license_type": "CC_BY_NC_ND",
       "id": "INT_E15",
       "title_en": "KDIGO 2013 Lipids in CKD",
       "title_ko": "이상지질혈증 — KDIGO 2013 Lipids in CKD",
@@ -3147,7 +3147,7 @@
     {
       "region": "global",
       "region_label_ko": "국제",
-      "license_type": "UNKNOWN",
+      "license_type": "CC_BY_NC_ND",
       "id": "INT_E16",
       "title_en": "KDIGO 2018 HCV in CKD",
       "title_ko": "만성신장병 — KDIGO 2018 HCV in CKD",
@@ -3175,7 +3175,7 @@
     {
       "region": "global",
       "region_label_ko": "국제",
-      "license_type": "UNKNOWN",
+      "license_type": "CC_BY_NC_ND",
       "id": "INT_E17",
       "title_en": "KDIGO 2017 Living Kidney Donor",
       "title_ko": "신장 이식 — KDIGO 2017 Living Kidney Donor",
@@ -3203,7 +3203,7 @@
     {
       "region": "global",
       "region_label_ko": "국제",
-      "license_type": "UNKNOWN",
+      "license_type": "CC_BY_NC_ND",
       "id": "INT_E18",
       "title_en": "KDIGO 2020 Transplant Candidate Eval",
       "title_ko": "신장 이식 — KDIGO 2020 Transplant Candidate Eval",
@@ -3231,7 +3231,7 @@
     {
       "region": "global",
       "region_label_ko": "국제",
-      "license_type": "UNKNOWN",
+      "license_type": "CC_BY_NC_ND",
       "id": "INT_E19",
       "title_en": "KDIGO 2009 Transplant Recipient Care",
       "title_ko": "신장 이식 — KDIGO 2009 Transplant Recipient Care",
@@ -3259,7 +3259,7 @@
     {
       "region": "global",
       "region_label_ko": "국제",
-      "license_type": "UNKNOWN",
+      "license_type": "CC_BY_NC_ND",
       "id": "INT_E20",
       "title_en": "KDIGO 2025 ADPKD",
       "title_ko": "상염색체 우성 다낭신 — KDIGO 2025 ADPKD",
@@ -3284,7 +3284,7 @@
     {
       "region": "global",
       "region_label_ko": "국제",
-      "license_type": "UNKNOWN",
+      "license_type": "CC_BY_NC_ND",
       "id": "INT_E21",
       "title_en": "KDIGO 2025 IgAN & IgAV",
       "title_ko": "IgA 신증 — KDIGO 2025 IgAN & IgAV",
@@ -3643,7 +3643,7 @@
     {
       "region": "global",
       "region_label_ko": "국제",
-      "license_type": "UNKNOWN",
+      "license_type": "PROPRIETARY",
       "id": "INT_R04",
       "title_en": "2025 GOLD COPD Report",
       "title_ko": "2025 GOLD COPD 보고서",
@@ -3669,7 +3669,7 @@
     {
       "region": "global",
       "region_label_ko": "국제",
-      "license_type": "UNKNOWN",
+      "license_type": "PROPRIETARY",
       "id": "INT_R05",
       "title_en": "2025 GINA Asthma Strategy",
       "title_ko": "2025 GINA 천식 전략",
@@ -8260,7 +8260,7 @@
     {
       "id": "INT_KDIGO01",
       "region": "global",
-      "license_type": "UNKNOWN",
+      "license_type": "CC_BY_NC_ND",
       "title_ko": "만성신장병 — KDIGO 2024 CKD Evaluation & Management",
       "title_en": "KDIGO 2024 CKD Evaluation & Management",
       "society": {
@@ -8315,7 +8315,7 @@
     {
       "id": "INT_KDIGO02",
       "region": "global",
-      "license_type": "UNKNOWN",
+      "license_type": "CC_BY_NC_ND",
       "title_ko": "만성신장병 — KDIGO 2026 Anemia in CKD",
       "title_en": "KDIGO 2026 Anemia in CKD",
       "society": {
@@ -8344,7 +8344,7 @@
     {
       "id": "INT_KDIGO03",
       "region": "global",
-      "license_type": "UNKNOWN",
+      "license_type": "CC_BY_NC_ND",
       "title_ko": "급성신손상 — KDIGO 2012 Acute Kidney Injury",
       "title_en": "KDIGO 2012 Acute Kidney Injury",
       "society": {
@@ -8389,7 +8389,7 @@
     {
       "id": "INT_KDIGO04",
       "region": "global",
-      "license_type": "UNKNOWN",
+      "license_type": "CC_BY_NC_ND",
       "title_ko": "신장 이식 — KDIGO 2020 Transplant Care",
       "title_en": "KDIGO 2020 Transplant Care",
       "society": {
@@ -8698,7 +8698,7 @@
     {
       "id": "INT_GOLD01",
       "region": "global",
-      "license_type": "UNKNOWN",
+      "license_type": "PROPRIETARY",
       "title_ko": "만성폐쇄성폐질환 — GOLD 2025 Global Strategy for COPD",
       "title_en": "GOLD 2025 Global Strategy for COPD",
       "society": {
@@ -8754,7 +8754,7 @@
     {
       "id": "INT_GINA01",
       "region": "global",
-      "license_type": "UNKNOWN",
+      "license_type": "PROPRIETARY",
       "title_ko": "천식 — GINA 2025 Global Strategy for Asthma",
       "title_en": "GINA 2025 Global Strategy for Asthma",
       "society": {

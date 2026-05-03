@@ -79,6 +79,19 @@ export interface GuidelineBodyDoc {
    */
   _garbled_downgrade?: boolean;
   _garbled_downgrade_reason?: string;
+  /**
+   * OCR fallback (scripts/ocr-fallback.py) — extraction provenance.
+   *   'pypdf'         — default pypdf text extraction (no marker emitted)
+   *   'ocr-tesseract' — re-extracted via pypdfium2 + tesseract (kor+eng)
+   *   'ocr-claude'    — re-extracted via Claude Haiku 4.5 vision
+   *   'manual'        — hand-curated body
+   * Only the OCR variants are surfaced as a small "OCR 추출" badge.
+   */
+  _extraction_method?: 'pypdf' | 'ocr-tesseract' | 'ocr-claude' | 'manual';
+  /** OCR quality verdict — 'good' replaces sections, others stamp metadata only. */
+  _ocr_quality?: 'good' | 'insufficient' | 'failed';
+  /** True after OCR has been attempted at least once (idempotency marker). */
+  _ocr_attempted?: boolean;
   title_ko?: string;
   title_en?: string;
   publisher?: string;

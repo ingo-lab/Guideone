@@ -156,10 +156,20 @@ function resetFailCount(): void {
   _lockedUntilMs = 0;
 }
 
-/** Exposed for testing only. */
+/** Exposed for testing only — reset both counter and timer. */
 export function _resetRateLimit() {
   _failCount = 0;
   _lockedUntilMs = 0;
+}
+
+/**
+ * Exposed for testing only — directly set the fail count to simulate
+ * a scenario where the user has failed N times already (e.g. across
+ * multiple 30-s lockout windows).
+ */
+export function _setFailCountForTest(n: number) {
+  _failCount = n;
+  _lockedUntilMs = 0; // reset timer so next call can proceed
 }
 
 // ---------------------------------------------------------------------------

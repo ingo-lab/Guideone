@@ -9,7 +9,7 @@ import {
   FileText,
   Globe,
 } from 'lucide-react-native';
-import { createElement, lazy, Suspense, useCallback, useMemo, useState } from 'react';
+import { createElement, useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Platform, Pressable, Text, View } from 'react-native';
 
 import { fetchGuidelineBody, type GuidelineBodyDoc } from '@/lib/guidelineBody';
@@ -23,30 +23,12 @@ import { useResponsive } from '@/lib/useResponsive';
 import { useSettingsStore, type BodyViewMode } from '@/stores/settings';
 import { PdfViewer, PdfLicenseBlocked } from './PdfViewer';
 
+import { AiSummaryCard } from './AiSummaryCard';
 import { HighlightedText } from './HighlightedText';
 import { InGuidelineSearch } from './InGuidelineSearch';
 import { QuickReferenceCard } from './QuickReferenceCard';
 import { RecommendationsSummary } from './RecommendationsSummary';
 import { SectionTOC } from './SectionTOC';
-
-/**
- * Round 51 perf — code-split AiSummaryCard.
- *
- * AI summary is opt-in (settings.aiSummaryEnabled = false by default).  Even
- * when toggled on it depends on a personal Anthropic key, so the vast majority
- * of users never instantiate it.  Splitting the chunk shaves ~15 KB raw from
- * the entry bundle.  Native: eager require for jest.
- */
-const AiSummaryCard =
-  Platform.OS === 'web'
-    ? lazy(() =>
-        import('./AiSummaryCard').then((m) => ({ default: m.AiSummaryCard })),
-      )
-    : (require('./AiSummaryCard').AiSummaryCard as React.ComponentType<{
-        guidelineId: string;
-        body: GuidelineBodyDoc;
-        onCitationPress?: (sectionIdx: number) => void;
-      }>);
 
 interface Props {
   guidelineId: string;
@@ -137,11 +119,16 @@ export function GuidelineReader({ guidelineId, fallbackUrl, copy, readingFontSca
 
     // Tier 2: iframe-embed. Render embed_url inline (web) or external CTA (native).
     if (body.tier === 2 && body.is_embed && body.embed_url) {
+      // Round 50e — auto-downgrade notice. Hide it when OCR fallback already
+      // upgraded the body successfully (extraction_method=ocr-* AND quality=good).
+      const ocrSucceeded =
+        body._extraction_method?.startsWith('ocr-') === true &&
+        body._ocr_quality === 'good';
       return (
         <>
           {/* Round 50e — auto-downgrade notice. body 본문 추출 글리프 손상으로
               Tier 1 에서 Tier 2 로 강등된 경우 사용자에게 친절 안내. */}
-          {body._garbled_downgrade ? <GarbledDowngradeNotice /> : null}
+          {body._garbled_downgrade && !ocrSucceeded ? <GarbledDowngradeNotice /> : null}
           <IframeSearchNotice />
           <IframeFallback
             url={body.embed_url}
@@ -232,12 +219,20 @@ function BodyHeader({
   source,
   publisher,
   copy,
+  extractionMethod,
 }: {
   status: string | undefined;
   source: string | undefined;
   publisher: string | undefined;
   copy: Props['copy'];
+  /**
+   * OCR fallback marker. Shows a small "OCR 추출" pill when the body was
+   * re-extracted via tesseract/Claude vision (i.e. _extraction_method
+   * starts with 'ocr-'). Hidden for normal pypdf-extracted bodies.
+   */
+  extractionMethod?: GuidelineBodyDoc['_extraction_method'];
 }) {
+  const ocrBadge = extractionMethod && extractionMethod.startsWith('ocr-');
   return (
     <View className="bg-accent-50 border border-accent-100 rounded-2xl p-3 mb-3 flex-row items-start">
       <BookOpen size={14} color="#059669" strokeWidth={2.4} />
@@ -248,8 +243,13 @@ function BodyHeader({
           {source ? ` · ${source.replace(/^https?:\/\//, '').slice(0, 50)}` : ''}
         </Text>
       </View>
+      {ocrBadge ? (
+        <View className="bg-accent-100 px-2 py-0.5 rounded-md ml-1.5">
+          <Text className="text-accent-700 text-2xs font-extrabold">OCR 추출</Text>
+        </View>
+      ) : null}
       {status === 'poc-stub' ? (
-        <View className="bg-warning/10 px-2 py-0.5 rounded-md">
+        <View className="bg-warning/10 px-2 py-0.5 rounded-md ml-1.5">
           <Text className="text-warning text-2xs font-extrabold">{copy.pocBadge}</Text>
         </View>
       ) : null}
@@ -516,6 +516,7 @@ function BodyShell({
         source={officialUrl}
         publisher={body.publisher}
         copy={copy}
+        extractionMethod={body._extraction_method}
       />
 
       {/* ── Pattern A: Recommendations summary (Tier 1 only) ─────── */}
@@ -525,9 +526,7 @@ function BodyShell({
 
       {/* ── Pattern E: AI Summary (opt-in via aiSummaryEnabled flag) ── */}
       {aiSummaryEnabled && body.sections.length > 0 ? (
-        <Suspense fallback={null}>
-          <AiSummaryCard guidelineId={guidelineId} body={body} />
-        </Suspense>
+        <AiSummaryCard guidelineId={guidelineId} body={body} />
       ) : null}
 
       {/* ── Content area ─────────────────────────────────────────── */}

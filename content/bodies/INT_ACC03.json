@@ -260,8 +260,8 @@
       }
     ]
   },
-  "_clean_pass": "2.3.0",
-  "_cleaned_at": "2026-05-03T10:27:35Z",
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:00:05Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 38,
@@ -275,7 +275,10 @@
     "garbled_paragraphs_dropped": 0,
     "garbled_sections_dropped": 0,
     "sections_before": 16,
-    "sections_after": 16
+    "sections_after": 16,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 0,
+    "pua_sections_dropped": 0
   },
   "pdf_url": "/static/assets/INT_ACC03/DD61A8520D484BBDBAD925D2437CD231.pdf",
   "section_anchors": [
@@ -405,5 +408,6 @@
     ]
   },
   "_anchor_pass": "2.0.0",
-  "_pages_extracted_actual": 32
+  "_pages_extracted_actual": 32,
+  "_cmap_pua_count": 0
 }

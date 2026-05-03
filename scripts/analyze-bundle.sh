@@ -46,13 +46,13 @@ TOTAL_GZ=0
 TMP=$(mktemp)
 trap 'rm -f "${TMP}"' EXIT
 
-for f in $(find "${DIST}/_expo/static" -type f \( -name "*.js" -o -name "*.css" \) 2>/dev/null); do
+while IFS= read -r -d '' f; do
   raw=$(wc -c < "${f}")
   gz=$(gzip -c "${f}" | wc -c)
   TOTAL_RAW=$((TOTAL_RAW + raw))
   TOTAL_GZ=$((TOTAL_GZ + gz))
   printf '%d\t%d\t%s\n' "${raw}" "${gz}" "${f#${DIST}/}" >> "${TMP}"
-done
+done < <(find "${DIST}/_expo/static" -type f \( -name "*.js" -o -name "*.css" \) -print0 2>/dev/null)
 
 # Format helper (KB/MB)
 human() {
@@ -66,12 +66,13 @@ human() {
 TOP=$(sort -k1 -n -r "${TMP}" | head -20)
 
 # Sample routes (HTML)
-ROUTES=$(find "${DIST}" -maxdepth 3 -name "*.html" -type f 2>/dev/null | head -5)
+# nothing here — routes are read inline below via while-read.
 
 # Write doc
 mkdir -p "$(dirname "${DOC}")"
+NOW=$(date '+%Y-%m-%d %H:%M')
 cat > "${DOC}" <<EOF
-# Bundle Analysis — \$(date '+%Y-%m-%d %H:%M')
+# Bundle Analysis — ${NOW}
 
 스크립트: \`scripts/analyze-bundle.sh\`
 대상: \`mobile/dist/\` (expo export web)
@@ -92,7 +93,7 @@ EOF
 
 i=1
 while IFS=$'\t' read -r raw gz path; do
-  printf '| %d | %s | %s | \`%s\` |\n' "${i}" "$(human ${raw})" "$(human ${gz})" "${path}" >> "${DOC}"
+  echo "| ${i} | $(human ${raw}) | $(human ${gz}) | \`${path}\` |" >> "${DOC}"
   i=$((i+1))
 done <<< "${TOP}"
 
@@ -104,20 +105,25 @@ cat >> "${DOC}" <<EOF
 |---|---|
 EOF
 
-for r in ${ROUTES}; do
+count=0
+while IFS= read -r -d '' r; do
+  if [ "${count}" -ge 5 ]; then break; fi
   size=$(wc -c < "${r}")
   rel="${r#${DIST}/}"
-  printf '| \`%s\` | %s |\n' "${rel}" "$(human ${size})" >> "${DOC}"
-done
+  echo "| \`${rel}\` | $(human ${size}) |" >> "${DOC}"
+  count=$((count+1))
+done < <(find "${DIST}" -maxdepth 3 -name "*.html" -type f -print0 2>/dev/null)
 
 cat >> "${DOC}" <<EOF
 
 ## 비고
 
-- Top 1 chunk = entry bundle. lazy() 분할로 사이즈를 줄일 수 있음.
+- Top 1 chunk = entry bundle.  Metro web 의 lazy() splitting 은 chunk 가
+  ~85 KB 보다 작으면 net regression (load runtime overhead가 chunk 절약을 능가).
+  pdfjs (566 KB) 만 lazy.
 - gzip 압축률 ~80% (texty JS) — 실제 over-the-wire size 는 gzipped 칼럼.
-- pdfjs-dist 는 별도 chunk — \`pdf-*.js\`. PdfViewer 첫 사용 시에만 로드.
-- AlgorithmFlowView / ComparisonView / AiSummaryCard 도 Round 51 부터 별도 chunk.
+- 추가 절감 후보: lucide-react-native icon tree-shake 불완전 → 사용 icon 만
+  import 하면 ~80 KB 가능 (Round 52+).
 
 EOF
 

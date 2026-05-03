@@ -28,6 +28,21 @@ v2.3.0 (Round 50e) — aggressive cleanup + Tier downgrade. 사용자 보고:
     Conservative on downgrade: 50% sections garbled = 본문 전체가 거의
     못 읽는 상태라는 강한 signal. 그 이하는 garbled paragraphs 만 drop.
 
+v2.4.0 (Round 51) — PUA character body-level downgrade (BUG-R51-004).
+    Round 50e 의 paragraph-단위 threshold 만으로는 PUA character 295~1075개
+    포함된 entry (C05, INT_E10, INT_E11, INT_E15, INT_E19, INT_KDIGO01 등)
+    가 그대로 통과하는 문제. pypdf 가 ToUnicode 매핑 실패 시 글리프를
+    PUA range (U+E000–U+F8FF) 로 fallback 하기 때문. 이번 변경:
+
+      a. body 단위 PUA 검사: total PUA >= 200, 또는 PUA/총char >= 0.5%
+         → `_garbled_downgrade=true` + Tier 2 강등
+      b. paragraph 단위 PUA 검사: PUA count > paragraph_length / 5 → drop
+         (보수적: 정상 paragraph 에 우연히 1–2개 PUA 들어간 경우 보호)
+      c. `_cmap_pua_count` 메타 stamp (UI 진단용)
+
+    이 검사는 v2.3.0 의 garbled-section drop 보다 *나중에* 실행되므로,
+    section-drop 으로 이미 50% 강등된 entry 는 다시 강등되지 않음 (idempotent).
+
 v2.0.0 (Round 46) — aggressive paragraph reflow. The Round 45 audit found
     that v1.0.0 left fragmented PDF infographic-style content readable as
     a series of single-word lines (titles split into "KOREA / HYPERTENSION
@@ -98,19 +113,25 @@ def _load_official_urls() -> dict[str, str]:
 
 _OFFICIAL_URLS = _load_official_urls()
 
-# Round 49 — glyph-quality helper. Round 50e 에 임계값 강화.
+# Round 49 — glyph-quality helper. Round 50e 에 임계값 강화. Round 51 에 PUA 추가.
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 from glyph_quality import (  # noqa: E402
     garbled_ratio,
     clean_garbled,
     section_garbled_ratio,
     body_garbled_ratio,
+    body_pua_count,
+    paragraph_pua_too_dense,
+    pua_count,
+    should_downgrade_body_pua,
     GARBLED_PARAGRAPH_DROP_THRESHOLD,
     GARBLED_SECTION_DROP_THRESHOLD,
     GARBLED_BODY_DOWNGRADE_THRESHOLD,
+    PUA_DOWNGRADE_ABSOLUTE,
+    PUA_DOWNGRADE_FRACTION,
 )
 
-CLEAN_PASS = "2.3.0"
+CLEAN_PASS = "2.4.0"
 MAX_SECTION_CHARS = 8000
 
 SHORT_LINE_THRESHOLD = 30
@@ -532,14 +553,34 @@ def detect_boilerplate(sections: list[dict]) -> set[str]:
 
 
 def _strip_garbled_glyphs(line: str, stats: dict) -> str | None:
-    """Round 49 — line-level garble filter.
+    """Round 49 — line-level garble filter. Round 51 — adds PUA check.
 
-    Returns None if the line should be dropped entirely (>50% bad glyphs).
-    Otherwise returns the line with bad glyphs replaced by spaces and
-    multi-spaces collapsed.
+    Returns None if the line should be dropped entirely (>50% bad glyphs,
+    or PUA count > line_length / 5). Otherwise returns the line with bad
+    glyphs replaced by spaces and multi-spaces collapsed.
     """
+    # Round 51 — paragraph_pua_too_dense (length / 5) drop. This catches
+    # CMap-failure lines that have PUA glyphs but no other "bad-range"
+    # garble (e.g. 100 char line with 25 PUA). Conservative: only drops
+    # when PUA density is heavy.
+    if paragraph_pua_too_dense(line):
+        stats["garbled_lines_dropped"] = stats.get("garbled_lines_dropped", 0) + 1
+        stats["pua_lines_dropped"] = stats.get("pua_lines_dropped", 0) + 1
+        return None
     ratio = garbled_ratio(line)
     if ratio == 0.0:
+        # Still might have a few PUA characters — strip them.
+        if pua_count(line) > 0:
+            cleaned = "".join(c if not (0xE000 <= ord(c) <= 0xF8FF) else " " for c in line)
+            cleaned = re.sub(r"\s+", " ", cleaned).strip()
+            if cleaned and cleaned != line:
+                stats["pua_chars_stripped"] = stats.get("pua_chars_stripped", 0) + (
+                    len(line) - len(cleaned)
+                )
+                return cleaned
+            elif not cleaned:
+                stats["garbled_lines_dropped"] = stats.get("garbled_lines_dropped", 0) + 1
+                return None
         return line
     if ratio > GARBLED_PARAGRAPH_DROP_THRESHOLD:
         stats["garbled_lines_dropped"] = stats.get("garbled_lines_dropped", 0) + 1
@@ -548,6 +589,10 @@ def _strip_garbled_glyphs(line: str, stats: dict) -> str | None:
     if not cleaned:
         stats["garbled_lines_dropped"] = stats.get("garbled_lines_dropped", 0) + 1
         return None
+    # Strip residual PUA chars (clean_garbled doesn't drop those by default).
+    if pua_count(cleaned) > 0:
+        cleaned = "".join(c if not (0xE000 <= ord(c) <= 0xF8FF) else " " for c in cleaned)
+        cleaned = re.sub(r"\s+", " ", cleaned).strip()
     stats["garbled_lines_cleaned"] = stats.get("garbled_lines_cleaned", 0) + 1
     return cleaned
 
@@ -693,6 +738,10 @@ def clean_sections(sections: list[dict]) -> tuple[list[dict], dict]:
         "garbled_sections_dropped": 0,
         "sections_before": len(sections),
         "sections_after": 0,
+        # Round 51 — PUA stats
+        "pua_lines_dropped": 0,
+        "pua_chars_stripped": 0,
+        "pua_sections_dropped": 0,
     }
 
     for s in sections:
@@ -705,6 +754,8 @@ def clean_sections(sections: list[dict]) -> tuple[list[dict], dict]:
     # Round 50e — pre-screen: any section whose RAW paragraphs are ≥30%
     # garbled gets dropped wholesale before reflow runs. We log the heading
     # to `_skipped_sections` so the downstream stats / UI can show it.
+    # Round 51 — also pre-screen sections with PUA density >= 1% of chars
+    # OR PUA count >= 100 in a single section (heavy CMap failure).
     skipped_sections: list[dict] = []
     pre_screened: list[dict] = []
     for s in sections:
@@ -720,6 +771,22 @@ def clean_sections(sections: list[dict]) -> tuple[list[dict], dict]:
                 })
                 stats["garbled_sections_dropped"] += 1
                 continue
+            # Round 51: section-level PUA pre-screen.
+            sec_pua = sum(pua_count(p) for p in ps)
+            sec_chars = sum(len(p) for p in ps)
+            if sec_chars > 0:
+                sec_pua_frac = sec_pua / sec_chars
+                if sec_pua >= 100 or sec_pua_frac >= 0.01:
+                    skipped_sections.append({
+                        "heading": (s.get("heading") or "본문")[:80],
+                        "pua_count": sec_pua,
+                        "pua_fraction": round(sec_pua_frac, 5),
+                        "paragraph_count": len(ps),
+                        "_skipped_section": "pua",
+                    })
+                    stats["garbled_sections_dropped"] += 1
+                    stats["pua_sections_dropped"] = stats.get("pua_sections_dropped", 0) + 1
+                    continue
         pre_screened.append(s)
 
     cleaned: list[dict] = []
@@ -802,6 +869,7 @@ def process_file(path: Path, force: bool = False, dry_run: bool = False) -> dict
     # coherently — flip to Tier 2 iframe-embed so users see the official
     # PDF/page instead of a Frankenstein extract.
     downgraded = False
+    downgrade_reason: str | None = None
     sections_before = stats.get("sections_before", 0)
     sections_dropped = stats.get("garbled_sections_dropped", 0)
     body_garble = (
@@ -810,19 +878,45 @@ def process_file(path: Path, force: bool = False, dry_run: bool = False) -> dict
     if (
         sections_before > 0
         and body_garble >= GARBLED_BODY_DOWNGRADE_THRESHOLD
-        and doc.get("tier") != 2
     ):
+        downgrade_reason = (
+            f"{sections_dropped}/{sections_before} sections garbled "
+            f"({body_garble*100:.0f}%) — flipped to Tier 2 iframe view."
+        )
+        downgraded = True
+
+    # Round 51 — PUA body-level downgrade. Independent signal: even if section
+    # drop didn't trigger, an entry with hundreds of residual PUA chars in its
+    # cleaned body is unreadable. Compute on the original raw sections so the
+    # decision survives section reflow that may have stripped PUA inline.
+    raw_for_pua = (doc.get("_raw") or {}).get("sections") or sections
+    pua_trigger, pua_total, pua_frac = should_downgrade_body_pua(raw_for_pua)
+    # Stamp the diagnostic counter on every body so the audit can see it.
+    doc["_cmap_pua_count"] = pua_total
+    if pua_total > 0:
+        stats["body_pua_count"] = pua_total
+        stats["body_pua_fraction"] = round(pua_frac, 5)
+    if pua_trigger and not downgraded:
+        downgrade_reason = (
+            f"PUA chars {pua_total} ({pua_frac*100:.2f}%) >= "
+            f"threshold {PUA_DOWNGRADE_ABSOLUTE} or {PUA_DOWNGRADE_FRACTION*100:.1f}% "
+            f"— Round 51 body PUA downgrade."
+        )
+        downgraded = True
+
+    if downgraded and doc.get("tier") != 2:
         official_url = _OFFICIAL_URLS.get(path.stem) or doc.get("embed_url")
         if official_url:
             doc["tier"] = 2
             doc["is_embed"] = True
             doc["embed_url"] = official_url
             doc["_garbled_downgrade"] = True
-            doc["_garbled_downgrade_reason"] = (
-                f"{sections_dropped}/{sections_before} sections garbled "
-                f"({body_garble*100:.0f}%) — flipped to Tier 2 iframe view."
-            )
-            downgraded = True
+            doc["_garbled_downgrade_reason"] = downgrade_reason
+        else:
+            # No official_url — still mark the flag so UI can show the
+            # GarbledDowngradeNotice even without iframe fallback.
+            doc["_garbled_downgrade"] = True
+            doc["_garbled_downgrade_reason"] = downgrade_reason
 
     if not dry_run:
         path.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -833,6 +927,8 @@ def process_file(path: Path, force: bool = False, dry_run: bool = False) -> dict
         "section_count": len(cleaned),
         "downgraded": downgraded,
         "body_garble_ratio": round(body_garble, 3),
+        "body_pua_count": pua_total,
+        "body_pua_fraction": round(pua_frac, 5),
     }
 
 
@@ -912,6 +1008,21 @@ def main() -> int:
         print(f"  Tier 1→2 강등 (본문):       {len(downgraded_entries)}")
         if downgraded_entries:
             print(f"    Downgraded IDs: {', '.join(r['id'] for r in downgraded_entries)}")
+        # Round 51 — PUA stats
+        total_pua_lines = sum(r.get("pua_lines_dropped", 0) for r in cleaned)
+        total_pua_chars = sum(r.get("pua_chars_stripped", 0) for r in cleaned)
+        total_pua_secs = sum(r.get("pua_sections_dropped", 0) for r in cleaned)
+        pua_entries = [r for r in cleaned if (r.get("body_pua_count") or 0) > 0]
+        pua_heavy = [r for r in pua_entries if (r.get("body_pua_count") or 0) >= PUA_DOWNGRADE_ABSOLUTE]
+        print(f"  PUA 라인 drop:             {total_pua_lines}")
+        print(f"  PUA 문자 strip:            {total_pua_chars}")
+        print(f"  PUA 섹션 drop:             {total_pua_secs}")
+        print(f"  PUA char count >= {PUA_DOWNGRADE_ABSOLUTE}: {len(pua_heavy)} entries")
+        if pua_heavy:
+            heavy_ids = ", ".join(
+                f"{r['id']}({r.get('body_pua_count')})" for r in pua_heavy[:15]
+            )
+            print(f"    Heavy PUA IDs: {heavy_ids}")
 
     if args.sample > 0:
         # Prefer the user-requested sample IDs if available, else first N.

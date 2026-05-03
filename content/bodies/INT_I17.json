@@ -199,8 +199,8 @@
       }
     ]
   },
-  "_clean_pass": "2.3.0",
-  "_cleaned_at": "2026-05-03T10:27:38Z",
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:00:09Z",
   "_clean_stats": {
     "hyphens_joined": 11,
     "boilerplate_stripped": 229,
@@ -214,7 +214,10 @@
     "garbled_paragraphs_dropped": 0,
     "garbled_sections_dropped": 0,
     "sections_before": 11,
-    "sections_after": 7
+    "sections_after": 7,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 0,
+    "pua_sections_dropped": 0
   },
   "pdf_url": "/static/assets/INT_I17/idsa-covid-19-gl-tx-and-mgmt---tables-and-figures.pdf",
   "section_anchors": [
@@ -282,5 +285,6 @@
   "_audit_reason": "양쪽 다 IDSA COVID-19 부속자료. 현재=tables-and-figures Version 11.0.0 (누적 마스터 부속). 추천=mild-to-moderate antiviral 단일 질문 supplementary. 현재 v11.0.0이 더 종합적이라 유지. 본문 자체는 별도 issue (실제 narrative guideline은 manifest 미수록). content-curator 후속 검토 필요",
   "_re_ingested_at": "2026-05-03-medium-pass",
   "_anchor_pass": "2.0.0",
-  "_pages_extracted_actual": 103
+  "_pages_extracted_actual": 103,
+  "_cmap_pua_count": 0
 }

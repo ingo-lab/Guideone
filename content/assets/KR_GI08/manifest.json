@@ -7,6 +7,19 @@
   "leaf_pages_resolved": 1,
   "items": [
     {
+      "url": "https://www.irjournal.org/upload/pdf/ir-2022-00007.pdf",
+      "text": "Korean Association for the Study of Intestinal Diseases (KASID) clinical practice guidelines for the management of UC with biologics and small molecules",
+      "category": "pdf",
+      "downloaded": true,
+      "from_subpage": null,
+      "from_leaf": false,
+      "filename": "ir-2022-00007.pdf",
+      "size_bytes": 952349,
+      "status": "downloaded",
+      "_round": "51",
+      "_canonical_cpg": true
+    },
+    {
       "url": "https://www.irjournal.org/upload/media/ir-2022-00007-Supplementary-Table-1.pdf",
       "text": "ir-2022-00007-Supplementary-Table-1.pdf",
       "category": "pdf",

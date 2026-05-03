@@ -88,8 +88,8 @@
       }
     ]
   },
-  "_clean_pass": "2.3.0",
-  "_cleaned_at": "2026-05-03T10:27:40Z",
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:00:11Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 0,
@@ -104,6 +104,9 @@
     "garbled_sections_dropped": 5,
     "sections_before": 7,
     "sections_after": 2,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 0,
+    "pua_sections_dropped": 0,
     "skipped_sections_meta": [
       {
         "heading": "본문",
@@ -179,5 +182,6 @@
   "_garbled_downgrade": true,
   "_garbled_downgrade_reason": "5/7 sections garbled (71%) — flipped to Tier 2 iframe view.",
   "_anchor_pass": "2.0.0",
-  "_pages_extracted_actual": 124
+  "_pages_extracted_actual": 124,
+  "_cmap_pua_count": 0
 }

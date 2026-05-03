@@ -380,9 +380,64 @@ def process_body(
             stats["status"] = "heuristic"
             stats["anchor_count"] = len(new_anchors)
         else:
+            # No outline; existing anchors are valid. But still allow injected
+            # manual overrides (Round 51b — for PDFs whose body parser failed,
+            # e.g. C01 CMap corruption). Start from existing anchors.
+            new_anchors = list(body.get("section_anchors", []) or [])
+            used_source = "kept"
             stats["status"] = "kept"
-            stats["reason"] = "no outline; existing anchors valid"
-            return stats
+
+    # Round 51b — apply manual `inject:true` overrides. Used when body
+    # parser produced unusable section headings (e.g. CMap-corrupted PDFs)
+    # but a curator wrote out the real TOC by hand. Behavior:
+    #   - If heading already exists in new_anchors → REPLACE that entry's
+    #     page+level+source (manual wins over heuristic).
+    #   - Else → append.
+    inject_overrides = [
+        o for o in overrides_index.get(guideline_id, [])
+        if o.get("inject") is True
+    ]
+    if inject_overrides and new_anchors is not None:
+        def _key(s: str) -> str:
+            return re.sub(r"\s+", " ", (s or "").strip()).lower()
+        existing_idx: dict[str, int] = {}
+        for i, a in enumerate(new_anchors):
+            existing_idx[_key(a.get("heading", ""))] = i
+        replaced = 0
+        appended = 0
+        for o in inject_overrides:
+            heading = (o.get("heading") or "").strip()
+            page = o.get("page")
+            if not heading or not isinstance(page, int) or page < 1:
+                continue
+            entry = {
+                "heading": heading,
+                "page": min(page, total_pages) if total_pages else page,
+                "source": "manual",
+                "level": int(o.get("level", 2)) if isinstance(o.get("level"), int) else 2,
+            }
+            k = _key(heading)
+            if k in existing_idx:
+                new_anchors[existing_idx[k]] = entry
+                replaced += 1
+            else:
+                new_anchors.append(entry)
+                existing_idx[k] = len(new_anchors) - 1
+                appended += 1
+        total_applied = replaced + appended
+        if total_applied:
+            # Sort by page asc, then by level asc within same page
+            new_anchors.sort(key=lambda a: (a.get("page", 0), a.get("level", 2)))
+            stats["injected"] = total_applied
+            stats["anchor_count"] = len(new_anchors)
+            # Promote `kept` → `manual` so callers see the change
+            if stats["status"] == "kept":
+                stats["status"] = "manual"
+
+    # If status is still 'kept' (no outline + not stale + no inject), bail.
+    if stats["status"] == "kept":
+        stats["reason"] = "no outline; existing anchors valid"
+        return stats
 
     # Write back
     body["section_anchors"] = new_anchors
@@ -442,7 +497,7 @@ def main() -> None:
     overrides_index = load_overrides()
 
     print(f"Processing {len(targets)} body files…")
-    counts: dict[str, int] = {"pdf-outline": 0, "heuristic": 0, "kept": 0, "noop": 0, "skip": 0}
+    counts: dict[str, int] = {"pdf-outline": 0, "heuristic": 0, "manual": 0, "kept": 0, "noop": 0, "skip": 0}
     detail: list[dict[str, Any]] = []
 
     for body_path in targets:
@@ -459,10 +514,13 @@ def main() -> None:
             stats = {"id": gid, "status": "skip", "reason": f"exception: {e}"}
         counts[stats["status"]] = counts.get(stats["status"], 0) + 1
         detail.append(stats)
-        if args.verbose or stats["status"] in ("pdf-outline", "heuristic"):
+        if args.verbose or stats["status"] in ("pdf-outline", "heuristic", "manual"):
             line = f"  {gid}: {stats['status']}"
             if "anchor_count" in stats:
-                line += f" ({stats['anchor_count']} anchors)"
+                line += f" ({stats['anchor_count']} anchors"
+                if stats.get("injected"):
+                    line += f", {stats['injected']} injected"
+                line += ")"
             if stats.get("reason"):
                 line += f" — {stats['reason']}"
             print(line)

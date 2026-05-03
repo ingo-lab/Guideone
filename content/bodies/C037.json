@@ -403,8 +403,8 @@
       }
     ]
   },
-  "_clean_pass": "2.3.0",
-  "_cleaned_at": "2026-05-03T10:27:34Z",
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:00:04Z",
   "_clean_stats": {
     "hyphens_joined": 4,
     "boilerplate_stripped": 15,
@@ -418,7 +418,10 @@
     "garbled_paragraphs_dropped": 0,
     "garbled_sections_dropped": 0,
     "sections_before": 27,
-    "sections_after": 27
+    "sections_after": 27,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 0,
+    "pua_sections_dropped": 0
   },
   "tier": 1,
   "is_embed": false,
@@ -777,5 +780,6 @@
     ]
   },
   "_anchor_pass": "2.0.0",
-  "_pages_extracted_actual": 63
+  "_pages_extracted_actual": 63,
+  "_cmap_pua_count": 0
 }

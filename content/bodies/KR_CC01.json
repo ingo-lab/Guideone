@@ -187,8 +187,8 @@
       }
     ]
   },
-  "_clean_pass": "2.3.0",
-  "_cleaned_at": "2026-05-03T10:27:39Z",
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:00:10Z",
   "_clean_stats": {
     "hyphens_joined": 116,
     "boilerplate_stripped": 12,
@@ -202,7 +202,10 @@
     "garbled_paragraphs_dropped": 0,
     "garbled_sections_dropped": 0,
     "sections_before": 10,
-    "sections_after": 10
+    "sections_after": 10,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 0,
+    "pua_sections_dropped": 0
   },
   "pdf_url": "/static/assets/KR_CC01/acc-2019-00514.pdf",
   "section_anchors": [
@@ -292,5 +295,6 @@
     ]
   },
   "_anchor_pass": "2.0.0",
-  "_pages_extracted_actual": 13
+  "_pages_extracted_actual": 13,
+  "_cmap_pua_count": 0
 }

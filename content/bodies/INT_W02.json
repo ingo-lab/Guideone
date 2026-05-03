@@ -32,8 +32,8 @@
         "3.2 Pre-exposure prophylaxis for preventing the acquisition of HIV\n3.2.1 Oral pre-exposure prophylaxis for preventing the acquisition\nof HIV Oral pre-exposure prophylaxis (PrEP) containing TDF should be\noffered as an additional prevention choice for people at substantial risk\nof HIV infectiona as part of combination HIV prevention approaches\n(strong recommendation, high-certainty evidence).",
         "a See Box 3.2 for reflections on the definition of substantial risk of HIV\ninfection.",
         "Page xxxviii, lines 35–43",
-        "Delete: Good practice statement\nHIV programmes should:  provide people-centred care that is focused and organized around the\nhealth needs, preferences and expectations of people and\ncommunities, upholding individual dignity and respect, especially\nfor vulnerable populations, and engage and support people and\nfamilies to play an active role in their own care by informed\ndecision-making;  offer safe, acceptable and appropriate clinical and non-clinical\nservices in a timely fashion, aiming to reduce morbidity and\nmortality associated with HIV infection and to improve health\noutcomes and quality of life in general; and\n promote the efficient and effective use of resources.",
-        "Insert: Good practice statement\nHIV programmes should:  provide people-centred care that is focused and organized around the\nhealth needs, preferences and expectations of people and\ncommunities, upholding individual dignity and respect, especially\nfor vulnerable populations;  engage and support people and families to play an active role in their\nown care by informed decision-making;\n offer safe, acceptable and appropriate clinical and non-clinical\nservices in a timely fashion, aiming to reduce morbidity and\nmortality associated with HIV infection and to improve health\noutcomes and quality of life in general; and\n promote the efficient and effective use of resources.",
+        "Delete: Good practice statement\nHIV programmes should: provide people-centred care that is focused and organized around the\nhealth needs, preferences and expectations of people and\ncommunities, upholding individual dignity and respect, especially\nfor vulnerable populations, and engage and support people and\nfamilies to play an active role in their own care by informed\ndecision-making; offer safe, acceptable and appropriate clinical and non-clinical\nservices in a timely fashion, aiming to reduce morbidity and\nmortality associated with HIV infection and to improve health\noutcomes and quality of life in general; and\npromote the efficient and effective use of resources.",
+        "Insert: Good practice statement\nHIV programmes should: provide people-centred care that is focused and organized around the\nhealth needs, preferences and expectations of people and\ncommunities, upholding individual dignity and respect, especially\nfor vulnerable populations; engage and support people and families to play an active role in their\nown care by informed decision-making;\noffer safe, acceptable and appropriate clinical and non-clinical\nservices in a timely fashion, aiming to reduce morbidity and\nmortality associated with HIV infection and to improve health\noutcomes and quality of life in general; and\npromote the efficient and effective use of resources.",
         "Good practice statement Health-care workers should receive appropriate recurrent training and\nsensitization to ensure that they have the skills and understanding to\nprovide services for adults and adolescents from key populations based\non all persons’ right to health, confidentiality and non-discrimination.",
         "Page 11, line 1",
         "Delete: Fig. 2.1 Addressing critical enablers for HIV testing services\nprogrammes",
@@ -90,8 +90,8 @@
       }
     ]
   },
-  "_clean_pass": "2.3.0",
-  "_cleaned_at": "2026-05-03T10:27:39Z",
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:00:10Z",
   "_clean_stats": {
     "hyphens_joined": 2,
     "boilerplate_stripped": 0,
@@ -99,13 +99,18 @@
     "paragraphs_before": 31,
     "paragraphs_after": 31,
     "chars_before": 7947,
-    "chars_after": 7943,
+    "chars_after": 7929,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
     "garbled_paragraphs_dropped": 0,
     "garbled_sections_dropped": 0,
     "sections_before": 1,
-    "sections_after": 1
+    "sections_after": 1,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 14,
+    "pua_sections_dropped": 0,
+    "body_pua_count": 7,
+    "body_pua_fraction": 0.00088
   },
   "pdf_url": "/static/assets/INT_W02/9789240031593_corrigenda_final_rev_7dec2021.pdf",
   "section_anchors": [
@@ -198,5 +203,6 @@
     ]
   },
   "_anchor_pass": "2.0.0",
-  "_pages_extracted_actual": 11
+  "_pages_extracted_actual": 11,
+  "_cmap_pua_count": 7
 }

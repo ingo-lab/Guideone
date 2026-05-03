@@ -228,6 +228,102 @@ def body_garbled_ratio(sections: list[dict]) -> float:
     return bad / counted
 
 
+# ---------------------------------------------------------------------------
+# Round 51 — PUA (Private Use Area) detection
+# ---------------------------------------------------------------------------
+#
+# pypdf 의 ToUnicode CMap 매핑 실패 시 글리프가 PUA range (U+E000–U+F8FF +
+# Supplementary Private Use Area-A/B) 로 fallback. C05(295), INT_E10(1075),
+# INT_E19(726) 같은 entry 의 본문에 그대로 노출되어 텍스트 모드에서
+# 읽을 수 없는 상태. 단순 paragraph-단위 threshold 만으로는 못 잡음
+# (전체 paragraph 안에서 PUA 비율이 10% 미만이라도 절대량은 매우 많을 수
+# 있음 → 사용자 시야에 195개 정도 깔린 ◌, ⌧, U+F0xx 가 보임).
+#
+# Threshold (BUG-R51-004):
+#   - PUA_DOWNGRADE_ABSOLUTE     = 200    (절대량)
+#   - PUA_DOWNGRADE_FRACTION     = 0.005  (총 char 의 0.5%)
+#   - 둘 중 하나라도 만족하면 본문 다운그레이드 후보.
+
+PUA_DOWNGRADE_ABSOLUTE = 200
+PUA_DOWNGRADE_FRACTION = 0.005
+
+# PUA ranges (BMP + supplementary planes A and B)
+_PUA_RANGES: tuple[tuple[int, int], ...] = (
+    (0xE000, 0xF8FF),    # BMP private use area
+    (0xF0000, 0xFFFFD),  # Supplementary Private Use Area-A
+    (0x100000, 0x10FFFD),  # Supplementary Private Use Area-B
+)
+
+
+def is_pua_char(ch: str) -> bool:
+    """Return True if the character lives in a Private Use Area range."""
+    if not ch:
+        return False
+    o = ord(ch)
+    for lo, hi in _PUA_RANGES:
+        if lo <= o <= hi:
+            return True
+    return False
+
+
+def pua_count(text: str) -> int:
+    """Count PUA characters in text. Used for body-level downgrade signal."""
+    if not text:
+        return 0
+    return sum(1 for c in text if is_pua_char(c))
+
+
+def body_pua_count(sections: list[dict]) -> tuple[int, int]:
+    """Return (total_pua, total_chars) across all paragraphs in body.
+
+    Whitespace included in total_chars to reflect what user sees on screen.
+    """
+    total_pua = 0
+    total_chars = 0
+    for s in sections:
+        ps = s.get("paragraphs") or []
+        for p in ps:
+            total_pua += pua_count(p)
+            total_chars += len(p)
+    return total_pua, total_chars
+
+
+def should_downgrade_body_pua(
+    sections: list[dict],
+    abs_threshold: int = PUA_DOWNGRADE_ABSOLUTE,
+    frac_threshold: float = PUA_DOWNGRADE_FRACTION,
+) -> tuple[bool, int, float]:
+    """Round 51 — body-level PUA downgrade decision.
+
+    Returns (should_downgrade, total_pua_count, fraction_of_chars).
+    Trigger if either:
+      - Absolute count >= abs_threshold (default 200), OR
+      - Fraction of total chars >= frac_threshold (default 0.5%)
+    """
+    total_pua, total_chars = body_pua_count(sections)
+    fraction = (total_pua / total_chars) if total_chars > 0 else 0.0
+    triggered = (total_pua >= abs_threshold) or (fraction >= frac_threshold)
+    return triggered, total_pua, fraction
+
+
+def paragraph_pua_too_dense(text: str, length_divisor: int = 5) -> bool:
+    """Round 51 — paragraph-level PUA drop check.
+
+    Conservative: only drop if PUA count exceeds paragraph_length / length_divisor.
+    A 100-char paragraph with 25+ PUA chars triggers (heavy contamination), but
+    a 100-char paragraph with 5 PUA chars passes (likely incidental).
+    """
+    if not text:
+        return False
+    n = len(text)
+    if n == 0:
+        return False
+    cnt = pua_count(text)
+    if cnt == 0:
+        return False
+    return cnt > (n / length_divisor)
+
+
 __all__ = [
     "USER_REPORTED_BAD",
     "is_bad_glyph",
@@ -237,8 +333,15 @@ __all__ = [
     "should_drop",
     "section_garbled_ratio",
     "body_garbled_ratio",
+    "is_pua_char",
+    "pua_count",
+    "body_pua_count",
+    "should_downgrade_body_pua",
+    "paragraph_pua_too_dense",
     "GARBLED_DROP_THRESHOLD",
     "GARBLED_PARAGRAPH_DROP_THRESHOLD",
     "GARBLED_SECTION_DROP_THRESHOLD",
     "GARBLED_BODY_DOWNGRADE_THRESHOLD",
+    "PUA_DOWNGRADE_ABSOLUTE",
+    "PUA_DOWNGRADE_FRACTION",
 ]

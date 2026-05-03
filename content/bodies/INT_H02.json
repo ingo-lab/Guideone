@@ -1,9 +1,9 @@
 {
   "_status": "ingested-pdf",
   "_comment": "Round 24 — pypdf 자동 추출. 헤딩 휴리스틱이 학회별로 정확도 다름. (Round 46: clean-bodies v2.0.0 적용됨)",
-  "_generated_at": "2026-05-03",
-  "_source_pdf": "2023_preventing-23-12-_1_.pdf",
-  "_source_pdf_bytes": 977719,
+  "_generated_at": "2026-05-04",
+  "_source_pdf": "ash-teaching-slide-setvteprophylaxismedpdffinal71923.pdf",
+  "_source_pdf_bytes": 3474443,
   "_pages_extracted": 200,
   "title_ko": "2018 ASH VTE 예방 (내과 입원)",
   "title_en": "2018 ASH VTE Prophylaxis (medical)",
@@ -14,22 +14,65 @@
       "heading": "본문",
       "level": 2,
       "paragraphs": [
-        "Patient Version hematology.org/VTEguidelines\nIf you are at risk of a blood clot, your health care provider may prescribe treatment to prevent the clot. The treatment will\ndepend on how high your risk of a blood clot is. It may also depend on other things such as whether you are in hospital, living\nin a long term care facility (nursing home), or taking a long trip.\nWhen you cut yourself, like a cut on your hand or arm, blood clots can be good. They stop the bleeding.\nWhen a blood clot forms inside the body, it can sometimes block a blood vessel, such as a vein or artery. If blocked, blood\nmay not be able to ﬂow and organs could be damaged.\n• are over 60 years of age\n• are obese\n• are pregnant (or recently gave birth)\n• take birth control pills\n• take hormone replacement therapy\n• have cancer\n• had surgery recently\n• are in hospital and lying in bed\n• had a blood clot before\n• have a medical condition, such as high cholesterol, high blood pressure, diabetes,\n• chronic inﬂammatory disease\n• was in hospital or in nursing care facility in last 90 days\n• sit most of the day\n• had a minor injury\n• are ill\n• have an infection What are blood clots?\nWhat are blood clots? Preventing a blood clot\nThe information in this pamphlet is for adults, who are\nnot pregnant and have not had a blood clot before."
+        "Prophylaxis for Hospitalized and Non-Hospitalized\nMedical Patients An Educational Slide Set\nAmerican Society of Hematology 2018 Guidelines\nfor Management of Venous Thromboembolism\nSlide set authors: Eric Tseng MD MScCH, University of Toronto\nMary Cushman MD MSc, University of Vermont\nAmerican Society of Hematology 2018 guidelines for\nmanagement of venous thromboembolism: prophylaxis\nfor hospitalized and non-hospitalized medical patients\nHolger J. Schünemann, Mary Cushman, Allison E. Burnett, Susan R. Kahn,\nJan Beyer-Westendorf, Frederick A. Spencer, Suely M. Rezende, Neil A.\nZakai, Kenneth A. Bauer, Francesco Dentali, Jill Lansing, Sara Balduzzi,\nAndrea Darzi, Gian Paolo Morgano, Ignacio Neumann, Robby Nieuwlaat,\nJuan J. Yepes-Nuñez, Yuan Zhang, and Wojtek Wiercioch",
+        "ASH Clinical Practice Guidelines on VTE\n1. Prevention of VTE in Surgical Hospitalized Patients\n2. Prophylaxis in Hospitalized and Non-Hospitalized Medical Patients"
       ]
     },
     {
-      "heading": "NO RISK",
+      "heading": "Treatment of Acute VTE (DVT and PE)",
       "level": 2,
       "paragraphs": [
-        "How can blood clots be prevented?\nNone of the above You can discuss your risks of having a blood clot with your\nhealth care providers. You and your providers can make a\nplan about how to prevent a blood clot. The plan will\ndepend on your risks, your health and what you are\ndoing. They may prescribe medications or suggest other\nways to prevent a blood clot. If you have symptoms of a blood clot including\nswelling, pain, tenderness, or redness of the legs or\narms; diﬃculty breathing, chest pain or discomfort;\ncontact your doctor right away.\nhematology.org/VTEguidelines Preventing a blood clot\nYour health care provider may tell you to wear graduated\ncompression stockings or take a blood thinner, called low\nmolecular weight heparin. If it’s not possible to wear the stockings or take a blood\nthinner, your doctor may tell you to take aspirin.\nYour health care provider may tell you that you do not have\nto wear compression stockings or take blood thinners.\nYour health care provider may tell you that you do not have\nto take blood thinners. Your health care provider may prescribe diﬀerent treatments while you are in hospital to prevent a blood clot.\nWhen you go home, your doctor will not prescribe a blood\nthinner to you. Taking a long trip (more than 4 hours long)\nReceiving health care and living at home\nIf you are at higher risk of a blood clot\nIf you are at low risk of a blood clot\nIf you have no risk of a blood clot\nRECOMMENDATION 18 AND 19 RECOMMENDATION 16 RECOMMENDATION 17\nBeneﬁts: 0 to 20 fewer people out of 10 000 may\nhave a blood clot if they wear compression\nstockings. Harms:\nThere may be no serious harms when\nwearing compression stockings Compression stockings\nare special knee-high (or thigh-high) socks that keep blood from “getting\nstuck” in your legs. The stockings\nput pressure near your ankle and less\npressure higher up your leg. This helps the blood in\nyour leg move up to your heart.\ni\nRECOMMENDATION 13 AND 14\nGoing home after being in hospital for\na severe illness Blood thinners\ndo not actually thin your blood. They\nincrease the time it takes for your blood to clot.\nSome blood thinners\nare given by needle. Heparin is\na blood thinner given by needle. There are two types:\n• standard or unfractionated heparin (UFH)\n• low molecular weight heparin (LMWH) - dalteparin (Fragmin) or enoxaparin (Lovenox) or tinzaparin or nadroparin.\nYou can only have UFH in hospital. But you can give\nyourself LMWH or get it at the doctor’s oﬃce.\nSome blood thinners\nare taken as a pill:\n• direct oral anticoagulants (DOACs), such as apixaban (Eliquis), dabigatran (Pradaxa), edoxaban (Lixiana or Savaysa), or rivaroxaban (Xarelto) pills\n• Vitamin K antagonists (VKA) - warfarin (Coumadin)\npills\n• antiplatelets - aspirin pills or liquid.\ni Beneﬁts: If people take blood thinners at home after\nbeing in hospital, there may be a very small number\nof people who would beneﬁt: 2 to 5 fewer people out\nof 1000 would have a blood clot.\nHarms: If people take blood thinners at home after\nbeing in hospital, there may be more harms: 4 to 13\nmore people per 1000 may have a major bleed and\nneed to go back to hospital. Beneﬁts: If people take blood thinners at home, there\nmay not be more beneﬁts Harms: If people take blood thinners at home, there\nmay be more people who have a major bleed and\nneed to go to hospital – 4 to 13 more people per\n1000. There may be more harms, such as bleeding, if you take a\nblood thinner to prevent a clot. Your health care provider\nmay not prescribe a blood thinner for you.\nThere may be more harms, such as bleeding, if you take a\nblood thinner to prevent a clot. Your health care provider\nmay not prescribe a blood thinner for you.\nTo understand the diﬀerent reasons to take a blood thinner to prevent\na blood clot, you can speak to your health care provider about\n• your risk of having a blood clot\n• the pros and cons of taking a blood thinner or wearing compression stockings\n• whether you want to take blood thinners or wear compression stockings\n• how often you have to take blood thinners or if you need help putting on the\nstockings\n• how often you need blood tests to check how well your blood thinner is\nworking\n• how much it costs\n• what support is available for you and your family\n• where to ﬁnd more information Date: 21 December 2021 Preventing a blood clot hematology.org/VTEguidelines Blood thinners do not actually thin your blood. They increase the time it takes for your blood to clot.\nSome blood thinners\nare given by needle. Heparin is\na blood thinner given by needle. There are two types:\n• standard or unfractionated heparin (UFH)\n• low molecular weight heparin (LMWH) - dalteparin (Fragmin) or enoxaparin (Lovenox) or tinzaparin or nadroparin.\nYou can only have UFH in hospital. But you can give\nyourself LMWH or get it at the doctor’s oﬃce.\nSome blood thinners\nare taken as a pill:\n• direct oral anticoagulants (DOACs), such as apixaban (Eliquis), dabigatran (Pradaxa), edoxaban (Lixiana or Savaysa), or rivaroxaban (Xarelto) pills\n• Vitamin K antagonists (VKA) - warfarin (Coumadin)\npills\n• antiplatelets - aspirin pills or liquid.\ni Living in a nursing home\nHave a long-lasting medical condition\nRECOMMENDATION 15\nRECOMMENDATION 15\n(such as high cholesterol, high blood pressure,\ndiabetes, or chronic inﬂammatory disease)"
+        "5. Prevention and Treatment of VTE in Patients with Cancer\n6. Heparin-Induced Thrombocytopenia (HIT)"
       ]
     },
     {
-      "heading": "SPEAKING WITH YOUR HEALTH CARE PROVIDER",
+      "heading": "Pediatric VTE",
       "level": 2,
       "paragraphs": [
-        "American Society of Hematology 2018 guidelines for management of venous thromboembolism:\nprophylaxis for hospitalized and non-hospitalized medical patients\nLink to the guidelines: Holger J. Schünemann, Mary Cushman, Allison E. Burnett, Susan R. Kahn, Jan Beyer-Westendorf, Frederick A. Spencer, Suely M. Rezende,\nNeil A. Zakai, Kenneth A. Bauer, Francesco Dentali, Jill Lansing, Sara Balduzzi, Andrea Darzi, Gian Paolo Morgano, Ignacio Neumann,\nRobby Nieuwlaat, Juan J. Yepes-Nuñez, Yuan Zhang, Wojtek Wiercioch; American Society of Hematology 2018 guidelines for management\nof venous thromboembolism: prophylaxis for hospitalized and nonhospitalized medical patients. Blood Adv 2018; 2 (22): 3198–3225.\ndoi: https://doi.org/10.1182/bloodadvances.2018022954\nFunding and conﬂicts of interest:",
-        "Funding for this patient version and the original version of the guideline was provided by the American Society of Hematology.\nThe contributors to this version had no conﬂicts of interest."
+        "9. VTE in the Context of Pregnancy"
+      ]
+    },
+    {
+      "heading": "Diagnosis of VTE",
+      "level": 2,
+      "paragraphs": [
+        "How were these ASH guidelines developed?"
+      ]
+    },
+    {
+      "heading": "PANEL FORMATION",
+      "level": 2,
+      "paragraphs": [
+        "Each guideline panel was formed following\nthese key criteria:\n• Balance of expertise (including disciplines beyond hematology,\nand patients)\n• Close attention to minimization and management of COI"
+      ]
+    },
+    {
+      "heading": "CLINICAL QUESTIONS",
+      "level": 2,
+      "paragraphs": [
+        "10 to 20 clinicallyrelevant questions\ngenerated in PICO format (population,\nintervention, comparison, outcome)"
+      ]
+    },
+    {
+      "heading": "EVIDENCE SYNTHESIS",
+      "level": 2,
+      "paragraphs": [
+        "Evidence summary generated for each PICO\nquestion via systematic review of health effects\nplus:\n• Resource use\n• Feasibility\n• Acceptability\n• Equity\n• Patient values and preferences Example: PICO question “Should LMWH versus UFH be used for VTE prophylaxis in critically ill patients?”"
+      ]
+    },
+    {
+      "heading": "RECOMMENDATIONS",
+      "level": 2,
+      "paragraphs": [
+        "Recommendations made by guideline\npanel members based on evidence for all\nfactors. ASH guidelines are reviewed annually by expert work groups convened by ASH. Resources, such as this\nslide set, derived from guidelines that require updating are removed from the ASH website.\nHow patients and clinicians should use these recommendations\nSTRONG Recommendation (“The panel recommends…”)\nCONDITIONAL Recommendation (“The panel suggests…”)\nFor patients Most individuals would want the\nintervention. A majority would want the intervention,\nbut many would not. For clinicians Most individuals should receive the\nintervention. Different choices will be appropriate for\ndifferent patients, depending on their\nvalues and preferences. Use shared\ndecision making. VTE in medical inpatients is common\nHalf of VTE events occur due to\nhospital admission for surgery\n(24%) or medical illness (22%)\n40% of hospitalized patients have 3 or more risk factors\nfor VTE Increase in thrombosis risk in\nmedical inpatients persists 45\nto 60 days after discharge Risk factors for VTE in hospital\ninclude cancer, older age, prior\nVTE, central lines, immobility\nPatient groups addressed in this chapter\nCritically Ill Patient Patients suffering from\nimmediately lifethreatening illness\nrequiring admission to intensive care unit\nAcutely Ill Medical Patient\nPatients hospitalized for medical illness\nChronically Ill Medical Patient\nThose with medical conditions who may be\ncared for in long-term care facilities\nLong-distance Traveler\nThose traveling by air for ≥ 4 hours",
+        "Who is at risk for VTE in hospital?\n• Risk Assessment Models (RAMs) can identify inpatients at high risk\n• Examples: Padua, IMPROVE-VTE Scores Padua RAM: Factors Previous VTE Thrombophilia Active cancer Age > 70 years Reduced mobility Recent trauma/surgery Heart or respiratory failure Acute MI or stroke Hormonal treatment Obesity (BMI > 30) Infection/rheumatologic IMPROVE-VTE RAM: Factors Previous VTE Thrombophilia Active cancer Age > 60 years Immobilization of ≥ 7 days Lower limb paralysis ICU/CCU stay These RAMs are not extensively validated for guiding decisions about prophylaxis Spyropoulos Chest 2011 Leizorovicz Circulation 2004 The following outcomes were rated by the panel as critical to decision-making:\n• High value was placed on avoiding these outcomes\n• Asymptomatic VTE were not considered critical outcomes\nMortality Pulmonary Embolism (PE)\nModerate to Severe Deep Vein Thrombosis (DVT)\nMajor Bleeding Case: Medical Inpatient Admission\n82 year old male Past Medical History: Emphysema, type 2 diabetes, obesity (body mass index [BMI] of\n42 kg/m2), provoked DVT 15 years ago (after appendectomy)\nMedications: Tiotropium, metformin, amlodipine, ramipril\nAdmitted to: Internal Medicine Ward with pneumonia\nTreated with: antibiotics, supplemental oxygen\nHe is not ambulating on the ward due to dyspnea and generalized weakness.\nWhich ONE of the following options would you suggest for thromboprophylaxis during\nthis medical inpatient’s hospital admission?\nA. Subcutaneous low molecular weight heparin (LMWH)\nB. Direct oral anticoagulant (Betrixaban, Rivaroxaban, or Apixaban)\nC. Graduated compression stockings\nD. No prophylaxis because patient is low thrombosis risk\nOur patient’s risk factors for VTE\nPadua RAM: Factors Previous VTE\nThrombophilia Active cancer\nAge > 70 years Reduced mobility\nRecent trauma/surgery Heart or respiratory failure\nAcute MI or stroke Hormonal treatment\nObesity (BMI > 30) Infection/rheumatologic\nIMPROVE-VTE RAM: Factors Previous VTE\nThrombophilia Active cancer\nAge > 60 years Immobilization of ≥ 7 days\nLower limb paralysis ICU/CCU stay\nOutcomes Relative effect: RR (95% CI)\nAnticipated absolute effects (95% CI)\nRisk with no parenteral anticoagulant\nRisk difference with parenteral\nanticoagulant Mortality 0.97\n(0.91 to 1.04) 69 per 1,000 2 fewer deaths per 1,000\n(6 fewer to 3 more)\nPE 0.59\n(0.45 to 0.78) 10 per 1,000 4 fewer PE per 1,000\n(6 fewer to 2 fewer) Symptomatic\nproximal DVT 0.28\n(0.06 to 1.37) 4 per 1,000 3 fewer DVT per 1,000\n(4 fewer to 1 more) Major bleeding 1.48\n(0.81 to 2.71) 7 per 1,000 3 more bleeds per 1,000\n(1 fewer to 12 more) Recommendation\n• In acutely ill medical patients, the panel suggests using UFH, LMWH, or fondaparinux rather than no parenteral anticoagulant (conditional recommendation, low certainty)\n• The panel suggests using LMWH (low certainty) or fondaparinux (very low certainty) rather than UFH (conditional recommendation) Parenteral anticoagulant compared with no parenteral anticoagulant:\nQuality of Evidence (GRADE): Low Moderate Strong\nOutcomes Relative effect: RR (95% CI)\nAnticipated absolute effects (95% CI)\nRisk with pharmacologic prophylaxis Risk difference with mechanical\nprophylaxis Mortality 0.95\n(0.42 to 1.13) 18 per 1,000 1 fewer death per 1,000\n(11 fewer to 21 more)\nPE 1.54\n(0.48 to 4.93) 1 per 1,000 1 more PE per 1,000\n(1 fewer to 4 more) Symptomatic\nproximal DVT 2.20\n(0.22 to 22.09) 2 per 1,000 2 more DVT per 1,000\n(1 fewer to 38 more) Major bleeding 0.87\n(0.25 to 3.08) 28 per 1,000 4 fewer bleeds per 1,000\n(21 fewer to 58 more) Recommendation\nIn acutely or critically ill medical patients, the panel suggests using pharmacological VTE prophylaxis over\nmechanical prophylaxis (conditional recommendation, very low certainty)\nPharmacologic prophylaxis compared with mechanical prophylaxis\n(graduated compression stockings or pneumatic compression devices):\nQuality of Evidence (GRADE): Low Moderate Strong\nOutcomes Relative effect: RR (95% CI)\nAnticipated absolute effects (95% CI)\nRisk with prophylactic LMWH Risk difference with any DOAC\nMortality 0.64 (0.21 to 1.98)\n1 per 1,000 0 fewer deaths per 1,000\n(1 fewer to 1 more)\nPE 1.01\n(0.29 to 3.53) 1 per 1,000 0 fewer PE per 1,000\n(1 fewer to 3 more) Symptomatic\nproximal DVT 1.03\n(0.34 to 3.08) 2 per 1,000 0 fewer DVT per 1,000\n(1 fewer to 4 more) Major bleeding 1.70\n(1.02 to 2.82) 2 per 1,000 2 more bleeds per 1,000\n(0 fewer to 4 more)* *these estimates\napply to low baseline\nbleeding risk Recommendation\nIn acutely ill hospitalized medical patients, the panel recommends using LMWH over DOACs for VTE prophylaxis\n(strong recommendation, moderate certainty)\nAny DOAC compared with prophylactic LMWH:\nQuality of Evidence (GRADE): Low Moderate Strong\nYou start VTE prophylaxis with prophylactic LMWH\nfor this internal medicine admission\nTwo days into the hospital admission, your patient\nis admitted to the critical care unit with respiratory\nfailure and septic shock\n• He is intubated and started on vasopressors\n• His labs: Labs on Transfer to ICU Hemoglobin 12.0 g/dL Platelets 103 x 109/L Leukocytes 15.6 x 109/L Creatinine 1.47 mg/dL (eGFR 49 mL/min/1.73 m2) Your patient has been transferred to the intensive care unit (ICU), and has mild thrombocytopenia and acute kidney injury.\nWhich ONE of the following options would you recommend for thromboprophylaxis\nnow? A. Subcutaneous LMWH\nB. Subcutaneous Unfractionated Heparin (UFH)\nC. Graduated Compression Stockings\nD. Graduated Compression Stockings combined with LMWH\nOutcomes Relative effect: RR (95% CI)\nAnticipated absolute effects (95% CI)\nRisk with UFH Risk difference with LMWH\nMortality 0.90 (0.75 to 1.08)\n243 per 1,000 24 fewer deaths per 1,000\n(61 fewer to 19 more)\nPE 0.80\n(0.44 to 1.46) 11 per 1,000 2 fewer PE per 1,000\n(6 fewer to 5 more) Symptomatic\nproximal DVT 0.87\n(0.60 to 1.25) 25 per 1,000 3 fewer DVT per 1,000\n(10 fewer to 6 more) Major bleeding 0.98\n(0.76 to 1.27) 53 per 1,000 1 fewer bleeds per 1,000\n(13 fewer to 14 more) Heparin-induced\nthrombocytopenia 0.42\n(0.15 to 1.18) 6 per 1,000 4 fewer episodes per 1,000\n(5 fewer to 1 more) Critically ill patients\nmay require other prophylaxis options\ndue to hepatic or renal dysfunction.\nRecommendation In critically ill medical patients, the panel suggests using LMWH over UFH\n(conditional recommendation, moderate certainty)\nLMWH compared with UFH in critically ill patients:\nQuality of Evidence (GRADE): Low Moderate Strong\nOutcomes Relative effec"
+      ]
+    },
+    {
+      "heading": "RECOMMENDATIONS (continued 2)",
+      "level": 2,
+      "paragraphs": [
+        "…(생략)"
       ]
     }
   ],
@@ -40,42 +83,82 @@
         "heading": "본문",
         "level": 2,
         "paragraphs": [
-          "Patient Version\nhematology.org/VTEguidelines\nIf you are at risk of a blood clot, your health care provider may prescribe treatment to prevent the clot. The treatment will\ndepend on how high your risk of a blood clot is. It may also depend on other things such as whether you are in hospital, living\nin a long term care facility (nursing home), or taking a long trip.\nWhen you cut yourself, like a cut on your hand or arm, blood clots can be good. They stop the bleeding.\nWhen a blood clot forms inside the body, it can sometimes block a blood vessel, such as a vein or artery. If blocked, blood\nmay not be able to ﬂow and organs could be damaged.\n• are over 60 years of age\n• are obese\n• are pregnant (or recently gave birth)\n• take birth control pills\n• take hormone replacement therapy\n• have cancer\n• had surgery recently\n• are in hospital and lying in bed\n• had a blood clot before\n• have a medical condition, such as high cholesterol, high\nblood pressure, diabetes,\n• chronic inﬂammatory disease\n• was in hospital or in nursing care facility in last 90 days\n• sit most of the day\n• had a minor injury\n• are ill\n• have an infection\nWhat are blood clots?\nWhat are blood clots?\nPreventing a blood clot\nThe information in this pamphlet is for adults, who are\nnot pregnant and have not had a blood clot before."
+          "Prophylaxis for Hospitalized and Non-Hospitalized\nMedical Patients\nAn Educational Slide Set\nAmerican Society of Hematology 2018 Guidelines\nfor Management of Venous Thromboembolism\nSlide set authors:\nEric Tseng MD MScCH, University of Toronto\nMary Cushman MD MSc, University of Vermont\nAmerican Society of Hematology 2018 guidelines for\nmanagement of venous thromboembolism: prophylaxis\nfor hospitalized and non-hospitalized medical patients\nHolger J. Schünemann, Mary Cushman, Allison E. Burnett, Susan R. Kahn,\nJan Beyer-Westendorf, Frederick A. Spencer, Suely M. Rezende, Neil A.\nZakai, Kenneth A. Bauer, Francesco Dentali, Jill Lansing, Sara Balduzzi,\nAndrea Darzi, Gian Paolo Morgano, Ignacio Neumann, Robby Nieuwlaat,\nJuan J. Yepes-Nuñez, Yuan Zhang, and Wojtek Wiercioch",
+          "ASH Clinical Practice Guidelines on VTE\n1. Prevention of VTE in Surgical Hospitalized Patients\n2. Prophylaxis in Hospitalized and Non-Hospitalized Medical Patients"
         ]
       },
       {
-        "heading": "NO RISK",
+        "heading": "Treatment of Acute VTE (DVT and PE)",
         "level": 2,
         "paragraphs": [
-          "How can blood clots be prevented?\nNone of the above\nYou can discuss your risks of having a blood clot with your\nhealth care providers. You and your providers can make a\nplan about how to prevent a blood clot. The plan will\ndepend on your risks, your health and what you are\ndoing. They may prescribe medications or suggest other\nways to prevent a blood clot.\nIf you have symptoms of a blood clot including\nswelling, pain, tenderness, or redness of the legs or\narms; diﬃculty breathing, chest pain or discomfort;\ncontact your doctor right away.\nhematology.org/VTEguidelines\nPreventing a blood clot\nYour health care provider may tell you to wear graduated\ncompression stockings or take a blood thinner, called low\nmolecular weight heparin.\nIf it’s not possible to wear the stockings or take a blood\nthinner, your doctor may tell you to take aspirin.\nYour health care provider may tell you that you do not have\nto wear compression stockings or take blood thinners.\nYour health care provider may tell you that you do not have\nto take blood thinners. Your health care provider may prescribe diﬀerent treat-\nments while you are in hospital to prevent a blood clot.\nWhen you go home, your doctor will not prescribe a blood\nthinner to you.\nTaking a long trip (more than 4 hours long)\nReceiving health care and living at home\nIf you are at higher risk of a blood clot\nIf you are at low risk of a blood clot\nIf you have no risk of a blood clot\nRECOMMENDATION 18 AND 19\nRECOMMENDATION 16\nRECOMMENDATION 17\nBeneﬁts:\n0 to 20 fewer people out of 10 000 may\nhave a blood clot if they wear compression\nstockings.\nHarms:\nThere may be no serious harms when\nwearing compression stockings\nCompression stockings\nare special knee-high (or\nthigh-high) socks that keep blood from “getting\nstuck” in your legs.\nThe stockings\nput pressure near your ankle and less\npressure higher up your leg. This helps the blood in\nyour leg move up to your heart.\ni\nRECOMMENDATION 13 AND 14\nGoing home after being in hospital for\na severe illness\nBlood thinners\ndo not actually thin your blood. They\nincrease the time it takes for your blood to clot.\nSome\nblood thinners\nare given by needle. Heparin is\na blood thinner given by needle. There are two types:\n• standard or unfractionated heparin (UFH)\n• low molecular weight heparin (LMWH) - dalteparin\n(Fragmin) or enoxaparin (Lovenox) or tinzaparin or\nnadroparin.\nYou can only have UFH in hospital. But you can give\nyourself LMWH or get it at the doctor’s oﬃce.\nSome\nblood thinners\nare taken as a pill:\n• direct oral anticoagulants (DOACs), such as\napixaban (Eliquis), dabigatran (Pradaxa), edoxaban\n(Lixiana or Savaysa), or rivaroxaban (Xarelto) pills\n• Vitamin K antagonists (VKA) - warfarin (Coumadin)\npills\n• antiplatelets - aspirin pills or liquid.\ni\nBeneﬁts: If people take blood thinners at home after\nbeing in hospital, there may be a very small number\nof people who would beneﬁt: 2 to 5 fewer people out\nof 1000 would have a blood clot.\nHarms: If people take blood thinners at home after\nbeing in hospital, there may be more harms: 4 to 13\nmore people per 1000 may have a major bleed and\nneed to go back to hospital.\nBeneﬁts: If people take blood thinners at home, there\nmay not be more beneﬁts\nHarms: If people take blood thinners at home, there\nmay be more people who have a major bleed and\nneed to go to hospital – 4 to 13 more people per\n1000.\nThere may be more harms, such as bleeding, if you take a\nblood thinner to prevent a clot. Your health care provider\nmay not prescribe a blood thinner for you.\nThere may be more harms, such as bleeding, if you take a\nblood thinner to prevent a clot. Your health care provider\nmay not prescribe a blood thinner for you.\nTo understand the diﬀerent reasons to take a blood thinner to prevent\na blood clot, you can speak to your health care provider about\n• your risk of having a blood clot\n• the pros and cons of taking a blood thinner or wearing compression stockings\n• whether you want to take blood thinners or wear compression stockings\n• how often you have to take blood thinners or if you need help putting on the\nstockings\n• how often you need blood tests to check how well your blood thinner is\nworking\n• how much it costs\n• what support is available for you and your family\n• where to ﬁnd more information\nDate: 21 December 2021\nPreventing a blood clot\nhematology.org/VTEguidelines\nBlood thinners\ndo not actually thin your blood. They\nincrease the time it takes for your blood to clot.\nSome\nblood thinners\nare given by needle. Heparin is\na blood thinner given by needle. There are two types:\n• standard or unfractionated heparin (UFH)\n• low molecular weight heparin (LMWH) - dalteparin\n(Fragmin) or enoxaparin (Lovenox) or tinzaparin or\nnadroparin.\nYou can only have UFH in hospital. But you can give\nyourself LMWH or get it at the doctor’s oﬃce.\nSome\nblood thinners\nare taken as a pill:\n• direct oral anticoagulants (DOACs), such as\napixaban (Eliquis), dabigatran (Pradaxa), edoxaban\n(Lixiana or Savaysa), or rivaroxaban (Xarelto) pills\n• Vitamin K antagonists (VKA) - warfarin (Coumadin)\npills\n• antiplatelets - aspirin pills or liquid.\ni\nLiving in a nursing home\nHave a long-lasting medical condition\nRECOMMENDATION 15\nRECOMMENDATION 15\n(such as high cholesterol, high blood pressure,\ndiabetes, or chronic inﬂammatory disease)"
+          "4. Optimal Management of Anticoagulation Therapy\n5. Prevention and Treatment of VTE in Patients with Cancer\n6. Heparin-Induced Thrombocytopenia (HIT)"
         ]
       },
       {
-        "heading": "SPEAKING WITH YOUR HEALTH CARE PROVIDER",
+        "heading": "Pediatric VTE",
         "level": 2,
         "paragraphs": [
-          "American Society of Hematology 2018 guidelines for management of venous thromboembolism:\nprophylaxis for hospitalized and non-hospitalized medical patients\nLink to the guidelines:\nHolger J. Schünemann, Mary Cushman, Allison E. Burnett, Susan R. Kahn, Jan Beyer-Westendorf, Frederick A. Spencer, Suely M. Rezende,\nNeil A. Zakai, Kenneth A. Bauer, Francesco Dentali, Jill Lansing, Sara Balduzzi, Andrea Darzi, Gian Paolo Morgano, Ignacio Neumann,\nRobby Nieuwlaat, Juan J. Yepes-Nuñez, Yuan Zhang, Wojtek Wiercioch; American Society of Hematology 2018 guidelines for management\nof venous thromboembolism: prophylaxis for hospitalized and nonhospitalized medical patients. Blood Adv 2018; 2 (22): 3198–3225.\ndoi:\nhttps://doi.org/10.1182/bloodadvances.2018022954\nFunding and conﬂicts of interest:",
-          "Funding for this patient version and the original version of the guideline was provided by the American Society of Hematology.\nThe contributors to this version had no conﬂicts of interest."
+          "9. VTE in the Context of Pregnancy"
+        ]
+      },
+      {
+        "heading": "Diagnosis of VTE",
+        "level": 2,
+        "paragraphs": [
+          "How were these ASH guidelines developed?"
+        ]
+      },
+      {
+        "heading": "PANEL FORMATION",
+        "level": 2,
+        "paragraphs": [
+          "Each guideline panel\nwas formed following\nthese key criteria:\n• Balance of expertise\n(including disciplines\nbeyond hematology,\nand patients)\n• Close attention to\nminimization and\nmanagement of COI"
+        ]
+      },
+      {
+        "heading": "CLINICAL QUESTIONS",
+        "level": 2,
+        "paragraphs": [
+          "10 to 20 clinically-\nrelevant questions\ngenerated in PICO\nformat (population,\nintervention,\ncomparison, outcome)"
+        ]
+      },
+      {
+        "heading": "EVIDENCE SYNTHESIS",
+        "level": 2,
+        "paragraphs": [
+          "Evidence summary\ngenerated for each PICO\nquestion via systematic\nreview of health effects\nplus:\n• Resource use\n• Feasibility\n• Acceptability\n• Equity\n• Patient values and\npreferences\nExample: PICO question\n“Should LMWH versus UFH be\nused for VTE prophylaxis in\ncritically ill patients?”"
+        ]
+      },
+      {
+        "heading": "RECOMMENDATIONS",
+        "level": 2,
+        "paragraphs": [
+          "Recommendations\nmade by guideline\npanel members based\non evidence for all\nfactors.\nASH guidelines are reviewed annually by expert work groups convened by ASH. Resources, such as this\nslide set, derived from guidelines that require updating are removed from the ASH website.\nHow patients and clinicians should use these recommendations\nSTRONG Recommendation\n(“The panel recommends…”)\nCONDITIONAL Recommendation\n(“The panel suggests…”)\nFor patients Most individuals would want the\nintervention.\nA majority would want the intervention,\nbut many would not.\nFor clinicians Most individuals should receive the\nintervention.\nDifferent choices will be appropriate for\ndifferent patients, depending on their\nvalues and preferences. Use shared\ndecision making.\nVTE in medical inpatients is common\nHalf of VTE events occur due to\nhospital admission for surgery\n(24%) or medical illness (22%)\n40% of hospitalized patients\nhave 3 or more risk factors\nfor VTE\nIncrease in thrombosis risk in\nmedical inpatients persists 45\nto 60 days after discharge\nRisk factors for VTE in hospital\ninclude cancer, older age, prior\nVTE, central lines, immobility\nPatient groups addressed in this chapter\nCritically Ill Patient\nPatients suffering from\nimmediately life-\nthreatening illness\nrequiring admission to\nintensive care unit\nAcutely Ill\nMedical Patient\nPatients hospitalized\nfor medical illness\nChronically Ill\nMedical Patient\nThose with medical\nconditions who may be\ncared for in long-term\ncare facilities\nLong-distance\nTraveler\nThose traveling by air\nfor ≥ 4 hours",
+          "Who is at risk for VTE in hospital?\n• Risk Assessment Models (RAMs) can identify inpatients at high risk\n• Examples: Padua, IMPROVE-VTE Scores\nPadua RAM: Factors\nPrevious VTE\nThrombophilia\nActive cancer\nAge > 70 years\nReduced mobility\nRecent trauma/surgery\nHeart or respiratory failure\nAcute MI or stroke\nHormonal treatment\nObesity (BMI > 30)\nInfection/rheumatologic\nIMPROVE-VTE RAM: Factors\nPrevious VTE\nThrombophilia\nActive cancer\nAge > 60 years\nImmobilization of ≥ 7 days\nLower limb paralysis\nICU/CCU stay\nThese RAMs are not\nextensively validated\nfor guiding decisions\nabout prophylaxis\nSpyropoulos Chest 2011\nLeizorovicz Circulation 2004\nThe following outcomes were rated by the panel as critical to\ndecision-making:\n• High value was placed on avoiding these outcomes\n• Asymptomatic VTE were not considered critical outcomes\nMortality\nPulmonary Embolism (PE)\nModerate to Severe Deep Vein Thrombosis (DVT)\nMajor Bleeding\nCase: Medical Inpatient Admission\n82 year old male\nPast Medical History: Emphysema, type 2 diabetes, obesity (body mass index [BMI] of\n42 kg/m2), provoked DVT 15 years ago (after appendectomy)\nMedications: Tiotropium, metformin, amlodipine, ramipril\nAdmitted to: Internal Medicine Ward with pneumonia\nTreated with: antibiotics, supplemental oxygen\nHe is not ambulating on the ward due to dyspnea and generalized weakness.\nWhich ONE of the following options would you suggest for thromboprophylaxis during\nthis medical inpatient’s hospital admission?\nA. Subcutaneous low molecular weight heparin (LMWH)\nB. Direct oral anticoagulant (Betrixaban, Rivaroxaban, or Apixaban)\nC. Graduated compression stockings\nD. No prophylaxis because patient is low thrombosis risk\nOur patient’s risk factors for VTE\nPadua RAM: Factors\nPrevious VTE\nThrombophilia\nActive cancer\nAge > 70 years\nReduced mobility\nRecent trauma/surgery\nHeart or respiratory failure\nAcute MI or stroke\nHormonal treatment\nObesity (BMI > 30)\nInfection/rheumatologic\nIMPROVE-VTE RAM: Factors\nPrevious VTE\nThrombophilia\nActive cancer\nAge > 60 years\nImmobilization of ≥ 7 days\nLower limb paralysis\nICU/CCU stay\nOutcomes Relative effect:\nRR (95% CI)\nAnticipated absolute effects (95% CI)\nRisk with no parenteral\nanticoagulant\nRisk difference with parenteral\nanticoagulant\nMortality 0.97\n(0.91 to 1.04) 69 per 1,000 2 fewer deaths per 1,000\n(6 fewer to 3 more)\nPE 0.59\n(0.45 to 0.78) 10 per 1,000 4 fewer PE per 1,000\n(6 fewer to 2 fewer)\nSymptomatic\nproximal DVT\n0.28\n(0.06 to 1.37) 4 per 1,000 3 fewer DVT per 1,000\n(4 fewer to 1 more)\nMajor bleeding 1.48\n(0.81 to 2.71) 7 per 1,000 3 more bleeds per 1,000\n(1 fewer to 12 more)\nRecommendation\n• In acutely ill medical patients, the panel suggests using UFH, LMWH, or fondaparinux rather than no parenteral anticoagulant\n(conditional recommendation, low certainty)\n• The panel suggests using LMWH (low certainty) or fondaparinux (very low certainty) rather than UFH (conditional\nrecommendation)\nParenteral anticoagulant compared with no parenteral anticoagulant:\nQuality of Evidence (GRADE): Low Moderate Strong\nOutcomes Relative effect:\nRR (95% CI)\nAnticipated absolute effects (95% CI)\nRisk with pharmacologic prophylaxis Risk difference with mechanical\nprophylaxis\nMortality 0.95\n(0.42 to 1.13)\n18 per 1,000 1 fewer death per 1,000\n(11 fewer to 21 more)\nPE 1.54\n(0.48 to 4.93)\n1 per 1,000 1 more PE per 1,000\n(1 fewer to 4 more)\nSymptomatic\nproximal DVT\n2.20\n(0.22 to 22.09)\n2 per 1,000 2 more DVT per 1,000\n(1 fewer to 38 more)\nMajor bleeding 0.87\n(0.25 to 3.08)\n28 per 1,000 4 fewer bleeds per 1,000\n(21 fewer to 58 more)\nRecommendation\nIn acutely or critically ill medical patients, the panel suggests using pharmacological VTE prophylaxis over\nmechanical prophylaxis (conditional recommendation, very low certainty)\nPharmacologic prophylaxis compared with mechanical prophylaxis\n(graduated compression stockings or pneumatic compression devices):\nQuality of Evidence (GRADE): Low Moderate Strong\nOutcomes Relative effect:\nRR (95% CI)\nAnticipated absolute effects (95% CI)\nRisk with prophylactic LMWH Risk difference with any DOAC\nMortality 0.64\n(0.21 to 1.98)\n1 per 1,000 0 fewer deaths per 1,000\n(1 fewer to 1 more)\nPE 1.01\n(0.29 to 3.53)\n1 per 1,000 0 fewer PE per 1,000\n(1 fewer to 3 more)\nSymptomatic\nproximal DVT\n1.03\n(0.34 to 3.08)\n2 per 1,000 0 fewer DVT per 1,000\n(1 fewer to 4 more)\nMajor bleeding 1.70\n(1.02 to 2.82)\n2 per 1,000 2 more bleeds per 1,000\n(0 fewer to 4 more)*\n*these estimates\napply to low\nbaseline\nbleeding risk\nRecommendation\nIn acutely ill hospitalized medical patients, the panel recommends using LMWH over DOACs for VTE prophylaxis\n(strong recommendation, moderate certainty)\nAny DOAC compared with prophylactic LMWH:\nQuality of Evidence (GRADE): Low Moderate Strong\nYou start VTE prophylaxis with prophylactic LMWH\nfor this internal medicine admission\nTwo days into the hospital admission, your patient\nis admitted to the critical care unit with respiratory\nfailure and septic shock\n• He is intubated and started on vasopressors\n• His labs:\nLabs on Transfer to ICU\nHemoglobin 12.0 g/dL\nPlatelets 103 x 109/L\nLeukocytes 15.6 x 109/L\nCreatinine 1.47 mg/dL (eGFR\n49 mL/min/1.73 m2)\nYour patient has been transferred to the intensive care unit (ICU), and has mild\nthrombocytopenia and acute kidney injury.\nWhich ONE of the following options would you recommend for thromboprophylaxis\nnow?\nA. Subcutaneous LMWH\nB. Subcutaneous Unfractionated Heparin (UFH)\nC. Graduated Compression Stockings\nD. Graduated Compression Stockings combined with LMWH\nOutcomes Relative effect:\nRR (95% CI)\nAnticipated absolute effects (95% CI)\nRisk with UFH Risk difference with LMWH\nMortality 0.90\n(0.75 to 1.08)\n243 per 1,000 24 fewer deaths per 1,000\n(61 fewer to 19 more)\nPE 0.80\n(0.44 to 1.46)\n11 per 1,000 2 fewer PE per 1,000\n(6 fewer to 5 more)\nSymptomatic\nproximal DVT\n0.87\n(0.60 to 1.25)\n25 per 1,000 3 fewer DVT per 1,000\n(10 fewer to 6 more)\nMajor bleeding 0.98\n(0.76 to 1.27)\n53 per 1,000 1 fewer bleeds per 1,000\n(13 fewer to 14 more)\nHeparin-induced\nthrombocytopenia\n0.42\n(0.15 to 1.18)\n6 per 1,000 4 fewer episodes per 1,000\n(5 fewer to 1 more)\nCritically ill patients\nmay require other\nprophylaxis options\ndue to hepatic or\nrenal dysfunction.\nRecommendation\nIn critically ill medical patients, the panel suggests using LMWH over UFH\n(conditional recommendation, moderate certainty)\nLMWH compared with UFH in critically ill patients:\nQuality of Evidence (GRADE): Low Moderate Strong\nOutcomes Relative effec",
+          "…(생략)"
         ]
       }
     ]
   },
-  "_clean_pass": "2.3.0",
-  "_cleaned_at": "2026-05-03T10:27:38Z",
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:00:09Z",
   "_clean_stats": {
-    "hyphens_joined": 1,
+    "hyphens_joined": 2,
     "boilerplate_stripped": 0,
-    "ref_lines_dropped": 0,
-    "paragraphs_before": 4,
-    "paragraphs_after": 4,
-    "chars_before": 7589,
-    "chars_after": 7587,
+    "ref_lines_dropped": 1,
+    "paragraphs_before": 11,
+    "paragraphs_after": 11,
+    "chars_before": 9759,
+    "chars_after": 9706,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
     "garbled_paragraphs_dropped": 0,
     "garbled_sections_dropped": 0,
-    "sections_before": 3,
-    "sections_after": 3
+    "sections_before": 8,
+    "sections_after": 9,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 0,
+    "pua_sections_dropped": 0
   },
   "tier": 1,
   "is_embed": false,
@@ -103,21 +186,5 @@
       "level": 2
     }
   ],
-  "_re_ingested_at": "2026-05-03",
-  "recommendations": [],
-  "quick_ref": {
-    "top_recs": [],
-    "drugs": [
-      "아스피린",
-      "와파린",
-      "아픽사반",
-      "리바록사반",
-      "다비가트란"
-    ],
-    "scores": [
-      "Wells Score"
-    ]
-  },
-  "_anchor_pass": "2.0.0",
-  "_pages_extracted_actual": 3
+  "_cmap_pua_count": 0
 }

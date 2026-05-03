@@ -25,7 +25,7 @@ import {
   Workflow,
   X,
 } from 'lucide-react-native';
-import { lazy, Suspense, useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -35,21 +35,7 @@ import { getAnthropicKey } from '@/lib/anthropicKey';
 import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { useAlgorithmStore } from '@/stores/algorithm';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
-
-/**
- * Round 51 perf — code-split AlgorithmFlowView.
- *
- * Always uses React.lazy on every platform. On web this becomes a separate
- * chunk; on native Metro inlines the dynamic import as a regular require so
- * there is no extra HTTP round trip — but the lazy boundary still defers
- * evaluation until the component is mounted, which is fine because the
- * algorithm route is the ONLY place this component is rendered.
- */
-const AlgorithmFlowView = lazy(() =>
-  import('@/ui/molecules/AlgorithmFlowView').then((m) => ({
-    default: m.AlgorithmFlowView,
-  })),
-);
+import { AlgorithmFlowView } from '@/ui/molecules/AlgorithmFlowView';
 
 export default function AlgorithmScreen() {
   const router = useRouter();
@@ -259,13 +245,11 @@ export default function AlgorithmScreen() {
               <ErrorCard message={error} onRetry={onGenerate} />
             ) : null}
             {!loading && !error && cached ? (
-              <Suspense fallback={<LoadingCard />}>
-                <AlgorithmFlowView
-                  flow={cached}
-                  sectionHeadings={sectionHeadings}
-                  onCitationClick={onCitationClick}
-                />
-              </Suspense>
+              <AlgorithmFlowView
+                flow={cached}
+                sectionHeadings={sectionHeadings}
+                onCitationClick={onCitationClick}
+              />
             ) : null}
             {!loading && !error && !cached ? (
               <IdleCard onGenerate={onGenerate} />

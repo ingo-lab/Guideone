@@ -18,7 +18,7 @@
         "Recommendation: Treatment of Asymptomatic Histoplasma Pulmonary Nodules\n(Histoplasmomas)\nTable 1. Categories of Immunocompromise and Risk for Disseminated/Severe Histoplasmosis\nCategories of immunocompromise represent a continuum rather than distinct categories. Conditions are\ncategorized here as a guide; given limited evidence, this table is not exhaustive or exact.\nHigh Moderate Low* Receiving corticosteroids: [1]\n≥2 mg/kg/day of prednisone (or\nequivalent) for persons <10 kg\nor ≥20 mg/day of prednisone (or equivalent) for persons >10\nkg for at least 2 weeks Receiving corticosteroids: [1]\n0.5-2 mg/kg/day of prednisone (or equivalent) for persons <10\nkg or 5-20 mg/day of prednisone (or equivalent) for\npersons >10 kg for at least 4 weeks\nReceiving corticosteroids: [1]\n<0.5 mg/kg/day of prednisone (or equivalent) for persons <10\nkg or ≤5 mg/day of prednisone (or equivalent) for persons >10\nkg for at least 4 weeks Primary cellular\nimmunodeficiency (e.g., SCID, autosomal dominant hyperIgE\nsyndrome [AD HIES], interferongamma receptor/IL-12 pathway\ndefects) Primary immunodeficiency\n(e.g., common variable immunodeficiency, NF-kappaB\npathway defects [NEMO], chronic mucocutaneous\ncandidiasis, X-linked hyper IgM\nsyndrome, autosomal recessive\nHIES)",
         "Advanced or untreated HIV/AIDS (CD4 <200 cells/mm3)†",
         "[2] HIV (CD4 200-300 cells/mm3) [3-",
-        "12] HIV (CD4 300 cells/mm3); VL",
+        "12] HIV (CD4 300 cells/mm3); VL",
         "undetectable [2] Hematopoietic stem cell",
         "transplant within 100 days or receiving immunosuppressive",
         "therapy for graft vs. host disease",
@@ -70,8 +70,8 @@
       }
     ]
   },
-  "_clean_pass": "2.3.0",
-  "_cleaned_at": "2026-05-03T10:27:38Z",
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:00:09Z",
   "_clean_stats": {
     "hyphens_joined": 2,
     "boilerplate_stripped": 0,
@@ -79,13 +79,18 @@
     "paragraphs_before": 14,
     "paragraphs_after": 28,
     "chars_before": 7981,
-    "chars_after": 7963,
+    "chars_after": 7962,
     "garbled_lines_dropped": 0,
     "garbled_lines_cleaned": 0,
     "garbled_paragraphs_dropped": 0,
     "garbled_sections_dropped": 0,
     "sections_before": 1,
-    "sections_after": 1
+    "sections_after": 1,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 1,
+    "pua_sections_dropped": 0,
+    "body_pua_count": 1,
+    "body_pua_fraction": 0.00013
   },
   "pdf_url": "/static/assets/INT_I15/histo-figures_-final-1.pdf",
   "section_anchors": [
@@ -101,5 +106,6 @@
   "is_embed": false,
   "recommendations": [],
   "_anchor_pass": "2.0.0",
-  "_pages_extracted_actual": 7
+  "_pages_extracted_actual": 7,
+  "_cmap_pua_count": 1
 }

@@ -1,0 +1,8 @@
+{
+  "_comment": "Round 51 — manual _source_pdf overrides. Used by extract-body-from-pdf.py picker.\nWhen the auto-picker selects a non-canonical PDF (e.g. environment table, drug label), this file forces a specific filename. Each entry is the basename of a PDF that already exists in content/assets/<id>/.\nQA Report R51 BUG-R51-002, BUG-R51-003, BUG-R51-010 source.",
+  "_generated_at": "2026-05-03",
+  "overrides": {
+    "KR_GI08": "ir-2022-00007.pdf",
+    "INT_H02": "ash-teaching-slide-setvteprophylaxismedpdffinal71923.pdf"
+  }
+}

@@ -54,8 +54,8 @@
       }
     ]
   },
-  "_clean_pass": "2.3.0",
-  "_cleaned_at": "2026-05-03T10:27:40Z",
+  "_clean_pass": "2.4.0",
+  "_cleaned_at": "2026-05-03T16:00:11Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 0,
@@ -69,7 +69,10 @@
     "garbled_paragraphs_dropped": 0,
     "garbled_sections_dropped": 0,
     "sections_before": 2,
-    "sections_after": 2
+    "sections_after": 2,
+    "pua_lines_dropped": 0,
+    "pua_chars_stripped": 0,
+    "pua_sections_dropped": 0
   },
   "pdf_url": "/static/assets/KR_NS03/vision2021.pdf",
   "section_anchors": [
@@ -88,9 +91,15 @@
       "level": 2
     }
   ],
-  "tier": 1,
-  "is_embed": false,
+  "tier": 2,
+  "is_embed": true,
   "recommendations": [],
   "_anchor_pass": "2.0.0",
-  "_pages_extracted_actual": 5
+  "_pages_extracted_actual": 5,
+  "embed_url": "https://www.neurosurgery.or.kr/",
+  "_garbled_downgrade": true,
+  "_garbled_downgrade_reason": "Round 51 BUG-R51-002 — manifest 의 유일한 PDF 가 학회 비전문서이며 진료지침이 아님. 학회 사이트에 공개 진료지침 PDF 미존재 → Tier 2 iframe view (official_url) 로 강등. Pending crawl: 학회별 진료지침 page 발견 시 manifest 갱신 필요.",
+  "_round51_pending_crawl": true,
+  "_round51_marked_at": "2026-05-03T15:59:59Z",
+  "_cmap_pua_count": 0
 }
