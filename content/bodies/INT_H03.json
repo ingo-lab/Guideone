@@ -83,19 +83,27 @@
   "section_anchors": [
     {
       "heading": "본문",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "Treatment of acute VTE (DVT and PE)",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "VTE diagnosis",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "VTE diagnosis (continued 2)",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     }
   ]
 }

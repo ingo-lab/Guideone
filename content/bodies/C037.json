@@ -420,111 +420,165 @@
   "section_anchors": [
     {
       "heading": "본문",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "배경 1",
-      "page": 12
+      "page": 12,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Good reference standard",
-      "page": 13
+      "page": 13,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Blind interpretation",
-      "page": 13
+      "page": 13,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Good reference standard",
-      "page": 13
+      "page": 13,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "근거수준",
-      "page": 13
+      "page": 13,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "이득(benefit)",
-      "page": 13
+      "page": 13,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "위해(harm)",
-      "page": 13
+      "page": 13,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "권고함",
-      "page": 14
+      "page": 14,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "방사선량 평가에 대한 개요",
-      "page": 14
+      "page": 14,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "방사선량 정보의 표기",
-      "page": 15
+      "page": 15,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "권고문 요약",
-      "page": 9
+      "page": 9,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "진단하기 위한 첫번째 검사로는 조영증강을 하지 않은",
-      "page": 18
+      "page": 18,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "치료가 필요한 회전근개 손상(rotator cuff tear)",
-      "page": 18
+      "page": 18,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "권고하며 다음 검사로 비조영증강 MRI 를 권고할",
-      "page": 19
+      "page": 19,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "치료를 하고 개별적인 의료상황에서의 진료의사의",
-      "page": 19
+      "page": 19,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "권고문",
-      "page": 9
+      "page": 9,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "권고 고려사항",
-      "page": 15
+      "page": 15,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "국내 수용성과 적용성",
-      "page": 21
+      "page": 21,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "참고문헌",
-      "page": 22
+      "page": 22,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "권고 고려사항",
-      "page": 15
+      "page": 15,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "국내 수용성과 적용성",
-      "page": 21
+      "page": 21,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "참고문헌",
-      "page": 22
+      "page": 22,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "권고 고려사항",
-      "page": 15
+      "page": 15,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "국내 수용성과 적용성",
-      "page": 21
+      "page": 21,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "참고문헌",
-      "page": 22
+      "page": 22,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "진단 할 수 있으나 만성적인 재발성 탈구의 경우 MR 관절조영술이 가장 진단 정확도가 높은 것으로 알려져",
-      "page": 44
+      "page": 44,
+      "source": "heuristic",
+      "match_score": 1.0
     }
   ]
 }

@@ -705,135 +705,201 @@
   "section_anchors": [
     {
       "heading": "본문",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "ADULTS, ADOLESCENTS AND",
-      "page": 2
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "HISTORY OF VARIABLE RESPIRATORY SYMPTOMS",
-      "page": 23
+      "page": 23,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "CONFIRMED VARIABLE EXPIRATORY AIRFLOW LIMITATION",
-      "page": 23
+      "page": 23,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "ASSESS",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "ADJUST",
-      "page": 2
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "REVIEW RESPONSE",
-      "page": 27
+      "page": 27,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "ADULTS, ADOLESCENTS AND",
-      "page": 2
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Assessment of asthma 33",
-      "page": 33
+      "page": 33,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Assess treatment issues",
-      "page": 33
+      "page": 33,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Assess comorbidities",
-      "page": 33
+      "page": 33,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Assessment of asthma 35",
-      "page": 35
+      "page": 35,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Assessment of asthma 37",
-      "page": 37
+      "page": 37,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Assessment of asthma 39",
-      "page": 39
+      "page": 39,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Assessment of asthma 41",
-      "page": 41
+      "page": 41,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "ADULTS, ADOLESCENTS AND",
-      "page": 2
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Patient views",
-      "page": 49
+      "page": 49,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Practical issues",
-      "page": 48
+      "page": 48,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "CONFIRM THE DIAGNOSIS (ASTHMA OR DIFFERENTIAL DIAGNOSES)",
-      "page": 112
+      "page": 112,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "LOOK FOR FACTORS CONTRIBUTING TO SYMPTOMS AND EXACERBATIONS",
-      "page": 113
+      "page": 113,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "REVIEW AND OPTIMIZE MANAGEMENT",
-      "page": 113
+      "page": 113,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "REVIEW RESPONSE AFTER APPROXIMATELY 3–6 MONTHS",
-      "page": 114
+      "page": 114,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "INVESTIGATE FURTHER AND PROVIDE PATIENT SUPPORT",
-      "page": 114
+      "page": 114,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "CONSIDER OTHER TREATMENTS IF THERE IS NO EVIDENCE OF TYPE 2 INFLAMMATION",
-      "page": 116
+      "page": 116,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "for more details)",
-      "page": 116
+      "page": 116,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "REVIEW RESPONSE AND IMPLICATIONS FOR TREATMENT",
-      "page": 121
+      "page": 121,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "CONTINUE COLLABORATIVE OPTIMIZATION OF PATIENT CARE",
-      "page": 122
+      "page": 122,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "CHILDREN 5 YEARS AND",
-      "page": 3
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "CHILDREN 5 YEARS AND YOUNGER",
-      "page": 3
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "TRANSLATION INTO CLINICAL",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Aaron SD",
-      "page": 30
+      "page": 30,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Murphy VE",
-      "page": 188
+      "page": 188,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Fitzpa",
-      "page": 163
+      "page": 163,
+      "source": "heuristic",
+      "match_score": 1.0
     }
   ]
 }

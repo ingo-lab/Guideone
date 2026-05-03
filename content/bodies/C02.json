@@ -1130,295 +1130,438 @@
   "section_anchors": [
     {
       "heading": "본문",
-      "page": 6
+      "page": 6,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "개정 배경",
-      "page": 6
+      "page": 6,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "목차 구성",
-      "page": 6
+      "page": 6,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "변경 내용",
-      "page": 6
+      "page": 6,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "이상지질혈증의 진단 및 치료기준",
-      "page": 6
+      "page": 6,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "이상지질혈증의 생활요법",
-      "page": 6
+      "page": 6,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "이상지질혈증의 약물 요법",
-      "page": 7
+      "page": 7,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "치료지침의 근거자료로 사용된 임상연구나 문헌은 다음의 근거수준과 권고등급 기준을 적용하여 진료지침위원회",
-      "page": 8
+      "page": 8,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "권고등급 및 정의",
-      "page": 8
+      "page": 8,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "권고등급 정 의 권고 표기",
-      "page": 8
+      "page": 8,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "심혈관질환의 위험도 평가도구 개발과 검증 / 163",
-      "page": 12
+      "page": 12,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "한국인 이상지질혈증의 역학",
-      "page": 12
+      "page": 12,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "참고문헌",
-      "page": 18
+      "page": 18,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "참고문헌 (continued 2)",
-      "page": 1
+      "page": 91,
+      "source": "manual"
     },
     {
       "heading": "치료율",
-      "page": 26
+      "page": 26,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "참고문헌",
-      "page": 18
+      "page": 18,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "이상지질혈증의 진단 및 치료 기준",
-      "page": 12
+      "page": 12,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "권고안",
-      "page": 22
+      "page": 22,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "새로운 한국인에서의 치료 기준",
-      "page": 36
+      "page": 36,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "새로운 한국인에서의 치료 기준 (continued 2)",
-      "page": 1
+      "page": 6,
+      "source": "manual"
     },
     {
       "heading": "권고안",
-      "page": 22
+      "page": 22,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "이상지질혈증의 생활요법",
-      "page": 6
+      "page": 6,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "고콜레스테롤혈증",
-      "page": 6
+      "page": 6,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "권고안",
-      "page": 22
+      "page": 22,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "고중성지방혈증",
-      "page": 7
+      "page": 7,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "고중성지방혈증 (continued 2)",
-      "page": 1
+      "page": 7,
+      "source": "manual"
     },
     {
       "heading": "저 HDL 콜레스테롤혈증",
-      "page": 23
+      "page": 23,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "식사패턴",
-      "page": 55
+      "page": 55,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "우리나라 식사패턴의 특징",
-      "page": 58
+      "page": 58,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "중성지방과 운동",
-      "page": 67
+      "page": 67,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "LDL 콜레스테롤과 운동",
-      "page": 67
+      "page": 67,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "HDL 콜레스테롤과 운동",
-      "page": 68
+      "page": 68,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "심혈관계질환과 운동",
-      "page": 68
+      "page": 68,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "이상지질혈증과 운동처방",
-      "page": 68
+      "page": 68,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "이상지질혈증의 약물요법",
-      "page": 12
+      "page": 12,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "고콜레스테롤혈증(Hypercholesterolemia)",
-      "page": 76
+      "page": 76,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "고중성지방혈증(Hypertriglycemia)",
-      "page": 77
+      "page": 77,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "저 HDL 콜레스테롤혈증",
-      "page": 23
+      "page": 23,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "스타틴(Statin)",
-      "page": 76
+      "page": 76,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "비스타틴 약물요법",
-      "page": 78
+      "page": 78,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "스타틴(statin: HMG-CoA 환원효소 억제제)",
-      "page": 83
+      "page": 83,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "에제티미브(Ezetimibe)",
-      "page": 92
+      "page": 92,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "오메가-3 지방산(Omega-3 fatty acids)",
-      "page": 77
+      "page": 77,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "스타틴과 에제티미브의 병용요법",
-      "page": 109
+      "page": 109,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "스타틴과 PCSK9 억제제(PCSK9 inhibitor) 병용요법",
-      "page": 109
+      "page": 109,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "스타틴과 피브린산의 병용요법",
-      "page": 110
+      "page": 110,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "스타틴과 담즙산 결합수지의 병용 요법",
-      "page": 110
+      "page": 110,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "스타틴과 오메가-3 지방산의 병용요법",
-      "page": 110
+      "page": 110,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "스타틴과 니코틴산의 병용요법",
-      "page": 79
+      "page": 79,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "특수집단에서의 이상지질혈증",
-      "page": 6
+      "page": 6,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "뇌졸중의 일차예방과 이상지질혈증",
-      "page": 117
+      "page": 117,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "뇌졸중 이차 예방과 이상지질혈증",
-      "page": 117
+      "page": 117,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "서론 및 역사",
-      "page": 121
+      "page": 121,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "용법 및 용량",
-      "page": 122
+      "page": 122,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "지질강화 관련 효과 및 임상연구 결과",
-      "page": 123
+      "page": 123,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "부작용 및 금기증",
-      "page": 125
+      "page": 125,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "당뇨병환자에서 검사 및 추적 관리",
-      "page": 128
+      "page": 128,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "이상지질혈증의 치료목표",
-      "page": 129
+      "page": 129,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "이상지질혈증의 치료",
-      "page": 6
+      "page": 6,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "일차 예방",
-      "page": 35
+      "page": 35,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "이차 예방",
-      "page": 35
+      "page": 35,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "안전성과 약물상호작용",
-      "page": 134
+      "page": 134,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "이단계 가족 1) 중 50 세 이하",
-      "page": 143
+      "page": 143,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "진단 없음 점수 <3",
-      "page": 144
+      "page": 144,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "진단기준 항목",
-      "page": 145
+      "page": 145,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "위의 콜레스테롤 수치 + 부모 모두 유전적인 heFH",
-      "page": 145
+      "page": 145,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "LDL-C ≥560 mg/dL 혹은 400 mg/dL + 대동맥판막 질환 혹은 20 세 미만에 발견된 황색종",
-      "page": 145
+      "page": 145,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "유전진단이 선호됨",
-      "page": 145
+      "page": 145,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "향후 연구 과제",
-      "page": 12
+      "page": 12,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "경동맥 경화반과 내중막 두께",
-      "page": 158
+      "page": 158,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "혈관석회화",
-      "page": 158
+      "page": 158,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "향후 연구 과제",
-      "page": 12
+      "page": 12,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "죽상경화증의 혈청지표",
-      "page": 161
+      "page": 161,
+      "source": "heuristic",
+      "match_score": 1.0
     }
   ]
 }

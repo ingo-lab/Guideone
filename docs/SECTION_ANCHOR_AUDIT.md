@@ -6,18 +6,18 @@
 
 - Bodies audited: **99**
 - Total anchors: **709**
-- Overall average score: **0.313** (1.0 = exact, 0.5 = partial, 0.0 = miss)
+- Overall average score: **0.318** (1.0 = exact, 0.5 = partial, 0.0 = miss)
 - Perfect (1.0): 583 (82.2%)
-- Miss (0.0): 124 (17.5%)
+- Miss (0.0): 116 (16.4%)
 
 ## Per-region average
 
 | region | bodies | avg score |
 |---|---:|---:|
 | eu | 5 | 0.000 |
-| us | 40 | 0.182 |
+| us | 40 | 0.189 |
 | global | 18 | 0.392 |
-| kr | 36 | 0.463 |
+| kr | 36 | 0.469 |
 
 ## Top 20 manual-override candidates (worst first)
 

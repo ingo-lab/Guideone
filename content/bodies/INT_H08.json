@@ -71,15 +71,20 @@
   "section_anchors": [
     {
       "heading": "본문",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "Other ITP therapies",
-      "page": 3
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Other ITP therapies (continued 2)",
-      "page": 1
+      "page": 3,
+      "source": "manual"
     }
   ]
 }

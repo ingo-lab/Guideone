@@ -25,6 +25,10 @@ import {
 export interface SectionAnchor {
   heading: string;
   page: number;
+  /** Round 46 — 'manual' (overrides) | 'heuristic' (pypdf guess). Optional for legacy bodies. */
+  source?: 'manual' | 'heuristic';
+  /** Round 46 — heuristic confidence 0.0–1.0. Mobile UI shows "추정" when < 0.5. */
+  match_score?: number;
 }
 
 export interface PdfViewerProps {

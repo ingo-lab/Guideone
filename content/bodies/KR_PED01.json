@@ -303,75 +303,111 @@
   "section_anchors": [
     {
       "heading": "본문",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "본문 (continued 2)",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "Authorship",
-      "page": 56
+      "page": 56,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Open access",
-      "page": 3
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Archiving",
-      "page": 58
+      "page": 58,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Data sharing policy",
-      "page": 58
+      "page": 58,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Conditions of publication",
-      "page": 59
+      "page": 59,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Publication type",
-      "page": 3
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "General guidelines",
-      "page": 60
+      "page": 60,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Title page",
-      "page": 58
+      "page": 58,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Abstract and keywords",
-      "page": 61
+      "page": 61,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Main text",
-      "page": 59
+      "page": 59,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "References",
-      "page": 9
+      "page": 9,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Table(s)",
-      "page": 62
+      "page": 62,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Figure(s)",
-      "page": 62
+      "page": 62,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Final version",
-      "page": 63
+      "page": 63,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Manuscript corrections",
-      "page": 63
+      "page": 63,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Galley proof",
-      "page": 62
+      "page": 62,
+      "source": "heuristic",
+      "match_score": 1.0
     }
   ]
 }

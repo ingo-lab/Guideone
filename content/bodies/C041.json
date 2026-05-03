@@ -317,55 +317,81 @@
   "section_anchors": [
     {
       "heading": "본문",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "진단과정(병기설정)",
-      "page": 3
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "재발진단",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "치료 효과 판정 시",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "전립선 조직생검",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "원발 전립선암에 대한 정보",
-      "page": 6
+      "page": 6,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "현재 또는 과거 전립선암 치료 내역과 날짜: 호르몬 억제 치료 또는 기타 안드로겐 수용체 치",
-      "page": 6
+      "page": 6,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "PSMA-리간드 PET/CT 를 포함한 과거 영상 소견",
-      "page": 6
+      "page": 6,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "검사와 관련된 기본 정보",
-      "page": 10
+      "page": 10,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "임상 정보",
-      "page": 10
+      "page": 10,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "절차 설명",
-      "page": 10
+      "page": 10,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "소견 기술",
-      "page": 11
+      "page": 11,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "참고문헌(References)",
-      "page": 15
+      "page": 15,
+      "source": "heuristic",
+      "match_score": 1.0
     }
   ]
 }

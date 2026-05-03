@@ -237,59 +237,87 @@
   "section_anchors": [
     {
       "heading": "본문",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "본문 (continued 2)",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "Smoking cessation",
-      "page": 5
+      "page": 5,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Glycemic monitoring",
-      "page": 3
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Glycemic targets",
-      "page": 17
+      "page": 17,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Physical activity",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Metformin",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "The EMPEROR-Reduced101 and EMPEROR-Preserved102",
-      "page": 39
+      "page": 39,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Composite CV death",
-      "page": 41
+      "page": 41,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "The primary",
-      "page": 42
+      "page": 42,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "The",
-      "page": 3
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Although glycated albumin",
-      "page": 56
+      "page": 56,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "The LEADER trial compared",
-      "page": 83
+      "page": 83,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "In a pre-",
-      "page": 85
+      "page": 85,
+      "source": "heuristic",
+      "match_score": 1.0
     }
   ]
 }

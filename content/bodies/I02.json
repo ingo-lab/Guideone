@@ -73,15 +73,20 @@
   "section_anchors": [
     {
       "heading": "본문",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "머리말",
-      "page": 5
+      "page": 5,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "머리말 (continued 2)",
-      "page": 1
+      "page": 24,
+      "source": "manual"
     }
   ]
 }

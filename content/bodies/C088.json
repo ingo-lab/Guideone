@@ -121,27 +121,39 @@
   "section_anchors": [
     {
       "heading": "본문",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "Partners",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Practices",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Protection from STIs",
-      "page": 5
+      "page": 5,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Past history of STIs",
-      "page": 5
+      "page": 5,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Pregnancy intention",
-      "page": 5
+      "page": 5,
+      "source": "heuristic",
+      "match_score": 1.0
     }
   ]
 }

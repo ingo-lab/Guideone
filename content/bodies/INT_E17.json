@@ -579,151 +579,225 @@
   "section_anchors": [
     {
       "heading": "본문",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "본문 (continued 2)",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "GOALS OF EVALUATION, FRAMEWORK",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "INFORMED CONSENT",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "PREOPERA TIVE EVALUATION",
-      "page": 15
+      "page": 15,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "PREDONATION KIDNEY FUNCTION",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "PREDONATION ALBUMINURIA",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "PREDONATION HEMA TURIA",
-      "page": 16
+      "page": 16,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "KIDNEY STONES",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "HYPERURICEMIA, GOUT , AND",
-      "page": 16
+      "page": 16,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "PREDONA TION BLOOD PRESSURE",
-      "page": 16
+      "page": 16,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "PREDONA TION METABOLIC AND",
-      "page": 16
+      "page": 16,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "PREVENTING INFECTION",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "CANCER SCREENING",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "EVALUATION OF GENETIC",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "PREGNANCY",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "PSYCHOSOCIAL EVALUATION",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "ACCEPTABLE SURGICAL",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "ETHICAL, LEGAL AND POLICY",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "POSTDONATION FOLLOW-UP CARE",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "INFORMED CONSENT",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "PREOPERA TIVE EVALUA TION",
-      "page": 40
+      "page": 40,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "PREDONATION KIDNEY FUNCTION",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "PREDONATION ALBUMINURIA",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "PREDONA TION HEMATURIA",
-      "page": 52
+      "page": 52,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "KIDNEY STONES",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "HYPERURICEMIA, GOUT , AND",
-      "page": 16
+      "page": 16,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "PREDONATION BLOOD PRESSURE",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "PREDONA TION METABOLIC AND",
-      "page": 16
+      "page": 16,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "PREVENTING INFECTION",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "CANCER SCREENING",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "EVALUATION OF GENETIC",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "PREGNANCY",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "PSYCHOSOCIAL EVALUA TION",
-      "page": 86
+      "page": 86,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "ACCEPTABLE SURGICAL APPROACHES",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "ETHICAL, LEGAL AND POLICY",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "POSTDONA TION FOLLOW-UP CARE",
-      "page": 97
+      "page": 97,
+      "source": "heuristic",
+      "match_score": 1.0
     }
   ]
 }

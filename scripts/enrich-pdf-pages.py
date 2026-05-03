@@ -5,9 +5,14 @@ For each Tier 1 body JSON that has a _source_pdf field:
   1. Locate the PDF in content/assets/<id>/<filename>.pdf
   2. Parse the PDF with pypdf to extract page text
   3. Find which page each section heading first appears on
-  4. Write back:
+  4. Apply manual overrides from content/section-anchor-overrides.json
+     (Round 46 — fixes heuristic ~30% miss rate on multi-page headings).
+  5. Write back:
      - body["pdf_url"]         = "/static/assets/<id>/<filename>"  (relative path)
-     - body["section_anchors"] = [{"heading": ..., "page": N}, ...]
+     - body["section_anchors"] = [
+         {"heading": ..., "page": N, "source": "heuristic" | "manual"},
+         ...
+       ]
 
 Idempotent: re-running updates section_anchors but does not duplicate them.
 
@@ -28,8 +33,52 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 BODIES_DIR = ROOT / "content" / "bodies"
 ASSETS_DIR = ROOT / "content" / "assets"
+OVERRIDES_PATH = ROOT / "content" / "section-anchor-overrides.json"
 
 API_STATIC_PREFIX = "/static/assets"
+
+
+def load_overrides() -> dict[str, list[dict[str, Any]]]:
+    """Load manual heading→page overrides keyed by guideline_id.
+
+    File schema (see content/section-anchor-overrides.json):
+        {
+          "<id>": [
+            { "heading": "...", "page": N, "source": "manual" }
+          ]
+        }
+    Internal `_*` keys (comments, schema docs) are stripped.
+    """
+    if not OVERRIDES_PATH.exists():
+        return {}
+    raw = json.loads(OVERRIDES_PATH.read_text(encoding="utf-8"))
+    out: dict[str, list[dict[str, Any]]] = {}
+    for key, entries in raw.items():
+        if key.startswith("_"):
+            continue
+        if not isinstance(entries, list):
+            continue
+        out[key] = entries
+    return out
+
+
+def override_page_for(
+    heading: str, overrides_for_id: list[dict[str, Any]]
+) -> int | None:
+    """Return the override page number if the heading matches, else None.
+
+    Matches on exact heading string (whitespace-collapsed, case-insensitive).
+    """
+    if not overrides_for_id:
+        return None
+    target = re.sub(r"\s+", " ", heading.strip()).lower()
+    for o in overrides_for_id:
+        oh = re.sub(r"\s+", " ", o.get("heading", "").strip()).lower()
+        if oh == target:
+            page = o.get("page")
+            if isinstance(page, int) and page >= 1:
+                return page
+    return None
 
 
 def normalise_heading(h: str) -> str:
@@ -62,6 +111,36 @@ def heading_appears_on_page(heading: str, page_texts: list[str]) -> int | None:
     return None
 
 
+def score_heading_on_page(heading: str, page_text: str) -> float:
+    """Match-quality score for a (heading, page) pair.
+
+    Mirrors scripts/audit-section-anchors.py:
+      • 1.0 — exact normalised heading appears on page
+      • 0.5 — ≥ 5 contiguous chars from the heading appear
+      • 0.0 — no overlap
+
+    Stored on each anchor as `match_score` so the mobile reader can show a
+    "추정" badge for low-confidence heuristic matches.
+    """
+    norm = normalise_heading(heading).lower()
+    if not norm:
+        return 0.0
+    page_lower = page_text.lower()
+    compact_h = re.sub(r"\s+", "", norm)
+    compact_p = re.sub(r"\s+", "", page_lower)
+    if compact_h and compact_h in compact_p:
+        return 1.0
+    if norm in page_lower:
+        return 1.0
+    # Greedy partial — longest substring of norm that's in compact_p, ≥ 5 chars.
+    n = len(compact_h)
+    for L in range(n, 4, -1):  # 5 chars min
+        for start in range(0, n - L + 1):
+            if compact_h[start : start + L] in compact_p:
+                return 0.5
+    return 0.0
+
+
 def extract_page_texts(pdf_path: Path) -> list[str]:
     """Extract text per page using pypdf. Returns list indexed 0…N-1."""
     try:
@@ -92,7 +171,12 @@ def find_pdf_for_body(guideline_id: str, source_pdf_filename: str) -> Path | Non
     return None
 
 
-def enrich_body(guideline_id: str, body_path: Path, dry_run: bool) -> bool:
+def enrich_body(
+    guideline_id: str,
+    body_path: Path,
+    dry_run: bool,
+    overrides_index: dict[str, list[dict[str, Any]]],
+) -> bool:
     """Process a single body JSON. Returns True if changes were made."""
     raw = body_path.read_text(encoding="utf-8")
     body: dict[str, Any] = json.loads(raw)
@@ -121,24 +205,48 @@ def enrich_body(guideline_id: str, body_path: Path, dry_run: bool) -> bool:
     total_pages = len(page_texts)
     print(f"    Pages extracted: {total_pages}")
 
+    overrides_for_id = overrides_index.get(guideline_id, [])
+    if overrides_for_id:
+        print(f"    Overrides: {len(overrides_for_id)} manual entries")
+
     anchors: list[dict[str, Any]] = []
+    manual_count = 0
     for sec in sections:
         heading = sec.get("heading", "")
         if not heading:
             continue
+        # 1) Manual override wins over heuristic
+        manual_page = override_page_for(heading, overrides_for_id)
+        if manual_page is not None:
+            anchors.append(
+                {"heading": heading, "page": manual_page, "source": "manual"}
+            )
+            manual_count += 1
+            continue
+        # 2) Heuristic match (or page-1 fallback)
         page_num = heading_appears_on_page(heading, page_texts)
-        if page_num is not None:
-            anchors.append({"heading": heading, "page": page_num})
-        else:
-            # Fallback: assign page 1 rather than omit the section
-            anchors.append({"heading": heading, "page": 1})
+        if page_num is None:
+            page_num = 1  # fallback rather than omit
+        # Score the heuristic — mobile UI shows "추정" badge when score < 0.5
+        page_idx = max(0, min(total_pages - 1, page_num - 1))
+        match_score = score_heading_on_page(heading, page_texts[page_idx]) if total_pages else 0.0
+        anchors.append(
+            {
+                "heading": heading,
+                "page": page_num,
+                "source": "heuristic",
+                "match_score": round(match_score, 2),
+            }
+        )
 
     matched = sum(1 for a in anchors if a["page"] > 1)
-    print(f"    Anchors found: {len(anchors)}, non-page-1 matches: {matched}")
+    print(
+        f"    Anchors: {len(anchors)} total · "
+        f"{manual_count} manual · "
+        f"non-page-1 heuristic matches: {matched - manual_count}"
+    )
 
     # Relative URL for the PDF (served by FastAPI StaticFiles)
-    # Assets dir is mounted at /static/assets
-    # Find the id's sub-folder path relative to ASSETS_DIR
     rel_to_assets = pdf_path.relative_to(ASSETS_DIR)
     pdf_url = f"{API_STATIC_PREFIX}/{rel_to_assets.as_posix()}"
 
@@ -189,13 +297,23 @@ def main() -> None:
     else:
         targets = sorted(BODIES_DIR.glob("*.json"))
 
+    overrides_index = load_overrides()
+    if overrides_index:
+        total_override_entries = sum(len(v) for v in overrides_index.values())
+        print(
+            f"Loaded {total_override_entries} manual overrides "
+            f"across {len(overrides_index)} guidelines."
+        )
+
     print(f"Processing {len(targets)} body files…")
     updated = 0
     skipped = 0
 
     for body_path in targets:
         gid = body_path.stem
-        changed = enrich_body(gid, body_path, dry_run=args.dry_run)
+        changed = enrich_body(
+            gid, body_path, dry_run=args.dry_run, overrides_index=overrides_index
+        )
         if changed:
             updated += 1
         else:

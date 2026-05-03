@@ -414,59 +414,87 @@
   "section_anchors": [
     {
       "heading": "본문",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "GABHS[tiab]",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "TITLE-ABS (streptococcal)",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "TITLE-ABS (pharyngitis)",
-      "page": 5
+      "page": 5,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "TITLE-ABS (\"sore throat\")",
-      "page": 5
+      "page": 5,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "TITLE-ABS (\"group A strep*\")",
-      "page": 5
+      "page": 5,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "TITLE-ABS (“medical history”)",
-      "page": 5
+      "page": 5,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "TITLE-ABS (“clinical diagnosis”)",
-      "page": 5
+      "page": 5,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "GABHS OR \"sore throat”",
-      "page": 6
+      "page": 6,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Abnormal pharynx",
-      "page": 11
+      "page": 11,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Fever",
-      "page": 11
+      "page": 11,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Abnormal pharynx",
-      "page": 11
+      "page": 11,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Anorexia",
-      "page": 12
+      "page": 12,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Cervical lymph node",
-      "page": 11
+      "page": 11,
+      "source": "heuristic",
+      "match_score": 1.0
     }
   ]
 }

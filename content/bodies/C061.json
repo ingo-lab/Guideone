@@ -135,31 +135,45 @@
   "section_anchors": [
     {
       "heading": "본문",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "권고안",
-      "page": 2
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "근거 요약",
-      "page": 2
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "권고안",
-      "page": 2
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "근거 요약",
-      "page": 2
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "권고안",
-      "page": 2
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "근거 요약",
-      "page": 2
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0
     }
   ]
 }

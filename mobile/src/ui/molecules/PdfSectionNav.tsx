@@ -41,6 +41,19 @@ function useCurrentSectionIdx(sections: SectionAnchor[], currentPage: number): n
   }, [sections, currentPage]);
 }
 
+/**
+ * Round 46 — 저신뢰 추정 anchor 판정.
+ * `source === 'heuristic'` AND `match_score < 0.5` 인 경우만 true.
+ * `source` 가 누락된 레거시 entries 는 false (기존 동작 유지).
+ */
+function isLowConfidence(s: SectionAnchor): boolean {
+  return (
+    s.source === 'heuristic' &&
+    typeof s.match_score === 'number' &&
+    s.match_score < 0.5
+  );
+}
+
 // ─── Web 사이드바 ────────────────────────────────────────────────────
 
 function WebSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps) {
@@ -224,15 +237,42 @@ function WebSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps) {
               minWidth: 24,
             },
           }, String(s.page)),
-          createElement('span', {
-            style: {
-              fontSize: 12,
-              color: isActive ? '#059669' : '#374151',
-              fontWeight: isActive ? 700 : 400,
-              lineHeight: 1.4,
-              wordBreak: 'break-all',
+          createElement(
+            'span',
+            {
+              style: {
+                fontSize: 12,
+                color: isActive ? '#059669' : '#374151',
+                fontWeight: isActive ? 700 : 400,
+                lineHeight: 1.4,
+                wordBreak: 'break-all',
+                flex: 1,
+              },
             },
-          }, s.heading),
+            s.heading,
+            // Round 46 — 저신뢰 휴리스틱 anchor 에 "추정" 배지
+            isLowConfidence(s)
+              ? createElement(
+                  'span',
+                  {
+                    style: {
+                      marginLeft: 6,
+                      padding: '1px 5px',
+                      fontSize: 9,
+                      color: '#6B7280',
+                      background: '#F3F4F6',
+                      border: '1px solid #E5E7EB',
+                      borderRadius: 4,
+                      fontWeight: 600,
+                      whiteSpace: 'nowrap',
+                      verticalAlign: 'middle',
+                    },
+                    title: '추정 위치 — 휴리스틱 매칭 신뢰도 낮음',
+                  },
+                  '추정',
+                )
+              : null,
+          ),
           );
         }),
       ),
@@ -292,6 +332,7 @@ function NativeSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps)
         >
           {sections.map((s, i) => {
             const isActive = i === currentIdx;
+            const lowConfidence = isLowConfidence(s);
             return (
               <Pressable
                 key={i}
@@ -300,7 +341,11 @@ function NativeSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps)
                   isActive ? 'bg-accent-50' : ''
                 } ${i < sections.length - 1 ? 'border-b border-bg-tertiary' : ''}`}
                 accessibilityRole="button"
-                accessibilityLabel={`${s.heading} ${s.page}페이지로 이동`}
+                accessibilityLabel={
+                  lowConfidence
+                    ? `${s.heading} ${s.page}페이지로 이동 (추정)`
+                    : `${s.heading} ${s.page}페이지로 이동`
+                }
               >
                 <Text className="text-fg-tertiary text-2xs font-extrabold w-8 tabular-nums mt-0.5">
                   {s.page}p
@@ -313,6 +358,14 @@ function NativeSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps)
                 >
                   {s.heading}
                 </Text>
+                {/* Round 46 — 저신뢰 추정 배지 */}
+                {lowConfidence ? (
+                  <View className="ml-2 px-1.5 py-0.5 bg-bg-secondary border border-bg-tertiary rounded">
+                    <Text className="text-fg-tertiary text-[9px] font-extrabold">
+                      추정
+                    </Text>
+                  </View>
+                ) : null}
                 {isActive ? (
                   <View className="w-2 h-2 rounded-full bg-accent-500 mt-1.5 ml-2" />
                 ) : null}

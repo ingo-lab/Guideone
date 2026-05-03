@@ -97,19 +97,27 @@
   "section_anchors": [
     {
       "heading": "본문",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "Membranous nephropathy",
-      "page": 2
+      "page": 2,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Lupus nephritis",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Anti-GBM antibody GN",
-      "page": 20
+      "page": 20,
+      "source": "heuristic",
+      "match_score": 1.0
     }
   ]
 }

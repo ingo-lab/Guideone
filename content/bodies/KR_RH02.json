@@ -228,35 +228,51 @@
   "section_anchors": [
     {
       "heading": "본문",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "Skin cancer is",
-      "page": 6
+      "page": 6,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "There are",
-      "page": 7
+      "page": 7,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "The most dangerous form",
-      "page": 12
+      "page": 12,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "The most common type of",
-      "page": 12
+      "page": 12,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Men tend to develop",
-      "page": 12
+      "page": 12,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "The most common sign of",
-      "page": 12
+      "page": 12,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "If the cancer hasn’t",
-      "page": 12
+      "page": 12,
+      "source": "heuristic",
+      "match_score": 1.0
     }
   ]
 }

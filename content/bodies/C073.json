@@ -67,11 +67,15 @@
   "section_anchors": [
     {
       "heading": "본문",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "mm up to 8 mm",
-      "page": 28
+      "page": 28,
+      "source": "heuristic",
+      "match_score": 1.0
     }
   ]
 }

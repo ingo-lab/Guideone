@@ -159,35 +159,51 @@
   "section_anchors": [
     {
       "heading": "본문",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "Trasplante renal",
-      "page": 10
+      "page": 10,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Factores de riesgo",
-      "page": 45
+      "page": 45,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Manejo",
-      "page": 3
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Diagnóstico",
-      "page": 4
+      "page": 4,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Manejo",
-      "page": 3
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Preeclampsia",
-      "page": 127
+      "page": 127,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Cuidado posparto",
-      "page": 131
+      "page": 131,
+      "source": "heuristic",
+      "match_score": 1.0
     }
   ]
 }

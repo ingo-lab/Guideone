@@ -601,79 +601,117 @@
   "section_anchors": [
     {
       "heading": "본문",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "DEFINITION AND OVERVIEW",
-      "page": 8
+      "page": 8,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "DIAGNOSIS, ASSESSMENT AND",
-      "page": 6
+      "page": 6,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "PREVENTION & MANAGEMENT OF COPD",
-      "page": 9
+      "page": 9,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "MANAGEMENT OF EXACERBATIONS",
-      "page": 9
+      "page": 9,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "COPD AND MULTIMORBIDITY",
-      "page": 10
+      "page": 10,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "ARTIFICIAL INTELLIGENCE AND EMERGING",
-      "page": 10
+      "page": 10,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Start the call by",
-      "page": 147
+      "page": 147,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "- ABBREVIATIONS",
-      "page": 11
+      "page": 11,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "- COPD FOLLOW-UP CHECKLIST",
-      "page": 11
+      "page": 11,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "BASELINE SYMPTOMS – Breathlessness on a regular day: mMRC /4",
-      "page": 151
+      "page": 151,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "WRITTEN ACTION PLAN – no □ yes □",
-      "page": 151
+      "page": 151,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "RECENT ADMISSIONS AND EMERGENCY VISITS Comments:",
-      "page": 151
+      "page": 151,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "MAIN ISSUES",
-      "page": 147
+      "page": 147,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Introduction",
-      "page": 8
+      "page": 8,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Section 3 – Action plan",
-      "page": 152
+      "page": 152,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Section 6 – Main issues",
-      "page": 152
+      "page": 152,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "– OVERVIEW OF THE EVIDENCE:",
-      "page": 11
+      "page": 11,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "– OVERVIEW OF THE EVIDENCE: NON-",
-      "page": 11
+      "page": 11,
+      "source": "heuristic",
+      "match_score": 1.0
     }
   ]
 }

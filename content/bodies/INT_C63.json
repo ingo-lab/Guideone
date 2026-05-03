@@ -163,39 +163,57 @@
   "section_anchors": [
     {
       "heading": "본문",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "Subcostal Views",
-      "page": 33
+      "page": 33,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Volume Assessment",
-      "page": 33
+      "page": 33,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Knobology",
-      "page": 33
+      "page": 33,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Subcostal Views",
-      "page": 33
+      "page": 33,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Ventricular Function",
-      "page": 33
+      "page": 33,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Ask the Expert",
-      "page": 38
+      "page": 38,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "T amponade Evaluation",
-      "page": 40
+      "page": 40,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Ask the Expert",
-      "page": 38
+      "page": 38,
+      "source": "heuristic",
+      "match_score": 1.0
     }
   ]
 }

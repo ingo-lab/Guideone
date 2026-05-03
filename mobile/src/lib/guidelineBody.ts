@@ -22,6 +22,18 @@ export interface GuidelineBodySection {
 export interface SectionAnchor {
   heading: string;
   page: number;
+  /**
+   * Round 46 — provenance flag.
+   *   'manual'    — page corrected via content/section-anchor-overrides.json
+   *   'heuristic' — pypdf text-search guess (default for legacy entries)
+   * Older bodies (pre-Round 46) omit this field; treat as 'heuristic'.
+   */
+  source?: 'manual' | 'heuristic';
+  /**
+   * Round 46 — heuristic confidence (0.0 = miss, 0.5 = partial, 1.0 = exact).
+   * Present only when source='heuristic'. Mobile UI shows "추정" when < 0.5.
+   */
+  match_score?: number;
 }
 
 export interface GuidelineBodyDoc {

@@ -1,0 +1,27 @@
+{
+  "_comment": "Round 46 — manual section_anchor overrides. Used by scripts/enrich-pdf-pages.py. When a heading appears here, the override page replaces the heuristic match. See docs/SECTION_ANCHOR_AUDIT.md for the worst-scoring candidates.",
+  "_schema": {
+    "<guideline_id>": [
+      { "heading": "string — must match body.sections[i].heading exactly", "page": "1-based PDF page number", "source": "manual" }
+    ]
+  },
+  "_revised_at": "2026-05-03",
+  "C02": [
+    { "heading": "참고문헌 (continued 2)", "page": 91, "source": "manual" },
+    { "heading": "새로운 한국인에서의 치료 기준 (continued 2)", "page": 6, "source": "manual" },
+    { "heading": "고중성지방혈증 (continued 2)", "page": 7, "source": "manual" }
+  ],
+  "C055": [
+    { "heading": "권고사항 권고수준 근거수준 (continued 2)", "page": 9, "source": "manual" },
+    { "heading": "권고사항 권고수준 근거수준 (continued 3)", "page": 9, "source": "manual" }
+  ],
+  "I02": [
+    { "heading": "머리말 (continued 2)", "page": 24, "source": "manual" }
+  ],
+  "INT_H02": [
+    { "heading": "VTE diagnosis (continued 2)", "page": 3, "source": "manual" }
+  ],
+  "INT_H08": [
+    { "heading": "Other ITP therapies (continued 2)", "page": 3, "source": "manual" }
+  ]
+}

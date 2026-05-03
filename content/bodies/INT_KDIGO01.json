@@ -225,55 +225,81 @@
   "section_anchors": [
     {
       "heading": "본문",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "Evaluation of CKD",
-      "page": 3
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Evaluation of CKD (continued 2)",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.5
     },
     {
       "heading": "Evaluation of CKD (continued 3)",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.5
     },
     {
       "heading": "Terms",
-      "page": 6
+      "page": 6,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Evaluation of CKD",
-      "page": 3
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Optimal models of care",
-      "page": 3
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Optimal models of care (continued 2)",
-      "page": 1
+      "page": 1,
+      "source": "heuristic",
+      "match_score": 0.0
     },
     {
       "heading": "Patient-centered",
-      "page": 20
+      "page": 20,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Research recommendations",
-      "page": 3
+      "page": 3,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "GBD",
-      "page": 13
+      "page": 13,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Bairey",
-      "page": 180
+      "page": 180,
+      "source": "heuristic",
+      "match_score": 1.0
     },
     {
       "heading": "Naik",
-      "page": 181
+      "page": 181,
+      "source": "heuristic",
+      "match_score": 1.0
     }
   ]
 }
