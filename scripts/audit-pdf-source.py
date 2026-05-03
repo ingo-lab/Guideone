@@ -66,12 +66,24 @@ def _label_for(item: dict) -> str:
     return txt or "—"
 
 
-def score_manifest(gid: str) -> list[dict]:
+SWEET_SPOT_BYTES = 4_000_000
+SMALL_FILE_PENALTY_BYTES = 200_000
+
+
+def _tiebreak(size: int) -> int:
+    """Match extract-body-from-pdf.py picker: prefer files near 4MB sweet spot.
+    Files <200KB get heavy penalty (likely figure/snapshot)."""
+    if size < SMALL_FILE_PENALTY_BYTES:
+        return SWEET_SPOT_BYTES * 10
+    return abs(size - SWEET_SPOT_BYTES)
+
+
+def score_manifest(gid: str, catalog_version: str | None = None) -> list[dict]:
     """Score every downloaded PDF in <gid>'s manifest.
 
     Returns list of dicts:
-      { filename, label, category, score, reasons, size_bytes, item }
-    Sorted by score desc, then size asc (matches picker tie-breaker).
+      { filename, label, category, score, reasons, size_bytes, tie, item }
+    Sorted by score desc, then sweet-spot tiebreak asc (matches picker).
     """
     manifest_path = ASSETS_DIR / gid / "manifest.json"
     if not manifest_path.exists():
@@ -87,7 +99,10 @@ def score_manifest(gid: str) -> list[dict]:
         p = ASSETS_DIR / gid / item["filename"]
         if not p.exists():
             continue
-        score, reasons = _EX.score_pdf_candidate(item, p)
+        score, reasons = _EX.score_pdf_candidate(
+            item, p, catalog_version=catalog_version
+        )
+        size = item.get("size_bytes") or p.stat().st_size
         out.append(
             {
                 "filename": item["filename"],
@@ -95,11 +110,12 @@ def score_manifest(gid: str) -> list[dict]:
                 "category": item.get("category", ""),
                 "score": score,
                 "reasons": reasons,
-                "size_bytes": item.get("size_bytes") or p.stat().st_size,
+                "size_bytes": size,
+                "tie": _tiebreak(size),
                 "item": item,
             }
         )
-    out.sort(key=lambda x: (-x["score"], x["size_bytes"]))
+    out.sort(key=lambda x: (-x["score"], x["tie"]))
     return out
 
 
@@ -109,10 +125,10 @@ def classify_confidence(top: dict, current: dict | None) -> str:
     HIGH: gap ≥ 5 AND (top has +1 pdf-text-cpg OR current has -3
           pdf-text-factsheet OR current is anchor-factsheet)
     MEDIUM: gap ≥ 3 (but not HIGH)
+    MEDIUM: gap ≥ 2 AND top has +2 version-YYYY-text-match (strong signal)
     LOW: gap < 3
     """
     if current is None:
-        # no record of current → trust top blindly only if top scores ≥ 5
         return "HIGH" if top["score"] >= 5 else "MEDIUM"
     gap = top["score"] - current["score"]
     top_has_cpg = "+1 pdf-text-cpg" in top["reasons"]
@@ -120,9 +136,14 @@ def classify_confidence(top: dict, current: dict | None) -> str:
         "-3 pdf-text-factsheet" in current["reasons"]
         or "anchor-factsheet" in current["reasons"]
     )
+    top_has_version_text_match = any(
+        "version-" in r and "text-match" in r for r in top["reasons"]
+    )
     if gap >= 5 and (top_has_cpg or cur_factsheet):
         return "HIGH"
     if gap >= 3:
+        return "MEDIUM"
+    if gap >= 2 and top_has_version_text_match:
         return "MEDIUM"
     return "LOW"
 
@@ -149,7 +170,7 @@ def reason_summary(top: dict, current: dict | None) -> str:
 
 def audit_one(gid: str, body: dict) -> dict | None:
     """Audit a single Tier 1 body. Returns mismatch record or None."""
-    candidates = score_manifest(gid)
+    candidates = score_manifest(gid, catalog_version=str(body.get("version") or ""))
     if not candidates:
         return None
     top = candidates[0]
@@ -183,8 +204,47 @@ def collect_tier1_bodies() -> list[tuple[str, dict]]:
     return out
 
 
-def render_md(mismatches: list[dict], total_t1: int) -> str:
+def _collect_recently_reingested(today: str) -> list[dict]:
+    """Find all bodies with _re_ingested_at == today. Reports persistent state
+    (so re-running audit even after a prior session still shows recent fixes)."""
+    out: list[dict] = []
+    for f in sorted(BODIES_DIR.glob("*.json")):
+        try:
+            b = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if b.get("_re_ingested_at") == today and b.get("tier") == 1:
+            out.append(
+                {
+                    "id": f.stem,
+                    "filename": b.get("_source_pdf", "?"),
+                    "title": b.get("title_ko") or b.get("title_en", ""),
+                }
+            )
+    return out
+
+
+def render_md(
+    mismatches: list[dict], total_t1: int, applied: list[dict] | None = None
+) -> str:
     """Build the docs/PDF_SOURCE_AUDIT.md content."""
+    applied = applied or []
+    # Augment with persistent re-ingested-today list so MD reflects both this
+    # session and prior sessions on the same day.
+    today = date.today().isoformat()
+    persistent = _collect_recently_reingested(today)
+    if persistent and not applied:
+        # No fresh apply this run, but bodies were reingested today.
+        applied = [
+            {
+                "id": p["id"],
+                "before_filename": "(prior round)",
+                "before_label": "—",
+                "after_filename": p["filename"],
+                "after_label": p["title"][:40],
+            }
+            for p in persistent
+        ]
     high = [m for m in mismatches if m["confidence"] == "HIGH"]
     med = [m for m in mismatches if m["confidence"] == "MEDIUM"]
     low = [m for m in mismatches if m["confidence"] == "LOW"]
@@ -200,13 +260,27 @@ def render_md(mismatches: list[dict], total_t1: int) -> str:
     lines.append(f"  - HIGH confidence: {len(high)} (자동 재추출 권장)")
     lines.append(f"  - MEDIUM confidence: {len(med)} (수동 검토)")
     lines.append(f"  - LOW confidence: {len(low)} (보류)")
+    if applied:
+        lines.append(f"- 이번 라운드에 재추출된 entry: **{len(applied)}개**")
     lines.append("")
     lines.append("**원인**: Round 24 picker 가 manifest 안에서 가장 큰 PDF 를 골랐음.")
     lines.append("Fact sheet (인포그래픽, 15MB+) 가 실제 진료지침 (1–10MB) 보다 큰 경우")
     lines.append("자주 잘못 ingest 됨. Round 53 picker 는 anchor / category / PDF 본문")
     lines.append("마커 점수로 결정.")
     lines.append("")
-    lines.append("## Top 5 sample fixes")
+    if applied:
+        lines.append("## 이번 라운드 재추출 (Top 5 sample fixes)")
+        lines.append("")
+        lines.append("| id | before (이전) | after (적용됨) |")
+        lines.append("|---|---|---|")
+        for a in applied[:5]:
+            lines.append(
+                f"| `{a['id']}` | {a['before_label']} — `{a['before_filename']}` | "
+                f"{a['after_label']} — `{a['after_filename']}` |"
+            )
+        lines.append("")
+
+    lines.append("## Top 5 sample fixes (잔여 mismatches 기준)")
     lines.append("")
     sample = high[:5] if len(high) >= 5 else (high + med)[:5]
     if sample:
@@ -221,7 +295,7 @@ def render_md(mismatches: list[dict], total_t1: int) -> str:
             rec_lbl = rec["label"] + " — " + rec["filename"]
             lines.append(f"| `{m['id']}` | {cur_lbl} | {rec_lbl} |")
     else:
-        lines.append("(no mismatches)")
+        lines.append("(no remaining mismatches)")
     lines.append("")
 
     def render_table(title: str, items: list[dict]) -> None:
@@ -269,13 +343,15 @@ def render_md(mismatches: list[dict], total_t1: int) -> str:
     return "\n".join(lines) + "\n"
 
 
-def apply_reextract(mismatches: list[dict], *, force_all: bool = False) -> dict:
+def apply_reextract(
+    mismatches: list[dict], *, force_all: bool = False
+) -> tuple[dict, list[dict]]:
     """Re-run extract-body-from-pdf.py for HIGH confidence (or all if forced).
 
     body 에 `_re_ingested_at: <today>` 마커 추가. extract-body-from-pdf 이
     이미 file 을 새로 쓰니까, 우리는 그 후 마커만 달면 됨.
 
-    Returns counts dict.
+    Returns (counts dict, applied list).
     """
     catalog = json.loads(
         (ROOT / "content" / "samples" / "guidelines-index.json").read_text(
@@ -285,6 +361,7 @@ def apply_reextract(mismatches: list[dict], *, force_all: bool = False) -> dict:
     by_id = {g["id"]: g for g in catalog.get("guidelines", [])}
 
     counts = {"applied": 0, "skipped-low-conf": 0, "skipped-no-entry": 0, "errors": 0}
+    applied: list[dict] = []
     today = date.today().isoformat()
     for m in mismatches:
         if not force_all and m["confidence"] != "HIGH":
@@ -297,6 +374,7 @@ def apply_reextract(mismatches: list[dict], *, force_all: bool = False) -> dict:
             continue
         try:
             print(f"[apply] {gid} → {m['recommended']['filename']}")
+            before = m.get("current") or {}
             status = _EX.process_entry(entry, force=True)
             print(f"   {status}")
             # Mark _re_ingested_at on the body
@@ -312,10 +390,19 @@ def apply_reextract(mismatches: list[dict], *, force_all: bool = False) -> dict:
                     json.dumps(b, ensure_ascii=False, indent=2), encoding="utf-8"
                 )
             counts["applied"] += 1
+            applied.append(
+                {
+                    "id": gid,
+                    "before_filename": m.get("current_filename") or "?",
+                    "before_label": before.get("label", "?"),
+                    "after_filename": m["recommended"]["filename"],
+                    "after_label": m["recommended"]["label"],
+                }
+            )
         except Exception as exc:
             print(f"   error: {type(exc).__name__}: {exc}")
             counts["errors"] += 1
-    return counts
+    return counts, applied
 
 
 def main() -> int:
@@ -369,23 +456,42 @@ def main() -> int:
         if k in by_conf:
             print(f"  {k}: {by_conf[k]}")
 
-    # Write audit MD (unless suppressed)
-    if not args.no_write:
-        DOCS_DIR.mkdir(parents=True, exist_ok=True)
-        AUDIT_OUT.write_text(render_md(mismatches, len(bodies)), encoding="utf-8")
-        print(f"→ wrote {AUDIT_OUT}")
-
-    # Apply re-extraction if requested
+    # Apply re-extraction if requested (BEFORE writing the MD so the MD
+    # captures both the now-applied list and the residual mismatches)
+    applied: list[dict] = []
     if args.apply_id:
         target = next((m for m in mismatches if m["id"] == args.apply_id), None)
         if target is None:
             print(f"[apply-id] {args.apply_id} not in mismatches")
         else:
-            counts = apply_reextract([target], force_all=True)
+            counts, applied = apply_reextract([target], force_all=True)
             print("apply counts:", counts)
     elif args.apply or args.apply_all:
-        counts = apply_reextract(mismatches, force_all=args.apply_all)
+        counts, applied = apply_reextract(mismatches, force_all=args.apply_all)
         print("apply counts:", counts)
+
+    # Re-audit after apply so MD reflects post-apply state
+    if applied:
+        post_mismatches: list[dict] = []
+        for gid, _body in bodies:
+            body = json.loads(
+                (BODIES_DIR / f"{gid}.json").read_text(encoding="utf-8")
+            )
+            try:
+                m = audit_one(gid, body)
+            except Exception:
+                continue
+            if m:
+                post_mismatches.append(m)
+        mismatches = post_mismatches
+
+    # Write audit MD (unless suppressed)
+    if not args.no_write:
+        DOCS_DIR.mkdir(parents=True, exist_ok=True)
+        AUDIT_OUT.write_text(
+            render_md(mismatches, len(bodies), applied=applied), encoding="utf-8"
+        )
+        print(f"→ wrote {AUDIT_OUT}")
 
     return 0
 

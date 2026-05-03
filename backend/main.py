@@ -252,15 +252,48 @@ async def guideline_pdf_url(guideline_id: str, request: Request):
         raise HTTPException(status_code=404, detail="no assets manifest for this guideline")
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    pdf_item = next(
-        (
-            item
-            for item in manifest.get("items", [])
-            if item.get("downloaded") and item.get("filename")
-            and item.get("category") in ("pdf", "drive")
-        ),
-        None,
-    )
+
+    # Round 53 — honor body._source_pdf when present. The Tier 1 audit
+    # (scripts/audit-pdf-source.py) re-extracts bodies from the canonical PDF
+    # in each manifest, then writes that filename into the body. The /pdf-url
+    # endpoint MUST serve the same file the body was extracted from — otherwise
+    # users see the body content from one PDF and the "PDF 보기" button opens
+    # a different PDF (e.g. a fact sheet instead of the 진료지침).
+    body_source_filename: str | None = None
+    body_path = _BODIES_DIR / f"{guideline_id}.json" if "_BODIES_DIR" in globals() else None
+    try:
+        # Late-binding: derive the bodies dir from _ASSETS_DIR's parent
+        bodies_dir = _ASSETS_DIR.parent / "bodies"
+        body_path = bodies_dir / f"{guideline_id}.json"
+        if body_path.exists():
+            body = json.loads(body_path.read_text(encoding="utf-8"))
+            body_source_filename = body.get("_source_pdf")
+    except Exception:
+        body_source_filename = None
+
+    pdf_item: dict | None = None
+    if body_source_filename:
+        # First preference: exact match on body's _source_pdf
+        pdf_item = next(
+            (
+                item
+                for item in manifest.get("items", [])
+                if item.get("downloaded")
+                and item.get("filename") == body_source_filename
+            ),
+            None,
+        )
+    if pdf_item is None:
+        # Fallback: first downloaded pdf/drive (legacy behavior)
+        pdf_item = next(
+            (
+                item
+                for item in manifest.get("items", [])
+                if item.get("downloaded") and item.get("filename")
+                and item.get("category") in ("pdf", "drive")
+            ),
+            None,
+        )
     if pdf_item is None:
         raise HTTPException(status_code=404, detail="no downloaded PDF for this guideline")
 

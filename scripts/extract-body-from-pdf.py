@@ -148,6 +148,8 @@ FACTSHEET_TEXT_MARKERS = (
 # Round 53.1 — non-canonical document types that should be deprioritized but
 # aren't strictly fact sheets. Brochures, supplements, snapshots, exec summaries,
 # patient-facing handouts, slide decks, translations into non-Korean languages.
+# Round 53.2 — also catch "public review draft" (KDIGO pre-publication PDFs)
+# and "data supplement" / "draft".
 SUPPLEMENT_MARKERS_TEXT = (
     "snapshot",
     "brochure",
@@ -173,17 +175,36 @@ SUPPLEMENT_MARKERS_TEXT = (
     "point-counterpoint",
     "commentary",
     "translation",
+    "public review",
+    "review draft",
+    "draft",
+    "data supplement",
+    "how i treat",
+    "case-based",
+    "tools and apps",
+    "nephs tool",
+    "summary tables",
+    "evidence profiles",
+    "summary table",
+    "managing your adult patients",
+    "managing kidney transplant",
 )
 
 # Filename signals for translation versions (non-Korean → deprioritize since
-# these are Tier 1 typically read in English or Korean).
+# these are Tier 1 typically read in English or Korean). Round 53.2 — also
+# catch "russian-translation-" (starts with language) and "_translation-".
 TRANSLATION_FILENAME_MARKERS = (
     "_french", "_german", "_spanish", "_italian", "_japanese", "_chinese",
     "_russian", "_polish", "_dutch", "_portuguese", "_greek", "_turkish",
-    "_arabic", "_hebrew", "_korean", "_ukrainian",
+    "_arabic", "_hebrew", "_ukrainian",
     "-french", "-german", "-spanish", "-italian", "-japanese", "-chinese",
     "-russian", "-polish", "-dutch", "-portuguese", "-greek", "-turkish",
-    "-arabic", "-hebrew", "-korean", "-ukrainian",
+    "-arabic", "-hebrew", "-ukrainian",
+    "french-translation", "german-translation", "spanish-translation",
+    "italian-translation", "japanese-translation", "chinese-translation",
+    "russian-translation", "polish-translation", "dutch-translation",
+    "portuguese-translation", "greek-translation", "turkish-translation",
+    "arabic-translation", "hebrew-translation", "ukrainian-translation",
     "guia-", "leitlinie", "diretriz",
 )
 
@@ -250,6 +271,7 @@ def score_pdf_candidate(
     pdf_path: Path,
     *,
     use_text: bool = True,
+    catalog_version: str | None = None,
 ) -> tuple[int, list[str]]:
     """Round 53 — composite score for a candidate PDF.
 
@@ -324,6 +346,21 @@ def score_pdf_candidate(
             score -= 2
             reasons.append("-2 translation-fname")
 
+    # Round 53.2 — catalog-version match (e.g. catalog says "2021", filename
+    # has "2021"). +2 boost. Catches the INT_E11 case where the 2021 GD
+    # guideline should beat the unrelated 2025 IgAN guideline.
+    catalog_year: str | None = None
+    if catalog_version:
+        ver_str = str(catalog_version).strip()
+        # Extract 4-digit year from version field (handles "2021", "2021/2024",
+        # "v2.0 (2021)", etc.)
+        m = re.search(r"\b(19|20)\d{2}\b", ver_str)
+        if m:
+            catalog_year = m.group(0)
+            if catalog_year in fname or catalog_year in text:
+                score += 2
+                reasons.append(f"+2 version-{catalog_year}-match")
+
     # Text-level signals (most expensive — gated by use_text)
     if use_text and pdf_path.exists():
         head = _read_first_page_text(pdf_path)
@@ -334,11 +371,22 @@ def score_pdf_candidate(
         if any(m.lower() in head_l for m in PDF_CPG_MARKERS):
             score += 1
             reasons.append("+1 pdf-text-cpg")
+        # Round 53.3 — version match against first-page text (catches anonymous
+        # filenames like "_abc123.pdf" where year shows up in the document title)
+        # Korean PDF covers often have vertical year text "2\n0\n2\n2" — strip
+        # whitespace before matching.
+        if catalog_year and catalog_year not in fname and catalog_year not in text:
+            head_compact = re.sub(r"\s+", "", head)
+            if catalog_year in head or catalog_year in head_compact:
+                score += 2
+                reasons.append(f"+2 version-{catalog_year}-text-match")
 
     return score, reasons
 
 
-def pick_main_pdf(gid: str, *, use_text: bool = True) -> Path | None:
+def pick_main_pdf(
+    gid: str, *, use_text: bool = True, catalog_version: str | None = None
+) -> Path | None:
     """Pick the most likely 'main guideline' PDF from manifest.
 
     Round 53 — replaces size-driven picker. New algorithm:
@@ -365,7 +413,9 @@ def pick_main_pdf(gid: str, *, use_text: bool = True) -> Path | None:
         if not p.exists():
             continue
         size = item.get("size_bytes") or p.stat().st_size
-        score, _ = score_pdf_candidate(item, p, use_text=use_text)
+        score, _ = score_pdf_candidate(
+            item, p, use_text=use_text, catalog_version=catalog_version
+        )
         # Distance from sweet spot — smaller distance = better tie-breaker.
         # Files <200KB are heavily penalized (likely figures/snapshots).
         if size < 200_000:
@@ -578,7 +628,7 @@ def process_entry(entry: dict, force: bool = False) -> str:
         except Exception:
             pass
 
-    pdf = pick_main_pdf(gid)
+    pdf = pick_main_pdf(gid, catalog_version=str(entry.get("version") or ""))
     if pdf is None:
         return "no-pdf"
 
