@@ -266,11 +266,45 @@ def is_pua_char(ch: str) -> bool:
     return False
 
 
+def is_cmap_garbled_char(ch: str) -> bool:
+    """Round 51 — broader CMap-failure detection for body downgrade decisions.
+
+    Treats as 'garbled':
+      - PUA characters (U+E000–U+F8FF, supplementary planes A/B)
+      - Control characters except common whitespace (\\n, \\t, \\r)
+      - Unicode replacement char (U+FFFD)
+
+    Used by `body_cmap_garbled_count` for the BUG-R51-004 body-level downgrade
+    signal. Wider than `is_bad_glyph` (which targets foreign scripts) — this
+    catches the residue of a failed ToUnicode mapping rather than wrong-script
+    fallback specifically.
+    """
+    if not ch:
+        return False
+    o = ord(ch)
+    if is_pua_char(ch):
+        return True
+    if o == 0xFFFD:
+        return True
+    # Control chars (Cc, Cf, Cs, Co, Cn) excluding common whitespace
+    cat = unicodedata.category(ch)
+    if cat.startswith("C") and ch not in ("\n", "\t", "\r"):
+        return True
+    return False
+
+
 def pua_count(text: str) -> int:
     """Count PUA characters in text. Used for body-level downgrade signal."""
     if not text:
         return 0
     return sum(1 for c in text if is_pua_char(c))
+
+
+def cmap_garbled_count(text: str) -> int:
+    """Count broad CMap-garbled characters (PUA + control + replacement)."""
+    if not text:
+        return 0
+    return sum(1 for c in text if is_cmap_garbled_char(c))
 
 
 def body_pua_count(sections: list[dict]) -> tuple[int, int]:
@@ -288,22 +322,42 @@ def body_pua_count(sections: list[dict]) -> tuple[int, int]:
     return total_pua, total_chars
 
 
+def body_cmap_garbled_count(sections: list[dict]) -> tuple[int, int]:
+    """Return (total_garbled, total_chars) using the broader CMap detector.
+
+    Used for BUG-R51-004 body-level downgrade. Covers PUA + control + replacement,
+    which together capture the full surface area of failed ToUnicode mapping.
+    """
+    total_g = 0
+    total_chars = 0
+    for s in sections:
+        ps = s.get("paragraphs") or []
+        for p in ps:
+            total_g += cmap_garbled_count(p)
+            total_chars += len(p)
+    return total_g, total_chars
+
+
 def should_downgrade_body_pua(
     sections: list[dict],
     abs_threshold: int = PUA_DOWNGRADE_ABSOLUTE,
     frac_threshold: float = PUA_DOWNGRADE_FRACTION,
 ) -> tuple[bool, int, float]:
-    """Round 51 — body-level PUA downgrade decision.
+    """Round 51 — body-level CMap-garbled downgrade decision.
 
-    Returns (should_downgrade, total_pua_count, fraction_of_chars).
+    Uses the broader `cmap_garbled_count` (PUA + control + replacement) so
+    KR_NM01-style entries with control-char contamination get caught alongside
+    PUA-heavy entries.
+
+    Returns (should_downgrade, total_garbled_count, fraction_of_chars).
     Trigger if either:
       - Absolute count >= abs_threshold (default 200), OR
       - Fraction of total chars >= frac_threshold (default 0.5%)
     """
-    total_pua, total_chars = body_pua_count(sections)
-    fraction = (total_pua / total_chars) if total_chars > 0 else 0.0
-    triggered = (total_pua >= abs_threshold) or (fraction >= frac_threshold)
-    return triggered, total_pua, fraction
+    total_g, total_chars = body_cmap_garbled_count(sections)
+    fraction = (total_g / total_chars) if total_chars > 0 else 0.0
+    triggered = (total_g >= abs_threshold) or (fraction >= frac_threshold)
+    return triggered, total_g, fraction
 
 
 def paragraph_pua_too_dense(text: str, length_divisor: int = 5) -> bool:
@@ -334,8 +388,11 @@ __all__ = [
     "section_garbled_ratio",
     "body_garbled_ratio",
     "is_pua_char",
+    "is_cmap_garbled_char",
     "pua_count",
+    "cmap_garbled_count",
     "body_pua_count",
+    "body_cmap_garbled_count",
     "should_downgrade_body_pua",
     "paragraph_pua_too_dense",
     "GARBLED_DROP_THRESHOLD",

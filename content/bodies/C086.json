@@ -107,7 +107,7 @@
     ]
   },
   "_clean_pass": "2.4.0",
-  "_cleaned_at": "2026-05-03T16:00:05Z",
+  "_cleaned_at": "2026-05-03T16:04:14Z",
   "_clean_stats": {
     "hyphens_joined": 0,
     "boilerplate_stripped": 23,
@@ -125,8 +125,8 @@
     "pua_lines_dropped": 8,
     "pua_chars_stripped": 6,
     "pua_sections_dropped": 0,
-    "body_pua_count": 11,
-    "body_pua_fraction": 0.0003
+    "body_pua_count": 23,
+    "body_pua_fraction": 0.00064
   },
   "pdf_url": "/static/assets/C086/adult-combined-schedule-bw.pdf",
   "section_anchors": [
@@ -233,5 +233,5 @@
   },
   "_anchor_pass": "2.0.0",
   "_pages_extracted_actual": 15,
-  "_cmap_pua_count": 11
+  "_cmap_pua_count": 23
 }

@@ -565,7 +565,7 @@
     ]
   },
   "_clean_pass": "2.4.0",
-  "_cleaned_at": "2026-05-03T16:00:08Z",
+  "_cleaned_at": "2026-05-03T16:04:16Z",
   "_clean_stats": {
     "hyphens_joined": 673,
     "boilerplate_stripped": 131,
@@ -582,7 +582,9 @@
     "sections_after": 37,
     "pua_lines_dropped": 0,
     "pua_chars_stripped": 0,
-    "pua_sections_dropped": 0
+    "pua_sections_dropped": 0,
+    "body_pua_count": 106,
+    "body_pua_fraction": 0.00058
   },
   "pdf_url": "/static/assets/INT_E17/KDIGO-2017-Living-Kidney-Donors-Guideline.pdf",
   "section_anchors": [
@@ -924,5 +926,5 @@
   },
   "_anchor_pass": "2.0.0",
   "_pages_extracted_actual": 115,
-  "_cmap_pua_count": 0
+  "_cmap_pua_count": 106
 }

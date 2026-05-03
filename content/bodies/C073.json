@@ -109,7 +109,7 @@
     ]
   },
   "_clean_pass": "2.4.0",
-  "_cleaned_at": "2026-05-03T16:00:05Z",
+  "_cleaned_at": "2026-05-03T16:04:14Z",
   "_clean_stats": {
     "hyphens_joined": 1,
     "boilerplate_stripped": 38,
@@ -127,8 +127,8 @@
     "pua_lines_dropped": 1,
     "pua_chars_stripped": 0,
     "pua_sections_dropped": 0,
-    "body_pua_count": 1,
-    "body_pua_fraction": 4e-05
+    "body_pua_count": 35,
+    "body_pua_fraction": 0.00133
   },
   "pdf_url": "/static/assets/C073/lung_screening-patient.pdf",
   "section_anchors": [
@@ -518,5 +518,5 @@
   },
   "_anchor_pass": "2.0.0",
   "_pages_extracted_actual": 58,
-  "_cmap_pua_count": 1
+  "_cmap_pua_count": 35
 }

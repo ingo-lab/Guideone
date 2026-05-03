@@ -141,7 +141,7 @@
     ]
   },
   "_clean_pass": "2.4.0",
-  "_cleaned_at": "2026-05-03T16:00:09Z",
+  "_cleaned_at": "2026-05-03T16:04:18Z",
   "_clean_stats": {
     "hyphens_joined": 2,
     "boilerplate_stripped": 0,
@@ -186,5 +186,56 @@
       "level": 2
     }
   ],
-  "_cmap_pua_count": 0
+  "_cmap_pua_count": 0,
+  "recommendations": [
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "STRONG Recommendation (“The panel recommends…”)",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "CONDITIONAL Recommendation (“The panel suggests…”)",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "• In acutely ill medical patients, the panel suggests using UFH, LMWH, or fondaparinux rather than no parenteral anticoagulant (conditional recommendation, low certainty)",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "• The panel suggests using LMWH (low certainty) or fondaparinux (very low certainty) rather than UFH (conditional recommendation) Parenteral anticoagulant compared with no parenteral anticoagulant:",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "mechanical prophylaxis (conditional recommendation, very low certainty)",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "(strong recommendation, moderate certainty)",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    },
+    {
+      "class": "conditional",
+      "grade": null,
+      "text": "(conditional recommendation, moderate certainty)",
+      "section": "RECOMMENDATIONS",
+      "page": null
+    }
+  ]
 }

@@ -205,7 +205,7 @@
     ]
   },
   "_clean_pass": "2.4.0",
-  "_cleaned_at": "2026-05-03T16:00:11Z",
+  "_cleaned_at": "2026-05-03T16:04:20Z",
   "_clean_stats": {
     "hyphens_joined": 145,
     "boilerplate_stripped": 20,
@@ -348,5 +348,42 @@
       "level": 2
     }
   ],
-  "_cmap_pua_count": 0
+  "_cmap_pua_count": 0,
+  "recommendations": [
+    {
+      "class": "against",
+      "grade": null,
+      "text": "“not recommended” based on the total score were excluded.",
+      "section": "Development Process",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "drug that has a different mechanism-of-action is recommended over cycling with other anti-TNF-agents.",
+      "section": "MANAGEMENT OF MODERATE-TO-SEVERE UC",
+      "page": null
+    },
+    {
+      "class": "strong",
+      "grade": null,
+      "text": "Statement 2 In patients with moderate-to-severe UC who achieve a clinical response or remission with infliximab, adalimumab, golimumab, vedolizumab, ustekinumab, or tofacitinib, we recommend continuin…",
+      "section": "RECOMMENDATION",
+      "page": null
+    },
+    {
+      "class": null,
+      "grade": null,
+      "text": "mg twice daily is recommended for long-term maintenance",
+      "section": "RECOMMENDATION",
+      "page": null
+    },
+    {
+      "class": "against",
+      "grade": null,
+      "text": "Episodic injection of anti-TNF agents is not recommended",
+      "section": "RECOMMENDATION",
+      "page": null
+    }
+  ]
 }

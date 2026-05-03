@@ -885,10 +885,11 @@ def process_file(path: Path, force: bool = False, dry_run: bool = False) -> dict
         )
         downgraded = True
 
-    # Round 51 — PUA body-level downgrade. Independent signal: even if section
-    # drop didn't trigger, an entry with hundreds of residual PUA chars in its
-    # cleaned body is unreadable. Compute on the original raw sections so the
-    # decision survives section reflow that may have stripped PUA inline.
+    # Round 51 — body-level CMap-garbled downgrade. Independent signal: even
+    # if section drop didn't trigger, an entry with hundreds of residual
+    # PUA / control / replacement chars in its raw body is unreadable.
+    # Use the broader `cmap_garbled_count` so KR_NM01-style ctrl-char
+    # contamination is caught alongside PUA-heavy entries.
     raw_for_pua = (doc.get("_raw") or {}).get("sections") or sections
     pua_trigger, pua_total, pua_frac = should_downgrade_body_pua(raw_for_pua)
     # Stamp the diagnostic counter on every body so the audit can see it.
@@ -898,9 +899,9 @@ def process_file(path: Path, force: bool = False, dry_run: bool = False) -> dict
         stats["body_pua_fraction"] = round(pua_frac, 5)
     if pua_trigger and not downgraded:
         downgrade_reason = (
-            f"PUA chars {pua_total} ({pua_frac*100:.2f}%) >= "
+            f"CMap garbled chars {pua_total} ({pua_frac*100:.2f}%) >= "
             f"threshold {PUA_DOWNGRADE_ABSOLUTE} or {PUA_DOWNGRADE_FRACTION*100:.1f}% "
-            f"— Round 51 body PUA downgrade."
+            f"— Round 51 BUG-R51-004 body downgrade."
         )
         downgraded = True
 

@@ -95,7 +95,7 @@
     ]
   },
   "_clean_pass": "2.4.0",
-  "_cleaned_at": "2026-05-03T16:00:05Z",
+  "_cleaned_at": "2026-05-03T16:04:14Z",
   "_clean_stats": {
     "hyphens_joined": 2,
     "boilerplate_stripped": 7,
@@ -113,8 +113,8 @@
     "pua_lines_dropped": 4,
     "pua_chars_stripped": 18,
     "pua_sections_dropped": 0,
-    "body_pua_count": 21,
-    "body_pua_fraction": 0.00058
+    "body_pua_count": 41,
+    "body_pua_fraction": 0.00113
   },
   "pdf_url": "/static/assets/C087/0-18yrs-combined-schedule-bw.pdf",
   "section_anchors": [
@@ -200,5 +200,5 @@
   },
   "_anchor_pass": "2.0.0",
   "_pages_extracted_actual": 18,
-  "_cmap_pua_count": 21
+  "_cmap_pua_count": 41
 }
