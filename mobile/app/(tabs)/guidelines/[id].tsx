@@ -19,6 +19,8 @@ import {
   Users,
   Workflow,
 } from 'lucide-react-native';
+import { ICON_HIT_SLOP } from '@/theme/spacing';
+import { StickyBottomCTA } from '@/ui/molecules/StickyBottomCTA';
 import { useMemo } from 'react';
 import {
   ActivityIndicator,
@@ -283,6 +285,7 @@ export default function GuidelineDetailScreen() {
               onPress={() => router.back()}
               accessibilityRole="button"
               accessibilityLabel={t.back}
+              hitSlop={ICON_HIT_SLOP}
               className="p-3 active:opacity-60"
             >
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
@@ -708,10 +711,19 @@ export default function GuidelineDetailScreen() {
         </ResponsiveContainer>
       </SafeAreaView>
 
-      {/* Sticky disclaimer */}
-      <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
-        <Text className="text-fg-tertiary text-2xs text-center leading-4">{t.disclaimer}</Text>
-      </View>
+      {/* Sticky CTA — "공식 페이지 열기" (B4) */}
+      {guideline?.official_url ? (
+        <StickyBottomCTA
+          label={isPdf ? t.openOfficialPdf : t.openOfficial}
+          icon={ExternalLink}
+          onPress={() => guideline.official_url && openExternal(guideline.official_url)}
+          accessibilityLabel={isPdf ? t.openOfficialPdf : t.openOfficial}
+        />
+      ) : (
+        <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
+          <Text className="text-fg-tertiary text-2xs text-center leading-4">{t.disclaimer}</Text>
+        </View>
+      )}
     </View>
   );
 }

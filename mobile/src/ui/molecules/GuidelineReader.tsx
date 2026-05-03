@@ -16,11 +16,12 @@ import { fetchGuidelineBody, type GuidelineBodyDoc } from '@/lib/guidelineBody';
 import {
   assetAbsoluteUrl,
   fetchGuidelineAssets,
+  fetchGuidelinePdfUrl,
   type GuidelineAssetItem,
 } from '@/lib/api';
 import { useResponsive } from '@/lib/useResponsive';
 import { useSettingsStore, type BodyViewMode } from '@/stores/settings';
-import { PdfViewer } from './PdfViewer';
+import { PdfViewer, PdfLicenseBlocked } from './PdfViewer';
 import { PdfSectionNav } from './PdfSectionNav';
 
 import { HighlightedText } from './HighlightedText';
@@ -299,6 +300,22 @@ function BodyShell({
     return null;
   }, [body.pdf_url, mainPdf]);
 
+  // Round 46 — PDF license gate probe. Phase 0 returns 'ok' for everything
+  // (no UI change). Phase 1 returns 'blocked' for UNKNOWN/proprietary →
+  // PdfViewer is replaced by PdfLicenseBlocked empty state.
+  const pdfGateQ = useQuery({
+    queryKey: ['guideline-pdf-gate', guidelineId],
+    queryFn: () => fetchGuidelinePdfUrl(guidelineId),
+    staleTime: 10 * 60_000,
+    retry: 0,
+    // Only probe when we actually have a candidate PDF to show.
+    enabled: pdfUrl !== null,
+  });
+
+  const licenseBlocked = pdfGateQ.data?.kind === 'blocked' ? pdfGateQ.data.data : null;
+  // hasPdf: there is something to render in the PDF tab — either the actual
+  // viewer (license OK) or the license-blocked empty state. Both keep the
+  // toggle visible so users can reach the explanation.
   const hasPdf = pdfUrl !== null;
 
   // Clamp persisted mode to what is currently available
@@ -409,39 +426,59 @@ function BodyShell({
             />
           </View>
           <View style={{ flex: 1 }}>
-            {sectionAnchors.length > 0 ? (
-              <PdfSectionNav
-                sections={sectionAnchors}
-                currentPage={pdfPage}
-                onJump={setPdfPage}
+            {licenseBlocked ? (
+              <PdfLicenseBlocked
+                message={licenseBlocked.message}
+                officialUrl={licenseBlocked.official_url ?? officialUrl}
               />
-            ) : null}
-            <View style={{ marginTop: sectionAnchors.length > 0 ? 8 : 0 }}>
-              <PdfViewer
-                pdfUrl={pdfUrl!}
-                initialPage={pdfPage}
-                sectionAnchors={sectionAnchors}
-              />
-            </View>
+            ) : (
+              <>
+                {sectionAnchors.length > 0 ? (
+                  <PdfSectionNav
+                    sections={sectionAnchors}
+                    currentPage={pdfPage}
+                    onJump={setPdfPage}
+                  />
+                ) : null}
+                <View style={{ marginTop: sectionAnchors.length > 0 ? 8 : 0 }}>
+                  <PdfViewer
+                    pdfUrl={pdfUrl!}
+                    initialPage={pdfPage}
+                    sectionAnchors={sectionAnchors}
+                    searchQuery={query}
+                  />
+                </View>
+              </>
+            )}
           </View>
         </View>
       ) : showPdf && !showText ? (
         // PDF-only mode
         <View>
-          {sectionAnchors.length > 0 ? (
-            <View className="mb-2">
-              <PdfSectionNav
-                sections={sectionAnchors}
-                currentPage={pdfPage}
-                onJump={setPdfPage}
+          {licenseBlocked ? (
+            <PdfLicenseBlocked
+              message={licenseBlocked.message}
+              officialUrl={licenseBlocked.official_url ?? officialUrl}
+            />
+          ) : (
+            <>
+              {sectionAnchors.length > 0 ? (
+                <View className="mb-2">
+                  <PdfSectionNav
+                    sections={sectionAnchors}
+                    currentPage={pdfPage}
+                    onJump={setPdfPage}
+                  />
+                </View>
+              ) : null}
+              <PdfViewer
+                pdfUrl={pdfUrl!}
+                initialPage={pdfPage}
+                sectionAnchors={sectionAnchors}
+                searchQuery={query}
               />
-            </View>
-          ) : null}
-          <PdfViewer
-            pdfUrl={pdfUrl!}
-            initialPage={pdfPage}
-            sectionAnchors={sectionAnchors}
-          />
+            </>
+          )}
         </View>
       ) : (
         // Text-only mode (default)

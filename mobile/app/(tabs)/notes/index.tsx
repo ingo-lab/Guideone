@@ -13,6 +13,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useResponsive } from '@/lib/useResponsive';
 import { newCaseNoteId, useCaseNotesStore, type CaseNote } from '@/stores/caseNotes';
+import { ICON_HIT_SLOP } from '@/theme/spacing';
+import { EmptyState } from '@/ui/atoms/EmptyState';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 
 /**
@@ -72,7 +74,13 @@ export default function NotesIndexScreen() {
         <ScrollView contentContainerClassName="pb-32" showsVerticalScrollIndicator={false}>
           {/* Header */}
           <View className="flex-row items-center px-2 pt-1 pb-3">
-            <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
+            <Pressable
+              onPress={() => router.back()}
+              hitSlop={ICON_HIT_SLOP}
+              accessibilityRole="button"
+              accessibilityLabel="뒤로"
+              className="p-3 active:opacity-60"
+            >
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
             <Text className="text-fg-primary text-base font-extrabold ml-1">케이스 메모</Text>
@@ -123,16 +131,26 @@ export default function NotesIndexScreen() {
             </View>
 
             {notes.length === 0 ? (
-              <View className="bg-bg-secondary rounded-2xl p-8 items-center">
-                <View className="w-12 h-12 rounded-full bg-white items-center justify-center mb-3">
-                  <FileText size={20} color="#8B95A1" strokeWidth={2} />
-                </View>
-                <Text className="text-fg-primary text-sm font-extrabold">아직 메모가 없어요</Text>
-                <Text className="text-fg-tertiary text-2xs mt-1.5 text-center leading-5">
-                  처음 만난 케이스 — alias / V/S / 진단 / Plan 을{'\n'}
-                  자유롭게 적어보세요.
-                </Text>
-              </View>
+              <EmptyState
+                icon={FileText}
+                title="첫 메모를 작성해보세요"
+                body="alias / V/S / 진단 / Plan 을 자유롭게 적어보세요. PHI(이름·주민번호)는 입력 X."
+                ctaLabel="새 메모 작성"
+                onCta={createBlank}
+                sampleAction={{
+                  label: '샘플 메모 보기',
+                  onPress: () => {
+                    const id = newCaseNoteId();
+                    upsert({
+                      id,
+                      title: '샘플 — M/61 흉통',
+                      body: 'CC: 흉통 2시간 / 압박감\nV/S: BP 138/82, HR 88, SpO2 97%\n\nPlan: 심전도 + 트로포닌 확인 예정',
+                      links: [],
+                    });
+                    router.push(`/notes/${id}`);
+                  },
+                }}
+              />
             ) : columns > 1 ? (
               // Tablet/wide: 2+ columns of note cards
               <View style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>

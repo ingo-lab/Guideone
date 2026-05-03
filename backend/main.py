@@ -6,12 +6,31 @@ Phase 0 단계는 content/samples/*.json 을 in-memory 로 서빙.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
+
+# ─── PDF License Gate (Round 46) ──────────────────────────────────────
+# Phase 0 (default): personal-use, all PDFs serve regardless of license.
+# Phase 1: production. Only redistribution-safe licenses pass; UNKNOWN
+#          and proprietary licenses are blocked with friendly Korean copy.
+# See docs/PDF_LICENSE_GATE.md for the full migration plan.
+PDF_GATE_PHASE = os.environ.get("PDF_GATE_PHASE", "0").strip()
+
+# Licenses that ALWAYS allow PDF redistribution (Phase 0 + Phase 1).
+PDF_LICENSE_ALLOWED: set[str] = {
+    "cc-by",
+    "cc-by-nd",
+    "kogl",
+    "public-domain",
+    "PUBLIC_NURI",
+    "PUBLIC_NURI_CANDIDATE",
+}
 
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = ROOT / "content" / "samples"
@@ -164,15 +183,70 @@ async def guideline_assets(guideline_id: str) -> dict[str, Any]:
 
 
 @app.get("/api/v1/guidelines/{guideline_id}/pdf-url")
-async def guideline_pdf_url(guideline_id: str, request: Request) -> dict[str, Any]:
+async def guideline_pdf_url(guideline_id: str, request: Request):
     """Round 44 — Return the absolute PDF URL for a guideline.
 
-    Scans the assets manifest for the first downloaded PDF item.
-    Returns 404 if no PDF is available for this guideline.
+    Round 46 — license gate. PDF redistribution exposes us to learned-society
+    cease-and-desist + DMCA. Gate behavior depends on `PDF_GATE_PHASE`:
 
-    Response shape:
-        { guideline_id, pdf_url, filename }
+      • Phase 0 (default, personal use): allow ALL PDFs regardless of license,
+        but still mark the response header `X-PDF-License`.
+      • Phase 1 (production): only allow licenses in PDF_LICENSE_ALLOWED.
+        UNKNOWN and proprietary licenses → 403 with Korean copy + redirect
+        the user to the official society page.
+
+    Response shape (200):
+        { guideline_id, pdf_url, filename, license_type, phase, gated }
+    Response shape (403):
+        { reason, message, official_url, license_type, phase }
+
+    See docs/PDF_LICENSE_GATE.md for the full migration plan.
     """
+    # Catalog lookup — needed for license metadata + official_url fallback
+    entry = next(
+        (g for g in GUIDELINES_INDEX["guidelines"] if g["id"] == guideline_id),
+        None,
+    )
+    license_type = (entry or {}).get("license_type", "UNKNOWN")
+    official_url = (entry or {}).get("official_url")
+
+    # ── License gate decision ────────────────────────────────────────
+    license_allowed = license_type in PDF_LICENSE_ALLOWED
+    is_phase_1 = PDF_GATE_PHASE == "1"
+    is_unknown = license_type == "UNKNOWN"
+
+    # Block when in Phase 1 AND license is not on the allowlist.
+    # Phase 0 lets everything through (personal use exemption).
+    if is_phase_1 and not license_allowed:
+        if is_unknown:
+            payload = {
+                "reason": "license-unknown",
+                "message": (
+                    "본 PDF 의 재배포 라이선스 검토 중입니다. "
+                    "학회 공식 페이지에서 열람하세요."
+                ),
+                "official_url": official_url,
+                "license_type": license_type,
+                "phase": 1,
+            }
+        else:
+            payload = {
+                "reason": "license-proprietary",
+                "message": (
+                    "본 PDF 는 재배포가 제한된 자료입니다. "
+                    "학회 공식 페이지에서 직접 열람해주세요."
+                ),
+                "official_url": official_url,
+                "license_type": license_type,
+                "phase": 1,
+            }
+        return JSONResponse(
+            status_code=403,
+            content=payload,
+            headers={"X-PDF-License": license_type},
+        )
+
+    # ── Asset lookup (only after gate passes) ────────────────────────
     manifest_path = _ASSETS_DIR / guideline_id / "manifest.json"
     if not manifest_path.exists():
         raise HTTPException(status_code=404, detail="no assets manifest for this guideline")
@@ -195,11 +269,21 @@ async def guideline_pdf_url(guideline_id: str, request: Request) -> dict[str, An
     base_url = str(request.base_url).rstrip("/")
     pdf_url = f"{base_url}/static/assets/{guideline_id}/{filename}"
 
-    return {
-        "guideline_id": guideline_id,
-        "pdf_url": pdf_url,
-        "filename": filename,
-    }
+    # gated=true means the gate logic ran but allowed the request through
+    # (license on allowlist). gated=false means Phase 0 short-circuit.
+    gated = is_phase_1 and license_allowed
+
+    return JSONResponse(
+        content={
+            "guideline_id": guideline_id,
+            "pdf_url": pdf_url,
+            "filename": filename,
+            "license_type": license_type,
+            "phase": int(PDF_GATE_PHASE) if PDF_GATE_PHASE.isdigit() else 0,
+            "gated": gated,
+        },
+        headers={"X-PDF-License": license_type},
+    )
 
 
 @app.get("/api/v1/guidelines/{guideline_id}/body")

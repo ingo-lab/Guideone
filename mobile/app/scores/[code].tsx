@@ -1,6 +1,6 @@
 import * as Linking from 'expo-linking';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { AlertTriangle, Check, ChevronLeft, ExternalLink, RotateCcw } from 'lucide-react-native';
+import { AlertTriangle, Check, ChevronLeft, ExternalLink, NotebookPen, RotateCcw } from 'lucide-react-native';
 import { useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -8,6 +8,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { calculate } from '@/features/score/calculate';
 import { getScore } from '@/features/score/registry';
 import type { ScoreDef, ScoreInputs, Severity } from '@/features/score/types';
+import { ICON_HIT_SLOP, TOUCH_TARGET } from '@/theme/spacing';
+import { StickyBottomCTA } from '@/ui/molecules/StickyBottomCTA';
 
 const SEVERITY_TONE: Record<Severity, { bg: string; text: string; dot: string }> = {
   low: { bg: 'bg-rec-classI/10', text: 'text-rec-classI', dot: 'bg-rec-classI' },
@@ -75,12 +77,19 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
         <ScrollView contentContainerClassName="pb-44" showsVerticalScrollIndicator={false}>
           {/* Header */}
           <View className="flex-row items-center justify-between px-2 pt-1 pb-2">
-            <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
+            <Pressable
+              onPress={() => router.back()}
+              hitSlop={ICON_HIT_SLOP}
+              accessibilityRole="button"
+              accessibilityLabel="뒤로"
+              className="p-3 active:opacity-60"
+            >
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
             <Pressable
               onPress={reset}
               disabled={!anySelected}
+              hitSlop={ICON_HIT_SLOP}
               className={`flex-row items-center px-3 py-2 rounded-full mr-2 ${anySelected ? 'bg-bg-secondary active:opacity-70' : 'opacity-40'}`}
             >
               <RotateCcw size={14} color="#4E5968" strokeWidth={2.2} />
@@ -125,7 +134,8 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
                     accessibilityLabel={`${item.labelKo}, ${weightLabel}`}
                     accessibilityHint={item.detailKo}
                     accessibilityState={{ checked }}
-                    className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary ${!isLast ? 'border-b border-bg-tertiary' : ''}`}
+                    style={{ minHeight: TOUCH_TARGET.calc }}
+                    className={`px-4 flex-row items-center active:bg-bg-secondary ${!isLast ? 'border-b border-bg-tertiary' : ''}`}
                   >
                     <View
                       className={`w-6 h-6 rounded-full items-center justify-center mt-0.5 mr-3 ${
@@ -285,12 +295,13 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
         </ScrollView>
       </SafeAreaView>
 
-      {/* Sticky disclaimer */}
-      <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
-        <Text className="text-fg-tertiary text-2xs text-center leading-4">
-          교육·참고용 · 진료 판단은 의료진의 책임입니다
-        </Text>
-      </View>
+      {/* Sticky CTA — "점수 저장 + 메모 작성" (B4) */}
+      <StickyBottomCTA
+        label="점수 저장 + 메모 작성"
+        icon={NotebookPen}
+        onPress={() => router.push('/notes' as never)}
+        accessibilityLabel="점수를 메모에 저장하고 메모 작성"
+      />
     </View>
   );
 }

@@ -11,6 +11,7 @@ import {
   ExternalLink,
   Inbox,
 } from 'lucide-react-native';
+import { EmptyState } from '@/ui/atoms/EmptyState';
 import { useMemo } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -198,27 +199,13 @@ export default function SubscriptionsScreen() {
 
           {/* Empty state */}
           {subscribedIds.length === 0 ? (
-            <View className="mx-5 mt-4 bg-white border border-bg-tertiary rounded-2xl p-8 items-center">
-              <View className="w-16 h-16 rounded-full bg-bg-secondary items-center justify-center mb-4">
-                <Inbox size={28} color="#8B95A1" strokeWidth={1.8} />
-              </View>
-              <Text className="text-fg-primary text-base font-extrabold text-center">
-                아직 구독한 가이드라인이 없어요
-              </Text>
-              <Text className="text-fg-tertiary text-sm mt-2 text-center leading-5">
-                관심 있는 가이드라인의 상세 화면에서{'\n'}🔔 알림 받기를 눌러보세요.
-              </Text>
-              <Pressable
-                onPress={() => router.push('/(tabs)/guidelines')}
-                className="mt-6 bg-accent-500 active:bg-accent-600 rounded-2xl px-6 py-3 flex-row items-center"
-                accessibilityRole="button"
-              >
-                <BookOpen size={16} color="#ffffff" strokeWidth={2.2} />
-                <Text className="text-white text-sm font-extrabold ml-2">
-                  가이드라인 페이지에서 알림 켜기
-                </Text>
-              </Pressable>
-            </View>
+            <EmptyState
+              icon={Inbox}
+              title="아직 구독한 가이드라인이 없어요"
+              body="관심 있는 가이드라인 상세에서 🔔 알림 받기를 눌러보세요."
+              ctaLabel="가이드라인 페이지에서 알림 켜기"
+              onCta={() => router.push('/(tabs)/guidelines' as never)}
+            />
           ) : (
             <View className="px-5 gap-4">
               {subscribedGuidelines.map((g) => {

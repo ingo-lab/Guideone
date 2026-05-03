@@ -5,6 +5,7 @@ import {
   Sparkles,
   Users,
 } from 'lucide-react-native';
+import { EmptyState } from '@/ui/atoms/EmptyState';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -18,6 +19,7 @@ import {
 } from '@/data/communityNotes';
 import { useResponsive } from '@/lib/useResponsive';
 import { useAuthStore } from '@/stores/auth';
+import { TOUCH_TARGET } from '@/theme/spacing';
 import { useUserPostsStore } from '@/stores/userPosts';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
@@ -274,9 +276,17 @@ export default function CommunityScreen() {
             </View>
 
             {filtered.length === 0 ? (
-              <View className="bg-bg-secondary rounded-2xl p-8 items-center">
-                <Text className="text-fg-tertiary text-sm">조건에 맞는 노하우가 없어요.</Text>
-              </View>
+              <EmptyState
+                icon={Users}
+                title="이 분과·병원의 노하우가 아직 없어요"
+                body="필터를 조정하거나 직접 노하우를 작성해보세요."
+                ctaLabel="필터 초기화"
+                onCta={() => {
+                  setActiveCat('all');
+                  setActiveSegment('all');
+                  setQuery('');
+                }}
+              />
             ) : columns > 1 ? (
               // Tablet/wide: 2-col feed
               <View style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
@@ -396,10 +406,11 @@ export default function CommunityScreen() {
         </ResponsiveContainer>
       </SafeAreaView>
 
-      {/* FAB — 글 작성 (Round 28) */}
+      {/* FAB — 글 작성 (Round 28) — G3: 56dp */}
       <Pressable
         onPress={() => router.push('/(tabs)/community/compose')}
-        className="absolute right-5 bottom-20 bg-accent-500 rounded-full w-14 h-14 items-center justify-center shadow-lg active:bg-accent-600"
+        style={{ width: TOUCH_TARGET.fab, height: TOUCH_TARGET.fab }}
+        className="absolute right-5 bottom-20 bg-accent-500 rounded-full items-center justify-center shadow-lg active:bg-accent-600"
         accessibilityRole="button"
         accessibilityLabel="새 노트 작성"
       >

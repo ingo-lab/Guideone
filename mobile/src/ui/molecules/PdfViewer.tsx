@@ -3,11 +3,13 @@
  *
  * Web: pdfjs-dist 를 lazy import 해 초기 번들에서 완전히 분리.
  *       Canvas 기반 page-by-page 렌더링 + zoom + fullscreen.
+ *       Polish (Round 47+): keyboard shortcuts, in-PDF search overlays,
+ *       match navigation, page progress bar, improved loading skeleton.
  * Native: Expo Go 환경에서는 react-native-pdf 네이티브 빌드가 불가.
  *         "PDF 앱에서 열기" CTA (Linking.openURL) 를 대신 표시.
  *
  * @module PdfViewer
- * CLIENT COMPONENT — interactive (zoom, page nav, fullscreen)
+ * CLIENT COMPONENT — interactive (zoom, page nav, fullscreen, search)
  */
 import * as Linking from 'expo-linking';
 import { ExternalLink, FileText } from 'lucide-react-native';
@@ -32,6 +34,11 @@ export interface PdfViewerProps {
   initialPage?: number;
   /** 섹션 앵커 목록. PdfSectionNav 에 전달 (선택). */
   sectionAnchors?: SectionAnchor[];
+  /**
+   * 현재 검색 쿼리 — GuidelineReader 에서 전달.
+   * 비어있으면 overlay 없음. Web 전용 (Native 는 텍스트 레이어 없음).
+   */
+  searchQuery?: string;
 }
 
 // ─── 지원 줌 단계 ──────────────────────────────────────────────────
@@ -51,138 +58,236 @@ const ZOOM_LABELS: Record<ZoomLevel, string> = {
 const PDFJS_WORKER_CDN =
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.8.69/pdf.worker.min.mjs';
 
+// ─── 검색 히트 위치 타입 ─────────────────────────────────────────────
+interface SearchHitRect {
+  left: number;   // px relative to canvas
+  top: number;
+  width: number;
+  height: number;
+}
+
+// ─── 키보드 단축키 목록 ──────────────────────────────────────────────
+const SHORTCUT_LIST: { key: string; label: string }[] = [
+  { key: '→ / Space / PageDown', label: '다음 페이지' },
+  { key: '← / PageUp', label: '이전 페이지' },
+  { key: '+ / =', label: '확대' },
+  { key: '- / _', label: '축소' },
+  { key: '0', label: '100% 초기화' },
+  { key: 'f', label: '전체화면 전환' },
+  { key: 'Esc', label: '전체화면 종료' },
+  { key: 't', label: '목차 토글' },
+  { key: '?', label: '단축키 도움말' },
+];
+
+// ─── CSS keyframe 주입 (한 번만) ─────────────────────────────────────
+let spinnerInjected = false;
+function ensureSpinnerKeyframe() {
+  if (spinnerInjected || typeof document === 'undefined') return;
+  spinnerInjected = true;
+  const style = document.createElement('style');
+  // Safe: purely static CSS constant, no user input
+  style.textContent = '@keyframes spin { to { transform: rotate(360deg); } }';
+  document.head.appendChild(style);
+}
+
 // ─── Web 전용 렌더러 ────────────────────────────────────────────────
 
 /**
  * Web 환경 — pdfjs-dist lazy import 로 페이지 canvas 렌더링.
- * 이 파일을 import 하는 것만으로 pdfjs-dist 번들이 로드되지 않음.
- * 실제 로드는 컴포넌트 mount 이후 `loadPdfJs()` 호출 시점.
  */
-function WebPdfViewer({ pdfUrl, initialPage = 1 }: PdfViewerProps) {
+function WebPdfViewer({
+  pdfUrl,
+  initialPage = 1,
+  searchQuery = '',
+}: PdfViewerProps) {
   const [totalPages, setTotalPages] = useState(0);
   const [currentPage, setCurrentPage] = useState(initialPage);
   const [zoom, setZoom] = useState<ZoomLevel>(1.0);
   const [loading, setLoading] = useState(true);
+  const [isFirstLoad, setIsFirstLoad] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [showShortcuts, setShowShortcuts] = useState(false);
+  const [tocOpen, setTocOpen] = useState(false);
 
-  // pdf.js 타입을 any 로 처리 — lazy import 결과 타입 보장 불가
+  // Search overlay state
+  const [pageHits, setPageHits] = useState<SearchHitRect[]>([]);
+  const [allHits, setAllHits] = useState<SearchHitRect[][]>([]);
+  const [currentHitIndex, setCurrentHitIndex] = useState(0);
+
+  const globalHitCount = allHits.reduce((s, h) => s + h.length, 0);
+  const hitsBeforePage = allHits.slice(0, currentPage - 1).reduce((s, h) => s + h.length, 0);
+  const totalHitsOnPage = pageHits.length;
+  const localHitIndex = currentHitIndex - hitsBeforePage;
+
   // reason: pdfjs-dist 는 런타임 dynamic import 이며 strict 타입 정보 없음
-  const pdfDocRef = useRef<any>(null); // reason: pdfjs PDFDocumentProxy — dynamic import
+  const pdfDocRef = useRef<any>(null); // reason: pdfjs PDFDocumentProxy
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const renderTaskRef = useRef<any>(null); // reason: pdfjs RenderTask — cancel on re-render
+  const renderTaskRef = useRef<any>(null); // reason: pdfjs RenderTask
+  const tocBtnRef = useRef<HTMLButtonElement | null>(null);
+  const hitCacheRef = useRef<Map<string, SearchHitRect[]>>(new Map());
 
-  // PDF.js lazy load + document load
+  // ── PDF.js lazy load ────────────────────────────────────────────
   const loadPdfJs = useCallback(async () => {
+    ensureSpinnerKeyframe();
     setLoading(true);
     setError(null);
     try {
-      // Lazy import — NOT in module scope, so zero cost on non-web
       const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs' as string);
-      // Worker via CDN — avoids bundling the 300 kB worker
       (pdfjs as any).GlobalWorkerOptions.workerSrc = PDFJS_WORKER_CDN;
-
       const doc = await (pdfjs as any).getDocument({ url: pdfUrl }).promise;
       pdfDocRef.current = doc;
       setTotalPages(doc.numPages);
       setCurrentPage(initialPage);
+      setIsFirstLoad(false);
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
       setError(`PDF 로드 실패: ${msg}`);
+      setIsFirstLoad(false);
     } finally {
       setLoading(false);
     }
   }, [pdfUrl, initialPage]);
 
-  // PDF 렌더링
-  const renderPage = useCallback(
-    async (pageNum: number, scale: number) => {
-      const doc = pdfDocRef.current;
-      if (!doc || !canvasRef.current) return;
+  // ── PDF 렌더링 ──────────────────────────────────────────────────
+  const renderPage = useCallback(async (pageNum: number, scale: number) => {
+    const doc = pdfDocRef.current;
+    if (!doc || !canvasRef.current) return;
 
-      // 이전 렌더 task 취소
-      if (renderTaskRef.current) {
-        try {
-          renderTaskRef.current.cancel();
-        } catch {
-          // ignore cancel errors
-        }
+    if (renderTaskRef.current) {
+      try { renderTaskRef.current.cancel(); } catch { /* ignore cancel */ }
+    }
+    try {
+      const page = await doc.getPage(pageNum);
+      const viewport = page.getViewport({ scale });
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      const task = page.render({ canvasContext: ctx, viewport });
+      renderTaskRef.current = task;
+      await task.promise;
+    } catch (e: unknown) {
+      if (
+        e instanceof Error &&
+        e.name !== 'RenderingCancelledException' &&
+        e.message !== 'Rendering cancelled'
+      ) {
+        setError(`페이지 렌더링 실패: ${e.message}`);
       }
+    }
+  }, []);
+
+  // ── 검색 히트 위치 계산 (pdfjs getTextContent 기반) ────────────
+  const computePageHits = useCallback(
+    async (pageNum: number, query: string): Promise<SearchHitRect[]> => {
+      const doc = pdfDocRef.current;
+      if (!doc || !query.trim()) return [];
+
+      const cacheKey = `${pageNum}:${query}:${zoom}`;
+      const cached = hitCacheRef.current.get(cacheKey);
+      if (cached) return cached;
 
       try {
         const page = await doc.getPage(pageNum);
-        const viewport = page.getViewport({ scale });
+        const viewport = page.getViewport({ scale: zoom });
+        const textContent = await page.getTextContent();
 
-        const canvas = canvasRef.current;
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
+        const q = query.trim().toLowerCase();
+        const rects: SearchHitRect[] = [];
 
-        canvas.width = viewport.width;
-        canvas.height = viewport.height;
-
-        const task = page.render({ canvasContext: ctx, viewport });
-        renderTaskRef.current = task;
-        await task.promise;
-      } catch (e: unknown) {
-        // RenderingCancelledException 는 정상 취소 — 무시
-        if (
-          e instanceof Error &&
-          e.name !== 'RenderingCancelledException' &&
-          e.message !== 'Rendering cancelled'
-        ) {
-          setError(`페이지 렌더링 실패: ${e.message}`);
+        for (const item of (textContent as any).items) {
+          if (!('str' in item)) continue;
+          const str: string = (item as any).str;
+          const lowerStr = str.toLowerCase();
+          let idx = lowerStr.indexOf(q);
+          while (idx !== -1) {
+            const tx = (item as any).transform as number[];
+            const rawWidth: number | undefined = (item as any).width;
+            const charWidth = rawWidth != null ? rawWidth / Math.max(str.length, 1) : 6;
+            const itemHeight: number = (item as any).height ?? 12;
+            const pdfX = tx[4] + idx * charWidth;
+            const pdfY = tx[5];
+            const hitWidth = q.length * charWidth;
+            const vt = viewport.transform as number[];
+            const canvasX = vt[0] * pdfX + vt[2] * pdfY + vt[4];
+            const canvasY = vt[1] * pdfX + vt[3] * pdfY + vt[5];
+            rects.push({
+              left: canvasX,
+              top: canvasY - itemHeight * Math.abs(vt[3]),
+              width: Math.max(hitWidth * Math.abs(vt[0]), 8),
+              height: itemHeight * Math.abs(vt[3]) + 2,
+            });
+            idx = lowerStr.indexOf(q, idx + 1);
+          }
         }
+
+        hitCacheRef.current.set(cacheKey, rects);
+        return rects;
+      } catch {
+        return [];
       }
     },
-    [],
+    [zoom],
   );
 
-  // 최초 mount 시 PDF 로드
+  // ── Effects ─────────────────────────────────────────────────────
   useEffect(() => {
     void loadPdfJs();
     return () => {
-      // cleanup on unmount
       if (renderTaskRef.current) {
-        try {
-          renderTaskRef.current.cancel();
-        } catch {
-          // ignore
-        }
+        try { renderTaskRef.current.cancel(); } catch { /* ignore */ }
       }
     };
   }, [loadPdfJs]);
 
-  // 페이지 or 줌 변경 시 재렌더
   useEffect(() => {
-    if (pdfDocRef.current) {
-      void renderPage(currentPage, zoom);
-    }
+    if (pdfDocRef.current) void renderPage(currentPage, zoom);
   }, [currentPage, zoom, renderPage]);
 
-  // Fullscreen toggle
+  // Current-page hit overlay
+  useEffect(() => {
+    if (!searchQuery.trim() || !pdfDocRef.current) { setPageHits([]); return; }
+    void (async () => {
+      setPageHits(await computePageHits(currentPage, searchQuery));
+    })();
+  }, [currentPage, searchQuery, computePageHits]);
+
+  // All-pages hit pre-compute (on query change)
+  useEffect(() => {
+    hitCacheRef.current.clear();
+    if (!searchQuery.trim() || !pdfDocRef.current || totalPages === 0) {
+      setAllHits([]); setCurrentHitIndex(0); return;
+    }
+    void (async () => {
+      const results: SearchHitRect[][] = [];
+      for (let p = 1; p <= totalPages; p++) {
+        results.push(await computePageHits(p, searchQuery));
+      }
+      setAllHits(results);
+      setCurrentHitIndex(0);
+    })();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchQuery, totalPages]);
+
+  // Fullscreen sync
+  useEffect(() => {
+    const h = () => setIsFullscreen(!!document.fullscreenElement);
+    document.addEventListener('fullscreenchange', h);
+    return () => document.removeEventListener('fullscreenchange', h);
+  }, []);
+
+  // ── Actions ─────────────────────────────────────────────────────
   const toggleFullscreen = useCallback(() => {
     const el = containerRef.current;
     if (!el) return;
-    if (!document.fullscreenElement) {
-      void el.requestFullscreen?.();
-      setIsFullscreen(true);
-    } else {
-      void document.exitFullscreen?.();
-      setIsFullscreen(false);
-    }
+    if (!document.fullscreenElement) { void el.requestFullscreen?.(); setIsFullscreen(true); }
+    else { void document.exitFullscreen?.(); setIsFullscreen(false); }
   }, []);
 
-  useEffect(() => {
-    const handler = () => {
-      setIsFullscreen(!!document.fullscreenElement);
-    };
-    document.addEventListener('fullscreenchange', handler);
-    return () => document.removeEventListener('fullscreenchange', handler);
-  }, []);
-
-  // Zoom controls
   const zoomIn = useCallback(() => {
     const idx = ZOOM_LEVELS.indexOf(zoom);
     if (idx < ZOOM_LEVELS.length - 1) setZoom(ZOOM_LEVELS[idx + 1]);
@@ -193,26 +298,81 @@ function WebPdfViewer({ pdfUrl, initialPage = 1 }: PdfViewerProps) {
     if (idx > 0) setZoom(ZOOM_LEVELS[idx - 1]);
   }, [zoom]);
 
-  // Page navigation
-  const goToPrev = useCallback(() => {
-    setCurrentPage((p) => Math.max(1, p - 1));
-  }, []);
+  const resetZoom = useCallback(() => setZoom(1.0), []);
 
-  const goToNext = useCallback(() => {
-    setCurrentPage((p) => Math.min(totalPages, p + 1));
+  const goToPrev = useCallback(() => setCurrentPage((p) => Math.max(1, p - 1)), []);
+  const goToNext = useCallback(() => setCurrentPage((p) => Math.min(totalPages, p + 1)), [totalPages]);
+
+  const handlePageInput = useCallback((text: string) => {
+    const n = parseInt(text, 10);
+    if (!isNaN(n) && n >= 1 && n <= totalPages) setCurrentPage(n);
   }, [totalPages]);
 
-  const handlePageInput = useCallback(
-    (text: string) => {
-      const n = parseInt(text, 10);
-      if (!isNaN(n) && n >= 1 && n <= totalPages) {
-        setCurrentPage(n);
-      }
-    },
-    [totalPages],
-  );
+  const goToPrevHit = useCallback(() => {
+    if (globalHitCount === 0) return;
+    const next = (currentHitIndex - 1 + globalHitCount) % globalHitCount;
+    setCurrentHitIndex(next);
+    let acc = 0;
+    for (let p = 0; p < allHits.length; p++) {
+      acc += allHits[p].length;
+      if (next < acc) { setCurrentPage(p + 1); break; }
+    }
+  }, [currentHitIndex, globalHitCount, allHits]);
 
-  // Web 전용 래퍼 — createElement 로 raw DOM div 생성
+  const goToNextHit = useCallback(() => {
+    if (globalHitCount === 0) return;
+    const next = (currentHitIndex + 1) % globalHitCount;
+    setCurrentHitIndex(next);
+    let acc = 0;
+    for (let p = 0; p < allHits.length; p++) {
+      acc += allHits[p].length;
+      if (next < acc) { setCurrentPage(p + 1); break; }
+    }
+  }, [currentHitIndex, globalHitCount, allHits]);
+
+  // ── Keyboard shortcuts ──────────────────────────────────────────
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName ?? '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      switch (e.key) {
+        case 'ArrowRight': case ' ': case 'PageDown':
+          goToNext(); e.preventDefault(); break;
+        case 'ArrowLeft': case 'PageUp':
+          goToPrev(); e.preventDefault(); break;
+        case '+': case '=':
+          zoomIn(); e.preventDefault(); break;
+        case '-': case '_':
+          zoomOut(); e.preventDefault(); break;
+        case '0':
+          resetZoom(); e.preventDefault(); break;
+        case 'Escape':
+          if (showShortcuts) { setShowShortcuts(false); e.preventDefault(); }
+          else if (isFullscreen) { void document.exitFullscreen?.(); e.preventDefault(); }
+          else if (tocOpen) {
+            setTocOpen(false);
+            setTimeout(() => tocBtnRef.current?.focus(), 50);
+            e.preventDefault();
+          }
+          break;
+        case 'f': case 'F': toggleFullscreen(); e.preventDefault(); break;
+        case 't': case 'T': setTocOpen((v) => !v); e.preventDefault(); break;
+        case '?': setShowShortcuts((v) => !v); e.preventDefault(); break;
+        default: break;
+      }
+    };
+    document.addEventListener('keydown', handler);
+    return () => document.removeEventListener('keydown', handler);
+  }, [
+    goToNext, goToPrev, zoomIn, zoomOut, resetZoom,
+    toggleFullscreen, isFullscreen, showShortcuts, tocOpen,
+  ]);
+
+  const progressPct = totalPages > 0 ? (currentPage / totalPages) * 100 : 0;
+  const hasQuery = searchQuery.trim().length > 0;
+
+  // ── Render ──────────────────────────────────────────────────────
   return createElement(
     'div',
     {
@@ -225,9 +385,11 @@ function WebPdfViewer({ pdfUrl, initialPage = 1 }: PdfViewerProps) {
         overflow: 'hidden',
         border: '1px solid #E5E7EB',
         minHeight: 520,
+        position: 'relative',
       },
     },
-    // 툴바
+
+    // ── Toolbar ───────────────────────────────────────────────────
     createElement(
       'div',
       {
@@ -241,18 +403,22 @@ function WebPdfViewer({ pdfUrl, initialPage = 1 }: PdfViewerProps) {
           flexWrap: 'wrap',
         },
       },
-      // 페이지 내비게이션
-      createElement(
-        'button',
-        {
-          onClick: goToPrev,
-          disabled: currentPage <= 1,
-          style: toolbar_btn_style(currentPage <= 1),
-          'aria-label': '이전 페이지',
-          title: '이전 페이지',
-        },
-        '‹',
-      ),
+      createElement('button', {
+        ref: tocBtnRef,
+        onClick: () => setTocOpen((v) => !v),
+        style: toolbar_btn_style(false, tocOpen),
+        'aria-label': '목차 열기/닫기',
+        'aria-expanded': String(tocOpen),
+        title: '목차 (t)',
+      }, '≡ 목차'),
+      createElement('div', { style: divider_style() }),
+      createElement('button', {
+        onClick: goToPrev,
+        disabled: currentPage <= 1,
+        style: toolbar_btn_style(currentPage <= 1),
+        'aria-label': '이전 페이지',
+        title: '이전 페이지 (←)',
+      }, '‹'),
       createElement(
         'div',
         { style: { display: 'flex', alignItems: 'center', gap: 4 } },
@@ -273,71 +439,88 @@ function WebPdfViewer({ pdfUrl, initialPage = 1 }: PdfViewerProps) {
           },
           'aria-label': '현재 페이지 번호',
         }),
-        createElement(
-          'span',
-          { style: { fontSize: 13, color: '#6B7280' } },
-          `/ ${totalPages}`,
-        ),
+        createElement('span', { style: { fontSize: 13, color: '#6B7280' } }, `/ ${totalPages}`),
       ),
-      createElement(
-        'button',
-        {
-          onClick: goToNext,
-          disabled: currentPage >= totalPages,
-          style: toolbar_btn_style(currentPage >= totalPages),
-          'aria-label': '다음 페이지',
-          title: '다음 페이지',
-        },
-        '›',
-      ),
-      // 구분선
-      createElement('div', {
-        style: { width: 1, height: 20, background: '#E5E7EB', margin: '0 4px' },
-      }),
-      // 줌 컨트롤
-      createElement(
-        'button',
-        {
-          onClick: zoomOut,
-          disabled: ZOOM_LEVELS.indexOf(zoom) === 0,
-          style: toolbar_btn_style(ZOOM_LEVELS.indexOf(zoom) === 0),
-          'aria-label': '축소',
-          title: '축소',
-        },
-        '−',
-      ),
-      createElement(
-        'span',
-        { style: { fontSize: 13, color: '#374151', minWidth: 40, textAlign: 'center' } },
-        ZOOM_LABELS[zoom],
-      ),
-      createElement(
-        'button',
-        {
-          onClick: zoomIn,
-          disabled: ZOOM_LEVELS.indexOf(zoom) === ZOOM_LEVELS.length - 1,
-          style: toolbar_btn_style(ZOOM_LEVELS.indexOf(zoom) === ZOOM_LEVELS.length - 1),
-          'aria-label': '확대',
-          title: '확대',
-        },
-        '+',
-      ),
-      // Spacer
+      createElement('button', {
+        onClick: goToNext,
+        disabled: currentPage >= totalPages,
+        style: toolbar_btn_style(currentPage >= totalPages),
+        'aria-label': '다음 페이지',
+        title: '다음 페이지 (→)',
+      }, '›'),
+      createElement('div', { style: divider_style() }),
+      createElement('button', {
+        onClick: zoomOut,
+        disabled: ZOOM_LEVELS.indexOf(zoom) === 0,
+        style: toolbar_btn_style(ZOOM_LEVELS.indexOf(zoom) === 0),
+        'aria-label': '축소',
+        title: '축소 (-)',
+      }, '−'),
+      createElement('button', {
+        onClick: resetZoom,
+        style: toolbar_btn_style(false),
+        'aria-label': '줌 100% 초기화',
+        title: '100% 초기화 (0)',
+      }, ZOOM_LABELS[zoom]),
+      createElement('button', {
+        onClick: zoomIn,
+        disabled: ZOOM_LEVELS.indexOf(zoom) === ZOOM_LEVELS.length - 1,
+        style: toolbar_btn_style(ZOOM_LEVELS.indexOf(zoom) === ZOOM_LEVELS.length - 1),
+        'aria-label': '확대',
+        title: '확대 (+)',
+      }, '+'),
       createElement('div', { style: { flex: 1 } }),
-      // Fullscreen
-      createElement(
-        'button',
-        {
-          onClick: toggleFullscreen,
-          style: toolbar_btn_style(false),
-          'aria-label': isFullscreen ? '전체화면 종료' : '전체화면',
-          title: isFullscreen ? '전체화면 종료' : '전체화면',
-        },
-        isFullscreen ? '⊡' : '⊞',
-      ),
+
+      // Search hit navigator — only when query is active
+      hasQuery
+        ? createElement(
+            'div',
+            { style: { display: 'flex', alignItems: 'center', gap: 4 } },
+            createElement('button', {
+              onClick: goToPrevHit,
+              disabled: globalHitCount === 0,
+              style: toolbar_btn_style(globalHitCount === 0),
+              'aria-label': '이전 검색 결과',
+              title: '이전 결과',
+            }, '↑'),
+            createElement('span', {
+              style: {
+                fontSize: 12,
+                color: globalHitCount > 0 ? '#D97706' : '#9CA3AF',
+                fontWeight: 700,
+                minWidth: 90,
+                textAlign: 'center',
+              },
+              'aria-live': 'polite',
+            }, globalHitCount > 0
+              ? `이 페이지 ${totalHitsOnPage}건 · 전체 ${globalHitCount}건`
+              : '검색 결과 없음'),
+            createElement('button', {
+              onClick: goToNextHit,
+              disabled: globalHitCount === 0,
+              style: toolbar_btn_style(globalHitCount === 0),
+              'aria-label': '다음 검색 결과',
+              title: '다음 결과',
+            }, '↓'),
+          )
+        : null,
+
+      createElement('div', { style: divider_style() }),
+      createElement('button', {
+        onClick: () => setShowShortcuts((v) => !v),
+        style: toolbar_btn_style(false, showShortcuts),
+        'aria-label': '키보드 단축키 도움말',
+        title: '단축키 도움말 (?)',
+      }, '?'),
+      createElement('button', {
+        onClick: toggleFullscreen,
+        style: toolbar_btn_style(false),
+        'aria-label': isFullscreen ? '전체화면 종료' : '전체화면',
+        title: isFullscreen ? '전체화면 종료 (Esc)' : '전체화면 (f)',
+      }, isFullscreen ? '⊡' : '⊞'),
     ),
 
-    // Canvas 영역
+    // ── Canvas area ───────────────────────────────────────────────
     createElement(
       'div',
       {
@@ -372,12 +555,17 @@ function WebPdfViewer({ pdfUrl, initialPage = 1 }: PdfViewerProps) {
                 width: 32,
                 height: 32,
                 border: '3px solid rgba(255,255,255,0.3)',
-                borderTopColor: '#FFFFFF',
+                borderTopColor: '#10B981',
                 borderRadius: '50%',
-                animation: 'spin 1s linear infinite',
+                animation: 'spin 0.8s linear infinite',
               },
             }),
-            createElement('span', { style: { fontSize: 13 } }, 'PDF 로드 중…'),
+            createElement('span', { style: { fontSize: 14, fontWeight: 700 } }, 'PDF 준비 중…'),
+            isFirstLoad
+              ? createElement('span', {
+                  style: { fontSize: 11, color: 'rgba(255,255,255,0.65)', textAlign: 'center', maxWidth: 220 },
+                }, '처음 1회 ~1MB 다운로드 (이후 캐시)')
+              : null,
           )
         : error
           ? createElement(
@@ -398,49 +586,201 @@ function WebPdfViewer({ pdfUrl, initialPage = 1 }: PdfViewerProps) {
               },
               createElement('span', { style: { fontSize: 24 } }, '⚠️'),
               createElement('span', { style: { fontSize: 14 } }, error),
-              createElement(
-                'button',
-                {
-                  onClick: () => void loadPdfJs(),
+              createElement('button', {
+                onClick: () => void loadPdfJs(),
+                style: {
+                  marginTop: 8,
+                  padding: '6px 16px',
+                  background: '#10B981',
+                  color: '#fff',
+                  border: 'none',
+                  borderRadius: 8,
+                  cursor: 'pointer',
+                  fontSize: 13,
+                },
+              }, '다시 시도'),
+            )
+          : createElement(
+              'div',
+              { style: { position: 'relative', display: 'inline-block' } },
+              createElement('canvas', {
+                ref: canvasRef,
+                style: {
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.4)',
+                  maxWidth: '100%',
+                  display: 'block',
+                },
+                'aria-label': `PDF 페이지 ${currentPage} / ${totalPages}`,
+              }),
+              // Search hit overlay rectangles
+              ...pageHits.map((hit, i) => {
+                const isCurrent = i === localHitIndex && hasQuery;
+                return createElement('div', {
+                  key: i,
+                  'aria-hidden': 'true',
                   style: {
-                    marginTop: 8,
-                    padding: '6px 16px',
-                    background: '#10B981',
-                    color: '#fff',
-                    border: 'none',
-                    borderRadius: 8,
-                    cursor: 'pointer',
+                    position: 'absolute',
+                    left: `${hit.left}px`,
+                    top: `${hit.top}px`,
+                    width: `${hit.width}px`,
+                    height: `${hit.height}px`,
+                    background: isCurrent ? 'rgba(251,146,60,0.75)' : 'rgba(253,224,71,0.50)',
+                    borderRadius: 2,
+                    pointerEvents: 'none',
+                    boxShadow: isCurrent ? '0 0 0 1.5px rgba(234,88,12,0.9)' : undefined,
+                  },
+                });
+              }),
+            ),
+    ),
+
+    // ── Page progress bar ─────────────────────────────────────────
+    createElement(
+      'div',
+      {
+        style: { height: 3, background: '#E5E7EB', flexShrink: 0 },
+        role: 'progressbar',
+        'aria-valuemin': 1,
+        'aria-valuemax': totalPages,
+        'aria-valuenow': currentPage,
+        'aria-label': 'PDF 진행률',
+      },
+      createElement('div', {
+        style: {
+          height: '100%',
+          width: `${progressPct}%`,
+          background: '#10B981',
+          transition: 'width 0.2s ease',
+        },
+      }),
+    ),
+
+    // ── Keyboard shortcuts help modal ─────────────────────────────
+    showShortcuts
+      ? createElement(
+          'div',
+          {
+            role: 'dialog',
+            'aria-modal': 'true',
+            'aria-label': '키보드 단축키',
+            onClick: (e: MouseEvent) => {
+              const target = e.target as HTMLElement;
+              // Only close when clicking the backdrop overlay, not the card
+              if (target.getAttribute('data-pdf-overlay') === 'true') {
+                setShowShortcuts(false);
+              }
+            },
+            'data-pdf-overlay': 'true',
+            style: {
+              position: 'absolute',
+              inset: 0,
+              background: 'rgba(0,0,0,0.55)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              zIndex: 50,
+            },
+          },
+          // Card (click won't bubble to backdrop because stopPropagation via pointer-events none on parent not needed — overlay check handles it)
+          createElement(
+            'div',
+            {
+              style: {
+                background: '#FFFFFF',
+                borderRadius: 14,
+                padding: '20px 24px',
+                minWidth: 280,
+                maxWidth: 360,
+                boxShadow: '0 8px 32px rgba(0,0,0,0.2)',
+              },
+            },
+            createElement(
+              'div',
+              {
+                style: {
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  marginBottom: 16,
+                },
+              },
+              createElement('span', { style: { fontSize: 14, fontWeight: 800, color: '#191F28' } }, '키보드 단축키'),
+              createElement('button', {
+                onClick: () => setShowShortcuts(false),
+                style: {
+                  background: '#F2F4F6',
+                  border: 'none',
+                  borderRadius: '50%',
+                  width: 26,
+                  height: 26,
+                  cursor: 'pointer',
+                  fontSize: 14,
+                  color: '#4E5968',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                },
+                'aria-label': '닫기',
+              }, '✕'),
+            ),
+            ...SHORTCUT_LIST.map(({ key, label }) =>
+              createElement(
+                'div',
+                {
+                  key,
+                  style: {
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    padding: '5px 0',
+                    borderBottom: '1px solid #F2F4F6',
                     fontSize: 13,
                   },
                 },
-                '다시 시도',
+                createElement('code', {
+                  style: {
+                    background: '#F2F4F6',
+                    borderRadius: 5,
+                    padding: '2px 8px',
+                    fontSize: 11,
+                    fontFamily: 'monospace',
+                    color: '#0F7575',
+                    fontWeight: 700,
+                    whiteSpace: 'nowrap',
+                  },
+                }, key),
+                createElement('span', { style: { color: '#4E5968', marginLeft: 12 } }, label),
               ),
-            )
-          : createElement('canvas', {
-              ref: canvasRef,
-              style: {
-                boxShadow: '0 4px 12px rgba(0,0,0,0.4)',
-                maxWidth: '100%',
-              },
-              'aria-label': `PDF 페이지 ${currentPage} / ${totalPages}`,
-            }),
-    ),
+            ),
+          ),
+        )
+      : null,
   );
 }
 
 /** CSS-in-JS toolbar button style helper */
-function toolbar_btn_style(disabled: boolean): Record<string, unknown> {
+function toolbar_btn_style(
+  disabled: boolean,
+  active = false,
+): Record<string, unknown> {
   return {
     padding: '4px 10px',
     border: '1px solid #D1D5DB',
     borderRadius: 6,
-    background: disabled ? '#F9FAFB' : '#FFFFFF',
-    color: disabled ? '#9CA3AF' : '#374151',
+    background: active ? '#ECFDF5' : disabled ? '#F9FAFB' : '#FFFFFF',
+    color: active ? '#047857' : disabled ? '#9CA3AF' : '#374151',
     cursor: disabled ? 'not-allowed' : 'pointer',
     fontSize: 14,
     lineHeight: 1.4,
     minWidth: 30,
+    transition: 'background 0.12s, color 0.12s',
+    fontWeight: active ? 700 : 400,
   };
+}
+
+/** Vertical divider for toolbar */
+function divider_style(): Record<string, unknown> {
+  return { width: 1, height: 20, background: '#E5E7EB', margin: '0 4px', flexShrink: 0 };
 }
 
 // ─── Native CTA (Expo Go / iOS / Android) ──────────────────────────
@@ -487,7 +827,13 @@ function NativePdfCta({ pdfUrl }: { pdfUrl: string }) {
  * PdfViewer
  *
  * Web: pdfjs-dist 기반 canvas 렌더러 (lazy import).
- * Native: 외부 앱 열기 CTA.
+ *   + keyboard shortcuts (→←+−0fEsc?t)
+ *   + in-PDF search hit overlays (amber) when searchQuery provided
+ *   + match navigation (prev/next hit, page jump)
+ *   + page progress bar (green, 3px at bottom)
+ *   + improved loading skeleton with first-time download hint
+ *
+ * Native: 외부 앱 열기 CTA (keyboard/search features are web-only).
  *
  * @example
  * ```tsx
@@ -495,23 +841,68 @@ function NativePdfCta({ pdfUrl }: { pdfUrl: string }) {
  *   pdfUrl="http://localhost:8000/static/assets/C01/drive_ff37fc3a91.pdf"
  *   initialPage={1}
  *   sectionAnchors={body.section_anchors}
+ *   searchQuery={activeQuery}
  * />
  * ```
  */
-export function PdfViewer({ pdfUrl, initialPage = 1, sectionAnchors }: PdfViewerProps) {
+export function PdfViewer({
+  pdfUrl,
+  initialPage = 1,
+  sectionAnchors,
+  searchQuery,
+}: PdfViewerProps) {
   if (Platform.OS === 'web') {
     return (
       <WebPdfViewer
         pdfUrl={pdfUrl}
         initialPage={initialPage}
         sectionAnchors={sectionAnchors}
+        searchQuery={searchQuery}
       />
     );
   }
   return <NativePdfCta pdfUrl={pdfUrl} />;
 }
 
-// ─── Page jump helper (외부에서 호출 가능) ──────────────────────────
+// ─── License blocked empty state ────────────────────────────────────
+
+export interface PdfLicenseBlockedProps {
+  message: string;
+  officialUrl?: string;
+}
+
+/**
+ * PdfLicenseBlocked — PDF 라이선스 차단 시 표시되는 empty state.
+ * Round 46 license gate 에서 'blocked' 응답 시 PdfViewer 대신 렌더.
+ */
+export function PdfLicenseBlocked({ message, officialUrl }: PdfLicenseBlockedProps) {
+  return (
+    <View className="bg-white border border-bg-tertiary rounded-2xl p-5 items-center gap-3">
+      <View className="w-12 h-12 bg-warning/10 rounded-2xl items-center justify-center">
+        <FileText size={24} color="#F59E0B" strokeWidth={2.2} />
+      </View>
+      <View className="items-center">
+        <Text className="text-fg-primary text-sm font-extrabold text-center">PDF 열람 불가</Text>
+        <Text className="text-fg-tertiary text-xs mt-1.5 text-center leading-5">
+          {message}
+        </Text>
+      </View>
+      {officialUrl ? (
+        <Pressable
+          onPress={() => void Linking.openURL(officialUrl)}
+          className="bg-bg-secondary rounded-xl px-4 py-2.5 flex-row items-center gap-2 active:opacity-80"
+          accessibilityRole="button"
+          accessibilityLabel="학회 공식 페이지에서 열기"
+        >
+          <ExternalLink size={13} color="#0F7575" strokeWidth={2.4} />
+          <Text className="text-brand-700 text-xs font-extrabold">학회 공식 페이지에서 열기</Text>
+        </Pressable>
+      ) : null}
+    </View>
+  );
+}
+
+// ─── Page jump helper ───────────────────────────────────────────────
 
 /**
  * PdfViewer 에 페이지 점프를 지시하는 이벤트 이름.

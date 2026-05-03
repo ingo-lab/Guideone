@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import {
   AlertCircle,
   Bell,
+  Bookmark,
   BookmarkPlus,
   BookOpen,
   Building2,
@@ -12,10 +13,12 @@ import {
   Globe,
   HeartPulse,
   KeyRound,
+  Lock,
   LogIn,
   LogOut,
   Moon,
   ScanEye,
+  Shield,
   Star,
   Type,
   UserMinus,
@@ -31,6 +34,7 @@ import { useResponsive } from '@/lib/useResponsive';
 import { useAuthStore } from '@/stores/auth';
 import { useBookmarksStore } from '@/stores/bookmarks';
 import { useNotificationsStore } from '@/stores/notifications';
+import { useReadLaterStore } from '@/stores/readLater';
 import { useRecentSearchesStore } from '@/stores/recentSearches';
 import { useSettingsStore } from '@/stores/settings';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
@@ -111,6 +115,7 @@ export default function ProfileScreen() {
   });
   const guidelinesTotal = guidelinesQ.data?.guidelines.length ?? 0;
   const bookmarkCount = useBookmarksStore((s) => Object.keys(s.byId).length);
+  const readLaterCount = useReadLaterStore((s) => Object.keys(s.byId).length);
   const recentCount = useRecentSearchesStore((s) => s.queries.length);
   const notifCount = useNotificationsStore((s) => Object.keys(s.subscriptions).length);
   const unreadUpdates = useNotificationsStore((s) => s.unreadCount(GUIDELINE_UPDATES));
@@ -305,6 +310,12 @@ export default function ProfileScreen() {
                     onPress={() => router.push('/bookmarks')}
                   />
                   <SettingRow
+                    icon={Bookmark}
+                    label="나중에 보기"
+                    value={readLaterCount > 0 ? `${readLaterCount}개` : '없음'}
+                    onPress={() => router.push('/read-later' as never)}
+                  />
+                  <SettingRow
                     icon={BookmarkPlus}
                     label="검색 history"
                     value={recentCount > 0 ? `${recentCount}개` : '없음'}
@@ -335,6 +346,26 @@ export default function ProfileScreen() {
                 <Text className="text-fg-tertiary text-2xs mt-2 px-1">
                   구독한 가이드라인 개정 시 알림 — 가이드라인 detail 화면에서 구독 가능.
                 </Text>
+              </View>
+
+              {/* 보안 */}
+              <View className={isTwoCol ? 'mt-6' : 'mt-6 px-5'}>
+                <SectionLabel>보안</SectionLabel>
+                <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                  <SettingRow
+                    icon={Lock}
+                    label="자동 잠금"
+                    value="설정"
+                    onPress={() => router.push('/profile/security' as never)}
+                  />
+                  <SettingRow
+                    icon={Shield}
+                    label="PIN + 생체인증"
+                    value="Phase 1"
+                    isLast
+                    onPress={() => Alert.alert('PIN 인증', '시험 후 활성됩니다 (Phase 1).')}
+                  />
+                </View>
               </View>
 
               {/* 실험실 (Labs) */}

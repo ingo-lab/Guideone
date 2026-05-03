@@ -4,6 +4,8 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useBookmarksStore } from '@/stores/bookmarks';
+import { ICON_HIT_SLOP } from '@/theme/spacing';
+import { EmptyState } from '@/ui/atoms/EmptyState';
 
 const REC_DOT: Record<string, string> = {
   'Class I': 'bg-rec-classI',
@@ -23,7 +25,13 @@ export default function BookmarksScreen() {
       <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
         <ScrollView contentContainerClassName="pb-24" showsVerticalScrollIndicator={false}>
           <View className="flex-row items-center px-2 pt-1 pb-3">
-            <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
+            <Pressable
+              onPress={() => router.back()}
+              hitSlop={ICON_HIT_SLOP}
+              accessibilityRole="button"
+              accessibilityLabel="뒤로"
+              className="p-3 active:opacity-60"
+            >
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
             <Text className="text-fg-primary text-base font-extrabold ml-1">즐겨찾기</Text>
@@ -36,23 +44,13 @@ export default function BookmarksScreen() {
           </View>
 
           {items.length === 0 ? (
-            <View className="items-center pt-20">
-              <View className="w-16 h-16 rounded-full bg-accent-50 items-center justify-center mb-5">
-                <Star size={28} color="#10B981" strokeWidth={2.2} />
-              </View>
-              <Text className="text-fg-primary text-xl font-extrabold tracking-tight">
-                아직 즐겨찾기가 없어요
-              </Text>
-              <Text className="text-fg-secondary text-sm mt-2 text-center px-10 leading-5">
-                카드 상세 우상단 🔖 를 눌러 추가하면{'\n'}여기서 빠르게 다시 볼 수 있어요.
-              </Text>
-              <Pressable
-                onPress={() => router.replace('/(tabs)')}
-                className="bg-accent-500 rounded-full px-5 py-3 mt-7 active:opacity-90"
-              >
-                <Text className="text-white text-sm font-extrabold">홈으로</Text>
-              </Pressable>
-            </View>
+            <EmptyState
+              icon={Star}
+              title="아직 즐겨찾기가 없어요"
+              body="가이드라인 상세에서 ☆ 를 눌러 추가하면 여기서 빠르게 다시 볼 수 있어요."
+              ctaLabel="가이드라인 보러가기"
+              onCta={() => router.replace('/(tabs)/guidelines' as never)}
+            />
           ) : (
             <View className="px-5 pt-2">
               <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">

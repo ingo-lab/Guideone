@@ -215,23 +215,68 @@ export interface PdfUrlResponse {
   guideline_id: string;
   pdf_url: string;
   filename: string;
+  /** Round 46 — license metadata returned by the gate */
+  license_type?: string;
+  /** 0 = personal-use, 1 = production strict gate */
+  phase?: number;
+  /** true when the gate ran AND allowed; false when Phase 0 short-circuit */
+  gated?: boolean;
 }
 
 /**
+ * Round 46 — backend returns 403 with this shape when the license gate
+ * blocks access. Mobile renders the empty state in PdfViewer.
+ */
+export interface PdfUrlBlockedResponse {
+  reason: 'license-unknown' | 'license-proprietary';
+  message: string;
+  official_url?: string;
+  license_type?: string;
+  phase?: number;
+}
+
+/**
+ * 3-state result for the PDF URL fetch:
+ *   - kind: 'ok'      — gate passed, pdf_url usable
+ *   - kind: 'blocked' — license gate said no (403)
+ *   - kind: 'missing' — no asset on disk (404)
+ */
+export type PdfUrlResult =
+  | { kind: 'ok'; data: PdfUrlResponse }
+  | { kind: 'blocked'; data: PdfUrlBlockedResponse }
+  | { kind: 'missing' };
+
+/**
  * Fetch the absolute PDF URL for a guideline.
- * Returns null if the guideline has no downloaded PDF (404).
+ *
+ * Returns a discriminated union — callers should branch on `kind`.
+ * 404 → 'missing' (no PDF on disk).
+ * 403 → 'blocked' (license gate fired in Phase 1).
+ * Other errors propagate.
  */
 export async function fetchGuidelinePdfUrl(
   guidelineId: string,
-): Promise<PdfUrlResponse | null> {
-  try {
-    return await request<PdfUrlResponse>(
-      `/guidelines/${encodeURIComponent(guidelineId)}/pdf-url`,
-    );
-  } catch (e) {
-    if (e instanceof ApiError && e.status === 404) return null;
-    throw e;
+): Promise<PdfUrlResult> {
+  const url = `${API_URL}/guidelines/${encodeURIComponent(guidelineId)}/pdf-url`;
+  const res = await fetch(url);
+  if (res.status === 404) return { kind: 'missing' };
+  if (res.status === 403) {
+    let body: PdfUrlBlockedResponse;
+    try {
+      body = (await res.json()) as PdfUrlBlockedResponse;
+    } catch {
+      body = {
+        reason: 'license-unknown',
+        message: '본 PDF 의 재배포 라이선스 검토 중입니다.',
+      };
+    }
+    return { kind: 'blocked', data: body };
   }
+  if (!res.ok) {
+    throw new ApiError(res.status, `${res.status} ${res.statusText}`);
+  }
+  const data = (await res.json()) as PdfUrlResponse;
+  return { kind: 'ok', data };
 }
 
 /**

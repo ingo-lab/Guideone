@@ -4,11 +4,12 @@ import {
   ChevronRight,
   CornerDownRight,
   MessageCircle,
+  MessageSquarePlus,
   Send,
   Trash2,
   Users,
 } from 'lucide-react-native';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -24,6 +25,8 @@ import {
   newReplyId,
   useUserPostsStore,
 } from '@/stores/userPosts';
+import { ICON_HIT_SLOP, TOUCH_TARGET } from '@/theme/spacing';
+import { StickyBottomCTA } from '@/ui/molecules/StickyBottomCTA';
 
 /**
  * 의국 노하우 detail — 본문 + 댓글/대댓글 thread (Round 28).
@@ -63,6 +66,7 @@ export default function CommunityNoteDetailScreen() {
 
   const [draft, setDraft] = useState('');
   const [replyTo, setReplyTo] = useState<string | null>(null); // parent reply id
+  const composerRef = useRef<TextInput>(null);
 
   function submitReply() {
     if (!id || !draft.trim()) return;
@@ -99,7 +103,13 @@ export default function CommunityNoteDetailScreen() {
       <SafeAreaView edges={['top']} className="flex-1">
         <ScrollView contentContainerClassName="pb-44" showsVerticalScrollIndicator={false}>
           <View className="flex-row items-center px-2 pt-1 pb-3">
-            <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
+            <Pressable
+              onPress={() => router.back()}
+              hitSlop={ICON_HIT_SLOP}
+              accessibilityRole="button"
+              accessibilityLabel="뒤로"
+              className="p-3 active:opacity-60"
+            >
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
             <Text className="text-fg-primary text-base font-extrabold ml-1">노하우 상세</Text>
@@ -278,6 +288,7 @@ export default function CommunityNoteDetailScreen() {
           ) : null}
           <View className="bg-white border border-bg-tertiary rounded-2xl px-3 py-2 flex-row items-center shadow-sm mx-1">
             <TextInput
+              ref={composerRef}
               value={draft}
               onChangeText={setDraft}
               placeholder={replyTo ? '답글…' : '댓글…'}
@@ -288,7 +299,9 @@ export default function CommunityNoteDetailScreen() {
             <Pressable
               onPress={submitReply}
               disabled={!draft.trim()}
-              className={`ml-2 rounded-full w-9 h-9 items-center justify-center ${
+              hitSlop={ICON_HIT_SLOP}
+              style={{ width: TOUCH_TARGET.min, height: TOUCH_TARGET.min }}
+              className={`ml-2 rounded-full items-center justify-center ${
                 draft.trim() ? 'bg-accent-500 active:bg-accent-600' : 'bg-bg-tertiary'
               }`}
               accessibilityRole="button"
@@ -304,11 +317,13 @@ export default function CommunityNoteDetailScreen() {
         </View>
       </SafeAreaView>
 
-      <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
-        <Text className="text-fg-tertiary text-2xs text-center leading-4">
-          교육·참고용 · 진료 판단은 의료진의 책임입니다
-        </Text>
-      </View>
+      {/* Sticky CTA — 댓글 작성 (B4). Taps into the inline composer. */}
+      <StickyBottomCTA
+        label="댓글 작성"
+        icon={MessageSquarePlus}
+        onPress={() => composerRef.current?.focus()}
+        accessibilityLabel="댓글 작성창 열기"
+      />
     </View>
   );
 }

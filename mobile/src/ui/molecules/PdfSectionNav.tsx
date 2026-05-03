@@ -4,14 +4,16 @@
  * 섹션 heading + page 매핑을 받아 현재 페이지에 해당하는 섹션을
  * 하이라이트하고, 탭하면 해당 페이지로 점프한다.
  *
- * Web: 왼쪽 사이드바 (collapsible)
+ * Web: 왼쪽 사이드바 — slide-in/out (transform 200ms cubic-bezier).
+ *       Esc 키로 닫기. 닫힐 때 트리거 버튼으로 포커스 복귀.
+ *       배경 backdrop (dim 0.4).
  * Mobile: 하단 compact 리스트 (접었다 펼 수 있는 mini-accordion)
  *
  * @module PdfSectionNav
  * CLIENT COMPONENT — interactive (section jump, collapse toggle)
  */
 import { BookOpen, ChevronDown, ChevronRight } from 'lucide-react-native';
-import { useCallback, useMemo, useState } from 'react';
+import { createElement, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, Text, View } from 'react-native';
 
 import type { SectionAnchor } from './PdfViewer';
@@ -33,9 +35,7 @@ function useCurrentSectionIdx(sections: SectionAnchor[], currentPage: number): n
   return useMemo(() => {
     let idx = 0;
     for (let i = 0; i < sections.length; i++) {
-      if (sections[i].page <= currentPage) {
-        idx = i;
-      }
+      if (sections[i].page <= currentPage) idx = i;
     }
     return idx;
   }, [sections, currentPage]);
@@ -44,49 +44,139 @@ function useCurrentSectionIdx(sections: SectionAnchor[], currentPage: number): n
 // ─── Web 사이드바 ────────────────────────────────────────────────────
 
 function WebSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps) {
-  const [collapsed, setCollapsed] = useState(false);
+  const [open, setOpen] = useState(false);
   const currentIdx = useCurrentSectionIdx(sections, currentPage);
+  const toggleBtnRef = useRef<HTMLButtonElement | null>(null);
 
-  return (
-    <div
-      style={{
+  // Esc closes the drawer and returns focus
+  useEffect(() => {
+    if (!open) return;
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        setTimeout(() => toggleBtnRef.current?.focus(), 50);
+      }
+    };
+    document.addEventListener('keydown', handler);
+    return () => document.removeEventListener('keydown', handler);
+  }, [open]);
+
+  const close = useCallback(() => {
+    setOpen(false);
+    setTimeout(() => toggleBtnRef.current?.focus(), 50);
+  }, []);
+
+  return createElement(
+    'div',
+    {
+      style: {
+        position: 'relative',
         display: 'flex',
-        flexDirection: 'column',
-        width: collapsed ? 36 : 220,
-        minHeight: 400,
-        background: '#F9FAFB',
-        borderRight: '1px solid #E5E7EB',
-        transition: 'width 0.2s ease',
+        flexDirection: 'row',
+        alignItems: 'stretch',
         flexShrink: 0,
-      }}
-    >
-      {/* 헤더 + 접기 버튼 */}
-      <div
-        style={{
+      },
+    },
+
+    // Toggle button (always visible)
+    createElement('button', {
+      ref: toggleBtnRef,
+      onClick: () => setOpen((v) => !v),
+      style: {
+        width: 36,
+        background: open ? '#ECFDF5' : '#F9FAFB',
+        border: '1px solid #E5E7EB',
+        borderRight: 'none',
+        cursor: 'pointer',
+        padding: '8px 4px',
+        color: open ? '#047857' : '#6B7280',
+        fontSize: 13,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        writingMode: 'vertical-rl',
+        letterSpacing: 1,
+        fontWeight: 700,
+        transition: 'background 0.12s, color 0.12s',
+        flexShrink: 0,
+        borderRadius: '8px 0 0 8px',
+      },
+      'aria-label': open ? '목차 접기' : '목차 펼치기',
+      'aria-expanded': String(open),
+      'aria-controls': 'pdf-toc-sidebar',
+      title: open ? '목차 접기 (Esc)' : '목차 펼치기',
+    }, open ? '‹ 목차' : '목차 ›'),
+
+    // Backdrop
+    open
+      ? createElement('div', {
+          onClick: close,
+          'aria-hidden': 'true',
+          style: {
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0,0,0,0.4)',
+            zIndex: 19,
+          },
+        })
+      : null,
+
+    // Sidebar panel — slide in/out via transform
+    createElement(
+      'div',
+      {
+        id: 'pdf-toc-sidebar',
+        role: 'navigation',
+        'aria-label': 'PDF 목차',
+        style: {
+          position: 'absolute',
+          top: 0,
+          left: 36,
+          zIndex: 20,
           display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '8px 10px',
-          borderBottom: '1px solid #E5E7EB',
-          background: '#FFFFFF',
-        }}
-      >
-        {!collapsed ? (
-          <span
-            style={{
-              fontSize: 11,
-              fontWeight: 700,
-              color: '#6B7280',
-              textTransform: 'uppercase',
-              letterSpacing: 1,
-            }}
-          >
-            목차
-          </span>
-        ) : null}
-        <button
-          onClick={() => setCollapsed((c) => !c)}
-          style={{
+          flexDirection: 'column',
+          width: 220,
+          maxHeight: 420,
+          background: '#F9FAFB',
+          border: '1px solid #E5E7EB',
+          borderRadius: '0 8px 8px 0',
+          boxShadow: '0 4px 16px rgba(0,0,0,0.12)',
+          overflow: 'hidden',
+          // Spring-style CSS transition: cubic-bezier approximates spring overshoot
+          transform: open ? 'translateX(0)' : 'translateX(-100%)',
+          transition: open
+            ? 'transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1)'
+            : 'transform 200ms cubic-bezier(0.4, 0, 0.2, 1)',
+          pointerEvents: open ? 'auto' : 'none',
+          visibility: open ? 'visible' : 'hidden',
+        },
+      },
+      // Sidebar header
+      createElement(
+        'div',
+        {
+          style: {
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '8px 10px',
+            borderBottom: '1px solid #E5E7EB',
+            background: '#FFFFFF',
+            flexShrink: 0,
+          },
+        },
+        createElement('span', {
+          style: {
+            fontSize: 11,
+            fontWeight: 700,
+            color: '#6B7280',
+            textTransform: 'uppercase',
+            letterSpacing: 1,
+          },
+        }, `목차 · ${sections.length}섹션`),
+        createElement('button', {
+          onClick: close,
+          style: {
             background: 'none',
             border: 'none',
             cursor: 'pointer',
@@ -94,75 +184,59 @@ function WebSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps) {
             borderRadius: 4,
             color: '#6B7280',
             fontSize: 14,
-            marginLeft: collapsed ? 'auto' : 0,
-          }}
-          aria-label={collapsed ? '목차 펼치기' : '목차 접기'}
-          title={collapsed ? '목차 펼치기' : '목차 접기'}
-        >
-          {collapsed ? '›' : '‹'}
-        </button>
-      </div>
-
-      {/* 섹션 목록 */}
-      {!collapsed ? (
-        <div
-          style={{
-            flex: 1,
-            overflowY: 'auto',
-            padding: '4px 0',
-          }}
-        >
-          {sections.map((s, i) => {
-            const isActive = i === currentIdx;
-            return (
-              <button
-                key={i}
-                onClick={() => onJump(s.page)}
-                style={{
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  width: '100%',
-                  padding: '6px 10px',
-                  background: isActive ? '#ECFDF5' : 'transparent',
-                  border: 'none',
-                  borderLeft: isActive ? '3px solid #10B981' : '3px solid transparent',
-                  cursor: 'pointer',
-                  textAlign: 'left',
-                  gap: 6,
-                  transition: 'background 0.15s',
-                }}
-                aria-current={isActive ? 'true' : undefined}
-                aria-label={`${s.heading} (${s.page}페이지)로 이동`}
-              >
-                <span
-                  style={{
-                    fontSize: 10,
-                    color: '#9CA3AF',
-                    fontFamily: 'monospace',
-                    flexShrink: 0,
-                    marginTop: 2,
-                    minWidth: 24,
-                  }}
-                >
-                  {s.page}
-                </span>
-                <span
-                  style={{
-                    fontSize: 12,
-                    color: isActive ? '#059669' : '#374151',
-                    fontWeight: isActive ? 700 : 400,
-                    lineHeight: 1.4,
-                    wordBreak: 'break-all',
-                  }}
-                >
-                  {s.heading}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      ) : null}
-    </div>
+          },
+          'aria-label': '목차 닫기',
+          title: '닫기 (Esc)',
+        }, '✕'),
+      ),
+      // Section list
+      createElement(
+        'div',
+        { style: { flex: 1, overflowY: 'auto', padding: '4px 0' } },
+        ...sections.map((s, i) => {
+          const isActive = i === currentIdx;
+          return createElement('button', {
+            key: i,
+            onClick: () => { onJump(s.page); close(); },
+            style: {
+              display: 'flex',
+              alignItems: 'flex-start',
+              width: '100%',
+              padding: '6px 10px',
+              background: isActive ? '#ECFDF5' : 'transparent',
+              border: 'none',
+              borderLeft: isActive ? '3px solid #10B981' : '3px solid transparent',
+              cursor: 'pointer',
+              textAlign: 'left',
+              gap: 6,
+              transition: 'background 0.15s',
+            },
+            'aria-current': isActive ? 'true' : undefined,
+            'aria-label': `${s.heading} (${s.page}페이지)로 이동`,
+          },
+          createElement('span', {
+            style: {
+              fontSize: 10,
+              color: '#9CA3AF',
+              fontFamily: 'monospace',
+              flexShrink: 0,
+              marginTop: 2,
+              minWidth: 24,
+            },
+          }, String(s.page)),
+          createElement('span', {
+            style: {
+              fontSize: 12,
+              color: isActive ? '#059669' : '#374151',
+              fontWeight: isActive ? 700 : 400,
+              lineHeight: 1.4,
+              wordBreak: 'break-all',
+            },
+          }, s.heading),
+          );
+        }),
+      ),
+    ),
   );
 }
 
@@ -256,7 +330,9 @@ function NativeSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps)
 /**
  * PdfSectionNav
  *
- * 섹션 앵커 목록을 사이드바(web) 또는 미니-아코디언(native)으로 표시.
+ * Web: 좌측 사이드바 — 클릭/Esc 로 slide-in/out 애니메이션
+ *       (cubic-bezier spring), backdrop dim, 포커스 복귀.
+ * Native: mini-accordion (하단 compact 리스트).
  * 빈 sections 배열이면 렌더링 없음.
  *
  * @example
