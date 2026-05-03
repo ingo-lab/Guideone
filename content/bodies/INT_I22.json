@@ -82,5 +82,12 @@
     "paragraphs_after": 21,
     "chars_before": 7967,
     "chars_after": 7967
-  }
+  },
+  "pdf_url": "/static/assets/INT_I22/adult_oi.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    }
+  ]
 }

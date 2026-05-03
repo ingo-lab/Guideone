@@ -18,6 +18,12 @@ export interface GuidelineBodySection {
   paragraphs: string[];
 }
 
+/** Round 44 — section → PDF page mapping produced by enrich-pdf-pages.py */
+export interface SectionAnchor {
+  heading: string;
+  page: number;
+}
+
 export interface GuidelineBodyDoc {
   _status?: string;
   _seeded_at?: string;
@@ -33,6 +39,21 @@ export interface GuidelineBodyDoc {
   version?: string;
   sections: GuidelineBodySection[];
   references_external?: string[];
+  /**
+   * Round 44 — source PDF filename under /static/assets/<id>/<filename>.
+   * Present only when body was extracted from a local PDF.
+   */
+  _source_pdf?: string;
+  /**
+   * Round 44 — absolute or relative URL for the PDF viewer.
+   * Added by enrich-pdf-pages.py or the backend /pdf-url endpoint.
+   */
+  pdf_url?: string;
+  /**
+   * Round 44 — section anchors: heading → first page the section appears on.
+   * Added by enrich-pdf-pages.py. Used by PdfSectionNav.
+   */
+  section_anchors?: SectionAnchor[];
 }
 
 export type GuidelineBodyResult =

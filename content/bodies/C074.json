@@ -42,5 +42,12 @@
     "chars_after": 1176
   },
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "pdf_url": "/static/assets/C074/breast-cancer-screening-final-rec-infographic.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    }
+  ]
 }

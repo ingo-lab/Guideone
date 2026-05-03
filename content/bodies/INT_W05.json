@@ -88,5 +88,12 @@
     "paragraphs_after": 27,
     "chars_before": 7967,
     "chars_after": 7950
-  }
+  },
+  "pdf_url": "/static/assets/INT_W05/meningitis.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    }
+  ]
 }

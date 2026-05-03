@@ -44,5 +44,12 @@
     "paragraphs_after": 2,
     "chars_before": 8005,
     "chars_after": 7999
-  }
+  },
+  "pdf_url": "/static/assets/INT_I17/idsa-covid-19-gl-tx-and-mgmt---tables-and-figures.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    }
+  ]
 }

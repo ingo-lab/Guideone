@@ -50,5 +50,16 @@
     "chars_after": 8005
   },
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "pdf_url": "/static/assets/INT_ESC06/cdcdf184a03811f092506abc163c2e94.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    },
+    {
+      "heading": "본문 (continued 2)",
+      "page": 1
+    }
+  ]
 }

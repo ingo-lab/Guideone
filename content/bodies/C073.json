@@ -62,5 +62,16 @@
     "chars_after": 15966
   },
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "pdf_url": "/static/assets/C073/lung_screening-patient.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    },
+    {
+      "heading": "mm up to 8 mm",
+      "page": 28
+    }
+  ]
 }

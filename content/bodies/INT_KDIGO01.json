@@ -220,5 +220,60 @@
     "chars_after": 75826
   },
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "pdf_url": "/static/assets/INT_KDIGO01/KDIGO-2024-CKD-Guideline.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    },
+    {
+      "heading": "Evaluation of CKD",
+      "page": 3
+    },
+    {
+      "heading": "Evaluation of CKD (continued 2)",
+      "page": 1
+    },
+    {
+      "heading": "Evaluation of CKD (continued 3)",
+      "page": 1
+    },
+    {
+      "heading": "Terms",
+      "page": 6
+    },
+    {
+      "heading": "Evaluation of CKD",
+      "page": 3
+    },
+    {
+      "heading": "Optimal models of care",
+      "page": 3
+    },
+    {
+      "heading": "Optimal models of care (continued 2)",
+      "page": 1
+    },
+    {
+      "heading": "Patient-centered",
+      "page": 20
+    },
+    {
+      "heading": "Research recommendations",
+      "page": 3
+    },
+    {
+      "heading": "GBD",
+      "page": 13
+    },
+    {
+      "heading": "Bairey",
+      "page": 180
+    },
+    {
+      "heading": "Naik",
+      "page": 181
+    }
+  ]
 }

@@ -209,6 +209,31 @@ export async function fetchInsuranceList(): Promise<{ insurance_cards: Insurance
   return request<{ insurance_cards: InsuranceDto[] }>('/insurance');
 }
 
+// ─── Round 44: PDF URL endpoint ───────────────────────────────────
+
+export interface PdfUrlResponse {
+  guideline_id: string;
+  pdf_url: string;
+  filename: string;
+}
+
+/**
+ * Fetch the absolute PDF URL for a guideline.
+ * Returns null if the guideline has no downloaded PDF (404).
+ */
+export async function fetchGuidelinePdfUrl(
+  guidelineId: string,
+): Promise<PdfUrlResponse | null> {
+  try {
+    return await request<PdfUrlResponse>(
+      `/guidelines/${encodeURIComponent(guidelineId)}/pdf-url`,
+    );
+  } catch (e) {
+    if (e instanceof ApiError && e.status === 404) return null;
+    throw e;
+  }
+}
+
 /**
  * Compact metadata describing a guideline catalog entry. Spec §1.1 link-only —
  * no body content, the user follows official_url for full text.

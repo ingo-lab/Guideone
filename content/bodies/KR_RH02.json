@@ -223,5 +223,40 @@
     "paragraphs_after": 80,
     "chars_before": 16563,
     "chars_after": 16490
-  }
+  },
+  "pdf_url": "/static/assets/KR_RH02/MedlinePlusSummer_web.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    },
+    {
+      "heading": "Skin cancer is",
+      "page": 6
+    },
+    {
+      "heading": "There are",
+      "page": 7
+    },
+    {
+      "heading": "The most dangerous form",
+      "page": 12
+    },
+    {
+      "heading": "The most common type of",
+      "page": 12
+    },
+    {
+      "heading": "Men tend to develop",
+      "page": 12
+    },
+    {
+      "heading": "The most common sign of",
+      "page": 12
+    },
+    {
+      "heading": "If the cancer hasn’t",
+      "page": 12
+    }
+  ]
 }

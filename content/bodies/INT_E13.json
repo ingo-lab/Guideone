@@ -84,5 +84,12 @@
     "paragraphs_after": 27,
     "chars_before": 7975,
     "chars_after": 7810
-  }
+  },
+  "pdf_url": "/static/assets/INT_E13/KDIGO-2021-BP-Guideline-Speakers-Guide.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    }
+  ]
 }

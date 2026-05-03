@@ -50,5 +50,16 @@
     "paragraphs_after": 2,
     "chars_before": 8005,
     "chars_after": 8005
-  }
+  },
+  "pdf_url": "/static/assets/KR_GI18/jgc-23-3.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    },
+    {
+      "heading": "본문 (continued 2)",
+      "page": 1
+    }
+  ]
 }

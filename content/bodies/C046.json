@@ -65,5 +65,16 @@
     "chars_after": 902
   },
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "pdf_url": "/static/assets/C046/vision2021.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    },
+    {
+      "heading": "치료에서",
+      "page": 5
+    }
+  ]
 }

@@ -409,5 +409,64 @@
     "paragraphs_after": 163,
     "chars_before": 22430,
     "chars_after": 21426
-  }
+  },
+  "pdf_url": "/static/assets/INT_I30/gas-pharyngitis-pico-a-b-supplement.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    },
+    {
+      "heading": "GABHS[tiab]",
+      "page": 4
+    },
+    {
+      "heading": "TITLE-ABS (streptococcal)",
+      "page": 4
+    },
+    {
+      "heading": "TITLE-ABS (pharyngitis)",
+      "page": 5
+    },
+    {
+      "heading": "TITLE-ABS (\"sore throat\")",
+      "page": 5
+    },
+    {
+      "heading": "TITLE-ABS (\"group A strep*\")",
+      "page": 5
+    },
+    {
+      "heading": "TITLE-ABS (“medical history”)",
+      "page": 5
+    },
+    {
+      "heading": "TITLE-ABS (“clinical diagnosis”)",
+      "page": 5
+    },
+    {
+      "heading": "GABHS OR \"sore throat”",
+      "page": 6
+    },
+    {
+      "heading": "Abnormal pharynx",
+      "page": 11
+    },
+    {
+      "heading": "Fever",
+      "page": 11
+    },
+    {
+      "heading": "Abnormal pharynx",
+      "page": 11
+    },
+    {
+      "heading": "Anorexia",
+      "page": 12
+    },
+    {
+      "heading": "Cervical lymph node",
+      "page": 11
+    }
+  ]
 }

@@ -60,5 +60,16 @@
     "paragraphs_after": 4,
     "chars_before": 16010,
     "chars_after": 15902
-  }
+  },
+  "pdf_url": "/static/assets/KR_GER01/agmr_v24n4_full.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    },
+    {
+      "heading": "Journal website",
+      "page": 99
+    }
+  ]
 }

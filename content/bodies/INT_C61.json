@@ -158,5 +158,44 @@
     "paragraphs_after": 11,
     "chars_before": 27429,
     "chars_after": 23463
-  }
+  },
+  "pdf_url": "/static/assets/INT_C61/CON19-Onsite-Program.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    },
+    {
+      "heading": "Subcostal Views",
+      "page": 33
+    },
+    {
+      "heading": "Volume Assessment",
+      "page": 33
+    },
+    {
+      "heading": "Knobology",
+      "page": 33
+    },
+    {
+      "heading": "Subcostal Views",
+      "page": 33
+    },
+    {
+      "heading": "Ventricular Function",
+      "page": 33
+    },
+    {
+      "heading": "Ask the Expert",
+      "page": 38
+    },
+    {
+      "heading": "T amponade Evaluation",
+      "page": 40
+    },
+    {
+      "heading": "Ask the Expert",
+      "page": 38
+    }
+  ]
 }

@@ -154,5 +154,40 @@
     "paragraphs_after": 15,
     "chars_before": 50914,
     "chars_after": 43256
-  }
+  },
+  "pdf_url": "/static/assets/INT_E20/KDIGO-2025-ADPKD-Guideline-Spanish.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    },
+    {
+      "heading": "Trasplante renal",
+      "page": 10
+    },
+    {
+      "heading": "Factores de riesgo",
+      "page": 45
+    },
+    {
+      "heading": "Manejo",
+      "page": 3
+    },
+    {
+      "heading": "Diagnóstico",
+      "page": 4
+    },
+    {
+      "heading": "Manejo",
+      "page": 3
+    },
+    {
+      "heading": "Preeclampsia",
+      "page": 127
+    },
+    {
+      "heading": "Cuidado posparto",
+      "page": 131
+    }
+  ]
 }

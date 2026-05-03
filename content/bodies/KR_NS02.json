@@ -65,5 +65,16 @@
     "paragraphs_after": 11,
     "chars_before": 921,
     "chars_after": 902
-  }
+  },
+  "pdf_url": "/static/assets/KR_NS02/vision2021.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    },
+    {
+      "heading": "치료에서",
+      "page": 5
+    }
+  ]
 }

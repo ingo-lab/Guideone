@@ -78,5 +78,20 @@
     "paragraphs_after": 10,
     "chars_before": 12000,
     "chars_after": 12077
-  }
+  },
+  "pdf_url": "/static/assets/E01/download.php.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    },
+    {
+      "heading": "진단기준",
+      "page": 8
+    },
+    {
+      "heading": "진단기준 (continued 2)",
+      "page": 1
+    }
+  ]
 }

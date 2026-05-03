@@ -311,5 +311,56 @@
     "paragraphs_after": 95,
     "chars_before": 35272,
     "chars_after": 34190
-  }
+  },
+  "pdf_url": "/static/assets/I04/KOREAN_STI_GUIDELINES_2016_SUMMARY.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    },
+    {
+      "heading": "요약본",
+      "page": 1
+    },
+    {
+      "heading": "진단팀 이길호 (단국의대 비뇨기과)",
+      "page": 5
+    },
+    {
+      "heading": "진단기준",
+      "page": 8
+    },
+    {
+      "heading": "평가항목 평가를 위한 주요 질문",
+      "page": 10
+    },
+    {
+      "heading": "추적관찰",
+      "page": 9
+    },
+    {
+      "heading": "비트레포네마검사 (RPR 또는 VDRL) 역가가 12~24 개월 이내에 4 배 감소하지 않음",
+      "page": 35
+    },
+    {
+      "heading": "매독의 증상이나 징후가 발생",
+      "page": 35
+    },
+    {
+      "heading": "후기잠복매독의 경우나 치료병력이 확실치 않아 후기잠복매독에 준하여 치료를 시행한 경우 치료 전",
+      "page": 35
+    },
+    {
+      "heading": "추적관찰",
+      "page": 9
+    },
+    {
+      "heading": "치료상처가 아문 후에 도포",
+      "page": 50
+    },
+    {
+      "heading": "추적관찰 • 대부분의 경우 추적검사는 필요없음",
+      "page": 56
+    }
+  ]
 }

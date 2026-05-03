@@ -52,5 +52,12 @@
     "paragraphs_after": 6,
     "chars_before": 7997,
     "chars_after": 7987
-  }
+  },
+  "pdf_url": "/static/assets/INT_I06/clinical-question-1-supplementary-material.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    }
+  ]
 }

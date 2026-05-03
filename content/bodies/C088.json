@@ -116,5 +116,32 @@
     "chars_after": 16940
   },
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "pdf_url": "/static/assets/C088/STI-Guidelines-2021.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    },
+    {
+      "heading": "Partners",
+      "page": 4
+    },
+    {
+      "heading": "Practices",
+      "page": 4
+    },
+    {
+      "heading": "Protection from STIs",
+      "page": 5
+    },
+    {
+      "heading": "Past history of STIs",
+      "page": 5
+    },
+    {
+      "heading": "Pregnancy intention",
+      "page": 5
+    }
+  ]
 }

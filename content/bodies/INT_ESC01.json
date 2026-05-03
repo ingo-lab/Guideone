@@ -58,5 +58,12 @@
     "chars_after": 7921
   },
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "pdf_url": "/static/assets/INT_ESC01/576c994ca03711f0a3426a46441d1d9a.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    }
+  ]
 }

@@ -90,5 +90,20 @@
     "paragraphs_after": 18,
     "chars_before": 22092,
     "chars_after": 21215
-  }
+  },
+  "pdf_url": "/static/assets/C05/_210a4af27e661b5d0f375d4387494fbf1.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    },
+    {
+      "heading": "Heart failure",
+      "page": 1
+    },
+    {
+      "heading": "Characteristics and",
+      "page": 5
+    }
+  ]
 }

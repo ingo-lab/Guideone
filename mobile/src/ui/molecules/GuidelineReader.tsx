@@ -18,6 +18,10 @@ import {
   fetchGuidelineAssets,
   type GuidelineAssetItem,
 } from '@/lib/api';
+import { useResponsive } from '@/lib/useResponsive';
+import { useSettingsStore, type BodyViewMode } from '@/stores/settings';
+import { PdfViewer } from './PdfViewer';
+import { PdfSectionNav } from './PdfSectionNav';
 
 import { HighlightedText } from './HighlightedText';
 import { InGuidelineSearch } from './InGuidelineSearch';
@@ -237,18 +241,22 @@ function computeMatchCounts(
 /**
  * BodyShell — Tier 1 full viewer.
  *
- * Lifts `query` state so InGuidelineSearch, SectionTOC, and BodySections
- * all share the same query + match data. View modes: 'sections' | 'pdf'.
+ * View modes:
+ *   'text'  — structured section accordion (always available)
+ *   'pdf'   — PdfViewer canvas renderer (only when pdfUrl available)
+ *   'split' — side-by-side text + PDF (wide screens only, needs pdfUrl)
+ *
+ * Toggle UI:
+ *   Mobile + has-PDF:   2 segments  (텍스트 / PDF)
+ *   Wide   + has-PDF:   3 segments  (텍스트 / PDF / 분할)
+ *   No PDF:             no toggle shown
+ *
+ * Preference persisted in useSettingsStore.bodyViewMode.
  *
  * Search integration:
- *  - InGuidelineSearch rendered above SectionTOC and sections.
- *  - SectionTOC rendered below search (long guidelines only).
- *  - When query non-empty: BodySections auto-expands matching sections only;
- *    empty query → TOC-jump-expanded sections take priority.
+ *  - InGuidelineSearch only in 'text' and 'split' modes.
  *  - Match counts fed to InGuidelineSearch via useMemo.
- *  - currentMatch / onPrev / onNext cycle through matches by incrementing
- *    a counter (visual only — no per-paragraph scroll position on RN without
- *    measured refs, which would require a separate round).
+ *  - currentMatch / onPrev / onNext cycle through matches.
  */
 function BodyShell({
   body,
@@ -261,11 +269,16 @@ function BodyShell({
   officialUrl?: string;
   copy: Props['copy'];
 }) {
-  const [view, setView] = useState<'sections' | 'pdf'>('sections');
+  const { isWide } = useResponsive();
+  const persistedMode = useSettingsStore((s) => s.bodyViewMode);
+  const setPersistedMode = useSettingsStore((s) => s.setBodyViewMode);
+
   // Lifted query: shared by InGuidelineSearch + BodySections
   const [query, setQuery] = useState('');
   // currentMatch: 1-based index cycling through all hits
   const [currentMatch, setCurrentMatch] = useState(0);
+  // PDF section nav page state (lifted so PdfSectionNav + PdfViewer share)
+  const [pdfPage, setPdfPage] = useState(1);
 
   const assetsQ = useQuery({
     queryKey: ['guideline-assets', guidelineId],
@@ -279,7 +292,28 @@ function BodyShell({
     return items.find((i) => i.downloaded && i.local_url);
   }, [assetsQ.data]);
 
-  const pdfUrl = mainPdf?.local_url ? assetAbsoluteUrl(mainPdf.local_url) : null;
+  // Prefer body.pdf_url (enriched), fall back to assets manifest
+  const pdfUrl: string | null = useMemo(() => {
+    if (body.pdf_url) return body.pdf_url;
+    if (mainPdf?.local_url) return assetAbsoluteUrl(mainPdf.local_url);
+    return null;
+  }, [body.pdf_url, mainPdf]);
+
+  const hasPdf = pdfUrl !== null;
+
+  // Clamp persisted mode to what is currently available
+  const effectiveMode: BodyViewMode = useMemo(() => {
+    if (!hasPdf) return 'text';
+    if (persistedMode === 'split' && !isWide) return 'pdf';
+    return persistedMode;
+  }, [hasPdf, persistedMode, isWide]);
+
+  const setMode = useCallback(
+    (m: BodyViewMode) => {
+      setPersistedMode(m);
+    },
+    [setPersistedMode],
+  );
 
   // Compute match counts from query — memoised, recomputes only when query/sections change
   const matchCounts = useMemo(
@@ -306,49 +340,43 @@ function BodyShell({
 
   const isLong = body.sections.length >= 4;
 
+  const sectionAnchors = body.section_anchors ?? [];
+
+  // Show text pane when mode is 'text' or 'split'
+  const showText = effectiveMode === 'text' || effectiveMode === 'split';
+  // Show PDF pane when mode is 'pdf' or 'split'
+  const showPdf = (effectiveMode === 'pdf' || effectiveMode === 'split') && hasPdf;
+
   return (
     <View>
-      {/* View mode toggle (섹션 / 원본 PDF) */}
-      <View className="flex-row items-center gap-2 mb-3">
-        <View className="flex-row bg-bg-secondary rounded-full p-0.5">
-          <Pressable
-            onPress={() => setView('sections')}
-            className={`px-3 py-1.5 rounded-full ${
-              view === 'sections' ? 'bg-white shadow-sm' : ''
-            }`}
-            accessibilityRole="button"
-            accessibilityState={{ selected: view === 'sections' }}
-          >
-            <Text
-              className={`text-2xs font-extrabold ${
-                view === 'sections' ? 'text-fg-primary' : 'text-fg-tertiary'
-              }`}
-            >
-              섹션
-            </Text>
-          </Pressable>
-          <Pressable
-            onPress={() => pdfUrl && setView('pdf')}
-            disabled={!pdfUrl}
-            className={`px-3 py-1.5 rounded-full ${
-              view === 'pdf' ? 'bg-white shadow-sm' : ''
-            } ${!pdfUrl ? 'opacity-40' : ''}`}
-            accessibilityRole="button"
-            accessibilityState={{ selected: view === 'pdf', disabled: !pdfUrl }}
-          >
-            <Text
-              className={`text-2xs font-extrabold ${
-                view === 'pdf' ? 'text-fg-primary' : 'text-fg-tertiary'
-              }`}
-            >
-              원본 PDF
-            </Text>
-          </Pressable>
+      {/* ── View mode toggle ─────────────────────────────────────── */}
+      {hasPdf ? (
+        <View className="flex-row items-center mb-3">
+          <View className="flex-row bg-bg-secondary rounded-full p-0.5">
+            <ModeTab
+              label="텍스트"
+              active={effectiveMode === 'text'}
+              onPress={() => setMode('text')}
+            />
+            <ModeTab
+              label="PDF"
+              active={effectiveMode === 'pdf'}
+              onPress={() => setMode('pdf')}
+            />
+            {/* 분할 모드는 wide 스크린에서만 노출 */}
+            {isWide ? (
+              <ModeTab
+                label="분할"
+                active={effectiveMode === 'split'}
+                onPress={() => setMode('split')}
+              />
+            ) : null}
+          </View>
         </View>
-      </View>
+      ) : null}
 
-      {/* In-guideline search bar — sections mode only */}
-      {view === 'sections' ? (
+      {/* ── In-guideline search bar — text/split modes only ──────── */}
+      {showText ? (
         <InGuidelineSearch
           query={query}
           onQueryChange={handleQueryChange}
@@ -368,9 +396,55 @@ function BodyShell({
         copy={copy}
       />
 
-      {view === 'pdf' && pdfUrl ? (
-        <PdfView url={pdfUrl} fallback={officialUrl} />
+      {/* ── Content area ─────────────────────────────────────────── */}
+      {effectiveMode === 'split' && isWide && showPdf ? (
+        // Split layout — flex-row, each side 50%
+        <View style={{ flexDirection: 'row', gap: 12 }}>
+          <View style={{ flex: 1 }}>
+            <BodySections
+              body={body}
+              query={query}
+              sectionMatches={matchCounts.sectionMatches}
+              isLong={isLong}
+            />
+          </View>
+          <View style={{ flex: 1 }}>
+            {sectionAnchors.length > 0 ? (
+              <PdfSectionNav
+                sections={sectionAnchors}
+                currentPage={pdfPage}
+                onJump={setPdfPage}
+              />
+            ) : null}
+            <View style={{ marginTop: sectionAnchors.length > 0 ? 8 : 0 }}>
+              <PdfViewer
+                pdfUrl={pdfUrl!}
+                initialPage={pdfPage}
+                sectionAnchors={sectionAnchors}
+              />
+            </View>
+          </View>
+        </View>
+      ) : showPdf && !showText ? (
+        // PDF-only mode
+        <View>
+          {sectionAnchors.length > 0 ? (
+            <View className="mb-2">
+              <PdfSectionNav
+                sections={sectionAnchors}
+                currentPage={pdfPage}
+                onJump={setPdfPage}
+              />
+            </View>
+          ) : null}
+          <PdfViewer
+            pdfUrl={pdfUrl!}
+            initialPage={pdfPage}
+            sectionAnchors={sectionAnchors}
+          />
+        </View>
       ) : (
+        // Text-only mode (default)
         <BodySections
           body={body}
           query={query}
@@ -395,30 +469,27 @@ function BodyShell({
   );
 }
 
-function PdfView({ url, fallback }: { url: string; fallback?: string }) {
-  if (Platform.OS === 'web') {
-    return (
-      <View
-        className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden"
-        style={{ height: 600 }}
-      >
-        {createElement('iframe', {
-          src: url,
-          style: { width: '100%', height: '100%', border: 'none' },
-          title: 'Guideline PDF',
-        })}
-      </View>
-    );
-  }
+/** Single pill in the 3-segment mode toggle */
+function ModeTab({
+  label,
+  active,
+  onPress,
+}: {
+  label: string;
+  active: boolean;
+  onPress: () => void;
+}) {
   return (
     <Pressable
-      onPress={() => Linking.openURL(url)}
-      className="bg-white border border-bg-tertiary rounded-2xl p-6 items-center active:opacity-80"
+      onPress={onPress}
+      className={`px-3 py-1.5 rounded-full ${active ? 'bg-white shadow-sm' : ''}`}
+      accessibilityRole="button"
+      accessibilityState={{ selected: active }}
     >
-      <FileText size={28} color="#0F7575" strokeWidth={2.2} />
-      <Text className="text-fg-primary text-sm font-extrabold mt-3">PDF 열기</Text>
-      <Text className="text-fg-tertiary text-2xs mt-1.5">
-        시스템 PDF 뷰어에서 열립니다
+      <Text
+        className={`text-2xs font-extrabold ${active ? 'text-fg-primary' : 'text-fg-tertiary'}`}
+      >
+        {label}
       </Text>
     </Pressable>
   );

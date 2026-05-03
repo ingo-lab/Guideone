@@ -46,5 +46,12 @@
     "paragraphs_after": 3,
     "chars_before": 4218,
     "chars_after": 3824
-  }
+  },
+  "pdf_url": "/static/assets/KR_NS-IM03/download.php.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    }
+  ]
 }

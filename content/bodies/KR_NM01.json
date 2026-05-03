@@ -221,5 +221,36 @@
     "paragraphs_after": 95,
     "chars_before": 27453,
     "chars_after": 26927
-  }
+  },
+  "pdf_url": "/static/assets/KR_NM01/book_20131008.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    },
+    {
+      "heading": "머리말",
+      "page": 8
+    },
+    {
+      "heading": "관리하기 위한 것이므로 사람이 피폭하면",
+      "page": 57
+    },
+    {
+      "heading": "Wikipedia",
+      "page": 59
+    },
+    {
+      "heading": "방사성스트론튬੄ ҃਋ ணचҗ ೠ ૕ਸ Ҋ ੓য ୓ղী",
+      "page": 75
+    },
+    {
+      "heading": "진단참고",
+      "page": 123
+    },
+    {
+      "heading": "진단참고준위",
+      "page": 123
+    }
+  ]
 }

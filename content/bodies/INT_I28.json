@@ -129,5 +129,12 @@
     "paragraphs_after": 78,
     "chars_before": 7987,
     "chars_after": 7832
-  }
+  },
+  "pdf_url": "/static/assets/INT_I28/iai-2024-all-tables-and-figures-v1.0.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    }
+  ]
 }

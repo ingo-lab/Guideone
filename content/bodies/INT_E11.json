@@ -92,5 +92,24 @@
     "paragraphs_after": 8,
     "chars_before": 32020,
     "chars_after": 31320
-  }
+  },
+  "pdf_url": "/static/assets/INT_E11/KDIGO-2021-GD-Guideline-Executive-Summary.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    },
+    {
+      "heading": "Membranous nephropathy",
+      "page": 2
+    },
+    {
+      "heading": "Lupus nephritis",
+      "page": 1
+    },
+    {
+      "heading": "Anti-GBM antibody GN",
+      "page": 20
+    }
+  ]
 }

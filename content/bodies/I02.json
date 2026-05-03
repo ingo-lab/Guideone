@@ -68,5 +68,20 @@
     "paragraphs_after": 5,
     "chars_before": 8651,
     "chars_after": 8647
-  }
+  },
+  "pdf_url": "/static/assets/I02/glossary_pdf_2024.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    },
+    {
+      "heading": "머리말",
+      "page": 5
+    },
+    {
+      "heading": "머리말 (continued 2)",
+      "page": 1
+    }
+  ]
 }

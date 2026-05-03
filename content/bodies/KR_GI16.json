@@ -44,5 +44,12 @@
     "paragraphs_after": 2,
     "chars_before": 8005,
     "chars_after": 7966
-  }
+  },
+  "pdf_url": "/static/assets/KR_GI16/2020_NANETS_Guidelines_2020_Surveillance_and_Medical_Management_of_Pancreatic_Neuroendocrine_Tumors.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    }
+  ]
 }

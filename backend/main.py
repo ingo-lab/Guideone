@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
@@ -161,6 +161,45 @@ async def guideline_assets(guideline_id: str) -> dict[str, Any]:
         if item.get("downloaded") and item.get("filename"):
             item["local_url"] = f"/static/assets/{guideline_id}/{item['filename']}"
     return manifest
+
+
+@app.get("/api/v1/guidelines/{guideline_id}/pdf-url")
+async def guideline_pdf_url(guideline_id: str, request: Request) -> dict[str, Any]:
+    """Round 44 — Return the absolute PDF URL for a guideline.
+
+    Scans the assets manifest for the first downloaded PDF item.
+    Returns 404 if no PDF is available for this guideline.
+
+    Response shape:
+        { guideline_id, pdf_url, filename }
+    """
+    manifest_path = _ASSETS_DIR / guideline_id / "manifest.json"
+    if not manifest_path.exists():
+        raise HTTPException(status_code=404, detail="no assets manifest for this guideline")
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    pdf_item = next(
+        (
+            item
+            for item in manifest.get("items", [])
+            if item.get("downloaded") and item.get("filename")
+            and item.get("category") in ("pdf", "drive")
+        ),
+        None,
+    )
+    if pdf_item is None:
+        raise HTTPException(status_code=404, detail="no downloaded PDF for this guideline")
+
+    filename = pdf_item["filename"]
+    # Build absolute URL from the incoming request base URL
+    base_url = str(request.base_url).rstrip("/")
+    pdf_url = f"{base_url}/static/assets/{guideline_id}/{filename}"
+
+    return {
+        "guideline_id": guideline_id,
+        "pdf_url": pdf_url,
+        "filename": filename,
+    }
 
 
 @app.get("/api/v1/guidelines/{guideline_id}/body")

@@ -1777,5 +1777,428 @@
     "chars_after": 123464
   },
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "pdf_url": "/static/assets/C057/download.php.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 16
+    },
+    {
+      "heading": "치료를 해야 하는 말기콩팥병 환자 수의 증가 추세가 전 세계 다른 나라와 비교하여 심각한",
+      "page": 4
+    },
+    {
+      "heading": "진료지침 적용 여부 평가시스템",
+      "page": 9
+    },
+    {
+      "heading": "권고안 요약표",
+      "page": 6
+    },
+    {
+      "heading": "현미경혈뇨의",
+      "page": 3
+    },
+    {
+      "heading": "소변세포검사",
+      "page": 6
+    },
+    {
+      "heading": "소변세포검사는 요로암의 위험 인자가 있거나 현미경혈뇨가 지속될",
+      "page": 11
+    },
+    {
+      "heading": "성인 현미경혈뇨 환자에서 요로암의 위험도에 따라 진단적 방법을",
+      "page": 11
+    },
+    {
+      "heading": "진단검사",
+      "page": 11
+    },
+    {
+      "heading": "항혈소판/",
+      "page": 12
+    },
+    {
+      "heading": "소아청소년의",
+      "page": 12
+    },
+    {
+      "heading": "신장내과 의뢰",
+      "page": 12
+    },
+    {
+      "heading": "소아청소년",
+      "page": 6
+    },
+    {
+      "heading": "비뇨의학과적",
+      "page": 12
+    },
+    {
+      "heading": "Flow sheet",
+      "page": 6
+    },
+    {
+      "heading": "고위험군 : 방광 내시경술과 CT 또는 MRI",
+      "page": 13
+    },
+    {
+      "heading": "진료지침의 목적",
+      "page": 6
+    },
+    {
+      "heading": "대상 인구 집단",
+      "page": 6
+    },
+    {
+      "heading": "목표 사용자와 의료 환경",
+      "page": 6
+    },
+    {
+      "heading": "진료지침 개발 집단",
+      "page": 6
+    },
+    {
+      "heading": "진료지침 개발 방법론",
+      "page": 6
+    },
+    {
+      "heading": "핵심질문 선정",
+      "page": 16
+    },
+    {
+      "heading": "권고안 작성",
+      "page": 17
+    },
+    {
+      "heading": "개발 방법 결정",
+      "page": 18
+    },
+    {
+      "heading": "근거의 검색과 선정",
+      "page": 18
+    },
+    {
+      "heading": "근거의 질 평가",
+      "page": 20
+    },
+    {
+      "heading": "권고 비교표 작성 및 수용성/적용성 평가",
+      "page": 21
+    },
+    {
+      "heading": "근거표 작성",
+      "page": 16
+    },
+    {
+      "heading": "비뚤림 위험 평가",
+      "page": 22
+    },
+    {
+      "heading": "근거 수준과 권고 등급 정리",
+      "page": 23
+    },
+    {
+      "heading": "권고의 임상 실행 정도를 높일 수 있도록 권고문을 도출하는 과정에서 실무위원들이 장애",
+      "page": 24
+    },
+    {
+      "heading": "총론: 혈뇨의 감별 진단",
+      "page": 6
+    },
+    {
+      "heading": "권고문",
+      "page": 6
+    },
+    {
+      "heading": "권고(Recommendation)",
+      "page": 29
+    },
+    {
+      "heading": "이득과 위해",
+      "page": 10
+    },
+    {
+      "heading": "환자의 가치와 선호도",
+      "page": 16
+    },
+    {
+      "heading": "인간대상이 아닌 경우(n=0)",
+      "page": 31
+    },
+    {
+      "heading": "PRISMA flowchart",
+      "page": 31
+    },
+    {
+      "heading": "근거표",
+      "page": 16
+    },
+    {
+      "heading": "이득과 위해",
+      "page": 10
+    },
+    {
+      "heading": "권고(Recommendation)",
+      "page": 29
+    },
+    {
+      "heading": "환자의 가치와 선호도",
+      "page": 16
+    },
+    {
+      "heading": "인간대상이 아닌 경우(n=0)",
+      "page": 31
+    },
+    {
+      "heading": "PRISMA flowchart",
+      "page": 31
+    },
+    {
+      "heading": "권고(Recommendation)",
+      "page": 29
+    },
+    {
+      "heading": "이득과 위해",
+      "page": 10
+    },
+    {
+      "heading": "진단을 위한 환자의 병력 청취와 비교적 간단한 소변검사로 초기에 복잡한 검사로의 진행",
+      "page": 38
+    },
+    {
+      "heading": "PRISMA flowchart",
+      "page": 31
+    },
+    {
+      "heading": "인간대상이 아닌 경우(n=0)",
+      "page": 31
+    },
+    {
+      "heading": "근거표",
+      "page": 16
+    },
+    {
+      "heading": "I: 핵심질문 관련 중재가 시행되지 않은 경우(n=2)",
+      "page": 43
+    },
+    {
+      "heading": "중복으로 게재된 경우(n=1)",
+      "page": 43
+    },
+    {
+      "heading": "근거표",
+      "page": 16
+    },
+    {
+      "heading": "질평가(Quadas-2)",
+      "page": 45
+    },
+    {
+      "heading": "Forest plots",
+      "page": 46
+    },
+    {
+      "heading": "SROC curve",
+      "page": 47
+    },
+    {
+      "heading": "근거 요약표(GRADE tables)",
+      "page": 48
+    },
+    {
+      "heading": "C : 핵심질문 관련 비교중재가 시행되지 않은 경우(n=0)",
+      "page": 53
+    },
+    {
+      "heading": "연구디자인이 합당하지 않은 경우(n=10)",
+      "page": 53
+    },
+    {
+      "heading": "원문확보가 불가능한 경우(n=0)",
+      "page": 31
+    },
+    {
+      "heading": "권고 등급: 조건부 권고함(B: conditional recommendation)",
+      "page": 58
+    },
+    {
+      "heading": "C : 핵심질문 관련 비교중재가 시행되지 않은 경우(n=0)",
+      "page": 53
+    },
+    {
+      "heading": "고위험의 현미경혈뇨 환자는 방광 내시경술과 CT/MR 등의 상부요로 영상검사 시행을 권",
+      "page": 65
+    },
+    {
+      "heading": "권고 등급: 강하게 권고함(A: strong recommendation)",
+      "page": 65
+    },
+    {
+      "heading": "권고 등급: 조건부 권고함(B: conditional recommendation) 근거 수준: 낮음(Low)",
+      "page": 65
+    },
+    {
+      "heading": "권고등급: 조건부 권고함(B: conditional recommendation) 근거 수준: 낮음(Low)",
+      "page": 65
+    },
+    {
+      "heading": "C : 핵심질문 관련 비교 중재가 시행되지 않은 경우(n=7)",
+      "page": 70
+    },
+    {
+      "heading": "인간 대상이 아닌 경우(n=0)",
+      "page": 70
+    },
+    {
+      "heading": "근거 요약표(GRADE tables)",
+      "page": 48
+    },
+    {
+      "heading": "Hematuria: RCTs",
+      "page": 74
+    },
+    {
+      "heading": "영어 또는 한국어가 아닌 경우(n=1)",
+      "page": 77
+    },
+    {
+      "heading": "인간 대상이 아닌 경우(n=0)",
+      "page": 70
+    },
+    {
+      "heading": "치료가 필요한 질환을 조기에 발견하되 침습적인 검사를 피할 수 있으므로 환자의 가치와",
+      "page": 80
+    },
+    {
+      "heading": "인간 대상이 아닌 경우(n=0)",
+      "page": 70
+    },
+    {
+      "heading": "질 평가",
+      "page": 16
+    },
+    {
+      "heading": "권고 등급: 조건부 권고함(B: conditional recommendation)",
+      "page": 58
+    },
+    {
+      "heading": "C : 핵심질문 관련 비교 중재가 시행되지 않은 경우(n=0)",
+      "page": 77
+    },
+    {
+      "heading": "근거 요약표(GRADE tables)",
+      "page": 48
+    },
+    {
+      "heading": "I : 핵심질문 관련 중재가 시행되지 않은 경우(n=1)",
+      "page": 70
+    },
+    {
+      "heading": "중복으로 게재된 경우(n=2)",
+      "page": 97
+    },
+    {
+      "heading": "질 평가(ROBANS for non-RCT)",
+      "page": 100
+    },
+    {
+      "heading": "I : 핵심질문 관련 중재가 시행되지 않은 경우(n=6)",
+      "page": 104
+    },
+    {
+      "heading": "질 평가(ROBANS for non-RCT)",
+      "page": 100
+    },
+    {
+      "heading": "권고 등급: 강하게 권고함(A: strong recommendation)",
+      "page": 65
+    },
+    {
+      "heading": "진료지침 초안에 대한 독립적 외부 검토",
+      "page": 7
+    },
+    {
+      "heading": "진료지침의 갱신 계획",
+      "page": 7
+    },
+    {
+      "heading": "진료지침 개발의 재정지원과 개발의 독립성",
+      "page": 112
+    },
+    {
+      "heading": "이해상충의 선언과 관리",
+      "page": 7
+    },
+    {
+      "heading": "진료지침 보급 계획 및 접근성",
+      "page": 7
+    },
+    {
+      "heading": "진료지침 적용 여부 평가시스템",
+      "page": 9
+    },
+    {
+      "heading": "이해상충선언 양식 및 내용",
+      "page": 7
+    },
+    {
+      "heading": "운영위원회",
+      "page": 25
+    },
+    {
+      "heading": "실무위원회",
+      "page": 15
+    },
+    {
+      "heading": "검토위원회",
+      "page": 25
+    },
+    {
+      "heading": "진료지침개발 필요성 및 개발기획의 적절성",
+      "page": 135
+    },
+    {
+      "heading": "근거검색과 합성방법 및 결론 도출에의 일관성",
+      "page": 135
+    },
+    {
+      "heading": "권고안 결정의 합리성",
+      "page": 135
+    },
+    {
+      "heading": "평가일 년 월 일",
+      "page": 136
+    },
+    {
+      "heading": "권고안 결정의 합리성",
+      "page": 135
+    },
+    {
+      "heading": "전체 원고의 통일성을 위해 혈청 크레아티닌을 통한 사구체여과율(eGFR)의 계산을 “추정사구체여",
+      "page": 139
+    },
+    {
+      "heading": "소변세포검사는 요로 암의 위험인자가 있거나 혈뇨가 지속될 때 다른 진단검사와 함께",
+      "page": 140
+    },
+    {
+      "heading": "소유 지분",
+      "page": 144
+    },
+    {
+      "heading": "연구비",
+      "page": 144
+    },
+    {
+      "heading": "사례금",
+      "page": 143
+    },
+    {
+      "heading": "기타 잠재적인 이해관계",
+      "page": 145
+    }
+  ]
 }

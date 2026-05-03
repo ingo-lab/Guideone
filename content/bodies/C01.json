@@ -147,5 +147,36 @@
     "paragraphs_after": 17,
     "chars_before": 14163,
     "chars_after": 13484
-  }
+  },
+  "pdf_url": "/static/assets/C01/drive_ff37fc3a91.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    },
+    {
+      "heading": "치료율 고혈압 유병자 중 고혈압 치료제를 한 달에 20 일 이상 복용한 사람의 분율",
+      "page": 3
+    },
+    {
+      "heading": "치료 고혈압을 진단명으로 연 1 회 이상 고혈압 치료제 처방",
+      "page": 3
+    },
+    {
+      "heading": "치료제",
+      "page": 3
+    },
+    {
+      "heading": "치료제 분류",
+      "page": 3
+    },
+    {
+      "heading": "치료율",
+      "page": 3
+    },
+    {
+      "heading": "관리수준별 고혈압 유병자수 변화",
+      "page": 4
+    }
+  ]
 }

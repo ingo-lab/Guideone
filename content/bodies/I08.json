@@ -46,5 +46,12 @@
     "paragraphs_after": 3,
     "chars_before": 8003,
     "chars_after": 7926
-  }
+  },
+  "pdf_url": "/static/assets/I08/acc-2019-00514.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    }
+  ]
 }

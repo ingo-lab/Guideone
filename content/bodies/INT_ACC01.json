@@ -46,5 +46,12 @@
     "chars_after": 7992
   },
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "pdf_url": "/static/assets/INT_ACC01/DD61A8520D484BBDBAD925D2437CD231.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    }
+  ]
 }

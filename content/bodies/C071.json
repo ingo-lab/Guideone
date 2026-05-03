@@ -42,5 +42,12 @@
     "chars_after": 5712
   },
   "tier": 1,
-  "is_embed": false
+  "is_embed": false,
+  "pdf_url": "/static/assets/C071/hoja-para-el-paciente-de-jama-210427.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    }
+  ]
 }

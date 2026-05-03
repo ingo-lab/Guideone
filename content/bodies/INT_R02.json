@@ -48,5 +48,12 @@
     "paragraphs_after": 4,
     "chars_before": 8001,
     "chars_after": 7996
-  }
+  },
+  "pdf_url": "/static/assets/INT_R02/AnnualReport-Final-22.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    }
+  ]
 }

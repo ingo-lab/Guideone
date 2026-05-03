@@ -66,5 +66,20 @@
     "paragraphs_after": 4,
     "chars_before": 9104,
     "chars_after": 9048
-  }
+  },
+  "pdf_url": "/static/assets/INT_H08/ash-guidelines-teaching-slide-setitppdffinal71923.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    },
+    {
+      "heading": "Other ITP therapies",
+      "page": 3
+    },
+    {
+      "heading": "Other ITP therapies (continued 2)",
+      "page": 1
+    }
+  ]
 }

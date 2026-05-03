@@ -50,5 +50,16 @@
     "paragraphs_after": 2,
     "chars_before": 8005,
     "chars_after": 8001
-  }
+  },
+  "pdf_url": "/static/assets/INT_E10/KDIGO-2026-Anemia-in-CKD-Guideline.pdf",
+  "section_anchors": [
+    {
+      "heading": "본문",
+      "page": 1
+    },
+    {
+      "heading": "본문 (continued 2)",
+      "page": 1
+    }
+  ]
 }
