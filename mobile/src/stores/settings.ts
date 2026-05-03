@@ -85,7 +85,9 @@ export const useSettingsStore = create<SettingsState>()(
       theme: 'light',
       fontScale: 1.0,
       emrVisionEnabled: false,
-      bodyViewMode: 'text',
+      // Round 53c — 'text' → 'pdf' (사용자 요청 "PDF 먼저 텍스트 나중").
+      // 진짜 진료지침 = PDF 원본. 텍스트는 OCR/CMap 한계로 보조용.
+      bodyViewMode: 'pdf',
       memoLockoutEnabled: true,
       memoLockoutMin: 5,
       appLockoutMin: 30,
@@ -119,7 +121,7 @@ export const useSettingsStore = create<SettingsState>()(
         return {
           ...s,
           emrVisionEnabled: s.emrVisionEnabled ?? false,
-          bodyViewMode: s.bodyViewMode ?? 'text',
+          bodyViewMode: s.bodyViewMode ?? 'pdf',
           memoLockoutEnabled: s.memoLockoutEnabled ?? true,
           memoLockoutMin: s.memoLockoutMin ?? 5,
           appLockoutMin: s.appLockoutMin ?? 30,

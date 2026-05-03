@@ -123,7 +123,7 @@ function WebPdfViewer({
   pdfUrl,
   initialPage = 1,
   sectionAnchors,
-  searchQuery = '',
+  searchQuery: externalSearchQuery = '',
 }: PdfViewerProps) {
   const [totalPages, setTotalPages] = useState(0);
   const [currentPage, setCurrentPage] = useState(initialPage);
@@ -134,6 +134,15 @@ function WebPdfViewer({
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [tocOpen, setTocOpen] = useState(false);
+  // Round 53c — chapter-level TOC filter (사용자 보고 "목차는 크게크게
+  // 나눠주면 좋을 것 같은디"). 토글 ON 시 level 1 만 노출, OFF 시 모두.
+  const [chaptersOnly, setChaptersOnly] = useState(true);
+  // Round 53c — PDF 내부 검색. 사용자 보고 "PDF 내부에서 찾을 수 있도록".
+  // external (lift) prop 이 비어있으면 local state 사용. PDF only 모드
+  // 에서도 검색 가능. 둘 다 있으면 external 우선 (text mode 의 InGuidelineSearch
+  // 가 lift 한 query 가 표면적으로는 동기화).
+  const [localSearchQuery, setLocalSearchQuery] = useState('');
+  const searchQuery = externalSearchQuery || localSearchQuery;
 
   // Search overlay state
   const [pageHits, setPageHits] = useState<SearchHitRect[]>([]);
@@ -511,6 +520,28 @@ function WebPdfViewer({
       }, '+'),
       createElement('div', { style: { flex: 1 } }),
 
+      // Round 53c — PDF 내부 검색 입력. external prop 이 없을 때만 표시
+      // (text mode 의 InGuidelineSearch 가 이미 검색 입력 제공 시 중복 회피).
+      !externalSearchQuery
+        ? createElement('input', {
+            type: 'search',
+            value: localSearchQuery,
+            onChange: (e: { target: HTMLInputElement }) => setLocalSearchQuery(e.target.value),
+            placeholder: '🔍 PDF 내 검색',
+            'aria-label': 'PDF 내 검색',
+            style: {
+              border: '1px solid #E5E8EB',
+              borderRadius: 8,
+              padding: '4px 10px',
+              fontSize: 12,
+              minWidth: 140,
+              outline: 'none',
+              color: '#191F28',
+              background: '#FFFFFF',
+            },
+          })
+        : null,
+
       // Search hit navigator — only when query is active
       hasQuery
         ? createElement(
@@ -750,7 +781,25 @@ function WebPdfViewer({
               },
               createElement('span', {
                 style: { fontWeight: 800, fontSize: 14, color: '#191F28' },
-              }, `목차 (${sectionAnchors.length})`),
+              }, `목차 (${(sectionAnchors ?? []).filter((a: SectionAnchor) => !chaptersOnly || (a.level ?? 2) === 1).length})`),
+              // Chapter-only toggle — 사용자 요청 "크게크게 나눠주면 좋을 것".
+              createElement('button', {
+                onClick: () => setChaptersOnly((v) => !v),
+                'aria-label': chaptersOnly ? '세부 항목 펼치기' : '큰 단위만 보기',
+                title: chaptersOnly ? '세부 항목 펼치기' : '큰 단위만 보기',
+                style: {
+                  border: '1px solid #E5E8EB',
+                  background: chaptersOnly ? '#E6F4F4' : '#FFFFFF',
+                  borderRadius: 6,
+                  fontSize: 11,
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  color: chaptersOnly ? '#0F7575' : '#4E5968',
+                  padding: '4px 8px',
+                  marginLeft: 'auto',
+                  marginRight: 8,
+                },
+              }, chaptersOnly ? '큰 단위' : '세부'),
               createElement('button', {
                 onClick: () => setTocOpen(false),
                 'aria-label': '닫기',
@@ -767,7 +816,10 @@ function WebPdfViewer({
             // Round 51 — hierarchical TOC. Indent by `level` (1=chapter, 2=section,
             // 3+=subsection). Show "추정" badge only when source='heuristic' and
             // match_score < 0.5. PDF outline anchors are trusted (no badge).
-            ...(sectionAnchors ?? []).map((a: SectionAnchor, i: number) => {
+            // Round 53c — chaptersOnly filter (level === 1 만)
+            ...(sectionAnchors ?? [])
+              .filter((a: SectionAnchor) => !chaptersOnly || (a.level ?? 2) === 1)
+              .map((a: SectionAnchor, i: number) => {
               const lvl = Math.max(1, Math.min(5, a.level ?? 2));
               // Indent: 16px base + 12px per level beyond 1
               const indent = 16 + Math.max(0, lvl - 1) * 12;
