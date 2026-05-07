@@ -13,6 +13,7 @@ import '@/i18n';
 import { useLockoutTimer } from '@/lib/lockout';
 import { usePinStore } from '@/stores/pin';
 import { useSettingsStore } from '@/stores/settings';
+import { NetworkBanner } from '@/ui/molecules/NetworkBanner';
 
 export const unstable_settings = {
   anchor: '(tabs)',
@@ -79,6 +80,8 @@ export default function RootLayout() {
          * alter layout.
          */}
         <View className={isDark ? 'dark flex-1' : 'flex-1'}>
+        {/* F240: Offline indicator banner — mounted at root so every screen benefits */}
+        <NetworkBanner />
         {/* Lockout timer — must be inside providers for router access */}
         <LockoutGate />
         <Stack>

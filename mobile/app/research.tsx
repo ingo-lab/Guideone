@@ -21,6 +21,7 @@ import {
   getTopic,
   type ResearchTopic,
 } from '@/data/researchTopics';
+import { NetworkBanner } from '@/ui/molecules/NetworkBanner';
 import { PubMedList } from '@/ui/molecules/PubMedList';
 import { RangeSlider } from '@/ui/molecules/RangeSlider';
 
@@ -143,6 +144,8 @@ export default function ResearchScreen() {
   return (
     <View className="flex-1 bg-bg-primary">
       <Stack.Screen options={{ headerShown: false }} />
+      {/* F240: Offline indicator banner — shown at very top before SafeArea */}
+      <NetworkBanner />
       <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
         <ScrollView contentContainerClassName="pb-24" showsVerticalScrollIndicator={false}>
           {/* Header */}

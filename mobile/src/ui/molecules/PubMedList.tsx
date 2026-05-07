@@ -1,11 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
 import * as Linking from 'expo-linking';
 import { useRouter } from 'expo-router';
-import { ChevronRight, ExternalLink, Microscope, Sparkles, TrendingUp } from 'lucide-react-native';
+import { ChevronRight, ExternalLink, Microscope, Sparkles, TrendingUp, WifiOff } from 'lucide-react-native';
 import { memo } from 'react';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 
-import { searchPubMed, type PubMedPaper } from '@/lib/pubmed';
+import { getCachedJSON } from '@/data/cache';
+import { searchPubMed, type PubMedPaper, type PubMedSearchParams } from '@/lib/pubmed';
 
 interface Props {
   /** Search expression — typically guideline title_en + key terms */
@@ -74,16 +75,24 @@ export function PubMedList({
 }: Props) {
   // Year range overrides recentYears when provided
   const useRange = typeof from === 'number' || typeof to === 'number';
+
+  // Build a deterministic cache key based on all query params
+  const cacheKey = `pubmed:${query}:${retmax}:${useRange ? `${from}-${to}` : `last-${recentYears}`}:${serverSort}`;
+
+  const searchParams: PubMedSearchParams = useRange
+    ? { term: query, retmax, from, to, sort: serverSort }
+    : { term: query, retmax, recentYears, sort: serverSort };
+
   const q = useQuery({
     queryKey: ['pubmed', query, retmax, useRange ? `${from}-${to}` : `last-${recentYears}`, serverSort],
-    queryFn: ({ signal }) =>
-      searchPubMed(
-        useRange
-          ? { term: query, retmax, from, to, sort: serverSort }
-          : { term: query, retmax, recentYears, sort: serverSort },
-        signal,
+    queryFn: () =>
+      // F240: wrap with getCachedJSON for 24hr offline cache
+      getCachedJSON<PubMedPaper[]>(
+        cacheKey,
+        () => searchPubMed(searchParams),
+        { ttlMs: 24 * 60 * 60 * 1000 },
       ),
-    staleTime: 5 * 60_000, // results stay valid 5 min
+    staleTime: 5 * 60_000, // TanStack Query in-memory staleness (shorter than AsyncStorage TTL)
     enabled: query.length > 0,
     retry: 1,
   });
@@ -100,6 +109,27 @@ export function PubMedList({
   }
 
   if (q.isError) {
+    // F240: differentiate between offline (no data) and generic error
+    const isOffline =
+      q.error instanceof TypeError &&
+      (q.error.message.includes('Network request failed') ||
+        q.error.message.includes('Failed to fetch'));
+
+    if (isOffline) {
+      return (
+        <View className="bg-bg-secondary border border-bg-tertiary rounded-2xl p-5 items-center">
+          <WifiOff size={24} color="#B0B8C1" strokeWidth={2} />
+          <Text className="text-fg-secondary text-sm font-bold mt-2 text-center">
+            오프라인 — 마지막 검색 결과 없음
+          </Text>
+          <Text className="text-fg-tertiary text-xs mt-1.5 text-center leading-4">
+            온라인 복구 시 검색 결과를 불러옵니다.{'\n'}
+            이전에 검색한 결과가 있으면 자동으로 표시됩니다.
+          </Text>
+        </View>
+      );
+    }
+
     return (
       <View className="bg-white border border-bg-tertiary rounded-2xl p-4">
         <Text className="text-fg-tertiary text-sm">{copy.error}</Text>
