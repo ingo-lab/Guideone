@@ -35,10 +35,7 @@ const LIVE_ENTRIES: ScoreEntry[] = ALL_SCORE_DEFS.map((d) => ({
 }));
 
 // Hand-curated upcoming list (one row per planned score)
-const SOON_ENTRIES: ScoreEntry[] = [
-  { code: 'grace', nameKo: 'GRACE', desc: 'ACS 사망·MI 위험', category: '심혈관', status: 'soon' },
-  { code: 'killip', nameKo: 'Killip class', desc: 'STEMI 심부전 분류', category: '심혈관', status: 'soon' },
-];
+const SOON_ENTRIES: ScoreEntry[] = [];
 
 const ALL = [...LIVE_ENTRIES, ...SOON_ENTRIES];
 

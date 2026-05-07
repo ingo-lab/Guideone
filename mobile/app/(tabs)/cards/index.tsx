@@ -113,11 +113,11 @@ export default function CardsTab() {
         onPress={() => router.push(`/(tabs)/cards/${card.id}`)}
         accessibilityRole="button"
         accessibilityLabel={`${card.title_ko}, ${card.recommendation ?? ''} ${meta?.labelKo ?? ''}`}
-        className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary ${
-          !isLast ? 'border-b border-bg-tertiary' : ''
+        className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary dark:active:bg-bg-d-elevated ${
+          !isLast ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''
         }`}
       >
-        <View className="w-9 h-9 rounded-full bg-bg-secondary items-center justify-center mr-3 mt-0.5">
+        <View className="w-9 h-9 rounded-full bg-bg-secondary dark:bg-bg-d-tertiary items-center justify-center mr-3 mt-0.5">
           <Icon size={16} color="#4E5968" strokeWidth={2} />
         </View>
         <View className="flex-1 mr-2">
@@ -130,21 +130,21 @@ export default function CardsTab() {
                 </Text>
               </View>
             ) : (
-              <View className="bg-bg-secondary px-2 py-0.5 rounded-md">
-                <Text className="text-fg-secondary text-2xs font-bold">{meta?.labelKo ?? card.card_type}</Text>
+              <View className="bg-bg-secondary dark:bg-bg-d-tertiary px-2 py-0.5 rounded-md">
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-2xs font-bold">{meta?.labelKo ?? card.card_type}</Text>
               </View>
             )}
             {card.evidence_level ? (
-              <Text className="text-fg-tertiary text-2xs font-bold">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold">
                 {card.evidence_level.replace('Level ', '근거 ')}
               </Text>
             ) : null}
           </View>
-          <Text className="text-fg-primary text-base font-semibold leading-5" numberOfLines={2}>
+          <Text className="text-fg-primary dark:text-fg-d-primary text-base font-semibold leading-5" numberOfLines={2}>
             {card.title_ko}
           </Text>
           {card.title_en ? (
-            <Text className="text-fg-tertiary text-2xs mt-0.5" numberOfLines={1}>
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5" numberOfLines={1}>
               {card.title_en}
             </Text>
           ) : null}
@@ -155,8 +155,8 @@ export default function CardsTab() {
   }
 
   return (
-    <View className="flex-1 bg-bg-primary">
-      <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+    <View className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
+      <SafeAreaView edges={['top']} className="bg-bg-primary dark:bg-bg-d-primary flex-1">
         <ScrollView contentContainerClassName="pb-24" showsVerticalScrollIndicator={false}>
           {/* Hero */}
           <View className="px-5 pt-4 pb-2">
@@ -165,10 +165,10 @@ export default function CardsTab() {
                 임상 카드
               </Text>
             </View>
-            <Text className="text-fg-primary text-3xl font-extrabold tracking-tight leading-9">
+            <Text className="text-fg-primary dark:text-fg-d-primary text-3xl font-extrabold tracking-tight leading-9">
               가이드라인 카드 <Text className="text-accent-600 tabular-nums">{counts.all || '…'}</Text>개
             </Text>
-            <Text className="text-fg-secondary text-sm mt-2 leading-5">
+            <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-2 leading-5">
               {guidelines.length > 0
                 ? `${guidelines.length}개 가이드라인 · STEMI / 패혈증 / CAP / 당뇨 / 고혈압 / AF / PE / COPD / 뇌졸중`
                 : '가이드라인 별로 정리된 임상 카드'}
@@ -194,15 +194,15 @@ export default function CardsTab() {
           {cardsQ.isLoading ? (
             <View className="items-center pt-12">
               <ActivityIndicator color="#10B981" />
-              <Text className="text-fg-tertiary text-xs mt-3">불러오는 중…</Text>
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-3">불러오는 중…</Text>
             </View>
           ) : null}
 
           {/* Error */}
           {cardsQ.isError ? (
             <View className="items-center pt-12 px-8">
-              <Text className="text-fg-primary text-base font-extrabold">불러오지 못함</Text>
-              <Text className="text-fg-secondary text-sm mt-2 text-center leading-5">
+              <Text className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold">불러오지 못함</Text>
+              <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-2 text-center leading-5">
                 Backend 응답 없음.
               </Text>
               <Pressable
@@ -217,8 +217,8 @@ export default function CardsTab() {
           {/* Empty */}
           {cardsQ.data && filtered.length === 0 ? (
             <View className="items-center pt-12 px-8">
-              <Text className="text-fg-primary text-base font-extrabold">해당 유형의 카드 없음</Text>
-              <Text className="text-fg-secondary text-sm mt-2 text-center leading-5">
+              <Text className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold">해당 유형의 카드 없음</Text>
+              <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-2 text-center leading-5">
                 다른 sub-tab 으로 시도해보세요.
               </Text>
             </View>
@@ -234,18 +234,18 @@ export default function CardsTab() {
                   <View key={gid} className="mt-5 px-5">
                     <View className="flex-row items-center mb-3">
                       <Stethoscope size={14} color="#8B95A1" strokeWidth={2.2} />
-                      <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5" numberOfLines={1}>
+                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5" numberOfLines={1}>
                         {g.society.name_ko} · {g.version}
                       </Text>
-                      <Text className="text-fg-tertiary text-2xs ml-2">·</Text>
-                      <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">
+                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs ml-2">·</Text>
+                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs ml-2 tabular-nums">
                         {cards.length}장
                       </Text>
                     </View>
-                    <Text className="text-fg-primary text-sm font-bold mb-2.5" numberOfLines={2}>
+                    <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold mb-2.5" numberOfLines={2}>
                       {g.title_ko}
                     </Text>
-                    <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                    <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
                       {cards.map((c, i) => renderRow(c, i === cards.length - 1))}
                     </View>
                   </View>
@@ -257,8 +257,8 @@ export default function CardsTab() {
       </SafeAreaView>
 
       {/* Sticky disclaimer */}
-      <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
-        <Text className="text-fg-tertiary text-2xs text-center leading-4">
+      <View className="absolute bottom-0 left-0 right-0 bg-white/95 dark:bg-bg-d-secondary/95 border-t border-bg-tertiary dark:border-bg-d-tertiary px-5 pt-2.5 pb-3">
+        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs text-center leading-4">
           교육·참고용 · 진료 판단은 의료진의 책임입니다
         </Text>
       </View>

@@ -115,11 +115,11 @@ export default function InsuranceTab() {
         onPress={() => router.push({ pathname: '/(tabs)/insurance/[code]', params: { code } })}
         accessibilityRole="button"
         accessibilityLabel={`${ic.name_ko}, ${ic.coverage_class}, ${codePrefix} ${code}`}
-        className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary ${
-          !isLast ? 'border-b border-bg-tertiary' : ''
+        className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary dark:active:bg-bg-d-elevated ${
+          !isLast ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''
         }`}
       >
-        <View className="w-9 h-9 rounded-full bg-bg-secondary items-center justify-center mr-3 mt-0.5">
+        <View className="w-9 h-9 rounded-full bg-bg-secondary dark:bg-bg-d-tertiary items-center justify-center mr-3 mt-0.5">
           <Icon size={16} color="#4E5968" strokeWidth={2} />
         </View>
         <View className="flex-1 mr-2">
@@ -131,21 +131,21 @@ export default function InsuranceTab() {
               </Text>
             </View>
             {typeof outpatient === 'number' ? (
-              <Text className="text-fg-tertiary text-2xs font-bold tabular-nums">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold tabular-nums">
                 외래 {outpatient}%
               </Text>
             ) : null}
             {codePrefix ? (
-              <Text className="text-fg-tertiary text-2xs font-bold font-mono">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold font-mono">
                 {codePrefix} {code}
               </Text>
             ) : null}
           </View>
-          <Text className="text-fg-primary text-base font-semibold leading-5" numberOfLines={2}>
+          <Text className="text-fg-primary dark:text-fg-d-primary text-base font-semibold leading-5" numberOfLines={2}>
             {ic.name_ko}
           </Text>
           {ic.name_en ? (
-            <Text className="text-fg-tertiary text-2xs mt-0.5" numberOfLines={1}>
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5" numberOfLines={1}>
               {ic.name_en}
             </Text>
           ) : null}
@@ -156,8 +156,8 @@ export default function InsuranceTab() {
   }
 
   return (
-    <View className="flex-1 bg-bg-primary">
-      <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+    <View className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
+      <SafeAreaView edges={['top']} className="bg-bg-primary dark:bg-bg-d-primary flex-1">
         <ScrollView contentContainerClassName="pb-24" showsVerticalScrollIndicator={false}>
           {/* Hero */}
           <View className="px-5 pt-4 pb-2">
@@ -166,10 +166,10 @@ export default function InsuranceTab() {
                 보험·급여
               </Text>
             </View>
-            <Text className="text-fg-primary text-3xl font-extrabold tracking-tight leading-9">
+            <Text className="text-fg-primary dark:text-fg-d-primary text-3xl font-extrabold tracking-tight leading-9">
               보험 카드 <Text className="text-accent-600 tabular-nums">{counts.all || '…'}</Text>개
             </Text>
-            <Text className="text-fg-secondary text-sm mt-2 leading-5">
+            <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-2 leading-5">
               EDI · KDC 코드 · 자기부담률 · 분류. 인정기준은 HIRA 원문 직접 확인.
             </Text>
           </View>
@@ -193,14 +193,14 @@ export default function InsuranceTab() {
           {insQ.isLoading ? (
             <View className="items-center pt-12">
               <ActivityIndicator color="#10B981" />
-              <Text className="text-fg-tertiary text-xs mt-3">불러오는 중…</Text>
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-3">불러오는 중…</Text>
             </View>
           ) : null}
 
           {/* Error */}
           {insQ.isError ? (
             <View className="items-center pt-12 px-8">
-              <Text className="text-fg-primary text-base font-extrabold">불러오지 못함</Text>
+              <Text className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold">불러오지 못함</Text>
               <Pressable
                 onPress={() => insQ.refetch()}
                 className="bg-accent-500 rounded-full px-5 py-3 mt-5 active:opacity-90"
@@ -213,7 +213,7 @@ export default function InsuranceTab() {
           {/* Empty */}
           {insQ.data && filtered.length === 0 ? (
             <View className="items-center pt-12 px-8">
-              <Text className="text-fg-primary text-base font-extrabold">해당 유형의 보험 카드 없음</Text>
+              <Text className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold">해당 유형의 보험 카드 없음</Text>
             </View>
           ) : null}
 
@@ -225,13 +225,13 @@ export default function InsuranceTab() {
               <View key={cov} className="mt-6 px-5">
                 <View className="flex-row items-center mb-3">
                   <View className={`w-1.5 h-1.5 rounded-full ${tone.dot} mr-2`} />
-                  <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase">
+                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase">
                     {cov}
                   </Text>
-                  <Text className="text-fg-tertiary text-2xs ml-2">·</Text>
-                  <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">{list.length}개</Text>
+                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs ml-2">·</Text>
+                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs ml-2 tabular-nums">{list.length}개</Text>
                 </View>
-                <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
                   {list.map((ic, i) => renderRow(ic, i === list.length - 1))}
                 </View>
               </View>
@@ -239,11 +239,11 @@ export default function InsuranceTab() {
           })}
 
           {/* Footer */}
-          <View className="mt-7 mx-5 bg-bg-secondary rounded-2xl p-5">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
+          <View className="mt-7 mx-5 bg-bg-secondary dark:bg-bg-d-secondary rounded-2xl p-5">
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
               본문 정책
             </Text>
-            <Text className="text-fg-secondary text-sm leading-6">
+            <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm leading-6">
               본 카탈로그는 코드·분류·자기부담률만 표시. 인정기준 · 제외 · DUR 경고는
               HIRA 고시 원문에서 직접 확인하세요.
             </Text>
@@ -252,8 +252,8 @@ export default function InsuranceTab() {
       </SafeAreaView>
 
       {/* Sticky disclaimer (insurance variant) */}
-      <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
-        <Text className="text-fg-tertiary text-2xs text-center leading-4">
+      <View className="absolute bottom-0 left-0 right-0 bg-white/95 dark:bg-bg-d-secondary/95 border-t border-bg-tertiary dark:border-bg-d-tertiary px-5 pt-2.5 pb-3">
+        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs text-center leading-4">
           참고용 · 정확한 보험 처리는 원무과 또는 건강보험심사평가원 확인
         </Text>
       </View>

@@ -91,26 +91,26 @@ function BlockView({ block, query }: { block: Block; query: string }) {
       return null; // title rendered separately
     case 'h2':
       return (
-        <Text className="text-fg-primary text-lg font-extrabold mt-7 mb-2">
+        <Text className="text-fg-primary dark:text-fg-d-primary text-lg font-extrabold mt-7 mb-2">
           {highlight(block.text, query)}
         </Text>
       );
     case 'h3':
       return (
-        <Text className="text-fg-primary text-base font-bold mt-5 mb-1.5">
+        <Text className="text-fg-primary dark:text-fg-d-primary text-base font-bold mt-5 mb-1.5">
           {highlight(block.text, query)}
         </Text>
       );
     case 'p':
       return (
-        <Text className="text-fg-primary text-sm leading-6 mt-2">
+        <Text className="text-fg-primary dark:text-fg-d-primary text-sm leading-6 mt-2">
           <Spans spans={block.spans} query={query} />
         </Text>
       );
     case 'blockquote':
       return (
-        <View className="mt-3 mb-2 pl-3 border-l-4 border-brand-200 bg-brand-50/40 py-2 pr-3 rounded-r">
-          <Text className="text-fg-secondary text-sm leading-6">
+        <View className="mt-3 mb-2 pl-3 border-l-4 border-brand-200 dark:border-brand-800 bg-brand-50/40 dark:bg-brand-950/40 py-2 pr-3 rounded-r">
+          <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm leading-6">
             <Spans spans={block.spans} query={query} />
           </Text>
         </View>
@@ -120,8 +120,8 @@ function BlockView({ block, query }: { block: Block; query: string }) {
         <View className="mt-2">
           {block.items.map((item, i) => (
             <View key={i} className="flex-row mt-1">
-              <Text className="text-fg-secondary text-sm leading-6 w-4">•</Text>
-              <Text className="text-fg-primary text-sm leading-6 flex-1">
+              <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm leading-6 w-4">•</Text>
+              <Text className="text-fg-primary dark:text-fg-d-primary text-sm leading-6 flex-1">
                 <Spans spans={item} query={query} />
               </Text>
             </View>
@@ -133,8 +133,8 @@ function BlockView({ block, query }: { block: Block; query: string }) {
         <View className="mt-2">
           {block.items.map((item, i) => (
             <View key={i} className="flex-row mt-1">
-              <Text className="text-fg-secondary text-sm leading-6 w-6">{i + 1}.</Text>
-              <Text className="text-fg-primary text-sm leading-6 flex-1">
+              <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm leading-6 w-6">{i + 1}.</Text>
+              <Text className="text-fg-primary dark:text-fg-d-primary text-sm leading-6 flex-1">
                 <Spans spans={item} query={query} />
               </Text>
             </View>
@@ -144,29 +144,29 @@ function BlockView({ block, query }: { block: Block; query: string }) {
     case 'table':
       return (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mt-3">
-          <View className="border border-bg-tertiary rounded-lg">
-            <View className="flex-row bg-bg-secondary">
+          <View className="border border-bg-tertiary dark:border-bg-d-tertiary rounded-lg">
+            <View className="flex-row bg-bg-secondary dark:bg-bg-d-elevated">
               {block.header.map((c, i) => (
                 <View
                   key={i}
-                  className="px-3 py-2 border-r border-bg-tertiary min-w-[120px]"
+                  className="px-3 py-2 border-r border-bg-tertiary dark:border-bg-d-tertiary min-w-[120px]"
                   style={{ minWidth: 140 }}
                 >
-                  <Text className="text-fg-primary text-xs font-bold">
+                  <Text className="text-fg-primary dark:text-fg-d-primary text-xs font-bold">
                     {highlight(c, query)}
                   </Text>
                 </View>
               ))}
             </View>
             {block.rows.map((row, ri) => (
-              <View key={ri} className="flex-row border-t border-bg-tertiary">
+              <View key={ri} className="flex-row border-t border-bg-tertiary dark:border-bg-d-tertiary">
                 {row.map((c, ci) => (
                   <View
                     key={ci}
-                    className="px-3 py-2 border-r border-bg-tertiary"
+                    className="px-3 py-2 border-r border-bg-tertiary dark:border-bg-d-tertiary"
                     style={{ minWidth: 140 }}
                   >
-                    <Text className="text-fg-primary text-xs leading-5">
+                    <Text className="text-fg-primary dark:text-fg-d-primary text-xs leading-5">
                       {highlight(c, query)}
                     </Text>
                   </View>
@@ -177,7 +177,7 @@ function BlockView({ block, query }: { block: Block; query: string }) {
         </ScrollView>
       );
     case 'hr':
-      return <View className="h-px bg-bg-tertiary my-5" />;
+      return <View className="h-px bg-bg-tertiary dark:bg-bg-d-tertiary my-5" />;
     default:
       return null;
   }
@@ -251,7 +251,7 @@ export default function LegalScreen() {
   };
 
   return (
-    <View className="flex-1 bg-bg-primary">
+    <View className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
       <Stack.Screen
         options={{
           headerShown: false,
@@ -259,9 +259,9 @@ export default function LegalScreen() {
           animation: 'slide_from_bottom',
         }}
       />
-      <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+      <SafeAreaView edges={['top']} className="bg-bg-primary dark:bg-bg-d-primary flex-1">
         {/* Progress bar */}
-        <View className="h-0.5 bg-bg-tertiary">
+        <View className="h-0.5 bg-bg-tertiary dark:bg-bg-d-tertiary">
           <View
             className="h-full bg-brand-500"
             style={{ width: `${Math.round(progress * 100)}%` }}
@@ -271,22 +271,22 @@ export default function LegalScreen() {
         {/* Header */}
         <View className="flex-row items-center px-2 pt-1 pb-2">
           <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
-            <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
+            <ChevronLeft size={24} className="text-fg-primary dark:text-fg-d-primary" strokeWidth={2.4} />
           </Pressable>
-          <Text className="flex-1 text-center text-fg-primary text-sm font-bold pr-12">
+          <Text className="flex-1 text-center text-fg-primary dark:text-fg-d-primary text-sm font-bold pr-12">
             {doc.title}
           </Text>
         </View>
 
         {/* Search */}
-        <View className="mx-5 mb-3 flex-row items-center bg-bg-secondary rounded-xl px-3 py-2">
+        <View className="mx-5 mb-3 flex-row items-center bg-bg-secondary dark:bg-bg-d-secondary rounded-xl px-3 py-2">
           <Search size={16} color="#8B95A1" strokeWidth={2.4} />
           <TextInput
             value={query}
             onChangeText={setQuery}
             placeholder="문서 내 검색"
             placeholderTextColor="#8B95A1"
-            className="flex-1 ml-2 text-fg-primary text-sm"
+            className="flex-1 ml-2 text-fg-primary dark:text-fg-d-primary text-sm"
             autoCapitalize="none"
             autoCorrect={false}
           />
@@ -305,21 +305,21 @@ export default function LegalScreen() {
         >
           {/* Title block */}
           <View className="px-5">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase">
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase">
               약관 · 면책
             </Text>
-            <Text className="text-fg-primary text-3xl font-extrabold tracking-tight mt-1.5">
+            <Text className="text-fg-primary dark:text-fg-d-primary text-3xl font-extrabold tracking-tight mt-1.5">
               {doc.title}
             </Text>
-            <Text className="text-fg-tertiary text-xs mt-2">
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-2">
               {doc.effective ? `시행일 ${doc.effective} · ` : ''}최종 개정 {doc.updated || '-'}
             </Text>
           </View>
 
           {/* Body */}
-          <View className="mt-5 mx-5 bg-white border border-bg-tertiary rounded-2xl px-5 py-4 shadow-sm">
+          <View className="mt-5 mx-5 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-5 py-4 shadow-sm">
             {visibleBlocks.length === 0 ? (
-              <Text className="text-fg-tertiary text-sm py-8 text-center">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-sm py-8 text-center">
                 "{query}"에 해당하는 결과가 없습니다.
               </Text>
             ) : (
@@ -327,15 +327,15 @@ export default function LegalScreen() {
             )}
           </View>
 
-          <Text className="text-fg-tertiary text-2xs text-center mt-6 px-5 leading-4">
+          <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs text-center mt-6 px-5 leading-4">
             본 문서의 영문 번역본과 한국어 본 사이에 해석상 차이가 있는 경우 한국어 본이 우선합니다.
           </Text>
         </ScrollView>
       </SafeAreaView>
 
       {/* Sticky disclaimer */}
-      <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
-        <Text className="text-fg-tertiary text-2xs text-center leading-4">
+      <View className="absolute bottom-0 left-0 right-0 bg-white/95 dark:bg-bg-d-secondary/95 border-t border-bg-tertiary dark:border-bg-d-tertiary px-5 pt-2.5 pb-3">
+        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs text-center leading-4">
           교육·참고용 · 진료 판단은 의료진의 책임입니다
         </Text>
       </View>

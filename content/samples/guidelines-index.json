@@ -2,7 +2,7 @@
   "_comment": "MVP guideline catalog — metadata only per ingo_clinical spec §1.1. KR (cardiology + endocrinology + infection + GI/hepato/nephro/rheum/allergy/hem/onc + surgical + pediatrics + EM + radiology + neurology + psychiatry + KoMGi/NECA/NCC + rare disease) + INTL (AHA/ACC + ESC + IDSA + KDIGO + ADA + ATA + ASH + WHO + ATS/GOLD/GINA + SCCM). License-tier strategy: Tier 1 PUBLIC_NURI/CC_BY → fulltext OK; Tier 2 UNKNOWN → partnership negotiation; Tier 3 PROPRIETARY → link only. See docs/GUIDELINE_LICENSE_TIERS.md.",
   "_status": "metadata-only",
   "_revised_at": "2026-04-30",
-  "_total": 271,
+  "_total": 665,
   "_builder": "scripts/build-guidelines-index.mjs",
   "guidelines": [
     {

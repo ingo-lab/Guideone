@@ -167,8 +167,8 @@ export default function ExploreScreen() {
   }, []);
 
   return (
-    <View className="flex-1 bg-bg-primary">
-      <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+    <View className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
+      <SafeAreaView edges={['top']} className="bg-bg-primary dark:bg-bg-d-primary flex-1">
         <ResponsiveContainer>
         <ScrollView
           contentContainerClassName="pb-24"
@@ -182,23 +182,23 @@ export default function ExploreScreen() {
                 발견
               </Text>
             </View>
-            <Text className="text-fg-primary text-3xl font-extrabold tracking-tight leading-9">
+            <Text className="text-fg-primary dark:text-fg-d-primary text-3xl font-extrabold tracking-tight leading-9">
               오늘 회진 전에{'\n'}짧게 한 바퀴.
             </Text>
-            <Text className="text-fg-secondary text-sm mt-2 leading-5">
+            <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-2 leading-5">
               {allGuidelines.length}개 가이드라인 · {ALL_CALC_DEFS.length}개 계산기 · {ALL_SCORE_DEFS.length}개 점수
             </Text>
           </View>
 
           {/* (Round 27 reorder) — 빠른 진입 카드/보험 here, scenario after */}
           <View className="mt-7 px-5">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
               빠른 진입
             </Text>
             <View className="flex-row gap-3">
               <Pressable
                 onPress={() => router.push('/(tabs)/cards' as never)}
-                className="flex-1 bg-white border border-bg-tertiary rounded-2xl p-4 active:bg-bg-secondary shadow-sm"
+                className="flex-1 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl p-4 active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
               >
                 <View className="flex-row items-center justify-between mb-2">
                   <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center">
@@ -206,12 +206,12 @@ export default function ExploreScreen() {
                   </View>
                   <ChevronRight size={14} color="#8B95A1" strokeWidth={2.2} />
                 </View>
-                <Text className="text-fg-primary text-sm font-extrabold">임상 카드</Text>
-                <Text className="text-fg-tertiary text-2xs mt-0.5">9 가이드라인 · 34장</Text>
+                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-extrabold">임상 카드</Text>
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5">9 가이드라인 · 34장</Text>
               </Pressable>
               <Pressable
                 onPress={() => router.push('/(tabs)/insurance' as never)}
-                className="flex-1 bg-white border border-bg-tertiary rounded-2xl p-4 active:bg-bg-secondary shadow-sm"
+                className="flex-1 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl p-4 active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
               >
                 <View className="flex-row items-center justify-between mb-2">
                   <View className="w-10 h-10 rounded-full bg-amber-50 items-center justify-center">
@@ -219,12 +219,12 @@ export default function ExploreScreen() {
                   </View>
                   <ChevronRight size={14} color="#8B95A1" strokeWidth={2.2} />
                 </View>
-                <Text className="text-fg-primary text-sm font-extrabold">보험·급여</Text>
-                <Text className="text-fg-tertiary text-2xs mt-0.5">EDI·KDC · 138 entries</Text>
+                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-extrabold">보험·급여</Text>
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5">EDI·KDC · 138 entries</Text>
               </Pressable>
               <Pressable
                 onPress={() => router.push('/(tabs)/learn' as never)}
-                className="flex-1 bg-white border border-bg-tertiary rounded-2xl p-4 active:bg-bg-secondary shadow-sm"
+                className="flex-1 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl p-4 active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
               >
                 <View className="flex-row items-center justify-between mb-2">
                   <View className="w-10 h-10 rounded-full bg-violet-50 items-center justify-center">
@@ -232,8 +232,8 @@ export default function ExploreScreen() {
                   </View>
                   <ChevronRight size={14} color="#8B95A1" strokeWidth={2.2} />
                 </View>
-                <Text className="text-fg-primary text-sm font-extrabold">학습 모드</Text>
-                <Text className="text-fg-tertiary text-2xs mt-0.5">Flashcard · 10장</Text>
+                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-extrabold">학습 모드</Text>
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5">Flashcard · 10장</Text>
               </Pressable>
             </View>
           </View>
@@ -242,20 +242,20 @@ export default function ExploreScreen() {
           <View className="mt-7 px-5">
             <View className="flex-row items-center mb-3">
               <Sparkles size={12} color="#7A8497" strokeWidth={2} />
-              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
                 오늘의 임상 시나리오
               </Text>
             </View>
 
-            <View className="bg-white border border-bg-tertiary rounded-2xl p-5 shadow-sm">
-              <Text className="text-fg-primary text-lg font-extrabold tracking-tight">
+            <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl p-5 shadow-sm">
+              <Text className="text-fg-primary dark:text-fg-d-primary text-lg font-extrabold tracking-tight">
                 {scenario.caseLine}
               </Text>
-              <Text className="text-fg-tertiary text-xs mt-1">{scenario.context}</Text>
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-1">{scenario.context}</Text>
 
-              <View className="h-px bg-bg-tertiary my-4" />
+              <View className="h-px bg-bg-tertiary dark:bg-bg-d-tertiary my-4" />
 
-              <Text className="text-fg-tertiary text-2xs font-bold tracking-widest uppercase mb-2.5">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold tracking-widest uppercase mb-2.5">
                 30초 동선
               </Text>
               <View className="gap-2">
@@ -263,14 +263,14 @@ export default function ExploreScreen() {
                   <Pressable
                     key={p.label}
                     onPress={() => router.push(p.href as never)}
-                    className="flex-row items-center bg-bg-secondary rounded-xl px-3.5 py-3 active:opacity-80"
+                    className="flex-row items-center bg-bg-secondary dark:bg-bg-d-tertiary rounded-xl px-3.5 py-3 active:opacity-80"
                   >
                     <View className="w-6 h-6 rounded-full bg-accent-50 items-center justify-center mr-3">
                       <Text className="text-accent-700 text-2xs font-extrabold">{i + 1}</Text>
                     </View>
                     <View className="flex-1">
-                      <Text className="text-fg-primary text-sm font-bold">{p.label}</Text>
-                      <Text className="text-fg-tertiary text-2xs mt-0.5">{p.sub}</Text>
+                      <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold">{p.label}</Text>
+                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5">{p.sub}</Text>
                     </View>
                     <ChevronRight size={14} color="#8B95A1" strokeWidth={2.4} />
                   </Pressable>
@@ -285,7 +285,7 @@ export default function ExploreScreen() {
               <View className="flex-row items-center justify-between mb-3">
                 <View className="flex-row items-center">
                   <BookOpen size={12} color="#7A8497" strokeWidth={2} />
-                  <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
                     분과별 가이드라인
                   </Text>
                 </View>
@@ -311,14 +311,14 @@ export default function ExploreScreen() {
                           params: { specialty: b.key },
                         })
                       }
-                      className="bg-white border border-bg-tertiary rounded-2xl px-3.5 py-2.5 flex-row items-center active:bg-bg-secondary shadow-sm"
+                      className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-3.5 py-2.5 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
                     >
                       <View className={`w-1.5 h-1.5 rounded-full ${dot} mr-2`} />
                       <Icon size={14} color="#4E5968" strokeWidth={2} />
-                      <Text className="text-fg-primary text-sm font-bold ml-1.5">
+                      <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold ml-1.5">
                         {b.labelKo}
                       </Text>
-                      <Text className="text-fg-tertiary text-2xs ml-1.5 tabular-nums">
+                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs ml-1.5 tabular-nums">
                         {b.count}
                       </Text>
                     </Pressable>
@@ -333,7 +333,7 @@ export default function ExploreScreen() {
             <View className="mt-8 px-5">
               <View className="flex-row items-center mb-3">
                 <Globe size={12} color="#7A8497" strokeWidth={2} />
-                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
                   지역별
                 </Text>
               </View>
@@ -354,7 +354,7 @@ export default function ExploreScreen() {
                     onPress={() =>
                       router.push({ pathname: '/(tabs)/guidelines', params: { region: r.key } })
                     }
-                    className="bg-white border border-bg-tertiary rounded-2xl p-3 active:bg-bg-secondary shadow-sm"
+                    className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl p-3 active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
                     style={
                       isWide
                         ? { flex: 1, minWidth: 0 }
@@ -365,12 +365,12 @@ export default function ExploreScreen() {
                   >
                     <View className="flex-row items-center mb-1">
                       <Text className="text-base mr-1">{r.emoji}</Text>
-                      <Text className="text-fg-tertiary text-2xs font-extrabold">{r.labelKo}</Text>
+                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold">{r.labelKo}</Text>
                     </View>
-                    <Text className="text-fg-primary text-2xl font-extrabold tabular-nums">
+                    <Text className="text-fg-primary dark:text-fg-d-primary text-2xl font-extrabold tabular-nums">
                       {r.count}
                     </Text>
-                    <Text className="text-fg-tertiary text-2xs mt-0.5" numberOfLines={1}>
+                    <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5" numberOfLines={1}>
                       {r.sub}
                     </Text>
                   </Pressable>
@@ -384,7 +384,7 @@ export default function ExploreScreen() {
             <View className="flex-row items-center justify-between mb-3">
               <View className="flex-row items-center">
                 <Calculator size={12} color="#7A8497" strokeWidth={2} />
-                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
                   자주 쓰는 계산기
                 </Text>
               </View>
@@ -397,23 +397,23 @@ export default function ExploreScreen() {
               </Pressable>
             </View>
 
-            <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+            <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
               {featuredCalcs.map((c, i) => (
                 <Pressable
                   key={c.code}
                   onPress={() => router.push(`/calc/${c.code}`)}
-                  className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary ${
-                    i < featuredCalcs.length - 1 ? 'border-b border-bg-tertiary' : ''
+                  className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated ${
+                    i < featuredCalcs.length - 1 ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''
                   }`}
                 >
                   <View className="w-9 h-9 rounded-full bg-accent-50 items-center justify-center mr-3">
                     <Calculator size={14} color="#059669" strokeWidth={2.2} />
                   </View>
                   <View className="flex-1 mr-2">
-                    <Text className="text-fg-primary text-base font-semibold" numberOfLines={1}>
+                    <Text className="text-fg-primary dark:text-fg-d-primary text-base font-semibold" numberOfLines={1}>
                       {c.nameKo}
                     </Text>
-                    <Text className="text-fg-tertiary text-2xs mt-0.5" numberOfLines={1}>
+                    <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5" numberOfLines={1}>
                       {c.categoryKo} · {c.formulaKo}
                     </Text>
                   </View>
@@ -428,7 +428,7 @@ export default function ExploreScreen() {
             <View className="flex-row items-center justify-between mb-3">
               <View className="flex-row items-center">
                 <Users size={12} color="#7A8497" strokeWidth={2} />
-                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
                   의국 노하우
                 </Text>
               </View>
@@ -442,16 +442,16 @@ export default function ExploreScreen() {
             </View>
             <Pressable
               onPress={() => router.push('/(tabs)/community' as never)}
-              className="bg-white border border-bg-tertiary rounded-2xl p-4 flex-row items-center active:bg-bg-secondary shadow-sm"
+              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl p-4 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
             >
               <View className="w-10 h-10 rounded-full bg-amber-50 items-center justify-center mr-3">
                 <Users size={18} color="#D97706" strokeWidth={2.2} />
               </View>
               <View className="flex-1">
-                <Text className="text-fg-primary text-sm font-extrabold">
+                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-extrabold">
                   학회 권고 + 한국 임상 노하우
                 </Text>
-                <Text className="text-fg-tertiary text-2xs mt-0.5">
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5">
                   Big5 / 대학병원 / 권역응급 — 병원별 필터
                 </Text>
               </View>
@@ -464,7 +464,7 @@ export default function ExploreScreen() {
             <View className="flex-row items-center justify-between mb-3">
               <View className="flex-row items-center">
                 <Microscope size={12} color="#7A8497" strokeWidth={2} />
-                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
                   임상 연구
                 </Text>
               </View>
@@ -479,16 +479,16 @@ export default function ExploreScreen() {
 
             <Pressable
               onPress={() => router.push('/research' as never)}
-              className="bg-white border border-bg-tertiary rounded-2xl p-4 mb-3 flex-row items-center active:bg-bg-secondary shadow-sm"
+              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl p-4 mb-3 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
             >
               <View className="w-10 h-10 rounded-full bg-brand-50 items-center justify-center mr-3">
                 <Microscope size={18} color="#0F7575" strokeWidth={2.2} />
               </View>
               <View className="flex-1">
-                <Text className="text-fg-primary text-sm font-extrabold">
+                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-extrabold">
                   분과별 최신 논문 둘러보기
                 </Text>
-                <Text className="text-fg-tertiary text-2xs mt-0.5">
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5">
                   8 분과 · 30+ 인기 토픽 · IF 표시
                 </Text>
               </View>
@@ -502,10 +502,10 @@ export default function ExploreScreen() {
                   onPress={() =>
                     router.push({ pathname: '/research', params: { cat: c.key } } as never)
                   }
-                  className="bg-white border border-bg-tertiary rounded-full px-3 py-1.5 flex-row items-center active:opacity-80 shadow-sm"
+                  className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-full px-3 py-1.5 flex-row items-center active:opacity-80 shadow-sm"
                 >
                   <Text className="text-base mr-1">{c.emoji}</Text>
-                  <Text className="text-fg-primary text-2xs font-extrabold">{c.labelKo}</Text>
+                  <Text className="text-fg-primary dark:text-fg-d-primary text-2xs font-extrabold">{c.labelKo}</Text>
                 </Pressable>
               ))}
             </View>
@@ -516,12 +516,12 @@ export default function ExploreScreen() {
             <View className="mt-8 px-5">
               <View className="flex-row items-center mb-3">
                 <TrendingUp size={12} color="#7A8497" strokeWidth={2} />
-                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
                   최근 발행
                 </Text>
               </View>
 
-              <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+              <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
                 {recent.map((g, i) => (
                   <Pressable
                     key={g.id}
@@ -531,8 +531,8 @@ export default function ExploreScreen() {
                         params: { id: g.id },
                       })
                     }
-                    className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary ${
-                      i < recent.length - 1 ? 'border-b border-bg-tertiary' : ''
+                    className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary dark:active:bg-bg-d-elevated ${
+                      i < recent.length - 1 ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''
                     }`}
                   >
                     <View className="bg-accent-50 px-2 py-0.5 rounded-md mr-3 mt-1">
@@ -541,10 +541,10 @@ export default function ExploreScreen() {
                       </Text>
                     </View>
                     <View className="flex-1 mr-2">
-                      <Text className="text-fg-primary text-sm font-semibold" numberOfLines={2}>
+                      <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-semibold" numberOfLines={2}>
                         {g.title_ko}
                       </Text>
-                      <Text className="text-fg-tertiary text-2xs mt-0.5" numberOfLines={1}>
+                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5" numberOfLines={1}>
                         {g.society.name_ko} · {g.specialty_ko}
                       </Text>
                     </View>
@@ -576,8 +576,8 @@ export default function ExploreScreen() {
       </SafeAreaView>
 
       {/* Sticky disclaimer */}
-      <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
-        <Text className="text-fg-tertiary text-2xs text-center leading-4">
+      <View className="absolute bottom-0 left-0 right-0 bg-white/95 dark:bg-bg-d-secondary/95 border-t border-bg-tertiary dark:border-bg-d-tertiary px-5 pt-2.5 pb-3">
+        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs text-center leading-4">
           교육·참고용 · 진료 판단은 의료진의 책임입니다
         </Text>
       </View>
