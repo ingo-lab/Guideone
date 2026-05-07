@@ -9,12 +9,13 @@
  * - pending_sync         : write queue for actions that should be sync'd to backend
  * - guideline_cache      : offline cache of the 665-entry guidelines catalog
  * - guideline_cache_meta : key/value store for cache housekeeping (lastSyncAt etc.)
+ * - sr_cards             : EDU01 FSRS spaced-repetition cards (migration 0003_sr_cards.sql)
  *
  * Post-exam: this schema maps almost 1:1 to the Postgres tables in
  * docs/ARCHITECTURE.md §3.1 (bookmark, search_history, plus the new
  * pending_sync queue described in §7).
  */
-import { primaryKey, sqliteTable, text, integer, uniqueIndex, index } from 'drizzle-orm/sqlite-core';
+import { primaryKey, sqliteTable, text, integer, real, uniqueIndex, index } from 'drizzle-orm/sqlite-core';
 
 export const bookmark = sqliteTable(
   'bookmark',
@@ -130,3 +131,52 @@ export type SearchHistoryRow = typeof searchHistory.$inferSelect;
 export type PendingSyncRow = typeof pendingSync.$inferSelect;
 export type GuidelineCacheRow = typeof guidelineCache.$inferSelect;
 export type GuidelineCacheMetaRow = typeof guidelineCacheMeta.$inferSelect;
+
+// ---------------------------------------------------------------------------
+// EDU01 — Spaced Repetition Cards (migration 0003_sr_cards.sql)
+// ---------------------------------------------------------------------------
+
+/**
+ * Card type: which kind of content this card is derived from.
+ * 'guideline' — a section of a Korean clinical guideline
+ * 'score'     — a clinical scoring tool (e.g. CHA2DS2-VASc)
+ * 'calc'      — a calculator formula
+ * 'note'      — user-created custom card
+ */
+export type SrCardType = 'guideline' | 'score' | 'calc' | 'note';
+
+/**
+ * FSRS review state:
+ * 'new'        — never reviewed
+ * 'learning'   — short-interval learning phase (< 1 day)
+ * 'review'     — main spaced review queue
+ * 'relearning' — post-lapse relearning phase
+ */
+export type SrCardStateType = 'new' | 'learning' | 'review' | 'relearning';
+
+export const srCards = sqliteTable(
+  'sr_cards',
+  {
+    id: text('id').primaryKey(),
+    cardType: text('card_type').notNull().$type<SrCardType>(),
+    refId: text('ref_id').notNull(),
+    front: text('front').notNull(),
+    back: text('back').notNull(),
+    stability: real('stability').notNull().default(3.1262),
+    difficulty: real('difficulty').notNull().default(5.0),
+    reps: integer('reps').notNull().default(0),
+    lapses: integer('lapses').notNull().default(0),
+    state: text('state').notNull().$type<SrCardStateType>().default('new'),
+    lastReview: integer('last_review').notNull().default(0),
+    nextReview: integer('next_review').notNull().default(0),
+    createdAt: integer('created_at').notNull(),
+  },
+  (t) => ({
+    nextReviewIdx: index('sr_cards_next_review_idx').on(t.nextReview),
+    refIdIdx: index('sr_cards_ref_id_idx').on(t.refId),
+    stateIdx: index('sr_cards_state_idx').on(t.state),
+  }),
+);
+
+export type SrCardRow = typeof srCards.$inferSelect;
+export type SrCardInsert = typeof srCards.$inferInsert;

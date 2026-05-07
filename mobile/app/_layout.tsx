@@ -217,6 +217,11 @@ export default function RootLayout() {
             name="algorithm/[id]"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
+          {/* EDU01 — FSRS spaced repetition queue */}
+          <Stack.Screen
+            name="learn/sr"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
         </Stack>
         <StatusBar style={isDark ? 'light' : 'dark'} />
         </View>
