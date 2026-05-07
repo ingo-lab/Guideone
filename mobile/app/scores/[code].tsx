@@ -368,6 +368,8 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
         onPress={saveToNote}
         accessibilityLabel="점수를 메모에 저장하고 메모 작성"
       />
+      {/* F120: sticky disclaimer footer */}
+      <DisclaimerFooter lang="ko" />
     </View>
   );
 }

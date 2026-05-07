@@ -8,6 +8,7 @@ import { useAuthStore } from '@/stores/auth';
 import type { Segment } from '@/stores/auth';
 import { useOnboardingStore } from '@/stores/onboarding';
 import { useSettingsStore } from '@/stores/settings';
+import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 
 /**
  * Onboarding — 3-step fullscreen modal (F004 / F120 / F121 gate).
@@ -232,29 +233,6 @@ function CheckRow({
         ) : null}
       </View>
     </Pressable>
-  );
-}
-
-interface DisclaimerFooterProps {
-  lang: 'ko' | 'en';
-}
-
-function DisclaimerFooter({ lang }: DisclaimerFooterProps) {
-  const text =
-    lang === 'en'
-      ? 'For educational & reference use only. All clinical decisions are the responsibility of the treating clinician.'
-      : '교육·참고용 · 진료 판단은 의료진의 책임입니다';
-
-  return (
-    <View
-      className="absolute bottom-0 left-0 right-0 bg-white/95 dark:bg-bg-d-secondary/95 border-t border-bg-tertiary dark:border-bg-d-tertiary px-5 pt-2.5 pb-3"
-      accessibilityLabel={text}
-      accessibilityRole="text"
-    >
-      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs text-center leading-4">
-        {text}
-      </Text>
-    </View>
   );
 }
 
