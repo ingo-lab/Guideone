@@ -2,7 +2,6 @@ import { useQuery } from '@tanstack/react-query';
 import * as Linking from 'expo-linking';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import {
-  BookOpen,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
@@ -31,6 +30,7 @@ import {
 import { fetchCards, fetchInsuranceList } from '@/lib/api';
 import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { useRecentSearchesStore } from '@/stores/recentSearches';
+import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 
 const SUGGESTIONS = ['고혈압', '당뇨병', '결핵', 'STEMI', '폐렴', '심방세동', '갑상선', '예방접종'];
 
@@ -40,6 +40,92 @@ const REC_TONES: Record<string, { dot: string; text: string }> = {
   'Class IIb': { dot: 'bg-rec-classIIb', text: 'text-rec-classIIb' },
   'Class III': { dot: 'bg-rec-classIII', text: 'text-rec-classIII' },
 };
+
+/**
+ * Citation-pinned guideline result card (F210).
+ *
+ * Copyright safety: only metadata is rendered — no body text from the
+ * guideline is stored or displayed. The "학회 사이트로 이동" button
+ * opens the society's official URL via Linking.openURL (external browser).
+ */
+function GuidelineResultCard({
+  result,
+  isLast,
+  onPress,
+}: {
+  result: SearchResult;
+  isLast: boolean;
+  onPress: () => void;
+}) {
+  const tone = result.recommendation ? REC_TONES[result.recommendation] : null;
+
+  return (
+    <View
+      className={`px-4 py-3.5 ${isLast ? '' : 'border-b border-bg-tertiary'}`}
+    >
+      {/* Row 1: type badge + 권고등급 badge */}
+      <View className="flex-row items-center gap-2 flex-wrap mb-1.5">
+        <View className="bg-brand-50 px-2 py-0.5 rounded-md">
+          <Text className="text-brand-700 text-2xs font-bold">가이드라인</Text>
+        </View>
+
+        {tone ? (
+          <View className="flex-row items-center">
+            <View className={`w-1.5 h-1.5 rounded-full ${tone.dot} mr-1.5`} />
+            <Text className={`${tone.text} text-2xs font-extrabold tracking-wide`}>
+              {result.recommendation}
+            </Text>
+          </View>
+        ) : null}
+
+        {result.publicationYear ? (
+          <View className="bg-bg-secondary px-2 py-0.5 rounded-md">
+            <Text className="text-fg-tertiary text-2xs font-semibold">
+              {result.publicationYear}
+            </Text>
+          </View>
+        ) : null}
+      </View>
+
+      {/* Row 2: guideline title */}
+      <Text
+        className="text-fg-primary text-base font-semibold leading-snug mb-1"
+        numberOfLines={2}
+        accessibilityRole="header"
+      >
+        {result.titleKo}
+      </Text>
+
+      {/* Row 3: society badge (citation anchor) */}
+      {result.societyNameKo ? (
+        <View className="flex-row items-center mb-2">
+          <View className="w-1 h-1 rounded-full bg-brand-400 mr-1.5" />
+          <Text
+            className="text-brand-700 text-xs font-semibold"
+            numberOfLines={1}
+            accessibilityLabel={`출처: ${result.societyNameKo}`}
+          >
+            {result.societyNameKo}
+          </Text>
+        </View>
+      ) : null}
+
+      {/* Row 4: "학회 사이트로 이동" deep-link button */}
+      <Pressable
+        onPress={onPress}
+        className="flex-row items-center self-start bg-brand-50 border border-brand-200 rounded-xl px-3 py-2 mt-0.5 active:bg-brand-100"
+        accessibilityRole="link"
+        accessibilityLabel={`학회 사이트로 이동, ${result.societyNameKo ?? '학회'}`}
+        accessibilityHint="외부 브라우저에서 학회 공식 페이지가 열립니다"
+      >
+        <Text className="text-brand-700 text-xs font-bold mr-1.5">
+          학회 사이트로 이동
+        </Text>
+        <ExternalLink size={12} color="#0F7575" strokeWidth={2.4} />
+      </Pressable>
+    </View>
+  );
+}
 
 export default function SearchScreen() {
   const router = useRouter();
@@ -76,24 +162,31 @@ export default function SearchScreen() {
 
   const showResults = q.trim().length > 0;
 
-  async function onResultPress(r: SearchResult) {
+  async function onGuidelinePress(r: SearchResult) {
+    // Guideline — link-only mode per spec §1.1.
+    // Open the society's official URL externally; never navigate within the app.
+    const url = r.officialUrl;
+    if (!url) {
+      Alert.alert('링크 없음', '학회 공식 페이지 URL 이 등록되지 않았어요.');
+      return;
+    }
     addRecent(q.trim());
+    if (await Linking.canOpenURL(url)) {
+      await Linking.openURL(url);
+    } else {
+      Alert.alert('열 수 없음', `브라우저에서 열어주세요:\n${url}`);
+    }
+  }
+
+  async function onResultPress(r: SearchResult) {
     if (r.docType === 'card') {
+      addRecent(q.trim());
       router.push(`/(tabs)/cards/${r.id}`);
     } else if (r.docType === 'insurance') {
+      addRecent(q.trim());
       router.push({ pathname: '/(tabs)/insurance/[code]', params: { code: r.id } });
     } else {
-      // guideline — link-only mode per spec §1.1, open the society site externally
-      const url = r.officialUrl;
-      if (!url) {
-        Alert.alert('링크 없음', '학회 공식 페이지 URL 이 등록되지 않았어요.');
-        return;
-      }
-      if (await Linking.canOpenURL(url)) {
-        await Linking.openURL(url);
-      } else {
-        Alert.alert('열 수 없음', `브라우저에서 열어주세요:\n${url}`);
-      }
+      await onGuidelinePress(r);
     }
   }
 
@@ -137,7 +230,7 @@ export default function SearchScreen() {
             stays a unified result list; users browse via tabs for filtered
             views. */}
 
-        <ScrollView contentContainerClassName="pb-24" showsVerticalScrollIndicator={false}>
+        <ScrollView contentContainerClassName="pb-36" showsVerticalScrollIndicator={false}>
           {/* Empty state — show recents + suggestions */}
           {!showResults ? (
             <View className="px-5 pt-4">
@@ -194,7 +287,7 @@ export default function SearchScreen() {
                   ))}
                 </View>
                 <Text className="text-fg-tertiary text-2xs mt-3 px-1 leading-4">
-                  한국어 ↔ 영어 동의어 자동 확장 — 'MI' 검색하면 '심근경색' / 'STEMI' 도 매칭됩니다.
+                  {'한국어 ↔ 영어 동의어 자동 확장 — \'MI\' 검색하면 \'심근경색\' / \'STEMI\' 도 매칭됩니다.'}
                 </Text>
               </View>
             </View>
@@ -224,90 +317,106 @@ export default function SearchScreen() {
               <Text className="text-fg-tertiary text-xs mb-3">
                 {results.length}건 · 동의어 expand 적용
               </Text>
-              <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-                {results.map((r, i) => {
-                  const tone = r.recommendation ? REC_TONES[r.recommendation] : null;
-                  const Icon =
-                    r.docType === 'card'
-                      ? Stethoscope
-                      : r.docType === 'insurance'
-                      ? Pill
-                      : BookOpen;
-                  const iconColor = r.docType === 'guideline' ? '#0F7575' : '#4E5968';
-                  const isExternal = r.docType === 'guideline';
-                  return (
-                    <Pressable
-                      key={`${r.docType}:${r.id}`}
-                      onPress={() => onResultPress(r)}
-                      className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary ${
-                        i < results.length - 1 ? 'border-b border-bg-tertiary' : ''
-                      }`}
-                      accessibilityRole={isExternal ? 'link' : 'button'}
-                      accessibilityLabel={`${r.titleKo}, ${r.subtitle}${isExternal ? ', 외부 학회 페이지' : ''}`}
-                    >
-                      <View
-                        className={`w-9 h-9 rounded-full items-center justify-center mr-3 mt-0.5 ${
-                          r.docType === 'guideline' ? 'bg-brand-50' : 'bg-bg-secondary'
-                        }`}
-                      >
-                        <Icon size={16} color={iconColor} strokeWidth={2} />
-                      </View>
-                      <View className="flex-1 mr-2">
-                        <View className="flex-row items-center mb-1 gap-2 flex-wrap">
-                          {tone ? (
-                            <View className="flex-row items-center">
-                              <View className={`w-1.5 h-1.5 rounded-full ${tone.dot} mr-1.5`} />
-                              <Text className={`${tone.text} text-2xs font-extrabold tracking-wide`}>
-                                {r.recommendation}
+
+              {/* Guideline results — citation-pinned cards (F210) */}
+              {results.some((r) => r.docType === 'guideline') ? (
+                <View className="mb-4">
+                  <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
+                    가이드라인 — 학회 원문 링크
+                  </Text>
+                  <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                    {results
+                      .filter((r) => r.docType === 'guideline')
+                      .map((r, i, arr) => (
+                        <GuidelineResultCard
+                          key={`guideline:${r.id}`}
+                          result={r}
+                          isLast={i === arr.length - 1}
+                          onPress={() => onGuidelinePress(r)}
+                        />
+                      ))}
+                  </View>
+                </View>
+              ) : null}
+
+              {/* Non-guideline results (cards + insurance) */}
+              {results.some((r) => r.docType !== 'guideline') ? (
+                <View className="mb-4">
+                  {results.some((r) => r.docType === 'guideline') ? (
+                    <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
+                      임상 카드 · 보험
+                    </Text>
+                  ) : null}
+                  <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                    {results
+                      .filter((r) => r.docType !== 'guideline')
+                      .map((r, i, arr) => {
+                        const tone = r.recommendation ? REC_TONES[r.recommendation] : null;
+                        const Icon = r.docType === 'card' ? Stethoscope : Pill;
+                        const iconColor = '#4E5968';
+                        return (
+                          <Pressable
+                            key={`${r.docType}:${r.id}`}
+                            onPress={() => onResultPress(r)}
+                            className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary ${
+                              i < arr.length - 1 ? 'border-b border-bg-tertiary' : ''
+                            }`}
+                            accessibilityRole="button"
+                            accessibilityLabel={`${r.titleKo}, ${r.subtitle}`}
+                          >
+                            <View className="w-9 h-9 rounded-full items-center justify-center mr-3 mt-0.5 bg-bg-secondary">
+                              <Icon size={16} color={iconColor} strokeWidth={2} />
+                            </View>
+                            <View className="flex-1 mr-2">
+                              <View className="flex-row items-center mb-1 gap-2 flex-wrap">
+                                {tone ? (
+                                  <View className="flex-row items-center">
+                                    <View className={`w-1.5 h-1.5 rounded-full ${tone.dot} mr-1.5`} />
+                                    <Text className={`${tone.text} text-2xs font-extrabold tracking-wide`}>
+                                      {r.recommendation}
+                                    </Text>
+                                  </View>
+                                ) : (
+                                  <View className="bg-bg-secondary px-2 py-0.5 rounded-md">
+                                    <Text className="text-fg-secondary text-2xs font-bold">
+                                      {r.docType === 'card' ? 'STEMI' : '보험'}
+                                    </Text>
+                                  </View>
+                                )}
+                                {r.coverageClass ? (
+                                  <View className="bg-ins-covered/10 px-2 py-0.5 rounded-md">
+                                    <Text className="text-ins-covered text-2xs font-bold">
+                                      {r.coverageClass}
+                                    </Text>
+                                  </View>
+                                ) : null}
+                              </View>
+                              <Text className="text-fg-primary text-base font-semibold" numberOfLines={1}>
+                                {r.titleKo}
+                              </Text>
+                              <Text className="text-fg-tertiary text-xs mt-0.5" numberOfLines={1}>
+                                {r.subtitle}
                               </Text>
                             </View>
-                          ) : (
-                            <View
-                              className={`px-2 py-0.5 rounded-md ${
-                                r.docType === 'guideline' ? 'bg-brand-50' : 'bg-bg-secondary'
-                              }`}
-                            >
-                              <Text
-                                className={`text-2xs font-bold ${
-                                  r.docType === 'guideline' ? 'text-brand-700' : 'text-fg-secondary'
-                                }`}
-                              >
-                                {r.docType === 'guideline'
-                                  ? '가이드라인'
-                                  : r.docType === 'card'
-                                  ? 'STEMI'
-                                  : '보험'}
-                              </Text>
-                            </View>
-                          )}
-                          {r.coverageClass ? (
-                            <View className="bg-ins-covered/10 px-2 py-0.5 rounded-md">
-                              <Text className="text-ins-covered text-2xs font-bold">
-                                {r.coverageClass}
-                              </Text>
-                            </View>
-                          ) : null}
-                          {/* license badge removed — open-mode personal app */}
-                        </View>
-                        <Text className="text-fg-primary text-base font-semibold" numberOfLines={1}>
-                          {r.titleKo}
-                        </Text>
-                        <Text className="text-fg-tertiary text-xs mt-0.5" numberOfLines={1}>
-                          {r.subtitle}
-                        </Text>
-                      </View>
-                      {isExternal ? (
-                        <ExternalLink size={16} color="#0F7575" strokeWidth={2.2} />
-                      ) : (
-                        <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
-                      )}
-                    </Pressable>
-                  );
-                })}
-              </View>
+                            <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+                          </Pressable>
+                        );
+                      })}
+                  </View>
+                </View>
+              ) : null}
+
+              {/* Copyright safety notice — no body text stored */}
+              <Text className="text-fg-tertiary text-2xs text-center leading-4 px-2 mb-2">
+                가이드라인 본문은 GuideOne 에 저장되지 않습니다.{'\n'}
+                학회 공식 사이트로 이동하여 전문을 확인하세요.
+              </Text>
             </View>
           ) : null}
         </ScrollView>
+
+        {/* F120 / F350 — DisclaimerFooter required on all clinical screens */}
+        <DisclaimerFooter lang="ko" />
       </SafeAreaView>
     </View>
   );

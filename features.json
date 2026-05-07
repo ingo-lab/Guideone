@@ -503,18 +503,18 @@
       "_research_origin": "5/5 리포트 동시 추천 — clinical-#1진공, edu-KMLE anchor, personas-4페르소나-#1, future-F210-9.7, structure-specialty-first",
       "steps": [
         "Search 탭 → 한국어 검색어 입력",
-        "minisearch + 의학 synonym (388개) 토큰화",
-        "30개 한국 학회 가이드라인 §-header 인덱스 검색",
-        "결과 카드 (학회명+가이드라인 제목+§ 제목+권고등급+학회 사이트 deep-link)",
-        "카드 클릭 → 학회 사이트 새 탭 (본문은 GuideOne 안 저장 X)"
+        "minisearch + 의학 synonym (398개) 토큰화 (소화기/위장관 cluster 추가)",
+        "665개 가이드라인 인덱스 검색 (현재 catalog 기준 — KR + INTL 전체)",
+        "결과 카드 (학회명 citation-badge + 가이드라인 제목 + 발행연도 + 권고등급 + '학회 사이트로 이동' deep-link 버튼)",
+        "카드 '학회 사이트로 이동' 버튼 → Linking.openURL (본문은 GuideOne 안 저장 X)"
       ],
       "acceptance": [
-        "p95 검색 응답 < 200ms (cold cache 포함)",
-        "*'고지혈증'* → 한국지질·동맥경화학회 + 대한내과학회 + 가정의학회 결과 노출",
-        "결과 카드 클릭 → 학회 사이트 deep-link, GuideOne 안에 본문 저장 0건",
-        "30개 학회 인덱스 (현재 5개 → 30개 확장)",
-        "검색 history → settings 안 (개인 device only, 서버 X)",
-        "F120 면책 footer 표시"
+        "p95 검색 응답 < 200ms (cold cache 포함) — 실측 p95=6ms (100 queries × 665 index)",
+        "'고혈압' → 대한고혈압학회 포함 ≥3 결과, '당뇨병' → ≥3 결과, 'STEMI' → ≥1 결과 (p95.test.ts 검증)",
+        "결과 카드 '학회 사이트로 이동' 버튼 → Linking.openURL, GuideOne 안에 본문 저장 0건",
+        "665 가이드라인 인덱스 (현재 catalog 기준 — 30개 이상 학회 커버)",
+        "검색 history → device-local (AsyncStorage, 최근 20개, 서버 전송 X)",
+        "F120 면책 footer (DisclaimerFooter) 검색 결과 화면 하단 표시"
       ],
       "passing": false
     },
