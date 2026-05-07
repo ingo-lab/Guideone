@@ -169,6 +169,15 @@ A. `EXPO_PUBLIC_API_URL` 환경변수가 Vercel 에 설정됐는지 + Render bac
 **Q. CORS 에러**
 A. `backend/main.py` 의 `allow_origins` 에 Vercel 도메인 포함. Wild card `["*"]` 도 OK (데모) 지만 출시 직전엔 좁히기.
 
+**Q. Cloudflare Pages 빌드 성공 → 배포 실패 (`Missing entry-point to Worker script or to assets directory`)**
+A. **원인**: 대시보드의 "Deploy command" 가 `npx wrangler deploy` 로 설정됨. 이건 Workers 전용 명령어 — Pages 프로젝트엔 안 맞음. 빌드 로그에 `wrangler deploy` 가 뜨면 이 케이스.
+
+**해결 (택 1)**:
+1. **권장**: Cloudflare Pages 대시보드 → Settings → Builds & deployments → "Deploy command" 필드 **비우기**. Pages 는 build 끝나면 `pages_build_output_dir` (= `dist`) 을 자동 배포함.
+2. **대안**: "Deploy command" 를 `bash scripts/deploy-cloudflare.sh` 로 교체. 이 스크립트는 `wrangler pages deploy dist --project-name=guideone` 을 실행.
+
+**참고**: `.github/workflows/deploy-cloudflare.yml` 은 이미 올바른 명령어 (`wrangler pages deploy`) 사용 중. 대시보드 Deploy command 를 비우면 GitHub Actions 가 단일 진실의 원천(single source of truth) 이 됨.
+
 ---
 
 🩺 **데모 URL 도 의료 면책 footer 가 살아있는지 매 deploy 마다 확인 (F120).**
