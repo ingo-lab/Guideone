@@ -2,7 +2,8 @@
  * Local SQLite schema (Drizzle ORM).
  *
  * Tables:
- * - bookmark             : user's saved cards (composite PK by userId+cardId)
+ * - bookmark             : user's saved cards (composite PK by userId+cardId) — legacy
+ * - bookmark_v2          : F340 multi-type bookmarks (card|score|calc|insurance|guideline|note)
  * - view_history         : append-only log of card detail views (drives Home "최근 본")
  * - search_history       : append-only log of searches + result clicks
  * - pending_sync         : write queue for actions that should be sync'd to backend
@@ -13,7 +14,7 @@
  * docs/ARCHITECTURE.md §3.1 (bookmark, search_history, plus the new
  * pending_sync queue described in §7).
  */
-import { primaryKey, sqliteTable, text, integer } from 'drizzle-orm/sqlite-core';
+import { primaryKey, sqliteTable, text, integer, uniqueIndex, index } from 'drizzle-orm/sqlite-core';
 
 export const bookmark = sqliteTable(
   'bookmark',
@@ -86,6 +87,41 @@ export const guidelineCacheMeta = sqliteTable('guideline_cache_meta', {
   key: text('key').primaryKey(),
   value: text('value').notNull(),
 });
+
+/**
+ * F340 — Multi-type bookmark table (migration 0002_bookmarks.sql).
+ *
+ * target_type: 'card' | 'score' | 'calc' | 'insurance' | 'guideline' | 'note'
+ * target_id:   the content-item's own ID (e.g. 'CHA2DS2_VASC', 'STEMI-001')
+ *
+ * title_snapshot / category_snapshot: cached strings so the bookmarks list
+ * renders without a network round-trip.
+ *
+ * access_count + last_accessed_at: drive the top-20 daily "외래 5분" quick list.
+ */
+export type BookmarkTargetType = 'card' | 'score' | 'calc' | 'insurance' | 'guideline' | 'note';
+
+export const bookmarkV2 = sqliteTable(
+  'bookmark_v2',
+  {
+    id: text('id').primaryKey(),
+    targetType: text('target_type').notNull().$type<BookmarkTargetType>(),
+    targetId: text('target_id').notNull(),
+    titleSnapshot: text('title_snapshot'),
+    categorySnapshot: text('category_snapshot'),
+    createdAt: integer('created_at').notNull(),
+    lastAccessedAt: integer('last_accessed_at').notNull(),
+    accessCount: integer('access_count').notNull().default(0),
+  },
+  (t) => ({
+    typeIdx: index('bookmark_v2_target_type_idx').on(t.targetType),
+    lastAccessedIdx: index('bookmark_v2_last_accessed_idx').on(t.lastAccessedAt),
+    typeIdUnique: uniqueIndex('bookmark_v2_type_id_unique').on(t.targetType, t.targetId),
+  }),
+);
+
+export type BookmarkV2Row = typeof bookmarkV2.$inferSelect;
+export type BookmarkV2Insert = typeof bookmarkV2.$inferInsert;
 
 export type BookmarkRow = typeof bookmark.$inferSelect;
 export type BookmarkInsert = typeof bookmark.$inferInsert;

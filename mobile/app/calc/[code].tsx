@@ -8,6 +8,8 @@ import {
   NotebookPen,
   RotateCcw,
 } from 'lucide-react-native';
+import { BookmarkButton } from '@/ui/molecules/BookmarkButton';
+import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { useMemo, useState } from 'react';
 import {
   Alert,
@@ -140,15 +142,23 @@ function GenericCalcScreen({ def }: { def: CalcDef }) {
             >
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
-            <Pressable
-              onPress={reset}
-              disabled={!anyTouched}
-              hitSlop={ICON_HIT_SLOP}
-              className={`flex-row items-center px-3 py-2 rounded-full mr-2 ${anyTouched ? 'bg-bg-secondary active:opacity-70' : 'opacity-40'}`}
-            >
-              <RotateCcw size={14} color="#4E5968" strokeWidth={2.2} />
-              <Text className="text-fg-secondary text-xs font-bold ml-1">초기화</Text>
-            </Pressable>
+            <View className="flex-row items-center">
+              <Pressable
+                onPress={reset}
+                disabled={!anyTouched}
+                hitSlop={ICON_HIT_SLOP}
+                className={`flex-row items-center px-3 py-2 rounded-full mr-1 ${anyTouched ? 'bg-bg-secondary active:opacity-70' : 'opacity-40'}`}
+              >
+                <RotateCcw size={14} color="#4E5968" strokeWidth={2.2} />
+                <Text className="text-fg-secondary text-xs font-bold ml-1">초기화</Text>
+              </Pressable>
+              <BookmarkButton
+                targetType="calc"
+                targetId={def.code}
+                titleSnapshot={def.nameKo}
+                categorySnapshot={def.categoryKo}
+              />
+            </View>
           </View>
 
           {/* Title block */}
@@ -349,6 +359,8 @@ function GenericCalcScreen({ def }: { def: CalcDef }) {
         onPress={saveToNote}
         accessibilityLabel="계산 결과를 메모에 저장"
       />
+      {/* F120: sticky disclaimer footer */}
+      <DisclaimerFooter lang="ko" />
     </View>
   );
 }

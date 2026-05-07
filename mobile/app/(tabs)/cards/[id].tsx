@@ -3,7 +3,6 @@ import * as Linking from 'expo-linking';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
   AlertTriangle,
-  Bookmark,
   ChevronLeft,
   ChevronRight,
   Clock,
@@ -21,8 +20,9 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { fetchCard, fetchCards } from '@/lib/api';
-import { useBookmarksStore } from '@/stores/bookmarks';
+import { BookmarkButton } from '@/ui/molecules/BookmarkButton';
 import { CommunityNotes } from '@/ui/molecules/CommunityNotes';
+import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 
 const REC_TONES: Record<string, { bg: string; text: string; dot: string; label: string }> = {
   'Class I': { bg: 'bg-rec-classI/10', text: 'text-rec-classI', dot: 'bg-rec-classI', label: 'CLASS I · 권고 등급' },
@@ -42,8 +42,7 @@ const CARD_TYPE_LABEL_KO: Record<string, string> = {
 export default function CardDetailScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const isBookmarked = useBookmarksStore((s) => s.isBookmarked(id ?? ''));
-  const toggleBookmark = useBookmarksStore((s) => s.toggle);
+  // Bookmark state now managed by BookmarkButton component via useBookmarksStore internally
 
   const cardQ = useQuery({
     queryKey: ['card', id],
@@ -104,20 +103,6 @@ export default function CardDetailScreen() {
     .filter((c) => c.id !== card.id)
     .sort((a, b) => a.order_idx - b.order_idx);
 
-  function onBookmark() {
-    const becameBookmarked = toggleBookmark({
-      cardId: card.id,
-      titleKo: card.title_ko,
-      guidelineTitleKo: guideline.title_ko,
-      societyCode: guideline.society.code,
-      recommendation: card.recommendation,
-      reviewedAt: null,
-    });
-    if (becameBookmarked) {
-      Alert.alert('즐겨찾기 추가', '내 정보 → 즐겨찾기 에서 볼 수 있어요.');
-    }
-  }
-
   async function openSource() {
     if (!sourceUrl) {
       Alert.alert('원문 링크 없음', '학회 공식 페이지 URL 이 등록되지 않았어요.');
@@ -140,14 +125,12 @@ export default function CardDetailScreen() {
             <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
-            <Pressable onPress={onBookmark} className="p-3 active:opacity-60">
-              <Bookmark
-                size={22}
-                color={isBookmarked ? '#10B981' : '#4E5968'}
-                strokeWidth={2}
-                fill={isBookmarked ? '#10B981' : 'transparent'}
-              />
-            </Pressable>
+            <BookmarkButton
+              targetType="card"
+              targetId={card.id}
+              titleSnapshot={card.title_ko}
+              categorySnapshot={guideline.title_ko}
+            />
           </View>
 
           {/* Provenance line */}
@@ -337,12 +320,8 @@ export default function CardDetailScreen() {
         </ScrollView>
       </SafeAreaView>
 
-      {/* Sticky disclaimer (F120) */}
-      <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
-        <Text className="text-fg-tertiary text-2xs text-center leading-4">
-          교육·참고용 · 진료 판단은 의료진의 책임입니다
-        </Text>
-      </View>
+      {/* F120: sticky disclaimer footer */}
+      <DisclaimerFooter lang="ko" />
     </View>
   );
 }

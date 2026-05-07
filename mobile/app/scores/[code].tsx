@@ -8,6 +8,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { calculate } from '@/features/score/calculate';
 import { getScore } from '@/features/score/registry';
 import type { ScoreDef, ScoreInputs, Severity } from '@/features/score/types';
+import { BookmarkButton } from '@/ui/molecules/BookmarkButton';
+import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { buildScoreMemoPrefill, prefillToNote } from '@/lib/notes/prefill';
 import { useCaseNotesStore } from '@/stores/caseNotes';
 import { severityToHex, useScoreHistoryStore } from '@/stores/scoreHistory';
@@ -115,15 +117,23 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
             >
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
-            <Pressable
-              onPress={reset}
-              disabled={!anySelected}
-              hitSlop={ICON_HIT_SLOP}
-              className={`flex-row items-center px-3 py-2 rounded-full mr-2 ${anySelected ? 'bg-bg-secondary dark:bg-bg-d-secondary active:opacity-70' : 'opacity-40'}`}
-            >
-              <RotateCcw size={14} color="#4E5968" strokeWidth={2.2} />
-              <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs font-bold ml-1">초기화</Text>
-            </Pressable>
+            <View className="flex-row items-center">
+              <Pressable
+                onPress={reset}
+                disabled={!anySelected}
+                hitSlop={ICON_HIT_SLOP}
+                className={`flex-row items-center px-3 py-2 rounded-full mr-1 ${anySelected ? 'bg-bg-secondary dark:bg-bg-d-secondary active:opacity-70' : 'opacity-40'}`}
+              >
+                <RotateCcw size={14} color="#4E5968" strokeWidth={2.2} />
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs font-bold ml-1">초기화</Text>
+              </Pressable>
+              <BookmarkButton
+                targetType="score"
+                targetId={def.code}
+                titleSnapshot={def.nameKo}
+                categorySnapshot={def.categoryKo}
+              />
+            </View>
           </View>
 
           {/* Title block */}

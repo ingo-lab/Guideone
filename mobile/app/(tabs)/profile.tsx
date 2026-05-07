@@ -110,7 +110,7 @@ export default function ProfileScreen() {
   // Round 33+: real counts (was hard-coded "25개"/"0개")
   const guidelinesQ = useGuidelinesIndex();
   const guidelinesTotal = guidelinesQ.data?.guidelines.length ?? 0;
-  const bookmarkCount = useBookmarksStore((s) => Object.keys(s.byId).length);
+  const bookmarkCount = useBookmarksStore((s) => Object.keys(s.entriesById).length);
   const readLaterCount = useReadLaterStore((s) => Object.keys(s.byId).length);
   const recentCount = useRecentSearchesStore((s) => s.queries.length);
   const notifCount = useNotificationsStore((s) => Object.keys(s.subscriptions).length);

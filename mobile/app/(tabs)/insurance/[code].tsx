@@ -3,7 +3,6 @@ import * as Linking from 'expo-linking';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import {
   AlertTriangle,
-  Bookmark,
   ChevronLeft,
   ChevronRight,
   Clock,
@@ -11,6 +10,7 @@ import {
   FileText,
   Receipt,
 } from 'lucide-react-native';
+import { BookmarkButton } from '@/ui/molecules/BookmarkButton';
 import {
   ActivityIndicator,
   Alert as RNAlert,
@@ -134,9 +134,12 @@ export default function InsuranceDetailScreen() {
             <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
-            <Pressable className="p-3 active:opacity-60">
-              <Bookmark size={22} color="#4E5968" strokeWidth={2} />
-            </Pressable>
+            <BookmarkButton
+              targetType="insurance"
+              targetId={ins.id}
+              titleSnapshot={ins.name_ko}
+              categorySnapshot={ins.coverage_class}
+            />
           </View>
 
           {/* Provenance line */}
