@@ -68,18 +68,18 @@ function SettingRow({ icon: Icon, label, value, chevron = true, destructive = fa
   return (
     <Pressable
       onPress={onPress}
-      className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary ${
-        !isLast ? 'border-b border-bg-tertiary' : ''
+      className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated ${
+        !isLast ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''
       }`}
     >
-      <View className="w-9 h-9 rounded-full bg-bg-secondary items-center justify-center mr-3">
+      <View className="w-9 h-9 rounded-full bg-bg-secondary dark:bg-bg-d-tertiary items-center justify-center mr-3">
         <Icon size={16} color={destructive ? '#DC2626' : '#4E5968'} strokeWidth={2} />
       </View>
-      <Text className={`text-base font-semibold flex-1 ${destructive ? 'text-danger' : 'text-fg-primary'}`}>
+      <Text className={`text-base font-semibold flex-1 ${destructive ? 'text-danger' : 'text-fg-primary dark:text-fg-d-primary'}`}>
         {label}
       </Text>
       {value ? (
-        <Text className="text-fg-tertiary text-sm mr-1">{value}</Text>
+        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-sm mr-1">{value}</Text>
       ) : null}
       {chevron ? (
         <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
@@ -90,7 +90,7 @@ function SettingRow({ icon: Icon, label, value, chevron = true, destructive = fa
 
 function SectionLabel({ children }: { children: string }) {
   return (
-    <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2.5 px-1">
+    <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2.5 px-1">
       {children}
     </Text>
   );
@@ -138,8 +138,8 @@ export default function ProfileScreen() {
   }
 
   return (
-    <View className="flex-1 bg-bg-primary">
-      <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+    <View className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
+      <SafeAreaView edges={['top']} className="bg-bg-primary dark:bg-bg-d-primary flex-1">
         <ResponsiveContainer>
         <ScrollView
           contentContainerClassName="pb-32"
@@ -172,13 +172,13 @@ export default function ProfileScreen() {
                 </Text>
               </View>
               <View className="flex-1">
-                <Text className="text-fg-primary text-2xl font-extrabold tracking-tight">
+                <Text className="text-fg-primary dark:text-fg-d-primary text-2xl font-extrabold tracking-tight">
                   {displayName}님
                 </Text>
-                <Text className="text-fg-secondary text-sm mt-1">
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-1">
                   {segmentLabel} · {university}
                 </Text>
-                <Text className="text-fg-tertiary text-xs mt-0.5">{email}</Text>
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-0.5">{email}</Text>
               </View>
             </View>
           </View>
@@ -228,7 +228,7 @@ export default function ProfileScreen() {
               {/* 계정 */}
               <View className={isTwoCol ? '' : 'mt-7 px-5'}>
                 <SectionLabel>계정</SectionLabel>
-                <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
                   <SettingRow
                     icon={LogIn}
                     label={user ? '계정 정보' : '로그인 · 회원가입'}
@@ -238,7 +238,7 @@ export default function ProfileScreen() {
                   />
                 </View>
                 {!user ? (
-                  <Text className="text-fg-tertiary text-2xs mt-2 px-1">
+                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 px-1">
                     지금은 로컬 데모 — Supabase 연결은 시험 후.
                   </Text>
                 ) : null}
@@ -247,7 +247,7 @@ export default function ProfileScreen() {
               {/* 내 분과 / 병원 */}
               <View className={isTwoCol ? 'mt-6' : 'mt-6 px-5'}>
                 <SectionLabel>내 분과 · 병원</SectionLabel>
-                <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
                   <SettingRow
                     icon={HeartPulse}
                     label="관심 분과"
@@ -262,7 +262,7 @@ export default function ProfileScreen() {
                     onPress={() => router.push('/profile/hospital')}
                   />
                 </View>
-                <Text className="text-fg-tertiary text-2xs mt-2 px-1">
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 px-1">
                   설정 시 가이드라인 / 커뮤니티 화면에 내 분과 · 병원 노트가 우선 노출됩니다.
                 </Text>
               </View>
@@ -270,7 +270,7 @@ export default function ProfileScreen() {
               {/* 앱 설정 */}
               <View className={isTwoCol ? 'mt-6' : 'mt-6 px-5'}>
                 <SectionLabel>앱 설정</SectionLabel>
-                <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
                   <SettingRow icon={Globe} label="언어" value={LANG_LABEL[lang]} onPress={() => router.push('/profile/language')} />
                   <SettingRow icon={Moon} label="테마" value={THEME_LABEL[theme]} onPress={() => router.push('/profile/theme')} />
                   <SettingRow
@@ -281,7 +281,7 @@ export default function ProfileScreen() {
                     onPress={() => router.push('/profile/font-scale')}
                   />
                 </View>
-                <Text className="text-fg-tertiary text-2xs mt-2 px-1">
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 px-1">
                   각 항목 탭 → 옵션 선택 화면 (Round 33).
                 </Text>
               </View>
@@ -292,7 +292,7 @@ export default function ProfileScreen() {
               {/* 콘텐츠 */}
               <View className={isTwoCol ? '' : 'mt-6 px-5'}>
                 <SectionLabel>콘텐츠</SectionLabel>
-                <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
                   <SettingRow
                     icon={BookOpen}
                     label="전체 가이드라인 보기"
@@ -324,7 +324,7 @@ export default function ProfileScreen() {
               {/* 알림 */}
               <View className={isTwoCol ? 'mt-6' : 'mt-6 px-5'}>
                 <SectionLabel>알림</SectionLabel>
-                <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
                   <SettingRow
                     icon={Bell}
                     label="가이드라인 개정 알림"
@@ -339,7 +339,7 @@ export default function ProfileScreen() {
                     onPress={() => router.push('/profile/subscriptions')}
                   />
                 </View>
-                <Text className="text-fg-tertiary text-2xs mt-2 px-1">
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 px-1">
                   구독한 가이드라인 개정 시 알림 — 가이드라인 detail 화면에서 구독 가능.
                 </Text>
               </View>
@@ -347,7 +347,7 @@ export default function ProfileScreen() {
               {/* 보안 */}
               <View className={isTwoCol ? 'mt-6' : 'mt-6 px-5'}>
                 <SectionLabel>보안</SectionLabel>
-                <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
                   <SettingRow
                     icon={Lock}
                     label="자동 잠금"
@@ -367,7 +367,7 @@ export default function ProfileScreen() {
               {/* 실험실 (Labs) */}
               <View className={isTwoCol ? 'mt-6' : 'mt-6 px-5'}>
                 <SectionLabel>실험실 (베타)</SectionLabel>
-                <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
                   <SettingRow
                     icon={ScanEye}
                     label="EMR Vision (촬영 → 분석)"
@@ -407,7 +407,7 @@ export default function ProfileScreen() {
                     onPress={() => router.push('/profile/anthropic-key')}
                   />
                 </View>
-                <Text className="text-fg-tertiary text-2xs mt-2 px-1">
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 px-1">
                   옵트인 베타 · PHI는 디바이스에서만 마스킹 후 처리됩니다. AI
                   요약은 본문 텍스트만 Claude API 로 전송 (PHI 없음).
                 </Text>
@@ -416,7 +416,7 @@ export default function ProfileScreen() {
               {/* 약관 · 면책 */}
               <View className={isTwoCol ? 'mt-6' : 'mt-6 px-5'}>
                 <SectionLabel>약관 · 면책</SectionLabel>
-                <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
                   <SettingRow icon={FileText} label="Privacy Policy" onPress={() => router.push('/legal/privacy')} />
                   <SettingRow icon={FileText} label="Terms of Service" onPress={() => router.push('/legal/terms')} />
                   <SettingRow icon={AlertCircle} label="의료 면책" isLast onPress={() => router.push('/legal/disclaimer')} />
@@ -439,10 +439,10 @@ export default function ProfileScreen() {
           {/* Version footer */}
           <View className="mt-8 px-5">
             <View className="items-center">
-              <Text className="text-fg-tertiary text-2xs font-bold tracking-wide">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold tracking-wide">
                 GuideOne · v0.1.0
               </Text>
-              <Text className="text-fg-tertiary text-2xs mt-1">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-1">
                 Phase 0 · 시험 후 v1 출시 예정
               </Text>
               <View className="flex-row gap-3 mt-3">
@@ -465,8 +465,8 @@ export default function ProfileScreen() {
       </SafeAreaView>
 
       {/* Sticky disclaimer (F120) */}
-      <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
-        <Text className="text-fg-tertiary text-2xs text-center leading-4">
+      <View className="absolute bottom-0 left-0 right-0 bg-white/95 dark:bg-bg-d-secondary/95 border-t border-bg-tertiary dark:border-bg-d-tertiary px-5 pt-2.5 pb-3">
+        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs text-center leading-4">
           교육·참고용 · 진료 판단은 의료진의 책임입니다
         </Text>
       </View>

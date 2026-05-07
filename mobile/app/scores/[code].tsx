@@ -1,6 +1,6 @@
 import * as Linking from 'expo-linking';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { AlertTriangle, Check, ChevronLeft, ExternalLink, NotebookPen, RotateCcw } from 'lucide-react-native';
+import { AlertTriangle, BookmarkCheck, Check, ChevronLeft, ExternalLink, NotebookPen, RotateCcw } from 'lucide-react-native';
 import { useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -10,6 +10,7 @@ import { getScore } from '@/features/score/registry';
 import type { ScoreDef, ScoreInputs, Severity } from '@/features/score/types';
 import { buildScoreMemoPrefill, prefillToNote } from '@/lib/notes/prefill';
 import { useCaseNotesStore } from '@/stores/caseNotes';
+import { severityToHex, useScoreHistoryStore } from '@/stores/scoreHistory';
 import { ICON_HIT_SLOP, TOUCH_TARGET } from '@/theme/spacing';
 import { StickyBottomCTA } from '@/ui/molecules/StickyBottomCTA';
 
@@ -26,22 +27,22 @@ export default function ScoreDetailScreen() {
 
   if (!def) {
     return (
-      <View className="flex-1 bg-bg-primary">
+      <View className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
         <Stack.Screen options={{ headerShown: false }} />
-        <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+        <SafeAreaView edges={['top']} className="bg-bg-primary dark:bg-bg-d-primary flex-1">
           <View className="flex-row items-center px-2 pt-1 pb-3">
             <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
           </View>
           <View className="items-center pt-16 px-8">
-            <View className="w-16 h-16 rounded-full bg-bg-secondary items-center justify-center mb-5">
+            <View className="w-16 h-16 rounded-full bg-bg-secondary dark:bg-bg-d-secondary items-center justify-center mb-5">
               <AlertTriangle size={28} color="#8B95A1" strokeWidth={2} />
             </View>
-            <Text className="text-fg-primary text-xl font-extrabold tracking-tight">
+            <Text className="text-fg-primary dark:text-fg-d-primary text-xl font-extrabold tracking-tight">
               곧 추가됩니다
             </Text>
-            <Text className="text-fg-secondary text-sm mt-2 text-center leading-5">
+            <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-2 text-center leading-5">
               이 점수 계산기는 시험 후 활성됩니다.
             </Text>
           </View>
@@ -56,7 +57,9 @@ export default function ScoreDetailScreen() {
 function GenericScoreCalculator({ def }: { def: ScoreDef }) {
   const router = useRouter();
   const upsert = useCaseNotesStore((s) => s.upsert);
+  const addRecord = useScoreHistoryStore((s) => s.addRecord);
   const [inputs, setInputs] = useState<ScoreInputs>({});
+  const [savedFlash, setSavedFlash] = useState(false);
   const result = calculate(def, inputs);
   const tone = SEVERITY_TONE[result.severity];
   const anySelected = Object.values(inputs).some(Boolean);
@@ -67,6 +70,7 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
 
   function reset() {
     setInputs({});
+    setSavedFlash(false);
   }
 
   function saveToNote() {
@@ -75,14 +79,30 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
     router.push(`/notes/${prefill.id}` as never);
   }
 
+  function saveToHistory() {
+    addRecord({
+      scoreCode: def.code,
+      scoreNameKo: def.nameKo,
+      categoryKo: def.categoryKo,
+      totalScore: result.score,
+      tierLabelKo: result.labelKo,
+      tierColorHex: severityToHex(result.severity),
+      severity: result.severity,
+      selectedItems: Object.entries(inputs)
+        .filter(([, v]) => v)
+        .map(([k]) => k),
+    });
+    setSavedFlash(true);
+  }
+
   // Score range for tier table display
   const minScore = def.items.reduce((s, it) => s + (it.weight < 0 ? it.weight : 0), 0);
   const maxScore = def.items.reduce((s, it) => s + (it.weight > 0 ? it.weight : 0), 0);
 
   return (
-    <View className="flex-1 bg-bg-primary">
+    <View className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
       <Stack.Screen options={{ headerShown: false, animation: 'slide_from_right' }} />
-      <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+      <SafeAreaView edges={['top']} className="bg-bg-primary dark:bg-bg-d-primary flex-1">
         <ScrollView contentContainerClassName="pb-44" showsVerticalScrollIndicator={false}>
           {/* Header */}
           <View className="flex-row items-center justify-between px-2 pt-1 pb-2">
@@ -99,10 +119,10 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
               onPress={reset}
               disabled={!anySelected}
               hitSlop={ICON_HIT_SLOP}
-              className={`flex-row items-center px-3 py-2 rounded-full mr-2 ${anySelected ? 'bg-bg-secondary active:opacity-70' : 'opacity-40'}`}
+              className={`flex-row items-center px-3 py-2 rounded-full mr-2 ${anySelected ? 'bg-bg-secondary dark:bg-bg-d-secondary active:opacity-70' : 'opacity-40'}`}
             >
               <RotateCcw size={14} color="#4E5968" strokeWidth={2.2} />
-              <Text className="text-fg-secondary text-xs font-bold ml-1">초기화</Text>
+              <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs font-bold ml-1">초기화</Text>
             </Pressable>
           </View>
 
@@ -113,23 +133,23 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
                 {def.categoryKo} · 점수
               </Text>
             </View>
-            <Text className="text-fg-primary text-3xl font-extrabold tracking-tight">
+            <Text className="text-fg-primary dark:text-fg-d-primary text-3xl font-extrabold tracking-tight">
               {def.nameKo}
             </Text>
-            <Text className="text-fg-secondary text-base mt-2 leading-6">
+            <Text className="text-fg-secondary dark:text-fg-d-secondary text-base mt-2 leading-6">
               {def.description}. {def.items.length} 항목 · 점수 {minScore} ~ +{maxScore}.
             </Text>
-            <Text className="text-fg-tertiary text-2xs mt-3 leading-4">
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-3 leading-4">
               draft · {def.source} · 출시 전 검수 필요
             </Text>
           </View>
 
           {/* Input list */}
           <View className="mt-6 px-5">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
               해당하는 항목 선택
             </Text>
-            <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+            <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
               {def.items.map((item, i) => {
                 const checked = Boolean(inputs[item.key]);
                 const isLast = i === def.items.length - 1;
@@ -144,7 +164,7 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
                     accessibilityHint={item.detailKo}
                     accessibilityState={{ checked }}
                     style={{ minHeight: TOUCH_TARGET.calc }}
-                    className={`px-4 flex-row items-center active:bg-bg-secondary ${!isLast ? 'border-b border-bg-tertiary' : ''}`}
+                    className={`px-4 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated ${!isLast ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''}`}
                   >
                     <View
                       className={`w-6 h-6 rounded-full items-center justify-center mt-0.5 mr-3 ${
@@ -152,17 +172,17 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
                           ? negative
                             ? 'bg-warning'
                             : 'bg-accent-500'
-                          : 'bg-bg-secondary border border-bg-tertiary'
+                          : 'bg-bg-secondary dark:bg-bg-d-tertiary border border-bg-tertiary dark:border-bg-d-tertiary'
                       }`}
                     >
                       {checked ? <Check size={14} color="#FFFFFF" strokeWidth={3} /> : null}
                     </View>
                     <View className="flex-1 mr-2">
-                      <Text className="text-fg-primary text-sm font-semibold leading-5">
+                      <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-semibold leading-5">
                         {item.labelKo}
                       </Text>
                       {item.detailKo ? (
-                        <Text className="text-fg-tertiary text-xs mt-0.5 leading-4">
+                        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-0.5 leading-4">
                           {item.detailKo}
                         </Text>
                       ) : null}
@@ -192,33 +212,60 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
                 </Text>
               </View>
               <View className="flex-row items-baseline">
-                <Text className="text-fg-primary text-5xl font-extrabold tabular-nums">
+                <Text className="text-fg-primary dark:text-fg-d-primary text-5xl font-extrabold tabular-nums">
                   {result.score}
                 </Text>
-                <Text className="text-fg-secondary text-base ml-2">점</Text>
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-base ml-2">점</Text>
                 <View className="flex-1" />
                 {typeof result.probabilityPct === 'number' ? (
                   <View className="items-end">
-                    <Text className="text-fg-tertiary text-2xs font-bold">확률</Text>
+                    <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold">확률</Text>
                     <Text className={`${tone.text} text-3xl font-extrabold tabular-nums`}>
                       {result.probabilityPct}%
                     </Text>
                   </View>
                 ) : null}
               </View>
-              <Text className="text-fg-tertiary text-2xs mt-3 leading-4">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-3 leading-4">
                 해석·다음 단계는 아래 출처 또는 관련 가이드라인을 참고하세요.
                 본 앱은 임상 권고를 제공하지 않습니다.
               </Text>
+
+              {/* Save to history — only visible when items are selected */}
+              {anySelected ? (
+                <Pressable
+                  onPress={saveToHistory}
+                  disabled={savedFlash}
+                  hitSlop={ICON_HIT_SLOP}
+                  accessibilityRole="button"
+                  accessibilityLabel="계산 결과 기록에 저장"
+                  className={`mt-4 flex-row items-center justify-center rounded-xl py-2.5 px-4 self-start ${
+                    savedFlash
+                      ? 'bg-accent-500/20 active:opacity-70'
+                      : 'bg-white/60 active:opacity-70'
+                  }`}
+                >
+                  <BookmarkCheck
+                    size={15}
+                    color={savedFlash ? '#059669' : '#4E5968'}
+                    strokeWidth={2.4}
+                  />
+                  <Text
+                    className={`text-xs font-extrabold ml-1.5 ${savedFlash ? 'text-accent-600' : 'text-fg-secondary dark:text-fg-d-secondary'}`}
+                  >
+                    {savedFlash ? '저장됨' : '저장'}
+                  </Text>
+                </Pressable>
+              ) : null}
             </View>
           </View>
 
           {/* Tier table */}
           <View className="mt-6 px-5">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
               해석 기준
             </Text>
-            <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+            <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
               {def.tiers.map((t, i) => {
                 const active = result.severity === t.severity;
                 const tToneColor = SEVERITY_TONE[t.severity].dot;
@@ -228,16 +275,16 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
                 return (
                   <View
                     key={t.severity + i}
-                    className={`px-4 py-3 flex-row items-center ${i < def.tiers.length - 1 ? 'border-b border-bg-tertiary' : ''} ${active ? 'bg-bg-secondary' : ''}`}
+                    className={`px-4 py-3 flex-row items-center ${i < def.tiers.length - 1 ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''} ${active ? 'bg-bg-secondary dark:bg-bg-d-elevated' : ''}`}
                   >
                     <View className={`w-2 h-2 rounded-full ${tToneColor} mr-3`} />
                     <Text
-                      className={`text-sm flex-1 ${active ? 'text-fg-primary font-extrabold' : 'text-fg-secondary'}`}
+                      className={`text-sm flex-1 ${active ? 'text-fg-primary dark:text-fg-d-primary font-extrabold' : 'text-fg-secondary dark:text-fg-d-secondary'}`}
                     >
                       {t.labelKo}
                       {typeof t.probabilityPct === 'number' ? ` (${t.probabilityPct}%)` : ''}
                     </Text>
-                    <Text className="text-fg-tertiary text-xs">{rangeText}</Text>
+                    <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs">{rangeText}</Text>
                     {active ? (
                       <Text className="text-accent-600 text-2xs font-extrabold ml-2">현재</Text>
                     ) : null}
@@ -248,17 +295,17 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
           </View>
 
           {/* References — required per ingo_clinical spec §5.2.3 (출처 항상 표기) */}
-          <View className="mt-7 mx-5 bg-bg-secondary rounded-2xl p-5">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
+          <View className="mt-7 mx-5 bg-bg-secondary dark:bg-bg-d-secondary rounded-2xl p-5">
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
               출처 · References
             </Text>
             {def.references.map((ref, i) => (
               <View
                 key={i}
-                className={`flex-row ${i > 0 ? 'mt-2.5 pt-2.5 border-t border-bg-tertiary' : ''}`}
+                className={`flex-row ${i > 0 ? 'mt-2.5 pt-2.5 border-t border-bg-tertiary dark:border-bg-d-tertiary' : ''}`}
               >
-                <Text className="text-fg-tertiary text-xs font-bold w-5">[{i + 1}]</Text>
-                <Text className="text-fg-primary text-xs leading-5 flex-1">{ref}</Text>
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs font-bold w-5">[{i + 1}]</Text>
+                <Text className="text-fg-primary dark:text-fg-d-primary text-xs leading-5 flex-1">{ref}</Text>
               </View>
             ))}
           </View>
@@ -276,19 +323,19 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
                     Alert.alert('열 수 없음', `브라우저에서 열어주세요:\n${url}`);
                   }
                 }}
-                className="bg-white border border-bg-tertiary rounded-2xl px-4 py-3.5 flex-row items-center justify-between active:bg-bg-secondary shadow-sm"
+                className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-3.5 flex-row items-center justify-between active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
                 accessibilityRole="link"
                 accessibilityLabel="관련 가이드라인 외부 페이지에서 보기"
               >
                 <View className="flex-row items-center flex-1">
                   <ExternalLink size={16} color="#059669" strokeWidth={2.4} />
-                  <Text className="text-fg-primary text-sm font-bold ml-2">
+                  <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold ml-2">
                     관련 가이드라인 보기
                   </Text>
                 </View>
                 <Text className="text-accent-600 text-sm font-extrabold">→</Text>
               </Pressable>
-              <Text className="text-fg-tertiary text-2xs mt-1.5 px-1" numberOfLines={1}>
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-1.5 px-1" numberOfLines={1}>
                 {def.relatedGuidelineUrl}
               </Text>
             </View>
@@ -296,7 +343,7 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
 
           {/* Medical-device avoidance disclaimer */}
           <View className="mt-5 mx-5 bg-warning/5 border border-warning/30 rounded-2xl px-4 py-3">
-            <Text className="text-fg-secondary text-2xs leading-5">
+            <Text className="text-fg-secondary dark:text-fg-d-secondary text-2xs leading-5">
               본 계산기는 점수 산출만 제공합니다. 임상 권고·치료 결정은 환자 상황에 맞춰
               의료인이 직접 판단해야 합니다 (의료기기 회피 — ingo_clinical spec §2.2).
             </Text>

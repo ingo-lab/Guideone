@@ -59,7 +59,7 @@ export default function SearchHistoryScreen() {
                 검색탭에서 가이드라인을 찾으면{'\n'}여기서 최근 검색어를 확인할 수 있어요.
               </Text>
               <Pressable
-                onPress={() => router.replace('/(tabs)/search')}
+                onPress={() => router.replace('/(tabs)/explore')}
                 className="bg-accent-500 rounded-full px-5 py-3 mt-7 active:opacity-90"
               >
                 <Text className="text-white text-sm font-extrabold">검색하러 가기</Text>

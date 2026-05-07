@@ -155,7 +155,7 @@ function ProgressDots({ step }: ProgressDotsProps) {
           className={`rounded-full ${
             s === step
               ? 'w-5 h-2 bg-accent-500'
-              : 'w-2 h-2 bg-fg-tertiary opacity-40'
+              : 'w-2 h-2 bg-fg-tertiary dark:bg-fg-d-tertiary opacity-40'
           }`}
         />
       ))}
@@ -203,7 +203,7 @@ function CheckRow({
       </View>
       <View className="flex-1 flex-row flex-wrap items-center">
         {label ? (
-          <Text className="text-fg-primary text-sm font-semibold leading-6">
+          <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-semibold leading-6">
             {label}
           </Text>
         ) : null}
@@ -247,11 +247,11 @@ function DisclaimerFooter({ lang }: DisclaimerFooterProps) {
 
   return (
     <View
-      className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3"
+      className="absolute bottom-0 left-0 right-0 bg-white/95 dark:bg-bg-d-secondary/95 border-t border-bg-tertiary dark:border-bg-d-tertiary px-5 pt-2.5 pb-3"
       accessibilityLabel={text}
       accessibilityRole="text"
     >
-      <Text className="text-fg-tertiary text-2xs text-center leading-4">
+      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs text-center leading-4">
         {text}
       </Text>
     </View>
@@ -266,9 +266,10 @@ interface Step1Props {
   consent: { disclaimer: boolean; privacy: boolean; terms: boolean };
   onToggle: (key: 'disclaimer' | 'privacy' | 'terms') => void;
   onNext: () => void;
+  onGuestMode: () => void;
 }
 
-function Step1Disclaimer({ lang, onToggleLang, consent, onToggle, onNext }: Step1Props) {
+function Step1Disclaimer({ lang, onToggleLang, consent, onToggle, onNext, onGuestMode }: Step1Props) {
   const allChecked = consent.disclaimer && consent.privacy && consent.terms;
 
   const t = {
@@ -301,6 +302,7 @@ function Step1Disclaimer({ lang, onToggleLang, consent, onToggle, onNext }: Step
     privacyLabel: 'Privacy Policy',
     termsLabel: 'Terms of Service',
     ctaButton: lang === 'ko' ? '동의하고 시작' : 'Agree and start',
+    guestButton: lang === 'ko' ? '먼저 둘러보기' : 'Browse first',
     langToggleLabel: lang === 'ko' ? 'Switch to English' : '한국어로 보기',
   };
 
@@ -314,11 +316,11 @@ function Step1Disclaimer({ lang, onToggleLang, consent, onToggle, onNext }: Step
         <View className="flex-row justify-end pt-2 pb-1">
           <Pressable
             onPress={onToggleLang}
-            className="px-3 py-1.5 rounded-full border border-bg-tertiary bg-white active:bg-bg-secondary"
+            className="px-3 py-1.5 rounded-full border border-bg-tertiary dark:border-bg-d-tertiary bg-white dark:bg-bg-d-secondary active:bg-bg-secondary dark:active:bg-bg-d-elevated"
             accessibilityRole="button"
             accessibilityLabel={t.langToggleLabel}
           >
-            <Text className="text-fg-secondary text-xs font-bold">
+            <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs font-bold">
               {lang === 'ko' ? 'English' : '한국어'}
             </Text>
           </Pressable>
@@ -329,48 +331,48 @@ function Step1Disclaimer({ lang, onToggleLang, consent, onToggle, onNext }: Step
           <View className="w-14 h-14 rounded-2xl bg-brand-500 items-center justify-center mb-3 shadow-sm">
             <Text className="text-white text-2xl font-extrabold">G</Text>
           </View>
-          <Text className="text-fg-primary text-3xl font-extrabold tracking-tight">
+          <Text className="text-fg-primary dark:text-fg-d-primary text-3xl font-extrabold tracking-tight">
             {t.title}
           </Text>
-          <Text className="text-fg-secondary text-sm mt-2 text-center leading-5">
+          <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-2 text-center leading-5">
             {t.intro}
           </Text>
         </View>
 
         {/* Disclaimer bullets */}
-        <View className="bg-white border border-bg-tertiary rounded-2xl p-5 shadow-sm mb-4">
-          <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
+        <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl p-5 shadow-sm mb-4">
+          <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
             {t.disclaimerTitle}
           </Text>
           {t.disclaimerItems.map((item, i) => (
             <View key={i} className="flex-row items-start gap-2 mb-2">
-              <View className="w-1.5 h-1.5 rounded-full bg-fg-tertiary mt-2 shrink-0" />
-              <Text className="text-fg-primary text-sm leading-6 flex-1">{item}</Text>
+              <View className="w-1.5 h-1.5 rounded-full bg-fg-tertiary dark:bg-fg-d-tertiary mt-2 shrink-0" />
+              <Text className="text-fg-primary dark:text-fg-d-primary text-sm leading-6 flex-1">{item}</Text>
             </View>
           ))}
         </View>
 
         {/* Usage notes */}
-        <View className="bg-white border border-bg-tertiary rounded-2xl p-5 shadow-sm mb-6">
-          <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
+        <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl p-5 shadow-sm mb-6">
+          <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
             {t.usageTitle}
           </Text>
           {t.usageItems.map((item, i) => (
             <View key={i} className="flex-row items-start gap-2 mb-2">
-              <View className="w-1.5 h-1.5 rounded-full bg-fg-tertiary mt-2 shrink-0" />
-              <Text className="text-fg-secondary text-sm leading-6 flex-1">{item}</Text>
+              <View className="w-1.5 h-1.5 rounded-full bg-fg-tertiary dark:bg-fg-d-tertiary mt-2 shrink-0" />
+              <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm leading-6 flex-1">{item}</Text>
             </View>
           ))}
         </View>
 
         {/* Consent checkboxes */}
-        <View className="bg-white border border-bg-tertiary rounded-2xl px-5 py-3 shadow-sm mb-6">
+        <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-5 py-3 shadow-sm mb-6">
           <CheckRow
             checked={consent.disclaimer}
             onToggle={() => onToggle('disclaimer')}
             label={t.agreeDisclaimer}
           />
-          <View className="h-px bg-bg-tertiary my-1" />
+          <View className="h-px bg-bg-tertiary dark:bg-bg-d-tertiary my-1" />
           <CheckRow
             checked={consent.privacy}
             onToggle={() => onToggle('privacy')}
@@ -379,7 +381,7 @@ function Step1Disclaimer({ lang, onToggleLang, consent, onToggle, onNext }: Step
             linkHref="/legal/privacy"
             linkLabel={t.privacyLabel}
           />
-          <View className="h-px bg-bg-tertiary my-1" />
+          <View className="h-px bg-bg-tertiary dark:bg-bg-d-tertiary my-1" />
           <CheckRow
             checked={consent.terms}
             onToggle={() => onToggle('terms')}
@@ -391,8 +393,9 @@ function Step1Disclaimer({ lang, onToggleLang, consent, onToggle, onNext }: Step
         </View>
       </ScrollView>
 
-      {/* Sticky CTA */}
-      <View className="absolute bottom-12 left-0 right-0 px-5">
+      {/* Sticky CTA — pushed up enough for DisclaimerFooter (≈32 px) +
+          the guest link row (≈40 px) + margin (≈8 px) = ~80 px from bottom */}
+      <View className="absolute bottom-20 left-0 right-0 px-5">
         <Pressable
           onPress={allChecked ? onNext : undefined}
           disabled={!allChecked}
@@ -410,6 +413,21 @@ function Step1Disclaimer({ lang, onToggleLang, consent, onToggle, onNext }: Step
           >
             {t.ctaButton}
           </Text>
+        </Pressable>
+
+        {/* Guest mode shortcut — below primary CTA, above DisclaimerFooter */}
+        <Pressable
+          onPress={onGuestMode}
+          className="mt-3 py-2 items-center active:opacity-60"
+          accessibilityRole="button"
+          accessibilityLabel={t.guestButton}
+          accessibilityHint={
+            lang === 'ko'
+              ? '가입 없이 계산기와 가이드라인을 먼저 체험합니다'
+              : 'Try calculators and guidelines without signing up'
+          }
+        >
+          <Text className="text-slate-500 text-sm underline">{t.guestButton}</Text>
         </Pressable>
       </View>
     </>
@@ -440,10 +458,10 @@ function Step2Segment({ lang, selectedSegment, onSelectSegment, onNext }: Step2P
         showsVerticalScrollIndicator={false}
       >
         <View className="mt-6 mb-8">
-          <Text className="text-fg-primary text-3xl font-extrabold tracking-tight">
+          <Text className="text-fg-primary dark:text-fg-d-primary text-3xl font-extrabold tracking-tight">
             {title}
           </Text>
-          <Text className="text-fg-secondary text-sm mt-2 leading-5">{sub}</Text>
+          <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-2 leading-5">{sub}</Text>
         </View>
 
         {/* 2-column card grid */}
@@ -457,8 +475,8 @@ function Step2Segment({ lang, selectedSegment, onSelectSegment, onNext }: Step2P
                 onPress={() => onSelectSegment(seg)}
                 className={`flex-1 min-w-[44%] rounded-2xl p-4 border shadow-sm items-center ${
                   isSelected
-                    ? 'bg-accent-50 border-accent-500'
-                    : 'bg-white border-bg-tertiary active:bg-bg-secondary'
+                    ? 'bg-accent-50 dark:bg-accent-950 border-accent-500'
+                    : 'bg-white dark:bg-bg-d-secondary border-bg-tertiary dark:border-bg-d-tertiary active:bg-bg-secondary dark:active:bg-bg-d-elevated'
                 }`}
                 accessibilityRole="radio"
                 accessibilityState={{ selected: isSelected }}
@@ -471,7 +489,7 @@ function Step2Segment({ lang, selectedSegment, onSelectSegment, onNext }: Step2P
                 <Text className="text-3xl mb-2">{meta.emoji}</Text>
                 <Text
                   className={`text-sm font-bold text-center ${
-                    isSelected ? 'text-accent-700' : 'text-fg-primary'
+                    isSelected ? 'text-accent-700 dark:text-accent-400' : 'text-fg-primary dark:text-fg-d-primary'
                   }`}
                 >
                   {lang === 'ko' ? meta.labelKo : meta.labelEn}
@@ -529,26 +547,26 @@ function Step3Welcome({ lang, segment, onFinish }: Step3Props) {
       >
         {/* Hero greeting */}
         <View className="mt-6 mb-8">
-          <Text className="text-fg-primary text-3xl font-extrabold tracking-tight leading-tight">
+          <Text className="text-fg-primary dark:text-fg-d-primary text-3xl font-extrabold tracking-tight leading-tight">
             {greeting}
           </Text>
-          <Text className="text-fg-secondary text-base mt-2 leading-6">{sub}</Text>
+          <Text className="text-fg-secondary dark:text-fg-d-secondary text-base mt-2 leading-6">{sub}</Text>
         </View>
 
         {/* Capability list */}
-        <View className="bg-white border border-bg-tertiary rounded-2xl p-5 shadow-sm mb-6">
-          <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-4">
+        <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl p-5 shadow-sm mb-6">
+          <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-4">
             {lang === 'ko' ? '이 앱이 해드릴 수 있는 것' : 'What this app can do for you'}
           </Text>
           {capabilities.map((item, i) => (
             <View
               key={i}
-              className={`flex-row items-start gap-3 ${i > 0 ? 'mt-4 pt-4 border-t border-bg-tertiary' : ''}`}
+              className={`flex-row items-start gap-3 ${i > 0 ? 'mt-4 pt-4 border-t border-bg-tertiary dark:border-bg-d-tertiary' : ''}`}
             >
-              <View className="w-6 h-6 rounded-full bg-accent-50 items-center justify-center shrink-0 mt-0.5">
-                <Text className="text-accent-600 text-2xs font-extrabold">{i + 1}</Text>
+              <View className="w-6 h-6 rounded-full bg-accent-50 dark:bg-accent-950 items-center justify-center shrink-0 mt-0.5">
+                <Text className="text-accent-600 dark:text-accent-400 text-2xs font-extrabold">{i + 1}</Text>
               </View>
-              <Text className="text-fg-primary text-sm leading-6 flex-1">{item}</Text>
+              <Text className="text-fg-primary dark:text-fg-d-primary text-sm leading-6 flex-1">{item}</Text>
             </View>
           ))}
         </View>
@@ -564,7 +582,7 @@ function Step3Welcome({ lang, segment, onFinish }: Step3Props) {
         </View>
 
         {/* Phase note */}
-        <Text className="text-fg-tertiary text-2xs text-center px-4">
+        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs text-center px-4">
           {lang === 'ko'
             ? 'Phase 0 · 로컬 데모 데이터 · 시험 후 Supabase 연결 예정'
             : 'Phase 0 · Local demo data · Supabase integration after exams'}
@@ -592,6 +610,7 @@ export default function OnboardingScreen() {
   const router = useRouter();
   const onboardedAt = useOnboardingStore((s) => s.onboardedAt);
   const markOnboarded = useOnboardingStore((s) => s.markOnboarded);
+  const enterGuestMode = useOnboardingStore((s) => s.enterGuestMode);
   const signInMock = useAuthStore((s) => s.signInMock);
   const persistLang = useSettingsStore((s) => s.setLang);
 
@@ -610,15 +629,24 @@ export default function OnboardingScreen() {
   const [selectedSegment, setSelectedSegment] = useState<Segment | null>(null);
 
   // Re-onboarding guard — if the user lands on /onboarding via direct URL
-  // after completion, bounce them to (tabs) instead of letting them re-consent.
+  // after completion (or while already in guest mode), bounce to (tabs).
+  // Guest users who tap "가입하기" from GuestBanner arrive here intentionally;
+  // exitGuestMode is called by the banner before navigating, so isGuest will
+  // be false by the time this effect sees it.
+  const isGuest = useOnboardingStore((s) => s.isGuest);
   useEffect(() => {
-    if (onboardedAt) {
+    if (onboardedAt || isGuest) {
       router.replace('/(tabs)');
     }
-  }, [onboardedAt, router]);
+  }, [onboardedAt, isGuest, router]);
 
   function toggleConsent(key: 'disclaimer' | 'privacy' | 'terms') {
     setConsent((prev) => ({ ...prev, [key]: !prev[key] }));
+  }
+
+  function handleGuestMode() {
+    enterGuestMode();
+    router.replace('/(tabs)');
   }
 
   function handleStep1Next() {
@@ -649,7 +677,7 @@ export default function OnboardingScreen() {
   }
 
   return (
-    <View className="flex-1 bg-bg-primary">
+    <View className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
       <SafeAreaView edges={['top']} className="flex-1">
         {/* Progress dots */}
         <ProgressDots step={step} />
@@ -662,6 +690,7 @@ export default function OnboardingScreen() {
             consent={consent}
             onToggle={toggleConsent}
             onNext={handleStep1Next}
+            onGuestMode={handleGuestMode}
           />
         )}
         {step === 2 && (

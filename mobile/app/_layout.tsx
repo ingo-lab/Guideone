@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Stack, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useState } from 'react';
+import { View } from 'react-native';
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/hooks/use-color-scheme';
@@ -71,6 +72,13 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider value={isDark ? DarkTheme : DefaultTheme}>
+        {/*
+         * NativeWind v4 dark mode — `darkMode: 'class'` in tailwind.config.ts.
+         * Wrapping the entire tree in a View with className="dark" activates all
+         * `dark:` variants in every descendant. The View is flex-1 so it does not
+         * alter layout.
+         */}
+        <View className={isDark ? 'dark flex-1' : 'flex-1'}>
         {/* Lockout timer — must be inside providers for router access */}
         <LockoutGate />
         <Stack>
@@ -211,6 +219,7 @@ export default function RootLayout() {
           />
         </Stack>
         <StatusBar style={isDark ? 'light' : 'dark'} />
+        </View>
       </ThemeProvider>
     </QueryClientProvider>
   );

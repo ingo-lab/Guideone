@@ -48,6 +48,7 @@ import { useUserPostsStore, type UserPost } from '@/stores/userPosts';
 import { EmptyState } from '@/ui/atoms/EmptyState';
 import { HashtagText } from '@/ui/atoms/HashtagText';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
+import { GuestBanner } from '@/ui/molecules/GuestBanner';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 import { ReactionBar } from '@/ui/molecules/ReactionBar';
 import { StoryCarousel } from '@/ui/molecules/StoryCarousel';
@@ -231,9 +232,10 @@ export default function CommunityScreen() {
   }
 
   return (
-    <View className="flex-1 bg-bg-primary">
+    <View className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
       <Stack.Screen options={{ headerShown: false }} />
-      <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+      <GuestBanner />
+      <SafeAreaView edges={['top']} className="bg-bg-primary dark:bg-bg-d-primary flex-1">
         <ResponsiveContainer>
         <ScrollView contentContainerStyle={{ paddingBottom: 96 }} showsVerticalScrollIndicator={false}>
 
@@ -242,7 +244,7 @@ export default function CommunityScreen() {
             <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
-            <Text className="text-fg-primary text-base font-extrabold ml-1 flex-1">커뮤니티</Text>
+            <Text className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold ml-1 flex-1">커뮤니티</Text>
             {/* Search button */}
             <Pressable
               onPress={() => router.push('/(tabs)/community/search')}
@@ -271,10 +273,10 @@ export default function CommunityScreen() {
                 Phase 0 · 데모 데이터
               </Text>
             </View>
-            <Text className="text-fg-primary text-2xl font-extrabold tracking-tight leading-8">
+            <Text className="text-fg-primary dark:text-fg-d-primary text-2xl font-extrabold tracking-tight leading-8">
               의대생 · 전공의 커뮤니티
             </Text>
-            <Text className="text-fg-secondary text-sm mt-1 leading-5">
+            <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-1 leading-5">
               의국 노하우부터 일상 공유까지. 익명 안전 게시판.
             </Text>
           </View>
@@ -292,12 +294,12 @@ export default function CommunityScreen() {
               <Pressable
                 onPress={() => setActiveCategory('all')}
                 className={`px-3.5 py-2 rounded-full active:opacity-80 ${
-                  activeCategory === 'all' ? 'bg-fg-primary' : 'bg-white border border-bg-tertiary'
+                  activeCategory === 'all' ? 'bg-fg-primary dark:bg-fg-d-primary' : 'bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary'
                 }`}
               >
                 <Text
                   className={`text-2xs font-extrabold ${
-                    activeCategory === 'all' ? 'text-white' : 'text-fg-secondary'
+                    activeCategory === 'all' ? 'text-white' : 'text-fg-secondary dark:text-fg-d-secondary'
                   }`}
                 >
                   전체
@@ -311,13 +313,13 @@ export default function CommunityScreen() {
                     key={cat}
                     onPress={() => setActiveCategory(cat)}
                     className={`px-3.5 py-2 rounded-full flex-row items-center active:opacity-80 ${
-                      isActive ? `${meta.badgeColor} border-2 ${meta.borderColor}` : 'bg-white border border-bg-tertiary'
+                      isActive ? `${meta.badgeColor} border-2 ${meta.borderColor}` : 'bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary'
                     }`}
                   >
                     <Text className="text-sm mr-1">{meta.emoji}</Text>
                     <Text
                       className={`text-2xs font-extrabold ${
-                        isActive ? meta.textColor : 'text-fg-secondary'
+                        isActive ? meta.textColor : 'text-fg-secondary dark:text-fg-d-secondary'
                       }`}
                     >
                       {meta.labelKo}
@@ -356,13 +358,13 @@ export default function CommunityScreen() {
                         params: { tag },
                       })
                     }
-                    className="flex-row items-center bg-white border border-bg-tertiary rounded-full px-3 py-1.5 active:opacity-70"
+                    className="flex-row items-center bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-full px-3 py-1.5 active:opacity-70"
                     accessibilityRole="button"
                     accessibilityLabel={`해시태그 ${tag}`}
                   >
                     <Hash size={10} color="#0F7575" strokeWidth={2.4} />
                     <Text className="text-brand-700 text-2xs font-bold ml-0.5">{tag}</Text>
-                    <Text className="text-fg-tertiary text-2xs ml-1 tabular-nums">{count}</Text>
+                    <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs ml-1 tabular-nums">{count}</Text>
                   </Pressable>
                 ))}
               </View>
@@ -371,7 +373,7 @@ export default function CommunityScreen() {
 
           {/* Hospital category strip */}
           <View className="mt-4">
-            <Text className="px-5 text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
+            <Text className="px-5 text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
               병원 카테고리
             </Text>
             <ScrollView
@@ -382,10 +384,10 @@ export default function CommunityScreen() {
               <Pressable
                 onPress={() => setActiveCat('all')}
                 className={`px-3.5 py-2 rounded-full flex-row items-center active:opacity-80 ${
-                  activeCat === 'all' ? 'bg-fg-primary' : 'bg-white border border-bg-tertiary'
+                  activeCat === 'all' ? 'bg-fg-primary dark:bg-fg-d-primary' : 'bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary'
                 }`}
               >
-                <Text className={`text-2xs font-extrabold ${activeCat === 'all' ? 'text-white' : 'text-fg-secondary'}`}>
+                <Text className={`text-2xs font-extrabold ${activeCat === 'all' ? 'text-white' : 'text-fg-secondary dark:text-fg-d-secondary'}`}>
                   전체 {catCounts.all}
                 </Text>
               </Pressable>
@@ -399,14 +401,14 @@ export default function CommunityScreen() {
                       key={key}
                       onPress={() => setActiveCat(key)}
                       className={`px-3.5 py-2 rounded-full flex-row items-center active:opacity-80 ${
-                        isActive ? 'bg-fg-primary' : 'bg-white border border-bg-tertiary'
+                        isActive ? 'bg-fg-primary dark:bg-fg-d-primary' : 'bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary'
                       }`}
                     >
                       <Text className="text-base mr-1.5">{meta.emoji}</Text>
-                      <Text className={`text-2xs font-extrabold ${isActive ? 'text-white' : 'text-fg-secondary'}`}>
+                      <Text className={`text-2xs font-extrabold ${isActive ? 'text-white' : 'text-fg-secondary dark:text-fg-d-secondary'}`}>
                         {meta.labelKo}
                       </Text>
-                      <Text className={`text-2xs ml-1.5 tabular-nums ${isActive ? 'text-white/80' : 'text-fg-tertiary'}`}>
+                      <Text className={`text-2xs ml-1.5 tabular-nums ${isActive ? 'text-white/80' : 'text-fg-tertiary dark:text-fg-d-tertiary'}`}>
                         {count}
                       </Text>
                     </Pressable>
@@ -418,8 +420,8 @@ export default function CommunityScreen() {
           </View>
 
           {activeCat !== 'all' ? (
-            <View className="mx-5 mt-2 bg-bg-secondary rounded-xl px-3 py-2">
-              <Text className="text-fg-tertiary text-2xs leading-4">
+            <View className="mx-5 mt-2 bg-bg-secondary dark:bg-bg-d-tertiary rounded-xl px-3 py-2">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs leading-4">
                 {HOSPITAL_CATEGORIES[activeCat].emoji} {HOSPITAL_CATEGORIES[activeCat].labelKo} —{' '}
                 {HOSPITAL_CATEGORIES[activeCat].desc}
               </Text>
@@ -428,7 +430,7 @@ export default function CommunityScreen() {
 
           {/* Segment chip */}
           <View className="mt-4 px-5">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
               작성자 직역
             </Text>
             <View className="flex-row flex-wrap gap-2">
@@ -442,12 +444,12 @@ export default function CommunityScreen() {
                     className={`px-3 py-1.5 rounded-full ${
                       isActive
                         ? 'bg-accent-50 border border-accent-200'
-                        : 'bg-white border border-bg-tertiary'
+                        : 'bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary'
                     } active:opacity-80`}
                   >
                     <Text
                       className={`text-2xs font-extrabold ${
-                        isActive ? 'text-accent-700' : 'text-fg-secondary'
+                        isActive ? 'text-accent-700' : 'text-fg-secondary dark:text-fg-d-secondary'
                       }`}
                     >
                       {label}

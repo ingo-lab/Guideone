@@ -13,17 +13,11 @@ interface Props {
   title: string;
 }
 
+const REPO_ROOT = path.resolve(/*turbopackIgnore: true*/ process.cwd(), '..');
+
 function findPolicyPath(rel: string): string {
-  // walk up from cwd looking for the file (works in dev + Vercel build)
-  let dir = process.cwd();
-  for (let i = 0; i < 6; i += 1) {
-    const candidate = path.join(dir, rel);
-    if (fs.existsSync(candidate)) return candidate;
-    const parent = path.dirname(dir);
-    if (parent === dir) break;
-    dir = parent;
-  }
-  // fallback — let fs throw a clear error
+  const fromRoot = path.join(REPO_ROOT, rel);
+  if (fs.existsSync(fromRoot)) return fromRoot;
   return path.join(process.cwd(), rel);
 }
 
