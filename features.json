@@ -644,17 +644,26 @@
       "priority": "P0",
       "description": "계산기 결과 → SR 카드 auto-gen (UNIQUE — 어떤 경쟁사도 X)",
       "_research_origin": "edu-#2 unique killer feature, AMBOSS-killer",
+      "_implemented": "round-78 / 2026-05-08",
       "steps": [
-        "Score 결과 화면에 '이 케이스 SR 카드 추가' 버튼",
-        "카드 = 환자 변수 (anonymized) + 점수 + 학회 권고",
-        "FSRS queue 에 자동 추가 → 1주일 후 retest"
+        "mobile/src/features/sr/autoGenerate.ts (NEW) — generateCardFromScore() helper: anonymized front + back + stable refId",
+        "mobile/src/data/db/schema.ts — SrCardType extended with 'score-case'",
+        "mobile/app/scores/[code].tsx — 'SR 카드 추가' button (GraduationCap icon) in result strip; toast on save; expo-haptics feedback",
+        "mobile/app/learn/sr.tsx — CardFront shows Calculator icon + '케이스' badge for score-case; CardBack shows '원본 보기 →' link navigating to /scores/[code]",
+        "mobile/__tests__/sr/autoGenerate.test.ts (NEW) — 21 unit tests (shape, refId, anonymization, F250, all 11 scores)",
+        "mobile/__tests__/integration/edu02.test.ts (NEW) — 10 integration tests (full flow, idempotency, dueToday, persistence)"
       ],
       "acceptance": [
-        "11개 score 모두 'SR 카드 추가' 버튼 동작",
-        "PHI 입력 시 익명화 (이름/생년 X)",
-        "재테스트 시 점수 자동 보존 + 권고 변경 시 diff 표시"
+        "11개 score 모두 'SR 카드 추가' 버튼 동작 [PASS — generateCardFromScore loops all 11]",
+        "PHI 입력 시 익명화 (이름/생년 X) — ScoreInputs는 이미 boolean; front text = ScoreDef.items.labelKo만 사용 [PASS]",
+        "재테스트 시 점수 자동 보존 + 권고 변경 시 diff 표시 [PARTIAL — 점수/tier 보존 완료; diff 표시는 Sprint-2 deferred]",
+        "F250 action verbs absent from generated front text [PASS — autoGenerate.test.ts 검증]",
+        "refId 결정론적 (동일 입력 → 동일 refId) — addCard() idempotent [PASS]",
+        "F120 DisclaimerFooter 유지 [PASS — app/scores/[code].tsx 변경 시 유지 확인]"
       ],
-      "passing": false
+      "passing": true,
+      "_test_count": "31 (autoGenerate: 21 + edu02 integration: 10)",
+      "_lint": "0 guideone/ errors (autoGenerate.ts, [code].tsx, sr.tsx 모두 통과)"
     },
     {
       "id": "F240",

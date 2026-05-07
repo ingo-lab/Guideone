@@ -1,13 +1,16 @@
+import * as Haptics from 'expo-haptics';
 import * as Linking from 'expo-linking';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { AlertTriangle, BookmarkCheck, Check, ChevronLeft, ExternalLink, NotebookPen, RotateCcw } from 'lucide-react-native';
-import { useState } from 'react';
-import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
+import { AlertTriangle, BookmarkCheck, Check, ChevronLeft, ExternalLink, GraduationCap, NotebookPen, RotateCcw } from 'lucide-react-native';
+import { useRef, useState } from 'react';
+import { Alert, Animated, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { calculate } from '@/features/score/calculate';
 import { getScore } from '@/features/score/registry';
 import type { ScoreDef, ScoreInputs, Severity } from '@/features/score/types';
+import { generateCardFromScore } from '@/features/sr/autoGenerate';
+import { useSrCardsStore } from '@/stores/srCards';
 import { BookmarkButton } from '@/ui/molecules/BookmarkButton';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { buildScoreMemoPrefill, prefillToNote } from '@/lib/notes/prefill';
@@ -60,8 +63,12 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
   const router = useRouter();
   const upsert = useCaseNotesStore((s) => s.upsert);
   const addRecord = useScoreHistoryStore((s) => s.addRecord);
+  const addCard = useSrCardsStore((s) => s.addCard);
   const [inputs, setInputs] = useState<ScoreInputs>({});
   const [savedFlash, setSavedFlash] = useState(false);
+  const [srSaved, setSrSaved] = useState(false);
+  const [srToastVisible, setSrToastVisible] = useState(false);
+  const srToastOpacity = useRef(new Animated.Value(0)).current;
   const result = calculate(def, inputs);
   const tone = SEVERITY_TONE[result.severity];
   const anySelected = Object.values(inputs).some(Boolean);
@@ -73,6 +80,7 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
   function reset() {
     setInputs({});
     setSavedFlash(false);
+    setSrSaved(false);
   }
 
   function saveToNote() {
@@ -95,6 +103,21 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
         .map(([k]) => k),
     });
     setSavedFlash(true);
+  }
+
+  function saveToSrCard() {
+    if (!anySelected) return;
+    const card = generateCardFromScore({ scoreDef: def, inputs, result });
+    addCard(card);
+    setSrSaved(true);
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    // Show toast
+    setSrToastVisible(true);
+    Animated.sequence([
+      Animated.timing(srToastOpacity, { toValue: 1, duration: 200, useNativeDriver: true }),
+      Animated.delay(2000),
+      Animated.timing(srToastOpacity, { toValue: 0, duration: 300, useNativeDriver: true }),
+    ]).start(() => setSrToastVisible(false));
   }
 
   // Score range for tier table display
@@ -241,31 +264,59 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
                 본 앱은 임상 권고를 제공하지 않습니다.
               </Text>
 
-              {/* Save to history — only visible when items are selected */}
+              {/* Save to history + SR card — only visible when items are selected */}
               {anySelected ? (
-                <Pressable
-                  onPress={saveToHistory}
-                  disabled={savedFlash}
-                  hitSlop={ICON_HIT_SLOP}
-                  accessibilityRole="button"
-                  accessibilityLabel="계산 결과 기록에 저장"
-                  className={`mt-4 flex-row items-center justify-center rounded-xl py-2.5 px-4 self-start ${
-                    savedFlash
-                      ? 'bg-accent-500/20 active:opacity-70'
-                      : 'bg-white/60 active:opacity-70'
-                  }`}
-                >
-                  <BookmarkCheck
-                    size={15}
-                    color={savedFlash ? '#059669' : '#4E5968'}
-                    strokeWidth={2.4}
-                  />
-                  <Text
-                    className={`text-xs font-extrabold ml-1.5 ${savedFlash ? 'text-accent-600' : 'text-fg-secondary dark:text-fg-d-secondary'}`}
+                <View className="flex-row mt-4 gap-2 flex-wrap">
+                  <Pressable
+                    onPress={saveToHistory}
+                    disabled={savedFlash}
+                    hitSlop={ICON_HIT_SLOP}
+                    accessibilityRole="button"
+                    accessibilityLabel="계산 결과 기록에 저장"
+                    className={`flex-row items-center justify-center rounded-xl py-2.5 px-4 ${
+                      savedFlash
+                        ? 'bg-accent-500/20 active:opacity-70'
+                        : 'bg-white/60 active:opacity-70'
+                    }`}
                   >
-                    {savedFlash ? '저장됨' : '저장'}
-                  </Text>
-                </Pressable>
+                    <BookmarkCheck
+                      size={15}
+                      color={savedFlash ? '#059669' : '#4E5968'}
+                      strokeWidth={2.4}
+                    />
+                    <Text
+                      className={`text-xs font-extrabold ml-1.5 ${savedFlash ? 'text-accent-600' : 'text-fg-secondary dark:text-fg-d-secondary'}`}
+                    >
+                      {savedFlash ? '저장됨' : '저장'}
+                    </Text>
+                  </Pressable>
+
+                  {/* EDU02 — SR 카드 저장 button */}
+                  <Pressable
+                    onPress={saveToSrCard}
+                    disabled={srSaved}
+                    hitSlop={ICON_HIT_SLOP}
+                    accessibilityRole="button"
+                    accessibilityLabel="이 케이스를 SR 카드로 저장"
+                    accessibilityHint="1주일 후 재테스트됩니다"
+                    className={`flex-row items-center justify-center rounded-xl py-2.5 px-4 ${
+                      srSaved
+                        ? 'bg-purple-500/20 active:opacity-70'
+                        : 'bg-white/60 active:opacity-70'
+                    }`}
+                  >
+                    <GraduationCap
+                      size={15}
+                      color={srSaved ? '#7C3AED' : '#4E5968'}
+                      strokeWidth={2.4}
+                    />
+                    <Text
+                      className={`text-xs font-extrabold ml-1.5 ${srSaved ? 'text-purple-700' : 'text-fg-secondary dark:text-fg-d-secondary'}`}
+                    >
+                      {srSaved ? 'SR 저장됨' : 'SR 카드 추가'}
+                    </Text>
+                  </Pressable>
+                </View>
               ) : null}
             </View>
           </View>
@@ -370,6 +421,21 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
       />
       {/* F120: sticky disclaimer footer */}
       <DisclaimerFooter lang="ko" />
+
+      {/* EDU02 — SR 카드 저장 toast notification */}
+      {srToastVisible ? (
+        <Animated.View
+          style={{ opacity: srToastOpacity }}
+          className="absolute bottom-24 left-5 right-5 bg-purple-700 rounded-2xl px-5 py-3.5 flex-row items-center shadow-lg"
+          accessibilityLiveRegion="polite"
+          accessibilityLabel="SR 카드가 추가되었습니다. 1주일 후 재테스트됩니다."
+        >
+          <GraduationCap size={18} color="#FFFFFF" strokeWidth={2.4} />
+          <Text className="text-white text-sm font-extrabold ml-3 flex-1">
+            카드가 추가되었습니다 — 1주일 후 재테스트
+          </Text>
+        </Animated.View>
+      ) : null}
     </View>
   );
 }

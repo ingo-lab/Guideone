@@ -138,12 +138,13 @@ export type GuidelineCacheMetaRow = typeof guidelineCacheMeta.$inferSelect;
 
 /**
  * Card type: which kind of content this card is derived from.
- * 'guideline' — a section of a Korean clinical guideline
- * 'score'     — a clinical scoring tool (e.g. CHA2DS2-VASc)
- * 'calc'      — a calculator formula
- * 'note'      — user-created custom card
+ * 'guideline'   — a section of a Korean clinical guideline
+ * 'score'       — a clinical scoring tool (e.g. CHA2DS2-VASc)
+ * 'calc'        — a calculator formula
+ * 'note'        — user-created custom card
+ * 'score-case'  — EDU02 auto-generated case card from a calculator run
  */
-export type SrCardType = 'guideline' | 'score' | 'calc' | 'note';
+export type SrCardType = 'guideline' | 'score' | 'calc' | 'note' | 'score-case';
 
 /**
  * FSRS review state:

@@ -17,7 +17,7 @@
 
 import * as Haptics from 'expo-haptics';
 import { useRouter } from 'expo-router';
-import { ExternalLink, BookOpen, ChevronLeft, RotateCcw, Sparkles } from 'lucide-react-native';
+import { Calculator, ExternalLink, BookOpen, ChevronLeft, RotateCcw, Sparkles } from 'lucide-react-native';
 import { useMemo, useState, useCallback } from 'react';
 import { Linking, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -94,15 +94,30 @@ function RetentionBadge({ retention }: { retention: number }) {
 // ---------------------------------------------------------------------------
 
 function CardFront({ card }: { card: SrCard }) {
+  const isScoreCase = card.cardType === 'score-case';
+
+  const typeLabel =
+    card.cardType === 'guideline' ? '진료지침' :
+    card.cardType === 'score' ? '임상점수' :
+    card.cardType === 'calc' ? '계산기' :
+    card.cardType === 'score-case' ? '케이스' :
+    '노트';
+
+  const TypeIcon = isScoreCase ? Calculator : BookOpen;
+
   return (
     <View className="flex-1 justify-center">
       <View className="flex-row items-center mb-3">
-        <BookOpen size={12} color="#0F7575" strokeWidth={2.4} />
+        <TypeIcon size={12} color="#0F7575" strokeWidth={2.4} />
         <Text className="text-brand-700 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-          {card.cardType === 'guideline' ? '진료지침' :
-           card.cardType === 'score' ? '임상점수' :
-           card.cardType === 'calc' ? '계산기' : '노트'}
+          {typeLabel}
         </Text>
+        {/* EDU02: badge for auto-generated case cards */}
+        {isScoreCase ? (
+          <View className="ml-2 bg-purple-100 px-2 py-0.5 rounded-full">
+            <Text className="text-purple-700 text-2xs font-extrabold">케이스</Text>
+          </View>
+        ) : null}
       </View>
       <Text className="text-fg-primary text-2xl font-extrabold tracking-tight leading-8">
         {card.front}
@@ -119,46 +134,98 @@ function CardFront({ card }: { card: SrCard }) {
 // ---------------------------------------------------------------------------
 
 function CardBack({ card }: { card: SrCard }) {
-  // Parse the back field for URL extraction (format: "key point — [학회명] URL")
-  const urlMatch = card.back.match(/https?:\/\/[^\s]+/);
-  const displayText = urlMatch ? card.back.replace(urlMatch[0], '').trim().replace(/—\s*$/, '').trim() : card.back;
-  const url = urlMatch ? urlMatch[0] : null;
+  const router = useRouter();
+  const isScoreCase = card.cardType === 'score-case';
 
-  function openUrl() {
-    if (url) {
-      Linking.openURL(url).catch(() => {
+  // Parse the back field for external URL extraction (format: "... URL\n[원본]: /scores/code")
+  const originalPathMatch = card.back.match(/\[원본\]:\s*(\/scores\/[^\s\n]+)/);
+  const originalPath = originalPathMatch ? originalPathMatch[1] : null;
+
+  // For display: strip the [원본] line from displayed text
+  const displayText = card.back
+    .replace(/\n?\[원본\]:[^\n]*/g, '')
+    .trim();
+
+  const urlMatch = displayText.match(/https?:\/\/[^\s\n]+/);
+  const externalUrl = urlMatch ? urlMatch[0] : null;
+
+  // For score-case cards: show the answer block without extracting a generic URL
+  const mainText = isScoreCase
+    ? displayText.replace(/\n관련 가이드라인:[^\n]*/g, '').trim()
+    : displayText.replace(externalUrl ?? '', '').trim().replace(/—\s*$/, '').trim();
+
+  function openExternalUrl() {
+    if (externalUrl) {
+      Linking.openURL(externalUrl).catch(() => {
         // No-op: URL open failure is non-critical
       });
+    }
+  }
+
+  function goToOriginal() {
+    if (originalPath) {
+      router.push(originalPath as never);
     }
   }
 
   return (
     <View className="flex-1 justify-center">
       <Text className="text-fg-tertiary text-2xs font-bold tracking-widest uppercase mb-2">
-        핵심 키포인트
+        {isScoreCase ? '정답' : '핵심 키포인트'}
       </Text>
       <Text className="text-accent-600 text-xl font-extrabold tracking-tight leading-7 mb-4">
-        {displayText}
+        {mainText}
       </Text>
 
       <View className="h-px bg-bg-tertiary mb-4" />
 
       <Text className="text-fg-tertiary text-2xs font-bold tracking-widest uppercase mb-1">
-        학회 출처
+        {isScoreCase ? '계산기 출처' : '학회 출처'}
       </Text>
       <Text className="text-fg-primary text-sm font-semibold mb-1">
-        {card.refId} 진료지침
+        {isScoreCase ? card.refId.split('#')[0] : `${card.refId} 진료지침`}
       </Text>
 
-      {url ? (
+      {/* External guideline link for non-score-case cards */}
+      {!isScoreCase && externalUrl ? (
         <Pressable
-          onPress={openUrl}
+          onPress={openExternalUrl}
           className="mt-3 bg-brand-50 border border-brand-100 rounded-xl px-4 py-3 flex-row items-center active:opacity-80"
           accessibilityRole="link"
           accessibilityLabel="학회 원문 열기"
         >
           <Text className="text-brand-700 text-sm font-bold flex-1">
             학회 원문 보기
+          </Text>
+          <ExternalLink size={14} color="#0F7575" strokeWidth={2.4} />
+        </Pressable>
+      ) : null}
+
+      {/* EDU02: "원본 보기" link for score-case cards — navigates back to calculator */}
+      {isScoreCase && originalPath ? (
+        <Pressable
+          onPress={goToOriginal}
+          className="mt-3 bg-purple-50 border border-purple-200 rounded-xl px-4 py-3 flex-row items-center active:opacity-80"
+          accessibilityRole="link"
+          accessibilityLabel="원본 계산기 화면으로 이동"
+        >
+          <Calculator size={14} color="#7C3AED" strokeWidth={2.4} />
+          <Text className="text-purple-700 text-sm font-bold flex-1 ml-2">
+            원본 보기 →
+          </Text>
+        </Pressable>
+      ) : null}
+
+      {/* External guideline link for score-case cards (separate from calculator link) */}
+      {isScoreCase && externalUrl ? (
+        <Pressable
+          onPress={openExternalUrl}
+          className="mt-2 bg-brand-50 border border-brand-100 rounded-xl px-4 py-3 flex-row items-center active:opacity-80"
+          accessibilityRole="link"
+          accessibilityLabel="관련 가이드라인 열기"
+        >
+          <Text className="text-brand-700 text-sm font-bold flex-1">
+            관련 가이드라인 보기
           </Text>
           <ExternalLink size={14} color="#0F7575" strokeWidth={2.4} />
         </Pressable>
