@@ -4,7 +4,7 @@
  * A reusable star-shaped bookmark toggle.
  *
  * Props:
- *   targetType  – one of: 'card' | 'score' | 'calc' | 'insurance' | 'guideline' | 'note'
+ *   targetType  – one of: 'card' | 'score' | 'calc' | 'insurance' | 'guideline' | 'note' | 'checklist'
  *   targetId    – the content item's own ID
  *   titleSnapshot    – optional; cached for offline list rendering
  *   categorySnapshot – optional; cached for offline list rendering

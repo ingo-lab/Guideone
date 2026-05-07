@@ -36,7 +36,8 @@ export type BookmarkTargetType =
   | 'calc'
   | 'insurance'
   | 'guideline'
-  | 'note';
+  | 'note'
+  | 'checklist';
 
 export interface BookmarkV2Entry {
   /** UUID — unique per row */

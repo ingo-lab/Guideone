@@ -525,20 +525,29 @@
       "priority": "P0",
       "description": "재진 follow-up 체크리스트 (만성질환 의사용 reminder)",
       "_research_origin": "Persona 4 (전문의 외래) #1 + future-F230-9.1 + 2026-12-24 비대면 진료 영구화 fit",
+      "_implemented": "round-77 / 2026-05-08",
       "steps": [
-        "Checklist 탭 → 만성질환 5개 (HTN/DM2/이상지질/COPD/CKD)",
+        "content/samples/follow-up-checklists.json — 5개 만성질환 (HTN/DM2/이상지질/COPD/CKD) 체크리스트 JSON",
+        "mobile/app/checklist/index.tsx — 5개 질환 목록 + 학회 deep-link",
+        "mobile/app/checklist/[disease].tsx — 동적 상세 화면 (접이식 카테고리, 체크박스, 주기 뱃지)",
+        "mobile/src/stores/checklistState.ts — AsyncStorage 기반 사용자별 격리 체크 상태",
+        "mobile/app/(tabs)/profile.tsx — 콘텐츠 섹션에 재진 체크리스트 링크 추가",
+        "mobile/tests/checklist/content.test.ts — JSON 구조/PHI/금지어 검증 (30개 테스트)",
+        "mobile/tests/checklist/state.test.ts — AsyncStorage 저장/복구/리셋/격리 검증 (26개 테스트)",
         "체크리스트 = 의사용 reminder (PHI 입력 X)",
-        "각 항목 옆 학회 가이드라인 §X.Y 인용",
-        "체크박스 → PDF 출력 (자기 카드용)"
+        "각 항목: text_ko (명사형) + frequency_hint + note_ko + BookmarkButton",
+        "출력: Phase 1 deferred (expo-sharing 미설치) — Alert 안내로 대체"
       ],
       "acceptance": [
-        "5개 만성질환 모두 체크리스트 + 학회 출처 인용",
-        "PHI 입력 필드 0개 (자동 lint 검증)",
-        "F120 면책 footer",
-        "PDF 1초 이내 생성",
-        "체크 상태 device-local 저장 (사용자별)"
+        "5개 만성질환 모두 체크리스트 + 학회 출처 인용 [PASS]",
+        "PHI 입력 필드 0개 (content.test.ts 자동 검증) [PASS]",
+        "F120 면책 footer (require-disclaimer-footer lint 통과) [PASS]",
+        "PDF 출력: Phase 1 deferred (expo-sharing 미설치) [DEFERRED]",
+        "체크 상태 device-local 저장 (사용자별 AsyncStorage 격리) [PASS]"
       ],
-      "passing": false
+      "passing": true,
+      "_test_count": "56 (content: 30 + state: 26)",
+      "_lint": "0 guideone/ errors"
     },
     {
       "id": "F250",

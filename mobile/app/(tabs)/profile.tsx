@@ -8,6 +8,7 @@ import {
   BookOpen,
   Building2,
   ChevronRight,
+  ClipboardList,
   Download,
   FileText,
   Globe,
@@ -293,6 +294,12 @@ export default function ProfileScreen() {
               <View className={isTwoCol ? '' : 'mt-6 px-5'}>
                 <SectionLabel>콘텐츠</SectionLabel>
                 <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+                  <SettingRow
+                    icon={ClipboardList}
+                    label="재진 체크리스트"
+                    value="5개 만성질환"
+                    onPress={() => router.push('/checklist')}
+                  />
                   <SettingRow
                     icon={BookOpen}
                     label="전체 가이드라인 보기"
