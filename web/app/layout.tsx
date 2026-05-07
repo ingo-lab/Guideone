@@ -3,6 +3,9 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? 'https://guideone.vercel.app',
+  ),
   title: 'GuideOne — 한국 임상 가이드라인, 한 손에',
   description:
     '665개 임상 가이드라인 · 45개 계산기 · 138개 보험 정보. 의대생·전공의·임상의를 위한 통합 임상 도구 앱.',

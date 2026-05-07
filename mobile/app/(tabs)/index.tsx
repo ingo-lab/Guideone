@@ -25,6 +25,7 @@ import { useAuthStore } from '@/stores/auth';
 import { useNotificationsStore } from '@/stores/notifications';
 import { useSettingsStore } from '@/stores/settings';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
+import { GuestBanner } from '@/ui/molecules/GuestBanner';
 
 /**
  * Toss/배민 스타일 GuideOne Home
@@ -129,8 +130,9 @@ export default function HomeScreen() {
       : { bg: 'bg-bg-secondary', border: 'border-bg-tertiary', dot: 'bg-warning', text: 'text-fg-secondary', label: '확인 중…' };
 
   return (
-    <View className="flex-1 bg-bg-primary">
-      <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+    <View className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
+      <GuestBanner />
+      <SafeAreaView edges={['top']} className="bg-bg-primary dark:bg-bg-d-primary flex-1">
         <ResponsiveContainer>
         <ScrollView
           contentContainerClassName="pb-24"
@@ -168,30 +170,30 @@ export default function HomeScreen() {
 
           {/* Greeting */}
           <View className="px-5 pt-6 pb-2">
-            <Text className={`text-fg-primary ${headingClass} font-extrabold tracking-tight`}>
+            <Text className={`text-fg-primary dark:text-fg-d-primary ${headingClass} font-extrabold tracking-tight`}>
               안녕하세요, Darren님
             </Text>
-            <Text className="text-fg-secondary text-base mt-1.5">
+            <Text className="text-fg-secondary dark:text-fg-d-secondary text-base mt-1.5">
               {hello}
             </Text>
-            <Text className="text-fg-tertiary text-sm mt-0.5">{sub}</Text>
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-sm mt-0.5">{sub}</Text>
           </View>
 
           {/* Big search trigger — Link wrapper for max web compatibility */}
           <Link href="/search" asChild>
-            <Pressable className="mx-5 mt-5 bg-white border border-bg-tertiary rounded-2xl px-5 py-4 flex-row items-center active:bg-bg-secondary shadow-sm">
+            <Pressable className="mx-5 mt-5 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-5 py-4 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm">
               <Search size={22} color="#0F7575" strokeWidth={2.2} />
-              <Text className="text-fg-secondary text-base ml-3 flex-1">
+              <Text className="text-fg-secondary dark:text-fg-d-secondary text-base ml-3 flex-1">
                 어떤 환자를 보고 계세요?
               </Text>
-              <View className="w-px h-4 bg-bg-tertiary mx-3" />
+              <View className="w-px h-4 bg-bg-tertiary dark:bg-bg-d-tertiary mx-3" />
               <Mic size={20} color="#10B981" strokeWidth={2} />
             </Pressable>
           </Link>
 
           {/* Quick actions — tablet+: all 6 in one row; mobile: 3-per-row wrap */}
           <View className="mt-8 px-5">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
               빠른 진입
             </Text>
             <View
@@ -201,7 +203,7 @@ export default function HomeScreen() {
               {QUICK_ACTIONS.map((q) => (
                 <Link key={q.label} href={q.href as any} asChild>
                   <Pressable
-                    className="bg-white border border-bg-tertiary rounded-2xl py-3.5 px-2 items-center active:bg-bg-secondary shadow-sm"
+                    className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl py-3.5 px-2 items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
                     style={
                       isTablet || isWide
                         ? { flex: 1, minWidth: 0 }
@@ -209,8 +211,8 @@ export default function HomeScreen() {
                     }
                   >
                     <Text className="text-2xl mb-1">{q.emoji}</Text>
-                    <Text className="text-fg-primary text-xs font-bold" numberOfLines={1}>{q.label}</Text>
-                    <Text className="text-fg-tertiary text-2xs mt-0.5" numberOfLines={1}>{q.sub}</Text>
+                    <Text className="text-fg-primary dark:text-fg-d-primary text-xs font-bold" numberOfLines={1}>{q.label}</Text>
+                    <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5" numberOfLines={1}>{q.sub}</Text>
                   </Pressable>
                 </Link>
               ))}
@@ -220,13 +222,13 @@ export default function HomeScreen() {
           {/* Continuation card */}
           <View className="mt-8 px-5">
             <View className="flex-row items-baseline justify-between mb-3">
-              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase">
                 어제 보던 카드
               </Text>
-              <Text className="text-fg-tertiary text-2xs">3분 분량</Text>
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs">3분 분량</Text>
             </View>
             <Link href="/(tabs)/cards/card_stemi_initial_tx" asChild>
-              <Pressable className="bg-white border border-bg-tertiary rounded-2xl p-5 active:bg-bg-secondary shadow-sm">
+              <Pressable className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl p-5 active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm">
               <View className="flex-row items-center mb-3">
                 <View className="bg-rec-classI/10 px-2 py-1 rounded-md flex-row items-center">
                   <View className="w-1.5 h-1.5 rounded-full bg-rec-classI mr-1.5" />
@@ -234,24 +236,24 @@ export default function HomeScreen() {
                     CLASS I · 권고
                   </Text>
                 </View>
-                <Text className="text-fg-tertiary text-xs ml-2">대한심장학회 2024</Text>
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs ml-2">대한심장학회 2024</Text>
               </View>
 
-              <Text className="text-fg-primary text-xl font-bold leading-7">
+              <Text className="text-fg-primary dark:text-fg-d-primary text-xl font-bold leading-7">
                 STEMI 응급실 도착 즉시 처치
               </Text>
-              <Text className="text-fg-secondary text-sm mt-2 leading-5">
+              <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-2 leading-5">
                 Aspirin 162-325 mg · P2Y12 inhibitor · Anticoagulation · 통증 조절
               </Text>
 
-              <View className="h-px bg-bg-tertiary my-4" />
+              <View className="h-px bg-bg-tertiary dark:bg-bg-d-tertiary my-4" />
 
               <View className="flex-row items-center">
                 <Clock size={14} color="#8B95A1" strokeWidth={2} />
-                <Text className="text-fg-tertiary text-xs ml-1.5">검수 2026-04-15</Text>
-                <Text className="text-fg-tertiary text-xs mx-2">·</Text>
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs ml-1.5">검수 2026-04-15</Text>
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mx-2">·</Text>
                 <Eye size={14} color="#8B95A1" strokeWidth={2} />
-                <Text className="text-fg-tertiary text-xs ml-1.5">142명이 봤어요</Text>
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs ml-1.5">142명이 봤어요</Text>
                 <View className="flex-1" />
                 <View className="bg-accent-50 px-2.5 py-1 rounded-full flex-row items-center">
                   <Text className="text-accent-700 text-xs font-extrabold">이어보기</Text>
@@ -272,7 +274,7 @@ export default function HomeScreen() {
               <View className="flex-row items-center justify-between mb-3">
                 <View className="flex-row items-center">
                   <Calculator size={14} color="#7A8497" strokeWidth={2} />
-                  <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
                     임상 계산기
                   </Text>
                 </View>
@@ -296,16 +298,16 @@ export default function HomeScreen() {
                     onPress={() => router.push(`/calc/${c.code}`)}
                     accessibilityRole="button"
                     accessibilityLabel={`${c.label} 계산기, ${c.sub}`}
-                    className="flex-1 bg-white border border-bg-tertiary rounded-2xl p-4 active:bg-bg-secondary shadow-sm"
+                    className="flex-1 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl p-4 active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
                   >
                     <View className="flex-row items-center justify-between mb-2">
                       <Text className="text-2xl">{c.emoji}</Text>
                       <c.Icon size={14} color="#8B95A1" strokeWidth={2.2} />
                     </View>
-                    <Text className="text-fg-primary text-base font-extrabold tracking-tight">
+                    <Text className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold tracking-tight">
                       {c.label}
                     </Text>
-                    <Text className="text-fg-tertiary text-2xs mt-0.5" numberOfLines={1}>
+                    <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5" numberOfLines={1}>
                       {c.sub}
                     </Text>
                   </Pressable>
@@ -318,7 +320,7 @@ export default function HomeScreen() {
               <View className="flex-row items-center justify-between mb-3">
                 <View className="flex-row items-center">
                   <Sparkles size={14} color="#7A8497" strokeWidth={2} />
-                  <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
                     이번 주 인턴이 많이 본
                   </Text>
                 </View>
@@ -327,28 +329,28 @@ export default function HomeScreen() {
                 </Pressable>
               </View>
 
-              <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+              <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
                 {PEER_TRENDING.map((item, i) => (
                   <Pressable
                     key={item.rank}
-                    className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary ${
-                      i < PEER_TRENDING.length - 1 ? 'border-b border-bg-tertiary' : ''
+                    className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated ${
+                      i < PEER_TRENDING.length - 1 ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''
                     }`}
                   >
                     <Text className="text-accent-600 text-base font-extrabold w-7">
                       {item.rank}
                     </Text>
                     <View className="flex-1 mr-2">
-                      <Text className="text-fg-primary text-base font-semibold" numberOfLines={1}>
+                      <Text className="text-fg-primary dark:text-fg-d-primary text-base font-semibold" numberOfLines={1}>
                         {item.title}
                       </Text>
-                      <Text className="text-fg-tertiary text-2xs mt-0.5">
+                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5">
                         {item.society} · {item.tag}
                       </Text>
                     </View>
                     <View className="flex-row items-center">
                       <Eye size={12} color="#8B95A1" strokeWidth={2} />
-                      <Text className="text-fg-tertiary text-xs ml-1 tabular-nums">
+                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs ml-1 tabular-nums">
                         {item.count}
                       </Text>
                     </View>
@@ -399,8 +401,8 @@ export default function HomeScreen() {
       </SafeAreaView>
 
       {/* Sticky disclaimer (F120) */}
-      <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
-        <Text className="text-fg-tertiary text-2xs text-center leading-4">
+      <View className="absolute bottom-0 left-0 right-0 bg-white/95 dark:bg-bg-d-secondary/95 border-t border-bg-tertiary dark:border-bg-d-tertiary px-5 pt-2.5 pb-3">
+        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs text-center leading-4">
           교육·참고용 · 진료 판단은 의료진의 책임입니다
         </Text>
       </View>

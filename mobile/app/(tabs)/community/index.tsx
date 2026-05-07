@@ -48,6 +48,7 @@ import { useUserPostsStore, type UserPost } from '@/stores/userPosts';
 import { EmptyState } from '@/ui/atoms/EmptyState';
 import { HashtagText } from '@/ui/atoms/HashtagText';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
+import { GuestBanner } from '@/ui/molecules/GuestBanner';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 import { ReactionBar } from '@/ui/molecules/ReactionBar';
 import { StoryCarousel } from '@/ui/molecules/StoryCarousel';
@@ -233,6 +234,7 @@ export default function CommunityScreen() {
   return (
     <View className="flex-1 bg-bg-primary">
       <Stack.Screen options={{ headerShown: false }} />
+      <GuestBanner />
       <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
         <ResponsiveContainer>
         <ScrollView contentContainerStyle={{ paddingBottom: 96 }} showsVerticalScrollIndicator={false}>

@@ -1,0 +1,36 @@
+# GuideOne — Cloudflare Pages 캐시 및 보안 헤더
+#
+# 형식:
+#   /path/pattern
+#     Header-Name: value
+#
+# 참고: 이 파일은 소스 참조용.
+# 빌드 스크립트(scripts/build-cloudflare.sh)가 dist/_headers 에 이 내용을 복사함.
+
+# Expo static 에셋 — 콘텐츠 해시 파일명이므로 1년 immutable 캐시
+/_expo/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Next.js static 에셋 — 역시 해시 파일명
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 아이콘/폰트 등 (루트 assets)
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=3600
+
+# HTML — 항상 최신 버전 확인
+/*.html
+  Cache-Control: no-cache
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# 루트 HTML (Expo SPA entry)
+/
+  Cache-Control: no-cache
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

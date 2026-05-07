@@ -16,6 +16,7 @@ import { Platform, useWindowDimensions } from 'react-native';
 import { HapticTab } from '@/components/haptic-tab';
 import { t } from '@/i18n/strings';
 import { useAuthStore } from '@/stores/auth';
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useSettingsStore } from '@/stores/settings';
 
 const LABELS_KO = {
@@ -46,25 +47,35 @@ export default function TabLayout() {
   const isStudent = segment === 'student';
   const lang = useSettingsStore((s) => s.lang);
   const L = lang === 'en' ? LABELS_EN : LABELS_KO;
+  const colorScheme = useColorScheme();
+  const themePref = useSettingsStore((s) => s.theme);
+  const isDark =
+    themePref === 'dark' ? true : themePref === 'light' ? false : colorScheme === 'dark';
 
   // Web tablet/wide: use a left rail instead of bottom bar.
   // Native iOS/Android: always keep bottom bar regardless of screen width.
   const { width } = useWindowDimensions();
   const isWebWide = Platform.OS === 'web' && width >= 768;
 
+  // Dark mode tab bar colors
+  const tabBg = isDark ? '#151B28' : '#FFFFFF';
+  const tabBorder = isDark ? '#1F2735' : '#E5E8EB';
+  const activeColor = isDark ? '#34D399' : '#059669'; // accent-300 in dark, accent-600 in light
+  const inactiveColor = isDark ? '#7A8497' : '#8B95A1'; // fg-d-tertiary in dark
+
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: '#059669', // accent-600
-        tabBarInactiveTintColor: '#8B95A1', // fg-tertiary
+        tabBarActiveTintColor: activeColor,
+        tabBarInactiveTintColor: inactiveColor,
         headerShown: false,
         tabBarButton: HapticTab,
         // On web wide: render as a left sidebar rail
         tabBarPosition: isWebWide ? 'left' : 'bottom',
         tabBarStyle: isWebWide
           ? {
-              backgroundColor: '#FFFFFF',
-              borderRightColor: '#E5E8EB',
+              backgroundColor: tabBg,
+              borderRightColor: tabBorder,
               borderRightWidth: 1,
               elevation: 0,
               width: 220,
@@ -75,8 +86,8 @@ export default function TabLayout() {
               height: '100%' as any,
             }
           : {
-              backgroundColor: '#FFFFFF',
-              borderTopColor: '#E5E8EB',
+              backgroundColor: tabBg,
+              borderTopColor: tabBorder,
               borderTopWidth: 1,
               elevation: 0,
               height: 64,

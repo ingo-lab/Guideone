@@ -266,9 +266,10 @@ interface Step1Props {
   consent: { disclaimer: boolean; privacy: boolean; terms: boolean };
   onToggle: (key: 'disclaimer' | 'privacy' | 'terms') => void;
   onNext: () => void;
+  onGuestMode: () => void;
 }
 
-function Step1Disclaimer({ lang, onToggleLang, consent, onToggle, onNext }: Step1Props) {
+function Step1Disclaimer({ lang, onToggleLang, consent, onToggle, onNext, onGuestMode }: Step1Props) {
   const allChecked = consent.disclaimer && consent.privacy && consent.terms;
 
   const t = {
@@ -301,6 +302,7 @@ function Step1Disclaimer({ lang, onToggleLang, consent, onToggle, onNext }: Step
     privacyLabel: 'Privacy Policy',
     termsLabel: 'Terms of Service',
     ctaButton: lang === 'ko' ? '동의하고 시작' : 'Agree and start',
+    guestButton: lang === 'ko' ? '먼저 둘러보기' : 'Browse first',
     langToggleLabel: lang === 'ko' ? 'Switch to English' : '한국어로 보기',
   };
 
@@ -391,8 +393,9 @@ function Step1Disclaimer({ lang, onToggleLang, consent, onToggle, onNext }: Step
         </View>
       </ScrollView>
 
-      {/* Sticky CTA */}
-      <View className="absolute bottom-12 left-0 right-0 px-5">
+      {/* Sticky CTA — pushed up enough for DisclaimerFooter (≈32 px) +
+          the guest link row (≈40 px) + margin (≈8 px) = ~80 px from bottom */}
+      <View className="absolute bottom-20 left-0 right-0 px-5">
         <Pressable
           onPress={allChecked ? onNext : undefined}
           disabled={!allChecked}
@@ -410,6 +413,21 @@ function Step1Disclaimer({ lang, onToggleLang, consent, onToggle, onNext }: Step
           >
             {t.ctaButton}
           </Text>
+        </Pressable>
+
+        {/* Guest mode shortcut — below primary CTA, above DisclaimerFooter */}
+        <Pressable
+          onPress={onGuestMode}
+          className="mt-3 py-2 items-center active:opacity-60"
+          accessibilityRole="button"
+          accessibilityLabel={t.guestButton}
+          accessibilityHint={
+            lang === 'ko'
+              ? '가입 없이 계산기와 가이드라인을 먼저 체험합니다'
+              : 'Try calculators and guidelines without signing up'
+          }
+        >
+          <Text className="text-slate-500 text-sm underline">{t.guestButton}</Text>
         </Pressable>
       </View>
     </>
@@ -592,6 +610,7 @@ export default function OnboardingScreen() {
   const router = useRouter();
   const onboardedAt = useOnboardingStore((s) => s.onboardedAt);
   const markOnboarded = useOnboardingStore((s) => s.markOnboarded);
+  const enterGuestMode = useOnboardingStore((s) => s.enterGuestMode);
   const signInMock = useAuthStore((s) => s.signInMock);
   const persistLang = useSettingsStore((s) => s.setLang);
 
@@ -610,15 +629,24 @@ export default function OnboardingScreen() {
   const [selectedSegment, setSelectedSegment] = useState<Segment | null>(null);
 
   // Re-onboarding guard — if the user lands on /onboarding via direct URL
-  // after completion, bounce them to (tabs) instead of letting them re-consent.
+  // after completion (or while already in guest mode), bounce to (tabs).
+  // Guest users who tap "가입하기" from GuestBanner arrive here intentionally;
+  // exitGuestMode is called by the banner before navigating, so isGuest will
+  // be false by the time this effect sees it.
+  const isGuest = useOnboardingStore((s) => s.isGuest);
   useEffect(() => {
-    if (onboardedAt) {
+    if (onboardedAt || isGuest) {
       router.replace('/(tabs)');
     }
-  }, [onboardedAt, router]);
+  }, [onboardedAt, isGuest, router]);
 
   function toggleConsent(key: 'disclaimer' | 'privacy' | 'terms') {
     setConsent((prev) => ({ ...prev, [key]: !prev[key] }));
+  }
+
+  function handleGuestMode() {
+    enterGuestMode();
+    router.replace('/(tabs)');
   }
 
   function handleStep1Next() {
@@ -662,6 +690,7 @@ export default function OnboardingScreen() {
             consent={consent}
             onToggle={toggleConsent}
             onNext={handleStep1Next}
+            onGuestMode={handleGuestMode}
           />
         )}
         {step === 2 && (

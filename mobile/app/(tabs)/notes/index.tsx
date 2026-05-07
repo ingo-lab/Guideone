@@ -11,11 +11,13 @@ import { useMemo } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useGuestGuard } from '@/lib/useGuestGuard';
 import { useResponsive } from '@/lib/useResponsive';
 import { newCaseNoteId, useCaseNotesStore, type CaseNote } from '@/stores/caseNotes';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { EmptyState } from '@/ui/atoms/EmptyState';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
+import { GuestBanner } from '@/ui/molecules/GuestBanner';
 
 /**
  * /notes — 환자 케이스 메모/필기 list screen.
@@ -54,8 +56,10 @@ export default function NotesIndexScreen() {
     [byId],
   );
   const { isTablet, isWide, columns } = useResponsive();
+  const { guardWrite } = useGuestGuard();
 
   function createBlank() {
+    if (guardWrite('메모 저장')) return;
     const id = newCaseNoteId();
     upsert({
       id,
@@ -68,6 +72,7 @@ export default function NotesIndexScreen() {
 
   return (
     <View className="flex-1 bg-bg-primary">
+      <GuestBanner />
       <Stack.Screen options={{ headerShown: false }} />
       <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
         <ResponsiveContainer>
@@ -140,6 +145,7 @@ export default function NotesIndexScreen() {
                 sampleAction={{
                   label: '샘플 메모 보기',
                   onPress: () => {
+                    if (guardWrite('메모 저장')) return;
                     const id = newCaseNoteId();
                     upsert({
                       id,

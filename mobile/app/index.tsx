@@ -23,16 +23,19 @@ import { useOnboardingStore } from '@/stores/onboarding';
  * timing varies by platform).
  */
 
-function readOnboardedAtSync(): string | null {
-  if (Platform.OS !== 'web') return null;
-  if (typeof window === 'undefined' || !window.localStorage) return null;
+function readOnboardingStateSync(): { onboardedAt: string | null; isGuest: boolean } {
+  if (Platform.OS !== 'web') return { onboardedAt: null, isGuest: false };
+  if (typeof window === 'undefined' || !window.localStorage) return { onboardedAt: null, isGuest: false };
   try {
     const raw = window.localStorage.getItem('go.onboarding');
-    if (!raw) return null;
+    if (!raw) return { onboardedAt: null, isGuest: false };
     const parsed = JSON.parse(raw);
-    return parsed?.state?.onboardedAt ?? null;
+    return {
+      onboardedAt: parsed?.state?.onboardedAt ?? null,
+      isGuest: parsed?.state?.isGuest ?? false,
+    };
   } catch {
-    return null;
+    return { onboardedAt: null, isGuest: false };
   }
 }
 
@@ -68,6 +71,7 @@ function NativeIndex() {
   const hasHydrated = useOnboardingStore((s) => s._hasHydrated);
   const setHasHydrated = useOnboardingStore((s) => s.setHasHydrated);
   const onboardedAt = useOnboardingStore((s) => s.onboardedAt);
+  const isGuest = useOnboardingStore((s) => s.isGuest);
   const [forceReady, setForceReady] = useState(false);
 
   useEffect(() => {
@@ -82,9 +86,10 @@ function NativeIndex() {
 
   useEffect(() => {
     if (hasHydrated || forceReady) {
-      router.replace(onboardedAt ? '/(tabs)' : '/onboarding');
+      // Allow access if fully onboarded OR in guest mode
+      router.replace(onboardedAt || isGuest ? '/(tabs)' : '/onboarding');
     }
-  }, [hasHydrated, forceReady, onboardedAt, router]);
+  }, [hasHydrated, forceReady, onboardedAt, isGuest, router]);
 
   return <Splash />;
 }
@@ -95,8 +100,9 @@ function WebIndex() {
   useEffect(() => {
     // Run on next tick to guarantee the navigation state is fully mounted.
     const t = setTimeout(() => {
-      const onboardedAt = readOnboardedAtSync();
-      const target = onboardedAt ? '/(tabs)' : '/onboarding';
+      const { onboardedAt, isGuest } = readOnboardingStateSync();
+      // Allow access if fully onboarded OR in guest mode
+      const target = onboardedAt || isGuest ? '/(tabs)' : '/onboarding';
       // Round 38: static export — group routes ('(tabs)') 가 router.replace
       // 로 안 잡히는 경우가 있어 web 에선 hard nav 로 fallback. 다른 화면들의
       // 내부 nav 는 expo-router 가 잘 처리.
@@ -105,7 +111,7 @@ function WebIndex() {
       } catch {}
       setTimeout(() => {
         if (window.location.pathname === '/' && typeof window !== 'undefined') {
-          window.location.replace(onboardedAt ? '/(tabs)/' : '/onboarding');
+          window.location.replace(onboardedAt || isGuest ? '/(tabs)/' : '/onboarding');
         }
       }, 80);
     }, 0);

@@ -273,8 +273,8 @@ export default function GuidelinesTab() {
     : 'text-2xl';
 
   return (
-    <View className="flex-1 bg-bg-primary">
-      <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
+    <View className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
+      <SafeAreaView edges={['top']} className="bg-bg-primary dark:bg-bg-d-primary flex-1">
         <ResponsiveContainer>
         <ScrollView contentContainerClassName="pb-24" showsVerticalScrollIndicator={false}>
           {/* Compact breadcrumb header — Round 28: hero 제거, 공간 절약 */}
@@ -283,14 +283,14 @@ export default function GuidelinesTab() {
               <Text className="text-brand-700 text-2xs font-extrabold tracking-widest uppercase">
                 {t.eyebrow}
               </Text>
-              <Text className="text-fg-tertiary text-2xs mx-1.5">›</Text>
-              <Text className="text-fg-secondary text-2xs font-bold">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mx-1.5">›</Text>
+              <Text className="text-fg-secondary dark:text-fg-d-secondary text-2xs font-bold">
                 {REGIONS.find((r) => r.key === activeRegion)?.labelKo ?? '전체'}
               </Text>
               {activeSpecialty !== 'all' ? (
                 <>
-                  <Text className="text-fg-tertiary text-2xs mx-1.5">›</Text>
-                  <Text className="text-fg-secondary text-2xs font-bold">
+                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mx-1.5">›</Text>
+                  <Text className="text-fg-secondary dark:text-fg-d-secondary text-2xs font-bold">
                     {SPECIALTIES.find((s) => s.key === activeSpecialty)?.labelKo ?? activeSpecialty}
                   </Text>
                 </>
@@ -313,7 +313,7 @@ export default function GuidelinesTab() {
 
           {/* Round 39: 최신만 / 아카이브 포함 toggle */}
           <View className="px-5 pt-2 flex-row items-center">
-            <View className="flex-row bg-bg-secondary rounded-full p-0.5 border border-bg-tertiary">
+            <View className="flex-row bg-bg-secondary dark:bg-bg-d-secondary rounded-full p-0.5 border border-bg-tertiary dark:border-bg-d-tertiary">
               {[
                 { key: false, ko: '최신만', en: 'Latest only' },
                 { key: true, ko: '아카이브 포함', en: 'Include archive' },
@@ -326,7 +326,7 @@ export default function GuidelinesTab() {
                     accessibilityRole="tab"
                     accessibilityState={{ selected: isActive }}
                     className={`px-3 py-1 rounded-full flex-row items-center active:opacity-80 ${
-                      isActive ? 'bg-white' : ''
+                      isActive ? 'bg-white dark:bg-bg-d-elevated' : ''
                     }`}
                   >
                     {opt.key ? (
@@ -338,7 +338,7 @@ export default function GuidelinesTab() {
                     ) : null}
                     <Text
                       className={`text-2xs font-extrabold ${opt.key ? 'ml-1' : ''} ${
-                        isActive ? 'text-brand-700' : 'text-fg-tertiary'
+                        isActive ? 'text-brand-700' : 'text-fg-tertiary dark:text-fg-d-tertiary'
                       }`}
                     >
                       {isEn ? opt.en : opt.ko}
@@ -368,20 +368,20 @@ export default function GuidelinesTab() {
                   accessibilityRole="tab"
                   accessibilityState={{ selected: isActive }}
                   className={`px-3.5 py-1.5 rounded-full flex-row items-center active:opacity-80 ${
-                    isActive ? 'bg-accent-600' : 'bg-white border border-bg-tertiary'
+                    isActive ? 'bg-accent-600' : 'bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary'
                   }`}
                 >
                   <Text className="text-base mr-1">{r.emoji}</Text>
                   <Text
                     className={`text-xs font-extrabold ${
-                      isActive ? 'text-white' : 'text-fg-secondary'
+                      isActive ? 'text-white' : 'text-fg-secondary dark:text-fg-d-secondary'
                     }`}
                   >
                     {isEn ? r.labelEn : r.labelKo}
                   </Text>
                   <Text
                     className={`text-2xs font-bold ml-1.5 tabular-nums ${
-                      isActive ? 'text-white/80' : 'text-fg-tertiary'
+                      isActive ? 'text-white/80' : 'text-fg-tertiary dark:text-fg-d-tertiary'
                     }`}
                   >
                     {count}
@@ -405,15 +405,15 @@ export default function GuidelinesTab() {
           {guidelinesQ.isLoading ? (
             <View className="items-center pt-12">
               <ActivityIndicator color="#10B981" />
-              <Text className="text-fg-tertiary text-xs mt-3">{t.loading}</Text>
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-3">{t.loading}</Text>
             </View>
           ) : null}
 
           {/* Error */}
           {guidelinesQ.isError ? (
             <View className="items-center pt-12 px-8">
-              <Text className="text-fg-primary text-base font-extrabold">{t.errorTitle}</Text>
-              <Text className="text-fg-secondary text-sm mt-2 text-center leading-5">
+              <Text className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold">{t.errorTitle}</Text>
+              <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-2 text-center leading-5">
                 {t.errorBody}
               </Text>
               <Pressable
@@ -428,8 +428,8 @@ export default function GuidelinesTab() {
           {/* Empty */}
           {guidelinesQ.data && filtered.length === 0 ? (
             <View className="items-center pt-12 px-8">
-              <Text className="text-fg-primary text-base font-extrabold">{t.emptyTitle}</Text>
-              <Text className="text-fg-secondary text-sm mt-2 text-center leading-5">
+              <Text className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold">{t.emptyTitle}</Text>
+              <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-2 text-center leading-5">
                 {t.emptyBody}
               </Text>
             </View>
@@ -444,8 +444,8 @@ export default function GuidelinesTab() {
                   <Text className="text-accent-700 text-2xs font-extrabold tracking-widest uppercase">
                     내 분과
                   </Text>
-                  <Text className="text-fg-tertiary text-2xs ml-2">·</Text>
-                  <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">
+                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs ml-2">·</Text>
+                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs ml-2 tabular-nums">
                     {myGuidelines.length}
                     {t.countSuffix}
                   </Text>
@@ -493,16 +493,16 @@ export default function GuidelinesTab() {
                   >
                     <View className="flex-row items-center mb-3">
                       <spec.Icon size={14} color="#8B95A1" strokeWidth={2.2} />
-                      <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
                         {specialtyLabelOf(spec)}
                       </Text>
-                      <Text className="text-fg-tertiary text-2xs ml-2">·</Text>
-                      <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">
+                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs ml-2">·</Text>
+                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs ml-2 tabular-nums">
                         {list.length}
                         {t.countSuffix}
                       </Text>
                     </View>
-                    <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                    <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
                       {list.map((g, i) => renderRow(g, i === list.length - 1))}
                     </View>
                   </View>
@@ -521,7 +521,7 @@ export default function GuidelinesTab() {
                       <View
                         key={colIdx}
                         style={{ flex: 1 }}
-                        className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm"
+                        className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm"
                       >
                         {colItems.map((g, i) => renderRow(g, i === colItems.length - 1))}
                       </View>
@@ -529,7 +529,7 @@ export default function GuidelinesTab() {
                   })}
                 </View>
               ) : (
-                <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
                   {sortedFiltered.map((g, i) => renderRow(g, i === sortedFiltered.length - 1))}
                 </View>
               )}
@@ -541,8 +541,8 @@ export default function GuidelinesTab() {
       </SafeAreaView>
 
       {/* Sticky disclaimer */}
-      <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
-        <Text className="text-fg-tertiary text-2xs text-center leading-4">{t.disclaimer}</Text>
+      <View className="absolute bottom-0 left-0 right-0 bg-white/95 dark:bg-bg-d-secondary/95 border-t border-bg-tertiary dark:border-bg-d-tertiary px-5 pt-2.5 pb-3">
+        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs text-center leading-4">{t.disclaimer}</Text>
       </View>
     </View>
   );

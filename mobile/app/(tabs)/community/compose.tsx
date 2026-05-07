@@ -45,6 +45,7 @@ import {
   SEGMENT_LABELS,
   type CommunityNote,
 } from '@/data/communityNotes';
+import { useGuestGuard } from '@/lib/useGuestGuard';
 import { looksLikePhi } from '@/stores/caseNotes';
 import { useAuthStore } from '@/stores/auth';
 import { extractHashtags } from '@/lib/hashtags';
@@ -66,6 +67,7 @@ export default function ComposeScreen() {
   const userHospital = useAuthStore((s) => s.user?.hospital);
   const userSpecialty = useAuthStore((s) => s.user?.specialty);
   const upsertPost = useUserPostsStore((s) => s.upsertPost);
+  const { guardWrite } = useGuestGuard();
 
   const [body, setBody] = useState('');
   const [title, setTitle] = useState('');
@@ -144,6 +146,7 @@ export default function ComposeScreen() {
 
   function submit() {
     if (!canSubmit) return;
+    if (guardWrite('커뮤니티 글쓰기')) return;
     const hashtags = extractHashtags(body.trim());
     const post: UserPost = {
       _userPost: true,

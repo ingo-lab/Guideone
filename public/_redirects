@@ -1,0 +1,13 @@
+# GuideOne — Cloudflare Pages redirect/rewrite rules
+#
+# 형식: [source]  [destination]  [status]
+# 우선순위: 위에서 아래 순서로 적용됨.
+#
+# 참고: 이 파일은 소스 참조용.
+# 빌드 스크립트(scripts/build-cloudflare.sh)가 dist/_redirects 에 이 내용을 복사함.
+
+# landing sub-path 서빙 — Next.js 정적 export
+/landing/*     /landing/:splat  200
+
+# SPA fallback — 실제 파일이 없는 모든 경로를 index.html 로 라우팅
+/*             /index.html      200
