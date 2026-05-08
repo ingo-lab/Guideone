@@ -47,3 +47,5 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=guideone --commit-dirty=true
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          wranglerVersion: '4.88.0'
+          packageManager: npm
