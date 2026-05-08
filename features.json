@@ -1,8 +1,9 @@
 {
-  "_comment": "GuideOne v1.0 features. PRD v0 의 user stories → 검증 가능한 단위로 분해. 2026-05-08 5개 리서치 리포트 (clinical/edu/persona/future/structure) 종합 후 Sprint 0 features 추가.",
-  "_version": "v1",
+  "_comment": "GuideOne v1.0 features. 2026-05-08 8 리서치 리포트 (5 Sprint-0 + 3 Sprint-2: handoff/hospital_modes/paging) 종합 후 Sprint 0-2 features 추가.",
+  "_version": "v2",
   "_last_updated": "2026-05-08",
-  "_sprint_0_focus": "F210, F230, F250, F340, F350, EDU01 — 시험 직후 (2026-05-09 ~ 2026-06-08) 6주 sprint. 모든 feature 는 docs/research/ROADMAP_2026.md 의 통합 우선순위 기반.",
+  "_sprint_0_focus": "F210, F230, F250, F340, F350, EDU01 — 시험 직후 (2026-05-09 ~ 2026-06-08) 6주 sprint.",
+  "_sprint_2_focus": "HM01-03 + PG01 + HO01 — 2026-06-15 ~ 2026-07-15 (4주 sprint 2A). docs/research/SPRINT_2_PLAN.md 기반.",
 
   "features": [
     {
@@ -710,6 +711,126 @@
         "drug interaction p95 < 300ms",
         "F120 면책 footer + 'recommendationKo: never' 적용 (계산값만)",
         "한국 보험급여 표기 (HIRA OpenAPI)"
+      ],
+      "passing": false
+    },
+    {
+      "id": "HM01",
+      "category": "auth",
+      "phase": "Sprint-2A",
+      "priority": "P0",
+      "description": "License verification 3-tier (visitor / student / physician)",
+      "_research_origin": "HOSPITAL_MODES-#1 priority — 모든 sprint-2 feature 의 게이트. 메디스태프 (54k 의사) 검증된 모델",
+      "steps": [
+        "Tier visitor (default) — 검증 X",
+        "Tier student — .ac.kr 이메일 + 학번 + 학교 입력",
+        "Tier physician — KMA 면허신고증 사진 업로드 → 24h 수동 admin 검수",
+        "검증 데이터 30일 후 자동 삭제 (PIPA 준수)",
+        "license tier 별로 권한 게이팅"
+      ],
+      "acceptance": [
+        "비로그인은 자동 visitor",
+        ".ac.kr 가입 → 1주 student tier 임시 (학번 검증 후 영구)",
+        "면허증 업로드 → 24h SLA 메일 알림",
+        "검증 실패 시 visitor 강등 + 사유 안내",
+        "검증 데이터 30일 후 자동 삭제 (audit log 검증)",
+        "F120 footer + 검증 가이드 (의료법 19조 + PIPA 23조 안내)"
+      ],
+      "passing": false
+    },
+    {
+      "id": "HM02",
+      "category": "hospital",
+      "phase": "Sprint-2A",
+      "priority": "P0",
+      "description": "Hospital config variables (stemi_target_min, sepsis_bundle_h 등)",
+      "_research_origin": "HOSPITAL_MODES — 같은 카드, 다른 timer. I/E 3.5 (가장 쉬운 big win)",
+      "steps": [
+        "content/samples/hospital-configs.json 작성 (Big5 + default)",
+        "useHospitalConfig() hook — 카드에 변수 주입",
+        "사용자 설정에서 hospital 선택 → 카드 timer 동적 변경",
+        "STEMI D2B / sepsis bundle / AMI door-to-drug 변수화"
+      ],
+      "acceptance": [
+        "5개 Big5 (AMC/SNUH/SMC/Severance/CMC Seoul) + default = 6개 config",
+        "STEMI 카드 D2B 타겟이 hospital 별 다르게 표시",
+        "Sepsis bundle 1h vs 3h 카드 차별",
+        "Hospital 미선택 = default 사용",
+        "Config 변경 시 카드 즉시 재렌더 (앱 재시작 X)"
+      ],
+      "passing": false
+    },
+    {
+      "id": "HM03",
+      "category": "hospital",
+      "phase": "Sprint-2A",
+      "priority": "P0",
+      "description": "Department mode presets (9 modes — ER/IM/Sx/Peds/Anesth/Psych/FM/Intern/Student)",
+      "_research_origin": "HOSPITAL_MODES — 카드 ranking + quick actions + notif profile 분과별",
+      "steps": [
+        "mobile/src/data/departmentPresets.ts 작성",
+        "user.segment + user.department → 자동 preset",
+        "홈 '빠른 진입' 6개 카드가 dept 별 다름",
+        "알림 priority 가 dept 별 다름"
+      ],
+      "acceptance": [
+        "9개 dept 모두 카드 ranking 다름",
+        "ER dept → 응급 카드 (STEMI/sepsis/anaphylaxis) 상위 노출",
+        "Student mode → KMLE + 학습 콘텐츠 우선",
+        "Department 변경 시 즉시 반영"
+      ],
+      "passing": false
+    },
+    {
+      "id": "PG01",
+      "category": "paging",
+      "phase": "Sprint-2A",
+      "priority": "P0",
+      "description": "Urgency 4-tier + 1-tap acknowledge",
+      "_research_origin": "PAGING_CALL #1 (I/E 3.0) — 카톡 졸업 동기. NCBI 2025 paging-escalation 가이드 기반",
+      "steps": [
+        "Round-69 workspace E2E channel 위에 message.kind = 'page' | 'ack' discriminator 추가",
+        "STAT / 긴급 / 콜부탁 / FYI 4-tier urgency selector",
+        "STAT/긴급 = push notification + 진동 + 5분 escalation",
+        "'처리 중 (ETA 5min)' 1-tap ack 버튼 — read receipt 대체",
+        "확인 / 처리 중 / 거절(사유) 3 ack states",
+        "Audit log immutable (paging_audit append-only)",
+        "5중 SaMD 가드 (DisclaimerGate / banner / code-blue 모달 / ToS § / 권고 X)"
+      ],
+      "acceptance": [
+        "5초 안에 ack 가능 (1-tap)",
+        "5분 미응답 시 escalation (다음 on-call 자동)",
+        "DisclaimerGate 모달 (page 시작 시 1회)",
+        "F120 footer 영구 표시",
+        "Code-blue 키워드 자동 모달 ('119/원내 코드 우선')",
+        "Round-69 round-49 PHI redaction 적용 (page 본문)",
+        "verified physician 만 page 가능 (HM01 의존)"
+      ],
+      "passing": false
+    },
+    {
+      "id": "HO01",
+      "category": "handoff",
+      "phase": "Sprint-2A",
+      "priority": "P0",
+      "description": "진료의뢰서 PDF Wizard (별지 제4호 양식)",
+      "_research_origin": "HANDOFF_TRANSFER #2 — 의료법 21조의2 (2025-06-21 시행) 정조준. 별지 제4호 = 공공자료 (가장 안전)",
+      "steps": [
+        "별지 제4호 요양급여의뢰서 PDF 템플릿 (의료법 시행규칙)",
+        "mobile/app/handoff/pdf-wizard.tsx — 입력 폼",
+        "필드: 환자정보 (마스킹) / 의뢰사유 / 동반자료 / 의뢰의 / 수신기관",
+        "Claude Sonnet AI 보조 — 의뢰사유 정리 (입력 → 깔끔 문장)",
+        "expo-print PDF 클라이언트 device only (서버 저장 0건)",
+        "AirPrint / Android Print Framework 인쇄"
+      ],
+      "acceptance": [
+        "입력 시간 < 5분 (기존 15분의 1/3)",
+        "PHI 입력 자동 익명화 권고 (이름 마스킹 옵션)",
+        "서버 저장 0건 (audit: server PHI count = 0)",
+        "별지 제4호 양식 정확 일치 (visual diff test)",
+        "PDF 생성 1초 이내",
+        "F120 + '응급은 21조의2 즉시 송부' banner",
+        "verified physician 만 사용 가능 (HM01 의존)"
       ],
       "passing": false
     }
