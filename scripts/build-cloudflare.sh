@@ -26,7 +26,7 @@ echo "[build-cloudflare] output dir: $DIST"
 # ── 1. mobile Expo web export ──────────────────────────────────────────────
 echo "[build-cloudflare] step 1/4: expo export (mobile)"
 cd "$REPO_ROOT/mobile"
-npm install --prefer-offline
+npm install --prefer-offline --include=dev --legacy-peer-deps
 npx expo export --platform web --output-dir "$DIST"
 
 echo "[build-cloudflare] step 2/4: patch import.meta.env"
@@ -35,7 +35,7 @@ node "$REPO_ROOT/mobile/scripts/patch-import-meta.js" "$DIST"
 # ── 2. web Next.js 정적 export (landing) ──────────────────────────────────
 echo "[build-cloudflare] step 3/4: next build (web landing)"
 cd "$REPO_ROOT/web"
-npm install --prefer-offline
+npm install --prefer-offline --include=dev --legacy-peer-deps
 npm run build
 # Next.js output: web/out — serve under /landing/* sub-path
 mkdir -p "$DIST/landing"
