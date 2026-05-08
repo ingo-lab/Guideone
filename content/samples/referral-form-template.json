@@ -1,0 +1,316 @@
+{
+  "_form_id": "byeoljisa-04",
+  "_form_name_ko": "요양급여의뢰서 (별지 제4호)",
+  "_legal_basis": "의료법 시행규칙 별지 제4호",
+  "_legal_url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=257524",
+  "_emergency_law_ref": "의료법 21조의2 (2025-06-21 시행) — 응급환자 즉시 송부 의무",
+  "_copyright_status": "공공자료 (public domain) — 국가 행정서식, 저작권 제한 없음",
+  "_last_verified": "2026-05-08",
+  "sections": [
+    {
+      "id": "patient_info",
+      "label_ko": "환자 정보",
+      "order": 1,
+      "fields": [
+        {
+          "id": "name",
+          "label": "성명",
+          "required": true,
+          "type": "text",
+          "phi": true,
+          "anonymize_hint": "이니셜 또는 첫글자만 (예: 홍길동 → 홍ㄱㄷ)",
+          "placeholder": "홍길동",
+          "max_length": 20
+        },
+        {
+          "id": "birth_date",
+          "label": "생년월일",
+          "required": true,
+          "type": "date",
+          "phi": true,
+          "anonymize_hint": "연도만 표시 권장",
+          "placeholder": "1980-01-01"
+        },
+        {
+          "id": "sex",
+          "label": "성별",
+          "required": true,
+          "type": "select",
+          "phi": false,
+          "options": [
+            { "value": "M", "label": "남" },
+            { "value": "F", "label": "여" }
+          ]
+        },
+        {
+          "id": "rrn_partial",
+          "label": "주민등록번호 (앞 6자리)",
+          "required": false,
+          "type": "text",
+          "phi": true,
+          "anonymize_hint": "민감 정보 — 필요 시에만 입력",
+          "placeholder": "800101",
+          "max_length": 6,
+          "pattern": "^[0-9]{6}$"
+        },
+        {
+          "id": "address",
+          "label": "주소",
+          "required": false,
+          "type": "text",
+          "phi": true,
+          "anonymize_hint": "시·도 수준까지만 입력 권장",
+          "placeholder": "서울특별시 종로구",
+          "max_length": 100
+        },
+        {
+          "id": "contact",
+          "label": "연락처",
+          "required": false,
+          "type": "text",
+          "phi": true,
+          "anonymize_hint": "비식별 처리 후 기재 권장",
+          "placeholder": "010-0000-0000",
+          "max_length": 20
+        }
+      ]
+    },
+    {
+      "id": "referring_dr",
+      "label_ko": "의뢰의 정보",
+      "order": 2,
+      "fields": [
+        {
+          "id": "dr_name",
+          "label": "의뢰 의사 성명",
+          "required": true,
+          "type": "text",
+          "phi": false,
+          "placeholder": "홍길동",
+          "max_length": 20
+        },
+        {
+          "id": "dr_license_no",
+          "label": "면허번호",
+          "required": true,
+          "type": "text",
+          "phi": false,
+          "placeholder": "제 000000 호",
+          "max_length": 20
+        },
+        {
+          "id": "referring_hospital",
+          "label": "의뢰 기관명",
+          "required": true,
+          "type": "text",
+          "phi": false,
+          "placeholder": "○○병원",
+          "max_length": 50
+        },
+        {
+          "id": "referring_hospital_code",
+          "label": "요양기관 기호",
+          "required": false,
+          "type": "text",
+          "phi": false,
+          "placeholder": "12345678",
+          "max_length": 20
+        },
+        {
+          "id": "referring_dept",
+          "label": "진료과",
+          "required": true,
+          "type": "text",
+          "phi": false,
+          "placeholder": "내과",
+          "max_length": 30
+        },
+        {
+          "id": "referring_date",
+          "label": "의뢰일",
+          "required": true,
+          "type": "date",
+          "phi": false,
+          "placeholder": "2026-05-08"
+        },
+        {
+          "id": "referring_contact",
+          "label": "연락처",
+          "required": false,
+          "type": "text",
+          "phi": false,
+          "placeholder": "02-0000-0000",
+          "max_length": 20
+        }
+      ]
+    },
+    {
+      "id": "receiving_facility",
+      "label_ko": "수신 기관 정보",
+      "order": 3,
+      "fields": [
+        {
+          "id": "receiving_hospital",
+          "label": "수신 기관명",
+          "required": true,
+          "type": "text",
+          "phi": false,
+          "placeholder": "○○대학교병원",
+          "max_length": 50
+        },
+        {
+          "id": "receiving_hospital_code",
+          "label": "수신 기관 기호",
+          "required": false,
+          "type": "text",
+          "phi": false,
+          "placeholder": "87654321",
+          "max_length": 20
+        },
+        {
+          "id": "receiving_dept",
+          "label": "진료 희망과",
+          "required": true,
+          "type": "text",
+          "phi": false,
+          "placeholder": "순환기내과",
+          "max_length": 30
+        },
+        {
+          "id": "receiving_dr",
+          "label": "수신 의사 성명",
+          "required": false,
+          "type": "text",
+          "phi": false,
+          "placeholder": "김의사 선생님",
+          "max_length": 20
+        },
+        {
+          "id": "urgency",
+          "label": "긴급도",
+          "required": true,
+          "type": "select",
+          "phi": false,
+          "options": [
+            { "value": "emergency", "label": "응급 (의료법 21조의2 즉시 송부)" },
+            { "value": "urgent", "label": "급성 (당일)" },
+            { "value": "routine", "label": "일반" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reason",
+      "label_ko": "의뢰 사유",
+      "order": 4,
+      "fields": [
+        {
+          "id": "primary_diagnosis",
+          "label": "주 진단명 (상병명)",
+          "required": true,
+          "type": "text",
+          "phi": false,
+          "placeholder": "급성 심근경색 의증",
+          "max_length": 100
+        },
+        {
+          "id": "icd10_code",
+          "label": "상병기호 (ICD-10)",
+          "required": false,
+          "type": "text",
+          "phi": false,
+          "placeholder": "I21",
+          "max_length": 10
+        },
+        {
+          "id": "referral_reason",
+          "label": "의뢰 사유 (임상 소견)",
+          "required": true,
+          "type": "textarea",
+          "phi": false,
+          "placeholder": "상기 환자는 ○○ 소견으로 보다 전문적인 검사 및 처치를 위하여 귀원에 의뢰하오니 진료하여 주시면 감사하겠습니다.",
+          "max_length": 1000,
+          "ai_assist": true
+        },
+        {
+          "id": "current_medications",
+          "label": "현재 복용 약물",
+          "required": false,
+          "type": "textarea",
+          "phi": false,
+          "placeholder": "Aspirin 100mg, Metformin 500mg",
+          "max_length": 500
+        },
+        {
+          "id": "allergy",
+          "label": "약물 알레르기",
+          "required": false,
+          "type": "text",
+          "phi": false,
+          "placeholder": "없음 / Penicillin",
+          "max_length": 100
+        },
+        {
+          "id": "vital_signs",
+          "label": "활력징후 (내원 시)",
+          "required": false,
+          "type": "text",
+          "phi": false,
+          "placeholder": "BP 120/80 HR 72 RR 16 BT 36.5 SpO2 98%",
+          "max_length": 200
+        }
+      ]
+    },
+    {
+      "id": "attachments",
+      "label_ko": "동반 자료",
+      "order": 5,
+      "fields": [
+        {
+          "id": "attach_ecg",
+          "label": "심전도 (ECG)",
+          "required": false,
+          "type": "checkbox",
+          "phi": false
+        },
+        {
+          "id": "attach_cxr",
+          "label": "흉부 X-ray",
+          "required": false,
+          "type": "checkbox",
+          "phi": false
+        },
+        {
+          "id": "attach_lab",
+          "label": "혈액검사 결과지",
+          "required": false,
+          "type": "checkbox",
+          "phi": false
+        },
+        {
+          "id": "attach_imaging",
+          "label": "영상 CD (CT/MRI)",
+          "required": false,
+          "type": "checkbox",
+          "phi": false
+        },
+        {
+          "id": "attach_pathology",
+          "label": "조직병리 결과",
+          "required": false,
+          "type": "checkbox",
+          "phi": false
+        },
+        {
+          "id": "attach_other",
+          "label": "기타 자료",
+          "required": false,
+          "type": "text",
+          "phi": false,
+          "placeholder": "처방전, 진료기록 사본 등",
+          "max_length": 200
+        }
+      ]
+    }
+  ]
+}

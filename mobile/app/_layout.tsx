@@ -225,6 +225,15 @@ export default function RootLayout() {
             name="learn/sr"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
+          {/* HO01 — 진료의뢰서 PDF Wizard (별지 제4호) */}
+          <Stack.Screen
+            name="handoff/index"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="handoff/pdf-wizard"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
         </Stack>
         <StatusBar style={isDark ? 'light' : 'dark'} />
         </View>
