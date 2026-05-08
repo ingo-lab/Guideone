@@ -946,6 +946,81 @@
       "passing": true
     },
     {
+      "id": "HM04",
+      "category": "hospital",
+      "phase": "Sprint-2A",
+      "priority": "P0",
+      "description": "Multi-tenant Postgres + RLS architecture (hospital_id isolation)",
+      "_research_origin": "HOSPITAL_MODES — tenant isolation prep for Supabase Phase 1. Shared schema + hospital_id column + Row-Level Security.",
+      "steps": [
+        "backend/db/multi_tenant.py — HospitalScopedMixin (SQLAlchemy) + RLS_POLICY_SQL template + VALID_HOSPITAL_CODES",
+        "backend/api/deps.py — get_hospital_id() FastAPI dependency (X-Hospital-Code header → validated tenant code)",
+        "backend/api/v1/workspace.py — tenant-scoped example endpoint (GET /api/v1/workspace/channels)",
+        "backend/docs/MULTI_TENANT.md — architecture doc (pattern, tables, migration strategy, admin bypass)",
+        "backend/db/migrations/001_multi_tenant_rls.sql — Postgres RLS migration (Phase 1)",
+        "mobile/src/lib/api.ts — getHospitalHeader() + request() auto-injects X-Hospital-Code from hospitalConfig store",
+        "backend/tests/test_multi_tenant.py — 27 backend tests",
+        "mobile/__tests__/lib/api-multi-tenant.test.ts — 8 mobile tests"
+      ],
+      "acceptance": [
+        "get_hospital_id(None) → default (no header = no error)",
+        "get_hospital_id(invalid) → 400 with error detail",
+        "GET /api/v1/workspace/channels with X-Hospital-Code: amc → hospital_id == amc in response",
+        "Different X-Hospital-Code headers → differently-named channels (tenant isolation enforced)",
+        "Cross-tenant channel ID lookup → 404 (ownership check in WHERE clause)",
+        "getHospitalHeader() reflects live store state (changes without restart)",
+        "All 27 backend + 8 mobile tests pass",
+        "RLS policies deferred to Postgres switch (Phase 1) — migration SQL ready in 001_multi_tenant_rls.sql"
+      ],
+      "passing": true,
+      "_implementation": {
+        "round": "round-90",
+        "date": "2026-05-08",
+        "files_created": [
+          "backend/db/multi_tenant.py",
+          "backend/api/deps.py",
+          "backend/api/v1/workspace.py",
+          "backend/docs/MULTI_TENANT.md",
+          "backend/db/migrations/001_multi_tenant_rls.sql",
+          "backend/tests/__init__.py",
+          "backend/tests/test_multi_tenant.py",
+          "mobile/__tests__/lib/api-multi-tenant.test.ts"
+        ],
+        "files_modified": [
+          "backend/main.py",
+          "mobile/src/lib/api.ts",
+          "features.json"
+        ],
+        "tests_backend": "27 new (27 passed, 0 failed)",
+        "tests_mobile": "8 new (8 passed, 0 failed)",
+        "tests_mobile_total": "1274 (no regressions)",
+        "rls_status": "SQL migration ready; activation deferred to Phase 1 (Supabase Seoul)",
+        "valid_codes": [
+          "default",
+          "amc",
+          "snuh",
+          "smc",
+          "severance",
+          "cmcseoul"
+        ],
+        "tenant_tables": [
+          "workspace_channels",
+          "paging_audit",
+          "handoff_packet",
+          "hospital_tip_cards",
+          "license_queue"
+        ],
+        "global_tables": [
+          "guidelines",
+          "card_guidelines",
+          "cards",
+          "insurance_cards",
+          "score_definitions",
+          "drug_catalog"
+        ]
+      }
+    },
+    {
       "id": "PG01",
       "category": "paging",
       "phase": "Sprint-2A",
@@ -1060,8 +1135,20 @@
         ],
         "csv_import": {
           "format": "날짜,분과,Shift,당직,연락처[,pagingUserId][,notes]",
-          "korean_dept_map": ["응급의학과→er", "내과→im", "외과→sx", "소아과→peds", "마취과→anesth", "정신과→psych", "가정의학과→fm"],
-          "korean_shift_map": ["주간→day", "야간→night", "24시간→overnight"],
+          "korean_dept_map": [
+            "응급의학과→er",
+            "내과→im",
+            "외과→sx",
+            "소아과→peds",
+            "마취과→anesth",
+            "정신과→psych",
+            "가정의학과→fm"
+          ],
+          "korean_shift_map": [
+            "주간→day",
+            "야간→night",
+            "24시간→overnight"
+          ],
           "header_skip": "first row skipped when first cell is not YYYY-MM-DD",
           "partial_import": "valid lines imported even when some lines error"
         },
