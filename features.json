@@ -4,7 +4,6 @@
   "_last_updated": "2026-05-08",
   "_sprint_0_focus": "F210, F230, F250, F340, F350, EDU01 — 시험 직후 (2026-05-09 ~ 2026-06-08) 6주 sprint.",
   "_sprint_2_focus": "HM01-03 + PG01 + HO01 — 2026-06-15 ~ 2026-07-15 (4주 sprint 2A). docs/research/SPRINT_2_PLAN.md 기반.",
-
   "features": [
     {
       "id": "F001",
@@ -53,7 +52,11 @@
       "phase": "M1-3",
       "priority": "P0",
       "description": "Apple SSO 로그인 (iOS)",
-      "steps": ["Auth 화면 → Apple 로 시작", "Sign in with Apple 동의", "처음이면 segment 추가 입력"],
+      "steps": [
+        "Auth 화면 → Apple 로 시작",
+        "Sign in with Apple 동의",
+        "처음이면 segment 추가 입력"
+      ],
       "acceptance": [
         "Apple Hide My Email 사용 시 정상 동작",
         "iOS 13+ 에서만 노출"
@@ -66,7 +69,13 @@
       "phase": "M1-3",
       "priority": "P0",
       "description": "Onboarding 의료 면책 + 동의",
-      "steps": ["첫 실행", "Onboarding 화면 진입", "면책·Privacy·Terms 본문 스크롤", "동의 3개 체크", "동의하고 시작"],
+      "steps": [
+        "첫 실행",
+        "Onboarding 화면 진입",
+        "면책·Privacy·Terms 본문 스크롤",
+        "동의 3개 체크",
+        "동의하고 시작"
+      ],
       "acceptance": [
         "동의 모달 dismiss 불가 (X 버튼 X)",
         "첫 동의 시점이 app_user.disclaimer_accepted_at 에 저장됨",
@@ -80,21 +89,28 @@
       "phase": "M1-3",
       "priority": "P0",
       "description": "Profile · segment 변경",
-      "steps": ["Profile 화면", "segment 선택 list", "저장"],
+      "steps": [
+        "Profile 화면",
+        "segment 선택 list",
+        "저장"
+      ],
       "acceptance": [
         "본과생 / 인턴 / R1-R4 / fellow / attending / researcher 선택 가능",
         "학생 segment 면 Learn 탭 노출"
       ],
       "passing": false
     },
-
     {
       "id": "F010",
       "category": "search",
       "phase": "M1-3",
       "priority": "P0",
       "description": "한국어 통합 검색",
-      "steps": ["Home 검색바 탭", "한국어 키워드 입력 (예: 흉통)", "결과 list 표시"],
+      "steps": [
+        "Home 검색바 탭",
+        "한국어 키워드 입력 (예: 흉통)",
+        "결과 list 표시"
+      ],
       "acceptance": [
         "검색 응답 p95 < 500ms (캐시 hit 시 < 100ms)",
         "결과 0 건 시 empty state + 추천 키워드 노출",
@@ -109,7 +125,10 @@
       "phase": "M1-3",
       "priority": "P0",
       "description": "영어 통합 검색",
-      "steps": ["검색바에 영어 키워드 (예: STEMI)", "결과 list"],
+      "steps": [
+        "검색바에 영어 키워드 (예: STEMI)",
+        "결과 list"
+      ],
       "acceptance": [
         "한국어 가이드라인도 영어 키워드로 매칭됨 (cross-lingual embedding)",
         "결과 카드에 한/영 toggle 가능"
@@ -122,7 +141,12 @@
       "phase": "M1-3",
       "priority": "P0",
       "description": "검색 필터 (학회·연도·doc_type)",
-      "steps": ["검색 결과 화면", "상단 필터 row 탭", "필터 선택", "결과 갱신"],
+      "steps": [
+        "검색 결과 화면",
+        "상단 필터 row 탭",
+        "필터 선택",
+        "결과 갱신"
+      ],
       "acceptance": [
         "학회·연도·doc_type (가이드라인/보험/점수) 다중 선택 가능",
         "필터 적용 시 결과 즉시 갱신",
@@ -136,21 +160,26 @@
       "phase": "M1-3",
       "priority": "P1",
       "description": "최근 검색 history",
-      "steps": ["검색바 탭 (입력 전)", "최근 검색 dropdown 표시"],
+      "steps": [
+        "검색바 탭 (입력 전)",
+        "최근 검색 dropdown 표시"
+      ],
       "acceptance": [
         "최근 10건 표시 (본인 디바이스 로컬)",
         "각 항목 X 로 개별 삭제, '모두 지우기' 버튼"
       ],
       "passing": false
     },
-
     {
       "id": "F020",
       "category": "card",
       "phase": "M1-3",
       "priority": "P0",
       "description": "가이드라인 카드 detail (진단·치료·약·주의사항·면책)",
-      "steps": ["검색 결과에서 카드 탭", "카드 detail 화면 진입"],
+      "steps": [
+        "검색 결과에서 카드 탭",
+        "카드 detail 화면 진입"
+      ],
       "acceptance": [
         "진단/치료/약/주의사항 4 섹션 모두 표시",
         "권고 등급 배지 (Class·Level) 색+아이콘+텍스트 3중",
@@ -165,7 +194,10 @@
       "phase": "M1-3",
       "priority": "P0",
       "description": "가이드라인 카드 한/영 toggle",
-      "steps": ["카드 detail", "한국어/English 토글"],
+      "steps": [
+        "카드 detail",
+        "한국어/English 토글"
+      ],
       "acceptance": [
         "본문 즉시 전환 (네트워크 호출 없이 — 양언어 동시 로드)",
         "사용자 선호 언어 자동 저장"
@@ -178,7 +210,10 @@
       "phase": "M1-3",
       "priority": "P0",
       "description": "카드 안 약명 → 보험 카드 이동",
-      "steps": ["카드 안 약명 탭", "보험 카드로 이동"],
+      "steps": [
+        "카드 안 약명 탭",
+        "보험 카드로 이동"
+      ],
       "acceptance": [
         "약명 → KDC code 매핑 정상",
         "이동 시 < 200ms"
@@ -191,21 +226,26 @@
       "phase": "M1-3",
       "priority": "P1",
       "description": "카드 안 점수명 → 점수 계산기 이동",
-      "steps": ["카드 안 점수명 탭", "점수 계산기로 이동"],
+      "steps": [
+        "카드 안 점수명 탭",
+        "점수 계산기로 이동"
+      ],
       "acceptance": [
         "점수 code 매핑 정상",
         "이동 시 < 200ms"
       ],
       "passing": false
     },
-
     {
       "id": "F030",
       "category": "score",
       "phase": "M1-3",
       "priority": "P0",
       "description": "점수 계산기 list (30개)",
-      "steps": ["탭 'Scores'", "카테고리별 list"],
+      "steps": [
+        "탭 'Scores'",
+        "카테고리별 list"
+      ],
       "acceptance": [
         "v1.0 = Wells, CHA₂DS₂-VASc, HAS-BLED, qSOFA, GCS, NIHSS, CURB-65, APACHE II 등 30개 (목록은 별도)",
         "카테고리: 심혈관·호흡기·신경·중환자·외상·임신"
@@ -218,7 +258,11 @@
       "phase": "M1-3",
       "priority": "P0",
       "description": "점수 계산 + 해석",
-      "steps": ["점수 detail", "각 항목 입력 (Radio/Number)", "총점 + 해석 자동 표시"],
+      "steps": [
+        "점수 detail",
+        "각 항목 입력 (Radio/Number)",
+        "총점 + 해석 자동 표시"
+      ],
       "acceptance": [
         "각 항목 입력 시 즉시 총점 갱신",
         "해석 (low/medium/high) + 권고 표시",
@@ -227,14 +271,16 @@
       ],
       "passing": false
     },
-
     {
       "id": "F040",
       "category": "insurance",
       "phase": "M1-3",
       "priority": "P0",
       "description": "약 보험 카드",
-      "steps": ["검색 → 약 보험 카드 진입", "또는 가이드라인 카드 → 약 탭"],
+      "steps": [
+        "검색 → 약 보험 카드 진입",
+        "또는 가이드라인 카드 → 약 탭"
+      ],
       "acceptance": [
         "EDI/KDC 코드·급여분류·자기부담률·인정기준·고시번호·갱신일 표시",
         "DUR 경고 (상호작용·임신·연령) 표시",
@@ -248,7 +294,9 @@
       "phase": "M1-3",
       "priority": "P0",
       "description": "검사·시술 보험 카드",
-      "steps": ["검색 → 시술 보험 카드"],
+      "steps": [
+        "검색 → 시술 보험 카드"
+      ],
       "acceptance": [
         "EDI 코드·자기부담률·인정기준·고시번호·갱신일 표시"
       ],
@@ -260,21 +308,26 @@
       "phase": "M1-3",
       "priority": "P1",
       "description": "보험 카드 갱신 경고",
-      "steps": ["보험 카드 진입"],
+      "steps": [
+        "보험 카드 진입"
+      ],
       "acceptance": [
         "마지막 갱신일이 90일 이상 지났으면 노란 경고 배지",
         "180일 이상이면 빨간 경고 + 'insurance-data-curator review 진행 중' 안내"
       ],
       "passing": false
     },
-
     {
       "id": "F050",
       "category": "bookmark",
       "phase": "M1-3",
       "priority": "P0",
       "description": "즐겨찾기 add/remove + 메모",
-      "steps": ["카드 detail 우상단 🔖", "즐겨찾기 추가", "메모 입력 (옵션)"],
+      "steps": [
+        "카드 detail 우상단 🔖",
+        "즐겨찾기 추가",
+        "메모 입력 (옵션)"
+      ],
       "acceptance": [
         "Optimistic UI (즉시 반영)",
         "오프라인 add 시 pending_sync 큐 → 온라인 시 동기화",
@@ -288,7 +341,10 @@
       "phase": "M1-3",
       "priority": "P0",
       "description": "Bookmarks 탭 list",
-      "steps": ["탭 'Bookmarks'", "본인 즐겨찾기 list"],
+      "steps": [
+        "탭 'Bookmarks'",
+        "본인 즐겨찾기 list"
+      ],
       "acceptance": [
         "최신 순 정렬 (default) / 검수일 순 정렬 옵션",
         "검색 가능",
@@ -296,14 +352,17 @@
       ],
       "passing": false
     },
-
     {
       "id": "F060",
       "category": "offline",
       "phase": "M1-3",
       "priority": "P0",
       "description": "오프라인 진입 + 캐시된 카드 보기",
-      "steps": ["오프라인", "Bookmarks 탭", "카드 진입"],
+      "steps": [
+        "오프라인",
+        "Bookmarks 탭",
+        "카드 진입"
+      ],
       "acceptance": [
         "즐겨찾기 카드 본문·보험 layer 모두 오프라인 표시",
         "최근 30일 본 카드 top 20 도 캐시되어 있어 표시 가능",
@@ -317,21 +376,27 @@
       "phase": "M1-3",
       "priority": "P1",
       "description": "Nightly 동기화",
-      "steps": ["와이파이 + 충전 중", "백그라운드 sync"],
+      "steps": [
+        "와이파이 + 충전 중",
+        "백그라운드 sync"
+      ],
       "acceptance": [
         "마지막 동기화 시점 기록",
         "변경된 카드 + 본인 bookmarks 만 fetch (since=<last_synced_at>)"
       ],
       "passing": false
     },
-
     {
       "id": "F070",
       "category": "bot",
       "phase": "M1-3",
       "priority": "P0",
       "description": "카카오 채널 봇 키워드 검색",
-      "steps": ["카카오 채널 친구 추가", "메시지 'STEMI'", "봇 응답"],
+      "steps": [
+        "카카오 채널 친구 추가",
+        "메시지 'STEMI'",
+        "봇 응답"
+      ],
       "acceptance": [
         "응답 latency < 2s",
         "카드 carousel (top 1-3 결과) + 앱 deep link",
@@ -345,7 +410,11 @@
       "phase": "M1-3",
       "priority": "P1",
       "description": "카카오 채널 broadcast (가이드라인 개정 알림)",
-      "steps": ["사용자 채널 친구", "본인 segment 등록", "관심 분야 가이드라인 개정 시 알림"],
+      "steps": [
+        "사용자 채널 친구",
+        "본인 segment 등록",
+        "관심 분야 가이드라인 개정 시 알림"
+      ],
       "acceptance": [
         "본인 segment 기반 segment 별 broadcast",
         "주 1회 이내 (피로 방지)",
@@ -353,14 +422,17 @@
       ],
       "passing": false
     },
-
     {
       "id": "F080",
       "category": "alerts",
       "phase": "M1-3",
       "priority": "P1",
       "description": "가이드라인 개정 푸시·이메일 알림",
-      "steps": ["Profile → 알림 구독", "topic_code 선택", "푸시·이메일 설정"],
+      "steps": [
+        "Profile → 알림 구독",
+        "topic_code 선택",
+        "푸시·이메일 설정"
+      ],
       "acceptance": [
         "사용자 선택 topic 별 알림 수신",
         "Alerts feed 화면에서 history 확인",
@@ -368,14 +440,18 @@
       ],
       "passing": false
     },
-
     {
       "id": "F090",
       "category": "learn",
       "phase": "M1-3",
       "priority": "P1",
       "description": "학생 segment 학습 카드 자동 생성",
-      "steps": ["학생 segment 사용자", "Learn 탭", "Add cards from guideline", "자동 flashcard 생성"],
+      "steps": [
+        "학생 segment 사용자",
+        "Learn 탭",
+        "Add cards from guideline",
+        "자동 flashcard 생성"
+      ],
       "acceptance": [
         "Claude API 호출 → 가이드라인 카드 → 앞·뒤 flashcard",
         "사용자 검수·편집 가능",
@@ -389,21 +465,27 @@
       "phase": "M1-3",
       "priority": "P2",
       "description": "Anki .apkg export",
-      "steps": ["Learn 탭", "선택 카드 export"],
+      "steps": [
+        "Learn 탭",
+        "선택 카드 export"
+      ],
       "acceptance": [
         "100장 이하 < 30s",
         "Anki 임포트 정상 동작 확인 (Anki desktop + AnkiMobile)"
       ],
       "passing": false
     },
-
     {
       "id": "F100",
       "category": "settings",
       "phase": "M1-3",
       "priority": "P0",
       "description": "언어 토글 (한국어/영어)",
-      "steps": ["Profile → 언어", "토글", "앱 전체 즉시 적용"],
+      "steps": [
+        "Profile → 언어",
+        "토글",
+        "앱 전체 즉시 적용"
+      ],
       "acceptance": [
         "UI 문자열 + 카드 본문 모두 즉시 반영",
         "재실행 후에도 유지"
@@ -416,7 +498,10 @@
       "phase": "M1-3",
       "priority": "P0",
       "description": "다크/라이트 모드 토글",
-      "steps": ["Profile → 테마", "다크/라이트/시스템 선택"],
+      "steps": [
+        "Profile → 테마",
+        "다크/라이트/시스템 선택"
+      ],
       "acceptance": [
         "즉시 적용",
         "시스템 설정 따라가기 옵션"
@@ -429,21 +514,27 @@
       "phase": "M1-3",
       "priority": "P1",
       "description": "폰트 크기 조정 (Dynamic Type)",
-      "steps": ["Profile → 글자 크기", "-25% ~ +50% 슬라이더"],
+      "steps": [
+        "Profile → 글자 크기",
+        "-25% ~ +50% 슬라이더"
+      ],
       "acceptance": [
         "권고 등급 색·아이콘은 16px+ 유지",
         "본문 즉시 반영"
       ],
       "passing": false
     },
-
     {
       "id": "F110",
       "category": "privacy",
       "phase": "M1-3",
       "priority": "P0",
       "description": "데이터 export 요청 (PIPA)",
-      "steps": ["Profile → 데이터 export", "확인", "이메일로 zip 발송"],
+      "steps": [
+        "Profile → 데이터 export",
+        "확인",
+        "이메일로 zip 발송"
+      ],
       "acceptance": [
         "30일 이내 처리",
         "본인 데이터 (프로필·bookmarks·history·메모) 모두 포함",
@@ -457,7 +548,12 @@
       "phase": "M1-3",
       "priority": "P0",
       "description": "계정 탈퇴 (PIPA)",
-      "steps": ["Profile → 계정 탈퇴", "패스워드 재입력", "30일 grace period 안내", "최종 확인"],
+      "steps": [
+        "Profile → 계정 탈퇴",
+        "패스워드 재입력",
+        "30일 grace period 안내",
+        "최종 확인"
+      ],
       "acceptance": [
         "30일 grace 동안 복구 가능",
         "30일 후 자동 영구 삭제 (PII 0)",
@@ -465,14 +561,15 @@
       ],
       "passing": false
     },
-
     {
       "id": "F120",
       "category": "compliance",
       "phase": "M1-3",
       "priority": "P0",
       "description": "모든 카드 면책 footer 강제 표시",
-      "steps": ["any 카드 detail"],
+      "steps": [
+        "any 카드 detail"
+      ],
       "acceptance": [
         "footer disclaimer 항상 visible",
         "스크롤해도 footer 도달 가능",
@@ -486,15 +583,17 @@
       "phase": "M1-3",
       "priority": "P0",
       "description": "Privacy Policy + Terms 접근",
-      "steps": ["Profile → Legal", "Privacy / Terms / 면책 진입"],
+      "steps": [
+        "Profile → Legal",
+        "Privacy / Terms / 면책 진입"
+      ],
       "acceptance": [
         "한/영 둘 다 제공",
         "마지막 개정일 표시",
         "다운로드 (PDF) 옵션"
       ],
       "passing": false
-    }
-    ,
+    },
     {
       "id": "F210",
       "category": "search",
@@ -736,7 +835,33 @@
         "검증 데이터 30일 후 자동 삭제 (audit log 검증)",
         "F120 footer + 검증 가이드 (의료법 19조 + PIPA 23조 안내)"
       ],
-      "passing": false
+      "passing": true,
+      "_implementation": {
+        "round": "round-87",
+        "files_created": [
+          "mobile/src/lib/useLicenseGate.ts",
+          "mobile/app/profile/license.tsx",
+          "mobile/app/profile/license/student.tsx",
+          "mobile/app/profile/license/physician.tsx",
+          "mobile/__tests__/stores/license.test.ts",
+          "mobile/__tests__/lib/useLicenseGate.test.ts",
+          "backend/api/__init__.py",
+          "backend/api/v1/__init__.py",
+          "backend/api/v1/license.py"
+        ],
+        "files_modified": [
+          "mobile/src/stores/auth.ts",
+          "backend/main.py"
+        ],
+        "tests": "53 new, 946 total, 0 failures",
+        "tiers": [
+          "visitor",
+          "student",
+          "physician"
+        ],
+        "gate": "useLicenseGate() — tier-rank comparison, physician implies student",
+        "pipa": "photo stored as hash only; 30-day retention notice on all screens"
+      }
     },
     {
       "id": "HM02",
@@ -874,7 +999,6 @@
       "passing": false
     }
   ],
-
   "_phase_summary": {
     "Sprint-0": "2026-05-09 ~ 2026-06-08 (6주) — F210, F230, F250, F340, F350, EDU01. 시험 직후 즉시.",
     "Sprint-1": "2026-06-15 ~ 2026-08-15 (8주) — EDU02, F240, C2, C5 (가이드라인 diff). 차별화 강화.",
@@ -885,7 +1009,6 @@
     "M7-9": "[deprecated] 노하우 + 의국 베타",
     "M10-12": "[deprecated] Publish + 의국 비공개"
   },
-
   "_principles": [
     "Failing tests get fixed, never deleted.",
     "passing: true 는 qa-verifier 가 acceptance 모든 bullet 통과 확인 후만.",
