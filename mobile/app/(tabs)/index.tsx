@@ -20,6 +20,7 @@ import { GUIDELINE_UPDATES } from '@/data/guidelineUpdates';
 import { t } from '@/i18n/strings';
 import { API_URL } from '@/lib/api';
 import { useBackendHealth } from '@/lib/useBackendHealth';
+import { useDepartmentPreset } from '@/lib/useDepartmentPreset';
 import { useResponsive } from '@/lib/useResponsive';
 import { useAuthStore } from '@/stores/auth';
 import { useNotificationsStore } from '@/stores/notifications';
@@ -51,9 +52,10 @@ function useGreeting() {
   }, [lang]);
 }
 
-// Round 44 — segment-aware quick actions. Student/intern get 학습/준비 우선,
-// resident/fellow는 specialty 가이드라인 + 보험 우선, attending은 알림+연구.
-// Round 44: 'symptom' action added — routes to /match/symptom for section-level matching.
+// HM03 — Department mode quick actions.
+// Round 85: quickActionsForSegment replaced by useDepartmentPreset().quickActions.
+// The segment-aware fallback (Round 44) is retained below and used only when
+// user.department is null (visitor mode / preference not set).
 function quickActionsForSegment(segment: string | undefined, lang: 'ko' | 'en') {
   const COMMON = {
     search: { emoji: '🩺', label: t(lang, 'qa.search'), sub: t(lang, 'qa.search.sub'), href: '/search' },
@@ -94,8 +96,23 @@ export default function HomeScreen() {
   const health = useBackendHealth();
   const unreadUpdates = useNotificationsStore((s) => s.unreadCount(GUIDELINE_UPDATES));
   const segment = useAuthStore((s) => s.user?.segment);
+  const department = useAuthStore((s) => s.user?.department);
   const lang = useSettingsStore((s) => s.lang);
-  const QUICK_ACTIONS = useMemo(() => quickActionsForSegment(segment, lang), [segment, lang]);
+  const departmentPreset = useDepartmentPreset();
+  // HM03: if user has a department set, use department preset quick-actions.
+  // Fallback to the legacy segment-aware list for visitor / null department.
+  const QUICK_ACTIONS = useMemo(() => {
+    if (department) {
+      // Map DepartmentPreset QuickAction to the shape expected by the grid
+      return departmentPreset.quickActions.slice(0, 6).map((qa) => ({
+        emoji: qa.icon,
+        label: qa.title,
+        sub: qa.subtitle,
+        href: qa.href,
+      }));
+    }
+    return quickActionsForSegment(segment, lang);
+  }, [department, departmentPreset, segment, lang]);
   const { isTablet, isWide, columns } = useResponsive();
   const headingClass = isWide ? 'text-4xl' : isTablet ? 'text-3xl' : 'text-3xl';
 

@@ -789,10 +789,11 @@
       "description": "Department mode presets (9 modes — ER/IM/Sx/Peds/Anesth/Psych/FM/Intern/Student)",
       "_research_origin": "HOSPITAL_MODES — 카드 ranking + quick actions + notif profile 분과별",
       "steps": [
-        "mobile/src/data/departmentPresets.ts 작성",
-        "user.segment + user.department → 자동 preset",
-        "홈 '빠른 진입' 6개 카드가 dept 별 다름",
-        "알림 priority 가 dept 별 다름"
+        "mobile/src/data/departmentPresets.ts — 9개 DepartmentPreset 정의 (quickActions 6개·priorityCategories·notifProfile·defaultTab)",
+        "mobile/src/stores/auth.ts — DemoUser.department: DepartmentCode | null 필드 + setDepartment() 액션 추가",
+        "mobile/src/lib/useDepartmentPreset.ts — 훅: user.department → preset, null이면 student fallback",
+        "mobile/app/profile/specialty.tsx — 9개 분과 3×3 그리드 피커 + F120 footer",
+        "mobile/app/(tabs)/index.tsx — QUICK_ACTIONS를 useDepartmentPreset().quickActions로 교체 (department null이면 segment fallback 유지)"
       ],
       "acceptance": [
         "9개 dept 모두 카드 ranking 다름",
@@ -800,7 +801,24 @@
         "Student mode → KMLE + 학습 콘텐츠 우선",
         "Department 변경 시 즉시 반영"
       ],
-      "passing": false
+      "_implementation": {
+        "round": 85,
+        "files_created": [
+          "mobile/src/data/departmentPresets.ts",
+          "mobile/src/lib/useDepartmentPreset.ts",
+          "mobile/__tests__/data/departmentPresets.test.ts",
+          "mobile/__tests__/lib/useDepartmentPreset.test.ts"
+        ],
+        "files_modified": [
+          "mobile/src/stores/auth.ts",
+          "mobile/app/profile/specialty.tsx",
+          "mobile/app/(tabs)/index.tsx"
+        ],
+        "tests_added": "~48 new assertions across 2 test files",
+        "f120_compliant": true,
+        "no_new_packages": true
+      },
+      "passing": true
     },
     {
       "id": "PG01",

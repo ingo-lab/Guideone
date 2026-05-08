@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { secureStorage } from '@/lib/secureStorage';
+import type { DepartmentCode } from '@/data/departmentPresets';
 
 export type Segment =
   | 'student'
@@ -29,6 +30,12 @@ export interface DemoUser {
   specialty?: string;
   /** Hospital alias (free text) — community filter default */
   hospital?: string;
+  /**
+   * HM03 — Department mode. When set, the home screen quick-actions, card
+   * ranking, and notification profile adapt to the selected department.
+   * null = no preference (falls back to DEFAULT_DEPARTMENT_PRESET / student).
+   */
+  department?: DepartmentCode | null;
 }
 
 export interface AuthState {
@@ -48,11 +55,14 @@ export interface AuthState {
     displayName?: string;
     specialty?: string;
     hospital?: string;
+    department?: DepartmentCode | null;
   }) => void;
   signOut: () => void;
   setSegment: (segment: Segment) => void;
   setSpecialty: (specialty: string | undefined) => void;
   setHospital: (hospital: string | undefined) => void;
+  /** HM03 — Update the user's department preset selection. */
+  setDepartment: (department: DepartmentCode | null) => void;
 }
 
 export const useAuthStore = create<AuthState>()(
@@ -85,6 +95,15 @@ export const useAuthStore = create<AuthState>()(
           user: u
             ? { ...u, hospital }
             : { kind: 'demo', email: 'demo@local', segment: 'student', hospital },
+        });
+      },
+      // HM03 — Department preset selection. Lazy-creates demo user if needed.
+      setDepartment: (department) => {
+        const u = get().user;
+        set({
+          user: u
+            ? { ...u, department }
+            : { kind: 'demo', email: 'demo@local', segment: 'student', department },
         });
       },
     }),

@@ -3,15 +3,20 @@ import { Check, ChevronLeft, X } from 'lucide-react-native';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import {
+  DEPARTMENT_PRESETS,
+  ALL_DEPARTMENT_CODES,
+} from '@/data/departmentPresets';
 import { useAuthStore } from '@/stores/auth';
 
 /**
- * 관심 분과 선택 — Round 27.
+ * 관심 분과 선택 — Round 27 (specialty) + HM03 (department preset).
  *
  * 인턴/실습/레지던트가 자기 과를 등록하면 가이드라인 / 카드 / 커뮤니티
  * 화면 상단에 그 과 콘텐츠가 우선 노출됨. 빈 값 = 우선순위 없음.
  *
- * 가이드라인 catalog 의 specialty 키와 정확히 매칭되도록 코드값 사용.
+ * HM03: 9개 분과 프리셋 (3열 × 3행 그리드).
+ * 선택 즉시 홈 '빠른 진입' 타일 + 알림 프로필이 해당 분과로 변경됨.
  */
 
 const SPECIALTIES: { key: string; labelKo: string; emoji: string }[] = [
@@ -45,15 +50,26 @@ export default function SpecialtyPickerScreen() {
   const router = useRouter();
   const user = useAuthStore((s) => s.user);
   const setSpecialty = useAuthStore((s) => s.setSpecialty);
+  const setDepartment = useAuthStore((s) => s.setDepartment);
 
-  const current = user?.specialty || '';
+  const currentSpecialty = user?.specialty || '';
+  const currentDepartment = user?.department ?? null;
 
-  function pick(key: string) {
-    setSpecialty(key === current ? undefined : key);
+  function pickSpecialty(key: string) {
+    setSpecialty(key === currentSpecialty ? undefined : key);
   }
 
-  function clear() {
+  function clearSpecialty() {
     setSpecialty(undefined);
+  }
+
+  function pickDepartment(code: string) {
+    const dept = code as typeof ALL_DEPARTMENT_CODES[number];
+    if (currentDepartment === dept) {
+      setDepartment(null);
+    } else {
+      setDepartment(dept);
+    }
   }
 
   return (
@@ -61,16 +77,26 @@ export default function SpecialtyPickerScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <SafeAreaView edges={['top']} className="flex-1">
         <ScrollView contentContainerClassName="pb-24" showsVerticalScrollIndicator={false}>
+          {/* Header */}
           <View className="flex-row items-center px-2 pt-1 pb-3">
-            <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
+            <Pressable
+              onPress={() => router.back()}
+              className="p-3 active:opacity-60"
+              accessibilityRole="button"
+              accessibilityLabel="뒤로"
+            >
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
-            <Text className="text-fg-primary text-base font-extrabold ml-1">관심 분과</Text>
+            <Text className="text-fg-primary text-base font-extrabold ml-1">
+              분과 설정 / Specialty
+            </Text>
             <View className="flex-1" />
-            {current ? (
+            {currentSpecialty ? (
               <Pressable
-                onPress={clear}
+                onPress={clearSpecialty}
                 className="px-3 py-1.5 mr-1 rounded-full bg-bg-secondary active:opacity-70 flex-row items-center"
+                accessibilityRole="button"
+                accessibilityLabel="관심 분과 해제"
               >
                 <X size={11} color="#4E5968" strokeWidth={2.4} />
                 <Text className="text-fg-secondary text-2xs font-bold ml-1">해제</Text>
@@ -78,8 +104,76 @@ export default function SpecialtyPickerScreen() {
             ) : null}
           </View>
 
-          <View className="px-5 pb-4">
+          {/* ------------------------------------------------------------------ */}
+          {/* Section 1 — HM03 Department Mode Preset (9-dept 3×3 grid)          */}
+          {/* ------------------------------------------------------------------ */}
+          <View className="px-5 pb-3">
             <Text className="text-fg-primary text-2xl font-extrabold tracking-tight">
+              당직·로테이션 분과
+            </Text>
+            <Text className="text-fg-secondary text-sm mt-1 leading-5">
+              Department Mode · 홈 빠른 진입 타일과 알림 프로필이 즉시 바뀝니다.
+            </Text>
+          </View>
+
+          {/* 3-column × 3-row department grid */}
+          <View className="px-5">
+            <View className="flex-row flex-wrap" style={{ gap: 10 }}>
+              {ALL_DEPARTMENT_CODES.map((code) => {
+                const preset = DEPARTMENT_PRESETS[code];
+                const active = currentDepartment === code;
+                return (
+                  <Pressable
+                    key={code}
+                    onPress={() => pickDepartment(code)}
+                    style={{ width: '31%' }}
+                    className={`py-3.5 px-2 rounded-2xl items-center active:opacity-80 ${
+                      active
+                        ? 'bg-accent-50 border border-accent-300'
+                        : 'bg-white border border-bg-tertiary'
+                    }`}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected: active }}
+                    accessibilityLabel={`${preset.name_ko} 분과 선택`}
+                  >
+                    <Text className="text-2xl mb-1">{preset.emoji}</Text>
+                    <Text
+                      className={`text-xs font-extrabold text-center ${
+                        active ? 'text-accent-700' : 'text-fg-primary'
+                      }`}
+                      numberOfLines={2}
+                    >
+                      {preset.name_ko}
+                    </Text>
+                    {active ? (
+                      <View className="absolute top-2 right-2">
+                        <Check size={12} color="#059669" strokeWidth={2.6} />
+                      </View>
+                    ) : null}
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+
+          {currentDepartment ? (
+            <View className="mt-3 mx-5 bg-accent-50 border border-accent-100 rounded-2xl px-4 py-3">
+              <Text className="text-accent-700 text-xs font-bold">
+                {DEPARTMENT_PRESETS[currentDepartment].emoji}{' '}
+                {DEPARTMENT_PRESETS[currentDepartment].name_ko} 모드 적용됨 —
+                홈 화면 빠른 진입이 분과에 맞게 변경되었어요.
+              </Text>
+            </View>
+          ) : null}
+
+          {/* ------------------------------------------------------------------ */}
+          {/* Section 2 — 관심 분과 (specialty, original Round 27 content)        */}
+          {/* ------------------------------------------------------------------ */}
+          <View className="px-5 pt-8 pb-4">
+            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-1">
+              관심 분야 / Interest Area
+            </Text>
+            <Text className="text-fg-primary text-xl font-extrabold tracking-tight">
               어떤 분과를 도시나요?
             </Text>
             <Text className="text-fg-secondary text-sm mt-1.5 leading-5">
@@ -91,11 +185,11 @@ export default function SpecialtyPickerScreen() {
           <View className="px-5">
             <View className="flex-row flex-wrap gap-2">
               {SPECIALTIES.map((s) => {
-                const active = current === s.key;
+                const active = currentSpecialty === s.key;
                 return (
                   <Pressable
                     key={s.key}
-                    onPress={() => pick(s.key)}
+                    onPress={() => pickSpecialty(s.key)}
                     className={`px-3.5 py-2.5 rounded-2xl flex-row items-center active:opacity-80 ${
                       active
                         ? 'bg-accent-50 border border-accent-300'
@@ -129,6 +223,7 @@ export default function SpecialtyPickerScreen() {
         </ScrollView>
       </SafeAreaView>
 
+      {/* F120 Disclaimer footer (F350 rule) */}
       <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
         <Text className="text-fg-tertiary text-2xs text-center leading-4">
           교육·참고용 · 진료 판단은 의료진의 책임입니다
