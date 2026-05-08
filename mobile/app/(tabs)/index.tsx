@@ -17,6 +17,7 @@ import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { GUIDELINE_UPDATES } from '@/data/guidelineUpdates';
+import type { DepartmentCode } from '@/data/departmentPresets';
 import { t } from '@/i18n/strings';
 import { API_URL } from '@/lib/api';
 import { useBackendHealth } from '@/lib/useBackendHealth';
@@ -27,6 +28,7 @@ import { useNotificationsStore } from '@/stores/notifications';
 import { useSettingsStore } from '@/stores/settings';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 import { GuestBanner } from '@/ui/molecules/GuestBanner';
+import { OncallWidget } from '@/ui/molecules/OncallWidget';
 
 /**
  * Toss/배민 스타일 GuideOne Home
@@ -280,6 +282,21 @@ export default function HomeScreen() {
               </Pressable>
             </Link>
           </View>
+
+          {/* PG02 — 오늘 당직 widget (only when hospital + department configured) */}
+          {department ? (
+            <View className="mt-8 px-5">
+              <View className="flex-row items-baseline justify-between mb-3">
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase">
+                  오늘 당직
+                </Text>
+              </View>
+              <OncallWidget
+                department={department as DepartmentCode}
+                compact
+              />
+            </View>
+          ) : null}
 
           {/* Clinical calculators — 3 tiles; on tablet+ pair with peer-trending in a 2-col layout */}
           <View

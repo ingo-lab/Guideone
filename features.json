@@ -1009,6 +1009,78 @@
       }
     },
     {
+      "id": "PG02",
+      "category": "paging",
+      "phase": "Sprint-2B",
+      "priority": "P0",
+      "description": "On-call routing + '오늘 당직' widget — Excel/KakaoTalk 당직표 대체",
+      "_research_origin": "PAGING_CALL #2 — 의국 Excel 로스터 / 카톡 핀 메시지 → 앱 내 당직표. PG01 mock recipient list 교체.",
+      "steps": [
+        "OncallEntry 데이터 모델 (id/hospitalCode/department/shift/date/doctorName/phone/pagingUserId/notes)",
+        "importFromCSV() — Korean Excel-paste format parser (날짜,분과,Shift,당직,연락처)",
+        "today(dept) / tomorrow(dept) / weekAhead(dept) / current(dept,shift?) selectors",
+        "OncallWidget — compact home card (shift badge + 전화 + 페이지 + ±1 day nav)",
+        "당직표 화면 (/oncall/index.tsx) — 분과 picker + 7-day grid + cell detail modal",
+        "CSV 가져오기 화면 (/oncall/import.tsx) — textarea + parse preview + error 표시 + commit",
+        "paging/compose.tsx — mock recipients 교체 → on-call store (time-aware current shift first)",
+        "home index.tsx — OncallWidget 삽입 (department 설정 시만)",
+        "F120 DisclaimerFooter on 당직표 + import screens"
+      ],
+      "acceptance": [
+        "importFromCSV valid → entries added, invalid lines reported with line numbers",
+        "today() returns correct entries for today's date",
+        "weekAhead() returns exactly 7-day range",
+        "current() resolves day(9h) / night(20h) / overnight(23h/2h) shift by clock",
+        "OncallWidget: empty state shown when no on-call",
+        "OncallWidget: shift badge renders for day/night/overnight",
+        "OncallWidget: 전화 button only when doctorPhone exists",
+        "OncallWidget: 페이지 button only when doctorPagingUserId exists",
+        "compose.tsx: current shift on-call shown first; 당직표 보기 link → /oncall",
+        "F120 DisclaimerFooter present on all new screens",
+        "No recommendation verbs (F350 ESLint clean)",
+        "No new packages installed"
+      ],
+      "passing": true,
+      "_implementation": {
+        "round": "round-91",
+        "date": "2026-05-08",
+        "tests_added": 64,
+        "tests_total": 1271,
+        "files_created": [
+          "mobile/src/stores/oncall.ts",
+          "mobile/src/ui/molecules/OncallWidget.tsx",
+          "mobile/app/oncall/index.tsx",
+          "mobile/app/oncall/import.tsx",
+          "mobile/__tests__/stores/oncall.test.ts",
+          "mobile/__tests__/ui/OncallWidget.test.tsx"
+        ],
+        "files_modified": [
+          "mobile/app/paging/compose.tsx (PG01 mock → PG02 on-call routing)",
+          "mobile/app/(tabs)/index.tsx (OncallWidget added below 어제 보던 카드)"
+        ],
+        "csv_import": {
+          "format": "날짜,분과,Shift,당직,연락처[,pagingUserId][,notes]",
+          "korean_dept_map": ["응급의학과→er", "내과→im", "외과→sx", "소아과→peds", "마취과→anesth", "정신과→psych", "가정의학과→fm"],
+          "korean_shift_map": ["주간→day", "야간→night", "24시간→overnight"],
+          "header_skip": "first row skipped when first cell is not YYYY-MM-DD",
+          "partial_import": "valid lines imported even when some lines error"
+        },
+        "shift_hours": {
+          "day": "06:00-17:59",
+          "night": "18:00-21:59",
+          "overnight": "22:00-05:59"
+        },
+        "persistence": "AsyncStorage via zustand/middleware persist (go.oncall.v1)",
+        "samd_guard": "F120 DisclaimerFooter on all new screens; no recommendation verbs",
+        "pre_existing_failures": {
+          "file": "__tests__/lib/api-multi-tenant.test.ts",
+          "count": 3,
+          "confirmed_pre_existing": true,
+          "unrelated_to_pg02": true
+        }
+      }
+    },
+    {
       "id": "HO01",
       "category": "handoff",
       "phase": "Sprint-2A",

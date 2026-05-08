@@ -1,7 +1,9 @@
 /**
- * PG01 — Paging Compose Screen
+ * PG01 + PG02 — Paging Compose Screen
  *
  * Sends a paging message with 4-tier urgency to a recipient.
+ * PG02: recipient list now sourced from on-call schedule (useOncallStore).
+ * Time-aware: current shift's on-call entries appear first.
  *
  * 5-layer SaMD guard implemented here:
  *   Layer 1: DisclaimerGate modal — shown once per session before first send
@@ -14,7 +16,7 @@
  */
 
 import { useRouter } from 'expo-router';
-import { ChevronLeft, Send, Users } from 'lucide-react-native';
+import { Calendar, ChevronLeft, Send, Users } from 'lucide-react-native';
 import { useRef, useState } from 'react';
 import {
   Alert,
@@ -28,15 +30,19 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import type { DepartmentCode } from '@/data/departmentPresets';
+import { ALL_DEPARTMENT_CODES, DEPARTMENT_PRESETS } from '@/data/departmentPresets';
 import { detectCodeBlue } from '@/lib/codeBlueDetect';
 import type { Urgency } from '@/stores/paging';
 import { usePagingStore } from '@/stores/paging';
+import type { OncallEntry } from '@/stores/oncall';
+import { useOncallStore } from '@/stores/oncall';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { PagingBanner } from '@/ui/molecules/PagingBanner';
 import { UrgencySelector } from '@/ui/molecules/UrgencySelector';
 
 // ---------------------------------------------------------------------------
-// Mock on-call recipients (placeholder until PG02 on-call routing)
+// PG02 — On-call recipient adapter
 // ---------------------------------------------------------------------------
 
 interface Recipient {
@@ -44,15 +50,20 @@ interface Recipient {
   displayName: string;
   role: string;
   department: string;
+  /** True when this entry is from the current shift (time-aware) */
+  isCurrent?: boolean;
 }
 
-const MOCK_RECIPIENTS: Recipient[] = [
-  { id: 'user-002', displayName: '김민준', role: '인턴', department: 'IM' },
-  { id: 'user-003', displayName: '이서연', role: 'R2', department: 'ER' },
-  { id: 'user-004', displayName: '박지호', role: 'R3', department: 'Sx' },
-  { id: 'user-005', displayName: '최유나', role: 'Attending', department: 'IM' },
-  { id: 'user-006', displayName: '정다은', role: 'Fellow', department: 'Peds' },
-];
+/** Convert an OncallEntry to the Recipient shape used by compose UI */
+function oncallToRecipient(entry: OncallEntry, deptName: string): Recipient {
+  return {
+    id: entry.doctorPagingUserId ?? `oncall:${entry.id}`,
+    displayName: entry.doctorName,
+    role: entry.shift === 'day' ? '주간 당직' : entry.shift === 'night' ? '야간 당직' : '24시간 당직',
+    department: deptName,
+    isCurrent: true,
+  };
+}
 
 // ---------------------------------------------------------------------------
 // Component
@@ -62,10 +73,16 @@ export default function PagingComposeScreen() {
   const router = useRouter();
   const sendPage = usePagingStore((s) => s.sendPage);
 
+  // PG02 — on-call store selectors
+  const oncallCurrent = useOncallStore((s) => s.current);
+  const oncallForDate = useOncallStore((s) => s.forDate);
+  const oncallEntries = useOncallStore((s) => s.entries);
+
   const [selectedRecipient, setSelectedRecipient] = useState<Recipient | null>(null);
   const [urgency, setUrgency] = useState<Urgency>('callback');
   const [body, setBody] = useState('');
   const [showRecipientPicker, setShowRecipientPicker] = useState(false);
+  const [pickerDepartment, setPickerDepartment] = useState<DepartmentCode>('er');
 
   // SaMD guard state
   const [samdGateShown, setSamdGateShown] = useState(false);
@@ -74,6 +91,28 @@ export default function PagingComposeScreen() {
 
   // Track pending send while waiting for gate acknowledgement
   const pendingSend = useRef(false);
+
+  // PG02 — Build recipient list from on-call store (time-aware: current shift first)
+  function buildRecipients(department: DepartmentCode): Recipient[] {
+    const deptName = DEPARTMENT_PRESETS[department]?.name_ko ?? department;
+    const today = new Date();
+    const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
+    // Current shift entries (time-aware) — shown first
+    const currentEntries = oncallCurrent(department);
+    const currentIds = new Set(currentEntries.map((e) => e.id));
+
+    // All today's entries
+    const todayEntries = oncallForDate(department, todayStr);
+    const otherToday = todayEntries.filter((e) => !currentIds.has(e.id));
+
+    const recipients: Recipient[] = [
+      ...currentEntries.map((e) => oncallToRecipient(e, deptName)),
+      ...otherToday.map((e) => ({ ...oncallToRecipient(e, deptName), isCurrent: false })),
+    ];
+
+    return recipients;
+  }
 
   function handleSendPress() {
     if (!selectedRecipient) {
@@ -189,7 +228,19 @@ export default function PagingComposeScreen() {
             >
               {selectedRecipient
                 ? `${selectedRecipient.displayName} (${selectedRecipient.role} · ${selectedRecipient.department})`
-                : '당직 의료진 선택 (PG02 on-call 연동 예정)'}
+                : '당직 의료진 선택'}
+            </Text>
+          </Pressable>
+          {/* PG02 — link to full schedule */}
+          <Pressable
+            onPress={() => router.push('/oncall' as never)}
+            className="mt-1.5 flex-row items-center active:opacity-70"
+            accessibilityRole="link"
+            accessibilityLabel="당직표 보기"
+          >
+            <Calendar size={11} color="#0F7575" />
+            <Text className="text-accent-600 text-2xs font-semibold ml-1">
+              당직표 보기
             </Text>
           </Pressable>
         </View>
@@ -343,7 +394,7 @@ export default function PagingComposeScreen() {
         </View>
       </Modal>
 
-      {/* Recipient picker modal */}
+      {/* PG02 — On-call recipient picker modal */}
       <Modal
         visible={showRecipientPicker}
         transparent
@@ -352,30 +403,149 @@ export default function PagingComposeScreen() {
       >
         <View className="flex-1 bg-black/40 justify-end">
           <View className="bg-white dark:bg-bg-d-secondary rounded-t-3xl p-5 pb-10">
-            <Text className="text-fg-primary dark:text-fg-d-primary text-base font-bold mb-4">
-              받는 사람 선택
-            </Text>
-            {MOCK_RECIPIENTS.map((r) => (
+            <View className="flex-row items-center mb-3">
+              <Text className="text-fg-primary dark:text-fg-d-primary text-base font-bold flex-1">
+                당직 의료진 선택
+              </Text>
               <Pressable
-                key={r.id}
-                onPress={() => {
-                  setSelectedRecipient(r);
-                  setShowRecipientPicker(false);
-                }}
-                className="flex-row items-center py-3 border-b border-bg-tertiary dark:border-bg-d-tertiary active:bg-bg-secondary"
+                onPress={() => router.push('/oncall' as never)}
+                className="flex-row items-center gap-1 active:opacity-70"
                 accessibilityRole="button"
-                accessibilityLabel={`${r.displayName}, ${r.role}, ${r.department}`}
+                accessibilityLabel="당직표 보기"
               >
-                <View className="flex-1">
-                  <Text className="text-fg-primary dark:text-fg-d-primary font-semibold text-sm">
-                    {r.displayName}
-                  </Text>
-                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-0.5">
-                    {r.role} · {r.department}
-                  </Text>
-                </View>
+                <Calendar size={14} color="#0F7575" />
+                <Text className="text-accent-600 text-xs font-semibold">당직표</Text>
               </Pressable>
-            ))}
+            </View>
+
+            {/* Department picker */}
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={{ gap: 8, marginBottom: 16 }}
+            >
+              {ALL_DEPARTMENT_CODES.map((code) => {
+                const preset = DEPARTMENT_PRESETS[code];
+                const isSelected = pickerDepartment === code;
+                return (
+                  <Pressable
+                    key={code}
+                    onPress={() => setPickerDepartment(code)}
+                    className={[
+                      'px-3 py-1.5 rounded-xl border active:opacity-70',
+                      isSelected
+                        ? 'bg-accent-500 border-accent-500'
+                        : 'bg-bg-secondary dark:bg-bg-d-elevated border-bg-tertiary dark:border-bg-d-tertiary',
+                    ].join(' ')}
+                    accessibilityRole="button"
+                    accessibilityLabel={preset.name_ko}
+                    accessibilityState={{ selected: isSelected }}
+                  >
+                    <Text
+                      className={`text-xs font-semibold ${isSelected ? 'text-white' : 'text-fg-secondary dark:text-fg-d-secondary'}`}
+                    >
+                      {preset.emoji} {preset.name_ko}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </ScrollView>
+
+            {/* Recipient list — current shift first */}
+            {(() => {
+              const recipients = buildRecipients(pickerDepartment);
+              if (recipients.length === 0) {
+                return (
+                  <View className="py-6 items-center">
+                    <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-sm text-center">
+                      오늘 당직 일정 없음
+                    </Text>
+                    <Pressable
+                      onPress={() => {
+                        setShowRecipientPicker(false);
+                        router.push('/oncall/import' as never);
+                      }}
+                      className="mt-2 active:opacity-70"
+                      accessibilityRole="button"
+                      accessibilityLabel="당직표 추가"
+                    >
+                      <Text className="text-accent-600 text-xs font-semibold">
+                        당직표 추가 →
+                      </Text>
+                    </Pressable>
+                  </View>
+                );
+              }
+
+              const currentOnes = recipients.filter((r) => r.isCurrent);
+              const otherOnes = recipients.filter((r) => !r.isCurrent);
+
+              return (
+                <ScrollView style={{ maxHeight: 280 }}>
+                  {currentOnes.length > 0 ? (
+                    <>
+                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
+                        현재 당직
+                      </Text>
+                      {currentOnes.map((r) => (
+                        <Pressable
+                          key={r.id}
+                          onPress={() => {
+                            setSelectedRecipient(r);
+                            setShowRecipientPicker(false);
+                          }}
+                          className="flex-row items-center py-3 border-b border-bg-tertiary dark:border-bg-d-tertiary active:bg-bg-secondary"
+                          accessibilityRole="button"
+                          accessibilityLabel={`${r.displayName}, ${r.role}, ${r.department}`}
+                        >
+                          <View className="flex-1">
+                            <Text className="text-fg-primary dark:text-fg-d-primary font-semibold text-sm">
+                              {r.displayName}
+                            </Text>
+                            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-0.5">
+                              {r.role} · {r.department}
+                            </Text>
+                          </View>
+                          <View className="bg-accent-50 px-2 py-0.5 rounded">
+                            <Text className="text-accent-700 text-2xs font-bold">현재</Text>
+                          </View>
+                        </Pressable>
+                      ))}
+                    </>
+                  ) : null}
+
+                  {otherOnes.length > 0 ? (
+                    <>
+                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mt-3 mb-2">
+                        오늘 다른 당직
+                      </Text>
+                      {otherOnes.map((r) => (
+                        <Pressable
+                          key={r.id}
+                          onPress={() => {
+                            setSelectedRecipient(r);
+                            setShowRecipientPicker(false);
+                          }}
+                          className="flex-row items-center py-3 border-b border-bg-tertiary dark:border-bg-d-tertiary active:bg-bg-secondary"
+                          accessibilityRole="button"
+                          accessibilityLabel={`${r.displayName}, ${r.role}, ${r.department}`}
+                        >
+                          <View className="flex-1">
+                            <Text className="text-fg-primary dark:text-fg-d-primary font-semibold text-sm">
+                              {r.displayName}
+                            </Text>
+                            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-0.5">
+                              {r.role} · {r.department}
+                            </Text>
+                          </View>
+                        </Pressable>
+                      ))}
+                    </>
+                  ) : null}
+                </ScrollView>
+              );
+            })()}
+
             <Pressable
               onPress={() => setShowRecipientPicker(false)}
               className="mt-4 py-3 items-center"
