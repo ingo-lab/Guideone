@@ -1,0 +1,129 @@
+/**
+ * HM02 — HospitalTimerBadge
+ *
+ * Displays hospital-specific protocol timer targets on clinical cards.
+ * Reads the currently selected hospital config and shows relevant thresholds
+ * for a given card type (stemi_reperfusion | sepsis | ami_aspirin | stroke | trauma).
+ *
+ * The badge is purely informational — no action verbs, no clinical decisions.
+ * Reads from useHospitalConfig() which is backed by useHospitalConfigStore.
+ *
+ * Usage:
+ *   <HospitalTimerBadge cardId="card_stemi_reperfusion" />
+ */
+
+import { useRouter } from 'expo-router';
+import { Building2, Clock } from 'lucide-react-native';
+import { Pressable, Text, View } from 'react-native';
+
+import { useHospitalConfig } from '@/lib/useHospitalConfig';
+import { useHospitalConfigStore } from '@/stores/hospitalConfig';
+
+// Cards that trigger a specific timer display
+const TIMER_CARD_IDS: Record<string, 'stemi' | 'sepsis' | 'stroke' | 'ami' | 'trauma'> = {
+  card_stemi_reperfusion: 'stemi',
+  card_stemi_initial_tx: 'ami',
+  card_sepsis_bundle: 'sepsis',
+  card_sepsis_tx: 'sepsis',
+  card_stroke_tpa: 'stroke',
+  card_trauma_activation: 'trauma',
+};
+
+// Partial title-based matching for cards without exact id match
+function inferCardKind(cardId: string, titleKo?: string): 'stemi' | 'sepsis' | 'stroke' | 'ami' | 'trauma' | null {
+  const id = cardId.toLowerCase();
+  const title = (titleKo ?? '').toLowerCase();
+
+  if (TIMER_CARD_IDS[cardId]) return TIMER_CARD_IDS[cardId];
+  if (id.includes('stemi') && (id.includes('reperfusion') || id.includes('재관류'))) return 'stemi';
+  if (id.includes('stemi') && (id.includes('initial') || id.includes('응급'))) return 'ami';
+  if (id.includes('sepsis') || title.includes('패혈증')) return 'sepsis';
+  if (id.includes('stroke') || title.includes('뇌졸중') || title.includes('tpa')) return 'stroke';
+  if (id.includes('trauma') || title.includes('외상')) return 'trauma';
+  if (id.includes('stemi')) return 'stemi';
+  return null;
+}
+
+interface HospitalTimerBadgeProps {
+  cardId: string;
+  titleKo?: string;
+}
+
+export function HospitalTimerBadge({ cardId, titleKo }: HospitalTimerBadgeProps) {
+  const router = useRouter();
+  const config = useHospitalConfig();
+  const selectedCode = useHospitalConfigStore((s) => s.selected);
+
+  const kind = inferCardKind(cardId, titleKo);
+  if (!kind) return null;
+
+  const hospitalLabel =
+    selectedCode === 'default' ? '전국 표준' : config.name_ko;
+
+  type TimerRow = { label: string; value: string };
+  let timers: TimerRow[] = [];
+
+  switch (kind) {
+    case 'stemi':
+      timers = [
+        { label: 'Door-to-Balloon', value: `${config.stemi_d2b_target_min}분` },
+      ];
+      break;
+    case 'ami':
+      timers = [
+        { label: 'Door-to-Drug', value: `${config.ami_door_to_drug_min}분` },
+        { label: 'Aspirin', value: `${config.ami_aspirin_target_min}분` },
+      ];
+      break;
+    case 'sepsis':
+      timers = [
+        {
+          label: '1h-Bundle',
+          value: config.sepsis_bundle_target_h === 1 ? '1시간' : `${config.sepsis_bundle_target_h}시간`,
+        },
+      ];
+      break;
+    case 'stroke':
+      timers = [
+        { label: 'Door-to-Needle', value: `${config.stroke_door_to_needle_min}분` },
+      ];
+      break;
+    case 'trauma':
+      timers = [
+        { label: 'Trauma 팀 활성화', value: `${config.trauma_activation_target_min}분` },
+      ];
+      break;
+  }
+
+  return (
+    <Pressable
+      onPress={() => router.push('/profile/hospital')}
+      className="mx-5 mt-5 bg-brand-50 border border-brand-100 rounded-2xl px-4 py-3 active:opacity-80"
+      accessibilityRole="button"
+      accessibilityLabel={`${hospitalLabel} 프로토콜 timer 기준값. 탭하면 병원 변경`}
+    >
+      <View className="flex-row items-center mb-2">
+        <Building2 size={13} color="#0F766E" strokeWidth={2.2} />
+        <Text className="text-brand-700 text-2xs font-extrabold tracking-wide ml-1.5 uppercase">
+          {hospitalLabel} · 프로토콜 기준
+        </Text>
+      </View>
+      <View className="flex-row flex-wrap gap-3">
+        {timers.map((t) => (
+          <View key={t.label} className="flex-row items-center">
+            <Clock size={11} color="#0F766E" strokeWidth={2.2} />
+            <Text className="text-brand-800 text-xs font-bold ml-1">
+              {t.label}
+            </Text>
+            <Text className="text-brand-700 text-xs font-extrabold ml-1">
+              {t.value}
+            </Text>
+          </View>
+        ))}
+      </View>
+      <Text className="text-brand-500 text-2xs mt-1.5">
+        추정값 · 탭하여 병원 변경
+      </Text>
+    </Pressable>
+  );
+}

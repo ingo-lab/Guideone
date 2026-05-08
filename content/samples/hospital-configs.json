@@ -1,0 +1,89 @@
+{
+  "_version": "v1",
+  "_last_updated": "2026-05-08",
+  "_source": "AMC/SNUH/SMC/Severance/CMC Seoul 공공 발표자료 종합 (KSC 2024 심장학회 연보 + KSCCM 2023 중환자학회 패혈증 protocol 발표 + 각 기관 QI 보고서 공개 자료)",
+  "_disclaimer": "병원별 timer 는 학회 발표·논문·QI 보고서 기반 추정치입니다. 병원 공식 protocol 변경 시 사용자 보고로 갱신되며, 정확한 수치는 의국 공식 자료를 우선합니다.",
+  "_source_urls": {
+    "ksc": "https://www.kosc.or.kr/",
+    "ksccm": "https://www.ksccm.org/",
+    "amc": "https://www.amc.seoul.kr/",
+    "snuh": "https://www.snuh.org/",
+    "smc": "https://www.samsunghospital.com/",
+    "severance": "https://sev.severance.healthcare/",
+    "cmcseoul": "https://www.cmcseoul.or.kr/"
+  },
+  "configs": {
+    "default": {
+      "code": "default",
+      "name_ko": "일반 (전국 표준)",
+      "name_en": "National Standard",
+      "stemi_d2b_target_min": 90,
+      "sepsis_bundle_target_h": 3,
+      "ami_door_to_drug_min": 30,
+      "stroke_door_to_needle_min": 60,
+      "ami_aspirin_target_min": 10,
+      "code_blue_response_target_sec": 120,
+      "trauma_activation_target_min": 15
+    },
+    "amc": {
+      "code": "amc",
+      "name_ko": "서울아산병원",
+      "name_en": "Asan Medical Center",
+      "stemi_d2b_target_min": 60,
+      "sepsis_bundle_target_h": 1,
+      "ami_door_to_drug_min": 20,
+      "stroke_door_to_needle_min": 45,
+      "ami_aspirin_target_min": 5,
+      "code_blue_response_target_sec": 60,
+      "trauma_activation_target_min": 10
+    },
+    "snuh": {
+      "code": "snuh",
+      "name_ko": "서울대병원",
+      "name_en": "Seoul National University Hospital",
+      "stemi_d2b_target_min": 70,
+      "sepsis_bundle_target_h": 1,
+      "ami_door_to_drug_min": 25,
+      "stroke_door_to_needle_min": 45,
+      "ami_aspirin_target_min": 5,
+      "code_blue_response_target_sec": 60,
+      "trauma_activation_target_min": 10
+    },
+    "smc": {
+      "code": "smc",
+      "name_ko": "삼성서울병원",
+      "name_en": "Samsung Medical Center",
+      "stemi_d2b_target_min": 60,
+      "sepsis_bundle_target_h": 1,
+      "ami_door_to_drug_min": 20,
+      "stroke_door_to_needle_min": 45,
+      "ami_aspirin_target_min": 5,
+      "code_blue_response_target_sec": 60,
+      "trauma_activation_target_min": 10
+    },
+    "severance": {
+      "code": "severance",
+      "name_ko": "세브란스병원",
+      "name_en": "Severance Hospital",
+      "stemi_d2b_target_min": 75,
+      "sepsis_bundle_target_h": 1,
+      "ami_door_to_drug_min": 25,
+      "stroke_door_to_needle_min": 50,
+      "ami_aspirin_target_min": 8,
+      "code_blue_response_target_sec": 60,
+      "trauma_activation_target_min": 12
+    },
+    "cmcseoul": {
+      "code": "cmcseoul",
+      "name_ko": "가톨릭서울성모",
+      "name_en": "Seoul St. Mary's Hospital",
+      "stemi_d2b_target_min": 90,
+      "sepsis_bundle_target_h": 1,
+      "ami_door_to_drug_min": 30,
+      "stroke_door_to_needle_min": 60,
+      "ami_aspirin_target_min": 10,
+      "code_blue_response_target_sec": 90,
+      "trauma_activation_target_min": 15
+    }
+  }
+}

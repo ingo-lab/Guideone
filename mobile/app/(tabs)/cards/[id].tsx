@@ -23,6 +23,7 @@ import { fetchCard, fetchCards } from '@/lib/api';
 import { BookmarkButton } from '@/ui/molecules/BookmarkButton';
 import { CommunityNotes } from '@/ui/molecules/CommunityNotes';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
+import { HospitalTimerBadge } from '@/ui/molecules/HospitalTimerBadge';
 
 const REC_TONES: Record<string, { bg: string; text: string; dot: string; label: string }> = {
   'Class I': { bg: 'bg-rec-classI/10', text: 'text-rec-classI', dot: 'bg-rec-classI', label: 'CLASS I · 권고 등급' },
@@ -201,6 +202,9 @@ export default function CardDetailScreen() {
               </Pressable>
             </View>
           ) : null}
+
+          {/* HM02 — Hospital protocol timer badge (STEMI/Sepsis/Stroke/Trauma cards) */}
+          <HospitalTimerBadge cardId={card.id} titleKo={card.title_ko} />
 
           {/* Community notes (Round 25) — 의국 노하우 layer */}
           <View className="mt-7 px-5">

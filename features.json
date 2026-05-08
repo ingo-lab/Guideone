@@ -746,19 +746,40 @@
       "description": "Hospital config variables (stemi_target_min, sepsis_bundle_h 등)",
       "_research_origin": "HOSPITAL_MODES — 같은 카드, 다른 timer. I/E 3.5 (가장 쉬운 big win)",
       "steps": [
-        "content/samples/hospital-configs.json 작성 (Big5 + default)",
-        "useHospitalConfig() hook — 카드에 변수 주입",
-        "사용자 설정에서 hospital 선택 → 카드 timer 동적 변경",
-        "STEMI D2B / sepsis bundle / AMI door-to-drug 변수화"
+        "content/samples/hospital-configs.json — Big5 + default, 7 fields each ✅",
+        "mobile/src/stores/hospitalConfig.ts — Zustand persist store (AsyncStorage) ✅",
+        "mobile/src/lib/useHospitalConfig.ts — thin hook wrapper ✅",
+        "mobile/app/profile/hospital.tsx — picker UI (protocol + community sections) ✅",
+        "mobile/src/ui/molecules/HospitalTimerBadge.tsx — card-level timer display ✅",
+        "mobile/app/(tabs)/cards/[id].tsx — HospitalTimerBadge wired to card detail ✅",
+        "mobile/__tests__/stores/hospitalConfig.test.ts — 36 store tests ✅",
+        "mobile/__tests__/data/hospital-configs.test.ts — 68 data validation tests ✅"
       ],
       "acceptance": [
-        "5개 Big5 (AMC/SNUH/SMC/Severance/CMC Seoul) + default = 6개 config",
-        "STEMI 카드 D2B 타겟이 hospital 별 다르게 표시",
-        "Sepsis bundle 1h vs 3h 카드 차별",
-        "Hospital 미선택 = default 사용",
-        "Config 변경 시 카드 즉시 재렌더 (앱 재시작 X)"
+        "5개 Big5 (AMC/SNUH/SMC/Severance/CMC Seoul) + default = 6개 config ✅",
+        "STEMI 카드 D2B 타겟이 hospital 별 다르게 표시 ✅ (HospitalTimerBadge)",
+        "Sepsis bundle 1h vs 3h 카드 차별 ✅ (default=3h, Big5=1h)",
+        "Hospital 미선택 = default 사용 ✅",
+        "Config 변경 시 카드 즉시 재렌더 (앱 재시작 X) ✅ (Zustand reactive)"
       ],
-      "passing": false
+      "_implementation": {
+        "round": 84,
+        "date": "2026-05-08",
+        "test_count_added": 101,
+        "files_created": [
+          "content/samples/hospital-configs.json",
+          "mobile/src/stores/hospitalConfig.ts",
+          "mobile/src/lib/useHospitalConfig.ts",
+          "mobile/src/ui/molecules/HospitalTimerBadge.tsx",
+          "mobile/__tests__/stores/hospitalConfig.test.ts",
+          "mobile/__tests__/data/hospital-configs.test.ts"
+        ],
+        "files_modified": [
+          "mobile/app/profile/hospital.tsx",
+          "mobile/app/(tabs)/cards/[id].tsx"
+        ]
+      },
+      "passing": true
     },
     {
       "id": "HM03",
