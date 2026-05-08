@@ -43,6 +43,16 @@ jobs:
       - name: Install wrangler
         run: npm install -g wrangler@4.88.0
 
+      - name: Ensure Pages project exists (idempotent)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          wrangler pages project create guideone \
+            --production-branch=main \
+            --compatibility-date=2025-05-07 \
+            || echo "[deploy] project already exists or create failed (will retry deploy)"
+
       - name: Deploy to Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
