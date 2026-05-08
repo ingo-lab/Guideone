@@ -8,6 +8,7 @@ import type { ScoreCalcRecord } from '@/stores/scoreHistory';
 import { useScoreHistoryStore } from '@/stores/scoreHistory';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { EmptyState } from '@/ui/atoms/EmptyState';
+import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 
 // Category filters — '전체' plus the known categoryKo values
 type FilterTab = '전체' | '심혈관' | '호흡·중환자' | '신경';
@@ -258,12 +259,8 @@ export default function ScoreHistoryScreen() {
 
       </SafeAreaView>
 
-      {/* Disclaimer bar */}
-      <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
-        <Text className="text-fg-tertiary text-2xs text-center leading-4">
-          교육·참고용 · 진료 판단은 의료진의 책임입니다
-        </Text>
-      </View>
+      {/* F120: sticky disclaimer footer */}
+      <DisclaimerFooter lang="ko" />
     </View>
   );
 }

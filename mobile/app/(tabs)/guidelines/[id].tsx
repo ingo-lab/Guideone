@@ -20,6 +20,7 @@ import {
   Users,
   Workflow,
 } from 'lucide-react-native';
+import { BookmarkButton } from '@/ui/molecules/BookmarkButton';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { useMemo, useState } from 'react';
 import {
@@ -346,6 +347,15 @@ export default function GuidelineDetailScreen() {
                 {isSubscribed ? '알림 켜짐' : '알림 받기'}
               </Text>
             </Pressable>
+            {guideline ? (
+              <BookmarkButton
+                targetType="guideline"
+                targetId={guideline.id}
+                titleSnapshot={title}
+                categorySnapshot={society}
+                size="sm"
+              />
+            ) : null}
           </View>
 
           {/* Hero — hidden in reading mode to maximise body space */}

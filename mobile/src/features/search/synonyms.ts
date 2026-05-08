@@ -94,6 +94,17 @@ export const SYNONYM_CLUSTERS: string[][] = [
   ['천식', 'asthma'],
   ['흉막삼출', 'pleural effusion'],
 
+  // 소화기 / 위장관
+  ['위장관', '소화기', 'GI', 'gastrointestinal', '위장', '장관'],
+  ['위암', 'gastric cancer', 'stomach cancer'],
+  ['대장암', 'colorectal cancer', 'colon cancer'],
+  ['염증성장질환', 'IBD', 'inflammatory bowel disease', '크론병', '궤양성대장염'],
+  ['간경화', 'liver cirrhosis', '간경변', 'cirrhosis'],
+  ['간염', 'hepatitis', 'HBV', 'HCV'],
+  ['췌장염', 'pancreatitis'],
+  ['GERD', '역류성식도염', 'gastroesophageal reflux'],
+  ['IBS', '과민성대장증후군', 'irritable bowel syndrome'],
+
   // 보험 / 급여
   ['자기부담률', '본인부담률', 'copay', 'coinsurance'],
   ['급여', 'covered'],

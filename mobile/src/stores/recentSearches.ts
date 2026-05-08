@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
-const MAX = 10;
+const MAX = 20;
 
 interface RecentSearchesState {
   queries: string[];

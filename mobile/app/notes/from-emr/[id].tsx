@@ -41,6 +41,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useCaseNotesStore } from '@/stores/caseNotes';
+import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 
 // ---------------------------------------------------------------------------
 // Types mirrored from caseNotes (avoid circular import)
@@ -268,6 +269,8 @@ export default function FromEmrNoteScreen() {
           </Text>
         </View>
       </SafeAreaView>
+      {/* F120: sticky disclaimer footer */}
+      <DisclaimerFooter lang="ko" />
     </View>
   );
 }

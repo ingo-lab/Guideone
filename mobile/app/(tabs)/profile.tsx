@@ -8,6 +8,7 @@ import {
   BookOpen,
   Building2,
   ChevronRight,
+  ClipboardList,
   Download,
   FileText,
   Globe,
@@ -110,7 +111,7 @@ export default function ProfileScreen() {
   // Round 33+: real counts (was hard-coded "25개"/"0개")
   const guidelinesQ = useGuidelinesIndex();
   const guidelinesTotal = guidelinesQ.data?.guidelines.length ?? 0;
-  const bookmarkCount = useBookmarksStore((s) => Object.keys(s.byId).length);
+  const bookmarkCount = useBookmarksStore((s) => Object.keys(s.entriesById).length);
   const readLaterCount = useReadLaterStore((s) => Object.keys(s.byId).length);
   const recentCount = useRecentSearchesStore((s) => s.queries.length);
   const notifCount = useNotificationsStore((s) => Object.keys(s.subscriptions).length);
@@ -293,6 +294,12 @@ export default function ProfileScreen() {
               <View className={isTwoCol ? '' : 'mt-6 px-5'}>
                 <SectionLabel>콘텐츠</SectionLabel>
                 <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+                  <SettingRow
+                    icon={ClipboardList}
+                    label="재진 체크리스트"
+                    value="5개 만성질환"
+                    onPress={() => router.push('/checklist')}
+                  />
                   <SettingRow
                     icon={BookOpen}
                     label="전체 가이드라인 보기"

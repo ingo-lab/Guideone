@@ -1,7 +1,8 @@
 {
-  "_comment": "GuideOne v1.0 features. PRD v0 의 user stories → 검증 가능한 단위로 분해. 시험 후 인터뷰로 acceptance criteria 보강.",
-  "_version": "v0",
-  "_last_updated": "2026-04-26",
+  "_comment": "GuideOne v1.0 features. PRD v0 의 user stories → 검증 가능한 단위로 분해. 2026-05-08 5개 리서치 리포트 (clinical/edu/persona/future/structure) 종합 후 Sprint 0 features 추가.",
+  "_version": "v1",
+  "_last_updated": "2026-05-08",
+  "_sprint_0_focus": "F210, F230, F250, F340, F350, EDU01 — 시험 직후 (2026-05-09 ~ 2026-06-08) 6주 sprint. 모든 feature 는 docs/research/ROADMAP_2026.md 의 통합 우선순위 기반.",
 
   "features": [
     {
@@ -492,13 +493,237 @@
       ],
       "passing": false
     }
+    ,
+    {
+      "id": "F210",
+      "category": "search",
+      "phase": "Sprint-0",
+      "priority": "P0",
+      "description": "한국어 가이드라인 검색 (citation-pinned, 학회 사이트 deep-link)",
+      "_research_origin": "5/5 리포트 동시 추천 — clinical-#1진공, edu-KMLE anchor, personas-4페르소나-#1, future-F210-9.7, structure-specialty-first",
+      "steps": [
+        "Search 탭 → 한국어 검색어 입력",
+        "minisearch + 의학 synonym (398개) 토큰화 (소화기/위장관 cluster 추가)",
+        "665개 가이드라인 인덱스 검색 (현재 catalog 기준 — KR + INTL 전체)",
+        "결과 카드 (학회명 citation-badge + 가이드라인 제목 + 발행연도 + 권고등급 + '학회 사이트로 이동' deep-link 버튼)",
+        "카드 '학회 사이트로 이동' 버튼 → Linking.openURL (본문은 GuideOne 안 저장 X)"
+      ],
+      "acceptance": [
+        "p95 검색 응답 < 200ms (cold cache 포함) — 실측 p95=6ms (100 queries × 665 index)",
+        "'고혈압' → 대한고혈압학회 포함 ≥3 결과, '당뇨병' → ≥3 결과, 'STEMI' → ≥1 결과 (p95.test.ts 검증)",
+        "결과 카드 '학회 사이트로 이동' 버튼 → Linking.openURL, GuideOne 안에 본문 저장 0건",
+        "665 가이드라인 인덱스 (현재 catalog 기준 — 30개 이상 학회 커버)",
+        "검색 history → device-local (AsyncStorage, 최근 20개, 서버 전송 X)",
+        "F120 면책 footer (DisclaimerFooter) 검색 결과 화면 하단 표시"
+      ],
+      "passing": false
+    },
+    {
+      "id": "F230",
+      "category": "checklist",
+      "phase": "Sprint-0",
+      "priority": "P0",
+      "description": "재진 follow-up 체크리스트 (만성질환 의사용 reminder)",
+      "_research_origin": "Persona 4 (전문의 외래) #1 + future-F230-9.1 + 2026-12-24 비대면 진료 영구화 fit",
+      "_implemented": "round-77 / 2026-05-08",
+      "steps": [
+        "content/samples/follow-up-checklists.json — 5개 만성질환 (HTN/DM2/이상지질/COPD/CKD) 체크리스트 JSON",
+        "mobile/app/checklist/index.tsx — 5개 질환 목록 + 학회 deep-link",
+        "mobile/app/checklist/[disease].tsx — 동적 상세 화면 (접이식 카테고리, 체크박스, 주기 뱃지)",
+        "mobile/src/stores/checklistState.ts — AsyncStorage 기반 사용자별 격리 체크 상태",
+        "mobile/app/(tabs)/profile.tsx — 콘텐츠 섹션에 재진 체크리스트 링크 추가",
+        "mobile/tests/checklist/content.test.ts — JSON 구조/PHI/금지어 검증 (30개 테스트)",
+        "mobile/tests/checklist/state.test.ts — AsyncStorage 저장/복구/리셋/격리 검증 (26개 테스트)",
+        "체크리스트 = 의사용 reminder (PHI 입력 X)",
+        "각 항목: text_ko (명사형) + frequency_hint + note_ko + BookmarkButton",
+        "출력: Phase 1 deferred (expo-sharing 미설치) — Alert 안내로 대체"
+      ],
+      "acceptance": [
+        "5개 만성질환 모두 체크리스트 + 학회 출처 인용 [PASS]",
+        "PHI 입력 필드 0개 (content.test.ts 자동 검증) [PASS]",
+        "F120 면책 footer (require-disclaimer-footer lint 통과) [PASS]",
+        "PDF 출력: Phase 1 deferred (expo-sharing 미설치) [DEFERRED]",
+        "체크 상태 device-local 저장 (사용자별 AsyncStorage 격리) [PASS]"
+      ],
+      "passing": true,
+      "_test_count": "56 (content: 30 + state: 26)",
+      "_lint": "0 guideone/ errors"
+    },
+    {
+      "id": "F250",
+      "category": "score",
+      "phase": "Sprint-0",
+      "priority": "P0",
+      "description": "Score calc + `recommendationKo: never` (컴파일 enforce, SaMD 회피)",
+      "_research_origin": "4/5 리포트 — clinical-한국법상최안전, persona-인턴/전공의-daily, future-F250-9.4, edu-edge",
+      "steps": [
+        "ScoreTier discriminated union 에 `recommendationKo: never` 박기",
+        "기존 11개 score (CHA2DS2-VASc, GRACE, Killip, Wells, MELD, Child-Pugh, qSOFA, CURB-65, NIHSS, GCS, TIMI) 적용",
+        "ESLint custom rule: '처방','권고','시행','투여' 한국어 action verb 차단",
+        "결과 화면: 점수 + tier (low/mid/high) + '학회 가이드라인에서 다음 단계 보기' deep-link 만"
+      ],
+      "acceptance": [
+        "`npm run lint` 가 score component 안 banned word 발견 시 fail",
+        "11개 score 결과 화면 모두 점수만 출력 (action 어구 0개)",
+        "E2E test: 각 결과 화면 텍스트에 banned word list 부재 검증",
+        "F120 면책 footer 모든 score 화면 표시"
+      ],
+      "passing": false
+    },
+    {
+      "id": "F340",
+      "category": "bookmark",
+      "phase": "Sprint-0",
+      "priority": "P0",
+      "description": "북마크 + 외래 5분 quick-card (1-탭 20개)",
+      "_research_origin": "future-F340-9.0 (highest feasibility 10/10) + persona-cross-cutting",
+      "steps": [
+        "모든 카드/계산기/검색결과에 ★ 북마크 버튼",
+        "Bookmarks 탭 = mini view (1/3 크기) + 1-탭 풀카드",
+        "정렬 4개 (최근/알파벳/카테고리/빈도)",
+        "빈도 정렬 = '내 top 20' 자동 (7일 사용 빈도)"
+      ],
+      "acceptance": [
+        "100개 북마크 시 list 렌더 < 100ms",
+        "Bookmarks 탭 안 검색 p95 < 50ms",
+        "'내 top 20' 자동 생성 (7일 빈도)",
+        "비로그인 (guest mode) device local 북마크"
+      ],
+      "passing": false
+    },
+    {
+      "id": "F350",
+      "category": "ci",
+      "phase": "Sprint-0",
+      "priority": "P0",
+      "description": "Build-time disclaimer/copyright/action-verb linter (foundational)",
+      "_research_origin": "future-F350-8.4 + clinical-legal + 모든 위 feature 의 안전 baseline",
+      "steps": [
+        "ESLint custom rule 4개:",
+        "  1) require-disclaimer-footer (score/checklist/calc/AI 결과 화면)",
+        "  2) no-action-verbs ('처방','권고','시행','투여','진단' 한국어)",
+        "  3) require-citation (학회 가이드라인 인용 시 학회명+URL+연도)",
+        "  4) max-quote-length (15+ 단어 직접 인용 차단)",
+        "GitHub Actions mobile-test.yml 통합"
+      ],
+      "acceptance": [
+        "11개 기존 score, F210 검색, F230 체크리스트, EDU01 SR 카드 모두 통과",
+        "의도적 violation PR 1개 만들어 CI fail 검증",
+        "`npm run lint` 가 lint rule 도 같이 실행",
+        "violation 시 한국어 + 영어 에러 메시지 둘 다 표시"
+      ],
+      "passing": false
+    },
+    {
+      "id": "EDU01",
+      "category": "education",
+      "phase": "Sprint-0",
+      "priority": "P0",
+      "description": "FSRS 간격반복 카드 (Anki AnKing 패턴, 가이드라인 §-단위)",
+      "_research_origin": "edu-#1 (Anki +4-13 USMLE Step 1) + persona-1 (KMLE prep) + future-edge",
+      "steps": [
+        "FSRS algorithm (open-source ts-fsrs 포팅) + SQLite SR queue",
+        "카드 = 가이드라인 § 단위 (front: § 제목 / back: 핵심 권고 한 줄 + 학회 출처)",
+        "평가 4-tier (다시/어려움/보통/쉬움) → FSRS 간격 자동 조정",
+        "일일 한도 (학생/인턴 50, 전공의/전문의 20 default)",
+        "Learn 탭 → SR Queue 진입"
+      ],
+      "acceptance": [
+        "FSRS retention 추정값 0.9 (90%) 유지",
+        "첫 1주 후 카드 누적 ~150개 (5개 학회 × 30 §)",
+        "지난 7일 retention 차트 표시",
+        "비로그인 device-local SR",
+        "각 카드 학회 출처 + URL 표시"
+      ],
+      "passing": false
+    },
+    {
+      "id": "EDU02",
+      "category": "education",
+      "phase": "Sprint-1",
+      "priority": "P0",
+      "description": "계산기 결과 → SR 카드 auto-gen (UNIQUE — 어떤 경쟁사도 X)",
+      "_research_origin": "edu-#2 unique killer feature, AMBOSS-killer",
+      "_implemented": "round-78 / 2026-05-08",
+      "steps": [
+        "mobile/src/features/sr/autoGenerate.ts (NEW) — generateCardFromScore() helper: anonymized front + back + stable refId",
+        "mobile/src/data/db/schema.ts — SrCardType extended with 'score-case'",
+        "mobile/app/scores/[code].tsx — 'SR 카드 추가' button (GraduationCap icon) in result strip; toast on save; expo-haptics feedback",
+        "mobile/app/learn/sr.tsx — CardFront shows Calculator icon + '케이스' badge for score-case; CardBack shows '원본 보기 →' link navigating to /scores/[code]",
+        "mobile/__tests__/sr/autoGenerate.test.ts (NEW) — 21 unit tests (shape, refId, anonymization, F250, all 11 scores)",
+        "mobile/__tests__/integration/edu02.test.ts (NEW) — 10 integration tests (full flow, idempotency, dueToday, persistence)"
+      ],
+      "acceptance": [
+        "11개 score 모두 'SR 카드 추가' 버튼 동작 [PASS — generateCardFromScore loops all 11]",
+        "PHI 입력 시 익명화 (이름/생년 X) — ScoreInputs는 이미 boolean; front text = ScoreDef.items.labelKo만 사용 [PASS]",
+        "재테스트 시 점수 자동 보존 + 권고 변경 시 diff 표시 [PARTIAL — 점수/tier 보존 완료; diff 표시는 Sprint-2 deferred]",
+        "F250 action verbs absent from generated front text [PASS — autoGenerate.test.ts 검증]",
+        "refId 결정론적 (동일 입력 → 동일 refId) — addCard() idempotent [PASS]",
+        "F120 DisclaimerFooter 유지 [PASS — app/scores/[code].tsx 변경 시 유지 확인]"
+      ],
+      "passing": true,
+      "_test_count": "31 (autoGenerate: 21 + edu02 integration: 10)",
+      "_lint": "0 guideone/ errors (autoGenerate.ts, [code].tsx, sr.tsx 모두 통과)"
+    },
+    {
+      "id": "F240",
+      "category": "infra",
+      "phase": "Sprint-1",
+      "priority": "P0",
+      "description": "Offline-first cache (전 라이브러리 < 1MB)",
+      "_research_origin": "clinical-MobileComplete inverse + persona-인턴 당직 #1 + future-F240-9.0",
+      "_implemented": "round-79 (2026-05-08)",
+      "steps": [
+        "모든 카드/계산기/검색 인덱스 → device SQLite",
+        "최초 install 시 < 1MB sync (Epocrates 1.3GB 의 0.1%)",
+        "Offline 시 검색/계산/북마크 모두 동작"
+      ],
+      "acceptance": [
+        "Offline mode (airplane) 에서 F210 검색 동작 — getCachedJSON 24hr TTL; cache.test.ts 검증 (fetcher 2회 호출 안 됨) [PASS]",
+        "Offline mode 에서 점수 계산 동작 — SCORE_REGISTRY 정적 번들, 네트워크 불필요 [PASS — audit 확인]",
+        "Offline mode 에서 북마크 동작 — SQLite bookmark_v2 + AsyncStorage srCards [PASS — audit 확인]",
+        "Offline mode 에서 SR 큐 동작 — Zustand persist to AsyncStorage [PASS — audit 확인]",
+        "초기 install < 1MB — measure-cache.ts: 714.2 KB uncompressed / 111.7 KB gzip [PASS]. guidelines-index.json 은 번들 미포함 (첫 실행 후 SQLite 캐시). 번들 자체 ~181 KB.",
+        "마지막 fetch 시간 표시 — NetworkBanner 에 '마지막: {시간}' 표시 (markNetworkFetch 호출 시 업데이트) [PASS]",
+        "Sync diff < 100KB/day (학회 §-header 변경시만) — deferred to Sprint-2 guideline diff pipeline",
+        "비수도권 GP / 응급실 / 시술실 검증 시나리오 — deferred to QA phase"
+      ],
+      "_netinfo": "stubbed — @react-native-community/netinfo not in package.json. NetworkBanner uses web fallback. 'npx expo install @react-native-community/netinfo' to activate native connectivity detection.",
+      "_cache_size": "714.2 KB uncompressed / 111.7 KB gzip (PASS < 1MB)",
+      "passing": true
+    },
+    {
+      "id": "C2",
+      "category": "drug",
+      "phase": "Sprint-1",
+      "priority": "P0",
+      "description": "약물 dose 계산기 (신/간 조정 + KFDA + DUR + HIRA)",
+      "_research_origin": "clinical-Epocrates-void + persona-인턴-#1 + future-F290-8.8",
+      "steps": [
+        "Cockcroft-Gault / MDRD / CKD-EPI eGFR 계산",
+        "30개 흔한 약물 (metformin, vancomycin, gentamicin, NOAC×4, ACE-I×2, ARB×2, statin×4, ...) 신기능별 dose",
+        "HIRA OpenAPI (의약품사용정보) drug interaction",
+        "결과 = 계산값 + 학회 권고 인용 (deep-link)"
+      ],
+      "acceptance": [
+        "30개 약물 신/간 dose 계산",
+        "drug interaction p95 < 300ms",
+        "F120 면책 footer + 'recommendationKo: never' 적용 (계산값만)",
+        "한국 보험급여 표기 (HIRA OpenAPI)"
+      ],
+      "passing": false
+    }
   ],
 
   "_phase_summary": {
-    "M1-3": "MVP — 위 features 모두",
-    "M4-6": "자동화 일부 + 글로벌 가이드라인 5개 + 영상·논문 라이브러리 + 키워드/시나리오 매칭",
-    "M7-9": "노하우 레이어 + 의국 베타",
-    "M10-12": "Publish (App Store + Play) + 의국 비공개 채널 + 의사면허 검증"
+    "Sprint-0": "2026-05-09 ~ 2026-06-08 (6주) — F210, F230, F250, F340, F350, EDU01. 시험 직후 즉시.",
+    "Sprint-1": "2026-06-15 ~ 2026-08-15 (8주) — EDU02, F240, C2, C5 (가이드라인 diff). 차별화 강화.",
+    "Sprint-2": "2026-09-01 ~ 2026-10-31 (8주, v1.0 launch) — F260 (AI Q&A grounded), EDU03 (데일리 15분), 의대 동아리 acquisition (Tactic 1).",
+    "Sprint-3+": "2027 Q1+ — F270 (voice), partnership 학회 카드, Community Lead 채용 (MAU 5K+).",
+    "M1-3": "[deprecated] MVP 위 features 모두 (이전 v0 spec)",
+    "M4-6": "[deprecated] 자동화 + 글로벌 가이드라인 5개 + 키워드 매칭",
+    "M7-9": "[deprecated] 노하우 + 의국 베타",
+    "M10-12": "[deprecated] Publish + 의국 비공개"
   },
 
   "_principles": [

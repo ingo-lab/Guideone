@@ -7,26 +7,28 @@ import {
   Eye,
   RefreshCw,
   Sparkles,
+  Brain,
   X,
 } from 'lucide-react-native';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
+import { useSrCardsStore } from '@/stores/srCards';
+import { seedSrCardsIfEmpty } from '@/features/sr/seedOnLaunch';
 
 /**
- * 학습 모드 — Round 16 활성화. 학생 segment 전용 (F-030, UQ-2 가드).
+ * 학습 모드 — Round 16 + EDU01 (Round 76).
  *
- * Phase 0 deck = 10 임상 시나리오 flashcards.
+ * EDU01 추가: FSRS 간격반복 카드 (AnKing 패턴).
+ *   - "오늘의 카드" entry → /learn/sr 로 이동
+ *   - 기존 Phase 0 flashcard deck 유지 (하단)
  *
- * 디자인 원칙:
- *   - 카드 본문(권고 내용) 표시 X — 출처와 점수 도구 이름까지만 (저작권/SaMD 회피)
- *   - Front: 임상 시나리오 또는 키워드 질문
- *   - Back: 정답 키워드 + 학회 + 도구 deep link
- *   - Known/Unknown 자가평가 → 진행률
- *   - Anki TSV export 는 placeholder (시험 후 실제 export)
+ * Phase 0 deck = 10 임상 시나리오 flashcards (기존 기능 유지).
+ * FSRS 30 seed cards auto-seeded on mount.
  *
- * v1.0 에서 KMLE 출제빈도 + segment 별 deck + Spaced Repetition 추가 예정.
+ * v1.0 에서 KMLE 출제빈도 + segment 별 deck 확장 예정.
  */
 
 interface FlashCard {
@@ -147,6 +149,15 @@ type CardState = 'unseen' | 'known' | 'unknown';
 export default function LearnScreen() {
   const router = useRouter();
 
+  // EDU01 — FSRS store
+  const srStats = useSrCardsStore((s) => s.stats);
+  const fsrsStats = srStats();
+
+  // Seed 30 sample cards if none exist (idempotent)
+  useEffect(() => {
+    seedSrCardsIfEmpty();
+  }, []);
+
   // Hooks must run unconditionally — keep state declarations above the
   // segment redirect to avoid hooks-order violations on rehydrate.
   const [idx, setIdx] = useState(0);
@@ -253,11 +264,7 @@ export default function LearnScreen() {
           </ScrollView>
         </SafeAreaView>
 
-        <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
-          <Text className="text-fg-tertiary text-2xs text-center leading-4">
-            교육·참고용 · 진료 판단은 의료진의 책임입니다
-          </Text>
-        </View>
+        <DisclaimerFooter lang="ko" />
       </View>
     );
   }
@@ -291,6 +298,32 @@ export default function LearnScreen() {
         </View>
 
         <ScrollView contentContainerClassName="px-5 pt-6 pb-44" showsVerticalScrollIndicator={false}>
+          {/* EDU01 — FSRS "오늘의 카드" entry */}
+          <Pressable
+            onPress={() => router.push('/learn/sr' as never)}
+            className="bg-white border border-bg-tertiary rounded-2xl p-4 mb-5 shadow-sm flex-row items-center active:bg-bg-secondary"
+            accessibilityRole="button"
+            accessibilityLabel={`간격반복 학습 — 오늘의 카드 ${fsrsStats.dueToday}장`}
+          >
+            <View className="w-10 h-10 rounded-xl bg-accent-50 items-center justify-center mr-3">
+              <Brain size={20} color="#059669" strokeWidth={2} />
+            </View>
+            <View className="flex-1">
+              <Text className="text-fg-primary text-sm font-extrabold">오늘의 카드</Text>
+              <Text className="text-fg-tertiary text-xs mt-0.5">
+                FSRS 간격반복 · {fsrsStats.dueToday}장 대기 중
+              </Text>
+            </View>
+            {fsrsStats.dueToday > 0 ? (
+              <View className="bg-accent-500 rounded-full px-2.5 py-1 mr-2">
+                <Text className="text-white text-xs font-extrabold tabular-nums">
+                  {fsrsStats.dueToday}
+                </Text>
+              </View>
+            ) : null}
+            <ArrowRight size={16} color="#6B7684" strokeWidth={2.2} />
+          </Pressable>
+
           {/* Eyebrow */}
           <View className="flex-row items-center mb-4">
             <BookOpen size={12} color="#0F7575" strokeWidth={2.4} />
@@ -385,11 +418,7 @@ export default function LearnScreen() {
         ) : null}
       </SafeAreaView>
 
-      <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
-        <Text className="text-fg-tertiary text-2xs text-center leading-4">
-          교육·참고용 · 진료 판단은 의료진의 책임입니다
-        </Text>
-      </View>
+      <DisclaimerFooter lang="ko" />
     </View>
   );
 }

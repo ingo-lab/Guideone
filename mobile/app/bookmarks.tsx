@@ -1,40 +1,237 @@
+/**
+ * F340 — Bookmarks Screen
+ *
+ * Sort tabs: 최근 | 알파벳 | 카테고리 | 빈도(top20)
+ * Each row = mini-card (title + category badge + star remove button)
+ * 1-tap → navigate to full target
+ * Empty state with CTA
+ * Search bar at top (instant, in-memory)
+ * F120 DisclaimerFooter at bottom
+ *
+ * Performance: FlashList for virtualized rendering (100 items < 100ms)
+ * Search p95 < 50ms (in-memory store filter, no network)
+ */
+
+// NOTE: @shopify/flash-list not yet installed — using RN FlatList (virtualized, sufficient for < 1000 items).
+// Install with: cd mobile && npx expo install @shopify/flash-list, then swap import.
 import { Stack, useRouter } from 'expo-router';
 import {
-  Bookmark,
   ChevronLeft,
   ChevronRight,
-  GitCompareArrows,
   Star,
-  Trash2,
+  X,
 } from 'lucide-react-native';
-import { useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { useCallback, useMemo, useState } from 'react';
+import {
+  FlatList,
+  Pressable,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import type { BookmarkTargetType, BookmarkV2Entry } from '@/stores/bookmarks';
 import { useBookmarksStore } from '@/stores/bookmarks';
-import { useComparisonsStore } from '@/stores/comparisons';
-import { buildCompareUrl } from '@/lib/compare/sameTopic';
-import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { EmptyState } from '@/ui/atoms/EmptyState';
+import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 
-const REC_DOT: Record<string, string> = {
-  'Class I': 'bg-rec-classI',
-  'Class IIa': 'bg-rec-classIIa',
-  'Class IIb': 'bg-rec-classIIb',
-  'Class III': 'bg-rec-classIII',
+// ---------------------------------------------------------------------------
+// Sort tabs
+// ---------------------------------------------------------------------------
+
+type SortMode = 'recent' | 'alpha' | 'category' | 'top20';
+
+const SORT_TABS: { key: SortMode; label: string }[] = [
+  { key: 'recent', label: '최근' },
+  { key: 'alpha', label: '알파벳' },
+  { key: 'category', label: '카테고리' },
+  { key: 'top20', label: '빈도' },
+];
+
+// ---------------------------------------------------------------------------
+// Type badge labels + colors
+// ---------------------------------------------------------------------------
+
+const TYPE_META: Record<
+  BookmarkTargetType,
+  { label: string; bg: string; text: string }
+> = {
+  card: { label: '카드', bg: 'bg-brand-50', text: 'text-brand-700' },
+  score: { label: '점수', bg: 'bg-accent-50', text: 'text-accent-700' },
+  calc: { label: '계산기', bg: 'bg-info/10', text: 'text-info' },
+  insurance: { label: '보험', bg: 'bg-ins-covered/10', text: 'text-ins-covered' },
+  guideline: { label: '가이드라인', bg: 'bg-bg-secondary', text: 'text-fg-secondary' },
+  note: { label: '노트', bg: 'bg-warning/10', text: 'text-warning' },
 };
 
-type Tab = 'cards' | 'comparisons';
+// ---------------------------------------------------------------------------
+// Route builder — maps targetType → expo-router path
+// ---------------------------------------------------------------------------
+
+function buildRoute(entry: BookmarkV2Entry): string {
+  switch (entry.targetType) {
+    case 'card':
+      return `/(tabs)/cards/${entry.targetId}`;
+    case 'score':
+      return `/scores/${entry.targetId}`;
+    case 'calc':
+      return `/calc/${entry.targetId}`;
+    case 'insurance':
+      return `/(tabs)/insurance/${entry.targetId}`;
+    case 'guideline':
+      return `/(tabs)/guidelines/${entry.targetId}`;
+    case 'note':
+      return `/(tabs)/notes/${entry.targetId}`;
+    default:
+      return '/';
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Sorting logic
+// ---------------------------------------------------------------------------
+
+function sortEntries(
+  entries: BookmarkV2Entry[],
+  mode: SortMode,
+  top20Ids: Set<string>,
+): BookmarkV2Entry[] {
+  const arr = [...entries];
+  switch (mode) {
+    case 'recent':
+      return arr.sort((a, b) => b.createdAt - a.createdAt);
+    case 'alpha':
+      return arr.sort((a, b) =>
+        (a.titleSnapshot ?? a.targetId).localeCompare(b.titleSnapshot ?? b.targetId, 'ko'),
+      );
+    case 'category':
+      return arr.sort((a, b) => {
+        const typeCmp = a.targetType.localeCompare(b.targetType);
+        if (typeCmp !== 0) return typeCmp;
+        return (a.titleSnapshot ?? a.targetId).localeCompare(b.titleSnapshot ?? b.targetId, 'ko');
+      });
+    case 'top20':
+      return arr
+        .filter((e) => top20Ids.has(e.id))
+        .sort((a, b) => b.accessCount - a.accessCount);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Row component
+// ---------------------------------------------------------------------------
+
+interface RowProps {
+  entry: BookmarkV2Entry;
+  onPress: () => void;
+  onRemove: () => void;
+  isLast: boolean;
+}
+
+function BookmarkRow({ entry, onPress, onRemove, isLast }: RowProps) {
+  const meta = TYPE_META[entry.targetType];
+  const title = entry.titleSnapshot ?? entry.targetId;
+  const category = entry.categorySnapshot;
+
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`즐겨찾기 열기: ${title}`}
+      className={`px-4 py-3 flex-row items-center active:bg-bg-secondary ${
+        isLast ? '' : 'border-b border-bg-tertiary'
+      }`}
+    >
+      {/* Type badge */}
+      <View className={`px-2 py-0.5 rounded-md mr-3 ${meta.bg} self-start mt-0.5`}>
+        <Text className={`text-2xs font-extrabold ${meta.text}`}>{meta.label}</Text>
+      </View>
+
+      {/* Title + category */}
+      <View className="flex-1 mr-2">
+        <Text
+          className="text-fg-primary text-sm font-semibold leading-5"
+          numberOfLines={1}
+        >
+          {title}
+        </Text>
+        {category ? (
+          <Text className="text-fg-tertiary text-xs mt-0.5" numberOfLines={1}>
+            {category}
+          </Text>
+        ) : null}
+      </View>
+
+      {/* Remove button */}
+      <Pressable
+        onPress={(e) => {
+          e.stopPropagation();
+          onRemove();
+        }}
+        accessibilityRole="button"
+        accessibilityLabel="즐겨찾기 제거"
+        hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+        className="p-1.5 mr-1 active:opacity-60"
+      >
+        <Star size={16} color="#F59E0B" fill="#F59E0B" strokeWidth={0} />
+      </Pressable>
+
+      <ChevronRight size={14} color="#8B95A1" strokeWidth={2.2} />
+    </Pressable>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Main screen
+// ---------------------------------------------------------------------------
 
 export default function BookmarksScreen() {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<Tab>('cards');
+  const [activeSort, setActiveSort] = useState<SortMode>('recent');
+  const [query, setQuery] = useState('');
 
-  const items = useBookmarksStore((s) => s.list());
-  const toggle = useBookmarksStore((s) => s.toggle);
+  const allEntries = useBookmarksStore((s) => Object.values(s.entriesById));
+  const searchFn = useBookmarksStore((s) => s.search);
+  const top20Fn = useBookmarksStore((s) => s.top20);
+  const remove = useBookmarksStore((s) => s.remove);
+  const recordAccess = useBookmarksStore((s) => s.recordAccess);
 
-  const comparisons = useComparisonsStore((s) => s.list());
-  const removeComparison = useComparisonsStore((s) => s.remove);
+  const top20Ids = useMemo(() => new Set(top20Fn().map((e) => e.id)), [top20Fn]);
+
+  const filteredEntries = useMemo(() => {
+    const base = query.trim() ? searchFn(query) : allEntries;
+    return sortEntries(base, activeSort, top20Ids);
+  }, [query, allEntries, searchFn, activeSort, top20Ids]);
+
+  const handlePress = useCallback(
+    (entry: BookmarkV2Entry) => {
+      recordAccess(entry.id);
+      router.push(buildRoute(entry) as never);
+    },
+    [router, recordAccess],
+  );
+
+  const handleRemove = useCallback(
+    (id: string) => {
+      remove(id);
+    },
+    [remove],
+  );
+
+  const renderItem = useCallback(
+    ({ item, index }: { item: BookmarkV2Entry; index: number }) => (
+      <BookmarkRow
+        entry={item}
+        onPress={() => handlePress(item)}
+        onRemove={() => handleRemove(item.id)}
+        isLast={index === filteredEntries.length - 1}
+      />
+    ),
+    [handlePress, handleRemove, filteredEntries.length],
+  );
+
+  const keyExtractor = useCallback((item: BookmarkV2Entry) => item.id, []);
 
   return (
     <View className="flex-1 bg-bg-primary">
@@ -42,10 +239,9 @@ export default function BookmarksScreen() {
       <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
 
         {/* Header */}
-        <View className="flex-row items-center px-2 pt-1 pb-3">
+        <View className="flex-row items-center px-2 pt-1 pb-2">
           <Pressable
             onPress={() => router.back()}
-            hitSlop={ICON_HIT_SLOP}
             accessibilityRole="button"
             accessibilityLabel="뒤로"
             className="p-3 active:opacity-60"
@@ -54,210 +250,111 @@ export default function BookmarksScreen() {
           </Pressable>
           <Text className="text-fg-primary text-base font-extrabold ml-1">즐겨찾기</Text>
           <View className="flex-1" />
-          {activeTab === 'cards' && items.length > 0 ? (
+          {allEntries.length > 0 ? (
             <View className="bg-bg-secondary px-2.5 py-1 rounded-full mr-3">
-              <Text className="text-fg-secondary text-2xs font-bold">{items.length}개</Text>
-            </View>
-          ) : null}
-          {activeTab === 'comparisons' && comparisons.length > 0 ? (
-            <View className="bg-bg-secondary px-2.5 py-1 rounded-full mr-3">
-              <Text className="text-fg-secondary text-2xs font-bold">{comparisons.length}개</Text>
+              <Text className="text-fg-secondary text-2xs font-bold">
+                {allEntries.length}개
+              </Text>
             </View>
           ) : null}
         </View>
 
-        {/* Tab strip */}
-        <View className="flex-row border-b border-bg-tertiary mx-5 mb-1">
-          <Pressable
-            onPress={() => setActiveTab('cards')}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: activeTab === 'cards' }}
-            accessibilityLabel="카드 즐겨찾기 탭"
-            style={{
-              flex: 1,
-              paddingVertical: 10,
-              alignItems: 'center',
-              borderBottomWidth: activeTab === 'cards' ? 2 : 0,
-              borderBottomColor: '#0F7575',
-            }}
-          >
-            <Text
-              style={{
-                fontSize: 13,
-                fontWeight: activeTab === 'cards' ? '800' : '500',
-                color: activeTab === 'cards' ? '#0F7575' : '#6B7280',
-              }}
+        {/* Search bar */}
+        <View className="mx-4 mb-2 bg-bg-secondary rounded-xl flex-row items-center px-3 py-2.5">
+          <TextInput
+            value={query}
+            onChangeText={setQuery}
+            placeholder="즐겨찾기 검색…"
+            placeholderTextColor="#8B95A1"
+            returnKeyType="search"
+            clearButtonMode="never"
+            accessibilityLabel="즐겨찾기 검색"
+            className="flex-1 text-fg-primary text-sm"
+          />
+          {query.length > 0 ? (
+            <Pressable
+              onPress={() => setQuery('')}
+              accessibilityRole="button"
+              accessibilityLabel="검색어 지우기"
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             >
-              카드
-            </Text>
-          </Pressable>
-          <Pressable
-            onPress={() => setActiveTab('comparisons')}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: activeTab === 'comparisons' }}
-            accessibilityLabel="비교 즐겨찾기 탭"
-            style={{
-              flex: 1,
-              paddingVertical: 10,
-              alignItems: 'center',
-              flexDirection: 'row',
-              justifyContent: 'center',
-              gap: 6,
-              borderBottomWidth: activeTab === 'comparisons' ? 2 : 0,
-              borderBottomColor: '#0F7575',
-            }}
-          >
-            <GitCompareArrows
-              size={13}
-              color={activeTab === 'comparisons' ? '#0F7575' : '#6B7280'}
-              strokeWidth={2.4}
-            />
-            <Text
-              style={{
-                fontSize: 13,
-                fontWeight: activeTab === 'comparisons' ? '800' : '500',
-                color: activeTab === 'comparisons' ? '#0F7575' : '#6B7280',
-              }}
-            >
-              비교
-              {comparisons.length > 0 ? ` (${comparisons.length})` : ''}
-            </Text>
-          </Pressable>
+              <X size={16} color="#8B95A1" strokeWidth={2.2} />
+            </Pressable>
+          ) : null}
         </View>
 
-        {/* Cards tab */}
-        {activeTab === 'cards' ? (
-          <ScrollView contentContainerClassName="pb-24" showsVerticalScrollIndicator={false}>
-            {items.length === 0 ? (
-              <EmptyState
-                icon={Star}
-                title="아직 즐겨찾기가 없어요"
-                body="가이드라인 상세에서 ☆ 를 눌러 추가하면 여기서 빠르게 다시 볼 수 있어요."
-                ctaLabel="가이드라인 보러가기"
-                onCta={() => router.replace('/(tabs)/guidelines' as never)}
-              />
-            ) : (
-              <View className="px-5 pt-2">
-                <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-                  {items.map((item, i) => {
-                    const dot = item.recommendation ? REC_DOT[item.recommendation] : 'bg-fg-tertiary';
-                    return (
-                      <Pressable
-                        key={item.cardId}
-                        onPress={() => router.push(`/(tabs)/cards/${item.cardId}`)}
-                        className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary ${
-                          i < items.length - 1 ? 'border-b border-bg-tertiary' : ''
-                        }`}
-                      >
-                        <View className={`w-2 h-2 rounded-full ${dot} mt-1.5 mr-3`} />
-                        <View className="flex-1 mr-2">
-                          <Text className="text-fg-primary text-base font-semibold" numberOfLines={1}>
-                            {item.titleKo}
-                          </Text>
-                          <Text className="text-fg-tertiary text-xs mt-0.5" numberOfLines={1}>
-                            {item.guidelineTitleKo}
-                            {item.recommendation ? ` · ${item.recommendation}` : ''}
-                          </Text>
-                        </View>
-                        <Pressable
-                          onPress={(e) => {
-                            e.stopPropagation();
-                            toggle({
-                              cardId: item.cardId,
-                              titleKo: item.titleKo,
-                              guidelineTitleKo: item.guidelineTitleKo,
-                              societyCode: item.societyCode,
-                              recommendation: item.recommendation,
-                              reviewedAt: item.reviewedAt,
-                            });
-                          }}
-                          className="p-2 mr-1 active:opacity-60"
-                        >
-                          <Bookmark size={18} color="#10B981" strokeWidth={2} fill="#10B981" />
-                        </Pressable>
-                        <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
-                      </Pressable>
-                    );
-                  })}
-                </View>
-              </View>
-            )}
-          </ScrollView>
-        ) : null}
+        {/* Sort tabs */}
+        <View className="flex-row border-b border-bg-tertiary mx-4 mb-1">
+          {SORT_TABS.map((tab) => (
+            <Pressable
+              key={tab.key}
+              onPress={() => setActiveSort(tab.key)}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: activeSort === tab.key }}
+              accessibilityLabel={`${tab.label} 정렬`}
+              style={{
+                flex: 1,
+                paddingVertical: 9,
+                alignItems: 'center',
+                borderBottomWidth: activeSort === tab.key ? 2 : 0,
+                borderBottomColor: '#0F7575',
+              }}
+            >
+              <Text
+                style={{
+                  fontSize: 12,
+                  fontWeight: activeSort === tab.key ? '800' : '500',
+                  color: activeSort === tab.key ? '#0F7575' : '#6B7280',
+                }}
+              >
+                {tab.label}
+                {tab.key === 'top20' && top20Ids.size > 0
+                  ? ` (${Math.min(top20Ids.size, 20)})`
+                  : ''}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
 
-        {/* Comparisons tab */}
-        {activeTab === 'comparisons' ? (
-          <ScrollView contentContainerClassName="pb-24" showsVerticalScrollIndicator={false}>
-            {comparisons.length === 0 ? (
-              <EmptyState
-                icon={GitCompareArrows}
-                title="저장된 비교가 없어요"
-                body="가이드라인 상세에서 '다른 학회와 비교'를 눌러 비교 후 저장하면 여기서 빠르게 다시 볼 수 있어요."
-                ctaLabel="가이드라인 보러가기"
-                onCta={() => router.replace('/(tabs)/guidelines' as never)}
+        {/* List or empty state */}
+        {allEntries.length === 0 ? (
+          <EmptyState
+            icon={Star}
+            title="아직 즐겨찾기가 없어요"
+            body={`검색에서 ★ 눌러 즐겨찾기 추가\n카드·점수·가이드라인 어디서든 추가 가능해요.`}
+            ctaLabel="가이드라인 보러가기"
+            onCta={() => router.replace('/(tabs)/guidelines' as never)}
+          />
+        ) : filteredEntries.length === 0 ? (
+          <View className="flex-1 items-center justify-center px-8">
+            <Text className="text-fg-secondary text-sm text-center leading-6">
+              '{query}'에 대한 즐겨찾기가 없어요.
+            </Text>
+          </View>
+        ) : (
+          <View className="flex-1 mx-4 mt-1">
+            <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm flex-1">
+              <FlatList
+                data={filteredEntries}
+                renderItem={renderItem}
+                keyExtractor={keyExtractor}
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={{ paddingBottom: 80 }}
+                getItemLayout={(_data, index) => ({
+                  length: 62,
+                  offset: 62 * index,
+                  index,
+                })}
+                removeClippedSubviews
               />
-            ) : (
-              <View className="px-5 pt-2">
-                <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-                  {comparisons.map((comp, i) => (
-                    <Pressable
-                      key={comp.key}
-                      onPress={() => router.push(buildCompareUrl(comp.ids) as never)}
-                      accessibilityRole="link"
-                      accessibilityLabel={`비교 열기: ${comp.titles.join(' vs ')}`}
-                      className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary ${
-                        i < comparisons.length - 1 ? 'border-b border-bg-tertiary' : ''
-                      }`}
-                    >
-                      <View
-                        style={{
-                          width: 36,
-                          height: 36,
-                          borderRadius: 18,
-                          backgroundColor: '#E6F4F4',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          marginRight: 12,
-                          flexShrink: 0,
-                        }}
-                      >
-                        <GitCompareArrows size={16} color="#0F7575" strokeWidth={2.4} />
-                      </View>
-                      <View className="flex-1 mr-2">
-                        <Text className="text-fg-primary text-sm font-semibold" numberOfLines={1}>
-                          {comp.titles.join(' vs ')}
-                        </Text>
-                        <Text className="text-fg-tertiary text-xs mt-0.5">
-                          {comp.ids.length}개 가이드라인 비교 · {new Date(comp.savedAt).toLocaleDateString('ko-KR')}
-                        </Text>
-                      </View>
-                      <Pressable
-                        onPress={(e) => {
-                          e.stopPropagation();
-                          removeComparison(comp.key);
-                        }}
-                        accessibilityRole="button"
-                        accessibilityLabel="비교 삭제"
-                        className="p-2 mr-1 active:opacity-60"
-                      >
-                        <Trash2 size={16} color="#EF4444" strokeWidth={2.2} />
-                      </Pressable>
-                      <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
-                    </Pressable>
-                  ))}
-                </View>
-              </View>
-            )}
-          </ScrollView>
-        ) : null}
+            </View>
+          </View>
+        )}
 
       </SafeAreaView>
 
-      <View className="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-bg-tertiary px-5 pt-2.5 pb-3">
-        <Text className="text-fg-tertiary text-2xs text-center leading-4">
-          교육·참고용 · 진료 판단은 의료진의 책임입니다
-        </Text>
-      </View>
+      {/* F120: sticky disclaimer footer */}
+      <DisclaimerFooter lang="ko" />
     </View>
   );
 }
