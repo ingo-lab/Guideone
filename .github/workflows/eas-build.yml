@@ -1,0 +1,90 @@
+name: EAS Mobile Build
+
+# 모바일 native 빌드 자동화 — 수동 트리거 + 선택적 PR 자동 빌드.
+# 출시 (App Store / Play Store) 는 별도 수동 단계 (eas submit).
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'EAS build profile'
+        required: true
+        default: 'preview'
+        type: choice
+        options:
+          - development
+          - preview
+          - preview-device
+          - production
+      platform:
+        description: 'Platform'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - ios
+          - android
+          - all
+      autoSubmit:
+        description: 'Auto-submit to stores after build (production only)'
+        required: false
+        default: false
+        type: boolean
+
+  # PR 머지 시 자동 preview 빌드 (옵션 — 비용 들어서 일단 disabled)
+  # push:
+  #   branches: [main]
+  #   paths: ['mobile/**']
+
+concurrency:
+  group: eas-build-${{ github.ref }}-${{ inputs.profile }}-${{ inputs.platform }}
+  cancel-in-progress: false   # 빌드는 비싸서 cancel 안 함
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: EAS Build (${{ inputs.platform }} / ${{ inputs.profile }})
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Setup EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Install dependencies
+        working-directory: mobile
+        run: npm ci --legacy-peer-deps
+
+      # Production profile 일 때만 EXPO_PUBLIC_API_URL 명시 주입.
+      # 다른 profile 은 EXPO_PUBLIC_DEMO_MODE=true 라 backend 없어도 됨.
+      - name: Run EAS Build (non-interactive)
+        working-directory: mobile
+        env:
+          EXPO_PUBLIC_API_URL: ${{ vars.EXPO_PUBLIC_API_URL }}
+          EXPO_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+        run: |
+          eas build \
+            --profile "${{ inputs.profile }}" \
+            --platform "${{ inputs.platform }}" \
+            --non-interactive \
+            --no-wait
+
+      - name: Optional auto-submit
+        if: ${{ inputs.autoSubmit && inputs.profile == 'production' }}
+        working-directory: mobile
+        run: |
+          echo "[submit] auto-submit 활성화 — 빌드 완료 후 eas submit 실행."
+          echo "[submit] WARN: review queue 는 결제 발생 가능. 수동 확인 권장."
+          eas submit --platform "${{ inputs.platform }}" --latest --non-interactive

@@ -36,6 +36,13 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
+# EAS / store credentials — 절대 commit X
+google-play-service-account*.json
+google-services.json
+GoogleService-Info.plist
+appstore-connect-api-key*.p8
+*-private-key.json
+
 app-example
 
 # generated native folders
