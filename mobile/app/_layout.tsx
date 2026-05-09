@@ -292,9 +292,9 @@ export default function RootLayout() {
             name="algorithm/[id]"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
-          {/* EDU01 — FSRS spaced repetition queue */}
+          {/* EDU01 — FSRS spaced repetition queue (nested under learn/_layout.tsx) */}
           <Stack.Screen
-            name="learn/sr"
+            name="learn"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
           {/* HO01 — 진료의뢰서 PDF Wizard (별지 제4호) */}
