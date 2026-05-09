@@ -15,6 +15,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
+import { StreakWidget } from '@/ui/molecules/StreakWidget';
 import { useSrCardsStore } from '@/stores/srCards';
 import { seedSrCardsIfEmpty } from '@/features/sr/seedOnLaunch';
 
@@ -297,7 +298,12 @@ export default function LearnScreen() {
           </View>
         </View>
 
-        <ScrollView contentContainerClassName="px-5 pt-6 pb-44" showsVerticalScrollIndicator={false}>
+        <ScrollView contentContainerClassName="px-5 pt-4 pb-44" showsVerticalScrollIndicator={false}>
+          {/* EN01 — Streak widget (above FSRS entry) */}
+          <View className="-mx-5">
+            <StreakWidget />
+          </View>
+
           {/* EDU01 — FSRS "오늘의 카드" entry */}
           <Pressable
             onPress={() => router.push('/learn/sr' as never)}

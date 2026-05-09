@@ -128,6 +128,10 @@ export default function HomeScreen() {
     () => resolveCTA(department as DepartmentCode | null | undefined, segment),
     [department, segment],
   );
+  // EN01 — streak info for compact widget
+  const streakInfo = useSrCardsStore((s) => s.streakInfo);
+  const currentStreak = streakInfo().current;
+
   const { isTablet, isWide, columns } = useResponsive();
   const headingClass = isWide ? 'text-4xl' : isTablet ? 'text-3xl' : 'text-3xl';
 
@@ -256,11 +260,15 @@ export default function HomeScreen() {
 
           {/* Continuation card */}
           <View className="mt-8 px-5">
-            <View className="flex-row items-baseline justify-between mb-3">
+            <View className="flex-row items-center justify-between mb-3">
               <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase">
                 어제 보던 카드
               </Text>
-              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs">3분 분량</Text>
+              <View className="flex-row items-center gap-2">
+                {/* EN01 — compact streak pill (only when streak > 0) */}
+                {currentStreak > 0 ? <StreakWidget compact /> : null}
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs">3분 분량</Text>
+              </View>
             </View>
             <Link href="/(tabs)/cards/card_stemi_initial_tx" asChild>
               <Pressable className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl p-5 active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm">

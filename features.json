@@ -1220,6 +1220,67 @@
           "AirPrint/Android Print Framework (needs EAS)"
         ]
       }
+    },
+    {
+      "id": "EN01",
+      "category": "engagement",
+      "phase": "Sprint-3A",
+      "priority": "P0",
+      "description": "SR Streak + Freeze tokens + Duolingo-style widget (Duolingo iOS widget +60% DAU 검증 패턴)",
+      "_research_origin": "CONSUMER_HEALTH_APPS.md + SPRINT_3_PLAN.md §3.4 — Duolingo streak DAU lift",
+      "_implemented": "round-97 / 2026-05-09",
+      "steps": [
+        "useSrCardsStore — streak state (current/longest/freezeTokens/lastReviewedDate/lastTokenGrantDate)",
+        "recordReviewToday() — streak +1 on first card review each calendar day",
+        "checkStreakIntegrity() — called on app open; auto-consumes freeze tokens for missed days",
+        "weeklyTokenGrant() — Sunday +1 freeze (max 2); called on app open",
+        "useFreezeToken(date) — retroactive freeze for last 3 days",
+        "StreakWidget.tsx — 64dp row (full) + pill (compact); flame emoji tier (1/2/3 flames)",
+        "StreakDetailModal.tsx — big number + stats + freeze date picker + motivational message",
+        "learn/sr.tsx — recordReviewToday() after gradeCard + streak toast",
+        "_layout.tsx — weeklyTokenGrant + checkStreakIntegrity on mount",
+        "(tabs)/learn.tsx — StreakWidget at top",
+        "(tabs)/index.tsx — compact StreakWidget near 어제 보던 카드",
+        "srCards-streak.test.ts — 25+ unit tests",
+        "StreakWidget.test.tsx — 20+ contract tests"
+      ],
+      "acceptance": [
+        "recordReviewToday first call → streak = 1 [PASS]",
+        "recordReviewToday same day twice → streak = 1 (no double-count) [PASS]",
+        "recordReviewToday next day → streak = 2 [PASS]",
+        "2-day gap + 1 freeze → checkStreakIntegrity uses token, streak preserved [PASS]",
+        "3-day gap + 0 tokens → streak resets, longest preserved [PASS]",
+        "weeklyTokenGrant on Sunday → +1 token (max 2) [PASS]",
+        "weeklyTokenGrant non-Sunday → no-op [PASS]",
+        "Freeze token cap at 2 [PASS]",
+        "SaMD copy: no banned verbs in streak text (F350 lint) [PASS]",
+        "StreakWidget exported + renders streak count [PASS]",
+        "0 streak → '다시 시작' verbiage [PASS]",
+        "F120 DisclaimerFooter unchanged on sr.tsx [PASS]"
+      ],
+      "samd_guard": {
+        "verbs_used": ["학습 streak", "카드 review 일수", "꾸준한 학습"],
+        "verbs_banned": ["환자 진료 일수", "임상 능력 향상", "정확도 streak", "처방", "권고", "시행", "투여"]
+      },
+      "passing": true,
+      "_implementation": {
+        "round": "round-97",
+        "date": "2026-05-09",
+        "files_created": [
+          "mobile/src/ui/molecules/StreakWidget.tsx",
+          "mobile/src/ui/molecules/StreakDetailModal.tsx",
+          "mobile/__tests__/stores/srCards-streak.test.ts",
+          "mobile/__tests__/ui/StreakWidget.test.tsx"
+        ],
+        "files_modified": [
+          "mobile/src/stores/srCards.ts",
+          "mobile/app/learn/sr.tsx",
+          "mobile/app/_layout.tsx",
+          "mobile/app/(tabs)/learn.tsx",
+          "mobile/app/(tabs)/index.tsx",
+          "features.json"
+        ]
+      }
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",
