@@ -1,10 +1,10 @@
 /**
- * HM03 — Department Mode Presets
+ * HM03 — Department Mode Presets (extended Round 108: role modes)
  *
- * 9개 분과별 프리셋. 각 분과는:
+ * 11개 분과/역할 프리셋. 각 항목은:
  *   - quickActions: 홈 화면 '빠른 진입' 6개 타일
  *   - priorityCategories: 가이드라인/카드 검색 결과 부스팅 카테고리 키
- *   - notifProfile: 알림 긴급도 프로필 (ER=urgent, IM=priority, FM/Student=standard)
+ *   - notifProfile: 알림 긴급도 프로필 (ER=urgent, IM/Attending=priority, FM/Student/Researcher=standard)
  *   - defaultTab: 앱 실행 시 기본 랜딩 탭
  *
  * quickActions href 는 expo-router 실제 라우트만 사용.
@@ -12,8 +12,12 @@
  *   /search, /calc, /calc/[code], /scores, /scores/[code],
  *   /match/symptom, /prepare, /bookmarks, /updates,
  *   /(tabs)/guidelines, /(tabs)/cards, /(tabs)/insurance,
- *   /(tabs)/notes, /(tabs)/learn, /(tabs)/community, /research,
- *   /checklist, /algorithm/[id]
+ *   /(tabs)/notes, /(tabs)/learn, /(tabs)/community, /(tabs)/profile,
+ *   /research, /checklist, /algorithm/[id]
+ *
+ * Round 108 additions:
+ *   - 'researcher' (연구자): PubMed·evidence·IRB-consent focus
+ *   - 'attending'  (교수님 / 펠로우): teaching·rounds·consult focus
  */
 
 export type DepartmentCode =
@@ -25,7 +29,9 @@ export type DepartmentCode =
   | 'psych'
   | 'fm'
   | 'intern'
-  | 'student';
+  | 'student'
+  | 'researcher'
+  | 'attending';
 
 export type NotifProfile = 'urgent' | 'priority' | 'standard';
 
@@ -52,7 +58,7 @@ export interface DepartmentPreset {
 }
 
 // ---------------------------------------------------------------------------
-// 9 Department Presets
+// 11 Department / Role Presets
 // ---------------------------------------------------------------------------
 
 const ER_PRESET: DepartmentPreset = {
@@ -506,6 +512,106 @@ const STUDENT_PRESET: DepartmentPreset = {
 };
 
 // ---------------------------------------------------------------------------
+// Round 108 — Role Mode Presets (researcher + attending)
+// ---------------------------------------------------------------------------
+
+const RESEARCHER_PRESET: DepartmentPreset = {
+  code: 'researcher',
+  name_ko: '연구자',
+  name_en: 'Researcher',
+  emoji: '🔬',
+  quickActions: [
+    {
+      icon: '🔬',
+      title: 'PubMed 검색',
+      subtitle: '논문·evidence 탐색',
+      href: '/research',
+    },
+    {
+      icon: '📊',
+      title: '가이드라인 evidence',
+      subtitle: '근거 수준·권고도',
+      href: '/(tabs)/guidelines',
+    },
+    {
+      icon: '📋',
+      title: 'IRB 동의서',
+      subtitle: '연구 동의·consent',
+      href: '/(tabs)/notes',
+    },
+    {
+      icon: '📝',
+      title: '연구 노트',
+      subtitle: '프로토콜·관찰 기록',
+      href: '/(tabs)/notes',
+    },
+    {
+      icon: '📚',
+      title: 'SR 카드 (학습)',
+      subtitle: 'Spaced repetition',
+      href: '/(tabs)/learn',
+    },
+    {
+      icon: '⚙️',
+      title: '내 정보',
+      subtitle: '프로필·설정',
+      href: '/(tabs)/profile',
+    },
+  ],
+  priorityCategories: ['research', 'pubmed', 'guideline', 'evidence'],
+  notifProfile: 'standard',
+  defaultTab: 'home',
+};
+
+const ATTENDING_PRESET: DepartmentPreset = {
+  code: 'attending',
+  name_ko: '교수님 / 펠로우',
+  name_en: 'Attending / Faculty',
+  emoji: '👨‍⚕️',
+  quickActions: [
+    {
+      icon: '🎓',
+      title: '교육 케이스',
+      subtitle: '교육 자료·rounds',
+      href: '/(tabs)/notes',
+    },
+    {
+      icon: '📚',
+      title: '분과 가이드',
+      subtitle: '최신 가이드라인',
+      href: '/(tabs)/guidelines',
+    },
+    {
+      icon: '🩺',
+      title: '외래 quick-card',
+      subtitle: '진료 카드 빠른 진입',
+      href: '/(tabs)/cards',
+    },
+    {
+      icon: '📋',
+      title: '회진 templates',
+      subtitle: '회진·진료 메모',
+      href: '/(tabs)/notes',
+    },
+    {
+      icon: '🔬',
+      title: 'PubMed alert',
+      subtitle: '최신 논문 모니터',
+      href: '/research',
+    },
+    {
+      icon: '⚙️',
+      title: '내 정보',
+      subtitle: '프로필·설정',
+      href: '/(tabs)/profile',
+    },
+  ],
+  priorityCategories: ['teaching', 'guideline', 'consult', 'research'],
+  notifProfile: 'priority',
+  defaultTab: 'home',
+};
+
+// ---------------------------------------------------------------------------
 // Registry
 // ---------------------------------------------------------------------------
 
@@ -519,6 +625,8 @@ export const DEPARTMENT_PRESETS: Record<DepartmentCode, DepartmentPreset> = {
   fm: FM_PRESET,
   intern: INTERN_PRESET,
   student: STUDENT_PRESET,
+  researcher: RESEARCHER_PRESET,
+  attending: ATTENDING_PRESET,
 };
 
 export const ALL_DEPARTMENT_CODES: DepartmentCode[] = Object.keys(

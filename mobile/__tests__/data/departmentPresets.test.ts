@@ -1,15 +1,16 @@
 /**
- * HM03 — departmentPresets data integrity tests
+ * HM03 + Round 108 — departmentPresets data integrity tests
  *
  * Verifies:
- *   1. All 9 presets exist with complete required fields
+ *   1. All 11 presets exist with complete required fields
  *   2. Each preset has exactly 6 quickActions
  *   3. All quickAction hrefs are in the known valid route set
  *   4. notifProfile values are in the valid enum
  *   5. defaultTab values are in the valid enum
  *   6. DepartmentCode values are unique
  *   7. isDepartmentCode type guard works correctly
- *   8. ALL_DEPARTMENT_CODES contains exactly 9 entries
+ *   8. ALL_DEPARTMENT_CODES contains exactly 11 entries
+ *   9. Role presets (researcher, attending) have correct configs
  */
 
 import {
@@ -41,6 +42,7 @@ const VALID_ROUTE_PREFIXES = [
   '/(tabs)/notes',
   '/(tabs)/learn',
   '/(tabs)/community',
+  '/(tabs)/profile',
   '/learn',
   '/notes',
 ];
@@ -55,6 +57,7 @@ const VALID_NOTIF_PROFILES: NotifProfile[] = ['urgent', 'priority', 'standard'];
 const VALID_DEFAULT_TABS = ['home', 'guidelines', 'learn', 'community'] as const;
 const EXPECTED_DEPT_CODES: DepartmentCode[] = [
   'er', 'im', 'sx', 'peds', 'anesth', 'psych', 'fm', 'intern', 'student',
+  'researcher', 'attending',
 ];
 
 // ---------------------------------------------------------------------------
@@ -62,8 +65,8 @@ const EXPECTED_DEPT_CODES: DepartmentCode[] = [
 // ---------------------------------------------------------------------------
 
 describe('DEPARTMENT_PRESETS — completeness', () => {
-  it('contains exactly 9 department codes', () => {
-    expect(Object.keys(DEPARTMENT_PRESETS)).toHaveLength(9);
+  it('contains exactly 11 department codes', () => {
+    expect(Object.keys(DEPARTMENT_PRESETS)).toHaveLength(11);
   });
 
   it.each(EXPECTED_DEPT_CODES)(
@@ -211,8 +214,8 @@ describe('DepartmentPreset — defaultTab', () => {
 // ---------------------------------------------------------------------------
 
 describe('ALL_DEPARTMENT_CODES — uniqueness', () => {
-  it('contains exactly 9 codes', () => {
-    expect(ALL_DEPARTMENT_CODES).toHaveLength(9);
+  it('contains exactly 11 codes', () => {
+    expect(ALL_DEPARTMENT_CODES).toHaveLength(11);
   });
 
   it('all codes are unique', () => {
@@ -310,5 +313,127 @@ describe('Student preset — learning focus', () => {
   it('quickActions include prepare (board exam)', () => {
     const hrefs = DEPARTMENT_PRESETS.student.quickActions.map((qa) => qa.href);
     expect(hrefs).toContain('/prepare');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// 13. Round 108 — Researcher preset (연구자)
+// ---------------------------------------------------------------------------
+
+describe('Researcher preset (연구자) — Round 108', () => {
+  it('has correct code', () => {
+    expect(DEPARTMENT_PRESETS.researcher.code).toBe('researcher');
+  });
+
+  it('has Korean and English names', () => {
+    expect(DEPARTMENT_PRESETS.researcher.name_ko).toBe('연구자');
+    expect(DEPARTMENT_PRESETS.researcher.name_en).toBe('Researcher');
+  });
+
+  it('has standard notifProfile', () => {
+    expect(DEPARTMENT_PRESETS.researcher.notifProfile).toBe('standard');
+  });
+
+  it('defaults to home tab', () => {
+    expect(DEPARTMENT_PRESETS.researcher.defaultTab).toBe('home');
+  });
+
+  it('has exactly 6 quickActions', () => {
+    expect(DEPARTMENT_PRESETS.researcher.quickActions).toHaveLength(6);
+  });
+
+  it('priorityCategories includes research and evidence', () => {
+    const cats = DEPARTMENT_PRESETS.researcher.priorityCategories;
+    expect(cats).toContain('research');
+    expect(cats).toContain('evidence');
+  });
+
+  it('first quickAction points to /research (PubMed)', () => {
+    expect(DEPARTMENT_PRESETS.researcher.quickActions[0].href).toBe('/research');
+  });
+
+  it('quickActions include /(tabs)/learn (SR cards)', () => {
+    const hrefs = DEPARTMENT_PRESETS.researcher.quickActions.map((qa) => qa.href);
+    expect(hrefs).toContain('/(tabs)/learn');
+  });
+
+  it('quickActions include /(tabs)/profile', () => {
+    const hrefs = DEPARTMENT_PRESETS.researcher.quickActions.map((qa) => qa.href);
+    expect(hrefs).toContain('/(tabs)/profile');
+  });
+
+  it('all quickAction hrefs are valid routes', () => {
+    for (const qa of DEPARTMENT_PRESETS.researcher.quickActions) {
+      expect(isValidRoute(qa.href)).toBe(true);
+    }
+  });
+
+  it('isDepartmentCode returns true for "researcher"', () => {
+    expect(isDepartmentCode('researcher')).toBe(true);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// 14. Round 108 — Attending preset (교수님 / 펠로우)
+// ---------------------------------------------------------------------------
+
+describe('Attending preset (교수님 / 펠로우) — Round 108', () => {
+  it('has correct code', () => {
+    expect(DEPARTMENT_PRESETS.attending.code).toBe('attending');
+  });
+
+  it('has Korean and English names', () => {
+    expect(DEPARTMENT_PRESETS.attending.name_ko).toBe('교수님 / 펠로우');
+    expect(DEPARTMENT_PRESETS.attending.name_en).toBe('Attending / Faculty');
+  });
+
+  it('has priority notifProfile', () => {
+    expect(DEPARTMENT_PRESETS.attending.notifProfile).toBe('priority');
+  });
+
+  it('defaults to home tab', () => {
+    expect(DEPARTMENT_PRESETS.attending.defaultTab).toBe('home');
+  });
+
+  it('has exactly 6 quickActions', () => {
+    expect(DEPARTMENT_PRESETS.attending.quickActions).toHaveLength(6);
+  });
+
+  it('priorityCategories includes teaching, guideline, consult, research', () => {
+    const cats = DEPARTMENT_PRESETS.attending.priorityCategories;
+    expect(cats).toContain('teaching');
+    expect(cats).toContain('guideline');
+    expect(cats).toContain('consult');
+    expect(cats).toContain('research');
+  });
+
+  it('quickActions include /(tabs)/guidelines', () => {
+    const hrefs = DEPARTMENT_PRESETS.attending.quickActions.map((qa) => qa.href);
+    expect(hrefs).toContain('/(tabs)/guidelines');
+  });
+
+  it('quickActions include /(tabs)/cards', () => {
+    const hrefs = DEPARTMENT_PRESETS.attending.quickActions.map((qa) => qa.href);
+    expect(hrefs).toContain('/(tabs)/cards');
+  });
+
+  it('quickActions include /research (PubMed alert)', () => {
+    const hrefs = DEPARTMENT_PRESETS.attending.quickActions.map((qa) => qa.href);
+    expect(hrefs).toContain('/research');
+  });
+
+  it('quickActions include /(tabs)/profile', () => {
+    const hrefs = DEPARTMENT_PRESETS.attending.quickActions.map((qa) => qa.href);
+    expect(hrefs).toContain('/(tabs)/profile');
+  });
+
+  it('all quickAction hrefs are valid routes', () => {
+    for (const qa of DEPARTMENT_PRESETS.attending.quickActions) {
+      expect(isValidRoute(qa.href)).toBe(true);
+    }
+  });
+
+  it('isDepartmentCode returns true for "attending"', () => {
+    expect(isDepartmentCode('attending')).toBe(true);
   });
 });
