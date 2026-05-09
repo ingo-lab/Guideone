@@ -10,13 +10,19 @@ import {
 import { useAuthStore } from '@/stores/auth';
 
 /**
- * 관심 분과 선택 — Round 27 (specialty) + HM03 (department preset).
+ * 관심 분과 선택 — Round 27 (specialty) + HM03 (department preset) + Round 108 (role modes).
  *
  * 인턴/실습/레지던트가 자기 과를 등록하면 가이드라인 / 카드 / 커뮤니티
  * 화면 상단에 그 과 콘텐츠가 우선 노출됨. 빈 값 = 우선순위 없음.
  *
- * HM03: 9개 분과 프리셋 (3열 × 3행 그리드).
- * 선택 즉시 홈 '빠른 진입' 타일 + 알림 프로필이 해당 분과로 변경됨.
+ * HM03 + Round 108: 11개 분과/역할 프리셋 (3열 × 4행, flex-wrap 자동 배치).
+ * 선택 즉시 홈 '빠른 진입' 타일 + 알림 프로필이 해당 분과/역할로 변경됨.
+ *
+ * 역할 그룹:
+ *   임상: ER · IM · Sx · Peds · Anesth · Psych · FM
+ *   수련: Intern · Student (본과생)
+ *   연구: Researcher (연구자)
+ *   교직: Attending (교수님 / 펠로우)
  */
 
 const SPECIALTIES: { key: string; labelKo: string; emoji: string }[] = [
@@ -105,18 +111,18 @@ export default function SpecialtyPickerScreen() {
           </View>
 
           {/* ------------------------------------------------------------------ */}
-          {/* Section 1 — HM03 Department Mode Preset (9-dept 3×3 grid)          */}
+          {/* Section 1 — HM03 + R108 Department / Role Mode Preset (11-item)   */}
           {/* ------------------------------------------------------------------ */}
           <View className="px-5 pb-3">
             <Text className="text-fg-primary text-2xl font-extrabold tracking-tight">
-              당직·로테이션 분과
+              당직·로테이션 / 역할 모드
             </Text>
             <Text className="text-fg-secondary text-sm mt-1 leading-5">
-              Department Mode · 홈 빠른 진입 타일과 알림 프로필이 즉시 바뀝니다.
+              Department &amp; Role Mode · 홈 빠른 진입 타일과 알림 프로필이 즉시 바뀝니다.
             </Text>
           </View>
 
-          {/* 3-column × 3-row department grid */}
+          {/* 3-column × 4-row department/role grid (11 items, flex-wrap) */}
           <View className="px-5">
             <View className="flex-row flex-wrap" style={{ gap: 10 }}>
               {ALL_DEPARTMENT_CODES.map((code) => {

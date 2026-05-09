@@ -8,6 +8,49 @@
 
 ---
 
+## 🛡️ 무조건 적용 Rules (Darren 의 명시 지시 — 새 세션에서도 자동 적용)
+
+### Rule A: 전체 팀 무조건 병렬 실행
+
+**모든 신규 feature / research / design 작업은 다음 에이전트들을 병렬로 동시 실행한다**:
+
+1. **Research agent** (general-purpose) — 시장·사용자·경쟁 신호 조사
+2. **Design / Architecture agent** (general-purpose 또는 solution-architect) — 데이터 모델 + UX + 인프라 설계
+3. **Build agent** (mobile-dev / backend-dev) — 즉시 구현 가능한 부분
+4. (선택) **Marketing agent** — 브랜드/콘텐츠/획득 영역에서 필요 시
+5. (선택) **Test agent** — TDD 가 필요한 영역
+
+**예외 없음**: 작은 PR 도 최소 research + build 동시. 단일 에이전트 시퀀셜 진행은 시간 낭비.
+
+**한도 제약 fallback**: agent 한도 도달 시 직접 구현하되, 팀 spec (research / design / build) 을 머릿속에서 분리해서 작업.
+
+### Rule B: 의사 페르소나 — 무조건 풀 카테고리 검증
+
+**모든 user-facing feature 는 다음 페르소나 라이브러리에 대해 daily-life impact 검증** ([`content/personas/library.json`](./content/personas/library.json)):
+
+| Category | 분류 | 최소 |
+|---|---|---|
+| **실습생** | 본과3 / 본과4 / 재수생 | 3 |
+| **인턴 (PGY-1)** | rotation: ER/IM/Sx | 3 |
+| **레지던트 R1** | 분과별 (내·외·소·산·정·신·응급·가정·마취) | **각 분과 × 3** |
+| **레지던트 R2** | 분과별 | **각 분과 × 3** |
+| **레지던트 R3** | 분과별 | **각 분과 × 3** |
+| **레지던트 R4** | 분과별 (R4 없는 분과 제외) | **각 분과 × 3** |
+| **교수님 / 펠로우** | 분과별 | **각 분과 × 3** |
+| **연구자** | 임상 / 기초 / 통계 | 3 |
+
+**총 ~150 페르소나** — 신규 feature design 시 **최소 5 페르소나** 에 대한 daily-life impact 검증.
+
+**유지**: 페르소나 추가/수정은 PR 로 — `content/personas/library.json` schema 따름.
+
+### Rule C: SaMD / 저작권 / 면책 (기존 룰)
+- F250 (`recommendationKo: never`) 컴파일 enforce
+- F350 ESLint 4 룰 (action verbs / disclaimer / citation / quote length)
+- F120 DisclaimerFooter 모든 임상 화면
+- 가이드라인 본문 0 byte 저장 (메타데이터 + deep link 만)
+
+---
+
 ## 현재 상태 (2026-04-28)
 
 - **Phase**: 0 demo (web export → surge 배포 중). INGO Clinical 스펙 v0.1 채택 시점 (2026-04-28).
