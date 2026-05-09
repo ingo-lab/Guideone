@@ -36,6 +36,10 @@ import { StreakWidget } from '@/ui/molecules/StreakWidget';
 import { useSrCardsStore } from '@/stores/srCards';
 import { useDailyCurationStore } from '@/stores/dailyCuration';
 import { formatDateKey } from '@/features/curation/dailyGuideline';
+import { RoundsEntryButton } from '@/ui/atoms/RoundsEntryButton';
+import { RoundsModeBadge } from '@/ui/atoms/RoundsModeBadge';
+import { useRoundsStore } from '@/features/rounds/store';
+import { elapsedMinutes } from '@/features/rounds/lifecycle';
 
 /**
  * Toss/배민 스타일 GuideOne Home
@@ -145,6 +149,13 @@ export default function HomeScreen() {
   const { isTablet, isWide, columns } = useResponsive();
   const headingClass = isWide ? 'text-4xl' : isTablet ? 'text-3xl' : 'text-3xl';
 
+  // Rounds Mode integration
+  const getActiveSession = useRoundsStore((s) => s.getActiveSession);
+  const activeRoundsSession = getActiveSession();
+  const roundsElapsedMin = activeRoundsSession
+    ? elapsedMinutes(activeRoundsSession)
+    : 0;
+
   function showBackendDetails() {
     const lines = [
       `URL: ${API_URL}`,
@@ -224,6 +235,15 @@ export default function HomeScreen() {
             </Text>
             <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-sm mt-0.5">{sub}</Text>
           </View>
+
+          {/* Round 114 — Rounds Mode entry / active session banner */}
+          <RoundsEntryButton
+            activeSession={activeRoundsSession}
+            onStartNew={() => router.push('/rounds/start' as never)}
+            onResume={(sessionId) =>
+              router.push({ pathname: '/rounds/index', params: { sessionId } } as never)
+            }
+          />
 
           {/* KR01 — Big primary CTA (Toss/배민 single-decision pattern) */}
           <BigPrimaryCTA cta={primaryCTA} />
