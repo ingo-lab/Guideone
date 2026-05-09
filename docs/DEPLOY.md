@@ -21,7 +21,7 @@ GuideOne 의 공식 배포 = **Cloudflare Pages**. (Vercel 은 사용 안 함.)
    - Environment variables:
      - `NODE_VERSION` = `20`
      - `EXPO_NO_TELEMETRY` = `1`
-     - `EXPO_PUBLIC_API_URL` = backend URL (Render/Fly 등에 배포 후 복사)
+     - `EXPO_PUBLIC_API_URL` = backend URL (Cloud Run 배포 후 복사 — `docs/DEPLOY_CLOUD_RUN.md` 참조)
      - `EXPO_PUBLIC_DEMO_MODE` = `true`
 3. **GitHub repository secrets 추가** (GitHub Actions 가 deploy 할 수 있게)
    - Repo → Settings → Secrets and variables → Actions → New repository secret
@@ -53,30 +53,39 @@ curl https://guideone.pages.dev/_redirects   # SPA fallback rules
 
 ---
 
-## 🔧 Backend → Render (무료, 1회 설정)
+## 🔧 Backend → GCP Cloud Run (정식, Seoul region)
 
-[Render](https://render.com) 무료 tier — 750 시간/월, 15분 idle 후 sleep, 30초 wake.
+[GCP Cloud Run](https://cloud.google.com/run) Seoul region (`asia-northeast3`) — 한국 사용자 ~5ms latency, 무료 한도 (월 2M 요청 + 360K vCPU-sec) 안에서 베타 운영 가능.
 
-**절차**:
-1. https://render.com 가입 (GitHub OAuth)
-2. **New > Web Service** → repository `ingo-lab/Guideone` 연결
-3. 설정:
-   - **Name**: `guideone-api`
-   - **Region**: Singapore (한국 가까움) 또는 Seoul (Pro 만)
-   - **Root Directory**: `backend`
-   - **Runtime**: Docker (자동 감지)
-   - **Plan**: Free
-4. **Create Web Service**
-5. 첫 빌드 ~3분 후 `https://guideone-api.onrender.com` 활성
+배포 자동화: `.github/workflows/deploy-backend-cloud-run.yml` 가 `backend/**` 또는 `content/**` 변경 시 자동 build+deploy.
+
+**상세 셋업 가이드** (~30분, 1회): [`docs/DEPLOY_CLOUD_RUN.md`](./DEPLOY_CLOUD_RUN.md)
+
+요약 절차:
+1. GCP 프로젝트 생성 + 결제 계정 연결 (카드 등록만)
+2. gcloud CLI 설치 + `gcloud auth login`
+3. API 활성화 (Cloud Run, Artifact Registry, IAM 등)
+4. Artifact Registry repo 생성 (`guideone`)
+5. Service Account `gh-deploy` 생성 + IAM roles 부여
+6. Workload Identity Pool + Provider 생성 (long-lived JSON key X)
+7. GitHub repo 의 Secrets + Variables 등록
+8. main 에 빈 commit push → 첫 deploy (~5분)
 
 **검증**:
 ```bash
-curl https://guideone-api.onrender.com/api/v1/health
+# Cloud Run 출력 URL (예시)
+curl https://guideone-api-XXXXXX-an.a.run.app/api/v1/health
 # → {"status":"ok","version":"0.1.0",...}
 ```
 
-**Cloudflare Pages 의 `EXPO_PUBLIC_API_URL` 환경변수 갱신**:
-- `https://guideone-api.onrender.com/api/v1`
+**Cloudflare Pages 의 `EXPO_PUBLIC_API_URL` 갱신**:
+```bash
+gh variable set EXPO_PUBLIC_API_URL \
+  --repo ingo-lab/Guideone \
+  --body "https://guideone-api-XXXXXX-an.a.run.app/api/v1"
+```
+
+> **Phase 1 강화 예정**: Secret Manager 통합, custom domain `api.guideone.app`, CORS 좁히기, min-instances=1 (cold start 제거).
 
 ---
 
@@ -144,35 +153,39 @@ A. NativeWind v4 + static rendering 충돌. `mobile/app.json` 에서 `output: "s
 **Q. Cloudflare Pages 대시보드 Deploy command 가 `npx wrangler deploy` 로 잘못 설정**
 A. Pages 프로젝트는 deploy command 가 필요 없음 — 빈칸으로 두면 Pages 가 `pages_build_output_dir` 에서 자동 배포. 또는 `bash scripts/deploy-cloudflare.sh` 로 변경.
 
-**Q. Render 빌드 실패 — `pip install` 에서 에러**
-A. `backend/requirements.txt` 의 버전이 Python 3.12 와 호환되는지 확인.
+**Q. Cloud Run 배포 실패 — Docker build 또는 push 에러**
+A. (1) `backend/requirements.txt` 의 버전이 Python 3.12 호환 확인.
+   (2) 로컬 reproduce: `docker build -f backend/Dockerfile -t guideone-api .`
+   (3) WIF 인증 실패면 `docs/DEPLOY_CLOUD_RUN.md` 의 Step 6 IAM binding 점검.
 
 **Q. 모바일 web 이 backend 못 찾음 (Backend OFF pill)**
-A. `EXPO_PUBLIC_API_URL` 환경변수가 Cloudflare Pages 에 설정됐는지 + Render backend 가 sleep 에서 깨났는지 확인.
+A. `EXPO_PUBLIC_API_URL` GH variable 이 등록됐는지 + Cloud Run 서비스가 살아 있는지 확인 (`gcloud run services describe guideone-api --region asia-northeast3`).
 
 **Q. CORS 에러**
-A. `backend/main.py` 의 `allow_origins` 에 Cloudflare Pages 도메인 (`https://guideone.pages.dev`) 포함.
+A. `backend/main.py` 의 `allow_origins` 에 Cloudflare Pages 도메인 (`https://guideone.pages.dev`) 포함. Phase 0 는 `["*"]` 로 열려 있음 — Phase 1 에서 좁힘.
 
 ---
 
 ## 🔧 다른 옵션 (롤백/비교용)
 
+Frontend:
 | 서비스 | 무료 | 특징 | GuideOne 사용? |
 |---|---|---|---|
 | **Cloudflare Pages** | 무제한 | edge fast, 한국 PoP | **✓ 정식** |
 | Netlify | 100GB/월 | build minute 제한 빡빡 | X |
 | GitHub Pages | 무제한 | static only | X |
-| ~~Vercel~~ | ~~hobby 무제한~~ | ~~사용 안 함~~ | **X (제거됨)** |
+| ~~Vercel~~ | ~~hobby 무제한~~ | ~~사용 안 함~~ | **X (제거됨, round 86)** |
 
 Backend:
-| 서비스 | 무료 | 특징 |
-|---|---|---|
-| **Render** | 750h/월 | **✓ Phase 0** |
-| Fly.io | 3 VM 무료 | Tokyo 가까움 — Phase 1+ |
-| Railway | $5 trial | 빠른 deploy, 유료 |
-| Cloudflare Workers | 100k req/일 | Python 미지원 — Hono 로 rewrite 필요 |
+| 서비스 | 무료 한도 | 한국 latency | GuideOne 사용? |
+|---|---|---|---|
+| **GCP Cloud Run** | 2M req/월 + 360K vCPU-sec | **5ms (Seoul)** | **✓ Phase 0+** |
+| Fly.io | 3 shared-cpu VM | 35ms (Tokyo) | 백업 옵션 |
+| Render | 750h/월 (15분 idle sleep) | 50ms (SG) | 데모용 옵션 |
+| Railway | $5 크레딧/월 | 200ms (Oregon) | latency 비추 |
+| Cloudflare Workers | 100k req/일 | 5ms (edge) | Python 미지원 |
 
-**Phase 0 = Cloudflare Pages + Render** (간단, 무료).
+**Phase 0+ 정식 = Cloudflare Pages + GCP Cloud Run** (Seoul region, 무료 한도 내, 모두 GitHub Actions 자동 배포).
 **Phase 1+ = Cloudflare Pages + Fly.io Tokyo** (한국 latency).
 
 ---

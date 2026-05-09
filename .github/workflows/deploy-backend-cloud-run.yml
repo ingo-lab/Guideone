@@ -1,0 +1,124 @@
+name: Deploy Backend to Cloud Run
+
+# main 브랜치의 backend/ 또는 content/ 또는 본 워크플로우 변경 시 실행.
+# 그 외 push 는 skip — frontend deploy 와 충돌 방지 + 비용 절감.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'backend/**'
+      - 'content/**'
+      - '.github/workflows/deploy-backend-cloud-run.yml'
+  workflow_dispatch:  # 수동 트리거
+
+concurrency:
+  group: cloud-run-backend-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  id-token: write   # Workload Identity Federation OIDC 토큰 생성에 필요
+
+env:
+  GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+  GCP_REGION: ${{ vars.GCP_REGION }}                    # 예: asia-northeast3 (Seoul)
+  AR_REPO: ${{ vars.GCP_AR_REPO }}                      # Artifact Registry repo
+  CLOUD_RUN_SERVICE: ${{ vars.GCP_CLOUD_RUN_SERVICE }}  # 예: guideone-api
+  IMAGE_NAME: guideone-api
+
+jobs:
+  deploy:
+    name: Build & Deploy to Cloud Run
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Sanity check required vars
+        run: |
+          : "${GCP_PROJECT_ID:?GCP_PROJECT_ID GH variable 미설정 — docs/DEPLOY_CLOUD_RUN.md 참조}"
+          : "${GCP_REGION:?GCP_REGION GH variable 미설정}"
+          : "${AR_REPO:?GCP_AR_REPO GH variable 미설정}"
+          : "${CLOUD_RUN_SERVICE:?GCP_CLOUD_RUN_SERVICE GH variable 미설정}"
+          echo "[deploy] project=${GCP_PROJECT_ID} region=${GCP_REGION}"
+          echo "[deploy] AR repo=${AR_REPO} service=${CLOUD_RUN_SERVICE}"
+
+      # WIF — GitHub OIDC 토큰으로 임시 GCP 자격증명 받음. SA JSON key 안 씀.
+      - name: Authenticate to GCP (Workload Identity)
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_DEPLOY_SA }}
+
+      - name: Set up gcloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: ${{ env.GCP_PROJECT_ID }}
+
+      - name: Configure Docker auth for Artifact Registry
+        run: |
+          gcloud auth configure-docker "${GCP_REGION}-docker.pkg.dev" --quiet
+
+      - name: Build container image
+        run: |
+          IMAGE_URI="${GCP_REGION}-docker.pkg.dev/${GCP_PROJECT_ID}/${AR_REPO}/${IMAGE_NAME}:${GITHUB_SHA::7}"
+          echo "IMAGE_URI=${IMAGE_URI}" >> "$GITHUB_ENV"
+          docker build \
+            -f backend/Dockerfile \
+            -t "${IMAGE_URI}" \
+            -t "${GCP_REGION}-docker.pkg.dev/${GCP_PROJECT_ID}/${AR_REPO}/${IMAGE_NAME}:latest" \
+            .
+
+      - name: Push image to Artifact Registry
+        run: |
+          docker push "${IMAGE_URI}"
+          docker push "${GCP_REGION}-docker.pkg.dev/${GCP_PROJECT_ID}/${AR_REPO}/${IMAGE_NAME}:latest"
+
+      - name: Deploy to Cloud Run
+        id: deploy
+        uses: google-github-actions/deploy-cloudrun@v2
+        with:
+          service: ${{ env.CLOUD_RUN_SERVICE }}
+          region: ${{ env.GCP_REGION }}
+          image: ${{ env.IMAGE_URI }}
+          flags: |
+            --allow-unauthenticated
+            --port=8080
+            --cpu=1
+            --memory=512Mi
+            --min-instances=0
+            --max-instances=3
+            --timeout=300s
+            --concurrency=80
+          env_vars: |
+            ENV=production
+            PDF_GATE_PHASE=0
+
+      - name: Show deployed URL
+        run: |
+          URL=$(gcloud run services describe "${CLOUD_RUN_SERVICE}" \
+            --region "${GCP_REGION}" \
+            --format='value(status.url)')
+          echo "[deploy] Live: ${URL}"
+          echo "[deploy] Health: ${URL}/api/v1/health"
+          echo "::notice title=Cloud Run deployed::${URL}"
+
+      - name: Health check
+        run: |
+          URL=$(gcloud run services describe "${CLOUD_RUN_SERVICE}" \
+            --region "${GCP_REGION}" \
+            --format='value(status.url)')
+          # Cloud Run cold start 대비 — 최대 30초 재시도
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS "${URL}/api/v1/health" > /tmp/health.json; then
+              echo "[health] OK"
+              cat /tmp/health.json
+              exit 0
+            fi
+            echo "[health] try ${i}/6 failed, sleeping 5s"
+            sleep 5
+          done
+          echo "[health] FAILED after 6 tries"
+          exit 1
