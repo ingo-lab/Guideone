@@ -21,6 +21,7 @@ import {
   Workflow,
 } from 'lucide-react-native';
 import { BookmarkButton } from '@/ui/molecules/BookmarkButton';
+import { ShareButton } from '@/ui/molecules/ShareButton';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { useMemo, useState } from 'react';
 import {
@@ -348,13 +349,25 @@ export default function GuidelineDetailScreen() {
               </Text>
             </Pressable>
             {guideline ? (
-              <BookmarkButton
-                targetType="guideline"
-                targetId={guideline.id}
-                titleSnapshot={title}
-                categorySnapshot={society}
-                size="sm"
-              />
+              <>
+                <ShareButton
+                  shareOpts={{
+                    type: 'guideline',
+                    id: guideline.id,
+                    title,
+                    societyName: society,
+                    publicationYear: guideline.publication_year,
+                  }}
+                  size="sm"
+                />
+                <BookmarkButton
+                  targetType="guideline"
+                  targetId={guideline.id}
+                  titleSnapshot={title}
+                  categorySnapshot={society}
+                  size="sm"
+                />
+              </>
             ) : null}
           </View>
 

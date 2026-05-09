@@ -10,6 +10,7 @@ import {
 } from 'lucide-react-native';
 import { BookmarkButton } from '@/ui/molecules/BookmarkButton';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
+import { ShareButton } from '@/ui/molecules/ShareButton';
 import { useMemo, useState } from 'react';
 import {
   Alert,
@@ -152,6 +153,15 @@ function GenericCalcScreen({ def }: { def: CalcDef }) {
                 <RotateCcw size={14} color="#4E5968" strokeWidth={2.2} />
                 <Text className="text-fg-secondary text-xs font-bold ml-1">초기화</Text>
               </Pressable>
+              <ShareButton
+                shareOpts={{
+                  type: 'calc',
+                  id: def.code,
+                  title: def.nameKo,
+                  societyName: def.categoryKo,
+                }}
+                size="md"
+              />
               <BookmarkButton
                 targetType="calc"
                 targetId={def.code}

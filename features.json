@@ -1456,7 +1456,60 @@
     }
   ],
   "_KR01_note": "KR01-HO01 are Korean super-app UX research features from Sprint 3 research (SPRINT_3_PLAN.md).",
+  "_KR02_note": "KR02 — KakaoTalk share intent implemented round-101. Built-in RN Share API (no new packages). 5-screen wiring. 53 new tests.",
   "kr_features": [
+    {
+      "id": "KR02",
+      "category": "korean",
+      "phase": "Sprint-3B",
+      "priority": "P0",
+      "description": "카카오톡 share intent — 채팅창에 GuideOne 카드 미리보기 (메타 + deep link 임베드)",
+      "motivation": "KakaoTalk 53.5M MAU = 한국 의료진 100% 도달. 카드 공유로 바이럴 루프 형성. 저작권 가드: 본문 X, 메타데이터 + deep link 만 공유.",
+      "steps": [
+        "카드·점수·공식·가이드라인·보험 상세 화면 열기",
+        "상단 우측 Share2 아이콘 탭",
+        "iOS: Share Sheet 열림 (KakaoTalk 앱 노출)",
+        "Android: Intent Picker 열림",
+        "KakaoTalk 선택 → 채팅방에서 링크 미리보기"
+      ],
+      "acceptance": [
+        "ShareButton 상세화면 5개 모두 등장 (cards/scores/calc/insurance/guidelines)",
+        "공유 메시지 = 제목 + 학회 + 연도 + 등급 + URL + 면책 footer",
+        "본문 텍스트 미포함 (저작권 가드)",
+        "SaMD 금지어 (처방/권고/시행/투여) 미포함",
+        "면책 footer '교육·참고용 · 진료 판단은 의료진 책임' 포함",
+        "URL 기본값 https://guideone.pages.dev/{type}/{id}",
+        "Web fallback: navigator.share → clipboard",
+        "accessibilityLabel '공유' 포함",
+        "Haptic feedback on press",
+        "No new npm packages (built-in RN Share API only)"
+      ],
+      "passing": true,
+      "_implementation": {
+        "round": "round-101",
+        "date": "2026-05-09",
+        "strategy": "Path 1 (expo-sharing-less) — built-in RN Share API. No KakaoTalk SDK. Open Graph meta tags client-side only (Phase 0). SSR OG deferred to Phase 1.",
+        "files_created": [
+          "mobile/src/lib/share.ts",
+          "mobile/src/lib/openGraph.ts",
+          "mobile/src/ui/molecules/ShareButton.tsx",
+          "mobile/__tests__/lib/share.test.ts",
+          "mobile/__tests__/ui/ShareButton.test.tsx"
+        ],
+        "files_modified": [
+          "mobile/app/(tabs)/cards/[id].tsx",
+          "mobile/app/scores/[code].tsx",
+          "mobile/app/calc/[code].tsx",
+          "mobile/app/(tabs)/insurance/[code].tsx",
+          "mobile/app/(tabs)/guidelines/[id].tsx"
+        ],
+        "og_tags_status": "Client-side inject only (web export). Bot/Kakao preview requires SSR — deferred to Phase 1 (Cloudflare Worker or Expo Router SSR route).",
+        "test_baseline_before": 1545,
+        "test_count_after": 1861,
+        "new_tests_kr02": 53,
+        "pre_existing_failures": "DailyCurationCard.test.tsx + dailyGuideline.test.ts (4 failures) — parallel agent work, not KR02. Confirmed pre-existing before our changes."
+      }
+    },
     {
       "id": "KR01",
       "category": "ui",
