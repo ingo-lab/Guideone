@@ -14,11 +14,11 @@
 
 | | URL | 비고 |
 |---|---|---|
-| **Web app** (모바일·데스크톱) | _시험 후 Vercel 배포 — `https://guideone.vercel.app`_ | 폰 브라우저에서도 그대로 |
-| **Backend API** | _시험 후 Render 배포 — `https://guideone-api.onrender.com`_ | `/api/v1/health` 헬스체크 |
+| **Web app** (모바일·데스크톱) | https://guideone.pages.dev | Cloudflare Pages, 폰 브라우저에서도 그대로 |
+| **Backend API** | _Render 배포 예정 — `https://guideone-api.onrender.com`_ | `/api/v1/health` 헬스체크 |
 | **Repo** | https://github.com/ingo-lab/Guideone | private |
 
-> Phase 0 단계 — 시험 후 deploy 직접. 지금은 로컬에서 `npm run web` 으로만 실행.
+> Phase 0 단계 — Cloudflare Pages 자동 배포 중 (GitHub Actions). Backend 는 Render 셋업 후 활성.
 > 자세한 deploy 절차: [`docs/DEPLOY.md`](./docs/DEPLOY.md)
 
 ---
@@ -145,14 +145,14 @@ cd mobile && npx expo start
 ├── CLAUDE.md                    # 매 Claude 세션 자동 로드
 ├── CONTRIBUTING.md              # branch · commit · PR 가이드
 ├── features.json                # v1.0 features (acceptance criteria)
-├── vercel.json                  # 모바일 web Vercel 배포 설정
+├── wrangler.toml                # Cloudflare Pages 배포 설정
 ├── docs/
 │   ├── 00_ORIGINAL_BRIEF.md     # 원안
 │   ├── 01_ATELIER_PLAN.md       # 35명 팀 활성화 plan
 │   ├── PRD.md                   # Product Requirements
 │   ├── ARCHITECTURE.md          # 스택 + 데이터 모델 + API
 │   ├── DESIGN.md                # Toss-style 디자인 시스템 v1
-│   ├── DEPLOY.md                # 배포 가이드 (Vercel + Render)
+│   ├── DEPLOY.md                # 배포 가이드 (Cloudflare Pages + Render)
 │   └── plans/                   # 구현 plan + design 문서
 ├── content/samples/             # STEMI 가이드라인 + 보험 카드 seed
 ├── policies/                    # privacy · terms · 의료 면책

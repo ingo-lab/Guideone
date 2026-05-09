@@ -1,10 +1,11 @@
 # wrangler.toml — Cloudflare Pages 프로젝트 설정
 #
 # 주의:
-#   - 이 파일은 로컬 미리보기(wrangler pages dev) 및 CI 참조용.
-#   - 실제 배포는 Cloudflare Pages 대시보드 혹은 GitHub Actions 에서 이루어짐.
+#   - 이 파일은 로컬 미리보기 (wrangler pages dev) 및 CI 참조용.
+#   - 실제 배포는 GitHub Actions (.github/workflows/deploy-cloudflare.yml) 에서
+#     wrangler pages deploy 명령으로 이루어짐.
 #   - 빌드 출력 디렉토리: dist/
-#   - vercel.json 은 롤백/비교용으로 유지됨 (삭제 X).
+#   - Vercel 은 사용 X (Round 86 에서 제거). 모든 deploy = Cloudflare Pages.
 
 name = "guideone"
 pages_build_output_dir = "dist"

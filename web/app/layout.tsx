@@ -4,7 +4,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? 'https://guideone.vercel.app',
+    process.env.NEXT_PUBLIC_SITE_URL ?? 'https://guideone.pages.dev',
   ),
   title: 'GuideOne — 한국 임상 가이드라인, 한 손에',
   description:
