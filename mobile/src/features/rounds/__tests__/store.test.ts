@@ -7,7 +7,7 @@
  *   purgeOldSessions, expireIdleSessions, selectors.
  */
 
-import { useRoundsStore } from '../store';
+import { runRoundsCleanup, useRoundsStore } from '../store';
 import { SESSION_HARD_PURGE_MS, SESSION_SOFT_EXPIRE_MS } from '../lifecycle';
 import type { RoundsSession } from '../types';
 
@@ -293,6 +293,101 @@ describe('purgeOldSessions', () => {
 // ---------------------------------------------------------------------------
 // expireIdleSessions
 // ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// Fix #2 (Round 115) — diagnosis PHI guard in addPatient
+// ---------------------------------------------------------------------------
+
+describe('addPatient — diagnosis PHI guard (Fix #2, Round 115)', () => {
+  it('rejects when diagnosis contains PHI (Korean name)', () => {
+    const store = getStore();
+    const sessionId = store.startSession({ roleMode: 'intern' });
+    const result = store.addPatient(sessionId, '침대7 ㅎ', '박철수 폐렴');
+    expect(result).toBeNull();
+    expect(getStore().patients).toHaveLength(0);
+  });
+
+  it('rejects when diagnosis contains phone number', () => {
+    const store = getStore();
+    const sessionId = store.startSession({ roleMode: 'intern' });
+    const result = store.addPatient(sessionId, '침대7 ㅎ', '010-1234-5678');
+    expect(result).toBeNull();
+  });
+
+  it('accepts safe diagnosis text', () => {
+    const store = getStore();
+    const sessionId = store.startSession({ roleMode: 'intern' });
+    const result = store.addPatient(sessionId, '침대7 ㅎ', '폐렴');
+    expect(result).not.toBeNull();
+  });
+
+  it('stores safeDiagnosis (redacted) in patient record', () => {
+    const store = getStore();
+    const sessionId = store.startSession({ roleMode: 'intern' });
+    store.addPatient(sessionId, '침대7 ㅎ', '#CAP');
+    const patient = getStore().patients[0];
+    expect(patient.diagnosis).toBe('#CAP');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Fix #1 (Round 115) — runRoundsCleanup integration test
+// ---------------------------------------------------------------------------
+
+describe('runRoundsCleanup — wiring integration (Fix #1, Round 115)', () => {
+  it('is exported from store.ts', () => {
+    expect(typeof runRoundsCleanup).toBe('function');
+  });
+
+  it('returns { purged, expired } shape', () => {
+    const result = runRoundsCleanup();
+    expect(result).toHaveProperty('purged');
+    expect(result).toHaveProperty('expired');
+    expect(typeof result.purged).toBe('number');
+    expect(typeof result.expired).toBe('number');
+  });
+
+  it('purges 30-day sessions and returns correct count', () => {
+    const oldSession: RoundsSession = {
+      id: 'old-for-cleanup-test',
+      startedAt: Date.now() - SESSION_HARD_PURGE_MS - 5000,
+      status: 'completed',
+      departmentCode: 'im',
+      roleMode: 'intern',
+      patientIds: [],
+      totalLookups: 0,
+      totalMemos: 0,
+    };
+    useRoundsStore.setState({ sessions: [oldSession] });
+    const result = runRoundsCleanup();
+    expect(result.purged).toBe(1);
+    expect(getStore().sessions).toHaveLength(0);
+  });
+
+  it('expires idle sessions and returns correct count', () => {
+    const idleSession: RoundsSession = {
+      id: 'idle-for-cleanup-test',
+      startedAt: Date.now() - SESSION_SOFT_EXPIRE_MS - 5000,
+      status: 'active',
+      departmentCode: 'im',
+      roleMode: 'intern',
+      patientIds: [],
+      totalLookups: 0,
+      totalMemos: 0,
+    };
+    useRoundsStore.setState({ sessions: [idleSession], activeSessionId: 'idle-for-cleanup-test' });
+    const result = runRoundsCleanup();
+    expect(result.expired).toBe(1);
+    expect(getStore().sessions[0].status).toBe('abandoned');
+  });
+
+  it('returns { purged: 0, expired: 0 } for empty store', () => {
+    useRoundsStore.setState({ sessions: [], patients: [], activeSessionId: null });
+    const result = runRoundsCleanup();
+    expect(result.purged).toBe(0);
+    expect(result.expired).toBe(0);
+  });
+});
 
 describe('expireIdleSessions', () => {
   it('soft-expires active sessions idle for > 90 min', () => {

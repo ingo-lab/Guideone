@@ -13,6 +13,7 @@ import { useColorScheme } from '@/hooks/use-color-scheme';
 import '@/i18n';
 import { installShortcutListener } from '@/lib/keyboardShortcuts';
 import { useLockoutTimer } from '@/lib/lockout';
+import { runRoundsCleanup, useRoundsStore } from '@/features/rounds/store';
 import { usePinStore } from '@/stores/pin';
 import { useSettingsStore } from '@/stores/settings';
 import { useSrCardsStore } from '@/stores/srCards';
@@ -107,6 +108,22 @@ export default function RootLayout() {
     const store = useSrCardsStore.getState();
     store.weeklyTokenGrant();
     store.checkStreakIntegrity();
+  }, []);
+
+  // PIPA §23 — Fix #1 (Round 115): 30-day hard purge + 90-min idle expire.
+  // Must wait for Zustand persist hydration before calling purge — otherwise
+  // the store is empty and 0 sessions are purged (P1-8 hydration race fix).
+  // onFinishHydration fires once per persist store mount; safe to call cleanup
+  // immediately if already hydrated (hasHydrated() === true path).
+  useEffect(() => {
+    if (useRoundsStore.persist.hasHydrated()) {
+      runRoundsCleanup();
+    } else {
+      const unsub = useRoundsStore.persist.onFinishHydration(() => {
+        runRoundsCleanup();
+        unsub();
+      });
+    }
   }, []);
 
   // DS01 — Load Pretendard Variable if the font file is present.
@@ -322,6 +339,23 @@ export default function RootLayout() {
           />
           <Stack.Screen
             name="notes/templates/[templateId]"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
+          {/* Round 114 — Rounds Mode (회진 모드) */}
+          <Stack.Screen
+            name="rounds/start"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="rounds/index"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="rounds/end"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="rounds/patient/[id]"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
         </Stack>

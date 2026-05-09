@@ -1,18 +1,24 @@
 /**
- * Round 114 — Rounds Mode: Zustand store
+ * Round 115 — Rounds Mode: Zustand store (hardened)
  *
- * All patient data is device-local (AsyncStorage persist).
+ * All patient data is device-local (secureStorage persist).
+ * Fix #4 (Round 115): AsyncStorage plaintext → secureStorage (expo-secure-store
+ *   on native, IndexedDB+AES-GCM on web). Existing AsyncStorage data not migrated.
+ * Fix #2 (Round 115): diagnosis field now PHI-guarded in addPatient.
  * No backend calls in Phase 0.
  *
  * Auto-cleanup on init: expired sessions soft-purged, 30-day sessions hard-purged.
+ * Fix #1 (Round 115): runRoundsCleanup() is now called from _layout.tsx on app
+ *   start via useRoundsStore.persist.onFinishHydration().
  *
  * F250 compliant — no action verbs in string literals.
  * PIPA §23: 30-day hard purge enforced via purgeOldSessions().
  */
 
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+
+import { secureStorage } from '@/lib/secureStorage';
 
 import type { DepartmentCode } from '@/data/departmentPresets';
 import { isPhiSafeAlias, redactPhi } from './aliasGuard';
@@ -157,7 +163,13 @@ export const useRoundsStore = create<RoundsStore>()(
         if (!isPhiSafeAlias(alias)) {
           return null;
         }
+        // Fix #2 (Round 115): diagnosis field PHI guard — "박철수 폐렴" → reject
+        // Protects against user entering patient name inside the diagnosis field.
+        if (!isPhiSafeAlias(diagnosis)) {
+          return null;
+        }
         const safeAlias = redactPhi(alias); // last-resort safety net
+        const safeDiagnosis = redactPhi(diagnosis); // last-resort safety net
         const now = Date.now();
         const patientId = generateId();
 
@@ -171,7 +183,7 @@ export const useRoundsStore = create<RoundsStore>()(
           id: patientId,
           sessionId,
           alias: safeAlias,
-          diagnosis,
+          diagnosis: safeDiagnosis,
           status: 'pending',
           checklist,
           notes: [],
@@ -357,7 +369,11 @@ export const useRoundsStore = create<RoundsStore>()(
     }),
     {
       name: 'rounds-store-v1',
-      storage: createJSONStorage(() => AsyncStorage),
+      // Fix #4 (Round 115): Use secureStorage (expo-secure-store on native,
+      // IndexedDB+AES-GCM on web) instead of AsyncStorage (plaintext).
+      // NOTE: existing AsyncStorage data is NOT migrated — Phase 0 demo data
+      // is considered ephemeral. Users start with a clean store.
+      storage: createJSONStorage(() => secureStorage),
       // Only persist session + patient data (not derived selectors)
       partialize: (state) => ({
         activeSessionId: state.activeSessionId,
