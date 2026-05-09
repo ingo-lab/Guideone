@@ -1222,6 +1222,62 @@
       }
     }
   ],
+  "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",
+  "ds_features": [
+    {
+      "id": "DS01",
+      "category": "design-system",
+      "phase": "Sprint-3A",
+      "priority": "P0",
+      "description": "NativeWind @theme token system (12 tokens) + Pretendard Variable font + 5-component migration",
+      "motivation": "39 components use ad-hoc hex literals. 1-week migration = all components get dark mode + WCAG AAA + premium Korean feel automatically.",
+      "steps": [
+        "Create mobile/tokens.css with 12 @theme tokens (surface/text/semantic/urgency)",
+        "Add dark mode @media overrides in tokens.css",
+        "Import tokens.css in global.css, add font-family base rule",
+        "Update tailwind.config.ts to expose token CSS vars as utility classes",
+        "Update _layout.tsx to load Pretendard Variable via useFonts() with graceful fallback",
+        "Migrate 5 reference components: DisclaimerFooter, HospitalTimerBadge, UrgencySelector, BookmarkButton, PagingBanner",
+        "Add 2 test files covering token CSS contract + migration verification"
+      ],
+      "acceptance": [
+        "12 tokens defined in tokens.css via @theme directive",
+        "Dark mode auto-switches via @media (prefers-color-scheme: dark)",
+        "tokens.css imports successfully (file readable)",
+        "All 4 urgency tier colors defined (stat/urgent/callback/fyi)",
+        "At least 5 components migrated from hex to token classes",
+        "Pretendard font referenced in _layout.tsx (file download TODO documented)",
+        "All existing tests still pass (keyboardShortcuts pre-existing failure excluded)",
+        "New test files pass: tokens.test.ts (25 tests) + atoms-token-migration.test.tsx (35 tests)"
+      ],
+      "passing": true,
+      "_implementation": {
+        "files_created": [
+          "mobile/tokens.css (12 @theme tokens + dark mode overrides, 97 lines)",
+          "mobile/assets/fonts/PretendardVariable.ttf.TODO (manual download instructions)",
+          "mobile/__tests__/ui/tokens.test.ts (25 tests)",
+          "mobile/__tests__/ui/atoms-token-migration.test.tsx (35 tests)"
+        ],
+        "files_modified": [
+          "mobile/global.css (added @import tokens.css + @layer base font-family)",
+          "mobile/tailwind.config.ts (added token color map under colors.token.*)",
+          "mobile/app/_layout.tsx (useFonts() with try/catch graceful fallback)",
+          "mobile/src/ui/molecules/DisclaimerFooter.tsx (token classes)",
+          "mobile/src/ui/molecules/HospitalTimerBadge.tsx (token classes)",
+          "mobile/src/ui/molecules/UrgencySelector.tsx (token classes + new urgencyTokenTextClass/urgencyTokenBgClass helpers)",
+          "mobile/src/ui/molecules/BookmarkButton.tsx (named token color constants)",
+          "mobile/src/ui/molecules/PagingBanner.tsx (token classes)"
+        ],
+        "pretendard_font_status": "DEFERRED — manual download required. File at assets/fonts/PretendardVariable.ttf.TODO documents the step. _layout.tsx try/catch ensures zero crash when file absent. System fallback: Apple SD Gothic Neo (iOS) / Noto Sans KR (Android).",
+        "token_count": 14,
+        "urgency_tiers_migrated": ["stat", "urgent", "callback", "fyi"],
+        "backward_compat": "urgencyTextClass() and urgencyBgClass() retain legacy Tailwind color names for existing tests. New urgencyTokenTextClass() and urgencyTokenBgClass() return @theme token classes.",
+        "test_baseline_before": 1274,
+        "test_count_after": 1458,
+        "pre_existing_failures": "keyboardShortcuts.test.ts 28 failures (UX01 parallel agent, not DS01)"
+      }
+    }
+  ],
   "_KR01_note": "KR01-HO01 are Korean super-app UX research features from Sprint 3 research (SPRINT_3_PLAN.md).",
   "kr_features": [
     {

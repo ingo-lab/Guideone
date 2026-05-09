@@ -8,6 +8,14 @@
  * The badge is purely informational — no action verbs, no clinical decisions.
  * Reads from useHospitalConfig() which is backed by useHospitalConfigStore.
  *
+ * DS01 migration: hard-coded hex → token-aligned classes.
+ *   bg-brand-50 border-brand-100 → bg-token-surface-elevated border-token-border
+ *   text-brand-700 → text-token-text-primary
+ *   text-brand-500 → text-token-text-secondary
+ *   text-brand-800 → text-token-text-primary
+ *   Lucide icon color: #0F766E kept (lucide color prop not a Tailwind class);
+ *   maps semantically to success token (clinical green).
+ *
  * Usage:
  *   <HospitalTimerBadge cardId="card_stemi_reperfusion" />
  */
@@ -48,6 +56,10 @@ interface HospitalTimerBadgeProps {
   cardId: string;
   titleKo?: string;
 }
+
+// DS01: icon color string — lucide-react-native does not accept Tailwind classes.
+// Maps to the clinical success green (same hue as --color-success token).
+const ICON_COLOR = '#0F766E';
 
 export function HospitalTimerBadge({ cardId, titleKo }: HospitalTimerBadgeProps) {
   const router = useRouter();
@@ -98,30 +110,30 @@ export function HospitalTimerBadge({ cardId, titleKo }: HospitalTimerBadgeProps)
   return (
     <Pressable
       onPress={() => router.push('/profile/hospital')}
-      className="mx-5 mt-5 bg-brand-50 border border-brand-100 rounded-2xl px-4 py-3 active:opacity-80"
+      className="mx-5 mt-5 bg-token-surface-elevated dark:bg-bg-d-secondary border border-token-border dark:border-bg-d-tertiary rounded-2xl px-4 py-3 active:opacity-80"
       accessibilityRole="button"
       accessibilityLabel={`${hospitalLabel} 프로토콜 timer 기준값. 탭하면 병원 변경`}
     >
       <View className="flex-row items-center mb-2">
-        <Building2 size={13} color="#0F766E" strokeWidth={2.2} />
-        <Text className="text-brand-700 text-2xs font-extrabold tracking-wide ml-1.5 uppercase">
+        <Building2 size={13} color={ICON_COLOR} strokeWidth={2.2} />
+        <Text className="text-token-text-primary dark:text-fg-d-primary text-2xs font-extrabold tracking-wide ml-1.5 uppercase">
           {hospitalLabel} · 프로토콜 기준
         </Text>
       </View>
       <View className="flex-row flex-wrap gap-3">
         {timers.map((t) => (
           <View key={t.label} className="flex-row items-center">
-            <Clock size={11} color="#0F766E" strokeWidth={2.2} />
-            <Text className="text-brand-800 text-xs font-bold ml-1">
+            <Clock size={11} color={ICON_COLOR} strokeWidth={2.2} />
+            <Text className="text-token-text-primary dark:text-fg-d-primary text-xs font-bold ml-1">
               {t.label}
             </Text>
-            <Text className="text-brand-700 text-xs font-extrabold ml-1">
+            <Text className="text-token-text-secondary dark:text-fg-d-secondary text-xs font-extrabold ml-1">
               {t.value}
             </Text>
           </View>
         ))}
       </View>
-      <Text className="text-brand-500 text-2xs mt-1.5">
+      <Text className="text-token-text-secondary dark:text-fg-d-tertiary text-2xs mt-1.5">
         추정값 · 탭하여 병원 변경
       </Text>
     </Pressable>

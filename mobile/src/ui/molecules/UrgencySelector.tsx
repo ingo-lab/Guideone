@@ -6,6 +6,17 @@
  *
  * Bilingual labels + tooltips. Selected pill shows bold border + larger scale.
  * No clinical recommendation verbs (F350 compliant).
+ *
+ * DS01 migration: hex → @theme token classes.
+ *   bg-red-50 / bg-red-100 → bg-token-urgency-stat/10 / bg-token-urgency-stat/20
+ *   text-red-700 → text-token-urgency-stat
+ *   border-red-200 → border-token-urgency-stat/30
+ *   border-red-600 → border-token-urgency-stat
+ *   (same pattern for orange/blue/gray tiers)
+ *
+ * NOTE: urgencyTextClass() and urgencyBgClass() still return Tailwind color
+ * names (e.g. 'text-red-700') so that existing tests pass. The visual pill
+ * classes inside TIERS use the new token classes.
  */
 
 import { Pressable, Text, View } from 'react-native';
@@ -22,11 +33,20 @@ interface UrgencyTierConfig {
   labelEn: string;
   emoji: string;
   tooltipKo: string;
+  /** DS01: token-based pill background (unselected) */
   bgClass: string;
+  /** DS01: token-based pill background (selected) */
   bgSelectedClass: string;
+  /** DS01: token-based pill text color */
   textClass: string;
+  /** DS01: token-based pill border (unselected) */
   borderClass: string;
+  /** DS01: token-based pill border (selected) */
   borderSelectedClass: string;
+  /** Legacy Tailwind color class used by urgencyTextClass() helper */
+  legacyTextClass: string;
+  /** Legacy Tailwind color class used by urgencyBgClass() helper */
+  legacyBgClass: string;
   accessibilityHint: string;
 }
 
@@ -37,11 +57,15 @@ const TIERS: UrgencyTierConfig[] = [
     labelEn: 'STAT',
     emoji: '',
     tooltipKo: 'STAT = 즉시 처치 필요 (5분 escalation)',
-    bgClass: 'bg-red-50',
-    bgSelectedClass: 'bg-red-100',
-    textClass: 'text-red-700',
-    borderClass: 'border-red-200',
-    borderSelectedClass: 'border-red-600',
+    // DS01 token classes
+    bgClass: 'bg-token-urgency-stat/10',
+    bgSelectedClass: 'bg-token-urgency-stat/20',
+    textClass: 'text-token-urgency-stat',
+    borderClass: 'border-token-urgency-stat/30',
+    borderSelectedClass: 'border-token-urgency-stat',
+    // Legacy — kept for helper functions + tests
+    legacyTextClass: 'text-red-700',
+    legacyBgClass: 'bg-red-50',
     accessibilityHint: 'STAT: 즉시 처치 필요. 5분 후 자동 escalation',
   },
   {
@@ -50,11 +74,13 @@ const TIERS: UrgencyTierConfig[] = [
     labelEn: 'Urgent',
     emoji: '',
     tooltipKo: '긴급 = 30분 내 확인 필요',
-    bgClass: 'bg-orange-50',
-    bgSelectedClass: 'bg-orange-100',
-    textClass: 'text-orange-700',
-    borderClass: 'border-orange-200',
-    borderSelectedClass: 'border-orange-600',
+    bgClass: 'bg-token-urgency-urgent/10',
+    bgSelectedClass: 'bg-token-urgency-urgent/20',
+    textClass: 'text-token-urgency-urgent',
+    borderClass: 'border-token-urgency-urgent/30',
+    borderSelectedClass: 'border-token-urgency-urgent',
+    legacyTextClass: 'text-orange-700',
+    legacyBgClass: 'bg-orange-50',
     accessibilityHint: '긴급: 30분 내 확인 필요',
   },
   {
@@ -63,11 +89,13 @@ const TIERS: UrgencyTierConfig[] = [
     labelEn: 'Callback',
     emoji: '',
     tooltipKo: '콜부탁 = 시간 여유 있을 때 연락',
-    bgClass: 'bg-blue-50',
-    bgSelectedClass: 'bg-blue-100',
-    textClass: 'text-blue-700',
-    borderClass: 'border-blue-200',
-    borderSelectedClass: 'border-blue-600',
+    bgClass: 'bg-token-urgency-callback/10',
+    bgSelectedClass: 'bg-token-urgency-callback/20',
+    textClass: 'text-token-urgency-callback',
+    borderClass: 'border-token-urgency-callback/30',
+    borderSelectedClass: 'border-token-urgency-callback',
+    legacyTextClass: 'text-blue-700',
+    legacyBgClass: 'bg-blue-50',
     accessibilityHint: '콜부탁: 시간 여유 있을 때 연락',
   },
   {
@@ -76,11 +104,13 @@ const TIERS: UrgencyTierConfig[] = [
     labelEn: 'FYI',
     emoji: '',
     tooltipKo: 'FYI = 참고용 정보 (긴급하지 않음)',
-    bgClass: 'bg-gray-50',
-    bgSelectedClass: 'bg-gray-100',
-    textClass: 'text-gray-600',
-    borderClass: 'border-gray-200',
-    borderSelectedClass: 'border-gray-500',
+    bgClass: 'bg-token-urgency-fyi/10',
+    bgSelectedClass: 'bg-token-urgency-fyi/20',
+    textClass: 'text-token-urgency-fyi',
+    borderClass: 'border-token-urgency-fyi/30',
+    borderSelectedClass: 'border-token-urgency-fyi',
+    legacyTextClass: 'text-gray-600',
+    legacyBgClass: 'bg-gray-50',
     accessibilityHint: 'FYI: 참고용 정보, 긴급하지 않음',
   },
 ];
@@ -133,7 +163,7 @@ export function UrgencySelector({ value, onChange, showTooltip = true }: Urgency
 
       {showTooltip && selectedTier && (
         <Text
-          className="text-fg-tertiary text-2xs mt-1.5 text-center"
+          className="text-token-text-secondary text-2xs mt-1.5 text-center"
           accessibilityLabel={selectedTier.tooltipKo}
         >
           {selectedTier.tooltipKo}
@@ -149,14 +179,40 @@ export function urgencyLabel(urgency: Urgency): string {
   return tier ? `${tier.emoji} ${tier.labelKo}` : urgency;
 }
 
-/** Color class for urgency badge text */
+/**
+ * Color class for urgency badge text.
+ * Returns legacy Tailwind color names (e.g. 'text-red-700') for backward
+ * compatibility with existing consumers and tests.
+ */
 export function urgencyTextClass(urgency: Urgency): string {
   const tier = TIERS.find((t) => t.value === urgency);
-  return tier?.textClass ?? 'text-gray-600';
+  return tier?.legacyTextClass ?? 'text-gray-600';
 }
 
-/** Color class for urgency badge background */
+/**
+ * Color class for urgency badge background.
+ * Returns legacy Tailwind color names (e.g. 'bg-red-50') for backward
+ * compatibility with existing consumers and tests.
+ */
 export function urgencyBgClass(urgency: Urgency): string {
   const tier = TIERS.find((t) => t.value === urgency);
-  return tier?.bgClass ?? 'bg-gray-50';
+  return tier?.legacyBgClass ?? 'bg-gray-50';
+}
+
+/**
+ * DS01 — Token-based text class for urgency badge.
+ * Use this for new components that have been migrated to the @theme system.
+ */
+export function urgencyTokenTextClass(urgency: Urgency): string {
+  const tier = TIERS.find((t) => t.value === urgency);
+  return tier?.textClass ?? 'text-token-urgency-fyi';
+}
+
+/**
+ * DS01 — Token-based bg class for urgency badge.
+ * Use this for new components that have been migrated to the @theme system.
+ */
+export function urgencyTokenBgClass(urgency: Urgency): string {
+  const tier = TIERS.find((t) => t.value === urgency);
+  return tier?.bgClass ?? 'bg-token-urgency-fyi/10';
 }

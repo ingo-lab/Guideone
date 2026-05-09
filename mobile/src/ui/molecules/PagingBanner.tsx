@@ -6,6 +6,10 @@
  *
  * Text: "의료 통신 도구입니다 — 응급은 119 / 원내 코드 우선"
  * This is purely informational. No recommendation verb. F350 compliant.
+ *
+ * DS01 migration (from ad-hoc gray classes → @theme tokens):
+ *   surface: bg-token-urgency-fyi/10 (light + dark — fyi gray at 10% opacity)
+ *   text: text-token-text-secondary / dark:text-fg-d-secondary
  */
 
 import { Text, View } from 'react-native';
@@ -15,14 +19,14 @@ export function PagingBanner() {
 
   return (
     <View
-      className="bg-gray-100 dark:bg-gray-800 px-4 justify-center"
+      className="bg-token-urgency-fyi/10 dark:bg-token-urgency-fyi/10 px-4 justify-center"
       style={{ height: 28 }}
       accessibilityRole="text"
       accessibilityLabel={text}
       importantForAccessibility="yes"
     >
       <Text
-        className="text-gray-600 dark:text-gray-300 text-2xs text-center font-medium"
+        className="text-token-text-secondary dark:text-fg-d-secondary text-2xs text-center font-medium"
         numberOfLines={1}
       >
         {text}

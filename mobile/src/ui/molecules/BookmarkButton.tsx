@@ -10,8 +10,11 @@
  *   categorySnapshot – optional; cached for offline list rendering
  *   size        – 'sm' (18px) | 'md' (22px, default)
  *
- * Active state: filled gold star (#F59E0B)
- * Inactive:     outlined gray star (#8B95A1)
+ * DS01 migration:
+ *   Active state:  filled token-warning star (maps to --color-warning ≈ amber)
+ *   Inactive:      outlined token-text-disabled star (maps to --color-text-disabled ≈ gray)
+ *   Hex literals (#F59E0B, #8B95A1) kept for lucide color prop (not Tailwind),
+ *   but now documented as token-warning and token-text-disabled respectively.
  *
  * On press:
  *   1. Haptic feedback (impactAsync Light)
@@ -43,6 +46,15 @@ interface BookmarkButtonProps {
 
 const SIZE_PX = { sm: 18, md: 22 } as const;
 const HIT_SLOP = { top: 8, bottom: 8, left: 8, right: 8 };
+
+/**
+ * DS01 token colors for lucide icon (string color prop, not Tailwind class).
+ * ACTIVE   → --color-warning  ≈ oklch(0.75 0.15 70) ≈ #F59E0B amber
+ * INACTIVE → --color-text-disabled ≈ oklch(0.75 0.01 250) ≈ #8B95A1 gray
+ * These hex values are the closest sRGB approximation to the OKLCH tokens.
+ */
+const STAR_COLOR_ACTIVE = '#F59E0B';    // token: --color-warning
+const STAR_COLOR_INACTIVE = '#8B95A1'; // token: --color-text-disabled
 
 export function BookmarkButton({
   targetType,
@@ -89,8 +101,8 @@ export function BookmarkButton({
       <Animated.View style={animatedStyle}>
         <Star
           size={px}
-          color={isActive ? '#F59E0B' : '#8B95A1'}
-          fill={isActive ? '#F59E0B' : 'transparent'}
+          color={isActive ? STAR_COLOR_ACTIVE : STAR_COLOR_INACTIVE}
+          fill={isActive ? STAR_COLOR_ACTIVE : 'transparent'}
           strokeWidth={isActive ? 0 : 2}
         />
       </Animated.View>

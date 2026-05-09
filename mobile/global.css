@@ -1,3 +1,19 @@
+/* DS01 — Design System token layer. Must come before @tailwind directives. */
+@import './tokens.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+ * DS01 — Base font family.
+ * 'Pretendard Variable' is loaded via useFonts() in _layout.tsx once the
+ * font file is placed at assets/fonts/PretendardVariable.ttf.
+ * TODO: enable font after completing the manual download step (see .TODO file).
+ * Falls back to system-ui (Noto Sans KR on Android, Apple SD Gothic Neo on iOS).
+ */
+@layer base {
+  * {
+    font-family: var(--font-sans, system-ui, sans-serif);
+  }
+}

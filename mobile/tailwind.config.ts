@@ -1,5 +1,17 @@
 import type { Config } from 'tailwindcss';
 
+/**
+ * DS01 — NativeWind v4 @theme token system.
+ *
+ * Token CSS variables are declared in tokens.css via @theme directive.
+ * Here we expose them as Tailwind utility classes (bg-primary, text-text-primary, etc.)
+ * using the CSS variable reference syntax.
+ *
+ * IMPORTANT: The `rgb(from var(...) r g b / <alpha-value>)` relative-color syntax
+ * is not yet universally supported in all RN environments. We use a direct
+ * var() reference for opacity-safe classes and rely on NativeWind's own var()
+ * resolution at build time.
+ */
 const config: Config = {
   content: [
     './app/**/*.{ts,tsx}',
@@ -11,8 +23,10 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // ----------------------------------------------------------------
         // Light theme default (Toss-aligned tokens, AA contrast on Korean text).
         // Dark variants live under `bg-d-*` / `fg-d-*` for Phase 2 toggle.
+        // ----------------------------------------------------------------
         bg: {
           primary: '#FFFFFF',
           secondary: '#F2F4F6',   // section / card on white
@@ -85,9 +99,34 @@ const config: Config = {
         warning: '#F59E0B',
         danger: '#EF4444',
         info: '#3B82F6',
+
+        // ----------------------------------------------------------------
+        // DS01 — @theme CSS variable tokens (NativeWind v4)
+        // These map to --color-* vars defined in tokens.css.
+        // Usage: bg-token-primary, text-token-text-primary, etc.
+        // ----------------------------------------------------------------
+        token: {
+          primary: 'var(--color-primary)',
+          surface: 'var(--color-surface)',
+          'surface-elevated': 'var(--color-surface-elevated)',
+          border: 'var(--color-border)',
+          'text-primary': 'var(--color-text-primary)',
+          'text-secondary': 'var(--color-text-secondary)',
+          'text-disabled': 'var(--color-text-disabled)',
+          success: 'var(--color-success)',
+          warning: 'var(--color-warning)',
+          danger: 'var(--color-danger)',
+          'urgency-stat': 'var(--color-urgency-stat)',
+          'urgency-urgent': 'var(--color-urgency-urgent)',
+          'urgency-callback': 'var(--color-urgency-callback)',
+          'urgency-fyi': 'var(--color-urgency-fyi)',
+        },
       },
       fontFamily: {
-        sans: ['Pretendard', 'Inter', 'system-ui', 'sans-serif'],
+        // DS01 — Pretendard Variable as primary sans.
+        // TODO: once PretendardVariable.ttf is downloaded, this becomes active.
+        // System fallbacks provide adequate Korean glyph coverage in the interim.
+        sans: ['Pretendard Variable', 'Pretendard', 'Inter', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
       fontSize: {
