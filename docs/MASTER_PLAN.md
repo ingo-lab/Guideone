@@ -68,8 +68,22 @@
 | 110/110b/110c | 2026-05-09/10 | infra | ✅ shipped | Production deploy 복구 (Metro watchFolders + wrangler ASCII), Vercel 정리 |
 | 111 | 2026-05-10 | backend | ✅ infra ready | GCP Cloud Run 워크플로우 + WIF + 사용자 가이드 |
 | 112 | 2026-05-10 | mobile | ✅ infra ready | EAS Build app.json + eas.json + workflow + store metadata 초안 |
-| 113 | 2026-05-10 | rounds-mode | 🔵 in progress | 회진 모드 design (ui-ux-designer) + research (general-purpose) — agent 병렬 |
+| 113a | 2026-05-10 | rounds-mode research | ✅ shipped | `ROUNDS_MODE_RESEARCH.md` 860 lines — 한국 회진 도구 / 글로벌 앱 / UX 패턴 / 데이터 모델 / 페르소나 5명 / F250 가드 |
+| 113b | 2026-05-10 | rounds-mode design | 🔵 in progress | `ROUNDS_MODE_DESIGN.md` (ui-ux-designer agent) |
 | (next) | TBD | mobile-dev | 🟡 pending | 회진 모드 implement (design 끝난 뒤) |
+
+### Round 113a 핵심 결정 (research)
+
+회진 모드 spec 의 핵심 design decisions (mobile-dev 가 따라야 함):
+
+1. **Lifecycle**: 회진 세션 90분 timeout, 24시간 후 auto-delete (PIPA + SaMD 안전).
+2. **PHI 가드**: 환자 카드 = 침상번호 + 초성 1자 + 진단 hashtag 만 (alias-only).
+3. **Layout**: portrait, thumb-zone FAB, 검색바 하단 floating.
+4. **Post-rounds task tray**: 회진 후 task 추적 = 인턴 페르소나의 #1 가치 (retention engine).
+5. **KakaoTalk 통합 X**: 의도적 분리 (카톡=사회적, GuideOne=임상).
+6. **한국 특화 3 feature**: cheat sheet (간단 lookup) + Q&A prep (회진 발표 도움) + task tray.
+
+자세한 내용: [`docs/research/ROUNDS_MODE_RESEARCH.md`](./research/ROUNDS_MODE_RESEARCH.md).
 
 전체 round 트레일은 [`claude-progress.txt`](../claude-progress.txt) 참조.
 
@@ -128,18 +142,30 @@ GuideOne 의 mode system 은 **2-차원 직교 (orthogonal)**:
 ### 차원 2: Activity 모드 (Round 113) — 무엇 하는 중
 | Mode | 시나리오 | 상태 |
 |---|---|---|
-| **회진** (Rounds) | 입원 환자 회진 | 🔵 design 중 (Round 113) |
+| **회진** (Rounds) | 입원 환자 회진 | ✅ design 완료 (R113), 🔵 implement 중 (R114) |
 | 외래 (Outpatient) | 외래 환자 진료 | ⏳ Phase 1+ |
 | 응급 (ER) | 응급실 환자 trauma/triage | ⏳ Phase 1+ |
 | 학습 (Study) | 강의/시험 준비 | ⏳ Phase 1+ |
 | (default) 자유 모드 | 모드 안 잡힘 | 항상 사용 가능 |
 
+**진짜 모델 = 3-축**: ROLE (5) × DEPARTMENT (9) × ACTIVITY MODE (4). 기존 9 dept × 5 role 과 100% backward-compatible. 세 차원 모두 개별 toggle 가능.
+
 **조합**: R1 내과 + 회진 모드 = "내과 R1 회진" UX.
 - Role 이 home + 알림 우선순위 결정
-- Activity 가 화면 + 빠른 단축키 결정
-- 둘 다 동시 active 가능
+- Department 가 default content slice
+- Activity 가 화면 mode + 빠른 단축키 결정
+- 모두 동시 active 가능
 
-**다음 round**: 회진 모드 design 완료 → mobile-dev 가 implement → 다음 활동 모드 (외래 등) 일반화 패턴 도출.
+### 회진 모드 5 핵심 결정 (Round 113 design)
+
+1. **진입**: 홈 화면 큰 CTA + 모드 스위처 "활동 모드" 섹션 + 음성 명령
+2. **데이터**: RoundsSession + RoundsPatient + RoundsLookup — device-local, PHI 0, 30일 auto-purge
+3. **환자 식별**: alias 만 (침대번호 + 초성 1자 + 진단 hashtag) — 이름/MRN/생년월일 X
+4. **가이드라인**: 진단 → top 3 자동 surfacing. 본문 0 byte, 딥링크만
+5. **종료**: explicit "회진 종료" 버튼 필수. 종료 시 summary + 30초 undo
+
+자세한 spec: [`docs/research/ROUNDS_MODE_DESIGN.md`](./research/ROUNDS_MODE_DESIGN.md) (1691 lines).
+배경 + 페르소나: [`docs/research/ROUNDS_MODE_RESEARCH.md`](./research/ROUNDS_MODE_RESEARCH.md) (860 lines).
 
 ---
 
