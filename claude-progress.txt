@@ -9,6 +9,87 @@ maintained by: progress-keeper (manual updates 환영)
 
 ## 최근 라운드 요약
 
+### 2026-05-10 — Round 113: 회진 모드 (Rounds Mode) 설계
+- 사용자 요청: "회진 모드도 없어졌으니 그것도 설계 부탁".
+- 현재 상태: ROUNDS_PNEUMONIA / ROUNDS_HEART_FAILURE 등 5개 template
+  은 Round 106 부터 있지만 "회진 모드" 자체 (진입점 / 환자 list /
+  세션 관리) 가 없음. mode system 의 "활동 모드" 차원이 빠진 것.
+- Rule A 적용 — 2 agent 병렬 background 실행:
+  • ui-ux-designer: docs/research/ROUNDS_MODE_DESIGN.md (1000-1500
+    lines) 작성 중. 화면 inventory + 컴포넌트 spec + 데이터 모델 +
+    페르소나 5명 daily impact + ASCII wireframe.
+  • general-purpose: docs/research/ROUNDS_MODE_RESEARCH.md (500-800
+    lines) 작성 중. 한국 의료진 회진 도구 + 글로벌 회진 앱 + UX
+    패턴 + 페르소나 5명 + F250 SaMD 가드.
+- 새 마스터 plan 문서 생성: docs/MASTER_PLAN.md — Living document
+  로 5 트랙 진행 매트릭스 + Round-by-round + 시스템 아키텍처 + 모드
+  시스템 (Role × Activity 직교 차원) + Living TODO + Exit gates.
+- Mode system 정립: Role 모드 (실습생/인턴/레지던트/교수님/연구자,
+  Round 108) × Activity 모드 (회진/외래/응급/학습, Round 113~).
+  둘 다 동시 active 가능. 회진 모드는 활동 모드의 첫 implementation.
+- 다음 round (114): mobile-dev 가 implement (design 끝난 뒤).
+
+### 2026-05-10 — Round 112: Mobile native EAS 인프라
+- 사용자 요청: "모바일 앱도 개발해야지 이제".
+- React Native 코드는 변경 0% — 단지 EAS 설정 + bundleId/package +
+  메타데이터 + workflow 만 추가하면 native 빌드 가능.
+- 변경 파일 6개:
+  • mobile/app.json: ios.bundleIdentifier=com.ingolab.guideone,
+    android.package 같음. iOS infoPlist (encryption=false, medical
+    category, ko/en localization). Android intent-filter (universal
+    links). owner=ingo-lab, runtimeVersion=appVersion.
+  • mobile/eas.json: 4 profile (development/preview/preview-device/
+    production). production autoIncrement.
+  • .github/workflows/eas-build.yml: workflow_dispatch 수동 트리거.
+    profile + platform 선택. EXPO_TOKEN secret 필요.
+  • mobile/.gitignore: store credentials 5종 (Google Play SA JSON,
+    GoogleService-Info.plist 등) 추가.
+  • docs/DEPLOY_MOBILE.md: 사용자 가이드 (Apple Developer $99/년,
+    Play Console $25 일회, EAS init, App Store Connect 셋업, 첫
+    빌드, TestFlight + Play Internal, 정식 출시 체크리스트).
+  • docs/store/metadata.md: App Store + Play Store 메타데이터 초안
+    (한/영, F250 SaMD 가드 — "Reference / Education tool" 포지셔닝,
+    App Review Notes 의 의료기기 회피 strategy).
+- Phase 1 베타 출시 5단계 로드맵 (DEPLOY_MOBILE.md): EAS 인프라 →
+  외부 계정 가입 → 첫 native 빌드 → TestFlight + Play Internal →
+  정식 스토어 출시. 전체 비용 $124 일회.
+- 사용자 다음 작업: Apple Developer + Play Console 가입 (1-3일
+  본인인증). 인증 끝나면 첫 native 빌드 가능.
+
+### 2026-05-10 — Round 111: Backend GCP Cloud Run 인프라
+- 사용자 요청: "Backend는 GCP로 연결해주고".
+- ARCHITECTURE.md v0 의 원래 plan 은 Fly.io Tokyo 였으나 GCP Cloud
+  Run Seoul region (asia-northeast3) 으로 변경. 한국 사용자 ↔
+  backend 5ms latency, 무료 한도 (월 2M req + 360K vCPU-sec) 안에서
+  베타 운영 가능.
+- 변경 파일 4개:
+  • .github/workflows/deploy-backend-cloud-run.yml: Workload Identity
+    Federation (long-lived SA JSON key 안 씀, OIDC 토큰만) 기반 자동
+    배포. paths filter: backend/, content/, 본 워크플로우 변경 시만
+    실행 → frontend deploy 와 충돌 X. health check + retry 6회.
+  • backend/Dockerfile: non-root user (uid 10001) 추가, EXPOSE 8080,
+    workers=1. PORT env 자동 인식 (Cloud Run/Render/Fly 호환).
+  • docs/DEPLOY_CLOUD_RUN.md: GCP 콘솔/CLI 셋업 가이드 (~30분 1회).
+    WIF 셋업 명령어 일괄 실행 가능, Phase 1 강화 항목 (Secret
+    Manager, custom domain, CORS 좁히기, min-instances=1) 명시.
+  • docs/DEPLOY.md: Backend 섹션을 Render → Cloud Run 으로 갱신.
+- 사용자 다음 작업 (~30분): GCP 프로젝트 생성 + 결제 계정 + gcloud
+  CLI 인증 + 셋업 명령 + GitHub Secrets/Variables 등록 + 빈 commit
+  push. URL 받으면 자동으로 EXPO_PUBLIC_API_URL 등록 + frontend
+  rebuild 진행.
+
+### 2026-05-10 — Round 110c: Vercel 정리
+- 사용자 결정 후 Vercel 대시보드 프로젝트 삭제. repo 안의 stale
+  Vercel 참조 정리: web/app/layout.tsx canonical (vercel→pages.dev),
+  README.md 라이브 데모 URL, scripts/deploy-landing.sh (Vercel 옵션
+  제거), wrangler.toml comment.
+- GH Actions variable NEXT_PUBLIC_SITE_URL=https://guideone.pages.dev
+  등록.
+- 검증: SHA 1e36690 의 vercel[bot] deployment = 0건 (대시보드 삭제
+  만으로 webhook 차단 성공).
+- Round 110c deploy 4분 6초로 단축 (이전 13분에서 3배 빨라짐 — npm
+  cache hit). 모든 step ✓.
+
 ### 2026-05-10 — Round 110 / 110b: Production deploy 복구
 - Round 99 (EN02) 부터 5번 연속 Cloudflare deploy fail. Root cause: Metro
   가 `mobile/` 밖의 `content/samples/guidelines-index.json` 을 prod bundle
