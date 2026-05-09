@@ -1,7 +1,7 @@
 {
   "_comment": "GuideOne v1.0 features. 2026-05-08 8 리서치 리포트 (5 Sprint-0 + 3 Sprint-2: handoff/hospital_modes/paging) 종합 후 Sprint 0-2 features 추가.",
   "_version": "v2",
-  "_last_updated": "2026-05-08",
+  "_last_updated": "2026-05-09",
   "_sprint_0_focus": "F210, F230, F250, F340, F350, EDU01 — 시험 직후 (2026-05-09 ~ 2026-06-08) 6주 sprint.",
   "_sprint_2_focus": "HM01-03 + PG01 + HO01 — 2026-06-15 ~ 2026-07-15 (4주 sprint 2A). docs/research/SPRINT_2_PLAN.md 기반.",
   "features": [
@@ -1259,8 +1259,20 @@
         "F120 DisclaimerFooter unchanged on sr.tsx [PASS]"
       ],
       "samd_guard": {
-        "verbs_used": ["학습 streak", "카드 review 일수", "꾸준한 학습"],
-        "verbs_banned": ["환자 진료 일수", "임상 능력 향상", "정확도 streak", "처방", "권고", "시행", "투여"]
+        "verbs_used": [
+          "학습 streak",
+          "카드 review 일수",
+          "꾸준한 학습"
+        ],
+        "verbs_banned": [
+          "환자 진료 일수",
+          "임상 능력 향상",
+          "정확도 streak",
+          "처방",
+          "권고",
+          "시행",
+          "투여"
+        ]
       },
       "passing": true,
       "_implementation": {
@@ -1279,6 +1291,105 @@
           "mobile/app/(tabs)/learn.tsx",
           "mobile/app/(tabs)/index.tsx",
           "features.json"
+        ]
+      }
+    },
+    {
+      "id": "DS02",
+      "category": "design-system",
+      "phase": "Sprint-3A",
+      "priority": "P0",
+      "description": "8 Atom Primitives — Button/Input/Badge/Pill/IconButton/Spinner/Divider/Switch",
+      "_research_origin": "SPRINT_3_PLAN.md §3.2 + DESIGN_SYSTEM.md — composable token-based atoms that 35 molecules can import",
+      "steps": [
+        "mobile/src/ui/atoms/Button.tsx — 4 variants (primary/secondary/ghost/danger), 3 sizes, loading, iconLeft/iconRight, fullWidth",
+        "mobile/src/ui/atoms/Input.tsx — 5 types (text/textarea/number/password/email), error state, iconLeft/iconRight, disabled",
+        "mobile/src/ui/atoms/Badge.tsx — 9 variants (default/info/success/warning/danger/urgency-*), 2 sizes",
+        "mobile/src/ui/atoms/Pill.tsx — selectable, 4 variants, haptic + scale animation, iconLeft",
+        "mobile/src/ui/atoms/IconButton.tsx — 3 variants (ghost/filled/outline), 3 sizes, required accessibilityLabel",
+        "mobile/src/ui/atoms/Spinner.tsx — 3 sizes, optional label, color override",
+        "mobile/src/ui/atoms/Divider.tsx — horizontal/vertical, optional center label, 3 spacing presets",
+        "mobile/src/ui/atoms/Switch.tsx — animated thumb (withSpring), 3 sizes, optional inline label, haptic",
+        "mobile/src/ui/atoms/index.ts — barrel export for all 8 atoms + all type exports",
+        "mobile/__tests__/ui/atoms/atoms.test.tsx — 138 tests (source inspection pattern)",
+        "Molecule migration 1: mobile/app/checklist/[disease].tsx — back/reset/share Pressable → Button/IconButton",
+        "Molecule migration 2: mobile/src/ui/molecules/UrgencySelector.tsx — raw Pressable pills → <Pill selected variant>"
+      ],
+      "acceptance": [
+        "All 8 atoms exported from mobile/src/ui/atoms/index.ts [PASS]",
+        "0 hex literals in any atom className string (F350 lint) [PASS]",
+        "All atoms use DS01 token classes exclusively [PASS]",
+        "Button: loading shows Spinner, disabled blocks press [PASS]",
+        "Input: error prop shows border-token-danger + error message with accessibilityRole=alert [PASS]",
+        "Badge: all 9 variants (incl urgency-*) have distinct token bg + text classes [PASS]",
+        "Pill: selected state animates scale, calls haptic, accessibilityRole=radio [PASS]",
+        "IconButton: accessibilityLabel required (non-optional TS), hitSlop present [PASS]",
+        "Switch: thumb animates via withSpring, syncs on external value change [PASS]",
+        "Divider: horizontal/vertical/labeled variants all present [PASS]",
+        "138 new tests pass, 0 pre-existing tests broken [PASS]",
+        "UrgencySelector existing test suite still passes after Pill migration [PASS]"
+      ],
+      "passing": true,
+      "_implementation": {
+        "round": "round-98",
+        "date": "2026-05-09",
+        "files_created": [
+          "mobile/src/ui/atoms/Button.tsx",
+          "mobile/src/ui/atoms/Input.tsx",
+          "mobile/src/ui/atoms/Badge.tsx",
+          "mobile/src/ui/atoms/Pill.tsx",
+          "mobile/src/ui/atoms/IconButton.tsx",
+          "mobile/src/ui/atoms/Spinner.tsx",
+          "mobile/src/ui/atoms/Divider.tsx",
+          "mobile/src/ui/atoms/Switch.tsx",
+          "mobile/src/ui/atoms/index.ts",
+          "mobile/__tests__/ui/atoms/atoms.test.tsx"
+        ],
+        "files_modified": [
+          "mobile/app/checklist/[disease].tsx",
+          "mobile/src/ui/molecules/UrgencySelector.tsx",
+          "features.json"
+        ],
+        "test_count": 138,
+        "atom_line_counts": {
+          "Button.tsx": 171,
+          "Input.tsx": 140,
+          "Badge.tsx": 108,
+          "Pill.tsx": 138,
+          "IconButton.tsx": 136,
+          "Spinner.tsx": 85,
+          "Divider.tsx": 93,
+          "Switch.tsx": 138,
+          "index.ts": 30
+        },
+        "hex_literals_in_atoms": 0,
+        "token_classes_used": [
+          "bg-token-primary",
+          "bg-token-surface-elevated",
+          "bg-token-danger",
+          "bg-token-success/10",
+          "bg-token-warning/10",
+          "bg-token-text-disabled",
+          "bg-token-urgency-stat/10",
+          "bg-token-urgency-urgent/10",
+          "bg-token-urgency-callback/10",
+          "bg-token-urgency-fyi/10",
+          "text-token-surface",
+          "text-token-text-primary",
+          "text-token-text-secondary",
+          "text-token-text-disabled",
+          "text-token-primary",
+          "text-token-danger",
+          "text-token-success",
+          "text-token-warning",
+          "text-token-urgency-stat",
+          "text-token-urgency-urgent",
+          "text-token-urgency-callback",
+          "text-token-urgency-fyi",
+          "border-token-border",
+          "border-token-danger",
+          "bg-token-border",
+          "bg-token-surface"
         ]
       }
     }
@@ -1331,7 +1442,12 @@
         ],
         "pretendard_font_status": "DEFERRED — manual download required. File at assets/fonts/PretendardVariable.ttf.TODO documents the step. _layout.tsx try/catch ensures zero crash when file absent. System fallback: Apple SD Gothic Neo (iOS) / Noto Sans KR (Android).",
         "token_count": 14,
-        "urgency_tiers_migrated": ["stat", "urgent", "callback", "fyi"],
+        "urgency_tiers_migrated": [
+          "stat",
+          "urgent",
+          "callback",
+          "fyi"
+        ],
         "backward_compat": "urgencyTextClass() and urgencyBgClass() retain legacy Tailwind color names for existing tests. New urgencyTokenTextClass() and urgencyTokenBgClass() return @theme token classes.",
         "test_baseline_before": 1274,
         "test_count_after": 1458,

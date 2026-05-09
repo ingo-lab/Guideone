@@ -35,6 +35,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useAuthStore } from '@/stores/auth';
 import { useChecklistStore } from '@/stores/checklistState';
+import { Button, IconButton } from '@/ui/atoms';
 import { BookmarkButton } from '@/ui/molecules/BookmarkButton';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 
@@ -498,9 +499,13 @@ export default function ChecklistDiseaseScreen() {
         <Text className="text-fg-secondary text-sm">
           체크리스트를 찾을 수 없습니다: {disease}
         </Text>
-        <Pressable onPress={() => router.back()} className="mt-4 active:opacity-60">
-          <Text className="text-accent-600 text-sm font-bold">돌아가기</Text>
-        </Pressable>
+        <Button
+          variant="ghost"
+          size="sm"
+          onPress={() => router.back()}
+        >
+          돌아가기
+        </Button>
       </View>
     );
   }
@@ -516,18 +521,21 @@ export default function ChecklistDiseaseScreen() {
 
           {/* Header */}
           <View className="flex-row items-center justify-between px-2 pt-1 pb-3">
-            <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
-              <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
-            </Pressable>
+            <IconButton
+              icon={<ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />}
+              onPress={() => router.back()}
+              variant="ghost"
+              size="md"
+              accessibilityLabel="뒤로가기"
+            />
             <View className="flex-row items-center gap-1">
-              <Pressable
+              <IconButton
+                icon={<RefreshCw size={18} color="#8B95A1" strokeWidth={2} />}
                 onPress={handleReset}
-                className="p-2.5 active:opacity-60"
-                accessibilityRole="button"
+                variant="ghost"
+                size="md"
                 accessibilityLabel="체크 초기화"
-              >
-                <RefreshCw size={18} color="#8B95A1" strokeWidth={2} />
-              </Pressable>
+              />
               <BookmarkButton
                 targetType="checklist"
                 targetId={checklist.id}
@@ -721,15 +729,15 @@ export default function ChecklistDiseaseScreen() {
 
       {/* Export bar — sits above the absolute DisclaimerFooter */}
       <View className="absolute bottom-12 left-0 right-0 bg-white/95 dark:bg-bg-d-secondary/95 border-t border-bg-tertiary dark:border-bg-d-tertiary px-5 pt-2 pb-2 flex-row items-center justify-between">
-        <Pressable
+        <Button
+          variant="primary"
+          size="sm"
           onPress={handleShare}
-          className="flex-row items-center bg-accent-500 rounded-full px-4 py-2.5 active:opacity-90"
-          accessibilityRole="button"
+          iconLeft={<Share2 size={14} color="#fff" strokeWidth={2.2} />}
           accessibilityLabel="체크리스트 출력 / 공유"
         >
-          <Share2 size={14} color="#fff" strokeWidth={2.2} />
-          <Text className="text-white text-xs font-extrabold ml-1.5">출력 / 공유</Text>
-        </Pressable>
+          출력 / 공유
+        </Button>
         <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs tabular-nums">
           {done}/{total} 완료 ({progressPct}%)
         </Text>

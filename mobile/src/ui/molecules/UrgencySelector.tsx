@@ -14,13 +14,19 @@
  *   border-red-600 → border-token-urgency-stat
  *   (same pattern for orange/blue/gray tiers)
  *
+ * DS02 migration: raw Pressable pills → <Pill selected variant> atom.
+ *   The Pill atom provides haptic feedback, scale animation, and a11y role="radio"
+ *   out of the box — no need to re-implement per-tier.
+ *   The urgency-specific color mapping is retained via a PillVariant helper.
+ *
  * NOTE: urgencyTextClass() and urgencyBgClass() still return Tailwind color
  * names (e.g. 'text-red-700') so that existing tests pass. The visual pill
  * classes inside TIERS use the new token classes.
  */
 
-import { Pressable, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
+import { Pill } from '@/ui/atoms';
 import type { Urgency } from '@/stores/paging';
 
 // ---------------------------------------------------------------------------
@@ -48,6 +54,14 @@ interface UrgencyTierConfig {
   /** Legacy Tailwind color class used by urgencyBgClass() helper */
   legacyBgClass: string;
   accessibilityHint: string;
+  /**
+   * DS02: Pill atom variant.
+   * urgency-stat  → danger  (red)
+   * urgency-urgent → warning (orange)
+   * urgency-callback → default (blue via primary)
+   * urgency-fyi  → default (gray)
+   */
+  pillVariant: 'default' | 'danger' | 'warning';
 }
 
 const TIERS: UrgencyTierConfig[] = [
@@ -67,6 +81,7 @@ const TIERS: UrgencyTierConfig[] = [
     legacyTextClass: 'text-red-700',
     legacyBgClass: 'bg-red-50',
     accessibilityHint: 'STAT: 즉시 처치 필요. 5분 후 자동 escalation',
+    pillVariant: 'danger',
   },
   {
     value: 'urgent',
@@ -82,6 +97,7 @@ const TIERS: UrgencyTierConfig[] = [
     legacyTextClass: 'text-orange-700',
     legacyBgClass: 'bg-orange-50',
     accessibilityHint: '긴급: 30분 내 확인 필요',
+    pillVariant: 'warning',
   },
   {
     value: 'callback',
@@ -97,6 +113,7 @@ const TIERS: UrgencyTierConfig[] = [
     legacyTextClass: 'text-blue-700',
     legacyBgClass: 'bg-blue-50',
     accessibilityHint: '콜부탁: 시간 여유 있을 때 연락',
+    pillVariant: 'default',
   },
   {
     value: 'fyi',
@@ -112,6 +129,7 @@ const TIERS: UrgencyTierConfig[] = [
     legacyTextClass: 'text-gray-600',
     legacyBgClass: 'bg-gray-50',
     accessibilityHint: 'FYI: 참고용 정보, 긴급하지 않음',
+    pillVariant: 'default',
   },
 ];
 
@@ -130,33 +148,22 @@ export function UrgencySelector({ value, onChange, showTooltip = true }: Urgency
 
   return (
     <View accessibilityRole="radiogroup" accessibilityLabel="긴급도 선택">
+      {/* DS02: raw Pressable → <Pill selected variant> atom */}
       <View className="flex-row gap-2">
         {TIERS.map((tier) => {
           const isSelected = tier.value === value;
           return (
-            <Pressable
-              key={tier.value}
-              onPress={() => onChange(tier.value)}
-              className={[
-                'flex-1 items-center py-2.5 px-1 rounded-xl border-2',
-                isSelected
-                  ? `${tier.bgSelectedClass} ${tier.borderSelectedClass}`
-                  : `${tier.bgClass} ${tier.borderClass}`,
-              ].join(' ')}
-              accessibilityRole="radio"
-              accessibilityLabel={`${tier.labelKo} (${tier.labelEn})`}
-              accessibilityHint={tier.accessibilityHint}
-              accessibilityState={{ checked: isSelected }}
-            >
-              <Text
-                className={[
-                  tier.textClass,
-                  isSelected ? 'font-extrabold text-sm' : 'font-semibold text-xs',
-                ].join(' ')}
+            <View key={tier.value} className="flex-1">
+              <Pill
+                selected={isSelected}
+                onPress={() => onChange(tier.value)}
+                variant={tier.pillVariant}
+                accessibilityLabel={`${tier.labelKo} (${tier.labelEn})`}
+                accessibilityHint={tier.accessibilityHint}
               >
                 {tier.emoji} {tier.labelKo}
-              </Text>
-            </Pressable>
+              </Pill>
+            </View>
           );
         })}
       </View>
