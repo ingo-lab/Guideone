@@ -35,8 +35,9 @@ export interface DailyGuidelineSelection {
 // Loaded synchronously from the bundled JSON — metadata only (no fulltext).
 // ---------------------------------------------------------------------------
 
+// Round 109 fix — relative path (alias didn't resolve in production Metro bundle).
 // eslint-disable-next-line @typescript-eslint/no-require-imports
-const guidelinesIndex = require('guideone-content/samples/guidelines-index.json') as {
+const guidelinesIndex = require('../../../../content/samples/guidelines-index.json') as {
   guidelines: Array<{
     id: string;
     title_ko: string;

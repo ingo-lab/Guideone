@@ -26,7 +26,8 @@
  *   - "matchReason" labels are noun-form only (no 권고/처방/시행)
  */
 
-import guidelinesData from 'guideone-content/samples/guidelines-index.json';
+// Round 109 fix — relative path (alias didn't resolve in production Metro bundle).
+import guidelinesData from '../../../../../content/samples/guidelines-index.json';
 import { synonymExpand } from '@/features/search/synonyms';
 
 import type { SymptomMatch } from './types';
