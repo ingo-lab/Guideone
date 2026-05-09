@@ -71,8 +71,38 @@
 | 113a | 2026-05-10 | rounds-mode research | ✅ shipped | `ROUNDS_MODE_RESEARCH.md` 860 lines |
 | 113b | 2026-05-10 | rounds-mode design | ✅ shipped | `ROUNDS_MODE_DESIGN.md` 1691 lines, 8 화면 + 17 컴포넌트 spec |
 | 114 | 2026-05-10 | rounds-mode implement | ✅ shipped | 27 새 파일, 4609 lines, 121 새 tests, 2129/2129 passing, F250 grep ✓ |
-| (current) | 2026-05-10 | rounds-mode audit | 🔵 in progress | code-reviewer + security-auditor (Rule A 병렬) |
-| (next) | 2026-05-10+ | rounds-mode polish | 🟡 pending | Round 115 — Voice memo (Whisper backend), bottom-sheet (gorhom), stats screen, mode-switcher organism |
+| 114-audit | 2026-05-10 | rounds-mode audit | ⚠️ fix-first | security-auditor 🔴 + code-reviewer ⚠️ — 통합 6 P0 (`ROUND_114_SECURITY_AUDIT.md` 624 lines + `ROUND_114_REVIEW.md` 228 lines) |
+| (next) | 2026-05-10 | rounds-mode hardening | 🔴 P0 fix-first | Round 115 — 6 critical fix (cleanup wire-up / diagnosis PHI / aliasGuard 강화 / secureStorage 교체 / SAFE_PHRASES 자기모순 / F350 ESLint glob) |
+| (later) | TBD | rounds-mode polish | 🟡 pending | Round 116 — Voice memo, bottom-sheet, stats screen, mode-switcher organism |
+
+### Round 114 audit 핵심 발견
+
+**🔴 P0 차단 (6개) — Round 115 에서 fix**:
+
+| # | Severity | 영역 | 파일 |
+|---|---|---|---|
+| 1 | 🔴 critical | 30일 PIPA auto-purge 미호출 | `mobile/app/_layout.tsx` (1줄 추가) |
+| 2 | 🔴 critical | diagnosis 필드 PHI 가드 0 | `mobile/src/features/rounds/store.ts:155,236` |
+| 3 | 🔴 critical | aliasGuard false negative 57% (47/27 통과) | `mobile/src/features/rounds/aliasGuard.ts:40` |
+| 4 | 🔴 critical | AsyncStorage 평문 → secureStorage 교체 | `mobile/src/features/rounds/store.ts:360` |
+| 5 | ⚠️ ux-fatal | SAFE_PHRASES vs aliasGuard 자기모순 ("안정" 등 3개 reject) | `aliasGuard.ts` regex 조정 |
+| 6 | ⚠️ governance | F350 ESLint 4룰 rounds 디렉토리 미적용 | `mobile/eslint.config.js:28-85` |
+
+**🟡 H/M (Round 116 또는 Phase 1)**:
+- H2: KSN/KDA 가이드라인 URL 일부 404 (link rot, 콘텐츠 fix)
+- H3: patient `[id]` deep-link 노출 — auth 가드 0 (Phase 1, backend 후)
+- C5: 시계 조작 (NTP/backend 시간, Phase 1)
+- C6: LONG_HANGUL_RE 7자 false positive (간단 fix)
+
+자세한 내용:
+- [`docs/research/ROUND_114_SECURITY_AUDIT.md`](./research/ROUND_114_SECURITY_AUDIT.md) (624 lines, security-auditor)
+- [`docs/research/ROUND_114_REVIEW.md`](./research/ROUND_114_REVIEW.md) (228 lines, code-reviewer)
+
+### Phase 0 데모 운영 가드 (Round 115 fix 전)
+
+audit 결과 fix-first 이지만 **현재 prod 가 위험한 건 아님** — 둘 다 audit 가 명시: "Phase 0 데모 한정 OK, 실 환자 데이터 미입력 가정 시 demo 한정 ship 가능". 현재 사용자 = 의대생/전공의 본인 학습 용도, PHI 입력 안 함.
+
+단 신뢰 ↑ 위해 critical 6개 빠른 fix 권장 (~1시간).
 
 ### Round 113a 핵심 결정 (research)
 
