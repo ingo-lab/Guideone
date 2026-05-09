@@ -18,6 +18,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { GUIDELINE_UPDATES } from '@/data/guidelineUpdates';
 import type { DepartmentCode } from '@/data/departmentPresets';
+import { resolveCTA } from '@/data/primaryCTAs';
 import { t } from '@/i18n/strings';
 import { API_URL } from '@/lib/api';
 import { useBackendHealth } from '@/lib/useBackendHealth';
@@ -28,7 +29,10 @@ import { useNotificationsStore } from '@/stores/notifications';
 import { useSettingsStore } from '@/stores/settings';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 import { GuestBanner } from '@/ui/molecules/GuestBanner';
+import { BigPrimaryCTA } from '@/ui/molecules/BigPrimaryCTA';
 import { OncallWidget } from '@/ui/molecules/OncallWidget';
+import { StreakWidget } from '@/ui/molecules/StreakWidget';
+import { useSrCardsStore } from '@/stores/srCards';
 
 /**
  * Toss/배민 스타일 GuideOne Home
@@ -101,20 +105,29 @@ export default function HomeScreen() {
   const department = useAuthStore((s) => s.user?.department);
   const lang = useSettingsStore((s) => s.lang);
   const departmentPreset = useDepartmentPreset();
-  // HM03: if user has a department set, use department preset quick-actions.
-  // Fallback to the legacy segment-aware list for visitor / null department.
+  // HM03 + KR01: Quick-actions grid. With the BigPrimaryCTA taking the #1
+  // decision slot, the grid drops from 6 to 4 tiles to reduce cognitive load.
+  // Keep the top 4 most-used actions; the rest move to /more (planned).
+  //
+  // The legacy segment list (quickActionsForSegment) is also sliced to 4 for
+  // the visitor / null-department case, keeping consistency across flows.
   const QUICK_ACTIONS = useMemo(() => {
     if (department) {
       // Map DepartmentPreset QuickAction to the shape expected by the grid
-      return departmentPreset.quickActions.slice(0, 6).map((qa) => ({
+      return departmentPreset.quickActions.slice(0, 4).map((qa) => ({
         emoji: qa.icon,
         label: qa.title,
         sub: qa.subtitle,
         href: qa.href,
       }));
     }
-    return quickActionsForSegment(segment, lang);
+    return quickActionsForSegment(segment, lang).slice(0, 4);
   }, [department, departmentPreset, segment, lang]);
+  // KR01 — resolve the single primary CTA for this user's department
+  const primaryCTA = useMemo(
+    () => resolveCTA(department as DepartmentCode | null | undefined, segment),
+    [department, segment],
+  );
   const { isTablet, isWide, columns } = useResponsive();
   const headingClass = isWide ? 'text-4xl' : isTablet ? 'text-3xl' : 'text-3xl';
 
@@ -198,9 +211,12 @@ export default function HomeScreen() {
             <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-sm mt-0.5">{sub}</Text>
           </View>
 
+          {/* KR01 — Big primary CTA (Toss/배민 single-decision pattern) */}
+          <BigPrimaryCTA cta={primaryCTA} />
+
           {/* Big search trigger — Link wrapper for max web compatibility */}
           <Link href="/search" asChild>
-            <Pressable className="mx-5 mt-5 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-5 py-4 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm">
+            <Pressable className="mx-5 mt-3 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-5 py-4 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm">
               <Search size={22} color="#0F7575" strokeWidth={2.2} />
               <Text className="text-fg-secondary dark:text-fg-d-secondary text-base ml-3 flex-1">
                 어떤 환자를 보고 계세요?
@@ -226,7 +242,7 @@ export default function HomeScreen() {
                     style={
                       isTablet || isWide
                         ? { flex: 1, minWidth: 0 }
-                        : { flexBasis: '31%', flexGrow: 1 }
+                        : { flexBasis: '48%', flexGrow: 1 }
                     }
                   >
                     <Text className="text-2xl mb-1">{q.emoji}</Text>

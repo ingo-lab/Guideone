@@ -1222,6 +1222,52 @@
       }
     }
   ],
+  "_KR01_note": "KR01-HO01 are Korean super-app UX research features from Sprint 3 research (SPRINT_3_PLAN.md).",
+  "kr_features": [
+    {
+      "id": "KR01",
+      "category": "ui",
+      "phase": "Sprint-3A",
+      "priority": "P0",
+      "description": "Toss/배민 style 1탭 거대 Primary CTA — 홈 화면 인지부하 감소",
+      "motivation": "한국 슈퍼앱(Toss·Coupang·배민) UX 리서치: 화면당 1결정 기대. 현재 홈 화면 6-card 그리드 = 인지부하 비대. BigPrimaryCTA를 greeting 바로 아래에 배치, 빠른진입 6→4개로 축소.",
+      "steps": [
+        "앱 홈 열기",
+        "인사말 바로 아래 큰 버튼(64dp 높이) 확인",
+        "내 분과에 맞는 CTA 텍스트 노출 확인",
+        "버튼 탭 → 해당 분과 주요 화면 진입",
+        "햅틱 피드백 확인"
+      ],
+      "acceptance": [
+        "BigPrimaryCTA 높이 ≥ 44dp (Apple HIG minimum touch target)",
+        "9개 분과 코드 각각 고유 CTA 매핑 존재",
+        "분과 미설정(방문자) → VISITOR_CTA 표시",
+        "ER 분과 → variant=urgent (rose/red 배경)",
+        "student 분과 → variant=study (violet 배경)",
+        "빠른진입 그리드 4개 (기존 6→4, 인지부하 33% 감소)",
+        "F120 DisclaimerFooter 홈 화면 유지 (lint 통과)",
+        "타이틀 ≤ 20자 (버튼 잘림 없음)",
+        "haptic 피드백 onPress (expo-haptics)"
+      ],
+      "passing": true,
+      "_implementation": {
+        "round": "round-96",
+        "date": "2026-05-09",
+        "files_created": [
+          "mobile/src/data/primaryCTAs.ts",
+          "mobile/src/ui/molecules/BigPrimaryCTA.tsx",
+          "mobile/__tests__/data/primaryCTAs.test.ts",
+          "mobile/__tests__/ui/BigPrimaryCTA.test.tsx"
+        ],
+        "files_modified": [
+          "mobile/app/(tabs)/index.tsx"
+        ],
+        "quick_actions_before": 6,
+        "quick_actions_after": 4,
+        "new_tests": "~21 (data) + ~22 (ui) = ~43"
+      }
+    }
+  ],
   "_phase_summary": {
     "Sprint-0": "2026-05-09 ~ 2026-06-08 (6주) — F210, F230, F250, F340, F350, EDU01. 시험 직후 즉시.",
     "Sprint-1": "2026-06-15 ~ 2026-08-15 (8주) — EDU02, F240, C2, C5 (가이드라인 diff). 차별화 강화.",
