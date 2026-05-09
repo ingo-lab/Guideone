@@ -9,6 +9,67 @@ maintained by: progress-keeper (manual updates 환영)
 
 ## 최근 라운드 요약
 
+### 2026-05-10 — Round 115: 회진 모드 hardening (audit fix-first)
+- Round 114 의 두 audit (security 🔴 fix-first + code-review ⚠️
+  ship-with-fixes) 통합 6 P0 fix.
+- mobile-dev agent 실행, ~10분 (예상 1.5h 보다 빠름).
+- 6 P0 모두 close:
+  1. PIPA §23 30일 hard-purge 호출 — _layout.tsx 의
+     useRoundsStore.persist.onFinishHydration() 사용. hydration race
+     condition 도 함께 해소 (P1-8).
+  2. diagnosis/content 필드 PHI 가드 — addPatient/addNote 양쪽
+     isPhiSafeAlias + redactPhi.
+  3. aliasGuard rewrite — 100+ 한국 성씨 explicit list (general regex
+     [가-힣]{1,2} 제거) + ROMANIZED_KOREAN_NAME_RE (Kim Minjun, Park
+     Cheolsu) + MASKING_ATTEMPT_RE (김OO, 박**, OO 환자, F/U OO).
+     43 PHI reject + 45 safe accept (이전 47/27 통과 → 0% false neg).
+  4. AsyncStorage → secureStorage. expo-secure-store on native +
+     IndexedDB+AES-GCM on web. 기존 데이터 마이그레이션 X (Phase 0
+     데모 데이터, 잃어도 OK).
+  5. SAFE_PHRASES 자기모순 해소 — KOREAN_NAME_RE 의 [가-힣]{1,3} →
+     {2,3}. "안정", "Mental 안정" 등 18 SAFE 모두 isPhiSafeAlias 통과.
+  6. F350 ESLint 4룰 — app/rounds/**, src/features/rounds/**, 12 UI
+     글로브 추가. --print-config 로 active 확인.
+- 부가 fix: LONG_HANGUL_RE threshold 7 → 12 ("Vital sign 안정" pass).
+- 검증:
+  • Jest 2248/2248 passing (+119 new tests, baseline 2129)
+  • TypeScript strict 0 error
+  • F250 grep 0 action verbs
+  • ESLint F350 active
+  • expo export --platform web 통과
+- Deferred (R116+):
+  • P1-2 심/자/주 single-char surnames (의학 용어 false positive
+    회피로 deliberate exclusion)
+  • P1-3 dashed-less RRN/phone reject (9001011234567, 01012345678
+    현재 통과)
+  • P1-7 endSession undo UX
+  • P1-9 expireIdleSessions on AppState foreground resume hook
+  • privacy-policy-ko.md §민감정보 추가 (변호사 자문 별도)
+- 같은 round 에 Alt 앱 candidate research 진행 (general-purpose
+  agent, ALT_APP_REFERENCE.md 434 lines):
+  • "Alt" 정식 이름 앱 KR 스토어 X
+  • Top candidate: 알렌의 서재 (Allen) ~40%, AMBOSS 25%, HMP 15%
+  • P0 features (모든 후보 union): 검색 highlight, PDF 필기, 임상
+    vignette quiz
+  • P1: 익명 임상 케이스 Q&A, 학회 캘린더, CPX 시뮬레이션
+  • 사용자 confirm 대기 후 Round 116 design + implement.
+
+### 2026-05-10 — Round 114-audit: code-reviewer + security-auditor
+- Rule A 적용 — 2 audit agent 병렬 background.
+- security-auditor: docs/research/ROUND_114_SECURITY_AUDIT.md (624
+  lines). Verdict 🔴 fix-first.
+  • 4 critical (C1-C4): cleanup 미호출 / diagnosis PHI 가드 0 /
+    aliasGuard false negative 57% / AsyncStorage 평문
+  • 2 critical-severity (C5-C6): 시계 조작 / false positive
+  • 4 high (H1-H4): deep-link 노출, URL 404 등
+  • PIPA §23·29 위반, 의료법 §21-2 위험.
+- code-reviewer: docs/research/ROUND_114_REVIEW.md (228 lines).
+  Verdict ⚠️ ship-with-fixes.
+  • 3 P0: SAFE_PHRASES vs aliasGuard 자기모순 / PIPA §23 30일
+    hard-purge 호출 누락 / F350 ESLint rounds 디렉토리 적용 누락
+  • 10 P1, 7 P2.
+- 두 audit 통합 6 P0 → Round 115 hardening 으로 처리.
+
 ### 2026-05-10 — Round 114: 회진 모드 implementation (HM04)
 - mobile-dev agent 가 design (1691 lines) + research (860 lines)
   바탕으로 implement. 27 새 파일 / 4609 lines / 121 새 tests.

@@ -71,9 +71,35 @@
 | 113a | 2026-05-10 | rounds-mode research | ✅ shipped | `ROUNDS_MODE_RESEARCH.md` 860 lines |
 | 113b | 2026-05-10 | rounds-mode design | ✅ shipped | `ROUNDS_MODE_DESIGN.md` 1691 lines, 8 화면 + 17 컴포넌트 spec |
 | 114 | 2026-05-10 | rounds-mode implement | ✅ shipped | 27 새 파일, 4609 lines, 121 새 tests, 2129/2129 passing, F250 grep ✓ |
-| 114-audit | 2026-05-10 | rounds-mode audit | ⚠️ fix-first | security-auditor 🔴 + code-reviewer ⚠️ — 통합 6 P0 (`ROUND_114_SECURITY_AUDIT.md` 624 lines + `ROUND_114_REVIEW.md` 228 lines) |
-| (next) | 2026-05-10 | rounds-mode hardening | 🔴 P0 fix-first | Round 115 — 6 critical fix (cleanup wire-up / diagnosis PHI / aliasGuard 강화 / secureStorage 교체 / SAFE_PHRASES 자기모순 / F350 ESLint glob) |
-| (later) | TBD | rounds-mode polish | 🟡 pending | Round 116 — Voice memo, bottom-sheet, stats screen, mode-switcher organism |
+| 114-audit | 2026-05-10 | rounds-mode audit | ⚠️ fix-first | 통합 6 P0 + 4 H + 6 M findings |
+| 115 | 2026-05-10 | rounds-mode hardening | ✅ shipped | 6 P0 모두 close: cleanup wire-up + diagnosis PHI + aliasGuard 100 성씨 + secureStorage + SAFE_PHRASES fix + F350 glob. 2248/2248 tests (+119), expo export ✓ |
+| (current) | 2026-05-10 | Alt 앱 research | ✅ done — pending user confirm | `ALT_APP_REFERENCE.md` 434 lines. Top candidate: 알렌의 서재 (Allen) ~40%. P0 features = 검색 highlight / PDF 필기 / 임상 vignette quiz |
+| (next) | TBD | Alt-inspired implement | 🟡 awaiting user | Round 116 — 알렌의 서재 confirm 후 P0-1 / P0-3 design + implement. PDF 필기 (P0-2) 는 저작권 우회 (사용자 본인 PDF 만) |
+| (later) | TBD | rounds-mode polish | 🟡 pending | Round 117+ — Voice memo, bottom-sheet, stats screen, mode-switcher organism, P1 audit fix (RRN/phone, idle resume hook) |
+
+### Round 115 핵심 (audit close)
+
+**6 P0 모두 close**:
+1. ✅ PIPA §23 30일 hard-purge 호출 — `_layout.tsx` 의 `useRoundsStore.persist.onFinishHydration()` 사용
+2. ✅ diagnosis 필드 PHI 가드 — `addPatient` 의 diagnosis 도 `isPhiSafeAlias` + `redactPhi`
+3. ✅ aliasGuard 100+ 성씨 explicit list + romanized + masking. **43 PHI reject + 45 safe accept**
+4. ✅ AsyncStorage → secureStorage (expo-secure-store on native, IndexedDB+AES-GCM on web)
+5. ✅ SAFE_PHRASES 자기모순 해소 — KOREAN_NAME_RE `{2,3}` 좁힘. 18개 SAFE 모두 `isPhiSafeAlias` 통과
+6. ✅ F350 ESLint 4룰 — `app/rounds/**`, `src/features/rounds/**`, 12 UI glob 추가
+
+**검증**:
+- Jest: **2248/2248 passing** (baseline 2129, +119 new)
+- TypeScript strict: 0 error in rounds files
+- F250 grep: 0 action verbs
+- ESLint F350: active on rounds (`--print-config` 검증)
+- expo export --platform web: ✓
+
+**Deferred (Round 116+)**:
+- P1-2: 심/자/주 single-char surnames (의학 용어 false positive 회피로 deliberate exclusion)
+- P1-3: dashed-less RRN/phone reject (현재 `9001011234567`, `01012345678` 통과)
+- P1-7: endSession undo UX (이미 completed 상태일 때 cancel 무의미)
+- P1-9: expireIdleSessions on AppState foreground resume hook
+- privacy-policy-ko.md §민감정보 (변호사 자문 별도)
 
 ### Round 114 audit 핵심 발견
 
@@ -218,7 +244,10 @@ GuideOne 의 mode system 은 **2-차원 직교 (orthogonal)**:
 ### 🔥 P0 — 지금 차단 항목
 - [x] 회진 모드 design (Round 113) — 산출 2551 lines
 - [x] 회진 모드 implement (Round 114) — 27 파일, 121 tests
-- [ ] 회진 모드 audit (code-reviewer + security-auditor 진행 중)
+- [x] 회진 모드 audit (Round 114-audit) — security 🔴 + code-review ⚠️
+- [x] 회진 모드 hardening (Round 115) — 6 P0 close, 2248 tests
+- [x] Alt 앱 research — Allen ~40%, P0 features 3개
+- [ ] Alt 앱 user confirm + Round 116 design + implement
 - [ ] Backend 첫 deploy (사용자 GCP 셋업 후)
 - [ ] Mobile 첫 native build (사용자 Apple/Google 가입 후)
 
