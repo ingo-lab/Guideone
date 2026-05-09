@@ -306,6 +306,15 @@ export default function RootLayout() {
             name="handoff/pdf-wizard"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
+          {/* HO04 — Receive inbox (전원·타과 이전 received packets) */}
+          <Stack.Screen
+            name="handoff/receive/index"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="handoff/receive/[id]"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
         </Stack>
         <StatusBar style={isDark ? 'light' : 'dark'} />
         {/* UX01 — G-key navigation: toast + help modal (web-only; null on native) */}

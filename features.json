@@ -1454,6 +1454,63 @@
           "bg-token-surface"
         ]
       }
+    },
+    {
+      "id": "HO04",
+      "category": "handoff",
+      "phase": "Sprint-2C",
+      "priority": "P0",
+      "description": "받은 의뢰서 inbox + 증상→가이드라인 매칭 + 상태 추적",
+      "_research_origin": "HANDOFF_TRANSFER 종합 — 전원/타과 이전 환자 데이터 수신 시 가이드라인 자동 매칭 + 상태 시각화. HO01 round-89 (sender side) 의 receive-side counterpart.",
+      "steps": [
+        "ReceivedPacket 데이터 모델 (id/kind/urgency/patient/sender/receiving/reason/briefStatus/complaintTags/status/matches)",
+        "PacketStatus 6-state machine (new → reviewing → awaiting_response → completed; stale @ 24h; expired @ 48h)",
+        "symptomMatcher.ts: 토큰화 + 388 synonym 확장 + ICD-10 추출 + weighted score (keywords_ko 3x, title 2x, ICD 1.5x, complaintTag 2.5x)",
+        "matchToGuidelines() — 665 가이드라인 catalog 매칭, top 5 + ≥0.4 normalized score 필터",
+        "useHandoffReceivedStore (Zustand + AsyncStorage persist v1) — addPacket, markReviewing/AwaitingResponse/Completed, refreshMatches, ackStaleness, purgeExpired, list, count, byStatus",
+        "List screen: 3 sections (new+stale / in_progress / closed) + status badges + urgency badges + 시간경과 표시",
+        "Detail screen: patient summary + sender/receiving + reason/briefStatus + extractedKeywords + matchCards (color-coded by score) + status actions + stale warning",
+        "seedHandoffReceivedIfEmpty — 3 demo packets (STEMI/CKD/폐렴) for Phase 0 UI exercise without HO03 transport",
+        "Wire into handoff/index.tsx as 받은 의뢰서 card",
+        "_layout.tsx Stack.Screen registration (handoff/receive/index + handoff/receive/[id])"
+      ],
+      "acceptance": [
+        "addPacket auto-computes matches via symptomMatcher (matchesComputedAt > 0)",
+        "Status state machine: new → reviewing on detail mount (idempotent)",
+        "ackStaleness flips 24h+ to stale, 48h+ to expired",
+        "purgeExpired drops 30d+ entries (PIPA 23조 retention)",
+        "Top match score normalized 0.0-1.0; ≥0.4 threshold filter; cap at 5",
+        "matchedKeywords cap at 8 (UI overflow guard)",
+        "matchReason has zero SaMD action verbs (F250 contract verified by test)",
+        "list() sort: new+stale first, then by receivedAt desc",
+        "count() correctly tallies needsAttention = new + stale + awaiting_response",
+        "1893 tests pass (was 1861 → +32 HO04 specific)",
+        "F350 lint: 0 guideone/ violations (verified)",
+        "DisclaimerFooter on both screens (F120/F350 contract)",
+        "Server PHI count 0 (device-local AsyncStorage only)"
+      ],
+      "passing": true,
+      "_implementation": {
+        "files_created": [
+          "mobile/src/features/handoff/receive/types.ts",
+          "mobile/src/features/handoff/receive/symptomMatcher.ts",
+          "mobile/src/stores/handoffReceived.ts",
+          "mobile/app/handoff/receive/index.tsx",
+          "mobile/app/handoff/receive/[id].tsx",
+          "mobile/__tests__/handoff/symptomMatcher.test.ts",
+          "mobile/__tests__/stores/handoffReceived.test.ts"
+        ],
+        "files_modified": [
+          "mobile/app/handoff/index.tsx (받은 의뢰서 card added)",
+          "mobile/app/_layout.tsx (handoff/receive Stack.Screen registration)"
+        ],
+        "matching_algorithm": "Keyword-based (NOT embedding) — uses guidelines-index.json hand-curated keywords_ko + 388 synonym expansion. Offline + deterministic + F240 cache compatible.",
+        "deferred": [
+          "HO03 24h-encrypted transport — addPacket() will be called by transport layer in future round; for now seedHandoffReceivedIfEmpty() provides demo data",
+          "Response composition flow (writing the reply 의뢰서) — placeholder Alert in detail screen",
+          "Attachment file fetch — currently filename-only; Phase 1 needs HO03 transport"
+        ]
+      }
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",

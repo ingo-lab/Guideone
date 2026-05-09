@@ -11,14 +11,16 @@
  */
 
 import { useRouter } from 'expo-router';
-import { AlertCircle, FileText } from 'lucide-react-native';
+import { AlertCircle, FileText, Inbox } from 'lucide-react-native';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useHandoffReceivedStore } from '@/stores/handoffReceived';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 
 export default function HandoffIndexScreen() {
   const router = useRouter();
+  const inboxStats = useHandoffReceivedStore((s) => s.count());
 
   function goEmergency() {
     router.push('/handoff/pdf-wizard?emergency=1' as never);
@@ -26,6 +28,10 @@ export default function HandoffIndexScreen() {
 
   function goRoutine() {
     router.push('/handoff/pdf-wizard' as never);
+  }
+
+  function goReceive() {
+    router.push('/handoff/receive' as never);
   }
 
   return (
@@ -125,6 +131,48 @@ export default function HandoffIndexScreen() {
                 <View className="bg-accent-500 rounded-full px-3 py-1">
                   <Text className="text-white text-2xs font-extrabold">
                     양식 작성
+                  </Text>
+                </View>
+              </View>
+            </Pressable>
+          </View>
+
+          {/* 받은 의뢰서 inbox 카드 (HO04) */}
+          <View className="mx-5 mt-3">
+            <Pressable
+              onPress={goReceive}
+              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-5 py-5 active:opacity-80 shadow-sm"
+              accessibilityRole="button"
+              accessibilityLabel={`받은 의뢰서 ${inboxStats.total}건${inboxStats.needsAttention > 0 ? `, 검토 필요 ${inboxStats.needsAttention}건` : ''}`}
+            >
+              <View className="flex-row items-center gap-3 mb-2">
+                <View className="w-9 h-9 bg-emerald-50 dark:bg-emerald-900/30 rounded-xl items-center justify-center">
+                  <Inbox size={20} color="#059669" strokeWidth={2.2} />
+                </View>
+                <View className="flex-1">
+                  <Text className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold leading-tight">
+                    받은 의뢰서
+                  </Text>
+                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold mt-0.5">
+                    전원·타과 이전 환자 데이터 + 가이드라인 매칭
+                  </Text>
+                </View>
+                {inboxStats.needsAttention > 0 ? (
+                  <View className="bg-blue-500 rounded-full px-2 py-0.5">
+                    <Text className="text-white text-2xs font-extrabold">
+                      {inboxStats.needsAttention}
+                    </Text>
+                  </View>
+                ) : null}
+              </View>
+              <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs leading-4.5">
+                받은 의뢰서를 검토하고 증상에 맞는 가이드라인을 자동으로 매칭하여
+                요약 표시합니다. 환자 정보는 송신측에서 익명화되어 도착합니다.
+              </Text>
+              <View className="mt-3 flex-row justify-end">
+                <View className="bg-emerald-500 rounded-full px-3 py-1">
+                  <Text className="text-white text-2xs font-extrabold">
+                    inbox 열기 ({inboxStats.total})
                   </Text>
                 </View>
               </View>
