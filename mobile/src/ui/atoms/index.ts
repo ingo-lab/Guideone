@@ -28,3 +28,13 @@ export type { DividerProps, DividerOrientation, DividerSpacing } from './Divider
 
 export { Switch } from './Switch';
 export type { SwitchProps, SwitchSize } from './Switch';
+
+// Round 114 — Rounds Mode atoms
+export { RoundsModeBadge } from './RoundsModeBadge';
+export type { RoundsModeBadgeProps } from './RoundsModeBadge';
+
+export { RoundsEntryButton } from './RoundsEntryButton';
+export type { RoundsEntryButtonProps } from './RoundsEntryButton';
+
+export { PatientAlias } from './PatientAlias';
+export type { PatientAliasProps } from './PatientAlias';

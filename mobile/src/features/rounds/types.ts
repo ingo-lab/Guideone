@@ -1,0 +1,121 @@
+/**
+ * Round 114 — Rounds Mode: Core type definitions
+ *
+ * Rounds Mode data model. All patient data is alias-only (PHI zero).
+ * Sessions auto-expire at 90 min (soft) and hard-purge at 30 days (PIPA §23).
+ *
+ * F250 guard: no action verbs (권고/시행/처방/투여/진단) in any string literal.
+ * F120: DisclaimerFooter required on all consumer screens.
+ */
+
+import type { DepartmentCode } from '@/data/departmentPresets';
+
+// ---------------------------------------------------------------------------
+// Role mode
+// ---------------------------------------------------------------------------
+
+export type RoleMode =
+  | 'student'
+  | 'intern'
+  | 'r1'
+  | 'r2'
+  | 'r3'
+  | 'r4'
+  | 'fellow'
+  | 'attending'
+  | 'researcher';
+
+// ---------------------------------------------------------------------------
+// Checklist
+// ---------------------------------------------------------------------------
+
+export type CheckListCategory =
+  | 'vital'
+  | 'lab'
+  | 'image'
+  | 'plan'
+  | 'family'
+  | 'custom';
+
+export interface CheckListItem {
+  id: string;
+  labelKo: string;
+  checked: boolean;
+  category: CheckListCategory;
+}
+
+/** Default checklist items generated per-patient */
+export const DEFAULT_CHECKLIST_ITEMS: Omit<CheckListItem, 'id'>[] = [
+  { labelKo: 'Vital sign 확인', checked: false, category: 'vital' },
+  { labelKo: 'Lab 결과 확인', checked: false, category: 'lab' },
+  { labelKo: '영상 follow-up', checked: false, category: 'image' },
+  { labelKo: '오늘 plan 정리', checked: false, category: 'plan' },
+  { labelKo: '보호자 면담', checked: false, category: 'family' },
+];
+
+// ---------------------------------------------------------------------------
+// Session
+// ---------------------------------------------------------------------------
+
+export type RoundsSessionStatus = 'active' | 'completed' | 'abandoned';
+
+export interface RoundsSession {
+  id: string;                       // UUID v4
+  startedAt: number;                // Unix ms
+  endedAt?: number;                 // Unix ms — set on complete/abandon
+  status: RoundsSessionStatus;
+  departmentCode: DepartmentCode | null;
+  roleMode: RoleMode;
+  patientIds: string[];             // ordered RoundsPatient.id array
+  /** Running counters for stats */
+  totalLookups: number;
+  totalMemos: number;
+}
+
+// ---------------------------------------------------------------------------
+// Patient (alias-only, PHI zero)
+// ---------------------------------------------------------------------------
+
+export type RoundsPatientStatus = 'pending' | 'active' | 'done';
+
+export interface RoundsPatient {
+  id: string;                       // UUID v4
+  sessionId: string;
+  /** Alias: bed number + initial consonant + diagnosis hashtag. PHI zero. */
+  alias: string;
+  /** Diagnosis label (Korean/English). Never a PHI field. */
+  diagnosis: string;
+  department?: DepartmentCode;
+  status: RoundsPatientStatus;
+  checklist: CheckListItem[];
+  notes: RoundsNote[];
+  guidelineLookups: RoundsLookup[];
+  createdAt: number;
+  updatedAt: number;
+}
+
+// ---------------------------------------------------------------------------
+// Note
+// ---------------------------------------------------------------------------
+
+export interface RoundsNote {
+  id: string;
+  content: string;                  // PHI-scanned before save
+  createdAt: number;
+  source: 'text' | 'voice';
+}
+
+// ---------------------------------------------------------------------------
+// Guideline lookup record
+// ---------------------------------------------------------------------------
+
+export interface RoundsLookup {
+  id: string;
+  patientId: string;
+  timestamp: number;
+  query: string;
+  guidelineId: string;
+  guidelineNameKo: string;
+  url: string;                      // society deep link only — no content
+  tookMs: number;
+}

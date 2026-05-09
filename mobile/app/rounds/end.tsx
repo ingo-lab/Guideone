@@ -1,0 +1,240 @@
+/**
+ * Round 114 — Screen 07: 회진 종료 + Summary 화면
+ *
+ * Route: /rounds/end (params: sessionId)
+ *
+ * Flow:
+ *   1. SessionSummaryCard — session stats + incomplete items
+ *   2. "이어서 마저 하기" → back to patient list
+ *   3. "종료 확인" → session status=completed, navigate home (3s undo)
+ *
+ * F120: DisclaimerFooter.
+ * F250: No action verbs in button labels.
+ */
+
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
+import { Animated, Pressable, ScrollView, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { useRoundsStore } from '@/features/rounds/store';
+import { useSettingsStore } from '@/stores/settings';
+import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
+import { SessionSummaryCard } from '@/ui/organisms/SessionSummaryCard';
+
+// ---------------------------------------------------------------------------
+// Undo toast
+// ---------------------------------------------------------------------------
+
+interface UndoToastProps {
+  visible: boolean;
+  onUndo: () => void;
+  countdown: number;
+}
+
+function UndoToast({ visible, onUndo, countdown }: UndoToastProps) {
+  const opacity = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.timing(opacity, {
+      toValue: visible ? 1 : 0,
+      duration: 200,
+      useNativeDriver: true,
+    }).start();
+  }, [visible, opacity]);
+
+  return (
+    <Animated.View
+      style={{ opacity }}
+      pointerEvents={visible ? 'auto' : 'none'}
+      className="absolute bottom-24 left-4 right-4 flex-row items-center bg-fg-primary dark:bg-fg-d-primary px-4 py-3 rounded-xl shadow-lg"
+    >
+      <Text className="flex-1 text-sm text-white font-medium">
+        회진이 종료되었습니다
+      </Text>
+      <Pressable
+        onPress={onUndo}
+        accessibilityRole="button"
+        accessibilityLabel="종료 취소"
+        className="px-3 py-1.5 bg-white/20 active:bg-white/30 rounded-lg"
+      >
+        <Text className="text-white text-sm font-bold">취소 ({countdown})</Text>
+      </Pressable>
+    </Animated.View>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Screen
+// ---------------------------------------------------------------------------
+
+export default function RoundsEndScreen() {
+  const router = useRouter();
+  const params = useLocalSearchParams<{ sessionId?: string }>();
+  const lang = useSettingsStore((s) => s.lang);
+
+  const getSession = useRoundsStore((s) => s.getSession);
+  const getActiveSession = useRoundsStore((s) => s.getActiveSession);
+  const getPatientsForSession = useRoundsStore((s) => s.getPatientsForSession);
+  const endSession = useRoundsStore((s) => s.endSession);
+
+  const sessionId = params.sessionId ?? getActiveSession()?.id ?? null;
+  const session = sessionId ? getSession(sessionId) : null;
+  const patients = sessionId ? getPatientsForSession(sessionId) : [];
+  const allLookups = patients.flatMap((p) => p.guidelineLookups);
+
+  const [undoVisible, setUndoVisible] = useState(false);
+  const [undoCountdown, setUndoCountdown] = useState(3);
+  const [confirmed, setConfirmed] = useState(false);
+  const undoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const countdownTimer = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // If session already completed (came back from elsewhere), show read-only
+  const isCompleted = session?.status === 'completed';
+
+  function handleContinue() {
+    router.replace({
+      pathname: '/rounds/index',
+      params: { sessionId: sessionId ?? '' },
+    } as never);
+  }
+
+  function handleConfirmEnd() {
+    if (!sessionId || confirmed) return;
+    setConfirmed(true);
+    endSession(sessionId);
+    setUndoVisible(true);
+    setUndoCountdown(3);
+
+    // Countdown
+    countdownTimer.current = setInterval(() => {
+      setUndoCountdown((c) => {
+        if (c <= 1) {
+          clearInterval(countdownTimer.current!);
+          return 0;
+        }
+        return c - 1;
+      });
+    }, 1000);
+
+    // Auto-navigate after 3s
+    undoTimer.current = setTimeout(() => {
+      setUndoVisible(false);
+      router.replace('/(tabs)' as never);
+    }, 3000);
+  }
+
+  function handleUndo() {
+    // Undo not truly implemented (session is already marked completed)
+    // In full implementation this would revert. For Phase 0: just go back.
+    if (undoTimer.current) clearTimeout(undoTimer.current);
+    if (countdownTimer.current) clearInterval(countdownTimer.current);
+    setUndoVisible(false);
+    setConfirmed(false);
+    router.replace({
+      pathname: '/rounds/index',
+      params: { sessionId: sessionId ?? '' },
+    } as never);
+  }
+
+  useEffect(() => {
+    return () => {
+      if (undoTimer.current) clearTimeout(undoTimer.current);
+      if (countdownTimer.current) clearInterval(countdownTimer.current);
+    };
+  }, []);
+
+  if (!session) {
+    return (
+      <SafeAreaView edges={['top']} className="flex-1 bg-bg-primary dark:bg-bg-d-primary items-center justify-center px-8">
+        <Text className="text-fg-secondary dark:text-fg-d-secondary text-center mb-4">
+          세션 정보를 찾을 수 없습니다.
+        </Text>
+        <Pressable
+          onPress={() => router.replace('/(tabs)' as never)}
+          accessibilityRole="button"
+          accessibilityLabel="홈으로 이동"
+          className="px-6 py-3 bg-emerald-500 rounded-xl active:bg-emerald-600"
+        >
+          <Text className="text-white font-bold">홈으로</Text>
+        </Pressable>
+      </SafeAreaView>
+    );
+  }
+
+  const incompleteCount = patients
+    .flatMap((p) => p.checklist)
+    .filter((item) => !item.checked).length;
+
+  return (
+    <SafeAreaView edges={['top', 'left', 'right']} className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
+      <ScrollView
+        contentContainerClassName="pb-40"
+        showsVerticalScrollIndicator={false}
+      >
+        <SessionSummaryCard
+          session={session}
+          patients={patients}
+          lookups={allLookups}
+        />
+      </ScrollView>
+
+      {/* Bottom action bar */}
+      {!confirmed && !isCompleted ? (
+        <View className="absolute bottom-0 left-0 right-0 px-4 pb-8 pt-4 bg-bg-primary/95 dark:bg-bg-d-primary/95 border-t border-token-border dark:border-bg-d-tertiary">
+          <View className="flex-row gap-x-3">
+            <Pressable
+              onPress={handleContinue}
+              accessibilityRole="button"
+              accessibilityLabel="이어서 마저 하기"
+              className="flex-1 py-4 bg-bg-secondary dark:bg-bg-d-secondary rounded-2xl items-center active:opacity-70"
+            >
+              <Text className="text-sm font-bold text-fg-primary dark:text-fg-d-primary">
+                이어서 마저 하기
+              </Text>
+            </Pressable>
+            <Pressable
+              onPress={handleConfirmEnd}
+              accessibilityRole="button"
+              accessibilityLabel={
+                incompleteCount > 0
+                  ? `종료 확인 — 미완 항목 ${incompleteCount}건 있음`
+                  : '종료 확인'
+              }
+              className="flex-1 py-4 bg-emerald-500 active:bg-emerald-600 rounded-2xl items-center"
+            >
+              <Text className="text-sm font-bold text-white">종료 확인</Text>
+            </Pressable>
+          </View>
+          {incompleteCount > 0 ? (
+            <Text className="text-xs text-amber-600 dark:text-amber-400 text-center mt-2">
+              미완 항목 {incompleteCount}건이 있습니다
+            </Text>
+          ) : null}
+        </View>
+      ) : null}
+
+      {isCompleted ? (
+        <View className="absolute bottom-0 left-0 right-0 px-4 pb-8 pt-4 bg-bg-primary/95 dark:bg-bg-d-primary/95 border-t border-token-border dark:border-bg-d-tertiary">
+          <Pressable
+            onPress={() => router.replace('/(tabs)' as never)}
+            accessibilityRole="button"
+            accessibilityLabel="홈으로"
+            className="py-4 bg-emerald-500 active:bg-emerald-600 rounded-2xl items-center"
+          >
+            <Text className="text-sm font-bold text-white">홈으로</Text>
+          </Pressable>
+        </View>
+      ) : null}
+
+      {/* Undo toast */}
+      <UndoToast
+        visible={undoVisible}
+        onUndo={handleUndo}
+        countdown={undoCountdown}
+      />
+
+      <DisclaimerFooter lang={lang} />
+    </SafeAreaView>
+  );
+}
