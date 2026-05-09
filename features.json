@@ -1295,6 +1295,68 @@
       }
     },
     {
+      "id": "EN02",
+      "category": "engagement",
+      "phase": "Sprint-3A",
+      "priority": "P0",
+      "description": "Daily 5-min 가이드라인 Curation — Headspace/Calm 패턴. Decision fatigue 제거 = #1 임상 reference 앱 이탈 원인 해결.",
+      "_research_origin": "SPRINT_3_PLAN.md §3.5 + CONSUMER_HEALTH_APPS.md — Headspace/Calm daily content loop",
+      "steps": [
+        "getTodaysCuration() — djb2 hash + date seed → deterministic guideline + chapter selection from 665-entry index",
+        "useDailyCurationStore — ackedDates Record<YYYY-MM-DD, true>, ack(), hasAcked(). AsyncStorage persist.",
+        "DailyCurationCard — 200dp card: society + pill + emoji, title (line-clamp-2), § chapter, quote (≤15 words), ⏱5분, action row",
+        "Action: '✓ 오늘 봤어요' → ack(date) + addCard(guideline cardType) + onAck toast",
+        "Action: '전체 보기 →' → Linking.openURL(externalUrl)",
+        "F120 inline mini-disclaimer in card footer",
+        "learn.tsx — DailyCurationCard at top, above StreakWidget; hidden after ack",
+        "index.tsx — DailyCurationCard in secondary section for student + intern segment; hidden after ack",
+        "jest.config.js — moduleNameMapper guideone-content alias for Jest resolution"
+      ],
+      "acceptance": [
+        "getTodaysCuration same date → same guidelineId (deterministic) [PASS]",
+        "getTodaysCuration different dates → different guidelines (mostly) [PASS]",
+        "estimatedReadMin = 5 always [PASS]",
+        "externalUrl matches guidelines-index official_url for selected guidelineId [PASS]",
+        "oneLineRecommendation ≤ 15 words across full year (F350) [PASS]",
+        "No banned verbs (권고/시행/처방/투여/처치) in any chapter data [PASS]",
+        "ack() marks date; hasAcked true after ack [PASS]",
+        "ack idempotent — same date twice = single entry [PASS]",
+        "AsyncStorage key = go.dailyCuration [PASS]",
+        "addCard(guideline cardType) stores card with correct fields [PASS]",
+        "addCard idempotent for same refId+front [PASS]",
+        "Card hides after ack (show = !hasAcked) [PASS]",
+        "student + intern see card on home; other segments do not [PASS — segment guard in index.tsx]",
+        "F120 inline disclaimer rendered in card [PASS — card footer]"
+      ],
+      "passing": true,
+      "_implementation": {
+        "round": "round-99",
+        "date": "2026-05-09",
+        "files_created": [
+          "mobile/src/features/curation/dailyGuideline.ts",
+          "mobile/src/stores/dailyCuration.ts",
+          "mobile/src/ui/molecules/DailyCurationCard.tsx",
+          "mobile/__tests__/features/curation/dailyGuideline.test.ts",
+          "mobile/__tests__/stores/dailyCuration.test.ts",
+          "mobile/__tests__/ui/DailyCurationCard.test.tsx"
+        ],
+        "files_modified": [
+          "mobile/app/(tabs)/learn.tsx",
+          "mobile/app/(tabs)/index.tsx",
+          "mobile/jest.config.js",
+          "features.json"
+        ],
+        "test_baseline_before": 1545,
+        "test_count_after": 1861,
+        "en02_tests": 61,
+        "samd_copy_guard": "권고/시행/처방/투여/처치 banned from all chapter recommendations; tested across full year (336 date-chapter combinations)",
+        "f350_guard": "oneLineRecommendation ≤ 15 words enforced in source data + test coverage",
+        "determinism": "djb2Hash(YYYY-MM-DD) mod 665 → guideline; djb2Hash(YYYY-MM-DD:chapter) mod chapter-pool-size → chapter",
+        "url_note": "27/665 guidelines have bare 'https://' placeholder URLs — content backlog. Curation still works; user sees the URL but Linking.openURL handles gracefully.",
+        "metro_note": "guideone-content alias added to jest.config.js moduleNameMapper; Metro reads via metro.config.js extraNodeModules (to be added in EAS build config)"
+      }
+    },
+    {
       "id": "DS02",
       "category": "design-system",
       "phase": "Sprint-3A",

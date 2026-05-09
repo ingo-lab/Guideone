@@ -3,7 +3,9 @@ module.exports = {
   preset: 'jest-expo',
   setupFiles: ['<rootDir>/jest.setup.ts'],
   moduleNameMapper: {
-    '^@/(.*)$': '<rootDir>/src/$1',
+    '^@/(.*)$': ['<rootDir>/src/$1', '<rootDir>/$1'],
+    // EN02: resolve content JSON from repo root into Jest module graph
+    '^guideone-content/(.*)$': '<rootDir>/../content/$1',
   },
   testMatch: [
     '**/__tests__/**/*.test.ts',

@@ -11,13 +11,16 @@ import {
   X,
 } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { StreakWidget } from '@/ui/molecules/StreakWidget';
+import { DailyCurationCard } from '@/ui/molecules/DailyCurationCard';
 import { useSrCardsStore } from '@/stores/srCards';
+import { useDailyCurationStore } from '@/stores/dailyCuration';
 import { seedSrCardsIfEmpty } from '@/features/sr/seedOnLaunch';
+import { formatDateKey } from '@/features/curation/dailyGuideline';
 
 /**
  * 학습 모드 — Round 16 + EDU01 (Round 76).
@@ -153,6 +156,11 @@ export default function LearnScreen() {
   // EDU01 — FSRS store
   const srStats = useSrCardsStore((s) => s.stats);
   const fsrsStats = srStats();
+
+  // EN02 — Daily curation ack state
+  const hasAcked = useDailyCurationStore((s) => s.hasAcked);
+  const todayKey = formatDateKey(new Date());
+  const curationAckedToday = hasAcked(todayKey);
 
   // Seed 30 sample cards if none exist (idempotent)
   useEffect(() => {
@@ -299,6 +307,15 @@ export default function LearnScreen() {
         </View>
 
         <ScrollView contentContainerClassName="px-5 pt-4 pb-44" showsVerticalScrollIndicator={false}>
+          {/* EN02 — Daily curation card (top, above StreakWidget). Hide after ack. */}
+          {!curationAckedToday ? (
+            <DailyCurationCard
+              onAck={() =>
+                Alert.alert('', '📚 오늘의 카드에 추가됨!', [{ text: '확인' }])
+              }
+            />
+          ) : null}
+
           {/* EN01 — Streak widget (above FSRS entry) */}
           <View className="-mx-5">
             <StreakWidget />

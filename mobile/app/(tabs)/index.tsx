@@ -30,9 +30,12 @@ import { useSettingsStore } from '@/stores/settings';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 import { GuestBanner } from '@/ui/molecules/GuestBanner';
 import { BigPrimaryCTA } from '@/ui/molecules/BigPrimaryCTA';
+import { DailyCurationCard } from '@/ui/molecules/DailyCurationCard';
 import { OncallWidget } from '@/ui/molecules/OncallWidget';
 import { StreakWidget } from '@/ui/molecules/StreakWidget';
 import { useSrCardsStore } from '@/stores/srCards';
+import { useDailyCurationStore } from '@/stores/dailyCuration';
+import { formatDateKey } from '@/features/curation/dailyGuideline';
 
 /**
  * Toss/배민 스타일 GuideOne Home
@@ -131,6 +134,13 @@ export default function HomeScreen() {
   // EN01 — streak info for compact widget
   const streakInfo = useSrCardsStore((s) => s.streakInfo);
   const currentStreak = streakInfo().current;
+
+  // EN02 — daily curation ack (hide card after ack on home too)
+  const hasAcked = useDailyCurationStore((s) => s.hasAcked);
+  const todayKey = formatDateKey(new Date());
+  const curationAckedToday = hasAcked(todayKey);
+  const showDailyCuration =
+    !curationAckedToday && (segment === 'student' || segment === 'intern');
 
   const { isTablet, isWide, columns } = useResponsive();
   const headingClass = isWide ? 'text-4xl' : isTablet ? 'text-3xl' : 'text-3xl';
@@ -306,6 +316,16 @@ export default function HomeScreen() {
               </Pressable>
             </Link>
           </View>
+
+          {/* EN02 — Daily curation (student + intern only, hidden after ack) */}
+          {showDailyCuration ? (
+            <View className="mt-8 px-5">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
+                오늘의 5분 가이드라인
+              </Text>
+              <DailyCurationCard />
+            </View>
+          ) : null}
 
           {/* PG02 — 오늘 당직 widget (only when hospital + department configured) */}
           {department ? (
