@@ -315,6 +315,15 @@ export default function RootLayout() {
             name="handoff/receive/[id]"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
+          {/* Round 106 — Notes Templates (회진/문진/동의서/노트) */}
+          <Stack.Screen
+            name="notes/templates/index"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="notes/templates/[templateId]"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
         </Stack>
         <StatusBar style={isDark ? 'light' : 'dark'} />
         {/* UX01 — G-key navigation: toast + help modal (web-only; null on native) */}
