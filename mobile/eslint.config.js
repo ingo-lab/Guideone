@@ -24,13 +24,26 @@ module.exports = defineConfig([
   },
 
   // F250: Forbid action verbs in clinical feature files
+  // Fix #6 (Round 115): added rounds directories to prevent SaMD-trigger regressions
   {
     files: [
       'src/features/score/**/*.{ts,tsx}',
       'src/features/checklist/**/*.{ts,tsx}',
       'src/features/calc/**/*.{ts,tsx}',
+      'src/features/rounds/**/*.{ts,tsx}',
       'app/scores/**/*.{ts,tsx}',
       'app/calc/**/*.{ts,tsx}',
+      'app/rounds/**/*.{ts,tsx}',
+      'src/ui/atoms/Rounds*.{ts,tsx}',
+      'src/ui/atoms/PatientAlias*.{ts,tsx}',
+      'src/ui/molecules/Patient*.{ts,tsx}',
+      'src/ui/molecules/Phrase*.{ts,tsx}',
+      'src/ui/molecules/Quick*.{ts,tsx}',
+      'src/ui/molecules/Rounds*.{ts,tsx}',
+      'src/ui/molecules/Voice*.{ts,tsx}',
+      'src/ui/organisms/Phi*.{ts,tsx}',
+      'src/ui/organisms/Rounds*.{ts,tsx}',
+      'src/ui/organisms/Session*.{ts,tsx}',
     ],
     plugins: { guideone: guideonePlugin },
     rules: {
@@ -39,6 +52,7 @@ module.exports = defineConfig([
   },
 
   // F350: Require DisclaimerFooter on clinical app screens
+  // Fix #6 (Round 115): added rounds screens
   {
     files: [
       'app/scores/**/*.{ts,tsx}',
@@ -47,6 +61,7 @@ module.exports = defineConfig([
       'app/notes/**/*.{ts,tsx}',
       'app/bookmarks.tsx',
       'app/checklist/**/*.{ts,tsx}',
+      'app/rounds/**/*.{ts,tsx}',
     ],
     plugins: { guideone: guideonePlugin },
     rules: {
@@ -55,11 +70,13 @@ module.exports = defineConfig([
   },
 
   // Citation source URL requirement — score/checklist/calc data files
+  // Fix #6 (Round 115): added rounds feature data files
   {
     files: [
       'src/features/score/**/*.{ts,tsx}',
       'src/features/checklist/**/*.{ts,tsx}',
       'src/features/calc/**/*.{ts,tsx}',
+      'src/features/rounds/**/*.{ts,tsx}',
       'content/**/*.{ts,tsx,json}',
     ],
     plugins: { guideone: guideonePlugin },
@@ -69,13 +86,19 @@ module.exports = defineConfig([
   },
 
   // Max quote length — all clinical data and app files
+  // Fix #6 (Round 115): added rounds directories
   {
     files: [
       'src/features/score/**/*.{ts,tsx}',
       'src/features/checklist/**/*.{ts,tsx}',
       'src/features/calc/**/*.{ts,tsx}',
+      'src/features/rounds/**/*.{ts,tsx}',
       'app/scores/**/*.{ts,tsx}',
       'app/calc/**/*.{ts,tsx}',
+      'app/rounds/**/*.{ts,tsx}',
+      'src/ui/molecules/PhraseChips.{ts,tsx}',
+      'src/ui/molecules/RoundsCheckList.{ts,tsx}',
+      'src/ui/molecules/QuickGuidelineLookup.{ts,tsx}',
       'content/**/*.{ts,tsx}',
     ],
     plugins: { guideone: guideonePlugin },
