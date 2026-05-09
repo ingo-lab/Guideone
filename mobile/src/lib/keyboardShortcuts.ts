@@ -1,5 +1,6 @@
 /**
  * UX01 — G-key keyboard navigation (Linear / Superhuman pattern)
+ * UX02 — Cmd+K / Ctrl+K / '/' → open command palette
  *
  * Web-only. On iOS / Android, installShortcutListener returns a no-op function
  * immediately. Zero side-effects on native platforms.
@@ -9,7 +10,7 @@
  *   // later:
  *   uninstall();
  *
- * Combos: press 'g', then within 1 second press a second key.
+ * G-key combos: press 'g', then within 1 second press a second key.
  *   g h → /(tabs)        (Home)
  *   g c → /(tabs)/cards
  *   g g → /(tabs)/guidelines
@@ -19,6 +20,11 @@
  *   g s → /search
  *   g k → /bookmarks
  *   ?   → show help (no g prefix)
+ *
+ * Command palette triggers (UX02 — non-conflicting with G-keys):
+ *   Cmd+K  (Mac)          → open command palette
+ *   Ctrl+K (Win/Linux)    → open command palette
+ *   /      (not in input) → open command palette
  */
 
 import { Platform } from 'react-native';
@@ -46,6 +52,12 @@ export interface InstallOptions {
    * Provide a mock in tests to avoid expo-router dependency in the test env.
    */
   _navigateFn?: (route: string) => void;
+  /**
+   * UX02 — called when Cmd+K / Ctrl+K / '/' is pressed.
+   * Dispatches 'guideone:open-command-palette' by default.
+   * Provide a mock in tests to override.
+   */
+  onOpenCommandPalette?: () => void;
 }
 
 // ---------------------------------------------------------------------------
@@ -130,17 +142,37 @@ export function installShortcutListener(opts?: InstallOptions): () => void {
     }
   };
 
+  /** Dispatch open-command-palette event (or call the injected mock). */
+  const openCommandPalette = () => {
+    if (opts?.onOpenCommandPalette) {
+      opts.onOpenCommandPalette();
+    } else if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('guideone:open-command-palette'));
+    }
+  };
+
   const handleKeyDown = (e: KeyboardEvent) => {
     // Ignore shortcuts while the user is typing in an input field
     const target = e.target as HTMLElement | null;
-    if (
+    const inInput =
       target &&
       (target.tagName === 'INPUT' ||
         target.tagName === 'TEXTAREA' ||
-        target.isContentEditable)
-    ) {
+        target.isContentEditable);
+
+    // ---------------------------------------------------------------------------
+    // UX02 — Cmd+K (Mac) / Ctrl+K (Win/Linux) — always fires even inside inputs
+    // because users expect Cmd+K to open search from anywhere (Linear pattern).
+    // ---------------------------------------------------------------------------
+    if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      clearPending();
+      openCommandPalette();
       return;
     }
+
+    // Ignore other shortcuts while typing in an input field
+    if (inInput) return;
 
     // '?' opens the help modal (no 'g' prefix required)
     if (e.key === '?') {
@@ -148,6 +180,17 @@ export function installShortcutListener(opts?: InstallOptions): () => void {
         window.dispatchEvent(new CustomEvent('guideone:show-shortcuts'));
       }
       clearPending();
+      return;
+    }
+
+    // ---------------------------------------------------------------------------
+    // UX02 — '/' key (when not in input) opens command palette.
+    // Does NOT conflict with G-key: '/' is not a G-key second character.
+    // ---------------------------------------------------------------------------
+    if (e.key === '/') {
+      e.preventDefault();
+      clearPending();
+      openCommandPalette();
       return;
     }
 

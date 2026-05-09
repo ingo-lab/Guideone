@@ -440,3 +440,205 @@ describe('multiple listener instances', () => {
     uninstallB();
   });
 });
+
+// ---------------------------------------------------------------------------
+// 11. UX02 — Cmd+K / Ctrl+K open command palette
+// ---------------------------------------------------------------------------
+
+describe('UX02 — Cmd+K / Ctrl+K command palette trigger', () => {
+  function pressKeyMeta(key: string, metaKey = false, ctrlKey = false) {
+    const event = new KeyboardEvent('keydown', {
+      key,
+      metaKey,
+      ctrlKey,
+      bubbles: true,
+      cancelable: true,
+    });
+    Object.defineProperty(event, 'target', {
+      value: { tagName: 'BODY', isContentEditable: false },
+      writable: false,
+      configurable: true,
+    });
+    window.dispatchEvent(event);
+    return event;
+  }
+
+  function pressKeyMetaInInput(key: string, metaKey = false, ctrlKey = false) {
+    const event = new KeyboardEvent('keydown', {
+      key,
+      metaKey,
+      ctrlKey,
+      bubbles: true,
+      cancelable: true,
+    });
+    Object.defineProperty(event, 'target', {
+      value: { tagName: 'INPUT', isContentEditable: false },
+      writable: false,
+      configurable: true,
+    });
+    window.dispatchEvent(event);
+    return event;
+  }
+
+  it('Cmd+K calls onOpenCommandPalette', () => {
+    const onOpenCommandPalette = jest.fn();
+    const uninstall = installShortcutListener({
+      _navigateFn: jest.fn(),
+      onOpenCommandPalette,
+    });
+
+    pressKeyMeta('k', true, false);
+    expect(onOpenCommandPalette).toHaveBeenCalledTimes(1);
+
+    uninstall();
+  });
+
+  it('Ctrl+K calls onOpenCommandPalette', () => {
+    const onOpenCommandPalette = jest.fn();
+    const uninstall = installShortcutListener({
+      _navigateFn: jest.fn(),
+      onOpenCommandPalette,
+    });
+
+    pressKeyMeta('k', false, true);
+    expect(onOpenCommandPalette).toHaveBeenCalledTimes(1);
+
+    uninstall();
+  });
+
+  it('Cmd+K fires even inside an INPUT (Linear pattern — search from anywhere)', () => {
+    const onOpenCommandPalette = jest.fn();
+    const uninstall = installShortcutListener({
+      _navigateFn: jest.fn(),
+      onOpenCommandPalette,
+    });
+
+    pressKeyMetaInInput('k', true, false);
+    expect(onOpenCommandPalette).toHaveBeenCalledTimes(1);
+
+    uninstall();
+  });
+
+  it("plain 'k' without meta does NOT open command palette", () => {
+    const onOpenCommandPalette = jest.fn();
+    const uninstall = installShortcutListener({
+      _navigateFn: jest.fn(),
+      onOpenCommandPalette,
+    });
+
+    pressKey('k'); // no metaKey or ctrlKey
+    expect(onOpenCommandPalette).not.toHaveBeenCalled();
+
+    uninstall();
+  });
+
+  it('Cmd+K does NOT navigate (no G-key side effect)', () => {
+    const mockNav = jest.fn();
+    const uninstall = installShortcutListener({ _navigateFn: mockNav });
+
+    pressKeyMeta('k', true, false);
+    expect(mockNav).not.toHaveBeenCalled();
+
+    uninstall();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// 12. UX02 — '/' key opens command palette (when not in input)
+// ---------------------------------------------------------------------------
+
+describe('UX02 — "/" key command palette trigger', () => {
+  it("'/' key calls onOpenCommandPalette when not in input", () => {
+    const onOpenCommandPalette = jest.fn();
+    const uninstall = installShortcutListener({
+      _navigateFn: jest.fn(),
+      onOpenCommandPalette,
+    });
+
+    pressKey('/');
+    expect(onOpenCommandPalette).toHaveBeenCalledTimes(1);
+
+    uninstall();
+  });
+
+  it("'/' inside INPUT is ignored (standard browser typing)", () => {
+    const onOpenCommandPalette = jest.fn();
+    const uninstall = installShortcutListener({
+      _navigateFn: jest.fn(),
+      onOpenCommandPalette,
+    });
+
+    pressKey('/', { tagName: 'INPUT' });
+    expect(onOpenCommandPalette).not.toHaveBeenCalled();
+
+    uninstall();
+  });
+
+  it("'/' clears any pending-g state (no combo conflict)", () => {
+    const mockNav = jest.fn();
+    const onOpenCommandPalette = jest.fn();
+    const uninstall = installShortcutListener({
+      _navigateFn: mockNav,
+      onOpenCommandPalette,
+    });
+
+    // Press 'g' to start a combo, then '/'
+    pressKey('g');
+    pressKey('/');
+
+    // '/' should open command palette, not navigate
+    expect(onOpenCommandPalette).toHaveBeenCalledTimes(1);
+    expect(mockNav).not.toHaveBeenCalled();
+
+    uninstall();
+  });
+
+  it("'/' does NOT conflict with 'g' + 's' (G-key still works after '/')", () => {
+    const mockNav = jest.fn();
+    const onOpenCommandPalette = jest.fn();
+    const uninstall = installShortcutListener({
+      _navigateFn: mockNav,
+      onOpenCommandPalette,
+    });
+
+    pressKey('/');
+    expect(onOpenCommandPalette).toHaveBeenCalledTimes(1);
+    onOpenCommandPalette.mockClear();
+
+    // G-key still works after a '/' press
+    pressKey('g');
+    pressKey('s');
+    expect(mockNav).toHaveBeenCalledWith('/search');
+
+    uninstall();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// 13. UX02 — default event dispatch (no onOpenCommandPalette injected)
+// ---------------------------------------------------------------------------
+
+describe('UX02 — default event dispatch', () => {
+  it('Cmd+K dispatches guideone:open-command-palette to window when no callback injected', () => {
+    const eventListener = jest.fn();
+    window.addEventListener('guideone:open-command-palette', eventListener);
+
+    function pressKeyMetaRaw(key: string, metaKey: boolean, ctrlKey: boolean) {
+      const event = new KeyboardEvent('keydown', { key, metaKey, ctrlKey, bubbles: true, cancelable: true });
+      Object.defineProperty(event, 'target', {
+        value: { tagName: 'BODY', isContentEditable: false },
+        writable: false,
+        configurable: true,
+      });
+      window.dispatchEvent(event);
+    }
+
+    const uninstall = installShortcutListener({ _navigateFn: jest.fn() });
+
+    pressKeyMetaRaw('k', true, false);
+    expect(eventListener).toHaveBeenCalledTimes(1);
+
+    window.removeEventListener('guideone:open-command-palette', eventListener);
+    uninstall();
+  });
+});

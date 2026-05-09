@@ -1553,6 +1553,79 @@
         "input_guard_verified": true,
         "platform_check": "Platform.OS !== 'web' → returns () => {} immediately"
       }
+    },
+    {
+      "id": "UX02",
+      "category": "navigation",
+      "phase": "Sprint-3A",
+      "priority": "P0",
+      "description": "Cmd+K Universal Search Palette (Linear/Raycast pattern) — 임상 현장 한 번의 단축키로 모든 콘텐츠 검색",
+      "motivation": "한국 의료앱에 존재하지 않는 차별화 포인트. Linear/Raycast 패턴: Cmd+K 하나로 가이드라인·점수·계산기·북마크·SR카드를 한 번에 검색. 회진 중 빠른 접근.",
+      "steps": [
+        "Cmd+K (Mac) / Ctrl+K (Win/Linux) 누르기",
+        "또는 '/' 키 (입력 필드 밖에서)",
+        "또는 모바일: 홈 탭 롱프레스",
+        "Command Palette 오버레이 표시",
+        "쿼리 입력 → 실시간 결과 (12개 한도)",
+        "↑/↓ 키로 결과 탐색 (웹)",
+        "Enter 또는 탭 → 해당 화면으로 이동",
+        "Esc 또는 외부 클릭 → 닫기"
+      ],
+      "acceptance": [
+        "Cmd+K 누르면 CommandPalette 오버레이 열림",
+        "Ctrl+K 누르면 CommandPalette 오버레이 열림",
+        "'/' 키 누르면 CommandPalette 열림 (입력 필드 밖에서)",
+        "Cmd+K 는 INPUT 내에서도 작동 (Linear 패턴)",
+        "모바일 홈 탭 롱프레스 → CommandPalette 열림",
+        "빈 쿼리 → 최근 북마크 + SR 카드 + 인기 계산기 (최대 12)",
+        "쿼리 입력 → 가이드라인·점수·계산기·북마크·SR카드·단축키 통합 검색",
+        "결과 최대 12개로 제한",
+        "↑/↓ 키 결과 탐색 (웹)",
+        "Enter → 선택 결과로 라우팅",
+        "Esc → 팔레트 닫기",
+        "G-key 네비게이션과 충돌 없음 ('/'는 G-key 두 번째 키가 아님)",
+        "universalSearch 결과 score 기준 내림차순 정렬",
+        "결과 id 중복 제거",
+        "타입별 그룹 헤더: 가이드라인·카드·점수·계산기·북마크·SR카드·단축키"
+      ],
+      "passing": true,
+      "_implementation": {
+        "round": "round-100",
+        "date": "2026-05-09",
+        "files_created": [
+          "mobile/src/features/search/universalSearch.ts",
+          "mobile/src/ui/molecules/CommandPalette.tsx",
+          "mobile/__tests__/features/search/universalSearch.test.ts",
+          "mobile/__tests__/ui/CommandPalette.test.tsx"
+        ],
+        "files_modified": [
+          "mobile/src/lib/keyboardShortcuts.ts",
+          "mobile/app/_layout.tsx",
+          "mobile/app/(tabs)/_layout.tsx",
+          "mobile/__tests__/lib/keyboardShortcuts.test.ts",
+          "features.json"
+        ],
+        "search_sources": [
+          "guideline (665 via F210 searchEngine + MiniSearch)",
+          "score (11 via SCORE_REGISTRY)",
+          "calc (63 via CALC_REGISTRY)",
+          "bookmark (user via useBookmarksStore)",
+          "note/SR card (user via useSrCardsStore)",
+          "shortcut (13 static navigation shortcuts)"
+        ],
+        "trigger_methods": [
+          "Cmd+K (Mac web)",
+          "Ctrl+K (Win/Linux web)",
+          "'/' key (web, not in input)",
+          "long-press Home tab (mobile)"
+        ],
+        "keyboard_nav": ["ArrowUp", "ArrowDown", "Enter", "Escape"],
+        "result_cap": 12,
+        "new_packages": "none (uses existing minisearch)",
+        "test_count_new": 64,
+        "test_count_keyboard_shortcuts_total": 43,
+        "test_environment": "jsdom"
+      }
     }
   ],
   "_phase_summary": {

@@ -16,6 +16,7 @@ import { useLockoutTimer } from '@/lib/lockout';
 import { usePinStore } from '@/stores/pin';
 import { useSettingsStore } from '@/stores/settings';
 import { useSrCardsStore } from '@/stores/srCards';
+import { CommandPalette } from '@/ui/molecules/CommandPalette';
 import { NetworkBanner } from '@/ui/molecules/NetworkBanner';
 import { ShortcutToast } from '@/ui/molecules/ShortcutToast';
 import { ShortcutsModal } from '@/ui/molecules/ShortcutsModal';
@@ -78,6 +79,9 @@ export default function RootLayout() {
   // UX01 — G-key shortcut toast visibility (web-only; no-op on native)
   const [shortcutToastVisible, setShortcutToastVisible] = useState(false);
 
+  // UX02 — Command palette open state
+  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+
   useEffect(() => {
     const uninstall = installShortcutListener({
       onActivation: () => setShortcutToastVisible(true),
@@ -85,6 +89,16 @@ export default function RootLayout() {
       onTimeout: () => setShortcutToastVisible(false),
     });
     return uninstall;
+  }, []);
+
+  // UX02 — Listen for custom event dispatched by:
+  //   - Cmd+K / Ctrl+K / '/' in keyboardShortcuts.ts
+  //   - Long-press on Home tab in (tabs)/_layout.tsx
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handleOpen = () => setCommandPaletteOpen(true);
+    window.addEventListener('guideone:open-command-palette', handleOpen);
+    return () => window.removeEventListener('guideone:open-command-palette', handleOpen);
   }, []);
 
   // EN01 — Streak integrity check + weekly freeze token grant on every app open.
@@ -297,6 +311,11 @@ export default function RootLayout() {
         {/* UX01 — G-key navigation: toast + help modal (web-only; null on native) */}
         <ShortcutToast visible={shortcutToastVisible} />
         <ShortcutsModal />
+        {/* UX02 — Universal command palette (Cmd+K / long-press Home tab) */}
+        <CommandPalette
+          open={commandPaletteOpen}
+          onClose={() => setCommandPaletteOpen(false)}
+        />
         </View>
       </ThemeProvider>
     </QueryClientProvider>
