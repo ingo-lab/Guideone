@@ -1383,6 +1383,60 @@
         "quick_actions_after": 4,
         "new_tests": "~21 (data) + ~22 (ui) = ~43"
       }
+    },
+    {
+      "id": "UX01",
+      "category": "navigation",
+      "phase": "Sprint-3A",
+      "priority": "P0",
+      "description": "G-key keyboard navigation (Linear/Superhuman pattern) — 회진 중 손-안 보고 이동",
+      "motivation": "Linear/Superhuman 패턴: 'g' 누른 후 1초 내 두 번째 키로 탭 이동. 웹 전용 (native는 tab bar). 임상의 회진 중 빠른 화면 전환.",
+      "steps": [
+        "웹 앱에서 'g' 키 누르기",
+        "하단 토스트에서 사용 가능한 키 목록 확인",
+        "두 번째 키(h/c/g/m/l/p/s/k) 1초 내 입력",
+        "해당 탭으로 즉시 이동",
+        "'?' 눌러 도움말 모달 열기",
+        "Escape 로 도움말 닫기"
+      ],
+      "acceptance": [
+        "g+h → /(tabs) (홈)",
+        "g+c → /(tabs)/cards (카드)",
+        "g+g → /(tabs)/guidelines (가이드라인)",
+        "g+m → /(tabs)/profile (내 정보)",
+        "g+l → /(tabs)/learn (학습)",
+        "g+p → /paging/inbox (페이지)",
+        "g+s → /search (검색)",
+        "g+k → /bookmarks (즐겨찾기)",
+        "'?' 키 → 도움말 모달 표시",
+        "Escape → 도움말 모달 닫기",
+        "INPUT/TEXTAREA/contentEditable 내에서는 단축키 비활성화",
+        "1초 이내 두 번째 키 미입력 → timeout, pendingG 초기화",
+        "native iOS/Android → no-op (Platform.OS 체크)",
+        "installShortcutListener 는 cleanup 함수 반환 (useEffect)"
+      ],
+      "passing": true,
+      "_implementation": {
+        "round": "round-95",
+        "date": "2026-05-09",
+        "files_created": [
+          "mobile/src/lib/keyboardShortcuts.ts",
+          "mobile/src/ui/molecules/ShortcutToast.tsx",
+          "mobile/src/ui/molecules/ShortcutsModal.tsx",
+          "mobile/__tests__/lib/keyboardShortcuts.test.ts"
+        ],
+        "files_modified": [
+          "mobile/app/_layout.tsx",
+          "features.json"
+        ],
+        "combos": 8,
+        "test_count": 33,
+        "test_environment": "jsdom (@jest-environment jsdom docblock)",
+        "native_noop_verified": true,
+        "escape_close_verified": true,
+        "input_guard_verified": true,
+        "platform_check": "Platform.OS !== 'web' → returns () => {} immediately"
+      }
     }
   ],
   "_phase_summary": {
