@@ -1,6 +1,6 @@
 GuideOne — 진행 기록 (Phase 0)
 ================================
-last updated: 2026-05-01
+last updated: 2026-05-09
 maintained by: progress-keeper (manual updates 환영)
 
 이 파일은 Claude Code 세션 간 컨텍스트를 잇는 공유 노트. 매 라운드 끝에 한 줄
@@ -8,6 +8,62 @@ maintained by: progress-keeper (manual updates 환영)
 
 
 ## 최근 라운드 요약
+
+### 2026-05-09 — Round 104+104b: HO04 받은 의뢰서 + 증상↔가이드라인 매칭
+- 전원/타과 이전 환자 데이터 수신 view (HO01 round-89 sender side counterpart)
+- 6-state status machine (new→reviewing→awaiting_response→completed,
+  stale@24h, expired@48h), purgeExpired@30d (PIPA 23조)
+- symptomMatcher.ts: 키워드 + 388 synonym + ICD-10 + complaint tag
+  weighted scoring → 665 가이드라인 매칭 (top 5, ≥0.4 threshold)
+- 7 files / 2,020 lines / 32 new tests → 1893/1893 pass (1861 baseline)
+- 0 guideone/ lint violations. F120/F250/F350 contracts verified.
+- learn/sr route warning fix (round-104b) — parent _layout.tsx 가
+  'learn' 폴더 등록 (이전 'learn/sr' nested 충돌 fix)
+
+### 2026-05-09 — Round 103: 5-category exhaustive naming exploration
+- 5 specialist agents (Astronomy/Music/Verbs/Mineral/Korean Classical)
+- 60+ 신규 candidates 검증, 모두 medical class 충돌
+- Verdict: Chamie 84/100 wins all 5 (vs 64-76 alternatives)
+- Critical: Tonic App (140k 의사 European competitor), Lyra Health 20M
+- BRAND_NAMING.md 613→1,801 lines (1,188 added)
+
+### 2026-05-09 — Round 102: 6-specialist marketing team + GTM master plan
+- BRAND_NAMING / COMMUNITY (카톡+메디게이트+의대동아리) / CONTENT_SEO
+  (Naver-first + 24 blog) / GROWTH (5K MAU 6mo) / PRICING (5 tiers,
+  ₩159M ARR 보수) / VISUAL (Pretendard + coral + orb logo)
+- GTM_MASTER_PLAN 종합 (Phase 1 10주, Phase 2/3 plan)
+- 7 files / 4,202 lines
+
+### 2026-05-09 — Round 94-101: Sprint 3A+3B (8 features)
+- DS01 (NativeWind tokens) + DS02 (8 atoms)
+- UX01 (G-key) + UX02 (Cmd+K universal search)
+- KR01 (Toss 1탭 CTA) + KR02 (KakaoTalk share)
+- EN01 (SR streak) + EN02 (daily 5-min curation)
+
+### 2026-05-09 — Round 87-93: Sprint 2A+2B (5 features) + Cloudflare LIVE
+- HM01 license / HM02 hospital config / HM03 9-dept / HM04 RLS prep
+- PG01 paging 4-tier / PG02 oncall / HO01 PDF wizard
+- Cloudflare deploy LIVE — 5-stage debug:
+  build→devDeps→wrangler→token IP→project create
+
+### 2026-05-08 — Round 71-86: Sprint 0+1 + research
+- 8 features (F210/F230/F250/F340/F350/EDU01/EDU02/F240)
+- 5 research reports (clinical/edu/persona/future/structure)
+- 3 sprint-2 research (handoff/hospital/paging)
+
+## Cumulative state (Round 71-104b — 1 session)
+- 36 commits on origin/main
+- 1893/1893 tests pass (4x from 488 baseline)
+- 0 guideone/ lint errors (4 ESLint custom rules enforce)
+- 17 research docs + 7 marketing docs + GTM_MASTER_PLAN
+- Production LIVE: https://guideone.pages.dev
+- Guideline assets: 209/665 manifests + 1,088 PDFs
+  (KR batch background fetch ongoing via --missing-only flag)
+- Naming: Chamie leading (84/100), final decision pending Darren
+
+
+## 이전 라운드 (sub-104)
+
 
 ### 2026-05-01 — Round 19: PubMed Impact Factor 필터/정렬
 - ui/molecules/PubMedList.tsx — 신규 props: `serverSort` (PubMed 서버측
