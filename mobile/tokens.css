@@ -1,0 +1,93 @@
+/**
+ * DS01 — GuideOne Design System Token Layer
+ *
+ * 12-token system via NativeWind v4 @theme directive.
+ * Imported in mobile/global.css before @tailwind utilities.
+ *
+ * IMPORTANT — Pretendard Variable font:
+ *   TODO: Download PretendardVariable.ttf from
+ *   https://github.com/orioncactus/pretendard/releases/latest
+ *   (approx 2–3 MB variable font) and place at:
+ *   mobile/assets/fonts/PretendardVariable.ttf
+ *   Then enable the useFonts() call in mobile/app/_layout.tsx.
+ *   Until the file is present, the font-family falls back to system-ui
+ *   which is Noto Sans KR on Android and Apple SD Gothic Neo on iOS.
+ */
+
+@theme {
+  /* ------------------------------------------------------------------ */
+  /* Surface */
+  /* ------------------------------------------------------------------ */
+  --color-primary: oklch(0.55 0.20 250);            /* clinical blue */
+  --color-surface: oklch(1 0 0);                     /* white */
+  --color-surface-elevated: oklch(0.98 0.005 250);
+  --color-border: oklch(0.92 0.005 250);
+
+  /* ------------------------------------------------------------------ */
+  /* Text */
+  /* ------------------------------------------------------------------ */
+  --color-text-primary: oklch(0.20 0.01 250);
+  --color-text-secondary: oklch(0.50 0.01 250);
+  --color-text-disabled: oklch(0.75 0.01 250);
+
+  /* ------------------------------------------------------------------ */
+  /* Semantic */
+  /* ------------------------------------------------------------------ */
+  --color-success: oklch(0.65 0.15 150);
+  --color-warning: oklch(0.75 0.15 70);
+  --color-danger: oklch(0.55 0.20 25);
+
+  /* ------------------------------------------------------------------ */
+  /* Urgency 4-tier (PG01) — maps to UrgencySelector TIERS */
+  /* ------------------------------------------------------------------ */
+  --color-urgency-stat: oklch(0.55 0.22 25);         /* red   — STAT */
+  --color-urgency-urgent: oklch(0.70 0.18 60);        /* orange — 긴급 */
+  --color-urgency-callback: oklch(0.55 0.18 240);     /* blue  — 콜부탁 */
+  --color-urgency-fyi: oklch(0.65 0.02 250);          /* gray  — FYI */
+
+  /* ------------------------------------------------------------------ */
+  /* Spacing scale */
+  /* ------------------------------------------------------------------ */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-12: 48px;
+
+  /* ------------------------------------------------------------------ */
+  /* Border radius */
+  /* ------------------------------------------------------------------ */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* ------------------------------------------------------------------ */
+  /* Typography */
+  /* TODO: enable once PretendardVariable.ttf is placed in assets/fonts/ */
+  /* ------------------------------------------------------------------ */
+  --font-sans: 'Pretendard Variable', 'Pretendard', system-ui, sans-serif;
+}
+
+/* ------------------------------------------------------------------ */
+/* Dark mode overrides — follows system prefers-color-scheme            */
+/* Also respects NativeWind v4 .dark class (set by _layout.tsx)        */
+/* ------------------------------------------------------------------ */
+@media (prefers-color-scheme: dark) {
+  @theme {
+    --color-surface: oklch(0.12 0.01 250);
+    --color-surface-elevated: oklch(0.18 0.01 250);
+    --color-border: oklch(0.25 0.01 250);
+    --color-text-primary: oklch(0.95 0.01 250);
+    --color-text-secondary: oklch(0.70 0.01 250);
+    --color-text-disabled: oklch(0.45 0.01 250);
+    /* Urgency colors slightly desaturated for comfortable dark reading */
+    --color-urgency-stat: oklch(0.65 0.18 25);
+    --color-urgency-urgent: oklch(0.75 0.16 60);
+    --color-urgency-callback: oklch(0.70 0.15 240);
+    --color-urgency-fyi: oklch(0.60 0.02 250);
+  }
+}

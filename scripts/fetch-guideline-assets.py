@@ -415,6 +415,11 @@ def main() -> int:
     p.add_argument("--intl-only", action="store_true")
     p.add_argument("--no-deep", action="store_true", help="Don't follow sub-pages")
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument(
+        "--missing-only",
+        action="store_true",
+        help="Skip guidelines whose manifest.json already exists (resume mode).",
+    )
     args = p.parse_args()
 
     if not CATALOG.exists():
@@ -429,6 +434,18 @@ def main() -> int:
         entries = [g for g in entries if (g.get("region") or "kr") == "kr"]
     elif args.intl_only:
         entries = [g for g in entries if g.get("region") == "intl"]
+
+    # --missing-only: skip if manifest.json already exists for this guideline.
+    # Used for resumable batch runs across the full 665-guideline catalog —
+    # the first N runs don't have to re-process the same 200 successes.
+    if args.missing_only:
+        before = len(entries)
+        entries = [g for g in entries if not (ASSETS_DIR / g["id"] / "manifest.json").exists()]
+        print(
+            f"[--missing-only] skip {before - len(entries)} already-manifested → "
+            f"{len(entries)} to process",
+            file=sys.stderr,
+        )
 
     if args.limit:
         entries = entries[: args.limit]

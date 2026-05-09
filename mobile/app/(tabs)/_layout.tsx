@@ -10,7 +10,7 @@ import {
   UserRound,
   Users,
 } from 'lucide-react-native';
-import React from 'react';
+import React, { useCallback } from 'react';
 import { Platform, useWindowDimensions } from 'react-native';
 
 import { HapticTab } from '@/components/haptic-tab';
@@ -51,6 +51,17 @@ export default function TabLayout() {
   const themePref = useSettingsStore((s) => s.theme);
   const isDark =
     themePref === 'dark' ? true : themePref === 'light' ? false : colorScheme === 'dark';
+
+  /**
+   * UX02 — Long-press on Home tab opens the command palette.
+   * Dispatches the same custom event that Cmd+K uses, so the root layout
+   * handles it in one place.
+   */
+  const handleHomeLongPress = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('guideone:open-command-palette'));
+    }
+  }, []);
 
   // Web tablet/wide: use a left rail instead of bottom bar.
   // Native iOS/Android: always keep bottom bar regardless of screen width.
@@ -108,6 +119,11 @@ export default function TabLayout() {
           tabBarIcon: ({ color, focused }) => (
             <Home size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
+          // UX02 — Long-press on Home tab opens universal command palette
+          tabBarButtonTestID: 'tab-home',
+        }}
+        listeners={{
+          tabLongPress: handleHomeLongPress,
         }}
       />
       <Tabs.Screen

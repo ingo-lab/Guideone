@@ -24,6 +24,7 @@ import { BookmarkButton } from '@/ui/molecules/BookmarkButton';
 import { CommunityNotes } from '@/ui/molecules/CommunityNotes';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { HospitalTimerBadge } from '@/ui/molecules/HospitalTimerBadge';
+import { ShareButton } from '@/ui/molecules/ShareButton';
 
 const REC_TONES: Record<string, { bg: string; text: string; dot: string; label: string }> = {
   'Class I': { bg: 'bg-rec-classI/10', text: 'text-rec-classI', dot: 'bg-rec-classI', label: 'CLASS I · 권고 등급' },
@@ -126,12 +127,27 @@ export default function CardDetailScreen() {
             <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
-            <BookmarkButton
-              targetType="card"
-              targetId={card.id}
-              titleSnapshot={card.title_ko}
-              categorySnapshot={guideline.title_ko}
-            />
+            <View className="flex-row items-center">
+              <ShareButton
+                shareOpts={{
+                  type: 'card',
+                  id: card.id,
+                  title: card.title_ko,
+                  societyName: guideline.society.name_ko,
+                  publicationYear: guideline.published_at
+                    ? Number(guideline.published_at.slice(0, 4))
+                    : undefined,
+                  recommendationGrade: card.recommendation ?? undefined,
+                }}
+                size="md"
+              />
+              <BookmarkButton
+                targetType="card"
+                targetId={card.id}
+                titleSnapshot={card.title_ko}
+                categorySnapshot={guideline.title_ko}
+              />
+            </View>
           </View>
 
           {/* Provenance line */}

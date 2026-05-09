@@ -1,5 +1,6 @@
 /**
  * EDU01 — Spaced Repetition Cards Store
+ * EN01  — SR Streak + Freeze tokens
  *
  * Manages FSRS flashcards for the GuideOne learning feature.
  * Persistence: AsyncStorage via zustand/middleware persist (device-local).
@@ -10,6 +11,12 @@
  *
  * gradeCard() calls fsrs.schedule() and persists the updated FSRS state.
  * Retention is computed over the last 7 days of completed reviews.
+ *
+ * Streak mechanics (EN01):
+ *   - streak.current += 1 when user reviews 1+ cards on a calendar day
+ *   - freeze tokens (0-2) can absorb missed days (consumed automatically on app open)
+ *   - weekly Sunday grant: +1 freeze token (capped at 2)
+ *   - SaMD-safe: 학습 활동만 추적 — 임상 metric 일절 없음
  */
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -47,6 +54,47 @@ export interface SrCardStats {
   last7DayRetention: number;
 }
 
+// ---------------------------------------------------------------------------
+// EN01 — Streak types
+// ---------------------------------------------------------------------------
+
+export interface StreakState {
+  current: number;
+  longest: number;
+  /** 0-2 freeze tokens. Each absorbs one missed day. */
+  freezeTokens: number;
+  /** YYYY-MM-DD — last date on which at least 1 card was reviewed. */
+  lastReviewedDate: string;
+  /** YYYY-MM-DD — last Sunday on which weekly grant was applied. */
+  lastTokenGrantDate: string;
+}
+
+export interface RecordReviewResult {
+  streakChanged: boolean;
+  freezeUsed?: boolean;
+}
+
+export interface UseFreezeResult {
+  success: boolean;
+}
+
+export interface CheckIntegrityResult {
+  freezesAutoApplied: number;
+  streakReset: boolean;
+}
+
+export interface WeeklyGrantResult {
+  granted: boolean;
+}
+
+export interface StreakInfo {
+  current: number;
+  longest: number;
+  freezeTokens: number;
+  lastReviewedDate: string;
+  lastTokenGrantDate: string;
+}
+
 interface AddCardPayload {
   cardType: SrCardType;
   refId: string;
@@ -65,6 +113,9 @@ interface SrCardsState {
   /** Append-only grade log, pruned to last 30 days on persist. */
   gradeLog: GradeLogEntry[];
 
+  // EN01 — streak state
+  streak: StreakState;
+
   // ---- Mutations ----
   /** Add a new card. Returns the generated id. Idempotent: same (refId + front) = no-op, returns existing id. */
   addCard: (payload: AddCardPayload) => string;
@@ -76,6 +127,31 @@ interface SrCardsState {
   seedCards: (cards: Omit<SrCard, 'id' | 'stability' | 'difficulty' | 'reps' | 'lapses' | 'state' | 'lastReview' | 'nextReview'>[]) => void;
   /** Clear all cards (for testing / reset). */
   clearAll: () => void;
+
+  // EN01 — Streak actions
+  /**
+   * Call after gradeCard() to record learning activity for today.
+   * Increments streak.current if today has not been recorded yet.
+   */
+  recordReviewToday: () => RecordReviewResult;
+  /**
+   * Retroactively apply a freeze token to a specific date (YYYY-MM-DD).
+   * Only allows dates within the last 3 days. Consumes one token.
+   */
+  useFreezeToken: (forDate: string) => UseFreezeResult;
+  /**
+   * Called on app open: checks for missed days and auto-applies freeze tokens.
+   * If all missed days can be covered by tokens, streak is preserved.
+   * Otherwise streak resets to 0 (longest preserved).
+   */
+  checkStreakIntegrity: () => CheckIntegrityResult;
+  /**
+   * Called on app open: if today is Sunday and grant has not been applied
+   * this week, add 1 freeze token (capped at 2).
+   */
+  weeklyTokenGrant: () => WeeklyGrantResult;
+  /** Snapshot of streak state for UI. */
+  streakInfo: () => StreakInfo;
 
   // ---- Selectors ----
   /** Cards due for review now (nextReview <= now OR state='new'). */
@@ -131,6 +207,54 @@ const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 const HIGH_LIMIT_SEGMENTS = new Set(['student', 'intern']);
 
 // ---------------------------------------------------------------------------
+// EN01 — Streak helpers
+// ---------------------------------------------------------------------------
+
+/** Format a Date as YYYY-MM-DD in local timezone. */
+function toDateStr(d: Date): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+/** Today's date string (local). */
+function todayDateStr(): string {
+  return toDateStr(new Date());
+}
+
+/**
+ * Compute calendar day difference: how many days ago was dateStr relative to today?
+ * Returns 0 if dateStr is today, 1 if yesterday, etc.
+ * Returns negative if dateStr is in the future.
+ */
+function daysBetween(fromStr: string, toStr: string): number {
+  const from = new Date(fromStr + 'T00:00:00');
+  const to = new Date(toStr + 'T00:00:00');
+  return Math.round((to.getTime() - from.getTime()) / (24 * 60 * 60 * 1000));
+}
+
+/** Returns true if a given date string is a Sunday (local time). */
+function isSunday(dateStr: string): boolean {
+  return new Date(dateStr + 'T00:00:00').getDay() === 0;
+}
+
+/** Most-recent Sunday on or before today, as YYYY-MM-DD. */
+function lastSundayStr(): string {
+  const d = new Date();
+  d.setDate(d.getDate() - d.getDay()); // go back to Sunday
+  return toDateStr(d);
+}
+
+const INITIAL_STREAK: StreakState = {
+  current: 0,
+  longest: 0,
+  freezeTokens: 0,
+  lastReviewedDate: '',
+  lastTokenGrantDate: '',
+};
+
+// ---------------------------------------------------------------------------
 // Store
 // ---------------------------------------------------------------------------
 
@@ -139,6 +263,7 @@ export const useSrCardsStore = create<SrCardsState>()(
     (set, get) => ({
       cards: {},
       gradeLog: [],
+      streak: { ...INITIAL_STREAK },
 
       // ---- Mutations ----
 
@@ -240,7 +365,141 @@ export const useSrCardsStore = create<SrCardsState>()(
         set((s) => ({ cards: { ...s.cards, ...toAdd } }));
       },
 
-      clearAll: () => set({ cards: {}, gradeLog: [] }),
+      clearAll: () => set({ cards: {}, gradeLog: [], streak: { ...INITIAL_STREAK } }),
+
+      // ---- EN01 Streak actions ----
+
+      recordReviewToday: (): RecordReviewResult => {
+        const today = todayDateStr();
+        const { streak } = get();
+
+        // Already recorded today — no change
+        if (streak.lastReviewedDate === today) {
+          return { streakChanged: false };
+        }
+
+        const newCurrent = streak.current + 1;
+        const newLongest = Math.max(streak.longest, newCurrent);
+
+        set((s) => ({
+          streak: {
+            ...s.streak,
+            current: newCurrent,
+            longest: newLongest,
+            lastReviewedDate: today,
+          },
+        }));
+
+        return { streakChanged: true };
+      },
+
+      useFreezeToken: (forDate: string): UseFreezeResult => {
+        const { streak } = get();
+        if (streak.freezeTokens <= 0) return { success: false };
+
+        // Only allow within last 3 days
+        const today = todayDateStr();
+        const gap = daysBetween(forDate, today);
+        if (gap < 1 || gap > 3) return { success: false };
+
+        set((s) => ({
+          streak: {
+            ...s.streak,
+            freezeTokens: s.streak.freezeTokens - 1,
+            // Advance lastReviewedDate to forDate only if it would extend coverage
+            lastReviewedDate:
+              s.streak.lastReviewedDate < forDate ? forDate : s.streak.lastReviewedDate,
+          },
+        }));
+
+        return { success: true };
+      },
+
+      checkStreakIntegrity: (): CheckIntegrityResult => {
+        const { streak } = get();
+        const today = todayDateStr();
+
+        // No history yet — nothing to check
+        if (!streak.lastReviewedDate) {
+          return { freezesAutoApplied: 0, streakReset: false };
+        }
+
+        // How many calendar days have passed since last review?
+        const gap = daysBetween(streak.lastReviewedDate, today);
+
+        // 0: reviewed today already — nothing needed
+        // 1: reviewed yesterday — streak alive, today still pending
+        if (gap <= 1) {
+          return { freezesAutoApplied: 0, streakReset: false };
+        }
+
+        // gap >= 2: missed at least one day
+        // Each missed day = one day in (lastReviewedDate+1) .. (today-1)
+        const missedDays = gap - 1; // days between last review and today (exclusive)
+        let tokens = streak.freezeTokens;
+        let freezesApplied = 0;
+        let newLastReviewed = streak.lastReviewedDate;
+
+        for (let i = 0; i < missedDays; i++) {
+          if (tokens > 0) {
+            tokens -= 1;
+            freezesApplied += 1;
+            // Advance lastReviewedDate by 1 day
+            const d = new Date(newLastReviewed + 'T00:00:00');
+            d.setDate(d.getDate() + 1);
+            newLastReviewed = toDateStr(d);
+          } else {
+            // Out of tokens — streak resets
+            set((s) => ({
+              streak: {
+                ...s.streak,
+                current: 0,
+                freezeTokens: 0,
+                lastReviewedDate: s.streak.lastReviewedDate,
+              },
+            }));
+            return { freezesAutoApplied: freezesApplied, streakReset: true };
+          }
+        }
+
+        // All missed days covered by freeze tokens
+        set((s) => ({
+          streak: {
+            ...s.streak,
+            freezeTokens: tokens,
+            lastReviewedDate: newLastReviewed,
+          },
+        }));
+
+        return { freezesAutoApplied: freezesApplied, streakReset: false };
+      },
+
+      weeklyTokenGrant: (): WeeklyGrantResult => {
+        const today = todayDateStr();
+        if (!isSunday(today)) return { granted: false };
+
+        const { streak } = get();
+        const thisSunday = lastSundayStr();
+
+        // Already granted this Sunday
+        if (streak.lastTokenGrantDate >= thisSunday) return { granted: false };
+
+        const newTokens = Math.min(2, streak.freezeTokens + 1);
+        set((s) => ({
+          streak: {
+            ...s.streak,
+            freezeTokens: newTokens,
+            lastTokenGrantDate: thisSunday,
+          },
+        }));
+
+        return { granted: true };
+      },
+
+      streakInfo: (): StreakInfo => {
+        const { streak } = get();
+        return { ...streak };
+      },
 
       // ---- Selectors ----
 
@@ -286,7 +545,15 @@ export const useSrCardsStore = create<SrCardsState>()(
     {
       name: 'go.srCards',
       storage: createJSONStorage(() => AsyncStorage),
-      version: 1,
+      version: 2,
+      migrate: (persisted: unknown, version: number) => {
+        // v1 → v2: add streak field
+        if (version === 1) {
+          const v1 = persisted as { cards?: unknown; gradeLog?: unknown };
+          return { ...v1, streak: { ...INITIAL_STREAK } };
+        }
+        return persisted;
+      },
     },
   ),
 );

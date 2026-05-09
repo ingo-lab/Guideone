@@ -13,6 +13,7 @@ import { generateCardFromScore } from '@/features/sr/autoGenerate';
 import { useSrCardsStore } from '@/stores/srCards';
 import { BookmarkButton } from '@/ui/molecules/BookmarkButton';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
+import { ShareButton } from '@/ui/molecules/ShareButton';
 import { buildScoreMemoPrefill, prefillToNote } from '@/lib/notes/prefill';
 import { useCaseNotesStore } from '@/stores/caseNotes';
 import { severityToHex, useScoreHistoryStore } from '@/stores/scoreHistory';
@@ -150,6 +151,15 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
                 <RotateCcw size={14} color="#4E5968" strokeWidth={2.2} />
                 <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs font-bold ml-1">초기화</Text>
               </Pressable>
+              <ShareButton
+                shareOpts={{
+                  type: 'score',
+                  id: def.code,
+                  title: def.nameKo,
+                  societyName: def.categoryKo,
+                }}
+                size="md"
+              />
               <BookmarkButton
                 targetType="score"
                 targetId={def.code}

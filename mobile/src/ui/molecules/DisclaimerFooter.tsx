@@ -8,6 +8,11 @@ import { Text, View } from 'react-native';
  * bookmarks). The `require-disclaimer-footer` ESLint rule (F350) enforces this
  * at build time.
  *
+ * DS01 migration: hex literals → @theme token classes.
+ *   bg-white/95 → bg-token-surface-elevated/95
+ *   text-fg-tertiary → text-token-text-secondary
+ *   border-bg-tertiary → border-token-border
+ *
  * Usage:
  *   import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
  *   <DisclaimerFooter lang="ko" />
@@ -25,11 +30,11 @@ export function DisclaimerFooter({ lang }: DisclaimerFooterProps) {
 
   return (
     <View
-      className="absolute bottom-0 left-0 right-0 bg-white/95 dark:bg-bg-d-secondary/95 border-t border-bg-tertiary dark:border-bg-d-tertiary px-5 pt-2.5 pb-3"
+      className="absolute bottom-0 left-0 right-0 bg-token-surface-elevated/95 dark:bg-bg-d-secondary/95 border-t border-token-border dark:border-bg-d-tertiary px-5 pt-2.5 pb-3"
       accessibilityLabel={text}
       accessibilityRole="text"
     >
-      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs text-center leading-4">
+      <Text className="text-token-text-secondary dark:text-fg-d-tertiary text-2xs text-center leading-4">
         {text}
       </Text>
     </View>

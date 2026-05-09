@@ -3,12 +3,35 @@
  *
  * 시험 후엔 RepoProvider 의 Http* 구현이 이 모듈을 사용. 지금은 Home 의
  * backend health pill 만 의존.
+ *
+ * HM04 (round-90): every request now includes X-Hospital-Code so the backend
+ * can resolve the correct tenant. The header is populated from the persisted
+ * hospitalConfig Zustand store at call time (not at import time) so that store
+ * hydration from AsyncStorage is respected.
  */
+
+import { useHospitalConfigStore } from '../stores/hospitalConfig';
 
 const DEFAULT_API_URL = 'http://localhost:8000/api/v1';
 
 export const API_URL =
   (process.env.EXPO_PUBLIC_API_URL as string | undefined) ?? DEFAULT_API_URL;
+
+/**
+ * HM04 — Returns the X-Hospital-Code header object for the currently
+ * selected hospital tenant.
+ *
+ * Reading from the store at call time (not module initialisation) ensures
+ * the value reflects the latest AsyncStorage hydration.
+ *
+ * Usage:
+ *   const headers = getHospitalHeader();
+ *   // → { 'X-Hospital-Code': 'amc' }
+ */
+export function getHospitalHeader(): Record<string, string> {
+  const code = useHospitalConfigStore.getState().selected;
+  return { 'X-Hospital-Code': code };
+}
 
 export interface HealthResponse {
   status: 'ok';
@@ -31,9 +54,16 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   // CORS preflight (OPTIONS) 를 trigger 함. backend OPTIONS 처리가
   // 잠깐 405 를 돌려준 적이 있어 일부 브라우저가 preflight failure 를
   // 캐시 → 실제 GET 이 차단됨. POST/PUT 등 body 가 있는 요청에서만 명시.
+  //
+  // Round 90 (HM04) — X-Hospital-Code is injected from the persisted
+  // hospitalConfig store. Caller-supplied headers take precedence, allowing
+  // tests to override the value without touching the store.
   const method = (init?.method ?? 'GET').toUpperCase();
   const hasBody = init?.body != null;
-  const headers: Record<string, string> = { ...(init?.headers as Record<string, string> | undefined) };
+  const headers: Record<string, string> = {
+    ...getHospitalHeader(),
+    ...(init?.headers as Record<string, string> | undefined),
+  };
   if (hasBody && method !== 'GET' && method !== 'HEAD' && !headers['Content-Type']) {
     headers['Content-Type'] = 'application/json';
   }

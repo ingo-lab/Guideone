@@ -18,7 +18,7 @@
 import * as Haptics from 'expo-haptics';
 import { useRouter } from 'expo-router';
 import { Calculator, ExternalLink, BookOpen, ChevronLeft, RotateCcw, Sparkles } from 'lucide-react-native';
-import { useMemo, useState, useCallback } from 'react';
+import { useMemo, useState, useCallback, useRef } from 'react';
 import { Linking, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -269,9 +269,14 @@ export default function SrScreen() {
   const router = useRouter();
 
   const gradeCard = useSrCardsStore((s) => s.gradeCard);
+  const recordReviewToday = useSrCardsStore((s) => s.recordReviewToday);
   const stats = useSrCardsStore((s) => s.stats);
   const dailyLimit = useSrCardsStore((s) => s.dailyLimit);
   const dueToday = useSrCardsStore((s) => s.dueToday);
+
+  // EN01 — streak toast
+  const [streakToast, setStreakToast] = useState(false);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Snapshot the due queue at mount time so the list doesn't shift mid-session
   const [sessionQueue] = useState<SrCard[]>(() => dueToday());
@@ -303,6 +308,15 @@ export default function SrScreen() {
 
       Haptics.impactAsync(hapticStyle).catch(() => {});
       gradeCard(currentCard.id, rating);
+
+      // EN01 — record learning activity for streak
+      const reviewResult = recordReviewToday();
+      if (reviewResult.streakChanged) {
+        setStreakToast(true);
+        if (toastTimer.current) clearTimeout(toastTimer.current);
+        toastTimer.current = setTimeout(() => setStreakToast(false), 2000);
+      }
+
       setCompletedCount((c) => c + 1);
 
       const nextIdx = currentIdx + 1;
@@ -314,7 +328,7 @@ export default function SrScreen() {
         setCurrentIdx(nextIdx); // beyond array length → currentCard will be null
       }
     },
-    [currentCard, currentIdx, cappedQueue.length, gradeCard],
+    [currentCard, currentIdx, cappedQueue.length, gradeCard, recordReviewToday],
   );
 
   const handleReset = useCallback(() => {
@@ -454,6 +468,20 @@ export default function SrScreen() {
           </View>
         )}
       </SafeAreaView>
+
+      {/* EN01 — streak toast */}
+      {streakToast ? (
+        <View
+          className="absolute top-20 left-0 right-0 items-center"
+          pointerEvents="none"
+          accessibilityLiveRegion="polite"
+          accessibilityLabel="학습 streak 증가"
+        >
+          <View className="bg-fg-primary/90 rounded-full px-5 py-2.5 shadow-lg">
+            <Text className="text-white text-sm font-extrabold">🔥 학습 streak +1!</Text>
+          </View>
+        </View>
+      ) : null}
 
       <DisclaimerFooter lang="ko" />
     </View>

@@ -2,18 +2,45 @@ import '../global.css';
 
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { useFonts } from 'expo-font';
 import { Stack, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import '@/i18n';
+import { installShortcutListener } from '@/lib/keyboardShortcuts';
 import { useLockoutTimer } from '@/lib/lockout';
 import { usePinStore } from '@/stores/pin';
 import { useSettingsStore } from '@/stores/settings';
+import { useSrCardsStore } from '@/stores/srCards';
+import { CommandPalette } from '@/ui/molecules/CommandPalette';
 import { NetworkBanner } from '@/ui/molecules/NetworkBanner';
+import { ShortcutToast } from '@/ui/molecules/ShortcutToast';
+import { ShortcutsModal } from '@/ui/molecules/ShortcutsModal';
+
+/*
+ * DS01 — Pretendard Variable font loading.
+ *
+ * TODO: Download PretendardVariable.ttf from
+ *   https://github.com/orioncactus/pretendard/releases/latest
+ * and place at mobile/assets/fonts/PretendardVariable.ttf (~2-3 MB).
+ * Until the file is present, useFonts() is skipped gracefully and the
+ * app falls back to system-ui (Apple SD Gothic Neo / Noto Sans KR).
+ *
+ * FONT_ASSETS is undefined when the file is absent — the require() below
+ * is wrapped in a try/catch so Metro bundler does not throw at startup.
+ */
+let FONT_ASSETS: Record<string, number> | undefined;
+try {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  FONT_ASSETS = { 'Pretendard Variable': require('../assets/fonts/PretendardVariable.ttf') };
+} catch {
+  // Font file not yet downloaded — graceful degradation to system font.
+  FONT_ASSETS = undefined;
+}
 
 export const unstable_settings = {
   anchor: '(tabs)',
@@ -48,6 +75,43 @@ function LockoutGate() {
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   const themePref = useSettingsStore((s) => s.theme);
+
+  // UX01 — G-key shortcut toast visibility (web-only; no-op on native)
+  const [shortcutToastVisible, setShortcutToastVisible] = useState(false);
+
+  // UX02 — Command palette open state
+  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+
+  useEffect(() => {
+    const uninstall = installShortcutListener({
+      onActivation: () => setShortcutToastVisible(true),
+      onComplete: () => setShortcutToastVisible(false),
+      onTimeout: () => setShortcutToastVisible(false),
+    });
+    return uninstall;
+  }, []);
+
+  // UX02 — Listen for custom event dispatched by:
+  //   - Cmd+K / Ctrl+K / '/' in keyboardShortcuts.ts
+  //   - Long-press on Home tab in (tabs)/_layout.tsx
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handleOpen = () => setCommandPaletteOpen(true);
+    window.addEventListener('guideone:open-command-palette', handleOpen);
+    return () => window.removeEventListener('guideone:open-command-palette', handleOpen);
+  }, []);
+
+  // EN01 — Streak integrity check + weekly freeze token grant on every app open.
+  // Runs once at mount (cold start or foreground resume covered by layout remount).
+  useEffect(() => {
+    const store = useSrCardsStore.getState();
+    store.weeklyTokenGrant();
+    store.checkStreakIntegrity();
+  }, []);
+
+  // DS01 — Load Pretendard Variable if the font file is present.
+  // fontsLoaded is true immediately when FONT_ASSETS is undefined (no-op path).
+  const [fontsLoaded] = useFonts(FONT_ASSETS ?? {});
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -69,6 +133,14 @@ export default function RootLayout() {
       : themePref === 'light'
       ? false
       : colorScheme === 'dark';
+
+  // DS01 — When FONT_ASSETS is defined but fonts are still loading, return null
+  // to avoid a flash of unstyled text. This window is <100ms in practice.
+  // When FONT_ASSETS is undefined (font not downloaded yet), fontsLoaded is
+  // true immediately so this never blocks the app.
+  if (FONT_ASSETS && !fontsLoaded) {
+    return null;
+  }
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -220,13 +292,48 @@ export default function RootLayout() {
             name="algorithm/[id]"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
-          {/* EDU01 — FSRS spaced repetition queue */}
+          {/* EDU01 — FSRS spaced repetition queue (nested under learn/_layout.tsx) */}
           <Stack.Screen
-            name="learn/sr"
+            name="learn"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
+          {/* HO01 — 진료의뢰서 PDF Wizard (별지 제4호) */}
+          <Stack.Screen
+            name="handoff/index"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="handoff/pdf-wizard"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
+          {/* HO04 — Receive inbox (전원·타과 이전 received packets) */}
+          <Stack.Screen
+            name="handoff/receive/index"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="handoff/receive/[id]"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
+          {/* Round 106 — Notes Templates (회진/문진/동의서/노트) */}
+          <Stack.Screen
+            name="notes/templates/index"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="notes/templates/[templateId]"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
         </Stack>
         <StatusBar style={isDark ? 'light' : 'dark'} />
+        {/* UX01 — G-key navigation: toast + help modal (web-only; null on native) */}
+        <ShortcutToast visible={shortcutToastVisible} />
+        <ShortcutsModal />
+        {/* UX02 — Universal command palette (Cmd+K / long-press Home tab) */}
+        <CommandPalette
+          open={commandPaletteOpen}
+          onClose={() => setCommandPaletteOpen(false)}
+        />
         </View>
       </ThemeProvider>
     </QueryClientProvider>

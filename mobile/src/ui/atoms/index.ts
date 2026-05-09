@@ -1,0 +1,30 @@
+/**
+ * DS02 — Atom primitives barrel export
+ *
+ * 8 composable atoms that 35 molecules can import from a single entry-point.
+ * All atoms use DS01 token classes exclusively (no hex literals).
+ */
+
+export { Button } from './Button';
+export type { ButtonProps, ButtonVariant, ButtonSize } from './Button';
+
+export { Input } from './Input';
+export type { InputProps, InputType } from './Input';
+
+export { Badge } from './Badge';
+export type { BadgeProps, BadgeVariant, BadgeSize } from './Badge';
+
+export { Pill } from './Pill';
+export type { PillProps, PillVariant } from './Pill';
+
+export { IconButton } from './IconButton';
+export type { IconButtonProps, IconButtonVariant, IconButtonSize } from './IconButton';
+
+export { Spinner } from './Spinner';
+export type { SpinnerProps, SpinnerSize } from './Spinner';
+
+export { Divider } from './Divider';
+export type { DividerProps, DividerOrientation, DividerSpacing } from './Divider';
+
+export { Switch } from './Switch';
+export type { SwitchProps, SwitchSize } from './Switch';

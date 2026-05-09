@@ -1,5 +1,6 @@
 import { BMI_DEF } from './bmi';
 import { BSA_MOSTELLER_DEF } from './bsaMosteller';
+import { DRUG_DOSE_DEFS } from './drugDose';
 import { EGFR_CKD_EPI_DEF } from './egfrCkdEpi';
 import { EXTRA_DEFS } from './extras';
 import { EXTRA_DEFS_2 } from './extras2';
@@ -11,11 +12,19 @@ import type { CalcDef } from './types';
  * All known formula calculators.
  * Round 14: 3 → 13. Round 25: +14 = 27. Round 34: +18 = 45 total.
  * Round 41: +18 = 63 total (NIHSS, SOFA, APACHE II, GRACE, ICH, etc.).
+ * Round 105 (C2 light v1): +8 drug-dose adjust = 71 total.
  */
 const BASE: CalcDef[] = [BSA_MOSTELLER_DEF, BMI_DEF, EGFR_CKD_EPI_DEF];
 
 export const CALC_REGISTRY: Record<string, CalcDef> = Object.fromEntries(
-  [...BASE, ...EXTRA_DEFS, ...EXTRA_DEFS_2, ...EXTRA_DEFS_3, ...EXTRA_DEFS_4].map((def) => [def.code, def]),
+  [
+    ...BASE,
+    ...EXTRA_DEFS,
+    ...EXTRA_DEFS_2,
+    ...EXTRA_DEFS_3,
+    ...EXTRA_DEFS_4,
+    ...DRUG_DOSE_DEFS,
+  ].map((def) => [def.code, def]),
 );
 
 export function getCalc(code: string): CalcDef | null {
@@ -40,6 +49,23 @@ export const CALC_GROUPS: CalcCategoryGroup[] = [
   { key: 'neurology', labelKo: '신경', codes: ['gcs', 'nihss', 'ich_score', 'abcd2'] },
   { key: 'critical_care', labelKo: '중환자', codes: ['news2', 'sofa', 'apache_ii', 'cam_icu', 'caprini', 'padua', 'parkland'] },
   { key: 'pediatrics', labelKo: '소아·수액', codes: ['apgar', 'holliday_segar', 'maint_fluid_421', 'ped_weight_age'] },
-  { key: 'drug_dosing', labelKo: '약물·공식', codes: ['bsa-mosteller', 'bmi', 'ibw_devine'] },
+  {
+    key: 'drug_dosing',
+    labelKo: '약물·공식',
+    codes: [
+      'bsa-mosteller',
+      'bmi',
+      'ibw_devine',
+      // Round 105 — C2 light v1 (8 drugs renal/hepatic adjust)
+      'metformin_renal',
+      'vancomycin_dose',
+      'apixaban_dose',
+      'rivaroxaban_dose',
+      'enoxaparin_dose',
+      'lisinopril_dose',
+      'spironolactone_dose',
+      'gentamicin_dose',
+    ],
+  },
   { key: 'anesthesia', labelKo: '마취', codes: ['asa_status', 'stop_bang'] },
 ];

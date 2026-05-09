@@ -108,6 +108,14 @@ app = FastAPI(
     description="STEMI vertical slice API. Local seed only — no DB or AI yet.",
 )
 
+# ─── HM01 — License verification sub-router ───────────────────────────────
+from api.v1.license import router as _license_router  # noqa: E402
+app.include_router(_license_router, prefix="/api/v1/license")
+
+# ─── HM04 — Workspace (tenant-scoped example) ─────────────────────────────
+from api.v1.workspace import router as _workspace_router  # noqa: E402
+app.include_router(_workspace_router, prefix="/api/v1/workspace")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],  # tighten in prod

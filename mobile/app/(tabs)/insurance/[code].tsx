@@ -11,6 +11,7 @@ import {
   Receipt,
 } from 'lucide-react-native';
 import { BookmarkButton } from '@/ui/molecules/BookmarkButton';
+import { ShareButton } from '@/ui/molecules/ShareButton';
 import {
   ActivityIndicator,
   Alert as RNAlert,
@@ -134,12 +135,26 @@ export default function InsuranceDetailScreen() {
             <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
-            <BookmarkButton
-              targetType="insurance"
-              targetId={ins.id}
-              titleSnapshot={ins.name_ko}
-              categorySnapshot={ins.coverage_class}
-            />
+            <View className="flex-row items-center">
+              <ShareButton
+                shareOpts={{
+                  type: 'card',
+                  id: ins.id,
+                  title: ins.name_ko,
+                  societyName: ins.coverage_class,
+                  publicationYear: ins.notice_date
+                    ? Number(ins.notice_date.slice(0, 4))
+                    : undefined,
+                }}
+                size="md"
+              />
+              <BookmarkButton
+                targetType="insurance"
+                targetId={ins.id}
+                titleSnapshot={ins.name_ko}
+                categorySnapshot={ins.coverage_class}
+              />
+            </View>
           </View>
 
           {/* Provenance line */}

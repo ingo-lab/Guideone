@@ -1,6 +1,6 @@
 GuideOne — 진행 기록 (Phase 0)
 ================================
-last updated: 2026-05-01
+last updated: 2026-05-10
 maintained by: progress-keeper (manual updates 환영)
 
 이 파일은 Claude Code 세션 간 컨텍스트를 잇는 공유 노트. 매 라운드 끝에 한 줄
@@ -8,6 +8,84 @@ maintained by: progress-keeper (manual updates 환영)
 
 
 ## 최근 라운드 요약
+
+### 2026-05-10 — Round 110 / 110b: Production deploy 복구
+- Round 99 (EN02) 부터 5번 연속 Cloudflare deploy fail. Root cause: Metro
+  가 `mobile/` 밖의 `content/samples/guidelines-index.json` 을 prod bundle
+  에 포함 못 함. dev/jest 는 통과해서 머지됐지만 prod 에 Round 99~109 의
+  신규 기능 단 한 번도 도달 X (사용자가 본 guideone.pages.dev 는 ~6h 전
+  stale build).
+- **Round 110 fix** (`mobile/metro.config.js`): `watchFolders` 에 repo-root
+  `content/` 추가 + `nodeModulesPaths` 명시. 로컬 `expo export --platform
+  web` 통과 (이전 5번은 같은 명령 fail). 2008/2008 jest. commit `1624b34`.
+- **Round 110b fix** (`.github/workflows/deploy-cloudflare.yml`): wrangler
+  가 Round 110 통과 후 deploy step 에서 `code 8000111 Invalid commit
+  message`. Cloudflare API 가 한글+em-dash 거부 (자체 parser bug). 우회:
+  `--commit-message` 로 ASCII 합성 + `--commit-hash` 로 원본 SHA 보존.
+  commit `23eaf5f`.
+- **남은 작업**: (1) 110b deploy 통과 후 guideone.pages.dev 재확인.
+  (2) `EXPO_PUBLIC_API_URL` GH variable 설정 (Render 배포 후) — Backend
+  OFF 해결. (3) Cloudflare 대시보드 중복 프로젝트 정리 (있다면). 자세한
+  진단은 `docs/research/ROUND_110_DIAGNOSIS.md`.
+- **Lesson**: dev/prod parity 자동 검증 의무 — PR 전 `expo export` 로컬
+  실행해야. jest 통과 ≠ prod 통과. ESLint 의 `no-restricted-paths` 로
+  mobile/ 밖 import 가드 추가 검토.
+
+### 2026-05-09 — Round 104+104b: HO04 받은 의뢰서 + 증상↔가이드라인 매칭
+- 전원/타과 이전 환자 데이터 수신 view (HO01 round-89 sender side counterpart)
+- 6-state status machine (new→reviewing→awaiting_response→completed,
+  stale@24h, expired@48h), purgeExpired@30d (PIPA 23조)
+- symptomMatcher.ts: 키워드 + 388 synonym + ICD-10 + complaint tag
+  weighted scoring → 665 가이드라인 매칭 (top 5, ≥0.4 threshold)
+- 7 files / 2,020 lines / 32 new tests → 1893/1893 pass (1861 baseline)
+- 0 guideone/ lint violations. F120/F250/F350 contracts verified.
+- learn/sr route warning fix (round-104b) — parent _layout.tsx 가
+  'learn' 폴더 등록 (이전 'learn/sr' nested 충돌 fix)
+
+### 2026-05-09 — Round 103: 5-category exhaustive naming exploration
+- 5 specialist agents (Astronomy/Music/Verbs/Mineral/Korean Classical)
+- 60+ 신규 candidates 검증, 모두 medical class 충돌
+- Verdict: Chamie 84/100 wins all 5 (vs 64-76 alternatives)
+- Critical: Tonic App (140k 의사 European competitor), Lyra Health 20M
+- BRAND_NAMING.md 613→1,801 lines (1,188 added)
+
+### 2026-05-09 — Round 102: 6-specialist marketing team + GTM master plan
+- BRAND_NAMING / COMMUNITY (카톡+메디게이트+의대동아리) / CONTENT_SEO
+  (Naver-first + 24 blog) / GROWTH (5K MAU 6mo) / PRICING (5 tiers,
+  ₩159M ARR 보수) / VISUAL (Pretendard + coral + orb logo)
+- GTM_MASTER_PLAN 종합 (Phase 1 10주, Phase 2/3 plan)
+- 7 files / 4,202 lines
+
+### 2026-05-09 — Round 94-101: Sprint 3A+3B (8 features)
+- DS01 (NativeWind tokens) + DS02 (8 atoms)
+- UX01 (G-key) + UX02 (Cmd+K universal search)
+- KR01 (Toss 1탭 CTA) + KR02 (KakaoTalk share)
+- EN01 (SR streak) + EN02 (daily 5-min curation)
+
+### 2026-05-09 — Round 87-93: Sprint 2A+2B (5 features) + Cloudflare LIVE
+- HM01 license / HM02 hospital config / HM03 9-dept / HM04 RLS prep
+- PG01 paging 4-tier / PG02 oncall / HO01 PDF wizard
+- Cloudflare deploy LIVE — 5-stage debug:
+  build→devDeps→wrangler→token IP→project create
+
+### 2026-05-08 — Round 71-86: Sprint 0+1 + research
+- 8 features (F210/F230/F250/F340/F350/EDU01/EDU02/F240)
+- 5 research reports (clinical/edu/persona/future/structure)
+- 3 sprint-2 research (handoff/hospital/paging)
+
+## Cumulative state (Round 71-104b — 1 session)
+- 36 commits on origin/main
+- 1893/1893 tests pass (4x from 488 baseline)
+- 0 guideone/ lint errors (4 ESLint custom rules enforce)
+- 17 research docs + 7 marketing docs + GTM_MASTER_PLAN
+- Production LIVE: https://guideone.pages.dev
+- Guideline assets: 209/665 manifests + 1,088 PDFs
+  (KR batch background fetch ongoing via --missing-only flag)
+- Naming: Chamie leading (84/100), final decision pending Darren
+
+
+## 이전 라운드 (sub-104)
+
 
 ### 2026-05-01 — Round 19: PubMed Impact Factor 필터/정렬
 - ui/molecules/PubMedList.tsx — 신규 props: `serverSort` (PubMed 서버측
