@@ -9,6 +9,40 @@ maintained by: progress-keeper (manual updates 환영)
 
 ## 최근 라운드 요약
 
+### 2026-05-10 — Round 114: 회진 모드 implementation (HM04)
+- mobile-dev agent 가 design (1691 lines) + research (860 lines)
+  바탕으로 implement. 27 새 파일 / 4609 lines / 121 새 tests.
+- `mobile/src/features/rounds/`: types.ts, aliasGuard.ts, lifecycle.ts,
+  store.ts, diagnosisGuidelineMap.ts (5 files) + 4 test files (868
+  lines).
+- `mobile/src/ui/atoms/`: PatientAlias, RoundsEntryButton,
+  RoundsModeBadge (3 atoms).
+- `mobile/src/ui/molecules/`: PatientCard, PhraseChips,
+  QuickGuidelineLookup, RoundsCheckList, VoiceMemo (5 molecules).
+- `mobile/src/ui/organisms/`: PhiWarningBanner, RoundsSessionHeader,
+  SessionSummaryCard (3 organisms — StatsCard P1 deferred).
+- `mobile/app/rounds/`: _layout, start, index, patient/[id], end (5
+  routes — stats Round 115 로 연기).
+- `mobile/app/(tabs)/index.tsx`: 홈에 RoundsEntryButton + active
+  session badge 통합.
+- 검증: 2129/2129 jest passing (regression 0), TypeScript strict 0
+  error, F350 ESLint 0 error, F250 grep 통과 (action verb 0건; 발견
+  된 매칭은 모두 가드 룰 자체 주석 또는 noun form).
+- Key design decisions:
+  1. PHI alias guard — 한국 top 30 성씨 + word boundary lookahead.
+     False positive 회피 (예: "박철수" reject, "박 #pneumonia" allow).
+  2. Lifecycle 90분 soft expire / 30일 hard purge (PIPA 23조).
+  3. Copyright — QuickGuidelineLookup 메타 + 딥링크만, 본문 0 byte.
+  4. F250 — phrase chips 18개 noun-form 사전 등록.
+  5. Native — expo-haptics (체크박스/세션 종료), expo-web-browser
+     (학회 사이트 in-app), AsyncStorage persist.
+- Deferred (Round 115):
+  • Voice memo full impl (Whisper-ko backend 의존)
+  • Bottom-sheet QuickGuidelineLookup (gorhom 의존)
+  • Stats screen (P1)
+  • Mode-switcher organism (홈 통합만 ship)
+- 다음 round (verify): code-reviewer + security-auditor 병렬 audit.
+
 ### 2026-05-10 — Round 113: 회진 모드 (Rounds Mode) 설계
 - 사용자 요청: "회진 모드도 없어졌으니 그것도 설계 부탁".
 - 현재 상태: ROUNDS_PNEUMONIA / ROUNDS_HEART_FAILURE 등 5개 template

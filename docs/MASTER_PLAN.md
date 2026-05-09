@@ -68,9 +68,11 @@
 | 110/110b/110c | 2026-05-09/10 | infra | ✅ shipped | Production deploy 복구 (Metro watchFolders + wrangler ASCII), Vercel 정리 |
 | 111 | 2026-05-10 | backend | ✅ infra ready | GCP Cloud Run 워크플로우 + WIF + 사용자 가이드 |
 | 112 | 2026-05-10 | mobile | ✅ infra ready | EAS Build app.json + eas.json + workflow + store metadata 초안 |
-| 113a | 2026-05-10 | rounds-mode research | ✅ shipped | `ROUNDS_MODE_RESEARCH.md` 860 lines — 한국 회진 도구 / 글로벌 앱 / UX 패턴 / 데이터 모델 / 페르소나 5명 / F250 가드 |
-| 113b | 2026-05-10 | rounds-mode design | 🔵 in progress | `ROUNDS_MODE_DESIGN.md` (ui-ux-designer agent) |
-| (next) | TBD | mobile-dev | 🟡 pending | 회진 모드 implement (design 끝난 뒤) |
+| 113a | 2026-05-10 | rounds-mode research | ✅ shipped | `ROUNDS_MODE_RESEARCH.md` 860 lines |
+| 113b | 2026-05-10 | rounds-mode design | ✅ shipped | `ROUNDS_MODE_DESIGN.md` 1691 lines, 8 화면 + 17 컴포넌트 spec |
+| 114 | 2026-05-10 | rounds-mode implement | ✅ shipped | 27 새 파일, 4609 lines, 121 새 tests, 2129/2129 passing, F250 grep ✓ |
+| (current) | 2026-05-10 | rounds-mode audit | 🔵 in progress | code-reviewer + security-auditor (Rule A 병렬) |
+| (next) | 2026-05-10+ | rounds-mode polish | 🟡 pending | Round 115 — Voice memo (Whisper backend), bottom-sheet (gorhom), stats screen, mode-switcher organism |
 
 ### Round 113a 핵심 결정 (research)
 
@@ -184,8 +186,9 @@ GuideOne 의 mode system 은 **2-차원 직교 (orthogonal)**:
 ## 📋 Living TODO (Phase 0 + Phase 1)
 
 ### 🔥 P0 — 지금 차단 항목
-- [x] 회진 모드 design (Round 113, agent 진행 중)
-- [ ] 회진 모드 implement (Round 114, design 끝나면)
+- [x] 회진 모드 design (Round 113) — 산출 2551 lines
+- [x] 회진 모드 implement (Round 114) — 27 파일, 121 tests
+- [ ] 회진 모드 audit (code-reviewer + security-auditor 진행 중)
 - [ ] Backend 첫 deploy (사용자 GCP 셋업 후)
 - [ ] Mobile 첫 native build (사용자 Apple/Google 가입 후)
 
