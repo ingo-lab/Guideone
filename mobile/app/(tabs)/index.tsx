@@ -337,9 +337,11 @@ export default function HomeScreen() {
               </View>
               <RoundsEntryButton
                 activeSession={activeRoundsSession}
-                onStartNew={() => router.push('/rounds/start' as never)}
+                /* Round 138: navigate() 사용 — push() 가 (tabs) group 컨텍스트에서
+                   rounds/* 절대 path 매칭 실패하는 경우 회피. typedRoutes 와도 호환. */
+                onStartNew={() => router.navigate('/rounds/start')}
                 onResume={(sessionId) =>
-                  router.push({ pathname: '/rounds/index', params: { sessionId } } as never)
+                  router.navigate({ pathname: '/rounds', params: { sessionId } })
                 }
               />
             </View>

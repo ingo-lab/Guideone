@@ -101,7 +101,7 @@ export default function RoundsEndScreen() {
 
   function handleContinue() {
     router.replace({
-      pathname: '/rounds/index',
+      pathname: '/rounds',
       params: { sessionId: sessionId ?? '' },
     } as never);
   }
@@ -144,7 +144,7 @@ export default function RoundsEndScreen() {
     setUndoVisible(false);
     setConfirmed(false);
     router.replace({
-      pathname: '/rounds/index',
+      pathname: '/rounds',
       params: { sessionId: sessionId ?? '' },
     } as never);
   }
