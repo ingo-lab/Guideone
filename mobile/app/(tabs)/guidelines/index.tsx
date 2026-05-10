@@ -4,8 +4,10 @@ import {
   Activity,
   AlertCircle,
   Archive,
+  BookOpen,
   Calculator,
   ExternalLink,
+  GraduationCap,
   HeartPulse,
   Pill,
   ShieldCheck,
@@ -18,6 +20,16 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { type GuidelineIndexEntry } from '@/lib/api';
 import { BUNDLED_GUIDELINES_COUNT } from '@/data/bundledGuidelines';
+import {
+  BUNDLED_INSURANCE,
+  filterInsurance,
+  groupInsuranceByCategory,
+  type BundledInsuranceCard,
+} from '@/data/bundledInsurance';
+import { ALL_MOCK_CASES, type MockCase } from '@/data/mockCases';
+import { ALL_TEXTBOOK_CHAPTERS, TEXTBOOKS, type TextbookChapter } from '@/data/textbookIndex';
+import { ALL_SCORE_DEFS } from '@/features/score/registry';
+import { DOSING_REGISTRY, searchDrugs, type DrugEntry } from '@/features/dosing/registry';
 import { t as i18n } from '@/i18n/strings';
 import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { useUnifiedSearch } from '@/lib/queries/useUnifiedSearch';
@@ -93,11 +105,6 @@ const COPY = {
     licenseBody:
       '본 카탈로그는 가이드라인의 메타데이터와 학회 공식 URL 만 표시. 본문은 학회 사이트에서 직접 열람 (spec §1.1 link-only).',
     disclaimer: '교육·참고용 · 진료 판단은 의료진의 책임입니다',
-    // Type filter stubs
-    scoresComingSoon: '점수 계산기 목록은 준비 중입니다 (Round 117)',
-    insuranceComingSoon: '보험 목록은 준비 중입니다 (Round 117)',
-    drugsComingSoon: '약물 참고 목록은 준비 중입니다 (Round 117)',
-    learningComingSoon: '학습 콘텐츠는 준비 중입니다 (Round 117)',
   },
   en: {
     eyebrow: 'Guidelines',
@@ -119,30 +126,366 @@ const COPY = {
     licenseBody:
       'This catalog shows only metadata and the society URL. Read the full text on the society site (spec §1.1 link-only).',
     disclaimer: 'Educational reference · clinical judgment remains with the clinician',
-    scoresComingSoon: 'Score calculators coming soon (Round 117)',
-    insuranceComingSoon: 'Insurance list coming soon (Round 117)',
-    drugsComingSoon: 'Drug reference coming soon (Round 117)',
-    learningComingSoon: 'Learning content coming soon (Round 117)',
   },
 } as const;
 
-// ── Stub screen for non-guideline content types ────────────────────────────────
+// ── Non-guideline type list views (Round 134) ─────────────────────────────────
 
-interface StubViewProps {
-  icon: React.ReactNode;
-  message: string;
-}
-
-function StubView({ icon, message }: StubViewProps) {
+// Shared empty-state component used by all 4 type views
+function TypeEmptyState({ message }: { message: string }) {
   return (
     <View className="items-center pt-16 px-8">
-      <View className="w-14 h-14 rounded-2xl bg-bg-secondary items-center justify-center mb-4">
-        {icon}
-      </View>
       <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm text-center leading-5">
         {message}
       </Text>
-      {/* TODO Round 117: replace with real list views — /scores, /(tabs)/insurance, /(tabs)/drugs, /(tabs)/learn */}
+    </View>
+  );
+}
+
+// ── ScoresTypeView ─────────────────────────────────────────────────────────────
+function ScoresTypeView({ query, router: nav }: { query: string; router: ReturnType<typeof useRouter> }) {
+  const filtered = useMemo(() => {
+    if (!query.trim()) return ALL_SCORE_DEFS;
+    const q = query.toLowerCase().trim();
+    return ALL_SCORE_DEFS.filter(
+      (s) =>
+        s.nameKo.toLowerCase().includes(q) ||
+        s.nameEn.toLowerCase().includes(q) ||
+        s.categoryKo.toLowerCase().includes(q) ||
+        s.category.toLowerCase().includes(q),
+    );
+  }, [query]);
+
+  // Group by categoryKo
+  const grouped = useMemo(() => {
+    const map = new Map<string, typeof ALL_SCORE_DEFS>();
+    for (const s of filtered) {
+      if (!map.has(s.categoryKo)) map.set(s.categoryKo, []);
+      map.get(s.categoryKo)!.push(s);
+    }
+    return [...map.entries()].sort(([a], [b]) => a.localeCompare(b, 'ko'));
+  }, [filtered]);
+
+  if (filtered.length === 0) {
+    return <TypeEmptyState message={`"${query}" 와 일치하는 점수 계산기가 없습니다.`} />;
+  }
+
+  return (
+    <View className="px-5 mt-3">
+      {grouped.map(([cat, items]) => (
+        <View key={cat} className="mb-5">
+          <View className="flex-row items-center mb-2">
+            <Eyebrow color="#B45309" className="mb-0">{cat}</Eyebrow>
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs ml-2 tabular-nums">
+              {items.length}개
+            </Text>
+          </View>
+          <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+            {items.map((score, idx) => (
+              <Pressable
+                key={score.code}
+                onPress={() => nav.push(`/scores/${score.code}` as Parameters<typeof nav.push>[0])}
+                accessibilityRole="button"
+                accessibilityLabel={`${score.nameKo} 점수 계산기`}
+                className={`px-4 py-3 flex-row items-center active:bg-bg-secondary ${
+                  idx < items.length - 1 ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''
+                }`}
+              >
+                <View className="w-8 h-8 rounded-lg bg-amber-100 items-center justify-center mr-3">
+                  <Calculator size={16} color="#B45309" strokeWidth={2.2} />
+                </View>
+                <View className="flex-1">
+                  <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-semibold">
+                    {score.nameKo}
+                  </Text>
+                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-0.5">
+                    {score.nameEn}
+                  </Text>
+                </View>
+                <Text className="text-fg-tertiary text-xs">›</Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+// ── InsuranceTypeView ──────────────────────────────────────────────────────────
+function InsuranceTypeView({ query, router: nav }: { query: string; router: ReturnType<typeof useRouter> }) {
+  const filtered = useMemo(() => filterInsurance(query), [query]);
+  const grouped = useMemo(() => groupInsuranceByCategory(filtered), [filtered]);
+
+  if (filtered.length === 0) {
+    return <TypeEmptyState message={`"${query}" 와 일치하는 보험 항목이 없습니다.`} />;
+  }
+
+  return (
+    <View className="px-5 mt-3">
+      {grouped.map(({ category, items }) => (
+        <View key={category} className="mb-5">
+          <View className="flex-row items-center mb-2">
+            <Eyebrow color="#059669" className="mb-0">{category}</Eyebrow>
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs ml-2 tabular-nums">
+              {items.length}개
+            </Text>
+          </View>
+          <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+            {items.map((card: BundledInsuranceCard, idx: number) => {
+              const isCovered = card.coverage_class === '급여';
+              return (
+                <Pressable
+                  key={card.id}
+                  onPress={() =>
+                    nav.push(`/(tabs)/insurance/${card.id}` as Parameters<typeof nav.push>[0])
+                  }
+                  accessibilityRole="button"
+                  accessibilityLabel={`${card.name_ko} 보험 정보`}
+                  className={`px-4 py-3 flex-row items-center active:bg-bg-secondary ${
+                    idx < items.length - 1 ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''
+                  }`}
+                >
+                  <View className="w-8 h-8 rounded-lg bg-emerald-100 items-center justify-center mr-3">
+                    <Pill size={16} color="#059669" strokeWidth={2.2} />
+                  </View>
+                  <View className="flex-1">
+                    <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-semibold">
+                      {card.name_ko}
+                    </Text>
+                    {card.name_en ? (
+                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-0.5">
+                        {card.name_en}
+                      </Text>
+                    ) : null}
+                  </View>
+                  <View
+                    className={`px-2 py-0.5 rounded-md mr-2 ${
+                      isCovered ? 'bg-emerald-50 border border-emerald-200' : 'bg-red-50 border border-red-200'
+                    }`}
+                  >
+                    <Text
+                      className={`text-2xs font-bold ${isCovered ? 'text-emerald-700' : 'text-red-700'}`}
+                    >
+                      {card.coverage_class}
+                    </Text>
+                  </View>
+                  <Text className="text-fg-tertiary text-xs">›</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+// ── DrugsTypeView ──────────────────────────────────────────────────────────────
+function DrugsTypeView({ query, router: nav }: { query: string; router: ReturnType<typeof useRouter> }) {
+  const filtered = useMemo(() => searchDrugs(query), [query]);
+
+  // Group by drugClass
+  const grouped = useMemo(() => {
+    const map = new Map<string, DrugEntry[]>();
+    for (const d of filtered) {
+      if (!map.has(d.drugClass)) map.set(d.drugClass, []);
+      map.get(d.drugClass)!.push(d);
+    }
+    return [...map.entries()].sort(([a], [b]) => a.localeCompare(b, 'ko'));
+  }, [filtered]);
+
+  if (filtered.length === 0) {
+    return <TypeEmptyState message={`"${query}" 와 일치하는 약물이 없습니다.`} />;
+  }
+
+  return (
+    <View className="px-5 mt-3">
+      {grouped.map(([drugClass, items]) => (
+        <View key={drugClass} className="mb-5">
+          <View className="flex-row items-center mb-2">
+            <Eyebrow color="#7C3AED" className="mb-0">{drugClass}</Eyebrow>
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs ml-2 tabular-nums">
+              {items.length}개
+            </Text>
+          </View>
+          <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+            {items.map((drug: DrugEntry, idx: number) => (
+              <Pressable
+                key={drug.id}
+                onPress={() =>
+                  nav.push(`/calc/dosing?drug=${drug.id}` as Parameters<typeof nav.push>[0])
+                }
+                accessibilityRole="button"
+                accessibilityLabel={`${drug.nameKo} 약물 참고 정보`}
+                className={`px-4 py-3 flex-row items-center active:bg-bg-secondary ${
+                  idx < items.length - 1 ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''
+                }`}
+              >
+                <View className="w-8 h-8 rounded-lg bg-violet-100 items-center justify-center mr-3">
+                  <Pill size={16} color="#7C3AED" strokeWidth={2.2} />
+                </View>
+                <View className="flex-1">
+                  <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-semibold">
+                    {drug.nameKo}
+                  </Text>
+                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-0.5">
+                    {drug.nameEn}
+                  </Text>
+                </View>
+                {drug.indications[0] ? (
+                  <View className="bg-violet-50 border border-violet-200 rounded-md px-2 py-0.5 mr-2 max-w-[100px]">
+                    <Text className="text-violet-700 text-2xs font-bold" numberOfLines={1}>
+                      {drug.indications[0]}
+                    </Text>
+                  </View>
+                ) : null}
+                <Text className="text-fg-tertiary text-xs">›</Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+// ── LearningTypeView ───────────────────────────────────────────────────────────
+function LearningTypeView({ query, router: nav }: { query: string; router: ReturnType<typeof useRouter> }) {
+  const filteredCases = useMemo(() => {
+    if (!query.trim()) return ALL_MOCK_CASES;
+    const q = query.toLowerCase().trim();
+    return ALL_MOCK_CASES.filter(
+      (c: MockCase) =>
+        c.titleKo.toLowerCase().includes(q) ||
+        c.titleEn.toLowerCase().includes(q) ||
+        c.specialty.toLowerCase().includes(q) ||
+        c.presentation.chiefComplaint.toLowerCase().includes(q),
+    );
+  }, [query]);
+
+  const filteredChapters = useMemo(() => {
+    if (!query.trim()) return ALL_TEXTBOOK_CHAPTERS;
+    const q = query.toLowerCase().trim();
+    return ALL_TEXTBOOK_CHAPTERS.filter(
+      (ch: TextbookChapter) =>
+        ch.titleKo.toLowerCase().includes(q) ||
+        ch.titleEn.toLowerCase().includes(q) ||
+        ch.topics.some((t) => t.toLowerCase().includes(q)),
+    );
+  }, [query]);
+
+  const hasAny = filteredCases.length > 0 || filteredChapters.length > 0;
+
+  if (!hasAny) {
+    return <TypeEmptyState message={`"${query}" 와 일치하는 학습 콘텐츠가 없습니다.`} />;
+  }
+
+  return (
+    <View className="px-5 mt-3">
+      {/* Mock cases section */}
+      {filteredCases.length > 0 ? (
+        <View className="mb-5">
+          <View className="flex-row items-center mb-2">
+            <GraduationCap size={12} color="#0F7575" strokeWidth={2.4} />
+            <Eyebrow color="#0B5C5C" className="mb-0 ml-1.5">
+              모의 환자 케이스
+            </Eyebrow>
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs ml-2 tabular-nums">
+              {filteredCases.length}건
+            </Text>
+          </View>
+          <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+            {filteredCases.map((c: MockCase, idx: number) => (
+              <Pressable
+                key={c.id}
+                onPress={() =>
+                  nav.push(`/learn/case/${c.id}` as Parameters<typeof nav.push>[0])
+                }
+                accessibilityRole="button"
+                accessibilityLabel={`${c.titleKo} 학습 케이스`}
+                className={`px-4 py-3 flex-row items-center active:bg-bg-secondary ${
+                  idx < filteredCases.length - 1
+                    ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary'
+                    : ''
+                }`}
+              >
+                <View className="w-8 h-8 rounded-lg bg-teal-100 items-center justify-center mr-3">
+                  <GraduationCap size={16} color="#0F7575" strokeWidth={2.2} />
+                </View>
+                <View className="flex-1">
+                  <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-semibold">
+                    {c.titleKo}
+                  </Text>
+                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-0.5" numberOfLines={1}>
+                    {c.presentation.chiefComplaint}
+                  </Text>
+                </View>
+                <View className="bg-teal-50 border border-teal-200 rounded-md px-2 py-0.5 mr-2">
+                  <Text className="text-teal-700 text-2xs font-bold">{c.difficulty}</Text>
+                </View>
+                <Text className="text-fg-tertiary text-xs">›</Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+      ) : null}
+
+      {/* Textbook chapters section */}
+      {filteredChapters.length > 0 ? (
+        <View className="mb-5">
+          <View className="flex-row items-center mb-2">
+            <BookOpen size={12} color="#0F7575" strokeWidth={2.4} />
+            <Eyebrow color="#0B5C5C" className="mb-0 ml-1.5">
+              교과서 챕터
+            </Eyebrow>
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs ml-2 tabular-nums">
+              {filteredChapters.length}건
+            </Text>
+          </View>
+          <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+            {filteredChapters.map((ch: TextbookChapter, idx: number) => {
+              const book = TEXTBOOKS.find((tb) => tb.id === ch.textbookId);
+              return (
+                <Pressable
+                  key={`${ch.textbookId}-${ch.chapterNumber}`}
+                  onPress={() =>
+                    nav.push(
+                      `/learn/textbook?chapter=${ch.textbookId}_${ch.chapterNumber}` as Parameters<typeof nav.push>[0],
+                    )
+                  }
+                  accessibilityRole="button"
+                  accessibilityLabel={`${ch.titleKo} 교과서 챕터`}
+                  className={`px-4 py-3 flex-row items-center active:bg-bg-secondary ${
+                    idx < filteredChapters.length - 1
+                      ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary'
+                      : ''
+                  }`}
+                >
+                  <View className="w-8 h-8 rounded-lg bg-teal-100 items-center justify-center mr-3">
+                    <BookOpen size={16} color="#0F7575" strokeWidth={2.2} />
+                  </View>
+                  <View className="flex-1">
+                    <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-semibold">
+                      {ch.titleKo}
+                    </Text>
+                    {book ? (
+                      <Text
+                        className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-0.5"
+                        numberOfLines={1}
+                      >
+                        {book.titleKo} Ch.{ch.chapterNumber}
+                        {ch.pageRange ? ` · ${ch.pageRange}` : ''}
+                      </Text>
+                    ) : null}
+                  </View>
+                  <Text className="text-fg-tertiary text-xs">›</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -474,30 +817,15 @@ export default function GuidelinesTab() {
             </View>
           ) : null}
 
-          {/* ── Non-guideline stubs — Round 117+ will replace with real lists ── */}
+          {/* ── Non-guideline type lists (Round 134) ── */}
           {activeType === '점수' ? (
-            <StubView
-              icon={<Calculator size={28} color="#B45309" strokeWidth={2} />}
-              message={t.scoresComingSoon}
-            />
+            <ScoresTypeView query={query} router={router} />
           ) : activeType === '보험' ? (
-            // TODO Round 117: route to /(tabs)/insurance/[code]
-            <StubView
-              icon={<Pill size={28} color="#059669" strokeWidth={2} />}
-              message={t.insuranceComingSoon}
-            />
+            <InsuranceTypeView query={query} router={router} />
           ) : activeType === '약물' ? (
-            // TODO Round 117: route to /(tabs)/drugs
-            <StubView
-              icon={<Pill size={28} color="#7C3AED" strokeWidth={2} />}
-              message={t.drugsComingSoon}
-            />
+            <DrugsTypeView query={query} router={router} />
           ) : activeType === '학습' ? (
-            // TODO Round 117: route to /(tabs)/learn
-            <StubView
-              icon={<Activity size={28} color="#0B5C5C" strokeWidth={2} />}
-              message={t.learningComingSoon}
-            />
+            <LearningTypeView query={query} router={router} />
           ) : null}
 
           {/* ── Guideline catalog (전체 or 가이드라인 type) ── */}
