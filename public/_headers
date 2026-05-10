@@ -34,3 +34,36 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Round 138 — pretty URLs (e.g. /rounds/start, /(tabs)/profile) which Cloudflare
+# auto-strips .html from. _headers 의 /*.html 패턴이 이들 안 잡으므로 별도 규칙
+# 필요. 모든 non-static route 는 no-cache + revalidate 로 캐시 race 방지.
+/rounds/*
+  Cache-Control: no-cache, must-revalidate
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+
+/(tabs)/*
+  Cache-Control: no-cache, must-revalidate
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+
+/profile/*
+  Cache-Control: no-cache, must-revalidate
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+
+/learn/*
+  Cache-Control: no-cache, must-revalidate
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+
+/calc/*
+  Cache-Control: no-cache, must-revalidate
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+
+/scores/*
+  Cache-Control: no-cache, must-revalidate
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
