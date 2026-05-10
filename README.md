@@ -1,25 +1,99 @@
-# GuideOne
+# GuideOne · 한국 의료진을 위한 임상 참고 + 학습 앱
 
-> 한국·글로벌 학회 임상 가이드라인을 통합 substrate 로, 의대생·임상의·연구자가 segment 별 view 로 사용하는 모바일 앱.
-
-🩺 학회 가이드라인 + 한국 보험·급여 layer + 임상 노하우 — 한 화면에서.
-
-[![phase](https://img.shields.io/badge/phase-0%20demo-10B981)](docs/01_ATELIER_PLAN.md)
+[![phase](https://img.shields.io/badge/phase-0%20demo%20live-10B981)](docs/PHASE_1_LAUNCH.md)
+[![tests](https://img.shields.io/badge/tests-3%2C927%20passing-10B981)](docs/CHANGELOG.md)
+[![typescript](https://img.shields.io/badge/TypeScript-strict%200%20errors-3178c6)](mobile/tsconfig.json)
 [![web](https://img.shields.io/badge/web-Expo%20SDK%2054-0F7575)](mobile/)
 [![api](https://img.shields.io/badge/api-FastAPI-0F7575)](backend/)
 
+> **한 줄로**: 한국 임상진료지침 인덱스 + 점수 계산기 + 약물 참고 + 의국별 프로토콜 + AI 학습 모듈 — 의대생·인턴·전공의·펠로우·교수·연구자용 모바일 앱.
+
 ---
 
-## 🚀 라이브 데모
+## 🎯 What it is
+
+- **Reference layer** — 665 가이드라인 인덱스 (한국 학회 + 글로벌) + 138 보험·EDI 코드 + 27 점수 계산기, 모두 deep link / 자기부담률 / DUR 경고 포함.
+- **Learning layer** — 27 가상 케이스 × 9 역할(R1-펠로우) × 24 분과, 175 챕터 textbook index, MCQ 생성, 임상 추론 튜터.
+- **Workflow layer** — 45 대학병원 의국별 프로토콜 + Rounds Mode + 환자 메모(PHI 가드 + 30일 hard purge) + 의뢰서 템플릿.
+
+저작권 안전(본문 0 byte 저장 · deep link only) · SaMD 회피(F250 액션 동사 컴파일 거부) · PIPA 준수.
+
+---
+
+## 📱 Try it now
 
 | | URL | 비고 |
 |---|---|---|
-| **Web app** (모바일·데스크톱) | https://guideone.pages.dev | Cloudflare Pages, 폰 브라우저에서도 그대로 |
-| **Backend API** | _Render 배포 예정 — `https://guideone-api.onrender.com`_ | `/api/v1/health` 헬스체크 |
+| **Web app (live demo)** | https://guideone.pages.dev | Cloudflare Pages, 폰 브라우저 그대로 |
+| **Backend API** | _Phase 1 진입 시 활성_ | 현재 in-memory 데모 모드 |
+| **iOS / Android** | _Phase 1 베타 시점에 안내_ | EAS Build 코드 준비 완료 |
 | **Repo** | https://github.com/ingo-lab/Guideone | private |
 
-> Phase 0 단계 — Cloudflare Pages 자동 배포 중 (GitHub Actions). Backend 는 Render 셋업 후 활성.
-> 자세한 deploy 절차: [`docs/DEPLOY.md`](./docs/DEPLOY.md)
+> Phase 0 = "데모 모드". 모바일 앱은 라이브, 백엔드는 코드 준비 완료 + 결제·셋업 대기 중. 자세한 진입 절차: [`docs/PHASE_1_LAUNCH.md`](./docs/PHASE_1_LAUNCH.md)
+
+---
+
+## 🏗️ Status
+
+| Component | Status | Notes |
+|---|---|---|
+| Mobile UI (3,703 tests) | ✅ Phase 0 live | Cloudflare Pages 자동 배포 |
+| Backend API (224 tests) | 🔄 코드 준비 완료 | GCP 결제 등록만 하면 30분 안에 라이브 |
+| Supabase DB (003 + 004 마이그레이션) | 🔄 SQL 작성됨 | SQL Editor 붙여넣기 5분 |
+| App Store / Play Store | ⏳ Phase 1 (베타 출시 후) | EAS profile 준비 완료 |
+| Compliance (F120/F250/F350) | ✅ 자동 enforce | ESLint + 컴파일 단계 거부 |
+
+---
+
+## 📊 By the numbers
+
+- **21 라운드** (R116 → R135) shipped, 78+ test suites green
+- **3,927 tests** (mobile 3,703 + backend 224) all passing
+- **TypeScript strict** 0 errors (12 라운드 연속)
+- **665 가이드라인** + **138 보험·EDI** + **27 케이스** + **175 챕터** + **141 페르소나**
+- **24 분과** + **9 역할 모드** (M3 본과3 → 펠로우)
+- **45 대학병원** + **4 hospital modes** (univ / general / district / military)
+- **F120/F250/F350** 컴플라이언스 자동 검증 (ESLint 4 룰 + 141 ban-word 테스트)
+
+---
+
+## 🚀 Phase 로드맵
+
+### Phase 0 (현재) — 데모 모드 ✅
+
+- 모바일 web/iOS/Android 코드베이스 (Expo Router)
+- Cloudflare Pages 자동 배포 (push to main → 5분 후 라이브)
+- Local SQLite + secureStorage (디바이스 로컬, 오프라인 작동)
+- Backend in-memory mode (재시작 시 휘발, demo 용)
+- 30+ 화면, 모든 컴플라이언스 가드 active
+
+### Phase 1 — 베타 (사용자 액션 대기 중)
+
+**예상 시점**: 사용자가 인프라 셋업 + 결제 등록 완료 시점부터 **1-2일 안에 라이브** (Play Store 베타 포함 시 1-2주).
+
+**필요한 사용자 액션** (~2시간 + 결제):
+
+1. Apple Developer 가입 ($99/년) — Phase 1.5 (베타 안정화 후)
+2. Google Play Console ($25 1회) — Phase 1
+3. GCP 프로젝트 + 결제 등록 — Cloud Run 무료 한도 안 (월 200만 req)
+4. Supabase 프로젝트 (무료 tier) — RLS-enabled
+5. Anthropic API key ($5 prepaid 가능)
+
+**자동 활성화되는 것**:
+
+- Cloud Run 자동 배포 (`bash scripts/setup-gcp.sh` 30분, push 시 5분 안에 재배포)
+- Supabase 마이그레이션 (SQL Editor 에 002 + 003 + 004 붙여넣기 5분)
+- EAS Build → Play Internal Testing (`bash scripts/setup-eas-android.sh`)
+- 모바일 → Backend 자동 연결 (`EXPO_PUBLIC_API_URL` env var)
+
+자세한 절차: [`docs/PHASE_1_LAUNCH.md`](./docs/PHASE_1_LAUNCH.md)
+
+### Phase 2 — 공개 (Phase 1 1-3개월 후)
+
+- App Store + Play Production
+- 푸시 알림 (Expo Push)
+- KakaoTalk i Open Builder 봇
+- 카드 reviewer 사인오프 워크플로우 (의학 검수)
 
 ---
 
@@ -31,187 +105,146 @@
 git clone https://github.com/ingo-lab/Guideone.git
 cd Guideone
 
-# Backend (한 터미널)
-cd backend && python3 -m venv .venv && source .venv/bin/activate
+# 1. Backend (한 터미널, in-memory mode)
+cd backend
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-uvicorn main:app --port 8000
+uvicorn main:app --reload --port 8000
 
-# Mobile web (다른 터미널)
+# 2. Mobile (다른 터미널)
 cd mobile && npm install
-npx expo start --web
+npm start              # web/iOS/Android picker
+
+# 3. Web 랜딩 (선택, 다른 터미널)
+cd web && npm install
+npm run dev
 ```
 
-브라우저 자동으로 `http://localhost:8081` 열림. 좌상단 **"Backend OK"** 초록 dot 이 살아있는 증거.
+브라우저 자동으로 `http://localhost:8081` 열림. 좌상단 **"Backend OK"** 초록 dot = backend 연결 OK.
 
-iOS Simulator 또는 Expo Go (폰) 사용:
+iOS Simulator 또는 Expo Go (폰):
+
 ```bash
 cd mobile && npx expo start
-# 터미널의 QR 을 폰에서 Expo Go 앱으로 스캔
+# QR 을 폰의 Expo Go 앱으로 스캔
 ```
 
 ---
 
-## 📱 무엇이 작동하는가 (Phase 0)
-
-| Feature | 상태 | 화면 |
-|---|---|---|
-| **Home** Toss-style + 시간대 인지 인사 + Backend health pill | ✅ live | `/(tabs)` |
-| **둘러보기** 가치 제안 + 기술 스택 | ✅ live | `/(tabs)/explore` |
-| **내 정보** 8 settings rows + 언어/테마 진짜 토글 + Auth mock | ✅ live | `/(tabs)/profile` |
-| **Search** minisearch + 한국 의학 동의어 25 cluster | ✅ live | `/search` |
-| **Card detail** 6 section dispatcher (criteria_list / algorithm / decision_tree / drug_list / warning_list / note) | ✅ live | `/cards/[id]` |
-| **Insurance detail** EDI/KDC + 자기부담률 표 + DUR 경고 + 갱신 90/180일 경고 | ✅ live | `/insurance/[code]` |
-| **Score 계산기** 3개 활성 (Wells DVT · qSOFA · CURB-65) + generic UI | ✅ live | `/scores`, `/scores/[code]` |
-| **Bookmark** 영속 (zustand + AsyncStorage) | ✅ live | `/bookmarks` |
-| **Auth** mock (카카오/Apple/이메일 — DemoUser 즉시 로그인) | ✅ live | `/auth` |
-| **Legal** privacy / terms / disclaimer 본문 | ✅ live | `/legal/[type]` |
-| **Data export** PIPA 폼 stub | ✅ live | `/data-export` |
-| Onboarding (면책 + segment 첫 진입) | ⏳ 시험 후 | — |
-| Real Auth (Supabase) | ⏳ 시험 후 | — |
-| Anki export · 카카오 봇 · 푸시 알림 | ⏳ Phase 1+ | — |
-
-**End-to-end 닫힌 루프**: Home → "어제 보던 STEMI 카드" → 알고리즘 4 step → 약 보험 코드 chip → 보험 detail (자기부담률 표 + DUR 경고). 모두 Backend `/api/v1/*` 진짜 응답.
-
----
-
-## 🏗 아키텍처
-
-```
-┌──────────────────────────────────────────┐
-│  Mobile (Expo SDK 54 · TypeScript strict)│
-│  ┌──────────────────────────────────┐    │
-│  │ app/                             │    │
-│  │  ├─ (tabs)/  home·explore·profile│    │
-│  │  ├─ cards/[id]                   │    │
-│  │  ├─ insurance/[code]             │    │
-│  │  ├─ scores/index · [code]        │    │
-│  │  ├─ search · auth · legal · …    │    │
-│  │ src/                             │    │
-│  │  ├─ stores/  zustand + persist   │    │
-│  │  ├─ data/db/ Drizzle SQLite      │    │
-│  │  ├─ features/                    │    │
-│  │  │   ├─ search/  minisearch+동의어│   │
-│  │  │   └─ score/   ScoreDef registry│   │
-│  │  ├─ lib/api.ts   typed fetch     │    │
-│  │  ├─ i18n/        ko/en JSON      │    │
-│  │  └─ theme/       tailwind tokens │    │
-│  └──────────────────────────────────┘    │
-│         │                                 │
-│         │ fetch(EXPO_PUBLIC_API_URL)     │
-│         ▼                                 │
-│  ┌──────────────────────────────────┐    │
-│  │ Backend (FastAPI · Python 3.12) │    │
-│  │  /api/v1/health                  │    │
-│  │  /api/v1/cards · /cards/{id}    │    │
-│  │  /api/v1/insurance · /{code}    │    │
-│  │  /api/v1/guidelines/{id}        │    │
-│  └──────────────────────────────────┘    │
-│         │                                 │
-│         ▼                                 │
-│  content/samples/*.json (STEMI seed)      │
-└──────────────────────────────────────────┘
-
-시험 후 추가:
-- Supabase Postgres + pgvector  (검색 + auth + RLS)
-- Anthropic Claude  (가이드라인 카드 변환)
-- OpenAI text-embedding-3-large  (cross-lingual)
-- Kakao i Open Builder  (채널 봇 webhook)
-- Fly.io (백엔드) + EAS Build (모바일)
-```
-
-**디자인 톤**: Toss + 배민 — 밝은 light theme, generous spacing, conversational copy, accent emerald (Hero) + brand teal (trust). 자세한 내용 [docs/DESIGN.md](./docs/DESIGN.md).
-
----
-
-## 🧰 기술 스택
+## 🛠️ 기술 스택
 
 | 영역 | 선택 | 이유 |
 |---|---|---|
-| Mobile | Expo SDK 54 · React Native 0.81 · TS strict | 1코드 iOS/Android/Web. expo-router 파일기반. |
-| UI | NativeWind v4 · Lucide icons | Tailwind 토큰 시스템 |
-| State | Zustand · TanStack Query · React Hook Form + Zod | server cache 와 UI state 분리 |
-| Local storage | expo-sqlite + Drizzle · expo-secure-store · AsyncStorage | 오프라인 우선 |
-| Search | minisearch + Korean 의학 동의어 dict (25 cluster) | 시험 후 pgvector 로 swap, dict 자체는 자산 |
-| Backend | FastAPI 0.115 · uvicorn · Pydantic v2 | 의학 도메인 + ML 친화 |
-| Tests | Jest 29 + jest-expo + RTL | 12 unit tests green |
+| **Mobile** | Expo SDK 54 · React Native 0.81 · TypeScript strict | 1코드 iOS/Android/Web. expo-router 파일기반. |
+| **UI** | NativeWind v4 · Lucide icons · Pretendard/IBM Plex 폰트 | Tailwind 토큰 시스템, 한글 폰트 일관성 |
+| **State** | Zustand · TanStack Query · React Hook Form + Zod | server cache 와 UI state 분리 |
+| **Local storage** | expo-sqlite + Drizzle · expo-secure-store · AsyncStorage | 오프라인 우선 |
+| **Search** | minisearch + medical synonyms (76 cluster) | Phase 1 에서 pgvector 로 swap |
+| **Backend** | FastAPI 0.115 · Python 3.12 · Pydantic v2 | tri-mode DB (memory/sqlite/postgres) |
+| **Web Landing** | Next.js 16 App Router (정적 export) | SEO 최적화, `/landing/*` path |
+| **Hosting** | Cloudflare Pages (frontend) + Cloud Run Seoul (backend) + Supabase (DB) | 한국 사용자 5ms latency |
+| **Tests** | Jest 29 + jest-expo + RTL + pytest | 3,927 tests green |
 
 ---
 
-## 📂 디렉토리 구조
+## 📂 디렉터리 구조
 
 ```
 .
-├── README.md                    # 이 파일
-├── CLAUDE.md                    # 매 Claude 세션 자동 로드
-├── CONTRIBUTING.md              # branch · commit · PR 가이드
-├── features.json                # v1.0 features (acceptance criteria)
-├── wrangler.toml                # Cloudflare Pages 배포 설정
+├── README.md                       # 이 파일
+├── CLAUDE.md                       # Claude 세션 자동 로드
+├── CONTRIBUTING.md                 # branch · commit · PR 가이드
+├── features.json                   # v1.0 features (acceptance criteria)
+├── wrangler.toml                   # Cloudflare Pages 배포 설정
+├── mobile/                         # Expo SDK 54 + RN + NativeWind (앱 본체)
+│   ├── app/                        # expo-router 파일기반 라우팅 (30+ 화면)
+│   ├── src/                        # stores · features · hooks · ui atoms
+│   └── eas.json                    # EAS Build profiles (dev/preview/production)
+├── backend/                        # FastAPI + tri-mode DB
+│   ├── main.py                     # 50+ /api/v1 endpoints
+│   ├── migrations/                 # 002/003/004 SQL 파일
+│   └── tests/                      # pytest (224 tests)
+├── web/                            # Next.js 16 (마케팅 + 법무 페이지)
+├── content/
+│   ├── samples/                    # 665 가이드라인 + 138 보험 + 27 케이스
+│   ├── personas/library.json       # 141 페르소나 (Rule B)
+│   └── assets/                     # 200+ 가이드라인 manifest + asset
+├── policies/                       # privacy · terms · 의료 면책 (ko/en)
 ├── docs/
-│   ├── 00_ORIGINAL_BRIEF.md     # 원안
-│   ├── 01_ATELIER_PLAN.md       # 35명 팀 활성화 plan
-│   ├── PRD.md                   # Product Requirements
-│   ├── ARCHITECTURE.md          # 스택 + 데이터 모델 + API
-│   ├── DESIGN.md                # Toss-style 디자인 시스템 v1
-│   ├── DEPLOY.md                # 배포 가이드 (Cloudflare Pages + Render)
-│   └── plans/                   # 구현 plan + design 문서
-├── content/samples/             # STEMI 가이드라인 + 보험 카드 seed
-├── policies/                    # privacy · terms · 의료 면책
-├── mobile/                      # Expo SDK 54 + RN + NativeWind
-├── backend/                     # FastAPI + venv + Dockerfile
-└── scripts/setup.sh             # 사전 scaffold (이미 실행됨)
+│   ├── PHASE_1_LAUNCH.md           # 백엔드 연결 절차 (single-source)
+│   ├── ARCHITECTURE_DEPLOYMENT.md  # 모바일/웹/백엔드 어떻게 나뉘는지
+│   ├── DEPLOY_CLOUD_RUN.md         # Cloud Run 셋업 (~30분)
+│   ├── DEPLOY_DATABASE.md          # tri-mode DB + Supabase 마이그레이션
+│   ├── DEPLOY_GOOGLE_PLAY.md       # Play Console 등록 → Internal Testing
+│   ├── CHANGELOG.md                # R116-R135 라운드 기록
+│   ├── LEGAL.md                    # 저작권 · SaMD · PIPA 가드
+│   └── design-system/              # 디자인 토큰 source-of-truth
+└── scripts/
+    ├── setup-gcp.sh                # GCP Cloud Run 원클릭 셋업
+    ├── setup-eas-android.sh        # EAS Build + Play Internal
+    ├── build-cloudflare.sh         # Expo + Next.js 합쳐서 dist/
+    └── db-migrate.sh               # tri-mode 자동 감지 마이그레이션
 ```
 
 ---
 
-## 🤝 팀에서 함께 작업하기
+## 🔒 컴플라이언스 (반드시 준수)
+
+| 규칙 | 내용 | 강제 방식 |
+|---|---|---|
+| **F120** | 모든 임상 화면에 DisclaimerFooter sticky bottom | ESLint + Modals.jsx |
+| **F250** | 점수 계산기 = 점수만 출력 (`recommendationKo: never`) | TypeScript 컴파일 거부 |
+| **F350** | 액션 동사(권고/시행/처방) / 면책 / 인용 / quote 길이 | ESLint 4 룰 + 141 ban-word 테스트 |
+| **저작권** | 가이드라인 본문 0 byte 저장 (메타데이터 + deep link 만) | content/samples 스키마 |
+| **PHI guard** | 모바일↔백엔드 미러 (실명·주민번호 차단) | aliasGuard + AsyncStorage purge |
+| **PIPA §23** | 30일 hard purge (Rounds 세션 환자 메모) | 자동 cron + 사용자 onboarding 안내 |
+
+자세한 내용: [`docs/LEGAL.md`](./docs/LEGAL.md)
+
+---
+
+## 📚 Documentation
+
+| 주제 | 링크 |
+|---|---|
+| **Phase 1 진입 절차** (백엔드 연결) | [`docs/PHASE_1_LAUNCH.md`](./docs/PHASE_1_LAUNCH.md) |
+| 배포 아키텍처 (모바일/웹 분리) | [`docs/ARCHITECTURE_DEPLOYMENT.md`](./docs/ARCHITECTURE_DEPLOYMENT.md) |
+| Cloud Run 셋업 | [`docs/DEPLOY_CLOUD_RUN.md`](./docs/DEPLOY_CLOUD_RUN.md) |
+| Database (tri-mode) | [`docs/DEPLOY_DATABASE.md`](./docs/DEPLOY_DATABASE.md) |
+| Google Play 출시 | [`docs/DEPLOY_GOOGLE_PLAY.md`](./docs/DEPLOY_GOOGLE_PLAY.md) |
+| Round 기록 (R116-R135) | [`docs/CHANGELOG.md`](./docs/CHANGELOG.md) |
+| 법무·면책·SaMD 가드 | [`docs/LEGAL.md`](./docs/LEGAL.md) |
+| Atelier+ 35명 팀 | [`docs/01_ATELIER_PLAN.md`](./docs/01_ATELIER_PLAN.md) |
+| PRD / 아키텍처 / 디자인 | [`docs/PRD.md`](./docs/PRD.md) · [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) · [`docs/DESIGN.md`](./docs/DESIGN.md) |
+| 페르소나 라이브러리 (Rule B) | [`content/personas/library.json`](./content/personas/library.json) (141 entries) |
+
+---
+
+## 🤝 Contributing
 
 1. **클론 + 실행**: 위 "30초 안에 보기" 섹션 그대로
 2. **기여 정책**: [`CONTRIBUTING.md`](./CONTRIBUTING.md) — branch / commit / PR 규약
-3. **디자인 결정 추적**: [`docs/plans/`](./docs/plans/) 의 design.md / plan.md 들이 모든 trade-off 의 기록
+3. **디자인 결정 추적**: [`docs/plans/`](./docs/plans/) 의 design.md / plan.md
 4. **이슈**: [GitHub Issues](https://github.com/ingo-lab/Guideone/issues)
-5. **의학 검수**: ★ 표시된 콘텐츠 (synonym dict / 점수 정의 / 보험 카드) 는 Darren · CNU 심장내과 · 학회 reviewer 사인오프 전 draft 상태
+5. **의학 검수**: ★ 표시된 콘텐츠 (synonym dict / 점수 정의 / 보험 카드) 는 학회 reviewer 사인오프 전 draft 상태
 
 ---
 
-## 🔒 의료 면책
+## 📄 License + 면책
 
-본 앱은 의료기기가 아니며, 진단·치료 결정 도구가 아닙니다. 모든 진료 판단은 자격 있는 의료진의 책임입니다.
+- **Code**: MIT (TBD — 시험 후 확정. 권장: 상업적 비공개 + 가이드라인 데이터는 학회 라이선스 별도)
+- **의료 면책**: [`policies/medical-disclaimer-ko.md`](./policies/medical-disclaimer-ko.md) · [English](./policies/medical-disclaimer-en.md)
+- **Privacy**: [`policies/privacy-policy-ko.md`](./policies/privacy-policy-ko.md) · live: https://guideone.pages.dev/landing/privacy
 
-자세한 내용: [policies/medical-disclaimer-ko.md](./policies/medical-disclaimer-ko.md) · [English](./policies/medical-disclaimer-en.md)
-
----
-
-## 🗺 로드맵 (12개월)
-
-| 기간 | Phase | 내용 |
-|---|---|---|
-| ~M0 | **Phase 0 사전** | ✅ PRD/ARCH/DESIGN/policies/sample + Phase 0 데모 (현재) |
-| M1-3 | Phase 1 MVP | 학회 5개 가이드라인 디지털화 + 한/영 검색 (pgvector) + 보험 layer + 학습 + 카톡 봇 |
-| M4-6 | Phase 2 자동화 | 큐레이션 알림 + 글로벌 가이드라인 5개 + 영상·논문 라이브러리 |
-| M7-9 | Phase 3 노하우 | 댓글·평판·익명 노하우 레이어 + CNU 의국 1곳 pre-launch |
-| M10-12 | Phase 4 Publish | App Store + Google Play 정식 출시 + 의국 비공개 채널 + 의사면허 검증 |
-
-자세한 내용: [docs/01_ATELIER_PLAN.md](./docs/01_ATELIER_PLAN.md)
+본 앱은 **의료기기가 아니며**, 진단·치료 결정 도구가 아닙니다. 모든 진료 판단은 자격 있는 의료진의 책임입니다.
 
 ---
 
-## 👥 팀
+## 💬 연락처
 
-- **PM / Founder**: Darren ([@bokeumi03](mailto:bokeumi03@gmail.com)) · CNU 의대
-- **Atelier+ 35명** (orchestrated agents): orchestrator + product-manager + solution-architect + ui-ux-designer + 6 build specialists + 4 quality + 2 meta + 5 ideation + 5 validation + 7 GuideOne 신규 (content / insurance / legal / partnership / community / pipeline / vector / publish)
-- **공동 창업자 / 의학 콘텐츠팀 / 학회 협력**: TBD (시험 후 모집)
-
----
-
-## 📜 License
-
-(TBD — 시험 후 결정. 권장: 상업적 비공개 + 가이드라인 데이터는 학회 라이선스 별도)
-
----
-
-## 💬 문의
-
-privacy@guideone.app · [Issues](https://github.com/ingo-lab/Guideone/issues)
+- **Founder**: Darren · CNU 의대 · [bokeumi03@gmail.com](mailto:bokeumi03@gmail.com)
+- **Repo**: https://github.com/ingo-lab/Guideone
+- **Issues**: https://github.com/ingo-lab/Guideone/issues
 
 ---
 

@@ -13,12 +13,15 @@ import {
   FileText,
   Globe,
   HeartPulse,
+  HelpCircle,
   KeyRound,
   Lock,
   LogIn,
   LogOut,
   Mail,
+  MessageSquare,
   Moon,
+  PlayCircle,
   ScanEye,
   Shield,
   Sparkles,
@@ -44,6 +47,7 @@ import { useReadLaterStore } from '@/stores/readLater';
 import { useRecentSearchesStore } from '@/stores/recentSearches';
 import { useSettingsStore } from '@/stores/settings';
 import type { Lang } from '@/stores/settings';
+import { useTutorialStore } from '@/stores/tutorial';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 
@@ -161,6 +165,20 @@ export default function ProfileScreen() {
   const unreadUpdates = useNotificationsStore((s) => s.unreadCount(GUIDELINE_UPDATES));
   const { isTablet, isWide } = useResponsive();
   const isTwoCol = isTablet || isWide;
+
+  // Tutorial — for "앱 사용 가이드" row in 도움말 section
+  const resetTutorial = useTutorialStore((s) => s.resetTutorial);
+  const startTutorial = useTutorialStore((s) => s.startTutorial);
+
+  function handleRestartTutorial() {
+    resetTutorial();
+    // Small delay so the store clears before startTutorial fires, then
+    // navigate home so the tutorial shows on the correct screen.
+    setTimeout(() => {
+      startTutorial();
+      router.replace('/(tabs)');
+    }, 80);
+  }
 
   // Round 131 — API key mask for the Labs row (loaded async from secureStorage).
   const [apiKeyMask, setApiKeyMask] = useState<string | null>(null);
@@ -519,6 +537,41 @@ export default function ProfileScreen() {
                 </View>
                 <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 px-1">
                   {t(lang, 'profile.labsHint')}
+                </Text>
+              </View>
+
+              {/* 도움말 */}
+              <View className={isTwoCol ? 'mt-6' : 'mt-6 px-5'}>
+                <SectionLabel>도움말</SectionLabel>
+                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+                  <SettingRow
+                    icon={PlayCircle}
+                    label="앱 사용 가이드"
+                    value="5단계 튜토리얼"
+                    iconVariant="emerald"
+                    onPress={handleRestartTutorial}
+                  />
+                  <SettingRow
+                    icon={HelpCircle}
+                    label="자주 묻는 질문 (FAQ)"
+                    value="준비 중"
+                    iconVariant="sky"
+                    onPress={() => comingSoon('FAQ')}
+                  />
+                  <SettingRow
+                    icon={MessageSquare}
+                    label="문의하기"
+                    iconVariant="violet"
+                    isLast
+                    onPress={() =>
+                      Linking.openURL(
+                        'mailto:bokeumi03@gmail.com?subject=GuideOne%20문의',
+                      ).catch(() => {})
+                    }
+                  />
+                </View>
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 px-1">
+                  튜토리얼은 언제든지 다시 볼 수 있어요
                 </Text>
               </View>
 
