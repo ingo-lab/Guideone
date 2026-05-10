@@ -2,11 +2,10 @@
  * Learn — AI Tutor Q&A screen.
  *
  * Chat-like interface for medical concept questions.
- * Simulates Claude response with structured explanation + textbook reference.
- * Each response ends with "더 자세한 내용: [교과서명] Ch.XX 참고".
+ * Calls the backend AI tutor (POST /api/v1/education/tutor/ask) with
+ * keyword-matched offline fallback via useTutorAsk hook.
  *
- * Phase 0: local response stubs (backend not yet live).
- * Phase 1: TanStack Query → /api/tutor endpoint.
+ * Phase 1: TanStack Query → useTutorAsk (network-first, fallback stubs).
  *
  * DisclaimerFooter mandatory (F120).
  * No "권고/처방/진단" action words per spec §2.2.
@@ -22,6 +21,7 @@ import {
   Send,
   Sparkles,
   User,
+  WifiOff,
 } from 'lucide-react-native';
 import { useCallback, useRef, useState } from 'react';
 import {
@@ -35,6 +35,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useTutorAsk } from '@/lib/queries/useTutorAsk';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
@@ -46,108 +47,11 @@ interface ChatMessage {
   id: string;
   role: 'user' | 'assistant';
   content: string;
-  textbookRef?: string;
+  /** Plain-string chapter references from the tutor response */
+  chapterRefs?: string[];
+  /** Whether this assistant message came from offline fallback */
+  isOffline?: boolean;
   timestamp: number;
-}
-
-// ---------------------------------------------------------------------------
-// Stub responses — Phase 0 (replace with API in Phase 1)
-// ---------------------------------------------------------------------------
-
-const STUB_RESPONSES: {
-  keywords: string[];
-  content: string;
-  textbookRef: string;
-}[] = [
-  {
-    keywords: ['curb', 'curb65', '폐렴', 'cap', 'curb-65'],
-    content:
-      'CURB-65는 지역사회 획득 폐렴(CAP)의 중증도를 평가하는 5-항목 점수입니다.\n\n' +
-      '• C — Confusion (의식 변화)\n' +
-      '• U — BUN > 7 mmol/L (19 mg/dL)\n' +
-      '• R — Respiratory rate ≥ 30회/분\n' +
-      '• B — Blood pressure: 수축기 < 90 mmHg 또는 이완기 ≤ 60 mmHg\n' +
-      '• 65 — 나이 ≥ 65세\n\n' +
-      '점수 해석: 0-1 = 외래(사망률 < 3%), 2 = 단기 입원 고려, 3-5 = 입원/중환자실 고려.\n\n' +
-      'ATS/IDSA 2019 가이드라인에서 권장하며, PSI와 함께 임상적 판단을 보완합니다.',
-    textbookRef: 'Harrison\'s Principles of Internal Medicine 22판 Ch.121 참고',
-  },
-  {
-    keywords: ['qsofa', '패혈증', 'sepsis'],
-    content:
-      'qSOFA(quick SOFA)는 병원 밖 또는 비-ICU 환경에서 패혈증 위험 환자를 빠르게 식별하는 3-항목 bedside 도구입니다.\n\n' +
-      '• 의식 변화 (GCS < 15) — 1점\n' +
-      '• 호흡수 ≥ 22회/분 — 1점\n' +
-      '• 수축기 혈압 ≤ 100 mmHg — 1점\n\n' +
-      'qSOFA ≥ 2 → 패혈증 의심, 추가 평가 및 장기 기능 검사(SOFA 완전판) 고려.\n\n' +
-      'Sepsis-3 정의(SCCM/ESICM 2016)에서 도입되었으며, 선별(screening) 용도로만 활용합니다.',
-    textbookRef: 'Critical Care Medicine 5판 Ch.45 — Sepsis & Septic Shock 참고',
-  },
-  {
-    keywords: ['심방세동', 'af', '심방 세동', 'cha2ds2', 'atrial fibrillation'],
-    content:
-      '심방세동(Atrial Fibrillation, AF)은 가장 흔한 지속성 부정맥으로, 뇌졸중 위험이 정상인의 5배 이상입니다.\n\n' +
-      '항응고 치료 결정 도구: CHA₂DS₂-VASc\n' +
-      '• C — 심부전(1점)\n' +
-      '• H — 고혈압(1점)\n' +
-      '• A₂ — 나이 ≥ 75세(2점)\n' +
-      '• D — 당뇨(1점)\n' +
-      '• S₂ — 뇌졸중/TIA 과거력(2점)\n' +
-      '• V — 혈관질환(1점)\n' +
-      '• A — 나이 65-74세(1점)\n' +
-      '• Sc — 여성(1점)\n\n' +
-      '남성 ≥ 2점, 여성 ≥ 3점 → NOAC/VKA 항응고 치료 고려.',
-    textbookRef: 'Braunwald\'s Heart Disease 12판 Ch.37 — Atrial Fibrillation 참고',
-  },
-  {
-    keywords: ['당뇨', 'diabetes', 'hba1c', 'dm2', '혈당'],
-    content:
-      '제2형 당뇨병(DM2) 관리의 핵심은 혈당 조절, 심혈관 보호, 신장 보호입니다.\n\n' +
-      '혈당 조절 목표:\n' +
-      '• HbA1c < 7.0% (대부분의 비임신 성인)\n' +
-      '• 저혈당 고위험군/고령: < 8.0%까지 완화\n\n' +
-      '약물 선택 고려사항:\n' +
-      '• 첫 번째: Metformin (eGFR ≥ 30 시)\n' +
-      '• 심혈관질환/HFrEF 동반: SGLT-2 억제제 또는 GLP-1 수용체 작용제 우선\n' +
-      '• 만성콩팥병 단백뇨: SGLT-2 억제제 (CREDENCE, DAPA-CKD 근거)\n\n' +
-      'ADA 2024 기준.',
-    textbookRef: 'Williams Textbook of Endocrinology 14판 Ch.31 — Diabetes Mellitus 참고',
-  },
-  {
-    keywords: ['egfr', 'ckd', '만성신장병', 'chronic kidney', '신기능'],
-    content:
-      'eGFR(추정 사구체여과율)은 신기능 평가의 표준 지표입니다.\n\n' +
-      'CKD-EPI 2021 공식 (race-free):\n' +
-      '• 인종 변수 제거 — 미국 등에서 2021년부터 권장\n' +
-      '• 기준: 혈청 크레아티닌, 나이, 성별\n\n' +
-      'CKD 단계 (KDIGO 2024):\n' +
-      '• G1: eGFR ≥ 90 mL/min/1.73m² (정상 또는 고)\n' +
-      '• G2: 60-89\n' +
-      '• G3a: 45-59, G3b: 30-44\n' +
-      '• G4: 15-29\n' +
-      '• G5: < 15 (신부전)\n\n' +
-      'eGFR + 알부민뇨(ACR)를 함께 평가해 CKD 진행 위험을 분류합니다.',
-    textbookRef: 'Brenner & Rector\'s The Kidney 11판 Ch.57 — CKD 참고',
-  },
-];
-
-const DEFAULT_RESPONSE = {
-  content:
-    '해당 주제에 대한 설명을 준비 중입니다.\n\n' +
-    '다음 주제를 시도해보세요:\n' +
-    '• CURB-65 (폐렴 중증도)\n' +
-    '• qSOFA (패혈증 선별)\n' +
-    '• 심방세동 / CHA₂DS₂-VASc\n' +
-    '• 제2형 당뇨 / HbA1c\n' +
-    '• eGFR / CKD 단계\n\n' +
-    '더 구체적인 질문을 입력하시면 더 정확한 학습 내용을 확인할 수 있습니다.',
-  textbookRef: 'Cecil Medicine 26판 — 해당 챕터를 참고하세요',
-};
-
-function getStubResponse(query: string): { content: string; textbookRef: string } {
-  const q = query.toLowerCase();
-  const match = STUB_RESPONSES.find((r) => r.keywords.some((k) => q.includes(k)));
-  return match ?? DEFAULT_RESPONSE;
 }
 
 // ---------------------------------------------------------------------------
@@ -177,16 +81,25 @@ function MessageBubble({ message }: { message: ChatMessage }) {
       </View>
       <View className="flex-1">
         <View className="bg-white border border-bg-tertiary rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm">
+          {/* Offline badge — shown when fallback was used */}
+          {message.isOffline ? (
+            <View className="flex-row items-center mb-2 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1 self-start">
+              <WifiOff size={10} color="#92400E" strokeWidth={2.4} />
+              <Text className="text-amber-800 text-2xs font-extrabold ml-1">오프라인 응답</Text>
+            </View>
+          ) : null}
           <Text className="text-fg-primary text-sm leading-6">{message.content}</Text>
-          {message.textbookRef ? (
+          {message.chapterRefs && message.chapterRefs.length > 0 ? (
             <View className="mt-3 pt-3 border-t border-bg-tertiary">
               <View className="flex-row items-center mb-1">
                 <BookOpen size={11} color="#0F7575" strokeWidth={2.4} style={{ marginRight: 4 }} />
                 <Eyebrow color="#0F7575">교과서 참조</Eyebrow>
               </View>
-              <Text className="text-brand-700 text-xs font-semibold leading-4">
-                {message.textbookRef}
-              </Text>
+              {message.chapterRefs.map((ref, i) => (
+                <Text key={i} className="text-brand-700 text-xs font-semibold leading-4 mt-0.5">
+                  {ref}
+                </Text>
+              ))}
             </View>
           ) : null}
         </View>
@@ -217,19 +130,21 @@ function newMsgId(): string {
 
 export default function TutorScreen() {
   const router = useRouter();
+  const tutor = useTutorAsk();
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: newMsgId(),
       role: 'assistant',
       content:
         '안녕하세요. 임상 개념에 대해 궁금한 점을 입력해주세요.\n\n예: "CURB-65 설명해주세요" 또는 "qSOFA 기준은?"',
-      textbookRef: undefined,
+      chapterRefs: undefined,
       timestamp: Date.now(),
     },
   ]);
   const [inputText, setInputText] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
   const listRef = useRef<FlatList>(null);
+
+  const isLoading = tutor.isPending;
 
   const sendMessage = useCallback(() => {
     const q = inputText.trim();
@@ -244,25 +159,34 @@ export default function TutorScreen() {
 
     setMessages((prev) => [...prev, userMsg]);
     setInputText('');
-    setIsLoading(true);
-
-    // Simulate network latency
-    setTimeout(() => {
-      const { content, textbookRef } = getStubResponse(q);
-      const assistantMsg: ChatMessage = {
-        id: newMsgId(),
-        role: 'assistant',
-        content,
-        textbookRef,
-        timestamp: Date.now(),
-      };
-      setMessages((prev) => [...prev, assistantMsg]);
-      setIsLoading(false);
-      setTimeout(() => listRef.current?.scrollToEnd({ animated: true }), 100);
-    }, 800);
 
     setTimeout(() => listRef.current?.scrollToEnd({ animated: true }), 50);
-  }, [inputText, isLoading]);
+
+    tutor.mutate(q, {
+      onSuccess: (result) => {
+        const assistantMsg: ChatMessage = {
+          id: newMsgId(),
+          role: 'assistant',
+          content: result.answer,
+          chapterRefs: result.chapter_references,
+          isOffline: result.source === 'fallback',
+          timestamp: Date.now(),
+        };
+        setMessages((prev) => [...prev, assistantMsg]);
+        setTimeout(() => listRef.current?.scrollToEnd({ animated: true }), 100);
+      },
+      onError: () => {
+        const errorMsg: ChatMessage = {
+          id: newMsgId(),
+          role: 'assistant',
+          content: '잠시 오류가 발생했어요. 다시 시도해주세요.',
+          isOffline: true,
+          timestamp: Date.now(),
+        };
+        setMessages((prev) => [...prev, errorMsg]);
+      },
+    });
+  }, [inputText, isLoading, tutor]);
 
   function handleSuggested(q: string) {
     setInputText(q);

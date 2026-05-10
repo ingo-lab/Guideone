@@ -83,6 +83,36 @@ mobile/store/google-play/feature-graphic.png   # 1024×500
 mobile/store/google-play/feature-graphic.svg   # 편집 원본 (선택)
 ```
 
+## Generation (code-defined assets)
+
+코드로 정의된 브랜드 자산이 같은 폴더에 들어 있다 — Figma/Canva 없이 PR
+변경분으로 곧장 추적·갱신 가능.
+
+| 파일 | 역할 |
+|---|---|
+| `wordmark.svg` | 240×60 벡터 wordmark — 칩, 헤더, 워크 등 어디든 사용 |
+| `feature-graphic.html` | 1024×500 셀프-컨테인드 프리뷰 — Chrome 으로 라스터화 |
+
+### Rasterize feature-graphic.html → feature-graphic.png
+
+1. `mobile/store/google-play/feature-graphic.html` 을 Chrome 으로 연다
+   (`open feature-graphic.html` 또는 `file://` 드래그-드롭).
+2. 줌 100% 확인 — 보기 → 실제 크기 (`Cmd+0`).
+3. DevTools (`Cmd+Option+I`) → Elements 탭 → `<div class="frame">` 선택.
+4. `Cmd+Shift+P` → `Capture node screenshot` 실행.
+5. 다운로드된 이미지가 정확히 1024×500 인지 확인 — `sips -g pixelWidth -g
+   pixelHeight ~/Downloads/screenshot-*.png`.
+6. `mobile/store/google-play/feature-graphic.png` 로 저장 (덮어쓰기 OK).
+7. 1MB 이하 확인 — `du -h feature-graphic.png`. 초과 시 `pngquant` 또는
+   `oxipng` 로 무손실 압축.
+
+### Tweaking copy
+
+`feature-graphic.html` 의 `.tagline-ko` / `.tagline-en` / `.badge` 텍스트만
+바꾸면 PR 한 번으로 카피 A/B 가 가능. 그라데이션 색상은 `.frame` 의
+`background` 속성 (`#084848 → #0F7575`) — 이는 디자인 시스템의
+`--brand-700 → --brand-500` 와 일치.
+
 ## 검토 체크리스트
 
 - [ ] 1024 × 500 정확히 (Play Console 자동 거부됨, 1px 라도 다르면)

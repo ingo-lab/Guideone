@@ -2,12 +2,14 @@ import { useQuery } from '@tanstack/react-query';
 import * as Linking from 'expo-linking';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import {
+  Bot,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
   Pill,
   Search as SearchIcon,
   Stethoscope,
+  WifiOff,
   X,
 } from 'lucide-react-native';
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
@@ -29,6 +31,7 @@ import {
 } from '@/features/search/searchEngine';
 import { fetchCards, fetchInsuranceList } from '@/lib/api';
 import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
+import { useClinicalSearch } from '@/lib/queries/useClinicalSearch';
 import { useRecentSearchesStore } from '@/stores/recentSearches';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
@@ -133,6 +136,7 @@ export default function SearchScreen() {
   const params = useLocalSearchParams<{ q?: string }>();
   const [q, setQ] = useState(params.q ?? '');
   const deferredQ = useDeferredValue(q);
+  const [aiSearchEnabled, setAiSearchEnabled] = useState(false);
   const recents = useRecentSearchesStore((s) => s.queries);
   const addRecent = useRecentSearchesStore((s) => s.add);
   const removeRecent = useRecentSearchesStore((s) => s.remove);
@@ -141,6 +145,7 @@ export default function SearchScreen() {
   const cardsQ = useQuery({ queryKey: ['cards'], queryFn: fetchCards });
   const insQ = useQuery({ queryKey: ['insurance'], queryFn: fetchInsuranceList });
   const guidelinesQ = useGuidelinesIndex();
+  const clinicalSearch = useClinicalSearch();
 
   // Build index whenever data lands
   useEffect(() => {
@@ -162,6 +167,21 @@ export default function SearchScreen() {
   }, [deferredQ, indexReady]);
 
   const showResults = q.trim().length > 0;
+
+  // AI search results — only populated when aiSearchEnabled and user submitted
+  const aiResults = clinicalSearch.data;
+  const hasAiResults =
+    aiSearchEnabled &&
+    aiResults !== undefined &&
+    aiResults.source === 'network' &&
+    (aiResults.guidelines.length > 0 || aiResults.pubmed_results.length > 0 || aiResults.summary.length > 0);
+
+  function handleAiSearch() {
+    const trimmed = q.trim();
+    if (!trimmed || clinicalSearch.isPending) return;
+    addRecent(trimmed);
+    clinicalSearch.mutate({ query: trimmed, max_results: 5 });
+  }
 
   async function onGuidelinePress(r: SearchResult) {
     // Guideline — link-only mode per spec §1.1.
@@ -218,7 +238,10 @@ export default function SearchScreen() {
               placeholderTextColor="#B0B8C1"
               autoFocus
               className="flex-1 text-fg-primary text-base ml-2 py-0"
-              onSubmitEditing={() => addRecent(q.trim())}
+              onSubmitEditing={() => {
+                addRecent(q.trim());
+                if (aiSearchEnabled) handleAiSearch();
+              }}
               returnKeyType="search"
             />
             {q.length > 0 ? (
@@ -227,6 +250,67 @@ export default function SearchScreen() {
               </Pressable>
             ) : null}
           </View>
+        </View>
+
+        {/* AI search toggle row */}
+        <View className="flex-row items-center px-5 pb-3 gap-3">
+          <Pressable
+            onPress={() => setAiSearchEnabled((v) => !v)}
+            className={`flex-row items-center rounded-full px-3 py-1.5 border ${
+              aiSearchEnabled
+                ? 'bg-brand-600 border-brand-600'
+                : 'bg-white border-bg-tertiary'
+            } active:opacity-80`}
+            accessibilityRole="switch"
+            accessibilityLabel="AI 검색 켜기/끄기"
+            accessibilityState={{ checked: aiSearchEnabled }}
+          >
+            <Bot size={13} color={aiSearchEnabled ? '#FFFFFF' : '#4E5968'} strokeWidth={2.2} />
+            <Text
+              className={`text-xs font-extrabold ml-1.5 ${
+                aiSearchEnabled ? 'text-white' : 'text-fg-secondary'
+              }`}
+            >
+              AI 검색
+            </Text>
+          </Pressable>
+
+          {aiSearchEnabled ? (
+            <Pressable
+              onPress={handleAiSearch}
+              disabled={!q.trim() || clinicalSearch.isPending}
+              className={`flex-row items-center rounded-full px-3 py-1.5 border ${
+                q.trim() && !clinicalSearch.isPending
+                  ? 'bg-accent-500 border-accent-500 active:bg-accent-600'
+                  : 'bg-bg-tertiary border-bg-tertiary'
+              }`}
+              accessibilityRole="button"
+              accessibilityLabel="AI 검색 실행"
+            >
+              {clinicalSearch.isPending ? (
+                <ActivityIndicator size="small" color="#059669" />
+              ) : (
+                <SearchIcon
+                  size={13}
+                  color={q.trim() ? '#FFFFFF' : '#8B95A1'}
+                  strokeWidth={2.4}
+                />
+              )}
+              <Text
+                className={`text-xs font-extrabold ml-1.5 ${
+                  q.trim() && !clinicalSearch.isPending ? 'text-white' : 'text-fg-tertiary'
+                }`}
+              >
+                검색
+              </Text>
+            </Pressable>
+          ) : null}
+
+          {aiSearchEnabled ? (
+            <Text className="text-fg-tertiary text-2xs flex-1 leading-4">
+              Claude가 임상 시나리오를 분석합니다
+            </Text>
+          ) : null}
         </View>
 
         {/* Filter row removed in 2026-04-30 IA redesign — sub-tab navigation
@@ -401,6 +485,68 @@ export default function SearchScreen() {
                         );
                       })}
                   </View>
+                </View>
+              ) : null}
+
+              {/* AI Search results section */}
+              {hasAiResults && aiResults ? (
+                <View className="mb-4">
+                  <View className="flex-row items-center mb-2">
+                    <Bot size={13} color="#0F7575" strokeWidth={2} />
+                    <View style={{ marginLeft: 4 }}>
+                      <Eyebrow>AI 검색 결과</Eyebrow>
+                    </View>
+                    {aiResults.source === 'fallback' ? (
+                      <View style={{ marginLeft: 6, marginBottom: 8 }}>
+                        <WifiOff size={11} color="#92400E" strokeWidth={2.2} />
+                      </View>
+                    ) : null}
+                  </View>
+
+                  {aiResults.summary.length > 0 ? (
+                    <View className="bg-brand-50 border border-brand-200 rounded-2xl p-4 mb-3">
+                      <Text className="text-brand-800 text-sm leading-6">{aiResults.summary}</Text>
+                      <Text className="text-fg-tertiary text-2xs mt-2 leading-4">
+                        {aiResults.disclaimer}
+                      </Text>
+                    </View>
+                  ) : null}
+
+                  {aiResults.guidelines.length > 0 ? (
+                    <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm mb-3">
+                      {aiResults.guidelines.map((g, i, arr) => (
+                        <Pressable
+                          key={g.guideline_id}
+                          onPress={async () => {
+                            if (g.official_url && await Linking.canOpenURL(g.official_url)) {
+                              await Linking.openURL(g.official_url);
+                            }
+                          }}
+                          className={`px-4 py-3.5 active:bg-bg-secondary ${
+                            i < arr.length - 1 ? 'border-b border-bg-tertiary' : ''
+                          }`}
+                          accessibilityRole="link"
+                          accessibilityLabel={`${g.title_ko}, ${g.society}`}
+                        >
+                          <Text className="text-fg-primary text-sm font-semibold" numberOfLines={2}>
+                            {g.title_ko}
+                          </Text>
+                          <View className="flex-row items-center mt-1">
+                            <Text className="text-brand-700 text-xs font-semibold">{g.society}</Text>
+                            {g.published_year ? (
+                              <Text className="text-fg-tertiary text-xs ml-2">{g.published_year}</Text>
+                            ) : null}
+                          </View>
+                          <View className="flex-row items-center mt-1.5">
+                            <ExternalLink size={11} color="#0F7575" strokeWidth={2.4} />
+                            <Text className="text-brand-700 text-xs font-bold ml-1">
+                              학회 사이트로 이동
+                            </Text>
+                          </View>
+                        </Pressable>
+                      ))}
+                    </View>
+                  ) : null}
                 </View>
               ) : null}
 

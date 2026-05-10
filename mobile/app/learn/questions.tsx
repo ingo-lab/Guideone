@@ -7,6 +7,9 @@
  * Topic selector at top (specialty-filtered).
  * Score summary at end.
  *
+ * Phase 1: "랜덤 5문제 생성" button calls useMcqGenerate (network-first,
+ * offline fallback to bundled MCQ bank).
+ *
  * DisclaimerFooter mandatory (F120).
  * Area 1 — EDU05.
  */
@@ -18,148 +21,68 @@ import {
   RefreshCw,
   CheckCircle,
   XCircle,
+  Sparkles,
+  WifiOff,
 } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import {
+  useMcqGenerate,
+  FALLBACK_QUESTIONS,
+  type McqItem,
+  type McqOptionKey,
+} from '@/lib/queries/useMcqGenerate';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 // ---------------------------------------------------------------------------
-// MCQ data
+// MCQ data — local bank used as offline fallback
+// The hook (useMcqGenerate) owns the full fallback list; we import McqItem
+// and McqOptionKey from there and adapt to the screen's display needs.
 // ---------------------------------------------------------------------------
 
-interface McqOption {
-  key: 'A' | 'B' | 'C' | 'D' | 'E';
-  text: string;
-}
-
-interface McqQuestion {
+/**
+ * Adapts a backend McqItem to the display shape the screen uses.
+ * The `specialty` field comes from the generation topic when using the API;
+ * for the bundled bank we hardcode it per question.
+ */
+interface DisplayQuestion {
   id: string;
   specialty: string;
   question: string;
-  options: McqOption[];
-  correctKey: 'A' | 'B' | 'C' | 'D' | 'E';
+  options: Array<{ key: McqOptionKey; text: string }>;
+  correctKey: McqOptionKey;
   explanation: string;
   reference: string;
+  /** Whether this question came from offline fallback */
+  isOffline: boolean;
 }
 
-const MCQ_BANK: McqQuestion[] = [
-  {
-    id: 'q001',
-    specialty: '호흡기',
-    question:
-      '55세 남성, CAP로 응급실 내원. BUN 22 mg/dL, 호흡수 26/분, 수축기 혈압 102 mmHg, 의식 정상. CURB-65 점수는?',
-    options: [
-      { key: 'A', text: '0점' },
-      { key: 'B', text: '1점' },
-      { key: 'C', text: '2점' },
-      { key: 'D', text: '3점' },
-      { key: 'E', text: '4점' },
-    ],
-    correctKey: 'C',
-    explanation:
-      'CURB-65: Confusion(0) + BUN>19 mg/dL(1) + RR≥30(0) + BP<90/60(0) + Age≥65(0) = 2점.\n' +
-      '2점 → 단기 입원 또는 외래 긴밀 추적 고려 (사망률 약 9.2%).\n' +
-      'BUN 22 mg/dL > 19 mg/dL이므로 1점 부여. RR 26/분 < 30이므로 0점.',
-    reference: 'ATS/IDSA CAP Guidelines 2019',
-  },
-  {
-    id: 'q002',
-    specialty: '심장내과',
-    question:
-      'qSOFA에 포함되지 않는 항목은?',
-    options: [
-      { key: 'A', text: '의식 변화 (GCS < 15)' },
-      { key: 'B', text: '호흡수 ≥ 22/분' },
-      { key: 'C', text: '수축기 혈압 ≤ 100 mmHg' },
-      { key: 'D', text: '체온 ≥ 38.3°C' },
-      { key: 'E', text: '위 3가지 모두 포함됨' },
-    ],
-    correctKey: 'D',
-    explanation:
-      'qSOFA 3항목: (1) 의식 변화 GCS < 15, (2) 호흡수 ≥ 22/분, (3) 수축기 혈압 ≤ 100 mmHg.\n\n' +
-      '체온은 qSOFA에 포함되지 않습니다. 발열/저체온은 전통적인 SIRS 기준에는 포함되나 Sepsis-3의 qSOFA에서는 빠졌습니다.\n\n' +
-      'qSOFA ≥ 2 → 패혈증 의심, SOFA 완전 평가 고려.',
-    reference: 'Sepsis-3 — SCCM/ESICM 2016',
-  },
-  {
-    id: 'q003',
-    specialty: '내분비',
-    question:
-      '60세 DM2 여성, eGFR 28 mL/min/1.73m². 현재 metformin 2,000 mg/일 복용 중. 가장 적절한 처치 방향은?',
-    options: [
-      { key: 'A', text: 'Metformin 용량 유지' },
-      { key: 'B', text: 'Metformin 1,000 mg/일로 감량' },
-      { key: 'C', text: 'Metformin 중단' },
-      { key: 'D', text: 'Metformin → SGLT-2 억제제로 전환' },
-      { key: 'E', text: 'Metformin 500 mg/일로 감량 후 재평가' },
-    ],
-    correctKey: 'C',
-    explanation:
-      'eGFR < 30 mL/min/1.73m²에서는 metformin 사용이 금기입니다.\n' +
-      '젖산산증(lactic acidosis) 위험이 신기능 저하 시 크게 증가하기 때문입니다.\n\n' +
-      '• eGFR ≥ 45: 정상 사용\n' +
-      '• eGFR 30-44: 주의하며 계속 가능 (고용량 피하기)\n' +
-      '• eGFR < 30: 중단\n\n' +
-      'SGLT-2 억제제도 eGFR < 20-25에서 혈당 효과 감소. 신장 보호 목적으로는 더 낮은 eGFR까지 사용 가능.',
-    reference: 'ADA Standards of Care 2024, KDIGO CKD 2024',
-  },
-  {
-    id: 'q004',
-    specialty: '심장내과',
-    question:
-      '75세 여성, 고혈압, 심부전(EF 35%), 당뇨병, 이전 뇌졸중 과거력. CHA₂DS₂-VASc 점수는?',
-    options: [
-      { key: 'A', text: '5점' },
-      { key: 'B', text: '6점' },
-      { key: 'C', text: '7점' },
-      { key: 'D', text: '8점' },
-      { key: 'E', text: '9점' },
-    ],
-    correctKey: 'C',
-    explanation:
-      'CHA₂DS₂-VASc 계산:\n' +
-      '• CHF (EF 35%) = 1점\n' +
-      '• Hypertension = 1점\n' +
-      '• Age ≥ 75세 = 2점\n' +
-      '• Diabetes = 1점\n' +
-      '• Stroke/TIA 과거력 = 2점\n' +
-      '• Vascular disease = 0점\n' +
-      '• Age 65-74 = 해당 없음 (75세 이상이므로)\n' +
-      '• Sex (여성) = 1점\n\n' +
-      '합계 = 8점.\n\n' +
-      '오답 정정: 여성 1점은 "성별 가산점"으로 다른 위험인자가 있을 때만 추가됩니다. 총 8점.',
-    reference: 'ESC AF Guidelines 2020',
-  },
-  {
-    id: 'q005',
-    specialty: '신장내과',
-    question:
-      'CKD G3b에 해당하는 eGFR 범위는?',
-    options: [
-      { key: 'A', text: '45-59 mL/min/1.73m²' },
-      { key: 'B', text: '30-44 mL/min/1.73m²' },
-      { key: 'C', text: '15-29 mL/min/1.73m²' },
-      { key: 'D', text: '60-89 mL/min/1.73m²' },
-      { key: 'E', text: '< 15 mL/min/1.73m²' },
-    ],
-    correctKey: 'B',
-    explanation:
-      'KDIGO 2024 CKD eGFR 분류:\n' +
-      '• G1: ≥ 90 (정상 또는 고)\n' +
-      '• G2: 60-89 (경도 감소)\n' +
-      '• G3a: 45-59 (경-중등도 감소)\n' +
-      '• G3b: 30-44 (중-중등도 감소)\n' +
-      '• G4: 15-29 (중증 감소)\n' +
-      '• G5: < 15 (신부전)\n\n' +
-      'G3b는 투석 준비 교육 시작을 고려하는 시점이며, 신장내과 의뢰가 강력히 권장됩니다.',
-    reference: 'KDIGO CKD Guidelines 2024',
-  },
-];
+function mcqItemToDisplay(item: McqItem, specialty: string, isOffline: boolean): DisplayQuestion {
+  return {
+    id: item.question_id,
+    specialty,
+    question: item.stem,
+    options: item.options,
+    correctKey: item.correct_answer,
+    explanation: item.explanation,
+    reference: item.references.join(' · ') || '참고문헌 없음',
+    isOffline,
+  };
+}
 
-const SPECIALTIES = ['전체', ...Array.from(new Set(MCQ_BANK.map((q) => q.specialty)))];
+// Bundled bank specialties — kept in sync with useMcqGenerate FALLBACK_QUESTIONS
+const BUNDLED_SPECIALTIES: Record<string, string> = {
+  q001: '호흡기',
+  q002: '심장내과',
+  q003: '내분비',
+  q004: '심장내과',
+  q005: '신장내과',
+};
+
+const SPECIALTY_OPTIONS = ['전체', '호흡기', '심장내과', '내분비', '신장내과'];
 
 // ---------------------------------------------------------------------------
 // Score summary view
@@ -257,24 +180,66 @@ function ScoreSummary({
 
 export default function QuestionsScreen() {
   const router = useRouter();
+  const mcqGenerate = useMcqGenerate();
+
   const [selectedSpecialty, setSelectedSpecialty] = useState('전체');
   const [currentIdx, setCurrentIdx] = useState(0);
-  const [selectedKey, setSelectedKey] = useState<McqOption['key'] | null>(null);
+  const [selectedKey, setSelectedKey] = useState<McqOptionKey | null>(null);
   const [confirmed, setConfirmed] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
   const [finished, setFinished] = useState(false);
+  // activeQuestions: populated either from hook result or bundled fallback
+  const [activeQuestions, setActiveQuestions] = useState<DisplayQuestion[] | null>(null);
+  // Whether the last generated set was from fallback
+  const [generatedOffline, setGeneratedOffline] = useState(false);
+
+  const bundledDisplayQuestions: DisplayQuestion[] = useMemo(
+    () =>
+      FALLBACK_QUESTIONS.map((item) =>
+        mcqItemToDisplay(
+          item,
+          BUNDLED_SPECIALTIES[item.question_id] ?? '내과',
+          false,
+        ),
+      ),
+    [],
+  );
+
+  // The questions to show: prefer activeQuestions, else bundled bank
+  const allQuestions: DisplayQuestion[] = activeQuestions ?? bundledDisplayQuestions;
 
   const filteredQuestions = useMemo(
     () =>
       selectedSpecialty === '전체'
-        ? MCQ_BANK
-        : MCQ_BANK.filter((q) => q.specialty === selectedSpecialty),
-    [selectedSpecialty],
+        ? allQuestions
+        : allQuestions.filter((q) => q.specialty === selectedSpecialty),
+    [selectedSpecialty, allQuestions],
   );
 
   const question = filteredQuestions[currentIdx] ?? null;
   const total = filteredQuestions.length;
   const progress = total > 0 ? (currentIdx + (confirmed ? 1 : 0)) / total : 0;
+
+  function handleGenerate() {
+    const topic = selectedSpecialty === '전체' ? '임상 핵심 개념' : selectedSpecialty;
+    mcqGenerate.mutate(
+      { topic, specialty: selectedSpecialty === '전체' ? undefined : selectedSpecialty },
+      {
+        onSuccess: (result) => {
+          const newQs = result.questions.map((item) =>
+            mcqItemToDisplay(item, topic, result.source === 'fallback'),
+          );
+          setActiveQuestions(newQs.length > 0 ? newQs : null);
+          setGeneratedOffline(result.source === 'fallback');
+          setCurrentIdx(0);
+          setSelectedKey(null);
+          setConfirmed(false);
+          setCorrectCount(0);
+          setFinished(false);
+        },
+      },
+    );
+  }
 
   function handleConfirm() {
     if (!selectedKey || confirmed) return;
@@ -369,13 +334,46 @@ export default function QuestionsScreen() {
             </Text>
           </View>
 
+          {/* Generate button */}
+          <Pressable
+            onPress={handleGenerate}
+            disabled={mcqGenerate.isPending}
+            className={`flex-row items-center justify-center rounded-2xl py-3 mb-4 ${
+              mcqGenerate.isPending ? 'bg-bg-tertiary' : 'bg-brand-600 active:opacity-80'
+            }`}
+            accessibilityRole="button"
+            accessibilityLabel="랜덤 5문제 생성"
+          >
+            {mcqGenerate.isPending ? (
+              <>
+                <ActivityIndicator size="small" color="#0B5C5C" />
+                <Text className="text-fg-secondary text-sm font-extrabold ml-2">생성 중...</Text>
+              </>
+            ) : (
+              <>
+                <Sparkles size={14} color="#FFFFFF" strokeWidth={2.4} />
+                <Text className="text-white text-sm font-extrabold ml-1.5">랜덤 5문제 생성</Text>
+              </>
+            )}
+          </Pressable>
+
+          {/* Offline badge — shown when generated set came from fallback */}
+          {generatedOffline && activeQuestions ? (
+            <View className="flex-row items-center mb-3 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+              <WifiOff size={12} color="#92400E" strokeWidth={2.4} />
+              <Text className="text-amber-800 text-xs font-extrabold ml-1.5">
+                오프라인 모드 — 기본 문제 세트
+              </Text>
+            </View>
+          ) : null}
+
           {/* Specialty filter */}
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={{ gap: 8, paddingBottom: 12 }}
           >
-            {SPECIALTIES.map((sp) => (
+            {SPECIALTY_OPTIONS.map((sp) => (
               <Pressable
                 key={sp}
                 onPress={() => {
