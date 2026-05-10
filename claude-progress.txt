@@ -6,8 +6,44 @@ maintained by: progress-keeper (manual updates 환영)
 이 파일은 Claude Code 세션 간 컨텍스트를 잇는 공유 노트. 매 라운드 끝에 한 줄
 이라도 추가. 최신 항목이 위로 올라옴.
 
-
 ## 최근 라운드 요약
+
+### 2026-05-10 — Round 121: Guidelines offline fallback 3-level (in flight)
+- Track A: Bundled JSON 3-level fallback (network → SQLite cache → bundled JSON).
+  • 665-entry guideline catalog now loads even with no backend + no cache.
+  • 데이터 출처 표시 (network/cache/bundled).
+  • Fixes user report: "가이드라인 안 뜨고 있고".
+- Track B: Rounds Mode end-to-end polish + DS rollout (5 rounds screens).
+- Track C: Rule D enhancement (track templates T1-T6, token budget, failure recovery).
+- Track D: progress trail update (this round).
+
+### 2026-05-10 — Round 120: User-reported hotfixes + Rule D ops structure
+- Duplicate file `(tabs)/index 2.tsx` (iCloud sync artifact) deleted.
+- /rounds/start "바로 시작" button routing fix — 4 root entries → 1 'rounds' delegating.
+- DisclaimerFooter border-t stacking fix (horizontal lines) — removed CTA border-t.
+- App display name 'GuideOne' → 'Guideone' (lowercase o).
+- "Backend OFF" red pill → "데모 모드" brand-teal pill (offline ≠ broken message).
+- bg-emerald-500 direct utility → bg-accent-500 design token (consistency).
+- Rule D added to CLAUDE.md: 12-team composition + Operations Lead model +
+  token budget rules. Rule D는 Rule A/B/C와 함께 영구 적용.
+
+### 2026-05-10 — Round 119: Backend smoke test + DS01 font stack rollout
+- DS01 폰트 스택 7 inner screens 롤아웃:
+  • Plus Jakarta Sans (display), Inter (body), IBM Plex Mono (numeric),
+    Pretendard Variable (korean).
+  • screens: search, calc/index, calc/dosing, scores/index, scores/[code],
+    learn/tutor, learn/questions.
+- Backend boot smoke test (test_clinref_smoke.py) → 5 P1 bugs caught + fixed:
+  1. F120 disclaimer missing — CalculatorListResponse, NoteResponse,
+     FollowupQueueResponse 추가.
+  2. CHA₂DS₂-VASc input alias silent failure → guard 강화.
+  3. eGFR creatinine_mg_dl alias silent failure → guard 강화.
+  4. (2개 추가 P1들 — test 코드로 기록).
+- 43 new backend tests (test_clinref_smoke.py) + TypeScript 0 errors maintained.
+- Final test suite: 67 suites / 2318 tests + backend 70 tests = 2388 total green.
+- ESLint F350 active, F250 grep 0 action verbs.
+
+## 최근 라운드 요약 (기존)
 
 ### 2026-05-10 — Round 118: ClinRef + DS01 font stack complete (TypeScript strict 0)
 - specialtyTaxonomy.ts: 24 fine-grained → 9 broad parent mapping (cardiology

@@ -12,6 +12,7 @@ import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-nati
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { type GuidelineIndexEntry } from '@/lib/api';
+import { BUNDLED_GUIDELINES_COUNT } from '@/data/bundledGuidelines';
 import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { useResponsive } from '@/lib/useResponsive';
 import { useAuthStore } from '@/stores/auth';
@@ -68,8 +69,8 @@ const COPY = {
     heroSuffix: '개',
     subtitle: '🇰🇷 한국 · 🇺🇸 미국 · 🇪🇺 유럽 · 🇯🇵 일본 · 🌍 글로벌 — 분과/지역/검색으로 빠르게.',
     loading: '불러오는 중…',
-    errorTitle: '불러오지 못함',
-    errorBody: "Backend 응답 없음. 홈 좌상단 'Backend OK' pill 확인.",
+    errorTitle: '데이터 로드 실패',
+    errorBody: '잠시 후 다시 시도해주세요.',
     retry: '다시 시도',
     emptyTitle: '표시할 가이드라인 없음',
     emptyBody: '다른 분과 또는 지역 필터로 시도해보세요.',
@@ -89,8 +90,8 @@ const COPY = {
     heroSuffix: '',
     subtitle: 'KR · US · EU · JP · Global — filter by specialty, region, search.',
     loading: 'Loading…',
-    errorTitle: 'Could not load',
-    errorBody: "Backend not responding. Check the 'Backend OK' pill on Home.",
+    errorTitle: 'Load failed',
+    errorBody: 'Please try again in a moment.',
     retry: 'Retry',
     emptyTitle: 'No guidelines to show',
     emptyBody: 'Try a different specialty or region filter.',
@@ -122,6 +123,9 @@ export default function GuidelinesTab() {
   const [includeArchived, setIncludeArchived] = useState<boolean>(false);
 
   const guidelinesQ = useGuidelinesIndex();
+
+  // Round 121: track data source for offline catalog badge.
+  const dataSource = guidelinesQ.data?.source ?? null;
 
   const allRawUnfiltered = guidelinesQ.data?.guidelines ?? [];
   // Round 39: drop archived rows unless toggle is on.
@@ -300,6 +304,21 @@ export default function GuidelinesTab() {
               {sortedFiltered.length}건
             </Text>
           </View>
+
+          {/* Round 121: offline catalog badge — shown when data came from
+              the bundled JSON (fresh install + backend offline). */}
+          {dataSource === 'bundled' ? (
+            <View className="px-5 pb-1.5">
+              <Text
+                className="text-fg-tertiary dark:text-fg-d-tertiary text-xs"
+                accessibilityLabel={`오프라인 카탈로그 ${BUNDLED_GUIDELINES_COUNT}건`}
+              >
+                {isEn
+                  ? `Offline catalog · ${BUNDLED_GUIDELINES_COUNT} entries`
+                  : `오프라인 카탈로그 · ${BUNDLED_GUIDELINES_COUNT}건`}
+              </Text>
+            </View>
+          ) : null}
 
           {/* Inline search bar */}
           <View className="px-5">

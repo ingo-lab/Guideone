@@ -36,6 +36,7 @@ import { useAuthStore } from '@/stores/auth';
 import { useSettingsStore } from '@/stores/settings';
 import type { DepartmentCode } from '@/data/departmentPresets';
 import type { RoleMode } from '@/features/rounds/types';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { PhiWarningBanner } from '@/ui/organisms/PhiWarningBanner';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 
@@ -175,9 +176,7 @@ export default function RoundsStartScreen() {
 
           {/* Patient input area */}
           <View className="mx-4 bg-token-surface-elevated dark:bg-bg-d-secondary rounded-2xl px-4 py-4 mb-4 border border-token-border dark:border-bg-d-tertiary">
-            <Text className="text-sm font-semibold text-fg-secondary dark:text-fg-d-secondary mb-3">
-              환자 추가 (선택)
-            </Text>
+            <Eyebrow>환자 추가 (선택)</Eyebrow>
 
             {/* Alias input */}
             <View className="mb-2">
@@ -224,7 +223,7 @@ export default function RoundsStartScreen() {
                     onPress={() => setDiagnosisInput(dx)}
                     accessibilityRole="button"
                     accessibilityLabel={`진단 ${dx} 선택`}
-                    className="px-3 py-1.5 bg-bg-primary dark:bg-bg-d-primary border border-token-border dark:border-bg-d-tertiary rounded-full active:bg-emerald-50 dark:active:bg-emerald-900/20"
+                    className="px-3 py-1.5 bg-bg-primary dark:bg-bg-d-primary border border-token-border dark:border-bg-d-tertiary rounded-full active:bg-bg-secondary dark:active:bg-bg-d-secondary"
                   >
                     <Text className="text-sm text-fg-secondary dark:text-fg-d-secondary">
                       {dx}
@@ -252,9 +251,9 @@ export default function RoundsStartScreen() {
           {/* Pending patient list */}
           {pendingPatients.length > 0 ? (
             <View className="mx-4 mb-4">
-              <Text className="text-sm font-semibold text-fg-secondary dark:text-fg-d-secondary mb-2 px-1">
-                추가된 환자 ({pendingPatients.length}명)
-              </Text>
+              <View className="px-1">
+                <Eyebrow>추가된 환자 {pendingPatients.length}명</Eyebrow>
+              </View>
               <View className="bg-token-surface-elevated dark:bg-bg-d-secondary rounded-2xl border border-token-border dark:border-bg-d-tertiary overflow-hidden">
                 {pendingPatients.map((p, idx) => (
                   <View

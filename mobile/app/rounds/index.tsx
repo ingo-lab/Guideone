@@ -1,5 +1,6 @@
 /**
  * Round 114 — Screen 03: 환자 리스트 화면
+ * Round 116 polish — Eyebrow section labels, accent-500 CTAs, RoundsModeBadge chip.
  *
  * Route: /rounds/index (params: sessionId)
  *
@@ -33,6 +34,7 @@ import { isPhiSafeAlias, phiRejectionReason } from '@/features/rounds/aliasGuard
 import { useRoundsStore } from '@/features/rounds/store';
 import type { RoundsPatient } from '@/features/rounds/types';
 import { useSettingsStore } from '@/stores/settings';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { PatientCard } from '@/ui/molecules/PatientCard';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { PhiWarningBanner } from '@/ui/organisms/PhiWarningBanner';
@@ -125,7 +127,7 @@ function QuickAddPanel({ sessionId, onAdded, onCancel }: QuickAddPanelProps) {
           disabled={!alias.trim()}
           accessibilityRole="button"
           accessibilityLabel="환자 추가 확인"
-          className="flex-1 py-3 bg-emerald-500 active:bg-emerald-600 disabled:opacity-40 rounded-xl items-center"
+          className="flex-1 py-3 bg-accent-500 active:bg-accent-600 disabled:opacity-40 rounded-xl items-center"
         >
           <Text className="text-sm font-bold text-white">추가</Text>
         </Pressable>
@@ -248,6 +250,13 @@ export default function RoundsIndexScreen() {
             keyExtractor={(p) => p.id}
             contentContainerClassName="pb-32"
             showsVerticalScrollIndicator={false}
+            ListHeaderComponent={
+              <View className="px-4 pt-4 pb-1">
+                <Eyebrow>
+                  환자 {patients.length}명 · {patients.filter((p) => p.status === 'done').length}명 완료
+                </Eyebrow>
+              </View>
+            }
             renderItem={({ item }) => (
               <PatientCard
                 patient={item}
@@ -266,10 +275,10 @@ export default function RoundsIndexScreen() {
                   <Pressable
                     onPress={handleEndSession}
                     accessibilityRole="button"
-                    accessibilityLabel="회진 종료하기"
-                    className="mt-3 px-6 py-2.5 bg-emerald-500 active:bg-emerald-600 rounded-xl"
+                    accessibilityLabel="회진 종료"
+                    className="mt-3 px-6 py-2.5 bg-accent-500 active:bg-accent-600 rounded-xl"
                   >
-                    <Text className="text-white font-bold">회진 종료하기</Text>
+                    <Text className="text-white font-bold">회진 종료</Text>
                   </Pressable>
                 </View>
               ) : null
@@ -278,7 +287,7 @@ export default function RoundsIndexScreen() {
         )}
       </KeyboardAvoidingView>
 
-      {/* FAB — add patient */}
+      {/* FAB — add patient (accent-500 = action-available per design system) */}
       {!showAddPanel ? (
         <View className="absolute bottom-20 right-5">
           <Pressable
@@ -286,7 +295,7 @@ export default function RoundsIndexScreen() {
             accessibilityRole="button"
             accessibilityLabel="환자 추가"
             style={{ width: 56, height: 56 }}
-            className="bg-emerald-500 active:bg-emerald-600 rounded-full items-center justify-center shadow-lg"
+            className="bg-accent-500 active:bg-accent-600 rounded-full items-center justify-center shadow-lg"
           >
             <Plus size={26} color="white" strokeWidth={2.5} />
           </Pressable>

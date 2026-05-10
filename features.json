@@ -1800,6 +1800,14 @@
       }
     }
   ],
+  "_rounds_119_121_additions": {
+    "round_119_backend_smoke_test": "Round 119: Backend boot smoke test (test_clinref_smoke.py 43 new tests) → 5 P1 bugs caught + fixed. F120 disclaimer missing on CalculatorListResponse/NoteResponse/FollowupQueueResponse. CHA₂DS₂-VASc + eGFR input alias silent failures fixed. DS01 font stack rollout to 7 inner screens (search, calc/*, scores/*, learn/tutor, learn/questions). Final suite: 2388 tests all green (67 jest suites + 70 backend + 2318 total).",
+    "round_120_user_hotfixes": "Round 120: Duplicate file (tabs)/index 2.tsx deleted (iCloud sync). /rounds/start routing fix (4 root entries → 1 'rounds' delegation). DisclaimerFooter border stacking fix. App name 'GuideOne' → 'Guideone'. 'Backend OFF' red pill → 'データモード' brand-teal (offline ≠ broken). bg-emerald-500 → bg-accent-500 token consistency.",
+    "round_120_rule_d": "Round 120: Rule D added to CLAUDE.md — 12-team composition + Operations Lead model + token budget rules (absolute, no fallback). Rules A/B/C/D form permanent framework.",
+    "round_121_offline_catalog": "Round 121 (in flight): Guidelines 3-level fallback (network → SQLite cache → bundled JSON). 665-entry catalog loads without backend + without cache. Fixes user report '가이드라인 안 뜨고 있고'. Data source badge (network/cache/bundled).",
+    "round_121_rounds_polish": "Round 121 (in flight): Rounds Mode end-to-end polish + DS rollout to 5 rounds screens.",
+    "round_121_rule_d_enhancement": "Round 121 (in flight): Rule D ops enhancement — track templates T1-T6, token budget, failure recovery playbook, anti-patterns."
+  },
   "_rounds_116_118_additions": {
     "infrastructure": "Round 116-118 shipped data-layer infrastructure supporting future education + specialty-based features:",
     "clinref_search": "ClinRef search module — keyword → embedding → top-5 guidelines (enhances F210)",

@@ -154,7 +154,7 @@ export default function RoundsEndScreen() {
           onPress={() => router.replace('/(tabs)' as never)}
           accessibilityRole="button"
           accessibilityLabel="홈으로 이동"
-          className="px-6 py-3 bg-emerald-500 rounded-xl active:bg-emerald-600"
+          className="px-6 py-3 bg-accent-500 rounded-xl active:bg-accent-600"
         >
           <Text className="text-white font-bold">홈으로</Text>
         </Pressable>
@@ -179,9 +179,13 @@ export default function RoundsEndScreen() {
         />
       </ScrollView>
 
-      {/* Bottom action bar */}
+      {/*
+        Bottom action bar.
+        Round 120 lesson: no border-t above CTAs — DisclaimerFooter renders its
+        own separator. Adding border-t here creates a double-line visual stack.
+      */}
       {!confirmed && !isCompleted ? (
-        <View className="absolute bottom-0 left-0 right-0 px-4 pb-8 pt-4 bg-bg-primary/95 dark:bg-bg-d-primary/95 border-t border-token-border dark:border-bg-d-tertiary">
+        <View className="absolute bottom-0 left-0 right-0 px-4 pb-8 pt-4 bg-bg-primary/95 dark:bg-bg-d-primary/95">
           <View className="flex-row gap-x-3">
             <Pressable
               onPress={handleContinue}
@@ -201,7 +205,7 @@ export default function RoundsEndScreen() {
                   ? `종료 확인 — 미완 항목 ${incompleteCount}건 있음`
                   : '종료 확인'
               }
-              className="flex-1 py-4 bg-emerald-500 active:bg-emerald-600 rounded-2xl items-center"
+              className="flex-1 py-4 bg-accent-500 active:bg-accent-600 rounded-2xl items-center"
             >
               <Text className="text-sm font-bold text-white">종료 확인</Text>
             </Pressable>
@@ -215,12 +219,12 @@ export default function RoundsEndScreen() {
       ) : null}
 
       {isCompleted ? (
-        <View className="absolute bottom-0 left-0 right-0 px-4 pb-8 pt-4 bg-bg-primary/95 dark:bg-bg-d-primary/95 border-t border-token-border dark:border-bg-d-tertiary">
+        <View className="absolute bottom-0 left-0 right-0 px-4 pb-8 pt-4 bg-bg-primary/95 dark:bg-bg-d-primary/95">
           <Pressable
             onPress={() => router.replace('/(tabs)' as never)}
             accessibilityRole="button"
             accessibilityLabel="홈으로"
-            className="py-4 bg-emerald-500 active:bg-emerald-600 rounded-2xl items-center"
+            className="py-4 bg-accent-500 active:bg-accent-600 rounded-2xl items-center"
           >
             <Text className="text-sm font-bold text-white">홈으로</Text>
           </Pressable>

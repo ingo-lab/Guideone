@@ -1,5 +1,6 @@
 /**
  * Round 114 — Screen 04: 환자 카드 화면 (핵심 화면)
+ * Round 116 polish — Eyebrow labels, Fonts.monoSemiBold on nav, accent-500 CTAs.
  *
  * Route: /rounds/patient/[id]
  *
@@ -37,9 +38,11 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Fonts } from '@/constants/theme';
 import { isPhiSafeAlias, phiRejectionReason } from '@/features/rounds/aliasGuard';
 import { useRoundsStore } from '@/features/rounds/store';
 import { useSettingsStore } from '@/stores/settings';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { PatientCard } from '@/ui/molecules/PatientCard';
 import { QuickGuidelineLookup } from '@/ui/molecules/QuickGuidelineLookup';
 import { RoundsCheckList } from '@/ui/molecules/RoundsCheckList';
@@ -179,7 +182,7 @@ export default function PatientDetailScreen() {
           onPress={() => router.back()}
           accessibilityRole="button"
           accessibilityLabel="뒤로"
-          className="mt-4 px-5 py-3 bg-emerald-500 rounded-xl active:bg-emerald-600"
+          className="mt-4 px-5 py-3 bg-accent-500 rounded-xl active:bg-accent-600"
         >
           <Text className="text-white font-bold">돌아가기</Text>
         </Pressable>
@@ -203,7 +206,7 @@ export default function PatientDetailScreen() {
         onEndSession={handleEndSession}
       />
 
-      {/* Patient nav bar */}
+      {/* Patient nav bar — mono font on position label (numeric context) */}
       <View className="flex-row items-center px-4 py-2 bg-bg-secondary dark:bg-bg-d-secondary border-b border-token-border dark:border-bg-d-tertiary">
         <Pressable
           onPress={goToPrev}
@@ -215,7 +218,10 @@ export default function PatientDetailScreen() {
           <ChevronLeft size={20} color="#4B5563" strokeWidth={2.5} />
         </Pressable>
 
-        <Text className="flex-1 text-center text-sm font-semibold text-fg-secondary dark:text-fg-d-secondary">
+        <Text
+          className="flex-1 text-center text-sm text-fg-secondary dark:text-fg-d-secondary"
+          style={{ fontFamily: Fonts.monoSemiBold }}
+        >
           {navLabel}
         </Text>
 
@@ -306,9 +312,7 @@ export default function PatientDetailScreen() {
             {/* Existing notes */}
             {patient.notes.length > 0 ? (
               <View className="px-4 mb-3">
-                <Text className="text-xs font-semibold text-fg-tertiary dark:text-fg-d-tertiary mb-2">
-                  메모 ({patient.notes.length}건)
-                </Text>
+                <Eyebrow>메모 {patient.notes.length}건</Eyebrow>
                 {patient.notes.map((note) => (
                   <View
                     key={note.id}
@@ -331,9 +335,9 @@ export default function PatientDetailScreen() {
             {/* Memo input */}
             <View className="px-4 mb-2">
               <View className="flex-row items-center mb-2">
-                <Text className="flex-1 text-sm font-semibold text-fg-secondary dark:text-fg-d-secondary">
-                  메모
-                </Text>
+                <View className="flex-1">
+                  <Eyebrow>메모</Eyebrow>
+                </View>
                 <VoiceMemo patientId={patient.id} disabled />
               </View>
               <TextInput
@@ -352,7 +356,7 @@ export default function PatientDetailScreen() {
                   onPress={handleSaveMemo}
                   accessibilityRole="button"
                   accessibilityLabel="메모 저장"
-                  className="mt-2 py-2.5 bg-emerald-500 active:bg-emerald-600 rounded-xl items-center"
+                  className="mt-2 py-2.5 bg-accent-500 active:bg-accent-600 rounded-xl items-center"
                 >
                   <Text className="text-white font-bold text-sm">
                     {memoSaved ? '저장됨' : '저장'}

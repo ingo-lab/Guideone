@@ -1,11 +1,13 @@
 /**
  * Round 114 — Rounds Mode: RoundsSessionHeader organism
+ * Round 116 polish — brand-600 (#0B5C5C) fill per design system.
+ *                    Mono font on numeric elapsed / patient count.
  *
  * Sticky header shown on all rounds screens (patient list, patient detail).
  * Shows: mode label, department, timer, patient count, end-session button.
  *
  * "종료" button shows confirm dialog before ending.
- * Timer updates every minute via setInterval.
+ * Timer updates every 30 s for display accuracy without battery impact.
  *
  * F250 compliant — "종료" is a session status action, not a clinical action.
  * A11Y: accessibilityRole, labels on all interactive elements.
@@ -15,6 +17,7 @@ import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 
+import { Fonts } from '@/constants/theme';
 import { elapsedLabel } from '@/features/rounds/lifecycle';
 import type { RoundsSession } from '@/features/rounds/types';
 
@@ -80,17 +83,33 @@ export function RoundsSessionHeader({
 
   return (
     <View
-      className="flex-row items-center px-4 py-3 bg-emerald-500 dark:bg-emerald-700"
+      style={{ backgroundColor: '#0B5C5C' }}
+      className="flex-row items-center px-4 py-3"
       accessibilityLabel={`회진 중 — ${dept} · ${elapsed}`}
       accessibilityRole="header"
     >
+      {/* Pulse dot */}
+      <View className="w-2 h-2 rounded-full bg-white opacity-90 mr-3" />
+
       {/* Left: mode + dept + timer */}
       <View className="flex-1">
-        <Text className="text-white font-extrabold text-sm tracking-tight">
-          회진 중 · {dept} · {elapsed}
-        </Text>
+        <View className="flex-row items-center flex-wrap">
+          <Text className="text-white font-extrabold text-sm tracking-tight mr-1">
+            회진 중 · {dept} ·
+          </Text>
+          {/* Mono font for numeric elapsed time */}
+          <Text
+            className="text-white text-sm"
+            style={{ fontFamily: Fonts.monoSemiBold }}
+          >
+            {elapsed}
+          </Text>
+        </View>
         {patientLabel ? (
-          <Text className="text-white/80 text-xs mt-0.5">
+          <Text
+            className="text-white/80 text-xs mt-0.5"
+            style={{ fontFamily: Fonts.monoSemiBold }}
+          >
             {patientLabel}
           </Text>
         ) : null}
@@ -101,7 +120,8 @@ export function RoundsSessionHeader({
         onPress={confirmEnd}
         accessibilityRole="button"
         accessibilityLabel="회진 종료"
-        className="px-3 py-1.5 bg-white/20 active:bg-white/30 rounded-lg"
+        className="px-3 py-1.5 active:opacity-70 rounded-lg"
+        style={{ backgroundColor: 'rgba(255,255,255,0.18)' }}
       >
         <Text className="text-white font-bold text-sm">종료</Text>
       </Pressable>

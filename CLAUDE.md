@@ -101,16 +101,110 @@
 
 이 Rule D 는 **세션이 바뀌어도 자동 적용**. 사용자가 별도 지시 없이도 메인 Claude 는 이 구조로 운영해야 한다. CLAUDE.md 가 매 세션 자동 로드되므로 Rule A/B/C/D 가 재진입.
 
+#### Track Templates (Operations Lead 가 라운드 분류 후 골라 쓰는 표준 레시피)
+
+사용자 요청 → 트리거 키워드 감지 → 템플릿 선택 → 트랙 spawn. 처음부터 자유 설계 X, 템플릿 우선.
+
+| ID | 이름 | 트랙 구성 | 동시성 | 트리거 키워드 |
+|---|---|---|---|---|
+| **T1** | Feature shipping | A: Build (mobile-dev / backend-dev) · B: Test (test-engineer) · C: Progress-keeper (말미) | A‖B 병렬, C 직렬 | "기능 추가", "feature 만들어줘", "구현해줘" |
+| **T2** | Bug fix from user report | A: Diagnose+Fix (단일 dev) · (선택) B: Frontend 분리 시 mobile-dev 별도 | 단일 또는 A‖B | "버그 났어", "이거 안 돼", "에러", "fix" |
+| **T3** | Design system rollout | per-screen track: 3-5 화면씩 mobile-dev 1명 | N개 mobile-dev 병렬 | "디자인 적용", "다른 화면도 똑같이", "토큰 적용" |
+| **T4** | Backend deployment | A: DevOps → B: backend-dev (smoke) → C: progress-keeper | 시퀀셜 (DevOps 병목) | "배포", "deploy", "Cloud Run", "Fly.io" |
+| **T5** | Research + design + build (full Rule A) | research + architecture + build 병렬 + (선택) marketing + test | 4-5 트랙 동시 | "새 feature 설계", "부터 끝까지", "탐색" |
+| **T6** | Cleanup / debt | code-simplifier + code-reviewer + test-engineer | 3 트랙 동시 (low-risk) | "리팩터", "정리", "cleanup", "refactor" |
+| **T7** | Persona verification (HR 단독) | general-purpose (페르소나 5명 daily-life impact) | 단일 트랙 | "페르소나 검증", "사용자 검증" — 또는 T1/T5 의 사전 단계로 자동 |
+
+> 트리거가 애매할 때는 사용자에게 1줄 확인. 그래도 모르면 T1 default.
+
+#### Doctor Persona (HR) 팀 — 구체적 사용법
+
+페르소나 검증은 단순히 product-manager 호출이 아니라, `general-purpose` 에이전트에 다음 prompt 템플릿으로 dispatch:
+
+```
+Read /Users/darrenjung/Documents/0 Guideone/content/personas/library.json.
+Pick 5 personas spanning at least 3 categories (e.g. 본과4 / 인턴 / 내과 R2 / 외과 R3 / 응급 펠로우).
+For each persona, write a 1-paragraph (60-100 words) daily-life impact assessment of feature: <FEATURE_NAME>.
+Cover: (a) when they would open this, (b) what task it replaces, (c) friction it introduces, (d) one risk.
+Return as a markdown checklist for PR description.
+```
+
+- 트리거 시점: **모든 user-facing feature 가 PR 화 되기 전** — Operations Lead 가 자동 spawn
+- 결과는 PR description 의 "## Persona impact" 섹션에 그대로 붙여넣음
+- Rule B 의 "최소 5 페르소나" 정량 기준 충족 검증
+
+#### 토큰 예산 가이드라인 (구체적 수치)
+
+| 항목 | 목표 | 상한 |
+|---|---|---|
+| 에이전트 prompt 크기 | 200-800 단어 | 1,200 단어 |
+| 에이전트 1회 런타임 | 30-90 초 | 5 분 (초과 시 sub-track 분할) |
+| Operations Lead 라운드 요약 (사용자 회신) | ≤200 단어 | 400 단어 |
+| 라운드당 Sonnet token 비용 | <$0.50 | $1.50 (초과 시 회고) |
+| 1 라운드의 commit 수 | 1 commit | 3 commit (초과 시 라운드 쪼개기) |
+
+> Prompt 가 50 단어 미만이면 너무 모호해서 hallucination 발생. 5,000 단어 초과면 self-contained 실패 — 작업을 트랙으로 더 쪼갰어야 함.
+
+#### Failure modes + 복구 플레이북
+
+| 실패 모드 | 신호 | 복구 |
+|---|---|---|
+| **Agent timeout** | 5 분 무응답 | SendMessage 동일 에이전트로 "continue / report current state". 새 spawn X (토큰 낭비) |
+| **Agent hallucination** (없는 파일 인용 등) | grep 결과 0, 파일 존재 X | 다음 prompt 에 명시: "Read <abs_path> first before editing. Do not invent paths." |
+| **Track conflict** (같은 파일 동시 수정) | `git status -s \| sort \| uniq -c` 결과 중복 | 두 번째 트랙 abort → 순차 재실행. 또는 Operations Lead 가 직접 merge |
+| **Test regression** | jest/tsc 빨간불 | failure log + 최근 diff 를 prompt 로 묶어 debugger agent dispatch |
+| **TS error 폭증** (>20 errors) | `tsc --noEmit` 결과 | strict 끄지 말 것. 트랙 rollback 후 더 작게 쪼개서 재시도 |
+| **에이전트 결과 부정확** | 검토 시 spec 미충족 | SendMessage 로 동일 에이전트 재 prompt — 결과 형식 강제 (e.g. "Return JSON: {files_changed:[], tests_added:N}") |
+
+#### Inter-track 조정 룰
+
+트랙 간 충돌은 토큰 낭비 1순위. 다음 룰 강제:
+
+- **각 트랙은 명확히 경계된 파일 집합 소유** — prompt 에 절대경로로 명시
+  - 예: 트랙 A = `mobile/app/(tabs)/scores/**`, 트랙 B = `backend/api/scores/**`
+- **Lock list 멘탈 모델**: Operations Lead 는 라운드 시작 시 "이번 라운드에서 건드릴 디렉토리 = ?" 를 머릿속에 그림. 같은 디렉토리에 두 에이전트 X
+- **공유 유틸리티 (theme.ts, design tokens, types/ 글로벌)** = Operations Lead 가 직접 atomic edit. 절대 위임 X — race condition 발생
+- **package.json / tsconfig / 설정 파일**: 항상 Operations Lead 단독 수정. 트랙 spawn 전 미리 확정
+
+#### Round 번호 부여 규칙
+
+- **모든 commit** 은 `feat(round-NNN): ...` 또는 `fix(round-NNN): ...` 또는 `chore(round-NNN): ...` 패턴
+- **1 라운드 = 1 응집된 변경 묶음 → 1 push 단위**. 1 commit 이 디폴트, 최대 3 commit
+- **Round 번호는 단조 증가, 재사용 X, skip X**
+- **다음 번호 SoT**: `git log --oneline | grep -oE 'round-[0-9]+' | head -1` + 1
+  - 라운드 시작 직후 위 명령 실행 → 변수에 저장 → 모든 commit 메시지에 적용
+- **문서 명** (`docs/round-NNN-*.md`) 도 동일 번호 사용
+
+#### GuideOne 코드베이스 anti-pattern (라운드 회고에서 축적)
+
+다음 패턴은 PR review 에서 **자동 reject 사유**. 발견 즉시 수정 또는 트랙 abort.
+
+| Anti-pattern | 올바른 방법 | 라운드 출처 |
+|---|---|---|
+| `bg-emerald-500`, `text-blue-600` 등 직접 utility | `bg-accent-500`, `text-fg-primary` 등 design token | R116 |
+| 인라인 섹션 라벨 (`<Text>Section</Text>`) | `<Eyebrow>` atom 사용 | R117 |
+| "Backend OFF", "Mock mode" 같은 영어/기술 UX 문구 | "데모 모드" 한국어 친화적 표현 | R120 |
+| `#0a7ea4` 또는 Expo 기본 청록 | 디자인 토큰 외 hex 금지 | R116 |
+| UI 문자열에 액션 동사 ("처방", "투여", "권고", "시행") | "참고 점수", "분류 결과" 등 정보 표현 | F250 enforce |
+| 환자 실명 / 주민번호 / 차트번호 | aliasGuard 필터 통과한 alias 만 | PIPA blocker |
+| 가이드라인 본문 텍스트 DB / 시드 / 코드 저장 | 메타데이터 + deep link 만 | Rule C |
+| 한 에이전트에 "전부 다 해줘" 통째로 위임 | 명확한 scope, 200-800 단어 self-contained prompt | Rule D 토큰 룰 |
+| `npm install` 후 lock 파일 미커밋 | `package-lock.json` 항상 함께 commit | DevOps |
+| TS error 우회용 `// @ts-ignore` 추가 | strict 유지, 타입 fix. ignore 는 외부 라이브러리만 | tsconfig strict |
+
+> 새 anti-pattern 발견 시 라운드 회고 (`docs/round-NNN-*.md`) 에 기록 후 다음 PR 에서 위 표에 추가.
+
 ---
 
-## 현재 상태 (2026-05-10)
+## 현재 상태 (2026-05-10, Round 119-121 in flight)
 
-- **Phase**: 0 demo → Phase 1 베타 전환 중. Rounds 116-118 ClinRef + Design system shipped. TypeScript strict 0 errors.
+- **Phase**: 0 demo → Phase 1 베타 전환 중. Rounds 116-119 ClinRef + Design system + offline fallback shipped. TypeScript strict 0 errors.
+- **최신 진행**: Round 120 user hotfixes shipped (routing, naming, token fixes). Round 121 4-track in flight (offline catalog, rounds polish, Rule D ops, progress update).
 - **GuideOne ≡ INGO Clinical 구현체**: 같은 코드베이스, 같은 GitHub repo. 이름은 GuideOne 유지, 스펙은 ingo_clinical 따름.
-- **저작권 회피 핵심 전략**: 가이드라인 본문은 절대 DB·코드·시드에 저장 X. 메타데이터 + 학회 사이트 deep link 만 보유. 교과서 인덱스 (메타만) 포함.
+- **저작권 회피 핵심 전략**: 가이드라인 본문은 절대 DB·코드·시드에 저장 X. 메타데이터 + 학회 사이트 deep link 만 보유. 교과서 인덱스 (메타만) 포함. Round 121 에서 bundled JSON 3-level fallback (offline-first).
 - **의료기기 회피 핵심 전략**: 점수 계산기 = 점수만 출력. "권고/시행/처방" 등 액션 단어 컴파일 단계에서 거부 (`ScoreTier.recommendationKo: never`). Mock cases = fictional teaching scenarios (SaMD 회피).
-- **다음**: Cloud Run 사용자 셋업 + Google Play 출시 준비 → 실제 backend wiring 시작.
-- **Repo**: https://github.com/ingo-lab/Guideone (Phase 0 demo live, ~70 commits)
+- **다음**: Round 121 완료 후 → Cloud Run 사용자 셋업 + Google Play 출시 준비 → 실제 backend wiring 시작.
+- **Repo**: https://github.com/ingo-lab/Guideone (Phase 0 demo live, ~75 commits expected after Round 121)
 
 ---
 
