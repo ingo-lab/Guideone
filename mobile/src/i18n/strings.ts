@@ -206,6 +206,62 @@ const STRINGS: Dict = {
     en: 'Sign-up implies acceptance of Privacy, Terms, and the medical disclaimer.\nUnder-14 cannot register (PIPA).',
   },
 
+  // Auth screen — tab/form labels (Phase 0 local auth)
+  'auth.tabSignIn': { ko: '로그인', en: 'Sign in' },
+  'auth.tabSignUp': { ko: '회원가입', en: 'Sign up' },
+  'auth.emailLabel': { ko: '이메일', en: 'Email' },
+  'auth.emailPlaceholder': { ko: 'your@email.com', en: 'your@email.com' },
+  'auth.displayNameLabel': { ko: '닉네임', en: 'Display name' },
+  'auth.displayNamePlaceholder': { ko: '최대 20자', en: 'Up to 20 chars' },
+  'auth.segmentLabel': { ko: '직종 / 연차', en: 'Role' },
+  'auth.signInCta': { ko: '계속하기', en: 'Continue' },
+  'auth.signUpCta': { ko: '가입 완료', en: 'Create account' },
+  'auth.guestCta': { ko: '둘러보기 (로그인 없이)', en: 'Browse as guest' },
+  'auth.signInLoading': { ko: '확인 중…', en: 'Checking…' },
+  'auth.signUpLoading': { ko: '가입 중…', en: 'Creating account…' },
+  'auth.signInNotFound': { ko: '등록되지 않은 이메일입니다. 회원가입해주세요.', en: 'Email not found. Please sign up.' },
+  'auth.signUpSuccess': { ko: '가입됐어요! 환영합니다.', en: 'Account created. Welcome!' },
+  'auth.signInSuccess': { ko: '로그인됐어요.', en: 'Signed in.' },
+  'auth.errorEmailEmpty': { ko: '이메일을 입력해주세요.', en: 'Email is required.' },
+  'auth.errorEmailInvalid': { ko: '올바른 이메일 형식으로 입력해주세요.', en: 'Enter a valid email.' },
+  'auth.errorNameEmpty': { ko: '닉네임을 입력해주세요.', en: 'Display name is required.' },
+  'auth.errorNameTooLong': { ko: '닉네임은 20자 이하로 입력해주세요.', en: 'Display name must be 20 chars or fewer.' },
+
+  // Profile edit screen
+  'profileEdit.title': { ko: '프로필 편집', en: 'Edit profile' },
+  'profileEdit.displayName': { ko: '닉네임', en: 'Display name' },
+  'profileEdit.displayNameHint': { ko: '최대 20자 · 앱 내 표시 이름', en: 'Up to 20 chars · shown in app' },
+  'profileEdit.emailLabel': { ko: '이메일', en: 'Email' },
+  'profileEdit.emailDisabled': { ko: '이메일 변경은 Phase 1 에서 가능해요', en: 'Email change available in Phase 1' },
+  'profileEdit.segmentLabel': { ko: '직종 / 연차', en: 'Role' },
+  'profileEdit.saveCta': { ko: '저장', en: 'Save' },
+  'profileEdit.saved': { ko: '저장됐어요', en: 'Saved' },
+  'profileEdit.errorNameEmpty': { ko: '닉네임을 입력해주세요.', en: 'Display name is required.' },
+  'profileEdit.errorNameTooLong': { ko: '닉네임은 20자 이하로 입력해주세요.', en: 'Display name must be 20 chars or fewer.' },
+
+  // Account email screen (stub)
+  'accountEmail.title': { ko: '이메일 변경', en: 'Change email' },
+  'accountEmail.body': { ko: '이메일 변경은 Phase 1 출시 시 사용 가능해요.', en: 'Email change is available starting Phase 1.' },
+  'accountEmail.contactSupport': { ko: '지원에 문의하기', en: 'Contact support' },
+
+  // Delete account flow
+  'deleteAccount.title': { ko: '계정 탈퇴', en: 'Delete account' },
+  'deleteAccount.confirmTitle': { ko: '정말 탈퇴할까요?', en: 'Delete your account?' },
+  'deleteAccount.pipaNote': {
+    ko: 'PIPA §39 — 탈퇴 후 30일간 데이터 복구 가능. 30일 이후 완전 삭제됩니다.',
+    en: 'PIPA §39 — data recoverable for 30 days post-deletion. Permanently erased after 30 days.',
+  },
+  'deleteAccount.dataWillBeDeleted': {
+    ko: '삭제될 데이터',
+    en: 'Data that will be deleted',
+  },
+  'deleteAccount.typeToConfirm': { ko: '"삭제" 를 입력하면 탈퇴가 완료됩니다.', en: 'Type "삭제" to confirm.' },
+  'deleteAccount.typeHint': { ko: '"삭제" 입력', en: 'Type "삭제"' },
+  'deleteAccount.ctaLabel': { ko: '계정 탈퇴', en: 'Delete account' },
+  'deleteAccount.ctaLoading': { ko: '탈퇴 중…', en: 'Deleting…' },
+  'deleteAccount.cancel': { ko: '취소', en: 'Cancel' },
+  'deleteAccount.done': { ko: '탈퇴가 완료됐어요.', en: 'Account deleted.' },
+
   // ---------------------------------------------------------------
   // Splash / boot
   // ---------------------------------------------------------------

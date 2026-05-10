@@ -4,13 +4,30 @@ import {
   Activity,
   AlertCircle,
   Archive,
+  Baby,
+  Beaker,
   BookOpen,
+  Bone,
+  Brain,
   Calculator,
+  Droplets,
+  Ear,
   ExternalLink,
+  Eye,
+  FlaskConical,
   GraduationCap,
+  Hand,
+  Heart,
+  HeartHandshake,
   HeartPulse,
+  Microscope,
   Pill,
+  Scissors,
   ShieldCheck,
+  Siren,
+  Stethoscope,
+  TestTube,
+  Users,
   Wind,
   WifiOff,
 } from 'lucide-react-native';
@@ -52,12 +69,104 @@ interface SpecialtyMeta {
 }
 
 const SPECIALTIES: SpecialtyMeta[] = [
+  // ── 내과 계열 ─────────────────────────────────────────────────────────────
   { key: 'cardiology', labelKo: '순환기', labelEn: 'Cardiology', Icon: HeartPulse },
-  { key: 'endocrinology', labelKo: '내분비', labelEn: 'Endocrinology', Icon: Activity },
-  { key: 'infectious_disease', labelKo: '감염', labelEn: 'Infection', Icon: ShieldCheck },
   { key: 'pulmonology', labelKo: '호흡기', labelEn: 'Pulmonology', Icon: Wind },
-  { key: 'critical_care', labelKo: '중환자', labelEn: 'Critical care', Icon: AlertCircle },
+  { key: 'gastroenterology', labelKo: '소화기', labelEn: 'Gastroenterology', Icon: Activity },
+  { key: 'nephrology', labelKo: '신장', labelEn: 'Nephrology', Icon: Droplets },
+  { key: 'endocrinology', labelKo: '내분비', labelEn: 'Endocrinology', Icon: FlaskConical },
+  { key: 'infectious_disease', labelKo: '감염', labelEn: 'Infectious Disease', Icon: ShieldCheck },
+  { key: 'hematology_oncology', labelKo: '혈액종양', labelEn: 'Hematology-Oncology', Icon: TestTube },
+  { key: 'rheumatology', labelKo: '류마티스', labelEn: 'Rheumatology', Icon: Hand },
+  { key: 'neurology', labelKo: '신경과', labelEn: 'Neurology', Icon: Brain },
+  { key: 'psychiatry', labelKo: '정신건강', labelEn: 'Psychiatry', Icon: HeartHandshake },
+  { key: 'dermatology', labelKo: '피부과', labelEn: 'Dermatology', Icon: Beaker },
+  { key: 'ophthalmology', labelKo: '안과', labelEn: 'Ophthalmology', Icon: Eye },
+  { key: 'ent', labelKo: '이비인후과', labelEn: 'ENT', Icon: Ear },
+  { key: 'urology', labelKo: '비뇨의학', labelEn: 'Urology', Icon: Microscope },
+  // ── 외과 계열 ─────────────────────────────────────────────────────────────
+  { key: 'general_surgery', labelKo: '일반외과', labelEn: 'General Surgery', Icon: Scissors },
+  { key: 'orthopedics', labelKo: '정형외과', labelEn: 'Orthopedics', Icon: Bone },
+  { key: 'cardiac_surgery', labelKo: '흉부외과', labelEn: 'Cardiac Surgery', Icon: Heart },
+  { key: 'neurosurgery', labelKo: '신경외과', labelEn: 'Neurosurgery', Icon: Brain },
+  // ── 응급·중환자 ───────────────────────────────────────────────────────────
+  { key: 'emergency', labelKo: '응급의학', labelEn: 'Emergency', Icon: Siren },
+  { key: 'critical_care', labelKo: '중환자', labelEn: 'Critical Care', Icon: AlertCircle },
+  // ── 특수 분과 ─────────────────────────────────────────────────────────────
+  { key: 'obstetrics_gynecology', labelKo: '산부인과', labelEn: 'OB/GYN', Icon: Baby },
+  { key: 'pediatrics', labelKo: '소아청소년', labelEn: 'Pediatrics', Icon: Baby },
+  { key: 'family_medicine', labelKo: '가정의학', labelEn: 'Family Medicine', Icon: Users },
+  { key: 'preventive_medicine', labelKo: '예방의학', labelEn: 'Preventive Medicine', Icon: Stethoscope },
 ];
+
+// ---------------------------------------------------------------------------
+// Specialty alias map
+// ---------------------------------------------------------------------------
+// The guidelines-index.json was populated with inconsistent specialty keys
+// (e.g. "obgyn", "hematology", "surgery", "preventive").
+// Map each legacy/alias key → canonical SPECIALTIES key so counts and filters
+// still work without touching the JSON.
+const SPECIALTY_ALIAS: Record<string, string> = {
+  // OB/GYN variants
+  obgyn: 'obstetrics_gynecology',
+  obstetrics: 'obstetrics_gynecology',
+  'reproductive-endocrinology': 'obstetrics_gynecology',
+  // Hematology variants
+  hematology: 'hematology_oncology',
+  oncology: 'hematology_oncology',
+  'oncology-breast': 'hematology_oncology',
+  transfusion: 'hematology_oncology',
+  'hematology-transplant': 'hematology_oncology',
+  'radiation-oncology': 'hematology_oncology',
+  // Surgery variants
+  surgery: 'general_surgery',
+  'thoracic-surgery': 'cardiac_surgery',
+  cardiothoracic: 'cardiac_surgery',
+  'plastic-surgery': 'general_surgery',
+  // Neurology variants
+  'neurology-stroke': 'neurology',
+  // Preventive variants
+  preventive: 'preventive_medicine',
+  // Primary care / family medicine variants
+  primary_care: 'family_medicine',
+  'primary-care': 'family_medicine',
+  'family-medicine': 'family_medicine',
+  // GI / hepatology variants
+  hepatology: 'gastroenterology',
+  'gastroenterology-ibd': 'gastroenterology',
+  'pediatrics-gi': 'pediatrics',
+  // ENT / otolaryngology variants
+  otolaryngology: 'ent',
+  // Infectious disease variants
+  'infectious-disease': 'infectious_disease',
+  infection_control: 'infectious_disease',
+  // Critical care variants
+  'critical-care': 'critical_care',
+  anesthesia: 'critical_care',
+  anesthesiology: 'critical_care',
+  // Urology-oncology variant
+  'urology-onc': 'urology',
+  // Allergy / immunology variants
+  allergy: 'rheumatology',
+  'allergy-immunology': 'rheumatology',
+  // Nephrology / transplant variants
+  transplant: 'nephrology',
+  // Radiology / other → keep as-is (will appear ungrouped)
+  // Geriatrics → family_medicine
+  geriatrics: 'family_medicine',
+  // Rehab / pain → orthopedics (closest match)
+  rehabilitation: 'orthopedics',
+  pain: 'orthopedics',
+  // Nutrition → gastroenterology
+  nutrition: 'gastroenterology',
+  // Misc
+  기타: 'general_surgery',
+};
+
+/** Resolves a raw specialty key from the JSON to the canonical SPECIALTIES key. */
+function resolveSpecialty(raw: string): string {
+  return SPECIALTY_ALIAS[raw] ?? raw;
+}
 
 type RegionKey = 'all' | 'kr' | 'us' | 'eu' | 'jp' | 'global';
 
@@ -573,7 +682,10 @@ export default function GuidelinesTab() {
 
   const specialtyCounts = useMemo(() => {
     const c: Record<string, number> = { all: regionFiltered.length };
-    for (const g of regionFiltered) c[g.specialty] = (c[g.specialty] ?? 0) + 1;
+    for (const g of regionFiltered) {
+      const key = resolveSpecialty(g.specialty);
+      c[key] = (c[key] ?? 0) + 1;
+    }
     return c;
   }, [regionFiltered]);
 
@@ -588,7 +700,7 @@ export default function GuidelinesTab() {
 
   const filtered = useMemo(() => {
     if (activeSpecialty === 'all') return regionFiltered;
-    return regionFiltered.filter((g) => g.specialty === activeSpecialty);
+    return regionFiltered.filter((g) => resolveSpecialty(g.specialty) === activeSpecialty);
   }, [regionFiltered, activeSpecialty]);
 
   // User's preferred specialty (Round 27) — used to surface those
@@ -598,8 +710,8 @@ export default function GuidelinesTab() {
   // Within each specialty, sort: user-specialty match → priority desc → year desc
   const sortedFiltered = useMemo(() => {
     return [...filtered].sort((a, b) => {
-      const aMine = userSpecialty && a.specialty === userSpecialty ? 1 : 0;
-      const bMine = userSpecialty && b.specialty === userSpecialty ? 1 : 0;
+      const aMine = userSpecialty && resolveSpecialty(a.specialty) === userSpecialty ? 1 : 0;
+      const bMine = userSpecialty && resolveSpecialty(b.specialty) === userSpecialty ? 1 : 0;
       if (aMine !== bMine) return bMine - aMine;
       const p = (b.priority ?? 0) - (a.priority ?? 0);
       if (p !== 0) return p;
@@ -610,16 +722,17 @@ export default function GuidelinesTab() {
   // Split out user's specialty for a dedicated top section in 'all' view
   const myGuidelines = useMemo(() => {
     if (!userSpecialty || activeSpecialty !== 'all') return [];
-    return sortedFiltered.filter((g) => g.specialty === userSpecialty);
+    return sortedFiltered.filter((g) => resolveSpecialty(g.specialty) === userSpecialty);
   }, [sortedFiltered, userSpecialty, activeSpecialty]);
 
-  // When showing 'all' specialty, group by specialty for visual structure
+  // When showing 'all' specialty, group by resolved specialty for visual structure
   const groupedAll = useMemo(() => {
     if (activeSpecialty !== 'all') return null;
     const groups = new Map<string, GuidelineIndexEntry[]>();
     for (const g of sortedFiltered) {
-      if (!groups.has(g.specialty)) groups.set(g.specialty, []);
-      groups.get(g.specialty)!.push(g);
+      const key = resolveSpecialty(g.specialty);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key)!.push(g);
     }
     return groups;
   }, [activeSpecialty, sortedFiltered]);

@@ -17,6 +17,7 @@ import {
   Lock,
   LogIn,
   LogOut,
+  Mail,
   Moon,
   ScanEye,
   Shield,
@@ -24,6 +25,7 @@ import {
   Star,
   Type,
   UserMinus,
+  UserRound,
 } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
@@ -219,22 +221,44 @@ export default function ProfileScreen() {
 
           {/* User identity card */}
           <View className="px-5 pt-4 pb-1">
-            <View className="flex-row items-center">
-              <View className="w-16 h-16 rounded-full bg-brand-100 items-center justify-center mr-4">
-                <Text className="text-brand-700 text-3xl font-extrabold">
-                  {displayName[0]}
-                </Text>
+            {user ? (
+              <View className="flex-row items-center">
+                <View className="w-16 h-16 rounded-full bg-brand-100 items-center justify-center mr-4">
+                  <Text className="text-brand-700 text-3xl font-extrabold">
+                    {displayName[0]}
+                  </Text>
+                </View>
+                <View className="flex-1">
+                  <Text className="text-fg-primary dark:text-fg-d-primary text-2xl font-extrabold tracking-tight">
+                    {displayName}{t(lang, 'profile.greetingSuffix')}
+                  </Text>
+                  <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-1">
+                    {segmentText} · {university}
+                  </Text>
+                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-0.5">{email}</Text>
+                </View>
               </View>
-              <View className="flex-1">
-                <Text className="text-fg-primary dark:text-fg-d-primary text-2xl font-extrabold tracking-tight">
-                  {displayName}{t(lang, 'profile.greetingSuffix')}
-                </Text>
-                <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-1">
-                  {segmentText} · {university}
-                </Text>
-                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-0.5">{email}</Text>
-              </View>
-            </View>
+            ) : (
+              /* Guest state — show sign-in CTA in hero */
+              <Pressable
+                onPress={() => router.push('/auth')}
+                accessibilityRole="button"
+                accessibilityLabel={t(lang, 'profile.signIn')}
+                className="flex-row items-center active:opacity-70"
+              >
+                <View className="w-16 h-16 rounded-full bg-bg-secondary dark:bg-bg-d-secondary items-center justify-center mr-4 border-2 border-dashed border-bg-tertiary dark:border-bg-d-tertiary">
+                  <LogIn size={24} color="#8B95A1" strokeWidth={2} />
+                </View>
+                <View className="flex-1">
+                  <Text className="text-fg-primary dark:text-fg-d-primary text-xl font-extrabold tracking-tight">
+                    {t(lang, 'profile.signIn')}
+                  </Text>
+                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-sm mt-1">
+                    {t(lang, 'profile.demoNote')}
+                  </Text>
+                </View>
+              </Pressable>
+            )}
           </View>
 
           {/* Hero — 누적 활동 (accent stats card, mirror of Home but cumulative) */}
@@ -288,13 +312,32 @@ export default function ProfileScreen() {
               <View className={isTwoCol ? '' : 'mt-7 px-5'}>
                 <SectionLabel>{t(lang, 'profile.section.account')}</SectionLabel>
                 <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
-                  <SettingRow
-                    icon={LogIn}
-                    label={user ? t(lang, 'profile.accountInfo') : t(lang, 'profile.signIn')}
-                    value={user ? undefined : t(lang, 'profile.demoMode')}
-                    isLast
-                    onPress={() => router.push('/auth')}
-                  />
+                  {user ? (
+                    <>
+                      <SettingRow
+                        icon={UserRound}
+                        label={t(lang, 'profile.accountInfo')}
+                        iconVariant="brand"
+                        onPress={() => router.push('/profile/edit')}
+                      />
+                      <SettingRow
+                        icon={Mail}
+                        label={t(lang, 'accountEmail.title')}
+                        value={user.email ? `${user.email.slice(0, 3)}***` : undefined}
+                        iconVariant="sky"
+                        isLast
+                        onPress={() => router.push('/profile/account/email' as never)}
+                      />
+                    </>
+                  ) : (
+                    <SettingRow
+                      icon={LogIn}
+                      label={t(lang, 'profile.signIn')}
+                      value={t(lang, 'profile.demoMode')}
+                      isLast
+                      onPress={() => router.push('/auth')}
+                    />
+                  )}
                 </View>
                 {!user ? (
                   <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 px-1">
@@ -495,10 +538,24 @@ export default function ProfileScreen() {
           {user ? (
             <View className="mt-6 px-5">
               <SectionLabel>{t(lang, 'profile.section.dangerZone')}</SectionLabel>
-              <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-                <SettingRow icon={LogOut} label={t(lang, 'profile.signOut')} destructive onPress={confirmSignOut} />
-                <SettingRow icon={UserMinus} label={t(lang, 'profile.dangerZoneAccountDelete')} destructive isLast onPress={() => comingSoon(t(lang, 'profile.deleteAccountTitle'))} />
+              <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <SettingRow
+                  icon={LogOut}
+                  label={t(lang, 'profile.signOut')}
+                  destructive
+                  onPress={confirmSignOut}
+                />
+                <SettingRow
+                  icon={UserMinus}
+                  label={t(lang, 'profile.dangerZoneAccountDelete')}
+                  destructive
+                  isLast
+                  onPress={() => router.push('/profile/delete-account' as never)}
+                />
               </View>
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 px-1">
+                {t(lang, 'deleteAccount.pipaNote')}
+              </Text>
             </View>
           ) : null}
 

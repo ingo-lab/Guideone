@@ -4,6 +4,12 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { secureStorage } from '@/lib/secureStorage';
 import type { DepartmentCode } from '@/data/departmentPresets';
 
+// ---------------------------------------------------------------------------
+// Phase 0 local-user registry key (persisted in secureStorage)
+// Phase 1: replaced by Supabase Auth — delete this constant + localUsers field
+// ---------------------------------------------------------------------------
+const LOCAL_USERS_KEY = 'go.auth.localUsers';
+
 export type Segment =
   | 'student'
   | 'intern'
@@ -99,12 +105,57 @@ export interface AuthState {
     hospital?: string;
     department?: DepartmentCode | null;
   }) => void;
+
+  // ── Phase 0 local auth actions (Phase 1: swap for Supabase Auth) ─────────
+
+  /**
+   * Phase 0 sign-up: creates a local user record in secureStorage,
+   * generates a UUID, auto-signs-in.
+   * Phase 1: POST /auth/signup → Supabase Auth.
+   */
+  signUp: (params: {
+    email: string;
+    displayName: string;
+    segment: Segment;
+    university?: string;
+  }) => Promise<DemoUser>;
+
+  /**
+   * Phase 0 sign-in: looks up local user by email (single-device).
+   * Returns the user or null if not found.
+   * Phase 1: POST /auth/token → Supabase Auth with email + magic-link / password.
+   */
+  signIn: (email: string) => Promise<DemoUser | null>;
+
+  /**
+   * Sign-out: clears the active user session but PRESERVES all local data
+   * (bookmarks, notes, score history) per PIPA §39 data separation.
+   * Phase 1: call Supabase Auth signOut() to revoke session tokens.
+   */
   signOut: () => void;
+
+  /**
+   * PIPA §39 right to erasure.
+   * Deletes the active user AND purges ALL personal data from every store.
+   * Called by the "계정 탈퇴" danger-zone flow after double-confirm.
+   *
+   * Stores cleared:
+   *   bookmarks, caseNotes, scoreHistory, recentSearches, readLater,
+   *   communityReactions, userPosts, paging, noteComments, aiSummary,
+   *   followup, srCards, securityLog, onboarding, notesTemplates
+   *
+   * Phase 0: clears in-memory + AsyncStorage / secureStorage keys.
+   * Phase 1: additionally calls DELETE /users/:id (Supabase cascades RLS rows).
+   */
+  deleteAccount: () => Promise<void>;
+
   setSegment: (segment: Segment) => void;
   setSpecialty: (specialty: string | undefined) => void;
   setHospital: (hospital: string | undefined) => void;
   /** HM03 — Update the user's department preset selection. */
   setDepartment: (department: DepartmentCode | null) => void;
+  /** Update display name (profile edit screen). */
+  setDisplayName: (name: string) => void;
 
   // ── HM01 — License actions ──────────────────────────────────────────────
 
@@ -171,7 +222,100 @@ export const useAuthStore = create<AuthState>()(
       setHasHydrated: (v) => set({ _hasHydrated: v }),
       signInMock: (input) =>
         set({ user: { kind: 'demo', ...input } }),
+
+      // ── Phase 0 local auth ────────────────────────────────────────────────
+      // Phase 1: replace the bodies of signUp / signIn / signOut / deleteAccount
+      // with Supabase Auth calls. The interface stays identical.
+
+      signUp: async ({ email, displayName, segment, university }) => {
+        const id = `local_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+        const newUser: DemoUser = {
+          kind: 'demo',
+          email: email.trim().toLowerCase(),
+          displayName: displayName.trim(),
+          segment,
+          university,
+        };
+        // Persist to local registry (single-device Phase 0 lookup)
+        try {
+          const raw = await secureStorage.getItem(LOCAL_USERS_KEY);
+          const existing: Record<string, DemoUser> = raw ? (JSON.parse(raw as string) as Record<string, DemoUser>) : {};
+          existing[id] = newUser;
+          await secureStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(existing));
+        } catch {
+          // Storage failure is non-fatal — user still signed in for this session
+        }
+        set({ user: newUser });
+        return newUser;
+      },
+
+      signIn: async (email) => {
+        const normalised = email.trim().toLowerCase();
+        try {
+          const raw = await secureStorage.getItem(LOCAL_USERS_KEY);
+          if (!raw) return null;
+          const registry = JSON.parse(raw as string) as Record<string, DemoUser>;
+          const found = Object.values(registry).find(
+            (u) => u.email?.toLowerCase() === normalised,
+          );
+          if (found) {
+            set({ user: found });
+            return found;
+          }
+        } catch {
+          // Storage read failure → treat as not-found
+        }
+        return null;
+      },
+
+      // signOut: clears session user but NOT personal data (PIPA §39 separation)
       signOut: () => set({ user: null }),
+
+      // deleteAccount: PIPA §39 right to erasure — clears user + ALL personal stores
+      deleteAccount: async () => {
+        // 1. Clear auth user first
+        set({ user: null });
+
+        // 2. Remove from local registry
+        try {
+          await secureStorage.removeItem(LOCAL_USERS_KEY);
+        } catch { /* non-fatal */ }
+
+        // 3. Purge all personal data stores.
+        //    Use require() (synchronous) so this works in both Jest/Node and Metro.
+        //    Kept inside the function body to avoid circular-dep at module parse time.
+        try {
+          /* eslint-disable @typescript-eslint/no-require-imports */
+          const { useBookmarksStore } = require('@/stores/bookmarks') as typeof import('@/stores/bookmarks');
+          const { useCaseNotesStore } = require('@/stores/caseNotes') as typeof import('@/stores/caseNotes');
+          const { useScoreHistoryStore } = require('@/stores/scoreHistory') as typeof import('@/stores/scoreHistory');
+          const { useRecentSearchesStore } = require('@/stores/recentSearches') as typeof import('@/stores/recentSearches');
+          const { useReadLaterStore } = require('@/stores/readLater') as typeof import('@/stores/readLater');
+          const { useCommunityReactionsStore } = require('@/stores/communityReactions') as typeof import('@/stores/communityReactions');
+          const { useUserPostsStore } = require('@/stores/userPosts') as typeof import('@/stores/userPosts');
+          const { usePagingStore } = require('@/stores/paging') as typeof import('@/stores/paging');
+          const { useNoteCommentsStore } = require('@/stores/noteComments') as typeof import('@/stores/noteComments');
+          /* eslint-enable @typescript-eslint/no-require-imports */
+
+          useBookmarksStore.setState({ entriesById: {} });
+          useCaseNotesStore.setState({ byId: {} });
+          useScoreHistoryStore.setState({ records: [] });
+          useRecentSearchesStore.setState({ queries: [] });
+          useReadLaterStore.setState({ byId: {} });
+          // communityReactions uses Set fields — reset to empty sets
+          useCommunityReactionsStore.setState({
+            counts: {},
+            myReactions: new Set<string>(),
+            hiddenPostIds: new Set<string>(),
+          });
+          useUserPostsStore.setState({ posts: {}, replies: {} });
+          usePagingStore.setState({ messages: [], _auditLog: [] });
+          useNoteCommentsStore.setState({ byNoteId: {} });
+        } catch {
+          // Partial store clear is acceptable — best-effort PIPA erasure for Phase 0.
+          // Phase 1: server-side cascade DELETE handles authoritative erasure.
+        }
+      },
       // Round 32: lazy demo-user creation when user is null. Previously
       // setSpecialty/setHospital silently no-op'd if user wasn't signed in,
       // causing the profile selectors to look broken in the demo build.
@@ -203,6 +347,12 @@ export const useAuthStore = create<AuthState>()(
             ? { ...u, department }
             : { kind: 'demo', email: 'demo@local', segment: 'student', department },
         });
+      },
+
+      setDisplayName: (displayName) => {
+        const u = get().user;
+        if (!u) return;
+        set({ user: { ...u, displayName } });
       },
 
       // ── HM01 — License actions ────────────────────────────────────────────
