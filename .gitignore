@@ -106,6 +106,15 @@ DECISIONS.md
 .claude/sessions/
 .claude/cache/
 
+# Round 148 — git worktree directories (from agent-driven parallel work).
+# Worktree state is git-internal; tracking it in the repo causes confusion.
+.worktrees/
+.claude/worktrees/
+
+# Round 148 — backend deploy scratch dir (held stray __pycache__).
+# Real deploy artifacts live under backend/ via Cloud Run build context.
+backend-deploy/
+
 # Round 23 — crawled PDFs are bulk content; re-fetch with scripts/fetch-guideline-assets.py
 content/assets/**/*.pdf
 chrome/
