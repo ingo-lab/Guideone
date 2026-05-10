@@ -21,6 +21,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useRoundsStore } from '@/features/rounds/store';
 import { useRoundsEndSession } from '@/lib/queries/useRoundsSync';
+import { newCaseNoteId, useCaseNotesStore } from '@/stores/caseNotes';
 import { useSettingsStore } from '@/stores/settings';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { SessionSummaryCard } from '@/ui/organisms/SessionSummaryCard';
@@ -106,6 +107,50 @@ export default function RoundsEndScreen() {
     });
   }
 
+  function _createRoundsNote() {
+    if (!session) return;
+    const dateStr = new Date(session.startedAt).toISOString().slice(0, 10);
+    const patientCount = patients.length;
+    const lookupCount = allLookups.length;
+
+    // Dedupe lookups by guidelineId
+    const seenIds = new Set<string>();
+    const deduped = allLookups.filter((l) => {
+      if (seenIds.has(l.guidelineId)) return false;
+      seenIds.add(l.guidelineId);
+      return true;
+    });
+
+    // Build per-patient lines
+    const patientLines = patients.map((p) => {
+      const total = p.checklist.length;
+      const checked = p.checklist.filter((c) => c.checked).length;
+      const bedPart = p.alias ?? '(별칭 없음)';
+      return `- ${bedPart}: 체크리스트 ${checked}/${total}`;
+    });
+
+    const body =
+      `## 회진 요약\n` +
+      `- 환자 ${patientCount}명 · 가이드라인 조회 ${lookupCount}건\n` +
+      `- 미완 항목: ${incompleteCount}건\n\n` +
+      `## 환자별 메모\n` +
+      (patientLines.length > 0 ? patientLines.join('\n') : '- (없음)') +
+      `\n\n## 다음 확인사항\n- [ ] (회진 후 추가)`;
+
+    useCaseNotesStore.getState().upsert({
+      id: newCaseNoteId(),
+      title: `회진 기록 — ${dateStr}`,
+      body,
+      caseType: 'rounds',
+      caseAlias: `회진 · ${patientCount}명`,
+      links: deduped.map((l) => ({
+        kind: 'guideline' as const,
+        id: l.guidelineId,
+        label: l.guidelineNameKo,
+      })),
+    });
+  }
+
   function handleConfirmEnd() {
     if (!sessionId || confirmed) return;
     setConfirmed(true);
@@ -115,6 +160,8 @@ export default function RoundsEndScreen() {
     if (syncMode === 'network-first' && backendSessionId) {
       void endSessionMutation.mutateAsync({ backendSessionId });
     }
+    // 3. Auto-create rounds case note
+    _createRoundsNote();
     setUndoVisible(true);
     setUndoCountdown(3);
 
