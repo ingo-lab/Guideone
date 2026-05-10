@@ -84,7 +84,17 @@ export default function NoteDetailScreen() {
     return (
       <View className="flex-1 bg-bg-primary items-center justify-center">
         <Text className="text-fg-tertiary">메모 없음</Text>
-        <Pressable onPress={() => router.back()} className="mt-4">
+        <Pressable
+          onPress={() => {
+            // Round 147: explicit notes-list fallback (history may be empty
+            // on web reload / deep-link entry)
+            if (router.canGoBack()) router.back();
+            else router.replace('/(tabs)/notes');
+          }}
+          className="mt-4"
+          accessibilityRole="button"
+          accessibilityLabel="메모 목록으로"
+        >
           <Text className="text-accent-600">돌아가기</Text>
         </Pressable>
       </View>
@@ -161,6 +171,23 @@ export default function NoteDetailScreen() {
     setCalcSheetOpen(false);
   }
 
+  /**
+   * Round 147 — 메모 탭으로 안전 복귀.
+   *
+   * 문제: `router.back()` 은 navigation history 가 비어있을 때 (web reload,
+   * deep-link 진입, typedRoutes history 손실 등) root (홈) 으로 fallback.
+   * 사용자 보고: "메모에서 백하면 메모 탭으로 돌아오지 않고 홈으로 돌아오네".
+   *
+   * 해결: canGoBack() 체크 후 history 있으면 back, 없으면 notes 탭으로 explicit replace.
+   */
+  function navigateToNotesList() {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace('/(tabs)/notes');
+    }
+  }
+
   function confirmDelete() {
     Alert.alert('메모 삭제', '되돌릴 수 없어요. 정말 삭제할까요?', [
       { text: '취소', style: 'cancel' },
@@ -169,7 +196,7 @@ export default function NoteDetailScreen() {
         style: 'destructive',
         onPress: () => {
           remove(id!);
-          router.back();
+          navigateToNotesList();
         },
       },
     ]);
@@ -265,9 +292,11 @@ export default function NoteDetailScreen() {
             <Pressable
               onPress={() => {
                 if (dirty) save();
-                router.back();
+                navigateToNotesList();
               }}
               className="p-3 active:opacity-60"
+              accessibilityRole="button"
+              accessibilityLabel="메모 목록으로"
             >
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
