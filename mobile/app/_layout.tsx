@@ -10,7 +10,6 @@ import { View } from 'react-native';
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/hooks/use-color-scheme';
-import '@/i18n';
 import { installShortcutListener } from '@/lib/keyboardShortcuts';
 import { useLockoutTimer } from '@/lib/lockout';
 import { runRoundsCleanup, useRoundsStore } from '@/features/rounds/store';

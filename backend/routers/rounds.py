@@ -32,6 +32,8 @@ from typing import Any
 
 from fastapi import APIRouter, HTTPException, Path, Query
 
+from db.connection import DB_MODE
+from db.repos.sessions import get_sessions_repo
 from lib.phi_guard import is_phi_safe, phi_rejection_reason
 from models.clinref import DISCLAIMER
 from models.rounds import (
@@ -146,29 +148,36 @@ def create_session(body: CreateSessionRequest) -> SessionOut:
     """Create a new rounds session.
 
     Returns the session with an empty patients list and the F120 disclaimer.
-    Phase 0: stored in-memory. Phase 1: INSERT into sessions table.
-    """
-    session_id = str(uuid.uuid4())
-    now = _now_utc()
 
-    session: dict[str, Any] = {
-        "id": session_id,
-        "user_id": body.user_id,
-        "department_code": body.department_code,
-        "role_mode": body.role_mode,
-        "ward": body.ward,
-        "status": "active",
-        "started_at": now,
-        "ended_at": None,
-        "patients": [],
-    }
-    _sessions_store[session_id] = session
+    Storage is mode-aware via get_sessions_repo():
+      - DB_MODE == "memory"   → InMemorySessionsRepo (Phase 0 default)
+      - DB_MODE == "sqlite"   → SqlSessionsRepo on local SQLite
+      - DB_MODE == "postgres" → SqlSessionsRepo on Supabase Postgres
+
+    In memory mode the repo writes into _sessions_store so existing direct
+    dict access in other endpoints keeps working with no changes.
+    """
+    repo = get_sessions_repo(_sessions_store)
+    session = repo.create(
+        user_id=body.user_id,
+        department_code=body.department_code,
+        role_mode=body.role_mode,
+        ward=body.ward,
+    )
+
+    # In memory mode the repo already wrote to _sessions_store.
+    # In SQL mode we also mirror to _sessions_store so that the patient
+    # sub-operations (which still use _sessions_store directly) work
+    # correctly in Phase 0.
+    if DB_MODE != "memory":
+        _sessions_store[session["id"]] = session
 
     logger.info(
-        "rounds.create_session session_id=%s user_id=%s dept=%s",
-        session_id,
+        "rounds.create_session session_id=%s user_id=%s dept=%s mode=%s",
+        session["id"],
         body.user_id,
         body.department_code,
+        DB_MODE,
     )
 
     return _session_dict_to_out(session)
