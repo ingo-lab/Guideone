@@ -169,7 +169,7 @@ export default function PatientDetailScreen() {
       router.replace({
         pathname: '/rounds/patient/[id]',
         params: { id: prev.id, sessionId: session?.id ?? '' },
-      } as never);
+      });
     }
   }
 
@@ -179,7 +179,7 @@ export default function PatientDetailScreen() {
       router.replace({
         pathname: '/rounds/patient/[id]',
         params: { id: next.id, sessionId: session?.id ?? '' },
-      } as never);
+      });
     }
   }
 
@@ -209,7 +209,7 @@ export default function PatientDetailScreen() {
     router.replace({
       pathname: '/rounds/end',
       params: { sessionId: session.id },
-    } as never);
+    });
   }, [session, endSession, router]);
 
   if (!patient || !session) {
@@ -420,7 +420,7 @@ export default function PatientDetailScreen() {
             <QuickGuidelineLookup
               diagnosis={patient.diagnosis}
               patientId={patient.id}
-              onSearchPress={() => router.push('/search' as never)}
+              onSearchPress={() => router.push('/search')}
             />
           </View>
 

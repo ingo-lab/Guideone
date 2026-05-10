@@ -103,7 +103,7 @@ export default function RoundsEndScreen() {
     router.replace({
       pathname: '/rounds',
       params: { sessionId: sessionId ?? '' },
-    } as never);
+    });
   }
 
   function handleConfirmEnd() {
@@ -132,7 +132,7 @@ export default function RoundsEndScreen() {
     // Auto-navigate after 3s
     undoTimer.current = setTimeout(() => {
       setUndoVisible(false);
-      router.replace('/(tabs)' as never);
+      router.replace('/(tabs)');
     }, 3000);
   }
 
@@ -146,7 +146,7 @@ export default function RoundsEndScreen() {
     router.replace({
       pathname: '/rounds',
       params: { sessionId: sessionId ?? '' },
-    } as never);
+    });
   }
 
   useEffect(() => {
@@ -163,7 +163,7 @@ export default function RoundsEndScreen() {
           세션 정보를 찾을 수 없습니다.
         </Text>
         <Pressable
-          onPress={() => router.replace('/(tabs)' as never)}
+          onPress={() => router.replace('/(tabs)')}
           accessibilityRole="button"
           accessibilityLabel="홈으로 이동"
           className="px-6 py-3 bg-accent-500 rounded-xl active:bg-accent-600"
@@ -233,7 +233,7 @@ export default function RoundsEndScreen() {
       {isCompleted ? (
         <View className="absolute bottom-0 left-0 right-0 px-4 pb-8 pt-4 bg-bg-primary/95 dark:bg-bg-d-primary/95">
           <Pressable
-            onPress={() => router.replace('/(tabs)' as never)}
+            onPress={() => router.replace('/(tabs)')}
             accessibilityRole="button"
             accessibilityLabel="홈으로"
             className="py-4 bg-accent-500 active:bg-accent-600 rounded-2xl items-center"
