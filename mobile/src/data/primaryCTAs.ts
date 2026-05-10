@@ -108,6 +108,20 @@ export const CTAS_BY_DEPARTMENT: Record<DepartmentCode, PrimaryCTA> = {
     href: '/(tabs)/learn',
     variant: 'study',
   },
+  researcher: {
+    title: '연구 모드',
+    subtitle: 'PubMed · evidence · IF',
+    icon: '🔬',
+    href: '/research',
+    variant: 'study',
+  },
+  attending: {
+    title: '회진 모드',
+    subtitle: '환자별 카드 · 점수 · 메모',
+    icon: '📋',
+    href: '/rounds/start',
+    variant: 'primary',
+  },
 };
 
 // ---------------------------------------------------------------------------

@@ -23,25 +23,38 @@ import { ShortcutToast } from '@/ui/molecules/ShortcutToast';
 import { ShortcutsModal } from '@/ui/molecules/ShortcutsModal';
 
 /*
- * DS01 — Pretendard Variable font loading.
+ * DS01 — GuideOne Design System font stack.
  *
- * TODO: Download PretendardVariable.ttf from
- *   https://github.com/orioncactus/pretendard/releases/latest
- * and place at mobile/assets/fonts/PretendardVariable.ttf (~2-3 MB).
- * Until the file is present, useFonts() is skipped gracefully and the
- * app falls back to system-ui (Apple SD Gothic Neo / Noto Sans KR).
+ * Four families loaded from assets/fonts/ via expo-font (no npm package needed):
+ *   Display  : Plus Jakarta Sans  (500/600/700/800)  — Latin headings
+ *   Body     : Inter              (400/500/600/700)  — UI body text
+ *   Numeric  : IBM Plex Mono      (400/500/600/700)  — scores, doses, tabular
+ *   Korean   : Pretendard Variable (45–920 axis)     — all Hangul glyphs
  *
- * FONT_ASSETS is undefined when the file is absent — the require() below
- * is wrapped in a try/catch so Metro bundler does not throw at startup.
+ * Pretendard fills Korean glyphs that Plus Jakarta / Inter lack via the
+ * fontFamily fallback chain declared in tailwind.config.ts.
+ *
+ * All files live at mobile/assets/fonts/ and are resolved at build time by Metro.
  */
-let FONT_ASSETS: Record<string, number> | undefined;
-try {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  FONT_ASSETS = { 'Pretendard Variable': require('../assets/fonts/PretendardVariable.ttf') };
-} catch {
-  // Font file not yet downloaded — graceful degradation to system font.
-  FONT_ASSETS = undefined;
-}
+const FONT_ASSETS: Record<string, number> = {
+  // Plus Jakarta Sans — display / headings
+  'PlusJakartaSans-Medium':     require('../assets/fonts/PlusJakartaSans-Medium.ttf'),
+  'PlusJakartaSans-SemiBold':   require('../assets/fonts/PlusJakartaSans-SemiBold.ttf'),
+  'PlusJakartaSans-Bold':       require('../assets/fonts/PlusJakartaSans-Bold.ttf'),
+  'PlusJakartaSans-ExtraBold':  require('../assets/fonts/PlusJakartaSans-ExtraBold.ttf'),
+  // Inter — body / UI
+  'Inter-Regular':              require('../assets/fonts/Inter-Regular.ttf'),
+  'Inter-Medium':               require('../assets/fonts/Inter-Medium.ttf'),
+  'Inter-SemiBold':             require('../assets/fonts/Inter-SemiBold.ttf'),
+  'Inter-Bold':                 require('../assets/fonts/Inter-Bold.ttf'),
+  // IBM Plex Mono — numeric / scores / tabular
+  'IBMPlexMono-Regular':        require('../assets/fonts/IBMPlexMono-Regular.ttf'),
+  'IBMPlexMono-Medium':         require('../assets/fonts/IBMPlexMono-Medium.ttf'),
+  'IBMPlexMono-SemiBold':       require('../assets/fonts/IBMPlexMono-SemiBold.ttf'),
+  'IBMPlexMono-Bold':           require('../assets/fonts/IBMPlexMono-Bold.ttf'),
+  // Pretendard Variable — Korean glyphs (variable weight axis 45–920)
+  'PretendardVariable':         require('../assets/fonts/PretendardVariable.ttf'),
+};
 
 export const unstable_settings = {
   anchor: '(tabs)',
@@ -126,9 +139,10 @@ export default function RootLayout() {
     }
   }, []);
 
-  // DS01 — Load Pretendard Variable if the font file is present.
-  // fontsLoaded is true immediately when FONT_ASSETS is undefined (no-op path).
-  const [fontsLoaded] = useFonts(FONT_ASSETS ?? {});
+  // DS01 — Load full GuideOne font stack (Plus Jakarta Sans, Inter, IBM Plex Mono,
+  // Pretendard Variable). All four families are required; fontsLoaded flips true
+  // once every file has been decoded by the RN font registry.
+  const [fontsLoaded] = useFonts(FONT_ASSETS);
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -151,11 +165,12 @@ export default function RootLayout() {
       ? false
       : colorScheme === 'dark';
 
-  // DS01 — When FONT_ASSETS is defined but fonts are still loading, return null
-  // to avoid a flash of unstyled text. This window is <100ms in practice.
-  // When FONT_ASSETS is undefined (font not downloaded yet), fontsLoaded is
-  // true immediately so this never blocks the app.
-  if (FONT_ASSETS && !fontsLoaded) {
+  // DS01 — Block render until all 4 font families are registered.
+  // The window is typically <150ms on device (all files are local assets).
+  // SplashScreen.preventAutoHideAsync() is already called by expo-router's
+  // entry point; we return null here so the splash stays visible rather than
+  // showing a brief flash of system-font text.
+  if (!fontsLoaded) {
     return null;
   }
 

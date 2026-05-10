@@ -45,7 +45,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   ALL_MOCK_CASES,
   getCaseById,
-  getCasesBySpecialty,
+  getCasesBySpecialtyOrParent,
   type MockCase,
 } from '@/data/mockCases';
 import { useAuthStore } from '@/stores/auth';
@@ -264,7 +264,7 @@ function CaseListView({ specialty }: { specialty: string | undefined }) {
   const router = useRouter();
 
   const cases = specialty
-    ? getCasesBySpecialty(specialty)
+    ? getCasesBySpecialtyOrParent(specialty)
     : ALL_MOCK_CASES.slice(0, 9); // show first 9 across all specialties
 
   const displaySpecialty = specialty

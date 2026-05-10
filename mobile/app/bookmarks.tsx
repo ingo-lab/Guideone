@@ -63,6 +63,7 @@ const TYPE_META: Record<
   insurance: { label: '보험', bg: 'bg-ins-covered/10', text: 'text-ins-covered' },
   guideline: { label: '가이드라인', bg: 'bg-bg-secondary', text: 'text-fg-secondary' },
   note: { label: '노트', bg: 'bg-warning/10', text: 'text-warning' },
+  checklist: { label: '체크리스트', bg: 'bg-violet-50', text: 'text-violet-700' },
 };
 
 // ---------------------------------------------------------------------------

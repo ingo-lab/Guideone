@@ -2,7 +2,7 @@
  * KR01 — primaryCTAs data integrity tests
  *
  * Verifies:
- *   1. All 9 department codes have a CTA entry
+ *   1. All 11 department codes have a CTA entry
  *   2. resolveCTA(null) returns VISITOR_CTA
  *   3. resolveCTA(undefined) returns VISITOR_CTA
  *   4. resolveCTA('er') returns ER preset with icon 🩺 and variant 'urgent'
@@ -27,6 +27,7 @@ import type { DepartmentCode } from '../../src/data/departmentPresets';
 
 const ALL_DEPT_CODES: DepartmentCode[] = [
   'er', 'im', 'sx', 'peds', 'anesth', 'psych', 'fm', 'intern', 'student',
+  'researcher', 'attending',
 ];
 
 const VALID_VARIANTS: CTAVariant[] = ['urgent', 'primary', 'study'];
@@ -42,6 +43,7 @@ const VALID_ROUTE_PREFIXES = [
   '/updates',
   '/checklist',
   '/research',
+  '/rounds',
   '/algorithm',
   '/(tabs)/guidelines',
   '/(tabs)/cards',
@@ -65,12 +67,12 @@ function isValidHref(href: string): boolean {
 }
 
 // ---------------------------------------------------------------------------
-// 1. All 9 departments have a CTA entry
+// 1. All 11 departments have a CTA entry
 // ---------------------------------------------------------------------------
 
 describe('CTAS_BY_DEPARTMENT — completeness', () => {
-  it('contains exactly 9 department entries', () => {
-    expect(Object.keys(CTAS_BY_DEPARTMENT)).toHaveLength(9);
+  it('contains exactly 11 department entries', () => {
+    expect(Object.keys(CTAS_BY_DEPARTMENT)).toHaveLength(11);
   });
 
   it.each(ALL_DEPT_CODES)('has CTA for department "%s"', (code) => {

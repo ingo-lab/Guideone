@@ -1,19 +1,41 @@
 /* DS01 — Design System token layer. Must come before @tailwind directives. */
 @import './tokens.css';
 
+/*
+ * DS01 — Web font loading (Expo Router web target only).
+ *
+ * On native (iOS/Android), fonts are loaded via useFonts() in _layout.tsx
+ * from assets/fonts/ — no network request needed.
+ *
+ * On web (Metro web / static export), load from CDN:
+ *   - Plus Jakarta Sans + Inter + IBM Plex Mono → Google Fonts
+ *   - Pretendard Variable → jsDelivr CDN (woff2-variations, ~2 MB gzipped)
+ *
+ * The @import below is a no-op at runtime on native because NativeWind strips
+ * unsupported CSS at build time. Metro web passes it through as-is.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+
+@font-face {
+  font-family: 'Pretendard Variable';
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2')
+       format('woff2-variations');
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /*
  * DS01 — Base font family.
- * 'Pretendard Variable' is loaded via useFonts() in _layout.tsx once the
- * font file is placed at assets/fonts/PretendardVariable.ttf.
- * TODO: enable font after completing the manual download step (see .TODO file).
- * Falls back to system-ui (Noto Sans KR on Android, Apple SD Gothic Neo on iOS).
+ * Inter for Latin glyphs; Pretendard Variable fills all Korean (Hangul) glyphs.
+ * The font-display stack mirrors --font-sans from colors_and_type.css.
  */
 @layer base {
   * {
-    font-family: var(--font-sans, system-ui, sans-serif);
+    font-family: 'Inter', 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', system-ui, sans-serif;
   }
 }

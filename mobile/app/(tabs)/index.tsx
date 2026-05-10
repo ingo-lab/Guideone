@@ -1,4 +1,5 @@
 import { Link, useRouter } from 'expo-router';
+import { Fonts } from '@/constants/theme';
 import {
   Activity,
   Bell,
@@ -280,7 +281,15 @@ export default function HomeScreen() {
 
           {/* Greeting */}
           <View className="px-5 pt-6 pb-2">
-            <Text className={`text-fg-primary dark:text-fg-d-primary ${headingClass} font-extrabold tracking-tight`}>
+            {/*
+             * DS01 smoke-test: heading uses PlusJakartaSans-ExtraBold for Latin
+             * glyphs; Korean characters ("안녕하세요") fall through to
+             * PretendardVariable via the OS font fallback chain.
+             */}
+            <Text
+              className={`text-fg-primary dark:text-fg-d-primary ${headingClass} font-extrabold tracking-tight`}
+              style={{ fontFamily: Fonts.displayExtraBold }}
+            >
               안녕하세요, Darren님
             </Text>
             <Text className="text-fg-secondary dark:text-fg-d-secondary text-base mt-1.5">
@@ -581,17 +590,36 @@ export default function HomeScreen() {
                 꾸준히 쓰고 계세요. 다음 주도 가요.
               </Text>
 
+              {/*
+               * DS01 smoke-test: numeric values use IBMPlexMono-SemiBold with
+               * tabular-nums for digit alignment across all three stats.
+               */}
               <View className="flex-row mt-6">
                 <View className="flex-1">
-                  <Text className="text-white text-3xl font-extrabold tabular-nums">23</Text>
+                  <Text
+                    className="text-white text-3xl tabular-nums"
+                    style={{ fontFamily: Fonts.monoSemiBold, fontVariant: ['tabular-nums'] }}
+                  >
+                    23
+                  </Text>
                   <Text className="text-accent-50 text-2xs mt-1 font-semibold">검색</Text>
                 </View>
                 <View className="flex-1">
-                  <Text className="text-white text-3xl font-extrabold tabular-nums">8</Text>
+                  <Text
+                    className="text-white text-3xl tabular-nums"
+                    style={{ fontFamily: Fonts.monoSemiBold, fontVariant: ['tabular-nums'] }}
+                  >
+                    8
+                  </Text>
                   <Text className="text-accent-50 text-2xs mt-1 font-semibold">즐겨찾기</Text>
                 </View>
                 <View className="flex-1">
-                  <Text className="text-white text-3xl font-extrabold tabular-nums">2</Text>
+                  <Text
+                    className="text-white text-3xl tabular-nums"
+                    style={{ fontFamily: Fonts.monoSemiBold, fontVariant: ['tabular-nums'] }}
+                  >
+                    2
+                  </Text>
                   <Text className="text-accent-50 text-2xs mt-1 font-semibold">점수 계산</Text>
                 </View>
               </View>

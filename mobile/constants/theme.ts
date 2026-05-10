@@ -35,27 +35,40 @@ export const Colors = {
   },
 };
 
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
-  },
-});
+/**
+ * DS01 — GuideOne Design System font references.
+ *
+ * These strings must exactly match the keys registered in useFonts() inside
+ * mobile/app/_layout.tsx.  Use them when you need to apply a specific weight
+ * via the `fontFamily` style prop rather than a NativeWind `font-*` class.
+ *
+ * For the display / heading role, choose the weight that matches your use:
+ *   - SemiBold (600) for section headings
+ *   - Bold (700) for card titles
+ *   - ExtraBold (800) for hero headings ("안녕하세요" / score values)
+ *
+ * For numeric / tabular values (scores, doses, counts) always use a Mono
+ * variant and add fontVariant: ['tabular-nums'] for digit alignment.
+ */
+export const Fonts = {
+  /** Plus Jakarta Sans — Latin headings */
+  displayMedium:    'PlusJakartaSans-Medium',
+  displaySemiBold:  'PlusJakartaSans-SemiBold',
+  displayBold:      'PlusJakartaSans-Bold',
+  displayExtraBold: 'PlusJakartaSans-ExtraBold',
+
+  /** Inter — UI body text */
+  sansRegular:  'Inter-Regular',
+  sansMedium:   'Inter-Medium',
+  sansSemiBold: 'Inter-SemiBold',
+  sansBold:     'Inter-Bold',
+
+  /** IBM Plex Mono — numeric / scores / doses */
+  monoRegular:  'IBMPlexMono-Regular',
+  monoMedium:   'IBMPlexMono-Medium',
+  monoSemiBold: 'IBMPlexMono-SemiBold',
+  monoBold:     'IBMPlexMono-Bold',
+
+  /** Pretendard Variable — Korean glyph fill (weight axis 45–920) */
+  korean: 'PretendardVariable',
+} as const;
