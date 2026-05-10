@@ -18,6 +18,7 @@ import { BUNDLED_GUIDELINES_COUNT } from '@/data/bundledGuidelines';
 import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { useResponsive } from '@/lib/useResponsive';
 import { useAuthStore } from '@/stores/auth';
+import { useGuidelinesFilterStore } from '@/stores/guidelinesFilter';
 import { useSettingsStore } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
@@ -151,7 +152,13 @@ export default function GuidelinesTab() {
   // ── Filter state ──────────────────────────────────────────────────────────
   // Round 116: new primary axis = ContentType (유형).
   // Secondary axes (region + specialty) are preserved unchanged.
-  const [activeType, setActiveType] = useState<ContentType>('전체');
+  //
+  // BUG-GL02-A + BUG-GL02-B (Round 124 fix): activeType is now sourced from
+  // useGuidelinesFilterStore (Zustand + secureStorage persist) so it:
+  //   (a) defaults to '가이드라인' per acceptance bullet 1, and
+  //   (b) survives tab blur/focus via expo-router tab stack navigation.
+  const activeType = useGuidelinesFilterStore((s) => s.activeType);
+  const setActiveType = useGuidelinesFilterStore((s) => s.setActiveType);
   const [activeRegion, setActiveRegion] = useState<RegionKey>('all');
   const [activeSpecialty, setActiveSpecialty] = useState<string>('all');
   const [query, setQuery] = useState<string>('');

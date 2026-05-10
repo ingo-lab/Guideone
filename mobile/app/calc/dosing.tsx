@@ -105,14 +105,19 @@ function DrugCard({
         accessibilityState={{ expanded }}
       >
         <View className="flex-1 mr-2">
-          <View className="flex-row items-center mb-1">
-            {/* brand-100 bg + brand-700 text — not green, avoids conflict with accent action color */}
-            <View style={{ backgroundColor: '#CDEAEA', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 2, marginRight: 8 }}>
-              <Text style={{ color: '#084848', fontSize: 10, fontWeight: '800' }}>가이드라인 기준 범위</Text>
+          <View className="flex-row items-center mb-2">
+            {/* brand-100 bg + brand-700 text — R119 token rule */}
+            <View style={{ backgroundColor: '#BFE3E3', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 2 }}>
+              <Text style={{ color: '#084848', fontSize: 10, fontWeight: '800', letterSpacing: 0.4 }}>가이드라인 기준 범위</Text>
             </View>
           </View>
-          <Text className="text-fg-primary text-lg font-extrabold">{drug.nameKo}</Text>
-          <Text className="text-fg-secondary text-sm">{drug.nameEn}</Text>
+          {/* Drug name: displayBold 22px tracking-tight per DrugCalcScreen header spec */}
+          <Text
+            style={{ fontSize: 22, fontWeight: '800', color: '#191F28', letterSpacing: -0.5, lineHeight: 28 }}
+          >
+            {drug.nameKo}
+          </Text>
+          <Text className="text-fg-secondary text-sm mt-0.5">{drug.nameEn}</Text>
           <Text className="text-fg-tertiary text-xs mt-0.5">{drug.drugClass}</Text>
         </View>
         {expanded ? (
@@ -151,11 +156,31 @@ function DrugCard({
                     {dose.indication} · {dose.route}
                   </Text>
                 </View>
-                <Text className="text-fg-primary text-sm font-semibold leading-5 ml-3">
+                {/* Dose values: mono semibold + tabular-nums per design */}
+                <Text
+                  style={{
+                    fontFamily: 'IBMPlexMono-Regular',
+                    fontSize: 14,
+                    fontWeight: '600',
+                    color: '#191F28',
+                    lineHeight: 20,
+                    marginLeft: 12,
+                    fontVariant: ['tabular-nums'],
+                  }}
+                >
                   {dose.doseRange}
                 </Text>
                 {dose.maxDose ? (
-                  <Text className="text-fg-tertiary text-xs ml-3 mt-0.5">
+                  <Text
+                    style={{
+                      fontFamily: 'IBMPlexMono-Regular',
+                      fontSize: 12,
+                      color: '#8B95A1',
+                      marginLeft: 12,
+                      marginTop: 2,
+                      fontVariant: ['tabular-nums'],
+                    }}
+                  >
                     최대: {dose.maxDose}
                   </Text>
                 ) : null}
@@ -168,24 +193,29 @@ function DrugCard({
             ))}
           </View>
 
-          {/* Renal / Hepatic adjustments */}
+          {/* Renal / Hepatic adjustments — alternating bg rows per design */}
           {drug.renalAdjustment || drug.hepaticAdjustment ? (
             <>
               <View className="h-px bg-bg-tertiary" />
-              <View className="px-4 py-3">
-                {drug.renalAdjustment ? (
-                  <View className="mb-2">
-                    <Eyebrow>신기능 조절</Eyebrow>
-                    <Text className="text-fg-primary text-xs leading-5">{drug.renalAdjustment}</Text>
-                  </View>
-                ) : null}
-                {drug.hepaticAdjustment ? (
-                  <View>
-                    <Eyebrow>간기능 조절</Eyebrow>
-                    <Text className="text-fg-primary text-xs leading-5">{drug.hepaticAdjustment}</Text>
-                  </View>
-                ) : null}
+              <View className="px-4 pt-3 pb-1">
+                <Eyebrow>신/간기능 조절</Eyebrow>
               </View>
+              {drug.renalAdjustment ? (
+                <View
+                  style={{ backgroundColor: '#F2F4F6', paddingHorizontal: 16, paddingVertical: 10 }}
+                >
+                  <Text style={{ fontSize: 11, fontWeight: '700', color: '#8B95A1', marginBottom: 2 }}>신기능 (Renal)</Text>
+                  <Text style={{ fontSize: 12, color: '#191F28', lineHeight: 18 }}>{drug.renalAdjustment}</Text>
+                </View>
+              ) : null}
+              {drug.hepaticAdjustment ? (
+                <View
+                  style={{ backgroundColor: '#FFFFFF', paddingHorizontal: 16, paddingVertical: 10 }}
+                >
+                  <Text style={{ fontSize: 11, fontWeight: '700', color: '#8B95A1', marginBottom: 2 }}>간기능 (Hepatic)</Text>
+                  <Text style={{ fontSize: 12, color: '#191F28', lineHeight: 18 }}>{drug.hepaticAdjustment}</Text>
+                </View>
+              ) : null}
             </>
           ) : null}
 
@@ -210,12 +240,12 @@ function DrugCard({
             </>
           ) : null}
 
-          {/* References */}
+          {/* References — Eyebrow + fg-tertiary rows per design spec */}
           <View className="h-px bg-bg-tertiary" />
           <View className="px-4 py-3">
             <Eyebrow>출처</Eyebrow>
             {drug.references.map((ref, i) => (
-              <Text key={i} className="text-brand-700 text-xs leading-5">
+              <Text key={i} className="text-fg-tertiary text-xs leading-5">
                 {ref}
               </Text>
             ))}

@@ -1,0 +1,39 @@
+/**
+ * guidelinesFilter — persisted filter state for the Guidelines tab.
+ *
+ * BUG-GL02-B fix (Round 124): local useState was destroyed when the tab
+ * blurred/focused via expo-router tab stack. Moved to Zustand + secureStorage
+ * persist so the selected ContentType survives navigation.
+ *
+ * BUG-GL02-A fix (Round 124): default activeType is '가이드라인' (not '전체').
+ * Acceptance criterion bullet 1 requires the Guidelines tab to open on
+ * guidelines content by default.
+ *
+ * Storage key: 'guidelines-filter-v1'
+ * Storage backend: secureStorage (expo-secure-store on native, IndexedDB AES-GCM on web).
+ */
+
+import { create } from 'zustand';
+import { persist, createJSONStorage } from 'zustand/middleware';
+
+import { secureStorage } from '@/lib/secureStorage';
+import type { ContentType } from '@/ui/molecules/TypeFilterBar';
+
+interface GuidelinesFilterState {
+  activeType: ContentType;
+  setActiveType: (t: ContentType) => void;
+}
+
+export const useGuidelinesFilterStore = create<GuidelinesFilterState>()(
+  persist(
+    (set) => ({
+      // BUG-GL02-A: default is '가이드라인' not '전체' per acceptance bullet 1.
+      activeType: '가이드라인',
+      setActiveType: (t) => set({ activeType: t }),
+    }),
+    {
+      name: 'guidelines-filter-v1',
+      storage: createJSONStorage(() => secureStorage),
+    },
+  ),
+);

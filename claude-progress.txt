@@ -3,8 +3,25 @@ GuideOne — 진행 기록 (Phase 0)
 last updated: 2026-05-10
 maintained by: progress-keeper (manual updates 환영)
 
-이 파일은 Claude Code 세션 간 컨텍스트를 잇는 공유 노트. 매 라운드 끝에 한 줄
-이라도 추가. 최신 항목이 위로 올라옴.
+## Resume from here
+
+**Round 125 (in flight — feat/round-116-cloud-run-fix-and-play-store PR #6)** — 4-track parallel:
+- **Track A**: GL02 3-bug fix + flip to passing — default tab '가이드라인' selected (vs currently '홈'), Zustand persist hydration, KSC color decision (brand-700 vs accent-600)
+- **Track B**: 2 deferred design screens — DrugCalcScreen (계산 + dosing 조정) + CriteriaScreen (진단 기준 checklist) per ClinicalScreens.jsx spec
+- **Track C**: Repo cleanup — dist artifact removal (dist.broken.*/dist.prev.*), .gitignore tightening (Android keystore + Apple certs)
+- **Track D**: This progress update (claude-progress.txt + CLAUDE.md "현재 상태" + features.json passing flip record)
+
+**Round 124 (shipped 2026-05-10)** — sole focus: 사용자 반복 보고 "회진 모드 도입 안 됨" root cause:
+
+1. **Track A — Rounds E2E ROOT CAUSE**: showRounds gate 가 demo/guest mode 차단 → "회진 모드 시작" 버튼 자체 안 보였음. 환자 0명 시 빈 화면 + 라벨 없는 FAB. UX dead-end.
+   - **Fix**: showRounds DEMO_MODE 포함 (demo: showRounds = true), empty state redesign with brand-700 CTA "환자 추가", 3 DEMO_PATIENTS seed (60대남 ㄱ STEMI / 70대여 ㄴ AKI / 50대남 ㄷ CHF), vitals strip 5-column responsive, RoundsEntryButton → RoundsModeBadge integration on home
+2. **Track B — useRoundsSync.ts + hook architecture**: 7 hooks (network-first + Zustand fallback), store v1→v2 migration with backendSessionId/backendPatientIds, 4 screens wired (start/index/patient/end), 12 새 integration tests, lifecycle 90min soft / 30d hard purge (PIPA §23).
+3. **Track C — Claude Design 3 screens**: updates.tsx (NotificationsScreen with tabs+icons), bookmarks.tsx (pill chips + Eyebrow), insurance/index.tsx (legend + 3-column stats).
+4. **Track D — feature flip**: features.json 15→20 passing (CR01-04 + RD01 flipped true). GL02/BE02/BE03 still pending with 6 documented bugs (see BUGS.md).
+
+**검증**: TypeScript 0 errors, mobile 2348 tests + backend 139 = 2487 total green.
+
+---
 
 ## 최근 라운드 요약
 
