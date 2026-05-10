@@ -13,6 +13,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Alert,
+  Platform,
   Pressable,
   ScrollView,
   Text,
@@ -86,10 +87,9 @@ export default function NoteDetailScreen() {
         <Text className="text-fg-tertiary">메모 없음</Text>
         <Pressable
           onPress={() => {
-            // Round 147: explicit notes-list fallback (history may be empty
-            // on web reload / deep-link entry)
-            if (router.canGoBack()) router.back();
-            else router.replace('/(tabs)/notes');
+            // Round 150: always replace to notes list (R147 history check
+            // unreliable across tab boundaries; see navigateToNotesList docs).
+            router.replace('/(tabs)/notes');
           }}
           className="mt-4"
           accessibilityRole="button"
@@ -172,23 +172,43 @@ export default function NoteDetailScreen() {
   }
 
   /**
-   * Round 147 — 메모 탭으로 안전 복귀.
+   * Round 147 → R150 — 메모 탭으로 안전 복귀.
    *
-   * 문제: `router.back()` 은 navigation history 가 비어있을 때 (web reload,
-   * deep-link 진입, typedRoutes history 손실 등) root (홈) 으로 fallback.
-   * 사용자 보고: "메모에서 백하면 메모 탭으로 돌아오지 않고 홈으로 돌아오네".
+   * R147 시도: canGoBack() 체크 + back fallback. 그러나 사용자 재보고
+   * "메모 탭에서 계속 쓰고 있다가 백하면 메모 탭으로 안 오고 홈으로 바로 바뀜".
    *
-   * 해결: canGoBack() 체크 후 history 있으면 back, 없으면 notes 탭으로 explicit replace.
+   * 원인: tab-navigation + nested stack 환경에서 canGoBack() 이 true 를 반환해도
+   * router.back() 이 부모 tab (홈) 으로 떨어지는 경우가 있음. expo-router 의
+   * back stack 이 tab 경계를 가로지르는 동작 때문.
+   *
+   * R150 해결: canGoBack 체크 무시. 메모 디테일에서 back 버튼은 **항상**
+   * 메모 탭 index 로 explicit replace. 의도가 명확하므로 불확실한 history 추적
+   * 을 신뢰하지 않음.
    */
   function navigateToNotesList() {
-    if (router.canGoBack()) {
-      router.back();
-    } else {
-      router.replace('/(tabs)/notes');
-    }
+    router.replace('/(tabs)/notes');
   }
 
   function confirmDelete() {
+    /**
+     * Round 150 — web 호환 confirm.
+     *
+     * 사용자 보고: "메모 탭에서 아직 제거 버튼 안눌려지네".
+     * 원인: React Native Web 의 `Alert.alert` 는 multi-button 미지원 → 호출
+     * 자체가 silently no-op 또는 첫 번째 버튼만 표시되어 사용자가 "취소" 만
+     * 보고 닫음. 결과적으로 destructive 콜백이 절대 안 불림.
+     *
+     * 수정: web 일 때 `window.confirm` 으로 fallback. native 는 기존 Alert 유지.
+     */
+    if (Platform.OS === 'web') {
+      // eslint-disable-next-line no-alert
+      const ok = typeof window !== 'undefined' && window.confirm('이 메모를 삭제할까요? 되돌릴 수 없어요.');
+      if (ok) {
+        remove(id!);
+        navigateToNotesList();
+      }
+      return;
+    }
     Alert.alert('메모 삭제', '되돌릴 수 없어요. 정말 삭제할까요?', [
       { text: '취소', style: 'cancel' },
       {
@@ -254,6 +274,13 @@ export default function NoteDetailScreen() {
 
   function handleRemoveFollowup() {
     if (!id) return;
+    // Round 150: web fallback (same Alert.alert multi-button issue as confirmDelete)
+    if (Platform.OS === 'web') {
+      // eslint-disable-next-line no-alert
+      const ok = typeof window !== 'undefined' && window.confirm('이 다음 확인사항을 제거할까요?');
+      if (ok) removeFollowup(id);
+      return;
+    }
     Alert.alert('다음 확인사항 제거', '이 다음 확인사항을 제거할까요?', [
       { text: '취소', style: 'cancel' },
       {
