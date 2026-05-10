@@ -16,7 +16,7 @@
 
 import * as Haptics from 'expo-haptics';
 import { Stack, useRouter } from 'expo-router';
-import { Building2, Check, ChevronLeft, Clock, Search, X } from 'lucide-react-native';
+import { Building2, Check, ChevronLeft, Clock, ScrollText, Search, X } from 'lucide-react-native';
 import { useCallback, useMemo, useState } from 'react';
 import {
   Pressable,
@@ -412,6 +412,47 @@ export default function HospitalPickerScreen() {
               SECTION 3 — Protocol summary
               ==================================================== */}
           {renderProtocolSummary()}
+
+          {/* ====================================================
+              SECTION 3b — 의국 프로토콜 banner (Round 132)
+              Only shown when mode === '대학병원' AND hospitalCode set.
+              ==================================================== */}
+          {currentMode === '대학병원' && currentHospitalCode ? (
+            <View className="mx-5 mt-4">
+              <View className="bg-brand-50 border border-brand-200 rounded-2xl px-4 py-4 flex-row items-start">
+                <View
+                  style={{
+                    width: 32,
+                    height: 32,
+                    borderRadius: 10,
+                    backgroundColor: '#E6F4F4',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    marginRight: 12,
+                    flexShrink: 0,
+                  }}
+                >
+                  <ScrollText size={16} color="#0F7575" strokeWidth={2.2} />
+                </View>
+                <View className="flex-1">
+                  <Text className="text-brand-700 text-sm font-bold leading-5">
+                    이 병원의 의국 프로토콜을 업로드/조회 할 수 있어요
+                  </Text>
+                  <Text className="text-brand-600 text-xs mt-1 leading-4">
+                    팀원이 작성한 프로토콜을 함께 관리하세요.
+                  </Text>
+                  <Pressable
+                    onPress={() => router.push('/profile/protocols')}
+                    className="mt-2.5 self-start px-3 py-1.5 bg-brand-700 rounded-xl active:opacity-80"
+                    accessibilityRole="button"
+                    accessibilityLabel="의국 프로토콜 보기"
+                  >
+                    <Text className="text-white text-xs font-bold">프로토콜 보기</Text>
+                  </Pressable>
+                </View>
+              </View>
+            </View>
+          ) : null}
 
           {/* ====================================================
               SECTION 4 — Community Category (Round 27, unchanged)
