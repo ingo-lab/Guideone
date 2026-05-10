@@ -61,10 +61,11 @@
 
 1. https://supabase.com → New project (Seoul region 선택)
 2. Project Settings → Database → Connection string 복사 (URI format, pooler 권장)
-3. SQL Editor → New query → 순서대로 붙여넣기 → Run:
-   - `backend/migrations/002_clinref_tables.sql`
-   - `backend/migrations/003_supabase_linter_fixes.sql`
-   - `backend/migrations/004_hospital_protocols.sql`
+3. **SQL Editor → New query → `backend/RUN_ALL.sql` 전체 내용 붙여넣기 → Run 한 번**
+   - 4개 마이그레이션 (001~004) 을 한 번에 실행.
+   - 기존 테이블/컬럼이 있어도 안전 — 완전 idempotent.
+   - 2번 실행해도 오류 없음.
+   - 실패 진단은 [`docs/DEPLOY_DATABASE.md`](./DEPLOY_DATABASE.md) 참고.
 4. GitHub Actions Secrets 등록:
    ```bash
    gh secret set DATABASE_URL --repo ingo-lab/Guideone \

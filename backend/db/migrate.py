@@ -35,6 +35,17 @@ Replacements applied for SQLite only:
   - WHERE <condition> (on CREATE INDEX lines)     → (removed)
   - ADD COLUMN IF NOT EXISTS                      → ADD COLUMN (best-effort,
                                                     errors suppressed per-stmt)
+  - public.<name>                                 → <name>  (SQLite has no schemas)
+  - DO $$ BEGIN ... END $$;                       → (removed — PL/pgSQL anonymous
+                                                    blocks not supported in SQLite)
+  - CREATE OR REPLACE FUNCTION ... $$ ... $$      → (removed — PL/pgSQL functions
+                                                    not supported in SQLite)
+  - ALTER TABLE ... ALTER COLUMN ... SET NOT NULL → (removed — SQLite unsupported)
+  - ALTER TABLE ... ALTER COLUMN ... SET DEFAULT  → (removed — SQLite unsupported)
+  - DROP POLICY IF EXISTS ...                     → (removed — no RLS in SQLite)
+  - DROP TRIGGER IF EXISTS ...                    → (removed)
+  - CREATE TRIGGER ...                            → (removed)
+  - COMMENT ON FUNCTION/POLICY ...               → (removed)
   - Verification SELECT block at file end         → skipped
 
 The SQLite adapter is intentionally approximate — it is only for local
@@ -88,6 +99,10 @@ def _adapt_for_sqlite(sql: str) -> str:
     This is intentionally approximate — good enough for local dev and tests,
     not a full Postgres-to-SQLite transpiler.  Production always uses Postgres.
     """
+
+    # 0. Strip schema qualifiers: public.table_name → table_name
+    #    SQLite has no schema namespacing — everything lives in "main".
+    sql = re.sub(r"\bpublic\.", "", sql, flags=re.IGNORECASE)
 
     # 1. JSONB → TEXT
     sql = re.sub(r"\bJSONB\b", "TEXT", sql, flags=re.IGNORECASE)
@@ -152,9 +167,17 @@ def _adapt_for_sqlite(sql: str) -> str:
         flags=re.IGNORECASE | re.DOTALL,
     )
 
-    # 13. COMMENT ON TABLE/COLUMN … IS '…' → strip (not supported in SQLite)
+    # 12b. DROP POLICY IF EXISTS … → strip (no RLS in SQLite)
     sql = re.sub(
-        r"COMMENT\s+ON\s+(?:TABLE|COLUMN)\s+.*?;",
+        r"DROP\s+POLICY\s+IF\s+EXISTS\s+.*?;",
+        "",
+        sql,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+
+    # 13. COMMENT ON TABLE/COLUMN/FUNCTION/POLICY … IS '…' → strip
+    sql = re.sub(
+        r"COMMENT\s+ON\s+(?:TABLE|COLUMN|FUNCTION|POLICY)\s+.*?;",
         "",
         sql,
         flags=re.IGNORECASE | re.DOTALL,
@@ -168,8 +191,69 @@ def _adapt_for_sqlite(sql: str) -> str:
         flags=re.IGNORECASE | re.DOTALL,
     )
 
-    # 15. DEFAULT NOW() → (datetime('now')) for SQLite
+    # 14b. Verification SELECT 'Migration complete' … → strip
+    sql = re.sub(
+        r"SELECT\s+'Migration complete'.*?;",
+        "",
+        sql,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+
+    # 15. DEFAULT NOW() / now() → (datetime('now')) for SQLite
     sql = re.sub(r"\bNOW\(\)", "(datetime('now'))", sql, flags=re.IGNORECASE)
+    sql = re.sub(r"\bnow\(\)", "(datetime('now'))", sql, flags=re.IGNORECASE)
+
+    # 17. DO $$ BEGIN ... END $$; — PL/pgSQL anonymous blocks → strip entirely.
+    #     Used for defensive NOT NULL / DEFAULT / constraint additions.
+    #     SQLite has no PL/pgSQL; the error-suppression logic in the runner
+    #     handles the SQLite equivalents (tolerable errors).
+    sql = re.sub(
+        r"DO\s+\$\$.*?\$\$\s*;",
+        "",
+        sql,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+
+    # 18. CREATE OR REPLACE FUNCTION ... $$ ... $$ → strip (no PL/pgSQL in SQLite)
+    sql = re.sub(
+        r"CREATE\s+OR\s+REPLACE\s+FUNCTION\s+.*?\$\$\s*;",
+        "",
+        sql,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+
+    # 19. ALTER TABLE ... ALTER COLUMN ... SET NOT NULL / SET DEFAULT → strip
+    #     (SQLite 3.35 supports ALTER COLUMN but not SET NOT NULL / SET DEFAULT)
+    sql = re.sub(
+        r"ALTER\s+TABLE\s+\S+\s+ALTER\s+COLUMN\s+\S+\s+SET\s+(?:NOT\s+NULL|DEFAULT\s+[^;]+)\s*;",
+        "",
+        sql,
+        flags=re.IGNORECASE,
+    )
+
+    # 20. DROP TRIGGER IF EXISTS … → strip (SQLite syntax differs; runner
+    #     suppresses "no such trigger" errors but stripping is cleaner)
+    sql = re.sub(
+        r"DROP\s+TRIGGER\s+IF\s+EXISTS\s+\S+\s+ON\s+\S+\s*;",
+        "",
+        sql,
+        flags=re.IGNORECASE,
+    )
+
+    # 21. CREATE TRIGGER … → strip (no trigger support needed in SQLite dev mode)
+    sql = re.sub(
+        r"CREATE\s+TRIGGER\s+.*?END\s*;",
+        "",
+        sql,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    # Also strip single-line CREATE TRIGGER … EXECUTE FUNCTION …;
+    sql = re.sub(
+        r"CREATE\s+TRIGGER\s+.*?;",
+        "",
+        sql,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
 
     # 16. Expand multi-column ALTER TABLE ... ADD COLUMN statements.
     #     SQLite only supports one ADD COLUMN clause per ALTER TABLE statement.
