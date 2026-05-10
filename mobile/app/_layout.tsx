@@ -223,6 +223,11 @@ export default function RootLayout() {
             name="calc/[code]"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
+          {/* CA01 — Drug dosing reference */}
+          <Stack.Screen
+            name="calc/dosing"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
           <Stack.Screen
             name="scores/index"
             options={{ headerShown: false, animation: 'slide_from_right' }}
@@ -330,6 +335,11 @@ export default function RootLayout() {
           />
           <Stack.Screen
             name="handoff/receive/[id]"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
+          {/* FU02 — Follow-up queue (full-screen, no tab bar) */}
+          <Stack.Screen
+            name="notes/followups"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
           {/* Round 106 — Notes Templates (회진/문진/동의서/노트) */}

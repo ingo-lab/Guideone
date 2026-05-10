@@ -10,3 +10,6 @@ export default function NotesStack() {
     </Stack>
   );
 }
+
+// Note: /notes/followups is registered as a standalone route outside (tabs) stack
+// so it renders full-screen without the tab bar (intentional — queue management UX).

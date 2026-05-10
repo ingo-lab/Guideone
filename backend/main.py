@@ -116,6 +116,22 @@ app.include_router(_license_router, prefix="/api/v1/license")
 from api.v1.workspace import router as _workspace_router  # noqa: E402
 app.include_router(_workspace_router, prefix="/api/v1/workspace")
 
+# ─── Clinical Reference routers ────────────────────────────────────────────
+from routers.search import router as _search_router  # noqa: E402
+app.include_router(_search_router, prefix="/api/v1/search")
+
+from routers.education import router as _education_router  # noqa: E402
+app.include_router(_education_router, prefix="/api/v1/education")
+
+from routers.calculators import router as _calculators_router  # noqa: E402
+app.include_router(_calculators_router, prefix="/api/v1/calculators")
+
+from routers.dosing import router as _dosing_router  # noqa: E402
+app.include_router(_dosing_router, prefix="/api/v1/dosing")
+
+from routers.notes import router as _notes_router  # noqa: E402
+app.include_router(_notes_router, prefix="/api/v1/notes")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],  # tighten in prod
