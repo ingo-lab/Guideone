@@ -284,15 +284,23 @@ export default function RoundsStartScreen() {
           ) : null}
         </ScrollView>
 
-        {/* Bottom CTA */}
-        <View className="absolute bottom-0 left-0 right-0 px-4 pb-8 pt-4 bg-bg-primary/95 dark:bg-bg-d-primary/95 border-t border-token-border dark:border-bg-d-tertiary">
+        {/*
+          Bottom CTA — Round 120 fix:
+          - Removed border-t (was creating visual line stack with DisclaimerFooter)
+          - Removed direct bg-emerald-500 utility → bg-accent-500 (design token)
+          - Bottom padding accounts for DisclaimerFooter height (≈48px) + safe area
+        */}
+        <View
+          className="absolute left-0 right-0 px-4 pt-4 bg-bg-primary dark:bg-bg-d-primary"
+          style={{ bottom: 56 }}
+        >
           <Pressable
             onPress={handleStart}
             disabled={starting}
             accessibilityRole="button"
             accessibilityLabel={`바로 시작${pendingPatients.length > 0 ? `, 환자 ${pendingPatients.length}명 포함` : ''}`}
             style={{ height: 56 }}
-            className="bg-emerald-500 active:bg-emerald-600 disabled:opacity-60 rounded-2xl items-center justify-center shadow-md"
+            className="bg-accent-500 active:bg-accent-600 disabled:opacity-60 rounded-2xl items-center justify-center shadow-md"
           >
             <Text className="text-white font-extrabold text-lg">
               {starting ? '시작 중…' : pendingPatients.length > 0 ? `회진 시작 (${pendingPatients.length}명)` : '바로 시작'}

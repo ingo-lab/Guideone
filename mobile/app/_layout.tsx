@@ -366,21 +366,15 @@ export default function RootLayout() {
             name="notes/templates/[templateId]"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
-          {/* Round 114 — Rounds Mode (회진 모드) */}
+          {/*
+            Round 120 fix: nested rounds/_layout.tsx already registers all
+            rounds/* screens. The duplicate Stack.Screen entries here were
+            conflicting with the nested stack and breaking router.replace()
+            calls from rounds/start.tsx → rounds/index. Use a single rounds
+            entry that delegates to the nested layout.
+          */}
           <Stack.Screen
-            name="rounds/start"
-            options={{ headerShown: false, animation: 'slide_from_right' }}
-          />
-          <Stack.Screen
-            name="rounds/index"
-            options={{ headerShown: false, animation: 'slide_from_right' }}
-          />
-          <Stack.Screen
-            name="rounds/end"
-            options={{ headerShown: false, animation: 'slide_from_right' }}
-          />
-          <Stack.Screen
-            name="rounds/patient/[id]"
+            name="rounds"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
         </Stack>

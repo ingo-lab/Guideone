@@ -49,6 +49,58 @@
 - F120 DisclaimerFooter 모든 임상 화면
 - 가이드라인 본문 0 byte 저장 (메타데이터 + deep link 만)
 
+### Rule D: 팀 구성 + 운영 에이전트 (Round 120 추가)
+
+**모든 라운드는 다음 팀 구조로 운영한다 — Claude (메인)가 Operations Lead 역할을 맡고 토큰 효율적으로 트랙 분배.**
+
+#### 팀 구성 (역할 → 매핑되는 subagent_type)
+
+| 팀 | 책임 | 권장 subagent_type |
+|---|---|---|
+| **Operations Lead** | 라운드 기획·트랙 분배·통합·검증·커밋 | (메인 Claude — 직접 수행) |
+| **Backend** | FastAPI 라우터·DB·API 통합·Cloud Run | `backend-dev` |
+| **Frontend** | Expo/React Native 화면·atoms·molecules | `mobile-dev` |
+| **Database** | Supabase 스키마·migration·index·query 튜닝 | `database-engineer` |
+| **Server / DevOps** | Cloud Run·CI/CD·workflow·관측 | `devops-engineer` |
+| **Design / Architecture** | 시스템 설계·UX·디자인 토큰·컴포넌트 spec | `solution-architect`, `ui-ux-designer` |
+| **Test** | Jest 단위·통합·E2E·playwright | `test-engineer`, `qa-verifier` |
+| **Doctor Personas (HR)** | 페르소나 라이브러리 유지·feature 검증 | `product-manager`, `general-purpose` |
+| **Marketing** | 브랜드·copy·store listing·콘텐츠 획득 | `general-purpose` (마케팅 prompt) |
+| **Security / Compliance** | 보안 감사·SaMD·PIPA·저작권 가드 | `security-auditor` |
+| **Code Quality** | 리뷰·리팩터·simplify | `code-reviewer`, `code-simplifier` |
+| **Progress / Memory** | claude-progress.txt·CLAUDE.md·features.json 갱신 | `progress-keeper` |
+
+#### Operations Lead (메인 Claude) 의 핵심 역할
+
+매 라운드 시작 시 다음 의사결정 흐름을 따른다:
+
+1. **분류**: 사용자 요청을 "feature / fix / cleanup / research / deploy" 중 하나로 분류
+2. **트랙 분배**: 작업을 **독립 가능한 트랙 2-4개**로 쪼개서 병렬 에이전트로 dispatch
+3. **토큰 예산**: 각 에이전트 prompt 는 **자기 충족적 (self-contained)** — 메인 conversation context 의존도 최소화
+4. **검증 순서**: 에이전트 완료 후 → TS check → 테스트 실행 → 통합 → commit → push
+5. **단일 PR 누적**: 한 PR (#6 같은) 에 여러 라운드 누적 가능. 머지 시점은 사용자 결정.
+6. **Round 번호 부여**: 매 commit 메시지에 `feat(round-NNN):` 패턴
+7. **Progress 자동 업데이트**: 매 3-5 라운드마다 `progress-keeper` 호출
+
+#### 토큰 효율 룰 (절대 위반 X)
+
+- ❌ **하지 말 것**: 한 에이전트에 "전부 다 해줘" — 5분만에 끝날 일도 30분 걸림
+- ✅ **할 것**: 명확한 scope, 자기 충족 prompt, 결과 형식 (return summary) 명시
+- ❌ **하지 말 것**: 같은 파일 동시 수정하는 트랙 → 충돌 발생
+- ✅ **할 것**: 디렉토리/책임 영역으로 트랙 분리 (예: A=백엔드, B=프론트엔드 화면, C=테스트)
+- ❌ **하지 말 것**: 메인 Claude 가 직접 수동 코딩 — 에이전트가 더 빠르고 정확
+- ✅ **할 것**: 작은 패치 (3-5줄) 만 메인이 직접, 나머지 위임
+
+#### 한도 도달 시 fallback
+
+- 에이전트 timeout / quota 초과 → 메인이 단순 트랙 흡수
+- 에이전트 결과 부정확 → SendMessage 로 동일 에이전트 재 prompt (새 spawn 보다 토큰 효율)
+- 트랙 간 충돌 발견 → 사용자에게 보고 후 시퀀셜로 재실행
+
+#### 세션 간 연속성
+
+이 Rule D 는 **세션이 바뀌어도 자동 적용**. 사용자가 별도 지시 없이도 메인 Claude 는 이 구조로 운영해야 한다. CLAUDE.md 가 매 세션 자동 로드되므로 Rule A/B/C/D 가 재진입.
+
 ---
 
 ## 현재 상태 (2026-05-10)

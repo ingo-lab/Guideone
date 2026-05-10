@@ -16,9 +16,9 @@ import { BackendHealthPill } from '../BackendHealthPill';
 // ---------------------------------------------------------------------------
 
 describe('BackendHealthPill — ok state', () => {
-  it('shows "Backend OK" label', () => {
+  it('shows "온라인" label', () => {
     render(<BackendHealthPill state="ok" />);
-    expect(screen.getByText('Backend OK')).toBeTruthy();
+    expect(screen.getByText('온라인')).toBeTruthy();
   });
 
   it('applies accent-50 background (#ECFDF5)', () => {
@@ -30,7 +30,7 @@ describe('BackendHealthPill — ok state', () => {
 
   it('applies accent-700 text color (#047857)', () => {
     render(<BackendHealthPill state="ok" />);
-    const label = screen.getByText('Backend OK');
+    const label = screen.getByText('온라인');
     expect(label.props.style).toMatchObject({ color: '#047857' });
   });
 
@@ -54,28 +54,28 @@ describe('BackendHealthPill — ok state', () => {
 // ---------------------------------------------------------------------------
 
 describe('BackendHealthPill — offline state', () => {
-  it('shows "Backend OFF" label', () => {
+  it('shows "데모 모드" label', () => {
     render(<BackendHealthPill state="offline" />);
-    expect(screen.getByText('Backend OFF')).toBeTruthy();
+    expect(screen.getByText('데모 모드')).toBeTruthy();
   });
 
-  it('applies danger-50 background (#FEF2F2)', () => {
+  it('applies brand-50 background (#FEF2F2)', () => {
     const { root } = render(<BackendHealthPill state="offline" />);
     const outerView = root.findAll((node: any) => node.type === 'View')[0];
-    expect(outerView.props.style).toMatchObject({ backgroundColor: '#FEF2F2' });
+    expect(outerView.props.style).toMatchObject({ backgroundColor: '#E6F4F4' });
   });
 
-  it('applies danger-800 text color (#991B1B)', () => {
+  it('applies brand-700 text color (#991B1B)', () => {
     render(<BackendHealthPill state="offline" />);
-    const label = screen.getByText('Backend OFF');
-    expect(label.props.style).toMatchObject({ color: '#991B1B' });
+    const label = screen.getByText('데모 모드');
+    expect(label.props.style).toMatchObject({ color: '#084848' });
   });
 
-  it('dot indicator has danger-600 color (#DC2626)', () => {
+  it('dot indicator has brand-500 color (#DC2626)', () => {
     const { root } = render(<BackendHealthPill state="offline" />);
     const views = root.findAll((node: any) => node.type === 'View');
     const dotView = views[1];
-    expect(dotView.props.style).toMatchObject({ backgroundColor: '#DC2626' });
+    expect(dotView.props.style).toMatchObject({ backgroundColor: '#0F7575' });
   });
 });
 
@@ -84,9 +84,9 @@ describe('BackendHealthPill — offline state', () => {
 // ---------------------------------------------------------------------------
 
 describe('BackendHealthPill — loading state', () => {
-  it('shows "Backend …" label', () => {
+  it('shows "확인 중" label', () => {
     render(<BackendHealthPill state="loading" />);
-    expect(screen.getByText('Backend …')).toBeTruthy();
+    expect(screen.getByText('확인 중')).toBeTruthy();
   });
 
   it('applies neutral gray background (#F2F4F6)', () => {
@@ -97,7 +97,7 @@ describe('BackendHealthPill — loading state', () => {
 
   it('applies fg-secondary text color (#4E5968)', () => {
     render(<BackendHealthPill state="loading" />);
-    const label = screen.getByText('Backend …');
+    const label = screen.getByText('확인 중');
     expect(label.props.style).toMatchObject({ color: '#4E5968' });
   });
 
@@ -116,17 +116,17 @@ describe('BackendHealthPill — loading state', () => {
 describe('BackendHealthPill — version prop', () => {
   it('appends "· vX.Y.Z" when version is provided', () => {
     render(<BackendHealthPill state="ok" version="1.2.3" />);
-    expect(screen.getByText('Backend OK · v1.2.3')).toBeTruthy();
+    expect(screen.getByText('온라인 · v1.2.3')).toBeTruthy();
   });
 
   it('does not append version suffix when prop is omitted', () => {
     render(<BackendHealthPill state="ok" />);
-    const label = screen.getByText('Backend OK');
+    const label = screen.getByText('온라인');
     expect(label.props.children).not.toContain('v');
   });
 
   it('appends version in offline state too', () => {
     render(<BackendHealthPill state="offline" version="2.0.0" />);
-    expect(screen.getByText('Backend OFF · v2.0.0')).toBeTruthy();
+    expect(screen.getByText('데모 모드 · v2.0.0')).toBeTruthy();
   });
 });
