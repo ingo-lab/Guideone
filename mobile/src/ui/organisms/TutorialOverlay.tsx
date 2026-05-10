@@ -83,6 +83,12 @@ const STEPS: StepContent[] = [
     arrowPosition: 'bottom',
     navigateTo: '/(tabs)/profile',
   },
+  {
+    title: '의국 프로토콜',
+    body: '대학병원 인증 후 의국 자체 프로토콜을 업로드할 수 있어요. 같은 병원 구성원만 열람 — RLS 로 다른 병원과 완전 격리됩니다.',
+    arrowPosition: 'bottom',
+    navigateTo: '/(tabs)/profile',
+  },
 ];
 
 // ---------------------------------------------------------------------------

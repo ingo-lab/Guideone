@@ -42,7 +42,7 @@ export interface FollowupNote {
 
 export const FOLLOWUP_TYPE_LABELS: Record<FollowupType, string> = {
   lab_check: '검사 확인',
-  medication_review: '약물 검토',
+  medication_review: '투약 검토',
   imaging: '영상 확인',
   consult: '협진',
   custom: '기타',
