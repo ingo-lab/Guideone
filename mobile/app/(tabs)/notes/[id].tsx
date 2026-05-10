@@ -1,8 +1,10 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import {
   AlertCircle,
+  Bell,
   Calculator,
   ChevronLeft,
+  ChevronUp,
   Link2,
   Save,
   Search,
@@ -19,7 +21,13 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { isPhiSafeAlias } from '@/features/rounds/aliasGuard';
 import { looksLikePhi, useCaseNotesStore, type CaseLink } from '@/stores/caseNotes';
+import {
+  FOLLOWUP_TYPE_LABELS,
+  useFollowupStore,
+  type FollowupType,
+} from '@/stores/followup';
 import type { CalcInsertPayload } from '@/ui/molecules/CalcCompactRunner';
 import { CalcPickerSheet } from '@/ui/molecules/CalcPickerSheet';
 import { SymptomSearchSheet, type AttachPayload } from '@/ui/molecules/SymptomSearchSheet';
@@ -45,6 +53,18 @@ export default function NoteDetailScreen() {
   const [symptomSheetOpen, setSymptomSheetOpen] = useState(false);
   // Track cursor position for insertion at cursor
   const cursorPosRef = useRef<{ start: number; end: number }>({ start: 0, end: 0 });
+
+  // Follow-up panel state
+  const byNoteId = useFollowupStore((s) => s.byNoteId);
+  const addFollowup = useFollowupStore((s) => s.addFollowup);
+  const updateStatus = useFollowupStore((s) => s.updateStatus);
+  const removeFollowup = useFollowupStore((s) => s.remove);
+  const existingFollowup = id ? byNoteId[id] : undefined;
+
+  const [followupPanelOpen, setFollowupPanelOpen] = useState(false);
+  const [followupType, setFollowupType] = useState<FollowupType>('lab_check');
+  const [followupDueAt, setFollowupDueAt] = useState('');
+  const [followupCustomDate, setFollowupCustomDate] = useState('');
 
   useEffect(() => {
     if (note) {
@@ -153,6 +173,86 @@ export default function NoteDetailScreen() {
         },
       },
     ]);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Follow-up helpers
+  // ---------------------------------------------------------------------------
+
+  function getQuickDateIso(daysAhead: number): string {
+    const d = new Date();
+    d.setDate(d.getDate() + daysAhead);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function handleSaveFollowup() {
+    if (!id) return;
+    const dueAt = followupDueAt || followupCustomDate.trim();
+    if (!dueAt) {
+      Alert.alert('날짜 필요', '다음 확인일을 선택하거나 직접 입력하세요.');
+      return;
+    }
+    // Validate YYYY-MM-DD format for custom entry
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dueAt)) {
+      Alert.alert('날짜 형식 오류', 'YYYY-MM-DD 형식으로 입력하세요 (예: 2026-05-18).');
+      return;
+    }
+
+    const patientLabel = caseAlias.trim() || title.trim();
+    if (!isPhiSafeAlias(patientLabel)) {
+      Alert.alert(
+        '개인정보 확인',
+        '환자 라벨(익명 라벨 또는 제목)에 개인정보 패턴이 감지됩니다. alias 형식으로 수정 후 다시 시도하세요.',
+      );
+      return;
+    }
+
+    const result = addFollowup({
+      noteId: id,
+      patientLabel,
+      followupType,
+      followupDueAt: dueAt,
+      followupStatus: 'pending',
+    });
+
+    if (!result.ok) {
+      Alert.alert('저장 실패', result.reason);
+      return;
+    }
+
+    setFollowupPanelOpen(false);
+    setFollowupDueAt('');
+    setFollowupCustomDate('');
+  }
+
+  function handleRemoveFollowup() {
+    if (!id) return;
+    Alert.alert('다음 확인사항 제거', '이 다음 확인사항을 제거할까요?', [
+      { text: '취소', style: 'cancel' },
+      {
+        text: '제거',
+        style: 'destructive',
+        onPress: () => removeFollowup(id),
+      },
+    ]);
+  }
+
+  function followupStatusLabel(status: string): string {
+    if (status === 'done') return '완료';
+    if (status === 'dismissed') return '무시';
+    return '대기';
+  }
+
+  function followupStatusClass(status: string): string {
+    if (status === 'done') return 'bg-accent-50 border-accent-200';
+    if (status === 'dismissed') return 'bg-bg-secondary border-bg-tertiary';
+    return 'bg-orange-50 border-orange-200';
+  }
+
+  function followupStatusTextClass(status: string): string {
+    if (status === 'done') return 'text-accent-700';
+    if (status === 'dismissed') return 'text-fg-tertiary';
+    return 'text-orange-700';
   }
 
   return (
@@ -316,6 +416,210 @@ Plan: ...
               textAlignVertical="top"
               className="bg-white border border-bg-tertiary rounded-2xl px-4 py-3 text-fg-primary text-sm leading-6 min-h-[260px]"
             />
+          </View>
+
+          {/* Follow-up section */}
+          <View className="mt-5 px-5">
+            <View className="flex-row items-center mb-2">
+              <Bell size={12} color="#7A8497" strokeWidth={2.2} />
+              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                다음 확인사항
+              </Text>
+            </View>
+
+            {existingFollowup ? (
+              /* Existing followup display */
+              <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <View className="px-4 py-3 flex-row items-center">
+                  <View className="flex-1">
+                    <Text className="text-fg-tertiary text-2xs font-bold mb-0.5">
+                      {FOLLOWUP_TYPE_LABELS[existingFollowup.followupType]}
+                    </Text>
+                    <Text className="text-fg-primary text-sm font-semibold">
+                      {existingFollowup.followupDueAt}
+                    </Text>
+                  </View>
+                  <View
+                    className={`px-2.5 py-1 rounded-full border mr-2 ${followupStatusClass(existingFollowup.followupStatus)}`}
+                  >
+                    <Text className={`text-2xs font-bold ${followupStatusTextClass(existingFollowup.followupStatus)}`}>
+                      {followupStatusLabel(existingFollowup.followupStatus)}
+                    </Text>
+                  </View>
+                </View>
+                <View className="flex-row border-t border-bg-tertiary">
+                  {existingFollowup.followupStatus === 'pending' ? (
+                    <Pressable
+                      onPress={() => id && updateStatus(id, 'done')}
+                      accessibilityRole="button"
+                      accessibilityLabel="완료로 표시"
+                      className="flex-1 py-2.5 items-center active:bg-accent-50"
+                    >
+                      <Text className="text-accent-600 text-2xs font-bold">완료</Text>
+                    </Pressable>
+                  ) : null}
+                  {existingFollowup.followupStatus !== 'dismissed' ? (
+                    <Pressable
+                      onPress={() => id && updateStatus(id, 'dismissed')}
+                      accessibilityRole="button"
+                      accessibilityLabel="무시"
+                      className="flex-1 py-2.5 items-center active:bg-bg-secondary border-l border-bg-tertiary"
+                    >
+                      <Text className="text-fg-tertiary text-2xs font-bold">무시</Text>
+                    </Pressable>
+                  ) : null}
+                  <Pressable
+                    onPress={handleRemoveFollowup}
+                    accessibilityRole="button"
+                    accessibilityLabel="다음 확인사항 제거"
+                    className="flex-1 py-2.5 items-center active:bg-rose-50 border-l border-bg-tertiary"
+                  >
+                    <Text className="text-rose-600 text-2xs font-bold">제거</Text>
+                  </Pressable>
+                </View>
+              </View>
+            ) : (
+              /* No followup yet */
+              <View>
+                <Pressable
+                  onPress={() => setFollowupPanelOpen((v) => !v)}
+                  accessibilityRole="button"
+                  accessibilityLabel="다음 확인사항 추가"
+                  className="flex-row items-center justify-center py-3 bg-accent-50 border border-accent-200 border-dashed rounded-2xl active:opacity-70"
+                >
+                  <Bell size={14} color="#0F7575" strokeWidth={2.2} />
+                  <Text className="text-accent-700 text-sm font-bold ml-2">
+                    + 다음 확인사항 추가
+                  </Text>
+                  {followupPanelOpen ? (
+                    <View style={{ marginLeft: 4 }}>
+                      <ChevronUp size={14} color="#0F7575" strokeWidth={2.2} />
+                    </View>
+                  ) : null}
+                </Pressable>
+
+                {/* Inline followup panel */}
+                {followupPanelOpen ? (
+                  <View className="mt-3 bg-white border border-bg-tertiary rounded-2xl p-4 shadow-sm">
+                    {/* Type selection */}
+                    <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
+                      유형
+                    </Text>
+                    <ScrollView
+                      horizontal
+                      showsHorizontalScrollIndicator={false}
+                      contentContainerStyle={{ gap: 8, marginBottom: 16 }}
+                    >
+                      {(Object.entries(FOLLOWUP_TYPE_LABELS) as [FollowupType, string][]).map(
+                        ([type, label]) => {
+                          const active = followupType === type;
+                          return (
+                            <Pressable
+                              key={type}
+                              onPress={() => setFollowupType(type)}
+                              accessibilityRole="button"
+                              accessibilityLabel={label}
+                              accessibilityState={{ selected: active }}
+                              className={`px-3 py-1.5 rounded-full border active:opacity-80 ${
+                                active
+                                  ? 'bg-accent-500 border-accent-500'
+                                  : 'bg-white border-bg-tertiary'
+                              }`}
+                            >
+                              <Text
+                                className={`text-2xs font-bold ${
+                                  active ? 'text-white' : 'text-fg-secondary'
+                                }`}
+                              >
+                                {label}
+                              </Text>
+                            </Pressable>
+                          );
+                        },
+                      )}
+                    </ScrollView>
+
+                    {/* Quick date chips */}
+                    <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
+                      다음 확인일
+                    </Text>
+                    <View className="flex-row gap-2 mb-3 flex-wrap">
+                      {[
+                        { label: '오늘', days: 0 },
+                        { label: '내일', days: 1 },
+                        { label: '3일 후', days: 3 },
+                        { label: '7일 후', days: 7 },
+                      ].map(({ label, days }) => {
+                        const dateVal = getQuickDateIso(days);
+                        const active = followupDueAt === dateVal;
+                        return (
+                          <Pressable
+                            key={days}
+                            onPress={() => {
+                              setFollowupDueAt(active ? '' : dateVal);
+                              setFollowupCustomDate('');
+                            }}
+                            accessibilityRole="button"
+                            accessibilityLabel={label}
+                            accessibilityState={{ selected: active }}
+                            className={`px-3 py-1.5 rounded-full border active:opacity-80 ${
+                              active
+                                ? 'bg-fg-primary border-fg-primary'
+                                : 'bg-white border-bg-tertiary'
+                            }`}
+                          >
+                            <Text
+                              className={`text-2xs font-bold ${
+                                active ? 'text-white' : 'text-fg-secondary'
+                              }`}
+                            >
+                              {label}
+                            </Text>
+                          </Pressable>
+                        );
+                      })}
+                    </View>
+
+                    {/* Custom date input */}
+                    <TextInput
+                      value={followupCustomDate}
+                      onChangeText={(v) => {
+                        setFollowupCustomDate(v);
+                        if (v.trim()) setFollowupDueAt('');
+                      }}
+                      placeholder="직접 입력 (YYYY-MM-DD)"
+                      placeholderTextColor="#B0B8C1"
+                      keyboardType="numbers-and-punctuation"
+                      className="bg-bg-secondary border border-bg-tertiary rounded-xl px-3 py-2.5 text-fg-primary text-sm mb-3"
+                    />
+
+                    {/* Save / cancel */}
+                    <View className="flex-row gap-3">
+                      <Pressable
+                        onPress={() => {
+                          setFollowupPanelOpen(false);
+                          setFollowupDueAt('');
+                          setFollowupCustomDate('');
+                        }}
+                        accessibilityRole="button"
+                        accessibilityLabel="취소"
+                        className="flex-1 py-2.5 bg-bg-secondary rounded-xl items-center active:opacity-70"
+                      >
+                        <Text className="text-fg-secondary text-sm font-bold">취소</Text>
+                      </Pressable>
+                      <Pressable
+                        onPress={handleSaveFollowup}
+                        accessibilityRole="button"
+                        accessibilityLabel="다음 확인사항 저장"
+                        className="flex-1 py-2.5 bg-accent-500 rounded-xl items-center active:bg-accent-600"
+                      >
+                        <Text className="text-white text-sm font-bold">기록</Text>
+                      </Pressable>
+                    </View>
+                  </View>
+                ) : null}
+              </View>
+            )}
           </View>
 
           {/* Linked items */}

@@ -3,6 +3,7 @@ import {
   Bell,
   ChevronLeft,
   ChevronRight,
+  ClipboardList,
   FileText,
   NotebookPen,
   Plus,
@@ -255,12 +256,17 @@ function NoteRow({
       }`}
     >
       <View className="flex-row items-center mb-1 gap-2 flex-wrap">
-        {note.caseAlias ? (
+        {note.caseType === 'rounds' ? (
+          <View className="flex-row items-center bg-accent-50 border border-accent-200 px-2 py-0.5 rounded-md gap-1">
+            <ClipboardList size={10} color="#0F7575" strokeWidth={2.4} />
+            <Text className="text-accent-700 text-2xs font-bold">회진</Text>
+          </View>
+        ) : note.caseAlias ? (
           <View className="bg-bg-secondary px-2 py-0.5 rounded-md">
             <Text className="text-fg-secondary text-2xs font-bold">{note.caseAlias}</Text>
           </View>
         ) : null}
-        {note.specialty ? (
+        {note.caseType !== 'rounds' && note.specialty ? (
           <Text className="text-brand-700 text-2xs font-extrabold">{note.specialty}</Text>
         ) : null}
         <Text className="text-fg-tertiary text-2xs">{shortDate(note.updatedAt)}</Text>
