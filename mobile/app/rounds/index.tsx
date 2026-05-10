@@ -674,7 +674,10 @@ export default function RoundsIndexScreen() {
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 14, gap: 6 }}
+            // Round 140: flexGrow:0 — KeyboardAvoidingView (flex:1) 부모 안에서
+            // ScrollView 가 전체 세로 높이 차지하는 문제 fix. chip 자연 높이만 차지.
+            style={{ flexGrow: 0 }}
+            contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 14, paddingBottom: 4, gap: 6, alignItems: 'center' }}
             accessibilityRole="none"
           >
             {FILTER_CHIPS.map((chip) => {
