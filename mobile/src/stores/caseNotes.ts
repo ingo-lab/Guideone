@@ -38,6 +38,17 @@ export interface CaseNote {
     /** Snapshot of the display result at time of creation (e.g. "24.2 kg/m²"). */
     resultText: string;
   };
+  /**
+   * Phase 3 — 의사 친화 metadata (backwards compatible; all optional).
+   *
+   * encounterDate: 실제 환자를 만난 날짜 (default: createdAt 날짜).
+   * caseType:      사용한 임상 메모 템플릿 종류.
+   * learningPoints: body_md 의 "## 학습 포인트" 섹션에서 자동 파싱된 항목들.
+   *                 향후 검색·필터 용도로 활용.
+   */
+  encounterDate?: string;
+  caseType?: 'encounter' | 'rounds' | 'differential' | 'reading';
+  learningPoints?: string[];
   createdAt: string;
   updatedAt: string;
 }
@@ -63,16 +74,31 @@ export const useCaseNotesStore = create<CaseNotesState>()(
         ),
       upsert: (note) => {
         const now = new Date().toISOString();
-        set((s) => ({
-          byId: {
-            ...s.byId,
-            [note.id]: {
-              ...note,
-              createdAt: note.createdAt ?? s.byId[note.id]?.createdAt ?? now,
-              updatedAt: now,
-            } as CaseNote,
-          },
-        }));
+        // Auto-extract learning points from "## 학습 포인트" section.
+        // Caller may override by passing learningPoints explicitly.
+        const autoPoints =
+          note.learningPoints !== undefined
+            ? note.learningPoints
+            : extractLearningPoints(note.body ?? '');
+        set((s) => {
+          // Default encounterDate to existing value or today's date.
+          const encounterDate =
+            note.encounterDate ??
+            s.byId[note.id]?.encounterDate ??
+            now.slice(0, 10);
+          return {
+            byId: {
+              ...s.byId,
+              [note.id]: {
+                ...note,
+                encounterDate,
+                learningPoints: autoPoints,
+                createdAt: note.createdAt ?? s.byId[note.id]?.createdAt ?? now,
+                updatedAt: now,
+              } as CaseNote,
+            },
+          };
+        });
       },
       remove: (id) =>
         set((s) => {
@@ -117,4 +143,58 @@ export function looksLikePhi(text: string): boolean {
   if (/(M|H|N)\d{6,9}/i.test(text)) return true; // 병록번호 추정
   if (/[가-힣]{3}\s*\d/.test(text)) return true; // 한글 이름 + 번호
   return false;
+}
+
+/**
+ * "## 학습 포인트" 섹션에서 numbered list 항목을 파싱합니다.
+ *
+ * 지원 형식:
+ *   1. 내용
+ *   2. 내용
+ *   - 내용  (bullet 도 허용)
+ *
+ * 빈 문자열 / placeholder 행 ("1.", "-") 은 제외합니다.
+ * 향후 search / filter 에 사용.
+ *
+ * @param body - CaseNote.body (plain text or markdown)
+ * @returns 학습 포인트 문자열 배열 (최대 10개)
+ */
+export function extractLearningPoints(body: string): string[] {
+  if (!body) return [];
+
+  const lines = body.split('\n');
+  const points: string[] = [];
+  let inSection = false;
+
+  for (const raw of lines) {
+    const line = raw.trim();
+
+    // 다음 ## 헤딩이 나오면 섹션 종료
+    if (line.startsWith('## ')) {
+      if (inSection) break;
+      if (line === '## 학습 포인트') {
+        inSection = true;
+      }
+      continue;
+    }
+
+    if (!inSection) continue;
+
+    // numbered list: "1. 내용" 또는 "1.내용"
+    const numbered = line.match(/^\d+\.\s*(.+)/);
+    if (numbered) {
+      const content = numbered[1].trim();
+      if (content) points.push(content);
+      continue;
+    }
+
+    // bullet list: "- 내용" 또는 "* 내용"
+    const bullet = line.match(/^[-*]\s+(.+)/);
+    if (bullet) {
+      const content = bullet[1].trim();
+      if (content) points.push(content);
+    }
+  }
+
+  return points.slice(0, 10);
 }

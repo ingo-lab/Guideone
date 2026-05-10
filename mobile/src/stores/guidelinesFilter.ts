@@ -22,6 +22,9 @@ import type { ContentType } from '@/ui/molecules/TypeFilterBar';
 interface GuidelinesFilterState {
   activeType: ContentType;
   setActiveType: (t: ContentType) => void;
+  /** Round 142 — user dismissed the protocol-discovery banner */
+  protocolBannerDismissed: boolean;
+  dismissProtocolBanner: () => void;
 }
 
 export const useGuidelinesFilterStore = create<GuidelinesFilterState>()(
@@ -30,6 +33,8 @@ export const useGuidelinesFilterStore = create<GuidelinesFilterState>()(
       // BUG-GL02-A: default is '가이드라인' not '전체' per acceptance bullet 1.
       activeType: '가이드라인',
       setActiveType: (t) => set({ activeType: t }),
+      protocolBannerDismissed: false,
+      dismissProtocolBanner: () => set({ protocolBannerDismissed: true }),
     }),
     {
       name: 'guidelines-filter-v1',

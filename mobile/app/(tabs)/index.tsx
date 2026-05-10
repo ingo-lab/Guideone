@@ -16,6 +16,7 @@ import {
   Pill,
   Ruler,
   Scale,
+  ScrollText,
   Search,
   Sparkles,
   Stethoscope,
@@ -36,6 +37,8 @@ import { useBackendHealth } from '@/lib/useBackendHealth';
 import { useDepartmentPreset } from '@/lib/useDepartmentPreset';
 import { useResponsive } from '@/lib/useResponsive';
 import { useAuthStore } from '@/stores/auth';
+import { useHospitalConfigStore } from '@/stores/hospitalConfig';
+import { useHospitalProtocolsStore } from '@/stores/hospitalProtocols';
 import { useNotificationsStore } from '@/stores/notifications';
 import { useSettingsStore } from '@/stores/settings';
 import { BackendHealthPill } from '@/ui/atoms/BackendHealthPill';
@@ -214,6 +217,17 @@ export default function HomeScreen() {
   const specialtyMode = specialty ? getSpecialtyMode(specialty) : undefined;
   const pinnedScores = specialtyMode?.pinnedScores.slice(0, 3) ?? [];
 
+  // Round 142 — hospital protocol quick tile (대학병원 mode only)
+  const hospitalSelection = useHospitalConfigStore((s) => s.selection);
+  const hospitalConfig = useHospitalConfigStore((s) => s.config);
+  const isHospitalMode =
+    hospitalSelection.mode === '대학병원' && !!hospitalSelection.hospitalCode;
+  const protocolCount = useHospitalProtocolsStore((s) =>
+    hospitalSelection.hospitalCode
+      ? s.listForHospital(hospitalSelection.hospitalCode).length
+      : 0,
+  );
+
   const { isTablet, isWide, columns } = useResponsive();
   const headingClass = isWide ? 'text-4xl' : isTablet ? 'text-3xl' : 'text-3xl';
 
@@ -378,6 +392,28 @@ export default function HomeScreen() {
                   </View>
                 );
               })}
+              {/* Round 142 — 의국 프로토콜 tile (대학병원 모드 + hospitalCode 설정 시) */}
+              {isHospitalMode ? (
+                <View
+                  style={
+                    isTablet || isWide
+                      ? { flex: 1, minWidth: 0 }
+                      : { width: '48%' as const, flexGrow: 1 }
+                  }
+                >
+                  <QuickActionTile
+                    icon={ScrollText}
+                    label="의국 프로토콜"
+                    sub={
+                      protocolCount > 0
+                        ? `${hospitalConfig.name_ko} · ${protocolCount}개`
+                        : hospitalConfig.name_ko
+                    }
+                    variant="brand"
+                    onPress={() => router.push('/profile/protocols' as never)}
+                  />
+                </View>
+              ) : null}
             </View>
           </View>
 

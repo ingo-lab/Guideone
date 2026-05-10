@@ -4,12 +4,13 @@
  * Persists to secureStorage so "튜토리얼 다시 보기" (reset) works correctly
  * across app restarts. Never persists to plain AsyncStorage.
  *
- * 5-step flow:
- *   0 — 검색바      (home)
- *   1 — 회진 모드    (home)
+ * 6-step flow:
+ *   0 — 검색바        (home)
+ *   1 — 회진 모드      (home)
  *   2 — 가이드라인 탭
- *   3 — 메모/팔로업  (notes tab)
- *   4 — 내 정보      (profile tab)
+ *   3 — 메모/팔로업    (notes tab)
+ *   4 — 내 정보        (profile tab)
+ *   5 — 의국 프로토콜  (profile tab)
  *
  * Lifecycle:
  *   - startTutorial()  → currentStep = 0, show first coach mark
@@ -33,6 +34,7 @@ export const TUTORIAL_STEPS = [
   'guidelines-tab',
   'notes-tab',
   'profile-tab',
+  'hospital-protocols',
 ] as const;
 
 export type TutorialStepId = typeof TUTORIAL_STEPS[number];

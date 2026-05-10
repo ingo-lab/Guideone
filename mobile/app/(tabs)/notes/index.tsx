@@ -102,12 +102,12 @@ export default function NotesIndexScreen() {
 
           {/* Hero */}
           <View className="px-5 pb-2">
-            <Eyebrow color="#0F7575">디바이스 로컬 저장</Eyebrow>
+            <Eyebrow color="#0F7575">환자 만남 기록 · 디바이스 로컬</Eyebrow>
             <Text className="text-fg-primary text-2xl font-extrabold tracking-tight leading-8">
-              만난 케이스를 메모로
+              임상 메모
             </Text>
             <Text className="text-fg-secondary text-sm mt-1.5 leading-5">
-              자유 텍스트 + 카드/가이드라인/계산기 링크. PHI(이름·주민번호 등)는 입력 X.
+              케이스 만남 · 학습 포인트 · Follow-up 사항을 빠르게 기록하세요. PHI(이름·주민번호 등)는 입력 X.
             </Text>
           </View>
 
@@ -127,10 +127,10 @@ export default function NotesIndexScreen() {
               onPress={() => router.push('/notes/followups' as never)}
               className="bg-white border border-bg-tertiary rounded-2xl px-4 py-4 flex-row items-center active:bg-bg-secondary shadow-sm relative"
               accessibilityRole="button"
-              accessibilityLabel={`팔로업 대기열 ${followupCount > 0 ? `— ${followupCount}건 대기 중` : ''}`}
+              accessibilityLabel={`다음 확인사항 ${followupCount > 0 ? `— ${followupCount}건 대기 중` : ''}`}
             >
               <Bell size={16} color="#059669" strokeWidth={2.4} />
-              <Text className="text-fg-primary text-sm font-bold ml-2">팔로업</Text>
+              <Text className="text-fg-primary text-sm font-bold ml-2">다음 확인</Text>
               {followupCount > 0 ? (
                 <View
                   className="absolute -top-1.5 -right-1.5 rounded-full w-5 h-5 items-center justify-center"
@@ -147,7 +147,7 @@ export default function NotesIndexScreen() {
           {/* Notes list */}
           <View className="mt-5 px-5">
             <View className="flex-row items-center justify-between">
-              <Eyebrow>내 메모 {notes.length}건</Eyebrow>
+              <Eyebrow>임상 메모 {notes.length}건</Eyebrow>
               {notes.length > 0 ? (
                 <View className="flex-row items-center" style={{ marginTop: -4 }}>
                   <Sparkles size={10} color="#7A8497" strokeWidth={2} />
@@ -159,9 +159,9 @@ export default function NotesIndexScreen() {
             {notes.length === 0 ? (
               <EmptyState
                 icon={FileText}
-                title="첫 메모를 작성해보세요"
-                body="alias / V/S / 진단 / Plan 을 자유롭게 적어보세요. PHI(이름·주민번호)는 입력 X."
-                ctaLabel="새 메모 작성"
+                title="오늘 만난 케이스를 기록해보세요"
+                body="케이스 만남 · 학습 포인트 · 다음 확인사항을 자유롭게 적으세요. PHI(이름·주민번호)는 입력 X."
+                ctaLabel="+ 새 메모"
                 onCta={createBlank}
                 sampleAction={{
                   label: '샘플 메모 보기',
@@ -170,8 +170,8 @@ export default function NotesIndexScreen() {
                     const id = newCaseNoteId();
                     upsert({
                       id,
-                      title: '샘플 — M/61 흉통',
-                      body: 'CC: 흉통 2시간 / 압박감\nV/S: BP 138/82, HR 88, SpO2 97%\n\nPlan: 심전도 + 트로포닌 확인 예정',
+                      title: '70대 AF + STEMI · D2B 결정 흐름',
+                      body: 'CC: 흉통 2시간 / 압박감\nV/S: BP 138/82, HR 88, SpO2 97%\n\n## 학습 포인트\n1. STEMI + AF 동반 시 항응고제 전략\n2. D2B 목표 90분 내 충족 체크리스트\n\n## 다음 확인사항\n- [ ] 트로포닌 추적',
                       links: [],
                     });
                     router.push(`/notes/${id}`);

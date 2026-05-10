@@ -208,7 +208,7 @@ export default function NoteDetailScreen() {
             <TextInput
               value={title}
               onChangeText={onChange(setTitle)}
-              placeholder="제목"
+              placeholder="예: 70대 AF + STEMI · D2B 결정 흐름"
               placeholderTextColor="#B0B8C1"
               className="text-fg-primary text-2xl font-extrabold py-2"
             />
@@ -217,12 +217,12 @@ export default function NoteDetailScreen() {
           {/* Case alias */}
           <View className="px-5 mt-2">
             <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-1.5">
-              케이스 alias (식별자 X)
+              익명 라벨 (식별자 X)
             </Text>
             <TextInput
               value={caseAlias}
               onChangeText={onChange(setCaseAlias)}
-              placeholder="예: M/61, 흉통 30분, ER"
+              placeholder="익명 라벨 (예: 68F-cad, 침대7-ㅎ)"
               placeholderTextColor="#B0B8C1"
               className="bg-white border border-bg-tertiary rounded-xl px-3 py-2.5 text-fg-primary text-sm"
             />
@@ -297,12 +297,18 @@ export default function NoteDetailScreen() {
               onSelectionChange={(e) => {
                 cursorPosRef.current = e.nativeEvent.selection;
               }}
-              placeholder={`자유 메모...
+              placeholder={`환자 만남 · 학습 포인트 · 다음 확인사항
 
 V/S: ...
 주요 검사: ...
-DDx: ...
+감별 고려: ...
 Plan: ...
+
+## 학습 포인트
+1.
+
+## 다음 확인사항
+- [ ]
 
 (이름/주민번호 등 PHI 입력 금지)`}
               placeholderTextColor="#B0B8C1"

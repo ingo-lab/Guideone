@@ -23,6 +23,7 @@ import {
   Microscope,
   Pill,
   Scissors,
+  ScrollText,
   ShieldCheck,
   Siren,
   Stethoscope,
@@ -30,6 +31,7 @@ import {
   Users,
   Wind,
   WifiOff,
+  X,
 } from 'lucide-react-native';
 import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
@@ -53,6 +55,8 @@ import { useUnifiedSearch } from '@/lib/queries/useUnifiedSearch';
 import { useResponsive } from '@/lib/useResponsive';
 import { useAuthStore } from '@/stores/auth';
 import { useGuidelinesFilterStore } from '@/stores/guidelinesFilter';
+import { useHospitalConfigStore } from '@/stores/hospitalConfig';
+import { useHospitalProtocolsStore } from '@/stores/hospitalProtocols';
 import { useSettingsStore } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
@@ -616,6 +620,20 @@ export default function GuidelinesTab() {
   //   (b) survives tab blur/focus via expo-router tab stack navigation.
   const activeType = useGuidelinesFilterStore((s) => s.activeType);
   const setActiveType = useGuidelinesFilterStore((s) => s.setActiveType);
+  const protocolBannerDismissed = useGuidelinesFilterStore((s) => s.protocolBannerDismissed);
+  const dismissProtocolBanner = useGuidelinesFilterStore((s) => s.dismissProtocolBanner);
+
+  // Round 142 — protocol discovery banner (대학병원 모드 시)
+  const hospitalSelection = useHospitalConfigStore((s) => s.selection);
+  const isHospitalMode =
+    hospitalSelection.mode === '대학병원' && !!hospitalSelection.hospitalCode;
+  const protocolCount = useHospitalProtocolsStore((s) =>
+    hospitalSelection.hospitalCode
+      ? s.listForHospital(hospitalSelection.hospitalCode).length
+      : 0,
+  );
+  const showProtocolBanner = isHospitalMode && !protocolBannerDismissed;
+
   const [activeRegion, setActiveRegion] = useState<RegionKey>('all');
   const [activeSpecialty, setActiveSpecialty] = useState<string>('all');
   const [query, setQuery] = useState<string>('');
@@ -842,6 +860,51 @@ export default function GuidelinesTab() {
 
           {/* Round 116: 유형 (type) filter pill row — TOP of screen, above specialty */}
           <TypeFilterBar active={activeType} onChange={setActiveType} />
+
+          {/* Round 142 — 의국 프로토콜 discovery banner (dismissible, 대학병원 모드 시) */}
+          {showProtocolBanner ? (
+            <Pressable
+              onPress={() => router.push('/profile/protocols' as never)}
+              className="mx-5 mt-3 bg-brand-50 border border-brand-200 rounded-2xl px-4 py-3 flex-row items-center active:opacity-80"
+              accessibilityRole="button"
+              accessibilityLabel="의국 프로토콜로 이동"
+            >
+              <View
+                style={{
+                  width: 30,
+                  height: 30,
+                  borderRadius: 9,
+                  backgroundColor: '#E6F4F4',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginRight: 10,
+                  flexShrink: 0,
+                }}
+              >
+                <ScrollText size={15} color="#0F7575" strokeWidth={2.2} />
+              </View>
+              <View className="flex-1">
+                <Text className="text-brand-700 text-xs font-bold leading-4">
+                  우리 의국 프로토콜은 어디에?
+                </Text>
+                <Text className="text-brand-600 text-2xs mt-0.5">
+                  의국 프로토콜{protocolCount > 0 ? ` · ${protocolCount}개` : ''} →
+                </Text>
+              </View>
+              <Pressable
+                onPress={(e) => {
+                  e.stopPropagation();
+                  dismissProtocolBanner();
+                }}
+                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                accessibilityRole="button"
+                accessibilityLabel="배너 닫기"
+                className="p-1 active:opacity-60"
+              >
+                <X size={15} color="#0F7575" strokeWidth={2.2} />
+              </Pressable>
+            </Pressable>
+          ) : null}
 
           {/* ── Unified backend search results — shown when query >= 3 chars ── */}
           {query.trim().length > 2 && unifiedSearchQ.data && unifiedSearchQ.data.results.length > 0 ? (

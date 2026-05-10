@@ -1,11 +1,25 @@
 GuideOne — 진행 기록 (Phase 0)
 ================================
-last updated: 2026-05-10
+last updated: 2026-05-11
 maintained by: progress-keeper (manual updates 환영)
 
 ## Resume from here
 
-**Round 129 (final shipped this session)** — single track:
+**Round 130 (documentation — in flight)** — single track:
+- User question: "github와 cloudflare 그리고 claude code 간의 관계가 애매하네 PR 넣는 것도 그렇고"
+- Created docs/WORKFLOW.md (1.1k lines) — single-source-of-truth for Claude Code ↔ GitHub ↔ Cloudflare Pages workflow
+  - 3-system architecture + 6-step procedure + FAQ (Round 130 specific: "왜 매 commit 마다 PR?" 등)
+  - Branch/commit/PR policy (squash merge standard, new branch per round, cherry-pick on conflict)
+  - Deployment timing: 4-5min Cloudflare, 5-7min Cloud Run
+  - Step-by-step checklist: Phase 0 (data-driven) + Phase 1 entry (GCP/Supabase/EAS)
+- Updated README.md: added WORKFLOW.md link at top of docs table
+- Closes user confusion on 3-system interaction; clarifies "PR per round" + "hard refresh" + "graceful skip on missing config"
+
+**Next step**: Git commit + PR + keep WORKFLOW.md as living doc for future rounds
+
+---
+
+**Round 129 (final shipped previous session)** — single track:
 - Persona friction #2 fix: CardLongPressPreview molecule + GuidelineRow wired
   Long-press a row → bottom-sheet preview without navigation. Reduces R3/R4/교수 friction.
 - Files: mobile/src/ui/molecules/CardLongPressPreview.tsx (new), mobile/src/ui/molecules/__tests__/CardLongPressPreview.test.tsx (new, 10 tests), mobile/src/ui/molecules/GuidelineRow.tsx (wired)
