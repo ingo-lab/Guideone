@@ -1800,6 +1800,20 @@
       }
     }
   ],
+  "_rounds_116_118_additions": {
+    "infrastructure": "Round 116-118 shipped data-layer infrastructure supporting future education + specialty-based features:",
+    "clinref_search": "ClinRef search module — keyword → embedding → top-5 guidelines (enhances F210)",
+    "clinref_education": "ClinRef education 4-module: case sim (mockCases.ts 27 fictional cases × 9 specialties) + MCQ (10 per specialty) + tutor (streaming Claude) + textbook nav (textbookIndex.ts 175 chapters × 8 textbooks)",
+    "clinref_calculators": "ClinRef calculators — 5 pure-fn modules (BSA/BMI/eGFR/CrCl/A-a) integrated with scoring system",
+    "clinref_dosing": "ClinRef dosing — 10 common drugs with age/renal adjustment, HIRA integration ready",
+    "clinref_notes_followup": "ClinRef notes follow-up — patient case persistence for future encounter summary",
+    "specialty_taxonomy": "specialtyTaxonomy.ts — 24 fine-grained → 9 broad parent mapping (cardiology→internal_medicine fallback). Supports role gates (9 role feature gates: student/intern/R1-R4/fellow/attending/researcher)",
+    "textbook_index": "textbookIndex.ts — 8 major textbooks (Harrison/Sabiston/Nelson/Stahl/Williams/Miller/Tintinalli/Schwartz), 175 chapters total with topic/guideline/score linking. Metadata only (no copyrighted content)",
+    "mock_cases": "mockCases.ts — 27 fictional teaching scenarios × 9 specialties. SaMD-safe (uses 'considerations' not 'diagnoses'). Each case: presentation + vitals + labs + relatedGuidelines + textbookReferences",
+    "ds02_atoms": "Round 116-117: DS02 design system atoms fully implemented + tested (58 component tests passing). Eyebrow, BackendHealthPill, QuickActionTile + RoundsEntryButton re-skinned per design system.",
+    "typescript_strict": "Round 118: TypeScript strict mode 0 errors (fixed 3 pre-existing bugs: paging watchlist, bookmarks sort, primaryCTA component)",
+    "ds01_font_stack": "Round 118: DS01 font wiring complete. Plus Jakarta Sans (display) + Inter (body) + IBM Plex Mono (numeric) + Pretendard Variable (korean). 13 ttf files ~8.5MB. Native system fallback, web CSS wiring done."
+  },
   "_phase_summary": {
     "Sprint-0": "2026-05-09 ~ 2026-06-08 (6주) — F210, F230, F250, F340, F350, EDU01. 시험 직후 즉시.",
     "Sprint-1": "2026-06-15 ~ 2026-08-15 (8주) — EDU02, F240, C2, C5 (가이드라인 diff). 차별화 강화.",

@@ -19,6 +19,8 @@ import { useCaseNotesStore } from '@/stores/caseNotes';
 import { severityToHex, useScoreHistoryStore } from '@/stores/scoreHistory';
 import { ICON_HIT_SLOP, TOUCH_TARGET } from '@/theme/spacing';
 import { StickyBottomCTA } from '@/ui/molecules/StickyBottomCTA';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
+import { Fonts } from '@/constants/theme';
 
 const SEVERITY_TONE: Record<Severity, { bg: string; text: string; dot: string }> = {
   low: { bg: 'bg-rec-classI/10', text: 'text-rec-classI', dot: 'bg-rec-classI' },
@@ -189,9 +191,7 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
 
           {/* Input list */}
           <View className="mt-6 px-5">
-            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
-              해당하는 항목 선택
-            </Text>
+            <Eyebrow>입력값</Eyebrow>
             <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
               {def.items.map((item, i) => {
                 const checked = Boolean(inputs[item.key]);
@@ -247,6 +247,7 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
               No action recommendation text per ingo_clinical spec §2.2 (의료기기 회피).
               Users follow `references` below for actionable interpretation. */}
           <View className="mt-6 px-5">
+            <Eyebrow>점수</Eyebrow>
             <View className={`${tone.bg} rounded-3xl p-5`}>
               <View className="flex-row items-center mb-2">
                 <View className={`w-1.5 h-1.5 rounded-full ${tone.dot} mr-1.5`} />
@@ -255,7 +256,15 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
                 </Text>
               </View>
               <View className="flex-row items-baseline">
-                <Text className="text-fg-primary dark:text-fg-d-primary text-5xl font-extrabold tabular-nums">
+                <Text
+                  style={{
+                    fontFamily: Fonts.monoSemiBold,
+                    fontVariant: ['tabular-nums'],
+                    fontSize: 48,
+                    lineHeight: 56,
+                    color: '#191F28',
+                  }}
+                >
                   {result.score}
                 </Text>
                 <Text className="text-fg-secondary dark:text-fg-d-secondary text-base ml-2">점</Text>
@@ -333,9 +342,7 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
 
           {/* Tier table */}
           <View className="mt-6 px-5">
-            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
-              해석 기준
-            </Text>
+            <Eyebrow>해석 기준</Eyebrow>
             <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
               {def.tiers.map((t, i) => {
                 const active = result.severity === t.severity;
@@ -367,9 +374,7 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
 
           {/* References — required per ingo_clinical spec §5.2.3 (출처 항상 표기) */}
           <View className="mt-7 mx-5 bg-bg-secondary dark:bg-bg-d-secondary rounded-2xl p-5">
-            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
-              출처 · References
-            </Text>
+            <Eyebrow>출처 · References</Eyebrow>
             {def.references.map((ref, i) => (
               <View
                 key={i}

@@ -290,7 +290,7 @@ class CalculatorMeta(BaseModel):
     parameters: list[dict[str, Any]] = Field(default_factory=list)
 
 
-class CalculatorListResponse(BaseModel):
+class CalculatorListResponse(DisclaimerMixin):
     calculators: list[CalculatorMeta]
 
 
@@ -395,7 +395,7 @@ class NoteCreateRequest(BaseModel):
         return v
 
 
-class NoteResponse(BaseModel):
+class NoteResponse(DisclaimerMixin):
     id: str
     user_id: str
     content: str
@@ -414,6 +414,6 @@ class FollowupUpdateRequest(BaseModel):
     reminder_at: datetime | None = None
 
 
-class FollowupQueueResponse(BaseModel):
+class FollowupQueueResponse(DisclaimerMixin):
     total: int
     items: list[NoteResponse]

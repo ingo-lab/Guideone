@@ -33,6 +33,7 @@ import {
 } from '@/features/dosing/registry';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { newCaseNoteId, useCaseNotesStore } from '@/stores/caseNotes';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 // ---------------------------------------------------------------------------
 // Helpers — build markdown note content
@@ -105,8 +106,9 @@ function DrugCard({
       >
         <View className="flex-1 mr-2">
           <View className="flex-row items-center mb-1">
-            <View className="bg-brand-50 px-2 py-0.5 rounded-md mr-2">
-              <Text className="text-brand-700 text-2xs font-extrabold">가이드라인 기준 범위</Text>
+            {/* brand-100 bg + brand-700 text — not green, avoids conflict with accent action color */}
+            <View style={{ backgroundColor: '#CDEAEA', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 2, marginRight: 8 }}>
+              <Text style={{ color: '#084848', fontSize: 10, fontWeight: '800' }}>가이드라인 기준 범위</Text>
             </View>
           </View>
           <Text className="text-fg-primary text-lg font-extrabold">{drug.nameKo}</Text>
@@ -137,9 +139,7 @@ function DrugCard({
 
           {/* Doses */}
           <View className="px-4 py-3">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widests uppercase mb-2">
-              용량 (가이드라인 기준 범위)
-            </Text>
+            <Eyebrow>용량 (가이드라인 기준 범위)</Eyebrow>
             {drug.doses.map((dose, i) => (
               <View
                 key={i}
@@ -175,17 +175,13 @@ function DrugCard({
               <View className="px-4 py-3">
                 {drug.renalAdjustment ? (
                   <View className="mb-2">
-                    <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widests uppercase mb-1">
-                      신기능 조절
-                    </Text>
+                    <Eyebrow>신기능 조절</Eyebrow>
                     <Text className="text-fg-primary text-xs leading-5">{drug.renalAdjustment}</Text>
                   </View>
                 ) : null}
                 {drug.hepaticAdjustment ? (
                   <View>
-                    <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widests uppercase mb-1">
-                      간기능 조절
-                    </Text>
+                    <Eyebrow>간기능 조절</Eyebrow>
                     <Text className="text-fg-primary text-xs leading-5">{drug.hepaticAdjustment}</Text>
                   </View>
                 ) : null}
@@ -200,9 +196,9 @@ function DrugCard({
               <View className="px-4 py-3">
                 <View className="flex-row items-center mb-2">
                   <AlertTriangle size={12} color="#B45309" strokeWidth={2.4} />
-                  <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widests uppercase ml-1.5">
-                    주의사항
-                  </Text>
+                  <View style={{ marginLeft: 6 }}>
+                    <Eyebrow>주의사항</Eyebrow>
+                  </View>
                 </View>
                 {drug.warnings.map((w, i) => (
                   <View key={i} className="flex-row mt-1.5">
@@ -217,9 +213,7 @@ function DrugCard({
           {/* References */}
           <View className="h-px bg-bg-tertiary" />
           <View className="px-4 py-3">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widests uppercase mb-1">
-              출처
-            </Text>
+            <Eyebrow>출처</Eyebrow>
             {drug.references.map((ref, i) => (
               <Text key={i} className="text-brand-700 text-xs leading-5">
                 {ref}
@@ -336,9 +330,9 @@ export default function DosingScreen() {
 
           {/* Results count */}
           <View className="px-5 mb-3">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widests uppercase">
+            <Eyebrow>
               {query.trim() ? `검색 결과 ${results.length}건` : `전체 ${results.length}종`}
-            </Text>
+            </Eyebrow>
           </View>
 
           {/* Drug cards */}

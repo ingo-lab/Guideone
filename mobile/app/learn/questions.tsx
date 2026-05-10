@@ -24,6 +24,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 // ---------------------------------------------------------------------------
 // MCQ data
@@ -333,17 +334,39 @@ export default function QuestionsScreen() {
             </Pressable>
             <Text className="text-fg-primary text-base font-extrabold ml-1">MCQ 연습</Text>
             <View className="flex-1" />
-            <Text className="text-fg-tertiary text-xs tabular-nums mr-4">
-              {currentIdx + 1} / {total} 문제
-            </Text>
           </View>
 
-          {/* Progress bar */}
-          <View className="h-1.5 bg-bg-tertiary rounded-full overflow-hidden mb-4">
+          {/* Progress bar — 4px brand-100 track with brand-600 fill + count label */}
+          <View className="mb-4">
             <View
-              className="h-full bg-accent-500 rounded-full"
-              style={{ width: `${Math.max(progress * 100, 3)}%` }}
-            />
+              style={{
+                height: 4,
+                backgroundColor: '#CDEAEA', // brand-100
+                borderRadius: 2,
+                overflow: 'hidden',
+              }}
+            >
+              <View
+                style={{
+                  height: '100%',
+                  backgroundColor: '#0B5C5C', // brand-600
+                  borderRadius: 2,
+                  width: `${Math.max(progress * 100, 3)}%`,
+                }}
+              />
+            </View>
+            <Text
+              style={{
+                marginTop: 6,
+                fontSize: 10,
+                fontWeight: '800',
+                letterSpacing: 1.8,
+                textTransform: 'uppercase',
+                color: '#0B5C5C',
+              }}
+            >
+              {currentIdx + 1} / {total} 문제
+            </Text>
           </View>
 
           {/* Specialty filter */}
@@ -398,12 +421,20 @@ export default function QuestionsScreen() {
             {question.options.map((opt) => {
               const isSelected = selectedKey === opt.key;
               const isCorrect = opt.key === question.correctKey;
-              let containerStyle = 'bg-white border border-bg-tertiary';
+              // State-driven inline styles (design token colors, not Tailwind utilities)
+              let bgColor = '#FFFFFF';
+              let borderColor = '#E5E8EB'; // bg-tertiary
               if (confirmed) {
-                if (isCorrect) containerStyle = 'bg-accent-50 border-accent-400';
-                else if (isSelected && !isCorrect) containerStyle = 'bg-red-50 border-red-300';
+                if (isCorrect) {
+                  bgColor = 'rgba(22,163,74,0.10)'; // rec-classI fade
+                  borderColor = '#16A34A';
+                } else if (isSelected && !isCorrect) {
+                  bgColor = 'rgba(220,38,38,0.10)'; // rec-classIII fade
+                  borderColor = '#DC2626';
+                }
               } else if (isSelected) {
-                containerStyle = 'bg-brand-50 border-brand-400';
+                bgColor = '#F0FAFB'; // accent-50 (using brand-50 equivalent)
+                borderColor = '#6EE7B7'; // accent-300
               }
 
               return (
@@ -411,23 +442,39 @@ export default function QuestionsScreen() {
                   key={opt.key}
                   onPress={() => !confirmed && setSelectedKey(opt.key)}
                   disabled={confirmed}
-                  className={`${containerStyle} rounded-2xl px-4 py-3.5 flex-row items-center active:opacity-80`}
+                  style={{
+                    backgroundColor: bgColor,
+                    borderColor,
+                    borderWidth: 1,
+                    borderRadius: 16,
+                    paddingHorizontal: 16,
+                    paddingVertical: 14,
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                  }}
                   accessibilityRole="radio"
                   accessibilityLabel={`${opt.key}. ${opt.text}`}
                   accessibilityState={{ checked: isSelected, disabled: confirmed }}
                 >
                   <View
-                    className={`w-7 h-7 rounded-full items-center justify-center mr-3 flex-shrink-0 ${
-                      confirmed
+                    style={{
+                      width: 28,
+                      height: 28,
+                      borderRadius: 14,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      marginRight: 12,
+                      flexShrink: 0,
+                      backgroundColor: confirmed
                         ? isCorrect
-                          ? 'bg-accent-500'
-                          : isSelected
-                          ? 'bg-red-500'
-                          : 'bg-bg-tertiary'
+                          ? '#16A34A'
+                          : isSelected && !isCorrect
+                          ? '#DC2626'
+                          : '#E5E8EB'
                         : isSelected
-                        ? 'bg-brand-600'
-                        : 'bg-bg-secondary'
-                    }`}
+                        ? '#0B5C5C'
+                        : '#F0F2F5',
+                    }}
                   >
                     {confirmed && isCorrect ? (
                       <CheckCircle size={14} color="#FFFFFF" strokeWidth={2.4} />
@@ -435,22 +482,28 @@ export default function QuestionsScreen() {
                       <XCircle size={14} color="#FFFFFF" strokeWidth={2.4} />
                     ) : (
                       <Text
-                        className={`text-xs font-extrabold ${
-                          isSelected && !confirmed ? 'text-white' : 'text-fg-secondary'
-                        }`}
+                        style={{
+                          fontSize: 12,
+                          fontWeight: '800',
+                          color: isSelected && !confirmed ? '#FFFFFF' : '#6B7684',
+                        }}
                       >
                         {opt.key}
                       </Text>
                     )}
                   </View>
                   <Text
-                    className={`text-sm flex-1 leading-5 ${
-                      confirmed && isCorrect
-                        ? 'text-accent-700 font-semibold'
+                    style={{
+                      fontSize: 14,
+                      flex: 1,
+                      lineHeight: 20,
+                      color: confirmed && isCorrect
+                        ? '#15803D'
                         : confirmed && isSelected && !isCorrect
-                        ? 'text-red-700'
-                        : 'text-fg-primary'
-                    }`}
+                        ? '#B91C1C'
+                        : '#191F28',
+                      fontWeight: (confirmed && isCorrect) ? '600' : '400',
+                    }}
                   >
                     {opt.text}
                   </Text>
@@ -462,9 +515,7 @@ export default function QuestionsScreen() {
           {/* Explanation (post-confirm) */}
           {confirmed ? (
             <View className="bg-bg-secondary border border-bg-tertiary rounded-2xl p-4 mb-4">
-              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widests uppercase mb-2">
-                해설
-              </Text>
+              <Eyebrow>해설</Eyebrow>
               <Text className="text-fg-primary text-sm leading-6">{question.explanation}</Text>
               <View className="mt-3 pt-3 border-t border-bg-tertiary">
                 <Text className="text-brand-700 text-xs font-semibold">

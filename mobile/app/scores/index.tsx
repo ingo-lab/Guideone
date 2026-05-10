@@ -16,6 +16,8 @@ import { ALL_SCORE_DEFS } from '@/features/score/registry';
 import type { ScoreDef } from '@/features/score/types';
 import { useScoreHistoryStore } from '@/stores/scoreHistory';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
+import type { QuickActionVariant } from '@/ui/molecules/QuickActionTile';
 
 interface ScoreEntry {
   code: string;
@@ -53,6 +55,26 @@ const CATEGORY_ICON: Record<string, React.ComponentType<{ size?: number; color?:
   심혈관: HeartPulse,
   '호흡·중환자': Wind,
   신경: Activity,
+};
+
+// DS color variants per specialty — maps category label → QuickActionVariant colors
+const VARIANT_COLORS: Record<QuickActionVariant, { bg: string; fg: string }> = {
+  brand:   { bg: '#E6F4F4', fg: '#0F7575' },
+  sky:     { bg: '#E0F2FE', fg: '#0369A1' },
+  amber:   { bg: '#FEF3C7', fg: '#B45309' },
+  violet:  { bg: '#EDE9FE', fg: '#7C3AED' },
+  emerald: { bg: '#D1FAE5', fg: '#047857' },
+  rose:    { bg: '#FFE4E6', fg: '#BE123C' },
+};
+
+const CATEGORY_VARIANT: Record<string, QuickActionVariant> = {
+  심혈관: 'brand',
+  '호흡·중환자': 'rose',
+  신경: 'sky',
+  간: 'amber',
+  신장: 'sky',
+  DVT: 'violet',
+  PE: 'violet',
 };
 
 export default function ScoresIndexScreen() {
@@ -108,13 +130,25 @@ export default function ScoresIndexScreen() {
           {/* Categories */}
           {Object.entries(SCORES).map(([cat, items]) => {
             const Icon = CATEGORY_ICON[cat] ?? Stethoscope;
+            const variant: QuickActionVariant = CATEGORY_VARIANT[cat] ?? 'brand';
+            const colors = VARIANT_COLORS[variant];
             return (
               <View key={cat} className="mt-7 px-5">
                 <View className="flex-row items-center mb-3">
-                  <Icon size={14} color="#8B95A1" strokeWidth={2.2} />
-                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                    {cat}
-                  </Text>
+                  <View
+                    style={{
+                      width: 20,
+                      height: 20,
+                      borderRadius: 6,
+                      backgroundColor: colors.bg,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      marginRight: 8,
+                    }}
+                  >
+                    <Icon size={12} color={colors.fg} strokeWidth={2.2} />
+                  </View>
+                  <Eyebrow color={colors.fg}>{cat}</Eyebrow>
                 </View>
                 <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
                   {items.map((s, i) => (
@@ -122,6 +156,7 @@ export default function ScoresIndexScreen() {
                       key={s.code}
                       score={s}
                       isLast={i === items.length - 1}
+                      variant={variant}
                     />
                   ))}
                 </View>
@@ -147,20 +182,36 @@ export default function ScoresIndexScreen() {
 const ScoreRow = memo(function ScoreRow({
   score,
   isLast,
+  variant = 'brand',
 }: {
   score: ScoreEntry;
   isLast: boolean;
+  variant?: QuickActionVariant;
 }) {
   const live = score.status === 'live';
+  const colors = VARIANT_COLORS[variant];
   const inner = (
     <Pressable
       className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated ${
         !isLast ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''
       }`}
     >
+      {/* 32×32 colored icon square */}
       <View
-        className={`w-2 h-2 rounded-full ${live ? 'bg-accent-500' : 'bg-fg-tertiary dark:bg-fg-d-tertiary'} mt-2 mr-3`}
-      />
+        style={{
+          width: 32,
+          height: 32,
+          borderRadius: 8,
+          backgroundColor: live ? colors.bg : '#F0F2F5',
+          alignItems: 'center',
+          justifyContent: 'center',
+          marginRight: 12,
+          flexShrink: 0,
+          opacity: live ? 1 : 0.5,
+        }}
+      >
+        <HeartPulse size={15} color={live ? colors.fg : '#8B95A1'} strokeWidth={2.2} />
+      </View>
       <View className="flex-1 mr-2">
         <Text
           className={`text-base font-semibold ${live ? 'text-fg-primary dark:text-fg-d-primary' : 'text-fg-secondary dark:text-fg-d-secondary'}`}

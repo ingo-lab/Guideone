@@ -51,14 +51,14 @@
 
 ---
 
-## 현재 상태 (2026-04-28)
+## 현재 상태 (2026-05-10)
 
-- **Phase**: 0 demo (web export → surge 배포 중). INGO Clinical 스펙 v0.1 채택 시점 (2026-04-28).
+- **Phase**: 0 demo → Phase 1 베타 전환 중. Rounds 116-118 ClinRef + Design system shipped. TypeScript strict 0 errors.
 - **GuideOne ≡ INGO Clinical 구현체**: 같은 코드베이스, 같은 GitHub repo. 이름은 GuideOne 유지, 스펙은 ingo_clinical 따름.
-- **저작권 회피 핵심 전략**: 가이드라인 본문은 절대 DB·코드·시드에 저장 X. 메타데이터 + 학회 사이트 deep link 만 보유.
-- **의료기기 회피 핵심 전략**: 점수 계산기 = 점수만 출력. "권고/시행/처방" 등 액션 단어 컴파일 단계에서 거부 (`ScoreTier.recommendationKo: never`).
-- **다음**: 시험 끝나고 (~5월 초) → Apple Developer + Google Play 등록 + Supabase + API keys → 본격 베타.
-- **Repo**: https://github.com/ingo-lab/Guideone (Phase 0 demo live, 30+ commits)
+- **저작권 회피 핵심 전략**: 가이드라인 본문은 절대 DB·코드·시드에 저장 X. 메타데이터 + 학회 사이트 deep link 만 보유. 교과서 인덱스 (메타만) 포함.
+- **의료기기 회피 핵심 전략**: 점수 계산기 = 점수만 출력. "권고/시행/처방" 등 액션 단어 컴파일 단계에서 거부 (`ScoreTier.recommendationKo: never`). Mock cases = fictional teaching scenarios (SaMD 회피).
+- **다음**: Cloud Run 사용자 셋업 + Google Play 출시 준비 → 실제 backend wiring 시작.
+- **Repo**: https://github.com/ingo-lab/Guideone (Phase 0 demo live, ~70 commits)
 
 ---
 
@@ -163,17 +163,33 @@
 
 ## 다음 한 걸음
 
-**시험 끝나고**:
-```
-cd "/path/to/0 Guideone"
-bash scripts/setup.sh   # 자동 scaffold + Atelier agents 설치
-git commit -m "chore: initial scaffold"
-gh repo create ingo-lab/Guideone --private --source=. --remote=origin
-git push -u origin main
+**현재 위치 (2026-05-10, Round 118 shipped)**:
+- ✅ Rounds Mode (Phase 0 demo, audit close)
+- ✅ ClinRef 4-module (search / education / calculators / dosing / notes)
+- ✅ Design System atoms (Eyebrow / BackendHealthPill / QuickActionTile)
+- ✅ specialtyTaxonomy (24→9 mapping auto-fallback)
+- ✅ TypeScript strict mode (0 errors, 2318 tests all green)
 
-# Apple Developer + Google Play + Supabase + API keys 등록 (1주 작업)
-# 그러고 나서:
-
-claude
-> /new-app GuideOne   # Atelier+ orchestrator 가 자동 진행
+**병렬 진행 (외부 의존성)**:
 ```
+# Track A: Backend wiring (GCP Cloud Run)
+1. GCP 프로젝트 + 결제 + WIF 셋업 (~30분)
+   → docs/DEPLOY_CLOUD_RUN.md 참고
+2. GitHub Secrets 등록 (GOOGLE_CLOUD_PROJECT_ID, etc.)
+3. 첫 deploy → backend URL 수신
+
+# Track B: Mobile native 출시 (Apple + Google)
+1. Expo 계정 + Apple Developer 가입 ($99/년, 1-3일 인증)
+   → docs/DEPLOY_MOBILE.md 참고
+2. Play Console 가입 ($25, ~1일)
+3. EAS init + TestFlight + Play Internal track 시작
+
+# Track C: 콘텐츠 wiring
+1. Backend 연결 후 → Supabase RLS + embedding vector
+2. ClinRef case 화면 live data wiring (현재 mockCases stub)
+3. Textbook navigator 실제 linking (currently index only)
+
+# Track D: Google Play Store submission (병렬)
+1. docs/STORE_METADATA.md — KR/EN store listing (F250 SaMD guard 완료)
+2. 데이터 보안 양식 + IARC rating (의료 앱 분류)
+3. Review guideline 체크리스트 (privacy / disclaimer / no medical advice)

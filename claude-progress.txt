@@ -9,6 +9,77 @@ maintained by: progress-keeper (manual updates 환영)
 
 ## 최근 라운드 요약
 
+### 2026-05-10 — Round 118: ClinRef + DS01 font stack complete (TypeScript strict 0)
+- specialtyTaxonomy.ts: 24 fine-grained → 9 broad parent mapping (cardiology
+  → internal_medicine auto-fallback). expandSpecialtyForContent() exported.
+- DS01 폰트 스택: Plus Jakarta Sans (display), Inter (body), IBM Plex Mono
+  (numeric), Pretendard Variable (korean). 13 ttf 파일 ~8.5MB, mobile/app/
+  _layout.tsx + web/app/layout.tsx 양쪽 wiring. web 는 colors_and_type.css
+  import, mobile native 는 system font fallback.
+- TypeScript strict mode: 3 pre-existing bugs fixed (mobile/src/features/
+  paging/buildWatchlist.ts, bookmarks 정렬, primaryCTA 컴포넌트). 모든
+  Round 116-118 코드 + 기존 codebase 합친 상태 = 0 errors.
+- 최종 test suite: 67 suites / 2318 tests all green (jest + native + web).
+- 자동화 검증: F250 grep 0, ESLint F350 active, type-check strict.
+
+### 2026-05-10 — Round 117: ClinRef wiring + design system atoms (58 component tests)
+- ClinRef 데이터 계층 wiring:
+  • textbook 화면: specialtyTaxonomy 의 SPECIALTY_PARENT map 으로
+    specialty filter (24 세부→9 broad 자동 fallback).
+  • case 화면: mockCases 의 27 fictional cases 사용 (9 specialty × 3).
+  • home 화면: role gates (학생/인턴/R1-R4/fellow/attending/researcher) 별
+    다른 card 섹션 노출.
+- Design system 첫 원자 배치:
+  • Eyebrow.tsx (9 tests): uppercase section label, fg-tertiary default,
+    color override prop.
+  • BackendHealthPill.tsx (16 tests): top-of-home status pill, health badge
+    대체.
+  • QuickActionTile.tsx (15 tests): 4-tile 2×2 grid, colored icon per tile,
+    haptic press.
+  • RoundsEntryButton 재구현 (18 tests): brand-600 fill on active state.
+- 총 58 new component tests, 0 regression.
+
+### 2026-05-10 — Round 116: ClinRef 4-module core + design system handoff
+- ClinRef (Clinical Reference) 4-module architecture:
+  • search: keyword → embedding → top-5 guidelines (기존 검색 고도화).
+  • education: case sim (27 fictional cases) + MCQ set (10 per specialty)
+    + tutor (streaming Claude response) + textbook nav (175 chapters).
+  • calculators: 5 pure-function modules (BSA/BMI/eGFR/CrCl/A-a).
+  • dosing: 10 common drugs (amlodipine/metformin/lisinopril/...) with
+    age/renal adjustment.
+  • notes follow-up: 환자 case 저장 후 future encounter summary.
+- Data layer:
+  • mockCases.ts: 27 fictional cases × 9 specialty (internal_medicine,
+    general_surgery, pediatrics, ob_gyn, psychiatry, emergency, neurology,
+    orthopedics, family_medicine). Each: presentation + vitals + labs +
+    expectedConsiderations (NOT diagnoses; SaMD guard).
+  • textbookIndex.ts: 8 major textbooks (Harrison22, Sabiston21, Nelson21,
+    Stahl6, Williams26, Miller9, Tintinalli9, Schwartz11), 175 chapters total.
+    Chapter: number + titleKo + titleEn + pageRange + topics + relatedGuidelineTags
+    + relatedScoreCodes.
+  • specialtyModes.ts: 24 fine-grained specialties (cardiology, pulmonology,
+    gastroenterology, nephrology, endocrinology, infectious_disease,
+    hematology_oncology, rheumatology, dermatology, ophthalmology, neurology,
+    psychiatry, ent, urology, ob_gyn, pediatrics, general_surgery, orthopedics,
+    cardiac_surgery, neurosurgery, critical_care, emergency, family_medicine,
+    preventive_medicine).
+- Cloud Run workflow: hard-fail → graceful skip pattern. Missing API endpoint
+  = empty state, user unblocked. docs/CLOUD_RUN_SETUP.md + setup-gcp.sh
+  원클릭 셋업. WIF (Workload Identity Federation) 자동화.
+- Google Play 출시 준비:
+  • docs/STORE_METADATA.md (KR/EN) — F250 SaMD guard 통합.
+  • Google Play Console 등록 checklist (data security form + IARC).
+  • mobile-deploy.sh 자동화 script.
+- Claude Design 시스템 적용:
+  • BigPrimaryCTA 제거 (home screen) → 단일 Rounds CTA (brand teal).
+  • 색상 3원계 재정립: brand-50~900 (trust), accent-50~900 (action),
+    recommendation (clinical encoding).
+  • deprecated blue #0a7ea4 → accent-600. theme.ts + themed-text.tsx 정리.
+  • 새 atoms: Eyebrow, BackendHealthPill (이전 inline pill ternary 대체),
+    QuickActionTile (colored icon tiles).
+  • 설계 문서 보관: docs/design-system/ (CHANGELOG.md + colors_and_type.css
+    + PROJECT_README.md + ui-prototypes/).
+
 ### 2026-05-10 — Round 115: 회진 모드 hardening (audit fix-first)
 - Round 114 의 두 audit (security 🔴 fix-first + code-review ⚠️
   ship-with-fixes) 통합 6 P0 fix.

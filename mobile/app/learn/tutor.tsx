@@ -36,6 +36,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -178,10 +179,13 @@ function MessageBubble({ message }: { message: ChatMessage }) {
         <View className="bg-white border border-bg-tertiary rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm">
           <Text className="text-fg-primary text-sm leading-6">{message.content}</Text>
           {message.textbookRef ? (
-            <View className="mt-3 pt-3 border-t border-bg-tertiary flex-row items-start">
-              <BookOpen size={12} color="#0F7575" strokeWidth={2.4} />
-              <Text className="text-brand-700 text-xs font-semibold ml-1.5 flex-1 leading-4">
-                더 자세한 내용: {message.textbookRef}
+            <View className="mt-3 pt-3 border-t border-bg-tertiary">
+              <View className="flex-row items-center mb-1">
+                <BookOpen size={11} color="#0F7575" strokeWidth={2.4} style={{ marginRight: 4 }} />
+                <Eyebrow color="#0F7575">교과서 참조</Eyebrow>
+              </View>
+              <Text className="text-brand-700 text-xs font-semibold leading-4">
+                {message.textbookRef}
               </Text>
             </View>
           ) : null}
@@ -319,9 +323,7 @@ export default function TutorScreen() {
           {/* Suggested questions (only when empty/initial) */}
           {messages.length <= 1 ? (
             <View className="px-4 pb-2">
-              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
-                자주 묻는 질문
-              </Text>
+              <Eyebrow>자주 묻는 질문</Eyebrow>
               <View className="flex-row flex-wrap gap-2">
                 {SUGGESTED.map((q) => (
                   <Pressable

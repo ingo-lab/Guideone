@@ -31,6 +31,7 @@ import { fetchCards, fetchInsuranceList } from '@/lib/api';
 import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { useRecentSearchesStore } from '@/stores/recentSearches';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 const SUGGESTIONS = ['고혈압', '당뇨병', '결핵', 'STEMI', '폐렴', '심방세동', '갑상선', '예방접종'];
 
@@ -205,8 +206,11 @@ export default function SearchScreen() {
           <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
             <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
           </Pressable>
-          <View className="flex-1 mr-3 bg-white border border-bg-tertiary rounded-2xl px-4 py-2.5 flex-row items-center shadow-sm">
-            <SearchIcon size={18} color="#0F7575" strokeWidth={2.2} />
+          <View
+            className="flex-1 mr-3 bg-white border border-bg-tertiary rounded-2xl flex-row items-center shadow-sm"
+            style={{ paddingHorizontal: 16, paddingVertical: 14 }}
+          >
+            <SearchIcon size={18} color="#084848" strokeWidth={2.2} />
             <TextInput
               value={q}
               onChangeText={setQ}
@@ -237,9 +241,7 @@ export default function SearchScreen() {
               {recents.length > 0 ? (
                 <View>
                   <View className="flex-row items-center justify-between mb-3">
-                    <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase">
-                      최근 검색
-                    </Text>
+                    <Eyebrow>최근 검색</Eyebrow>
                     <Pressable onPress={clearRecents} className="active:opacity-60">
                       <Text className="text-fg-tertiary text-2xs font-bold">모두 지우기</Text>
                     </Pressable>
@@ -272,17 +274,17 @@ export default function SearchScreen() {
               ) : null}
 
               <View className={recents.length > 0 ? 'mt-7' : ''}>
-                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
-                  추천 검색어
-                </Text>
+                <Eyebrow>추천 검색어</Eyebrow>
                 <View className="flex-row flex-wrap gap-2">
                   {SUGGESTIONS.map((s) => (
                     <Pressable
                       key={s}
                       onPress={() => setQ(s)}
                       className="bg-white border border-bg-tertiary rounded-full px-3.5 py-2 active:bg-bg-secondary shadow-sm"
+                      accessibilityRole="button"
+                      accessibilityLabel={`${s} 검색`}
                     >
-                      <Text className="text-fg-primary text-xs font-bold">{s}</Text>
+                      <Text className="text-fg-secondary text-xs font-bold">{s}</Text>
                     </Pressable>
                   ))}
                 </View>
@@ -321,9 +323,7 @@ export default function SearchScreen() {
               {/* Guideline results — citation-pinned cards (F210) */}
               {results.some((r) => r.docType === 'guideline') ? (
                 <View className="mb-4">
-                  <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
-                    가이드라인 — 학회 원문 링크
-                  </Text>
+                  <Eyebrow>가이드라인 — 학회 원문 링크</Eyebrow>
                   <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
                     {results
                       .filter((r) => r.docType === 'guideline')
@@ -343,9 +343,7 @@ export default function SearchScreen() {
               {results.some((r) => r.docType !== 'guideline') ? (
                 <View className="mb-4">
                   {results.some((r) => r.docType === 'guideline') ? (
-                    <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
-                      임상 카드 · 보험
-                    </Text>
+                    <Eyebrow>임상 카드 · 보험</Eyebrow>
                   ) : null}
                   <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
                     {results
