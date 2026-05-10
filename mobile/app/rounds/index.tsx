@@ -530,14 +530,14 @@ export default function RoundsIndexScreen() {
     router.replace({
       pathname: '/rounds/end',
       params: { sessionId },
-    } as never);
+    });
   }, [sessionId, endSession, router]);
 
   function handleBack() {
     if (router.canGoBack()) {
       router.back();
     } else {
-      router.replace('/(tabs)' as never);
+      router.replace('/(tabs)');
     }
   }
 
@@ -546,7 +546,7 @@ export default function RoundsIndexScreen() {
     router.push({
       pathname: '/rounds/patient/[id]',
       params: { id: patient.id, sessionId: sessionId ?? '' },
-    } as never);
+    });
   }
 
   function handleCtaPress() {

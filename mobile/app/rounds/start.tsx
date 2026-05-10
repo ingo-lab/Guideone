@@ -167,7 +167,7 @@ export default function RoundsStartScreen() {
     router.replace({
       pathname: '/rounds',
       params: { sessionId: localSessionId },
-    } as never);
+    });
 
     // 4. Background: try to create backend session + add patients
     //    Fire-and-forget — failures are silently swallowed; local mode continues.
