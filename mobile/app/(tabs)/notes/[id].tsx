@@ -236,7 +236,7 @@ export default function NoteDetailScreen() {
     if (!id) return;
     const dueAt = followupDueAt || followupCustomDate.trim();
     if (!dueAt) {
-      Alert.alert('날짜 필요', '다음 확인일을 선택하거나 직접 입력하세요.');
+      Alert.alert('날짜 필요', 'Follow-up 날짜을 선택하거나 직접 입력하세요.');
       return;
     }
     // Validate YYYY-MM-DD format for custom entry
@@ -277,11 +277,11 @@ export default function NoteDetailScreen() {
     // Round 150: web fallback (same Alert.alert multi-button issue as confirmDelete)
     if (Platform.OS === 'web') {
       // eslint-disable-next-line no-alert
-      const ok = typeof window !== 'undefined' && window.confirm('이 다음 확인사항을 제거할까요?');
+      const ok = typeof window !== 'undefined' && window.confirm('이 Follow-up을 제거할까요?');
       if (ok) removeFollowup(id);
       return;
     }
-    Alert.alert('다음 확인사항 제거', '이 다음 확인사항을 제거할까요?', [
+    Alert.alert('Follow-up 제거', '이 Follow-up을 제거할까요?', [
       { text: '취소', style: 'cancel' },
       {
         text: '제거',
@@ -453,7 +453,7 @@ export default function NoteDetailScreen() {
               onSelectionChange={(e) => {
                 cursorPosRef.current = e.nativeEvent.selection;
               }}
-              placeholder={`환자 만남 · 학습 포인트 · 다음 확인사항
+              placeholder={`환자 만남 · 학습 포인트 · Follow-up
 
 V/S: ...
 주요 검사: ...
@@ -463,7 +463,7 @@ Plan: ...
 ## 학습 포인트
 1.
 
-## 다음 확인사항
+## Follow-up
 - [ ]
 
 (이름/주민번호 등 PHI 입력 금지)`}
@@ -479,7 +479,7 @@ Plan: ...
             <View className="flex-row items-center mb-2">
               <Bell size={12} color="#7A8497" strokeWidth={2.2} />
               <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                다음 확인사항
+                Follow-up
               </Text>
             </View>
 
@@ -527,7 +527,7 @@ Plan: ...
                   <Pressable
                     onPress={handleRemoveFollowup}
                     accessibilityRole="button"
-                    accessibilityLabel="다음 확인사항 제거"
+                    accessibilityLabel="Follow-up 제거"
                     className="flex-1 py-2.5 items-center active:bg-rose-50 border-l border-bg-tertiary"
                   >
                     <Text className="text-rose-600 text-2xs font-bold">제거</Text>
@@ -540,12 +540,12 @@ Plan: ...
                 <Pressable
                   onPress={() => setFollowupPanelOpen((v) => !v)}
                   accessibilityRole="button"
-                  accessibilityLabel="다음 확인사항 추가"
+                  accessibilityLabel="Follow-up 추가"
                   className="flex-row items-center justify-center py-3 bg-accent-50 border border-accent-200 border-dashed rounded-2xl active:opacity-70"
                 >
                   <Bell size={14} color="#0F7575" strokeWidth={2.2} />
                   <Text className="text-accent-700 text-sm font-bold ml-2">
-                    + 다음 확인사항 추가
+                    + Follow-up 추가
                   </Text>
                   {followupPanelOpen ? (
                     <View style={{ marginLeft: 4 }}>
@@ -597,7 +597,7 @@ Plan: ...
 
                     {/* Quick date chips */}
                     <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
-                      다음 확인일
+                      Follow-up 날짜
                     </Text>
                     <View className="flex-row gap-2 mb-3 flex-wrap">
                       {[
@@ -666,7 +666,7 @@ Plan: ...
                       <Pressable
                         onPress={handleSaveFollowup}
                         accessibilityRole="button"
-                        accessibilityLabel="다음 확인사항 저장"
+                        accessibilityLabel="Follow-up 저장"
                         className="flex-1 py-2.5 bg-accent-500 rounded-xl items-center active:bg-accent-600"
                       >
                         <Text className="text-white text-sm font-bold">기록</Text>

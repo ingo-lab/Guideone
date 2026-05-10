@@ -135,7 +135,7 @@ export default function RoundsEndScreen() {
       `- 미완 항목: ${incompleteCount}건\n\n` +
       `## 환자별 메모\n` +
       (patientLines.length > 0 ? patientLines.join('\n') : '- (없음)') +
-      `\n\n## 다음 확인사항\n- [ ] (회진 후 추가)`;
+      `\n\n## Follow-up\n- [ ] (회진 후 추가)`;
 
     useCaseNotesStore.getState().upsert({
       id: newCaseNoteId(),
