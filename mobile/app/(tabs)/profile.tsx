@@ -25,8 +25,11 @@ import {
   Type,
   UserMinus,
 } from 'lucide-react-native';
+import { useEffect, useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { getAnthropicKey, maskKey } from '@/lib/anthropicKey';
 
 import { GUIDELINE_UPDATES } from '@/data/guidelineUpdates';
 import { t } from '@/i18n/strings';
@@ -157,6 +160,14 @@ export default function ProfileScreen() {
   const { isTablet, isWide } = useResponsive();
   const isTwoCol = isTablet || isWide;
 
+  // Round 131 — API key mask for the Labs row (loaded async from secureStorage).
+  const [apiKeyMask, setApiKeyMask] = useState<string | null>(null);
+  useEffect(() => {
+    getAnthropicKey()
+      .then((v) => setApiKeyMask(v ? maskKey(v) : null))
+      .catch(() => setApiKeyMask(null));
+  }, []);
+
   // Demo user fallback
   const displayName = user?.displayName ?? 'Darren';
   const segmentText = user ? segmentLabel(lang, user.segment) : segmentLabel(lang, 'student');
@@ -239,17 +250,22 @@ export default function ProfileScreen() {
                 {t(lang, 'profile.cumulativeSubtitle')}
               </Text>
 
+              {/* Round 131 — replaced hardcoded 47/23/8 with real store counts.
+                  Cards-opened has no dedicated tracking store yet (Phase 1 will
+                  add a view-history log); show guidelines total as a proxy. */}
               <View className="flex-row mt-6">
                 <View className="flex-1">
-                  <Text className="text-white text-3xl font-extrabold tabular-nums">47</Text>
+                  <Text className="text-white text-3xl font-extrabold tabular-nums">{recentCount}</Text>
                   <Text className="text-accent-50 text-2xs mt-1 font-semibold">{t(lang, 'profile.statSearches')}</Text>
                 </View>
                 <View className="flex-1">
-                  <Text className="text-white text-3xl font-extrabold tabular-nums">23</Text>
+                  <Text className="text-white text-3xl font-extrabold tabular-nums">
+                    {guidelinesQ.isLoading ? '…' : guidelinesTotal}
+                  </Text>
                   <Text className="text-accent-50 text-2xs mt-1 font-semibold">{t(lang, 'profile.statCards')}</Text>
                 </View>
                 <View className="flex-1">
-                  <Text className="text-white text-3xl font-extrabold tabular-nums">8</Text>
+                  <Text className="text-white text-3xl font-extrabold tabular-nums">{bookmarkCount}</Text>
                   <Text className="text-accent-50 text-2xs mt-1 font-semibold">{t(lang, 'profile.statBookmarks')}</Text>
                 </View>
               </View>
@@ -408,9 +424,9 @@ export default function ProfileScreen() {
                   <SettingRow
                     icon={Shield}
                     label={t(lang, 'profile.pinBio')}
-                    value="Phase 1"
+                    value={t(lang, 'profile.autolockValue')}
                     isLast
-                    onPress={() => Alert.alert(t(lang, 'profile.pinAlertTitle'), t(lang, 'profile.comingSoonPhase1'))}
+                    onPress={() => router.push('/profile/pin-setup')}
                   />
                 </View>
               </View>
@@ -453,7 +469,7 @@ export default function ProfileScreen() {
                   <SettingRow
                     icon={KeyRound}
                     label={t(lang, 'profile.apiKey')}
-                    value={t(lang, 'profile.autolockValue')}
+                    value={apiKeyMask ?? t(lang, 'profile.unset')}
                     isLast
                     onPress={() => router.push('/profile/anthropic-key')}
                   />

@@ -269,6 +269,7 @@ Return as a markdown checklist for PR description.
 - **Bot**: Kakao i Open Builder
 - **Hosting**: Fly.io (Tokyo → Seoul v2) · Supabase (Singapore → Seoul v1.5+) · CloudFront CDN
 - **Mobile build**: EAS Build + EAS Submit
+- **배포 아키텍처**: 자세한 mobile vs web 분리는 [`docs/ARCHITECTURE_DEPLOYMENT.md`](./docs/ARCHITECTURE_DEPLOYMENT.md) 참조
 
 ---
 
