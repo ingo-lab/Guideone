@@ -319,7 +319,7 @@ export default function HomeScreen() {
               >
                 <Search size={22} color="#084848" strokeWidth={2.2} />
                 <Text className="text-fg-secondary dark:text-fg-d-secondary text-base ml-3 flex-1 font-medium">
-                  어떤 환자를 보고 계세요?
+                  {t(lang, 'home.search.placeholder')}
                 </Text>
                 <View className="w-px h-4 bg-bg-tertiary dark:bg-bg-d-tertiary mx-3" />
                 <Mic size={20} color="#059669" strokeWidth={2} />
@@ -346,7 +346,7 @@ export default function HomeScreen() {
 
           {/* Quick actions — 2×2 grid with colored icon tiles */}
           <View className="mt-6 px-5">
-            <Eyebrow>빠른 진입</Eyebrow>
+            <Eyebrow>{t(lang, 'home.section.quick')}</Eyebrow>
             <View
               style={{
                 flexDirection: 'row',
@@ -382,12 +382,12 @@ export default function HomeScreen() {
           <View className="mt-8 px-5">
             <View className="flex-row items-center justify-between mb-3">
               <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase">
-                어제 보던 카드
+                {t(lang, 'home.section.continue')}
               </Text>
               <View className="flex-row items-center gap-2">
                 {/* EN01 — compact streak pill (only when streak > 0) */}
                 {currentStreak > 0 ? <StreakWidget compact /> : null}
-                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs">3분 분량</Text>
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs">{t(lang, 'home.continue.duration')}</Text>
               </View>
             </View>
             <Link href="/(tabs)/cards/card_stemi_initial_tx" asChild>
@@ -491,7 +491,7 @@ export default function HomeScreen() {
                 <View className="flex-row items-center">
                   <Calculator size={14} color="#7A8497" strokeWidth={2} />
                   <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                    임상 계산기
+                    {t(lang, 'home.section.calc')}
                   </Text>
                 </View>
                 <Pressable
@@ -537,11 +537,11 @@ export default function HomeScreen() {
                 <View className="flex-row items-center">
                   <Sparkles size={14} color="#7A8497" strokeWidth={2} />
                   <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                    이번 주 인턴이 많이 본
+                    {t(lang, 'home.section.peer')}
                   </Text>
                 </View>
                 <Pressable className="active:opacity-60">
-                  <Text className="text-accent-600 text-2xs font-bold">더보기</Text>
+                  <Text className="text-accent-600 text-2xs font-bold">{t(lang, 'home.cta.viewAll')}</Text>
                 </Pressable>
               </View>
 
@@ -586,11 +586,11 @@ export default function HomeScreen() {
               <View className="flex-row items-center mb-1">
                 <Activity size={14} color="#ECFDF5" strokeWidth={2.4} />
                 <Text className="text-accent-50 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                  이번 주 GuideOne
+                  {t(lang, 'home.stats.title')}
                 </Text>
               </View>
               <Text className="text-white text-sm mt-1 font-semibold">
-                꾸준히 쓰고 계세요. 다음 주도 가요.
+                {t(lang, 'home.stats.subtitle')}
               </Text>
 
               {/*
@@ -605,7 +605,7 @@ export default function HomeScreen() {
                   >
                     23
                   </Text>
-                  <Text className="text-accent-50 text-2xs mt-1 font-semibold">검색</Text>
+                  <Text className="text-accent-50 text-2xs mt-1 font-semibold">{t(lang, 'home.stats.searches')}</Text>
                 </View>
                 <View className="flex-1">
                   <Text
@@ -614,7 +614,7 @@ export default function HomeScreen() {
                   >
                     8
                   </Text>
-                  <Text className="text-accent-50 text-2xs mt-1 font-semibold">즐겨찾기</Text>
+                  <Text className="text-accent-50 text-2xs mt-1 font-semibold">{t(lang, 'home.stats.bookmarks')}</Text>
                 </View>
                 <View className="flex-1">
                   <Text
@@ -623,7 +623,7 @@ export default function HomeScreen() {
                   >
                     2
                   </Text>
-                  <Text className="text-accent-50 text-2xs mt-1 font-semibold">점수 계산</Text>
+                  <Text className="text-accent-50 text-2xs mt-1 font-semibold">{t(lang, 'home.stats.scoresRun')}</Text>
                 </View>
               </View>
             </View>
@@ -638,7 +638,7 @@ export default function HomeScreen() {
       {/* Sticky disclaimer (F120) */}
       <View className="absolute bottom-0 left-0 right-0 bg-white/95 dark:bg-bg-d-secondary/95 border-t border-bg-tertiary dark:border-bg-d-tertiary px-5 pt-2.5 pb-3">
         <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs text-center leading-4">
-          교육·참고용 · 진료 판단은 의료진의 책임입니다
+          {t(lang, 'disclaimer.short')}
         </Text>
       </View>
     </View>

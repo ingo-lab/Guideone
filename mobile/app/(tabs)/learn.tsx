@@ -337,7 +337,7 @@ export default function LearnScreen() {
                   label="케이스 시뮬"
                   sub="임상 시나리오"
                   variant="emerald"
-                  onPress={() => router.push('/learn/case-sim' as never)}
+                  onPress={() => router.push('/learn/case/list' as never)}
                 />
               </View>
               <View style={{ width: '48%', flexGrow: 1 }}>
@@ -346,7 +346,7 @@ export default function LearnScreen() {
                   label="MCQ 문제"
                   sub="KMLE 스타일"
                   variant="violet"
-                  onPress={() => router.push('/learn/mcq' as never)}
+                  onPress={() => router.push('/learn/questions' as never)}
                 />
               </View>
               <View style={{ width: '48%', flexGrow: 1 }}>

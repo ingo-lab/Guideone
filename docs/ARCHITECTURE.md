@@ -1,10 +1,43 @@
-# GuideOne — Architecture v0
+# GuideOne — Architecture v0.5
 
-> **상태**: v0. PRD v0 (2026-04-26) 기반. 시험 후 인터뷰·SaMD 자문 결과 반영해 v0.5 → v1.
+> **상태**: v0.5. PRD v0 (2026-04-26) + Rounds 116-126 구현 결과 반영. 시험 후 인터뷰·SaMD 자문 결과로 v1 진화.
+> **최종 업데이트**: 2026-05-10 (PR #6 pending merge).
 
 ---
 
-## 1. Stack 결정 (rationale 포함)
+## 0. Rounds 116-126 Deltas (구현 완료 항목)
+
+### Data Layer Enhancements
+- **Guidelines 3-level fallback**: network → expo-sqlite cache → bundled JSON (665 entries). No backend = empty state with offline badge. Round 121.
+- **ClinRef 4-module wiring**: search (keyword embedding matching), education (27 fictional cases × 9 specialty, MCQ bundled, tutor Claude streaming), calculators (5 pure-function: BSA/BMI/eGFR/CrCl/A-a), dosing (10 drugs with age/renal adjustment), notes (case save + future encounter summary).
+  - **Data structures**: mockCases.ts (27 scenarios, expectedConsiderations not diagnoses), textbookIndex.ts (175 chapters across 8 textbooks), specialtyModes.ts (24 fine-grained → 9 parent auto-fallback).
+  - **Hook architecture**: 7 Zustand stores (rounds, guidelines-filter, followup, etc.) + TanStack Query for network-first + offline fallback. Round 122-126.
+- **Persona library**: 78 → 141 entries. Rule B compliance (~150 target). All categories spanned: 본과/인턴/R1-R4/fellow/attending/researcher, each specialty triple. Content/personas/library.json schema preserved. Round 122.
+
+### Mobile State & Backend Integration
+- **useUnifiedSearch.ts**: 5-type fallback (가이드라인=665, 점수=11, 약물=10, 학습=cases+textbook). search.tsx + guidelines/index.tsx wired. BE03 complete. Round 126.
+- **useRoundsSync.ts (R124)**: 7 hooks, network-first + Zustand persist, store v1→v2 migration (backendSessionId, backendPatientIds). Lifecycle 90min soft / 30d hard (PIPA §23). 12 integration tests.
+- **PHI aliasGuard (R115)**: 100+ Korean surnames explicit list + ROMANIZED_KOREAN_NAME_RE + MASKING_ATTEMPT_RE. 43 PHI reject + 45 safe (0% false negative). Mobile + backend mirror. AsyncStorage → expo-secure-store.
+- **Mobile storage**: expo-sqlite + Drizzle (local first), expo-secure-store (tokens), MMKV (cache hot-keys).
+
+### Design System Rollout
+- **Font stack DS01 (R118)**: Plus Jakarta Sans (display), Inter (body), IBM Plex Mono (numeric), Pretendard Variable (Korean). 13 ttf files (~8.5MB), mobile/app/_layout.tsx + web/app/layout.tsx wired. Round 118.
+- **Atoms extracted (R126)**: TierLegendStrip (legend), PillTabBar (filter tabs). Inline implementations → atomic reuse. 2 atoms total R117-R126 rollout.
+- **Color token finalization**: brand-50~900 (trust teal #084848), accent-50~900 (action emerald), recommendation (clinical encoding). No direct utility (bg-emerald-500 banned). Round 116.
+- **Organisms complete**: PhiWarningBanner, RoundsSessionHeader, SessionSummaryCard + Modals.jsx (QuickAddPanel, DisclaimerGate, Recipient Picker). Rounds + paging/compose wired. Round 126.
+
+### Compliance & Quality
+- **F250 ban-word test (R126)**: 141 tests, data-layer scan (not E2E). 0 action verbs (권고/시행/처방). ESLint F350 active. Round 126.
+- **TypeScript strict mode (R118)**: 0 errors, 8 consecutive rounds (R116-R126 commits all pass `tsc --noEmit`). 78 suites / 2,521 tests + backend 139 = 2,660 green.
+- **Security audit (R115)**: 6 P0 fixes — PIPA §23 30d hard-purge, diagnosis PHI guard, aliasGuard 0% false negative, AsyncStorage → secure-store, SAFE_PHRASES coherence, F350 ESLint coverage.
+
+### Cloud Infrastructure Prep
+- **Cloud Run skip pattern (R116)**: Missing API endpoint = graceful fallback (empty state), user unblocked. docs/CLOUD_RUN_SETUP.md + setup-gcp.sh. WIF (Workload Identity Federation) auto. Round 116.
+- **Google Play checklist (R116)**: docs/STORE_METADATA.md (KR/EN), F250 SaMD guard integrated. Data security form + IARC. mobile-deploy.sh automation. Round 116.
+
+---
+
+## 1. Stack 결정 (rationale 포함 + R116-126 validation)
 
 | 영역 | 선택 | 이유 |
 |---|---|---|
@@ -89,6 +122,31 @@
                         │ FastAPI /bot/kakao │
                         └──────────────────┘
 ```
+
+---
+
+## 2.5 Mobile State Management (Rounds 116-126)
+
+### Zustand Stores (v2 architecture post-R124)
+
+| Store | Scope | Notable fields | Lifecycle |
+|---|---|---|---|
+| `useRoundsStore` | Rounds mode session + patients | backendSessionId, backendPatientIds, patients[], currentPatientId, sessionStartedAt, sessionEndedAt | 90min soft expire / 30d hard purge (PIPA §23) |
+| `useGuidelinesFilterStore` | Guidelines tab filter state | selectedType (가이드라인/점수/약물/학습/보험), selectedSpecialty, selectedSociety, sortBy | session persistent via expo-secure-store |
+| `useFollowupStore` | Pending followups + notes | followups[], notes[] | synced to backend if auth, local-first fallback |
+| `useLearningStore` | Student flashcard progress | currentDeckId, cardProgress[], streakDays | indexed by userId |
+| `useBookmarkStore` | Favorite cards | bookmarkIds: Set<string>, metadata (addedAt, tags) | synced via `/api/v1/sync` |
+| `useInsuranceStore` | Insurance card + DUR | selectedInsuranceCard, warningFlags[] | cached, 24h TTL |
+| `useClinRefStore` | ClinRef module state | currentModule (search/education/calc/dosing/notes), mockCase selection, tutor history | source field (network\|fallback) |
+
+### Hooks (network-first + offline fallback)
+
+- **useUnifiedSearch.ts (R126)**: 5-type fallback. Backend `/api/v1/search/unified` → embed query → top-5 per type. Fallback: local guidelines index + bundled mock cases/calculators. Amber badge if fallback.
+- **useRoundsSync.ts (R124)**: 7 sub-hooks. POST `/api/v1/rounds/sessions` create + patient CRUD + end session. Offline: Zustand persist, sync on next online.
+- **useTutorAsk.ts (R122)**: keyword matching → STUB_RESPONSES (5 topics). Fallback: "튜터는 오프라인 상태입니다" + disclaimer injection.
+- **useMcqGenerate.ts (R122)**: FALLBACK_QUESTIONS (5 MCQ bundled per specialty). Backend: streaming Claude Sonnet.
+- **useClinicalSearch.ts (R122)**: card + insurance + mock case cross-search. Empty fallback (screen falls through to local search).
+- **useSync.ts**: nightly async POST `/api/v1/sync` pending actions (bookmarks, search history, notes). retry on network resume.
 
 ---
 
@@ -529,7 +587,43 @@ EXPO_PUBLIC_SENTRY_DSN=...
 
 ---
 
-## 10. Open Questions for build
+## 9.5 Design System Components (Rounds 116-126)
+
+### Atoms (mobile/src/ui/atoms/)
+- **Eyebrow.tsx (R117, 9 tests)**: uppercase section label, fg-tertiary default, color override. Usage: screens/guidelines/index.tsx (type filter label).
+- **BackendHealthPill.tsx (R117, 16 tests)**: top-of-home status pill (online/offline/demo), health badge replacement. Replaces inline ternary.
+- **QuickActionTile.tsx (R117, 15 tests)**: 4-tile 2×2 grid, colored icon per tile, haptic press. Home screen quick actions (score/calc/case/textbook).
+- **RoundsEntryButton.tsx (R117, 18 tests)**: brand-600 fill on active state. Rounds mode entry point. Integrated with RoundsModeBadge on home.
+- **TierLegendStrip.tsx (R126)**: inline legend (color-coding for Class I/IIa/IIb). Extracted from molecules/guidelines.
+- **PillTabBar.tsx (R126)**: filter chip group (전체/신환/TODO/중환자/퇴원). Rounds screen filter.
+
+### Molecules (mobile/src/ui/molecules/)
+- **PatientAlias.tsx (R114)**: patient room/alias display with PHI guard.
+- **PatientCard.tsx (R114)**: room number (colored square) + vitals strip (5-column responsive) + quick actions.
+- **PhraseChips.tsx (R114)**: 18 safe-phrase chips for note entry (SAFE_PHRASES enum). F250 guard.
+- **QuickGuidelineLookup.tsx (R114)**: deeplink to guideline by card ID, no body inline (link-only mode). Meta + link only.
+- **RoundsCheckList.tsx (R114)**: patient todo checklist (vitals/labs/imaging/consult). Radio + checkbox mix.
+- **VoiceMemo.tsx (R114)**: Whisper-ko backend stub (Phase 1 defer). UI complete.
+- **NotificationsScreen.tsx (R123)**: updates tab with notification chips + icons.
+- **BookmarksScreen.tsx (R123)**: pill chip favorites + Eyebrow label.
+- **InsuranceStatsScreen.tsx (R123)**: legend + 3-column stats cards.
+
+### Organisms (mobile/src/ui/organisms/)
+- **PhiWarningBanner.tsx (R114)**: sticky top "환자 정보 보호" banner. Inline PHI alert.
+- **RoundsSessionHeader.tsx (R114)**: brand-700 header with progress bar, filter chips (전체/신환/TODO/중환자/퇴원).
+- **SessionSummaryCard.tsx (R114)**: end-of-round stats (patients seen, notes taken, avg time/patient).
+- **Modals.jsx (R126)**: 3 modals integrated: QuickAddPanel (patient entry), DisclaimerGate (F120 sticky), Recipient Picker (rounds + paging/compose).
+
+### Colors & Tokens (finalized R116)
+- **brand**: #084848 (trust teal, KSC official). Used for headers, CTA, emphasis.
+- **accent**: #10b981 (action emerald). Used for success, affirmative, secondary buttons.
+- **recommendation**: Class I (green-700), IIa (yellow-500), IIb (orange-500), III (red-500).
+- **fg-primary**, **fg-secondary**, **fg-tertiary**: body text hierarchy.
+- **Deprecated**: #0a7ea4 (blue) → accent-600. Utilities forbidden (use tokens).
+
+---
+
+## 10. Open Questions for build (updated with R116-126 validation)
 
 ### OQ-1. 보험 데이터 — HIRA OpenAPI 가용 endpoint 의 실제 정보량 확인
 - 어느 endpoint 가 무료, 어느 게 라이선스인지 partnership-coordinator 가 시험 후 조사

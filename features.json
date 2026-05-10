@@ -670,7 +670,11 @@
         "F120 면책 footer 모든 score 화면 표시"
       ],
       "passing": true,
-      "_qa_note": "completed: [bullet 1 — eslint.config.js enforces no-medical-action-verbs on app/scores/**; verified F250 grep 0 in progress rounds 115/118/119] [bullet 2 — app/scores/[code].tsx has zero action verbs; only SaMD-safe output] [bullet 3 — Jest screen-render equivalent tests in mobile/__tests__/compliance/no-action-verbs.test.tsx; scans all 11 ScoreDef data-layer strings + calculate() results + checklist rendered text + 5 named calculator codes; 141 new tests pass, 0 banned verbs found in shipped code (round-116)] [bullet 4 — DisclaimerFooter present on all score/calc/checklist/bookmarks result screens; verified via mobile/__tests__/compliance/disclaimer-presence.test.tsx]"
+      "_qa_note": "completed: [bullet 1 — eslint.config.js enforces no-medical-action-verbs on app/scores/**; verified F250 grep 0 in progress rounds 115/118/119] [bullet 2 — app/scores/[code].tsx has zero action verbs; only SaMD-safe output] [bullet 3 — Jest screen-render equivalent tests in mobile/__tests__/compliance/no-action-verbs.test.tsx; scans all 11 ScoreDef data-layer strings + calculate() results + checklist rendered text + 5 named calculator codes; 141 new tests pass, 0 banned verbs found in shipped code (round-116)] [bullet 4 — DisclaimerFooter present on all score/calc/checklist/bookmarks result screens; verified via mobile/__tests__/compliance/disclaimer-presence.test.tsx]",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": ["인턴", "R1", "R2", "교수님"],
+      "_persona_log": "docs/persona-verification.md#feature-f250--samd-회피-점수-가드-recommendationko-never"
     },
     {
       "id": "F340",
@@ -2013,7 +2017,11 @@
       "passing": true,
       "_qa_verified": "2026-05-10 round-123-audit",
       "_qa_evidence": "mobile/src/lib/queries/useTutorAsk.ts: source:'network'|'fallback' field confirmed; STUB_RESPONSES covers CURB-65/qSOFA/AF/DM2/eGFR (5 topics ≥3 required); F120 DEFAULT_DISCLAIMER injected when backend omits; 6/6 tests pass (jest useTutorAsk.test.tsx)",
-      "_note": "Round 123 will integrate UI tutor screen + test 3 full e2e flows"
+      "_note": "Round 123 will integrate UI tutor screen + test 3 full e2e flows",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": ["실습생", "인턴", "R1", "R3", "교수님"],
+      "_persona_log": "docs/persona-verification.md#feature-cr01--ai-의학-튜터-usetutorask"
     },
     {
       "id": "CR02",
@@ -2040,7 +2048,11 @@
       "passing": true,
       "_qa_verified": "2026-05-10 round-123-audit",
       "_qa_evidence": "mobile/src/lib/queries/useMcqGenerate.ts: FALLBACK_QUESTIONS exports exactly 5 items; source:'network'|'fallback' confirmed; malformed question filter confirmed; F120 injected on omit; 6/6 tests pass (jest useMcqGenerate.test.tsx)",
-      "_note": "Round 123 will integrate questions screen + specialty filter"
+      "_note": "Round 123 will integrate questions screen + specialty filter",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": ["실습생", "인턴", "R2", "교수님"],
+      "_persona_log": "docs/persona-verification.md#feature-cr02--mcq-문제풀이-usemcqgenerate"
     },
     {
       "id": "CR03",
@@ -2067,7 +2079,11 @@
       "passing": true,
       "_qa_verified": "2026-05-10 round-123-audit",
       "_qa_evidence": "mobile/src/lib/queries/useClinicalSearch.ts: mutation pattern confirmed; returns query_id+summary+guidelines[]+pubmed_results[]; empty fallback (source:'fallback', both arrays []) on error; hospital_specialty param forwarded; F120 injected; 6/6 tests pass (jest useClinicalSearch.test.tsx)",
-      "_note": "CR03 returns raw search results; Round 123 unified-search UI will add 5-type filter (가이드라인/점수/보험/약물/학습)"
+      "_note": "CR03 returns raw search results; Round 123 unified-search UI will add 5-type filter (가이드라인/점수/보험/약물/학습)",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": ["인턴", "R1", "R3", "연구자"],
+      "_persona_log": "docs/persona-verification.md#feature-cr03--clinical-검색-claude-parsed-useclinicalsearch"
     },
     {
       "id": "CR04",
@@ -2136,7 +2152,11 @@
         "BUG-GL02-B fixed: useGuidelinesFilterStore persists via secureStorage across tab navigation (Round 124)",
         "BUG-GL02-C resolved: acceptance bullet 4 corrected to reflect brand-bucketed colors; societyVariant.ts unchanged (Round 124)"
       ],
-      "pending": []
+      "pending": [],
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": ["실습생", "인턴", "R1", "R4", "교수님"],
+      "_persona_log": "docs/persona-verification.md#feature-gl02--guidelines-5-type-filter--society-icon"
     },
     {
       "id": "RD01",
@@ -2163,7 +2183,11 @@
       "passing": true,
       "_qa_verified": "2026-05-10 round-123-audit",
       "_qa_evidence": "RoundsSessionHeader.tsx: BRAND_700=#084848 background, progress bar (done/total · pct%), back-chevron pill, eyebrow '회진 모드', 종료 pill — all confirmed. rounds/index.tsx: FILTER_CHIPS=['전체','신환','TODO','중환자','퇴원'] (5 chips), one active at a time (activeFilter state), useState within screen (persists for session duration). NewPatientCard: 60×60 room tile with tone color + alias + status pill (1 explicit badge) + task chips (secondary badges). Bottom CTA: hidden when patients.length===0 (bullet 4 met); ctaLabel='다음 환자 N호로'|'회진 종료' updates dynamically (bullet 5 met). Rounds lifecycle tests: 258/258 pass (bullet 6 met).",
-      "_qa_note": "Design spec from Round 123 Claude Design RoundsScreen.jsx (1691 lines). Implementation Round 121-123."
+      "_qa_note": "Design spec from Round 123 Claude Design RoundsScreen.jsx (1691 lines). Implementation Round 121-123.",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": ["인턴", "R1", "R2", "R3", "교수님"],
+      "_persona_log": "docs/persona-verification.md#feature-rd01--rounds-mode-재설계-sticky-cta--회진"
     },
     {
       "id": "BE02",

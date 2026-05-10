@@ -5,7 +5,14 @@ maintained by: progress-keeper (manual updates 환영)
 
 ## Resume from here
 
-**Round 125 (in flight — feat/round-116-cloud-run-fix-and-play-store PR #6)** — 4-track parallel:
+**Rounds 116-126 landed (PR #6: feat/round-116-cloud-run-fix-and-play-store)** — 11-round sprint:
+- **R126 (shipped)**: T5 4-track (BE03 unified search mobile wiring + useUnifiedSearch.ts 5-type fallback, 2 atom extraction TierLegendStrip/PillTabBar, Modals.jsx + F250 ban-word test 141 tests). F250.passing → true. TS 0 errors, 78 suites / 2,521 tests + backend 139 = 2,660 total.
+- **R124-R125 (shipped)**: Rounds E2E root-cause fix (showRounds DEMO_MODE, empty state redesign, 3 demo patients), ClinRef wiring complete, Design System atoms/molecules deployed, persona library 141 complete, TypeScript strict mode 0 errors sustained across 8 consecutive rounds.
+- **Key completions**: ClinRef 4-module (search/education/calculators/dosing/notes) fully wired. Specialty taxonomy 24→9 with auto-fallback. Guidelines 665-entry bundled fallback (network→cache→bundled). Mock cases 27×9 specialty. Textbook index 175 chapters. 6 P0 security audit fixes applied.
+
+---
+
+**Round 125 (shipped)** — 4-track parallel:
 - **Track A**: GL02 3-bug fix + flip to passing — default tab '가이드라인' selected (vs currently '홈'), Zustand persist hydration, KSC color decision (brand-700 vs accent-600)
 - **Track B**: 2 deferred design screens — DrugCalcScreen (계산 + dosing 조정) + CriteriaScreen (진단 기준 checklist) per ClinicalScreens.jsx spec
 - **Track C**: Repo cleanup — dist artifact removal (dist.broken.*/dist.prev.*), .gitignore tightening (Android keystore + Apple certs)
