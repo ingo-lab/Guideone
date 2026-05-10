@@ -1,6 +1,11 @@
 # Google Play 스크린샷
 
 > Play Console → 그래픽 자료 → 휴대전화 스크린샷.
+>
+> 브랜드 자산은 부모 폴더에 코드로 정의되어 있다 —
+> `../wordmark.svg` (240×60 벡터 wordmark) +
+> `../feature-graphic.html` (1024×500 라스터화 가능한 프리뷰).
+> 라스터화 절차는 `../feature-graphic-spec.md` 의 *Generation* 섹션 참고.
 
 ## 요구사항
 

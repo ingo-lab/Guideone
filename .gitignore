@@ -10,6 +10,15 @@ build/
 .expo-web-export/
 .next/
 *.tsbuildinfo
+# Stale Expo web export snapshots (mobile/dist.broken.*, mobile/dist.prev.*, mobile/dist.prev.b*)
+dist.broken.*/
+dist.prev.*/
+**/dist.broken.*/
+**/dist.prev.*/
+
+# Vercel CLI artifacts (web/.vercel, etc.)
+.vercel/
+**/.vercel/
 
 # env / secrets
 .env
@@ -29,6 +38,10 @@ pnpm-debug.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# Backup files (e.g. *.bak, *.bak-r40 round backups)
+*.bak
+*.bak-*
 
 # editors
 .vscode/

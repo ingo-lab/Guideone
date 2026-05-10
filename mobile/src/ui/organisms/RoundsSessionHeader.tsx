@@ -1,22 +1,37 @@
 /**
- * Round 114 — Rounds Mode: RoundsSessionHeader organism
+ * Round 121 — Rounds Mode: RoundsSessionHeader organism (full redesign)
  *
- * Sticky header shown on all rounds screens (patient list, patient detail).
- * Shows: mode label, department, timer, patient count, end-session button.
+ * Matches design handoff: RoundsScreen.jsx (178 lines).
+ * Brand-700 (#084848) full-bleed header with:
+ *   - Top row: back-chevron pill | "회진 모드" eyebrow | "종료" pill
+ *   - Middle: large ward title (800 22px) + privacy subtitle
+ *   - Bottom: 4px progress bar + "{done}/{total} · {pct}%" tabular-nums
  *
- * "종료" button shows confirm dialog before ending.
- * Timer updates every minute via setInterval.
+ * Safe-area padding is handled by the caller (SafeAreaView edges={['top']}).
+ * The header itself uses paddingHorizontal + paddingVertical only.
+ *
+ * Timer removed from this component — replaced by progress bar.
+ * Elapsed is still derived for a11y label.
  *
  * F250 compliant — "종료" is a session status action, not a clinical action.
- * A11Y: accessibilityRole, labels on all interactive elements.
+ * A11Y: accessibilityRole="header", labels on all interactive elements.
  */
 
+import { ChevronLeft } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 
+import { Fonts } from '@/constants/theme';
 import { elapsedLabel } from '@/features/rounds/lifecycle';
 import type { RoundsSession } from '@/features/rounds/types';
+
+// ---------------------------------------------------------------------------
+// Design tokens
+// ---------------------------------------------------------------------------
+
+/** brand-700 — primary trust surface */
+const BRAND_700 = '#084848';
 
 // ---------------------------------------------------------------------------
 // Props
@@ -24,9 +39,15 @@ import type { RoundsSession } from '@/features/rounds/types';
 
 export interface RoundsSessionHeaderProps {
   session: RoundsSession;
-  currentPatientIndex?: number;
-  totalPatients?: number;
+  /** Total patients in the session for the progress bar. */
+  totalPatients: number;
+  /** Count of patients considered "done" — drives the progress bar. */
+  donePatients: number;
+  /** Called when the user confirms session end. */
   onEndSession: () => void;
+  /** Called when back chevron is pressed. Defaults to router.back() behavior
+   *  — caller should supply router.back or navigate-up logic. */
+  onBack?: () => void;
 }
 
 // ---------------------------------------------------------------------------
@@ -35,14 +56,15 @@ export interface RoundsSessionHeaderProps {
 
 export function RoundsSessionHeader({
   session,
-  currentPatientIndex,
   totalPatients,
+  donePatients,
   onEndSession,
+  onBack,
 }: RoundsSessionHeaderProps) {
   const [now, setNow] = useState(Date.now());
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  // Tick every 30s for timer display
+  // Tick every 30s for elapsed a11y label only
   useEffect(() => {
     intervalRef.current = setInterval(() => setNow(Date.now()), 30_000);
     return () => {
@@ -51,14 +73,19 @@ export function RoundsSessionHeader({
   }, []);
 
   const elapsed = elapsedLabel(session, now);
-  const dept = session.departmentCode?.toUpperCase() ?? '회진';
 
-  const patientLabel =
-    currentPatientIndex != null && totalPatients != null
-      ? `환자 ${currentPatientIndex + 1}/${totalPatients}`
-      : totalPatients != null
-      ? `환자 ${totalPatients}명`
-      : '';
+  // Progress bar values
+  const total = totalPatients;
+  const done  = Math.min(donePatients, total);
+  const pct   = total > 0 ? Math.round((done / total) * 100) : 0;
+  const progressFraction = total > 0 ? done / total : 0;
+
+  // Ward label from departmentCode, fallback to generic label
+  const ward = session.departmentCode
+    ? `${session.departmentCode.toUpperCase()} 병동`
+    : '병동 회진';
+
+  const titleLabel = `오전 회진 · ${ward}`;
 
   function confirmEnd() {
     Alert.alert(
@@ -70,7 +97,9 @@ export function RoundsSessionHeader({
           text: '종료',
           style: 'destructive',
           onPress: async () => {
-            try { await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning); } catch {}
+            try {
+              await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+            } catch {}
             onEndSession();
           },
         },
@@ -80,31 +109,142 @@ export function RoundsSessionHeader({
 
   return (
     <View
-      className="flex-row items-center px-4 py-3 bg-emerald-500 dark:bg-emerald-700"
-      accessibilityLabel={`회진 중 — ${dept} · ${elapsed}`}
+      style={{ backgroundColor: BRAND_700, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 18 }}
+      accessibilityLabel={`회진 중 — ${ward} · ${elapsed} · ${done}/${total} 완료`}
       accessibilityRole="header"
     >
-      {/* Left: mode + dept + timer */}
-      <View className="flex-1">
-        <Text className="text-white font-extrabold text-sm tracking-tight">
-          회진 중 · {dept} · {elapsed}
+      {/* Top row: back | eyebrow | spacer | 종료 */}
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        {/* Back chevron pill */}
+        <Pressable
+          onPress={onBack}
+          accessibilityRole="button"
+          accessibilityLabel="뒤로"
+          style={{
+            width: 36,
+            height: 36,
+            borderRadius: 10,
+            backgroundColor: 'rgba(255,255,255,0.15)',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <ChevronLeft size={22} color="#fff" strokeWidth={2.2} />
+        </Pressable>
+
+        {/* Eyebrow */}
+        <Text
+          style={{
+            fontFamily: Fonts.displayExtraBold,
+            fontSize: 11,
+            letterSpacing: 2.0,
+            textTransform: 'uppercase',
+            color: 'rgba(255,255,255,0.7)',
+          }}
+          accessibilityElementsHidden
+        >
+          회진 모드
         </Text>
-        {patientLabel ? (
-          <Text className="text-white/80 text-xs mt-0.5">
-            {patientLabel}
+
+        {/* Spacer */}
+        <View style={{ flex: 1 }} />
+
+        {/* 종료 pill */}
+        <Pressable
+          onPress={confirmEnd}
+          accessibilityRole="button"
+          accessibilityLabel="회진 종료"
+          style={{
+            paddingHorizontal: 12,
+            height: 36,
+            borderRadius: 10,
+            backgroundColor: 'rgba(255,255,255,0.15)',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <Text
+            style={{
+              fontFamily: Fonts.displayBold,
+              fontSize: 12,
+              color: '#fff',
+            }}
+          >
+            종료
           </Text>
-        ) : null}
+        </Pressable>
       </View>
 
-      {/* Right: end button */}
-      <Pressable
-        onPress={confirmEnd}
-        accessibilityRole="button"
-        accessibilityLabel="회진 종료"
-        className="px-3 py-1.5 bg-white/20 active:bg-white/30 rounded-lg"
+      {/* Title row */}
+      <Text
+        style={{
+          fontFamily: Fonts.displayExtraBold,
+          fontSize: 22,
+          letterSpacing: -0.55,
+          color: '#fff',
+          marginTop: 14,
+        }}
+        numberOfLines={1}
+        accessibilityRole="text"
       >
-        <Text className="text-white font-bold text-sm">종료</Text>
-      </Pressable>
+        {titleLabel}
+      </Text>
+
+      {/* Privacy subtitle */}
+      <Text
+        style={{
+          fontFamily: Fonts.sansMedium,
+          fontSize: 12,
+          color: 'rgba(255,255,255,0.8)',
+          marginTop: 4,
+        }}
+        accessibilityElementsHidden
+      >
+        식별정보 비공개 · 호실·임상 정보만 표시
+      </Text>
+
+      {/* Progress bar row */}
+      <View
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 10,
+          marginTop: 14,
+        }}
+        accessibilityLabel={`진행률 ${done}/${total} · ${pct}%`}
+      >
+        {/* Track */}
+        <View
+          style={{
+            flex: 1,
+            height: 4,
+            borderRadius: 9999,
+            backgroundColor: 'rgba(255,255,255,0.18)',
+            overflow: 'hidden',
+          }}
+        >
+          {/* Fill */}
+          <View
+            style={{
+              width: `${progressFraction * 100}%`,
+              height: '100%',
+              backgroundColor: '#fff',
+            }}
+          />
+        </View>
+
+        {/* Count label */}
+        <Text
+          style={{
+            fontFamily: Fonts.monoSemiBold,
+            fontSize: 13,
+            color: '#fff',
+            fontVariant: ['tabular-nums'],
+          }}
+        >
+          {done}/{total} · {pct}%
+        </Text>
+      </View>
     </View>
   );
 }

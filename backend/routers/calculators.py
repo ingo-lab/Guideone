@@ -128,7 +128,43 @@ _CALCULATORS: dict[str, CalculatorMeta] = {
 # ---------------------------------------------------------------------------
 
 
+def _normalize_cha2ds2vasc(inputs: dict[str, Any]) -> dict[str, Any]:
+    """Accept common field aliases so callers don't need to memorise exact names.
+
+    Canonical names → aliases accepted:
+      hypertension  ← htn, hypertension
+      stroke_tia    ← stroke, stroke_tia
+      vascular_disease ← vascular, vascular_disease
+      female        ← sex="F"|"f"|"female", female=True
+      age_gte75     ← age >= 75 (when age is supplied as a number)
+      age_65_74     ← 65 <= age < 75 (derived from numeric age)
+    """
+    out = dict(inputs)
+    # Alias: htn → hypertension
+    if "htn" in out and "hypertension" not in out:
+        out["hypertension"] = out.pop("htn")
+    # Alias: stroke → stroke_tia
+    if "stroke" in out and "stroke_tia" not in out:
+        out["stroke_tia"] = out.pop("stroke")
+    # Alias: vascular → vascular_disease
+    if "vascular" in out and "vascular_disease" not in out:
+        out["vascular_disease"] = out.pop("vascular")
+    # Alias: sex string → female boolean
+    if "sex" in out and "female" not in out:
+        sex_val = str(out.pop("sex")).strip().lower()
+        out["female"] = sex_val in ("f", "female")
+    # Derive age_gte75 / age_65_74 from numeric age if provided
+    if "age" in out:
+        age_val = int(out["age"])
+        if "age_gte75" not in out:
+            out["age_gte75"] = age_val >= 75
+        if "age_65_74" not in out:
+            out["age_65_74"] = 65 <= age_val < 75
+    return out
+
+
 def _compute_cha2ds2vasc(inputs: dict[str, Any]) -> CalculatorResult:
+    inputs = _normalize_cha2ds2vasc(inputs)
     fields = ["chf", "hypertension", "age_gte75", "diabetes", "stroke_tia",
               "vascular_disease", "age_65_74", "female"]
     weights = [1, 1, 2, 1, 2, 1, 1, 1]
@@ -205,9 +241,17 @@ def _compute_meld(inputs: dict[str, Any]) -> CalculatorResult:
 
 def _compute_egfr_ckdepi(inputs: dict[str, Any]) -> CalculatorResult:
     """CKD-EPI 2021 creatinine equation (race-free)."""
-    cr = float(inputs.get("creatinine", 1.0))
+    # Accept creatinine_mg_dl as alias for creatinine
+    cr_raw = inputs.get("creatinine") if "creatinine" in inputs else inputs.get("creatinine_mg_dl")
+    cr = float(cr_raw) if cr_raw is not None else 1.0
     age = int(inputs.get("age", 40))
-    female = bool(inputs.get("female", False))
+    # Accept sex string ("M"/"F") as alias for female boolean
+    if "female" in inputs:
+        female = bool(inputs["female"])
+    elif "sex" in inputs:
+        female = str(inputs["sex"]).strip().lower() in ("f", "female")
+    else:
+        female = False
 
     kappa = 0.7 if female else 0.9
     alpha = -0.241 if female else -0.302

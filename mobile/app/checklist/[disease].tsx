@@ -545,8 +545,87 @@ export default function ChecklistDiseaseScreen() {
             </View>
           </View>
 
-          {/* Disease title block */}
-          <View className="px-5 mb-1">
+          {/* Brand-700 header card — criteria name + org + inline progress bar (CriteriaScreen design) */}
+          <View className="mx-5 mb-1">
+            <View
+              style={{
+                backgroundColor: '#084848',
+                borderRadius: 18,
+                padding: 20,
+              }}
+            >
+              {/* Org eyebrow */}
+              <Text
+                style={{
+                  fontSize: 11,
+                  fontWeight: '800',
+                  letterSpacing: 1.3,
+                  opacity: 0.7,
+                  textTransform: 'uppercase',
+                  color: '#FFFFFF',
+                }}
+              >
+                {checklist.society_source.name_ko} · {checklist.society_source.year}
+              </Text>
+              {/* Disease name — displayBold 22px tracking-tight */}
+              <Text
+                style={{
+                  fontSize: 22,
+                  fontWeight: '800',
+                  letterSpacing: -0.55,
+                  color: '#FFFFFF',
+                  marginTop: 6,
+                  lineHeight: 28,
+                }}
+              >
+                {checklist.disease_ko}
+              </Text>
+              <Text
+                style={{
+                  fontSize: 12,
+                  fontWeight: '500',
+                  color: '#FFFFFF',
+                  opacity: 0.85,
+                  marginTop: 6,
+                }}
+              >
+                {checklist.disease_en}
+              </Text>
+              {/* Inline progress bar + counter */}
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 16 }}>
+                <View
+                  style={{
+                    flex: 1,
+                    height: 6,
+                    borderRadius: 9999,
+                    backgroundColor: 'rgba(255,255,255,0.18)',
+                    overflow: 'hidden',
+                  }}
+                >
+                  <View
+                    style={{
+                      width: `${progressPct}%`,
+                      height: '100%',
+                      backgroundColor: '#FFFFFF',
+                    }}
+                  />
+                </View>
+                <Text
+                  style={{
+                    fontSize: 13,
+                    fontWeight: '800',
+                    color: '#FFFFFF',
+                    fontVariant: ['tabular-nums'],
+                  }}
+                >
+                  {done}/{total} 충족
+                </Text>
+              </View>
+            </View>
+          </View>
+
+          {/* ICD-10 codes + source link */}
+          <View className="px-5 mt-3">
             <View className="flex-row flex-wrap gap-1.5 mb-2">
               {checklist.icd10_codes.slice(0, 4).map((code) => (
                 <View key={code} className="bg-bg-secondary dark:bg-bg-d-tertiary px-2 py-0.5 rounded-md">
@@ -556,16 +635,6 @@ export default function ChecklistDiseaseScreen() {
                 </View>
               ))}
             </View>
-            <Text className="text-fg-primary dark:text-fg-d-primary text-3xl font-extrabold tracking-tight leading-9">
-              {checklist.disease_ko}
-            </Text>
-            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-sm mt-1.5">
-              {checklist.disease_en}
-            </Text>
-          </View>
-
-          {/* Society source link */}
-          <View className="mx-5 mt-3">
             <Pressable
               onPress={() => openSource(checklist.society_source.url)}
               className="bg-bg-secondary dark:bg-bg-d-secondary rounded-2xl px-4 py-3 flex-row items-center justify-between active:opacity-80"
@@ -576,33 +645,12 @@ export default function ChecklistDiseaseScreen() {
                 <ExternalLink size={14} color="#4E5968" strokeWidth={2.2} />
                 <View className="ml-2 flex-1">
                   <Text className="text-fg-secondary dark:text-fg-d-secondary text-2xs font-extrabold tracking-wide uppercase">
-                    출처 — {checklist.society_source.name_ko}
-                  </Text>
-                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5" numberOfLines={1}>
-                    {checklist.society_source.guideline_ko} · {checklist.society_source.year}
+                    원문 — {checklist.society_source.guideline_ko}
                   </Text>
                 </View>
               </View>
               <ChevronRight size={14} color="#8B95A1" strokeWidth={2.2} />
             </Pressable>
-          </View>
-
-          {/* Progress bar */}
-          <View className="px-5 mt-4">
-            <View className="flex-row items-center justify-between mb-1.5">
-              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase">
-                확인 진행
-              </Text>
-              <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs font-bold tabular-nums">
-                {done} / {total}
-              </Text>
-            </View>
-            <View className="h-2 bg-bg-tertiary dark:bg-bg-d-tertiary rounded-full overflow-hidden">
-              <View
-                className="h-full bg-accent-500 rounded-full"
-                style={{ width: `${progressPct}%` }}
-              />
-            </View>
           </View>
 
           {/* Category sections */}
@@ -630,8 +678,23 @@ export default function ChecklistDiseaseScreen() {
                       </Text>
                     </View>
                     <View className="flex-row items-center gap-2">
-                      <View className={`px-2 py-0.5 rounded-full ${catChecked === cat.items.length ? 'bg-accent-50 dark:bg-accent-900/30' : 'bg-bg-secondary dark:bg-bg-d-tertiary'}`}>
-                        <Text className={`text-2xs font-bold tabular-nums ${catChecked === cat.items.length ? 'text-accent-600' : 'text-fg-tertiary dark:text-fg-d-tertiary'}`}>
+                      {/* Category count badge — brand-700 when complete, bg-secondary otherwise */}
+                      <View
+                        style={{
+                          paddingHorizontal: 8,
+                          paddingVertical: 2,
+                          borderRadius: 9999,
+                          backgroundColor: catChecked === cat.items.length ? '#084848' : '#F2F4F6',
+                        }}
+                      >
+                        <Text
+                          style={{
+                            fontSize: 11,
+                            fontWeight: '700',
+                            fontVariant: ['tabular-nums'],
+                            color: catChecked === cat.items.length ? '#FFFFFF' : '#8B95A1',
+                          }}
+                        >
                           {catChecked}/{cat.items.length}
                         </Text>
                       </View>
@@ -661,16 +724,24 @@ export default function ChecklistDiseaseScreen() {
                             accessibilityLabel={item.text_ko}
                             accessibilityState={{ checked }}
                           >
-                            {/* Checkbox */}
+                            {/* Checkbox: 24×24 brand-700 when checked (CriteriaScreen spec) */}
                             <View
-                              className={`w-5 h-5 rounded-md mr-3 mt-0.5 items-center justify-center flex-shrink-0 border ${
-                                checked
-                                  ? 'bg-accent-500 border-accent-500'
-                                  : 'bg-white dark:bg-bg-d-primary border-bg-tertiary dark:border-bg-d-tertiary'
-                              }`}
+                              style={{
+                                width: 24,
+                                height: 24,
+                                borderRadius: 6,
+                                marginRight: 12,
+                                marginTop: 2,
+                                flexShrink: 0,
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                backgroundColor: checked ? '#084848' : '#FFFFFF',
+                                borderWidth: checked ? 0 : 2,
+                                borderColor: '#E5E8EB',
+                              }}
                             >
                               {checked ? (
-                                <Text className="text-white text-xs font-extrabold leading-none">
+                                <Text style={{ color: '#FFFFFF', fontSize: 13, fontWeight: '800', lineHeight: 16 }}>
                                   ✓
                                 </Text>
                               ) : null}
@@ -678,20 +749,23 @@ export default function ChecklistDiseaseScreen() {
 
                             {/* Text block */}
                             <View className="flex-1">
+                              {/* Criterion text: 700 14px fg-primary (CriteriaScreen spec) */}
                               <Text
-                                className={`text-sm leading-5 ${
-                                  checked
-                                    ? 'text-fg-tertiary dark:text-fg-d-tertiary line-through'
-                                    : 'text-fg-primary dark:text-fg-d-primary'
-                                }`}
+                                style={{
+                                  fontSize: 14,
+                                  fontWeight: '700',
+                                  lineHeight: 20,
+                                  color: checked ? '#8B95A1' : '#191F28',
+                                  textDecorationLine: checked ? 'line-through' : 'none',
+                                }}
                               >
                                 {item.text_ko}
                               </Text>
 
-                              {/* Frequency badge */}
+                              {/* Frequency badge — brand-100 bg + brand-700 text (per R119 token rule) */}
                               <View className="flex-row items-center gap-2 mt-1">
-                                <View className="bg-accent-50 dark:bg-accent-900/20 px-2 py-0.5 rounded-md">
-                                  <Text className="text-accent-700 dark:text-accent-400 text-2xs font-bold">
+                                <View style={{ backgroundColor: '#BFE3E3', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6 }}>
+                                  <Text style={{ color: '#084848', fontSize: 11, fontWeight: '700' }}>
                                     {item.frequency_hint}
                                   </Text>
                                 </View>
@@ -711,6 +785,56 @@ export default function ChecklistDiseaseScreen() {
               );
             })}
           </View>
+
+          {/* Result interpretation card — brand-50 bg, appears when all items checked (CriteriaScreen design) */}
+          {done === total && total > 0 ? (
+            <View
+              className="mt-4 mx-5"
+              style={{
+                backgroundColor: '#E6F4F4',
+                borderRadius: 14,
+                padding: 16,
+                borderWidth: 1,
+                borderColor: '#BFE3E3',
+              }}
+            >
+              <Text
+                style={{
+                  fontSize: 11,
+                  fontWeight: '800',
+                  letterSpacing: 1.2,
+                  textTransform: 'uppercase',
+                  color: '#084848',
+                  opacity: 0.7,
+                  marginBottom: 4,
+                }}
+              >
+                확인 완료
+              </Text>
+              <Text
+                style={{
+                  fontSize: 14,
+                  fontWeight: '700',
+                  color: '#084848',
+                  lineHeight: 20,
+                }}
+              >
+                모든 항목({total}개) 확인 완료
+              </Text>
+              <Text
+                style={{
+                  fontSize: 12,
+                  fontWeight: '500',
+                  color: '#084848',
+                  opacity: 0.8,
+                  marginTop: 4,
+                  lineHeight: 18,
+                }}
+              >
+                가이드라인 기준 재진 항목을 모두 점검하였습니다. 임상 판단은 의료진의 책임입니다.
+              </Text>
+            </View>
+          ) : null}
 
           {/* Source disclosure */}
           <View className="mt-6 mx-5 bg-bg-secondary dark:bg-bg-d-secondary rounded-2xl p-4">

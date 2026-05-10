@@ -1,11 +1,23 @@
 /**
- * Round 115 — Rounds Mode: Zustand store (hardened)
+ * Round 116 — Rounds Mode: Zustand store (network-first sync added)
  *
  * All patient data is device-local (secureStorage persist).
  * Fix #4 (Round 115): AsyncStorage plaintext → secureStorage (expo-secure-store
  *   on native, IndexedDB+AES-GCM on web). Existing AsyncStorage data not migrated.
  * Fix #2 (Round 115): diagnosis field now PHI-guarded in addPatient.
- * No backend calls in Phase 0.
+ *
+ * Round 116 additions:
+ *   - syncMode: 'local-only' | 'network-first' — default 'local-only'.
+ *   - backendSessionId: string | null — backend session ID once synced.
+ *   - attachBackendSession(localId, backendId): links a local session to its
+ *     backend counterpart. After this, screens can fire background PATCH/POST.
+ *   - backendPatientIds: Record<localPatientId, backendPatientId> — allows
+ *     the patient detail screen to PATCH the correct backend patient.
+ *     (Plain Record for JSON-serialisable persist.)
+ *
+ * Offline guarantee: all local-only actions continue to work exactly as before.
+ *   syncMode defaults to 'local-only'; screens switch to 'network-first' only
+ *   when they successfully CREATE a backend session.
  *
  * Auto-cleanup on init: expired sessions soft-purged, 30-day sessions hard-purged.
  * Fix #1 (Round 115): runRoundsCleanup() is now called from _layout.tsx on app
@@ -55,6 +67,12 @@ function generateId(): string {
 }
 
 // ---------------------------------------------------------------------------
+// Sync mode types (Round 116)
+// ---------------------------------------------------------------------------
+
+export type RoundsSyncMode = 'local-only' | 'network-first';
+
+// ---------------------------------------------------------------------------
 // State shape
 // ---------------------------------------------------------------------------
 
@@ -65,6 +83,36 @@ interface RoundsState {
   sessions: RoundsSession[];
   /** All patients across all sessions. */
   patients: RoundsPatient[];
+
+  // ── Round 116: network-first sync fields ────────────────────────────────
+
+  /**
+   * 'local-only' (default): all writes go to Zustand only.
+   * 'network-first': backend is online; screens fire background API calls.
+   *
+   * Screens set this to 'network-first' after a successful POST /sessions.
+   * Reverts to 'local-only' on next cold start (not persisted — intentional:
+   * the backend is in-memory Phase 0; assume a cold server on restart).
+   */
+  syncMode: RoundsSyncMode;
+
+  /**
+   * Backend-assigned session ID for the currently active local session.
+   * null when syncMode === 'local-only' or backend call hasn't completed.
+   *
+   * Persisted so that if the app is backgrounded mid-session the pairing
+   * is remembered. Cleared when a new session starts or when endSession runs.
+   */
+  backendSessionId: string | null;
+
+  /**
+   * Map of localPatientId → backendPatientId for the current session.
+   * Populated by attachBackendPatient(); used by PATCH calls in the
+   * patient detail screen.
+   *
+   * Stored as a plain Record (JSON-serialisable for secureStorage).
+   */
+  backendPatientIds: Record<string, string>;
 }
 
 // ---------------------------------------------------------------------------
@@ -86,6 +134,9 @@ interface RoundsActions {
 
   /** Update patient status. */
   updatePatientStatus: (patientId: string, status: RoundsPatientStatus) => void;
+
+  /** Update patient vitals snapshot (from chart — informational only). */
+  updatePatientVitals: (patientId: string, vitals: RoundsPatient['vitals']) => void;
 
   /** Toggle a checklist item. Applies haptic feedback signal via return value. */
   toggleChecklistItem: (patientId: string, itemId: string) => void;
@@ -113,6 +164,29 @@ interface RoundsActions {
 
   /** Get the currently active session (or null). */
   getActiveSession: () => RoundsSession | null;
+
+  // ── Round 116: sync actions ──────────────────────────────────────────────
+
+  /**
+   * Link a local session to its backend counterpart.
+   * Called after a successful POST /api/v1/rounds/sessions.
+   * Flips syncMode to 'network-first' so subsequent patient adds also
+   * fire background POST /sessions/{id}/patients calls.
+   */
+  attachBackendSession: (localSessionId: string, backendSessionId: string) => void;
+
+  /**
+   * Link a local patient to its backend counterpart.
+   * Called after a successful POST /api/v1/rounds/sessions/{id}/patients.
+   * The patient detail screen reads this to fire PATCH calls.
+   */
+  attachBackendPatient: (localPatientId: string, backendPatientId: string) => void;
+
+  /**
+   * Look up the backend patient ID for a local patient.
+   * Returns null if the patient hasn't been synced to the backend yet.
+   */
+  getBackendPatientId: (localPatientId: string) => string | null;
 }
 
 // ---------------------------------------------------------------------------
@@ -131,6 +205,11 @@ export const useRoundsStore = create<RoundsStore>()(
       sessions: [],
       patients: [],
 
+      // Round 116 sync defaults
+      syncMode: 'local-only',
+      backendSessionId: null,
+      backendPatientIds: {},
+
       // -----------------------------------------------------------------------
       // Session actions
       // -----------------------------------------------------------------------
@@ -140,6 +219,10 @@ export const useRoundsStore = create<RoundsStore>()(
         set((state) => ({
           sessions: [...state.sessions, session],
           activeSessionId: session.id,
+          // Reset sync state for the new session
+          syncMode: 'local-only',
+          backendSessionId: null,
+          backendPatientIds: {},
         }));
         return session.id;
       },
@@ -151,6 +234,11 @@ export const useRoundsStore = create<RoundsStore>()(
           ),
           activeSessionId:
             state.activeSessionId === sessionId ? null : state.activeSessionId,
+          // Clear backend session link on end
+          backendSessionId:
+            state.backendSessionId && state.activeSessionId === sessionId
+              ? null
+              : state.backendSessionId,
         }));
       },
 
@@ -185,6 +273,7 @@ export const useRoundsStore = create<RoundsStore>()(
           alias: safeAlias,
           diagnosis: safeDiagnosis,
           status: 'pending',
+          displayStatus: 'TODO',  // default UI classification for filter chips
           checklist,
           notes: [],
           guidelineLookups: [],
@@ -212,6 +301,10 @@ export const useRoundsStore = create<RoundsStore>()(
               ? { ...s, patientIds: s.patientIds.filter((id) => id !== patientId) }
               : s,
           ),
+          // Remove the backend patient ID mapping if present
+          backendPatientIds: Object.fromEntries(
+            Object.entries(state.backendPatientIds).filter(([k]) => k !== patientId),
+          ),
         }));
       },
 
@@ -220,6 +313,16 @@ export const useRoundsStore = create<RoundsStore>()(
           patients: state.patients.map((p) =>
             p.id === patientId
               ? { ...p, status, updatedAt: Date.now() }
+              : p,
+          ),
+        }));
+      },
+
+      updatePatientVitals(patientId, vitals) {
+        set((state) => ({
+          patients: state.patients.map((p) =>
+            p.id === patientId
+              ? { ...p, vitals, updatedAt: Date.now() }
               : p,
           ),
         }));
@@ -366,19 +469,52 @@ export const useRoundsStore = create<RoundsStore>()(
         if (!activeSessionId) return null;
         return sessions.find((s) => s.id === activeSessionId) ?? null;
       },
+
+      // -----------------------------------------------------------------------
+      // Round 116: sync actions
+      // -----------------------------------------------------------------------
+
+      attachBackendSession(localSessionId, backendSessionId) {
+        // Only apply if this matches the current active session
+        set((state) => {
+          if (state.activeSessionId !== localSessionId) return state;
+          return {
+            backendSessionId,
+            syncMode: 'network-first' as RoundsSyncMode,
+          };
+        });
+      },
+
+      attachBackendPatient(localPatientId, backendPatientId) {
+        set((state) => ({
+          backendPatientIds: {
+            ...state.backendPatientIds,
+            [localPatientId]: backendPatientId,
+          },
+        }));
+      },
+
+      getBackendPatientId(localPatientId) {
+        return get().backendPatientIds[localPatientId] ?? null;
+      },
     }),
     {
-      name: 'rounds-store-v1',
+      name: 'rounds-store-v2',  // Bumped from v1 — adds sync fields.
       // Fix #4 (Round 115): Use secureStorage (expo-secure-store on native,
       // IndexedDB+AES-GCM on web) instead of AsyncStorage (plaintext).
       // NOTE: existing AsyncStorage data is NOT migrated — Phase 0 demo data
       // is considered ephemeral. Users start with a clean store.
       storage: createJSONStorage(() => secureStorage),
-      // Only persist session + patient data (not derived selectors)
+      // Only persist session + patient data + sync links.
+      // syncMode is intentionally NOT persisted: backend is in-memory (Phase 0),
+      // so a cold restart means no active backend session to sync to.
       partialize: (state) => ({
         activeSessionId: state.activeSessionId,
         sessions: state.sessions,
         patients: state.patients,
+        backendSessionId: state.backendSessionId,
+        backendPatientIds: state.backendPatientIds,
+        // syncMode: intentionally omitted — always starts as 'local-only'.
       }),
     },
   ),

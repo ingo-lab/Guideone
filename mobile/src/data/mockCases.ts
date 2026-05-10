@@ -8,7 +8,14 @@
  *
  * Each case links to relevant guidelines, score calculators,
  * and textbook references within the app ecosystem.
+ *
+ * Specialty namespace note:
+ *   Cases use 9 broad codes (e.g. 'internal_medicine').
+ *   The user profile uses 24 fine-grained codes (e.g. 'cardiology').
+ *   Use getCasesBySpecialtyOrParent() to bridge the gap via specialtyTaxonomy.
  */
+
+import { expandSpecialtyForContent } from './specialtyTaxonomy';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -1318,10 +1325,32 @@ export const ALL_MOCK_CASES: MockCase[] = [
 ];
 
 /**
- * Get all cases for a specific specialty.
+ * Get all cases for a specific specialty (exact-match).
+ * Callers that need strict matching (e.g. admin tools) use this.
+ * For user-facing case lists, prefer getCasesBySpecialtyOrParent().
  */
 export function getCasesBySpecialty(specialty: string): MockCase[] {
   return ALL_MOCK_CASES.filter((c) => c.specialty === specialty);
+}
+
+/**
+ * Get cases for a specialty, falling back to the broad parent group when the
+ * fine-grained code has no cases of its own.
+ *
+ * Example: user.specialty = 'cardiology'
+ *   1. Try exact match on 'cardiology'          → 0 results
+ *   2. Try parent match on 'internal_medicine'   → 3 results  ✓
+ *
+ * This bridges the 24-specialty picker (specialtyModes / specialty.tsx) with
+ * the 9-broad-code case library (mockCases) without re-tagging 27 cases.
+ * See specialtyTaxonomy.ts for the full parent mapping.
+ */
+export function getCasesBySpecialtyOrParent(specialty: string): MockCase[] {
+  for (const code of expandSpecialtyForContent(specialty)) {
+    const matches = ALL_MOCK_CASES.filter((c) => c.specialty === code);
+    if (matches.length > 0) return matches;
+  }
+  return [];
 }
 
 /**

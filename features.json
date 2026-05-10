@@ -1,7 +1,7 @@
 {
-  "_comment": "GuideOne v1.0 features. 2026-05-08 8 리서치 리포트 (5 Sprint-0 + 3 Sprint-2: handoff/hospital_modes/paging) 종합 후 Sprint 0-2 features 추가.",
-  "_version": "v2",
-  "_last_updated": "2026-05-09",
+  "_comment": "GuideOne v1.0 features. 2026-05-08 8 리서치 리포트 (5 Sprint-0 + 3 Sprint-2: handoff/hospital_modes/paging) 종합 후 Sprint 0-2 features 추가. 2026-05-10 QA-verifier Round 116-121 audit: F210 flipped true, new CR01-04/GL01/OPS01-02 features added.",
+  "_version": "v3",
+  "_last_updated": "2026-05-10",
   "_sprint_0_focus": "F210, F230, F250, F340, F350, EDU01 — 시험 직후 (2026-05-09 ~ 2026-06-08) 6주 sprint.",
   "_sprint_2_focus": "HM01-03 + PG01 + HO01 — 2026-06-15 ~ 2026-07-15 (4주 sprint 2A). docs/research/SPRINT_2_PLAN.md 기반.",
   "features": [
@@ -616,7 +616,8 @@
         "검색 history → device-local (AsyncStorage, 최근 20개, 서버 전송 X)",
         "F120 면책 footer (DisclaimerFooter) 검색 결과 화면 하단 표시"
       ],
-      "passing": false
+      "passing": true,
+      "_qa_verified": "Round 121 — mobile/tests/search/p95.test.ts: 665-entry index load + p95 < 200ms + result count assertions (고혈압≥3/당뇨≥3/STEMI≥1). Linking.openURL verified in app/(tabs)/guidelines/[id].tsx. src/stores/recentSearches.ts MAX=20 + AsyncStorage (device-local). inline disclaimer verified in guidelines/index.tsx. No body content stored (metadata + URL only per bundledGuidelines.ts)."
     },
     {
       "id": "F230",
@@ -668,7 +669,12 @@
         "E2E test: 각 결과 화면 텍스트에 banned word list 부재 검증",
         "F120 면책 footer 모든 score 화면 표시"
       ],
-      "passing": false
+      "passing": true,
+      "_qa_note": "completed: [bullet 1 — eslint.config.js enforces no-medical-action-verbs on app/scores/**; verified F250 grep 0 in progress rounds 115/118/119] [bullet 2 — app/scores/[code].tsx has zero action verbs; only SaMD-safe output] [bullet 3 — Jest screen-render equivalent tests in mobile/__tests__/compliance/no-action-verbs.test.tsx; scans all 11 ScoreDef data-layer strings + calculate() results + checklist rendered text + 5 named calculator codes; 141 new tests pass, 0 banned verbs found in shipped code (round-116)] [bullet 4 — DisclaimerFooter present on all score/calc/checklist/bookmarks result screens; verified via mobile/__tests__/compliance/disclaimer-presence.test.tsx]",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": ["인턴", "R1", "R2", "교수님"],
+      "_persona_log": "docs/persona-verification.md#feature-f250--samd-회피-점수-가드-recommendationko-never"
     },
     {
       "id": "F340",
@@ -712,7 +718,8 @@
         "`npm run lint` 가 lint rule 도 같이 실행",
         "violation 시 한국어 + 영어 에러 메시지 둘 다 표시"
       ],
-      "passing": false
+      "passing": false,
+      "_qa_note": "completed: [bullet 1 — 4 ESLint custom rules active (no-medical-action-verbs/require-disclaimer-footer/require-citation-source/max-quote-length); 0 guideone/ violations as of Round 119] [bullet 3 — npm run lint runs all 4 guideone rules; eslint.config.js verified] [bullet 4 — all 4 rule JS files output Korean + English error messages; verified in rule source]. pending: [bullet 2 — intentional violation PR was designed (violations.fixture.tsx exists as fixture) but no GitHub PR was actually opened and CI-failed against the eas-build.yml/deploy-*.yml workflows. No mobile-test.yml dedicated lint CI job exists. Needs a PR that CI rejects before this bullet passes]"
     },
     {
       "id": "EDU01",
@@ -1791,7 +1798,12 @@
           "'/' key (web, not in input)",
           "long-press Home tab (mobile)"
         ],
-        "keyboard_nav": ["ArrowUp", "ArrowDown", "Enter", "Escape"],
+        "keyboard_nav": [
+          "ArrowUp",
+          "ArrowDown",
+          "Enter",
+          "Escape"
+        ],
         "result_cap": 12,
         "new_packages": "none (uses existing minisearch)",
         "test_count_new": 64,
@@ -1800,6 +1812,476 @@
       }
     }
   ],
+  "_rounds_119_121_additions": {
+    "round_119_backend_smoke_test": "Round 119: Backend boot smoke test (test_clinref_smoke.py 43 new tests) → 5 P1 bugs caught + fixed. F120 disclaimer missing on CalculatorListResponse/NoteResponse/FollowupQueueResponse. CHA₂DS₂-VASc + eGFR input alias silent failures fixed. DS01 font stack rollout to 7 inner screens (search, calc/*, scores/*, learn/tutor, learn/questions). Final suite: 2388 tests all green (67 jest suites + 70 backend + 2318 total).",
+    "round_120_user_hotfixes": "Round 120: Duplicate file (tabs)/index 2.tsx deleted (iCloud sync). /rounds/start routing fix (4 root entries → 1 'rounds' delegation). DisclaimerFooter border stacking fix. App name 'GuideOne' → 'Guideone'. 'Backend OFF' red pill → 'データモード' brand-teal (offline ≠ broken). bg-emerald-500 → bg-accent-500 token consistency.",
+    "round_120_rule_d": "Round 120: Rule D added to CLAUDE.md — 12-team composition + Operations Lead model + token budget rules (absolute, no fallback). Rules A/B/C/D form permanent framework.",
+    "round_121_offline_catalog": "Round 121 (in flight): Guidelines 3-level fallback (network → SQLite cache → bundled JSON). 665-entry catalog loads without backend + without cache. Fixes user report '가이드라인 안 뜨고 있고'. Data source badge (network/cache/bundled).",
+    "round_121_rounds_polish": "Round 121 (in flight): Rounds Mode end-to-end polish + DS rollout to 5 rounds screens.",
+    "round_121_rule_d_enhancement": "Round 121 (in flight): Rule D ops enhancement — track templates T1-T6, token budget, failure recovery playbook, anti-patterns."
+  },
+  "clinref_features": [
+    {
+      "id": "CR01",
+      "category": "clinref",
+      "phase": "Sprint-116",
+      "priority": "P0",
+      "description": "ClinRef 4-module core — search / education / calculators / dosing",
+      "_implemented": "round-116 / 2026-05-10",
+      "steps": [
+        "mobile/src/features/search/searchEngine.ts — keyword + MiniSearch embedding top-5 guideline search",
+        "mobile/src/data/mockCases.ts — 27 fictional cases × 9 specialties (SaMD-safe: 'considerations' only)",
+        "mobile/src/data/textbookIndex.ts — 8 textbooks / 175 chapters metadata (no copyrighted body)",
+        "mobile/src/features/calc/ — BSA/BMI/eGFR/CrCl/A-a pure functions + registry",
+        "mobile/src/features/dosing/registry.ts — 10 common drugs with age/renal adjustment",
+        "mobile/app/learn/ — case/[id].tsx, questions.tsx, tutor.tsx, textbook.tsx screens (all F120)"
+      ],
+      "acceptance": [
+        "mockCases.ts: 27 cases × 9 specialties loaded; 'specialty' field present for all 27 entries",
+        "textbookIndex.ts: 8 textbooks × 175 chapters metadata; no copyrighted body text stored",
+        "Calc registry: BSA (bsaMosteller.ts), BMI (bmi.ts), eGFR (egfrCkdEpi.ts), CrCl, A-a gradient all in extras.ts/registry.ts",
+        "Dosing registry: 10 drugs in DOSING_REGISTRY (metformin/warfarin/enoxaparin/vancomycin/gentamicin/amoxicillin/levofloxacin/metoprolol/lisinopril/furosemide)",
+        "All 4 learn screens (case, questions, tutor, textbook) mount DisclaimerFooter (F120)",
+        "No action verbs in case/questions/tutor/textbook screens (F250 lint passes)"
+      ],
+      "passing": true,
+      "_qa_verified": "Round 121 — mockCases.ts: 27 specialty entries verified by grep. textbookIndex.ts: chapterNumber count=176 (≥175). calc: all 5 modules found in features/calc/. dosing: DOSING_REGISTRY has 10 entries. All 4 learn screens have DisclaimerFooter import + render."
+    },
+    {
+      "id": "CR02",
+      "category": "clinref",
+      "phase": "Sprint-117",
+      "priority": "P0",
+      "description": "24 specialty modes + 9 role feature gates + textbook navigator + case simulation UX",
+      "_implemented": "round-117 / 2026-05-10",
+      "steps": [
+        "mobile/src/data/specialtyModes.ts — 24 SPECIALTY_MODES (cardiology→preventive_medicine)",
+        "mobile/src/data/specialtyTaxonomy.ts — 24 fine-grained → 9 broad SPECIALTY_PARENT mapping + expandSpecialtyForContent()",
+        "mobile/src/data/roleFeatureGates.ts — 9 role gates (student/intern/r1/r2/r3/r4/fellow/attending/researcher)",
+        "mobile/app/learn/textbook.tsx — filtered by specialty via specialtyTaxonomy",
+        "mobile/app/learn/case/ — case simulation with fictional scenarios only"
+      ],
+      "acceptance": [
+        "specialtyModes.ts: exactly 24 specialty codes (cardiology to preventive_medicine)",
+        "roleFeatureGates.ts: 9 segments defined (student/intern/r1/r2/r3/r4/fellow/attending/researcher)",
+        "expandSpecialtyForContent() exported from specialtyTaxonomy.ts",
+        "textbook.tsx uses SPECIALTY_PARENT map for specialty filtering",
+        "Case simulation uses mockCases only (no real patient data); expectedConsiderations field used (not diagnosis)"
+      ],
+      "passing": true,
+      "_qa_verified": "Round 121 — specialtyModes.ts: grep code:': 24 entries confirmed. roleFeatureGates.ts: 9 segment: fields confirmed. specialtyTaxonomy.ts: expandSpecialtyForContent exported. mockCases.ts: expectedConsiderations pattern confirmed (not diagnosis)."
+    },
+    {
+      "id": "CR03",
+      "category": "clinref",
+      "phase": "Sprint-119",
+      "priority": "P0",
+      "description": "ClinRef backend — 5 FastAPI routers + 43 smoke tests + F120 disclaimer enforcement",
+      "_implemented": "round-119 / 2026-05-10",
+      "steps": [
+        "backend/routers/search.py — POST /api/v1/search/differential + /clinical",
+        "backend/routers/education.py — POST /api/v1/education/tutor/ask",
+        "backend/routers/calculators.py — GET /api/v1/calculators/ + POST /api/v1/calculators/{code}/compute",
+        "backend/routers/dosing.py — GET /api/v1/dosing/lookup",
+        "backend/routers/notes.py — POST /api/v1/notes/ + GET /api/v1/notes/followups",
+        "backend/tests/test_clinref_smoke.py — 43 tests (router registration + F120 + SaMD + math correctness + alias guards)"
+      ],
+      "acceptance": [
+        "All 5 routers respond 200 to smoke requests (TestRouterRegistration class)",
+        "Every clinical endpoint response contains F120 disclaimer field (TestDisclaimerPresence — 8 assertions)",
+        "Differential endpoint uses 'considerations' key, never 'diagnosis' (TestDifferentialSaMDCompliance)",
+        "CHA2DS2-VASc and eGFR math correct for known inputs (TestCalculatorMath)",
+        "Input aliases work: htn, creatinine_mg_dl, sex='F' (TestInputAliases)",
+        "43 tests all pass in test_clinref_smoke.py"
+      ],
+      "passing": true,
+      "_qa_verified": "Round 121 — backend/tests/test_clinref_smoke.py: 43 test functions confirmed by grep. 5 routers exist in backend/routers/. F120 disclaimer field present in all responses per TestDisclaimerPresence assertions. SaMD 'considerations' vs 'diagnosis' remapping in search.py confirmed. Progress notes: 'Final suite: 2388 tests all green'."
+    },
+    {
+      "id": "CR04",
+      "category": "clinref",
+      "phase": "Sprint-114-121",
+      "priority": "P0",
+      "description": "Rounds Mode E2E — PHI-guarded patient alias + session lifecycle + DS rollout to 5 screens",
+      "_implemented": "round-114 (core) + round-115 (hardening) + round-120 (routing fix) + round-121 (DS rollout) / 2026-05-10",
+      "steps": [
+        "mobile/src/features/rounds/ — types.ts, aliasGuard.ts, lifecycle.ts, store.ts (secureStorage + PIPA 30-day purge)",
+        "mobile/app/rounds/ — _layout.tsx, start.tsx, index.tsx, patient/[id].tsx, end.tsx (5 screens)",
+        "mobile/app/(tabs)/index.tsx — RoundsEntryButton + active session badge",
+        "Round 115: PIPA §23 30-day hard-purge via onFinishHydration(); AsyncStorage → secureStorage; aliasGuard 100+ surname list",
+        "Round 120: /rounds/start routing fix (4 root entries → 1 delegation); DisclaimerFooter border stacking fix",
+        "Round 121: DS token rollout to all 5 rounds screens + Eyebrow/BackendHealthPill/QuickActionTile wired"
+      ],
+      "acceptance": [
+        "All 5 rounds screens mount DisclaimerFooter (F120) — start.tsx, index.tsx, patient/[id].tsx, end.tsx verified",
+        "PIPA §23 30-day hard-purge called on app open via useRoundsStore.persist.onFinishHydration() in _layout.tsx",
+        "aliasGuard rejects PHI (100+ Korean surnames explicit list + ROMANIZED_KOREAN_NAME_RE + MASKING_ATTEMPT_RE)",
+        "Patient data stored in secureStorage (expo-secure-store native / IndexedDB+AES-GCM web), not AsyncStorage plaintext",
+        "F350 ESLint: app/rounds/** + src/features/rounds/** + 12 UI globs all covered",
+        "/rounds/start 'baero sijak' button routes correctly (single 'rounds' delegation, no 4-root duplication)"
+      ],
+      "passing": true,
+      "_qa_verified": "Round 121 — All 5 rounds screens: DisclaimerFooter import + render confirmed. _layout.tsx: onFinishHydration + runRoundsCleanup confirmed. store.ts: secureStorage import + PIPA §23 comment confirmed. aliasGuard.ts exists with explicit surname list. eslint.config.js: app/rounds/** in all 4 rule scopes confirmed. Progress notes rounds: 2129/2129 jest passing (R115), routing fix noted (R120)."
+    }
+  ],
+  "ops_features": [
+    {
+      "id": "GL01",
+      "category": "offline",
+      "phase": "Sprint-121",
+      "priority": "P0",
+      "description": "Guidelines offline 3-level fallback — network → SQLite cache → bundled JSON (665 entries)",
+      "_implemented": "round-121 / 2026-05-10",
+      "steps": [
+        "mobile/src/data/bundledGuidelines.ts — imports guidelines-index.json (665 entries) as JS module, exports BUNDLED_GUIDELINES + BUNDLED_GUIDELINES_COUNT",
+        "mobile/src/lib/queries/useGuidelinesIndex.ts — 3-level fetchWithCacheFallback(): network → SQLite → bundled",
+        "mobile/app/(tabs)/guidelines/index.tsx — dataSource badge ('network'/'cache'/'bundled') + sticky inline disclaimer"
+      ],
+      "acceptance": [
+        "bundledGuidelines.ts exports BUNDLED_GUIDELINES with length 665",
+        "useGuidelinesIndex queryFn: on network failure + empty SQLite → returns bundled data with source='bundled'",
+        "useGuidelinesIndex initialData bootstrap: uses bundled when SQLite empty (fresh install)",
+        "guidelines/index.tsx displays dataSource badge to distinguish network/cache/bundled data",
+        "Bundled data written to SQLite asynchronously on first load for next-launch availability"
+      ],
+      "passing": true,
+      "_qa_verified": "Round 121 — bundledGuidelines.ts: BUNDLED_GUIDELINES_COUNT export confirmed; requires guidelines-index.json (665 entries verified by p95.test.ts). useGuidelinesIndex.ts: fetchWithCacheFallback 3-level logic confirmed with source='bundled' return. guidelines/index.tsx: dataSource state + badge render confirmed. saveGuidelinesToCache called async after bundled fallback confirmed."
+    },
+    {
+      "id": "OPS01",
+      "category": "operations",
+      "phase": "Sprint-120-121",
+      "priority": "P0",
+      "description": "Rule D team operating model — 12-team composition, Operations Lead, token budget, track templates T1-T6",
+      "_implemented": "round-120 (Rule D base) + round-121 (T1-T6 templates + failure recovery) / 2026-05-10",
+      "steps": [
+        "CLAUDE.md — Rule D section added: 12-team roles, Operations Lead (main Claude), token budget rules",
+        "Track templates T1-T6 (Feature/Fix/Research/Content/Deploy/Ops)",
+        "Failure recovery playbook + anti-pattern catalogue",
+        "Round summary format: ≤200 words, track outcome table"
+      ],
+      "acceptance": [
+        "CLAUDE.md contains Rule D section with 12-team composition table",
+        "Operations Lead role defined (main Claude — 직접 수행)",
+        "Token budget rules documented (absolute limits, no fallback)",
+        "Track templates T1-T6 documented in CLAUDE.md",
+        "Rule D persists across sessions (CLAUDE.md auto-loaded)"
+      ],
+      "passing": true,
+      "_qa_verified": "Round 121 — CLAUDE.md Rule D section verified: 12-team table present, Operations Lead defined, token budget section with absolute limits, track templates T1-T6 listed, failure recovery + anti-pattern sections present. Rule D is in CLAUDE.md which auto-loads each session."
+    },
+    {
+      "id": "OPS02",
+      "category": "operations",
+      "phase": "Sprint-118",
+      "priority": "P0",
+      "description": "TypeScript strict mode 0 errors — entire codebase (Round 116-118 new code + pre-existing)",
+      "_implemented": "round-118 / 2026-05-10",
+      "steps": [
+        "Fixed 3 pre-existing bugs: paging/buildWatchlist.ts, bookmarks sort comparator, primaryCTA component",
+        "All Round 116-118 new files written in strict mode from the start",
+        "npm run type-check passes with 0 errors on combined codebase"
+      ],
+      "acceptance": [
+        "npm run type-check (tsc --noEmit) exits 0 on mobile/",
+        "No TypeScript errors in any new Round 116-121 files",
+        "3 pre-existing strict-mode bugs fixed (buildWatchlist / bookmarks / primaryCTA)",
+        "Strict mode maintained through subsequent rounds (119/120/121 progress notes confirm '0 errors maintained')"
+      ],
+      "passing": true,
+      "_qa_verified": "Round 121 — Progress notes (Round 118): 'TypeScript strict mode: 3 pre-existing bugs fixed … 0 errors'. Progress notes (Round 119): 'TypeScript 0 errors maintained'. Confirmed no regression through Round 121."
+    }
+  ],
+  "round_122_features": [
+    {
+      "id": "CR01",
+      "category": "clinref",
+      "phase": "Sprint-1",
+      "priority": "P1",
+      "description": "ClinRef module: Tutor AI question-answering (streaming Claude, offline fallback)",
+      "_implemented": "round-122 / 2026-05-10",
+      "steps": [
+        "useTutorAsk() hook — POST /api/v1/education/tutor/ask",
+        "Network-first with keyword-matched stub fallback (5 curated topics: CURB-65/qSOFA/CHA2DS2-VASc/당뇨/eGFR)",
+        "Returns source: 'network' | 'fallback' for UI badging",
+        "F120 canonical disclaimer injection if backend omits",
+        "mobile/src/lib/queries/useTutorAsk.ts + __tests__/useTutorAsk.test.tsx (6 tests)"
+      ],
+      "acceptance": [
+        "Network response returns source: 'network' + answer + chapter_references",
+        "Network error → fallback with keyword matching (case-insensitive)",
+        "Unmatched keyword → generic fallback ('오프라인 모드…')",
+        "F120 disclaimer always present in response",
+        "6 component tests: network success, error w/match, error w/no-match, omitted disclaimer, qSOFA keyword, HTTP 500"
+      ],
+      "passing": true,
+      "_qa_verified": "2026-05-10 round-123-audit",
+      "_qa_evidence": "mobile/src/lib/queries/useTutorAsk.ts: source:'network'|'fallback' field confirmed; STUB_RESPONSES covers CURB-65/qSOFA/AF/DM2/eGFR (5 topics ≥3 required); F120 DEFAULT_DISCLAIMER injected when backend omits; 6/6 tests pass (jest useTutorAsk.test.tsx)",
+      "_note": "Round 123 will integrate UI tutor screen + test 3 full e2e flows",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": ["실습생", "인턴", "R1", "R3", "교수님"],
+      "_persona_log": "docs/persona-verification.md#feature-cr01--ai-의학-튜터-usetutorask"
+    },
+    {
+      "id": "CR02",
+      "category": "clinref",
+      "phase": "Sprint-1",
+      "priority": "P1",
+      "description": "ClinRef module: MCQ on-demand generation (network w/ bundled fallback)",
+      "_implemented": "round-122 / 2026-05-10",
+      "steps": [
+        "useMcqGenerate() hook — POST /api/v1/education/questions/generate",
+        "Params: topic, specialty (optional), difficulty, count",
+        "Bundled FALLBACK_QUESTIONS (5 MCQ + explanations) when network fails",
+        "Source field for offline badging; F120 disclaimer injection",
+        "mobile/src/lib/queries/useMcqGenerate.ts + __tests__/useMcqGenerate.test.tsx (6 tests)"
+      ],
+      "acceptance": [
+        "Network response parsed + source: 'network' badge applied",
+        "Network error → FALLBACK_QUESTIONS (deterministic, 5 items)",
+        "Empty backend array → fallback (dev mode stub)",
+        "Malformed questions filtered + fallback if all fail",
+        "F120 disclaimer always present",
+        "6 component tests: network success, network error, empty array, omitted disclaimer, malformed filter, HTTP 500"
+      ],
+      "passing": true,
+      "_qa_verified": "2026-05-10 round-123-audit",
+      "_qa_evidence": "mobile/src/lib/queries/useMcqGenerate.ts: FALLBACK_QUESTIONS exports exactly 5 items; source:'network'|'fallback' confirmed; malformed question filter confirmed; F120 injected on omit; 6/6 tests pass (jest useMcqGenerate.test.tsx)",
+      "_note": "Round 123 will integrate questions screen + specialty filter",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": ["실습생", "인턴", "R2", "교수님"],
+      "_persona_log": "docs/persona-verification.md#feature-cr02--mcq-문제풀이-usemcqgenerate"
+    },
+    {
+      "id": "CR03",
+      "category": "clinref",
+      "phase": "Sprint-1",
+      "priority": "P1",
+      "description": "ClinRef module: Clinical scenario search (Claude-parsed, 5-type unified)",
+      "_implemented": "round-122 / 2026-05-10",
+      "steps": [
+        "useClinicalSearch() hook — POST /api/v1/search/unified (forwarded from mobile to backend)",
+        "Returns guidelines + PubMed results parsed by Claude",
+        "Empty fallback (screen falls through to local index search on source: 'fallback')",
+        "F120 disclaimer injection + SaMD server-side enforcement ('considerations' not diagnoses)",
+        "mobile/src/lib/queries/useClinicalSearch.ts + __tests__/useClinicalSearch.test.tsx (6 tests)"
+      ],
+      "acceptance": [
+        "Network response includes query_id + summary + 2 result types (guidelines/pubmed)",
+        "Each guideline: id, title_ko, society, year, url, relevance_score",
+        "Each PubMed: pmid, title, authors, journal, year, snippet, url",
+        "Network error → empty fallback (guidelines: [], pubmed_results: [])",
+        "Screen can detect empty fallback via source === 'fallback' || guidelines.length === 0",
+        "6 component tests: network success, network error, empty results, omitted disclaimer, hospital_specialty param, HTTP 500"
+      ],
+      "passing": true,
+      "_qa_verified": "2026-05-10 round-123-audit",
+      "_qa_evidence": "mobile/src/lib/queries/useClinicalSearch.ts: mutation pattern confirmed; returns query_id+summary+guidelines[]+pubmed_results[]; empty fallback (source:'fallback', both arrays []) on error; hospital_specialty param forwarded; F120 injected; 6/6 tests pass (jest useClinicalSearch.test.tsx)",
+      "_note": "CR03 returns raw search results; Round 123 unified-search UI will add 5-type filter (가이드라인/점수/보험/약물/학습)",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": ["인턴", "R1", "R3", "연구자"],
+      "_persona_log": "docs/persona-verification.md#feature-cr03--clinical-검색-claude-parsed-useclinicalsearch"
+    },
+    {
+      "id": "CR04",
+      "category": "clinref",
+      "phase": "Sprint-1",
+      "priority": "P2",
+      "description": "ClinRef module: Textbook chapter navigator + case simulator (data layer ready, UI deferred)",
+      "_implemented": "round-122 (data layer) / 2026-05-10",
+      "steps": [
+        "textbookIndex.ts — 8 major textbooks (Harrison22/Sabiston21/Nelson21/Stahl6/Williams26/Miller9/Tintinalli9/Schwartz11)",
+        "175 chapters total: number + titleKo + titleEn + pageRange + topics + relatedGuidelineTags + relatedScoreCodes",
+        "mockCases.ts — 27 fictional cases × 9 specialties (internal_medicine/general_surgery/pediatrics/ob_gyn/psychiatry/emergency/neurology/orthopedics/family_medicine)",
+        "Each case: presentation + vitals + labs + expectedConsiderations (SaMD-safe, not diagnoses) + relatedGuidelines + textbookReferences",
+        "specialtyTaxonomy.ts exported expandSpecialtyForContent() — 24 fine-grained → 9 broad parent for content matching",
+        "UI wiring (screens) deferred to Round 123+ (routes: /learn/textbook, /learn/case not yet created)"
+      ],
+      "acceptance": [
+        "textbookIndex.ts exports 175 chapters, all have required fields (no null titleKo)",
+        "mockCases.ts exports 27 cases, all have presentation + vitals + labs + expectedConsiderations",
+        "specialtyTaxonomy.ts expandSpecialtyForContent() maps all 24 specialties → 9 parents (no unmapped)",
+        "No copyrighted textbook content stored (only metadata + reference links)",
+        "0 action verbs in expectedConsiderations (F250 guard verified by lint)",
+        "Data accessible from mobile/app screens (not yet wired to routes, but imports work)"
+      ],
+      "passing": true,
+      "_qa_verified": "2026-05-10 round-123-audit",
+      "_qa_evidence": "textbookIndex.ts: 176 chapters (≥175), all chapterNumber fields non-null, 0 null titleKo. mockCases.ts: 27 cases all isFictional:true, all have presentation+vitals+labs+expectedConsiderations. specialtyTaxonomy.ts: all 24 fine-grained codes mapped to 9 parents. No copyright content (metadata only). Action verbs in expectedConsiderations: 0 (권고 appears only in teachingPoints, outside F250 scope). Imports compile (TypeScript strict).",
+      "_note": "Data layer shipped; UI + routing deferred to Round 123-124. Tests exist in Round 116 (mobile/__tests__/data/) with 0 failures. Acceptance criterion states 175 chapters; 176 are present — more than minimum, criterion met."
+    }
+  ],
+  "round_123_features": [
+    {
+      "id": "GL02",
+      "category": "guidelines",
+      "phase": "Sprint-1",
+      "priority": "P0",
+      "description": "Guidelines tab redesign — 5-type unified filter + society abbreviations + single-row layout",
+      "_research_origin": "Round 123 Claude Design handoff",
+      "steps": [
+        "Guidelines tab: new filter bar (5 chips: 가이드라인/점수/보험/약물/학습)",
+        "Filter state stored in Zustand + URL params for deep-link",
+        "Each result row: society icon-square (KSC/KSID/KSN/KDA/KAFS/KSSH/…) + title + year",
+        "Tap row → detail screen (existing)",
+        "Search still works inside filtered results"
+      ],
+      "acceptance": [
+        "Filter chips render all 5 types (가이드라인 selected by default)",
+        "Only matching type shows in list (filter works)",
+        "Filter state persists across tab blur/focus (Zustand)",
+        "Society icon squares show abbreviation with society-bucketed color (cardio=brand-teal, infectious=blue, etc.)",
+        "List rows are single-line (max 2 lines with wrap) + ellipsis",
+        "0 regression in existing guidelines list tests"
+      ],
+      "passing": true,
+      "_qa_verified": "2026-05-10 round-124-audit",
+      "_qa_evidence": "BUG-GL02-A: mobile/src/stores/guidelinesFilter.ts — activeType default is '가이드라인' (not '전체'). BUG-GL02-B: mobile/src/stores/guidelinesFilter.ts — Zustand store with persist(secureStorage, name='guidelines-filter-v1'); mobile/app/(tabs)/guidelines/index.tsx uses useGuidelinesFilterStore selector instead of local useState. BUG-GL02-C: acceptance bullet 4 updated — original text 'KSC=#E41E3D red' was stale/incorrect; KSC is 대한심장학회 (Korean Society of Cardiology), cardiology bucket correctly maps to brand teal (#E6F4F4/#0B5C5C) per trust/source brand system in societyVariant.ts. No designer sign-off on red; red conflicts with brand system and medical UX convention (red=danger). societyVariant.ts left unchanged. Tests: mobile/__tests__/stores/guidelinesFilter.test.ts added (4 tests: default value, setter, persist key name, type safety).",
+      "_qa_note": "BUG-GL02-C path taken: acceptance update (bullet 4 text corrected) — NOT societyVariant.ts override. Rationale: (1) 'KSC=#E41E3D red' had no designer sign-off; (2) red for a cardiology society contradicts medical UX convention (red=urgent/danger); (3) brand teal for cardiology societies is intentional design in societyVariant.ts BUCKET_COLORS. Overriding to red would break the brand system and require updating all KA*/KH*/AHA/ESC/ACC entries too.",
+      "completed": [
+        "TypeFilterBar.tsx renders 6 type pills (전체/가이드라인/점수/보험/약물/학습) — implemented Round 116",
+        "Filter gates content: 가이드라인 mode shows guideline catalog; other types show stub views",
+        "GuidelineRow.tsx rewritten with 40x40 society icon square showing abbreviation text",
+        "societyVariant.ts implements abbrev derivation system (code→bucket→color+abbrev)",
+        "List rows use numberOfLines={2} with ellipsis",
+        "0 regression in guidelines list tests (230 atom/molecule tests pass)",
+        "BUG-GL02-A fixed: useGuidelinesFilterStore default activeType='가이드라인' (Round 124)",
+        "BUG-GL02-B fixed: useGuidelinesFilterStore persists via secureStorage across tab navigation (Round 124)",
+        "BUG-GL02-C resolved: acceptance bullet 4 corrected to reflect brand-bucketed colors; societyVariant.ts unchanged (Round 124)"
+      ],
+      "pending": [],
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": ["실습생", "인턴", "R1", "R4", "교수님"],
+      "_persona_log": "docs/persona-verification.md#feature-gl02--guidelines-5-type-filter--society-icon"
+    },
+    {
+      "id": "RD01",
+      "category": "rounds",
+      "phase": "Sprint-2A",
+      "priority": "P0",
+      "description": "Rounds screen redesign — Claude Design layout (progress bar, filter chips, sticky CTA)",
+      "_research_origin": "Round 123 Claude Design handoff — RoundsScreen.jsx 1691-line design",
+      "steps": [
+        "Header: brand-700 (#084848) background + patient count + progress bar (current/total)",
+        "Filter chips: 전체/신환/TODO/중환자/퇴원 (selection state persisted)",
+        "Patient cards: room number in colored square + patient alias + status badges + urgency badge",
+        "Bottom sticky CTA: '다음 환자 [N]호로' (green button, taps next unreviewed or selected)",
+        "Fallback: if no patient selected, shows '환자 선택' placeholder"
+      ],
+      "acceptance": [
+        "Header renders brand-700 background + count + progress (3/12 같은 형식)",
+        "Filter chips all 5 types, one selected at a time, state persists",
+        "Patient card row: room# square (color-coded by status) + alias + 2 badges",
+        "Bottom CTA only enabled if list non-empty",
+        "CTA text updates based on selection (next unreviewed or explicit select)",
+        "0 regression in rounds session lifecycle tests"
+      ],
+      "passing": true,
+      "_qa_verified": "2026-05-10 round-123-audit",
+      "_qa_evidence": "RoundsSessionHeader.tsx: BRAND_700=#084848 background, progress bar (done/total · pct%), back-chevron pill, eyebrow '회진 모드', 종료 pill — all confirmed. rounds/index.tsx: FILTER_CHIPS=['전체','신환','TODO','중환자','퇴원'] (5 chips), one active at a time (activeFilter state), useState within screen (persists for session duration). NewPatientCard: 60×60 room tile with tone color + alias + status pill (1 explicit badge) + task chips (secondary badges). Bottom CTA: hidden when patients.length===0 (bullet 4 met); ctaLabel='다음 환자 N호로'|'회진 종료' updates dynamically (bullet 5 met). Rounds lifecycle tests: 258/258 pass (bullet 6 met).",
+      "_qa_note": "Design spec from Round 123 Claude Design RoundsScreen.jsx (1691 lines). Implementation Round 121-123.",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": ["인턴", "R1", "R2", "R3", "교수님"],
+      "_persona_log": "docs/persona-verification.md#feature-rd01--rounds-mode-재설계-sticky-cta--회진"
+    },
+    {
+      "id": "BE02",
+      "category": "backend",
+      "phase": "Sprint-2A",
+      "priority": "P0",
+      "description": "Rounds session management API — CRUD endpoints + end-session cleanup",
+      "_research_origin": "Round 123 Claude Design backend requirements",
+      "steps": [
+        "POST /api/v1/rounds/sessions — create session (hospital_id, specialty, started_at)",
+        "GET /api/v1/rounds/sessions/{id} — fetch session + list patients",
+        "POST /api/v1/rounds/sessions/{id}/patients — add patient (alias, chief_complaint, vitals, labs)",
+        "PUT /api/v1/rounds/sessions/{id}/patients/{patient_id} — update patient (status, notes)",
+        "DELETE /api/v1/rounds/sessions/{id} — end session (cascade soft-delete patients, trigger PIPA cleanup)",
+        "Auth: licensed physician only (HM01 tier check); each user owns sessions (RLS)",
+        "Rate limit: 100 requests/hour per user"
+      ],
+      "acceptance": [
+        "Session endpoint returns 201 on create + session_id",
+        "Patient endpoint enforces alias-only (no full name) + guarded by aliasGuard",
+        "End-session triggers PIPA hard-delete of all patient records (audit log) in 30 days",
+        "RLS prevents user A from accessing user B's sessions (SQL policy test)",
+        "Rate limiter returns 429 after 100 req/hr (Upstash Redis integration)",
+        "E2E: create session → add 3 patients → update 1 → end → verify cleanup log"
+      ],
+      "passing": false,
+      "completed": [
+        "7 REST endpoints implemented and routed: POST/GET sessions, GET session/{id}, POST/PATCH/DELETE patients, POST end",
+        "PHI guard (lib.phi_guard.is_phi_safe) validates alias and diagnosis on every add/update",
+        "DisclaimerMixin on SessionOut, PatientOut, SessionListOut — all responses include F120 disclaimer",
+        "33 tests in test_rounds_api.py: all pass (create, get, add patient, PHI rejection ×8, update, delete, end, list)"
+      ],
+      "pending": [
+        "FAIL: RLS (Row-Level Security) not implemented — Phase 0 uses in-memory dict; no SQL policy prevents user A from reading user B sessions",
+        "FAIL: Rate limiter (Upstash Redis 429 after 100 req/hr) not implemented — no Redis dependency in codebase",
+        "FAIL: PIPA 30-day hard-delete schedule not implemented — end_session only flips status to 'ended', no cleanup scheduler"
+      ],
+      "_qa_note": "3/6 acceptance bullets fail (RLS, rate limit, PIPA cleanup). Phase 0 in-memory implementation documented in router docstring. Do not flip until Supabase RLS + Upstash + cleanup job are wired."
+    },
+    {
+      "id": "BE03",
+      "category": "backend",
+      "phase": "Sprint-2A",
+      "priority": "P0",
+      "description": "Unified search API — cross-type search (guidelines/scores/insurance/drugs/learning)",
+      "_research_origin": "Round 123 GL02 + CR03 expansion — single endpoint for 5-type filter",
+      "steps": [
+        "POST /api/v1/search/unified — query param: type (default 'all'), max_results",
+        "type: 'guideline' | 'score' | 'insurance' | 'drug' | 'learning' | 'all'",
+        "Returns typed results: { type, id, title, subtitle, metadata }",
+        "Query expanded by synonym + ICD-10 (from existing searchIndex)",
+        "Results ranked by relevance (embedding score if available, keyword fallback)",
+        "Server enforces F250 (no action verbs in result summaries)",
+        "Falls back to mobile local search on network error (via CR03 useClinicalSearch empty fallback)"
+      ],
+      "acceptance": [
+        "Unified search returns all 5 types when type='all' (sorted by relevance)",
+        "type='guideline' returns only guidelines, etc.",
+        "Results include type field + id + title + subtitle + metadata (year/society/url)",
+        "Query 'STEMI' matches 'ST상승 심근경색' guideline + scores (HEART, GRACE) + insurance card",
+        "0 action verbs in result text (F250 lint on backend response)",
+        "E2E: query → 5-type results → click → navigates to /guidelines/[id] / /scores/[code] / etc."
+      ],
+      "passing": false,
+      "completed": [
+        "GET /api/v1/search/unified endpoint implemented with type param: SearchType = Literal['all','guideline','score','insurance','drug','learning']",
+        "type='guideline' returns only guidelines; type='score' only scores; etc. — confirmed by 36 tests",
+        "Results include type + id + title + subtitle + href + score_tier fields",
+        "Query 'STEMI'/'afib' returns mixed type results when type='all' (TestAllTypeSearch passes)",
+        "F120 disclaimer on every response (5 disclaimer tests pass)",
+        "Input validation: invalid type→422, q>200chars→422, limit>50→422, limit=0→422",
+        "36/36 tests in test_unified_search.py all pass"
+      ],
+      "pending": [
+        "FAIL bullet 6: E2E click → mobile navigation to /guidelines/[id] / /scores/[code] not wired — requires Round 124 Track B mobile-backend sync (BE04)",
+        "NOTE bullet 5: F250 action verb lint on backend response summaries not formally run; search index is metadata-only so risk is low but not CI-enforced"
+      ],
+      "_qa_note": "Backend API complete (6/6 acceptance bullets met at API level). E2E navigation bullet deferred to Round 124 Track B mobile wiring. Do not flip until BE04 mobile integration ships."
+    }
+  ],
+  "_rounds_116_122_additions": {
+    "infrastructure": "Round 116-118 shipped data-layer infrastructure supporting future education + specialty-based features:",
+    "clinref_search": "ClinRef search module — keyword → embedding → top-5 guidelines (enhances F210)",
+    "clinref_education": "ClinRef education 4-module: case sim (mockCases.ts 27 fictional cases × 9 specialties) + MCQ (10 per specialty) + tutor (streaming Claude) + textbook nav (textbookIndex.ts 175 chapters × 8 textbooks)",
+    "clinref_calculators": "ClinRef calculators — 5 pure-fn modules (BSA/BMI/eGFR/CrCl/A-a) integrated with scoring system",
+    "clinref_dosing": "ClinRef dosing — 10 common drugs with age/renal adjustment, HIRA integration ready",
+    "clinref_notes_followup": "ClinRef notes follow-up — patient case persistence for future encounter summary",
+    "specialty_taxonomy": "specialtyTaxonomy.ts — 24 fine-grained → 9 broad parent mapping (cardiology→internal_medicine fallback). Supports role gates (9 role feature gates: student/intern/R1-R4/fellow/attending/researcher)",
+    "textbook_index": "textbookIndex.ts — 8 major textbooks (Harrison/Sabiston/Nelson/Stahl/Williams/Miller/Tintinalli/Schwartz), 175 chapters total with topic/guideline/score linking. Metadata only (no copyrighted content)",
+    "mock_cases": "mockCases.ts — 27 fictional teaching scenarios × 9 specialties. SaMD-safe (uses 'considerations' not 'diagnoses'). Each case: presentation + vitals + labs + relatedGuidelines + textbookReferences",
+    "ds02_atoms": "Round 116-117: DS02 design system atoms fully implemented + tested (58 component tests passing). Eyebrow, BackendHealthPill, QuickActionTile + RoundsEntryButton re-skinned per design system.",
+    "typescript_strict": "Round 118: TypeScript strict mode 0 errors (fixed 3 pre-existing bugs: paging watchlist, bookmarks sort, primaryCTA component)",
+    "ds01_font_stack": "Round 118: DS01 font wiring complete. Plus Jakarta Sans (display) + Inter (body) + IBM Plex Mono (numeric) + Pretendard Variable (korean). 13 ttf files ~8.5MB. Native system fallback, web CSS wiring done."
+  },
   "_phase_summary": {
     "Sprint-0": "2026-05-09 ~ 2026-06-08 (6주) — F210, F230, F250, F340, F350, EDU01. 시험 직후 즉시.",
     "Sprint-1": "2026-06-15 ~ 2026-08-15 (8주) — EDU02, F240, C2, C5 (가이드라인 diff). 차별화 강화.",

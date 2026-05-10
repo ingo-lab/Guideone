@@ -1,4 +1,5 @@
 import { Link, useRouter } from 'expo-router';
+import { Fonts } from '@/constants/theme';
 import {
   Activity,
   Bell,
@@ -27,6 +28,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { GUIDELINE_UPDATES } from '@/data/guidelineUpdates';
 import type { DepartmentCode } from '@/data/departmentPresets';
+import { isFeatureEnabled, getDefaultTab } from '@/data/roleFeatureGates';
+import { getSpecialtyMode } from '@/data/specialtyModes';
 import { t } from '@/i18n/strings';
 import { API_URL } from '@/lib/api';
 import { useBackendHealth } from '@/lib/useBackendHealth';
@@ -160,7 +163,9 @@ export default function HomeScreen() {
   const health = useBackendHealth();
   const unreadUpdates = useNotificationsStore((s) => s.unreadCount(GUIDELINE_UPDATES));
   const segment = useAuthStore((s) => s.user?.segment);
+  const specialty = useAuthStore((s) => s.user?.specialty);
   const department = useAuthStore((s) => s.user?.department);
+  const displayName = useAuthStore((s) => s.user?.displayName ?? 'Darren');
   const lang = useSettingsStore((s) => s.lang);
   const departmentPreset = useDepartmentPreset();
   // HM03 + KR01: Quick-actions grid. With the BigPrimaryCTA taking the #1
@@ -190,8 +195,24 @@ export default function HomeScreen() {
   const hasAcked = useDailyCurationStore((s) => s.hasAcked);
   const todayKey = formatDateKey(new Date());
   const curationAckedToday = hasAcked(todayKey);
+
+  // Role-feature gate — replaces hardcoded segment checks.
+  // getDefaultTab result is currently informational; expo-router handles actual
+  // initial tab routing via the _layout. Store it so the import is not unused.
+  void (segment ? getDefaultTab(segment) : 'home');
   const showDailyCuration =
-    !curationAckedToday && (segment === 'student' || segment === 'intern');
+    !curationAckedToday &&
+    (segment ? isFeatureEnabled(segment, 'srCards') : false);
+  const showOncall = segment ? isFeatureEnabled(segment, 'oncall') : false;
+  // Show rounds button for any authenticated segment that has it enabled,
+  // OR for guest/demo users so they can explore the feature.
+  const isDemoMode = process.env.EXPO_PUBLIC_DEMO_MODE === 'true';
+  const showRounds = segment ? isFeatureEnabled(segment, 'rounds') : isDemoMode;
+  const showFollowup = segment ? isFeatureEnabled(segment, 'followupTracker') : false;
+
+  // Specialty-pinned scores — shown in "내 분과에 맞춤" section
+  const specialtyMode = specialty ? getSpecialtyMode(specialty) : undefined;
+  const pinnedScores = specialtyMode?.pinnedScores.slice(0, 3) ?? [];
 
   const { isTablet, isWide, columns } = useResponsive();
   const headingClass = isWide ? 'text-4xl' : isTablet ? 'text-3xl' : 'text-3xl';
@@ -264,8 +285,16 @@ export default function HomeScreen() {
 
           {/* Greeting */}
           <View className="px-5 pt-6 pb-2">
-            <Text className={`text-fg-primary dark:text-fg-d-primary ${headingClass} font-extrabold tracking-tight`}>
-              안녕하세요, Darren님
+            {/*
+             * DS01 smoke-test: heading uses PlusJakartaSans-ExtraBold for Latin
+             * glyphs; Korean characters ("안녕하세요") fall through to
+             * PretendardVariable via the OS font fallback chain.
+             */}
+            <Text
+              className={`text-fg-primary dark:text-fg-d-primary ${headingClass} font-extrabold tracking-tight`}
+              style={{ fontFamily: Fonts.displayExtraBold }}
+            >
+              {t(lang, 'home.greeting.salute').replace('{{name}}', displayName)}
             </Text>
             <Text className="text-fg-secondary dark:text-fg-d-secondary text-base mt-1.5">
               {hello}
@@ -291,7 +320,7 @@ export default function HomeScreen() {
               >
                 <Search size={22} color="#084848" strokeWidth={2.2} />
                 <Text className="text-fg-secondary dark:text-fg-d-secondary text-base ml-3 flex-1 font-medium">
-                  어떤 환자를 보고 계세요?
+                  {t(lang, 'home.search.placeholder')}
                 </Text>
                 <View className="w-px h-4 bg-bg-tertiary dark:bg-bg-d-tertiary mx-3" />
                 <Mic size={20} color="#059669" strokeWidth={2} />
@@ -299,23 +328,26 @@ export default function HomeScreen() {
             </Link>
           </View>
 
-          {/* Rounds Mode entry — single hero CTA (Round 114 / 116) */}
-          <View className="mt-5 px-5" style={{ marginHorizontal: 0, paddingHorizontal: 0 }}>
-            <View className="px-5">
-              <Eyebrow>회진 모드</Eyebrow>
+          {/* Rounds Mode entry — role-gated single hero CTA (Round 114 / 116) */}
+          {/* showFollowup gates the follow-up tracker (future widget placement) */}
+          {showRounds || activeRoundsSession ? (
+            <View className="mt-5 px-5" style={{ marginHorizontal: 0, paddingHorizontal: 0 }}>
+              <View className="px-5">
+                <Eyebrow>{showFollowup ? '회진 · 팔로업' : '회진 모드'}</Eyebrow>
+              </View>
+              <RoundsEntryButton
+                activeSession={activeRoundsSession}
+                onStartNew={() => router.push('/rounds/start' as never)}
+                onResume={(sessionId) =>
+                  router.push({ pathname: '/rounds/index', params: { sessionId } } as never)
+                }
+              />
             </View>
-            <RoundsEntryButton
-              activeSession={activeRoundsSession}
-              onStartNew={() => router.push('/rounds/start' as never)}
-              onResume={(sessionId) =>
-                router.push({ pathname: '/rounds/index', params: { sessionId } } as never)
-              }
-            />
-          </View>
+          ) : null}
 
           {/* Quick actions — 2×2 grid with colored icon tiles */}
           <View className="mt-6 px-5">
-            <Eyebrow>빠른 진입</Eyebrow>
+            <Eyebrow>{t(lang, 'home.section.quick')}</Eyebrow>
             <View
               style={{
                 flexDirection: 'row',
@@ -351,12 +383,12 @@ export default function HomeScreen() {
           <View className="mt-8 px-5">
             <View className="flex-row items-center justify-between mb-3">
               <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase">
-                어제 보던 카드
+                {t(lang, 'home.section.continue')}
               </Text>
               <View className="flex-row items-center gap-2">
                 {/* EN01 — compact streak pill (only when streak > 0) */}
                 {currentStreak > 0 ? <StreakWidget compact /> : null}
-                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs">3분 분량</Text>
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs">{t(lang, 'home.continue.duration')}</Text>
               </View>
             </View>
             <Link href="/(tabs)/cards/card_stemi_initial_tx" asChild>
@@ -406,18 +438,46 @@ export default function HomeScreen() {
             </View>
           ) : null}
 
-          {/* PG02 — 오늘 당직 widget (only when hospital + department configured) */}
-          {department ? (
+          {/* PG02 — 오늘 당직 widget (role-gated + department configured) */}
+          {showOncall && department ? (
             <View className="mt-8 px-5">
-              <View className="flex-row items-baseline justify-between mb-3">
-                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase">
-                  오늘 당직
-                </Text>
-              </View>
+              <Eyebrow>오늘 당직</Eyebrow>
               <OncallWidget
                 department={department as DepartmentCode}
                 compact
               />
+            </View>
+          ) : null}
+
+          {/* Specialty-pinned scores — "내 분과에 맞춤" section */}
+          {specialty && specialtyMode && pinnedScores.length > 0 ? (
+            <View className="mt-8 px-5">
+              <Eyebrow color="#0F7575">{`내 분과에 맞춤 · ${specialtyMode.nameKo}`}</Eyebrow>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  flexWrap: 'wrap',
+                  gap: 10,
+                }}
+              >
+                {pinnedScores.map((code) => {
+                  const { icon, variant } = emojiToTile('🧮');
+                  return (
+                    <View
+                      key={code}
+                      style={{ width: '30%', flexGrow: 1 }}
+                    >
+                      <QuickActionTile
+                        icon={icon}
+                        label={code.toUpperCase().replace(/_/g, ' ')}
+                        sub={specialtyMode.nameKo}
+                        variant={variant}
+                        onPress={() => router.push(`/scores/${code}` as never)}
+                      />
+                    </View>
+                  );
+                })}
+              </View>
             </View>
           ) : null}
 
@@ -432,7 +492,7 @@ export default function HomeScreen() {
                 <View className="flex-row items-center">
                   <Calculator size={14} color="#7A8497" strokeWidth={2} />
                   <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                    임상 계산기
+                    {t(lang, 'home.section.calc')}
                   </Text>
                 </View>
                 <Pressable
@@ -478,11 +538,11 @@ export default function HomeScreen() {
                 <View className="flex-row items-center">
                   <Sparkles size={14} color="#7A8497" strokeWidth={2} />
                   <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                    이번 주 인턴이 많이 본
+                    {t(lang, 'home.section.peer')}
                   </Text>
                 </View>
                 <Pressable className="active:opacity-60">
-                  <Text className="text-accent-600 text-2xs font-bold">더보기</Text>
+                  <Text className="text-accent-600 text-2xs font-bold">{t(lang, 'home.cta.viewAll')}</Text>
                 </Pressable>
               </View>
 
@@ -527,25 +587,44 @@ export default function HomeScreen() {
               <View className="flex-row items-center mb-1">
                 <Activity size={14} color="#ECFDF5" strokeWidth={2.4} />
                 <Text className="text-accent-50 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                  이번 주 GuideOne
+                  {t(lang, 'home.stats.title')}
                 </Text>
               </View>
               <Text className="text-white text-sm mt-1 font-semibold">
-                꾸준히 쓰고 계세요. 다음 주도 가요.
+                {t(lang, 'home.stats.subtitle')}
               </Text>
 
+              {/*
+               * DS01 smoke-test: numeric values use IBMPlexMono-SemiBold with
+               * tabular-nums for digit alignment across all three stats.
+               */}
               <View className="flex-row mt-6">
                 <View className="flex-1">
-                  <Text className="text-white text-3xl font-extrabold tabular-nums">23</Text>
-                  <Text className="text-accent-50 text-2xs mt-1 font-semibold">검색</Text>
+                  <Text
+                    className="text-white text-3xl tabular-nums"
+                    style={{ fontFamily: Fonts.monoSemiBold, fontVariant: ['tabular-nums'] }}
+                  >
+                    23
+                  </Text>
+                  <Text className="text-accent-50 text-2xs mt-1 font-semibold">{t(lang, 'home.stats.searches')}</Text>
                 </View>
                 <View className="flex-1">
-                  <Text className="text-white text-3xl font-extrabold tabular-nums">8</Text>
-                  <Text className="text-accent-50 text-2xs mt-1 font-semibold">즐겨찾기</Text>
+                  <Text
+                    className="text-white text-3xl tabular-nums"
+                    style={{ fontFamily: Fonts.monoSemiBold, fontVariant: ['tabular-nums'] }}
+                  >
+                    8
+                  </Text>
+                  <Text className="text-accent-50 text-2xs mt-1 font-semibold">{t(lang, 'home.stats.bookmarks')}</Text>
                 </View>
                 <View className="flex-1">
-                  <Text className="text-white text-3xl font-extrabold tabular-nums">2</Text>
-                  <Text className="text-accent-50 text-2xs mt-1 font-semibold">점수 계산</Text>
+                  <Text
+                    className="text-white text-3xl tabular-nums"
+                    style={{ fontFamily: Fonts.monoSemiBold, fontVariant: ['tabular-nums'] }}
+                  >
+                    2
+                  </Text>
+                  <Text className="text-accent-50 text-2xs mt-1 font-semibold">{t(lang, 'home.stats.scoresRun')}</Text>
                 </View>
               </View>
             </View>
@@ -560,7 +639,7 @@ export default function HomeScreen() {
       {/* Sticky disclaimer (F120) */}
       <View className="absolute bottom-0 left-0 right-0 bg-white/95 dark:bg-bg-d-secondary/95 border-t border-bg-tertiary dark:border-bg-d-tertiary px-5 pt-2.5 pb-3">
         <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs text-center leading-4">
-          교육·참고용 · 진료 판단은 의료진의 책임입니다
+          {t(lang, 'disclaimer.short')}
         </Text>
       </View>
     </View>

@@ -78,6 +78,26 @@ export interface RoundsSession {
 
 export type RoundsPatientStatus = 'pending' | 'active' | 'done';
 
+/**
+ * Display-level filter status shown on the rounds dashboard filter chip row.
+ * Separate from RoundsPatientStatus (workflow state) — this is a UI classification
+ * set by the clinician per patient (신환 = new admission, etc.).
+ * '전체' is the "all" filter value — never stored on a patient record.
+ */
+export type PatientDisplayStatus = '신환' | 'TODO' | '중환자' | '퇴원';
+
+/**
+ * Tone color palette per PatientDisplayStatus.
+ * violet → 신환, brand-teal → TODO, rose → 중환자, emerald → 퇴원, sky → default
+ */
+export const PATIENT_TONE_COLORS: Record<PatientDisplayStatus | '전체', string> = {
+  '신환':  '#7C3AED',
+  'TODO':  '#0F7575',
+  '중환자': '#E11D48',
+  '퇴원':  '#059669',
+  '전체':  '#0369A1',
+};
+
 export interface RoundsPatient {
   id: string;                       // UUID v4
   sessionId: string;
@@ -87,6 +107,38 @@ export interface RoundsPatient {
   diagnosis: string;
   department?: DepartmentCode;
   status: RoundsPatientStatus;
+  /**
+   * Display classification for the rounds dashboard filter chip row.
+   * Set by the clinician from patient detail screen (Phase 1 scope).
+   * Defaults to 'TODO' on addPatient. Out-of-scope for detail screen UI
+   * in Round 121 — type added now so cards can render correctly.
+   */
+  displayStatus?: PatientDisplayStatus;
+  /**
+   * Optional color override for the room number tile. If absent, derived
+   * from displayStatus via PATIENT_TONE_COLORS.
+   */
+  tone?: string;
+  /**
+   * Short task chips (max 3) shown on the patient card.
+   * If absent, derived from checklist labelKo values at render time.
+   */
+  tasks?: string[];
+  /** Free-text plan note. Supplement to structured checklist (Phase 1). */
+  plan?: string;
+  /**
+   * Vital signs snapshot — entered by the clinician from the patient chart.
+   * All fields optional. Displayed as a 5-column strip in the detail screen.
+   * bp: e.g. "128/76", hr/rr/spo2: numeric, t: numeric (Celsius).
+   * These are informational only — not used for any clinical decision logic.
+   */
+  vitals?: {
+    bp?: string;
+    hr?: number;
+    rr?: number;
+    t?: number;
+    spo2?: number;
+  };
   checklist: CheckListItem[];
   notes: RoundsNote[];
   guidelineLookups: RoundsLookup[];

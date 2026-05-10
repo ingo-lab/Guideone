@@ -1,5 +1,6 @@
 /**
  * Round 114 — Screen 07: 회진 종료 + Summary 화면
+ * Round 116 — POST /sessions/{id}/end to backend when synced (fire-and-forget).
  *
  * Route: /rounds/end (params: sessionId)
  *
@@ -7,6 +8,7 @@
  *   1. SessionSummaryCard — session stats + incomplete items
  *   2. "이어서 마저 하기" → back to patient list
  *   3. "종료 확인" → session status=completed, navigate home (3s undo)
+ *      → background: POST /api/v1/rounds/sessions/{id}/end if synced
  *
  * F120: DisclaimerFooter.
  * F250: No action verbs in button labels.
@@ -18,6 +20,7 @@ import { Animated, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useRoundsStore } from '@/features/rounds/store';
+import { useRoundsEndSession } from '@/lib/queries/useRoundsSync';
 import { useSettingsStore } from '@/stores/settings';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { SessionSummaryCard } from '@/ui/organisms/SessionSummaryCard';
@@ -77,6 +80,10 @@ export default function RoundsEndScreen() {
   const getActiveSession = useRoundsStore((s) => s.getActiveSession);
   const getPatientsForSession = useRoundsStore((s) => s.getPatientsForSession);
   const endSession = useRoundsStore((s) => s.endSession);
+  // Round 116: sync state for backend end-session call
+  const syncMode = useRoundsStore((s) => s.syncMode);
+  const backendSessionId = useRoundsStore((s) => s.backendSessionId);
+  const endSessionMutation = useRoundsEndSession();
 
   const sessionId = params.sessionId ?? getActiveSession()?.id ?? null;
   const session = sessionId ? getSession(sessionId) : null;
@@ -102,7 +109,12 @@ export default function RoundsEndScreen() {
   function handleConfirmEnd() {
     if (!sessionId || confirmed) return;
     setConfirmed(true);
+    // 1. Local end (immediate, synchronous)
     endSession(sessionId);
+    // 2. Background: POST /sessions/{id}/end to backend if synced
+    if (syncMode === 'network-first' && backendSessionId) {
+      void endSessionMutation.mutateAsync({ backendSessionId });
+    }
     setUndoVisible(true);
     setUndoCountdown(3);
 
@@ -154,7 +166,7 @@ export default function RoundsEndScreen() {
           onPress={() => router.replace('/(tabs)' as never)}
           accessibilityRole="button"
           accessibilityLabel="홈으로 이동"
-          className="px-6 py-3 bg-emerald-500 rounded-xl active:bg-emerald-600"
+          className="px-6 py-3 bg-accent-500 rounded-xl active:bg-accent-600"
         >
           <Text className="text-white font-bold">홈으로</Text>
         </Pressable>
@@ -179,9 +191,13 @@ export default function RoundsEndScreen() {
         />
       </ScrollView>
 
-      {/* Bottom action bar */}
+      {/*
+        Bottom action bar.
+        Round 120 lesson: no border-t above CTAs — DisclaimerFooter renders its
+        own separator. Adding border-t here creates a double-line visual stack.
+      */}
       {!confirmed && !isCompleted ? (
-        <View className="absolute bottom-0 left-0 right-0 px-4 pb-8 pt-4 bg-bg-primary/95 dark:bg-bg-d-primary/95 border-t border-token-border dark:border-bg-d-tertiary">
+        <View className="absolute bottom-0 left-0 right-0 px-4 pb-8 pt-4 bg-bg-primary/95 dark:bg-bg-d-primary/95">
           <View className="flex-row gap-x-3">
             <Pressable
               onPress={handleContinue}
@@ -201,7 +217,7 @@ export default function RoundsEndScreen() {
                   ? `종료 확인 — 미완 항목 ${incompleteCount}건 있음`
                   : '종료 확인'
               }
-              className="flex-1 py-4 bg-emerald-500 active:bg-emerald-600 rounded-2xl items-center"
+              className="flex-1 py-4 bg-accent-500 active:bg-accent-600 rounded-2xl items-center"
             >
               <Text className="text-sm font-bold text-white">종료 확인</Text>
             </Pressable>
@@ -215,12 +231,12 @@ export default function RoundsEndScreen() {
       ) : null}
 
       {isCompleted ? (
-        <View className="absolute bottom-0 left-0 right-0 px-4 pb-8 pt-4 bg-bg-primary/95 dark:bg-bg-d-primary/95 border-t border-token-border dark:border-bg-d-tertiary">
+        <View className="absolute bottom-0 left-0 right-0 px-4 pb-8 pt-4 bg-bg-primary/95 dark:bg-bg-d-primary/95">
           <Pressable
             onPress={() => router.replace('/(tabs)' as never)}
             accessibilityRole="button"
             accessibilityLabel="홈으로"
-            className="py-4 bg-emerald-500 active:bg-emerald-600 rounded-2xl items-center"
+            className="py-4 bg-accent-500 active:bg-accent-600 rounded-2xl items-center"
           >
             <Text className="text-sm font-bold text-white">홈으로</Text>
           </Pressable>

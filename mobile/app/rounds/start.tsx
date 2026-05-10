@@ -1,5 +1,5 @@
 /**
- * Round 114 — Screen 02: 회진 세션 시작 화면
+ * Round 116 — Screen 02: 회진 세션 시작 화면 (network-first sync wired)
  *
  * Route: /rounds/start
  *
@@ -7,7 +7,14 @@
  *   1. Show today's date + current role + department
  *   2. Option to re-use yesterday's patients (alias + diagnosis only, no notes)
  *   3. Add patient via alias input → validates PHI → appends to list
- *   4. "바로 시작" → creates session → navigates to /rounds/index
+ *   4. "바로 시작" → creates session locally → navigates to /rounds/index
+ *      → background: POST /api/v1/rounds/sessions → attachBackendSession
+ *      → for each pending patient: POST /sessions/{id}/patients → attachBackendPatient
+ *
+ * Network sync (Round 116):
+ *   - Backend session creation is fire-and-forget (optimistic).
+ *   - If network fails, flow proceeds in local-only mode — zero UX regression.
+ *   - On success: store flips to 'network-first'; /rounds/index shows "동기화됨" pill.
  *
  * States: default, yesterday-reuse, input-active, loading, error.
  *
@@ -32,10 +39,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { isPhiSafeAlias, phiRejectionReason } from '@/features/rounds/aliasGuard';
 import { useRoundsStore } from '@/features/rounds/store';
+import {
+  useRoundsCreateSession,
+  useRoundsAddPatient,
+} from '@/lib/queries/useRoundsSync';
 import { useAuthStore } from '@/stores/auth';
 import { useSettingsStore } from '@/stores/settings';
 import type { DepartmentCode } from '@/data/departmentPresets';
 import type { RoleMode } from '@/features/rounds/types';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { PhiWarningBanner } from '@/ui/organisms/PhiWarningBanner';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 
@@ -44,6 +56,20 @@ import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 // ---------------------------------------------------------------------------
 
 const QUICK_DIAGNOSES = ['폐렴', '심부전', 'CKD', '당뇨병', 'Stroke', '패혈증', 'AKI'];
+
+// ---------------------------------------------------------------------------
+// Demo patients — used when EXPO_PUBLIC_DEMO_MODE=true and no patients entered
+// All data is fictitious (age/sex/dx only — no real PHI)
+// F250 compliant — no action verbs
+// ---------------------------------------------------------------------------
+
+const DEMO_PATIENTS: { alias: string; diagnosis: string }[] = [
+  { alias: '60대남 ㄱ', diagnosis: 'STEMI s/p PCI' },
+  { alias: '70대여 ㄴ', diagnosis: 'AKI · 폐렴' },
+  { alias: '50대남 ㄷ', diagnosis: 'CHF 악화' },
+];
+
+const DEMO_MODE = process.env.EXPO_PUBLIC_DEMO_MODE === 'true';
 
 // ---------------------------------------------------------------------------
 // Screen
@@ -56,6 +82,12 @@ export default function RoundsStartScreen() {
 
   const startSession = useRoundsStore((s) => s.startSession);
   const addPatient = useRoundsStore((s) => s.addPatient);
+  const attachBackendSession = useRoundsStore((s) => s.attachBackendSession);
+  const attachBackendPatient = useRoundsStore((s) => s.attachBackendPatient);
+
+  // Round 116: backend sync mutations (fire-and-forget, offline-tolerant)
+  const createSessionMutation = useRoundsCreateSession();
+  const addPatientMutation = useRoundsAddPatient();
 
   const roleMode = (user?.segment ?? 'intern') as RoleMode;
   const departmentCode = (user?.department ?? null) as DepartmentCode | null;
@@ -104,18 +136,84 @@ export default function RoundsStartScreen() {
     setPendingPatients((prev) => prev.filter((_, i) => i !== idx));
   }
 
-  const handleStart = useCallback(() => {
+  const handleStart = useCallback(async () => {
     setStarting(true);
-    const sessionId = startSession({ departmentCode, roleMode });
-    // Add pending patients to the newly created session
-    for (const p of pendingPatients) {
-      addPatient(sessionId, p.alias, p.diagnosis);
+
+    // 1. Create session locally (synchronous, immediate)
+    const localSessionId = startSession({ departmentCode, roleMode });
+
+    // 2. Add pending patients to Zustand immediately
+    const localPatientIds: Array<{ localId: string; alias: string; diagnosis: string }> = [];
+    if (pendingPatients.length > 0) {
+      // User manually added patients — use those
+      for (const p of pendingPatients) {
+        const localId = addPatient(localSessionId, p.alias, p.diagnosis);
+        if (localId) {
+          localPatientIds.push({ localId, alias: p.alias, diagnosis: p.diagnosis });
+        }
+      }
+    } else if (DEMO_MODE) {
+      // Demo mode with no manual patients — seed fictional patients so the
+      // user sees the real design instead of a blank screen on first launch.
+      for (const p of DEMO_PATIENTS) {
+        const localId = addPatient(localSessionId, p.alias, p.diagnosis);
+        if (localId) {
+          localPatientIds.push({ localId, alias: p.alias, diagnosis: p.diagnosis });
+        }
+      }
     }
+
+    // 3. Navigate immediately — no waiting for network (offline-tolerant)
     router.replace({
       pathname: '/rounds/index',
-      params: { sessionId },
+      params: { sessionId: localSessionId },
     } as never);
-  }, [startSession, addPatient, pendingPatients, departmentCode, roleMode, router]);
+
+    // 4. Background: try to create backend session + add patients
+    //    Fire-and-forget — failures are silently swallowed; local mode continues.
+    const userId = user?.email ?? 'guest';
+    void (async () => {
+      const backendSession = await createSessionMutation.mutateAsync({
+        userId,
+        departmentCode: departmentCode ?? null,
+        roleMode,
+        ward: null,
+      });
+
+      if (!backendSession) {
+        // Network unavailable — local-only mode continues
+        return;
+      }
+
+      // Link local session → backend session; flip syncMode to 'network-first'
+      attachBackendSession(localSessionId, backendSession.id);
+
+      // Sync each patient to the backend
+      for (const pt of localPatientIds) {
+        const backendPatient = await addPatientMutation.mutateAsync({
+          backendSessionId: backendSession.id,
+          alias: pt.alias,
+          diagnosis: pt.diagnosis,
+          status: 'pending',
+        });
+        if (backendPatient) {
+          attachBackendPatient(pt.localId, backendPatient.id);
+        }
+      }
+    })();
+  }, [
+    startSession,
+    addPatient,
+    attachBackendSession,
+    attachBackendPatient,
+    createSessionMutation,
+    addPatientMutation,
+    pendingPatients,
+    departmentCode,
+    roleMode,
+    user,
+    router,
+  ]);
 
   const today = new Date().toLocaleDateString('ko-KR', {
     year: 'numeric',
@@ -175,9 +273,7 @@ export default function RoundsStartScreen() {
 
           {/* Patient input area */}
           <View className="mx-4 bg-token-surface-elevated dark:bg-bg-d-secondary rounded-2xl px-4 py-4 mb-4 border border-token-border dark:border-bg-d-tertiary">
-            <Text className="text-sm font-semibold text-fg-secondary dark:text-fg-d-secondary mb-3">
-              환자 추가 (선택)
-            </Text>
+            <Eyebrow>환자 추가 (선택)</Eyebrow>
 
             {/* Alias input */}
             <View className="mb-2">
@@ -224,7 +320,7 @@ export default function RoundsStartScreen() {
                     onPress={() => setDiagnosisInput(dx)}
                     accessibilityRole="button"
                     accessibilityLabel={`진단 ${dx} 선택`}
-                    className="px-3 py-1.5 bg-bg-primary dark:bg-bg-d-primary border border-token-border dark:border-bg-d-tertiary rounded-full active:bg-emerald-50 dark:active:bg-emerald-900/20"
+                    className="px-3 py-1.5 bg-bg-primary dark:bg-bg-d-primary border border-token-border dark:border-bg-d-tertiary rounded-full active:bg-bg-secondary dark:active:bg-bg-d-secondary"
                   >
                     <Text className="text-sm text-fg-secondary dark:text-fg-d-secondary">
                       {dx}
@@ -252,9 +348,9 @@ export default function RoundsStartScreen() {
           {/* Pending patient list */}
           {pendingPatients.length > 0 ? (
             <View className="mx-4 mb-4">
-              <Text className="text-sm font-semibold text-fg-secondary dark:text-fg-d-secondary mb-2 px-1">
-                추가된 환자 ({pendingPatients.length}명)
-              </Text>
+              <View className="px-1">
+                <Eyebrow>추가된 환자 {pendingPatients.length}명</Eyebrow>
+              </View>
               <View className="bg-token-surface-elevated dark:bg-bg-d-secondary rounded-2xl border border-token-border dark:border-bg-d-tertiary overflow-hidden">
                 {pendingPatients.map((p, idx) => (
                   <View
@@ -284,15 +380,23 @@ export default function RoundsStartScreen() {
           ) : null}
         </ScrollView>
 
-        {/* Bottom CTA */}
-        <View className="absolute bottom-0 left-0 right-0 px-4 pb-8 pt-4 bg-bg-primary/95 dark:bg-bg-d-primary/95 border-t border-token-border dark:border-bg-d-tertiary">
+        {/*
+          Bottom CTA — Round 120 fix:
+          - Removed border-t (was creating visual line stack with DisclaimerFooter)
+          - Removed direct bg-emerald-500 utility → bg-accent-500 (design token)
+          - Bottom padding accounts for DisclaimerFooter height (≈48px) + safe area
+        */}
+        <View
+          className="absolute left-0 right-0 px-4 pt-4 bg-bg-primary dark:bg-bg-d-primary"
+          style={{ bottom: 56 }}
+        >
           <Pressable
             onPress={handleStart}
             disabled={starting}
             accessibilityRole="button"
             accessibilityLabel={`바로 시작${pendingPatients.length > 0 ? `, 환자 ${pendingPatients.length}명 포함` : ''}`}
             style={{ height: 56 }}
-            className="bg-emerald-500 active:bg-emerald-600 disabled:opacity-60 rounded-2xl items-center justify-center shadow-md"
+            className="bg-accent-500 active:bg-accent-600 disabled:opacity-60 rounded-2xl items-center justify-center shadow-md"
           >
             <Text className="text-white font-extrabold text-lg">
               {starting ? '시작 중…' : pendingPatients.length > 0 ? `회진 시작 (${pendingPatients.length}명)` : '바로 시작'}

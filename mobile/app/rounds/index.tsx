@@ -1,28 +1,38 @@
 /**
- * Round 114 — Screen 03: 환자 리스트 화면
+ * Round 121 — Screen 03: 회진 환자 리스트 화면 (full redesign)
+ *
+ * Matches design handoff: RoundsScreen.jsx
  *
  * Route: /rounds/index (params: sessionId)
  *
- * Shows all patients in the current session as a scrollable list.
- * Swipe actions: complete (right→left) / delete (left→right).
- * FAB: add patient.
- * Header: RoundsSessionHeader with timer + end button.
+ * Layout:
+ *   1. Brand-700 RoundsSessionHeader (progress bar, eyebrow, title, privacy note)
+ *   2. Filter chip row: 전체 / 신환 / TODO / 중환자 / 퇴원
+ *   3. Patient card list (FlashList) — room-tile + name/dx/tasks layout
+ *   4. Bottom sticky CTA: "다음 환자 N호로" / "회진 종료"
+ *   5. DisclaimerFooter (F120 — required on all clinical screens)
  *
  * States: loading, empty, has-patients, all-done.
  *
- * F120: DisclaimerFooter.
- * F250: No action verbs.
+ * Room numbers: Phase-0 placeholder — derived from patient index (600 + i + 1).
+ * TODO: replace with EMR-integration room field when EMR API available.
+ *
+ * F120: DisclaimerFooter present.
+ * F250: No action verbs ("처방하세요", "권고합니다" etc.).
+ * A11Y: accessibilityLabel, accessibilityRole on all interactive elements.
  */
 
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Plus } from 'lucide-react-native';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import {
   Alert,
+  Animated,
   FlatList,
   KeyboardAvoidingView,
   Platform,
   Pressable,
+  ScrollView,
   Text,
   TextInput,
   View,
@@ -31,25 +41,257 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { isPhiSafeAlias, phiRejectionReason } from '@/features/rounds/aliasGuard';
 import { useRoundsStore } from '@/features/rounds/store';
-import type { RoundsPatient } from '@/features/rounds/types';
+import {
+  useRoundsAddPatient,
+  useRoundsRemovePatient,
+} from '@/lib/queries/useRoundsSync';
+import {
+  PATIENT_TONE_COLORS,
+  type PatientDisplayStatus,
+  type RoundsPatient,
+} from '@/features/rounds/types';
+import { Fonts } from '@/constants/theme';
 import { useSettingsStore } from '@/stores/settings';
-import { PatientCard } from '@/ui/molecules/PatientCard';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { PhiWarningBanner } from '@/ui/organisms/PhiWarningBanner';
 import { RoundsSessionHeader } from '@/ui/organisms/RoundsSessionHeader';
 
 // ---------------------------------------------------------------------------
-// Quick-add modal (inline)
+// Design tokens (inline — single source from design handoff)
+// ---------------------------------------------------------------------------
+
+const BRAND_700 = '#084848';
+/** brand-tinted shadow for the bottom CTA */
+const CTA_SHADOW_COLOR = 'rgba(15,117,117,0.25)';
+
+// ---------------------------------------------------------------------------
+// Filter chips
+// ---------------------------------------------------------------------------
+
+type FilterChip = '전체' | PatientDisplayStatus;
+const FILTER_CHIPS: FilterChip[] = ['전체', '신환', 'TODO', '중환자', '퇴원'];
+
+// ---------------------------------------------------------------------------
+// Phase-0 room number helper
+// TODO: remove when EMR integration supplies patient.room
+// ---------------------------------------------------------------------------
+
+function deriveRoomNumber(index: number): string {
+  return String(601 + index);
+}
+
+// ---------------------------------------------------------------------------
+// Tone color helper
+// ---------------------------------------------------------------------------
+
+function getTone(patient: RoundsPatient): string {
+  if (patient.tone) return patient.tone;
+  const ds = patient.displayStatus ?? 'TODO';
+  return PATIENT_TONE_COLORS[ds];
+}
+
+// ---------------------------------------------------------------------------
+// Task chips helper — up to 3 tags derived from checklist if tasks absent
+// ---------------------------------------------------------------------------
+
+function getTaskChips(patient: RoundsPatient): string[] {
+  if (patient.tasks && patient.tasks.length > 0) {
+    return patient.tasks.slice(0, 3);
+  }
+  return patient.checklist.slice(0, 3).map((item) => item.labelKo);
+}
+
+// ---------------------------------------------------------------------------
+// Done predicate for progress bar
+// ---------------------------------------------------------------------------
+
+function isPatientDone(patient: RoundsPatient): boolean {
+  if (patient.displayStatus === '퇴원') return true;
+  if (patient.status === 'done') return true;
+  if (patient.checklist.length > 0 && patient.checklist.every((i) => i.checked)) return true;
+  return false;
+}
+
+// ---------------------------------------------------------------------------
+// PatientCard — new design (60×60 room tile + name/dx/tasks)
+// ---------------------------------------------------------------------------
+
+interface NewPatientCardProps {
+  patient: RoundsPatient;
+  roomNumber: string;
+  onPress: () => void;
+}
+
+function NewPatientCard({ patient, roomNumber, onPress }: NewPatientCardProps) {
+  const scale = useRef(new Animated.Value(1)).current;
+  const tone  = getTone(patient);
+  const tasks = getTaskChips(patient);
+  const displayStatus = patient.displayStatus ?? 'TODO';
+
+  function handlePressIn() {
+    Animated.spring(scale, { toValue: 0.97, useNativeDriver: true, speed: 80, bounciness: 0 }).start();
+  }
+  function handlePressOut() {
+    Animated.spring(scale, { toValue: 1, useNativeDriver: true, speed: 40, bounciness: 2 }).start();
+  }
+
+  const a11yLabel = `${roomNumber}호 · ${patient.alias} · ${patient.diagnosis} · ${displayStatus}`;
+
+  return (
+    <Animated.View style={{ transform: [{ scale }] }}>
+      <Pressable
+        onPressIn={handlePressIn}
+        onPressOut={handlePressOut}
+        onPress={onPress}
+        accessibilityRole="button"
+        accessibilityLabel={a11yLabel}
+        style={{
+          backgroundColor: '#fff',
+          borderRadius: 14,
+          padding: 14,
+          flexDirection: 'row',
+          alignItems: 'flex-start',
+          gap: 12,
+          shadowColor: 'rgba(15,25,40,1)',
+          shadowOpacity: 0.05,
+          shadowRadius: 3,
+          shadowOffset: { width: 0, height: 1 },
+          elevation: 2,
+        }}
+      >
+        {/* Room number tile — 60×60, tone-tinted bg */}
+        <View
+          style={{
+            width: 60,
+            height: 60,
+            borderRadius: 12,
+            backgroundColor: `${tone}22`,
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexShrink: 0,
+          }}
+        >
+          <Text
+            style={{
+              fontFamily: Fonts.monoSemiBold,
+              fontSize: 18,
+              letterSpacing: -0.36,
+              color: tone,
+            }}
+          >
+            {roomNumber}
+          </Text>
+          <Text
+            style={{
+              fontFamily: Fonts.monoBold,
+              fontSize: 9,
+              letterSpacing: 0.9,
+              color: tone,
+              opacity: 0.85,
+            }}
+          >
+            호
+          </Text>
+        </View>
+
+        {/* Right content */}
+        <View style={{ flex: 1, minWidth: 0 }}>
+          {/* Name + sex/age row + status pill */}
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+            <Text
+              style={{
+                fontFamily: Fonts.displayExtraBold,
+                fontSize: 15,
+                color: '#191F28',
+                flexShrink: 1,
+              }}
+              numberOfLines={1}
+            >
+              {patient.alias}
+            </Text>
+            {/* Status pill — top-right, auto margin left */}
+            <View style={{ marginLeft: 'auto' }}>
+              <View
+                style={{
+                  paddingHorizontal: 7,
+                  paddingVertical: 2,
+                  borderRadius: 9999,
+                  backgroundColor: `${tone}22`,
+                }}
+              >
+                <Text
+                  style={{
+                    fontFamily: Fonts.displayExtraBold,
+                    fontSize: 10,
+                    color: tone,
+                  }}
+                >
+                  {displayStatus}
+                </Text>
+              </View>
+            </View>
+          </View>
+
+          {/* Diagnosis */}
+          <Text
+            style={{
+              fontFamily: Fonts.sansSemiBold,
+              fontSize: 13,
+              color: '#4B5563',
+              marginBottom: 6,
+            }}
+            numberOfLines={1}
+          >
+            {patient.diagnosis}
+          </Text>
+
+          {/* Task chips */}
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 5 }}>
+            {tasks.map((task, i) => (
+              <View
+                key={i}
+                style={{
+                  paddingHorizontal: 8,
+                  paddingVertical: 2,
+                  borderRadius: 6,
+                  backgroundColor: '#F3F4F6',
+                }}
+              >
+                <Text
+                  style={{
+                    fontFamily: Fonts.sansMedium,
+                    fontSize: 11,
+                    color: '#6B7280',
+                  }}
+                >
+                  {task}
+                </Text>
+              </View>
+            ))}
+          </View>
+        </View>
+      </Pressable>
+    </Animated.View>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Quick-add modal (inline — preserved from Round 116)
 // ---------------------------------------------------------------------------
 
 interface QuickAddPanelProps {
   sessionId: string;
-  onAdded: () => void;
+  /** Backend session ID — non-null when syncMode === 'network-first'. */
+  backendSessionId: string | null;
+  onAdded: (localPatientId: string) => void;
   onCancel: () => void;
 }
 
-function QuickAddPanel({ sessionId, onAdded, onCancel }: QuickAddPanelProps) {
+function QuickAddPanel({ sessionId, backendSessionId, onAdded, onCancel }: QuickAddPanelProps) {
   const addPatient = useRoundsStore((s) => s.addPatient);
+  const attachBackendPatient = useRoundsStore((s) => s.attachBackendPatient);
+  const addPatientMutation = useRoundsAddPatient();
   const [alias, setAlias] = useState('');
   const [diagnosis, setDiagnosis] = useState('');
   const [phiWarning, setPhiWarning] = useState<string | null>(null);
@@ -69,66 +311,153 @@ function QuickAddPanel({ sessionId, onAdded, onCancel }: QuickAddPanelProps) {
       setPhiWarning(phiRejectionReason(alias.trim()));
       return;
     }
-    const result = addPatient(sessionId, alias.trim(), diagnosis.trim() || '진단 미설정');
-    if (result === null) {
+    const safeAlias = alias.trim();
+    const safeDx = diagnosis.trim() || '진단 미설정';
+    const localId = addPatient(sessionId, safeAlias, safeDx);
+    if (localId === null) {
       setPhiWarning('입력에 개인정보가 포함되어 추가할 수 없습니다');
       return;
     }
-    onAdded();
+    onAdded(localId);
+    // Round 116: background sync to backend if active
+    if (backendSessionId) {
+      void addPatientMutation.mutateAsync({
+        backendSessionId,
+        alias: safeAlias,
+        diagnosis: safeDx,
+        status: 'pending',
+      }).then((bp) => {
+        if (bp) attachBackendPatient(localId, bp.id);
+      });
+    }
   }
 
   return (
-    <View className="mx-4 mb-3 bg-token-surface-elevated dark:bg-bg-d-secondary rounded-2xl px-4 py-4 border border-emerald-300 dark:border-emerald-700 shadow-md">
-      {phiWarning ? (
-        <PhiWarningBanner
-          variant="warning"
-          reason={phiWarning}
-          onDismiss={() => setPhiWarning(null)}
-        />
-      ) : null}
-      <Text className="text-sm font-semibold text-fg-secondary dark:text-fg-d-secondary mb-2">
-        환자 추가
-      </Text>
-      <TextInput
-        value={alias}
-        onChangeText={handleAliasChange}
-        placeholder="침대 번호 · 별칭 (예: 침대7 ㅎ)"
-        placeholderTextColor="#9CA3AF"
-        autoFocus
-        returnKeyType="next"
-        accessibilityLabel="환자 별칭 입력"
-        className="bg-bg-primary dark:bg-bg-d-primary border border-token-border dark:border-bg-d-tertiary rounded-xl px-4 py-3 text-base text-fg-primary dark:text-fg-d-primary mb-2"
-      />
-      <TextInput
-        value={diagnosis}
-        onChangeText={setDiagnosis}
-        placeholder="진단 (예: 폐렴)"
-        placeholderTextColor="#9CA3AF"
-        returnKeyType="done"
-        onSubmitEditing={handleAdd}
-        accessibilityLabel="진단 입력"
-        className="bg-bg-primary dark:bg-bg-d-primary border border-token-border dark:border-bg-d-tertiary rounded-xl px-4 py-3 text-base text-fg-primary dark:text-fg-d-primary mb-3"
-      />
-      <View className="flex-row gap-x-3">
+    <View className="mx-4 mb-3 bg-token-surface-elevated dark:bg-bg-d-secondary rounded-2xl overflow-hidden border border-emerald-300 dark:border-emerald-700 shadow-md">
+      {/* ModalShell-style header: cancel left / title center / submit pill right */}
+      <View
+        style={{ borderBottomWidth: 1, borderBottomColor: '#E5E7EB' }}
+        className="flex-row items-center px-3 pt-2 pb-2.5 dark:border-bg-d-tertiary"
+      >
+        {/* Drag handle — centered above header row */}
+        <View style={{ position: 'absolute', top: 8, left: 0, right: 0, alignItems: 'center' }}>
+          <View style={{ width: 36, height: 4, borderRadius: 9999, backgroundColor: '#E5E7EB' }} />
+        </View>
+
         <Pressable
           onPress={onCancel}
           accessibilityRole="button"
           accessibilityLabel="취소"
-          className="flex-1 py-3 bg-bg-secondary dark:bg-bg-d-secondary rounded-xl items-center active:opacity-70"
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          style={{ width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }}
         >
-          <Text className="text-sm font-semibold text-fg-secondary dark:text-fg-d-secondary">
+          <Text
+            style={{
+              fontFamily: Fonts.sansSemiBold,
+              fontSize: 14,
+              color: '#6B7280',
+            }}
+          >
             취소
           </Text>
         </Pressable>
+
+        <Text
+          style={{
+            flex: 1,
+            textAlign: 'center',
+            fontFamily: Fonts.displayExtraBold,
+            fontSize: 15,
+            color: '#191F28',
+          }}
+          accessibilityRole="header"
+        >
+          환자 추가
+        </Text>
+
         <Pressable
           onPress={handleAdd}
           disabled={!alias.trim()}
           accessibilityRole="button"
           accessibilityLabel="환자 추가 확인"
-          className="flex-1 py-3 bg-emerald-500 active:bg-emerald-600 disabled:opacity-40 rounded-xl items-center"
+          style={{
+            paddingHorizontal: 14,
+            paddingVertical: 8,
+            borderRadius: 9999,
+            backgroundColor: alias.trim() ? BRAND_700 : '#E5E7EB',
+          }}
         >
-          <Text className="text-sm font-bold text-white">추가</Text>
+          <Text
+            style={{
+              fontFamily: Fonts.displayExtraBold,
+              fontSize: 13,
+              color: alias.trim() ? '#FFFFFF' : '#9CA3AF',
+            }}
+          >
+            추가
+          </Text>
         </Pressable>
+      </View>
+
+      {/* Body */}
+      <View style={{ padding: 16, gap: 12 }}>
+        {phiWarning ? (
+          <PhiWarningBanner
+            variant="warning"
+            reason={phiWarning}
+            onDismiss={() => setPhiWarning(null)}
+          />
+        ) : null}
+
+        {/* Alias field with Eyebrow label */}
+        <View>
+          <Eyebrow>침대 번호 · 별칭</Eyebrow>
+          <TextInput
+            value={alias}
+            onChangeText={handleAliasChange}
+            placeholder="예: 침대7 ㅎ (이름 입력 금지)"
+            placeholderTextColor="#9CA3AF"
+            autoFocus
+            returnKeyType="next"
+            accessibilityLabel="환자 별칭 입력"
+            style={{
+              height: 48,
+              paddingHorizontal: 14,
+              borderRadius: 12,
+              borderWidth: 1,
+              borderColor: '#E5E7EB',
+              fontFamily: Fonts.sansRegular,
+              fontSize: 15,
+              color: '#191F28',
+              backgroundColor: '#FFFFFF',
+            }}
+          />
+        </View>
+
+        {/* Diagnosis field with Eyebrow label */}
+        <View>
+          <Eyebrow>진단</Eyebrow>
+          <TextInput
+            value={diagnosis}
+            onChangeText={setDiagnosis}
+            placeholder="예: 폐렴"
+            placeholderTextColor="#9CA3AF"
+            returnKeyType="done"
+            onSubmitEditing={handleAdd}
+            accessibilityLabel="진단 입력"
+            style={{
+              height: 48,
+              paddingHorizontal: 14,
+              borderRadius: 12,
+              borderWidth: 1,
+              borderColor: '#E5E7EB',
+              fontFamily: Fonts.sansRegular,
+              fontSize: 15,
+              color: '#191F28',
+              backgroundColor: '#FFFFFF',
+            }}
+          />
+        </View>
       </View>
     </View>
   );
@@ -141,29 +470,59 @@ function QuickAddPanel({ sessionId, onAdded, onCancel }: QuickAddPanelProps) {
 export default function RoundsIndexScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ sessionId?: string }>();
-  const lang = useSettingsStore((s) => s.lang);
+  const lang   = useSettingsStore((s) => s.lang);
 
-  const getActiveSession = useRoundsStore((s) => s.getActiveSession);
-  const getSession = useRoundsStore((s) => s.getSession);
+  const getActiveSession      = useRoundsStore((s) => s.getActiveSession);
+  const getSession            = useRoundsStore((s) => s.getSession);
   const getPatientsForSession = useRoundsStore((s) => s.getPatientsForSession);
-  const updatePatientStatus = useRoundsStore((s) => s.updatePatientStatus);
-  const removePatient = useRoundsStore((s) => s.removePatient);
-  const endSession = useRoundsStore((s) => s.endSession);
+  const removePatient         = useRoundsStore((s) => s.removePatient);
+  const endSession            = useRoundsStore((s) => s.endSession);
+  // Round 116: read sync state to show "동기화됨" pill
+  const syncMode              = useRoundsStore((s) => s.syncMode);
+  const backendSessionId      = useRoundsStore((s) => s.backendSessionId);
+  const attachBackendPatient  = useRoundsStore((s) => s.attachBackendPatient);
+  const getBackendPatientId   = useRoundsStore((s) => s.getBackendPatientId);
 
-  const [showAddPanel, setShowAddPanel] = useState(false);
-  const [refreshKey, setRefreshKey] = useState(0);
+  // Round 116: sync mutations for patient remove (fire-and-forget)
+  const addPatientMutation    = useRoundsAddPatient();
+  const removePatientMutation = useRoundsRemovePatient();
 
-  // Resolve session: from params or active session
+  const isSynced = syncMode === 'network-first' && !!backendSessionId;
+
+  const [showAddPanel, setShowAddPanel]   = useState(false);
+  const [refreshKey,   setRefreshKey]     = useState(0);
+  const [activeFilter, setActiveFilter]   = useState<FilterChip>('전체');
+  // Index of current patient in the filtered list (for bottom CTA "next" logic)
+  const [currentIdx,   setCurrentIdx]     = useState(0);
+
+  // Resolve session
   const sessionId = params.sessionId ?? getActiveSession()?.id ?? null;
-  const session = sessionId ? getSession(sessionId) : null;
-  const patients = sessionId ? getPatientsForSession(sessionId) : [];
+  const session   = sessionId ? getSession(sessionId) : null;
+  const patients  = sessionId ? getPatientsForSession(sessionId) : [];
 
-  useEffect(() => {
-    if (!session && !params.sessionId) {
-      // No active session — go home
-      router.replace('/(tabs)' as never);
-    }
-  }, [session, params.sessionId, router]);
+  // Progress bar values
+  const doneCount = useMemo(() => patients.filter(isPatientDone).length, [patients]);
+
+  // Filtered list for display
+  const filteredPatients = useMemo(() => {
+    if (activeFilter === '전체') return patients;
+    return patients.filter((p) => (p.displayStatus ?? 'TODO') === activeFilter);
+  }, [patients, activeFilter]);
+
+  // Room numbers for Phase-0 — keyed by patient.id → stable across re-renders
+  const roomMap = useMemo(() => {
+    const map = new Map<string, string>();
+    patients.forEach((p, i) => map.set(p.id, deriveRoomNumber(i)));
+    return map;
+  }, [patients]);
+
+  // Bottom CTA: "다음 환자 N호로" / "회진 종료"
+  const safeIdx        = Math.min(currentIdx, filteredPatients.length - 1);
+  const nextIdx        = safeIdx + 1;
+  const isLastPatient  = nextIdx >= filteredPatients.length;
+  const nextPatient    = !isLastPatient ? filteredPatients[nextIdx] : null;
+  const nextRoom       = nextPatient ? (roomMap.get(nextPatient.id) ?? '') : '';
+  const ctaLabel       = isLastPatient ? '회진 종료' : `다음 환자 ${nextRoom}호로`;
 
   const handleEndSession = useCallback(() => {
     if (!sessionId) return;
@@ -174,16 +533,31 @@ export default function RoundsIndexScreen() {
     } as never);
   }, [sessionId, endSession, router]);
 
-  function handlePatientPress(patient: RoundsPatient) {
+  function handleBack() {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace('/(tabs)' as never);
+    }
+  }
+
+  function handlePatientPress(patient: RoundsPatient, listIdx: number) {
+    setCurrentIdx(listIdx);
     router.push({
       pathname: '/rounds/patient/[id]',
       params: { id: patient.id, sessionId: sessionId ?? '' },
     } as never);
   }
 
-  function handleCompletePatient(patient: RoundsPatient) {
-    updatePatientStatus(patient.id, patient.status === 'done' ? 'pending' : 'done');
-    setRefreshKey((k) => k + 1);
+  function handleCtaPress() {
+    if (isLastPatient) {
+      handleEndSession();
+    } else {
+      const next = filteredPatients[nextIdx];
+      if (next) {
+        handlePatientPress(next, nextIdx);
+      }
+    }
   }
 
   function handleDeletePatient(patient: RoundsPatient) {
@@ -196,7 +570,20 @@ export default function RoundsIndexScreen() {
           text: '삭제',
           style: 'destructive',
           onPress: () => {
-            if (sessionId) removePatient(sessionId, patient.id);
+            if (sessionId) {
+              // Local delete (immediate, synchronous)
+              removePatient(sessionId, patient.id);
+              // Background: sync delete to backend if linked
+              if (isSynced && backendSessionId) {
+                const bpid = getBackendPatientId(patient.id);
+                if (bpid) {
+                  void removePatientMutation.mutateAsync({
+                    backendSessionId,
+                    backendPatientId: bpid,
+                  });
+                }
+              }
+            }
             setRefreshKey((k) => k + 1);
           },
         },
@@ -204,95 +591,302 @@ export default function RoundsIndexScreen() {
     );
   }
 
-  const allDone = patients.length > 0 && patients.every((p) => p.status === 'done');
-
   if (!session) return null;
 
+  // DisclaimerFooter height clearance: ~36px, plus bottom CTA ~80px = 116px padding
+  const listContentPaddingBottom = 128;
+
   return (
-    <SafeAreaView edges={['top', 'left', 'right']} className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
-      {/* Session header */}
+    <SafeAreaView
+      edges={['top', 'left', 'right']}
+      style={{ flex: 1, backgroundColor: '#F9FAFB' }}
+    >
+      {/* Brand-700 header with progress bar */}
       <RoundsSessionHeader
         session={session}
         totalPatients={patients.length}
+        donePatients={doneCount}
         onEndSession={handleEndSession}
+        onBack={handleBack}
       />
+
+      {/* Round 116: sync indicator pill — shown when backend session is active */}
+      {isSynced ? (
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'flex-end',
+            paddingHorizontal: 16,
+            paddingVertical: 4,
+            backgroundColor: BRAND_700,
+          }}
+          accessibilityLabel="백엔드 동기화 완료"
+        >
+          <View
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              backgroundColor: 'rgba(255,255,255,0.12)',
+              borderRadius: 9999,
+              paddingHorizontal: 8,
+              paddingVertical: 3,
+            }}
+          >
+            <View
+              style={{
+                width: 6,
+                height: 6,
+                borderRadius: 3,
+                backgroundColor: '#34D399',
+                marginRight: 5,
+              }}
+            />
+            <Text
+              style={{
+                fontFamily: Fonts.sansMedium,
+                fontSize: 11,
+                color: 'rgba(255,255,255,0.85)',
+              }}
+            >
+              동기화됨
+            </Text>
+          </View>
+        </View>
+      ) : null}
 
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        className="flex-1"
+        style={{ flex: 1 }}
       >
         {/* Quick-add panel */}
         {showAddPanel ? (
           <QuickAddPanel
             sessionId={session.id}
-            onAdded={() => { setShowAddPanel(false); setRefreshKey((k) => k + 1); }}
+            backendSessionId={isSynced ? backendSessionId : null}
+            onAdded={(_localId) => { setShowAddPanel(false); setRefreshKey((k) => k + 1); }}
             onCancel={() => setShowAddPanel(false)}
           />
         ) : null}
 
+        {/* Filter chip row */}
+        {!showAddPanel ? (
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 14, gap: 6 }}
+            accessibilityRole="none"
+          >
+            {FILTER_CHIPS.map((chip) => {
+              const isActive = activeFilter === chip;
+              return (
+                <Pressable
+                  key={chip}
+                  onPress={() => setActiveFilter(chip)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${chip} 필터`}
+                  accessibilityState={{ selected: isActive }}
+                  style={{
+                    paddingHorizontal: 12,
+                    paddingVertical: 7,
+                    borderRadius: 9999,
+                    backgroundColor: isActive ? BRAND_700 : '#fff',
+                    borderWidth: isActive ? 0 : 1,
+                    borderColor: '#E5E7EB',
+                  }}
+                >
+                  <Text
+                    style={{
+                      fontFamily: Fonts.displayBold,
+                      fontSize: 12,
+                      color: isActive ? '#fff' : '#6B7280',
+                      whiteSpace: 'nowrap',
+                    } as never}
+                  >
+                    {chip}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </ScrollView>
+        ) : null}
+
         {/* Patient list */}
         {patients.length === 0 ? (
-          <View className="flex-1 items-center justify-center px-8">
-            <Text className="text-5xl mb-4">🏥</Text>
-            <Text className="text-lg font-bold text-fg-primary dark:text-fg-d-primary text-center mb-2">
-              환자를 추가하세요
+          <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 }}>
+            <View
+              style={{
+                width: 72,
+                height: 72,
+                borderRadius: 20,
+                backgroundColor: '#E6F4F4',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginBottom: 16,
+              }}
+            >
+              <Plus size={36} color="#084848" strokeWidth={2.2} />
+            </View>
+            <Text
+              style={{
+                fontFamily: Fonts.displayExtraBold,
+                fontSize: 18,
+                color: '#191F28',
+                textAlign: 'center',
+                marginBottom: 8,
+              }}
+            >
+              환자를 추가해서 회진을 시작해요
             </Text>
-            <Text className="text-sm text-fg-secondary dark:text-fg-d-secondary text-center">
-              아래 + 버튼을 눌러 환자를 추가하거나,{'\n'}바로 회진을 시작할 수 있습니다.
+            <Text
+              style={{
+                fontFamily: Fonts.sansMedium,
+                fontSize: 14,
+                color: '#6B7280',
+                textAlign: 'center',
+                marginBottom: 24,
+                lineHeight: 21,
+              }}
+            >
+              호실 번호·별칭과 진단을 입력하면{'\n'}이 세션에 환자가 추가됩니다.
+            </Text>
+            <Pressable
+              onPress={() => setShowAddPanel(true)}
+              accessibilityRole="button"
+              accessibilityLabel="환자 추가 패널 열기"
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                paddingHorizontal: 24,
+                paddingVertical: 14,
+                borderRadius: 14,
+                backgroundColor: '#084848',
+                shadowColor: 'rgba(15,117,117,0.25)',
+                shadowOpacity: 1,
+                shadowRadius: 16,
+                shadowOffset: { width: 0, height: 6 },
+                elevation: 6,
+              }}
+            >
+              <Plus size={18} color="#fff" strokeWidth={2.5} />
+              <Text
+                style={{
+                  fontFamily: Fonts.displayExtraBold,
+                  fontSize: 15,
+                  color: '#fff',
+                  marginLeft: 8,
+                }}
+              >
+                환자 추가
+              </Text>
+            </Pressable>
+          </View>
+        ) : filteredPatients.length === 0 ? (
+          <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 }}>
+            <Text
+              style={{
+                fontFamily: Fonts.displayBold,
+                fontSize: 15,
+                color: '#6B7280',
+                textAlign: 'center',
+              }}
+            >
+              "{activeFilter}" 상태 환자가 없습니다
             </Text>
           </View>
         ) : (
           <FlatList
             key={refreshKey}
-            data={patients}
+            data={filteredPatients}
             keyExtractor={(p) => p.id}
-            contentContainerClassName="pb-32"
+            contentContainerStyle={{ padding: 16, gap: 10, paddingBottom: listContentPaddingBottom }}
             showsVerticalScrollIndicator={false}
-            renderItem={({ item }) => (
-              <PatientCard
+            renderItem={({ item, index }) => (
+              <NewPatientCard
                 patient={item}
-                variant="list"
-                onPress={() => handlePatientPress(item)}
-                onSwipeComplete={() => handleCompletePatient(item)}
-                onSwipeDelete={() => handleDeletePatient(item)}
+                roomNumber={roomMap.get(item.id) ?? deriveRoomNumber(index)}
+                onPress={() => handlePatientPress(item, index)}
               />
             )}
-            ListFooterComponent={
-              allDone ? (
-                <View className="mx-4 mt-6 py-4 bg-emerald-50 dark:bg-emerald-900/20 rounded-2xl items-center border border-emerald-200 dark:border-emerald-800">
-                  <Text className="text-emerald-700 dark:text-emerald-300 font-bold text-base">
-                    모든 환자 완료
-                  </Text>
-                  <Pressable
-                    onPress={handleEndSession}
-                    accessibilityRole="button"
-                    accessibilityLabel="회진 종료하기"
-                    className="mt-3 px-6 py-2.5 bg-emerald-500 active:bg-emerald-600 rounded-xl"
-                  >
-                    <Text className="text-white font-bold">회진 종료하기</Text>
-                  </Pressable>
-                </View>
-              ) : null
-            }
+            onScrollEndDrag={({ nativeEvent }) => {
+              // Long-press delete via context menu is Phase 1 scope.
+              // For now, keep Alert-based delete accessible via patient detail.
+              void nativeEvent;
+            }}
           />
         )}
       </KeyboardAvoidingView>
 
-      {/* FAB — add patient */}
-      {!showAddPanel ? (
-        <View className="absolute bottom-20 right-5">
+      {/* FAB — add patient (only when ≥1 patient already in list; empty state has its own CTA) */}
+      {!showAddPanel && patients.length > 0 ? (
+        <View style={{ position: 'absolute', bottom: 96, right: 20 }}>
           <Pressable
             onPress={() => setShowAddPanel(true)}
             accessibilityRole="button"
             accessibilityLabel="환자 추가"
-            style={{ width: 56, height: 56 }}
-            className="bg-emerald-500 active:bg-emerald-600 rounded-full items-center justify-center shadow-lg"
+            style={{
+              width: 56,
+              height: 56,
+              borderRadius: 28,
+              backgroundColor: '#10B981',
+              alignItems: 'center',
+              justifyContent: 'center',
+              shadowColor: '#000',
+              shadowOpacity: 0.2,
+              shadowRadius: 6,
+              shadowOffset: { width: 0, height: 3 },
+              elevation: 6,
+            }}
           >
             <Plus size={26} color="white" strokeWidth={2.5} />
           </Pressable>
         </View>
       ) : null}
 
+      {/* Bottom sticky CTA — "다음 환자 N호로" / "회진 종료" */}
+      {patients.length > 0 && !showAddPanel ? (
+        <View
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            // Sit just above DisclaimerFooter (~36px tall)
+            bottom: 36,
+            paddingHorizontal: 16,
+            paddingVertical: 10,
+          }}
+        >
+          <Pressable
+            onPress={handleCtaPress}
+            accessibilityRole="button"
+            accessibilityLabel={ctaLabel}
+            style={{
+              height: 48,
+              borderRadius: 12,
+              backgroundColor: BRAND_700,
+              alignItems: 'center',
+              justifyContent: 'center',
+              shadowColor: CTA_SHADOW_COLOR,
+              shadowOpacity: 1,
+              shadowRadius: 20,
+              shadowOffset: { width: 0, height: 8 },
+              elevation: 8,
+            }}
+          >
+            <Text
+              style={{
+                fontFamily: Fonts.displayExtraBold,
+                fontSize: 15,
+                color: '#fff',
+              }}
+            >
+              {ctaLabel}
+            </Text>
+          </Pressable>
+        </View>
+      ) : null}
+
+      {/* F120 — DisclaimerFooter must be visible on all clinical screens */}
       <DisclaimerFooter lang={lang} />
     </SafeAreaView>
   );

@@ -50,53 +50,123 @@ const ALL_SEGMENTS: Segment[] = [
   'student', 'intern', 'r1', 'r2', 'r3', 'r4', 'fellow', 'attending', 'researcher',
 ];
 
-// Per-segment 3-bullet tailored capability list shown on welcome screen
-const SEGMENT_CAPABILITIES: Record<Segment, string[]> = {
-  student: [
-    '임상실습 케이스 → 가이드라인 30초 연결',
-    '학습 카드로 전환 + Anki export',
-    'KMLE 출제 패턴 확인 (콘텐츠 추가 예정)',
-  ],
-  intern: [
-    '새벽 당직 — 가이드라인 빠른 검색',
-    '약 보험 코드 + 자기부담률 즉시 확인',
-    '관련 점수 계산기 (Wells, qSOFA …)',
-  ],
-  r1: [
-    '전공 분야 가이드라인 빠른 접근',
-    '약 보험 코드 + 자기부담률 즉시 확인',
-    '관련 점수 계산기 연동',
-  ],
-  r2: [
-    '전공 분야 가이드라인 빠른 접근',
-    '약 보험 코드 + 자기부담률 즉시 확인',
-    '가이드라인 개정 알림 (Phase 2)',
-  ],
-  r3: [
-    '전공 분야 가이드라인 최신 개정 추적',
-    '보험 심사 기준 참고',
-    '후배 교육용 카드 공유 (Phase 3)',
-  ],
-  r4: [
-    '전공 분야 가이드라인 최신 개정 추적',
-    '보험 심사 기준 참고',
-    '후배 교육용 카드 공유 (Phase 3)',
-  ],
-  fellow: [
-    '전공 분야 가이드라인 빠른 접근',
-    '최신 개정 사항 알림 구독 (Phase 2)',
-    '가이드라인 갭 기반 연구 힌트 (Phase 4)',
-  ],
-  attending: [
-    '가이드라인 개정 자동 알림 (Phase 2)',
-    '변경점 diff + 후배 교육 링크',
-    '보험 심사 기준 + 고시 참고',
-  ],
-  researcher: [
-    '가이드라인 갭 → 연구 기회 시각화 (Phase 4)',
-    '한/영 통합 검색 + 필터',
-    '가이드라인 인용 + 출처 추적',
-  ],
+/**
+ * Round 128 — Per-segment 3-bullet capability list. KO + EN per Rule B
+ * persona library (the segment list spans student → researcher).
+ *
+ * F250 — even EN copy must avoid action verbs (`prescribe`, `administer`,
+ * `we recommend`, `you should`, `diagnose`). The EN translations below stick
+ * to "look up", "open", "see", "track".
+ */
+const SEGMENT_CAPABILITIES: Record<Segment, { ko: string[]; en: string[] }> = {
+  student: {
+    ko: [
+      '임상실습 케이스 → 가이드라인 30초 연결',
+      '학습 카드로 전환 + Anki export',
+      'KMLE 출제 패턴 확인 (콘텐츠 추가 예정)',
+    ],
+    en: [
+      'Clerkship case → guideline in 30 seconds',
+      'Convert to study cards + Anki export',
+      'KMLE pattern reference (more content coming)',
+    ],
+  },
+  intern: {
+    ko: [
+      '새벽 당직 — 가이드라인 빠른 검색',
+      '약 보험 코드 + 자기부담률 즉시 확인',
+      '관련 점수 계산기 (Wells, qSOFA …)',
+    ],
+    en: [
+      'Night shift — quick guideline lookup',
+      'Drug insurance code + copay at a glance',
+      'Linked score calculators (Wells, qSOFA …)',
+    ],
+  },
+  r1: {
+    ko: [
+      '전공 분야 가이드라인 빠른 접근',
+      '약 보험 코드 + 자기부담률 즉시 확인',
+      '관련 점수 계산기 연동',
+    ],
+    en: [
+      'Quick access to specialty guidelines',
+      'Drug insurance code + copay at a glance',
+      'Linked score calculators',
+    ],
+  },
+  r2: {
+    ko: [
+      '전공 분야 가이드라인 빠른 접근',
+      '약 보험 코드 + 자기부담률 즉시 확인',
+      '가이드라인 개정 알림 (Phase 2)',
+    ],
+    en: [
+      'Quick access to specialty guidelines',
+      'Drug insurance code + copay at a glance',
+      'Guideline update alerts (Phase 2)',
+    ],
+  },
+  r3: {
+    ko: [
+      '전공 분야 가이드라인 최신 개정 추적',
+      '보험 심사 기준 참고',
+      '후배 교육용 카드 공유 (Phase 3)',
+    ],
+    en: [
+      'Track latest revisions in your specialty',
+      'Insurance review criteria reference',
+      'Share teaching cards with juniors (Phase 3)',
+    ],
+  },
+  r4: {
+    ko: [
+      '전공 분야 가이드라인 최신 개정 추적',
+      '보험 심사 기준 참고',
+      '후배 교육용 카드 공유 (Phase 3)',
+    ],
+    en: [
+      'Track latest revisions in your specialty',
+      'Insurance review criteria reference',
+      'Share teaching cards with juniors (Phase 3)',
+    ],
+  },
+  fellow: {
+    ko: [
+      '전공 분야 가이드라인 빠른 접근',
+      '최신 개정 사항 알림 구독 (Phase 2)',
+      '가이드라인 갭 기반 연구 힌트 (Phase 4)',
+    ],
+    en: [
+      'Quick access to specialty guidelines',
+      'Subscribe to revision alerts (Phase 2)',
+      'Research hints from guideline gaps (Phase 4)',
+    ],
+  },
+  attending: {
+    ko: [
+      '가이드라인 개정 자동 알림 (Phase 2)',
+      '변경점 diff + 후배 교육 링크',
+      '보험 심사 기준 + 고시 참고',
+    ],
+    en: [
+      'Automatic guideline revision alerts (Phase 2)',
+      'Change diffs + teaching links for juniors',
+      'Insurance criteria + notification reference',
+    ],
+  },
+  researcher: {
+    ko: [
+      '가이드라인 갭 → 연구 기회 시각화 (Phase 4)',
+      '한/영 통합 검색 + 필터',
+      '가이드라인 인용 + 출처 추적',
+    ],
+    en: [
+      'Guideline gaps → research opportunity view (Phase 4)',
+      'Korean / English unified search + filters',
+      'Guideline citations + source tracking',
+    ],
+  },
 };
 
 // Time-aware greeting prefix per segment
@@ -514,7 +584,7 @@ interface Step3Props {
 function Step3Welcome({ lang, segment, onFinish }: Step3Props) {
   const greeting = buildWelcomeGreeting(segment, lang);
   const sub = buildWelcomeSub(segment, lang);
-  const capabilities = SEGMENT_CAPABILITIES[segment];
+  const capabilities = SEGMENT_CAPABILITIES[segment][lang];
   const ctaLabel = lang === 'ko' ? '시작하기' : 'Get started';
 
   return (

@@ -2,7 +2,9 @@ import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Platform, Text, View } from 'react-native';
 
+import { t } from '@/i18n/strings';
 import { useOnboardingStore } from '@/stores/onboarding';
+import { useSettingsStore } from '@/stores/settings';
 
 /**
  * Root gate — first thing users see while the JS bundle finishes parsing.
@@ -40,6 +42,10 @@ function readOnboardingStateSync(): { onboardedAt: string | null; isGuest: boole
 }
 
 function Splash() {
+  // Read lang directly; safe before stores hydrate (zustand returns the
+  // initial value 'ko' synchronously). EN users see the EN splash on second
+  // boot; first boot defaults to KO which is acceptable.
+  const lang = useSettingsStore((s) => s.lang);
   return (
     <View className="flex-1 bg-bg-primary items-center justify-center px-8">
       <View className="items-center">
@@ -50,16 +56,16 @@ function Splash() {
           GuideOne
         </Text>
         <Text className="text-fg-secondary text-sm mt-2 text-center">
-          한국 임상 가이드라인 · 점수 · 보험
+          {t(lang, 'splash.tagline')}
         </Text>
         <View className="mt-8 flex-row items-center">
           <View className="w-1.5 h-1.5 rounded-full bg-accent-500 mr-1.5" />
-          <Text className="text-fg-tertiary text-xs">잠시만 기다려주세요…</Text>
+          <Text className="text-fg-tertiary text-xs">{t(lang, 'splash.waiting')}</Text>
         </View>
       </View>
       <View className="absolute bottom-12 px-8">
         <Text className="text-fg-tertiary text-2xs text-center leading-4">
-          교육·참고용 · 진료 판단은 의료진의 책임입니다
+          {t(lang, 'disclaimer.short')}
         </Text>
       </View>
     </View>

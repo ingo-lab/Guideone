@@ -301,7 +301,6 @@ describe('auditLog() — immutability', () => {
 
     const log = auditLog();
     expect(() => {
-      // @ts-expect-error — intentionally testing that mutation is blocked
       (log as Array<unknown>).push({ fake: true });
     }).toThrow();
   });

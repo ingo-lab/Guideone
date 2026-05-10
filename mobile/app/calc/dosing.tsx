@@ -33,6 +33,7 @@ import {
 } from '@/features/dosing/registry';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { newCaseNoteId, useCaseNotesStore } from '@/stores/caseNotes';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 // ---------------------------------------------------------------------------
 // Helpers — build markdown note content
@@ -104,13 +105,19 @@ function DrugCard({
         accessibilityState={{ expanded }}
       >
         <View className="flex-1 mr-2">
-          <View className="flex-row items-center mb-1">
-            <View className="bg-brand-50 px-2 py-0.5 rounded-md mr-2">
-              <Text className="text-brand-700 text-2xs font-extrabold">가이드라인 기준 범위</Text>
+          <View className="flex-row items-center mb-2">
+            {/* brand-100 bg + brand-700 text — R119 token rule */}
+            <View style={{ backgroundColor: '#BFE3E3', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 2 }}>
+              <Text style={{ color: '#084848', fontSize: 10, fontWeight: '800', letterSpacing: 0.4 }}>가이드라인 기준 범위</Text>
             </View>
           </View>
-          <Text className="text-fg-primary text-lg font-extrabold">{drug.nameKo}</Text>
-          <Text className="text-fg-secondary text-sm">{drug.nameEn}</Text>
+          {/* Drug name: displayBold 22px tracking-tight per DrugCalcScreen header spec */}
+          <Text
+            style={{ fontSize: 22, fontWeight: '800', color: '#191F28', letterSpacing: -0.5, lineHeight: 28 }}
+          >
+            {drug.nameKo}
+          </Text>
+          <Text className="text-fg-secondary text-sm mt-0.5">{drug.nameEn}</Text>
           <Text className="text-fg-tertiary text-xs mt-0.5">{drug.drugClass}</Text>
         </View>
         {expanded ? (
@@ -137,9 +144,7 @@ function DrugCard({
 
           {/* Doses */}
           <View className="px-4 py-3">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widests uppercase mb-2">
-              용량 (가이드라인 기준 범위)
-            </Text>
+            <Eyebrow>용량 (가이드라인 기준 범위)</Eyebrow>
             {drug.doses.map((dose, i) => (
               <View
                 key={i}
@@ -151,11 +156,31 @@ function DrugCard({
                     {dose.indication} · {dose.route}
                   </Text>
                 </View>
-                <Text className="text-fg-primary text-sm font-semibold leading-5 ml-3">
+                {/* Dose values: mono semibold + tabular-nums per design */}
+                <Text
+                  style={{
+                    fontFamily: 'IBMPlexMono-Regular',
+                    fontSize: 14,
+                    fontWeight: '600',
+                    color: '#191F28',
+                    lineHeight: 20,
+                    marginLeft: 12,
+                    fontVariant: ['tabular-nums'],
+                  }}
+                >
                   {dose.doseRange}
                 </Text>
                 {dose.maxDose ? (
-                  <Text className="text-fg-tertiary text-xs ml-3 mt-0.5">
+                  <Text
+                    style={{
+                      fontFamily: 'IBMPlexMono-Regular',
+                      fontSize: 12,
+                      color: '#8B95A1',
+                      marginLeft: 12,
+                      marginTop: 2,
+                      fontVariant: ['tabular-nums'],
+                    }}
+                  >
                     최대: {dose.maxDose}
                   </Text>
                 ) : null}
@@ -168,28 +193,29 @@ function DrugCard({
             ))}
           </View>
 
-          {/* Renal / Hepatic adjustments */}
+          {/* Renal / Hepatic adjustments — alternating bg rows per design */}
           {drug.renalAdjustment || drug.hepaticAdjustment ? (
             <>
               <View className="h-px bg-bg-tertiary" />
-              <View className="px-4 py-3">
-                {drug.renalAdjustment ? (
-                  <View className="mb-2">
-                    <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widests uppercase mb-1">
-                      신기능 조절
-                    </Text>
-                    <Text className="text-fg-primary text-xs leading-5">{drug.renalAdjustment}</Text>
-                  </View>
-                ) : null}
-                {drug.hepaticAdjustment ? (
-                  <View>
-                    <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widests uppercase mb-1">
-                      간기능 조절
-                    </Text>
-                    <Text className="text-fg-primary text-xs leading-5">{drug.hepaticAdjustment}</Text>
-                  </View>
-                ) : null}
+              <View className="px-4 pt-3 pb-1">
+                <Eyebrow>신/간기능 조절</Eyebrow>
               </View>
+              {drug.renalAdjustment ? (
+                <View
+                  style={{ backgroundColor: '#F2F4F6', paddingHorizontal: 16, paddingVertical: 10 }}
+                >
+                  <Text style={{ fontSize: 11, fontWeight: '700', color: '#8B95A1', marginBottom: 2 }}>신기능 (Renal)</Text>
+                  <Text style={{ fontSize: 12, color: '#191F28', lineHeight: 18 }}>{drug.renalAdjustment}</Text>
+                </View>
+              ) : null}
+              {drug.hepaticAdjustment ? (
+                <View
+                  style={{ backgroundColor: '#FFFFFF', paddingHorizontal: 16, paddingVertical: 10 }}
+                >
+                  <Text style={{ fontSize: 11, fontWeight: '700', color: '#8B95A1', marginBottom: 2 }}>간기능 (Hepatic)</Text>
+                  <Text style={{ fontSize: 12, color: '#191F28', lineHeight: 18 }}>{drug.hepaticAdjustment}</Text>
+                </View>
+              ) : null}
             </>
           ) : null}
 
@@ -200,9 +226,9 @@ function DrugCard({
               <View className="px-4 py-3">
                 <View className="flex-row items-center mb-2">
                   <AlertTriangle size={12} color="#B45309" strokeWidth={2.4} />
-                  <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widests uppercase ml-1.5">
-                    주의사항
-                  </Text>
+                  <View style={{ marginLeft: 6 }}>
+                    <Eyebrow>주의사항</Eyebrow>
+                  </View>
                 </View>
                 {drug.warnings.map((w, i) => (
                   <View key={i} className="flex-row mt-1.5">
@@ -214,14 +240,12 @@ function DrugCard({
             </>
           ) : null}
 
-          {/* References */}
+          {/* References — Eyebrow + fg-tertiary rows per design spec */}
           <View className="h-px bg-bg-tertiary" />
           <View className="px-4 py-3">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widests uppercase mb-1">
-              출처
-            </Text>
+            <Eyebrow>출처</Eyebrow>
             {drug.references.map((ref, i) => (
-              <Text key={i} className="text-brand-700 text-xs leading-5">
+              <Text key={i} className="text-fg-tertiary text-xs leading-5">
                 {ref}
               </Text>
             ))}
@@ -336,9 +360,9 @@ export default function DosingScreen() {
 
           {/* Results count */}
           <View className="px-5 mb-3">
-            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widests uppercase">
+            <Eyebrow>
               {query.trim() ? `검색 결과 ${results.length}건` : `전체 ${results.length}종`}
-            </Text>
+            </Eyebrow>
           </View>
 
           {/* Drug cards */}

@@ -8,11 +8,13 @@
 
 ## 1. Overview
 
-GuideOne 은 한국·글로벌 학회 임상 가이드라인을 통합 substrate 로 만들어, 의대생·임상의·연구자가 segment 별 view 로 사용하는 모바일 앱이다. 한국 학회 가이드라인 + 한국어 검색 + 보험·급여 layer + 임상 노하우 layer 가 글로벌 경쟁자가 못 따라오는 해자.
+GuideOne 은 한국·글로벌 학회 임상 가이드라인을 통합 substrate 로 만들어, 의대생·임상의·연구자가 segment 별 view 로 사용하는 모바일 앱이다. 한국 학회 가이드라인 + 한국어 검색 + 보험·급여 layer + 임상 노하우 layer (Phase 3) 가 글로벌 경쟁자가 못 따라오는 해자.
 
-**v1.0 범위 (M1-M3 MVP)**: 한국 학회 5개 가이드라인 디지털화 + 한/영 통합 검색 + 학습 카드 + 보험 layer + 인증.
+**Phase 0 (현재, ~100 commits)**: 한국 학회 271개 가이드라인 메타 디지털화 + 665 계산기·보험 통합 검색 + ClinRef 4-module (case sim / MCQ / tutor / textbook) + Rounds mode + 보험 layer (EDI/KDC) + 학생 학습 모드 + 카톡 봇 + 개정 알림.
 
-**한 줄 가치 제안**: "가이드라인 한 곳에서 검색·추적·학습·토론."
+**v1.0 범위 (M1-M3 MVP, Phase 1)**: Phase 0 통합 + Apple/Play store 등록 + Supabase real-time wiring + push 알림 + API key rotation + SaMD 식약처 자문 + 50명 CNU 베타.
+
+**한 줄 가치 제안**: "가이드라인 한 곳에서 검색·계산·학습·상의."
 
 ---
 

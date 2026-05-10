@@ -66,10 +66,16 @@
   --radius-full: 9999px;
 
   /* ------------------------------------------------------------------ */
-  /* Typography */
-  /* TODO: enable once PretendardVariable.ttf is placed in assets/fonts/ */
+  /* Typography — DS01 GuideOne font stack                              */
+  /* Matches colors_and_type.css source of truth.                       */
+  /* Native: fonts loaded via useFonts() in _layout.tsx                 */
+  /* Web: loaded via @import in global.css (Google Fonts + jsDelivr CDN) */
   /* ------------------------------------------------------------------ */
-  --font-sans: 'Pretendard Variable', 'Pretendard', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'PretendardVariable', 'Pretendard',
+                  'Apple SD Gothic Neo', system-ui, sans-serif;
+  --font-sans:    'Inter', 'PretendardVariable', 'Pretendard',
+                  'Apple SD Gothic Neo', system-ui, sans-serif;
+  --font-mono:    'IBM Plex Mono', 'SF Mono', Menlo, monospace;
 }
 
 /* ------------------------------------------------------------------ */

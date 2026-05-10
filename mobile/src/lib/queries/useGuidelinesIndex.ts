@@ -37,6 +37,9 @@ import { useQuery, type UseQueryOptions } from '@tanstack/react-query';
 
 import { fetchGuidelinesIndex, type GuidelineIndexEntry } from '@/lib/api';
 import {
+  BUNDLED_GUIDELINES,
+} from '@/data/bundledGuidelines';
+import {
   loadGuidelinesFromCache,
   saveGuidelinesToCache,
   getCacheAge,
@@ -44,7 +47,15 @@ import {
 
 export const GUIDELINES_INDEX_QUERY_KEY = ['guidelines-index'] as const;
 
-type Result = { guidelines: GuidelineIndexEntry[] };
+/**
+ * Indicates where the returned catalog data originated.
+ *   'network'  — fresh fetch from the backend API.
+ *   'cache'    — loaded from the local SQLite cache (offline / stale session).
+ *   'bundled'  — served from the JS-bundled JSON (fresh install + offline).
+ */
+export type GuidelinesDataSource = 'network' | 'cache' | 'bundled';
+
+type Result = { guidelines: GuidelineIndexEntry[]; source: GuidelinesDataSource };
 
 // ─── initial data bootstrap ──────────────────────────────────────────────────
 
@@ -71,8 +82,19 @@ function useInitialCacheData(): {
       ]);
       if (cancelled) return;
       if (cached.length > 0) {
-        setData({ guidelines: cached });
+        setData({ guidelines: cached, source: 'cache' });
         setUpdatedAt(age ?? Date.now());
+        return;
+      }
+      // Round 121: 3rd-level fallback — no SQLite cache yet (fresh install).
+      // Provide bundled data immediately so the first paint shows a full
+      // catalog rather than a loading spinner with no data.
+      if (BUNDLED_GUIDELINES.length > 0) {
+        setData({ guidelines: BUNDLED_GUIDELINES, source: 'bundled' });
+        // Mark the "updated at" as epoch 0 so TanStack Query treats this as
+        // maximally stale and always runs a background network fetch to
+        // populate fresh data + write SQLite cache on first connectivity.
+        setUpdatedAt(0);
       }
     }
     void bootstrap();
@@ -98,14 +120,23 @@ async function fetchWithCacheFallback(): Promise<Result> {
     // Persist the fresh snapshot asynchronously — we don't await so the
     // return is immediate and the UI isn't blocked by the write.
     void saveGuidelinesToCache(result.guidelines);
-    return result;
+    return { guidelines: result.guidelines, source: 'network' };
   } catch (networkError) {
     // Network unavailable or backend down — try the SQLite cache.
     const cached = await loadGuidelinesFromCache();
     if (cached.length > 0) {
-      return { guidelines: cached };
+      return { guidelines: cached, source: 'cache' };
     }
-    // Both network and cache failed — propagate original error.
+    // Round 121: 3rd-level fallback to bundled JSON.
+    // Ensures fresh install + offline mode shows the full 665-entry catalog
+    // instead of throwing and showing the error screen.
+    if (BUNDLED_GUIDELINES.length > 0) {
+      // Async write to SQLite for the next launch (don't await — don't block
+      // the return, and DB may not be ready yet on first install).
+      void saveGuidelinesToCache(BUNDLED_GUIDELINES);
+      return { guidelines: BUNDLED_GUIDELINES, source: 'bundled' };
+    }
+    // All three levels failed — propagate the original network error.
     throw networkError;
   }
 }

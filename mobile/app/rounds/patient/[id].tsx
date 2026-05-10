@@ -1,5 +1,6 @@
 /**
  * Round 114 — Screen 04: 환자 카드 화면 (핵심 화면)
+ * Round 116 polish — Eyebrow labels, Fonts.monoSemiBold on nav, accent-500 CTAs.
  *
  * Route: /rounds/patient/[id]
  *
@@ -37,9 +38,12 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Fonts } from '@/constants/theme';
 import { isPhiSafeAlias, phiRejectionReason } from '@/features/rounds/aliasGuard';
 import { useRoundsStore } from '@/features/rounds/store';
+import { useRoundsUpdatePatient } from '@/lib/queries/useRoundsSync';
 import { useSettingsStore } from '@/stores/settings';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { PatientCard } from '@/ui/molecules/PatientCard';
 import { QuickGuidelineLookup } from '@/ui/molecules/QuickGuidelineLookup';
 import { RoundsCheckList } from '@/ui/molecules/RoundsCheckList';
@@ -66,6 +70,14 @@ export default function PatientDetailScreen() {
   const addNote = useRoundsStore((s) => s.addNote);
   const updatePatientStatus = useRoundsStore((s) => s.updatePatientStatus);
   const endSession = useRoundsStore((s) => s.endSession);
+  // Round 116: sync state
+  const syncMode = useRoundsStore((s) => s.syncMode);
+  const backendSessionId = useRoundsStore((s) => s.backendSessionId);
+  const getBackendPatientId = useRoundsStore((s) => s.getBackendPatientId);
+  // updatePatientVitals wired in store — called from Phase 1 vitals input sheet
+
+  // Round 116: PATCH mutation (fire-and-forget, offline-tolerant)
+  const updatePatientMutation = useRoundsUpdatePatient();
 
   const patientId = params.id;
   const patient = getPatient(patientId);
@@ -118,18 +130,36 @@ export default function PatientDetailScreen() {
           {
             text: '저장',
             onPress: () => {
-              addNote(patient.id, memoText.trim(), 'text');
+              const planText = memoText.trim();
+              addNote(patient.id, planText, 'text');
               setMemoText('');
               setMemoSaved(true);
+              // Round 116: background PATCH plan to backend
+              syncPlanToBackend(patient.id, planText);
             },
           },
         ],
       );
       return;
     }
-    addNote(patient.id, memoText.trim(), 'text');
+    const planText = memoText.trim();
+    addNote(patient.id, planText, 'text');
     setMemoText('');
     setMemoSaved(true);
+    // Round 116: background PATCH plan to backend
+    syncPlanToBackend(patient.id, planText);
+  }
+
+  /** Background PATCH of plan text to backend (offline-tolerant). */
+  function syncPlanToBackend(localPatientId: string, planText: string) {
+    if (syncMode !== 'network-first' || !backendSessionId) return;
+    const bpid = getBackendPatientId(localPatientId);
+    if (!bpid) return;
+    void updatePatientMutation.mutateAsync({
+      backendSessionId,
+      backendPatientId: bpid,
+      plan: planText,
+    });
   }
 
   // Navigation: prev / next patient
@@ -154,12 +184,23 @@ export default function PatientDetailScreen() {
   }
 
   // Mark patient as done
+  // Round 116: also fires background PATCH if synced (optimistic — no rollback on failure).
   function toggleDone() {
     if (!patient) return;
-    updatePatientStatus(
-      patient.id,
-      patient.status === 'done' ? 'active' : 'done',
-    );
+    const newStatus = patient.status === 'done' ? 'active' : 'done';
+    // 1. Local update (immediate)
+    updatePatientStatus(patient.id, newStatus);
+    // 2. Background PATCH to backend if synced
+    if (syncMode === 'network-first' && backendSessionId) {
+      const bpid = getBackendPatientId(patient.id);
+      if (bpid) {
+        void updatePatientMutation.mutateAsync({
+          backendSessionId,
+          backendPatientId: bpid,
+          status: newStatus,
+        });
+      }
+    }
   }
 
   const handleEndSession = useCallback(() => {
@@ -179,7 +220,7 @@ export default function PatientDetailScreen() {
           onPress={() => router.back()}
           accessibilityRole="button"
           accessibilityLabel="뒤로"
-          className="mt-4 px-5 py-3 bg-emerald-500 rounded-xl active:bg-emerald-600"
+          className="mt-4 px-5 py-3 bg-accent-500 rounded-xl active:bg-accent-600"
         >
           <Text className="text-white font-bold">돌아가기</Text>
         </Pressable>
@@ -198,12 +239,13 @@ export default function PatientDetailScreen() {
       {/* Session header */}
       <RoundsSessionHeader
         session={session}
-        currentPatientIndex={currentIndex}
         totalPatients={allPatients.length}
+        donePatients={allPatients.filter((p) => p.status === 'done').length}
         onEndSession={handleEndSession}
+        onBack={() => router.back()}
       />
 
-      {/* Patient nav bar */}
+      {/* Patient nav bar — mono font on position label (numeric context) */}
       <View className="flex-row items-center px-4 py-2 bg-bg-secondary dark:bg-bg-d-secondary border-b border-token-border dark:border-bg-d-tertiary">
         <Pressable
           onPress={goToPrev}
@@ -215,7 +257,10 @@ export default function PatientDetailScreen() {
           <ChevronLeft size={20} color="#4B5563" strokeWidth={2.5} />
         </Pressable>
 
-        <Text className="flex-1 text-center text-sm font-semibold text-fg-secondary dark:text-fg-d-secondary">
+        <Text
+          className="flex-1 text-center text-sm text-fg-secondary dark:text-fg-d-secondary"
+          style={{ fontFamily: Fonts.monoSemiBold }}
+        >
           {navLabel}
         </Text>
 
@@ -261,6 +306,77 @@ export default function PatientDetailScreen() {
           {/* Patient card header */}
           <PatientCard patient={patient} variant="detail" />
 
+          {/* Vitals strip — 5-column (BP · HR · RR · T · SpO₂)
+              Matches design handoff: RoundsScreen.jsx PatientDetailScreen lines 120-133.
+              Informational only — clinician enters from chart. No clinical logic derived. */}
+          <View
+            style={{
+              marginHorizontal: 16,
+              marginTop: 12,
+              backgroundColor: '#fff',
+              borderRadius: 14,
+              padding: 12,
+              flexDirection: 'row',
+              gap: 4,
+              shadowColor: 'rgba(15,25,40,1)',
+              shadowOpacity: 0.04,
+              shadowRadius: 3,
+              shadowOffset: { width: 0, height: 1 },
+              elevation: 1,
+            }}
+            accessibilityLabel="활력징후 요약"
+          >
+            {([
+              { label: 'BP',   value: patient.vitals?.bp    ?? '—',   unit: '' },
+              { label: 'HR',   value: patient.vitals?.hr != null ? String(patient.vitals.hr)    : '—', unit: '' },
+              { label: 'RR',   value: patient.vitals?.rr != null ? String(patient.vitals.rr)    : '—', unit: '' },
+              { label: 'T',    value: patient.vitals?.t  != null ? `${patient.vitals.t}°`       : '—', unit: '' },
+              { label: 'SpO₂', value: patient.vitals?.spo2 != null ? `${patient.vitals.spo2}%`  : '—', unit: '' },
+            ] as { label: string; value: string; unit: string }[]).map((v) => (
+              <View key={v.label} style={{ flex: 1, alignItems: 'center' }}
+                accessibilityLabel={`${v.label}: ${v.value}`}
+              >
+                <Text
+                  style={{
+                    fontFamily: Fonts.displayExtraBold,
+                    fontSize: 10,
+                    color: '#8B95A1',
+                    letterSpacing: 0.6,
+                  }}
+                >
+                  {v.label}
+                </Text>
+                <Text
+                  style={{
+                    fontFamily: Fonts.monoSemiBold,
+                    fontSize: 14,
+                    color: '#191F28',
+                    fontVariant: ['tabular-nums'],
+                    marginTop: 2,
+                  }}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                >
+                  {v.value}
+                </Text>
+              </View>
+            ))}
+          </View>
+
+          {/* Vitals disclaimer — not for clinical decision making */}
+          <Text
+            style={{
+              fontFamily: Fonts.sansMedium,
+              fontSize: 10,
+              color: '#9CA3AF',
+              textAlign: 'center',
+              marginTop: 4,
+              marginBottom: 4,
+            }}
+          >
+            활력징후는 참고용 — 직접 확인 필요
+          </Text>
+
           {/* Divider */}
           <View className="h-px bg-token-border dark:bg-bg-d-tertiary" />
 
@@ -269,7 +385,29 @@ export default function PatientDetailScreen() {
             <RoundsCheckList
               patientId={patient.id}
               items={patient.checklist}
-              onToggle={(itemId, _checked) => toggleChecklistItem(patient.id, itemId)}
+              onToggle={(itemId, _checked) => {
+                // 1. Local toggle (immediate — also auto-updates patient.status)
+                toggleChecklistItem(patient.id, itemId);
+                // 2. Background PATCH status to backend if synced.
+                //    Read the post-toggle status from store (the store updates
+                //    synchronously so the next microtask sees the new value).
+                if (syncMode === 'network-first' && backendSessionId) {
+                  const bpid = getBackendPatientId(patient.id);
+                  if (bpid) {
+                    // Defer to next tick so Zustand has flushed the new status.
+                    void Promise.resolve().then(() => {
+                      const updatedPatient = getPatient(patient.id);
+                      if (updatedPatient) {
+                        void updatePatientMutation.mutateAsync({
+                          backendSessionId,
+                          backendPatientId: bpid,
+                          status: updatedPatient.status,
+                        });
+                      }
+                    });
+                  }
+                }
+              }}
               layout="list"
             />
           </View>
@@ -306,9 +444,7 @@ export default function PatientDetailScreen() {
             {/* Existing notes */}
             {patient.notes.length > 0 ? (
               <View className="px-4 mb-3">
-                <Text className="text-xs font-semibold text-fg-tertiary dark:text-fg-d-tertiary mb-2">
-                  메모 ({patient.notes.length}건)
-                </Text>
+                <Eyebrow>메모 {patient.notes.length}건</Eyebrow>
                 {patient.notes.map((note) => (
                   <View
                     key={note.id}
@@ -331,9 +467,9 @@ export default function PatientDetailScreen() {
             {/* Memo input */}
             <View className="px-4 mb-2">
               <View className="flex-row items-center mb-2">
-                <Text className="flex-1 text-sm font-semibold text-fg-secondary dark:text-fg-d-secondary">
-                  메모
-                </Text>
+                <View className="flex-1">
+                  <Eyebrow>메모</Eyebrow>
+                </View>
                 <VoiceMemo patientId={patient.id} disabled />
               </View>
               <TextInput
@@ -352,7 +488,7 @@ export default function PatientDetailScreen() {
                   onPress={handleSaveMemo}
                   accessibilityRole="button"
                   accessibilityLabel="메모 저장"
-                  className="mt-2 py-2.5 bg-emerald-500 active:bg-emerald-600 rounded-xl items-center"
+                  className="mt-2 py-2.5 bg-accent-500 active:bg-accent-600 rounded-xl items-center"
                 >
                   <Text className="text-white font-bold text-sm">
                     {memoSaved ? '저장됨' : '저장'}

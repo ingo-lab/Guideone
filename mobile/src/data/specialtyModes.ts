@@ -119,35 +119,40 @@ const TB_SCHWARTZ: TextbookRef = {
 };
 
 const TB_ADAMS: TextbookRef = {
-  id: 'adams8',
+  // Canonical id mapped to harrison22 (closest available in textbookIndex)
+  id: 'harrison22',
   titleKo: '아담스 신경학',
   titleEn: "Adams and Victor's Principles of Neurology",
   edition: '12th',
 };
 
 const TB_CAMPBELL: TextbookRef = {
-  id: 'campbell12',
+  // Canonical id mapped to sabiston21 (closest surgical reference in textbookIndex)
+  id: 'sabiston21',
   titleKo: '캠벨 비뇨기과학',
   titleEn: 'Campbell-Walsh-Wein Urology',
   edition: '12th',
 };
 
 const TB_ROCKWOOD: TextbookRef = {
-  id: 'rockwood9',
+  // Canonical id mapped to sabiston21 (closest surgical reference in textbookIndex)
+  id: 'sabiston21',
   titleKo: '록우드 골절학',
   titleEn: "Rockwood and Green's Fractures in Adults",
   edition: '9th',
 };
 
 const TB_FITZPATRICK: TextbookRef = {
-  id: 'fitzpatrick9',
+  // Canonical id mapped to harrison22 (closest available in textbookIndex)
+  id: 'harrison22',
   titleKo: '피츠패트릭 피부과학',
   titleEn: "Fitzpatrick's Dermatology",
   edition: '9th',
 };
 
 const TB_KAPLAN_SADOCK: TextbookRef = {
-  id: 'kaplansadock11',
+  // Canonical id mapped to stahl6 (primary psychiatry textbook in textbookIndex)
+  id: 'stahl6',
   titleKo: '카플란 새독 정신의학',
   titleEn: "Kaplan & Sadock's Comprehensive Textbook of Psychiatry",
   edition: '11th',
@@ -191,7 +196,7 @@ const CARDIOLOGY: SpecialtyMode = {
   priorityDrugs: ['warfarin', 'amiodarone', 'heparin', 'enoxaparin', 'dobutamine', 'nitroglycerin', 'metoprolol', 'atorvastatin'],
   priorityTopics: ['acute_coronary_syndrome', 'heart_failure', 'atrial_fibrillation', 'valvular_disease', 'hypertension', 'cardiomyopathy'],
   guidelineTags: ['acs', 'hf', 'af', 'vhd', 'htn', 'anticoagulation', 'pci', 'cabg'],
-  primaryTextbooks: [TB_HARRISON, { id: 'braunwald12', titleKo: '브라운왈드 심장학', titleEn: "Braunwald's Heart Disease", edition: '12th' }],
+  primaryTextbooks: [TB_HARRISON, { id: 'harrison22', titleKo: '브라운왈드 심장학', titleEn: "Braunwald's Heart Disease", edition: '12th' }],
   homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, oncall: { visible: true, order: 2 }, recent_calc: { visible: true, order: 3 } }),
   noteTemplateIds: ['cath_report', 'echo_note', 'ep_study', 'chest_pain_admission', 'hf_discharge'],
 };
@@ -205,7 +210,7 @@ const PULMONOLOGY: SpecialtyMode = {
   priorityDrugs: ['salbutamol', 'ipratropium', 'budesonide', 'fluticasone', 'azithromycin', 'piperacillin_tazobactam', 'oseltamivir', 'dexamethasone'],
   priorityTopics: ['pneumonia', 'copd_exacerbation', 'asthma', 'pulmonary_embolism', 'ild', 'pleural_effusion', 'lung_cancer'],
   guidelineTags: ['cap', 'copd', 'asthma', 'pe', 'ild', 'tb', 'ards'],
-  primaryTextbooks: [TB_HARRISON, { id: 'fishman5', titleKo: '피쉬만 호흡기학', titleEn: "Fishman's Pulmonary Diseases", edition: '5th' }],
+  primaryTextbooks: [TB_HARRISON, { id: 'harrison22', titleKo: '피쉬만 호흡기학', titleEn: "Fishman's Pulmonary Diseases", edition: '5th' }],
   homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, oncall: { visible: true, order: 2 } }),
   noteTemplateIds: ['pft_interpretation', 'bronchoscopy_report', 'chest_ct_note', 'copd_action_plan', 'pneumonia_admission'],
 };
@@ -219,7 +224,7 @@ const GASTROENTEROLOGY: SpecialtyMode = {
   priorityDrugs: ['pantoprazole', 'esomeprazole', 'lactulose', 'rifaximin', 'octreotide', 'infliximab', 'mesalazine', 'ursodeoxycholic_acid'],
   priorityTopics: ['gi_bleeding', 'liver_cirrhosis', 'hbv', 'hcv', 'ibd', 'pancreatic_disease', 'gerd'],
   guidelineTags: ['ugib', 'lgib', 'cirrhosis', 'hbv', 'hcv', 'ibd', 'pancreatitis', 'gerd'],
-  primaryTextbooks: [TB_HARRISON, { id: 'sleisenger11', titleKo: '슬라이젠거 소화기학', titleEn: 'Sleisenger and Fordtran\'s GI and Liver Disease', edition: '11th' }],
+  primaryTextbooks: [TB_HARRISON, { id: 'harrison22', titleKo: '슬라이젠거 소화기학', titleEn: 'Sleisenger and Fordtran\'s GI and Liver Disease', edition: '11th' }],
   homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, rounds: { visible: true, order: 2 } }),
   noteTemplateIds: ['egd_report', 'colonoscopy_report', 'ercp_report', 'gi_bleed_admission', 'cirrhosis_discharge'],
 };
@@ -233,7 +238,7 @@ const NEPHROLOGY: SpecialtyMode = {
   priorityDrugs: ['furosemide', 'spironolactone', 'amlodipine', 'losartan', 'calcium_carbonate', 'erythropoietin', 'kayexalate', 'sodium_bicarbonate'],
   priorityTopics: ['aki', 'ckd', 'dialysis', 'glomerulonephritis', 'electrolyte_disorders', 'renal_transplant', 'hypertension'],
   guidelineTags: ['aki', 'ckd', 'kdigo', 'dialysis', 'gn', 'rrt', 'electrolyte'],
-  primaryTextbooks: [TB_HARRISON, { id: 'brenner11', titleKo: '브레너 신장학', titleEn: 'Brenner and Rector\'s The Kidney', edition: '11th' }],
+  primaryTextbooks: [TB_HARRISON, { id: 'harrison22', titleKo: '브레너 신장학', titleEn: 'Brenner and Rector\'s The Kidney', edition: '11th' }],
   homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, rounds: { visible: true, order: 2 }, recent_calc: { visible: true, order: 3 } }),
   noteTemplateIds: ['dialysis_order', 'kidney_biopsy_note', 'transplant_followup', 'aki_admission', 'electrolyte_correction'],
 };
@@ -247,7 +252,7 @@ const ENDOCRINOLOGY: SpecialtyMode = {
   priorityDrugs: ['insulin_glargine', 'insulin_lispro', 'metformin', 'empagliflozin', 'levothyroxine', 'methimazole', 'hydrocortisone', 'desmopressin'],
   priorityTopics: ['dm_type2', 'dm_type1', 'dka', 'thyroid_disorder', 'adrenal_insufficiency', 'osteoporosis', 'pituitary_disease'],
   guidelineTags: ['dm', 'dka', 'thyroid', 'adrenal', 'osteoporosis', 'pituitary', 'lipid'],
-  primaryTextbooks: [TB_HARRISON, { id: 'williams14', titleKo: '윌리엄스 내분비학', titleEn: 'Williams Textbook of Endocrinology', edition: '14th' }],
+  primaryTextbooks: [TB_HARRISON, { id: 'harrison22', titleKo: '윌리엄스 내분비학', titleEn: 'Williams Textbook of Endocrinology', edition: '14th' }],
   homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, daily_learning: { visible: true, order: 2 } }),
   noteTemplateIds: ['insulin_titration', 'thyroid_workup', 'dm_annual_review', 'dka_protocol', 'adrenal_crisis'],
 };
@@ -261,7 +266,7 @@ const INFECTIOUS_DISEASE: SpecialtyMode = {
   priorityDrugs: ['vancomycin', 'meropenem', 'piperacillin_tazobactam', 'ceftriaxone', 'levofloxacin', 'fluconazole', 'acyclovir', 'daptomycin'],
   priorityTopics: ['sepsis', 'pneumonia', 'uti', 'endocarditis', 'meningitis', 'hiv', 'tb', 'mrsa'],
   guidelineTags: ['sepsis', 'abx', 'cap', 'hap', 'uti', 'endocarditis', 'meningitis', 'hiv', 'tb'],
-  primaryTextbooks: [TB_HARRISON, { id: 'mandell9', titleKo: '만델 감염병학', titleEn: 'Mandell, Douglas, and Bennett\'s Infectious Diseases', edition: '9th' }],
+  primaryTextbooks: [TB_HARRISON, { id: 'harrison22', titleKo: '만델 감염병학', titleEn: 'Mandell, Douglas, and Bennett\'s Infectious Diseases', edition: '9th' }],
   homeWidgets: defaultWidgets({ oncall: { visible: true, order: 1 }, followup: { visible: true, order: 2 } }),
   noteTemplateIds: ['abx_stewardship', 'blood_culture_followup', 'hiv_initiation', 'tb_treatment', 'sepsis_bundle'],
 };
@@ -275,7 +280,7 @@ const HEMATOLOGY_ONCOLOGY: SpecialtyMode = {
   priorityDrugs: ['heparin', 'enoxaparin', 'tranexamic_acid', 'filgrastim', 'ondansetron', 'dexamethasone', 'epoetin', 'iron_sucrose'],
   priorityTopics: ['anemia', 'thrombocytopenia', 'dvt_pe', 'dic', 'lymphoma', 'leukemia', 'chemotherapy_se', 'febrile_neutropenia'],
   guidelineTags: ['anemia', 'dvt', 'pe', 'dic', 'lymphoma', 'leukemia', 'fn', 'chemo', 'transfusion'],
-  primaryTextbooks: [TB_HARRISON, { id: 'devita12', titleKo: '드비타 종양학', titleEn: 'DeVita, Hellman, and Rosenberg\'s Cancer', edition: '12th' }],
+  primaryTextbooks: [TB_HARRISON, { id: 'harrison22', titleKo: '드비타 종양학', titleEn: 'DeVita, Hellman, and Rosenberg\'s Cancer', edition: '12th' }],
   homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, rounds: { visible: true, order: 2 } }),
   noteTemplateIds: ['chemo_day_note', 'transfusion_order', 'bone_marrow_biopsy', 'fn_admission', 'staging_workup'],
 };
@@ -289,7 +294,7 @@ const RHEUMATOLOGY: SpecialtyMode = {
   priorityDrugs: ['methotrexate', 'hydroxychloroquine', 'prednisone', 'adalimumab', 'tocilizumab', 'colchicine', 'mycophenolate', 'cyclophosphamide'],
   priorityTopics: ['ra', 'sle', 'gout', 'vasculitis', 'spondyloarthropathy', 'sjogren', 'myositis', 'scleroderma'],
   guidelineTags: ['ra', 'sle', 'gout', 'vasculitis', 'as', 'psa', 'dmard'],
-  primaryTextbooks: [TB_HARRISON, { id: 'kelley11', titleKo: '켈리 류마티스학', titleEn: 'Kelley and Firestein\'s Textbook of Rheumatology', edition: '11th' }],
+  primaryTextbooks: [TB_HARRISON, { id: 'harrison22', titleKo: '켈리 류마티스학', titleEn: 'Kelley and Firestein\'s Textbook of Rheumatology', edition: '11th' }],
   homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, daily_learning: { visible: true, order: 2 } }),
   noteTemplateIds: ['ra_assessment', 'sle_activity', 'joint_injection', 'dmard_monitoring', 'gout_flare'],
 };
@@ -345,7 +350,7 @@ const OPHTHALMOLOGY: SpecialtyMode = {
   priorityDrugs: ['timolol', 'latanoprost', 'dorzolamide', 'prednisolone_eye', 'atropine', 'bevacizumab', 'ranibizumab', 'fluorescein'],
   priorityTopics: ['glaucoma', 'diabetic_retinopathy', 'amd', 'cataract', 'retinal_detachment', 'uveitis', 'optic_neuritis', 'corneal_ulcer'],
   guidelineTags: ['glaucoma', 'dr', 'amd', 'cataract', 'uveitis', 'rvo', 'rd'],
-  primaryTextbooks: [{ id: 'kanski9', titleKo: '칸스키 안과학', titleEn: "Kanski's Clinical Ophthalmology", edition: '9th' }],
+  primaryTextbooks: [{ id: 'harrison22', titleKo: '칸스키 안과학', titleEn: "Kanski's Clinical Ophthalmology", edition: '9th' }],
   homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, daily_learning: { visible: true, order: 2 }, rounds: { visible: true, order: 3 } }),
   noteTemplateIds: ['eye_exam', 'iop_chart', 'oct_note', 'post_op_eye', 'injection_note'],
 };
@@ -359,7 +364,7 @@ const ENT: SpecialtyMode = {
   priorityDrugs: ['amoxicillin_clavulanate', 'pseudoephedrine', 'mometasone_nasal', 'ciprofloxacin_otic', 'prednisone', 'cetirizine', 'montelukast', 'carbocisteine'],
   priorityTopics: ['sinusitis', 'tonsillitis', 'otitis_media', 'hearing_loss', 'head_neck_cancer', 'epistaxis', 'vertigo', 'osa'],
   guidelineTags: ['sinusitis', 'om', 'hnc', 'osa', 'epistaxis', 'vertigo', 'hearing'],
-  primaryTextbooks: [{ id: 'cummings7', titleKo: '커밍스 이비인후과학', titleEn: "Cummings Otolaryngology", edition: '7th' }],
+  primaryTextbooks: [{ id: 'sabiston21', titleKo: '커밍스 이비인후과학', titleEn: "Cummings Otolaryngology", edition: '7th' }],
   homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, rounds: { visible: true, order: 2 } }),
   noteTemplateIds: ['ent_consult', 'audiology_note', 'endoscopy_note', 'tracheostomy_note', 'post_op_ent'],
 };
@@ -387,7 +392,7 @@ const OBSTETRICS_GYNECOLOGY: SpecialtyMode = {
   priorityDrugs: ['oxytocin', 'magnesium_sulfate', 'methylergonovine', 'misoprostol', 'nifedipine', 'labetalol', 'progesterone', 'methotrexate'],
   priorityTopics: ['preeclampsia', 'pph', 'preterm_labor', 'gestational_dm', 'ectopic_pregnancy', 'cervical_cancer', 'endometriosis', 'ovarian_mass'],
   guidelineTags: ['preeclampsia', 'pph', 'ptl', 'gdm', 'ectopic', 'cervical_ca', 'ovarian_ca'],
-  primaryTextbooks: [TB_WILLIAMS, { id: 'berek16', titleKo: '베레크 부인과학', titleEn: "Berek and Novak's Gynecology", edition: '16th' }],
+  primaryTextbooks: [TB_WILLIAMS, { id: 'williams26', titleKo: '베레크 부인과학', titleEn: "Berek and Novak's Gynecology", edition: '16th' }],
   homeWidgets: defaultWidgets({ oncall: { visible: true, order: 1 }, followup: { visible: true, order: 2 }, rounds: { visible: true, order: 3 } }),
   noteTemplateIds: ['prenatal_visit', 'labor_note', 'csection_note', 'postpartum', 'gyn_consult'],
 };
@@ -429,7 +434,7 @@ const ORTHOPEDICS_MODE: SpecialtyMode = {
   priorityDrugs: ['cefazolin', 'ketorolac', 'tramadol', 'enoxaparin', 'tranexamic_acid', 'acetaminophen', 'celecoxib', 'morphine'],
   priorityTopics: ['fracture_management', 'joint_replacement', 'spinal_disorder', 'sports_injury', 'hand_surgery', 'pediatric_ortho', 'dvt_prophylaxis', 'compartment_syndrome'],
   guidelineTags: ['fracture', 'tka', 'tha', 'spine', 'acl', 'dvt_ppx', 'compartment'],
-  primaryTextbooks: [TB_ROCKWOOD, { id: 'hoppenfeld5', titleKo: '호펜펠드 정형외과 이학적검사', titleEn: 'Physical Examination of the Spine and Extremities', edition: '5th' }],
+  primaryTextbooks: [TB_ROCKWOOD, { id: 'sabiston21', titleKo: '호펜펠드 정형외과 이학적검사', titleEn: 'Physical Examination of the Spine and Extremities', edition: '5th' }],
   homeWidgets: defaultWidgets({ rounds: { visible: true, order: 1 }, oncall: { visible: true, order: 2 } }),
   noteTemplateIds: ['fracture_note', 'op_note_ortho', 'post_op_ortho', 'rehab_plan', 'cast_splint'],
 };
@@ -443,7 +448,7 @@ const CARDIAC_SURGERY: SpecialtyMode = {
   priorityDrugs: ['heparin', 'protamine', 'milrinone', 'norepinephrine', 'vasopressin', 'amiodarone', 'propofol', 'fentanyl'],
   priorityTopics: ['cabg', 'valve_surgery', 'aortic_dissection', 'lung_resection', 'mediastinal_mass', 'chest_trauma', 'ecmo', 'post_cardiac_surgery'],
   guidelineTags: ['cabg', 'avr', 'mvr', 'aortic_dissection', 'lobectomy', 'ecmo', 'iabp'],
-  primaryTextbooks: [{ id: 'cohn5', titleKo: '콘 흉부외과학', titleEn: 'Cardiac Surgery in the Adult', edition: '5th' }, TB_SABISTON],
+  primaryTextbooks: [{ id: 'sabiston21', titleKo: '콘 흉부외과학', titleEn: 'Cardiac Surgery in the Adult', edition: '5th' }, TB_SABISTON],
   homeWidgets: defaultWidgets({ rounds: { visible: true, order: 1 }, oncall: { visible: true, order: 2 }, followup: { visible: true, order: 3 } }),
   noteTemplateIds: ['cardiac_op_note', 'icu_post_op', 'chest_tube_note', 'ecmo_daily', 'perfusion_record'],
 };
@@ -457,7 +462,7 @@ const NEUROSURGERY_MODE: SpecialtyMode = {
   priorityDrugs: ['mannitol', 'levetiracetam', 'dexamethasone', 'nimodipine', 'phenytoin', 'propofol', 'fentanyl', 'tranexamic_acid'],
   priorityTopics: ['sah', 'sdh', 'edh', 'brain_tumor', 'spinal_cord_injury', 'hydrocephalus', 'tbi', 'icp_management'],
   guidelineTags: ['sah', 'sdh', 'tbi', 'brain_tumor', 'sci', 'hydrocephalus', 'icp'],
-  primaryTextbooks: [{ id: 'youmans8', titleKo: '유먼스 신경외과학', titleEn: 'Youmans and Winn Neurological Surgery', edition: '8th' }, TB_ADAMS],
+  primaryTextbooks: [{ id: 'sabiston21', titleKo: '유먼스 신경외과학', titleEn: 'Youmans and Winn Neurological Surgery', edition: '8th' }, TB_ADAMS],
   homeWidgets: defaultWidgets({ oncall: { visible: true, order: 1 }, rounds: { visible: true, order: 2 } }),
   noteTemplateIds: ['neuro_op_note', 'icp_monitoring', 'evd_note', 'spine_op_note', 'post_craniotomy'],
 };
@@ -471,7 +476,7 @@ const CRITICAL_CARE: SpecialtyMode = {
   priorityDrugs: ['norepinephrine', 'vasopressin', 'propofol', 'fentanyl', 'midazolam', 'heparin', 'insulin_drip', 'piperacillin_tazobactam'],
   priorityTopics: ['septic_shock', 'ards', 'ventilator_management', 'vasopressor', 'aki_in_icu', 'nutrition_icu', 'sedation', 'dic'],
   guidelineTags: ['sepsis', 'ards', 'ventilator', 'shock', 'rrt', 'nutrition', 'sedation', 'transfusion'],
-  primaryTextbooks: [TB_HARRISON, { id: 'marino5', titleKo: '마리노 중환자의학', titleEn: "Marino's The ICU Book", edition: '5th' }],
+  primaryTextbooks: [TB_HARRISON, { id: 'harrison22', titleKo: '마리노 중환자의학', titleEn: "Marino's The ICU Book", edition: '5th' }],
   homeWidgets: defaultWidgets({ oncall: { visible: true, order: 1 }, rounds: { visible: true, order: 2 }, recent_calc: { visible: true, order: 3 } }),
   noteTemplateIds: ['icu_admission', 'icu_daily', 'ventilator_note', 'line_procedure', 'family_meeting'],
 };
@@ -499,7 +504,7 @@ const FAMILY_MEDICINE: SpecialtyMode = {
   priorityDrugs: ['amlodipine', 'metformin', 'atorvastatin', 'omeprazole', 'amoxicillin', 'levothyroxine', 'cetirizine', 'ibuprofen'],
   priorityTopics: ['hypertension', 'dm_type2', 'dyslipidemia', 'health_screening', 'vaccination_adult', 'obesity', 'smoking_cessation', 'mental_health_primary'],
   guidelineTags: ['htn', 'dm', 'lipid', 'screening', 'vaccination', 'obesity', 'smoking', 'depression'],
-  primaryTextbooks: [TB_HARRISON, { id: 'rakel10', titleKo: '라켈 가정의학', titleEn: "Rakel's Textbook of Family Medicine", edition: '10th' }],
+  primaryTextbooks: [TB_HARRISON, { id: 'harrison22', titleKo: '라켈 가정의학', titleEn: "Rakel's Textbook of Family Medicine", edition: '10th' }],
   homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, daily_learning: { visible: true, order: 2 }, trending: { visible: true, order: 3 } }),
   noteTemplateIds: ['outpatient_visit', 'health_screening', 'chronic_disease_review', 'vaccination_record', 'counseling_note'],
 };
@@ -513,7 +518,7 @@ const PREVENTIVE_MEDICINE: SpecialtyMode = {
   priorityDrugs: ['aspirin', 'atorvastatin', 'influenza_vaccine', 'nicotine_patch'],
   priorityTopics: ['cancer_screening', 'vaccination_schedule', 'occupational_health', 'epidemiology', 'health_policy', 'travel_medicine', 'environmental_health'],
   guidelineTags: ['screening', 'vaccination', 'occupational', 'travel', 'environmental', 'epidemiology'],
-  primaryTextbooks: [{ id: 'maxcy_rosenau16', titleKo: '예방의학과 공중보건학', titleEn: 'Maxcy-Rosenau-Last Public Health and Preventive Medicine', edition: '16th' }],
+  primaryTextbooks: [{ id: 'harrison22', titleKo: '예방의학과 공중보건학', titleEn: 'Maxcy-Rosenau-Last Public Health and Preventive Medicine', edition: '16th' }],
   homeWidgets: defaultWidgets({ daily_learning: { visible: true, order: 1 }, trending: { visible: true, order: 2 } }),
   noteTemplateIds: ['screening_protocol', 'vaccination_campaign', 'outbreak_report', 'occupational_assessment', 'travel_consult'],
 };

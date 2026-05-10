@@ -123,11 +123,42 @@ const config: Config = {
         },
       },
       fontFamily: {
-        // DS01 — Pretendard Variable as primary sans.
-        // TODO: once PretendardVariable.ttf is downloaded, this becomes active.
-        // System fallbacks provide adequate Korean glyph coverage in the interim.
-        sans: ['Pretendard Variable', 'Pretendard', 'Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        // DS01 — GuideOne Design System font stack (per colors_and_type.css).
+        //
+        // display: Latin headings via Plus Jakarta Sans; Korean glyphs fall through
+        //   to PretendardVariable which covers weight axis 45–920.
+        // sans: UI body text via Inter; same Pretendard Korean fallback.
+        // mono: Scores / doses / tabular numerics via IBM Plex Mono.
+        //
+        // Usage:
+        //   className="font-display"  → headings (h1–h4)
+        //   className="font-sans"     → body, labels, captions (default)
+        //   className="font-mono"     → numeric values, scores, doses
+        //
+        // On native, RN matches the font by the exact postscript name loaded in
+        // useFonts(). The fallback chain is resolved by the OS font registry.
+        display: [
+          'PlusJakartaSans-Bold',
+          'PretendardVariable',
+          'Pretendard',
+          'Apple SD Gothic Neo',
+          'system-ui',
+          'sans-serif',
+        ],
+        sans: [
+          'Inter-Regular',
+          'PretendardVariable',
+          'Pretendard',
+          'Apple SD Gothic Neo',
+          'system-ui',
+          'sans-serif',
+        ],
+        mono: [
+          'IBMPlexMono-Regular',
+          'SF Mono',
+          'Menlo',
+          'monospace',
+        ],
       },
       fontSize: {
         '2xs': ['11px', { lineHeight: '14px' }],

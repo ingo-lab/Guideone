@@ -37,9 +37,16 @@ import type { Urgency } from '@/stores/paging';
 import { usePagingStore } from '@/stores/paging';
 import type { OncallEntry } from '@/stores/oncall';
 import { useOncallStore } from '@/stores/oncall';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { PagingBanner } from '@/ui/molecules/PagingBanner';
 import { UrgencySelector } from '@/ui/molecules/UrgencySelector';
+
+// ---------------------------------------------------------------------------
+// Design tokens (aligned with Modals.jsx ModalShell)
+// ---------------------------------------------------------------------------
+const BRAND_700 = '#084848';
+const MODAL_DRAG_COLOR = '#E5E7EB';
 
 // ---------------------------------------------------------------------------
 // PG02 — On-call recipient adapter
@@ -303,43 +310,114 @@ export default function PagingComposeScreen() {
 
       {/* ----------------------------------------------------------------
           Layer 1: DisclaimerGate Modal (one-time per session)
+          Design ref: Modals.jsx ModalShell lines 4-38 (slide-up sheet,
+          drag handle, header row, Eyebrow section labels, brand-700 pill).
       ---------------------------------------------------------------- */}
       <Modal
         visible={showSamdGate}
         transparent
-        animationType="fade"
+        animationType="slide"
         statusBarTranslucent
         onRequestClose={() => setShowSamdGate(false)}
       >
-        <View className="flex-1 bg-black/50 justify-center items-center px-6">
-          <View className="bg-white dark:bg-bg-d-secondary rounded-3xl p-6 w-full max-w-sm">
-            <Text
-              className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold text-center mb-3"
-              accessibilityRole="header"
+        <View className="flex-1 bg-black/45 justify-end">
+          <View
+            style={{
+              backgroundColor: '#FFFFFF',
+              borderTopLeftRadius: 20,
+              borderTopRightRadius: 20,
+            }}
+          >
+            {/* Drag handle */}
+            <View style={{ alignItems: 'center', paddingTop: 8, paddingBottom: 0 }}>
+              <View
+                style={{
+                  width: 36,
+                  height: 4,
+                  borderRadius: 9999,
+                  backgroundColor: MODAL_DRAG_COLOR,
+                }}
+              />
+            </View>
+
+            {/* ModalShell header: cancel left / title center / confirm pill right */}
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 8,
+                paddingHorizontal: 12,
+                paddingTop: 8,
+                paddingBottom: 10,
+                borderBottomWidth: 1,
+                borderBottomColor: MODAL_DRAG_COLOR,
+              }}
             >
-              사용 전 안내
-            </Text>
-            <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm leading-6 mb-2">
-              이 페이징 도구는{' '}
-              <Text className="font-bold">병원 내 의료 통신 보조 수단</Text>입니다.
-            </Text>
-            <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm leading-6 mb-4">
-              응급 상황에서는{' '}
-              <Text className="font-bold text-red-600">119 신고 또는 원내 응급 코드</Text>를
-              우선 사용하세요. 이 도구는 119 또는 원내 응급 코드의 대체가 아닙니다.
-            </Text>
-            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs leading-4 mb-5">
-              이용약관 제3조 및 의료기기법 제2조 비해당 확인 조항 참조.
-              진료 판단은 의료진 본인의 책임입니다.
-            </Text>
-            <Pressable
-              onPress={handleSamdGateAck}
-              className="bg-brand-600 rounded-xl py-3 items-center active:bg-brand-700"
-              accessibilityRole="button"
-              accessibilityLabel="확인하고 계속하기"
-            >
-              <Text className="text-white font-bold text-sm">확인했습니다</Text>
-            </Pressable>
+              <Pressable
+                onPress={() => setShowSamdGate(false)}
+                accessibilityRole="button"
+                accessibilityLabel="닫기"
+                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                style={{ width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }}
+              >
+                <Text style={{ fontSize: 14, fontWeight: '500', color: '#6B7280' }}>닫기</Text>
+              </Pressable>
+
+              <Text
+                style={{ flex: 1, textAlign: 'center', fontSize: 15, fontWeight: '800', color: '#191F28' }}
+                accessibilityRole="header"
+              >
+                사용 전 안내
+              </Text>
+
+              <Pressable
+                onPress={handleSamdGateAck}
+                accessibilityRole="button"
+                accessibilityLabel="확인하고 계속하기"
+                style={{
+                  paddingHorizontal: 14,
+                  paddingVertical: 8,
+                  borderRadius: 9999,
+                  backgroundColor: BRAND_700,
+                }}
+              >
+                <Text style={{ fontSize: 13, fontWeight: '800', color: '#FFFFFF' }}>확인</Text>
+              </Pressable>
+            </View>
+
+            {/* Body */}
+            <View style={{ paddingHorizontal: 16, paddingTop: 14, paddingBottom: 32, gap: 12 }}>
+              {/* Eyebrow section label */}
+              <Eyebrow color="#0B5C5C">페이징 도구 안내</Eyebrow>
+
+              <Text style={{ fontSize: 14, lineHeight: 22, color: '#374151' }}>
+                이 페이징 도구는{' '}
+                <Text style={{ fontWeight: '700' }}>병원 내 의료 통신 보조 수단</Text>입니다.
+              </Text>
+
+              <Text style={{ fontSize: 14, lineHeight: 22, color: '#374151' }}>
+                응급 상황에서는{' '}
+                <Text style={{ fontWeight: '700', color: '#DC2626' }}>
+                  119 신고 또는 원내 응급 코드
+                </Text>
+                를 우선 사용하세요. 이 도구는 119 또는 원내 응급 코드의 대체가 아닙니다.
+              </Text>
+
+              {/* Legal notice with Eyebrow */}
+              <View
+                style={{
+                  backgroundColor: '#F9FAFB',
+                  borderRadius: 10,
+                  padding: 12,
+                }}
+              >
+                <Eyebrow>법적 고지</Eyebrow>
+                <Text style={{ fontSize: 11, lineHeight: 16, color: '#6B7280' }}>
+                  이용약관 제3조 및 의료기기법 제2조 비해당 확인 조항 참조.
+                  진료 판단은 의료진 본인의 책임입니다.
+                </Text>
+              </View>
+            </View>
           </View>
         </View>
       </Modal>
@@ -394,7 +472,10 @@ export default function PagingComposeScreen() {
         </View>
       </Modal>
 
-      {/* PG02 — On-call recipient picker modal */}
+      {/* PG02 — On-call recipient picker modal
+          Design ref: Modals.jsx ModalShell lines 4-38 + NoteComposeModal section
+          headers lines 157-168 (Eyebrow above grouped lists, brand-700 active pills).
+      */}
       <Modal
         visible={showRecipientPicker}
         transparent
@@ -402,27 +483,78 @@ export default function PagingComposeScreen() {
         onRequestClose={() => setShowRecipientPicker(false)}
       >
         <View className="flex-1 bg-black/40 justify-end">
-          <View className="bg-white dark:bg-bg-d-secondary rounded-t-3xl p-5 pb-10">
-            <View className="flex-row items-center mb-3">
-              <Text className="text-fg-primary dark:text-fg-d-primary text-base font-bold flex-1">
+          <View
+            style={{
+              backgroundColor: '#FFFFFF',
+              borderTopLeftRadius: 20,
+              borderTopRightRadius: 20,
+              paddingBottom: 40,
+            }}
+          >
+            {/* Drag handle */}
+            <View style={{ alignItems: 'center', paddingTop: 8 }}>
+              <View
+                style={{
+                  width: 36,
+                  height: 4,
+                  borderRadius: 9999,
+                  backgroundColor: MODAL_DRAG_COLOR,
+                }}
+              />
+            </View>
+
+            {/* ModalShell header: cancel left / title center / schedule link right */}
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 8,
+                paddingHorizontal: 12,
+                paddingTop: 8,
+                paddingBottom: 10,
+                borderBottomWidth: 1,
+                borderBottomColor: MODAL_DRAG_COLOR,
+              }}
+            >
+              <Pressable
+                onPress={() => setShowRecipientPicker(false)}
+                accessibilityRole="button"
+                accessibilityLabel="취소"
+                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                style={{ width: 44, height: 36, alignItems: 'center', justifyContent: 'center' }}
+              >
+                <Text style={{ fontSize: 14, fontWeight: '500', color: '#6B7280' }}>취소</Text>
+              </Pressable>
+
+              <Text
+                style={{ flex: 1, textAlign: 'center', fontSize: 15, fontWeight: '800', color: '#191F28' }}
+                accessibilityRole="header"
+              >
                 당직 의료진 선택
               </Text>
+
               <Pressable
                 onPress={() => router.push('/oncall' as never)}
-                className="flex-row items-center gap-1 active:opacity-70"
                 accessibilityRole="button"
                 accessibilityLabel="당직표 보기"
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 4,
+                  width: 44,
+                  justifyContent: 'flex-end',
+                }}
               >
-                <Calendar size={14} color="#0F7575" />
-                <Text className="text-accent-600 text-xs font-semibold">당직표</Text>
+                <Calendar size={13} color="#0F7575" />
+                <Text style={{ fontSize: 11, fontWeight: '600', color: '#0F7575' }}>당직표</Text>
               </Pressable>
             </View>
 
-            {/* Department picker */}
+            {/* Department picker chips — brand-700 active (Modals.jsx line 65-67) */}
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ gap: 8, marginBottom: 16 }}
+              contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingVertical: 14 }}
             >
               {ALL_DEPARTMENT_CODES.map((code) => {
                 const preset = DEPARTMENT_PRESETS[code];
@@ -431,18 +563,22 @@ export default function PagingComposeScreen() {
                   <Pressable
                     key={code}
                     onPress={() => setPickerDepartment(code)}
-                    className={[
-                      'px-3 py-1.5 rounded-xl border active:opacity-70',
-                      isSelected
-                        ? 'bg-accent-500 border-accent-500'
-                        : 'bg-bg-secondary dark:bg-bg-d-elevated border-bg-tertiary dark:border-bg-d-tertiary',
-                    ].join(' ')}
+                    style={{
+                      paddingHorizontal: 12,
+                      paddingVertical: 7,
+                      borderRadius: 9999,
+                      backgroundColor: isSelected ? BRAND_700 : '#F3F4F6',
+                    }}
                     accessibilityRole="button"
                     accessibilityLabel={preset.name_ko}
                     accessibilityState={{ selected: isSelected }}
                   >
                     <Text
-                      className={`text-xs font-semibold ${isSelected ? 'text-white' : 'text-fg-secondary dark:text-fg-d-secondary'}`}
+                      style={{
+                        fontSize: 12,
+                        fontWeight: '700',
+                        color: isSelected ? '#FFFFFF' : '#6B7280',
+                      }}
                     >
                       {preset.emoji} {preset.name_ko}
                     </Text>
@@ -451,109 +587,126 @@ export default function PagingComposeScreen() {
               })}
             </ScrollView>
 
-            {/* Recipient list — current shift first */}
-            {(() => {
-              const recipients = buildRecipients(pickerDepartment);
-              if (recipients.length === 0) {
+            {/* Recipient list — Eyebrow section headers (Modals.jsx line 157-160) */}
+            <View style={{ paddingHorizontal: 16 }}>
+              {(() => {
+                const recipients = buildRecipients(pickerDepartment);
+                if (recipients.length === 0) {
+                  return (
+                    <View style={{ paddingVertical: 24, alignItems: 'center' }}>
+                      <Text style={{ fontSize: 14, color: '#8B95A1', textAlign: 'center' }}>
+                        오늘 당직 일정 없음
+                      </Text>
+                      <Pressable
+                        onPress={() => {
+                          setShowRecipientPicker(false);
+                          router.push('/oncall/import' as never);
+                        }}
+                        style={{ marginTop: 8 }}
+                        accessibilityRole="button"
+                        accessibilityLabel="당직표 추가"
+                      >
+                        <Text style={{ fontSize: 12, fontWeight: '600', color: '#059669' }}>
+                          당직표 추가 →
+                        </Text>
+                      </Pressable>
+                    </View>
+                  );
+                }
+
+                const currentOnes = recipients.filter((r) => r.isCurrent);
+                const otherOnes = recipients.filter((r) => !r.isCurrent);
+
                 return (
-                  <View className="py-6 items-center">
-                    <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-sm text-center">
-                      오늘 당직 일정 없음
-                    </Text>
-                    <Pressable
-                      onPress={() => {
-                        setShowRecipientPicker(false);
-                        router.push('/oncall/import' as never);
-                      }}
-                      className="mt-2 active:opacity-70"
-                      accessibilityRole="button"
-                      accessibilityLabel="당직표 추가"
-                    >
-                      <Text className="text-accent-600 text-xs font-semibold">
-                        당직표 추가 →
-                      </Text>
-                    </Pressable>
-                  </View>
+                  <ScrollView style={{ maxHeight: 280 }} showsVerticalScrollIndicator={false}>
+                    {currentOnes.length > 0 ? (
+                      <>
+                        {/* Eyebrow section label — per Modals.jsx line 157-160 */}
+                        <Eyebrow color="#0B5C5C">현재 당직</Eyebrow>
+                        {currentOnes.map((r) => (
+                          <Pressable
+                            key={r.id}
+                            onPress={() => {
+                              setSelectedRecipient(r);
+                              setShowRecipientPicker(false);
+                            }}
+                            style={{
+                              flexDirection: 'row',
+                              alignItems: 'center',
+                              paddingVertical: 12,
+                              borderBottomWidth: 1,
+                              borderBottomColor: '#F3F4F6',
+                            }}
+                            accessibilityRole="button"
+                            accessibilityLabel={`${r.displayName}, ${r.role}, ${r.department}`}
+                          >
+                            <View style={{ flex: 1 }}>
+                              <Text style={{ fontSize: 14, fontWeight: '600', color: '#191F28' }}>
+                                {r.displayName}
+                              </Text>
+                              <Text style={{ fontSize: 12, color: '#8B95A1', marginTop: 2 }}>
+                                {r.role} · {r.department}
+                              </Text>
+                            </View>
+                            {/* brand-700 active pill (Modals.jsx line 65-67) */}
+                            <View
+                              style={{
+                                paddingHorizontal: 8,
+                                paddingVertical: 3,
+                                borderRadius: 9999,
+                                backgroundColor: `${BRAND_700}1A`,
+                              }}
+                            >
+                              <Text
+                                style={{ fontSize: 10, fontWeight: '800', color: BRAND_700 }}
+                              >
+                                현재
+                              </Text>
+                            </View>
+                          </Pressable>
+                        ))}
+                      </>
+                    ) : null}
+
+                    {otherOnes.length > 0 ? (
+                      <>
+                        <View style={{ marginTop: currentOnes.length > 0 ? 12 : 0 }}>
+                          {/* Eyebrow section label */}
+                          <Eyebrow>오늘 다른 당직</Eyebrow>
+                        </View>
+                        {otherOnes.map((r) => (
+                          <Pressable
+                            key={r.id}
+                            onPress={() => {
+                              setSelectedRecipient(r);
+                              setShowRecipientPicker(false);
+                            }}
+                            style={{
+                              flexDirection: 'row',
+                              alignItems: 'center',
+                              paddingVertical: 12,
+                              borderBottomWidth: 1,
+                              borderBottomColor: '#F3F4F6',
+                            }}
+                            accessibilityRole="button"
+                            accessibilityLabel={`${r.displayName}, ${r.role}, ${r.department}`}
+                          >
+                            <View style={{ flex: 1 }}>
+                              <Text style={{ fontSize: 14, fontWeight: '600', color: '#191F28' }}>
+                                {r.displayName}
+                              </Text>
+                              <Text style={{ fontSize: 12, color: '#8B95A1', marginTop: 2 }}>
+                                {r.role} · {r.department}
+                              </Text>
+                            </View>
+                          </Pressable>
+                        ))}
+                      </>
+                    ) : null}
+                  </ScrollView>
                 );
-              }
-
-              const currentOnes = recipients.filter((r) => r.isCurrent);
-              const otherOnes = recipients.filter((r) => !r.isCurrent);
-
-              return (
-                <ScrollView style={{ maxHeight: 280 }}>
-                  {currentOnes.length > 0 ? (
-                    <>
-                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
-                        현재 당직
-                      </Text>
-                      {currentOnes.map((r) => (
-                        <Pressable
-                          key={r.id}
-                          onPress={() => {
-                            setSelectedRecipient(r);
-                            setShowRecipientPicker(false);
-                          }}
-                          className="flex-row items-center py-3 border-b border-bg-tertiary dark:border-bg-d-tertiary active:bg-bg-secondary"
-                          accessibilityRole="button"
-                          accessibilityLabel={`${r.displayName}, ${r.role}, ${r.department}`}
-                        >
-                          <View className="flex-1">
-                            <Text className="text-fg-primary dark:text-fg-d-primary font-semibold text-sm">
-                              {r.displayName}
-                            </Text>
-                            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-0.5">
-                              {r.role} · {r.department}
-                            </Text>
-                          </View>
-                          <View className="bg-accent-50 px-2 py-0.5 rounded">
-                            <Text className="text-accent-700 text-2xs font-bold">현재</Text>
-                          </View>
-                        </Pressable>
-                      ))}
-                    </>
-                  ) : null}
-
-                  {otherOnes.length > 0 ? (
-                    <>
-                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mt-3 mb-2">
-                        오늘 다른 당직
-                      </Text>
-                      {otherOnes.map((r) => (
-                        <Pressable
-                          key={r.id}
-                          onPress={() => {
-                            setSelectedRecipient(r);
-                            setShowRecipientPicker(false);
-                          }}
-                          className="flex-row items-center py-3 border-b border-bg-tertiary dark:border-bg-d-tertiary active:bg-bg-secondary"
-                          accessibilityRole="button"
-                          accessibilityLabel={`${r.displayName}, ${r.role}, ${r.department}`}
-                        >
-                          <View className="flex-1">
-                            <Text className="text-fg-primary dark:text-fg-d-primary font-semibold text-sm">
-                              {r.displayName}
-                            </Text>
-                            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-0.5">
-                              {r.role} · {r.department}
-                            </Text>
-                          </View>
-                        </Pressable>
-                      ))}
-                    </>
-                  ) : null}
-                </ScrollView>
-              );
-            })()}
-
-            <Pressable
-              onPress={() => setShowRecipientPicker(false)}
-              className="mt-4 py-3 items-center"
-              accessibilityRole="button"
-              accessibilityLabel="취소"
-            >
-              <Text className="text-fg-tertiary dark:text-fg-d-tertiary font-semibold">취소</Text>
-            </Pressable>
+              })()}
+            </View>
           </View>
         </View>
       </Modal>

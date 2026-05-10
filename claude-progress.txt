@@ -3,11 +3,184 @@ GuideOne — 진행 기록 (Phase 0)
 last updated: 2026-05-10
 maintained by: progress-keeper (manual updates 환영)
 
-이 파일은 Claude Code 세션 간 컨텍스트를 잇는 공유 노트. 매 라운드 끝에 한 줄
-이라도 추가. 최신 항목이 위로 올라옴.
+## Resume from here
 
+**Round 129 (final shipped this session)** — single track:
+- Persona friction #2 fix: CardLongPressPreview molecule + GuidelineRow wired
+  Long-press a row → bottom-sheet preview without navigation. Reduces R3/R4/교수 friction.
+- Files: mobile/src/ui/molecules/CardLongPressPreview.tsx (new), mobile/src/ui/molecules/__tests__/CardLongPressPreview.test.tsx (new, 10 tests), mobile/src/ui/molecules/GuidelineRow.tsx (wired)
+- Final progress trail consolidation
+- Tests: 81 suites / 3,465 tests + backend 139 = 3,604 total
+
+**Round 128 (already shipped)** — friction fixes:
+- 캐시 copy (오프라인 → 캐시) across 4 surfaces
+- STUB/FALLBACK corpus 5→15 each
+- Medical synonyms 76 groups (KO/EN/Latin)
+- Worker leak fix (5 query test files beforeEach/afterEach)
+- S-1 dead i18next code deleted, S-2 tab labels deduped, S-3 honorific symmetry
+- i18n strings.ts 171 → 228 keys, i18n-coverage 689 → 917 sub-tests
+- 80 suites / 3,455 tests + backend 139 = 3,594 total
+
+**Rounds 116-126 landed (PR #6: feat/round-116-cloud-run-fix-and-play-store)** — 11-round sprint:
+- **R126 (shipped)**: T5 4-track (BE03 unified search mobile wiring + useUnifiedSearch.ts 5-type fallback, 2 atom extraction TierLegendStrip/PillTabBar, Modals.jsx + F250 ban-word test 141 tests). F250.passing → true. TS 0 errors, 78 suites / 2,521 tests + backend 139 = 2,660 total.
+- **R124-R125 (shipped)**: Rounds E2E root-cause fix (showRounds DEMO_MODE, empty state redesign, 3 demo patients), ClinRef wiring complete, Design System atoms/molecules deployed, persona library 141 complete, TypeScript strict mode 0 errors sustained across 8 consecutive rounds.
+- **Key completions**: ClinRef 4-module (search/education/calculators/dosing/notes) fully wired. Specialty taxonomy 24→9 with auto-fallback. Guidelines 665-entry bundled fallback (network→cache→bundled). Mock cases 27×9 specialty. Textbook index 175 chapters. 6 P0 security audit fixes applied.
+
+---
+
+**Round 125 (shipped)** — 4-track parallel:
+- **Track A**: GL02 3-bug fix + flip to passing — default tab '가이드라인' selected (vs currently '홈'), Zustand persist hydration, KSC color decision (brand-700 vs accent-600)
+- **Track B**: 2 deferred design screens — DrugCalcScreen (계산 + dosing 조정) + CriteriaScreen (진단 기준 checklist) per ClinicalScreens.jsx spec
+- **Track C**: Repo cleanup — dist artifact removal (dist.broken.*/dist.prev.*), .gitignore tightening (Android keystore + Apple certs)
+- **Track D**: This progress update (claude-progress.txt + CLAUDE.md "현재 상태" + features.json passing flip record)
+
+**Round 124 (shipped 2026-05-10)** — sole focus: 사용자 반복 보고 "회진 모드 도입 안 됨" root cause:
+
+1. **Track A — Rounds E2E ROOT CAUSE**: showRounds gate 가 demo/guest mode 차단 → "회진 모드 시작" 버튼 자체 안 보였음. 환자 0명 시 빈 화면 + 라벨 없는 FAB. UX dead-end.
+   - **Fix**: showRounds DEMO_MODE 포함 (demo: showRounds = true), empty state redesign with brand-700 CTA "환자 추가", 3 DEMO_PATIENTS seed (60대남 ㄱ STEMI / 70대여 ㄴ AKI / 50대남 ㄷ CHF), vitals strip 5-column responsive, RoundsEntryButton → RoundsModeBadge integration on home
+2. **Track B — useRoundsSync.ts + hook architecture**: 7 hooks (network-first + Zustand fallback), store v1→v2 migration with backendSessionId/backendPatientIds, 4 screens wired (start/index/patient/end), 12 새 integration tests, lifecycle 90min soft / 30d hard purge (PIPA §23).
+3. **Track C — Claude Design 3 screens**: updates.tsx (NotificationsScreen with tabs+icons), bookmarks.tsx (pill chips + Eyebrow), insurance/index.tsx (legend + 3-column stats).
+4. **Track D — feature flip**: features.json 15→20 passing (CR01-04 + RD01 flipped true). GL02/BE02/BE03 still pending with 6 documented bugs (see BUGS.md).
+
+**검증**: TypeScript 0 errors, mobile 2348 tests + backend 139 = 2487 total green.
+
+---
 
 ## 최근 라운드 요약
+
+### 2026-05-10 — Round 123: Guidelines + Rounds redesign (Claude Design 2nd handoff, in flight)
+- Track A: Guidelines tab redesign per Claude Design — 유형 filter (가이드라인/점수/보험/약물/학습) + society icon abbreviation squares (KSC/KSID/KSN etc.) + unified row layout
+- Track B: Rounds screen redesign per Claude Design RoundsScreen.jsx — brand-700 (#084848) header with progress bar + filter chips (전체/신환/TODO/중환자/퇴원) + patient cards with room-number colored squares + bottom sticky CTA "다음 환자 N호로"
+- Track C: Backend rounds API + unified search — `POST /api/v1/rounds/sessions`, patient CRUD, end session; `GET /api/v1/search/unified` cross-type search; PHI guard ported from mobile
+- Track D: 15 new hook tests (useTutorAsk/useMcqGenerate/useClinicalSearch) + this progress update
+
+### 2026-05-10 — Round 122: ClinRef backend wiring + persona library 78→141 (shipped)
+- Track A: Persona library expansion — 78 → 141 (Rule B §총 ~150 페르소나 충족)
+  • R2/R3/R4 분과별 채움: 내과/외과/소아/산부/정신/신경/응급/정형/마취/이비인후/비뇨/가정/예방
+  • 전문의/교수님/연구자 각 분과별 3명
+  • content/personas/library.json 스키마 unmodified, 총 141 entries
+- Track B: ClinRef backend wiring (3 hooks: useTutorAsk, useMcqGenerate, useClinicalSearch)
+  • `source: 'network' | 'fallback'` field — 오프라인 응답 amber 뱃지 UI 지원
+  • useTutorAsk: keyword matching → STUB_RESPONSES (5개 주제)
+  • useMcqGenerate: FALLBACK_QUESTIONS (5개 MCQ bundled)
+  • useClinicalSearch: empty fallback (screen falls through to local search)
+  • F120 canonical disclaimer injection if backend omits
+- Track C: features.json audit — F210 → passing:true (Round 116 회진 모드 완성)
+  • New entries: CR01-04 (ClinRef 4-module), GL01 (Guidelines offline), OPS01-02 (Ops structure)
+  • 27/66 passing (41% completion)
+- Track D: Brand assets
+  • wordmark.svg 제작 (Play Store metadata)
+  • feature-graphic.html code-defined (1024×500px, responsive design)
+
+Sub-track: E2E test suite for F250/F350 audit pending (Round 124).
+
+### 2026-05-10 — Round 121: Guidelines offline fallback 3-level (shipped)
+- Track A: Bundled JSON 3-level fallback (network → SQLite cache → bundled JSON).
+  • 665-entry guideline catalog now loads even with no backend + no cache.
+  • 데이터 출처 표시 (network/cache/bundled).
+  • Fixes user report: "가이드라인 안 뜨고 있고".
+- Track B: Rounds Mode end-to-end polish + DS rollout (5 rounds screens).
+- Track C: Rule D enhancement (track templates T1-T6, token budget, failure recovery).
+- Track D: progress trail update (this round).
+
+### 2026-05-10 — Round 120: User-reported hotfixes + Rule D ops structure
+- Duplicate file `(tabs)/index 2.tsx` (iCloud sync artifact) deleted.
+- /rounds/start "바로 시작" button routing fix — 4 root entries → 1 'rounds' delegating.
+- DisclaimerFooter border-t stacking fix (horizontal lines) — removed CTA border-t.
+- App display name 'GuideOne' → 'Guideone' (lowercase o).
+- "Backend OFF" red pill → "데모 모드" brand-teal pill (offline ≠ broken message).
+- bg-emerald-500 direct utility → bg-accent-500 design token (consistency).
+- Rule D added to CLAUDE.md: 12-team composition + Operations Lead model +
+  token budget rules. Rule D는 Rule A/B/C와 함께 영구 적용.
+
+### 2026-05-10 — Round 119: Backend smoke test + DS01 font stack rollout
+- DS01 폰트 스택 7 inner screens 롤아웃:
+  • Plus Jakarta Sans (display), Inter (body), IBM Plex Mono (numeric),
+    Pretendard Variable (korean).
+  • screens: search, calc/index, calc/dosing, scores/index, scores/[code],
+    learn/tutor, learn/questions.
+- Backend boot smoke test (test_clinref_smoke.py) → 5 P1 bugs caught + fixed:
+  1. F120 disclaimer missing — CalculatorListResponse, NoteResponse,
+     FollowupQueueResponse 추가.
+  2. CHA₂DS₂-VASc input alias silent failure → guard 강화.
+  3. eGFR creatinine_mg_dl alias silent failure → guard 강화.
+  4. (2개 추가 P1들 — test 코드로 기록).
+- 43 new backend tests (test_clinref_smoke.py) + TypeScript 0 errors maintained.
+- Final test suite: 67 suites / 2318 tests + backend 70 tests = 2388 total green.
+- ESLint F350 active, F250 grep 0 action verbs.
+
+## 최근 라운드 요약 (기존)
+
+### 2026-05-10 — Round 118: ClinRef + DS01 font stack complete (TypeScript strict 0)
+- specialtyTaxonomy.ts: 24 fine-grained → 9 broad parent mapping (cardiology
+  → internal_medicine auto-fallback). expandSpecialtyForContent() exported.
+- DS01 폰트 스택: Plus Jakarta Sans (display), Inter (body), IBM Plex Mono
+  (numeric), Pretendard Variable (korean). 13 ttf 파일 ~8.5MB, mobile/app/
+  _layout.tsx + web/app/layout.tsx 양쪽 wiring. web 는 colors_and_type.css
+  import, mobile native 는 system font fallback.
+- TypeScript strict mode: 3 pre-existing bugs fixed (mobile/src/features/
+  paging/buildWatchlist.ts, bookmarks 정렬, primaryCTA 컴포넌트). 모든
+  Round 116-118 코드 + 기존 codebase 합친 상태 = 0 errors.
+- 최종 test suite: 67 suites / 2318 tests all green (jest + native + web).
+- 자동화 검증: F250 grep 0, ESLint F350 active, type-check strict.
+
+### 2026-05-10 — Round 117: ClinRef wiring + design system atoms (58 component tests)
+- ClinRef 데이터 계층 wiring:
+  • textbook 화면: specialtyTaxonomy 의 SPECIALTY_PARENT map 으로
+    specialty filter (24 세부→9 broad 자동 fallback).
+  • case 화면: mockCases 의 27 fictional cases 사용 (9 specialty × 3).
+  • home 화면: role gates (학생/인턴/R1-R4/fellow/attending/researcher) 별
+    다른 card 섹션 노출.
+- Design system 첫 원자 배치:
+  • Eyebrow.tsx (9 tests): uppercase section label, fg-tertiary default,
+    color override prop.
+  • BackendHealthPill.tsx (16 tests): top-of-home status pill, health badge
+    대체.
+  • QuickActionTile.tsx (15 tests): 4-tile 2×2 grid, colored icon per tile,
+    haptic press.
+  • RoundsEntryButton 재구현 (18 tests): brand-600 fill on active state.
+- 총 58 new component tests, 0 regression.
+
+### 2026-05-10 — Round 116: ClinRef 4-module core + design system handoff
+- ClinRef (Clinical Reference) 4-module architecture:
+  • search: keyword → embedding → top-5 guidelines (기존 검색 고도화).
+  • education: case sim (27 fictional cases) + MCQ set (10 per specialty)
+    + tutor (streaming Claude response) + textbook nav (175 chapters).
+  • calculators: 5 pure-function modules (BSA/BMI/eGFR/CrCl/A-a).
+  • dosing: 10 common drugs (amlodipine/metformin/lisinopril/...) with
+    age/renal adjustment.
+  • notes follow-up: 환자 case 저장 후 future encounter summary.
+- Data layer:
+  • mockCases.ts: 27 fictional cases × 9 specialty (internal_medicine,
+    general_surgery, pediatrics, ob_gyn, psychiatry, emergency, neurology,
+    orthopedics, family_medicine). Each: presentation + vitals + labs +
+    expectedConsiderations (NOT diagnoses; SaMD guard).
+  • textbookIndex.ts: 8 major textbooks (Harrison22, Sabiston21, Nelson21,
+    Stahl6, Williams26, Miller9, Tintinalli9, Schwartz11), 175 chapters total.
+    Chapter: number + titleKo + titleEn + pageRange + topics + relatedGuidelineTags
+    + relatedScoreCodes.
+  • specialtyModes.ts: 24 fine-grained specialties (cardiology, pulmonology,
+    gastroenterology, nephrology, endocrinology, infectious_disease,
+    hematology_oncology, rheumatology, dermatology, ophthalmology, neurology,
+    psychiatry, ent, urology, ob_gyn, pediatrics, general_surgery, orthopedics,
+    cardiac_surgery, neurosurgery, critical_care, emergency, family_medicine,
+    preventive_medicine).
+- Cloud Run workflow: hard-fail → graceful skip pattern. Missing API endpoint
+  = empty state, user unblocked. docs/CLOUD_RUN_SETUP.md + setup-gcp.sh
+  원클릭 셋업. WIF (Workload Identity Federation) 자동화.
+- Google Play 출시 준비:
+  • docs/STORE_METADATA.md (KR/EN) — F250 SaMD guard 통합.
+  • Google Play Console 등록 checklist (data security form + IARC).
+  • mobile-deploy.sh 자동화 script.
+- Claude Design 시스템 적용:
+  • BigPrimaryCTA 제거 (home screen) → 단일 Rounds CTA (brand teal).
+  • 색상 3원계 재정립: brand-50~900 (trust), accent-50~900 (action),
+    recommendation (clinical encoding).
+  • deprecated blue #0a7ea4 → accent-600. theme.ts + themed-text.tsx 정리.
+  • 새 atoms: Eyebrow, BackendHealthPill (이전 inline pill ternary 대체),
+    QuickActionTile (colored icon tiles).
+  • 설계 문서 보관: docs/design-system/ (CHANGELOG.md + colors_and_type.css
+    + PROJECT_README.md + ui-prototypes/).
 
 ### 2026-05-10 — Round 115: 회진 모드 hardening (audit fix-first)
 - Round 114 의 두 audit (security 🔴 fix-first + code-review ⚠️

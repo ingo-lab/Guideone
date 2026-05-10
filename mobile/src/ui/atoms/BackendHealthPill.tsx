@@ -33,21 +33,25 @@ const STATE_STYLES: Record<BackendHealthState, {
     border: '#D1FAE5', // accent-100
     text: '#047857',   // accent-700
     dot: '#10B981',    // accent-500
-    label: 'Backend OK',
+    label: '온라인',
   },
+  // Round 120: "Backend OFF" → "데모 모드". The app fully functions in offline
+  // mode (local seed data covers Phase 0 demo). The old red "Backend OFF" pill
+  // implied a broken state to users; "데모 모드" + neutral teal accurately
+  // describes the actual UX (everything works, just no Anthropic AI calls).
   offline: {
-    bg: '#FEF2F2',     // danger-50
-    border: '#FECACA', // danger-200
-    text: '#991B1B',   // danger-800
-    dot: '#DC2626',    // danger-600
-    label: 'Backend OFF',
+    bg: '#E6F4F4',     // brand-50 — calm teal, not alarming danger red
+    border: '#BFE3E3', // brand-100
+    text: '#084848',   // brand-700
+    dot: '#0F7575',    // brand-500
+    label: '데모 모드',
   },
   loading: {
     bg: '#F2F4F6',     // bg-secondary
     border: '#E5E8EB', // bg-tertiary
     text: '#4E5968',   // fg-secondary
     dot: '#8B95A1',    // fg-tertiary
-    label: 'Backend …',
+    label: '확인 중',
   },
 };
 

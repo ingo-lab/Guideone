@@ -25,6 +25,7 @@ import {
 import { ALL_SCORE_DEFS } from '@/features/score/registry';
 import { useAuthStore } from '@/stores/auth';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 // Round 33+: specialty → calc category mapping
 const SPECIALTY_TO_CALC_CAT: Record<string, string[]> = {
@@ -157,11 +158,10 @@ export default function CalcIndexScreen() {
           {showScoresSection ? (
             <View className="mt-5 px-5">
               <View className="flex-row items-center mb-3">
-                <Sigma size={14} color="#8B95A1" strokeWidth={2.2} />
-                <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                <Eyebrow>
                   임상 점수
-                </Text>
-                <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">
+                </Eyebrow>
+                <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums" style={{ marginTop: -8 }}>
                   · {filteredScores.length}개
                 </Text>
               </View>
@@ -170,10 +170,24 @@ export default function CalcIndexScreen() {
                   <Pressable
                     key={def.code}
                     onPress={() => router.push(`/scores/${def.code}`)}
-                    className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary ${
+                    className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary ${
                       i !== filteredScores.length - 1 ? 'border-b border-bg-tertiary' : ''
                     }`}
                   >
+                    <View
+                      style={{
+                        width: 32,
+                        height: 32,
+                        borderRadius: 8,
+                        backgroundColor: '#E6F4F4',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        marginRight: 12,
+                        flexShrink: 0,
+                      }}
+                    >
+                      <Sigma size={15} color="#0F7575" strokeWidth={2.2} />
+                    </View>
                     <View className="flex-1 mr-2">
                       <Text className="text-fg-primary text-base font-bold mb-0.5" numberOfLines={1}>
                         {def.nameKo}
@@ -232,11 +246,12 @@ function CalcGroup({
   return (
     <View className="mt-6 px-5">
       <View className="flex-row items-center mb-3">
-        <Icon size={14} color="#8B95A1" strokeWidth={2.2} />
-        <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+        <Eyebrow>
           {group.labelKo}
+        </Eyebrow>
+        <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums" style={{ marginTop: -8 }}>
+          · {items.length}개
         </Text>
-        <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">· {items.length}개</Text>
       </View>
       <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
         {items.map(({ code, def }, i) => (
@@ -245,10 +260,24 @@ function CalcGroup({
             onPress={() => router.push(`/calc/${code}`)}
             accessibilityRole="button"
             accessibilityLabel={`${def!.nameKo}, ${def!.description}`}
-            className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary ${
+            className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary ${
               i !== items.length - 1 ? 'border-b border-bg-tertiary' : ''
             }`}
           >
+            <View
+              style={{
+                width: 32,
+                height: 32,
+                borderRadius: 8,
+                backgroundColor: '#E6F4F4',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginRight: 12,
+                flexShrink: 0,
+              }}
+            >
+              <Icon size={15} color="#0F7575" strokeWidth={2.2} />
+            </View>
             <View className="flex-1 mr-2">
               <Text className="text-fg-primary text-base font-bold mb-0.5" numberOfLines={1}>
                 {def!.nameKo}

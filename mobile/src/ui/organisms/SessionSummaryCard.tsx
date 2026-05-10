@@ -11,6 +11,7 @@
 import { Clock, Users, BookOpen, FileText, AlertTriangle } from 'lucide-react-native';
 import { Text, View } from 'react-native';
 
+import { Fonts } from '@/constants/theme';
 import { elapsedMinutes } from '@/features/rounds/lifecycle';
 import type { RoundsLookup, RoundsPatient, RoundsSession } from '@/features/rounds/types';
 
@@ -42,7 +43,11 @@ function StatRow({ icon: Icon, label, value, color = '#6B7280' }: StatRowProps) 
       <Text className="ml-3 flex-1 text-sm text-fg-secondary dark:text-fg-d-secondary">
         {label}
       </Text>
-      <Text className="text-sm font-bold text-fg-primary dark:text-fg-d-primary">
+      {/* Mono font for numeric stat values — tabular alignment */}
+      <Text
+        className="text-sm text-fg-primary dark:text-fg-d-primary"
+        style={{ fontFamily: Fonts.monoSemiBold, fontVariant: ['tabular-nums'] }}
+      >
         {value}
       </Text>
     </View>
@@ -88,8 +93,11 @@ export function SessionSummaryCard({
 
   return (
     <View>
-      {/* Header */}
-      <View className="items-center py-6 bg-emerald-500 dark:bg-emerald-700">
+      {/* Header — brand-600 per design system (session completion = trust state) */}
+      <View
+        className="items-center py-6"
+        style={{ backgroundColor: '#0B5C5C' }}
+      >
         <Text
           className="text-white text-2xl font-extrabold"
           accessibilityRole="header"

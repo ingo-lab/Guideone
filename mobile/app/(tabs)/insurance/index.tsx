@@ -18,8 +18,10 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { fetchInsuranceList, type InsuranceDto } from '@/lib/api';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 import { SubTabBar, type SubTab } from '@/ui/molecules/SubTabBar';
+import { TierLegendStrip, type TierLegendItem } from '@/ui/molecules/TierLegendStrip';
 
 const ITEM_TYPE_META: Record<string, { labelKo: string; Icon: React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }> }> = {
   drug: { labelKo: '약', Icon: Pill },
@@ -28,12 +30,21 @@ const ITEM_TYPE_META: Record<string, { labelKo: string; Icon: React.ComponentTyp
   device: { labelKo: '재료', Icon: Settings },
 };
 
-const COVERAGE_TONES: Record<string, { bg: string; text: string; dot: string }> = {
-  급여: { bg: 'bg-ins-covered/10', text: 'text-ins-covered', dot: 'bg-ins-covered' },
-  선별급여: { bg: 'bg-ins-selective/10', text: 'text-ins-selective', dot: 'bg-ins-selective' },
-  비급여: { bg: 'bg-ins-nonCovered/15', text: 'text-fg-secondary', dot: 'bg-ins-nonCovered' },
-  '100/100': { bg: 'bg-ins-full100/10', text: 'text-ins-full100', dot: 'bg-ins-full100' },
+const COVERAGE_TONES: Record<string, { bg: string; text: string; dot: string; hexColor: string }> = {
+  급여: { bg: 'bg-ins-covered/10', text: 'text-ins-covered', dot: 'bg-ins-covered', hexColor: '#0F7575' },
+  선별급여: { bg: 'bg-ins-selective/10', text: 'text-ins-selective', dot: 'bg-ins-selective', hexColor: '#B45309' },
+  비급여: { bg: 'bg-ins-nonCovered/15', text: 'text-fg-secondary', dot: 'bg-ins-nonCovered', hexColor: '#9333EA' },
+  '100/100': { bg: 'bg-ins-full100/10', text: 'text-ins-full100', dot: 'bg-ins-full100', hexColor: '#E11D48' },
 };
+
+// Design: InsuranceScreen.jsx lines 254-261 — legend pills data
+// Maps coverage_class → Korean label + dot hex color for TierLegendStrip
+const COVERAGE_LEGEND_ITEMS: TierLegendItem[] = [
+  { key: '급여',    label: '급여',   hexColor: '#0F7575' },
+  { key: '선별급여', label: '선별급여', hexColor: '#B45309' },
+  { key: '비급여',  label: '비급여',  hexColor: '#9333EA' },
+  { key: '100/100', label: '전액본인', hexColor: '#E11D48' },
+];
 
 const COVERAGE_ORDER = ['급여', '선별급여', '비급여', '100/100'];
 
@@ -109,48 +120,101 @@ export default function InsuranceTab() {
     const cov = COVERAGE_TONES[ic.coverage_class] ?? COVERAGE_TONES['비급여'];
     // Outpatient share (most commonly relevant)
     const outpatient = ic.patient_share_pct?.['외래'];
+    const inpatient = ic.patient_share_pct?.['입원'];
+
     return (
       <Pressable
         key={ic.id}
         onPress={() => router.push({ pathname: '/(tabs)/insurance/[code]', params: { code } })}
         accessibilityRole="button"
         accessibilityLabel={`${ic.name_ko}, ${ic.coverage_class}, ${codePrefix} ${code}`}
-        className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary dark:active:bg-bg-d-elevated ${
+        className={`px-4 py-3.5 active:bg-bg-secondary dark:active:bg-bg-d-elevated ${
           !isLast ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''
         }`}
       >
-        <View className="w-9 h-9 rounded-full bg-bg-secondary dark:bg-bg-d-tertiary items-center justify-center mr-3 mt-0.5">
-          <Icon size={16} color="#4E5968" strokeWidth={2} />
-        </View>
-        <View className="flex-1 mr-2">
-          <View className="flex-row items-center gap-2 mb-1 flex-wrap">
-            <View className={`${cov.bg} px-2 py-0.5 rounded-md flex-row items-center`}>
-              <View className={`w-1.5 h-1.5 rounded-full ${cov.dot} mr-1.5`} />
-              <Text className={`${cov.text} text-2xs font-extrabold`}>
-                {ic.coverage_class}
-              </Text>
+        {/* Top row: icon + name + coverage badge + chevron */}
+        <View className="flex-row items-start">
+          <View className="w-9 h-9 rounded-full bg-bg-secondary dark:bg-bg-d-tertiary items-center justify-center mr-3 mt-0.5 flex-shrink-0">
+            <Icon size={16} color="#4E5968" strokeWidth={2} />
+          </View>
+          <View className="flex-1 mr-2">
+            <View className="flex-row items-center gap-2 mb-1 flex-wrap">
+              <View className={`${cov.bg} px-2 py-0.5 rounded-md flex-row items-center`}>
+                <View className={`w-1.5 h-1.5 rounded-full ${cov.dot} mr-1.5`} />
+                <Text className={`${cov.text} text-2xs font-extrabold`}>
+                  {ic.coverage_class}
+                </Text>
+              </View>
             </View>
-            {typeof outpatient === 'number' ? (
-              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold tabular-nums">
-                외래 {outpatient}%
-              </Text>
-            ) : null}
-            {codePrefix ? (
-              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold font-mono">
-                {codePrefix} {code}
+            <Text className="text-fg-primary dark:text-fg-d-primary text-base font-semibold leading-5" numberOfLines={2}>
+              {ic.name_ko}
+            </Text>
+            {ic.name_en ? (
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5" numberOfLines={1}>
+                {ic.name_en}
               </Text>
             ) : null}
           </View>
-          <Text className="text-fg-primary dark:text-fg-d-primary text-base font-semibold leading-5" numberOfLines={2}>
-            {ic.name_ko}
-          </Text>
-          {ic.name_en ? (
-            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5" numberOfLines={1}>
-              {ic.name_en}
-            </Text>
-          ) : null}
+          <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
         </View>
-        <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+
+        {/* Design: InsuranceScreen.jsx lines 275-290 — 3-col stat row (본인부담/약가/HIRA코드) */}
+        {(typeof outpatient === 'number' || codePrefix) ? (
+          <View
+            className="flex-row mt-2 pt-2 border-t border-bg-tertiary dark:border-bg-d-tertiary"
+            style={{ marginLeft: 48 }}
+          >
+            {typeof outpatient === 'number' ? (
+              <View className="flex-1">
+                <Text
+                  className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold"
+                  style={{ letterSpacing: 0.4 }}
+                >
+                  본인부담 (외래)
+                </Text>
+                <Text
+                  className="text-fg-primary dark:text-fg-d-primary text-sm font-extrabold mt-0.5 tabular-nums"
+                  style={{ fontVariant: ['tabular-nums'] }}
+                >
+                  {outpatient}%
+                </Text>
+              </View>
+            ) : null}
+            {typeof inpatient === 'number' ? (
+              <View className="flex-1">
+                <Text
+                  className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold"
+                  style={{ letterSpacing: 0.4 }}
+                >
+                  입원
+                </Text>
+                <Text
+                  className="text-fg-primary dark:text-fg-d-primary text-sm font-extrabold mt-0.5 tabular-nums"
+                  style={{ fontVariant: ['tabular-nums'] }}
+                >
+                  {inpatient}%
+                </Text>
+              </View>
+            ) : null}
+            {codePrefix ? (
+              <View style={{ flex: 1.4 }}>
+                <Text
+                  className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold"
+                  style={{ letterSpacing: 0.4 }}
+                >
+                  {codePrefix} 코드
+                </Text>
+                <Text
+                  className="text-fg-primary dark:text-fg-d-primary text-sm font-extrabold mt-0.5"
+                  style={{ fontFamily: 'monospace', fontVariant: ['tabular-nums'] }}
+                  numberOfLines={1}
+                >
+                  {code}
+                </Text>
+              </View>
+            ) : null}
+          </View>
+        ) : null}
       </Pressable>
     );
   }
@@ -161,10 +225,14 @@ export default function InsuranceTab() {
         <ScrollView contentContainerClassName="pb-24" showsVerticalScrollIndicator={false}>
           {/* Hero */}
           <View className="px-5 pt-4 pb-2">
-            <View className="bg-info/10 self-start px-2.5 py-1 rounded-full mb-3">
-              <Text className="text-info text-2xs font-extrabold tracking-widest uppercase">
-                보험·급여
-              </Text>
+            {/* Design: InsuranceScreen.jsx line 229 — HIRA date badge in header */}
+            <View className="flex-row items-center mb-3">
+              <Eyebrow color="#0F7575">보험·급여</Eyebrow>
+              <View className="ml-auto bg-bg-secondary px-2 py-0.5 rounded-md">
+                <Text className="text-fg-secondary text-2xs font-extrabold tracking-wide">
+                  HIRA · 2026.04
+                </Text>
+              </View>
             </View>
             <Text className="text-fg-primary dark:text-fg-d-primary text-3xl font-extrabold tracking-tight leading-9">
               보험 카드 <Text className="text-accent-600 tabular-nums">{counts.all || '…'}</Text>개
@@ -172,6 +240,11 @@ export default function InsuranceTab() {
             <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-2 leading-5">
               EDI · KDC 코드 · 자기부담률 · 분류. 인정기준은 HIRA 원문 직접 확인.
             </Text>
+          </View>
+
+          {/* Design: InsuranceScreen.jsx lines 254-261 — tier legend pill strip */}
+          <View className="px-5 pb-1">
+            <TierLegendStrip items={COVERAGE_LEGEND_ITEMS} />
           </View>
 
           {/* Inline search bar */}
@@ -217,19 +290,25 @@ export default function InsuranceTab() {
             </View>
           ) : null}
 
-          {/* Coverage-grouped lists */}
+          {/* Design: InsuranceScreen.jsx lines 263-292 — Coverage-grouped card list */}
           {orderedCoverageGroups.map((cov) => {
             const list = grouped.get(cov)!;
             const tone = COVERAGE_TONES[cov] ?? COVERAGE_TONES['비급여'];
             return (
               <View key={cov} className="mt-6 px-5">
-                <View className="flex-row items-center mb-3">
-                  <View className={`w-1.5 h-1.5 rounded-full ${tone.dot} mr-2`} />
-                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase">
-                    {cov}
+                {/* Eyebrow with colored dot prefix — matches design legend color logic */}
+                <View className="flex-row items-center mb-2">
+                  <View
+                    className="rounded-full mr-2"
+                    style={{ width: 6, height: 6, backgroundColor: tone.hexColor }}
+                  />
+                  <Eyebrow color={tone.hexColor}>{cov}</Eyebrow>
+                  <Text
+                    className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs tabular-nums"
+                    style={{ marginTop: -6, marginLeft: 6 }}
+                  >
+                    · {list.length}개
                   </Text>
-                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs ml-2">·</Text>
-                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs ml-2 tabular-nums">{list.length}개</Text>
                 </View>
                 <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
                   {list.map((ic, i) => renderRow(ic, i === list.length - 1))}

@@ -98,7 +98,7 @@ function GenericCalcScreen({ def }: { def: CalcDef }) {
 
   function saveToNote() {
     if (!result) {
-      router.push('/notes' as never);
+      router.push('/(tabs)/notes' as never);
       return;
     }
     const prefill = buildCalcMemoPrefill(def, inputs, result);

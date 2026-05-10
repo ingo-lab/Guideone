@@ -18,6 +18,7 @@ import { Stack, useRouter } from 'expo-router';
 import {
   ChevronLeft,
   ChevronRight,
+  Search,
   Star,
   X,
 } from 'lucide-react-native';
@@ -25,6 +26,7 @@ import { useCallback, useMemo, useState } from 'react';
 import {
   FlatList,
   Pressable,
+  ScrollView,
   Text,
   TextInput,
   View,
@@ -34,6 +36,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { BookmarkTargetType, BookmarkV2Entry } from '@/stores/bookmarks';
 import { useBookmarksStore } from '@/stores/bookmarks';
 import { EmptyState } from '@/ui/atoms/EmptyState';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 
 // ---------------------------------------------------------------------------
@@ -63,6 +66,7 @@ const TYPE_META: Record<
   insurance: { label: '보험', bg: 'bg-ins-covered/10', text: 'text-ins-covered' },
   guideline: { label: '가이드라인', bg: 'bg-bg-secondary', text: 'text-fg-secondary' },
   note: { label: '노트', bg: 'bg-warning/10', text: 'text-warning' },
+  checklist: { label: '체크리스트', bg: 'bg-violet-50', text: 'text-violet-700' },
 };
 
 // ---------------------------------------------------------------------------
@@ -233,34 +237,90 @@ export default function BookmarksScreen() {
 
   const keyExtractor = useCallback((item: BookmarkV2Entry) => item.id, []);
 
+  // Build category-grouped sections for the 'category' sort mode
+  // Design: SavedGuidelinesScreen.jsx lines 204-260 — group by sec with Eyebrow
+  const categoryGroups = useMemo(() => {
+    if (activeSort !== 'category') return null;
+    const base = query.trim() ? searchFn(query) : allEntries;
+    const groupMap = new Map<string, BookmarkV2Entry[]>();
+    for (const e of base) {
+      const key = TYPE_META[e.targetType]?.label ?? e.targetType;
+      if (!groupMap.has(key)) groupMap.set(key, []);
+      groupMap.get(key)!.push(e);
+    }
+    return [...groupMap.entries()].sort((a, b) => a[0].localeCompare(b[0], 'ko'));
+  }, [activeSort, query, allEntries, searchFn]);
+
   return (
     <View className="flex-1 bg-bg-primary">
       <Stack.Screen options={{ headerShown: false }} />
       <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
 
-        {/* Header */}
-        <View className="flex-row items-center px-2 pt-1 pb-2">
+        {/* Design: SavedGuidelinesScreen.jsx lines 220-229 — header with back + title + search icon */}
+        <View className="bg-white border-b border-bg-tertiary px-3 py-2 flex-row items-center gap-1.5">
           <Pressable
             onPress={() => router.back()}
             accessibilityRole="button"
             accessibilityLabel="뒤로"
-            className="p-3 active:opacity-60"
+            className="w-9 h-9 items-center justify-center active:opacity-60"
           >
-            <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
+            <ChevronLeft size={22} color="#191F28" strokeWidth={2.2} />
           </Pressable>
-          <Text className="text-fg-primary text-base font-extrabold ml-1">즐겨찾기</Text>
-          <View className="flex-1" />
+          <Text
+            className="text-fg-primary text-base font-extrabold flex-1"
+            style={{ letterSpacing: -0.1 }}
+          >
+            즐겨찾기
+          </Text>
+          {/* count badge mirrors design line 225 flex-1 spacer then count */}
           {allEntries.length > 0 ? (
-            <View className="bg-bg-secondary px-2.5 py-1 rounded-full mr-3">
-              <Text className="text-fg-secondary text-2xs font-bold">
+            <View className="bg-bg-secondary px-2.5 py-1 rounded-full">
+              <Text className="text-fg-secondary text-2xs font-bold tabular-nums">
                 {allEntries.length}개
               </Text>
             </View>
           ) : null}
+          {/* Design: search icon button right-corner (line 226-228) */}
+          <Pressable
+            onPress={() => {/* focus TextInput below */}}
+            className="w-9 h-9 items-center justify-center active:opacity-60"
+            accessibilityRole="button"
+            accessibilityLabel="검색"
+          >
+            <Search size={18} color="#8B95A1" strokeWidth={2.2} />
+          </Pressable>
         </View>
 
-        {/* Search bar */}
-        <View className="mx-4 mb-2 bg-bg-secondary rounded-xl flex-row items-center px-3 py-2.5">
+        {/* Design: filter chip bar (line 231-235 — 전체/최근/자주봄/업데이트됨 → our sort tabs) */}
+        <View className="px-4 pt-3 pb-2 flex-row gap-1.5 border-b border-bg-tertiary bg-white">
+          {SORT_TABS.map((tab) => (
+            <Pressable
+              key={tab.key}
+              onPress={() => setActiveSort(tab.key)}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: activeSort === tab.key }}
+              accessibilityLabel={`${tab.label} 정렬`}
+              className={`px-3 py-1.5 rounded-full ${
+                activeSort === tab.key ? 'bg-fg-primary' : 'bg-bg-secondary border border-bg-tertiary'
+              }`}
+            >
+              <Text
+                className={`text-xs font-bold ${
+                  activeSort === tab.key ? 'text-white' : 'text-fg-secondary'
+                }`}
+              >
+                {tab.label}
+                {tab.key === 'top20' && top20Ids.size > 0
+                  ? ` (${Math.min(top20Ids.size, 20)})`
+                  : ''}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+
+        {/* Search bar (inline, below tabs) */}
+        <View className="mx-4 mt-3 mb-2 bg-bg-secondary rounded-xl flex-row items-center px-3 py-2.5">
+          <Search size={14} color="#8B95A1" strokeWidth={2.2} />
           <TextInput
             value={query}
             onChangeText={setQuery}
@@ -269,7 +329,7 @@ export default function BookmarksScreen() {
             returnKeyType="search"
             clearButtonMode="never"
             accessibilityLabel="즐겨찾기 검색"
-            className="flex-1 text-fg-primary text-sm"
+            className="flex-1 text-fg-primary text-sm ml-2"
           />
           {query.length > 0 ? (
             <Pressable
@@ -283,39 +343,6 @@ export default function BookmarksScreen() {
           ) : null}
         </View>
 
-        {/* Sort tabs */}
-        <View className="flex-row border-b border-bg-tertiary mx-4 mb-1">
-          {SORT_TABS.map((tab) => (
-            <Pressable
-              key={tab.key}
-              onPress={() => setActiveSort(tab.key)}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: activeSort === tab.key }}
-              accessibilityLabel={`${tab.label} 정렬`}
-              style={{
-                flex: 1,
-                paddingVertical: 9,
-                alignItems: 'center',
-                borderBottomWidth: activeSort === tab.key ? 2 : 0,
-                borderBottomColor: '#0F7575',
-              }}
-            >
-              <Text
-                style={{
-                  fontSize: 12,
-                  fontWeight: activeSort === tab.key ? '800' : '500',
-                  color: activeSort === tab.key ? '#0F7575' : '#6B7280',
-                }}
-              >
-                {tab.label}
-                {tab.key === 'top20' && top20Ids.size > 0
-                  ? ` (${Math.min(top20Ids.size, 20)})`
-                  : ''}
-              </Text>
-            </Pressable>
-          ))}
-        </View>
-
         {/* List or empty state */}
         {allEntries.length === 0 ? (
           <EmptyState
@@ -325,12 +352,43 @@ export default function BookmarksScreen() {
             ctaLabel="가이드라인 보러가기"
             onCta={() => router.replace('/(tabs)/guidelines' as never)}
           />
-        ) : filteredEntries.length === 0 ? (
+        ) : filteredEntries.length === 0 && activeSort !== 'category' ? (
           <View className="flex-1 items-center justify-center px-8">
             <Text className="text-fg-secondary text-sm text-center leading-6">
               '{query}'에 대한 즐겨찾기가 없어요.
             </Text>
           </View>
+        ) : activeSort === 'category' && categoryGroups ? (
+          /* Design: SavedGuidelinesScreen.jsx lines 237-260 — Eyebrow-headed groups */
+          <ScrollView
+            contentContainerStyle={{ paddingBottom: 80 }}
+            showsVerticalScrollIndicator={false}
+          >
+            {categoryGroups.length === 0 ? (
+              <View className="flex-1 items-center justify-center px-8 pt-12">
+                <Text className="text-fg-secondary text-sm text-center leading-6">
+                  '{query}'에 대한 즐겨찾기가 없어요.
+                </Text>
+              </View>
+            ) : (
+              categoryGroups.map(([groupLabel, groupItems]) => (
+                <View key={groupLabel} className="mt-5 px-4">
+                  <Eyebrow color="#8B95A1">{groupLabel}</Eyebrow>
+                  <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                    {groupItems.map((item, i) => (
+                      <BookmarkRow
+                        key={item.id}
+                        entry={item}
+                        onPress={() => handlePress(item)}
+                        onRemove={() => handleRemove(item.id)}
+                        isLast={i === groupItems.length - 1}
+                      />
+                    ))}
+                  </View>
+                </View>
+              ))
+            )}
+          </ScrollView>
         ) : (
           <View className="flex-1 mx-4 mt-1">
             <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm flex-1">
