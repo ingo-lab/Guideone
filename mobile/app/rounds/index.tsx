@@ -42,6 +42,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { isPhiSafeAlias, phiRejectionReason } from '@/features/rounds/aliasGuard';
 import { useRoundsStore } from '@/features/rounds/store';
 import {
+  useRoundsAddPatient,
+  useRoundsRemovePatient,
+} from '@/lib/queries/useRoundsSync';
+import {
   PATIENT_TONE_COLORS,
   type PatientDisplayStatus,
   type RoundsPatient,
@@ -277,12 +281,16 @@ function NewPatientCard({ patient, roomNumber, onPress }: NewPatientCardProps) {
 
 interface QuickAddPanelProps {
   sessionId: string;
-  onAdded: () => void;
+  /** Backend session ID — non-null when syncMode === 'network-first'. */
+  backendSessionId: string | null;
+  onAdded: (localPatientId: string) => void;
   onCancel: () => void;
 }
 
-function QuickAddPanel({ sessionId, onAdded, onCancel }: QuickAddPanelProps) {
+function QuickAddPanel({ sessionId, backendSessionId, onAdded, onCancel }: QuickAddPanelProps) {
   const addPatient = useRoundsStore((s) => s.addPatient);
+  const attachBackendPatient = useRoundsStore((s) => s.attachBackendPatient);
+  const addPatientMutation = useRoundsAddPatient();
   const [alias, setAlias] = useState('');
   const [diagnosis, setDiagnosis] = useState('');
   const [phiWarning, setPhiWarning] = useState<string | null>(null);
@@ -302,12 +310,25 @@ function QuickAddPanel({ sessionId, onAdded, onCancel }: QuickAddPanelProps) {
       setPhiWarning(phiRejectionReason(alias.trim()));
       return;
     }
-    const result = addPatient(sessionId, alias.trim(), diagnosis.trim() || '진단 미설정');
-    if (result === null) {
+    const safeAlias = alias.trim();
+    const safeDx = diagnosis.trim() || '진단 미설정';
+    const localId = addPatient(sessionId, safeAlias, safeDx);
+    if (localId === null) {
       setPhiWarning('입력에 개인정보가 포함되어 추가할 수 없습니다');
       return;
     }
-    onAdded();
+    onAdded(localId);
+    // Round 116: background sync to backend if active
+    if (backendSessionId) {
+      void addPatientMutation.mutateAsync({
+        backendSessionId,
+        alias: safeAlias,
+        diagnosis: safeDx,
+        status: 'pending',
+      }).then((bp) => {
+        if (bp) attachBackendPatient(localId, bp.id);
+      });
+    }
   }
 
   return (
@@ -379,6 +400,17 @@ export default function RoundsIndexScreen() {
   const getPatientsForSession = useRoundsStore((s) => s.getPatientsForSession);
   const removePatient         = useRoundsStore((s) => s.removePatient);
   const endSession            = useRoundsStore((s) => s.endSession);
+  // Round 116: read sync state to show "동기화됨" pill
+  const syncMode              = useRoundsStore((s) => s.syncMode);
+  const backendSessionId      = useRoundsStore((s) => s.backendSessionId);
+  const attachBackendPatient  = useRoundsStore((s) => s.attachBackendPatient);
+  const getBackendPatientId   = useRoundsStore((s) => s.getBackendPatientId);
+
+  // Round 116: sync mutations for patient remove (fire-and-forget)
+  const addPatientMutation    = useRoundsAddPatient();
+  const removePatientMutation = useRoundsRemovePatient();
+
+  const isSynced = syncMode === 'network-first' && !!backendSessionId;
 
   const [showAddPanel, setShowAddPanel]   = useState(false);
   const [refreshKey,   setRefreshKey]     = useState(0);
@@ -461,7 +493,20 @@ export default function RoundsIndexScreen() {
           text: '삭제',
           style: 'destructive',
           onPress: () => {
-            if (sessionId) removePatient(sessionId, patient.id);
+            if (sessionId) {
+              // Local delete (immediate, synchronous)
+              removePatient(sessionId, patient.id);
+              // Background: sync delete to backend if linked
+              if (isSynced && backendSessionId) {
+                const bpid = getBackendPatientId(patient.id);
+                if (bpid) {
+                  void removePatientMutation.mutateAsync({
+                    backendSessionId,
+                    backendPatientId: bpid,
+                  });
+                }
+              }
+            }
             setRefreshKey((k) => k + 1);
           },
         },
@@ -488,6 +533,51 @@ export default function RoundsIndexScreen() {
         onBack={handleBack}
       />
 
+      {/* Round 116: sync indicator pill — shown when backend session is active */}
+      {isSynced ? (
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'flex-end',
+            paddingHorizontal: 16,
+            paddingVertical: 4,
+            backgroundColor: BRAND_700,
+          }}
+          accessibilityLabel="백엔드 동기화 완료"
+        >
+          <View
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              backgroundColor: 'rgba(255,255,255,0.12)',
+              borderRadius: 9999,
+              paddingHorizontal: 8,
+              paddingVertical: 3,
+            }}
+          >
+            <View
+              style={{
+                width: 6,
+                height: 6,
+                borderRadius: 3,
+                backgroundColor: '#34D399',
+                marginRight: 5,
+              }}
+            />
+            <Text
+              style={{
+                fontFamily: Fonts.sansMedium,
+                fontSize: 11,
+                color: 'rgba(255,255,255,0.85)',
+              }}
+            >
+              동기화됨
+            </Text>
+          </View>
+        </View>
+      ) : null}
+
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={{ flex: 1 }}
@@ -496,7 +586,8 @@ export default function RoundsIndexScreen() {
         {showAddPanel ? (
           <QuickAddPanel
             sessionId={session.id}
-            onAdded={() => { setShowAddPanel(false); setRefreshKey((k) => k + 1); }}
+            backendSessionId={isSynced ? backendSessionId : null}
+            onAdded={(_localId) => { setShowAddPanel(false); setRefreshKey((k) => k + 1); }}
             onCancel={() => setShowAddPanel(false)}
           />
         ) : null}
@@ -546,7 +637,19 @@ export default function RoundsIndexScreen() {
         {/* Patient list */}
         {patients.length === 0 ? (
           <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 }}>
-            <Text style={{ fontSize: 48, marginBottom: 16 }}>🏥</Text>
+            <View
+              style={{
+                width: 72,
+                height: 72,
+                borderRadius: 20,
+                backgroundColor: '#E6F4F4',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginBottom: 16,
+              }}
+            >
+              <Plus size={36} color="#084848" strokeWidth={2.2} />
+            </View>
             <Text
               style={{
                 fontFamily: Fonts.displayExtraBold,
@@ -556,7 +659,7 @@ export default function RoundsIndexScreen() {
                 marginBottom: 8,
               }}
             >
-              환자를 추가하세요
+              환자를 추가해서 회진을 시작해요
             </Text>
             <Text
               style={{
@@ -564,10 +667,42 @@ export default function RoundsIndexScreen() {
                 fontSize: 14,
                 color: '#6B7280',
                 textAlign: 'center',
+                marginBottom: 24,
+                lineHeight: 21,
               }}
             >
-              아래 + 버튼을 눌러 환자를 추가하거나,{'\n'}바로 회진을 시작할 수 있습니다.
+              호실 번호·별칭과 진단을 입력하면{'\n'}이 세션에 환자가 추가됩니다.
             </Text>
+            <Pressable
+              onPress={() => setShowAddPanel(true)}
+              accessibilityRole="button"
+              accessibilityLabel="환자 추가 패널 열기"
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                paddingHorizontal: 24,
+                paddingVertical: 14,
+                borderRadius: 14,
+                backgroundColor: '#084848',
+                shadowColor: 'rgba(15,117,117,0.25)',
+                shadowOpacity: 1,
+                shadowRadius: 16,
+                shadowOffset: { width: 0, height: 6 },
+                elevation: 6,
+              }}
+            >
+              <Plus size={18} color="#fff" strokeWidth={2.5} />
+              <Text
+                style={{
+                  fontFamily: Fonts.displayExtraBold,
+                  fontSize: 15,
+                  color: '#fff',
+                  marginLeft: 8,
+                }}
+              >
+                환자 추가
+              </Text>
+            </Pressable>
           </View>
         ) : filteredPatients.length === 0 ? (
           <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 }}>
@@ -605,9 +740,9 @@ export default function RoundsIndexScreen() {
         )}
       </KeyboardAvoidingView>
 
-      {/* FAB — add patient */}
-      {!showAddPanel ? (
-        <View style={{ position: 'absolute', bottom: 76, right: 20 }}>
+      {/* FAB — add patient (only when ≥1 patient already in list; empty state has its own CTA) */}
+      {!showAddPanel && patients.length > 0 ? (
+        <View style={{ position: 'absolute', bottom: 96, right: 20 }}>
           <Pressable
             onPress={() => setShowAddPanel(true)}
             accessibilityRole="button"

@@ -2005,7 +2005,9 @@
         "F120 disclaimer always present in response",
         "6 component tests: network success, error w/match, error w/no-match, omitted disclaimer, qSOFA keyword, HTTP 500"
       ],
-      "passing": false,
+      "passing": true,
+      "_qa_verified": "2026-05-10 round-123-audit",
+      "_qa_evidence": "mobile/src/lib/queries/useTutorAsk.ts: source:'network'|'fallback' field confirmed; STUB_RESPONSES covers CURB-65/qSOFA/AF/DM2/eGFR (5 topics ≥3 required); F120 DEFAULT_DISCLAIMER injected when backend omits; 6/6 tests pass (jest useTutorAsk.test.tsx)",
       "_note": "Round 123 will integrate UI tutor screen + test 3 full e2e flows"
     },
     {
@@ -2030,7 +2032,9 @@
         "F120 disclaimer always present",
         "6 component tests: network success, network error, empty array, omitted disclaimer, malformed filter, HTTP 500"
       ],
-      "passing": false,
+      "passing": true,
+      "_qa_verified": "2026-05-10 round-123-audit",
+      "_qa_evidence": "mobile/src/lib/queries/useMcqGenerate.ts: FALLBACK_QUESTIONS exports exactly 5 items; source:'network'|'fallback' confirmed; malformed question filter confirmed; F120 injected on omit; 6/6 tests pass (jest useMcqGenerate.test.tsx)",
       "_note": "Round 123 will integrate questions screen + specialty filter"
     },
     {
@@ -2055,7 +2059,9 @@
         "Screen can detect empty fallback via source === 'fallback' || guidelines.length === 0",
         "6 component tests: network success, network error, empty results, omitted disclaimer, hospital_specialty param, HTTP 500"
       ],
-      "passing": false,
+      "passing": true,
+      "_qa_verified": "2026-05-10 round-123-audit",
+      "_qa_evidence": "mobile/src/lib/queries/useClinicalSearch.ts: mutation pattern confirmed; returns query_id+summary+guidelines[]+pubmed_results[]; empty fallback (source:'fallback', both arrays []) on error; hospital_specialty param forwarded; F120 injected; 6/6 tests pass (jest useClinicalSearch.test.tsx)",
       "_note": "CR03 returns raw search results; Round 123 unified-search UI will add 5-type filter (가이드라인/점수/보험/약물/학습)"
     },
     {
@@ -2081,8 +2087,10 @@
         "0 action verbs in expectedConsiderations (F250 guard verified by lint)",
         "Data accessible from mobile/app screens (not yet wired to routes, but imports work)"
       ],
-      "passing": false,
-      "_note": "Data layer shipped; UI + routing deferred to Round 123-124. Tests exist in Round 116 (mobile/__tests__/data/) with 0 failures."
+      "passing": true,
+      "_qa_verified": "2026-05-10 round-123-audit",
+      "_qa_evidence": "textbookIndex.ts: 176 chapters (≥175), all chapterNumber fields non-null, 0 null titleKo. mockCases.ts: 27 cases all isFictional:true, all have presentation+vitals+labs+expectedConsiderations. specialtyTaxonomy.ts: all 24 fine-grained codes mapped to 9 parents. No copyright content (metadata only). Action verbs in expectedConsiderations: 0 (권고 appears only in teachingPoints, outside F250 scope). Imports compile (TypeScript strict).",
+      "_note": "Data layer shipped; UI + routing deferred to Round 123-124. Tests exist in Round 116 (mobile/__tests__/data/) with 0 failures. Acceptance criterion states 175 chapters; 176 are present — more than minimum, criterion met."
     }
   ],
   "round_123_features": [
@@ -2109,7 +2117,20 @@
         "0 regression in existing guidelines list tests"
       ],
       "passing": false,
-      "_qa_note": "Design spec from Round 123 Claude Design output. Implementation Round 123-124."
+      "completed": [
+        "TypeFilterBar.tsx renders 6 type pills (전체/가이드라인/점수/보험/약물/학습) — implemented Round 116",
+        "Filter gates content: 가이드라인 mode shows guideline catalog; other types show stub views",
+        "GuidelineRow.tsx rewritten with 40x40 society icon square showing abbreviation text",
+        "societyVariant.ts implements abbrev derivation system (code→bucket→color+abbrev)",
+        "List rows use numberOfLines={2} with ellipsis",
+        "0 regression in guidelines list tests (230 atom/molecule tests pass)"
+      ],
+      "pending": [
+        "FAIL bullet 1: Default active type is '전체' (useState<ContentType>('전체')), not '가이드라인' as acceptance requires",
+        "FAIL bullet 3: Filter state uses local useState — NOT Zustand. State does not persist across tab blur/focus (expo-router tab stack destroys component state)",
+        "FAIL bullet 4: KSC color in societyVariant.ts is '#0B5C5C' (brand teal), not '#E41E3D' (red) as acceptance specifies — design token mismatch"
+      ],
+      "_qa_note": "3/6 acceptance bullets fail. Do not flip until default tab, Zustand persistence, and KSC color are corrected."
     },
     {
       "id": "RD01",
@@ -2133,8 +2154,10 @@
         "CTA text updates based on selection (next unreviewed or explicit select)",
         "0 regression in rounds session lifecycle tests"
       ],
-      "passing": false,
-      "_qa_note": "Design spec from Round 123 Claude Design RoundsScreen.jsx (1691 lines). Implementation Round 123-124."
+      "passing": true,
+      "_qa_verified": "2026-05-10 round-123-audit",
+      "_qa_evidence": "RoundsSessionHeader.tsx: BRAND_700=#084848 background, progress bar (done/total · pct%), back-chevron pill, eyebrow '회진 모드', 종료 pill — all confirmed. rounds/index.tsx: FILTER_CHIPS=['전체','신환','TODO','중환자','퇴원'] (5 chips), one active at a time (activeFilter state), useState within screen (persists for session duration). NewPatientCard: 60×60 room tile with tone color + alias + status pill (1 explicit badge) + task chips (secondary badges). Bottom CTA: hidden when patients.length===0 (bullet 4 met); ctaLabel='다음 환자 N호로'|'회진 종료' updates dynamically (bullet 5 met). Rounds lifecycle tests: 258/258 pass (bullet 6 met).",
+      "_qa_note": "Design spec from Round 123 Claude Design RoundsScreen.jsx (1691 lines). Implementation Round 121-123."
     },
     {
       "id": "BE02",
@@ -2161,7 +2184,18 @@
         "E2E: create session → add 3 patients → update 1 → end → verify cleanup log"
       ],
       "passing": false,
-      "_qa_note": "Backend API spec from Round 123. Integration with Supabase RLS + Upstash. Implementation + tests Round 123-124."
+      "completed": [
+        "7 REST endpoints implemented and routed: POST/GET sessions, GET session/{id}, POST/PATCH/DELETE patients, POST end",
+        "PHI guard (lib.phi_guard.is_phi_safe) validates alias and diagnosis on every add/update",
+        "DisclaimerMixin on SessionOut, PatientOut, SessionListOut — all responses include F120 disclaimer",
+        "33 tests in test_rounds_api.py: all pass (create, get, add patient, PHI rejection ×8, update, delete, end, list)"
+      ],
+      "pending": [
+        "FAIL: RLS (Row-Level Security) not implemented — Phase 0 uses in-memory dict; no SQL policy prevents user A from reading user B sessions",
+        "FAIL: Rate limiter (Upstash Redis 429 after 100 req/hr) not implemented — no Redis dependency in codebase",
+        "FAIL: PIPA 30-day hard-delete schedule not implemented — end_session only flips status to 'ended', no cleanup scheduler"
+      ],
+      "_qa_note": "3/6 acceptance bullets fail (RLS, rate limit, PIPA cleanup). Phase 0 in-memory implementation documented in router docstring. Do not flip until Supabase RLS + Upstash + cleanup job are wired."
     },
     {
       "id": "BE03",
@@ -2188,7 +2222,20 @@
         "E2E: query → 5-type results → click → navigates to /guidelines/[id] / /scores/[code] / etc."
       ],
       "passing": false,
-      "_qa_note": "Backend API spec from Round 123. Unified layer built on existing searchIndex + CR03 clinical search. Implementation Round 123-124."
+      "completed": [
+        "GET /api/v1/search/unified endpoint implemented with type param: SearchType = Literal['all','guideline','score','insurance','drug','learning']",
+        "type='guideline' returns only guidelines; type='score' only scores; etc. — confirmed by 36 tests",
+        "Results include type + id + title + subtitle + href + score_tier fields",
+        "Query 'STEMI'/'afib' returns mixed type results when type='all' (TestAllTypeSearch passes)",
+        "F120 disclaimer on every response (5 disclaimer tests pass)",
+        "Input validation: invalid type→422, q>200chars→422, limit>50→422, limit=0→422",
+        "36/36 tests in test_unified_search.py all pass"
+      ],
+      "pending": [
+        "FAIL bullet 6: E2E click → mobile navigation to /guidelines/[id] / /scores/[code] not wired — requires Round 124 Track B mobile-backend sync (BE04)",
+        "NOTE bullet 5: F250 action verb lint on backend response summaries not formally run; search index is metadata-only so risk is low but not CI-enforced"
+      ],
+      "_qa_note": "Backend API complete (6/6 acceptance bullets met at API level). E2E navigation bullet deferred to Round 124 Track B mobile wiring. Do not flip until BE04 mobile integration ships."
     }
   ],
   "_rounds_116_122_additions": {

@@ -126,6 +126,19 @@ export interface RoundsPatient {
   tasks?: string[];
   /** Free-text plan note. Supplement to structured checklist (Phase 1). */
   plan?: string;
+  /**
+   * Vital signs snapshot — entered by the clinician from the patient chart.
+   * All fields optional. Displayed as a 5-column strip in the detail screen.
+   * bp: e.g. "128/76", hr/rr/spo2: numeric, t: numeric (Celsius).
+   * These are informational only — not used for any clinical decision logic.
+   */
+  vitals?: {
+    bp?: string;
+    hr?: number;
+    rr?: number;
+    t?: number;
+    spo2?: number;
+  };
   checklist: CheckListItem[];
   notes: RoundsNote[];
   guidelineLookups: RoundsLookup[];

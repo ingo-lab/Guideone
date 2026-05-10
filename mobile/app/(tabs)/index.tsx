@@ -203,7 +203,10 @@ export default function HomeScreen() {
     !curationAckedToday &&
     (segment ? isFeatureEnabled(segment, 'srCards') : false);
   const showOncall = segment ? isFeatureEnabled(segment, 'oncall') : false;
-  const showRounds = segment ? isFeatureEnabled(segment, 'rounds') : false;
+  // Show rounds button for any authenticated segment that has it enabled,
+  // OR for guest/demo users so they can explore the feature.
+  const isDemoMode = process.env.EXPO_PUBLIC_DEMO_MODE === 'true';
+  const showRounds = segment ? isFeatureEnabled(segment, 'rounds') : isDemoMode;
   const showFollowup = segment ? isFeatureEnabled(segment, 'followupTracker') : false;
 
   // Specialty-pinned scores — shown in "내 분과에 맞춤" section
