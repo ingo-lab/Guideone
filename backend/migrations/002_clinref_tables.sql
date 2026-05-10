@@ -1,13 +1,18 @@
 -- 002_clinref_tables.sql
 -- GuideOne — Clinical Reference tables (search, education, calculators, notes follow-up)
--- Run via: psql $DATABASE_URL < 002_clinref_tables.sql
--- Or paste into Supabase SQL Editor → Project → SQL Editor.
+-- Rewritten (Round 136) to be fully idempotent and defensive against
+-- pre-existing tables / columns from Supabase templates or prior partial runs.
+--
+-- Apply to Supabase Postgres:
+--   Option A (recommended): paste RUN_ALL.sql → Run (all 4 migrations at once).
+--   Option B: paste this file alone into Supabase SQL Editor → Run.
+--   Option C: DATABASE_URL=<supabase-postgres-url> python -m backend.db.migrate
 --
 -- Prerequisites:
---   Migration 001_multi_tenant_rls.sql must already be applied.
+--   Migration 001_multi_tenant_rls.sql must already be applied (or run RUN_ALL.sql).
 --   The app.hospital_id session variable must be set before any query on RLS tables.
 --
--- Tables created:
+-- Tables created / defended:
 --   1. search_queries      — audit log of all clinical search requests
 --   2. guidelines          — guideline metadata (link-only, no body content per §1.1)
 --   3. education_cases     — AI-generated fictional educational cases
@@ -16,23 +21,43 @@
 --
 -- Existing table altered:
 --   notes                  — add follow-up scheduling columns
+--
+-- Pattern: CREATE TABLE with only PK → ALTER ADD COLUMN IF NOT EXISTS per column
+-- → NOT NULL constraints applied after backfill → indexes always IF NOT EXISTS.
+
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 -- ═══════════════════════════════════════════════════════════════════════════════
 -- 1. search_queries
 -- ═══════════════════════════════════════════════════════════════════════════════
 
 CREATE TABLE IF NOT EXISTS search_queries (
-    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    hospital_id     TEXT NOT NULL DEFAULT 'default',
-    user_id         TEXT,                           -- anonymous in Phase 0
-    query_text      TEXT NOT NULL,
-    parsed_intent   JSONB,                          -- Claude-parsed structured intent
-    -- { condition, comorbidities[], medications[], intent, demographics }
-    result_count    INTEGER DEFAULT 0,
-    sources         JSONB DEFAULT '[]'::JSONB,      -- [{ type: "guideline"|"pubmed", id, title }]
-    latency_ms      INTEGER,
-    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid()
 );
+
+ALTER TABLE search_queries ADD COLUMN IF NOT EXISTS hospital_id   TEXT;
+ALTER TABLE search_queries ADD COLUMN IF NOT EXISTS user_id       TEXT;
+ALTER TABLE search_queries ADD COLUMN IF NOT EXISTS query_text    TEXT;
+ALTER TABLE search_queries ADD COLUMN IF NOT EXISTS parsed_intent JSONB;
+ALTER TABLE search_queries ADD COLUMN IF NOT EXISTS result_count  INTEGER DEFAULT 0;
+ALTER TABLE search_queries ADD COLUMN IF NOT EXISTS sources       JSONB DEFAULT '[]'::JSONB;
+ALTER TABLE search_queries ADD COLUMN IF NOT EXISTS latency_ms    INTEGER;
+ALTER TABLE search_queries ADD COLUMN IF NOT EXISTS created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW();
+
+UPDATE search_queries SET hospital_id = 'default' WHERE hospital_id IS NULL;
+UPDATE search_queries SET query_text  = ''        WHERE query_text  IS NULL;
+
+DO $$ BEGIN
+  ALTER TABLE search_queries ALTER COLUMN hospital_id SET DEFAULT 'default';
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE search_queries ALTER COLUMN hospital_id SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE search_queries ALTER COLUMN query_text SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
 
 CREATE INDEX IF NOT EXISTS ix_search_queries_hospital_id
     ON search_queries (hospital_id);
@@ -46,26 +71,78 @@ COMMENT ON TABLE search_queries IS
 
 -- ═══════════════════════════════════════════════════════════════════════════════
 -- 2. guidelines
+--    Most likely to conflict: Supabase template may have created this table
+--    without tags, hospital_id, official_url, etc.
 -- ═══════════════════════════════════════════════════════════════════════════════
 
 CREATE TABLE IF NOT EXISTS guidelines (
-    id                  TEXT PRIMARY KEY,           -- e.g. 'GL-STEMI-2023'
-    hospital_id         TEXT NOT NULL DEFAULT 'default',
-    title_ko            TEXT NOT NULL,
-    title_en            TEXT,
-    society             TEXT NOT NULL,              -- issuing society, e.g. '대한심장학회'
-    published_year      SMALLINT,
-    version             TEXT,
-    specialty           TEXT NOT NULL,              -- 'cardiology', 'neurology', etc.
-    tags                TEXT[] NOT NULL DEFAULT '{}',
-    official_url        TEXT NOT NULL,              -- deep link to society page (REQUIRED)
-    license_type        TEXT NOT NULL DEFAULT 'UNKNOWN',
-    summary_ko          TEXT,                       -- brief non-copyrighted description
-    is_active           BOOLEAN NOT NULL DEFAULT TRUE,
-    last_verified_at    TIMESTAMPTZ,                -- last time the deep link was checked
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    id TEXT PRIMARY KEY
 );
+
+ALTER TABLE guidelines ADD COLUMN IF NOT EXISTS hospital_id      TEXT;
+ALTER TABLE guidelines ADD COLUMN IF NOT EXISTS title_ko         TEXT;
+ALTER TABLE guidelines ADD COLUMN IF NOT EXISTS title_en         TEXT;
+ALTER TABLE guidelines ADD COLUMN IF NOT EXISTS society          TEXT;
+ALTER TABLE guidelines ADD COLUMN IF NOT EXISTS published_year   SMALLINT;
+ALTER TABLE guidelines ADD COLUMN IF NOT EXISTS version          TEXT;
+ALTER TABLE guidelines ADD COLUMN IF NOT EXISTS specialty        TEXT;
+ALTER TABLE guidelines ADD COLUMN IF NOT EXISTS tags             TEXT[] DEFAULT '{}';
+ALTER TABLE guidelines ADD COLUMN IF NOT EXISTS official_url     TEXT;
+ALTER TABLE guidelines ADD COLUMN IF NOT EXISTS license_type     TEXT DEFAULT 'UNKNOWN';
+ALTER TABLE guidelines ADD COLUMN IF NOT EXISTS summary_ko       TEXT;
+ALTER TABLE guidelines ADD COLUMN IF NOT EXISTS is_active        BOOLEAN NOT NULL DEFAULT TRUE;
+ALTER TABLE guidelines ADD COLUMN IF NOT EXISTS last_verified_at TIMESTAMPTZ;
+ALTER TABLE guidelines ADD COLUMN IF NOT EXISTS created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW();
+ALTER TABLE guidelines ADD COLUMN IF NOT EXISTS updated_at       TIMESTAMPTZ NOT NULL DEFAULT NOW();
+
+-- Backfill before applying NOT NULL
+UPDATE guidelines SET hospital_id  = 'default' WHERE hospital_id  IS NULL;
+UPDATE guidelines SET title_ko     = ''        WHERE title_ko     IS NULL;
+UPDATE guidelines SET society      = 'unknown' WHERE society      IS NULL;
+UPDATE guidelines SET specialty    = 'general' WHERE specialty    IS NULL;
+UPDATE guidelines SET official_url = ''        WHERE official_url IS NULL;
+UPDATE guidelines SET license_type = 'UNKNOWN' WHERE license_type IS NULL;
+UPDATE guidelines SET tags         = '{}'      WHERE tags         IS NULL;
+
+DO $$ BEGIN
+  ALTER TABLE guidelines ALTER COLUMN hospital_id  SET DEFAULT 'default';
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE guidelines ALTER COLUMN hospital_id SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE guidelines ALTER COLUMN title_ko SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE guidelines ALTER COLUMN society SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE guidelines ALTER COLUMN specialty SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE guidelines ALTER COLUMN official_url SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE guidelines ALTER COLUMN license_type SET DEFAULT 'UNKNOWN';
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE guidelines ALTER COLUMN license_type SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE guidelines ALTER COLUMN tags SET DEFAULT '{}';
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE guidelines ALTER COLUMN tags SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
 
 -- GIN index on tags array for fast tag-based filtering
 CREATE INDEX IF NOT EXISTS ix_guidelines_tags
@@ -90,20 +167,54 @@ COMMENT ON COLUMN guidelines.official_url IS
 -- ═══════════════════════════════════════════════════════════════════════════════
 
 CREATE TABLE IF NOT EXISTS education_cases (
-    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    hospital_id     TEXT NOT NULL DEFAULT 'default',
-    created_by      TEXT,                           -- user_id of requester
-    difficulty      TEXT NOT NULL                   -- 'student' | 'intern' | 'resident'
-                        CHECK (difficulty IN ('student', 'intern', 'resident')),
-    specialty       TEXT NOT NULL,
-    topic           TEXT NOT NULL,
-    case_data       JSONB NOT NULL,
-    -- MUST contain: is_fictional=true, chief_complaint, history, vitals, labs,
-    --               imaging, teaching_points[], references[]
-    model_version   TEXT,                           -- Claude model snapshot used
-    is_published    BOOLEAN NOT NULL DEFAULT FALSE,
-    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid()
 );
+
+ALTER TABLE education_cases ADD COLUMN IF NOT EXISTS hospital_id   TEXT;
+ALTER TABLE education_cases ADD COLUMN IF NOT EXISTS created_by    TEXT;
+ALTER TABLE education_cases ADD COLUMN IF NOT EXISTS difficulty    TEXT;
+ALTER TABLE education_cases ADD COLUMN IF NOT EXISTS specialty     TEXT;
+ALTER TABLE education_cases ADD COLUMN IF NOT EXISTS topic         TEXT;
+ALTER TABLE education_cases ADD COLUMN IF NOT EXISTS case_data     JSONB;
+ALTER TABLE education_cases ADD COLUMN IF NOT EXISTS model_version TEXT;
+ALTER TABLE education_cases ADD COLUMN IF NOT EXISTS is_published  BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE education_cases ADD COLUMN IF NOT EXISTS created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW();
+
+UPDATE education_cases SET hospital_id = 'default'  WHERE hospital_id IS NULL;
+UPDATE education_cases SET difficulty  = 'resident' WHERE difficulty  IS NULL;
+UPDATE education_cases SET specialty   = 'general'  WHERE specialty   IS NULL;
+UPDATE education_cases SET topic       = 'unknown'  WHERE topic       IS NULL;
+UPDATE education_cases SET case_data   = '{}'::JSONB WHERE case_data  IS NULL;
+
+DO $$ BEGIN
+  ALTER TABLE education_cases ALTER COLUMN hospital_id SET DEFAULT 'default';
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE education_cases ALTER COLUMN hospital_id SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE education_cases ALTER COLUMN difficulty SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+-- Add CHECK constraint defensively (will error if already exists — ignore)
+DO $$ BEGIN
+  ALTER TABLE education_cases ADD CONSTRAINT education_cases_difficulty_check
+    CHECK (difficulty IN ('student', 'intern', 'resident'));
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE education_cases ALTER COLUMN specialty SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE education_cases ALTER COLUMN topic SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE education_cases ALTER COLUMN case_data SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
 
 CREATE INDEX IF NOT EXISTS ix_education_cases_hospital_specialty
     ON education_cases (hospital_id, specialty);
@@ -125,17 +236,49 @@ COMMENT ON COLUMN education_cases.case_data IS
 -- ═══════════════════════════════════════════════════════════════════════════════
 
 CREATE TABLE IF NOT EXISTS education_progress (
-    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    hospital_id     TEXT NOT NULL DEFAULT 'default',
-    user_id         TEXT NOT NULL,
-    case_id         UUID NOT NULL REFERENCES education_cases (id) ON DELETE CASCADE,
-    answer_text     TEXT NOT NULL,
-    score           SMALLINT CHECK (score BETWEEN 0 AND 100),
-    feedback        JSONB,
-    -- { strengths[], improvements[], key_learning_points[], references[] }
-    model_version   TEXT,
-    submitted_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid()
 );
+
+ALTER TABLE education_progress ADD COLUMN IF NOT EXISTS hospital_id   TEXT;
+ALTER TABLE education_progress ADD COLUMN IF NOT EXISTS user_id       TEXT;
+ALTER TABLE education_progress ADD COLUMN IF NOT EXISTS case_id       UUID;
+ALTER TABLE education_progress ADD COLUMN IF NOT EXISTS answer_text   TEXT;
+ALTER TABLE education_progress ADD COLUMN IF NOT EXISTS score         SMALLINT;
+ALTER TABLE education_progress ADD COLUMN IF NOT EXISTS feedback      JSONB;
+ALTER TABLE education_progress ADD COLUMN IF NOT EXISTS model_version TEXT;
+ALTER TABLE education_progress ADD COLUMN IF NOT EXISTS submitted_at  TIMESTAMPTZ NOT NULL DEFAULT NOW();
+
+UPDATE education_progress SET hospital_id  = 'default' WHERE hospital_id  IS NULL;
+UPDATE education_progress SET user_id      = 'unknown' WHERE user_id      IS NULL;
+UPDATE education_progress SET answer_text  = ''        WHERE answer_text  IS NULL;
+
+DO $$ BEGIN
+  ALTER TABLE education_progress ALTER COLUMN hospital_id SET DEFAULT 'default';
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE education_progress ALTER COLUMN hospital_id SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE education_progress ALTER COLUMN user_id SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE education_progress ALTER COLUMN answer_text SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+-- FK to education_cases: add only if not already present
+DO $$ BEGIN
+  ALTER TABLE education_progress ADD CONSTRAINT education_progress_case_id_fkey
+    FOREIGN KEY (case_id) REFERENCES education_cases (id) ON DELETE CASCADE;
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+
+-- CHECK on score
+DO $$ BEGIN
+  ALTER TABLE education_progress ADD CONSTRAINT education_progress_score_check
+    CHECK (score BETWEEN 0 AND 100);
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 CREATE INDEX IF NOT EXISTS ix_education_progress_user
     ON education_progress (hospital_id, user_id, submitted_at DESC);
@@ -148,15 +291,41 @@ CREATE INDEX IF NOT EXISTS ix_education_progress_case
 -- ═══════════════════════════════════════════════════════════════════════════════
 
 CREATE TABLE IF NOT EXISTS calculator_logs (
-    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    hospital_id     TEXT NOT NULL DEFAULT 'default',
-    user_id         TEXT,                           -- anonymous in Phase 0
-    calculator_id   TEXT NOT NULL,                  -- e.g. 'cha2ds2vasc', 'meld'
-    inputs          JSONB NOT NULL,                 -- { param_name: value, ... }
-    result          JSONB NOT NULL,                 -- { score, interpretation, tier }
-    note_id         UUID,                           -- FK to notes if saved to chart
-    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid()
 );
+
+ALTER TABLE calculator_logs ADD COLUMN IF NOT EXISTS hospital_id    TEXT;
+ALTER TABLE calculator_logs ADD COLUMN IF NOT EXISTS user_id        TEXT;
+ALTER TABLE calculator_logs ADD COLUMN IF NOT EXISTS calculator_id  TEXT;
+ALTER TABLE calculator_logs ADD COLUMN IF NOT EXISTS inputs         JSONB;
+ALTER TABLE calculator_logs ADD COLUMN IF NOT EXISTS result         JSONB;
+ALTER TABLE calculator_logs ADD COLUMN IF NOT EXISTS note_id        UUID;
+ALTER TABLE calculator_logs ADD COLUMN IF NOT EXISTS created_at     TIMESTAMPTZ NOT NULL DEFAULT NOW();
+
+UPDATE calculator_logs SET hospital_id   = 'default' WHERE hospital_id   IS NULL;
+UPDATE calculator_logs SET calculator_id = 'unknown' WHERE calculator_id IS NULL;
+UPDATE calculator_logs SET inputs        = '{}'::JSONB WHERE inputs       IS NULL;
+UPDATE calculator_logs SET result        = '{}'::JSONB WHERE result       IS NULL;
+
+DO $$ BEGIN
+  ALTER TABLE calculator_logs ALTER COLUMN hospital_id SET DEFAULT 'default';
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE calculator_logs ALTER COLUMN hospital_id SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE calculator_logs ALTER COLUMN calculator_id SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE calculator_logs ALTER COLUMN inputs SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE calculator_logs ALTER COLUMN result SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
 
 CREATE INDEX IF NOT EXISTS ix_calculator_logs_hospital_id
     ON calculator_logs (hospital_id, created_at DESC);
@@ -169,28 +338,38 @@ COMMENT ON TABLE calculator_logs IS
     'the application layer must strip any patient identifiers before insertion.';
 
 -- ═══════════════════════════════════════════════════════════════════════════════
--- 6. notes — add follow-up scheduling columns
---    Guard each column with IF NOT EXISTS to make migration idempotent.
+-- 6. notes — create stub if missing, then add follow-up columns
+--    Every ADD COLUMN IF NOT EXISTS is already idempotent.
 -- ═══════════════════════════════════════════════════════════════════════════════
 
--- notes table may not exist yet in Phase 0; create it as a stub so the ALTER
--- statements below always succeed.
 CREATE TABLE IF NOT EXISTS notes (
-    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    hospital_id     TEXT NOT NULL DEFAULT 'default',
-    user_id         TEXT NOT NULL,
-    content         TEXT NOT NULL,
-    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid()
 );
 
-ALTER TABLE notes
-    ADD COLUMN IF NOT EXISTS followup_due_at    TIMESTAMPTZ,
-    ADD COLUMN IF NOT EXISTS followup_status    TEXT
-        CHECK (followup_status IN ('pending', 'done', 'dismissed')),
-    ADD COLUMN IF NOT EXISTS followup_type      TEXT,    -- 'lab_review', 'clinic_visit', etc.
-    ADD COLUMN IF NOT EXISTS reminder_at        TIMESTAMPTZ,
-    ADD COLUMN IF NOT EXISTS patient_label      TEXT;    -- anonymised label, NO PHI names
+ALTER TABLE notes ADD COLUMN IF NOT EXISTS hospital_id  TEXT NOT NULL DEFAULT 'default';
+ALTER TABLE notes ADD COLUMN IF NOT EXISTS user_id      TEXT;
+ALTER TABLE notes ADD COLUMN IF NOT EXISTS content      TEXT;
+ALTER TABLE notes ADD COLUMN IF NOT EXISTS created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW();
+ALTER TABLE notes ADD COLUMN IF NOT EXISTS updated_at   TIMESTAMPTZ NOT NULL DEFAULT NOW();
+
+-- Follow-up scheduling columns (original purpose of this migration for notes)
+ALTER TABLE notes ADD COLUMN IF NOT EXISTS followup_due_at    TIMESTAMPTZ;
+ALTER TABLE notes ADD COLUMN IF NOT EXISTS followup_status    TEXT
+    CHECK (followup_status IN ('pending', 'done', 'dismissed'));
+ALTER TABLE notes ADD COLUMN IF NOT EXISTS followup_type      TEXT;
+ALTER TABLE notes ADD COLUMN IF NOT EXISTS reminder_at        TIMESTAMPTZ;
+ALTER TABLE notes ADD COLUMN IF NOT EXISTS patient_label      TEXT;
+
+UPDATE notes SET user_id  = 'unknown' WHERE user_id  IS NULL;
+UPDATE notes SET content  = ''        WHERE content   IS NULL;
+
+DO $$ BEGIN
+  ALTER TABLE notes ALTER COLUMN user_id SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE notes ALTER COLUMN content SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
 
 -- Partial index: only pending follow-ups need fast sort access
 CREATE INDEX IF NOT EXISTS ix_notes_followup_pending

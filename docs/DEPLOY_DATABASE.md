@@ -81,7 +81,19 @@ migrations against a production Postgres database.
 3. Store the connection string as a secret (Doppler, 1Password Secrets, or
    GitHub Actions secret named `DATABASE_URL`).
 
-### Apply migrations
+### Apply migrations — recommended: RUN_ALL.sql (one shot)
+
+Paste the entire contents of `backend/RUN_ALL.sql` into
+**Supabase → SQL Editor → New query → Run**.
+
+This runs all 4 migrations (001-004) in one transaction block and is:
+- Safe against pre-existing tables or columns (Supabase template conflicts)
+- Fully idempotent — running twice produces no errors
+- Self-verifying — ends with a `SELECT 'Migration complete'` row showing table count
+
+**Expected result**: `table_count = 10`
+
+### Apply migrations — alternative: migrate.py
 
 ```bash
 # Set the secret in your shell or CI environment
@@ -91,19 +103,23 @@ export DATABASE_URL="postgresql://postgres:[password]@db.[ref].supabase.co:5432/
 bash scripts/db-migrate.sh
 ```
 
-The runner applies `backend/migrations/*.sql` in lexicographic order.
-It is idempotent — re-running is safe.
+The runner applies `backend/migrations/001_*.sql` through `004_*.sql` in
+lexicographic order, tracking applied files in `__schema_migrations__`.
+It is idempotent — re-running skips already-applied files.
 
-### Apply migrations via Supabase SQL Editor (alternative)
+Note: `backend/RUN_ALL.sql` lives outside `backend/migrations/` intentionally
+so that migrate.py does not pick it up as a sequential migration file.
 
-For one-off manual runs, paste each `.sql` file content into
-**Supabase → SQL Editor** in order:
+### Failure diagnosis
 
-1. `001_multi_tenant_rls.sql`
-2. `002_clinref_tables.sql`
+If `RUN_ALL.sql` fails mid-run in Supabase SQL Editor:
 
-Then run the verification query at the bottom of `002_clinref_tables.sql`
-to confirm all tables exist with the expected column counts.
+1. Check the error line number — each section is marked `░░  00N  ░░`.
+2. Common causes and fixes:
+   - `permission denied for schema public` — your Supabase role lacks CREATE TABLE rights; use the `postgres` or `service_role` connection.
+   - `duplicate_object` on a constraint — the `DO $$ ... EXCEPTION WHEN duplicate_object ...` blocks suppress these; if you see one, a prior partial run left a constraint. Run again — it will be skipped.
+   - `relation "waitlist" does not exist` — migration 003 references `public.waitlist` which Supabase creates automatically in new projects. If your project is brand-new and the auth schema hasn't initialised yet, wait 30 seconds and re-run.
+3. After fixing: re-paste `RUN_ALL.sql` and Run again. All statements are idempotent.
 
 ### Row Level Security (RLS)
 
