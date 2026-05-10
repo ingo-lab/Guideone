@@ -141,16 +141,16 @@ function quickActionsForSegment(segment: string | undefined, lang: 'ko' | 'en') 
     symptom: { emoji: '🔎', label: lang === 'en' ? 'Symptom Search' : '증상으로 검색', sub: lang === 'en' ? 'Section match' : '가이드라인 섹션', href: '/match/symptom' },
   } as const;
   if (segment === 'student') {
-    return [COMMON.search, COMMON.symptom, COMMON.learn, COMMON.calc, COMMON.notes, COMMON.community];
+    return [COMMON.symptom, COMMON.learn, COMMON.calc, COMMON.notes, COMMON.community];
   }
   if (segment === 'intern') {
-    return [COMMON.search, COMMON.symptom, COMMON.calc, COMMON.notes, COMMON.community, COMMON.insurance];
+    return [COMMON.symptom, COMMON.calc, COMMON.notes, COMMON.community, COMMON.insurance];
   }
   if (segment === 'attending' || segment === 'fellow' || segment === 'researcher') {
-    return [COMMON.search, COMMON.symptom, COMMON.guidelines, COMMON.research, COMMON.notes, COMMON.community];
+    return [COMMON.symptom, COMMON.guidelines, COMMON.research, COMMON.notes, COMMON.community];
   }
   // r1/r2/r3/r4 default — specialty 가이드라인 + 보험 + 메모
-  return [COMMON.search, COMMON.symptom, COMMON.guidelines, COMMON.insurance, COMMON.notes, COMMON.community];
+  return [COMMON.symptom, COMMON.guidelines, COMMON.insurance, COMMON.notes, COMMON.community];
 }
 
 const PEER_TRENDING = [
