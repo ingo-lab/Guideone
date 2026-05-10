@@ -1,5 +1,6 @@
 import { Stack, useRouter } from 'expo-router';
 import {
+  Bell,
   ChevronLeft,
   ChevronRight,
   FileText,
@@ -7,6 +8,7 @@ import {
   Plus,
   Sparkles,
 } from 'lucide-react-native';
+import { useFollowupStore } from '@/stores/followup';
 import { useMemo } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -48,6 +50,11 @@ export default function NotesIndexScreen() {
   // infinite re-render under Zustand (React error #185).
   const byId = useCaseNotesStore((s) => s.byId);
   const upsert = useCaseNotesStore((s) => s.upsert);
+
+  // Follow-up badge count
+  const getPendingToday = useFollowupStore((s) => s.getPendingToday);
+  const getOverdue = useFollowupStore((s) => s.getOverdue);
+  const followupCount = getPendingToday().length + getOverdue().length;
   const notes = useMemo(
     () =>
       Object.values(byId).sort(
@@ -108,16 +115,33 @@ export default function NotesIndexScreen() {
             </Text>
           </View>
 
-          {/* Create button */}
-          <View className="px-5 mt-4">
+          {/* Action row: New note + Follow-up queue */}
+          <View className="px-5 mt-4 flex-row gap-3">
             <Pressable
               onPress={createBlank}
-              className="bg-accent-500 rounded-2xl px-5 py-4 flex-row items-center justify-center active:opacity-90 shadow-sm"
+              className="flex-1 bg-accent-500 rounded-2xl px-4 py-4 flex-row items-center justify-center active:opacity-90 shadow-sm"
               accessibilityRole="button"
               accessibilityLabel="새 메모 작성"
             >
               <Plus size={16} color="#FFFFFF" strokeWidth={2.4} />
-              <Text className="text-white text-sm font-extrabold ml-2">새 메모 작성</Text>
+              <Text className="text-white text-sm font-extrabold ml-2">새 메모</Text>
+            </Pressable>
+
+            <Pressable
+              onPress={() => router.push('/notes/followups' as never)}
+              className="bg-white border border-bg-tertiary rounded-2xl px-4 py-4 flex-row items-center active:bg-bg-secondary shadow-sm relative"
+              accessibilityRole="button"
+              accessibilityLabel={`팔로업 대기열 ${followupCount > 0 ? `— ${followupCount}건 대기 중` : ''}`}
+            >
+              <Bell size={16} color="#059669" strokeWidth={2.4} />
+              <Text className="text-fg-primary text-sm font-bold ml-2">팔로업</Text>
+              {followupCount > 0 ? (
+                <View className="absolute -top-1.5 -right-1.5 bg-red-500 rounded-full w-5 h-5 items-center justify-center">
+                  <Text className="text-white text-2xs font-extrabold tabular-nums">
+                    {followupCount > 9 ? '9+' : followupCount}
+                  </Text>
+                </View>
+              ) : null}
             </Pressable>
           </View>
 
