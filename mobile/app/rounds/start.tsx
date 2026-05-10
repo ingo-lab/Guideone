@@ -165,7 +165,7 @@ export default function RoundsStartScreen() {
 
     // 3. Navigate immediately — no waiting for network (offline-tolerant)
     router.replace({
-      pathname: '/rounds/index',
+      pathname: '/rounds',
       params: { sessionId: localSessionId },
     } as never);
 

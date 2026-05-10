@@ -14,7 +14,9 @@ export default function RoundsLayout() {
       <Stack.Screen name="index" />
       <Stack.Screen name="patient/[id]" />
       <Stack.Screen name="end" />
-      <Stack.Screen name="stats" />
+      {/* Round 138: 'stats' Stack.Screen 제거 — 파일 부재로 typedRoutes 가
+          빌드 시 정상이지만 client SPA navigation 에서 not-found 트리거할 수 있음.
+          Phase 1 에서 stats.tsx 추가 시 다시 등록. */}
     </Stack>
   );
 }
