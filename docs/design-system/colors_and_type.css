@@ -1,0 +1,266 @@
+/* GuideOne Design System — Colors + Type
+ * --------------------------------------------------------------------
+ * Source of truth: 0 Guideone/mobile/tailwind.config.ts (NativeWind v4)
+ *                  + 0 Guideone/mobile/tokens.css (@theme directive)
+ *                  + 0 Guideone/docs/DESIGN.md
+ *
+ * Korean clinical companion app (Toss-inspired). Light by default,
+ * dark mode optional. Three color systems are intentionally separate
+ * and MUST NOT mix:
+ *   - brand teal      → trust / authority / source attribution
+ *   - accent emerald  → "alive, action available" — 1–2 hero spots/screen
+ *   - rec.* + ins.*   → encoded clinical/coverage meaning
+ * --------------------------------------------------------------------
+ */
+
+/* Final font stack (per design recommendation):
+ *   Header  : Plus Jakarta Sans (Bold)
+ *   Body    : Inter (Regular / Medium)
+ *   Numeric : IBM Plex Mono   ← tabular, sharp digits
+ *   Korean  : Pretendard       ← all hangul glyphs
+ */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+
+@font-face {
+  font-family: 'Pretendard Variable';
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2')
+       format('woff2-variations');
+}
+
+:root {
+  /* ────────── Surface (light) ────────── */
+  --bg-primary:    #FFFFFF;
+  --bg-secondary:  #F2F4F6;   /* section / card on white */
+  --bg-tertiary:   #E5E8EB;   /* borders, dividers */
+  --bg-elevated:   #FFFFFF;   /* modal / sheet */
+
+  /* ────────── Foreground (light) ────────── */
+  --fg-primary:    #191F28;   /* near-black w/ slight blue tint */
+  --fg-secondary:  #4E5968;   /* body secondary */
+  --fg-tertiary:   #8B95A1;   /* meta / hints */
+  --fg-inverse:    #FFFFFF;
+
+  /* ────────── Brand teal — trust / source ────────── */
+  --brand-50:  #E6F4F4;
+  --brand-100: #BFE3E3;
+  --brand-200: #80C7C7;
+  --brand-300: #40AAAA;
+  --brand-400: #1F8F8F;
+  --brand-500: #0F7575;
+  --brand-600: #0B5C5C;
+  --brand-700: #084848;
+  --brand-800: #053535;
+  --brand-900: #022222;
+
+  /* ────────── Accent emerald — "alive" hero only ────────── */
+  --accent-50:  #ECFDF5;
+  --accent-100: #D1FAE5;
+  --accent-200: #A7F3D0;
+  --accent-300: #6EE7B7;
+  --accent-400: #34D399;
+  --accent-500: #10B981;
+  --accent-600: #059669;
+  --accent-700: #047857;
+  --accent-800: #065F46;
+  --accent-900: #064E3B;
+
+  /* ────────── Recommendation grade (clinical encoding) ────────── */
+  --rec-classI:   #16A34A;   /* ✓  강한 권고 */
+  --rec-classIIa: #84CC16;   /* ▲  권고 */
+  --rec-classIIb: #F59E0B;   /* ◇  고려 */
+  --rec-classIII: #DC2626;   /* ✕  비권고 */
+  --rec-levelA:   #2563EB;
+  --rec-levelB:   #7C3AED;
+  --rec-levelC:   #A78BFA;
+
+  /* ────────── Insurance status (HIRA encoding) ────────── */
+  --ins-covered:     #16A34A;   /* 급여 */
+  --ins-selective:   #F59E0B;   /* 선별급여 */
+  --ins-non:         #94A3B8;   /* 비급여 */
+  --ins-full100:     #2563EB;   /* 전액본인 */
+  --ins-deprecated:  #DC2626;   /* 폐기 */
+
+  /* ────────── Urgency 4-tier (paging) ────────── */
+  --urgency-stat:     #DC2626;
+  --urgency-urgent:   #EA8A1A;
+  --urgency-callback: #2563EB;
+  --urgency-fyi:      #8B95A1;
+
+  /* ────────── Semantic ────────── */
+  --success: #16A34A;
+  --warning: #F59E0B;
+  --danger:  #DC2626;
+  --info:    #2563EB;
+
+  /* ────────── Typography ────────── */
+  /* Composite stacks — Latin glyphs come from Plus Jakarta / Inter,
+   * Korean glyphs fall through to Pretendard automatically. */
+  --font-display: 'Plus Jakarta Sans', 'Pretendard Variable', 'Pretendard',
+                  'Apple SD Gothic Neo', system-ui, sans-serif;
+  --font-sans:    'Inter', 'Pretendard Variable', 'Pretendard',
+                  'Apple SD Gothic Neo', system-ui, sans-serif;
+  --font-mono:    'IBM Plex Mono', 'SF Mono', Menlo, monospace;
+
+  /* Type scale (mobile baseline; matches tailwind.config.ts fontSize) */
+  --fs-2xs:  11px;   --lh-2xs:  14px;
+  --fs-xs:   12px;   --lh-xs:   16px;
+  --fs-sm:   14px;   --lh-sm:   20px;
+  --fs-base: 16px;   --lh-base: 24px;
+  --fs-lg:   18px;   --lh-lg:   26px;
+  --fs-xl:   20px;   --lh-xl:   28px;
+  --fs-2xl:  24px;   --lh-2xl:  32px;
+  --fs-3xl:  30px;   --lh-3xl:  38px;
+  --fs-4xl:  36px;   --lh-4xl:  44px;
+
+  /* Weights — Pretendard supports 100–900; we use 4 steps. */
+  --fw-regular:    400;
+  --fw-semibold:   600;
+  --fw-bold:       700;
+  --fw-extrabold:  800;
+
+  /* Tracking — only for 24px+ headings (Korean readability) */
+  --tracking-tight:  -0.025em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.04em;
+  --tracking-widest: 0.18em;     /* uppercase eyebrows */
+
+  /* ────────── Spacing (4/8 scale) ────────── */
+  --space-0:  0;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;   /* screen horizontal padding */
+  --space-6:  24px;
+  --space-8:  32px;   /* section gap */
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ────────── Radius ────────── */
+  --radius-none: 0;
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   18px;
+  --radius-2xl:  20px;   /* default card radius */
+  --radius-3xl:  24px;   /* hero cards */
+  --radius-full: 9999px;
+
+  /* ────────── Shadows ────────── */
+  --shadow-sm: 0 1px 2px rgba(15, 25, 40, 0.04),
+               0 1px 3px rgba(15, 25, 40, 0.06);
+  --shadow-md: 0 4px 6px rgba(15, 25, 40, 0.05),
+               0 10px 15px rgba(15, 25, 40, 0.08);
+  --shadow-lg: 0 10px 25px rgba(15, 25, 40, 0.10);
+
+  /* Touch targets (WCAG 2.5.5 + Korean glove use) */
+  --tap-min:  48px;
+  --tap-calc: 56px;
+  --tap-fab:  56px;
+
+  /* z-index */
+  --z-base: 0; --z-sticky: 10; --z-dropdown: 20;
+  --z-modal: 30; --z-toast: 40; --z-tooltip: 50;
+}
+
+/* Dark mode override (optional — Phase 2 in product) */
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"], :root[data-theme="dark"] {
+    --bg-primary:    #0B0F19;
+    --bg-secondary:  #151B28;
+    --bg-tertiary:   #1F2735;
+    --bg-elevated:   #252E3F;
+    --fg-primary:    #F4F6FA;
+    --fg-secondary:  #B8C0CE;
+    --fg-tertiary:   #7A8497;
+    --fg-inverse:    #0B0F19;
+  }
+}
+
+/* ────────── Semantic typography ────────── */
+html, body {
+  font-family: var(--font-sans);
+  color: var(--fg-primary);
+  background: var(--bg-primary);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  word-break: keep-all;            /* 한국어 단어 중간 줄바꿈 방지 */
+  overflow-wrap: break-word;
+}
+
+h1, .h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl); line-height: var(--lh-3xl);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg-primary);
+}
+h2, .h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl); line-height: var(--lh-2xl);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg-primary);
+}
+h3, .h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl); line-height: var(--lh-xl);
+  font-weight: var(--fw-bold);
+  color: var(--fg-primary);
+}
+h4, .h4 {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg); line-height: var(--lh-lg);
+  font-weight: var(--fw-bold);
+  color: var(--fg-primary);
+}
+p, .body {
+  font-size: var(--fs-base); line-height: var(--lh-base);
+  font-weight: var(--fw-regular);
+  color: var(--fg-secondary);
+}
+.body-strong {
+  font-size: var(--fs-base); line-height: var(--lh-base);
+  font-weight: var(--fw-semibold);
+  color: var(--fg-primary);
+}
+.caption {
+  font-size: var(--fs-sm); line-height: var(--lh-sm);
+  color: var(--fg-secondary);
+}
+.meta {
+  font-size: var(--fs-xs); line-height: var(--lh-xs);
+  color: var(--fg-tertiary);
+}
+.eyebrow {
+  font-size: var(--fs-2xs); line-height: var(--lh-2xs);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--fg-tertiary);
+}
+.numeric, .tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+code, .mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+.hero-numeric {
+  font-family: var(--font-mono);
+  font-size: var(--fs-4xl); line-height: var(--lh-4xl);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-primary);
+}
+.disclaimer {
+  font-size: var(--fs-2xs); line-height: var(--lh-2xs);
+  color: var(--fg-tertiary);
+  text-align: center;
+}

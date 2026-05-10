@@ -55,6 +55,6 @@ const styles = StyleSheet.create({
   link: {
     lineHeight: 30,
     fontSize: 16,
-    color: '#0a7ea4',
+    color: '#059669', // accent-600 (was deprecated #0a7ea4 blue)
   },
 });

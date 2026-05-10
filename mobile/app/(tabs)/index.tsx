@@ -2,23 +2,31 @@ import { Link, useRouter } from 'expo-router';
 import {
   Activity,
   Bell,
+  BookOpen,
   Calculator,
   ChevronRight,
   Clock,
+  Compass,
   Eye,
+  GraduationCap,
+  Library,
   Mic,
+  NotebookPen,
+  Pill,
   Ruler,
   Scale,
   Search,
   Sparkles,
+  Stethoscope,
+  Users,
 } from 'lucide-react-native';
+import type { LucideIcon } from 'lucide-react-native';
 import { useMemo } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { GUIDELINE_UPDATES } from '@/data/guidelineUpdates';
 import type { DepartmentCode } from '@/data/departmentPresets';
-import { resolveCTA } from '@/data/primaryCTAs';
 import { t } from '@/i18n/strings';
 import { API_URL } from '@/lib/api';
 import { useBackendHealth } from '@/lib/useBackendHealth';
@@ -27,11 +35,13 @@ import { useResponsive } from '@/lib/useResponsive';
 import { useAuthStore } from '@/stores/auth';
 import { useNotificationsStore } from '@/stores/notifications';
 import { useSettingsStore } from '@/stores/settings';
+import { BackendHealthPill } from '@/ui/atoms/BackendHealthPill';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 import { GuestBanner } from '@/ui/molecules/GuestBanner';
-import { BigPrimaryCTA } from '@/ui/molecules/BigPrimaryCTA';
 import { DailyCurationCard } from '@/ui/molecules/DailyCurationCard';
 import { OncallWidget } from '@/ui/molecules/OncallWidget';
+import { QuickActionTile, type QuickActionVariant } from '@/ui/molecules/QuickActionTile';
 import { StreakWidget } from '@/ui/molecules/StreakWidget';
 import { useSrCardsStore } from '@/stores/srCards';
 import { useDailyCurationStore } from '@/stores/dailyCuration';
@@ -40,6 +50,47 @@ import { RoundsEntryButton } from '@/ui/atoms/RoundsEntryButton';
 import { RoundsModeBadge } from '@/ui/atoms/RoundsModeBadge';
 import { useRoundsStore } from '@/features/rounds/store';
 import { elapsedMinutes } from '@/features/rounds/lifecycle';
+
+/**
+ * Round 116 — Map quick-action emoji → Lucide icon + color variant.
+ *
+ * The quick-action data still uses emoji strings (legacy shape), but the new
+ * design system requires Lucide icons in colored rounded squares per
+ * QuickActionTile contract. This mapping keeps the data layer untouched while
+ * giving the UI the visual treatment from design-system/HomeScreen.jsx.
+ *
+ * Variants encode loose semantic meaning:
+ *   - brand   (teal)    → search / diagnostic / stethoscope
+ *   - sky     (blue)    → guidelines / library / books
+ *   - amber   (yellow)  → drugs / dosing / insurance / billing
+ *   - violet  (purple)  → community / people / handoff
+ *   - emerald (green)   → learning / study / education
+ *   - rose    (pink)    → urgency / on-call / paging
+ */
+function emojiToTile(emoji: string): { icon: LucideIcon; variant: QuickActionVariant } {
+  // Stethoscope / search / diagnosis
+  if (['🩺', '🔍', '🔎', '🧑‍⚕️'].includes(emoji)) return { icon: Stethoscope, variant: 'brand' };
+  // Guidelines / book / library
+  if (['📖', '📚', '📕', '📘'].includes(emoji))   return { icon: Library, variant: 'sky' };
+  // Drugs / pills / insurance
+  if (['💊', '🧪', '💉'].includes(emoji))          return { icon: Pill, variant: 'amber' };
+  // Community / users / hospital
+  if (['👥', '👨‍⚕️', '🤝', '🏥'].includes(emoji))  return { icon: Users, variant: 'violet' };
+  // Learning / education
+  if (['🎓', '📝', '✍️', '🧠'].includes(emoji))    return { icon: GraduationCap, variant: 'emerald' };
+  // Calculator / scores / numbers
+  if (['🧮', '📊', '📈', '🔢'].includes(emoji))    return { icon: Calculator, variant: 'brand' };
+  // Notes
+  if (['🗒️', '📋'].includes(emoji))               return { icon: NotebookPen, variant: 'amber' };
+  // Research / lab
+  if (['🔬', '🧬'].includes(emoji))                return { icon: Sparkles, variant: 'violet' };
+  // Bell / alerts
+  if (['🔔', '⏰'].includes(emoji))                return { icon: Bell, variant: 'rose' };
+  // Compass / explore
+  if (['🧭', '🌐'].includes(emoji))                return { icon: Compass, variant: 'sky' };
+  // Default fallback
+  return { icon: BookOpen, variant: 'brand' };
+}
 
 /**
  * Toss/배민 스타일 GuideOne Home
@@ -131,10 +182,6 @@ export default function HomeScreen() {
     return quickActionsForSegment(segment, lang).slice(0, 4);
   }, [department, departmentPreset, segment, lang]);
   // KR01 — resolve the single primary CTA for this user's department
-  const primaryCTA = useMemo(
-    () => resolveCTA(department as DepartmentCode | null | undefined, segment),
-    [department, segment],
-  );
   // EN01 — streak info for compact widget
   const streakInfo = useSrCardsStore((s) => s.streakInfo);
   const currentStreak = streakInfo().current;
@@ -179,12 +226,8 @@ export default function HomeScreen() {
     ]);
   }
 
-  const pillTone =
-    health.status === 'ok'
-      ? { bg: 'bg-accent-50', border: 'border-accent-100', dot: 'bg-accent-500', text: 'text-accent-700', label: 'Backend OK' }
-      : health.status === 'offline'
-      ? { bg: 'bg-bg-secondary', border: 'border-bg-tertiary', dot: 'bg-fg-tertiary', text: 'text-fg-secondary', label: 'Backend OFF' }
-      : { bg: 'bg-bg-secondary', border: 'border-bg-tertiary', dot: 'bg-warning', text: 'text-fg-secondary', label: '확인 중…' };
+  const pillState: 'ok' | 'offline' | 'loading' =
+    health.status === 'ok' ? 'ok' : health.status === 'offline' ? 'offline' : 'loading';
 
   return (
     <View className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
@@ -197,14 +240,8 @@ export default function HomeScreen() {
         >
           {/* Top row: backend health pill + bell */}
           <View className="px-5 pt-3 pb-1 flex-row items-center justify-between">
-            <Pressable
-              onPress={showBackendDetails}
-              className={`${pillTone.bg} border ${pillTone.border} px-2.5 py-1 rounded-full flex-row items-center active:opacity-70`}
-            >
-              <View className={`w-1.5 h-1.5 rounded-full ${pillTone.dot} mr-1.5`} />
-              <Text className={`${pillTone.text} text-2xs font-bold tracking-wide`}>
-                {pillTone.label}
-              </Text>
+            <Pressable onPress={showBackendDetails} className="active:opacity-70">
+              <BackendHealthPill state={pillState} version={health.data?.version} />
             </Pressable>
             <Pressable
               onPress={() => router.push('/updates' as never)}
@@ -236,55 +273,77 @@ export default function HomeScreen() {
             <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-sm mt-0.5">{sub}</Text>
           </View>
 
-          {/* Round 114 — Rounds Mode entry / active session banner */}
-          <RoundsEntryButton
-            activeSession={activeRoundsSession}
-            onStartNew={() => router.push('/rounds/start' as never)}
-            onResume={(sessionId) =>
-              router.push({ pathname: '/rounds/index', params: { sessionId } } as never)
-            }
-          />
+          {/*
+            Round 116 — re-ordered per GuideOne Design System:
+              1) Search bar (low-friction entry)
+              2) Rounds Mode entry (single hero CTA — brand teal when active)
+              3) Quick actions 4-tile grid (colored icon backgrounds)
+            BigPrimaryCTA removed — design system mandates ONE hero CTA per
+            screen. Two stacked greens was breaking the "one decision" rule.
+          */}
 
-          {/* KR01 — Big primary CTA (Toss/배민 single-decision pattern) */}
-          <BigPrimaryCTA cta={primaryCTA} />
+          {/* Search trigger — Link wrapper for web compat */}
+          <View className="mt-4">
+            <Link href="/search" asChild>
+              <Pressable
+                className="mx-5 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
+                style={{ height: 54 }}
+              >
+                <Search size={22} color="#084848" strokeWidth={2.2} />
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-base ml-3 flex-1 font-medium">
+                  어떤 환자를 보고 계세요?
+                </Text>
+                <View className="w-px h-4 bg-bg-tertiary dark:bg-bg-d-tertiary mx-3" />
+                <Mic size={20} color="#059669" strokeWidth={2} />
+              </Pressable>
+            </Link>
+          </View>
 
-          {/* Big search trigger — Link wrapper for max web compatibility */}
-          <Link href="/search" asChild>
-            <Pressable className="mx-5 mt-3 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-5 py-4 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm">
-              <Search size={22} color="#0F7575" strokeWidth={2.2} />
-              <Text className="text-fg-secondary dark:text-fg-d-secondary text-base ml-3 flex-1">
-                어떤 환자를 보고 계세요?
-              </Text>
-              <View className="w-px h-4 bg-bg-tertiary dark:bg-bg-d-tertiary mx-3" />
-              <Mic size={20} color="#10B981" strokeWidth={2} />
-            </Pressable>
-          </Link>
+          {/* Rounds Mode entry — single hero CTA (Round 114 / 116) */}
+          <View className="mt-5 px-5" style={{ marginHorizontal: 0, paddingHorizontal: 0 }}>
+            <View className="px-5">
+              <Eyebrow>회진 모드</Eyebrow>
+            </View>
+            <RoundsEntryButton
+              activeSession={activeRoundsSession}
+              onStartNew={() => router.push('/rounds/start' as never)}
+              onResume={(sessionId) =>
+                router.push({ pathname: '/rounds/index', params: { sessionId } } as never)
+              }
+            />
+          </View>
 
-          {/* Quick actions — tablet+: all 6 in one row; mobile: 3-per-row wrap */}
-          <View className="mt-8 px-5">
-            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
-              빠른 진입
-            </Text>
+          {/* Quick actions — 2×2 grid with colored icon tiles */}
+          <View className="mt-6 px-5">
+            <Eyebrow>빠른 진입</Eyebrow>
             <View
-              className="flex-row flex-wrap gap-2.5"
-              style={isTablet || isWide ? { flexWrap: 'nowrap' } : undefined}
+              style={{
+                flexDirection: 'row',
+                flexWrap: isTablet || isWide ? 'nowrap' : 'wrap',
+                gap: 10,
+              }}
             >
-              {QUICK_ACTIONS.map((q) => (
-                <Link key={q.label} href={q.href as any} asChild>
-                  <Pressable
-                    className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl py-3.5 px-2 items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
+              {QUICK_ACTIONS.map((q, i) => {
+                const { icon, variant } = emojiToTile(q.emoji as string);
+                return (
+                  <View
+                    key={q.label + i}
                     style={
                       isTablet || isWide
                         ? { flex: 1, minWidth: 0 }
-                        : { flexBasis: '48%', flexGrow: 1 }
+                        : { width: '48%' as const, flexGrow: 1 }
                     }
                   >
-                    <Text className="text-2xl mb-1">{q.emoji}</Text>
-                    <Text className="text-fg-primary dark:text-fg-d-primary text-xs font-bold" numberOfLines={1}>{q.label}</Text>
-                    <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5" numberOfLines={1}>{q.sub}</Text>
-                  </Pressable>
-                </Link>
-              ))}
+                    <QuickActionTile
+                      icon={icon}
+                      label={q.label}
+                      sub={q.sub}
+                      variant={variant}
+                      onPress={() => router.push(q.href as never)}
+                    />
+                  </View>
+                );
+              })}
             </View>
           </View>
 
