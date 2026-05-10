@@ -35,17 +35,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Sanity check required vars
+      - name: Check GCP configuration
+        id: gcp_check
         run: |
-          : "${GCP_PROJECT_ID:?GCP_PROJECT_ID GH variable 미설정 — docs/DEPLOY_CLOUD_RUN.md 참조}"
-          : "${GCP_REGION:?GCP_REGION GH variable 미설정}"
-          : "${AR_REPO:?GCP_AR_REPO GH variable 미설정}"
-          : "${CLOUD_RUN_SERVICE:?GCP_CLOUD_RUN_SERVICE GH variable 미설정}"
-          echo "[deploy] project=${GCP_PROJECT_ID} region=${GCP_REGION}"
-          echo "[deploy] AR repo=${AR_REPO} service=${CLOUD_RUN_SERVICE}"
+          if [ -z "${GCP_PROJECT_ID}" ] || [ -z "${GCP_REGION}" ] || [ -z "${AR_REPO}" ] || [ -z "${CLOUD_RUN_SERVICE}" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Cloud Run 배포 건너뜀::GCP 변수 미설정. docs/DEPLOY_CLOUD_RUN.md 참조 후 scripts/setup-gcp.sh 실행"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "[deploy] project=${GCP_PROJECT_ID} region=${GCP_REGION}"
+            echo "[deploy] AR repo=${AR_REPO} service=${CLOUD_RUN_SERVICE}"
+          fi
 
       # WIF — GitHub OIDC 토큰으로 임시 GCP 자격증명 받음. SA JSON key 안 씀.
       - name: Authenticate to GCP (Workload Identity)
+        if: steps.gcp_check.outputs.skip != 'true'
         id: auth
         uses: google-github-actions/auth@v2
         with:
@@ -53,15 +57,18 @@ jobs:
           service_account: ${{ secrets.GCP_DEPLOY_SA }}
 
       - name: Set up gcloud SDK
+        if: steps.gcp_check.outputs.skip != 'true'
         uses: google-github-actions/setup-gcloud@v2
         with:
           project_id: ${{ env.GCP_PROJECT_ID }}
 
       - name: Configure Docker auth for Artifact Registry
+        if: steps.gcp_check.outputs.skip != 'true'
         run: |
           gcloud auth configure-docker "${GCP_REGION}-docker.pkg.dev" --quiet
 
       - name: Build container image
+        if: steps.gcp_check.outputs.skip != 'true'
         run: |
           IMAGE_URI="${GCP_REGION}-docker.pkg.dev/${GCP_PROJECT_ID}/${AR_REPO}/${IMAGE_NAME}:${GITHUB_SHA::7}"
           echo "IMAGE_URI=${IMAGE_URI}" >> "$GITHUB_ENV"
@@ -72,11 +79,13 @@ jobs:
             .
 
       - name: Push image to Artifact Registry
+        if: steps.gcp_check.outputs.skip != 'true'
         run: |
           docker push "${IMAGE_URI}"
           docker push "${GCP_REGION}-docker.pkg.dev/${GCP_PROJECT_ID}/${AR_REPO}/${IMAGE_NAME}:latest"
 
       - name: Deploy to Cloud Run
+        if: steps.gcp_check.outputs.skip != 'true'
         id: deploy
         uses: google-github-actions/deploy-cloudrun@v2
         with:
@@ -97,6 +106,7 @@ jobs:
             PDF_GATE_PHASE=0
 
       - name: Show deployed URL
+        if: steps.gcp_check.outputs.skip != 'true'
         run: |
           URL=$(gcloud run services describe "${CLOUD_RUN_SERVICE}" \
             --region "${GCP_REGION}" \
@@ -106,6 +116,7 @@ jobs:
           echo "::notice title=Cloud Run deployed::${URL}"
 
       - name: Health check
+        if: steps.gcp_check.outputs.skip != 'true'
         run: |
           URL=$(gcloud run services describe "${CLOUD_RUN_SERVICE}" \
             --region "${GCP_REGION}" \
