@@ -132,6 +132,13 @@ app.include_router(_dosing_router, prefix="/api/v1/dosing")
 from routers.notes import router as _notes_router  # noqa: E402
 app.include_router(_notes_router, prefix="/api/v1/notes")
 
+# ─── Round 116 — Rounds session sync + Unified search ──────────────────────
+from routers.rounds import router as _rounds_router  # noqa: E402
+app.include_router(_rounds_router, prefix="/api/v1/rounds")
+
+from routers.unified_search import router as _unified_search_router  # noqa: E402
+app.include_router(_unified_search_router, prefix="/api/v1/search")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],  # tighten in prod

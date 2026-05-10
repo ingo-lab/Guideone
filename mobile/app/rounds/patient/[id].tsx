@@ -201,9 +201,10 @@ export default function PatientDetailScreen() {
       {/* Session header */}
       <RoundsSessionHeader
         session={session}
-        currentPatientIndex={currentIndex}
         totalPatients={allPatients.length}
+        donePatients={allPatients.filter((p) => p.status === 'done').length}
         onEndSession={handleEndSession}
+        onBack={() => router.back()}
       />
 
       {/* Patient nav bar — mono font on position label (numeric context) */}

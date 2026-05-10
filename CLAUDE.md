@@ -196,15 +196,15 @@ Return as a markdown checklist for PR description.
 
 ---
 
-## 현재 상태 (2026-05-10, Round 119-121 in flight)
+## 현재 상태 (2026-05-10, Round 122 shipped / Round 123 in flight)
 
-- **Phase**: 0 demo → Phase 1 베타 전환 중. Rounds 116-119 ClinRef + Design system + offline fallback shipped. TypeScript strict 0 errors.
-- **최신 진행**: Round 120 user hotfixes shipped (routing, naming, token fixes). Round 121 4-track in flight (offline catalog, rounds polish, Rule D ops, progress update).
+- **Phase**: 0 demo → Phase 1 베타 전환 중. Rounds 116-122 ClinRef + Design system + Persona library 141 shipped. TypeScript strict 0 errors. Claude Design 2nd handoff (Rounds/Guidelines UI) 진행 중.
+- **최신 진행**: Round 122 shipped (3 ClinRef hooks useTutorAsk/useMcqGenerate/useClinicalSearch + 15 component tests + persona library 78→141). Round 123 in flight (Guidelines/Rounds redesign 동안 backend API + unified search).
 - **GuideOne ≡ INGO Clinical 구현체**: 같은 코드베이스, 같은 GitHub repo. 이름은 GuideOne 유지, 스펙은 ingo_clinical 따름.
-- **저작권 회피 핵심 전략**: 가이드라인 본문은 절대 DB·코드·시드에 저장 X. 메타데이터 + 학회 사이트 deep link 만 보유. 교과서 인덱스 (메타만) 포함. Round 121 에서 bundled JSON 3-level fallback (offline-first).
-- **의료기기 회피 핵심 전략**: 점수 계산기 = 점수만 출력. "권고/시행/처방" 등 액션 단어 컴파일 단계에서 거부 (`ScoreTier.recommendationKo: never`). Mock cases = fictional teaching scenarios (SaMD 회피).
-- **다음**: Round 121 완료 후 → Cloud Run 사용자 셋업 + Google Play 출시 준비 → 실제 backend wiring 시작.
-- **Repo**: https://github.com/ingo-lab/Guideone (Phase 0 demo live, ~75 commits expected after Round 121)
+- **저작권 회피 핵심 전략**: 가이드라인 본문은 절대 DB·코드·시드에 저장 X. 메타데이터 + 학회 사이트 deep link 만 보유. 교과서/케이스 인덱스 (메타만) 포함. Round 121 에서 bundled JSON 3-level fallback (offline-first).
+- **의료기게 회피 핵심 전략**: 점수 계산기 = 점수만 출력. "권고/시행/처방" 등 액션 단어 컴파일 단계에서 거부 (`ScoreTier.recommendationKo: never`). Mock cases = fictional teaching scenarios (SaMD 회피). ClinRef tutor/search = 정보 제공 (diagnose/prescribe 금지).
+- **다음**: Round 123 완료 후 → Cloud Run 사용자 셋업 + Google Play 출시 준비 → 실제 backend wiring 시작. Round 124 E2E + audit.
+- **Repo**: https://github.com/ingo-lab/Guideone (Phase 0 demo live, ~80 commits expected after Round 122-123)
 
 ---
 

@@ -185,6 +185,7 @@ export const useRoundsStore = create<RoundsStore>()(
           alias: safeAlias,
           diagnosis: safeDiagnosis,
           status: 'pending',
+          displayStatus: 'TODO',  // default UI classification for filter chips
           checklist,
           notes: [],
           guidelineLookups: [],

@@ -8,7 +8,33 @@ maintained by: progress-keeper (manual updates 환영)
 
 ## 최근 라운드 요약
 
-### 2026-05-10 — Round 121: Guidelines offline fallback 3-level (in flight)
+### 2026-05-10 — Round 123: Guidelines + Rounds redesign (Claude Design 2nd handoff, in flight)
+- Track A: Guidelines tab redesign per Claude Design — 유형 filter (가이드라인/점수/보험/약물/학습) + society icon abbreviation squares (KSC/KSID/KSN etc.) + unified row layout
+- Track B: Rounds screen redesign per Claude Design RoundsScreen.jsx — brand-700 (#084848) header with progress bar + filter chips (전체/신환/TODO/중환자/퇴원) + patient cards with room-number colored squares + bottom sticky CTA "다음 환자 N호로"
+- Track C: Backend rounds API + unified search — `POST /api/v1/rounds/sessions`, patient CRUD, end session; `GET /api/v1/search/unified` cross-type search; PHI guard ported from mobile
+- Track D: 15 new hook tests (useTutorAsk/useMcqGenerate/useClinicalSearch) + this progress update
+
+### 2026-05-10 — Round 122: ClinRef backend wiring + persona library 78→141 (shipped)
+- Track A: Persona library expansion — 78 → 141 (Rule B §총 ~150 페르소나 충족)
+  • R2/R3/R4 분과별 채움: 내과/외과/소아/산부/정신/신경/응급/정형/마취/이비인후/비뇨/가정/예방
+  • 전문의/교수님/연구자 각 분과별 3명
+  • content/personas/library.json 스키마 unmodified, 총 141 entries
+- Track B: ClinRef backend wiring (3 hooks: useTutorAsk, useMcqGenerate, useClinicalSearch)
+  • `source: 'network' | 'fallback'` field — 오프라인 응답 amber 뱃지 UI 지원
+  • useTutorAsk: keyword matching → STUB_RESPONSES (5개 주제)
+  • useMcqGenerate: FALLBACK_QUESTIONS (5개 MCQ bundled)
+  • useClinicalSearch: empty fallback (screen falls through to local search)
+  • F120 canonical disclaimer injection if backend omits
+- Track C: features.json audit — F210 → passing:true (Round 116 회진 모드 완성)
+  • New entries: CR01-04 (ClinRef 4-module), GL01 (Guidelines offline), OPS01-02 (Ops structure)
+  • 27/66 passing (41% completion)
+- Track D: Brand assets
+  • wordmark.svg 제작 (Play Store metadata)
+  • feature-graphic.html code-defined (1024×500px, responsive design)
+
+Sub-track: E2E test suite for F250/F350 audit pending (Round 124).
+
+### 2026-05-10 — Round 121: Guidelines offline fallback 3-level (shipped)
 - Track A: Bundled JSON 3-level fallback (network → SQLite cache → bundled JSON).
   • 665-entry guideline catalog now loads even with no backend + no cache.
   • 데이터 출처 표시 (network/cache/bundled).

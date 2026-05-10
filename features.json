@@ -1983,7 +1983,215 @@
       "_qa_verified": "Round 121 — Progress notes (Round 118): 'TypeScript strict mode: 3 pre-existing bugs fixed … 0 errors'. Progress notes (Round 119): 'TypeScript 0 errors maintained'. Confirmed no regression through Round 121."
     }
   ],
-  "_rounds_116_118_additions": {
+  "round_122_features": [
+    {
+      "id": "CR01",
+      "category": "clinref",
+      "phase": "Sprint-1",
+      "priority": "P1",
+      "description": "ClinRef module: Tutor AI question-answering (streaming Claude, offline fallback)",
+      "_implemented": "round-122 / 2026-05-10",
+      "steps": [
+        "useTutorAsk() hook — POST /api/v1/education/tutor/ask",
+        "Network-first with keyword-matched stub fallback (5 curated topics: CURB-65/qSOFA/CHA2DS2-VASc/당뇨/eGFR)",
+        "Returns source: 'network' | 'fallback' for UI badging",
+        "F120 canonical disclaimer injection if backend omits",
+        "mobile/src/lib/queries/useTutorAsk.ts + __tests__/useTutorAsk.test.tsx (6 tests)"
+      ],
+      "acceptance": [
+        "Network response returns source: 'network' + answer + chapter_references",
+        "Network error → fallback with keyword matching (case-insensitive)",
+        "Unmatched keyword → generic fallback ('오프라인 모드…')",
+        "F120 disclaimer always present in response",
+        "6 component tests: network success, error w/match, error w/no-match, omitted disclaimer, qSOFA keyword, HTTP 500"
+      ],
+      "passing": false,
+      "_note": "Round 123 will integrate UI tutor screen + test 3 full e2e flows"
+    },
+    {
+      "id": "CR02",
+      "category": "clinref",
+      "phase": "Sprint-1",
+      "priority": "P1",
+      "description": "ClinRef module: MCQ on-demand generation (network w/ bundled fallback)",
+      "_implemented": "round-122 / 2026-05-10",
+      "steps": [
+        "useMcqGenerate() hook — POST /api/v1/education/questions/generate",
+        "Params: topic, specialty (optional), difficulty, count",
+        "Bundled FALLBACK_QUESTIONS (5 MCQ + explanations) when network fails",
+        "Source field for offline badging; F120 disclaimer injection",
+        "mobile/src/lib/queries/useMcqGenerate.ts + __tests__/useMcqGenerate.test.tsx (6 tests)"
+      ],
+      "acceptance": [
+        "Network response parsed + source: 'network' badge applied",
+        "Network error → FALLBACK_QUESTIONS (deterministic, 5 items)",
+        "Empty backend array → fallback (dev mode stub)",
+        "Malformed questions filtered + fallback if all fail",
+        "F120 disclaimer always present",
+        "6 component tests: network success, network error, empty array, omitted disclaimer, malformed filter, HTTP 500"
+      ],
+      "passing": false,
+      "_note": "Round 123 will integrate questions screen + specialty filter"
+    },
+    {
+      "id": "CR03",
+      "category": "clinref",
+      "phase": "Sprint-1",
+      "priority": "P1",
+      "description": "ClinRef module: Clinical scenario search (Claude-parsed, 5-type unified)",
+      "_implemented": "round-122 / 2026-05-10",
+      "steps": [
+        "useClinicalSearch() hook — POST /api/v1/search/unified (forwarded from mobile to backend)",
+        "Returns guidelines + PubMed results parsed by Claude",
+        "Empty fallback (screen falls through to local index search on source: 'fallback')",
+        "F120 disclaimer injection + SaMD server-side enforcement ('considerations' not diagnoses)",
+        "mobile/src/lib/queries/useClinicalSearch.ts + __tests__/useClinicalSearch.test.tsx (6 tests)"
+      ],
+      "acceptance": [
+        "Network response includes query_id + summary + 2 result types (guidelines/pubmed)",
+        "Each guideline: id, title_ko, society, year, url, relevance_score",
+        "Each PubMed: pmid, title, authors, journal, year, snippet, url",
+        "Network error → empty fallback (guidelines: [], pubmed_results: [])",
+        "Screen can detect empty fallback via source === 'fallback' || guidelines.length === 0",
+        "6 component tests: network success, network error, empty results, omitted disclaimer, hospital_specialty param, HTTP 500"
+      ],
+      "passing": false,
+      "_note": "CR03 returns raw search results; Round 123 unified-search UI will add 5-type filter (가이드라인/점수/보험/약물/학습)"
+    },
+    {
+      "id": "CR04",
+      "category": "clinref",
+      "phase": "Sprint-1",
+      "priority": "P2",
+      "description": "ClinRef module: Textbook chapter navigator + case simulator (data layer ready, UI deferred)",
+      "_implemented": "round-122 (data layer) / 2026-05-10",
+      "steps": [
+        "textbookIndex.ts — 8 major textbooks (Harrison22/Sabiston21/Nelson21/Stahl6/Williams26/Miller9/Tintinalli9/Schwartz11)",
+        "175 chapters total: number + titleKo + titleEn + pageRange + topics + relatedGuidelineTags + relatedScoreCodes",
+        "mockCases.ts — 27 fictional cases × 9 specialties (internal_medicine/general_surgery/pediatrics/ob_gyn/psychiatry/emergency/neurology/orthopedics/family_medicine)",
+        "Each case: presentation + vitals + labs + expectedConsiderations (SaMD-safe, not diagnoses) + relatedGuidelines + textbookReferences",
+        "specialtyTaxonomy.ts exported expandSpecialtyForContent() — 24 fine-grained → 9 broad parent for content matching",
+        "UI wiring (screens) deferred to Round 123+ (routes: /learn/textbook, /learn/case not yet created)"
+      ],
+      "acceptance": [
+        "textbookIndex.ts exports 175 chapters, all have required fields (no null titleKo)",
+        "mockCases.ts exports 27 cases, all have presentation + vitals + labs + expectedConsiderations",
+        "specialtyTaxonomy.ts expandSpecialtyForContent() maps all 24 specialties → 9 parents (no unmapped)",
+        "No copyrighted textbook content stored (only metadata + reference links)",
+        "0 action verbs in expectedConsiderations (F250 guard verified by lint)",
+        "Data accessible from mobile/app screens (not yet wired to routes, but imports work)"
+      ],
+      "passing": false,
+      "_note": "Data layer shipped; UI + routing deferred to Round 123-124. Tests exist in Round 116 (mobile/__tests__/data/) with 0 failures."
+    }
+  ],
+  "round_123_features": [
+    {
+      "id": "GL02",
+      "category": "guidelines",
+      "phase": "Sprint-1",
+      "priority": "P0",
+      "description": "Guidelines tab redesign — 5-type unified filter + society abbreviations + single-row layout",
+      "_research_origin": "Round 123 Claude Design handoff",
+      "steps": [
+        "Guidelines tab: new filter bar (5 chips: 가이드라인/점수/보험/약물/학습)",
+        "Filter state stored in Zustand + URL params for deep-link",
+        "Each result row: society icon-square (KSC/KSID/KSN/KDA/KAFS/KSSH/…) + title + year",
+        "Tap row → detail screen (existing)",
+        "Search still works inside filtered results"
+      ],
+      "acceptance": [
+        "Filter chips render all 5 types (가이드라인 selected by default)",
+        "Only matching type shows in list (filter works)",
+        "Filter state persists across tab blur/focus (Zustand)",
+        "Society icon squares match abbreviation (KSC=#E41E3D red, etc.)",
+        "List rows are single-line (max 2 lines with wrap) + ellipsis",
+        "0 regression in existing guidelines list tests"
+      ],
+      "passing": false,
+      "_qa_note": "Design spec from Round 123 Claude Design output. Implementation Round 123-124."
+    },
+    {
+      "id": "RD01",
+      "category": "rounds",
+      "phase": "Sprint-2A",
+      "priority": "P0",
+      "description": "Rounds screen redesign — Claude Design layout (progress bar, filter chips, sticky CTA)",
+      "_research_origin": "Round 123 Claude Design handoff — RoundsScreen.jsx 1691-line design",
+      "steps": [
+        "Header: brand-700 (#084848) background + patient count + progress bar (current/total)",
+        "Filter chips: 전체/신환/TODO/중환자/퇴원 (selection state persisted)",
+        "Patient cards: room number in colored square + patient alias + status badges + urgency badge",
+        "Bottom sticky CTA: '다음 환자 [N]호로' (green button, taps next unreviewed or selected)",
+        "Fallback: if no patient selected, shows '환자 선택' placeholder"
+      ],
+      "acceptance": [
+        "Header renders brand-700 background + count + progress (3/12 같은 형식)",
+        "Filter chips all 5 types, one selected at a time, state persists",
+        "Patient card row: room# square (color-coded by status) + alias + 2 badges",
+        "Bottom CTA only enabled if list non-empty",
+        "CTA text updates based on selection (next unreviewed or explicit select)",
+        "0 regression in rounds session lifecycle tests"
+      ],
+      "passing": false,
+      "_qa_note": "Design spec from Round 123 Claude Design RoundsScreen.jsx (1691 lines). Implementation Round 123-124."
+    },
+    {
+      "id": "BE02",
+      "category": "backend",
+      "phase": "Sprint-2A",
+      "priority": "P0",
+      "description": "Rounds session management API — CRUD endpoints + end-session cleanup",
+      "_research_origin": "Round 123 Claude Design backend requirements",
+      "steps": [
+        "POST /api/v1/rounds/sessions — create session (hospital_id, specialty, started_at)",
+        "GET /api/v1/rounds/sessions/{id} — fetch session + list patients",
+        "POST /api/v1/rounds/sessions/{id}/patients — add patient (alias, chief_complaint, vitals, labs)",
+        "PUT /api/v1/rounds/sessions/{id}/patients/{patient_id} — update patient (status, notes)",
+        "DELETE /api/v1/rounds/sessions/{id} — end session (cascade soft-delete patients, trigger PIPA cleanup)",
+        "Auth: licensed physician only (HM01 tier check); each user owns sessions (RLS)",
+        "Rate limit: 100 requests/hour per user"
+      ],
+      "acceptance": [
+        "Session endpoint returns 201 on create + session_id",
+        "Patient endpoint enforces alias-only (no full name) + guarded by aliasGuard",
+        "End-session triggers PIPA hard-delete of all patient records (audit log) in 30 days",
+        "RLS prevents user A from accessing user B's sessions (SQL policy test)",
+        "Rate limiter returns 429 after 100 req/hr (Upstash Redis integration)",
+        "E2E: create session → add 3 patients → update 1 → end → verify cleanup log"
+      ],
+      "passing": false,
+      "_qa_note": "Backend API spec from Round 123. Integration with Supabase RLS + Upstash. Implementation + tests Round 123-124."
+    },
+    {
+      "id": "BE03",
+      "category": "backend",
+      "phase": "Sprint-2A",
+      "priority": "P0",
+      "description": "Unified search API — cross-type search (guidelines/scores/insurance/drugs/learning)",
+      "_research_origin": "Round 123 GL02 + CR03 expansion — single endpoint for 5-type filter",
+      "steps": [
+        "POST /api/v1/search/unified — query param: type (default 'all'), max_results",
+        "type: 'guideline' | 'score' | 'insurance' | 'drug' | 'learning' | 'all'",
+        "Returns typed results: { type, id, title, subtitle, metadata }",
+        "Query expanded by synonym + ICD-10 (from existing searchIndex)",
+        "Results ranked by relevance (embedding score if available, keyword fallback)",
+        "Server enforces F250 (no action verbs in result summaries)",
+        "Falls back to mobile local search on network error (via CR03 useClinicalSearch empty fallback)"
+      ],
+      "acceptance": [
+        "Unified search returns all 5 types when type='all' (sorted by relevance)",
+        "type='guideline' returns only guidelines, etc.",
+        "Results include type field + id + title + subtitle + metadata (year/society/url)",
+        "Query 'STEMI' matches 'ST상승 심근경색' guideline + scores (HEART, GRACE) + insurance card",
+        "0 action verbs in result text (F250 lint on backend response)",
+        "E2E: query → 5-type results → click → navigates to /guidelines/[id] / /scores/[code] / etc."
+      ],
+      "passing": false,
+      "_qa_note": "Backend API spec from Round 123. Unified layer built on existing searchIndex + CR03 clinical search. Implementation Round 123-124."
+    }
+  ],
+  "_rounds_116_122_additions": {
     "infrastructure": "Round 116-118 shipped data-layer infrastructure supporting future education + specialty-based features:",
     "clinref_search": "ClinRef search module — keyword → embedding → top-5 guidelines (enhances F210)",
     "clinref_education": "ClinRef education 4-module: case sim (mockCases.ts 27 fictional cases × 9 specialties) + MCQ (10 per specialty) + tutor (streaming Claude) + textbook nav (textbookIndex.ts 175 chapters × 8 textbooks)",
