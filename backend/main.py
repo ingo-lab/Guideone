@@ -139,6 +139,10 @@ app.include_router(_rounds_router, prefix="/api/v1/rounds")
 from routers.unified_search import router as _unified_search_router  # noqa: E402
 app.include_router(_unified_search_router, prefix="/api/v1/search")
 
+# ─── Round 133 — Hospital-scoped private protocol upload ───────────────────
+from routers.protocols import router as _protocols_router  # noqa: E402
+app.include_router(_protocols_router, prefix="/api/v1/protocols")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],  # tighten in prod

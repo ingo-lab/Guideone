@@ -13,13 +13,17 @@ import {
   FileText,
   Globe,
   HeartPulse,
+  HelpCircle,
   KeyRound,
   Lock,
   LogIn,
   LogOut,
   Mail,
+  MessageSquare,
   Moon,
+  PlayCircle,
   ScanEye,
+  ScrollText,
   Shield,
   Sparkles,
   Star,
@@ -36,14 +40,18 @@ import { getAnthropicKey, maskKey } from '@/lib/anthropicKey';
 import { GUIDELINE_UPDATES } from '@/data/guidelineUpdates';
 import { t } from '@/i18n/strings';
 import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
+import { canAccessProtocols } from '@/lib/queries/useHospitalProtocols';
 import { useResponsive } from '@/lib/useResponsive';
 import { useAuthStore } from '@/stores/auth';
 import { useBookmarksStore } from '@/stores/bookmarks';
+import { useHospitalConfigStore } from '@/stores/hospitalConfig';
+import { useHospitalProtocolsStore } from '@/stores/hospitalProtocols';
 import { useNotificationsStore } from '@/stores/notifications';
 import { useReadLaterStore } from '@/stores/readLater';
 import { useRecentSearchesStore } from '@/stores/recentSearches';
 import { useSettingsStore } from '@/stores/settings';
 import type { Lang } from '@/stores/settings';
+import { useTutorialStore } from '@/stores/tutorial';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 
@@ -161,6 +169,29 @@ export default function ProfileScreen() {
   const unreadUpdates = useNotificationsStore((s) => s.unreadCount(GUIDELINE_UPDATES));
   const { isTablet, isWide } = useResponsive();
   const isTwoCol = isTablet || isWide;
+
+  // Round 132 — hospital protocols access gate + count
+  const hospitalSelection = useHospitalConfigStore((s) => s.selection);
+  const protocolCount = useHospitalProtocolsStore((s) =>
+    hospitalSelection.hospitalCode
+      ? s.listForHospital(hospitalSelection.hospitalCode).length
+      : 0,
+  );
+  const protocolsAccessible = canAccessProtocols(user, hospitalSelection);
+
+  // Round 136 — Tutorial restart from "앱 사용 가이드" row in 도움말 section
+  const resetTutorial = useTutorialStore((s) => s.resetTutorial);
+  const startTutorial = useTutorialStore((s) => s.startTutorial);
+
+  function handleRestartTutorial() {
+    resetTutorial();
+    // Small delay so the store clears before startTutorial fires, then
+    // navigate home so the tutorial shows on the correct screen.
+    setTimeout(() => {
+      startTutorial();
+      router.replace('/(tabs)');
+    }, 80);
+  }
 
   // Round 131 — API key mask for the Labs row (loaded async from secureStorage).
   const [apiKeyMask, setApiKeyMask] = useState<string | null>(null);
@@ -362,9 +393,19 @@ export default function ProfileScreen() {
                     label={t(lang, 'profile.hospital')}
                     value={user?.hospital || t(lang, 'profile.unset')}
                     iconVariant="sky"
-                    isLast
+                    isLast={!protocolsAccessible}
                     onPress={() => router.push('/profile/hospital')}
                   />
+                  {protocolsAccessible ? (
+                    <SettingRow
+                      icon={ScrollText}
+                      label="의국 프로토콜"
+                      value={protocolCount > 0 ? `${protocolCount}건` : '없음'}
+                      iconVariant="brand"
+                      isLast
+                      onPress={() => router.push('/profile/protocols')}
+                    />
+                  ) : null}
                 </View>
                 <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 px-1">
                   {t(lang, 'profile.specialtyHint')}
@@ -519,6 +560,41 @@ export default function ProfileScreen() {
                 </View>
                 <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 px-1">
                   {t(lang, 'profile.labsHint')}
+                </Text>
+              </View>
+
+              {/* 도움말 */}
+              <View className={isTwoCol ? 'mt-6' : 'mt-6 px-5'}>
+                <SectionLabel>도움말</SectionLabel>
+                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+                  <SettingRow
+                    icon={PlayCircle}
+                    label="앱 사용 가이드"
+                    value="5단계 튜토리얼"
+                    iconVariant="emerald"
+                    onPress={handleRestartTutorial}
+                  />
+                  <SettingRow
+                    icon={HelpCircle}
+                    label="자주 묻는 질문 (FAQ)"
+                    value="준비 중"
+                    iconVariant="sky"
+                    onPress={() => comingSoon('FAQ')}
+                  />
+                  <SettingRow
+                    icon={MessageSquare}
+                    label="문의하기"
+                    iconVariant="violet"
+                    isLast
+                    onPress={() =>
+                      Linking.openURL(
+                        'mailto:bokeumi03@gmail.com?subject=GuideOne%20문의',
+                      ).catch(() => {})
+                    }
+                  />
+                </View>
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 px-1">
+                  튜토리얼은 언제든지 다시 볼 수 있어요
                 </Text>
               </View>
 

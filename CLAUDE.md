@@ -194,6 +194,80 @@ Return as a markdown checklist for PR description.
 
 > 새 anti-pattern 발견 시 라운드 회고 (`docs/round-NNN-*.md`) 에 기록 후 다음 PR 에서 위 표에 추가.
 
+### Rule E: 세션 인계 (Token-Out Survival)
+
+**모든 라운드는 다음 세션이 즉시 이어받을 수 있도록 인계 기록을 남긴다.**
+
+매 commit 직후 또는 라운드 전환 시점에 `docs/HANDOFF.md` 갱신. 토큰 한도 hit 신호 (agent timeout, monthly limit response) 감지 시 즉시 다음 5개 섹션 작성:
+
+#### 인계 기록 5 섹션 (필수)
+
+1. **현재 진행 상태** (Done):
+   - 직전 라운드 N 까지의 산출물 (commit hash + summary)
+   - 사용자 보고 사항 status (close / partial / pending)
+   - features.json passing count + 주요 milestone
+   - 검증 통과 항목 (TS errors / test count / deploy status)
+
+2. **다음 라운드 즉시 시작 가능한 작업** (Next):
+   - Track A/B/C 별 self-contained prompt
+   - 이미 식별된 root cause + 수정 위치 (file:line)
+   - dependent agent type 명시
+   - 토큰 예산 추정 (small/medium/large)
+
+3. **블록 / 사용자 액션 대기 항목** (Blocked):
+   - GCP 셋업 / Supabase / EAS 등 사용자 manual action
+   - 인증/결제/계정 관련 wait
+   - 외부 service 응답 wait
+
+4. **오류 history** (Errors):
+   - 라운드별 발견된 버그 + root cause + fix commit
+   - agent failure (timeout / hallucination / usage limit)
+   - 재발 시 빠르게 진단 가능하도록 signature 기록
+
+5. **Open follow-ups** (Backlog):
+   - features.json passing: false 와 cross-reference
+   - 다음 사용자 보고 가능성 시나리오
+   - 디자인 / 데이터 / 인프라 별 우선순위 분류
+
+#### 자동 갱신 메커니즘
+
+`scripts/handoff-update.sh`: 매 commit 후 실행 가능한 헬퍼.
+- `git log --oneline -1` → 라운드 번호 추출
+- `npm test --silent | tail -3` → 테스트 카운트
+- `gh pr list --state open` → 활성 PR
+- 결과를 `docs/HANDOFF.md` 의 "현재 진행 상태" 섹션에 저장
+
+#### 닫힌/머지된 PR 재사용 금지
+
+새 라운드는 **새 branch + 새 PR** — 닫히거나 머지된 PR 재사용 X. 이유:
+- merge 후 추가 push 는 GitHub 가 PR 재오픈 X (R116 학습)
+- diverged history 정리 비용 > 신규 PR 생성 비용
+- 신규 PR = clean review surface
+
+예외: hot-patch 동일 사용자 보고 1건에 대해서만 동일 PR 안에 추가 commit 허용.
+
+#### Token-out 신호 + 즉시 행동
+
+다음 신호 시 즉시 인계 모드 전환:
+- agent 응답에 "monthly usage limit" / "context length" 포함
+- 5분 이상 무응답
+- 같은 commit 3회 이상 retry
+
+행동:
+1. 진행 중 트랙 abort
+2. `docs/HANDOFF.md` 5 섹션 강제 갱신
+3. commit + push 즉시
+4. 사용자에게 한 줄 보고: "토큰 한도, R-NNN까지 인계 기록 완료"
+
+#### 세션 간 연속성
+
+이 Rule E 는 **세션 바뀌어도 자동 적용**. 새 세션 메인 Claude 는 시작 시점에:
+1. `docs/HANDOFF.md` 읽기 (필수)
+2. "다음 라운드 즉시 시작 가능한 작업" 의 Track 목록 확인
+3. 사용자 별도 지시 없어도 해당 Track 부터 dispatch 가능
+
+CLAUDE.md 가 매 세션 자동 로드되므로 Rule A/B/C/D/E 모두 재진입.
+
 ---
 
 ## 페르소나 검증 로그 (Rule B 준수)

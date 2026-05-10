@@ -37,6 +37,7 @@ jobs:
       - name: Build (mobile Expo + web Next.js)
         env:
           EXPO_PUBLIC_API_URL: ${{ vars.EXPO_PUBLIC_API_URL }}
+          EXPO_PUBLIC_DEMO_MODE: 'true'
           NODE_ENV: production
         run: bash scripts/build-cloudflare.sh
 

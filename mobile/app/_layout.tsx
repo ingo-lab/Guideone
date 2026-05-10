@@ -13,13 +13,17 @@ import { useColorScheme } from '@/hooks/use-color-scheme';
 import { installShortcutListener } from '@/lib/keyboardShortcuts';
 import { useLockoutTimer } from '@/lib/lockout';
 import { runRoundsCleanup, useRoundsStore } from '@/features/rounds/store';
+import { useOnboardingStore } from '@/stores/onboarding';
 import { usePinStore } from '@/stores/pin';
 import { useSettingsStore } from '@/stores/settings';
 import { useSrCardsStore } from '@/stores/srCards';
+import { useTutorialStore } from '@/stores/tutorial';
+import { useAuthStore } from '@/stores/auth';
 import { CommandPalette } from '@/ui/molecules/CommandPalette';
 import { NetworkBanner } from '@/ui/molecules/NetworkBanner';
 import { ShortcutToast } from '@/ui/molecules/ShortcutToast';
 import { ShortcutsModal } from '@/ui/molecules/ShortcutsModal';
+import { TutorialOverlay } from '@/ui/organisms/TutorialOverlay';
 
 /*
  * DS01 — GuideOne Design System font stack.
@@ -58,6 +62,39 @@ const FONT_ASSETS: Record<string, number> = {
 export const unstable_settings = {
   anchor: '(tabs)',
 };
+
+/**
+ * TutorialGate — auto-starts the 5-step tutorial once after onboarding completes.
+ *
+ * Fires when:
+ *   - Onboarding is done (onboardedAt is set OR user is guest)
+ *   - AND tutorial has NOT been seen yet (hasSeenInitial = false)
+ *   - AND tutorial is not already active (currentStep = null)
+ *   - AND a segment is set (segment is meaningful)
+ *
+ * Uses a 600ms delay so the home screen render completes before the overlay
+ * appears, preventing a jarring flash.
+ */
+function TutorialGate() {
+  const onboardedAt = useOnboardingStore((s) => s.onboardedAt);
+  const isGuest = useOnboardingStore((s) => s.isGuest);
+  const hasSeenInitial = useTutorialStore((s) => s.hasSeenInitial);
+  const currentStep = useTutorialStore((s) => s.currentStep);
+  const startTutorial = useTutorialStore((s) => s.startTutorial);
+  const segment = useAuthStore((s) => s.user?.segment);
+
+  useEffect(() => {
+    const isReady = (onboardedAt !== null || isGuest) && segment;
+    if (!isReady || hasSeenInitial || currentStep !== null) return;
+
+    const tid = setTimeout(() => {
+      startTutorial();
+    }, 600);
+    return () => clearTimeout(tid);
+  }, [onboardedAt, isGuest, hasSeenInitial, currentStep, startTutorial, segment]);
+
+  return null;
+}
 
 /**
  * LockoutGate — mounts useLockoutTimer at the root so it ticks app-wide.
@@ -187,6 +224,8 @@ export default function RootLayout() {
         <NetworkBanner />
         {/* Lockout timer — must be inside providers for router access */}
         <LockoutGate />
+        {/* Tutorial auto-start gate — fires once after onboarding completes */}
+        <TutorialGate />
         <Stack>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           {/* Lock screen — fullScreenModal so no back gesture */}
@@ -386,6 +425,8 @@ export default function RootLayout() {
           open={commandPaletteOpen}
           onClose={() => setCommandPaletteOpen(false)}
         />
+        {/* Tutorial coach-mark overlay — floats above all screens */}
+        <TutorialOverlay />
         </View>
       </ThemeProvider>
     </QueryClientProvider>
