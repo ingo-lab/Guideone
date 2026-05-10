@@ -21,6 +21,7 @@ import { fetchInsuranceList, type InsuranceDto } from '@/lib/api';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 import { SubTabBar, type SubTab } from '@/ui/molecules/SubTabBar';
+import { TierLegendStrip, type TierLegendItem } from '@/ui/molecules/TierLegendStrip';
 
 const ITEM_TYPE_META: Record<string, { labelKo: string; Icon: React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }> }> = {
   drug: { labelKo: '약', Icon: Pill },
@@ -37,12 +38,12 @@ const COVERAGE_TONES: Record<string, { bg: string; text: string; dot: string; he
 };
 
 // Design: InsuranceScreen.jsx lines 254-261 — legend pills data
-// Maps coverage_class → Korean label for the legend strip
-const COVERAGE_LEGEND: { key: string; label: string }[] = [
-  { key: '급여',   label: '급여' },
-  { key: '선별급여', label: '선별급여' },
-  { key: '비급여', label: '비급여' },
-  { key: '100/100', label: '전액본인' },
+// Maps coverage_class → Korean label + dot hex color for TierLegendStrip
+const COVERAGE_LEGEND_ITEMS: TierLegendItem[] = [
+  { key: '급여',    label: '급여',   hexColor: '#0F7575' },
+  { key: '선별급여', label: '선별급여', hexColor: '#B45309' },
+  { key: '비급여',  label: '비급여',  hexColor: '#9333EA' },
+  { key: '100/100', label: '전액본인', hexColor: '#E11D48' },
 ];
 
 const COVERAGE_ORDER = ['급여', '선별급여', '비급여', '100/100'];
@@ -243,30 +244,7 @@ export default function InsuranceTab() {
 
           {/* Design: InsuranceScreen.jsx lines 254-261 — tier legend pill strip */}
           <View className="px-5 pb-1">
-            <View className="flex-row flex-wrap gap-1.5">
-              {COVERAGE_LEGEND.map((leg) => {
-                const tone = COVERAGE_TONES[leg.key];
-                if (!tone) return null;
-                return (
-                  <View
-                    key={leg.key}
-                    className="flex-row items-center px-2 py-1 rounded-md"
-                    style={{ backgroundColor: tone.hexColor + '14' }}
-                  >
-                    <View
-                      className="rounded-full mr-1"
-                      style={{ width: 6, height: 6, backgroundColor: tone.hexColor }}
-                    />
-                    <Text
-                      className="text-2xs font-bold"
-                      style={{ color: tone.hexColor }}
-                    >
-                      {leg.label}
-                    </Text>
-                  </View>
-                );
-              })}
-            </View>
+            <TierLegendStrip items={COVERAGE_LEGEND_ITEMS} />
           </View>
 
           {/* Inline search bar */}

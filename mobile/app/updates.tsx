@@ -19,6 +19,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { GUIDELINE_UPDATES } from '@/data/guidelineUpdates';
 import { useNotificationsStore, type UpdateEntry } from '@/stores/notifications';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
+import { PillTabBar, type PillTab } from '@/ui/molecules/PillTabBar';
 
 /**
  * 가이드라인 개정 알림 feed (Round 17 / UQ-5).
@@ -39,7 +40,12 @@ import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 // Design reference: NotificationsScreen.jsx tabs = ['전체','가이드','커뮤니티','학회']
 type NotifTab = '전체' | '가이드' | '커뮤니티' | '학회';
-const NOTIF_TABS: NotifTab[] = ['전체', '가이드', '커뮤니티', '학회'];
+const NOTIF_TABS: PillTab[] = [
+  { key: '전체',   label: '전체' },
+  { key: '가이드',  label: '가이드' },
+  { key: '커뮤니티', label: '커뮤니티' },
+  { key: '학회',   label: '학회' },
+];
 
 // Design: NotificationsScreen.jsx icon colors per type (line 49-50)
 const KIND_META: Record<
@@ -230,26 +236,12 @@ export default function UpdatesScreen() {
         </View>
 
         {/* Design: category tab filter bar (NotificationsScreen.jsx lines 30-39) */}
-        <View className="bg-white border-b border-bg-tertiary px-3 py-2 flex-row gap-1.5">
-          {NOTIF_TABS.map((tab) => (
-            <Pressable
-              key={tab}
-              onPress={() => setActiveTab(tab)}
-              className={`px-3 py-1.5 rounded-full flex-shrink-0 ${
-                activeTab === tab ? 'bg-fg-primary' : 'bg-bg-secondary'
-              }`}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: activeTab === tab }}
-            >
-              <Text
-                className={`text-xs font-bold ${
-                  activeTab === tab ? 'text-white' : 'text-fg-secondary'
-                }`}
-              >
-                {tab}
-              </Text>
-            </Pressable>
-          ))}
+        <View className="bg-white border-b border-bg-tertiary py-2">
+          <PillTabBar
+            tabs={NOTIF_TABS}
+            active={activeTab}
+            onChange={(key) => setActiveTab(key as NotifTab)}
+          />
         </View>
 
         <ScrollView contentContainerClassName="pb-24" showsVerticalScrollIndicator={false}>

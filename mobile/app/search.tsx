@@ -32,6 +32,7 @@ import {
 import { fetchCards, fetchInsuranceList } from '@/lib/api';
 import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { useClinicalSearch } from '@/lib/queries/useClinicalSearch';
+import { useUnifiedSearch } from '@/lib/queries/useUnifiedSearch';
 import { useRecentSearchesStore } from '@/stores/recentSearches';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
@@ -146,6 +147,10 @@ export default function SearchScreen() {
   const insQ = useQuery({ queryKey: ['insurance'], queryFn: fetchInsuranceList });
   const guidelinesQ = useGuidelinesIndex();
   const clinicalSearch = useClinicalSearch();
+
+  // Unified search — fires on every keystroke once query >= 3 chars.
+  // Network-first with offline fallback: source='network' or source='fallback'.
+  const unifiedQ = useUnifiedSearch(deferredQ, '전체', deferredQ.trim().length > 2);
 
   // Build index whenever data lands
   useEffect(() => {
@@ -393,6 +398,86 @@ export default function SearchScreen() {
               <Text className="text-fg-primary text-base font-extrabold">검색 결과 없음</Text>
               <Text className="text-fg-secondary text-sm mt-2 text-center leading-5">
                 다른 키워드로 시도해보세요.{'\n'}현재 인덱스: {guidelinesQ.data?.guidelines.length ?? 0} 가이드라인 + STEMI 5 카드 + 보험 5 카드.
+              </Text>
+            </View>
+          ) : null}
+
+          {/* Unified search results — network backend or offline fallback */}
+          {showResults && deferredQ.trim().length > 2 && unifiedQ.data && unifiedQ.data.results.length > 0 ? (
+            <View className="px-5 pt-1 mb-2">
+              <View className="flex-row items-center mb-2">
+                <Eyebrow>통합 검색</Eyebrow>
+                {unifiedQ.data.source === 'fallback' ? (
+                  <View style={{ marginLeft: 6 }}>
+                    <WifiOff size={11} color="#92400E" strokeWidth={2.2} />
+                  </View>
+                ) : null}
+              </View>
+              <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                {unifiedQ.data.results.slice(0, 8).map((r, i, arr) => {
+                  const typeLabel: Record<string, string> = {
+                    guideline: '가이드라인',
+                    score: '점수',
+                    insurance: '보험',
+                    drug: '약물',
+                    learning: '학습',
+                  };
+                  return (
+                    <Pressable
+                      key={`unified:${r.id}`}
+                      onPress={async () => {
+                        if (r.href) {
+                          // External society URL — open in browser
+                          if (r.href.startsWith('http') && await Linking.canOpenURL(r.href)) {
+                            await Linking.openURL(r.href);
+                          }
+                          // Internal route — navigate within app
+                          else if (r.href.startsWith('/')) {
+                            router.push(r.href as Parameters<typeof router.push>[0]);
+                          }
+                        }
+                      }}
+                      className={`px-4 py-3 flex-row items-center active:bg-bg-secondary ${
+                        i < arr.length - 1 ? 'border-b border-bg-tertiary' : ''
+                      }`}
+                      accessibilityRole={r.href?.startsWith('http') ? 'link' : 'button'}
+                      accessibilityLabel={`${r.title_ko}${r.society ? `, ${r.society}` : ''}`}
+                    >
+                      <View className="flex-1 mr-2">
+                        <View className="flex-row items-center gap-2 mb-0.5 flex-wrap">
+                          <View className="bg-bg-secondary px-2 py-0.5 rounded-md">
+                            <Text className="text-fg-tertiary text-2xs font-bold">
+                              {typeLabel[r.type] ?? r.type}
+                            </Text>
+                          </View>
+                          {r.year ? (
+                            <Text className="text-fg-tertiary text-2xs">{r.year}</Text>
+                          ) : null}
+                          {r.society ? (
+                            <Text className="text-brand-700 text-2xs font-semibold">{r.society}</Text>
+                          ) : null}
+                        </View>
+                        <Text className="text-fg-primary text-sm font-semibold" numberOfLines={2}>
+                          {r.title_ko}
+                        </Text>
+                        {r.subtitle ? (
+                          <Text className="text-fg-tertiary text-xs mt-0.5" numberOfLines={1}>
+                            {r.subtitle}
+                          </Text>
+                        ) : null}
+                      </View>
+                      {r.href?.startsWith('http') ? (
+                        <ExternalLink size={14} color="#8B95A1" strokeWidth={2} />
+                      ) : (
+                        <ChevronRight size={14} color="#8B95A1" strokeWidth={2.2} />
+                      )}
+                    </Pressable>
+                  );
+                })}
+              </View>
+              {/* F120 disclaimer from backend */}
+              <Text className="text-fg-tertiary text-2xs mt-1.5 px-1 leading-4">
+                {unifiedQ.data.disclaimer}
               </Text>
             </View>
           ) : null}

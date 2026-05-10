@@ -52,6 +52,7 @@ import {
 } from '@/features/rounds/types';
 import { Fonts } from '@/constants/theme';
 import { useSettingsStore } from '@/stores/settings';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { PhiWarningBanner } from '@/ui/organisms/PhiWarningBanner';
 import { RoundsSessionHeader } from '@/ui/organisms/RoundsSessionHeader';
@@ -332,55 +333,131 @@ function QuickAddPanel({ sessionId, backendSessionId, onAdded, onCancel }: Quick
   }
 
   return (
-    <View className="mx-4 mb-3 bg-token-surface-elevated dark:bg-bg-d-secondary rounded-2xl px-4 py-4 border border-emerald-300 dark:border-emerald-700 shadow-md">
-      {phiWarning ? (
-        <PhiWarningBanner
-          variant="warning"
-          reason={phiWarning}
-          onDismiss={() => setPhiWarning(null)}
-        />
-      ) : null}
-      <Text className="text-sm font-semibold text-fg-secondary dark:text-fg-d-secondary mb-2">
-        환자 추가
-      </Text>
-      <TextInput
-        value={alias}
-        onChangeText={handleAliasChange}
-        placeholder="침대 번호 · 별칭 (예: 침대7 ㅎ)"
-        placeholderTextColor="#9CA3AF"
-        autoFocus
-        returnKeyType="next"
-        accessibilityLabel="환자 별칭 입력"
-        className="bg-bg-primary dark:bg-bg-d-primary border border-token-border dark:border-bg-d-tertiary rounded-xl px-4 py-3 text-base text-fg-primary dark:text-fg-d-primary mb-2"
-      />
-      <TextInput
-        value={diagnosis}
-        onChangeText={setDiagnosis}
-        placeholder="진단 (예: 폐렴)"
-        placeholderTextColor="#9CA3AF"
-        returnKeyType="done"
-        onSubmitEditing={handleAdd}
-        accessibilityLabel="진단 입력"
-        className="bg-bg-primary dark:bg-bg-d-primary border border-token-border dark:border-bg-d-tertiary rounded-xl px-4 py-3 text-base text-fg-primary dark:text-fg-d-primary mb-3"
-      />
-      <View className="flex-row gap-x-3">
+    <View className="mx-4 mb-3 bg-token-surface-elevated dark:bg-bg-d-secondary rounded-2xl overflow-hidden border border-emerald-300 dark:border-emerald-700 shadow-md">
+      {/* ModalShell-style header: cancel left / title center / submit pill right */}
+      <View
+        style={{ borderBottomWidth: 1, borderBottomColor: '#E5E7EB' }}
+        className="flex-row items-center px-3 pt-2 pb-2.5 dark:border-bg-d-tertiary"
+      >
+        {/* Drag handle — centered above header row */}
+        <View style={{ position: 'absolute', top: 8, left: 0, right: 0, alignItems: 'center' }}>
+          <View style={{ width: 36, height: 4, borderRadius: 9999, backgroundColor: '#E5E7EB' }} />
+        </View>
+
         <Pressable
           onPress={onCancel}
           accessibilityRole="button"
           accessibilityLabel="취소"
-          className="flex-1 py-3 bg-bg-secondary dark:bg-bg-d-secondary rounded-xl items-center active:opacity-70"
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          style={{ width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }}
         >
-          <Text className="text-sm font-semibold text-fg-secondary dark:text-fg-d-secondary">취소</Text>
+          <Text
+            style={{
+              fontFamily: Fonts.sansSemiBold,
+              fontSize: 14,
+              color: '#6B7280',
+            }}
+          >
+            취소
+          </Text>
         </Pressable>
+
+        <Text
+          style={{
+            flex: 1,
+            textAlign: 'center',
+            fontFamily: Fonts.displayExtraBold,
+            fontSize: 15,
+            color: '#191F28',
+          }}
+          accessibilityRole="header"
+        >
+          환자 추가
+        </Text>
+
         <Pressable
           onPress={handleAdd}
           disabled={!alias.trim()}
           accessibilityRole="button"
           accessibilityLabel="환자 추가 확인"
-          className="flex-1 py-3 bg-accent-500 active:bg-accent-600 disabled:opacity-40 rounded-xl items-center"
+          style={{
+            paddingHorizontal: 14,
+            paddingVertical: 8,
+            borderRadius: 9999,
+            backgroundColor: alias.trim() ? BRAND_700 : '#E5E7EB',
+          }}
         >
-          <Text className="text-sm font-bold text-white">추가</Text>
+          <Text
+            style={{
+              fontFamily: Fonts.displayExtraBold,
+              fontSize: 13,
+              color: alias.trim() ? '#FFFFFF' : '#9CA3AF',
+            }}
+          >
+            추가
+          </Text>
         </Pressable>
+      </View>
+
+      {/* Body */}
+      <View style={{ padding: 16, gap: 12 }}>
+        {phiWarning ? (
+          <PhiWarningBanner
+            variant="warning"
+            reason={phiWarning}
+            onDismiss={() => setPhiWarning(null)}
+          />
+        ) : null}
+
+        {/* Alias field with Eyebrow label */}
+        <View>
+          <Eyebrow>침대 번호 · 별칭</Eyebrow>
+          <TextInput
+            value={alias}
+            onChangeText={handleAliasChange}
+            placeholder="예: 침대7 ㅎ (이름 입력 금지)"
+            placeholderTextColor="#9CA3AF"
+            autoFocus
+            returnKeyType="next"
+            accessibilityLabel="환자 별칭 입력"
+            style={{
+              height: 48,
+              paddingHorizontal: 14,
+              borderRadius: 12,
+              borderWidth: 1,
+              borderColor: '#E5E7EB',
+              fontFamily: Fonts.sansRegular,
+              fontSize: 15,
+              color: '#191F28',
+              backgroundColor: '#FFFFFF',
+            }}
+          />
+        </View>
+
+        {/* Diagnosis field with Eyebrow label */}
+        <View>
+          <Eyebrow>진단</Eyebrow>
+          <TextInput
+            value={diagnosis}
+            onChangeText={setDiagnosis}
+            placeholder="예: 폐렴"
+            placeholderTextColor="#9CA3AF"
+            returnKeyType="done"
+            onSubmitEditing={handleAdd}
+            accessibilityLabel="진단 입력"
+            style={{
+              height: 48,
+              paddingHorizontal: 14,
+              borderRadius: 12,
+              borderWidth: 1,
+              borderColor: '#E5E7EB',
+              fontFamily: Fonts.sansRegular,
+              fontSize: 15,
+              color: '#191F28',
+              backgroundColor: '#FFFFFF',
+            }}
+          />
+        </View>
       </View>
     </View>
   );

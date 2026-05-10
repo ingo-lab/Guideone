@@ -1,13 +1,16 @@
+import * as Linking from 'expo-linking';
 import { useRouter } from 'expo-router';
 import {
   Activity,
   AlertCircle,
   Archive,
   Calculator,
+  ExternalLink,
   HeartPulse,
   Pill,
   ShieldCheck,
   Wind,
+  WifiOff,
 } from 'lucide-react-native';
 import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
@@ -16,6 +19,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { type GuidelineIndexEntry } from '@/lib/api';
 import { BUNDLED_GUIDELINES_COUNT } from '@/data/bundledGuidelines';
 import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
+import { useUnifiedSearch } from '@/lib/queries/useUnifiedSearch';
 import { useResponsive } from '@/lib/useResponsive';
 import { useAuthStore } from '@/stores/auth';
 import { useGuidelinesFilterStore } from '@/stores/guidelinesFilter';
@@ -166,6 +170,10 @@ export default function GuidelinesTab() {
   const [includeArchived, setIncludeArchived] = useState<boolean>(false);
 
   const guidelinesQ = useGuidelinesIndex();
+
+  // Unified search — fires when user has typed >= 3 chars.
+  // Network-first with offline fallback (source='fallback' when offline).
+  const unifiedSearchQ = useUnifiedSearch(query, activeType, query.trim().length > 2);
 
   // Round 121: track data source for offline catalog badge.
   const dataSource = guidelinesQ.data?.source ?? null;
@@ -376,6 +384,91 @@ export default function GuidelinesTab() {
 
           {/* Round 116: 유형 (type) filter pill row — TOP of screen, above specialty */}
           <TypeFilterBar active={activeType} onChange={setActiveType} />
+
+          {/* ── Unified backend search results — shown when query >= 3 chars ── */}
+          {query.trim().length > 2 && unifiedSearchQ.data && unifiedSearchQ.data.results.length > 0 ? (
+            <View className="px-5 pt-3 pb-1">
+              <View className="flex-row items-center mb-2">
+                <Eyebrow color="#0B5C5C" className="mb-0">통합 검색 결과</Eyebrow>
+                {unifiedSearchQ.data.source === 'fallback' ? (
+                  <View style={{ marginLeft: 6 }}>
+                    <WifiOff size={11} color="#92400E" strokeWidth={2.2} />
+                  </View>
+                ) : null}
+                <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">
+                  {unifiedSearchQ.data.total}건
+                </Text>
+              </View>
+              <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+                {unifiedSearchQ.data.results.slice(0, 6).map((r, i, arr) => {
+                  const typeLabel: Record<string, string> = {
+                    guideline: '가이드라인',
+                    score: '점수',
+                    insurance: '보험',
+                    drug: '약물',
+                    learning: '학습',
+                  };
+                  const isExternal = typeof r.href === 'string' && r.href.startsWith('http');
+                  return (
+                    <Pressable
+                      key={`unified-gl:${r.id}`}
+                      onPress={async () => {
+                        if (!r.href) return;
+                        if (isExternal) {
+                          if (await Linking.canOpenURL(r.href)) await Linking.openURL(r.href);
+                        } else {
+                          router.push(r.href as Parameters<typeof router.push>[0]);
+                        }
+                      }}
+                      className={`px-4 py-3 flex-row items-center active:bg-bg-secondary ${
+                        i < arr.length - 1
+                          ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary'
+                          : ''
+                      }`}
+                      accessibilityRole={isExternal ? 'link' : 'button'}
+                      accessibilityLabel={`${r.title_ko}${r.society ? `, ${r.society}` : ''}`}
+                    >
+                      <View className="flex-1 mr-2">
+                        <View className="flex-row items-center gap-2 mb-0.5 flex-wrap">
+                          <View className="bg-brand-50 px-2 py-0.5 rounded-md">
+                            <Text className="text-brand-700 text-2xs font-bold">
+                              {typeLabel[r.type] ?? r.type}
+                            </Text>
+                          </View>
+                          {r.society ? (
+                            <Text className="text-brand-700 text-2xs font-semibold">{r.society}</Text>
+                          ) : null}
+                          {r.year ? (
+                            <Text className="text-fg-tertiary text-2xs">{r.year}</Text>
+                          ) : null}
+                        </View>
+                        <Text
+                          className="text-fg-primary dark:text-fg-d-primary text-sm font-semibold"
+                          numberOfLines={2}
+                        >
+                          {r.title_ko}
+                        </Text>
+                        {r.subtitle ? (
+                          <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-0.5" numberOfLines={1}>
+                            {r.subtitle}
+                          </Text>
+                        ) : null}
+                      </View>
+                      {isExternal ? (
+                        <ExternalLink size={14} color="#8B95A1" strokeWidth={2} />
+                      ) : (
+                        <Text className="text-fg-tertiary text-xs">›</Text>
+                      )}
+                    </Pressable>
+                  );
+                })}
+              </View>
+              {/* F120 disclaimer */}
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-1.5 px-1 leading-4">
+                {unifiedSearchQ.data.disclaimer}
+              </Text>
+            </View>
+          ) : null}
 
           {/* ── Non-guideline stubs — Round 117+ will replace with real lists ── */}
           {activeType === '점수' ? (
