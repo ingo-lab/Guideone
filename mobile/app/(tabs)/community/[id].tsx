@@ -5,7 +5,6 @@ import {
   ChevronRight,
   CornerDownRight,
   MessageCircle,
-  MessageSquarePlus,
   Send,
   Trash2,
   Users,
@@ -334,13 +333,11 @@ export default function CommunityNoteDetailScreen() {
         </View>
       </SafeAreaView>
 
-      {/* Sticky CTA — 댓글 작성 (B4). Taps into the inline composer. */}
-      <StickyBottomCTA
-        label="댓글 작성"
-        icon={MessageSquarePlus}
-        onPress={() => composerRef.current?.focus()}
-        accessibilityLabel="댓글 작성창 열기"
-      />
+      {/* Round 149: removed redundant StickyBottomCTA — it overlapped the
+          inline composer (TextInput + Send) at `absolute bottom-12`, blocking
+          taps on both. The inline composer is sufficient since the keyboard
+          auto-opens on focus. User report: "댓글 작성이 댓글 칸과 보내기를
+          지금 가리고 있으니 이부분도 수정해줄래?" */}
     </View>
   );
 }

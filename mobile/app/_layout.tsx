@@ -356,6 +356,15 @@ export default function RootLayout() {
             name="community/note/[id]"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
+          {/* Round 149: profile/protocols nested stack — was missing here, so
+              expo-router rendered a default header showing the literal route
+              segment "profile/protocols" above the screen's own header.
+              User report: "사진처럼 위에 profile/protocols 은 뜨는 거 없애주고
+              이상하다" */}
+          <Stack.Screen
+            name="profile/protocols"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
           <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
           {/* Pattern B — guideline comparison */}
           <Stack.Screen

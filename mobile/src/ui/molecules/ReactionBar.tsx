@@ -30,17 +30,33 @@ interface Props {
 const DISPLAY_ORDER: ReactionType[] = ['heart', 'helpful', 'hmm', 'report'];
 const COMPACT_ORDER: ReactionType[] = ['heart', 'helpful'];
 
+/**
+ * Round 149 — reactivity bug fix.
+ *
+ * Before: subscribed to function references (`getCounts`, `hasReacted`).
+ * Function refs are stable across store updates, so Zustand never triggered
+ * re-renders. Users saw stale counts until they navigated away and back.
+ *
+ * After: subscribe to the data slices directly. Both `counts[targetId]` and
+ * `myReactions` (Set ref) change on every toggle, so the component re-renders
+ * immediately.
+ */
+const EMPTY_COUNTS = { heart: 0, helpful: 0, hmm: 0, report: 0 } as const;
+
 export function ReactionBar({ targetId, compact = false }: Props) {
   const toggleReaction = useCommunityReactionsStore((s) => s.toggleReaction);
-  const getCounts = useCommunityReactionsStore((s) => s.getCounts);
-  const hasReacted = useCommunityReactionsStore((s) => s.hasReacted);
+  const counts =
+    useCommunityReactionsStore((s) => s.counts[targetId]) ?? EMPTY_COUNTS;
+  const myReactions = useCommunityReactionsStore((s) => s.myReactions);
 
-  const counts = getCounts(targetId);
+  const hasReacted = (type: ReactionType) =>
+    myReactions.has(`${targetId}:${type}`);
+
   const order = compact ? COMPACT_ORDER : DISPLAY_ORDER;
 
   function handlePress(type: ReactionType) {
     if (type === 'report') {
-      const alreadyReported = hasReacted(targetId, 'report');
+      const alreadyReported = hasReacted('report');
       if (alreadyReported) {
         // Un-report
         toggleReaction(targetId, 'report');
@@ -67,7 +83,7 @@ export function ReactionBar({ targetId, compact = false }: Props) {
     <View className="flex-row items-center gap-1.5">
       {order.map((type) => {
         const meta = REACTION_META[type];
-        const active = hasReacted(targetId, type);
+        const active = hasReacted(type);
         const count = counts[type];
 
         return (
