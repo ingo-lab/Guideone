@@ -62,6 +62,13 @@ export default function PatientDetailScreen() {
   const params = useLocalSearchParams<{ id: string; sessionId?: string }>();
   const lang = useSettingsStore((s) => s.lang);
 
+  // Round 149: subscribe to the `patients` array slice so checklist toggles
+  // re-render this screen immediately. Previously only function refs were
+  // subscribed (stable across updates), so the user had to navigate away and
+  // back for state changes to surface. Re-running getPatient(patientId) below
+  // now reads from the freshly-pushed array because Zustand fires on `patients`
+  // mutation.
+  useRoundsStore((s) => s.patients);
   const getPatient = useRoundsStore((s) => s.getPatient);
   const getSession = useRoundsStore((s) => s.getSession);
   const getActiveSession = useRoundsStore((s) => s.getActiveSession);
