@@ -18,6 +18,7 @@ import { useResponsive } from '@/lib/useResponsive';
 import { newCaseNoteId, useCaseNotesStore, type CaseNote } from '@/stores/caseNotes';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { EmptyState } from '@/ui/atoms/EmptyState';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 import { GuestBanner } from '@/ui/molecules/GuestBanner';
 
@@ -101,12 +102,7 @@ export default function NotesIndexScreen() {
 
           {/* Hero */}
           <View className="px-5 pb-2">
-            <View className="flex-row items-center mb-3">
-              <NotebookPen size={12} color="#0F7575" strokeWidth={2.4} />
-              <Text className="text-brand-700 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                디바이스 로컬 저장
-              </Text>
-            </View>
+            <Eyebrow color="#0F7575">디바이스 로컬 저장</Eyebrow>
             <Text className="text-fg-primary text-2xl font-extrabold tracking-tight leading-8">
               만난 케이스를 메모로
             </Text>
@@ -136,7 +132,10 @@ export default function NotesIndexScreen() {
               <Bell size={16} color="#059669" strokeWidth={2.4} />
               <Text className="text-fg-primary text-sm font-bold ml-2">팔로업</Text>
               {followupCount > 0 ? (
-                <View className="absolute -top-1.5 -right-1.5 bg-red-500 rounded-full w-5 h-5 items-center justify-center">
+                <View
+                  className="absolute -top-1.5 -right-1.5 rounded-full w-5 h-5 items-center justify-center"
+                  style={{ backgroundColor: '#059669' }}
+                >
                   <Text className="text-white text-2xs font-extrabold tabular-nums">
                     {followupCount > 9 ? '9+' : followupCount}
                   </Text>
@@ -147,12 +146,10 @@ export default function NotesIndexScreen() {
 
           {/* Notes list */}
           <View className="mt-5 px-5">
-            <View className="flex-row items-center justify-between mb-3">
-              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase">
-                내 메모 {notes.length}건
-              </Text>
+            <View className="flex-row items-center justify-between">
+              <Eyebrow>내 메모 {notes.length}건</Eyebrow>
               {notes.length > 0 ? (
-                <View className="flex-row items-center">
+                <View className="flex-row items-center" style={{ marginTop: -4 }}>
                   <Sparkles size={10} color="#7A8497" strokeWidth={2} />
                   <Text className="text-fg-tertiary text-2xs ml-1">최근 수정 순</Text>
                 </View>

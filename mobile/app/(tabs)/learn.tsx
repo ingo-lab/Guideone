@@ -5,6 +5,10 @@ import {
   Check,
   ChevronLeft,
   Eye,
+  GraduationCap,
+  Library,
+  ListChecks,
+  MessageCircle,
   RefreshCw,
   Sparkles,
   Brain,
@@ -14,7 +18,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
+import { QuickActionTile } from '@/ui/molecules/QuickActionTile';
 import { StreakWidget } from '@/ui/molecules/StreakWidget';
 import { DailyCurationCard } from '@/ui/molecules/DailyCurationCard';
 import { useSrCardsStore } from '@/stores/srCards';
@@ -321,7 +327,51 @@ export default function LearnScreen() {
             <StreakWidget />
           </View>
 
+          {/* Learning modes 2×2 grid */}
+          <View className="mt-5 mb-5">
+            <Eyebrow>학습 모드</Eyebrow>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+              <View style={{ width: '48%', flexGrow: 1 }}>
+                <QuickActionTile
+                  icon={GraduationCap}
+                  label="케이스 시뮬"
+                  sub="임상 시나리오"
+                  variant="emerald"
+                  onPress={() => router.push('/learn/case-sim' as never)}
+                />
+              </View>
+              <View style={{ width: '48%', flexGrow: 1 }}>
+                <QuickActionTile
+                  icon={ListChecks}
+                  label="MCQ 문제"
+                  sub="KMLE 스타일"
+                  variant="violet"
+                  onPress={() => router.push('/learn/mcq' as never)}
+                />
+              </View>
+              <View style={{ width: '48%', flexGrow: 1 }}>
+                <QuickActionTile
+                  icon={MessageCircle}
+                  label="AI 튜터"
+                  sub="Claude 기반"
+                  variant="brand"
+                  onPress={() => router.push('/learn/tutor' as never)}
+                />
+              </View>
+              <View style={{ width: '48%', flexGrow: 1 }}>
+                <QuickActionTile
+                  icon={Library}
+                  label="교재 탐색"
+                  sub="가이드라인 북"
+                  variant="sky"
+                  onPress={() => router.push('/learn/textbook' as never)}
+                />
+              </View>
+            </View>
+          </View>
+
           {/* EDU01 — FSRS "오늘의 카드" entry */}
+          <Eyebrow>SR 카드</Eyebrow>
           <Pressable
             onPress={() => router.push('/learn/sr' as never)}
             className="bg-white border border-bg-tertiary rounded-2xl p-4 mb-5 shadow-sm flex-row items-center active:bg-bg-secondary"
@@ -347,13 +397,8 @@ export default function LearnScreen() {
             <ArrowRight size={16} color="#6B7684" strokeWidth={2.2} />
           </Pressable>
 
-          {/* Eyebrow */}
-          <View className="flex-row items-center mb-4">
-            <BookOpen size={12} color="#0F7575" strokeWidth={2.4} />
-            <Text className="text-brand-700 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-              Flashcard #{idx + 1}
-            </Text>
-          </View>
+          {/* Flashcard eyebrow */}
+          <Eyebrow color="#0F7575">Flashcard #{idx + 1}</Eyebrow>
 
           {/* Question card */}
           <View className="bg-white border border-bg-tertiary rounded-3xl p-6 shadow-sm min-h-[280px]">

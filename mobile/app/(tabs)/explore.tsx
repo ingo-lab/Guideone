@@ -26,7 +26,9 @@ import { ALL_SCORE_DEFS } from '@/features/score/registry';
 import { type GuidelineIndexEntry } from '@/lib/api';
 import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { useResponsive } from '@/lib/useResponsive';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
+import { QuickActionTile } from '@/ui/molecules/QuickActionTile';
 
 /**
  * 발견 (Discover) — Round 16 활성화.
@@ -176,12 +178,7 @@ export default function ExploreScreen() {
         >
           {/* Eyebrow + Hero */}
           <View className="px-5 pt-4 pb-1">
-            <View className="flex-row items-center mb-3">
-              <Compass size={14} color="#0F7575" strokeWidth={2.4} />
-              <Text className="text-brand-700 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                발견
-              </Text>
-            </View>
+            <Eyebrow color="#0F7575">발견</Eyebrow>
             <Text className="text-fg-primary dark:text-fg-d-primary text-3xl font-extrabold tracking-tight leading-9">
               오늘 회진 전에{'\n'}짧게 한 바퀴.
             </Text>
@@ -192,60 +189,41 @@ export default function ExploreScreen() {
 
           {/* (Round 27 reorder) — 빠른 진입 카드/보험 here, scenario after */}
           <View className="mt-7 px-5">
-            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
-              빠른 진입
-            </Text>
-            <View className="flex-row gap-3">
-              <Pressable
-                onPress={() => router.push('/(tabs)/cards' as never)}
-                className="flex-1 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl p-4 active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
-              >
-                <View className="flex-row items-center justify-between mb-2">
-                  <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center">
-                    <Stethoscope size={18} color="#059669" strokeWidth={2.2} />
-                  </View>
-                  <ChevronRight size={14} color="#8B95A1" strokeWidth={2.2} />
-                </View>
-                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-extrabold">임상 카드</Text>
-                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5">9 가이드라인 · 34장</Text>
-              </Pressable>
-              <Pressable
-                onPress={() => router.push('/(tabs)/insurance' as never)}
-                className="flex-1 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl p-4 active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
-              >
-                <View className="flex-row items-center justify-between mb-2">
-                  <View className="w-10 h-10 rounded-full bg-amber-50 items-center justify-center">
-                    <Pill size={18} color="#D97706" strokeWidth={2.2} />
-                  </View>
-                  <ChevronRight size={14} color="#8B95A1" strokeWidth={2.2} />
-                </View>
-                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-extrabold">보험·급여</Text>
-                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5">EDI·KDC · 138 entries</Text>
-              </Pressable>
-              <Pressable
-                onPress={() => router.push('/(tabs)/learn' as never)}
-                className="flex-1 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl p-4 active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
-              >
-                <View className="flex-row items-center justify-between mb-2">
-                  <View className="w-10 h-10 rounded-full bg-violet-50 items-center justify-center">
-                    <BookOpen size={18} color="#7C3AED" strokeWidth={2.2} />
-                  </View>
-                  <ChevronRight size={14} color="#8B95A1" strokeWidth={2.2} />
-                </View>
-                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-extrabold">학습 모드</Text>
-                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5">Flashcard · 10장</Text>
-              </Pressable>
+            <Eyebrow>빠른 진입</Eyebrow>
+            <View style={{ flexDirection: 'row', gap: 10 }}>
+              <View style={{ flex: 1 }}>
+                <QuickActionTile
+                  icon={Stethoscope}
+                  label="임상 카드"
+                  sub="9 가이드라인 · 34장"
+                  variant="brand"
+                  onPress={() => router.push('/(tabs)/cards' as never)}
+                />
+              </View>
+              <View style={{ flex: 1 }}>
+                <QuickActionTile
+                  icon={Pill}
+                  label="보험·급여"
+                  sub="EDI·KDC"
+                  variant="amber"
+                  onPress={() => router.push('/(tabs)/insurance' as never)}
+                />
+              </View>
+              <View style={{ flex: 1 }}>
+                <QuickActionTile
+                  icon={BookOpen}
+                  label="학습 모드"
+                  sub="Flashcard · 10장"
+                  variant="violet"
+                  onPress={() => router.push('/(tabs)/learn' as never)}
+                />
+              </View>
             </View>
           </View>
 
           {/* Today's scenario */}
           <View className="mt-7 px-5">
-            <View className="flex-row items-center mb-3">
-              <Sparkles size={12} color="#7A8497" strokeWidth={2} />
-              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                오늘의 임상 시나리오
-              </Text>
-            </View>
+            <Eyebrow>오늘의 임상 시나리오</Eyebrow>
 
             <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl p-5 shadow-sm">
               <Text className="text-fg-primary dark:text-fg-d-primary text-lg font-extrabold tracking-tight">
@@ -282,16 +260,12 @@ export default function ExploreScreen() {
           {/* Specialty buckets */}
           {buckets.length > 0 ? (
             <View className="mt-8 px-5">
-              <View className="flex-row items-center justify-between mb-3">
-                <View className="flex-row items-center">
-                  <BookOpen size={12} color="#7A8497" strokeWidth={2} />
-                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                    분과별 가이드라인
-                  </Text>
-                </View>
+              <View className="flex-row items-center justify-between">
+                <Eyebrow>분과별 가이드라인</Eyebrow>
                 <Pressable
                   onPress={() => router.push('/(tabs)/guidelines')}
                   className="active:opacity-60 flex-row items-center"
+                  style={{ marginTop: -4 }}
                 >
                   <Text className="text-accent-600 text-2xs font-bold">전체 {allGuidelines.length}개</Text>
                   <ChevronRight size={12} color="#059669" strokeWidth={2.6} />
@@ -331,12 +305,7 @@ export default function ExploreScreen() {
           {/* Region split — Round 33+: 5분리 (한국/미국/유럽/일본/글로벌) */}
           {allGuidelines.length > 0 ? (
             <View className="mt-8 px-5">
-              <View className="flex-row items-center mb-3">
-                <Globe size={12} color="#7A8497" strokeWidth={2} />
-                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                  지역별
-                </Text>
-              </View>
+              <Eyebrow>지역별</Eyebrow>
               {/* Region cards: 2-col on tablet, 5-col (one per region) on wide, 3-col on mobile */}
               <View
                 className="flex-row flex-wrap gap-2"
@@ -381,16 +350,12 @@ export default function ExploreScreen() {
 
           {/* Featured calculators */}
           <View className="mt-8 px-5">
-            <View className="flex-row items-center justify-between mb-3">
-              <View className="flex-row items-center">
-                <Calculator size={12} color="#7A8497" strokeWidth={2} />
-                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                  자주 쓰는 계산기
-                </Text>
-              </View>
+            <View className="flex-row items-center justify-between">
+              <Eyebrow>자주 쓰는 계산기</Eyebrow>
               <Pressable
                 onPress={() => router.push('/calc')}
                 className="active:opacity-60 flex-row items-center"
+                style={{ marginTop: -4 }}
               >
                 <Text className="text-accent-600 text-2xs font-bold">전체 {ALL_CALC_DEFS.length}개</Text>
                 <ChevronRight size={12} color="#059669" strokeWidth={2.6} />
@@ -425,16 +390,12 @@ export default function ExploreScreen() {
 
           {/* 의국 노하우 (Round 25) — community 진입점 */}
           <View className="mt-8 px-5">
-            <View className="flex-row items-center justify-between mb-3">
-              <View className="flex-row items-center">
-                <Users size={12} color="#7A8497" strokeWidth={2} />
-                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                  의국 노하우
-                </Text>
-              </View>
+            <View className="flex-row items-center justify-between">
+              <Eyebrow>의국 노하우</Eyebrow>
               <Pressable
                 onPress={() => router.push('/(tabs)/community' as never)}
                 className="active:opacity-60 flex-row items-center"
+                style={{ marginTop: -4 }}
               >
                 <Text className="text-accent-600 text-2xs font-bold">전체 보기</Text>
                 <ChevronRight size={12} color="#059669" strokeWidth={2.6} />
@@ -461,16 +422,12 @@ export default function ExploreScreen() {
 
           {/* 임상 연구 (Round 18) — easyPubMedicine 패턴 진입점 */}
           <View className="mt-8 px-5">
-            <View className="flex-row items-center justify-between mb-3">
-              <View className="flex-row items-center">
-                <Microscope size={12} color="#7A8497" strokeWidth={2} />
-                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                  임상 연구
-                </Text>
-              </View>
+            <View className="flex-row items-center justify-between">
+              <Eyebrow>임상 연구</Eyebrow>
               <Pressable
                 onPress={() => router.push('/research' as never)}
                 className="active:opacity-60 flex-row items-center"
+                style={{ marginTop: -4 }}
               >
                 <Text className="text-accent-600 text-2xs font-bold">PubMed 검색</Text>
                 <ChevronRight size={12} color="#059669" strokeWidth={2.6} />
@@ -514,12 +471,7 @@ export default function ExploreScreen() {
           {/* Recent additions */}
           {recent.length > 0 ? (
             <View className="mt-8 px-5">
-              <View className="flex-row items-center mb-3">
-                <TrendingUp size={12} color="#7A8497" strokeWidth={2} />
-                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                  최근 발행
-                </Text>
-              </View>
+              <Eyebrow>최근 발행</Eyebrow>
 
               <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
                 {recent.map((g, i) => (

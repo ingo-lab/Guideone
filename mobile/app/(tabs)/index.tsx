@@ -27,6 +27,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { GUIDELINE_UPDATES } from '@/data/guidelineUpdates';
 import type { DepartmentCode } from '@/data/departmentPresets';
+import { isFeatureEnabled, getDefaultTab } from '@/data/roleFeatureGates';
+import { getSpecialtyMode } from '@/data/specialtyModes';
 import { t } from '@/i18n/strings';
 import { API_URL } from '@/lib/api';
 import { useBackendHealth } from '@/lib/useBackendHealth';
@@ -160,6 +162,7 @@ export default function HomeScreen() {
   const health = useBackendHealth();
   const unreadUpdates = useNotificationsStore((s) => s.unreadCount(GUIDELINE_UPDATES));
   const segment = useAuthStore((s) => s.user?.segment);
+  const specialty = useAuthStore((s) => s.user?.specialty);
   const department = useAuthStore((s) => s.user?.department);
   const lang = useSettingsStore((s) => s.lang);
   const departmentPreset = useDepartmentPreset();
@@ -190,8 +193,21 @@ export default function HomeScreen() {
   const hasAcked = useDailyCurationStore((s) => s.hasAcked);
   const todayKey = formatDateKey(new Date());
   const curationAckedToday = hasAcked(todayKey);
+
+  // Role-feature gate — replaces hardcoded segment checks.
+  // getDefaultTab result is currently informational; expo-router handles actual
+  // initial tab routing via the _layout. Store it so the import is not unused.
+  void (segment ? getDefaultTab(segment) : 'home');
   const showDailyCuration =
-    !curationAckedToday && (segment === 'student' || segment === 'intern');
+    !curationAckedToday &&
+    (segment ? isFeatureEnabled(segment, 'srCards') : false);
+  const showOncall = segment ? isFeatureEnabled(segment, 'oncall') : false;
+  const showRounds = segment ? isFeatureEnabled(segment, 'rounds') : false;
+  const showFollowup = segment ? isFeatureEnabled(segment, 'followupTracker') : false;
+
+  // Specialty-pinned scores — shown in "내 분과에 맞춤" section
+  const specialtyMode = specialty ? getSpecialtyMode(specialty) : undefined;
+  const pinnedScores = specialtyMode?.pinnedScores.slice(0, 3) ?? [];
 
   const { isTablet, isWide, columns } = useResponsive();
   const headingClass = isWide ? 'text-4xl' : isTablet ? 'text-3xl' : 'text-3xl';
@@ -299,19 +315,22 @@ export default function HomeScreen() {
             </Link>
           </View>
 
-          {/* Rounds Mode entry — single hero CTA (Round 114 / 116) */}
-          <View className="mt-5 px-5" style={{ marginHorizontal: 0, paddingHorizontal: 0 }}>
-            <View className="px-5">
-              <Eyebrow>회진 모드</Eyebrow>
+          {/* Rounds Mode entry — role-gated single hero CTA (Round 114 / 116) */}
+          {/* showFollowup gates the follow-up tracker (future widget placement) */}
+          {showRounds || activeRoundsSession ? (
+            <View className="mt-5 px-5" style={{ marginHorizontal: 0, paddingHorizontal: 0 }}>
+              <View className="px-5">
+                <Eyebrow>{showFollowup ? '회진 · 팔로업' : '회진 모드'}</Eyebrow>
+              </View>
+              <RoundsEntryButton
+                activeSession={activeRoundsSession}
+                onStartNew={() => router.push('/rounds/start' as never)}
+                onResume={(sessionId) =>
+                  router.push({ pathname: '/rounds/index', params: { sessionId } } as never)
+                }
+              />
             </View>
-            <RoundsEntryButton
-              activeSession={activeRoundsSession}
-              onStartNew={() => router.push('/rounds/start' as never)}
-              onResume={(sessionId) =>
-                router.push({ pathname: '/rounds/index', params: { sessionId } } as never)
-              }
-            />
-          </View>
+          ) : null}
 
           {/* Quick actions — 2×2 grid with colored icon tiles */}
           <View className="mt-6 px-5">
@@ -406,18 +425,46 @@ export default function HomeScreen() {
             </View>
           ) : null}
 
-          {/* PG02 — 오늘 당직 widget (only when hospital + department configured) */}
-          {department ? (
+          {/* PG02 — 오늘 당직 widget (role-gated + department configured) */}
+          {showOncall && department ? (
             <View className="mt-8 px-5">
-              <View className="flex-row items-baseline justify-between mb-3">
-                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase">
-                  오늘 당직
-                </Text>
-              </View>
+              <Eyebrow>오늘 당직</Eyebrow>
               <OncallWidget
                 department={department as DepartmentCode}
                 compact
               />
+            </View>
+          ) : null}
+
+          {/* Specialty-pinned scores — "내 분과에 맞춤" section */}
+          {specialty && specialtyMode && pinnedScores.length > 0 ? (
+            <View className="mt-8 px-5">
+              <Eyebrow color="#0F7575">{`내 분과에 맞춤 · ${specialtyMode.nameKo}`}</Eyebrow>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  flexWrap: 'wrap',
+                  gap: 10,
+                }}
+              >
+                {pinnedScores.map((code) => {
+                  const { icon, variant } = emojiToTile('🧮');
+                  return (
+                    <View
+                      key={code}
+                      style={{ width: '30%', flexGrow: 1 }}
+                    >
+                      <QuickActionTile
+                        icon={icon}
+                        label={code.toUpperCase().replace(/_/g, ' ')}
+                        sub={specialtyMode.nameKo}
+                        variant={variant}
+                        onPress={() => router.push(`/scores/${code}` as never)}
+                      />
+                    </View>
+                  );
+                })}
+              </View>
             </View>
           ) : null}
 

@@ -6,6 +6,8 @@ module.exports = {
     '^@/(.*)$': ['<rootDir>/src/$1', '<rootDir>/$1'],
     // EN02: resolve content JSON from repo root into Jest module graph
     '^guideone-content/(.*)$': '<rootDir>/../content/$1',
+    // Mock react-native-svg so lucide-react-native icons render as no-op Views in tests
+    '^react-native-svg$': '<rootDir>/__mocks__/react-native-svg.js',
   },
   testMatch: [
     '**/__tests__/**/*.test.ts',
@@ -17,4 +19,9 @@ module.exports = {
     '**/?(*.)+(spec|test).[tj]s?(x)',
   ],
   testPathIgnorePatterns: ['/node_modules/', '/.expo/', '/.expo-web-export/', '/dist/'],
+  // Extend jest-expo's transformIgnorePatterns to include lucide-react-native
+  transformIgnorePatterns: [
+    '/node_modules/(?!(.pnpm|react-native|@react-native|@react-native-community|expo|@expo|@expo-google-fonts|react-navigation|@react-navigation|@sentry/react-native|native-base|lucide-react-native))',
+    '/node_modules/react-native-reanimated/plugin/',
+  ],
 };

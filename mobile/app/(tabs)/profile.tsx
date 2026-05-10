@@ -37,6 +37,7 @@ import { useNotificationsStore } from '@/stores/notifications';
 import { useReadLaterStore } from '@/stores/readLater';
 import { useRecentSearchesStore } from '@/stores/recentSearches';
 import { useSettingsStore } from '@/stores/settings';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 
 /**
@@ -55,6 +56,16 @@ const SEGMENT_LABEL: Record<string, string> = {
 const LANG_LABEL: Record<string, string> = { ko: '한국어', en: 'English' };
 const THEME_LABEL: Record<string, string> = { light: '라이트', dark: '다크', system: '시스템 따라가기' };
 
+/** Icon square color variants — mirrors QuickActionTile.VARIANT_COLORS */
+const ICON_BG: Record<string, { bg: string; fg: string }> = {
+  brand:   { bg: '#E6F4F4', fg: '#0F7575' },
+  sky:     { bg: '#E0F2FE', fg: '#0369A1' },
+  amber:   { bg: '#FEF3C7', fg: '#B45309' },
+  violet:  { bg: '#EDE9FE', fg: '#7C3AED' },
+  emerald: { bg: '#D1FAE5', fg: '#047857' },
+  rose:    { bg: '#FFE4E6', fg: '#BE123C' },
+};
+
 interface SettingRowProps {
   icon: React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>;
   label: string;
@@ -62,10 +73,13 @@ interface SettingRowProps {
   chevron?: boolean;
   destructive?: boolean;
   isLast?: boolean;
+  /** When set, renders a 32×32 rounded-xl colored square instead of the plain circle */
+  iconVariant?: keyof typeof ICON_BG;
   onPress?: () => void;
 }
 
-function SettingRow({ icon: Icon, label, value, chevron = true, destructive = false, isLast = false, onPress }: SettingRowProps) {
+function SettingRow({ icon: Icon, label, value, chevron = true, destructive = false, isLast = false, iconVariant, onPress }: SettingRowProps) {
+  const iconColors = iconVariant ? ICON_BG[iconVariant] : null;
   return (
     <Pressable
       onPress={onPress}
@@ -73,9 +87,25 @@ function SettingRow({ icon: Icon, label, value, chevron = true, destructive = fa
         !isLast ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''
       }`}
     >
-      <View className="w-9 h-9 rounded-full bg-bg-secondary dark:bg-bg-d-tertiary items-center justify-center mr-3">
-        <Icon size={16} color={destructive ? '#DC2626' : '#4E5968'} strokeWidth={2} />
-      </View>
+      {iconColors ? (
+        <View
+          style={{
+            width: 32,
+            height: 32,
+            borderRadius: 10,
+            backgroundColor: iconColors.bg,
+            alignItems: 'center',
+            justifyContent: 'center',
+            marginRight: 12,
+          }}
+        >
+          <Icon size={16} color={iconColors.fg} strokeWidth={2.2} />
+        </View>
+      ) : (
+        <View className="w-9 h-9 rounded-full bg-bg-secondary dark:bg-bg-d-tertiary items-center justify-center mr-3">
+          <Icon size={16} color={destructive ? '#DC2626' : '#4E5968'} strokeWidth={2} />
+        </View>
+      )}
       <Text className={`text-base font-semibold flex-1 ${destructive ? 'text-danger' : 'text-fg-primary dark:text-fg-d-primary'}`}>
         {label}
       </Text>
@@ -91,9 +121,9 @@ function SettingRow({ icon: Icon, label, value, chevron = true, destructive = fa
 
 function SectionLabel({ children }: { children: string }) {
   return (
-    <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2.5 px-1">
-      {children}
-    </Text>
+    <View className="px-1">
+      <Eyebrow>{children}</Eyebrow>
+    </View>
   );
 }
 
@@ -253,12 +283,14 @@ export default function ProfileScreen() {
                     icon={HeartPulse}
                     label="관심 분과"
                     value={user?.specialty || '미설정'}
+                    iconVariant="brand"
                     onPress={() => router.push('/profile/specialty')}
                   />
                   <SettingRow
                     icon={Building2}
                     label="소속 병원 카테고리"
                     value={user?.hospital || '미설정'}
+                    iconVariant="sky"
                     isLast
                     onPress={() => router.push('/profile/hospital')}
                   />
