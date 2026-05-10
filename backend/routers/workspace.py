@@ -19,7 +19,7 @@ from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends
 
-from api.deps import get_hospital_id
+from lib.deps import get_hospital_id
 
 router = APIRouter(tags=["workspace"])
 

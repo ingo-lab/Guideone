@@ -30,7 +30,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from main import app
-from api.deps import get_hospital_id
+from lib.deps import get_hospital_id
 from db.multi_tenant import (
     VALID_HOSPITAL_CODES,
     TENANT_TABLES,
