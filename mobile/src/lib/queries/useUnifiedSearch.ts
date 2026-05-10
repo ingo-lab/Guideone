@@ -27,6 +27,7 @@ import { ALL_SCORE_DEFS } from '@/features/score/registry';
 import { DOSING_REGISTRY } from '@/features/dosing/registry';
 import { ALL_MOCK_CASES } from '@/data/mockCases';
 import { ALL_TEXTBOOK_CHAPTERS } from '@/data/textbookIndex';
+import { expandQuery } from '@/data/medicalSynonyms';
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -82,8 +83,20 @@ function _matchesQuery(haystack: string, q: string): boolean {
   return haystack.toLowerCase().includes(q.toLowerCase());
 }
 
+/**
+ * Returns true if the haystack contains ANY synonym term derived from the
+ * user's original query. This enables cross-lingual matching:
+ *   "preeclampsia" → also tests "전자간증", "임신중독증", etc.
+ *   "DKA"          → also tests "당뇨병성 케토산증", etc.
+ */
+function _matchesExpanded(haystack: string, queryTerms: string[]): boolean {
+  const lower = haystack.toLowerCase();
+  return queryTerms.some((term) => lower.includes(term.toLowerCase()));
+}
+
 function _buildGuidelineFallback(q: string): UnifiedSearchItem[] {
   const needle = q.trim().toLowerCase();
+  const queryTerms = expandQuery(needle);
   const all = BUNDLED_GUIDELINES;
   const filtered = needle
     ? all.filter((g) => {
@@ -98,7 +111,7 @@ function _buildGuidelineFallback(q: string): UnifiedSearchItem[] {
         ]
           .filter(Boolean)
           .join(' ');
-        return _matchesQuery(text, needle);
+        return _matchesExpanded(text, queryTerms);
       })
     : all.slice(0, 20);
 
@@ -120,10 +133,11 @@ function _buildGuidelineFallback(q: string): UnifiedSearchItem[] {
 
 function _buildScoreFallback(q: string): UnifiedSearchItem[] {
   const needle = q.trim().toLowerCase();
+  const queryTerms = expandQuery(needle);
   const all = ALL_SCORE_DEFS;
   const filtered = needle
     ? all.filter((s) =>
-        _matchesQuery(`${s.nameKo} ${s.nameEn} ${s.description} ${s.categoryKo}`, needle),
+        _matchesExpanded(`${s.nameKo} ${s.nameEn} ${s.description} ${s.categoryKo}`, queryTerms),
       )
     : all.slice(0, 10);
 
@@ -141,12 +155,13 @@ function _buildScoreFallback(q: string): UnifiedSearchItem[] {
 
 function _buildDrugFallback(q: string): UnifiedSearchItem[] {
   const needle = q.trim().toLowerCase();
+  const queryTerms = expandQuery(needle);
   const all = DOSING_REGISTRY;
   const filtered = needle
     ? all.filter((d) =>
-        _matchesQuery(
+        _matchesExpanded(
           `${d.nameKo} ${d.nameEn} ${d.drugClass} ${d.indications.join(' ')}`,
-          needle,
+          queryTerms,
         ),
       )
     : all.slice(0, 10);
@@ -163,11 +178,12 @@ function _buildDrugFallback(q: string): UnifiedSearchItem[] {
 
 function _buildLearningFallback(q: string): UnifiedSearchItem[] {
   const needle = q.trim().toLowerCase();
+  const queryTerms = expandQuery(needle);
   const caseItems: UnifiedSearchItem[] = [];
 
   const filteredCases = needle
     ? ALL_MOCK_CASES.filter((c) =>
-        _matchesQuery(`${c.titleKo} ${c.titleEn} ${c.specialty}`, needle),
+        _matchesExpanded(`${c.titleKo} ${c.titleEn} ${c.specialty}`, queryTerms),
       )
     : ALL_MOCK_CASES.slice(0, 5);
 
@@ -185,7 +201,7 @@ function _buildLearningFallback(q: string): UnifiedSearchItem[] {
 
   const filteredChapters = needle
     ? ALL_TEXTBOOK_CHAPTERS.filter((ch) =>
-        _matchesQuery(`${ch.titleKo} ${ch.titleEn} ${ch.topics.join(' ')}`, needle),
+        _matchesExpanded(`${ch.titleKo} ${ch.titleEn} ${ch.topics.join(' ')}`, queryTerms),
       )
     : ALL_TEXTBOOK_CHAPTERS.slice(0, 5);
 

@@ -14,23 +14,31 @@ import { useClinicalSearch } from '../useClinicalSearch';
 // Setup & helpers
 // ---------------------------------------------------------------------------
 
-const createWrapper = () => {
-  const queryClient = new QueryClient();
-  return ({ children }: { children: React.ReactNode }) => (
-    <QueryClientProvider client={queryClient}>
-      {children}
-    </QueryClientProvider>
-  );
-};
+let queryClient: QueryClient;
+
+beforeEach(() => {
+  queryClient = new QueryClient({
+    defaultOptions: {
+      queries: { retry: false, gcTime: 0 },
+      mutations: { retry: false },
+    },
+  });
+  global.fetch = jest.fn();
+});
+
+afterEach(() => {
+  queryClient.getMutationCache().clear();
+  queryClient.clear();
+  jest.restoreAllMocks();
+});
+
+const wrapper = ({ children }: { children: React.ReactNode }) => (
+  <QueryClientProvider client={queryClient}>
+    {children}
+  </QueryClientProvider>
+);
 
 describe('useClinicalSearch', () => {
-  beforeEach(() => {
-    global.fetch = jest.fn();
-  });
-
-  afterEach(() => {
-    jest.restoreAllMocks();
-  });
 
   // -----------------------------------------------------------------------
   // Test 1: Successful search with guideline + PubMed results
@@ -70,7 +78,7 @@ describe('useClinicalSearch', () => {
     });
 
     const { result } = renderHook(() => useClinicalSearch(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate({ query: '흉통 + ST 상승' });
@@ -94,7 +102,7 @@ describe('useClinicalSearch', () => {
     (global.fetch as jest.Mock).mockRejectedValueOnce(new Error('Network timeout'));
 
     const { result } = renderHook(() => useClinicalSearch(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate({ query: '당뇨병 관리' });
@@ -128,7 +136,7 @@ describe('useClinicalSearch', () => {
     });
 
     const { result } = renderHook(() => useClinicalSearch(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate({ query: 'xyz impossible query' });
@@ -170,7 +178,7 @@ describe('useClinicalSearch', () => {
     });
 
     const { result } = renderHook(() => useClinicalSearch(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate({ query: '감염병' });
@@ -202,7 +210,7 @@ describe('useClinicalSearch', () => {
     });
 
     const { result } = renderHook(() => useClinicalSearch(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate({ query: '고혈압', hospital_specialty: 'cardiology' });
@@ -235,7 +243,7 @@ describe('useClinicalSearch', () => {
     });
 
     const { result } = renderHook(() => useClinicalSearch(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate({ query: 'test' });

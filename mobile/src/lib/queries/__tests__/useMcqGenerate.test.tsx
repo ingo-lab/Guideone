@@ -2,6 +2,7 @@
  * useMcqGenerate — component tests.
  * Round 122 hook tests: network success → source: 'network',
  * fetch error → FALLBACK_QUESTIONS, empty backend response → fallback.
+ * Round 127: assert FALLBACK_QUESTIONS.length === 15.
  */
 
 import { renderHook, waitFor } from '@testing-library/react-native';
@@ -14,23 +15,31 @@ import { useMcqGenerate, FALLBACK_QUESTIONS } from '../useMcqGenerate';
 // Setup & helpers
 // ---------------------------------------------------------------------------
 
-const createWrapper = () => {
-  const queryClient = new QueryClient();
-  return ({ children }: { children: React.ReactNode }) => (
-    <QueryClientProvider client={queryClient}>
-      {children}
-    </QueryClientProvider>
-  );
-};
+let queryClient: QueryClient;
+
+beforeEach(() => {
+  queryClient = new QueryClient({
+    defaultOptions: {
+      queries: { retry: false, gcTime: 0 },
+      mutations: { retry: false },
+    },
+  });
+  global.fetch = jest.fn();
+});
+
+afterEach(() => {
+  queryClient.getMutationCache().clear();
+  queryClient.clear();
+  jest.restoreAllMocks();
+});
+
+const wrapper = ({ children }: { children: React.ReactNode }) => (
+  <QueryClientProvider client={queryClient}>
+    {children}
+  </QueryClientProvider>
+);
 
 describe('useMcqGenerate', () => {
-  beforeEach(() => {
-    global.fetch = jest.fn();
-  });
-
-  afterEach(() => {
-    jest.restoreAllMocks();
-  });
 
   // -----------------------------------------------------------------------
   // Test 1: Successful network call with generated MCQs
@@ -65,7 +74,7 @@ describe('useMcqGenerate', () => {
     });
 
     const { result } = renderHook(() => useMcqGenerate(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate({ topic: '심장내과', difficulty: 'resident' });
@@ -88,7 +97,7 @@ describe('useMcqGenerate', () => {
     (global.fetch as jest.Mock).mockRejectedValueOnce(new Error('Network offline'));
 
     const { result } = renderHook(() => useMcqGenerate(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate({ topic: '호흡기', specialty: 'pulmonology' });
@@ -120,7 +129,7 @@ describe('useMcqGenerate', () => {
     });
 
     const { result } = renderHook(() => useMcqGenerate(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate({ topic: '특수', difficulty: 'intern' });
@@ -160,7 +169,7 @@ describe('useMcqGenerate', () => {
     });
 
     const { result } = renderHook(() => useMcqGenerate(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate({ topic: '감염병' });
@@ -193,7 +202,7 @@ describe('useMcqGenerate', () => {
     });
 
     const { result } = renderHook(() => useMcqGenerate(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate({ topic: '임상' });
@@ -219,7 +228,7 @@ describe('useMcqGenerate', () => {
     });
 
     const { result } = renderHook(() => useMcqGenerate(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate({ topic: 'test' });
@@ -230,5 +239,23 @@ describe('useMcqGenerate', () => {
 
     expect(result.current.data?.source).toBe('fallback');
     expect(result.current.data?.questions.length).toBe(FALLBACK_QUESTIONS.length);
+  });
+
+  // -----------------------------------------------------------------------
+  // Test 7: Round 127 — FALLBACK_QUESTIONS bank size assertion
+  // -----------------------------------------------------------------------
+
+  it('FALLBACK_QUESTIONS contains exactly 15 questions after Round 127 expansion', () => {
+    expect(FALLBACK_QUESTIONS.length).toBe(15);
+    // All must have unique IDs
+    const ids = FALLBACK_QUESTIONS.map((q) => q.question_id);
+    expect(new Set(ids).size).toBe(15);
+    // All must have 5 options (A-E) and a valid correct_answer
+    const validKeys = new Set(['A', 'B', 'C', 'D', 'E']);
+    for (const q of FALLBACK_QUESTIONS) {
+      expect(q.options.length).toBe(5);
+      expect(validKeys.has(q.correct_answer)).toBe(true);
+      expect(q.references.length).toBeGreaterThan(0);
+    }
   });
 });

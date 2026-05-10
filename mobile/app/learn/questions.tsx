@@ -74,15 +74,26 @@ function mcqItemToDisplay(item: McqItem, specialty: string, isOffline: boolean):
 }
 
 // Bundled bank specialties — kept in sync with useMcqGenerate FALLBACK_QUESTIONS
+// Round 127: expanded for q006-q015
 const BUNDLED_SPECIALTIES: Record<string, string> = {
   q001: '호흡기',
-  q002: '심장내과',
+  q002: '감염/중환자',
   q003: '내분비',
   q004: '심장내과',
   q005: '신장내과',
+  q006: '호흡기',
+  q007: '호흡기',
+  q008: '신장내과',
+  q009: '내분비',
+  q010: '내분비',
+  q011: '혈액',
+  q012: '호흡기',
+  q013: '감염/중환자',
+  q014: '심장내과',
+  q015: '심장내과',
 };
 
-const SPECIALTY_OPTIONS = ['전체', '호흡기', '심장내과', '내분비', '신장내과'];
+const SPECIALTY_OPTIONS = ['전체', '호흡기', '심장내과', '내분비', '신장내과', '혈액', '감염/중환자'];
 
 // ---------------------------------------------------------------------------
 // Score summary view
@@ -357,12 +368,12 @@ export default function QuestionsScreen() {
             )}
           </Pressable>
 
-          {/* Offline badge — shown when generated set came from fallback */}
+          {/* Cache badge — shown when generated set came from fallback (Round 127: softened from "오프라인" to "캐시") */}
           {generatedOffline && activeQuestions ? (
             <View className="flex-row items-center mb-3 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
               <WifiOff size={12} color="#92400E" strokeWidth={2.4} />
               <Text className="text-amber-800 text-xs font-extrabold ml-1.5">
-                오프라인 모드 — 기본 문제 세트
+                캐시 문제 — 기본 문제 세트
               </Text>
             </View>
           ) : null}

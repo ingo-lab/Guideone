@@ -19,34 +19,27 @@ import { useAuthStore } from '@/stores/auth';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useSettingsStore } from '@/stores/settings';
 
-const LABELS_KO = {
-  home: '홈',
-  guidelines: '가이드라인',
-  cards: '카드',
-  notes: '메모',
-  insurance: '보험',
-  community: '커뮤니티',
-  explore: '발견',
-  profile: '내 정보',
-  learn: '학습',
-};
-const LABELS_EN = {
-  home: 'Home',
-  guidelines: 'Guidelines',
-  cards: 'Cards',
-  notes: 'Notes',
-  insurance: 'Insurance',
-  community: 'Community',
-  explore: 'Discover',
-  profile: 'Profile',
-  learn: 'Learn',
-};
-
+/**
+ * Round 128 — S-2 fix. Removed inline LABELS_KO/LABELS_EN duplication.
+ * Source of truth is `tab.*` in `mobile/src/i18n/strings.ts`. Keep titles
+ * read live from `t(lang, 'tab.<name>')` so the language toggle in
+ * /profile/language flips them without app reload.
+ */
 export default function TabLayout() {
   const segment = useAuthStore((s) => s.user?.segment ?? null);
   const isStudent = segment === 'student';
   const lang = useSettingsStore((s) => s.lang);
-  const L = lang === 'en' ? LABELS_EN : LABELS_KO;
+  const L = {
+    home: t(lang, 'tab.home'),
+    guidelines: t(lang, 'tab.guidelines'),
+    cards: t(lang, 'tab.cards'),
+    notes: t(lang, 'tab.notes'),
+    insurance: t(lang, 'tab.insurance'),
+    community: t(lang, 'tab.community'),
+    explore: t(lang, 'tab.explore'),
+    profile: t(lang, 'tab.profile'),
+    learn: t(lang, 'tab.learn'),
+  };
   const colorScheme = useColorScheme();
   const themePref = useSettingsStore((s) => s.theme);
   const isDark =

@@ -15,15 +15,24 @@ import { useUnifiedSearch, DEFAULT_DISCLAIMER, type ContentType } from '../useUn
 // Helpers
 // ---------------------------------------------------------------------------
 
-/** Fresh QueryClient + wrapper — prevents cache leakage between tests. */
-function createWrapper() {
-  const queryClient = new QueryClient({
-    defaultOptions: { queries: { retry: 0 } },
+let queryClient: QueryClient;
+
+beforeEach(() => {
+  queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: 0, gcTime: 0 } },
   });
-  return ({ children }: { children: React.ReactNode }) => (
-    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-  );
-}
+  global.fetch = jest.fn();
+});
+
+afterEach(() => {
+  queryClient.getMutationCache().clear();
+  queryClient.clear();
+  jest.restoreAllMocks();
+});
+
+const wrapper = ({ children }: { children: React.ReactNode }) => (
+  <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+);
 
 /** Minimal backend response matching UnifiedSearchResponse. */
 function makeNetworkResponse(overrides?: Partial<{
@@ -66,18 +75,6 @@ function makeNetworkResponse(overrides?: Partial<{
 }
 
 // ---------------------------------------------------------------------------
-// Setup / teardown
-// ---------------------------------------------------------------------------
-
-beforeEach(() => {
-  global.fetch = jest.fn();
-});
-
-afterEach(() => {
-  jest.restoreAllMocks();
-});
-
-// ---------------------------------------------------------------------------
 // Test 1: Network success → source='network' + correct result count
 // ---------------------------------------------------------------------------
 
@@ -89,7 +86,7 @@ it('returns source=network with correct result count when backend succeeds', asy
 
   const { result } = renderHook(
     () => useUnifiedSearch('심근경색', '전체'),
-    { wrapper: createWrapper() },
+    { wrapper },
   );
 
   await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -110,7 +107,7 @@ it('falls back to local data when network request fails', async () => {
 
   const { result } = renderHook(
     () => useUnifiedSearch('당뇨병', '가이드라인'),
-    { wrapper: createWrapper() },
+    { wrapper },
   );
 
   await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -130,7 +127,7 @@ it('falls back to local data when network request fails', async () => {
 it('disables query when query string is empty', async () => {
   const { result } = renderHook(
     () => useUnifiedSearch('', '전체'),
-    { wrapper: createWrapper() },
+    { wrapper },
   );
 
   // isPending because enabled=false means no data
@@ -162,7 +159,7 @@ it.each(TYPE_CASES)(
 
     const { result } = renderHook(
       () => useUnifiedSearch('test', koreanType),
-      { wrapper: createWrapper() },
+      { wrapper },
     );
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -195,7 +192,7 @@ it('injects DEFAULT_DISCLAIMER when backend response omits disclaimer', async ()
 
   const { result } = renderHook(
     () => useUnifiedSearch('고혈압', '전체'),
-    { wrapper: createWrapper() },
+    { wrapper },
   );
 
   await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -216,7 +213,7 @@ it('falls back gracefully when backend returns HTTP 500', async () => {
 
   const { result } = renderHook(
     () => useUnifiedSearch('qsofa', '점수'),
-    { wrapper: createWrapper() },
+    { wrapper },
   );
 
   await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -224,4 +221,45 @@ it('falls back gracefully when backend returns HTTP 500', async () => {
   expect(result.current.data?.source).toBe('fallback');
   // SCORE_REGISTRY includes qSOFA — should appear in fallback
   expect(result.current.data?.results.some((r) => r.type === 'score')).toBe(true);
+});
+
+// ---------------------------------------------------------------------------
+// Test 7: Cross-lingual expansion — "preeclampsia" matches guidelines tagged 전자간증
+// ---------------------------------------------------------------------------
+
+it('fallback matches 전자간증 guideline when user queries "preeclampsia" (cross-lingual expansion)', async () => {
+  (global.fetch as jest.Mock).mockRejectedValueOnce(new Error('offline'));
+
+  const { result } = renderHook(
+    () => useUnifiedSearch('preeclampsia', '가이드라인'),
+    { wrapper },
+  );
+
+  await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+  expect(result.current.data?.source).toBe('fallback');
+  // bundledGuidelines includes 임신성 고혈압/전자간증 — synonym expansion must surface it
+  expect(result.current.data?.results.length).toBeGreaterThan(0);
+  const titles = result.current.data?.results.map((r) => r.title_ko).join(' ') ?? '';
+  expect(titles).toMatch(/전자간증|임신성 고혈압|gestational/i);
+});
+
+// ---------------------------------------------------------------------------
+// Test 8: Cross-lingual expansion — "DKA" matches guidelines tagged 당뇨병성 케토산증
+// ---------------------------------------------------------------------------
+
+it('fallback matches 당뇨 guideline when user queries "DKA" (cross-lingual expansion)', async () => {
+  (global.fetch as jest.Mock).mockRejectedValueOnce(new Error('offline'));
+
+  const { result } = renderHook(
+    () => useUnifiedSearch('DKA', '가이드라인'),
+    { wrapper },
+  );
+
+  await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+  expect(result.current.data?.source).toBe('fallback');
+  // synonym expansion for DKA includes '당뇨병성 케토산증', 'diabetic ketoacidosis', '당뇨'
+  // bundledGuidelines includes diabetes/당뇨 entries — at least one must surface
+  expect(result.current.data?.results.length).toBeGreaterThan(0);
 });

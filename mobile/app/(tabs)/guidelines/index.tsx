@@ -18,6 +18,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { type GuidelineIndexEntry } from '@/lib/api';
 import { BUNDLED_GUIDELINES_COUNT } from '@/data/bundledGuidelines';
+import { t as i18n } from '@/i18n/strings';
 import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { useUnifiedSearch } from '@/lib/queries/useUnifiedSearch';
 import { useResponsive } from '@/lib/useResponsive';
@@ -357,17 +358,18 @@ export default function GuidelinesTab() {
             ) : null}
           </View>
 
-          {/* Round 121: offline catalog badge — shown when data came from
-              the bundled JSON (fresh install + backend offline). */}
+          {/* Round 121: cache catalog badge — shown when data came from
+              the bundled JSON (fresh install + backend offline).
+              Round 127: "캐시된 카탈로그" replaces "오프라인 카탈로그" — softened per persona friction #1. */}
           {dataSource === 'bundled' ? (
             <View className="px-5 pb-1.5">
               <Text
                 className="text-fg-tertiary dark:text-fg-d-tertiary text-xs"
-                accessibilityLabel={`오프라인 카탈로그 ${BUNDLED_GUIDELINES_COUNT}건`}
+                accessibilityLabel={`캐시된 카탈로그 ${BUNDLED_GUIDELINES_COUNT}건`}
               >
                 {isEn
-                  ? `Offline catalog · ${BUNDLED_GUIDELINES_COUNT} entries`
-                  : `오프라인 카탈로그 · ${BUNDLED_GUIDELINES_COUNT}건`}
+                  ? `Cached catalog · ${BUNDLED_GUIDELINES_COUNT} entries`
+                  : `캐시된 카탈로그 · ${BUNDLED_GUIDELINES_COUNT}건`}
               </Text>
             </View>
           ) : null}
@@ -377,8 +379,8 @@ export default function GuidelinesTab() {
             <InlineSearchBar
               value={query}
               onChange={setQuery}
-              placeholder="가이드라인 / 학회 / 키워드 / ICD-10 검색"
-              accessibilityLabel="가이드라인 검색"
+              placeholder={i18n(lang, 'guidelines.searchPlaceholder')}
+              accessibilityLabel={i18n(lang, 'guidelines.searchPlaceholder')}
             />
           </View>
 
@@ -390,9 +392,11 @@ export default function GuidelinesTab() {
             <View className="px-5 pt-3 pb-1">
               <View className="flex-row items-center mb-2">
                 <Eyebrow color="#0B5C5C" className="mb-0">통합 검색 결과</Eyebrow>
+                {/* Round 127: "캐시 결과" label replaces bare WifiOff icon */}
                 {unifiedSearchQ.data.source === 'fallback' ? (
-                  <View style={{ marginLeft: 6 }}>
-                    <WifiOff size={11} color="#92400E" strokeWidth={2.2} />
+                  <View className="flex-row items-center ml-2 bg-amber-50 border border-amber-200 rounded-md px-1.5 py-0.5">
+                    <WifiOff size={10} color="#92400E" strokeWidth={2.2} />
+                    <Text className="text-amber-800 text-2xs font-extrabold ml-1">캐시 결과</Text>
                   </View>
                 ) : null}
                 <Text className="text-fg-tertiary text-2xs ml-2 tabular-nums">

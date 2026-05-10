@@ -81,11 +81,11 @@ function MessageBubble({ message }: { message: ChatMessage }) {
       </View>
       <View className="flex-1">
         <View className="bg-white border border-bg-tertiary rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm">
-          {/* Offline badge — shown when fallback was used */}
+          {/* Cache badge — shown when fallback was used (Round 127: softened from "오프라인" to "캐시") */}
           {message.isOffline ? (
             <View className="flex-row items-center mb-2 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1 self-start">
               <WifiOff size={10} color="#92400E" strokeWidth={2.4} />
-              <Text className="text-amber-800 text-2xs font-extrabold ml-1">오프라인 응답</Text>
+              <Text className="text-amber-800 text-2xs font-extrabold ml-1">캐시 응답</Text>
             </View>
           ) : null}
           <Text className="text-fg-primary text-sm leading-6">{message.content}</Text>

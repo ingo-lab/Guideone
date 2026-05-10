@@ -17,7 +17,9 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { t } from '@/i18n/strings';
 import { fetchCards, type CardDto, type GuidelineDto } from '@/lib/api';
+import { useSettingsStore } from '@/stores/settings';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 import { SubTabBar, type SubTab } from '@/ui/molecules/SubTabBar';
 
@@ -40,6 +42,7 @@ export default function CardsTab() {
   const [active, setActive] = useState<string>('all');
   const [query, setQuery] = useState<string>('');
   const cardsQ = useQuery({ queryKey: ['cards'], queryFn: fetchCards });
+  const lang = useSettingsStore((s) => s.lang);
 
   const allRaw = cardsQ.data?.cards ?? [];
   // Apply search across title (ko/en) + linked drugs/scores + recommendation
@@ -162,16 +165,16 @@ export default function CardsTab() {
           <View className="px-5 pt-4 pb-2">
             <View className="bg-accent-50 self-start px-2.5 py-1 rounded-full mb-3">
               <Text className="text-accent-700 text-2xs font-extrabold tracking-widest uppercase">
-                임상 카드
+                {t(lang, 'cards.heroEyebrow')}
               </Text>
             </View>
             <Text className="text-fg-primary dark:text-fg-d-primary text-3xl font-extrabold tracking-tight leading-9">
-              가이드라인 카드 <Text className="text-accent-600 tabular-nums">{counts.all || '…'}</Text>개
+              {t(lang, 'cards.heroTitle').replace('{count}', String(counts.all || '…'))}
             </Text>
             <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-2 leading-5">
               {guidelines.length > 0
-                ? `${guidelines.length}개 가이드라인 · STEMI / 패혈증 / CAP / 당뇨 / 고혈압 / AF / PE / COPD / 뇌졸중`
-                : '가이드라인 별로 정리된 임상 카드'}
+                ? t(lang, 'cards.heroSubtitle').replace('{count}', String(guidelines.length))
+                : t(lang, 'cards.heroSubtitleEmpty')}
             </Text>
           </View>
 
@@ -180,8 +183,8 @@ export default function CardsTab() {
             <InlineSearchBar
               value={query}
               onChange={setQuery}
-              placeholder="카드 / 권고 / 약 / 점수 검색"
-              accessibilityLabel="카드 검색"
+              placeholder={t(lang, 'cards.searchPlaceholder')}
+              accessibilityLabel={t(lang, 'cards.searchA11y')}
             />
           </View>
 
@@ -194,16 +197,16 @@ export default function CardsTab() {
           {cardsQ.isLoading ? (
             <View className="items-center pt-12">
               <ActivityIndicator color="#10B981" />
-              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-3">불러오는 중…</Text>
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-3">{t(lang, 'cards.loading')}</Text>
             </View>
           ) : null}
 
           {/* Error */}
           {cardsQ.isError ? (
             <View className="items-center pt-12 px-8">
-              <Text className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold">불러오지 못함</Text>
+              <Text className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold">{t(lang, 'cards.errorTitle')}</Text>
               <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-2 text-center leading-5">
-                Backend 응답 없음.
+                {t(lang, 'cards.errorBody')}
               </Text>
               <Pressable
                 onPress={() => cardsQ.refetch()}

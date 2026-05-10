@@ -39,16 +39,27 @@ import {
 // Helpers
 // ---------------------------------------------------------------------------
 
-const createWrapper = () => {
-  const queryClient = new QueryClient({
-    defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+let queryClient: QueryClient;
+
+beforeEach(() => {
+  queryClient = new QueryClient({
+    defaultOptions: {
+      queries: { retry: false, gcTime: 0 },
+      mutations: { retry: false },
+    },
   });
-  return ({ children }: { children: React.ReactNode }) => (
-    <QueryClientProvider client={queryClient}>
-      {children}
-    </QueryClientProvider>
-  );
-};
+});
+
+afterEach(() => {
+  queryClient.getMutationCache().clear();
+  queryClient.clear();
+});
+
+const wrapper = ({ children }: { children: React.ReactNode }) => (
+  <QueryClientProvider client={queryClient}>
+    {children}
+  </QueryClientProvider>
+);
 
 /** Canonical F120 disclaimer. */
 const DISCLAIMER =
@@ -96,7 +107,7 @@ describe('useRoundsCreateSession', () => {
     });
 
     const { result } = renderHook(() => useRoundsCreateSession(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate({
@@ -120,7 +131,7 @@ describe('useRoundsCreateSession', () => {
     (global.fetch as jest.Mock).mockRejectedValueOnce(new Error('Network unavailable'));
 
     const { result } = renderHook(() => useRoundsCreateSession(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate({
@@ -154,7 +165,7 @@ describe('useRoundsAddPatient', () => {
     });
 
     const { result } = renderHook(() => useRoundsAddPatient(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate({
@@ -178,7 +189,7 @@ describe('useRoundsAddPatient', () => {
     (global.fetch as jest.Mock).mockRejectedValueOnce(new Error('Timeout'));
 
     const { result } = renderHook(() => useRoundsAddPatient(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate({
@@ -212,7 +223,7 @@ describe('useRoundsUpdatePatient', () => {
     });
 
     const { result } = renderHook(() => useRoundsUpdatePatient(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate({
@@ -237,7 +248,7 @@ describe('useRoundsUpdatePatient', () => {
     });
 
     const { result } = renderHook(() => useRoundsUpdatePatient(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate({
@@ -275,7 +286,7 @@ describe('useRoundsEndSession', () => {
     });
 
     const { result } = renderHook(() => useRoundsEndSession(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate({ backendSessionId: 'backend-session-uuid-1' });
@@ -292,7 +303,7 @@ describe('useRoundsEndSession', () => {
     (global.fetch as jest.Mock).mockRejectedValueOnce(new Error('Server down'));
 
     const { result } = renderHook(() => useRoundsEndSession(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate({ backendSessionId: 'backend-session-uuid-1' });
@@ -318,7 +329,7 @@ describe('useRoundsRemovePatient', () => {
     (global.fetch as jest.Mock).mockResolvedValueOnce({ status: 204, ok: true });
 
     const { result } = renderHook(() => useRoundsRemovePatient(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate({
@@ -337,7 +348,7 @@ describe('useRoundsRemovePatient', () => {
     (global.fetch as jest.Mock).mockRejectedValueOnce(new Error('Offline'));
 
     const { result } = renderHook(() => useRoundsRemovePatient(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate({
@@ -397,7 +408,7 @@ describe('useRoundsListSessions', () => {
 
     const { result } = renderHook(
       () => useRoundsListSessions('test_user', false),
-      { wrapper: createWrapper() },
+      { wrapper },
     );
 
     await waitFor(() => {
@@ -415,7 +426,7 @@ describe('useRoundsListSessions', () => {
 
     const { result } = renderHook(
       () => useRoundsListSessions('offline_user', true),
-      { wrapper: createWrapper() },
+      { wrapper },
     );
 
     await waitFor(() => {

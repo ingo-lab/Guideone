@@ -14,23 +14,31 @@ import { useTutorAsk } from '../useTutorAsk';
 // Setup & helpers
 // ---------------------------------------------------------------------------
 
-const createWrapper = () => {
-  const queryClient = new QueryClient();
-  return ({ children }: { children: React.ReactNode }) => (
-    <QueryClientProvider client={queryClient}>
-      {children}
-    </QueryClientProvider>
-  );
-};
+let queryClient: QueryClient;
+
+beforeEach(() => {
+  queryClient = new QueryClient({
+    defaultOptions: {
+      queries: { retry: false, gcTime: 0 },
+      mutations: { retry: false },
+    },
+  });
+  global.fetch = jest.fn();
+});
+
+afterEach(() => {
+  queryClient.getMutationCache().clear();
+  queryClient.clear();
+  jest.restoreAllMocks();
+});
+
+const wrapper = ({ children }: { children: React.ReactNode }) => (
+  <QueryClientProvider client={queryClient}>
+    {children}
+  </QueryClientProvider>
+);
 
 describe('useTutorAsk', () => {
-  beforeEach(() => {
-    global.fetch = jest.fn();
-  });
-
-  afterEach(() => {
-    jest.restoreAllMocks();
-  });
 
   // -----------------------------------------------------------------------
   // Test 1: Successful network call
@@ -49,7 +57,7 @@ describe('useTutorAsk', () => {
     });
 
     const { result } = renderHook(() => useTutorAsk(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate('CURB-65 설명해주세요');
@@ -71,7 +79,7 @@ describe('useTutorAsk', () => {
     (global.fetch as jest.Mock).mockRejectedValueOnce(new Error('Network error'));
 
     const { result } = renderHook(() => useTutorAsk(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate('curb-65 폐렴 점수 계산');
@@ -94,7 +102,7 @@ describe('useTutorAsk', () => {
     (global.fetch as jest.Mock).mockRejectedValueOnce(new Error('Network timeout'));
 
     const { result } = renderHook(() => useTutorAsk(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate('무작위 의학 질문 xyz abc');
@@ -104,7 +112,8 @@ describe('useTutorAsk', () => {
     });
 
     expect(result.current.data?.source).toBe('fallback');
-    expect(result.current.data?.answer).toContain('오프라인 모드');
+    // Round 127: generic fallback copy changed from "오프라인 모드" → "캐시 모드"
+    expect(result.current.data?.answer).toContain('캐시 모드');
     expect(result.current.data?.answer).toContain('CURB-65');
     expect(result.current.data?.disclaimer).toContain('의학 교육');
   });
@@ -126,7 +135,7 @@ describe('useTutorAsk', () => {
     });
 
     const { result } = renderHook(() => useTutorAsk(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate('심방세동 설명');
@@ -147,7 +156,7 @@ describe('useTutorAsk', () => {
     (global.fetch as jest.Mock).mockRejectedValueOnce(new Error('Offline'));
 
     const { result } = renderHook(() => useTutorAsk(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate('패혈증 위험 환자 screening');
@@ -162,7 +171,41 @@ describe('useTutorAsk', () => {
   });
 
   // -----------------------------------------------------------------------
-  // Test 6: HTTP error response
+  // Test 6a: Round 127 — new stub: COPD keyword match
+  // -----------------------------------------------------------------------
+
+  it('matches COPD stub when query includes copd keyword', async () => {
+    (global.fetch as jest.Mock).mockRejectedValueOnce(new Error('Offline'));
+
+    const { result } = renderHook(() => useTutorAsk(), { wrapper });
+    result.current.mutate('COPD 악화 치료 GOLD');
+
+    await waitFor(() => expect(result.current.data).toBeDefined());
+
+    expect(result.current.data?.source).toBe('fallback');
+    expect(result.current.data?.answer).toContain('COPD');
+    expect(result.current.data?.chapter_references.length).toBeGreaterThan(0);
+  });
+
+  // -----------------------------------------------------------------------
+  // Test 6b: Round 127 — new stub: AKI keyword match
+  // -----------------------------------------------------------------------
+
+  it('matches AKI stub when query includes aki keyword', async () => {
+    (global.fetch as jest.Mock).mockRejectedValueOnce(new Error('Offline'));
+
+    const { result } = renderHook(() => useTutorAsk(), { wrapper });
+    result.current.mutate('급성신손상 AKI KDIGO 기준');
+
+    await waitFor(() => expect(result.current.data).toBeDefined());
+
+    expect(result.current.data?.source).toBe('fallback');
+    expect(result.current.data?.answer).toContain('AKI');
+    expect(result.current.data?.chapter_references.length).toBeGreaterThan(0);
+  });
+
+  // -----------------------------------------------------------------------
+  // Test 8: HTTP error response
   // -----------------------------------------------------------------------
 
   it('falls back when backend returns HTTP error (500)', async () => {
@@ -173,7 +216,7 @@ describe('useTutorAsk', () => {
     });
 
     const { result } = renderHook(() => useTutorAsk(), {
-      wrapper: createWrapper(),
+      wrapper,
     });
 
     result.current.mutate('당뇨 관리');

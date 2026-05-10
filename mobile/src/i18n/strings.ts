@@ -47,6 +47,11 @@ const STRINGS: Dict = {
   'home.greeting.evening': { ko: '오늘 하루 수고 많으셨어요', en: 'Good evening' },
   'home.greeting.night': { ko: '당직 잘 보내고 계세요?', en: 'Working the night shift?' },
   'home.greeting.name': { ko: '안녕하세요, {name}님', en: 'Hello, {name}' },
+  // Round 128 — S-3 fix. Symmetric salute used by (tabs)/index.tsx top
+  // greeting line. KO retains the 님 honorific; EN omits it. Use double-curly
+  // {{name}} placeholder + manual `.replace('{{name}}', name)` since `t()`
+  // does not interpolate.
+  'home.greeting.salute': { ko: '안녕하세요, {{name}}님', en: 'Hello, {{name}}' },
   'home.search.placeholder': { ko: '어떤 환자를 보고 계세요?', en: 'Search a clinical case…' },
   'home.section.quick': { ko: '빠른 진입', en: 'Quick access' },
   'home.section.continue': { ko: '어제 보던 카드', en: 'Continue reading' },
@@ -137,6 +142,47 @@ const STRINGS: Dict = {
   'search.aiResults': { ko: 'AI 검색 결과', en: 'AI results' },
   'search.guidelineHeader': { ko: '가이드라인 — 학회 원문 링크', en: 'Guidelines — official society links' },
   'search.cardsHeader': { ko: '임상 카드 · 보험', en: 'Clinical cards · insurance' },
+
+  // Round 128 — search screen wiring (BUGS Top 50 #21–30, 34, 38)
+  'search.aiToggleA11y': { ko: 'AI 검색 켜기/끄기', en: 'Toggle AI search' },
+  'search.aiRunA11y': { ko: 'AI 검색 실행', en: 'Run AI search' },
+  'search.aiAnalyze': { ko: 'Claude가 임상 시나리오를 분석합니다', en: 'Claude analyzes the clinical scenario' },
+  'search.dataLoading': { ko: '데이터 로딩 중…', en: 'Loading data…' },
+  'search.synonymHint': {
+    ko: "한국어 ↔ 영어 동의어 자동 확장 — 'MI' 검색하면 '심근경색' / 'STEMI' 도 매칭됩니다.",
+    en: "Korean ↔ English synonyms expand automatically — searching 'MI' also matches '심근경색' / 'STEMI'.",
+  },
+  'search.suggestionA11y': { ko: '{q} 검색', en: 'Search for {q}' },
+  'search.filter.guideline': { ko: '가이드라인', en: 'Guidelines' },
+  'search.filter.score': { ko: '점수', en: 'Scores' },
+  'search.filter.insurance': { ko: '보험', en: 'Insurance' },
+  'search.filter.drug': { ko: '약물', en: 'Drugs' },
+  'search.filter.learning': { ko: '학습', en: 'Learning' },
+
+  // ---------------------------------------------------------------
+  // Cards tab (Round 128 — BUGS Top 50 #31, 32)
+  // ---------------------------------------------------------------
+  'cards.heroEyebrow': { ko: '임상 카드', en: 'Clinical cards' },
+  'cards.heroTitle': { ko: '가이드라인 카드 {count}개', en: '{count} guideline cards' },
+  'cards.heroSubtitleEmpty': { ko: '가이드라인 별로 정리된 임상 카드', en: 'Cards organized by guideline' },
+  'cards.heroSubtitle': {
+    ko: '{count}개 가이드라인 · STEMI / 패혈증 / CAP / 당뇨 / 고혈압 / AF / PE / COPD / 뇌졸중',
+    en: '{count} guidelines · STEMI / Sepsis / CAP / DM / HTN / AF / PE / COPD / Stroke',
+  },
+  'cards.searchPlaceholder': { ko: '카드 / 권고 / 약 / 점수 검색', en: 'Search cards / drugs / scores' },
+  'cards.searchA11y': { ko: '카드 검색', en: 'Search cards' },
+  'cards.loading': { ko: '불러오는 중…', en: 'Loading…' },
+  'cards.errorTitle': { ko: '불러오지 못함', en: 'Unable to load' },
+  'cards.errorBody': { ko: 'Backend 응답 없음.', en: 'Backend not responding.' },
+  'cards.cardType.diagnosis': { ko: '진단', en: 'Diagnosis' },
+  'cards.cardType.treatment': { ko: '치료', en: 'Treatment' },
+  'cards.cardType.drug': { ko: '약', en: 'Drug' },
+  'cards.cardType.caution': { ko: '주의', en: 'Caution' },
+
+  // ---------------------------------------------------------------
+  // Guidelines tab (Round 128 — BUGS Top 50 #34)
+  // ---------------------------------------------------------------
+  'guidelines.searchPlaceholder': { ko: '가이드라인 / 학회 / 키워드 / ICD-10 검색', en: 'Search guidelines / society / keyword / ICD-10' },
 
   // ---------------------------------------------------------------
   // Auth
@@ -236,6 +282,45 @@ const STRINGS: Dict = {
   'profile.comingSoon': { ko: '시험 후 활성됩니다.', en: 'Ships post-exam.' },
   'profile.comingSoonPhase1': { ko: '시험 후 활성됩니다 (Phase 1).', en: 'Ships post-exam (Phase 1).' },
 
+  // Round 128 — additional profile screen keys (S-3 follow-up + BUGS Top 50).
+  // Greetings & dialogs
+  'profile.signOutTitle': { ko: '로그아웃', en: 'Sign out' },
+  'profile.signOutCancel': { ko: '취소', en: 'Cancel' },
+  'profile.deleteAccountTitle': { ko: '계정 탈퇴', en: 'Delete account' },
+  'profile.alertsValueAllOff': { ko: '끔', en: 'Off' },
+  'profile.bookmarksAllNone': { ko: '없음', en: 'None' },
+  'profile.bookmarksCount': { ko: '{count}개', en: '{count} items' },
+  'profile.legalPrivacy': { ko: 'Privacy Policy', en: 'Privacy Policy' },
+  'profile.legalTerms': { ko: 'Terms of Service', en: 'Terms of Service' },
+  'profile.dangerZoneAccountDelete': { ko: '계정 탈퇴 (PIPA)', en: 'Delete account (PIPA)' },
+  'profile.appName': { ko: 'GuideOne · v0.1.0', en: 'GuideOne · v0.1.0' },
+  'profile.emrVisionTitle': { ko: 'EMR Vision 베타 활성', en: 'EMR Vision beta — activate' },
+  'profile.emrVisionBody': {
+    ko: '사진은 디바이스에서 마스킹된 뒤에만 분석에 사용되며 저장 / 업로드되지 않습니다. 활성화하시겠습니까?',
+    en: 'Photos are masked on-device before analysis, never stored or uploaded. Activate?',
+  },
+  'profile.pinAlertTitle': { ko: 'PIN 인증', en: 'PIN authentication' },
+
+  // Segment labels (used by profile + onboarding)
+  'segment.student': { ko: '본과생', en: 'Medical student' },
+  'segment.intern': { ko: '인턴', en: 'Intern (PGY-1)' },
+  'segment.r1': { ko: 'R1 전공의', en: 'R1 resident' },
+  'segment.r2': { ko: 'R2 전공의', en: 'R2 resident' },
+  'segment.r3': { ko: 'R3 전공의', en: 'R3 resident' },
+  'segment.r4': { ko: 'R4 전공의', en: 'R4 resident' },
+  'segment.fellow': { ko: 'Fellow', en: 'Fellow' },
+  'segment.attending': { ko: '전문의/교수', en: 'Attending / Faculty' },
+  'segment.researcher': { ko: '연구자', en: 'Researcher' },
+
+  // Theme labels
+  'theme.light': { ko: '라이트', en: 'Light' },
+  'theme.dark': { ko: '다크', en: 'Dark' },
+  'theme.system': { ko: '시스템 따라가기', en: 'System' },
+
+  // Language labels
+  'lang.korean': { ko: '한국어', en: 'Korean' },
+  'lang.english': { ko: 'English', en: 'English' },
+
   // ---------------------------------------------------------------
   // Rounds (handoff/회진)
   // ---------------------------------------------------------------
@@ -251,6 +336,18 @@ const STRINGS: Dict = {
   'rounds.input.diagnosis': { ko: '진단', en: 'Diagnosis' },
   'rounds.diagnosis.unset': { ko: '진단 미설정', en: 'No diagnosis' },
   'rounds.phi.warning': { ko: '입력에 개인정보가 포함되어 추가할 수 없습니다', en: 'Input contains PHI and was not added' },
+
+  // ---------------------------------------------------------------
+  // Cache / fallback badges (Round 127 friction #1 fix)
+  // Replaces all "오프라인" copy with "캐시" so the badge is
+  // informational rather than alarming to KMLE students and interns.
+  // The API contract field source:'fallback' is unchanged — this is
+  // display-only copy.
+  // ---------------------------------------------------------------
+  'cache.response': { ko: '캐시 응답', en: 'Cached' },
+  'cache.questions': { ko: '캐시 문제', en: 'Cached questions' },
+  'cache.results': { ko: '캐시 결과', en: 'Cached results' },
+  'cache.catalog_count': { ko: '캐시된 카탈로그 · {{count}}건', en: 'Cached catalog · {{count}} entries' },
 
   // ---------------------------------------------------------------
   // Disclaimer

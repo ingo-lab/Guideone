@@ -29,11 +29,13 @@ import {
   searchAll,
   type SearchResult,
 } from '@/features/search/searchEngine';
+import { t } from '@/i18n/strings';
 import { fetchCards, fetchInsuranceList } from '@/lib/api';
 import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { useClinicalSearch } from '@/lib/queries/useClinicalSearch';
 import { useUnifiedSearch } from '@/lib/queries/useUnifiedSearch';
 import { useRecentSearchesStore } from '@/stores/recentSearches';
+import { useSettingsStore } from '@/stores/settings';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
@@ -138,6 +140,7 @@ export default function SearchScreen() {
   const [q, setQ] = useState(params.q ?? '');
   const deferredQ = useDeferredValue(q);
   const [aiSearchEnabled, setAiSearchEnabled] = useState(false);
+  const lang = useSettingsStore((s) => s.lang);
   const recents = useRecentSearchesStore((s) => s.queries);
   const addRecent = useRecentSearchesStore((s) => s.add);
   const removeRecent = useRecentSearchesStore((s) => s.remove);
@@ -239,7 +242,7 @@ export default function SearchScreen() {
             <TextInput
               value={q}
               onChangeText={setQ}
-              placeholder="검색어를 입력해주세요"
+              placeholder={t(lang, 'search.placeholder')}
               placeholderTextColor="#B0B8C1"
               autoFocus
               className="flex-1 text-fg-primary text-base ml-2 py-0"
@@ -267,7 +270,7 @@ export default function SearchScreen() {
                 : 'bg-white border-bg-tertiary'
             } active:opacity-80`}
             accessibilityRole="switch"
-            accessibilityLabel="AI 검색 켜기/끄기"
+            accessibilityLabel={t(lang, 'search.aiToggleA11y')}
             accessibilityState={{ checked: aiSearchEnabled }}
           >
             <Bot size={13} color={aiSearchEnabled ? '#FFFFFF' : '#4E5968'} strokeWidth={2.2} />
@@ -276,7 +279,7 @@ export default function SearchScreen() {
                 aiSearchEnabled ? 'text-white' : 'text-fg-secondary'
               }`}
             >
-              AI 검색
+              {t(lang, 'search.aiToggle')}
             </Text>
           </Pressable>
 
@@ -290,7 +293,7 @@ export default function SearchScreen() {
                   : 'bg-bg-tertiary border-bg-tertiary'
               }`}
               accessibilityRole="button"
-              accessibilityLabel="AI 검색 실행"
+              accessibilityLabel={t(lang, 'search.aiRunA11y')}
             >
               {clinicalSearch.isPending ? (
                 <ActivityIndicator size="small" color="#059669" />
@@ -306,14 +309,14 @@ export default function SearchScreen() {
                   q.trim() && !clinicalSearch.isPending ? 'text-white' : 'text-fg-tertiary'
                 }`}
               >
-                검색
+                {t(lang, 'search.aiRun')}
               </Text>
             </Pressable>
           ) : null}
 
           {aiSearchEnabled ? (
             <Text className="text-fg-tertiary text-2xs flex-1 leading-4">
-              Claude가 임상 시나리오를 분석합니다
+              {t(lang, 'search.aiAnalyze')}
             </Text>
           ) : null}
         </View>
@@ -330,9 +333,9 @@ export default function SearchScreen() {
               {recents.length > 0 ? (
                 <View>
                   <View className="flex-row items-center justify-between mb-3">
-                    <Eyebrow>최근 검색</Eyebrow>
+                    <Eyebrow>{t(lang, 'search.recent')}</Eyebrow>
                     <Pressable onPress={clearRecents} className="active:opacity-60">
-                      <Text className="text-fg-tertiary text-2xs font-bold">모두 지우기</Text>
+                      <Text className="text-fg-tertiary text-2xs font-bold">{t(lang, 'search.clearAll')}</Text>
                     </Pressable>
                   </View>
                   <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
@@ -363,7 +366,7 @@ export default function SearchScreen() {
               ) : null}
 
               <View className={recents.length > 0 ? 'mt-7' : ''}>
-                <Eyebrow>추천 검색어</Eyebrow>
+                <Eyebrow>{t(lang, 'search.suggestions')}</Eyebrow>
                 <View className="flex-row flex-wrap gap-2">
                   {SUGGESTIONS.map((s) => (
                     <Pressable
@@ -371,14 +374,14 @@ export default function SearchScreen() {
                       onPress={() => setQ(s)}
                       className="bg-white border border-bg-tertiary rounded-full px-3.5 py-2 active:bg-bg-secondary shadow-sm"
                       accessibilityRole="button"
-                      accessibilityLabel={`${s} 검색`}
+                      accessibilityLabel={t(lang, 'search.suggestionA11y').replace('{q}', s)}
                     >
                       <Text className="text-fg-secondary text-xs font-bold">{s}</Text>
                     </Pressable>
                   ))}
                 </View>
                 <Text className="text-fg-tertiary text-2xs mt-3 px-1 leading-4">
-                  {'한국어 ↔ 영어 동의어 자동 확장 — \'MI\' 검색하면 \'심근경색\' / \'STEMI\' 도 매칭됩니다.'}
+                  {t(lang, 'search.synonymHint')}
                 </Text>
               </View>
             </View>
@@ -388,16 +391,16 @@ export default function SearchScreen() {
           {showResults && !indexReady ? (
             <View className="items-center pt-12">
               <ActivityIndicator color="#10B981" />
-              <Text className="text-fg-tertiary text-xs mt-3">데이터 로딩 중…</Text>
+              <Text className="text-fg-tertiary text-xs mt-3">{t(lang, 'search.dataLoading')}</Text>
             </View>
           ) : null}
 
           {/* No results */}
           {showResults && indexReady && results.length === 0 ? (
             <View className="items-center pt-12 px-8">
-              <Text className="text-fg-primary text-base font-extrabold">검색 결과 없음</Text>
+              <Text className="text-fg-primary text-base font-extrabold">{t(lang, 'search.noResults')}</Text>
               <Text className="text-fg-secondary text-sm mt-2 text-center leading-5">
-                다른 키워드로 시도해보세요.{'\n'}현재 인덱스: {guidelinesQ.data?.guidelines.length ?? 0} 가이드라인 + STEMI 5 카드 + 보험 5 카드.
+                {t(lang, 'search.noResultsHint')}
               </Text>
             </View>
           ) : null}
@@ -406,21 +409,23 @@ export default function SearchScreen() {
           {showResults && deferredQ.trim().length > 2 && unifiedQ.data && unifiedQ.data.results.length > 0 ? (
             <View className="px-5 pt-1 mb-2">
               <View className="flex-row items-center mb-2">
-                <Eyebrow>통합 검색</Eyebrow>
+                <Eyebrow>{t(lang, 'search.unifiedHeader')}</Eyebrow>
+                {/* Round 127: "캐시 결과" replaces bare WifiOff icon — less alarming for offline users */}
                 {unifiedQ.data.source === 'fallback' ? (
-                  <View style={{ marginLeft: 6 }}>
-                    <WifiOff size={11} color="#92400E" strokeWidth={2.2} />
+                  <View className="flex-row items-center ml-2 bg-amber-50 border border-amber-200 rounded-md px-1.5 py-0.5">
+                    <WifiOff size={10} color="#92400E" strokeWidth={2.2} />
+                    <Text className="text-amber-800 text-2xs font-extrabold ml-1">캐시 결과</Text>
                   </View>
                 ) : null}
               </View>
               <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
                 {unifiedQ.data.results.slice(0, 8).map((r, i, arr) => {
                   const typeLabel: Record<string, string> = {
-                    guideline: '가이드라인',
-                    score: '점수',
-                    insurance: '보험',
-                    drug: '약물',
-                    learning: '학습',
+                    guideline: t(lang, 'search.filter.guideline'),
+                    score: t(lang, 'search.filter.score'),
+                    insurance: t(lang, 'search.filter.insurance'),
+                    drug: t(lang, 'search.filter.drug'),
+                    learning: t(lang, 'search.filter.learning'),
                   };
                   return (
                     <Pressable
@@ -492,7 +497,7 @@ export default function SearchScreen() {
               {/* Guideline results — citation-pinned cards (F210) */}
               {results.some((r) => r.docType === 'guideline') ? (
                 <View className="mb-4">
-                  <Eyebrow>가이드라인 — 학회 원문 링크</Eyebrow>
+                  <Eyebrow>{t(lang, 'search.guidelineHeader')}</Eyebrow>
                   <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
                     {results
                       .filter((r) => r.docType === 'guideline')
@@ -512,7 +517,7 @@ export default function SearchScreen() {
               {results.some((r) => r.docType !== 'guideline') ? (
                 <View className="mb-4">
                   {results.some((r) => r.docType === 'guideline') ? (
-                    <Eyebrow>임상 카드 · 보험</Eyebrow>
+                    <Eyebrow>{t(lang, 'search.cardsHeader')}</Eyebrow>
                   ) : null}
                   <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
                     {results
@@ -579,11 +584,13 @@ export default function SearchScreen() {
                   <View className="flex-row items-center mb-2">
                     <Bot size={13} color="#0F7575" strokeWidth={2} />
                     <View style={{ marginLeft: 4 }}>
-                      <Eyebrow>AI 검색 결과</Eyebrow>
+                      <Eyebrow>{t(lang, 'search.aiResults')}</Eyebrow>
                     </View>
+                    {/* Round 127: label the fallback clearly instead of bare icon */}
                     {aiResults.source === 'fallback' ? (
-                      <View style={{ marginLeft: 6, marginBottom: 8 }}>
-                        <WifiOff size={11} color="#92400E" strokeWidth={2.2} />
+                      <View className="flex-row items-center ml-2 mb-2 bg-amber-50 border border-amber-200 rounded-md px-1.5 py-0.5">
+                        <WifiOff size={10} color="#92400E" strokeWidth={2.2} />
+                        <Text className="text-amber-800 text-2xs font-extrabold ml-1">캐시 결과</Text>
                       </View>
                     ) : null}
                   </View>

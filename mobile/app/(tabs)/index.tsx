@@ -165,6 +165,7 @@ export default function HomeScreen() {
   const segment = useAuthStore((s) => s.user?.segment);
   const specialty = useAuthStore((s) => s.user?.specialty);
   const department = useAuthStore((s) => s.user?.department);
+  const displayName = useAuthStore((s) => s.user?.displayName ?? 'Darren');
   const lang = useSettingsStore((s) => s.lang);
   const departmentPreset = useDepartmentPreset();
   // HM03 + KR01: Quick-actions grid. With the BigPrimaryCTA taking the #1
@@ -293,7 +294,7 @@ export default function HomeScreen() {
               className={`text-fg-primary dark:text-fg-d-primary ${headingClass} font-extrabold tracking-tight`}
               style={{ fontFamily: Fonts.displayExtraBold }}
             >
-              안녕하세요, Darren님
+              {t(lang, 'home.greeting.salute').replace('{{name}}', displayName)}
             </Text>
             <Text className="text-fg-secondary dark:text-fg-d-secondary text-base mt-1.5">
               {hello}
