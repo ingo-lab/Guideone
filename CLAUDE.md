@@ -202,18 +202,20 @@ Return as a markdown checklist for PR description.
 
 ---
 
-## 현재 상태 (2026-05-10, Rounds 116-126 shipped, PR #6 pending merge)
+## 현재 상태 (2026-05-10, Rounds 116-129 shipped, PR #6 ready for merge review)
 
-- **Phase**: 0 demo hardened + Phase 1 베타 전환 임박. Rounds 116-126 (14 commits, PR #6). ClinRef 4-module fully wired, Rounds mode E2E + security audit (6 P0 fixes), Design system atoms/molecules/organisms complete. Persona library 141. TypeScript strict 0 errors for 8 consecutive rounds. 2,660 tests passing (mobile 2,521 + backend 139).
-- **최신 진행**: PR #6 (feat/round-116-cloud-run-fix-and-play-store) 14 commits, R116-R126 통합:
+- **Phase**: 0 demo hardened + Phase 1 베타 전환 임박. Round 116-129 (~14 rounds, PR #6). ClinRef 4-module fully wired, Rounds mode E2E + security audit (6 P0 fixes), Design system atoms/molecules/organisms complete. Persona library 141. TypeScript strict 0 errors sustained. ~3,500 tests passing (mobile 3,465 + backend 139 = 3,604 total).
+- **최신 진행**: PR #6 (feat/round-116-cloud-run-fix-and-play-store), R116-R129 통합:
   • R116-R118: ClinRef 4-module + DS01 font stack (Plus Jakarta Sans/Inter/IBM Plex Mono/Pretendard Variable) + TypeScript strict 0 errors.
   • R119-R121: Backend smoke test (5 P1 bugs caught), Guidelines 3-level fallback (network → cache → bundled 665 entries), Rounds mode hardening.
   • R122-R126: Persona library 78→141, ClinRef backend wiring (useTutorAsk/useMcqGenerate/useClinicalSearch), 2 atoms extracted (TierLegendStrip/PillTabBar), Modals.jsx integration, F250 ban-word test (141 tests, 0 violations).
+  • R128: 캐시 copy across 4 surfaces, STUB/FALLBACK 5→15, medical synonyms 76 groups, i18n 171→228 keys, 3,455 tests.
+  • R129: CardLongPressPreview molecule (long-press → bottom-sheet preview, no navigation), GuidelineRow wired, 10 new tests, 3,465 total.
 - **GuideOne ≡ INGO Clinical 구현체**: 같은 코드베이스, 같은 GitHub repo. 이름은 GuideOne 유지, 스펙은 ingo_clinical 따름. 보험 layer + publish flow 포함.
 - **저작권 회피 핵심 전략**: 가이드라인 본문은 절대 DB·코드·시드에 저장 X. 메타데이터 + 학회 사이트 deep link 만 보유. 교과서/케이스 인덱스 (메타만) 포함. 3-level fallback (network → SQLite cache → bundled JSON). Clinical reference 4-module (search/education/calculators/dosing/notes) = 정보 제공 + 시뮬레이션 (진단 권고 X).
 - **의료기기 회피 핵심 전략**: 점수 계산기 = 점수만 출력. "권고/시행/처방" 등 액션 단어 F250 컴파일 거부 (141 tests verified). Mock cases = fictional 27×9 specialty scenarios (SaMD 회피). Modals = 면책 + 알림 (action advice X).
 - **다음**: GitHub PR #6 merge → Apple Developer + Google Play 등록 (1-3일 본인인증) + Supabase + API keys → 본격 베타. EAS Build 첫 native 빌드 → TestFlight + Play Internal.
-- **Repo**: https://github.com/ingo-lab/Guideone (Phase 0 demo live, 100+ commits, PR #6 pending review)
+- **Repo**: https://github.com/ingo-lab/Guideone (Phase 0 demo live, 100+ commits, PR #6 ready for merge review)
 
 ---
 

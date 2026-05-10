@@ -5,6 +5,22 @@ maintained by: progress-keeper (manual updates 환영)
 
 ## Resume from here
 
+**Round 129 (final shipped this session)** — single track:
+- Persona friction #2 fix: CardLongPressPreview molecule + GuidelineRow wired
+  Long-press a row → bottom-sheet preview without navigation. Reduces R3/R4/교수 friction.
+- Files: mobile/src/ui/molecules/CardLongPressPreview.tsx (new), mobile/src/ui/molecules/__tests__/CardLongPressPreview.test.tsx (new, 10 tests), mobile/src/ui/molecules/GuidelineRow.tsx (wired)
+- Final progress trail consolidation
+- Tests: 81 suites / 3,465 tests + backend 139 = 3,604 total
+
+**Round 128 (already shipped)** — friction fixes:
+- 캐시 copy (오프라인 → 캐시) across 4 surfaces
+- STUB/FALLBACK corpus 5→15 each
+- Medical synonyms 76 groups (KO/EN/Latin)
+- Worker leak fix (5 query test files beforeEach/afterEach)
+- S-1 dead i18next code deleted, S-2 tab labels deduped, S-3 honorific symmetry
+- i18n strings.ts 171 → 228 keys, i18n-coverage 689 → 917 sub-tests
+- 80 suites / 3,455 tests + backend 139 = 3,594 total
+
 **Rounds 116-126 landed (PR #6: feat/round-116-cloud-run-fix-and-play-store)** — 11-round sprint:
 - **R126 (shipped)**: T5 4-track (BE03 unified search mobile wiring + useUnifiedSearch.ts 5-type fallback, 2 atom extraction TierLegendStrip/PillTabBar, Modals.jsx + F250 ban-word test 141 tests). F250.passing → true. TS 0 errors, 78 suites / 2,521 tests + backend 139 = 2,660 total.
 - **R124-R125 (shipped)**: Rounds E2E root-cause fix (showRounds DEMO_MODE, empty state redesign, 3 demo patients), ClinRef wiring complete, Design System atoms/molecules deployed, persona library 141 complete, TypeScript strict mode 0 errors sustained across 8 consecutive rounds.

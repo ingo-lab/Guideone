@@ -25,6 +25,8 @@
 | **124** | Rounds E2E root-cause fix (showRounds DEMO_MODE) | Empty state redesign, 3 DEMO_PATIENTS seed, RoundsModeBadge integration, vitals strip 5-column responsive | +6 passing features (CR01-04, RD01) | 7 modified |
 | **125** | GL02 3-bug fix (flip to passing) + deferred screens + cleanup | default tab '가이드라인' selected, Zustand persist hydration, KSC color decision, dist artifact removal, .gitignore hardening | pending | 15+ modified |
 | **126** | BE03 unified search wiring + atoms + Modals + F250 close | useUnifiedSearch.ts (5-type fallback), TierLegendStrip/PillTabBar extracted, Modals.jsx (QuickAddPanel/DisclaimerGate/RecipientPicker), 141 ban-word tests | +141 F250 tests | 9 modified |
+| **128** | 캐시 copy + synonyms + worker leak + S-1/2/3 | 오프라인→캐시 copy across 4 surfaces, STUB/FALLBACK 5→15, medical synonyms 76 groups, i18n 171→228 keys | 3,455 | 15+ modified |
+| **129** | Long-press preview + final wrap | CardLongPressPreview molecule, GuidelineRow wired, 10 new tests | 3,465 | 3 (2 new) |
 
 ---
 

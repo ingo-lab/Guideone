@@ -21,10 +21,11 @@
 
 import { ChevronRight } from 'lucide-react-native';
 import { memo, useMemo } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import type { GuidelineIndexEntry } from '@/lib/api';
 import { rec } from '@/theme/tokens';
+import { CardLongPressPreview } from './CardLongPressPreview';
 import { getSocietyVariant } from './societyVariant';
 
 interface RegionMeta {
@@ -101,147 +102,178 @@ function GuidelineRowImpl({
     return null;
   }, [g.keywords_ko, g.title_en, g.title_ko, isEn]);
 
-  return (
-    <Pressable
-      onPress={() => onPress(g)}
-      accessibilityRole="link"
-      accessibilityLabel={`${title}, ${society} ${g.publication_year}`}
-      className={`flex-row items-start px-4 py-3.5 gap-3 active:bg-bg-secondary ${
-        !isLast ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''
-      }`}
-    >
-      {/* ── Society icon square ── */}
-      <View
-        style={{
-          width: 40,
-          height: 40,
-          borderRadius: 10,
-          backgroundColor: variant.bg,
-          alignItems: 'center',
-          justifyContent: 'center',
-          flexShrink: 0,
-          marginTop: 1,
-        }}
-      >
-        <Text
-          style={{
-            fontSize: 12,
-            fontWeight: '800',
-            color: variant.fg,
-            letterSpacing: -0.3,
-          }}
-          numberOfLines={1}
-          adjustsFontSizeToFit
-          accessibilityLabel={society}
-        >
-          {variant.abbrev}
-        </Text>
-      </View>
+  // Build preview data for the long-press bottom sheet.
+  // metaRows: license_type, region, up to 3 ICD-10 codes.
+  const previewMetaRows = useMemo(() => {
+    const rows: Array<{ label: string; value: string }> = [];
+    if (g.license_type) rows.push({ label: '허가 유형', value: g.license_type });
+    if (g.region_label_ko ?? g.region) {
+      rows.push({ label: '지역', value: g.region_label_ko ?? g.region ?? '' });
+    }
+    if (g.icd10_codes && g.icd10_codes.length > 0) {
+      rows.push({ label: 'ICD-10', value: g.icd10_codes.slice(0, 3).join(', ') });
+    }
+    return rows;
+  }, [g.license_type, g.region_label_ko, g.region, g.icd10_codes]);
 
-      {/* ── Content ── */}
-      <View className="flex-1 min-w-0 mr-1">
-        {/* Meta row: Society · Year · [Class/LOE pill] */}
-        <View className="flex-row items-center flex-wrap mb-1" style={{ gap: 4 }}>
+  const previewBody = useMemo(() => {
+    const parts: string[] = [];
+    if (subtitle) parts.push(subtitle);
+    if (g.specialty_ko) parts.push(g.specialty_ko);
+    return parts.length > 0 ? parts.join(' · ') : undefined;
+  }, [subtitle, g.specialty_ko]);
+
+  return (
+    <CardLongPressPreview
+      preview={{
+        eyebrow: `${society} · ${g.publication_year}`,
+        title,
+        body: previewBody,
+        metaRows: previewMetaRows,
+      }}
+      onTap={() => onPress(g)}
+    >
+      {/* ── Row inner content (displayed as the list surface) ── */}
+      <View
+        accessibilityRole="link"
+        accessibilityLabel={`${title}, ${society} ${g.publication_year}`}
+        className={`flex-row items-start px-4 py-3.5 gap-3 active:bg-bg-secondary ${
+          !isLast ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''
+        }`}
+      >
+        {/* ── Society icon square ── */}
+        <View
+          style={{
+            width: 40,
+            height: 40,
+            borderRadius: 10,
+            backgroundColor: variant.bg,
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexShrink: 0,
+            marginTop: 1,
+          }}
+        >
           <Text
             style={{
-              fontSize: 11,
-              fontWeight: '600',
+              fontSize: 12,
+              fontWeight: '800',
               color: variant.fg,
-              letterSpacing: 0.04 * 11,
+              letterSpacing: -0.3,
             }}
             numberOfLines={1}
+            adjustsFontSizeToFit
+            accessibilityLabel={society}
           >
-            {society}
+            {variant.abbrev}
           </Text>
-          <Text
-            style={{ fontSize: 11, fontWeight: '600', color: '#8B95A1', letterSpacing: 0.04 * 11 }}
-          >
-            ·
-          </Text>
-          <Text
-            style={{
-              fontSize: 11,
-              fontWeight: '600',
-              color: '#8B95A1',
-              letterSpacing: 0.04 * 11,
-            }}
-            className="tabular-nums"
-          >
-            {g.publication_year}
-          </Text>
-          {pill ? (
-            <>
-              <Text
-                style={{
-                  fontSize: 11,
-                  fontWeight: '600',
-                  color: '#8B95A1',
-                  letterSpacing: 0.04 * 11,
-                }}
-              >
-                ·
-              </Text>
-              <View
-                style={{
-                  paddingHorizontal: 6,
-                  paddingVertical: 1,
-                  borderRadius: 9999,
-                  backgroundColor: '#ECFDF5',
-                  borderWidth: 1,
-                  borderColor: `${pill.color}30`,
-                }}
-              >
+        </View>
+
+        {/* ── Content ── */}
+        <View className="flex-1 min-w-0 mr-1">
+          {/* Meta row: Society · Year · [Class/LOE pill] */}
+          <View className="flex-row items-center flex-wrap mb-1" style={{ gap: 4 }}>
+            <Text
+              style={{
+                fontSize: 11,
+                fontWeight: '600',
+                color: variant.fg,
+                letterSpacing: 0.04 * 11,
+              }}
+              numberOfLines={1}
+            >
+              {society}
+            </Text>
+            <Text
+              style={{ fontSize: 11, fontWeight: '600', color: '#8B95A1', letterSpacing: 0.04 * 11 }}
+            >
+              ·
+            </Text>
+            <Text
+              style={{
+                fontSize: 11,
+                fontWeight: '600',
+                color: '#8B95A1',
+                letterSpacing: 0.04 * 11,
+              }}
+              className="tabular-nums"
+            >
+              {g.publication_year}
+            </Text>
+            {pill ? (
+              <>
                 <Text
                   style={{
-                    fontSize: 10,
-                    fontWeight: '700',
-                    color: pill.color,
-                    letterSpacing: 0.04 * 10,
+                    fontSize: 11,
+                    fontWeight: '600',
+                    color: '#8B95A1',
+                    letterSpacing: 0.04 * 11,
                   }}
                 >
-                  {pill.label}
+                  ·
                 </Text>
-              </View>
-            </>
+                <View
+                  style={{
+                    paddingHorizontal: 6,
+                    paddingVertical: 1,
+                    borderRadius: 9999,
+                    backgroundColor: '#ECFDF5',
+                    borderWidth: 1,
+                    borderColor: `${pill.color}30`,
+                  }}
+                >
+                  <Text
+                    style={{
+                      fontSize: 10,
+                      fontWeight: '700',
+                      color: pill.color,
+                      letterSpacing: 0.04 * 10,
+                    }}
+                  >
+                    {pill.label}
+                  </Text>
+                </View>
+              </>
+            ) : null}
+          </View>
+
+          {/* Title */}
+          <Text
+            style={{
+              fontSize: 15,
+              fontWeight: '700',
+              color: '#191F28',
+              letterSpacing: -0.01 * 15,
+              marginBottom: subtitle ? 3 : 0,
+            }}
+            className="dark:text-fg-d-primary"
+            numberOfLines={2}
+          >
+            {title}
+          </Text>
+
+          {/* Subtitle */}
+          {subtitle ? (
+            <Text
+              style={{
+                fontSize: 13,
+                fontWeight: '500',
+                color: '#4E5968',
+              }}
+              className="dark:text-fg-d-secondary"
+              numberOfLines={1}
+            >
+              {subtitle}
+            </Text>
           ) : null}
         </View>
 
-        {/* Title */}
-        <Text
-          style={{
-            fontSize: 15,
-            fontWeight: '700',
-            color: '#191F28',
-            letterSpacing: -0.01 * 15,
-            marginBottom: subtitle ? 3 : 0,
-          }}
-          className="dark:text-fg-d-primary"
-          numberOfLines={2}
-        >
-          {title}
-        </Text>
-
-        {/* Subtitle */}
-        {subtitle ? (
-          <Text
-            style={{
-              fontSize: 13,
-              fontWeight: '500',
-              color: '#4E5968',
-            }}
-            className="dark:text-fg-d-secondary"
-            numberOfLines={1}
-          >
-            {subtitle}
-          </Text>
-        ) : null}
+        {/* ── Chevron ── */}
+        <View className="self-center">
+          <ChevronRight size={20} color="#8B95A1" strokeWidth={2} />
+        </View>
       </View>
-
-      {/* ── Chevron ── */}
-      <View className="self-center">
-        <ChevronRight size={20} color="#8B95A1" strokeWidth={2} />
-      </View>
-    </Pressable>
+    </CardLongPressPreview>
   );
 }
 
