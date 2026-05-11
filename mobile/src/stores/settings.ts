@@ -65,6 +65,16 @@ export interface SettingsState {
    * See docs/SPEC_AI_SUMMARY.md.
    */
   aiSummaryEnabled: boolean;
+  /**
+   * Round 152 — 회진 모드 시작 호실.
+   *
+   * Phase-0 의 자동 호실 할당 (`601호, 602호, ...`) 첫 번째 호실 번호.
+   * 사용자가 자기 병동 (예: 5층 5번 wing → '505') 에 맞게 변경 가능.
+   * 빈 문자열 / 비숫자는 UI 단에서 '601' 로 fallback.
+   *
+   * 사용자 보고: "왜 601호부터 무조건 시작하는지 이것도 설정해둘 수 있도록 해주고"
+   */
+  roundsStartingRoom: string;
   setLang: (lang: Lang) => void;
   setTheme: (theme: Theme) => void;
   setFontScale: (fontScale: number) => void;
@@ -76,6 +86,7 @@ export interface SettingsState {
   setBodyReadingMode: (mode: BodyReadingMode) => void;
   setReadingFontScale: (scale: number) => void;
   setAiSummaryEnabled: (v: boolean) => void;
+  setRoundsStartingRoom: (v: string) => void;
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -94,6 +105,7 @@ export const useSettingsStore = create<SettingsState>()(
       bodyReadingMode: 'normal',
       readingFontScale: 1.2,
       aiSummaryEnabled: false,
+      roundsStartingRoom: '601',
       setLang: (lang) => set({ lang }),
       setTheme: (theme) => set({ theme }),
       setFontScale: (fontScale) => set({ fontScale }),
@@ -106,11 +118,17 @@ export const useSettingsStore = create<SettingsState>()(
       setReadingFontScale: (readingFontScale) =>
         set({ readingFontScale: Math.min(2.0, Math.max(0.8, readingFontScale)) }),
       setAiSummaryEnabled: (aiSummaryEnabled) => set({ aiSummaryEnabled }),
+      setRoundsStartingRoom: (v) => {
+        // sanitize: numeric only, fallback to '601' on invalid input
+        const cleaned = (v ?? '').trim();
+        const isNumeric = /^\d+$/.test(cleaned);
+        set({ roundsStartingRoom: isNumeric ? cleaned : '601' });
+      },
     }),
     {
       name: 'go.settings',
       storage: createJSONStorage(() => AsyncStorage),
-      version: 6,
+      version: 7,
       migrate: (persistedState, _version) => {
         const s = (persistedState ?? {}) as Partial<SettingsState>;
         // v1 → v2: emrVisionEnabled 추가.
@@ -118,6 +136,7 @@ export const useSettingsStore = create<SettingsState>()(
         // v3 → v4: memoLockoutEnabled, memoLockoutMin, appLockoutMin 추가 (F2).
         // v4 → v5: bodyReadingMode, readingFontScale 추가 (Round 47 Pattern C).
         // v5 → v6: aiSummaryEnabled 추가 (Round 48 Pattern E LLM smart summary).
+        // v6 → v7: roundsStartingRoom 추가 (R152, default '601').
         return {
           ...s,
           emrVisionEnabled: s.emrVisionEnabled ?? false,
@@ -128,6 +147,7 @@ export const useSettingsStore = create<SettingsState>()(
           bodyReadingMode: s.bodyReadingMode ?? 'normal',
           readingFontScale: s.readingFontScale ?? 1.2,
           aiSummaryEnabled: s.aiSummaryEnabled ?? false,
+          roundsStartingRoom: s.roundsStartingRoom ?? '601',
         } as SettingsState;
       },
     },

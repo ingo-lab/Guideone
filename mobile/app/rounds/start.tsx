@@ -78,6 +78,9 @@ const DEMO_MODE = process.env.EXPO_PUBLIC_DEMO_MODE === 'true';
 export default function RoundsStartScreen() {
   const router = useRouter();
   const lang = useSettingsStore((s) => s.lang);
+  // Round 152: 시작 호실 (사용자 설정).
+  const roundsStartingRoom = useSettingsStore((s) => s.roundsStartingRoom);
+  const setRoundsStartingRoom = useSettingsStore((s) => s.setRoundsStartingRoom);
   const user = useAuthStore((s) => s.user);
 
   const startSession = useRoundsStore((s) => s.startSession);
@@ -343,6 +346,29 @@ export default function RoundsStartScreen() {
                 목록에 추가
               </Text>
             </Pressable>
+          </View>
+
+          {/* Round 152 — 시작 호실 설정. 사용자가 자기 병동 첫 호실 입력. */}
+          <View className="mx-4 mb-4">
+            <View className="px-1 mb-1.5">
+              <Eyebrow>시작 호실</Eyebrow>
+            </View>
+            <View className="flex-row items-center bg-token-surface-elevated dark:bg-bg-d-secondary rounded-2xl border border-token-border dark:border-bg-d-tertiary px-4 py-3">
+              <TextInput
+                value={roundsStartingRoom}
+                onChangeText={(v) => setRoundsStartingRoom(v.replace(/[^0-9]/g, ''))}
+                keyboardType="number-pad"
+                placeholder="601"
+                placeholderTextColor="#9CA3AF"
+                maxLength={4}
+                className="flex-1 text-sm text-fg-primary dark:text-fg-d-primary"
+                accessibilityLabel="시작 호실 번호"
+              />
+              <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm ml-2">호 부터 순차</Text>
+            </View>
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-1.5 px-1">
+              병동 첫 호실 번호. 환자가 추가된 순서대로 +1 씩 자동 할당됩니다.
+            </Text>
           </View>
 
           {/* Pending patient list */}

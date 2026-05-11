@@ -38,6 +38,7 @@ import {
   completeSession,
   createSession,
   expireSession,
+  resumeSession as resumeSessionHelper,
   shouldExpire,
   shouldPurge,
 } from './lifecycle';
@@ -125,6 +126,8 @@ interface RoundsActions {
 
   /** Mark session as completed. */
   endSession: (sessionId: string) => void;
+  /** Round 152 — endSession 의 undo. status='completed' → 'active' + endedAt 제거. */
+  resumeSession: (sessionId: string) => void;
 
   /** Add a patient to a session. Returns the new patient ID. PHI guard applied. */
   addPatient: (sessionId: string, alias: string, diagnosis: string) => string | null;
@@ -240,6 +243,32 @@ export const useRoundsStore = create<RoundsStore>()(
               ? null
               : state.backendSessionId,
         }));
+      },
+
+      /**
+       * Round 152 — endSession 의 역연산 (실제 undo).
+       *
+       * 사용자 보고: "회진 모드 종료 등도 제대로 작동하지 않는 것 같네".
+       * 원인: 기존 handleUndo 가 navigate 만 했고 세션 status 는 복원 X.
+       *
+       * 동작:
+       *  - status: 'completed' → 'active' + endedAt 제거 (resumeSession helper)
+       *  - 다른 active 가 없을 때만 activeSessionId 재설정 (충돌 방지)
+       *  - backendSessionId 는 복원 X (Phase 1 entry 에서 POST /sessions/{id}/resume
+       *    매핑 추가)
+       */
+      resumeSession(sessionId) {
+        set((state) => {
+          const target = state.sessions.find((s) => s.id === sessionId);
+          if (!target || target.status !== 'completed') return state;
+          return {
+            sessions: state.sessions.map((s) =>
+              s.id === sessionId ? resumeSessionHelper(s) : s,
+            ),
+            activeSessionId:
+              state.activeSessionId === null ? sessionId : state.activeSessionId,
+          };
+        });
       },
 
       // -----------------------------------------------------------------------
