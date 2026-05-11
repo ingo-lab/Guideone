@@ -135,6 +135,16 @@ interface RoundsActions {
   /** Remove a patient from a session. */
   removePatient: (sessionId: string, patientId: string) => void;
 
+  /**
+   * Round 154 — Update patient alias / diagnosis (사용자 오타 또는 누락 수정).
+   *
+   * Both fields PHI-guarded via isPhiSafeAlias. 빈 문자열 fields 는 무시 (no-op).
+   * Returns true on success, false on PHI rejection.
+   *
+   * 사용자 보고: "환자 정보 잘 못 입력하거나 빠뜨린거 수정할 수 있도록 해줘야지"
+   */
+  updatePatient: (patientId: string, fields: { alias?: string; diagnosis?: string }) => boolean;
+
   /** Update patient status. */
   updatePatientStatus: (patientId: string, status: RoundsPatientStatus) => void;
 
@@ -335,6 +345,39 @@ export const useRoundsStore = create<RoundsStore>()(
             Object.entries(state.backendPatientIds).filter(([k]) => k !== patientId),
           ),
         }));
+      },
+
+      /**
+       * Round 154 — Update patient alias / diagnosis.
+       *
+       * 사용자 보고: "환자 정보 잘 못 입력하거나 빠뜨린거 수정할 수 있도록 해줘야지".
+       *
+       * - PHI guard: 두 field 모두 isPhiSafeAlias 통과 필수
+       * - 빈 문자열 / undefined 는 기존 값 유지 (no-op)
+       * - 둘 다 PHI safe 일 때만 commit (atomic)
+       *
+       * Returns: true on success, false on PHI rejection or patient not found.
+       */
+      updatePatient(patientId, fields) {
+        const aliasNew = fields.alias?.trim();
+        const diagnosisNew = fields.diagnosis?.trim();
+        // Validate PHI for each non-empty field
+        if (aliasNew && !isPhiSafeAlias(aliasNew)) return false;
+        if (diagnosisNew && !isPhiSafeAlias(diagnosisNew)) return false;
+        const current = get().patients.find((p) => p.id === patientId);
+        if (!current) return false;
+        set((state) => ({
+          patients: state.patients.map((p) =>
+            p.id === patientId
+              ? {
+                  ...p,
+                  alias: aliasNew ? redactPhi(aliasNew) : p.alias,
+                  diagnosis: diagnosisNew ? redactPhi(diagnosisNew) : p.diagnosis,
+                }
+              : p,
+          ),
+        }));
+        return true;
       },
 
       updatePatientStatus(patientId, status) {

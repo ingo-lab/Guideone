@@ -24,11 +24,13 @@ import {
   ChevronRight,
   CheckCircle2,
   Circle,
+  Pencil,
 } from 'lucide-react-native';
 import { useCallback, useMemo, useState } from 'react';
 import {
   Alert,
   KeyboardAvoidingView,
+  Modal,
   Platform,
   Pressable,
   ScrollView,
@@ -77,6 +79,8 @@ export default function PatientDetailScreen() {
   const addNote = useRoundsStore((s) => s.addNote);
   const updatePatientStatus = useRoundsStore((s) => s.updatePatientStatus);
   const endSession = useRoundsStore((s) => s.endSession);
+  // Round 154 — 환자 alias/diagnosis 수정 (사용자 오타/누락 수정)
+  const updatePatient = useRoundsStore((s) => s.updatePatient);
   // Round 116: sync state
   const syncMode = useRoundsStore((s) => s.syncMode);
   const backendSessionId = useRoundsStore((s) => s.backendSessionId);
@@ -109,6 +113,11 @@ export default function PatientDetailScreen() {
   const [memoText, setMemoText] = useState('');
   const [phiWarning, setPhiWarning] = useState<string | null>(null);
   const [memoSaved, setMemoSaved] = useState(false);
+  // Round 154 — 환자 정보 수정 sheet 상태
+  const [editOpen, setEditOpen] = useState(false);
+  const [editAlias, setEditAlias] = useState('');
+  const [editDiagnosis, setEditDiagnosis] = useState('');
+  const [editPhiWarning, setEditPhiWarning] = useState<string | null>(null);
 
   // Live PHI check on memo
   function handleMemoChange(text: string) {
@@ -210,6 +219,37 @@ export default function PatientDetailScreen() {
     }
   }
 
+  /**
+   * Round 154 — 환자 정보 수정.
+   *
+   * 사용자 보고: "환자 정보 잘 못 입력하거나 빠뜨린거 수정할 수 있도록 해줘야지".
+   * 흐름: Pencil 버튼 → openEditSheet → TextInput 으로 alias/diagnosis 수정 →
+   *      saveEdit → store.updatePatient (PHI guard) → 실패 시 banner 표시.
+   */
+  function openEditSheet() {
+    if (!patient) return;
+    setEditAlias(patient.alias);
+    setEditDiagnosis(patient.diagnosis);
+    setEditPhiWarning(null);
+    setEditOpen(true);
+  }
+
+  function saveEdit() {
+    if (!patient) return;
+    // Empty-string fields: 기존 값 유지 (store action 의 no-op 분기)
+    const ok = updatePatient(patient.id, {
+      alias: editAlias.trim() || undefined,
+      diagnosis: editDiagnosis.trim() || undefined,
+    });
+    if (!ok) {
+      // PHI 거부 또는 비어있음 — banner 표시
+      const failed = !isPhiSafeAlias(editAlias) ? editAlias : editDiagnosis;
+      setEditPhiWarning(phiRejectionReason(failed) ?? '입력에 PHI 가 포함되어 있습니다.');
+      return;
+    }
+    setEditOpen(false);
+  }
+
   const handleEndSession = useCallback(() => {
     if (!session) return;
     endSession(session.id);
@@ -270,6 +310,16 @@ export default function PatientDetailScreen() {
         >
           {navLabel}
         </Text>
+
+        {/* Round 154 — 환자 정보 수정 버튼 */}
+        <Pressable
+          onPress={openEditSheet}
+          accessibilityRole="button"
+          accessibilityLabel="환자 정보 수정"
+          className="p-2 active:opacity-60"
+        >
+          <Pencil size={18} color="#4B5563" strokeWidth={2.2} />
+        </Pressable>
 
         {/* Done toggle */}
         <Pressable
@@ -511,6 +561,82 @@ export default function PatientDetailScreen() {
       </KeyboardAvoidingView>
 
       <DisclaimerFooter lang={lang} />
+
+      {/* Round 154 — 환자 정보 수정 sheet */}
+      <Modal
+        visible={editOpen}
+        animationType="slide"
+        transparent
+        onRequestClose={() => setEditOpen(false)}
+      >
+        <View className="flex-1 justify-end bg-black/40">
+          <View className="bg-bg-primary dark:bg-bg-d-primary rounded-t-3xl px-5 pt-5 pb-8">
+            <View className="flex-row items-center justify-between mb-4">
+              <Text className="text-fg-primary dark:text-fg-d-primary text-lg font-extrabold">
+                환자 정보 수정
+              </Text>
+              <Pressable
+                onPress={() => setEditOpen(false)}
+                accessibilityRole="button"
+                accessibilityLabel="닫기"
+                className="p-2 active:opacity-60"
+              >
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm">닫기</Text>
+              </Pressable>
+            </View>
+
+            {editPhiWarning ? (
+              <View className="mb-3">
+                <PhiWarningBanner variant="warning" reason={editPhiWarning} onDismiss={() => setEditPhiWarning(null)} />
+              </View>
+            ) : null}
+
+            <View className="mb-3">
+              <Eyebrow>익명 라벨</Eyebrow>
+              <TextInput
+                value={editAlias}
+                onChangeText={(v) => {
+                  setEditAlias(v);
+                  setEditPhiWarning(null);
+                }}
+                placeholder="예: M/61, 흉통"
+                placeholderTextColor="#9CA3AF"
+                className="mt-1.5 bg-token-surface-elevated dark:bg-bg-d-secondary rounded-2xl border border-token-border dark:border-bg-d-tertiary px-4 py-3 text-sm text-fg-primary dark:text-fg-d-primary"
+                accessibilityLabel="환자 익명 라벨"
+              />
+            </View>
+
+            <View className="mb-5">
+              <Eyebrow>진단</Eyebrow>
+              <TextInput
+                value={editDiagnosis}
+                onChangeText={(v) => {
+                  setEditDiagnosis(v);
+                  setEditPhiWarning(null);
+                }}
+                placeholder="예: 폐렴 / 심부전"
+                placeholderTextColor="#9CA3AF"
+                className="mt-1.5 bg-token-surface-elevated dark:bg-bg-d-secondary rounded-2xl border border-token-border dark:border-bg-d-tertiary px-4 py-3 text-sm text-fg-primary dark:text-fg-d-primary"
+                accessibilityLabel="환자 진단"
+              />
+            </View>
+
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mb-4 leading-4">
+              PHI(이름·주민번호·차트번호) 입력 금지. 익명 라벨만 사용하세요.
+            </Text>
+
+            <Pressable
+              onPress={saveEdit}
+              accessibilityRole="button"
+              accessibilityLabel="환자 정보 저장"
+              className="bg-accent-500 active:bg-accent-600 rounded-2xl items-center justify-center"
+              style={{ height: 52 }}
+            >
+              <Text className="text-white font-extrabold text-base">저장</Text>
+            </Pressable>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
