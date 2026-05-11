@@ -516,12 +516,17 @@ export default function RoundsIndexScreen() {
     return patients.filter((p) => (p.displayStatus ?? 'TODO') === activeFilter);
   }, [patients, activeFilter]);
 
-  // Room numbers for Phase-0 — keyed by patient.id → stable across re-renders
+  // Room numbers for Phase-0 — keyed by patient.id → stable across re-renders.
+  //
+  // Round 153 fix: roundsStartingRoom 을 deps 배열에 추가. R152 에서 settings
+  // 추가했지만 deps 누락으로 메모이제이션이 첫 mount 의 값 (default '601') 에
+  // 고정되어 사용자가 시작 호실 바꿔도 반영 안 되는 closure stale dep 버그.
+  // 사용자 보고: "왜 계속 회진 추가하면 601호부터 시작하지?"
   const roomMap = useMemo(() => {
     const map = new Map<string, string>();
     patients.forEach((p, i) => map.set(p.id, deriveRoomNumber(i, roundsStartingRoom)));
     return map;
-  }, [patients]);
+  }, [patients, roundsStartingRoom]);
 
   // Bottom CTA: "다음 환자 N호로" / "회진 종료"
   const safeIdx        = Math.min(currentIdx, filteredPatients.length - 1);
