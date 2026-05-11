@@ -191,8 +191,25 @@ export async function fetchCard(cardId: string): Promise<CardResponse> {
   return request<CardResponse>(`/cards/${encodeURIComponent(cardId)}`);
 }
 
+/**
+ * Round 151b — 임상 카드 demo fallback.
+ *
+ * 사용자 보고: "임상 카드도 아직 아무것도 안뜨고".
+ * 원인: backend Cloud Run 미배포 → request() throw → React Query isError →
+ *       빈 화면.
+ * 해결: try API → catch → bundled JSON (mobile/src/data/cardsSeed.json,
+ *       18 KB, 8 가이드라인 + 35+ 카드) 로 fallback.
+ *
+ * Phase 1 진입 시 backend 가 응답하면 자동으로 network path 사용 — 분기 X.
+ */
 export async function fetchCards(): Promise<CardsResponse> {
-  return request<CardsResponse>('/cards');
+  try {
+    return await request<CardsResponse>('/cards');
+  } catch {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const seed = require('@/data/cardsSeed.json') as CardsResponse;
+    return seed;
+  }
 }
 
 export async function fetchInsurance(code: string): Promise<{ insurance_card: InsuranceDto }> {
@@ -235,8 +252,25 @@ export function assetAbsoluteUrl(localUrl: string): string {
   return `${base}${localUrl}`;
 }
 
+/**
+ * Round 151b — 보험 급여 demo fallback.
+ *
+ * 사용자 보고: "발견-보험 급여 탭을 들어가면 왜 사진처럼 아무것도 안뜰까".
+ * 원인: backend Cloud Run 미배포 → request() throw → React Query isError →
+ *       "불러오지 못함" 표시.
+ * 해결: try API → catch → bundled JSON (mobile/src/data/insuranceSeed.json,
+ *       75 KB, 28 보험 카드 entries) 로 fallback.
+ *
+ * 시드 데이터: content/samples/insurance-multi.json 의 카피 (sync 책임은 R155+).
+ */
 export async function fetchInsuranceList(): Promise<{ insurance_cards: InsuranceDto[] }> {
-  return request<{ insurance_cards: InsuranceDto[] }>('/insurance');
+  try {
+    return await request<{ insurance_cards: InsuranceDto[] }>('/insurance');
+  } catch {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const seed = require('@/data/insuranceSeed.json') as { insurance_cards: InsuranceDto[] };
+    return seed;
+  }
 }
 
 // ─── Round 44: PDF URL endpoint ───────────────────────────────────
