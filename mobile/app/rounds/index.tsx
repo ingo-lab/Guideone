@@ -519,10 +519,32 @@ export default function RoundsIndexScreen() {
   // Progress bar values
   const doneCount = useMemo(() => patients.filter(isPatientDone).length, [patients]);
 
+  // R159 — displayStatus priority sort.
+  //
+  // 사용자 보고: "신환 TODO 중환자 특성을 활용할 수 잇도록 설정도 해주고".
+  // 회진 모드의 환자 list 를 분류 별 우선순위로 자동 정렬:
+  //   중환자(높음) → 신환 → TODO → 퇴원(낮음)
+  // 필터 chip 사용 안 한 "전체" 보기에서 특히 가치.
+  const DISPLAY_PRIORITY: Record<string, number> = {
+    '중환자': 0,
+    '신환':   1,
+    'TODO':   2,
+    '퇴원':   3,
+  };
+
   // Filtered list for display
   const filteredPatients = useMemo(() => {
-    if (activeFilter === '전체') return patients;
-    return patients.filter((p) => (p.displayStatus ?? 'TODO') === activeFilter);
+    const source =
+      activeFilter === '전체'
+        ? patients
+        : patients.filter((p) => (p.displayStatus ?? 'TODO') === activeFilter);
+    // Priority sort — 중환자 first, 퇴원 last. 동일 priority 내에서는 추가 순서 보존.
+    return [...source].sort((a, b) => {
+      const ap = DISPLAY_PRIORITY[a.displayStatus ?? 'TODO'] ?? 2;
+      const bp = DISPLAY_PRIORITY[b.displayStatus ?? 'TODO'] ?? 2;
+      return ap - bp;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [patients, activeFilter]);
 
   // Room numbers for Phase-0 — keyed by patient.id → stable across re-renders.
