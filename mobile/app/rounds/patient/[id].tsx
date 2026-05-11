@@ -113,11 +113,12 @@ export default function PatientDetailScreen() {
   const [memoText, setMemoText] = useState('');
   const [phiWarning, setPhiWarning] = useState<string | null>(null);
   const [memoSaved, setMemoSaved] = useState(false);
-  // Round 154 → R155 — 환자 정보 수정 sheet 상태 (alias / diagnosis / displayStatus)
+  // Round 154 → R155 → R157 — 환자 정보 수정 sheet 상태
   const [editOpen, setEditOpen] = useState(false);
   const [editAlias, setEditAlias] = useState('');
   const [editDiagnosis, setEditDiagnosis] = useState('');
   const [editDisplayStatus, setEditDisplayStatus] = useState<'신환' | 'TODO' | '중환자' | '퇴원'>('TODO');
+  const [editRoom, setEditRoom] = useState(''); // R157: per-patient 호실
   const [editPhiWarning, setEditPhiWarning] = useState<string | null>(null);
 
   // Live PHI check on memo
@@ -232,6 +233,7 @@ export default function PatientDetailScreen() {
     setEditAlias(patient.alias);
     setEditDiagnosis(patient.diagnosis);
     setEditDisplayStatus(patient.displayStatus ?? 'TODO');
+    setEditRoom(patient.room ?? ''); // R157: 빈 문자열 = auto-derive
     setEditPhiWarning(null);
     setEditOpen(true);
   }
@@ -239,10 +241,12 @@ export default function PatientDetailScreen() {
   function saveEdit() {
     if (!patient) return;
     // Empty-string fields: 기존 값 유지 (store action 의 no-op 분기)
+    // R157: editRoom 은 빈 문자열을 명시적으로 전달 → store 가 undefined 로 변환 → auto-derive
     const ok = updatePatient(patient.id, {
       alias: editAlias.trim() || undefined,
       diagnosis: editDiagnosis.trim() || undefined,
       displayStatus: editDisplayStatus,
+      room: editRoom, // 빈 문자열 그대로 보내 store action 에서 undefined 처리
     });
     if (!ok) {
       // PHI 거부 또는 비어있음 — banner 표시
@@ -593,6 +597,24 @@ export default function PatientDetailScreen() {
                 <PhiWarningBanner variant="warning" reason={editPhiWarning} onDismiss={() => setEditPhiWarning(null)} />
               </View>
             ) : null}
+
+            {/* Round 157 — per-patient 호실 (비워두면 자동 할당) */}
+            <View className="mb-3">
+              <Eyebrow>호실</Eyebrow>
+              <View className="flex-row items-center mt-1.5 bg-token-surface-elevated dark:bg-bg-d-secondary rounded-2xl border border-token-border dark:border-bg-d-tertiary px-4 py-3">
+                <TextInput
+                  value={editRoom}
+                  onChangeText={(v) => setEditRoom(v.replace(/[^0-9]/g, ''))}
+                  keyboardType="number-pad"
+                  placeholder="비워두면 자동 할당"
+                  placeholderTextColor="#9CA3AF"
+                  maxLength={4}
+                  className="flex-1 text-sm text-fg-primary dark:text-fg-d-primary"
+                  accessibilityLabel="환자 호실 번호"
+                />
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm ml-2">호</Text>
+              </View>
+            </View>
 
             <View className="mb-3">
               <Eyebrow>익명 라벨</Eyebrow>
