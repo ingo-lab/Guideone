@@ -75,10 +75,15 @@ const FILTER_CHIPS: FilterChip[] = ['전체', '신환', 'TODO', '중환자', '�
 // ---------------------------------------------------------------------------
 // Phase-0 room number helper
 // TODO: remove when EMR integration supplies patient.room
+//
+// Round 152: 시작 호실을 settings 에서 읽기. 빈 값/비숫자 fallback '601'.
+// 사용자 보고: "왜 601호부터 무조건 시작하는지 이것도 설정해둘 수 있도록 해주고"
 // ---------------------------------------------------------------------------
 
-function deriveRoomNumber(index: number): string {
-  return String(601 + index);
+function deriveRoomNumber(index: number, startRoom: string = '601'): string {
+  const base = parseInt(startRoom, 10);
+  if (Number.isNaN(base)) return String(601 + index);
+  return String(base + index);
 }
 
 // ---------------------------------------------------------------------------
@@ -471,6 +476,8 @@ export default function RoundsIndexScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ sessionId?: string }>();
   const lang   = useSettingsStore((s) => s.lang);
+  // Round 152: 시작 호실 사용자 설정 (default '601'). 빈 값/비숫자는 helper 가 fallback.
+  const roundsStartingRoom = useSettingsStore((s) => s.roundsStartingRoom);
 
   const getActiveSession      = useRoundsStore((s) => s.getActiveSession);
   const getSession            = useRoundsStore((s) => s.getSession);
@@ -512,7 +519,7 @@ export default function RoundsIndexScreen() {
   // Room numbers for Phase-0 — keyed by patient.id → stable across re-renders
   const roomMap = useMemo(() => {
     const map = new Map<string, string>();
-    patients.forEach((p, i) => map.set(p.id, deriveRoomNumber(i)));
+    patients.forEach((p, i) => map.set(p.id, deriveRoomNumber(i, roundsStartingRoom)));
     return map;
   }, [patients]);
 
@@ -807,7 +814,7 @@ export default function RoundsIndexScreen() {
             renderItem={({ item, index }) => (
               <NewPatientCard
                 patient={item}
-                roomNumber={roomMap.get(item.id) ?? deriveRoomNumber(index)}
+                roomNumber={roomMap.get(item.id) ?? deriveRoomNumber(index, roundsStartingRoom)}
                 onPress={() => handlePatientPress(item, index)}
               />
             )}

@@ -81,6 +81,8 @@ export default function RoundsEndScreen() {
   const getActiveSession = useRoundsStore((s) => s.getActiveSession);
   const getPatientsForSession = useRoundsStore((s) => s.getPatientsForSession);
   const endSession = useRoundsStore((s) => s.endSession);
+  // Round 152 — 실제 undo (이전 라운드의 stub 대체)
+  const resumeSession = useRoundsStore((s) => s.resumeSession);
   // Round 116: sync state for backend end-session call
   const syncMode = useRoundsStore((s) => s.syncMode);
   const backendSessionId = useRoundsStore((s) => s.backendSessionId);
@@ -183,11 +185,24 @@ export default function RoundsEndScreen() {
     }, 3000);
   }
 
+  /**
+   * Round 152 — 실제 undo.
+   *
+   * 사용자 보고: "회진 모드 종료 등도 제대로 작동하지 않는 것 같네".
+   * R114 stub 코멘트 ("Undo not truly implemented") 를 진짜 구현으로 대체.
+   *
+   * 동작:
+   *  1. 타이머 정리 (countdown + auto-navigate)
+   *  2. resumeSession(sessionId) → status='active' + endedAt 제거 + activeSessionId 복원
+   *  3. UI 상태 reset
+   *  4. /rounds 로 navigate (active 세션 재개)
+   */
   function handleUndo() {
-    // Undo not truly implemented (session is already marked completed)
-    // In full implementation this would revert. For Phase 0: just go back.
     if (undoTimer.current) clearTimeout(undoTimer.current);
     if (countdownTimer.current) clearInterval(countdownTimer.current);
+    if (sessionId) {
+      resumeSession(sessionId);
+    }
     setUndoVisible(false);
     setConfirmed(false);
     router.replace({
