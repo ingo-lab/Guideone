@@ -63,7 +63,7 @@ const QUICK_DIAGNOSES = ['폐렴', '심부전', 'CKD', '당뇨병', 'Stroke', '�
 // F250 compliant — no action verbs
 // ---------------------------------------------------------------------------
 
-const DEMO_PATIENTS: { alias: string; diagnosis: string }[] = [
+const DEMO_PATIENTS: { alias: string; diagnosis: string; room?: string }[] = [
   { alias: '60대남 ㄱ', diagnosis: 'STEMI s/p PCI' },
   { alias: '70대여 ㄴ', diagnosis: 'AKI · 폐렴' },
   { alias: '50대남 ㄷ', diagnosis: 'CHF 악화' },
@@ -96,9 +96,11 @@ export default function RoundsStartScreen() {
   const departmentCode = (user?.department ?? null) as DepartmentCode | null;
 
   // Local state for adding patients before creating the session
-  const [pendingPatients, setPendingPatients] = useState<{ alias: string; diagnosis: string }[]>([]);
+  // R159: pendingPatients 에 room 추가 (per-patient 호실 입력)
+  const [pendingPatients, setPendingPatients] = useState<{ alias: string; diagnosis: string; room: string }[]>([]);
   const [aliasInput, setAliasInput] = useState('');
   const [diagnosisInput, setDiagnosisInput] = useState('');
+  const [roomInput, setRoomInput] = useState(''); // R159
   const [phiWarning, setPhiWarning] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
 
@@ -127,10 +129,15 @@ export default function RoundsStartScreen() {
     }
     setPendingPatients((prev) => [
       ...prev,
-      { alias, diagnosis: diagnosisInput.trim() || '진단 미설정' },
+      {
+        alias,
+        diagnosis: diagnosisInput.trim() || '진단 미설정',
+        room: roomInput.trim(), // R159: 빈 값이면 sequential auto-derive 적용
+      },
     ]);
     setAliasInput('');
     setDiagnosisInput('');
+    setRoomInput(''); // R159
     setPhiWarning(null);
     aliasRef.current?.focus();
   }
@@ -150,7 +157,7 @@ export default function RoundsStartScreen() {
     if (pendingPatients.length > 0) {
       // User manually added patients — use those
       for (const p of pendingPatients) {
-        const localId = addPatient(localSessionId, p.alias, p.diagnosis);
+        const localId = addPatient(localSessionId, p.alias, p.diagnosis, p.room);
         if (localId) {
           localPatientIds.push({ localId, alias: p.alias, diagnosis: p.diagnosis });
         }
@@ -159,7 +166,7 @@ export default function RoundsStartScreen() {
       // Demo mode with no manual patients — seed fictional patients so the
       // user sees the real design instead of a blank screen on first launch.
       for (const p of DEMO_PATIENTS) {
-        const localId = addPatient(localSessionId, p.alias, p.diagnosis);
+        const localId = addPatient(localSessionId, p.alias, p.diagnosis, p.room);
         if (localId) {
           localPatientIds.push({ localId, alias: p.alias, diagnosis: p.diagnosis });
         }
@@ -307,11 +314,32 @@ export default function RoundsStartScreen() {
                 onChangeText={setDiagnosisInput}
                 placeholder="예: 폐렴, 심부전"
                 placeholderTextColor="#9CA3AF"
-                returnKeyType="done"
-                onSubmitEditing={addPending}
+                returnKeyType="next"
                 accessibilityLabel="진단 입력"
                 className="bg-bg-primary dark:bg-bg-d-primary border border-token-border dark:border-bg-d-tertiary rounded-xl px-4 py-3 text-base text-fg-primary dark:text-fg-d-primary"
               />
+            </View>
+
+            {/* R159 — Per-patient 호실 (선택). 빈 값이면 settings 기반 sequential 자동 할당 */}
+            <View className="mb-3">
+              <Text className="text-xs text-fg-tertiary dark:text-fg-d-tertiary mb-1">
+                호실 (선택, 비우면 자동)
+              </Text>
+              <View className="flex-row items-center bg-bg-primary dark:bg-bg-d-primary border border-token-border dark:border-bg-d-tertiary rounded-xl px-4 py-3">
+                <TextInput
+                  value={roomInput}
+                  onChangeText={(v) => setRoomInput(v.replace(/[^0-9]/g, ''))}
+                  keyboardType="number-pad"
+                  placeholder="예: 712"
+                  placeholderTextColor="#9CA3AF"
+                  maxLength={4}
+                  returnKeyType="done"
+                  onSubmitEditing={addPending}
+                  accessibilityLabel="환자 호실 (선택)"
+                  className="flex-1 text-base text-fg-primary dark:text-fg-d-primary"
+                />
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm ml-2">호</Text>
+              </View>
             </View>
 
             {/* Quick diagnosis chips */}
@@ -384,9 +412,16 @@ export default function RoundsStartScreen() {
                     className="flex-row items-center px-4 py-3 border-b border-token-border dark:border-bg-d-tertiary last:border-0"
                   >
                     <View className="flex-1">
-                      <Text className="text-sm font-semibold text-fg-primary dark:text-fg-d-primary">
-                        {p.alias}
-                      </Text>
+                      <View className="flex-row items-center">
+                        {p.room ? (
+                          <Text className="text-sm font-bold text-brand-700 dark:text-brand-300 mr-2">
+                            {p.room}호
+                          </Text>
+                        ) : null}
+                        <Text className="text-sm font-semibold text-fg-primary dark:text-fg-d-primary">
+                          {p.alias}
+                        </Text>
+                      </View>
                       <Text className="text-xs text-fg-secondary dark:text-fg-d-secondary mt-0.5">
                         {p.diagnosis}
                       </Text>

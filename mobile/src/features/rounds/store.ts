@@ -131,7 +131,15 @@ interface RoundsActions {
   resumeSession: (sessionId: string) => void;
 
   /** Add a patient to a session. Returns the new patient ID. PHI guard applied. */
-  addPatient: (sessionId: string, alias: string, diagnosis: string) => string | null;
+  /**
+   * Round 159 — addPatient 가 호실 받기.
+   *
+   * Optional 4번째 인자 `room`. 빈 문자열 / undefined 면 settings.roundsStartingRoom
+   * 기반 sequential auto-derive. 숫자 string 이면 patient.room 으로 저장.
+   *
+   * 사용자 보고: "환자별 호실 설정을 각각 설정할 수 있도록 ... 기록이 남을 수 있도록"
+   */
+  addPatient: (sessionId: string, alias: string, diagnosis: string, room?: string) => string | null;
 
   /** Remove a patient from a session. */
   removePatient: (sessionId: string, patientId: string) => void;
@@ -301,7 +309,7 @@ export const useRoundsStore = create<RoundsStore>()(
       // Patient actions
       // -----------------------------------------------------------------------
 
-      addPatient(sessionId, alias, diagnosis) {
+      addPatient(sessionId, alias, diagnosis, room) {
         // PHI guard — reject if alias fails safety check
         if (!isPhiSafeAlias(alias)) {
           return null;
@@ -316,6 +324,10 @@ export const useRoundsStore = create<RoundsStore>()(
         const now = Date.now();
         const patientId = generateId();
 
+        // R159: room sanitize — digits only, 빈/비숫자 → undefined (auto-derive)
+        const roomClean = (room ?? '').trim();
+        const roomFinal = /^\d+$/.test(roomClean) ? roomClean : undefined;
+
         // Build default checklist
         const checklist: CheckListItem[] = DEFAULT_CHECKLIST_ITEMS.map((item) => ({
           ...item,
@@ -329,6 +341,7 @@ export const useRoundsStore = create<RoundsStore>()(
           diagnosis: safeDiagnosis,
           status: 'pending',
           displayStatus: 'TODO',  // default UI classification for filter chips
+          room: roomFinal, // R159
           checklist,
           notes: [],
           guidelineLookups: [],

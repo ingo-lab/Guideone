@@ -10,7 +10,7 @@ import {
   Sparkles,
 } from 'lucide-react-native';
 import { useFollowupStore } from '@/stores/followup';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -57,13 +57,30 @@ export default function NotesIndexScreen() {
   const getPendingToday = useFollowupStore((s) => s.getPendingToday);
   const getOverdue = useFollowupStore((s) => s.getOverdue);
   const followupCount = getPendingToday().length + getOverdue().length;
-  const notes = useMemo(
+
+  // R159 — caseType 필터 (전체 / 일반 메모 / 회진 기록).
+  // 사용자 보고: "메모탭과 겹치지 않도록 필터 기능 해둬서 회진 파트 기록해둘수
+  // 있도록". 회진 종료 시 자동 생성되는 caseType:'rounds' 메모를 별도 카테고리로
+  // 필터링 가능.
+  const [caseFilter, setCaseFilter] = useState<'all' | 'general' | 'rounds'>('all');
+
+  const allNotes = useMemo(
     () =>
       Object.values(byId).sort(
         (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
       ),
     [byId],
   );
+  const notes = useMemo(() => {
+    if (caseFilter === 'all') return allNotes;
+    if (caseFilter === 'rounds') return allNotes.filter((n) => n.caseType === 'rounds');
+    return allNotes.filter((n) => n.caseType !== 'rounds');
+  }, [allNotes, caseFilter]);
+  const roundsCount = useMemo(
+    () => allNotes.filter((n) => n.caseType === 'rounds').length,
+    [allNotes],
+  );
+  const generalCount = allNotes.length - roundsCount;
   const { isTablet, isWide, columns } = useResponsive();
   const { guardWrite } = useGuestGuard();
 
@@ -145,10 +162,51 @@ export default function NotesIndexScreen() {
             </Pressable>
           </View>
 
-          {/* Notes list */}
+          {/* R159 — caseType 필터 chip (전체 / 일반 / 회진 기록) */}
           <View className="mt-5 px-5">
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={{ gap: 8, paddingVertical: 2 }}
+            >
+              {(
+                [
+                  { key: 'all' as const, label: '전체', count: allNotes.length },
+                  { key: 'general' as const, label: '일반 메모', count: generalCount },
+                  { key: 'rounds' as const, label: '회진 기록', count: roundsCount },
+                ]
+              ).map((chip) => {
+                const active = caseFilter === chip.key;
+                return (
+                  <Pressable
+                    key={chip.key}
+                    onPress={() => setCaseFilter(chip.key)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${chip.label} 필터 — ${chip.count}건`}
+                    accessibilityState={{ selected: active }}
+                    className={`px-3.5 py-1.5 rounded-full border ${
+                      active
+                        ? 'bg-accent-500 border-accent-500'
+                        : 'bg-white border-bg-tertiary'
+                    }`}
+                  >
+                    <Text
+                      className={`text-2xs font-bold ${
+                        active ? 'text-white' : 'text-fg-secondary'
+                      }`}
+                    >
+                      {chip.label}{chip.count > 0 ? ` ${chip.count}` : ''}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </ScrollView>
+          </View>
+
+          {/* Notes list */}
+          <View className="mt-3 px-5">
             <View className="flex-row items-center justify-between">
-              <Eyebrow>임상 메모 {notes.length}건</Eyebrow>
+              <Eyebrow>{caseFilter === 'rounds' ? '회진 기록' : caseFilter === 'general' ? '일반 메모' : '임상 메모'} {notes.length}건</Eyebrow>
               {notes.length > 0 ? (
                 <View className="flex-row items-center" style={{ marginTop: -4 }}>
                   <Sparkles size={10} color="#7A8497" strokeWidth={2} />
