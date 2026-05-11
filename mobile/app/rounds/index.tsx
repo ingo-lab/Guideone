@@ -832,9 +832,12 @@ export default function RoundsIndexScreen() {
         )}
       </KeyboardAvoidingView>
 
-      {/* FAB — add patient (only when ≥1 patient already in list; empty state has its own CTA) */}
+      {/* FAB — add patient (only when ≥1 patient already in list; empty state has its own CTA)
+          Round 155: bottom 96 → 130 으로 raise. 이전 위치는 하단 sticky CTA
+          ("다음 환자 N호로", bottom 36 + height 68 ≈ 104) 와 겹쳐서 사용자가
+          + 버튼을 누르기 어려웠음. 사용자 보고: "+ 버튼 조금 올려주고". */}
       {!showAddPanel && patients.length > 0 ? (
-        <View style={{ position: 'absolute', bottom: 96, right: 20 }}>
+        <View style={{ position: 'absolute', bottom: 130, right: 20 }}>
           <Pressable
             onPress={() => setShowAddPanel(true)}
             accessibilityRole="button"

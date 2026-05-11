@@ -113,10 +113,11 @@ export default function PatientDetailScreen() {
   const [memoText, setMemoText] = useState('');
   const [phiWarning, setPhiWarning] = useState<string | null>(null);
   const [memoSaved, setMemoSaved] = useState(false);
-  // Round 154 — 환자 정보 수정 sheet 상태
+  // Round 154 → R155 — 환자 정보 수정 sheet 상태 (alias / diagnosis / displayStatus)
   const [editOpen, setEditOpen] = useState(false);
   const [editAlias, setEditAlias] = useState('');
   const [editDiagnosis, setEditDiagnosis] = useState('');
+  const [editDisplayStatus, setEditDisplayStatus] = useState<'신환' | 'TODO' | '중환자' | '퇴원'>('TODO');
   const [editPhiWarning, setEditPhiWarning] = useState<string | null>(null);
 
   // Live PHI check on memo
@@ -230,6 +231,7 @@ export default function PatientDetailScreen() {
     if (!patient) return;
     setEditAlias(patient.alias);
     setEditDiagnosis(patient.diagnosis);
+    setEditDisplayStatus(patient.displayStatus ?? 'TODO');
     setEditPhiWarning(null);
     setEditOpen(true);
   }
@@ -240,6 +242,7 @@ export default function PatientDetailScreen() {
     const ok = updatePatient(patient.id, {
       alias: editAlias.trim() || undefined,
       diagnosis: editDiagnosis.trim() || undefined,
+      displayStatus: editDisplayStatus,
     });
     if (!ok) {
       // PHI 거부 또는 비어있음 — banner 표시
@@ -606,7 +609,7 @@ export default function PatientDetailScreen() {
               />
             </View>
 
-            <View className="mb-5">
+            <View className="mb-3">
               <Eyebrow>진단</Eyebrow>
               <TextInput
                 value={editDiagnosis}
@@ -619,6 +622,38 @@ export default function PatientDetailScreen() {
                 className="mt-1.5 bg-token-surface-elevated dark:bg-bg-d-secondary rounded-2xl border border-token-border dark:border-bg-d-tertiary px-4 py-3 text-sm text-fg-primary dark:text-fg-d-primary"
                 accessibilityLabel="환자 진단"
               />
+            </View>
+
+            {/* Round 155 — 분류 (필터 chip 과 동일 옵션) */}
+            <View className="mb-5">
+              <Eyebrow>분류</Eyebrow>
+              <View className="flex-row flex-wrap gap-2 mt-1.5">
+                {(['신환', 'TODO', '중환자', '퇴원'] as const).map((opt) => {
+                  const active = editDisplayStatus === opt;
+                  return (
+                    <Pressable
+                      key={opt}
+                      onPress={() => setEditDisplayStatus(opt)}
+                      accessibilityRole="button"
+                      accessibilityLabel={`${opt} 으로 분류`}
+                      accessibilityState={{ selected: active }}
+                      className={`px-4 py-2 rounded-full border ${
+                        active
+                          ? 'bg-accent-500 border-accent-500'
+                          : 'bg-bg-secondary dark:bg-bg-d-secondary border-token-border dark:border-bg-d-tertiary'
+                      }`}
+                    >
+                      <Text
+                        className={`text-sm font-bold ${
+                          active ? 'text-white' : 'text-fg-secondary dark:text-fg-d-secondary'
+                        }`}
+                      >
+                        {opt}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
             </View>
 
             <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mb-4 leading-4">
