@@ -217,7 +217,7 @@ export default function FollowupsScreen() {
             >
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
-            <Text className="text-fg-primary text-base font-extrabold ml-1">다음 확인사항</Text>
+            <Text className="text-fg-primary text-base font-extrabold ml-1">Follow-up</Text>
           </View>
 
           {/* Info strip */}
@@ -229,7 +229,7 @@ export default function FollowupsScreen() {
               </Text>
             </View>
             <Text className="text-fg-secondary text-sm leading-5">
-              케이스 별칭 + 다음 확인사항 관리. 길게 눌러 빠른 완료/무시.
+              케이스 별칭 + Follow-up 관리. 길게 눌러 빠른 완료/무시.
             </Text>
           </View>
 
@@ -269,7 +269,7 @@ export default function FollowupsScreen() {
               <EmptyState
                 icon={ClipboardList}
                 title="확인사항이 없습니다"
-                body="메모 편집 화면에서 다음 확인일을 설정할 수 있습니다."
+                body="메모 편집 화면에서 Follow-up 날짜을 설정할 수 있습니다."
               />
             ) : (
               <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">

@@ -128,10 +128,10 @@ export default function NotesIndexScreen() {
               onPress={() => router.push('/notes/followups' as never)}
               className="bg-white border border-bg-tertiary rounded-2xl px-4 py-4 flex-row items-center active:bg-bg-secondary shadow-sm relative"
               accessibilityRole="button"
-              accessibilityLabel={`다음 확인사항 ${followupCount > 0 ? `— ${followupCount}건 대기 중` : ''}`}
+              accessibilityLabel={`Follow-up ${followupCount > 0 ? `— ${followupCount}건 대기 중` : ''}`}
             >
               <Bell size={16} color="#059669" strokeWidth={2.4} />
-              <Text className="text-fg-primary text-sm font-bold ml-2">다음 확인</Text>
+              <Text className="text-fg-primary text-sm font-bold ml-2">Follow-up</Text>
               {followupCount > 0 ? (
                 <View
                   className="absolute -top-1.5 -right-1.5 rounded-full w-5 h-5 items-center justify-center"
@@ -161,7 +161,7 @@ export default function NotesIndexScreen() {
               <EmptyState
                 icon={FileText}
                 title="오늘 만난 케이스를 기록해보세요"
-                body="케이스 만남 · 학습 포인트 · 다음 확인사항을 자유롭게 적으세요. PHI(이름·주민번호)는 입력 X."
+                body="케이스 만남 · 학습 포인트 · Follow-up 사항을 자유롭게 적으세요. PHI(이름·주민번호)는 입력 X."
                 ctaLabel="+ 새 메모"
                 onCta={createBlank}
                 sampleAction={{
@@ -172,7 +172,7 @@ export default function NotesIndexScreen() {
                     upsert({
                       id,
                       title: '70대 AF + STEMI · D2B 결정 흐름',
-                      body: 'CC: 흉통 2시간 / 압박감\nV/S: BP 138/82, HR 88, SpO2 97%\n\n## 학습 포인트\n1. STEMI + AF 동반 시 항응고제 전략\n2. D2B 목표 90분 내 충족 체크리스트\n\n## 다음 확인사항\n- [ ] 트로포닌 추적',
+                      body: 'CC: 흉통 2시간 / 압박감\nV/S: BP 138/82, HR 88, SpO2 97%\n\n## 학습 포인트\n1. STEMI + AF 동반 시 항응고제 전략\n2. D2B 목표 90분 내 충족 체크리스트\n\n## Follow-up\n- [ ] 트로포닌 추적',
                       links: [],
                     });
                     router.push(`/notes/${id}`);

@@ -102,7 +102,7 @@ describe('caseNotes — rounds caseType', () => {
       '## 환자별 메모\n' +
       '- 침대7 ㅎ: 체크리스트 5/5\n' +
       '- 침대3 ㄱ: 체크리스트 4/5\n\n' +
-      '## 다음 확인사항\n' +
+      '## Follow-up\n' +
       '- [ ] (회진 후 추가)';
 
     useCaseNotesStore.getState().upsert({
@@ -116,7 +116,7 @@ describe('caseNotes — rounds caseType', () => {
     const note = useCaseNotesStore.getState().byId[id];
     expect(note.body).toContain('## 회진 요약');
     expect(note.body).toContain('## 환자별 메모');
-    expect(note.body).toContain('## 다음 확인사항');
+    expect(note.body).toContain('## Follow-up');
   });
 });
 
@@ -251,7 +251,7 @@ describe('caseNotes.rounds — body PHI safety', () => {
       `- 침대7 ㅎ: 체크리스트 5/5\n` +
       `- 침대3 ㄱ: 체크리스트 4/5\n` +
       `- #폐렴 케이스: 체크리스트 3/5\n\n` +
-      `## 다음 확인사항\n` +
+      `## Follow-up\n` +
       `- [ ] (회진 후 추가)`;
 
     expect(bodyLinesPhi(body)).toBe(false);
