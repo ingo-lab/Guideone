@@ -11,6 +11,11 @@
  */
 
 import { useHospitalConfigStore } from '../stores/hospitalConfig';
+// Round 156 — Bundled demo seeds (static import → Metro bundle-time resolution).
+// 이전 R151b 의 require('@/data/...') 는 동적 path-alias 라 production 번들에서
+// 미해결 가능성 있었음 → 사용자가 여전히 "불러오지 못함" 보고. 정적 import 로 교체.
+import insuranceSeed from '../data/insuranceSeed.json';
+import cardsSeed from '../data/cardsSeed.json';
 
 const DEFAULT_API_URL = 'http://localhost:8000/api/v1';
 
@@ -192,23 +197,24 @@ export async function fetchCard(cardId: string): Promise<CardResponse> {
 }
 
 /**
- * Round 151b — 임상 카드 demo fallback.
+ * Round 151b → R156 — 임상 카드 demo fallback (static import).
  *
- * 사용자 보고: "임상 카드도 아직 아무것도 안뜨고".
- * 원인: backend Cloud Run 미배포 → request() throw → React Query isError →
- *       빈 화면.
- * 해결: try API → catch → bundled JSON (mobile/src/data/cardsSeed.json,
- *       18 KB, 8 가이드라인 + 35+ 카드) 로 fallback.
- *
- * Phase 1 진입 시 backend 가 응답하면 자동으로 network path 사용 — 분기 X.
+ * 사용자 보고: "임상 카드도 아직 아무것도 안뜨고" → "이 보험 문제는 아직도 해결이
+ *      왜 안됐지" (R156). R151b 의 require('@/...') 가 production 번들에서
+ *      미해결되어 catch 가 throw 됨 → React Query isError → 빈 화면.
+ * 수정: 정적 import (top of file) → bundle-time resolved. API 성공 + 비어있을
+ *      때도 seed 로 fallback (defensive).
  */
 export async function fetchCards(): Promise<CardsResponse> {
   try {
-    return await request<CardsResponse>('/cards');
+    const result = await request<CardsResponse>('/cards');
+    // API 성공했지만 비어 있으면 seed (backend 시드 미주입 케이스 방어)
+    if (!result.cards || result.cards.length === 0) {
+      return cardsSeed as unknown as CardsResponse;
+    }
+    return result;
   } catch {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const seed = require('@/data/cardsSeed.json') as CardsResponse;
-    return seed;
+    return cardsSeed as unknown as CardsResponse;
   }
 }
 
@@ -253,23 +259,24 @@ export function assetAbsoluteUrl(localUrl: string): string {
 }
 
 /**
- * Round 151b — 보험 급여 demo fallback.
+ * Round 151b → R156 — 보험 급여 demo fallback (static import).
  *
- * 사용자 보고: "발견-보험 급여 탭을 들어가면 왜 사진처럼 아무것도 안뜰까".
- * 원인: backend Cloud Run 미배포 → request() throw → React Query isError →
- *       "불러오지 못함" 표시.
- * 해결: try API → catch → bundled JSON (mobile/src/data/insuranceSeed.json,
- *       75 KB, 28 보험 카드 entries) 로 fallback.
- *
- * 시드 데이터: content/samples/insurance-multi.json 의 카피 (sync 책임은 R155+).
+ * 사용자 보고: "발견-보험 급여 탭을 들어가면 왜 사진처럼 아무것도 안뜰까" →
+ *      "이 보험 문제는 아직도 해결이 왜 안됐지" (R156). R151b 의
+ *      require('@/...') 가 production 번들에서 미해결되어 catch 가 throw 됨 →
+ *      React Query isError → "불러오지 못함" 표시.
+ * 수정: 정적 import (top of file) → bundle-time resolved. API 성공 + 비어있을
+ *      때도 seed 로 fallback (defensive). Phase 1 진입 시 분기 X.
  */
 export async function fetchInsuranceList(): Promise<{ insurance_cards: InsuranceDto[] }> {
   try {
-    return await request<{ insurance_cards: InsuranceDto[] }>('/insurance');
+    const result = await request<{ insurance_cards: InsuranceDto[] }>('/insurance');
+    if (!result.insurance_cards || result.insurance_cards.length === 0) {
+      return insuranceSeed as unknown as { insurance_cards: InsuranceDto[] };
+    }
+    return result;
   } catch {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const seed = require('@/data/insuranceSeed.json') as { insurance_cards: InsuranceDto[] };
-    return seed;
+    return insuranceSeed as unknown as { insurance_cards: InsuranceDto[] };
   }
 }
 
