@@ -120,6 +120,18 @@ export interface RoundsPatient {
    */
   tone?: string;
   /**
+   * Round 157 — per-patient room number (override auto-derivation).
+   *
+   * Phase-0 의 자동 호실 할당 (settings.roundsStartingRoom + index) 을 무시하고
+   * 환자별로 특정 호실 지정 가능. 예: 605호 + 712호 환자가 회진 list 에 함께
+   * 있을 때 sequential 적합 안 됨.
+   *
+   * 사용자 보고: "호실 설정이 아직 미흡하네 ... 연동이 자유롭게 이루어 질 수 있도록"
+   *
+   * 빈 문자열 / undefined: auto-derive 적용.
+   */
+  room?: string;
+  /**
    * Short task chips (max 3) shown on the patient card.
    * If absent, derived from checklist labelKo values at render time.
    */

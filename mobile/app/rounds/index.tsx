@@ -30,6 +30,7 @@ import {
   Animated,
   FlatList,
   KeyboardAvoidingView,
+  Modal,
   Platform,
   Pressable,
   ScrollView,
@@ -126,9 +127,11 @@ interface NewPatientCardProps {
   patient: RoundsPatient;
   roomNumber: string;
   onPress: () => void;
+  /** Round 157: long-press → 빠른 분류 sheet */
+  onLongPress?: () => void;
 }
 
-function NewPatientCard({ patient, roomNumber, onPress }: NewPatientCardProps) {
+function NewPatientCard({ patient, roomNumber, onPress, onLongPress }: NewPatientCardProps) {
   const scale = useRef(new Animated.Value(1)).current;
   const tone  = getTone(patient);
   const tasks = getTaskChips(patient);
@@ -149,8 +152,11 @@ function NewPatientCard({ patient, roomNumber, onPress }: NewPatientCardProps) {
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
         onPress={onPress}
+        onLongPress={onLongPress}
+        delayLongPress={500}
         accessibilityRole="button"
         accessibilityLabel={a11yLabel}
+        accessibilityHint="길게 누르면 분류 변경"
         style={{
           backgroundColor: '#fff',
           borderRadius: 14,
@@ -497,6 +503,9 @@ export default function RoundsIndexScreen() {
   const isSynced = syncMode === 'network-first' && !!backendSessionId;
 
   const [showAddPanel, setShowAddPanel]   = useState(false);
+  // R157 — long-press 시 빠른 분류 sheet (patient.id null = closed)
+  const [categorySheetPatientId, setCategorySheetPatientId] = useState<string | null>(null);
+  const updatePatient = useRoundsStore((s) => s.updatePatient);
   const [refreshKey,   setRefreshKey]     = useState(0);
   const [activeFilter, setActiveFilter]   = useState<FilterChip>('전체');
   // Index of current patient in the filtered list (for bottom CTA "next" logic)
@@ -518,13 +527,16 @@ export default function RoundsIndexScreen() {
 
   // Room numbers for Phase-0 — keyed by patient.id → stable across re-renders.
   //
-  // Round 153 fix: roundsStartingRoom 을 deps 배열에 추가. R152 에서 settings
-  // 추가했지만 deps 누락으로 메모이제이션이 첫 mount 의 값 (default '601') 에
-  // 고정되어 사용자가 시작 호실 바꿔도 반영 안 되는 closure stale dep 버그.
-  // 사용자 보고: "왜 계속 회진 추가하면 601호부터 시작하지?"
+  // Round 153: roundsStartingRoom 을 deps 배열에 추가 (closure stale dep fix).
+  // Round 157: patient.room (per-patient override) 우선. 사용자가 자기 환자에
+  //            특정 호실 지정한 경우 (예: 712호) sequential 무시. 사용자 보고:
+  //            "호실 설정이 아직 미흡하네 ... 연동이 자유롭게 이루어 질 수 있도록"
   const roomMap = useMemo(() => {
     const map = new Map<string, string>();
-    patients.forEach((p, i) => map.set(p.id, deriveRoomNumber(i, roundsStartingRoom)));
+    patients.forEach((p, i) => {
+      const room = p.room?.trim() || deriveRoomNumber(i, roundsStartingRoom);
+      map.set(p.id, room);
+    });
     return map;
   }, [patients, roundsStartingRoom]);
 
@@ -821,6 +833,7 @@ export default function RoundsIndexScreen() {
                 patient={item}
                 roomNumber={roomMap.get(item.id) ?? deriveRoomNumber(index, roundsStartingRoom)}
                 onPress={() => handlePatientPress(item, index)}
+                onLongPress={() => setCategorySheetPatientId(item.id)}
               />
             )}
             onScrollEndDrag={({ nativeEvent }) => {
@@ -903,6 +916,72 @@ export default function RoundsIndexScreen() {
           </Pressable>
         </View>
       ) : null}
+
+      {/* Round 157 — Long-press 빠른 분류 sheet (신환/TODO/중환자/퇴원) */}
+      <Modal
+        visible={categorySheetPatientId !== null}
+        animationType="slide"
+        transparent
+        onRequestClose={() => setCategorySheetPatientId(null)}
+      >
+        <Pressable
+          className="flex-1 justify-end bg-black/40"
+          onPress={() => setCategorySheetPatientId(null)}
+        >
+          <Pressable
+            // inner stops the dismiss-on-tap
+            onPress={(e) => e.stopPropagation()}
+            className="bg-bg-primary dark:bg-bg-d-primary rounded-t-3xl px-5 pt-5 pb-8"
+          >
+            <Text className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold mb-4">
+              분류 변경
+            </Text>
+            <View className="flex-row flex-wrap gap-2">
+              {(['신환', 'TODO', '중환자', '퇴원'] as const).map((opt) => {
+                const targetPatient =
+                  categorySheetPatientId !== null
+                    ? patients.find((p) => p.id === categorySheetPatientId)
+                    : undefined;
+                const active = targetPatient?.displayStatus === opt;
+                return (
+                  <Pressable
+                    key={opt}
+                    onPress={() => {
+                      if (!categorySheetPatientId) return;
+                      updatePatient(categorySheetPatientId, { displayStatus: opt });
+                      setCategorySheetPatientId(null);
+                    }}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${opt} 으로 분류`}
+                    accessibilityState={{ selected: active }}
+                    className={`px-4 py-3 rounded-full border ${
+                      active
+                        ? 'bg-accent-500 border-accent-500'
+                        : 'bg-bg-secondary dark:bg-bg-d-secondary border-token-border dark:border-bg-d-tertiary'
+                    }`}
+                  >
+                    <Text
+                      className={`text-sm font-bold ${
+                        active ? 'text-white' : 'text-fg-secondary dark:text-fg-d-secondary'
+                      }`}
+                    >
+                      {opt}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+            <Pressable
+              onPress={() => setCategorySheetPatientId(null)}
+              className="mt-5 items-center"
+              accessibilityRole="button"
+              accessibilityLabel="닫기"
+            >
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-sm">닫기</Text>
+            </Pressable>
+          </Pressable>
+        </Pressable>
+      </Modal>
 
       {/* F120 — DisclaimerFooter must be visible on all clinical screens */}
       <DisclaimerFooter lang={lang} />

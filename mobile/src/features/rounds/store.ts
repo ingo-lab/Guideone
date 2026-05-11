@@ -152,7 +152,13 @@ interface RoundsActions {
    */
   updatePatient: (
     patientId: string,
-    fields: { alias?: string; diagnosis?: string; displayStatus?: PatientDisplayStatus },
+    fields: {
+      alias?: string;
+      diagnosis?: string;
+      displayStatus?: PatientDisplayStatus;
+      /** Round 157 — per-patient room number override. 빈 문자열 → undefined 처리. */
+      room?: string;
+    },
   ) => boolean;
 
   /** Update patient status. */
@@ -372,6 +378,7 @@ export const useRoundsStore = create<RoundsStore>()(
         const aliasNew = fields.alias?.trim();
         const diagnosisNew = fields.diagnosis?.trim();
         const displayStatusNew = fields.displayStatus;
+        const roomRaw = fields.room?.trim();
         // Validate PHI for each non-empty field
         if (aliasNew && !isPhiSafeAlias(aliasNew)) return false;
         if (diagnosisNew && !isPhiSafeAlias(diagnosisNew)) return false;
@@ -385,6 +392,8 @@ export const useRoundsStore = create<RoundsStore>()(
                   alias: aliasNew ? redactPhi(aliasNew) : p.alias,
                   diagnosis: diagnosisNew ? redactPhi(diagnosisNew) : p.diagnosis,
                   displayStatus: displayStatusNew ?? p.displayStatus,
+                  // R157: 빈 문자열은 undefined 로 보내 자동 할당 복귀 가능하게
+                  room: roomRaw === undefined ? p.room : roomRaw || undefined,
                 }
               : p,
           ),
