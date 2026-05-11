@@ -44,6 +44,7 @@ import {
 } from './lifecycle';
 import type {
   CheckListItem,
+  PatientDisplayStatus,
   RoleMode,
   RoundsLookup,
   RoundsNote,
@@ -136,14 +137,23 @@ interface RoundsActions {
   removePatient: (sessionId: string, patientId: string) => void;
 
   /**
-   * Round 154 — Update patient alias / diagnosis (사용자 오타 또는 누락 수정).
+   * Round 154 → R155 — Update patient alias / diagnosis / displayStatus.
    *
-   * Both fields PHI-guarded via isPhiSafeAlias. 빈 문자열 fields 는 무시 (no-op).
+   * - alias, diagnosis: PHI-guarded via isPhiSafeAlias. 빈 문자열 fields 는 무시 (no-op).
+   * - displayStatus (R155): '신환' | 'TODO' | '중환자' | '퇴원' — 필터 chip 과 동일 분류.
+   *   PHI guard 불필요 (enum value).
+   *
    * Returns true on success, false on PHI rejection.
    *
-   * 사용자 보고: "환자 정보 잘 못 입력하거나 빠뜨린거 수정할 수 있도록 해줘야지"
+   * 사용자 보고:
+   *  - R154: "환자 정보 잘 못 입력하거나 빠뜨린거 수정할 수 있도록 해줘야지"
+   *  - R155: "이것들도 설정이 지금 안되는데 이것도 설정될 수 있도록 바꿔주고"
+   *          (필터 chip 카테고리 = displayStatus 가 변경 불가했던 문제)
    */
-  updatePatient: (patientId: string, fields: { alias?: string; diagnosis?: string }) => boolean;
+  updatePatient: (
+    patientId: string,
+    fields: { alias?: string; diagnosis?: string; displayStatus?: PatientDisplayStatus },
+  ) => boolean;
 
   /** Update patient status. */
   updatePatientStatus: (patientId: string, status: RoundsPatientStatus) => void;
@@ -361,6 +371,7 @@ export const useRoundsStore = create<RoundsStore>()(
       updatePatient(patientId, fields) {
         const aliasNew = fields.alias?.trim();
         const diagnosisNew = fields.diagnosis?.trim();
+        const displayStatusNew = fields.displayStatus;
         // Validate PHI for each non-empty field
         if (aliasNew && !isPhiSafeAlias(aliasNew)) return false;
         if (diagnosisNew && !isPhiSafeAlias(diagnosisNew)) return false;
@@ -373,6 +384,7 @@ export const useRoundsStore = create<RoundsStore>()(
                   ...p,
                   alias: aliasNew ? redactPhi(aliasNew) : p.alias,
                   diagnosis: diagnosisNew ? redactPhi(diagnosisNew) : p.diagnosis,
+                  displayStatus: displayStatusNew ?? p.displayStatus,
                 }
               : p,
           ),

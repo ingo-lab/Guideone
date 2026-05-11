@@ -20,7 +20,7 @@
 import { ChevronLeft } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
-import { Alert, Pressable, Text, View } from 'react-native';
+import { Alert, Platform, Pressable, Text, View } from 'react-native';
 
 import { Fonts } from '@/constants/theme';
 import { elapsedLabel } from '@/features/rounds/lifecycle';
@@ -87,7 +87,21 @@ export function RoundsSessionHeader({
 
   const titleLabel = `오전 회진 · ${ward}`;
 
+  /**
+   * Round 155 — 종료 버튼 web fallback.
+   *
+   * 사용자 보고: "종료 버튼도 안 먹느다".
+   * 원인: React Native Web 의 Alert.alert 는 multi-button 미지원. destructive
+   *       콜백이 영영 호출되지 않아 onEndSession() 미발화 → 종료가 안 됨.
+   * R150 의 confirmDelete / handleRemoveFollowup fix 와 동일 패턴.
+   */
   function confirmEnd() {
+    if (Platform.OS === 'web') {
+      // eslint-disable-next-line no-alert
+      const ok = typeof window !== 'undefined' && window.confirm('지금 회진을 종료하시겠습니까?');
+      if (ok) onEndSession();
+      return;
+    }
     Alert.alert(
       '회진 종료',
       '지금 회진을 종료하시겠습니까?',
