@@ -23,11 +23,28 @@ DIST="$REPO_ROOT/dist"
 echo "[build-cloudflare] repo root: $REPO_ROOT"
 echo "[build-cloudflare] output dir: $DIST"
 
+# ── 0. Force cache invalidation (R158 fix) ─────────────────────────────────
+# 문제 (R158 진단): GitHub Actions 의 같은 cache key 가 Metro/Expo 의 .expo/ +
+# node_modules/.cache/ 를 재사용해 mobile/ source 변경 일부 (특히 UI JSX 의
+# Korean string literal) 가 bundle 에 반영되지 않음.
+# 진단: deployed entry-22d76dc4...js (6.4 MB) 검색 → Korean 문자 0개 + R152
+# ("시작 호실") / R157 ("분류 변경") 라벨 누락. 그러나 Zustand store 의 backend
+# 식별자 (roundsStartingRoom, updatePatient, resumeSession, .room) 는 정상 포함.
+# 해결: 매 build 마다 cache 디렉터리 강제 삭제 + expo export --clear.
+echo "[build-cloudflare] step 0/4: clear Metro/Expo caches (R158)"
+rm -rf "$REPO_ROOT/mobile/.expo" \
+       "$REPO_ROOT/mobile/.expo-shared" \
+       "$REPO_ROOT/mobile/node_modules/.cache" \
+       "$REPO_ROOT/mobile/dist" \
+       "$REPO_ROOT/dist" 2>/dev/null || true
+
 # ── 1. mobile Expo web export ──────────────────────────────────────────────
 echo "[build-cloudflare] step 1/4: expo export (mobile)"
 cd "$REPO_ROOT/mobile"
 npm install --prefer-offline --include=dev --legacy-peer-deps
-npx expo export --platform web --output-dir "$DIST"
+# --clear: Metro bundler 의 transform cache 무효화 (R158).
+# 빌드 시간 약간 늘지만 source 변경이 반드시 반영됨.
+npx expo export --platform web --output-dir "$DIST" --clear
 
 echo "[build-cloudflare] step 2/4: patch import.meta.env"
 node "$REPO_ROOT/mobile/scripts/patch-import-meta.js" "$DIST"
