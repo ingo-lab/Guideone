@@ -370,6 +370,11 @@ export default function RootLayout() {
             name="faq"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
+          {/* Round 166a — 분과 학회 가이드 변경 feed */}
+          <Stack.Screen
+            name="discover/changes"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
           <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
           {/* Pattern B — guideline comparison */}
           <Stack.Screen

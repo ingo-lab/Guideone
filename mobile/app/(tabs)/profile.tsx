@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import {
   AlertCircle,
   Bell,
+  BellRing,
   Bookmark,
   BookmarkPlus,
   BookOpen,
@@ -573,6 +574,13 @@ export default function ProfileScreen() {
                     value="5단계 튜토리얼"
                     iconVariant="emerald"
                     onPress={handleRestartTutorial}
+                  />
+                  <SettingRow
+                    icon={BellRing}
+                    label="가이드 변경 reference"
+                    value="2024-2025 학회 개정"
+                    iconVariant="amber"
+                    onPress={() => router.push('/discover/changes' as never)}
                   />
                   <SettingRow
                     icon={HelpCircle}
