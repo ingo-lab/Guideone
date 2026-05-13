@@ -1,15 +1,16 @@
 /**
- * /study-card/[id] — 학습 카드 detail viewer (R168 Track B).
+ * /study-card/[id] — 학습 카드 detail viewer (R168 Track B / R169 SR 통합).
  *
  * Layout:
  *   Header: title + kind chip + createdAt
  *   Body:
+ *     · SR 상태 panel (stability / reviewCount / lastReviewedAt / nextReviewAt)
  *     · summary
  *     · diagnosis chip
  *     · keyDecisions (numbered list)
  *     · references (deep link cards)
  *     · specialty chip
- *   "복습" 버튼 — R168c SR 알고리즘 placeholder
+ *   "복습" 버튼 → Review Modal (4 button: Again / Hard / Good / Easy)
  *   삭제 버튼 (Trash icon)
  *   F120 DisclaimerFooter
  *
@@ -27,10 +28,16 @@ import {
   Star,
   Trash2,
 } from 'lucide-react-native';
-import { Alert, Linking, Pressable, ScrollView, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Alert, Linking, Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { studyCardKindLabel, useStudyCardsStore, type StudyCardKind } from '@/stores/studyCards';
+import {
+  studyCardKindLabel,
+  useStudyCardsStore,
+  type ReviewRating,
+  type StudyCardKind,
+} from '@/stores/studyCards';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
@@ -50,7 +57,28 @@ const KIND_STYLE: Record<StudyCardKind, KindStyle> = {
   drug: { bg: '#ECFDF5', fg: '#059669', Icon: FlaskConical },
 };
 
+// ── Review rating options ─────────────────────────────────────────────────────
+
+interface RatingMeta {
+  rating: ReviewRating;
+  label: string;
+  bg: string;
+  fg: string;
+  border: string;
+  description: string;
+}
+
+const RATING_OPTIONS: RatingMeta[] = [
+  { rating: 1, label: '다시',   bg: '#FEF2F2', fg: '#DC2626', border: '#FECACA', description: '기억 안 남' },
+  { rating: 2, label: '어려움', bg: '#FFF7ED', fg: '#EA580C', border: '#FED7AA', description: '겨우 기억' },
+  { rating: 3, label: '보통',   bg: '#F0FDF4', fg: '#16A34A', border: '#BBF7D0', description: '잘 기억' },
+  { rating: 4, label: '쉬움',   bg: '#EFF6FF', fg: '#2563EB', border: '#BFDBFE', description: '완전히 기억' },
+];
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
 function formatDate(iso: string): string {
+  if (!iso) return '';
   return new Date(iso).toLocaleDateString('ko-KR', {
     year: 'numeric',
     month: 'long',
@@ -60,15 +88,37 @@ function formatDate(iso: string): string {
   });
 }
 
+function formatNextReview(iso: string): string {
+  if (!iso) return '';
+  const now = new Date();
+  const next = new Date(iso);
+  const diffMs = next.getTime() - now.getTime();
+  const diffDays = Math.ceil(diffMs / (24 * 60 * 60 * 1000));
+
+  if (diffDays <= 0) return '오늘';
+  if (diffDays === 1) return '1일 후';
+  if (diffDays < 7) return `${diffDays}일 후`;
+  if (diffDays < 30) return `${Math.round(diffDays / 7)}주 후`;
+  return `${Math.round(diffDays / 30)}개월 후`;
+}
+
+// ── Screen ────────────────────────────────────────────────────────────────────
+
 export default function StudyCardDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const byId = useStudyCardsStore((s) => s.byId);
   const remove = useStudyCardsStore((s) => s.remove);
+  const markReviewed = useStudyCardsStore((s) => s.markReviewed);
+  const getDueCount = useStudyCardsStore((s) => s.getDueCount);
+
+  const [reviewModalVisible, setReviewModalVisible] = useState(false);
+  const [lastResult, setLastResult] = useState<{ nextReviewAt: string } | null>(null);
 
   const card = id ? byId[id] : undefined;
+  const dueCount = getDueCount();
 
-  // ── Card not found ────────────────────────────────────────────────────────
+  // ── Not found ─────────────────────────────────────────────────────────────
 
   if (!card) {
     return (
@@ -94,9 +144,9 @@ export default function StudyCardDetailScreen() {
   const style = KIND_STYLE[card.kind];
   const { Icon } = style;
   const kindLabel = studyCardKindLabel(card.kind);
+  const sr = card.srState;
 
   function handleDelete() {
-    // card is guaranteed non-null here — guarded by the !card early return above.
     const cardId = card!.id;
     Alert.alert(
       '학습 카드 삭제',
@@ -115,9 +165,12 @@ export default function StudyCardDetailScreen() {
     );
   }
 
-  function handleMarkReviewed() {
-    // R168c — SR 알고리즘 연결 예정. 현재는 placeholder.
-    Alert.alert('복습 기능', '복습 기록 기능은 다음 업데이트에서 제공됩니다.');
+  function handleRating(rating: ReviewRating) {
+    markReviewed(card!.id, rating);
+    // Read updated srState synchronously from store after mutation
+    const updated = useStudyCardsStore.getState().byId[card!.id];
+    setLastResult({ nextReviewAt: updated?.srState?.nextReviewAt ?? '' });
+    setReviewModalVisible(false);
   }
 
   function handleOpenReference(url: string) {
@@ -133,7 +186,7 @@ export default function StudyCardDetailScreen() {
           contentContainerClassName="pb-32"
           showsVerticalScrollIndicator={false}
         >
-          {/* Header row */}
+          {/* ── Header ─────────────────────────────────────────────────────── */}
           <View className="flex-row items-center px-2 pt-1 pb-3">
             <Pressable
               onPress={() => router.back()}
@@ -161,7 +214,20 @@ export default function StudyCardDetailScreen() {
             </Pressable>
           </View>
 
-          {/* Kind + date hero */}
+          {/* ── Due count banner ────────────────────────────────────────────── */}
+          {dueCount > 0 ? (
+            <View
+              className="mx-5 mb-4 rounded-2xl px-4 py-3 flex-row items-center gap-2"
+              style={{ backgroundColor: '#FFF7ED', borderWidth: 1, borderColor: '#FED7AA' }}
+            >
+              <RotateCcw size={14} color="#EA580C" strokeWidth={2.4} />
+              <Text className="text-sm font-bold" style={{ color: '#EA580C' }}>
+                오늘 복습할 카드 {dueCount}장
+              </Text>
+            </View>
+          ) : null}
+
+          {/* ── Kind + date hero ────────────────────────────────────────────── */}
           <View className="px-5 pb-4">
             <View className="flex-row items-center gap-2 mb-3">
               <View
@@ -202,13 +268,65 @@ export default function StudyCardDetailScreen() {
             </Text>
           </View>
 
-          {/* Summary */}
+          {/* ── SR state panel ──────────────────────────────────────────────── */}
+          {sr ? (
+            <View className="mx-5 mb-4 bg-bg-secondary rounded-2xl px-4 py-4">
+              <Eyebrow>복습 현황</Eyebrow>
+              <View className="flex-row flex-wrap gap-3 mt-3">
+                <View style={{ minWidth: 80 }}>
+                  <Text className="text-fg-tertiary text-2xs font-bold mb-0.5">안정도</Text>
+                  <Text className="text-fg-primary text-sm font-extrabold">
+                    {sr.stability.toFixed(1)}일
+                  </Text>
+                </View>
+                <View style={{ minWidth: 80 }}>
+                  <Text className="text-fg-tertiary text-2xs font-bold mb-0.5">복습 횟수</Text>
+                  <Text className="text-fg-primary text-sm font-extrabold">
+                    {sr.reviewCount}회
+                  </Text>
+                </View>
+                {sr.lastReviewedAt ? (
+                  <View style={{ minWidth: 120 }}>
+                    <Text className="text-fg-tertiary text-2xs font-bold mb-0.5">최근 복습</Text>
+                    <Text className="text-fg-primary text-sm font-extrabold">
+                      {formatDate(sr.lastReviewedAt)}
+                    </Text>
+                  </View>
+                ) : null}
+                {sr.nextReviewAt ? (
+                  <View style={{ minWidth: 120 }}>
+                    <Text className="text-fg-tertiary text-2xs font-bold mb-0.5">다음 복습</Text>
+                    <Text className="text-sm font-extrabold" style={{ color: '#0F7575' }}>
+                      {formatNextReview(sr.nextReviewAt)}
+                    </Text>
+                  </View>
+                ) : null}
+              </View>
+            </View>
+          ) : null}
+
+          {/* ── Last rating feedback ─────────────────────────────────────────── */}
+          {lastResult ? (
+            <View
+              className="mx-5 mb-4 rounded-2xl px-4 py-3"
+              style={{ backgroundColor: '#F0FDF4', borderWidth: 1, borderColor: '#BBF7D0' }}
+            >
+              <Text className="text-sm font-bold" style={{ color: '#16A34A' }}>
+                복습 완료 — 다음 복습{' '}
+                <Text className="font-extrabold">
+                  {formatNextReview(lastResult.nextReviewAt)}
+                </Text>
+              </Text>
+            </View>
+          ) : null}
+
+          {/* ── Summary ─────────────────────────────────────────────────────── */}
           <View className="mx-5 mb-4 bg-bg-secondary rounded-2xl px-4 py-4">
             <Eyebrow>요약</Eyebrow>
             <Text className="text-fg-primary text-sm leading-6 mt-1">{card.summary}</Text>
           </View>
 
-          {/* Diagnosis chip */}
+          {/* ── Diagnosis chip ───────────────────────────────────────────────── */}
           {card.diagnosis ? (
             <View className="mx-5 mb-4">
               <Eyebrow>진단</Eyebrow>
@@ -222,7 +340,7 @@ export default function StudyCardDetailScreen() {
             </View>
           ) : null}
 
-          {/* Key decisions numbered list */}
+          {/* ── Key decisions ────────────────────────────────────────────────── */}
           {card.keyDecisions && card.keyDecisions.length > 0 ? (
             <View className="mx-5 mb-4">
               <Eyebrow>핵심 결정 포인트</Eyebrow>
@@ -246,9 +364,7 @@ export default function StudyCardDetailScreen() {
                         marginTop: 1,
                       }}
                     >
-                      <Text
-                        style={{ fontSize: 11, fontWeight: '700', color: style.fg }}
-                      >
+                      <Text style={{ fontSize: 11, fontWeight: '700', color: style.fg }}>
                         {i + 1}
                       </Text>
                     </View>
@@ -261,7 +377,7 @@ export default function StudyCardDetailScreen() {
             </View>
           ) : null}
 
-          {/* References deep link cards */}
+          {/* ── References ──────────────────────────────────────────────────── */}
           {card.references && card.references.length > 0 ? (
             <View className="mx-5 mb-4">
               <Eyebrow>참고 자료</Eyebrow>
@@ -287,7 +403,7 @@ export default function StudyCardDetailScreen() {
             </View>
           ) : null}
 
-          {/* Specialty chip */}
+          {/* ── Specialty chip ───────────────────────────────────────────────── */}
           {card.specialty ? (
             <View className="mx-5 mb-6">
               <Eyebrow>분과</Eyebrow>
@@ -299,20 +415,20 @@ export default function StudyCardDetailScreen() {
             </View>
           ) : null}
 
-          {/* 복습 CTA — R168c placeholder */}
+          {/* ── 복습 CTA ─────────────────────────────────────────────────────── */}
           <View className="mx-5 mb-4">
             <Pressable
-              onPress={handleMarkReviewed}
+              onPress={() => setReviewModalVisible(true)}
               accessibilityRole="button"
-              accessibilityLabel="복습"
+              accessibilityLabel="복습 평가 시작"
               className="bg-accent-500 rounded-2xl px-4 py-4 flex-row items-center justify-center gap-2 active:opacity-90 shadow-sm"
             >
               <RotateCcw size={16} color="#FFFFFF" strokeWidth={2.4} />
               <Text className="text-white text-sm font-extrabold">복습</Text>
             </Pressable>
-            {card.lastReviewedAt ? (
+            {sr && sr.reviewCount > 0 && sr.nextReviewAt ? (
               <Text className="text-fg-tertiary text-2xs text-center mt-2">
-                마지막 복습: {formatDate(card.lastReviewedAt)}
+                다음 복습 예정: {formatNextReview(sr.nextReviewAt)}
               </Text>
             ) : null}
           </View>
@@ -320,6 +436,107 @@ export default function StudyCardDetailScreen() {
       </SafeAreaView>
 
       <DisclaimerFooter lang="ko" />
+
+      {/* ── Review Modal ──────────────────────────────────────────────────────── */}
+      <Modal
+        visible={reviewModalVisible}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setReviewModalVisible(false)}
+        accessibilityViewIsModal
+      >
+        <Pressable
+          style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.4)' }}
+          onPress={() => setReviewModalVisible(false)}
+          accessibilityLabel="복습 모달 닫기"
+        >
+          <View
+            style={{
+              position: 'absolute',
+              bottom: 0,
+              left: 0,
+              right: 0,
+              backgroundColor: '#FFFFFF',
+              borderTopLeftRadius: 24,
+              borderTopRightRadius: 24,
+              paddingHorizontal: 20,
+              paddingTop: 24,
+              paddingBottom: 40,
+            }}
+          >
+            {/* Handle */}
+            <View
+              style={{
+                width: 40,
+                height: 4,
+                borderRadius: 2,
+                backgroundColor: '#E5E8EC',
+                alignSelf: 'center',
+                marginBottom: 20,
+              }}
+            />
+
+            <Eyebrow color="#0F7575">복습 자가 평가</Eyebrow>
+            <Text
+              style={{
+                fontSize: 18,
+                fontWeight: '800',
+                color: '#191F28',
+                marginTop: 4,
+                marginBottom: 16,
+              }}
+            >
+              이 카드를 얼마나 잘 기억했나요?
+            </Text>
+
+            <View style={{ gap: 10 }}>
+              {RATING_OPTIONS.map((opt) => (
+                <Pressable
+                  key={opt.rating}
+                  onPress={() => handleRating(opt.rating)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${opt.label} — ${opt.description}`}
+                  style={({ pressed }) => ({
+                    backgroundColor: opt.bg,
+                    borderWidth: 1.5,
+                    borderColor: opt.border,
+                    borderRadius: 16,
+                    paddingHorizontal: 16,
+                    paddingVertical: 14,
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    opacity: pressed ? 0.85 : 1,
+                  })}
+                >
+                  <View>
+                    <Text style={{ fontSize: 15, fontWeight: '800', color: opt.fg }}>
+                      {opt.label}
+                    </Text>
+                    <Text style={{ fontSize: 12, color: opt.fg, opacity: 0.75, marginTop: 1 }}>
+                      {opt.description}
+                    </Text>
+                  </View>
+                  <View
+                    style={{
+                      width: 28,
+                      height: 28,
+                      borderRadius: 14,
+                      backgroundColor: opt.fg,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <Text style={{ color: '#FFFFFF', fontSize: 13, fontWeight: '800' }}>
+                      {opt.rating}
+                    </Text>
+                  </View>
+                </Pressable>
+              ))}
+            </View>
+          </View>
+        </Pressable>
+      </Modal>
     </View>
   );
 }

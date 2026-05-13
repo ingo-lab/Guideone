@@ -22,7 +22,17 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { secureStorage } from '@/lib/secureStorage';
+import {
+  applyReview,
+  initialSrState,
+  isDueToday,
+  sortByDue,
+  type ReviewRating,
+  type SrState,
+} from '@/lib/srAlgorithm';
 import type { RoundsPatient, RoundsSession } from '@/features/rounds/types';
+
+export type { ReviewRating, SrState };
 
 // ---------------------------------------------------------------------------
 // F250 — action verb redaction
@@ -148,8 +158,15 @@ export interface StudyCard {
   references?: StudyCardReference[];
   /** ISO datetime */
   createdAt: string;
-  /** R168b/R168c — SR 통합 예정 */
+  /**
+   * FSRS-4.5 spaced-repetition state.
+   * Set on creation; updated by markReviewed().
+   * Optional for backward-compat with cards created before R169.
+   */
+  srState?: SrState;
+  /** @deprecated R168 legacy field — use srState.lastReviewedAt instead */
   lastReviewedAt?: string;
+  /** @deprecated R168 legacy field — use srState.reviewCount instead */
   reviewCount?: number;
 }
 
@@ -182,6 +199,21 @@ interface StudyCardsState {
 
   /** kind 별 필터 (생성 역순) */
   filterByKind: (kind: StudyCardKind) => StudyCard[];
+
+  /**
+   * FSRS 복습 결과 적용.
+   * applyReview() 호출 → 새 srState 저장 → lastReviewedAt 동기화.
+   */
+  markReviewed: (cardId: string, rating: ReviewRating) => void;
+
+  /**
+   * 오늘 복습 대상 카드 목록 (nextReviewAt <= 오늘 끝).
+   * sortByDue 순서: 오늘 due 먼저, 가장 오래된 순.
+   */
+  getDueCards: (now?: Date) => StudyCard[];
+
+  /** 오늘 복습 대상 카드 수. */
+  getDueCount: (now?: Date) => number;
 }
 
 // ---------------------------------------------------------------------------
@@ -282,6 +314,7 @@ export const useStudyCardsStore = create<StudyCardsState>()(
           keyDecisions: keyDecisions.length > 0 ? keyDecisions : undefined,
           references: references.length > 0 ? references : undefined,
           createdAt: new Date().toISOString(),
+          srState: initialSrState(),
         };
 
         set((s) => ({ byId: { ...s.byId, [id]: card } }));
@@ -297,6 +330,7 @@ export const useStudyCardsStore = create<StudyCardsState>()(
           title: redactActionVerbs(cardData.title),
           summary: redactActionVerbs(cardData.summary),
           createdAt: new Date().toISOString(),
+          srState: cardData.srState ?? initialSrState(),
         };
 
         set((s) => ({ byId: { ...s.byId, [id]: card } }));
@@ -322,6 +356,39 @@ export const useStudyCardsStore = create<StudyCardsState>()(
           .sort(
             (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
           ),
+
+      markReviewed: (cardId, rating) => {
+        const card = get().byId[cardId];
+        if (!card) return;
+
+        const currentSr = card.srState ?? initialSrState();
+        const newSr = applyReview(currentSr, rating);
+
+        set((s) => ({
+          byId: {
+            ...s.byId,
+            [cardId]: {
+              ...card,
+              srState: newSr,
+              // Keep legacy field in sync for backward-compat display
+              lastReviewedAt: newSr.lastReviewedAt,
+              reviewCount: newSr.reviewCount,
+            },
+          },
+        }));
+      },
+
+      getDueCards: (now) => {
+        const cards = Object.values(get().byId);
+        const due = cards.filter((c) => isDueToday(c.srState ?? initialSrState(), now));
+        return sortByDue(due) as StudyCard[];
+      },
+
+      getDueCount: (now) => {
+        return Object.values(get().byId).filter(
+          (c) => isDueToday(c.srState ?? initialSrState(), now),
+        ).length;
+      },
     }),
     {
       name: 'go.study.cards',
