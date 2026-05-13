@@ -140,6 +140,15 @@ export interface RoundsPatient {
    */
   room?: string;
   /**
+   * Round 167 — 환자 체중 (kg) + 신기능 (eGFR).
+   * 약물 dose calculator (R165 score panel 와 결합) 에 사용.
+   * Phase-0: 의사가 직접 입력. Phase 1: EMR sync.
+   * F250: 정보 출력만, 권고 X.
+   * 유효 범위: weightKg 0.1–300, eGFR 0–200 ml/min/1.73㎡.
+   */
+  weightKg?: number;
+  eGFR?: number;
+  /**
    * Short task chips (max 3) shown on the patient card.
    * If absent, derived from checklist labelKo values at render time.
    */
