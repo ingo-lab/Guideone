@@ -38,6 +38,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { getAnthropicKey, maskKey } from '@/lib/anthropicKey';
 
+import { GUIDELINE_CHANGES } from '@/data/guidelineChanges';
 import { GUIDELINE_UPDATES } from '@/data/guidelineUpdates';
 import { t } from '@/i18n/strings';
 import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
@@ -45,6 +46,7 @@ import { canAccessProtocols } from '@/lib/queries/useHospitalProtocols';
 import { useResponsive } from '@/lib/useResponsive';
 import { useAuthStore } from '@/stores/auth';
 import { useBookmarksStore } from '@/stores/bookmarks';
+import { useGuidelineChangesReadStore } from '@/stores/guidelineChangesRead';
 import { useHospitalConfigStore } from '@/stores/hospitalConfig';
 import { useHospitalProtocolsStore } from '@/stores/hospitalProtocols';
 import { useNotificationsStore } from '@/stores/notifications';
@@ -97,10 +99,12 @@ interface SettingRowProps {
   isLast?: boolean;
   /** When set, renders a 32×32 rounded-xl colored square instead of the plain circle */
   iconVariant?: keyof typeof ICON_BG;
+  /** When > 0, renders a red dot badge with the count to the right of the label */
+  badge?: number;
   onPress?: () => void;
 }
 
-function SettingRow({ icon: Icon, label, value, chevron = true, destructive = false, isLast = false, iconVariant, onPress }: SettingRowProps) {
+function SettingRow({ icon: Icon, label, value, chevron = true, destructive = false, isLast = false, iconVariant, badge, onPress }: SettingRowProps) {
   const iconColors = iconVariant ? ICON_BG[iconVariant] : null;
   return (
     <Pressable
@@ -131,6 +135,25 @@ function SettingRow({ icon: Icon, label, value, chevron = true, destructive = fa
       <Text className={`text-base font-semibold flex-1 ${destructive ? 'text-danger' : 'text-fg-primary dark:text-fg-d-primary'}`}>
         {label}
       </Text>
+      {badge != null && badge > 0 ? (
+        <View
+          style={{
+            backgroundColor: '#DC2626',
+            borderRadius: 10,
+            minWidth: 20,
+            height: 20,
+            alignItems: 'center',
+            justifyContent: 'center',
+            paddingHorizontal: 5,
+            marginRight: 6,
+          }}
+          accessibilityLabel={`변경 ${badge}건`}
+        >
+          <Text style={{ color: '#FFFFFF', fontSize: 11, fontWeight: '700', lineHeight: 14 }}>
+            {badge > 99 ? '99+' : String(badge)}
+          </Text>
+        </View>
+      ) : null}
       {value ? (
         <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-sm mr-1">{value}</Text>
       ) : null}
@@ -168,6 +191,9 @@ export default function ProfileScreen() {
   const recentCount = useRecentSearchesStore((s) => s.queries.length);
   const notifCount = useNotificationsStore((s) => Object.keys(s.subscriptions).length);
   const unreadUpdates = useNotificationsStore((s) => s.unreadCount(GUIDELINE_UPDATES));
+  const guidelineChangesUnread = useGuidelineChangesReadStore((s) =>
+    s.getUnreadCount(GUIDELINE_CHANGES, user?.segment),
+  );
   const { isTablet, isWide } = useResponsive();
   const isTwoCol = isTablet || isWide;
 
@@ -580,6 +606,7 @@ export default function ProfileScreen() {
                     label="가이드 변경 reference"
                     value="2024-2025 학회 개정"
                     iconVariant="amber"
+                    badge={guidelineChangesUnread}
                     onPress={() => router.push('/discover/changes' as never)}
                   />
                   <SettingRow
