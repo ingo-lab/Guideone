@@ -56,6 +56,8 @@ import { RoundsEntryButton } from '@/ui/atoms/RoundsEntryButton';
 import { RoundsModeBadge } from '@/ui/atoms/RoundsModeBadge';
 import { useRoundsStore } from '@/features/rounds/store';
 import { elapsedMinutes } from '@/features/rounds/lifecycle';
+import { getRoleFeatureGate } from '@/data/roleFeatureGates';
+import { SegmentBanner } from '@/ui/molecules/SegmentBanner';
 
 /**
  * Round 116 — Map quick-action emoji → Lucide icon + color variant.
@@ -213,6 +215,10 @@ export default function HomeScreen() {
   const showRounds = segment ? isFeatureEnabled(segment, 'rounds') : isDemoMode;
   const showFollowup = segment ? isFeatureEnabled(segment, 'followupTracker') : false;
 
+  // R171 — segment-specific dashboard banner
+  const segmentGate = segment ? getRoleFeatureGate(segment) : null;
+  const dashboardBanner = segmentGate?.dashboardBanner ?? null;
+
   // Specialty-pinned scores — shown in "내 분과에 맞춤" section
   const specialtyMode = specialty ? getSpecialtyMode(specialty) : undefined;
   const pinnedScores = specialtyMode?.pinnedScores.slice(0, 3) ?? [];
@@ -324,6 +330,17 @@ export default function HomeScreen() {
             BigPrimaryCTA removed — design system mandates ONE hero CTA per
             screen. Two stacked greens was breaking the "one decision" rule.
           */}
+
+          {/* R171 — Segment dashboard banner (shown when authenticated) */}
+          {dashboardBanner && segment ? (
+            <View className="mt-4 mx-5">
+              <SegmentBanner
+                titleKo={dashboardBanner.titleKo}
+                subtitleKo={dashboardBanner.subtitleKo}
+                segment={segment}
+              />
+            </View>
+          ) : null}
 
           {/* Search trigger — Link wrapper for web compat */}
           <View className="mt-4">

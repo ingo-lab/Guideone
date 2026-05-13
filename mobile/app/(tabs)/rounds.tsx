@@ -35,9 +35,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { elapsedLabel } from '@/features/rounds/lifecycle';
 import type { RoundsSession } from '@/features/rounds/types';
 import { useRoundsStore } from '@/features/rounds/store';
+import { getRoleFeatureGate } from '@/data/roleFeatureGates';
+import { useAuthStore } from '@/stores/auth';
 import { useStudyCardsStore } from '@/stores/studyCards';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
+import { SegmentBanner } from '@/ui/molecules/SegmentBanner';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -195,6 +198,16 @@ function HistoryRow({ session, patientCount, onPress }: HistoryRowProps) {
 export default function RoundsDashboardScreen() {
   const router = useRouter();
 
+  // Segment-aware feature gate (R171)
+  const segment = useAuthStore((s) => s.user?.segment);
+  const gate = segment ? getRoleFeatureGate(segment) : null;
+  const roundsLayout = gate?.roundsLayout ?? [
+    'active-session',
+    'start-cta',
+    'study-cards',
+    'recent-history',
+  ] as const;
+
   // Rounds store selectors
   const activeSessionId = useRoundsStore((s) => s.activeSessionId);
   const sessions = useRoundsStore((s) => s.sessions);
@@ -273,81 +286,107 @@ export default function RoundsDashboardScreen() {
           </Text>
         </View>
 
-        {/* Active session card OR start CTA */}
-        {activeSession ? (
-          <ActiveSessionCard
-            session={activeSession}
-            patientCount={activePatients.length}
-            checklistProgress={checklistProgress}
-            onPress={handleContinueSession}
-          />
-        ) : (
-          <StartCTA onPress={handleStartSession} />
-        )}
-
-        {/* Study cards quick link — only shown when there are due cards */}
-        {dueCount > 0 && (
-          <Pressable
-            onPress={handleStudyCards}
-            accessibilityRole="button"
-            accessibilityLabel={`오늘 복습할 학습 카드 ${dueCount}장`}
-            className="flex-row items-center justify-between bg-bg-secondary dark:bg-bg-d-secondary rounded-xl px-4 py-3.5 mb-6"
-          >
-            <View>
-              <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mb-0.5">
-                학습 카드
-              </Text>
-              <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-semibold">
-                오늘 복습할 카드 {dueCount}장
-              </Text>
-            </View>
-            <Text className="text-accent-500 dark:text-accent-400 text-xs font-semibold">
-              {'복습하기 ›'}
-            </Text>
-          </Pressable>
-        )}
-
-        {/* Recent history section */}
-        <View className="mb-4">
-          <View className="flex-row items-center justify-between mb-3">
-            <Eyebrow>최근 회진</Eyebrow>
-            {recentSessions.length > 0 && (
-              <Pressable
-                onPress={handleViewHistory}
-                accessibilityRole="button"
-                accessibilityLabel="전체 회진 내역"
-              >
-                <Text className="text-accent-500 dark:text-accent-400 text-xs font-semibold">
-                  전체 보기
-                </Text>
-              </Pressable>
-            )}
+        {/* R171 — Segment banner */}
+        {gate && segment ? (
+          <View className="mb-4">
+            <SegmentBanner
+              titleKo={gate.dashboardBanner.titleKo}
+              subtitleKo={gate.dashboardBanner.subtitleKo}
+              segment={segment}
+            />
           </View>
+        ) : null}
 
-          {recentSessions.length > 0 ? (
-            recentSessions.map((session) => (
-              <HistoryRow
-                key={session.id}
-                session={session}
-                patientCount={getPatientsForSession(session.id).length}
-                onPress={handleViewHistory}
-              />
-            ))
-          ) : (
-            <View
-              className="items-center py-10"
-              accessibilityLabel="아직 완료된 회진 기록이 없습니다"
-            >
-              <ClipboardList size={32} color="#8B95A1" />
-              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-sm mt-3 text-center">
-                아직 완료된 회진 기록이 없습니다
-              </Text>
-              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-1 text-center">
-                회진을 마치면 기록이 쌓입니다
-              </Text>
-            </View>
-          )}
-        </View>
+        {/* R171 — Dynamic widget order driven by roundsLayout */}
+        {(roundsLayout as readonly string[]).map((widget) => {
+          switch (widget) {
+            case 'active-session':
+              return activeSession ? (
+                <ActiveSessionCard
+                  key="active-session"
+                  session={activeSession}
+                  patientCount={activePatients.length}
+                  checklistProgress={checklistProgress}
+                  onPress={handleContinueSession}
+                />
+              ) : null;
+
+            case 'start-cta':
+              return !activeSession ? (
+                <StartCTA key="start-cta" onPress={handleStartSession} />
+              ) : null;
+
+            case 'study-cards':
+              return dueCount > 0 ? (
+                <Pressable
+                  key="study-cards"
+                  onPress={handleStudyCards}
+                  accessibilityRole="button"
+                  accessibilityLabel={`오늘 복습할 학습 카드 ${dueCount}장`}
+                  className="flex-row items-center justify-between bg-bg-secondary dark:bg-bg-d-secondary rounded-xl px-4 py-3.5 mb-6"
+                >
+                  <View>
+                    <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mb-0.5">
+                      학습 카드
+                    </Text>
+                    <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-semibold">
+                      오늘 복습할 카드 {dueCount}장
+                    </Text>
+                  </View>
+                  <Text className="text-accent-500 dark:text-accent-400 text-xs font-semibold">
+                    {'복습하기 ›'}
+                  </Text>
+                </Pressable>
+              ) : null;
+
+            case 'recent-history':
+              return (
+                <View key="recent-history" className="mb-4">
+                  <View className="flex-row items-center justify-between mb-3">
+                    <Eyebrow>최근 회진</Eyebrow>
+                    {recentSessions.length > 0 && (
+                      <Pressable
+                        onPress={handleViewHistory}
+                        accessibilityRole="button"
+                        accessibilityLabel="전체 회진 내역"
+                      >
+                        <Text className="text-accent-500 dark:text-accent-400 text-xs font-semibold">
+                          전체 보기
+                        </Text>
+                      </Pressable>
+                    )}
+                  </View>
+
+                  {recentSessions.length > 0 ? (
+                    recentSessions.map((session) => (
+                      <HistoryRow
+                        key={session.id}
+                        session={session}
+                        patientCount={getPatientsForSession(session.id).length}
+                        onPress={handleViewHistory}
+                      />
+                    ))
+                  ) : (
+                    <View
+                      className="items-center py-10"
+                      accessibilityLabel="아직 완료된 회진 기록이 없습니다"
+                    >
+                      <ClipboardList size={32} color="#8B95A1" />
+                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-sm mt-3 text-center">
+                        아직 완료된 회진 기록이 없습니다
+                      </Text>
+                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-1 text-center">
+                        회진을 마치면 기록이 쌓입니다
+                      </Text>
+                    </View>
+                  )}
+                </View>
+              );
+
+            default:
+              return null;
+          }
+        })}
       </ScrollView>
 
       <DisclaimerFooter lang="ko" />

@@ -10,13 +10,15 @@ import {
   Sparkles,
 } from 'lucide-react-native';
 import { useFollowupStore } from '@/stores/followup';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { getRoleFeatureGate } from '@/data/roleFeatureGates';
 import { useGuestGuard } from '@/lib/useGuestGuard';
 import { useResponsive } from '@/lib/useResponsive';
 import { newCaseNoteId, useCaseNotesStore, type CaseNote } from '@/stores/caseNotes';
+import { useAuthStore } from '@/stores/auth';
 import { useStudyCardsStore } from '@/stores/studyCards';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { EmptyState } from '@/ui/atoms/EmptyState';
@@ -60,9 +62,31 @@ export default function NotesIndexScreen() {
   const getOverdue = useFollowupStore((s) => s.getOverdue);
   const followupCount = getPendingToday().length + getOverdue().length;
 
+  // R171 — resolve segment-default filter; user override is tracked locally.
+  const segment = useAuthStore((s) => s.user?.segment);
+  const segmentDefaultFilter = segment
+    ? getRoleFeatureGate(segment).notesDefaultFilter
+    : 'all';
+
   // R159 — caseType 필터 (전체 / 일반 메모 / 회진 기록).
   // R168 — 학습 카드 chip 추가: 회진 종료 시 자동 생성되는 StudyCard 목록.
+  // R171 — initialized to segment default; user changes persist for session.
   const [caseFilter, setCaseFilter] = useState<'all' | 'general' | 'rounds' | 'study'>('all');
+  const [hasUserOverride, setHasUserOverride] = useState(false);
+
+  // R171 — apply segment default on mount (once only, not if user has changed it).
+  useEffect(() => {
+    if (!hasUserOverride) {
+      setCaseFilter(segmentDefaultFilter);
+    }
+    // Intentionally runs only on mount — segment default is a one-time init.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function handleFilterChange(next: 'all' | 'general' | 'rounds' | 'study') {
+    setHasUserOverride(true);
+    setCaseFilter(next);
+  }
 
   // R168 — studyCards store; R169 — due count + due-first sort
   const studyCardsById = useStudyCardsStore((s) => s.byId);
@@ -205,7 +229,7 @@ export default function NotesIndexScreen() {
                 return (
                   <Pressable
                     key={chip.key}
-                    onPress={() => setCaseFilter(chip.key)}
+                    onPress={() => handleFilterChange(chip.key)}
                     accessibilityRole="button"
                     accessibilityLabel={`${chip.label} 필터 — ${chip.count}건${isStudyChip && dueCount > 0 ? ` (오늘 복습 ${dueCount}장)` : ''}`}
                     accessibilityState={{ selected: active }}
