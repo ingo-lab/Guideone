@@ -53,6 +53,8 @@ import { RoundsCheckList } from '@/ui/molecules/RoundsCheckList';
 import { PhraseChips } from '@/ui/molecules/PhraseChips';
 import { DosePanel } from '@/ui/molecules/DosePanel';
 import { ScorePanel } from '@/ui/molecules/ScorePanel';
+import { SymptomGuidelineCard } from '@/ui/molecules/SymptomGuidelineCard';
+import { matchSymptom } from '@/lib/symptomMatcher';
 import { VoiceMemo } from '@/ui/molecules/VoiceMemo';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { PhiWarningBanner } from '@/ui/organisms/PhiWarningBanner';
@@ -137,6 +139,13 @@ export default function PatientDetailScreen() {
   const [scorePanelOpen, setScorePanelOpen] = useState(false);
   // Round 167 Track C: 약물 dose 참고 panel
   const [dosePanelOpen, setDosePanelOpen] = useState(false);
+  // Round 170: 증상/진단 → 가이드라인 자동 매칭
+  const [symptomGuideOpen, setSymptomGuideOpen] = useState(false);
+  const symptomMatches = useMemo(
+    () => (patient ? matchSymptom(patient.diagnosis) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [patient?.diagnosis],
+  );
 
   // Live PHI check on memo
   function handleMemoChange(text: string) {
@@ -606,6 +615,83 @@ export default function PatientDetailScreen() {
               onSearchPress={() => router.push('/search')}
             />
           </View>
+
+          {/* Divider */}
+          <View className="h-px bg-token-border dark:bg-bg-d-tertiary" />
+
+          {/* Round 170 — 증상 가이드라인 자동 매칭 */}
+          {symptomMatches.length > 0 ? (
+            <View className="py-2">
+              <Pressable
+                onPress={() => setSymptomGuideOpen((v) => !v)}
+                accessibilityRole="button"
+                accessibilityLabel={
+                  symptomGuideOpen
+                    ? '관련 가이드라인 닫기'
+                    : `관련 가이드라인 ${symptomMatches.length}건 — 놓치기 쉬운 항목 포함`
+                }
+                accessibilityState={{ expanded: symptomGuideOpen }}
+                className="mx-4 flex-row items-center justify-between bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 active:opacity-70"
+              >
+                <View className="flex-row items-center gap-2">
+                  <Text
+                    style={{
+                      fontFamily: Fonts.displayExtraBold,
+                      fontSize: 16,
+                    }}
+                  >
+                    🗂
+                  </Text>
+                  <View>
+                    <Text
+                      style={{
+                        fontFamily: Fonts.sansSemiBold,
+                        fontSize: 14,
+                        color: '#92400E',
+                      }}
+                    >
+                      관련 가이드라인 참고
+                    </Text>
+                    <Text
+                      style={{
+                        fontFamily: Fonts.sansRegular,
+                        fontSize: 11,
+                        color: '#B45309',
+                        marginTop: 1,
+                      }}
+                    >
+                      {symptomMatches[0].symptomKo} 등 {symptomMatches.length}건 — 확인 항목 포함
+                    </Text>
+                  </View>
+                </View>
+                <Text
+                  style={{
+                    fontFamily: Fonts.sansSemiBold,
+                    fontSize: 13,
+                    color: '#92400E',
+                  }}
+                >
+                  {symptomGuideOpen ? '닫기' : '보기'}
+                </Text>
+              </Pressable>
+
+              {symptomGuideOpen ? (
+                <View className="mt-2">
+                  {symptomMatches.map((entry) => (
+                    <SymptomGuidelineCard
+                      key={entry.id}
+                      symptom={entry}
+                      onScorePress={(scoreId) => {
+                        setScorePanelOption(scoreId);
+                        setScorePanelOpen(true);
+                      }}
+                      onGuidelinePress={() => router.push('/search')}
+                    />
+                  ))}
+                </View>
+              ) : null}
+            </View>
+          ) : null}
 
           {/* Divider */}
           <View className="h-px bg-token-border dark:bg-bg-d-tertiary" />
