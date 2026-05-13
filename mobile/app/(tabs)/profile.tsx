@@ -16,6 +16,7 @@ import {
   HeartPulse,
   HelpCircle,
   KeyRound,
+  LayoutGrid,
   Lock,
   LogIn,
   LogOut,
@@ -44,6 +45,7 @@ import { t } from '@/i18n/strings';
 import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { canAccessProtocols } from '@/lib/queries/useHospitalProtocols';
 import { useResponsive } from '@/lib/useResponsive';
+import { getRoleFeatureGate } from '@/data/roleFeatureGates';
 import { useAuthStore } from '@/stores/auth';
 import { useBookmarksStore } from '@/stores/bookmarks';
 import { useGuidelineChangesReadStore } from '@/stores/guidelineChangesRead';
@@ -205,6 +207,11 @@ export default function ProfileScreen() {
       : 0,
   );
   const protocolsAccessible = canAccessProtocols(user, hospitalSelection);
+
+  // R169d — Show rounds-dashboard settings only for clinical segments
+  // (researcher/private/student have roundsLayout=undefined → tab hidden)
+  const roundsSettingsAccessible =
+    user?.segment ? getRoleFeatureGate(user.segment).roundsLayout !== undefined : false;
 
   // Round 136 — Tutorial restart from "앱 사용 가이드" row in 도움말 section
   const resetTutorial = useTutorialStore((s) => s.resetTutorial);
@@ -420,7 +427,7 @@ export default function ProfileScreen() {
                     label={t(lang, 'profile.hospital')}
                     value={user?.hospital || t(lang, 'profile.unset')}
                     iconVariant="sky"
-                    isLast={!protocolsAccessible}
+                    isLast={!protocolsAccessible && !roundsSettingsAccessible}
                     onPress={() => router.push('/profile/hospital')}
                   />
                   {protocolsAccessible ? (
@@ -429,8 +436,21 @@ export default function ProfileScreen() {
                       label="의국 프로토콜"
                       value={protocolCount > 0 ? `${protocolCount}건` : '없음'}
                       iconVariant="brand"
-                      isLast
+                      isLast={!roundsSettingsAccessible}
                       onPress={() => router.push('/profile/protocols')}
+                    />
+                  ) : null}
+                  {roundsSettingsAccessible ? (
+                    <SettingRow
+                      icon={LayoutGrid}
+                      label="회진 대시보드 설정"
+                      value="블록 on/off"
+                      iconVariant="brand"
+                      isLast
+                      onPress={() =>
+                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                        router.push('/settings/rounds-dashboard' as any)
+                      }
                     />
                   ) : null}
                 </View>

@@ -44,6 +44,8 @@ jest.mock('react-native-safe-area-context', () => {
 
 import { useRoundsStore } from '@/features/rounds/store';
 import type { RoundsSession } from '@/features/rounds/types';
+import { useAuthStore } from '@/stores/auth';
+import { useRoundsDashboardPrefs } from '@/stores/roundsDashboardPrefs';
 import { useStudyCardsStore } from '@/stores/studyCards';
 import type { StudyCard } from '@/stores/studyCards';
 
@@ -123,6 +125,16 @@ beforeEach(() => {
     backendPatientIds: {},
   });
   useStudyCardsStore.setState({ byId: {} });
+  // R169d — Seed a clinical segment so resolver returns non-empty visibleBlocks.
+  // Default r2 + im. Demo user kind matches existing test patterns.
+  useAuthStore.setState({
+    user: { kind: 'demo', email: 'demo@test.local', segment: 'r2', department: 'im' },
+  });
+  useRoundsDashboardPrefs.setState({
+    enabled: {},
+    lastSeededSegment: 'r2',
+    lastSeededDept: 'im',
+  });
   mockPush.mockClear();
 });
 
