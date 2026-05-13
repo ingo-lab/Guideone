@@ -18,7 +18,7 @@
 import * as Linking from 'expo-linking';
 import { Stack, useRouter } from 'expo-router';
 import { ChevronLeft, ExternalLink } from 'lucide-react-native';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -32,6 +32,7 @@ import {
 } from '@/data/guidelineChanges';
 import type { Segment } from '@/stores/auth';
 import { useAuthStore } from '@/stores/auth';
+import { useGuidelineChangesReadStore } from '@/stores/guidelineChangesRead';
 import { useSettingsStore } from '@/stores/settings';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 
@@ -123,15 +124,16 @@ const DEPT_CHIPS: { key: DeptFilter; label: string }[] = [
 interface ChangeCardProps {
   entry: GuidelineChange;
   isMySegment: boolean;
+  isUnread: boolean;
 }
 
-function ChangeCard({ entry, isMySegment }: ChangeCardProps) {
+function ChangeCard({ entry, isMySegment, isUnread }: ChangeCardProps) {
   const displayTopics = entry.scopeTopics.slice(0, 3);
   const extraCount = entry.scopeTopics.length - 3;
 
   return (
     <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl p-4 mb-3 shadow-sm">
-      {/* Top row: 학회 chip + 분과 chip + "내 관심 분야" badge */}
+      {/* Top row: 학회 chip + 분과 chip + "내 관심 분야" badge + "신규" badge */}
       <View className="flex-row items-center flex-wrap gap-2 mb-2">
         <View className="bg-accent-50 dark:bg-accent-900/30 border border-accent-100 dark:border-accent-800 px-2 py-0.5 rounded-full">
           <Text className="text-accent-700 dark:text-accent-300 text-2xs font-bold">
@@ -148,6 +150,11 @@ function ChangeCard({ entry, isMySegment }: ChangeCardProps) {
             <Text className="text-emerald-700 dark:text-emerald-300 text-2xs font-bold">
               내 관심 분야
             </Text>
+          </View>
+        ) : null}
+        {isUnread ? (
+          <View className="bg-red-500 px-2 py-0.5 rounded-full">
+            <Text className="text-white text-2xs font-bold">신규</Text>
           </View>
         ) : null}
       </View>
@@ -238,11 +245,19 @@ export default function GuidelineChangesScreen() {
 
   const myRelevantSegment = toRelevantSegment(userSegment);
 
+  const markAllAsRead = useGuidelineChangesReadStore((s) => s.markAllAsRead);
+  const isUnreadFn = useGuidelineChangesReadStore((s) => s.isUnread);
+
   const [deptFilter, setDeptFilter] = useState<DeptFilter>('all');
   const [societyFilter, setSocietyFilter] = useState<SocietyFilter>('all');
 
   const sorted = useMemo(() => getSortedChanges(), []);
   const societies = useMemo(() => getUniqueSocieties(), []);
+
+  // Mark all visible changes as read when screen mounts
+  useEffect(() => {
+    markAllAsRead(GUIDELINE_CHANGES.map((c) => c.id));
+  }, [markAllAsRead]);
 
   const filtered = useMemo<GuidelineChange[]>(() => {
     return sorted.filter((entry) => {
@@ -348,6 +363,7 @@ export default function GuidelineChangesScreen() {
                     myRelevantSegment !== null &&
                     entry.relevantSegments.includes(myRelevantSegment)
                   }
+                  isUnread={isUnreadFn(entry.id)}
                 />
               ))
             )}
