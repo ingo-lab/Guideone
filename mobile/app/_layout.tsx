@@ -365,6 +365,11 @@ export default function RootLayout() {
             name="profile/protocols"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
+          {/* Round 160 — FAQ screen (profile → "자주 묻는 질문" 진입) */}
+          <Stack.Screen
+            name="faq"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
           <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
           {/* Pattern B — guideline comparison */}
           <Stack.Screen

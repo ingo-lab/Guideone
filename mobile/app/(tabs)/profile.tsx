@@ -577,9 +577,8 @@ export default function ProfileScreen() {
                   <SettingRow
                     icon={HelpCircle}
                     label="자주 묻는 질문 (FAQ)"
-                    value="준비 중"
                     iconVariant="sky"
-                    onPress={() => comingSoon('FAQ')}
+                    onPress={() => router.push('/faq')}
                   />
                   <SettingRow
                     icon={MessageSquare}
