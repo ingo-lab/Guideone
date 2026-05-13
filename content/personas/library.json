@@ -1,10 +1,10 @@
 {
   "_comment": "GuideOne 의사 페르소나 라이브러리 — Darren 명시 무조건 룰 (CLAUDE.md Rule B). 모든 신규 feature 는 최소 5 페르소나 daily-life impact 검증.",
   "_version": "v2",
-  "_last_updated": "2026-05-10",
+  "_last_updated": "2026-05-13",
   "_schema": {
     "code": "고유 식별자 (예: 'r2-im-001')",
-    "category": "실습생|인턴|R1|R2|R3|R4|교수님|연구자",
+    "category": "실습생|인턴|R1|R2|R3|R4|교수님|연구자|개원의",
     "department": "ER|IM|Sx|Peds|OBGY|Psych|Neuro|EM|FM|Anesth|Path|Rad|Lab|null",
     "department_ko": "한국어 분과명",
     "year": "1-15 (career year, optional)",
@@ -2037,6 +2037,77 @@
       "pain_points": ["의사 + 통계 communication", "EHR 자료 cleaning"],
       "guideone_uses": ["F210 분과 가이드 (각 RCT 평가)", "PubMed alert (RCT trends)", "통계 helper (Round 109+)"],
       "quote": "의사 + 통계 = 다른 언어 — 통역 도구 필요"
+    },
+
+    {
+      "code": "priv-fm-001",
+      "category": "개원의",
+      "department": "FM",
+      "department_ko": "가정의학과 단독 개원",
+      "year": 12,
+      "name_anonymized": "한ㅇㅇ 원장",
+      "age_range": "42-48",
+      "hospital_tier": "primary",
+      "daily_top3": ["만성질환 follow-up 외래 50건/일 (DM/HTN/지질)", "건강검진 결과 상담 + 코호트 관리", "예방접종 + 가족 단위 관리"],
+      "pain_points": ["3-5분 외래에서 최신 가이드라인 quick reference 부족", "건보 + 실손 청구 코드 매번 lookup"],
+      "guideone_uses": ["C2 약물 dose (DM/HTN/지질 전체)", "F210 한국 학회 가이드라인 1-pager", "보험 카드 (만성질환 청구 코드)"],
+      "quote": "환자 5분 보는데 가이드라인 1장 안 펴면 옛날 지식으로 진료해요"
+    },
+    {
+      "code": "priv-peds-001",
+      "category": "개원의",
+      "department": "Peds",
+      "department_ko": "소아청소년과 단독 개원",
+      "year": 8,
+      "name_anonymized": "조ㅇㅇ 원장",
+      "age_range": "36-42",
+      "hospital_tier": "primary",
+      "daily_top3": ["외래 60건/일 (감기/AOM/AGE)", "영유아 예방접종 + 성장 발달 평가", "보호자 상담 + 학부모 교육"],
+      "pain_points": ["연령별·체중별 약물 용량 매번 재확인", "예방접종 schedule + 동시 접종 가능 조합 lookup"],
+      "guideone_uses": ["C2 소아 약물 dose 계산기 (체중 기반)", "F210 소아 예방접종 schedule", "노트 템플릿 (영유아 검진 SOAP)"],
+      "quote": "8kg 영아 amox dose 매번 머리로 계산하면 실수 나요 — 계산기 절실"
+    },
+    {
+      "code": "priv-im-001",
+      "category": "개원의",
+      "department": "IM",
+      "department_ko": "내과 단독 개원 (DM/HTN 특화)",
+      "year": 18,
+      "name_anonymized": "오ㅇㅇ 원장",
+      "age_range": "50-56",
+      "hospital_tier": "primary",
+      "daily_top3": ["DM/HTN follow-up 외래 70건/일", "검사 결과 review (HbA1c/lipid/Cr)", "3차 의뢰 + 협진 회신 관리"],
+      "pain_points": ["KDA / KSH 가이드라인 update 추적", "신기능 저하 환자 약물 조정 quick reference"],
+      "guideone_uses": ["F210 KDA/KSH 최신 가이드 + 변경 알림", "C2 신기능별 약물 조정 표", "보험 카드 (만성질환 산정특례)"],
+      "quote": "20년 진료 — 그래도 매년 KDA 가이드 바뀌면 따라가기 벅참"
+    },
+    {
+      "code": "priv-ent-001",
+      "category": "개원의",
+      "department": "ENT",
+      "department_ko": "이비인후과 단독 개원",
+      "year": 10,
+      "name_anonymized": "신ㅇㅇ 원장",
+      "age_range": "38-44",
+      "hospital_tier": "primary",
+      "daily_top3": ["외래 80-100건/일 (AOM/사인sinusitis/인후염)", "내시경 검사 + 청력 검사 판독", "비염 면역치료 환자 관리"],
+      "pain_points": ["5분 외래에서 항생제 선택 빠른 reference", "내시경 소견 차팅 phrase 매번 재작성"],
+      "guideone_uses": ["F210 KSO/KAO 항생제 가이드 1-pager", "노트 템플릿 내시경 소견 quick-fill", "C2 소아·성인 ENT 항생제 dose"],
+      "quote": "외래 100명 보는데 환자당 3분 — 그래도 가이드 참고는 해야 해서 1-pager 가 핵심"
+    },
+    {
+      "code": "priv-ortho-001",
+      "category": "개원의",
+      "department": "Ortho",
+      "department_ko": "정형외과 단독 개원",
+      "year": 14,
+      "name_anonymized": "임ㅇㅇ 원장",
+      "age_range": "44-50",
+      "hospital_tier": "primary",
+      "daily_top3": ["외래 70건/일 (요통/관절통/염좌)", "도수치료 + 물리치료 일정 관리", "산재·자보·실손 청구 서류 작성"],
+      "pain_points": ["손상 분류 + ICD-10 매번 lookup", "산재·자보 청구 코드 + 진단서 양식 시간 소모"],
+      "guideone_uses": ["F210 KOA 손상 분류 가이드", "보험 카드 (자보/산재/실손 청구 코드)", "노트 템플릿 (진단서·소견서 양식)"],
+      "quote": "도수치료 청구만 정확해도 하루 30분 절약 — 양식이 진료보다 시간 더 잡아먹음"
     }
   ],
 
@@ -2049,9 +2120,10 @@
       "R3": "3 per department × 9 dept = 27",
       "R4": "3 per department × 7 dept (excl. 정형/응급 R3 ends) = 21",
       "교수님": "3 per department × 9 dept = 27",
-      "연구자": 3
+      "연구자": 3,
+      "개원의": "5 seed (FM/Peds/IM/ENT/Ortho), 확장 목표 분과별 3명 × 5+ dept = 15+"
     },
-    "current_count": "v2 라이브러리: 141 페르소나. R1/R2/R3 분과별 3명 모두 충족 (9 dept × 3 = 27), R4 분과별 3명 (FM 제외 8 dept × 3 = 24), 교수님 분과별 3명 (9 dept × 3 = 27). Rule B 만족.",
+    "current_count": "v2 라이브러리: 146 페르소나 (R128 → R130: 개원의 5 seed 추가). R1/R2/R3 분과별 3명 모두 충족 (9 dept × 3 = 27), R4 분과별 3명 (FM 제외 8 dept × 3 = 24), 교수님 분과별 3명 (9 dept × 3 = 27), 개원의 5 seed (FM/Peds/IM/ENT/Ortho). Rule B 만족.",
     "feature_validation_rule": "신규 user-facing feature 는 최소 5 페르소나 daily-life impact 검증 필수 (CLAUDE.md Rule B)"
   }
 }

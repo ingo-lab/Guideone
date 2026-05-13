@@ -1,6 +1,7 @@
 import { Tabs } from 'expo-router';
 import {
   BookOpen,
+  ClipboardList,
   Compass,
   Home,
   Library,
@@ -16,6 +17,7 @@ import { Platform, useWindowDimensions } from 'react-native';
 import { HapticTab } from '@/components/haptic-tab';
 import { t } from '@/i18n/strings';
 import { useAuthStore } from '@/stores/auth';
+import { hideRoundsTab } from '@/data/tabVisibility';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useSettingsStore } from '@/stores/settings';
 
@@ -39,6 +41,7 @@ export default function TabLayout() {
     explore: t(lang, 'tab.explore'),
     profile: t(lang, 'tab.profile'),
     learn: t(lang, 'tab.learn'),
+    rounds: t(lang, 'tab.rounds'),
   };
   const colorScheme = useColorScheme();
   const themePref = useSettingsStore((s) => s.theme);
@@ -177,6 +180,21 @@ export default function TabLayout() {
           title: L.explore,
           tabBarIcon: ({ color, focused }) => (
             <Compass size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
+          ),
+        }}
+      />
+
+      {/* Round 160 — 회진 탭: segment-aware visibility.
+          researcher / private (Track 1) 는 rounds: false → href: null → 탭바 숨김.
+          미인증(null segment) 및 기타 임상 segment 는 탭 표시 → (tabs)/rounds.tsx → /rounds/start.
+      */}
+      <Tabs.Screen
+        name="rounds"
+        options={{
+          title: L.rounds,
+          href: hideRoundsTab(segment) ? null : '/(tabs)/rounds',
+          tabBarIcon: ({ color, focused }) => (
+            <ClipboardList size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
         }}
       />

@@ -19,10 +19,11 @@ export type Segment =
   | 'r4'
   | 'fellow'
   | 'attending'
-  | 'researcher';
+  | 'researcher'
+  | 'private';
 
 export const ALL_SEGMENTS: Segment[] = [
-  'student', 'intern', 'r1', 'r2', 'r3', 'r4', 'fellow', 'attending', 'researcher',
+  'student', 'intern', 'r1', 'r2', 'r3', 'r4', 'fellow', 'attending', 'researcher', 'private',
 ];
 
 // ---------------------------------------------------------------------------
