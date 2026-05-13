@@ -375,6 +375,11 @@ export default function RootLayout() {
             name="discover/changes"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
+          {/* R168 — 학습 카드 detail viewer */}
+          <Stack.Screen
+            name="study-card/[id]"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
           <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
           {/* Pattern B — guideline comparison */}
           <Stack.Screen

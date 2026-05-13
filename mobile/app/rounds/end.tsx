@@ -23,6 +23,7 @@ import { useRoundsStore } from '@/features/rounds/store';
 import { useRoundsEndSession } from '@/lib/queries/useRoundsSync';
 import { newCaseNoteId, useCaseNotesStore } from '@/stores/caseNotes';
 import { useSettingsStore } from '@/stores/settings';
+import { useStudyCardsStore } from '@/stores/studyCards';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { SessionSummaryCard } from '@/ui/organisms/SessionSummaryCard';
 
@@ -96,6 +97,8 @@ export default function RoundsEndScreen() {
   const [undoVisible, setUndoVisible] = useState(false);
   const [undoCountdown, setUndoCountdown] = useState(3);
   const [confirmed, setConfirmed] = useState(false);
+  /** Number of study cards auto-extracted on session end. 0 = not yet extracted. */
+  const [studyCardsExtracted, setStudyCardsExtracted] = useState(0);
   const undoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const countdownTimer = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -164,6 +167,16 @@ export default function RoundsEndScreen() {
     }
     // 3. Auto-create rounds case note
     _createRoundsNote();
+    // 4. R168 — auto-extract study cards (one per patient, fire-and-forget)
+    if (session) {
+      let extracted = 0;
+      const { createFromRoundsPatient } = useStudyCardsStore.getState();
+      for (const patient of patients) {
+        createFromRoundsPatient(patient, session);
+        extracted += 1;
+      }
+      if (extracted > 0) setStudyCardsExtracted(extracted);
+    }
     setUndoVisible(true);
     setUndoCountdown(3);
 
@@ -302,6 +315,18 @@ export default function RoundsEndScreen() {
           >
             <Text className="text-sm font-bold text-white">홈으로</Text>
           </Pressable>
+        </View>
+      ) : null}
+
+      {/* R168 — 학습 카드 추출 안내 (F250: 정보형 문구, 액션 동사 없음) */}
+      {studyCardsExtracted > 0 && confirmed ? (
+        <View
+          className="absolute bottom-36 left-4 right-4 flex-row items-center gap-x-2 bg-accent-50 dark:bg-accent-900/30 border border-accent-200 dark:border-accent-700 px-4 py-2.5 rounded-xl"
+          accessibilityLabel={`학습 카드 ${studyCardsExtracted}개 저장됨`}
+        >
+          <Text className="text-accent-700 dark:text-accent-300 text-xs font-medium flex-1">
+            학습 카드 {studyCardsExtracted}개 저장됨
+          </Text>
         </View>
       ) : null}
 

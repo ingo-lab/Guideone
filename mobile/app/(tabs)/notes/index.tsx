@@ -1,11 +1,11 @@
 import { Stack, useRouter } from 'expo-router';
 import {
   Bell,
+  BookMarked,
   ChevronLeft,
   ChevronRight,
   ClipboardList,
   FileText,
-  NotebookPen,
   Plus,
   Sparkles,
 } from 'lucide-react-native';
@@ -17,11 +17,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useGuestGuard } from '@/lib/useGuestGuard';
 import { useResponsive } from '@/lib/useResponsive';
 import { newCaseNoteId, useCaseNotesStore, type CaseNote } from '@/stores/caseNotes';
+import { useStudyCardsStore } from '@/stores/studyCards';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { EmptyState } from '@/ui/atoms/EmptyState';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 import { GuestBanner } from '@/ui/molecules/GuestBanner';
+import { StudyCardRow } from '@/ui/molecules/StudyCardRow';
 
 /**
  * /notes — 환자 케이스 메모/필기 list screen.
@@ -59,10 +61,18 @@ export default function NotesIndexScreen() {
   const followupCount = getPendingToday().length + getOverdue().length;
 
   // R159 — caseType 필터 (전체 / 일반 메모 / 회진 기록).
-  // 사용자 보고: "메모탭과 겹치지 않도록 필터 기능 해둬서 회진 파트 기록해둘수
-  // 있도록". 회진 종료 시 자동 생성되는 caseType:'rounds' 메모를 별도 카테고리로
-  // 필터링 가능.
-  const [caseFilter, setCaseFilter] = useState<'all' | 'general' | 'rounds'>('all');
+  // R168 — 학습 카드 chip 추가: 회진 종료 시 자동 생성되는 StudyCard 목록.
+  const [caseFilter, setCaseFilter] = useState<'all' | 'general' | 'rounds' | 'study'>('all');
+
+  // R168 — studyCards store
+  const studyCardsById = useStudyCardsStore((s) => s.byId);
+  const studyCardsList = useMemo(
+    () =>
+      Object.values(studyCardsById).sort(
+        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+      ),
+    [studyCardsById],
+  );
 
   const allNotes = useMemo(
     () =>
@@ -174,6 +184,7 @@ export default function NotesIndexScreen() {
                   { key: 'all' as const, label: '전체', count: allNotes.length },
                   { key: 'general' as const, label: '일반 메모', count: generalCount },
                   { key: 'rounds' as const, label: '회진 기록', count: roundsCount },
+                  { key: 'study' as const, label: '학습 카드', count: studyCardsList.length },
                 ]
               ).map((chip) => {
                 const active = caseFilter === chip.key;
@@ -203,74 +214,111 @@ export default function NotesIndexScreen() {
             </ScrollView>
           </View>
 
-          {/* Notes list */}
+          {/* Notes / Study cards list */}
           <View className="mt-3 px-5">
-            <View className="flex-row items-center justify-between">
-              <Eyebrow>{caseFilter === 'rounds' ? '회진 기록' : caseFilter === 'general' ? '일반 메모' : '임상 메모'} {notes.length}건</Eyebrow>
-              {notes.length > 0 ? (
-                <View className="flex-row items-center" style={{ marginTop: -4 }}>
-                  <Sparkles size={10} color="#7A8497" strokeWidth={2} />
-                  <Text className="text-fg-tertiary text-2xs ml-1">최근 수정 순</Text>
-                </View>
-              ) : null}
-            </View>
-
-            {notes.length === 0 ? (
-              <EmptyState
-                icon={FileText}
-                title="오늘 만난 케이스를 기록해보세요"
-                body="케이스 만남 · 학습 포인트 · Follow-up 사항을 자유롭게 적으세요. PHI(이름·주민번호)는 입력 X."
-                ctaLabel="+ 새 메모"
-                onCta={createBlank}
-                sampleAction={{
-                  label: '샘플 메모 보기',
-                  onPress: () => {
-                    if (guardWrite('메모 저장')) return;
-                    const id = newCaseNoteId();
-                    upsert({
-                      id,
-                      title: '70대 AF + STEMI · D2B 결정 흐름',
-                      body: 'CC: 흉통 2시간 / 압박감\nV/S: BP 138/82, HR 88, SpO2 97%\n\n## 학습 포인트\n1. STEMI + AF 동반 시 항응고제 전략\n2. D2B 목표 90분 내 충족 체크리스트\n\n## Follow-up\n- [ ] 트로포닌 추적',
-                      links: [],
-                    });
-                    router.push(`/notes/${id}`);
-                  },
-                }}
-              />
-            ) : columns > 1 ? (
-              // Tablet/wide: 2+ columns of note cards
-              <View style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
-                {Array.from({ length: columns }).map((_, colIdx) => {
-                  const colNotes = notes.filter((_, i) => i % columns === colIdx);
-                  return (
-                    <View
-                      key={colIdx}
-                      style={{ flex: 1 }}
-                      className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm"
-                    >
-                      {colNotes.map((note, i) => (
-                        <NoteRow
-                          key={note.id}
-                          note={note}
-                          isLast={i === colNotes.length - 1}
-                          onPress={() => router.push(`/notes/${note.id}`)}
-                        />
-                      ))}
+            {caseFilter === 'study' ? (
+              // ── R168: 학습 카드 list ──────────────────────────────────────
+              <>
+                <View className="flex-row items-center justify-between">
+                  <Eyebrow>학습 카드 {studyCardsList.length}건</Eyebrow>
+                  {studyCardsList.length > 0 ? (
+                    <View className="flex-row items-center" style={{ marginTop: -4 }}>
+                      <Sparkles size={10} color="#7A8497" strokeWidth={2} />
+                      <Text className="text-fg-tertiary text-2xs ml-1">최근 생성 순</Text>
                     </View>
-                  );
-                })}
-              </View>
-            ) : (
-              <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-                {notes.map((note, i) => (
-                  <NoteRow
-                    key={note.id}
-                    note={note}
-                    isLast={i === notes.length - 1}
-                    onPress={() => router.push(`/notes/${note.id}`)}
+                  ) : null}
+                </View>
+
+                {studyCardsList.length === 0 ? (
+                  <EmptyState
+                    icon={BookMarked}
+                    title="아직 학습 카드가 없습니다"
+                    body="회진 종료 시 학습 카드가 자동 생성됩니다."
                   />
-                ))}
-              </View>
+                ) : (
+                  <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                    {studyCardsList.map((card, i) => (
+                      <StudyCardRow
+                        key={card.id}
+                        card={card}
+                        isLast={i === studyCardsList.length - 1}
+                        onPress={() => router.push(`/study-card/${card.id}` as never)}
+                      />
+                    ))}
+                  </View>
+                )}
+              </>
+            ) : (
+              // ── R159: 일반 메모 / 회진 기록 / 전체 list ─────────────────
+              <>
+                <View className="flex-row items-center justify-between">
+                  <Eyebrow>{caseFilter === 'rounds' ? '회진 기록' : caseFilter === 'general' ? '일반 메모' : '임상 메모'} {notes.length}건</Eyebrow>
+                  {notes.length > 0 ? (
+                    <View className="flex-row items-center" style={{ marginTop: -4 }}>
+                      <Sparkles size={10} color="#7A8497" strokeWidth={2} />
+                      <Text className="text-fg-tertiary text-2xs ml-1">최근 수정 순</Text>
+                    </View>
+                  ) : null}
+                </View>
+
+                {notes.length === 0 ? (
+                  <EmptyState
+                    icon={FileText}
+                    title="오늘 만난 케이스를 기록해보세요"
+                    body="케이스 만남 · 학습 포인트 · Follow-up 사항을 자유롭게 적으세요. PHI(이름·주민번호)는 입력 X."
+                    ctaLabel="+ 새 메모"
+                    onCta={createBlank}
+                    sampleAction={{
+                      label: '샘플 메모 보기',
+                      onPress: () => {
+                        if (guardWrite('메모 저장')) return;
+                        const id = newCaseNoteId();
+                        upsert({
+                          id,
+                          title: '70대 AF + STEMI · D2B 결정 흐름',
+                          body: 'CC: 흉통 2시간 / 압박감\nV/S: BP 138/82, HR 88, SpO2 97%\n\n## 학습 포인트\n1. STEMI + AF 동반 시 항응고제 전략\n2. D2B 목표 90분 내 충족 체크리스트\n\n## Follow-up\n- [ ] 트로포닌 추적',
+                          links: [],
+                        });
+                        router.push(`/notes/${id}`);
+                      },
+                    }}
+                  />
+                ) : columns > 1 ? (
+                  // Tablet/wide: 2+ columns of note cards
+                  <View style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+                    {Array.from({ length: columns }).map((_, colIdx) => {
+                      const colNotes = notes.filter((_, i) => i % columns === colIdx);
+                      return (
+                        <View
+                          key={colIdx}
+                          style={{ flex: 1 }}
+                          className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm"
+                        >
+                          {colNotes.map((note, i) => (
+                            <NoteRow
+                              key={note.id}
+                              note={note}
+                              isLast={i === colNotes.length - 1}
+                              onPress={() => router.push(`/notes/${note.id}`)}
+                            />
+                          ))}
+                        </View>
+                      );
+                    })}
+                  </View>
+                ) : (
+                  <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                    {notes.map((note, i) => (
+                      <NoteRow
+                        key={note.id}
+                        note={note}
+                        isLast={i === notes.length - 1}
+                        onPress={() => router.push(`/notes/${note.id}`)}
+                      />
+                    ))}
+                  </View>
+                )}
+              </>
             )}
           </View>
 
