@@ -40,6 +40,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { getPreset } from '@/data/displayStatusPresets';
 import { Fonts } from '@/constants/theme';
 import { isPhiSafeAlias, phiRejectionReason } from '@/features/rounds/aliasGuard';
 import { useRoundsStore } from '@/features/rounds/store';
@@ -63,6 +64,9 @@ export default function PatientDetailScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ id: string; sessionId?: string }>();
   const lang = useSettingsStore((s) => s.lang);
+  // Round 160: preset-driven edit modal chip options.
+  const roundsPreset = useSettingsStore((s) => s.roundsPreset);
+  const activePreset = getPreset(roundsPreset);
 
   // Round 149: subscribe to the `patients` array slice so checklist toggles
   // re-render this screen immediately. Previously only function refs were
@@ -117,7 +121,8 @@ export default function PatientDetailScreen() {
   const [editOpen, setEditOpen] = useState(false);
   const [editAlias, setEditAlias] = useState('');
   const [editDiagnosis, setEditDiagnosis] = useState('');
-  const [editDisplayStatus, setEditDisplayStatus] = useState<'신환' | 'TODO' | '중환자' | '퇴원'>('TODO');
+  // Round 160: widened from PatientDisplayStatus union to string — preset options vary.
+  const [editDisplayStatus, setEditDisplayStatus] = useState<string>('TODO');
   const [editRoom, setEditRoom] = useState(''); // R157: per-patient 호실
   const [editPhiWarning, setEditPhiWarning] = useState<string | null>(null);
 
@@ -646,18 +651,18 @@ export default function PatientDetailScreen() {
               />
             </View>
 
-            {/* Round 155 — 분류 (필터 chip 과 동일 옵션) */}
+            {/* Round 160 — 분류 chip picker: preset-driven options */}
             <View className="mb-5">
               <Eyebrow>분류</Eyebrow>
               <View className="flex-row flex-wrap gap-2 mt-1.5">
-                {(['신환', 'TODO', '중환자', '퇴원'] as const).map((opt) => {
+                {activePreset.options.map((opt) => {
                   const active = editDisplayStatus === opt;
                   return (
                     <Pressable
                       key={opt}
                       onPress={() => setEditDisplayStatus(opt)}
                       accessibilityRole="button"
-                      accessibilityLabel={`${opt} 으로 분류`}
+                      accessibilityLabel={`${opt} 분류`}
                       accessibilityState={{ selected: active }}
                       className={`px-4 py-2 rounded-full border ${
                         active

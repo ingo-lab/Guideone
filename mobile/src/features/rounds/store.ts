@@ -44,7 +44,6 @@ import {
 } from './lifecycle';
 import type {
   CheckListItem,
-  PatientDisplayStatus,
   RoleMode,
   RoundsLookup,
   RoundsNote,
@@ -163,7 +162,8 @@ interface RoundsActions {
     fields: {
       alias?: string;
       diagnosis?: string;
-      displayStatus?: PatientDisplayStatus;
+      /** Round 160: widened to string — accommodates all preset option labels. */
+      displayStatus?: string;
       /** Round 157 — per-patient room number override. 빈 문자열 → undefined 처리. */
       room?: string;
     },

@@ -83,6 +83,11 @@ export type RoundsPatientStatus = 'pending' | 'active' | 'done';
  * Separate from RoundsPatientStatus (workflow state) — this is a UI classification
  * set by the clinician per patient (신환 = new admission, etc.).
  * '전체' is the "all" filter value — never stored on a patient record.
+ *
+ * Round 160: PatientDisplayStatus remains as the canonical general-preset union
+ * for tone-color lookup (PATIENT_TONE_COLORS) and backward compat.
+ * RoundsPatient.displayStatus is widened to `string` below to accommodate all
+ * preset option labels (ESI 1-5, pre-op/OR/POD 1-3, HD day 1/2/3, etc.).
  */
 export type PatientDisplayStatus = '신환' | 'TODO' | '중환자' | '퇴원';
 
@@ -109,11 +114,14 @@ export interface RoundsPatient {
   status: RoundsPatientStatus;
   /**
    * Display classification for the rounds dashboard filter chip row.
-   * Set by the clinician from patient detail screen (Phase 1 scope).
-   * Defaults to 'TODO' on addPatient. Out-of-scope for detail screen UI
-   * in Round 121 — type added now so cards can render correctly.
+   * Set by the clinician from patient detail screen or long-press sheet.
+   * Defaults to 'TODO' (general preset first option) on addPatient.
+   *
+   * Round 160: widened to `string` so all preset option labels are valid.
+   * General preset values ('신환','TODO','중환자','퇴원') remain valid strings.
+   * Tone color lookup casts to PatientDisplayStatus with fallback (see getTone helper).
    */
-  displayStatus?: PatientDisplayStatus;
+  displayStatus?: string;
   /**
    * Optional color override for the room number tile. If absent, derived
    * from displayStatus via PATIENT_TONE_COLORS.

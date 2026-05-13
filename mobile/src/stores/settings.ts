@@ -2,6 +2,11 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import {
+  DEFAULT_PRESET,
+  type DisplayStatusPresetId,
+} from '@/data/displayStatusPresets';
+
 export type Lang = 'ko' | 'en';
 export type Theme = 'dark' | 'light' | 'system';
 /**
@@ -75,6 +80,19 @@ export interface SettingsState {
    * 사용자 보고: "왜 601호부터 무조건 시작하는지 이것도 설정해둘 수 있도록 해주고"
    */
   roundsStartingRoom: string;
+  /**
+   * Round 160 — 회진 모드 displayStatus preset.
+   *
+   * 분야별 분류 체계 선택:
+   *   'general'  — 신환/TODO/중환자/퇴원 (일반 병동 기본값)
+   *   'er'       — ESI 1-5 (응급실)
+   *   'surgery'  — pre-op/OR/POD 1-3/퇴원 준비 (외과)
+   *   'dialysis' — HD day 1/2/3/MWF/TTS/비투석 (신장·투석)
+   *
+   * 페르소나 보고: ER 인턴 / R2 신장 / R4 외과 모두 일반 4-chip 이 자기 분야와
+   * 맞지 않는다고 보고. RoundsPatient.displayStatus: string 은 변경 없음.
+   */
+  roundsPreset: DisplayStatusPresetId;
   setLang: (lang: Lang) => void;
   setTheme: (theme: Theme) => void;
   setFontScale: (fontScale: number) => void;
@@ -87,6 +105,7 @@ export interface SettingsState {
   setReadingFontScale: (scale: number) => void;
   setAiSummaryEnabled: (v: boolean) => void;
   setRoundsStartingRoom: (v: string) => void;
+  setRoundsPreset: (id: DisplayStatusPresetId) => void;
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -106,6 +125,7 @@ export const useSettingsStore = create<SettingsState>()(
       readingFontScale: 1.2,
       aiSummaryEnabled: false,
       roundsStartingRoom: '601',
+      roundsPreset: DEFAULT_PRESET,
       setLang: (lang) => set({ lang }),
       setTheme: (theme) => set({ theme }),
       setFontScale: (fontScale) => set({ fontScale }),
@@ -124,11 +144,12 @@ export const useSettingsStore = create<SettingsState>()(
         const isNumeric = /^\d+$/.test(cleaned);
         set({ roundsStartingRoom: isNumeric ? cleaned : '601' });
       },
+      setRoundsPreset: (roundsPreset) => set({ roundsPreset }),
     }),
     {
       name: 'go.settings',
       storage: createJSONStorage(() => AsyncStorage),
-      version: 7,
+      version: 8,
       migrate: (persistedState, _version) => {
         const s = (persistedState ?? {}) as Partial<SettingsState>;
         // v1 → v2: emrVisionEnabled 추가.
@@ -137,6 +158,7 @@ export const useSettingsStore = create<SettingsState>()(
         // v4 → v5: bodyReadingMode, readingFontScale 추가 (Round 47 Pattern C).
         // v5 → v6: aiSummaryEnabled 추가 (Round 48 Pattern E LLM smart summary).
         // v6 → v7: roundsStartingRoom 추가 (R152, default '601').
+        // v7 → v8: roundsPreset 추가 (R160, default 'general').
         return {
           ...s,
           emrVisionEnabled: s.emrVisionEnabled ?? false,
@@ -148,6 +170,7 @@ export const useSettingsStore = create<SettingsState>()(
           readingFontScale: s.readingFontScale ?? 1.2,
           aiSummaryEnabled: s.aiSummaryEnabled ?? false,
           roundsStartingRoom: s.roundsStartingRoom ?? '601',
+          roundsPreset: s.roundsPreset ?? DEFAULT_PRESET,
         } as SettingsState;
       },
     },

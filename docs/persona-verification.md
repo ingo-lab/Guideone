@@ -224,3 +224,50 @@
 ---
 
 > **검증 통계**: 6 features × 5 personas = 30 mini-assessments. Categories: 실습생 (3 unique) / 인턴 (3 unique) / R1 (5 unique) / R2 (3 unique) / R3 (3 unique) / R4 (1 unique) / 교수님 (4 unique) / 연구자 (1 unique) = **8/8 categories covered**. Departments: IM / ER / Sx / OBGY / Anesth / FM (6 of 9 dept).
+
+---
+
+## R160+ 페르소나 검증 — 다음 feature 우선순위 (2026-05-11)
+
+R149-R160 누적 회진 모드 + FAQ 출시 이후 다음 라운드 후보 도출.
+
+### 페르소나 1 — `stu-002` 본과 4학년 (이ㅁㅅ)
+- **(a) When**: rotation 중 마주친 환자 case 를 본인 학습 노트로 변환.
+- **(b) Friction**: 회진 owner 권한 X → R149-R160 직접 가치 낮음. 학습 노트 import 경로 없음.
+- **(c) Top wish**: "실습 모드" 저장 슬롯 — 회진 모드 환자 카드를 익명 case 로 본인 메모로 import. FAQ "실습생 시작" 카테고리.
+- **(d) 연동**: 호실/분류 read-only mode.
+
+### 페르소나 2 — `intern-001` 응급의학과 인턴 1년차 (최ㅇㅇ)
+- **(a) When**: 새벽 응급실 multiple admission 동시 처리.
+- **(b) Friction**: 회진 모드 ward 위주 — ER triage 흐름과 mismatch.
+- **(c) Top wish**: ER 모드 (ESI 1-5 tier 카드, 호실 대신 triage tier). 신환/TODO/중환자 ↔ ESI 매핑.
+- **(d) 연동**: long-press 빠른 분류 (R157) 가 ER 5초 결정에 더 가치.
+
+### 페르소나 3 — `r2-im-003` 내과 R2 신장 분과 (윤ㅈㅎ)
+- **(a) When**: KDIGO 변경 catch-up + 투석 환자 dose adjust.
+- **(b) Friction**: 메모 caseType 필터 (R159) 에 분과 sub-tag 부재.
+- **(c) Top wish**: 분과 sub-filter + 시간 태그 ("투석 day 1/2/3").
+- **(d) 연동**: FAQ "분과별 자주 묻는 질문" 카테고리.
+
+### 페르소나 4 — `r4-sx-001` 외과 R4 (허ㅎㅇ)
+- **(a) When**: 수술 lead 25-30 case/월 + 보드 prep.
+- **(b) Friction**: 수술 schedule 과 회진 환자 list 연결 X.
+- **(c) Top wish**: "수술 stage" displayStatus (pre-op / OR / post-op day 1-7) — R155 picker 확장.
+- **(d) 연동**: FAQ "외과 R4 회진 효율 팁" + 수술 동의서 템플릿.
+
+### 페르소나 5 — `att-er-001` 응급의학과 교수 (정ㅇㅁ 교수)
+- **(a) When**: 야간 attending + 외상 instructor + 학회 활동.
+- **(b) Friction**: R1/R2 회진 모드 사용 가시성 X.
+- **(c) Top wish**: 멘토 read-only 공유 링크 — R1 회진 mode 데이터를 시간 제한 read-only 로.
+- **(d) 연동**: FAQ "교수님 모드" 카테고리. SaMD 회피 — 자료 출력만.
+
+---
+
+> **검증 통계 (R160+)**: 5 페르소나 × 1 feature 도출 = **5 assessments**. Categories: 실습생 / 인턴 / R2 내과 신장 / R4 외과 / 교수 응급 — **5/9 categories**.
+>
+> **종합 우선순위**:
+> 1. **분과/단계별 displayStatus 확장** (3/5 — ER 인턴 / R2 신장 / R4 외과) — M, ~4-6시간.
+> 2. **FAQ 카테고리 페르소나별 태깅** (5/5 — 모든 페르소나) — S, ~2시간.
+> 3. **메모 caseType 분과/시간 sub-filter** (2/5 — R2 신장 + R4 외과) — M, ~3-4시간.
+>
+> **R161 진행**: 우선순위 1+2 + Phase 1 backend prep (3 트랙 병렬).

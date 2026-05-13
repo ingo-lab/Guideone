@@ -2,6 +2,9 @@
 GuideOne — Pydantic v2 models for Rounds session sync API.
 
 Round 116: Rounds session + patient schemas.
+Round 161: display_status changed from Literal enum to free-form Optional[str]
+           with max_length=32 and PHI guard. Frontend PRESETS define the
+           vocabulary (ESI tier / 수술 stage / 투석 day / etc.).
 
 NOTES:
   - All responses include DisclaimerMixin (F120).
@@ -9,6 +12,7 @@ NOTES:
     own annotation label — not an AI-generated claim (F250 does not apply).
   - PHI validation is handled at the router level via lib.phi_guard, not
     at the model level, to produce a richer rejection payload.
+  - display_status is validated for length (≤32 chars) and PHI at the router level.
   - In-memory store in Phase 0. Phase 1: Postgres via Supabase.
 """
 from __future__ import annotations
@@ -34,6 +38,10 @@ _MAX_WARD_LEN: int = 80
 _MAX_TASKS_LEN: int = 200
 _MAX_PLAN_LEN: int = 2000
 
+# R161: display_status is free-form — frontend PRESETS define the vocabulary.
+# Length limit matches the VARCHAR(32) constraint in migration 005.
+_MAX_DISPLAY_STATUS_LEN: int = 32
+
 # ---------------------------------------------------------------------------
 # Enums / Literals
 # ---------------------------------------------------------------------------
@@ -58,6 +66,15 @@ class AddPatientRequest(BaseModel):
     diagnosis: str = Field(..., min_length=1, max_length=_MAX_DIAGNOSIS_LEN)
     status: RoundsPatientStatus = "pending"
     room: str | None = Field(default=None, max_length=_MAX_ROOM_LEN)
+    # R161: free-form display status — vocabulary defined by frontend PRESETS
+    display_status: str | None = Field(
+        default=None,
+        max_length=_MAX_DISPLAY_STATUS_LEN,
+        description=(
+            "분과별 분류 레이블 (예: 'ESI 2', '투석 day 1', 'pre-op'). "
+            "어휘는 프론트엔드 PRESETS 에서 정의. 최대 32자. PHI 금지."
+        ),
+    )
 
 
 class UpdatePatientRequest(BaseModel):
@@ -68,6 +85,15 @@ class UpdatePatientRequest(BaseModel):
         description="Short task chip strings (max 10 items)",
     )
     plan: str | None = Field(default=None, max_length=_MAX_PLAN_LEN)
+    # R161: free-form display status update; None = no change, "" = clear label
+    display_status: str | None = Field(
+        default=None,
+        max_length=_MAX_DISPLAY_STATUS_LEN,
+        description=(
+            "분과별 분류 레이블. None = 변경 없음. "
+            "빈 문자열('')은 레이블 초기화를 의미합니다."
+        ),
+    )
 
     @field_validator("tasks")
     @classmethod
@@ -92,6 +118,7 @@ class PatientOut(DisclaimerMixin):
     alias: str
     diagnosis: str
     status: RoundsPatientStatus
+    display_status: str | None = None  # R161: free-form specialty label
     room: str | None
     tasks: list[str] = Field(default_factory=list)
     plan: str | None = None
