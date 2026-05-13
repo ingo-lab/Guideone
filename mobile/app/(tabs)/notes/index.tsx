@@ -64,15 +64,28 @@ export default function NotesIndexScreen() {
   // R168 — 학습 카드 chip 추가: 회진 종료 시 자동 생성되는 StudyCard 목록.
   const [caseFilter, setCaseFilter] = useState<'all' | 'general' | 'rounds' | 'study'>('all');
 
-  // R168 — studyCards store
+  // R168 — studyCards store; R169 — due count + due-first sort
   const studyCardsById = useStudyCardsStore((s) => s.byId);
-  const studyCardsList = useMemo(
-    () =>
-      Object.values(studyCardsById).sort(
+  const getDueCount = useStudyCardsStore((s) => s.getDueCount);
+  const getDueCards = useStudyCardsStore((s) => s.getDueCards);
+  const dueCount = getDueCount();
+
+  const studyCardsList = useMemo(() => {
+    const all = Object.values(studyCardsById);
+    if (caseFilter !== 'study') {
+      return all.sort(
         (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
-      ),
-    [studyCardsById],
-  );
+      );
+    }
+    // Study chip active: due cards first (getDueCards preserves sortByDue order),
+    // then remaining cards sorted by createdAt descending.
+    const dueIds = new Set(getDueCards().map((c) => c.id));
+    const due = getDueCards();
+    const notDue = all
+      .filter((c) => !dueIds.has(c.id))
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    return [...due, ...notDue];
+  }, [studyCardsById, caseFilter, getDueCards]);
 
   const allNotes = useMemo(
     () =>
@@ -188,14 +201,15 @@ export default function NotesIndexScreen() {
                 ]
               ).map((chip) => {
                 const active = caseFilter === chip.key;
+                const isStudyChip = chip.key === 'study';
                 return (
                   <Pressable
                     key={chip.key}
                     onPress={() => setCaseFilter(chip.key)}
                     accessibilityRole="button"
-                    accessibilityLabel={`${chip.label} 필터 — ${chip.count}건`}
+                    accessibilityLabel={`${chip.label} 필터 — ${chip.count}건${isStudyChip && dueCount > 0 ? ` (오늘 복습 ${dueCount}장)` : ''}`}
                     accessibilityState={{ selected: active }}
-                    className={`px-3.5 py-1.5 rounded-full border ${
+                    className={`px-3.5 py-1.5 rounded-full border flex-row items-center gap-1.5 ${
                       active
                         ? 'bg-accent-500 border-accent-500'
                         : 'bg-white border-bg-tertiary'
@@ -208,6 +222,20 @@ export default function NotesIndexScreen() {
                     >
                       {chip.label}{chip.count > 0 ? ` ${chip.count}` : ''}
                     </Text>
+                    {isStudyChip && dueCount > 0 ? (
+                      <View
+                        style={{
+                          backgroundColor: active ? 'rgba(255,255,255,0.3)' : '#EA580C',
+                          borderRadius: 9999,
+                          paddingHorizontal: 5,
+                          paddingVertical: 1,
+                        }}
+                      >
+                        <Text style={{ color: '#FFFFFF', fontSize: 9, fontWeight: '800' }}>
+                          {dueCount > 9 ? '9+' : dueCount}
+                        </Text>
+                      </View>
+                    ) : null}
                   </Pressable>
                 );
               })}
@@ -236,16 +264,57 @@ export default function NotesIndexScreen() {
                     body="회진 종료 시 학습 카드가 자동 생성됩니다."
                   />
                 ) : (
-                  <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
-                    {studyCardsList.map((card, i) => (
-                      <StudyCardRow
-                        key={card.id}
-                        card={card}
-                        isLast={i === studyCardsList.length - 1}
-                        onPress={() => router.push(`/study-card/${card.id}` as never)}
-                      />
-                    ))}
-                  </View>
+                  <>
+                    {dueCount > 0 && caseFilter === 'study' ? (
+                      <View
+                        className="mb-2 px-1 flex-row items-center gap-1.5"
+                        style={{ marginTop: 4 }}
+                      >
+                        <View
+                          style={{
+                            width: 6,
+                            height: 6,
+                            borderRadius: 3,
+                            backgroundColor: '#0F7575',
+                          }}
+                        />
+                        <Text className="text-fg-tertiary text-2xs">
+                          오늘 복습 {dueCount}장 먼저 표시
+                        </Text>
+                      </View>
+                    ) : null}
+                    <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                      {studyCardsList.map((card, i) => {
+                        const isDue = card.srState
+                          ? new Date(card.srState.nextReviewAt).getTime() <=
+                            (() => {
+                              const d = new Date();
+                              d.setHours(23, 59, 59, 999);
+                              return d.getTime();
+                            })()
+                          : false;
+                        return (
+                          <View
+                            key={card.id}
+                            style={
+                              isDue && caseFilter === 'study'
+                                ? {
+                                    borderLeftWidth: 3,
+                                    borderLeftColor: '#0F7575',
+                                  }
+                                : undefined
+                            }
+                          >
+                            <StudyCardRow
+                              card={card}
+                              isLast={i === studyCardsList.length - 1}
+                              onPress={() => router.push(`/study-card/${card.id}` as never)}
+                            />
+                          </View>
+                        );
+                      })}
+                    </View>
+                  </>
                 )}
               </>
             ) : (

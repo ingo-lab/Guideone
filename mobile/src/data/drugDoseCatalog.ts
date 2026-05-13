@@ -458,6 +458,302 @@ export const DRUG_DOSE_CATALOG: Record<string, DrugDose> = {
       'eGFR 단계별 참고 용량. NVAF 용량 감량 기준 (나이/체중/신기능) 복합 참고 — 전문 자료 확인 참고.',
     sourceUrl: 'https://www.circulation.or.kr/file/guideline-af-anticoagulation.pdf',
   },
+
+  // ---------------------------------------------------------------------------
+  // Round 169b — 신규 약물 15종
+  // ---------------------------------------------------------------------------
+
+  // 호흡기 분과 (4)
+  salbutamol: {
+    id: 'salbutamol',
+    nameKo: '살부타몰 (알부테롤)',
+    nameEn: 'Salbutamol (Albuterol)',
+    categoryKo: '단기 기관지 확장제 — β2 작용제 흡입제 (R03AC02)',
+    departments: ['Pulm', 'EM', 'Peds'],
+    formulaType: 'fixed',
+    params: {
+      formulaType: 'fixed',
+      dose: '90 mcg/dose (MDI 1-2 puff); 급성 발작 시 20분 간격 최대 3회 반복 참고',
+      maxDailyDose: '성인 기준 하루 최대 8 puff 이하 참고',
+    },
+    notesKo:
+      '단기 기관지 확장 참고 용량. 급성 기관지 수축 발생 시 흡입기 사용 방법 숙지 참고.',
+    sourceUrl: 'https://www.aard.or.kr/file/guideline-asthma-management.pdf',
+  },
+
+  budesonide_formoterol: {
+    id: 'budesonide_formoterol',
+    nameKo: '부데소니드/포르모테롤 (심비코트)',
+    nameEn: 'Budesonide/Formoterol (Symbicort)',
+    categoryKo: '흡입 코르티코스테로이드 + 장기 β2 작용제 복합제 (R03AK07)',
+    departments: ['Pulm'],
+    formulaType: 'fixed',
+    params: {
+      formulaType: 'fixed',
+      dose: '160/4.5 mcg 또는 320/9 mcg 1-2 puff BID 참고 (용량 단계 선택)',
+      maxDailyDose: '포르모테롤 성분 일 최대 36 mcg 이하 참고',
+    },
+    notesKo:
+      '천식·COPD 유지 흡입 참고 용량. 흡입 기법 및 스페이서 사용 교육 참고.',
+    sourceUrl: 'https://www.aard.or.kr/file/guideline-asthma-management.pdf',
+  },
+
+  theophylline: {
+    id: 'theophylline',
+    nameKo: '테오필린',
+    nameEn: 'Theophylline',
+    categoryKo: '메틸잔틴 기관지 확장제 (R03DA04)',
+    departments: ['Pulm'],
+    formulaType: 'fixed',
+    params: {
+      formulaType: 'fixed',
+      dose: '목표 혈중 농도 5-15 μg/mL 참고 (TDM 기반 개별 조정)',
+      maxDailyDose: '혈중 농도 모니터링 필수 — 독성 범위 >20 μg/mL 참고',
+    },
+    notesKo:
+      '치료 범위 좁음 — 혈중 농도 모니터링 필수 참고. 약물 상호작용 다수 — 전문 자료 확인 참고.',
+    sourceUrl: 'https://www.aard.or.kr/file/guideline-copd-management.pdf',
+  },
+
+  roflumilast: {
+    id: 'roflumilast',
+    nameKo: '로플루밀라스트',
+    nameEn: 'Roflumilast',
+    categoryKo: 'PDE-4 억제제 (R03DX07)',
+    departments: ['Pulm'],
+    formulaType: 'fixed',
+    params: {
+      formulaType: 'fixed',
+      dose: '500 mcg 경구 1일 1회 참고',
+      maxDailyDose: '500 mcg/day 고정 — 초기 4주 250 mcg/day 시작 시 위장 부작용 감소 참고',
+    },
+    notesKo:
+      '중증 COPD 급성 악화 빈번 환자 참고 용량. 체중 감소·정신 증상 모니터링 참고.',
+    sourceUrl: 'https://www.aard.or.kr/file/guideline-copd-management.pdf',
+  },
+
+  // 내분비 (3)
+  empagliflozin: {
+    id: 'empagliflozin',
+    nameKo: '엠파글리플로진',
+    nameEn: 'Empagliflozin',
+    categoryKo: 'SGLT2 억제제 (A10BK03)',
+    departments: ['IM', 'FM'],
+    formulaType: 'weight-eGFR',
+    params: {
+      formulaType: 'weight-eGFR',
+      mgPerKgMin: 0,
+      mgPerKgMax: 0,
+      frequency: '경구 q24h',
+      eGFRCutoffContraindicated: 20,
+      eGFRCutoffReduce: 45,
+      reducedDose:
+        'eGFR 20-45 → 혈당 조절 효과 감소 참고; 심부전·신장 보호 목적 유지 가능 참고',
+    },
+    notesKo:
+      '고정 용량 (10 mg 또는 25 mg/day). eGFR<20 금기 참고. 심부전·CKD 보호 효과 별도 참고.',
+    sourceUrl:
+      'https://www.diabetes.or.kr/file/clinical-practice-guideline.pdf',
+  },
+
+  semaglutide: {
+    id: 'semaglutide',
+    nameKo: '세마글루타이드',
+    nameEn: 'Semaglutide',
+    categoryKo: 'GLP-1 수용체 작용제 (A10BJ06)',
+    departments: ['IM', 'FM'],
+    formulaType: 'fixed',
+    params: {
+      formulaType: 'fixed',
+      dose: '주 1회 피하 주사 — 0.25 mg/week 시작 → 4주 후 0.5 mg → 필요 시 1 mg 참고',
+      maxDailyDose: '최대 2 mg/week 참고 (비만 적응증)',
+    },
+    notesKo:
+      '주 1회 피하 주사 참고 용량 (단계적 증량). 위장 부작용 모니터링 참고. 임신 중 금기 참고.',
+    sourceUrl:
+      'https://www.diabetes.or.kr/file/clinical-practice-guideline.pdf',
+  },
+
+  methimazole: {
+    id: 'methimazole',
+    nameKo: '메티마졸',
+    nameEn: 'Methimazole',
+    categoryKo: '항갑상선제 (H03BB02)',
+    departments: ['IM'],
+    formulaType: 'fixed',
+    params: {
+      formulaType: 'fixed',
+      dose: '5-15 mg/day (경증-중등도 갑상선 기능 항진증 참고)',
+      maxDailyDose: '중증 시 40-60 mg/day 분할 가능 참고',
+    },
+    notesKo:
+      '갑상선 기능 항진증 참고 용량. 무과립구증·간독성 초기 증상 모니터링 참고.',
+    sourceUrl:
+      'https://www.thyroid.or.kr/file/clinical-guideline-hyperthyroidism.pdf',
+  },
+
+  // 이비인후·알레르기 (2)
+  loratadine: {
+    id: 'loratadine',
+    nameKo: '로라타딘',
+    nameEn: 'Loratadine',
+    categoryKo: '2세대 항히스타민제 (R06AX13)',
+    departments: ['ENT', 'FM', 'Peds'],
+    formulaType: 'fixed',
+    params: {
+      formulaType: 'fixed',
+      dose: '성인 10 mg/day; 소아 2-5세 5 mg/day; 소아 6세 이상 10 mg/day 참고',
+      maxDailyDose: '성인 10 mg/day 참고',
+    },
+    notesKo:
+      '알레르기 비염·두드러기 참고 용량. 진정 효과 적음 — 운전·기계 조작 주의 최소 참고.',
+    sourceUrl: 'https://www.koreaallergy.or.kr/file/guideline-allergic-rhinitis.pdf',
+  },
+
+  fluticasone_nasal: {
+    id: 'fluticasone_nasal',
+    nameKo: '플루티카손 비강 스프레이',
+    nameEn: 'Fluticasone Propionate Nasal Spray',
+    categoryKo: '비강 내 코르티코스테로이드 (R01AD08)',
+    departments: ['ENT', 'FM'],
+    formulaType: 'fixed',
+    params: {
+      formulaType: 'fixed',
+      dose: '성인·12세 이상 50 mcg/spray 양측 각 2 puff (200 mcg/day) 1일 1회 참고; 증상 호전 후 각 1 puff 유지 참고',
+      maxDailyDose: '400 mcg/day (4 puff/측) 초과 지양 참고',
+    },
+    notesKo:
+      '알레르기 비염 비강 내 참고 용량. 코피·비강 건조 부작용 모니터링 참고.',
+    sourceUrl: 'https://www.koreaallergy.or.kr/file/guideline-allergic-rhinitis.pdf',
+  },
+
+  // 소아 추가 (2)
+  ibuprofen_peds: {
+    id: 'ibuprofen_peds',
+    nameKo: '이부프로펜 (소아)',
+    nameEn: 'Ibuprofen (Pediatric)',
+    categoryKo: '비스테로이드 소염진통제 (M01AE01)',
+    departments: ['Peds', 'FM'],
+    formulaType: 'weight-mg-per-kg',
+    params: {
+      formulaType: 'weight-mg-per-kg',
+      mgPerKgMin: 5,
+      mgPerKgMax: 10,
+      frequency: 'q6h (1일 최대 4회)',
+      maxDoseMg: 400,
+      maxDailyMg: 40,
+      pediatricOnly: true,
+    },
+    notesKo:
+      '소아 체중 기반 참고 용량 (5-10 mg/kg q6h). 일 최대 40 mg/kg 상한 참고. 6개월 미만 소아 적용 주의 참고.',
+    sourceUrl: 'https://www.kpeds.or.kr/file/guideline-pain-fever-management.pdf',
+  },
+
+  cetirizine: {
+    id: 'cetirizine',
+    nameKo: '세티리진',
+    nameEn: 'Cetirizine',
+    categoryKo: '2세대 항히스타민제 (R06AE07)',
+    departments: ['Peds', 'FM', 'ENT'],
+    formulaType: 'fixed',
+    params: {
+      formulaType: 'fixed',
+      dose: '소아 2-5세 2.5 mg/day; 소아 6-11세 5 mg/day; 12세 이상·성인 10 mg/day 참고',
+      maxDailyDose: '성인 10 mg/day 참고',
+    },
+    notesKo:
+      '연령별 참고 용량. 졸음 부작용 드물게 발생 — 집중력 요구 활동 시 주의 참고.',
+    sourceUrl: 'https://www.koreaallergy.or.kr/file/guideline-allergic-rhinitis.pdf',
+  },
+
+  // 심혈관 추가 (2)
+  bisoprolol: {
+    id: 'bisoprolol',
+    nameKo: '비소프롤롤',
+    nameEn: 'Bisoprolol',
+    categoryKo: '선택적 β1 차단제 (C07AB07)',
+    departments: ['IM', 'FM'],
+    formulaType: 'fixed',
+    params: {
+      formulaType: 'fixed',
+      dose: '심부전 시작 1.25 mg/day → 2주마다 2배 증량 → 목표 10 mg/day 참고',
+      maxDailyDose: '고혈압·협심증: 최대 20 mg/day 참고',
+    },
+    notesKo:
+      '심부전 저용량 시작 후 단계적 증량 참고 용량. 서맥·저혈압 모니터링 참고.',
+    sourceUrl: 'https://www.kaim.or.kr/file/guideline-heart-failure.pdf',
+  },
+
+  spironolactone: {
+    id: 'spironolactone',
+    nameKo: '스피로노락톤',
+    nameEn: 'Spironolactone',
+    categoryKo: '알도스테론 길항제 — 칼륨 보존 이뇨제 (C03DA01)',
+    departments: ['IM'],
+    formulaType: 'eGFR-stage',
+    params: {
+      formulaType: 'eGFR-stage',
+      stages: [
+        {
+          min: 45,
+          max: null,
+          dose: '25 mg/day 시작 → 최대 50 mg/day (HFrEF) 참고',
+          contraindicated: false,
+        },
+        {
+          min: 30,
+          max: 45,
+          dose: '25 mg 격일 또는 감량 참고 — 고칼륨혈증 위험 모니터링 참고',
+          contraindicated: false,
+        },
+        {
+          min: 0,
+          max: 30,
+          dose: '극도 주의 참고 — 고칼륨혈증 위험 높음',
+          contraindicated: false,
+        },
+      ],
+      notes: 'eGFR<30 시 고칼륨혈증 위험 높음 — 전해질 밀접 모니터링 참고.',
+    },
+    notesKo:
+      'HFrEF 참고 용량. eGFR<30 주의 참고 (고칼륨혈증). 혈청 칼륨·크레아티닌 주기적 모니터링 참고.',
+    sourceUrl: 'https://www.kaim.or.kr/file/guideline-heart-failure.pdf',
+  },
+
+  // 정신과 (2)
+  sertraline: {
+    id: 'sertraline',
+    nameKo: '서트랄린',
+    nameEn: 'Sertraline',
+    categoryKo: '선택적 세로토닌 재흡수 억제제 (N06AB06)',
+    departments: ['Psych', 'FM'],
+    formulaType: 'fixed',
+    params: {
+      formulaType: 'fixed',
+      dose: '25-50 mg/day 시작 → 1-2주 후 50 mg/day → 목표 50-200 mg/day 참고',
+      maxDailyDose: '최대 200 mg/day 참고',
+    },
+    notesKo:
+      '우울증·불안장애 참고 용량. 초기 2-4주 내 증상 변화 모니터링 참고. 갑작스러운 중단 금기 참고.',
+    sourceUrl: 'https://www.knpa.or.kr/file/clinical-guideline-depression.pdf',
+  },
+
+  risperidone: {
+    id: 'risperidone',
+    nameKo: '리스페리돈',
+    nameEn: 'Risperidone',
+    categoryKo: '비정형 항정신병제 (N05AX08)',
+    departments: ['Psych'],
+    formulaType: 'fixed',
+    params: {
+      formulaType: 'fixed',
+      dose: '성인 0.5-2 mg/day 분할 시작; 노인 0.25-0.5 mg/day 시작 — 극저용량 참고',
+      maxDailyDose: '성인 최대 16 mg/day 참고; 노인 최대 4 mg/day 참고',
+    },
+    notesKo:
+      '항정신병 참고 용량. 노인 저용량 시작 참고 (낙상·과진정 위험). EPS·대사 부작용 모니터링 참고.',
+    sourceUrl: 'https://www.knpa.or.kr/file/clinical-guideline-schizophrenia.pdf',
+  },
 };
 
 // ---------------------------------------------------------------------------

@@ -43,8 +43,8 @@ function assertF250(field: string, value: string, id: string): void {
 describe('DRUG_DOSE_CATALOG — 필수 필드', () => {
   const entries = Object.entries(DRUG_DOSE_CATALOG) as [string, DrugDose][];
 
-  test('최소 12개 약물 항목 존재', () => {
-    expect(entries.length).toBeGreaterThanOrEqual(12);
+  test('최소 29개 약물 항목 존재 (R169b 확장 후)', () => {
+    expect(entries.length).toBeGreaterThanOrEqual(29);
   });
 
   test.each(entries)('"%s" — id 가 키와 일치', (key, drug) => {
@@ -361,6 +361,22 @@ describe('F250 audit — displayDose 액션 동사 금지 (전체 약물)', () =
     morphine: { weightKg: 15 },
     levothyroxine: { weightKg: 70 },
     apixaban: { eGFR: 50 },
+    // R169b 신규
+    salbutamol: {},
+    budesonide_formoterol: {},
+    theophylline: {},
+    roflumilast: {},
+    empagliflozin: { weightKg: 70, eGFR: 50 },
+    semaglutide: {},
+    methimazole: {},
+    loratadine: {},
+    fluticasone_nasal: {},
+    ibuprofen_peds: { weightKg: 20 },
+    cetirizine: {},
+    bisoprolol: {},
+    spironolactone: { eGFR: 60 },
+    sertraline: {},
+    risperidone: {},
   };
 
   test.each(Object.entries(sampleInputs))(
@@ -448,9 +464,26 @@ describe('getDrugsByDepartment', () => {
     expect(ids).toContain('morphine');
   });
 
-  test('"Psych" → lithium 포함', () => {
+  test('"Psych" → lithium / sertraline / risperidone 포함 (R169b)', () => {
     const ids = getDrugsByDepartment('Psych').map((d) => d.id);
     expect(ids).toContain('lithium');
+    expect(ids).toContain('sertraline');
+    expect(ids).toContain('risperidone');
+  });
+
+  test('"Pulm" → salbutamol / budesonide_formoterol / theophylline / roflumilast 포함 (R169b)', () => {
+    const ids = getDrugsByDepartment('Pulm').map((d) => d.id);
+    expect(ids).toContain('salbutamol');
+    expect(ids).toContain('budesonide_formoterol');
+    expect(ids).toContain('theophylline');
+    expect(ids).toContain('roflumilast');
+  });
+
+  test('"ENT" → loratadine / fluticasone_nasal / cetirizine 포함 (R169b)', () => {
+    const ids = getDrugsByDepartment('ENT').map((d) => d.id);
+    expect(ids).toContain('loratadine');
+    expect(ids).toContain('fluticasone_nasal');
+    expect(ids).toContain('cetirizine');
   });
 
   test('대소문자 무관 — "peds" 와 "Peds" 동일 결과', () => {
@@ -461,5 +494,237 @@ describe('getDrugsByDepartment', () => {
 
   test('존재하지 않는 분과 → 빈 배열', () => {
     expect(getDrugsByDepartment('Radiology')).toHaveLength(0);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// R169b — 신규 약물 계산 테스트
+// ---------------------------------------------------------------------------
+
+// 호흡기
+describe('calculateDose — fixed (Salbutamol)', () => {
+  test('고정 dose 반환 — 90 mcg 문구 포함', () => {
+    const result = calculateDose({ drugId: 'salbutamol' });
+    expect(result).not.toBeNull();
+    expect(result!.displayDose).toContain('90 mcg');
+    expect(result!.safetyLabel).toBe('reference');
+    expect(result!.warnings).toHaveLength(0);
+  });
+});
+
+describe('calculateDose — fixed (Budesonide/Formoterol)', () => {
+  test('고정 dose 반환 — 160/4.5 mcg 문구 포함', () => {
+    const result = calculateDose({ drugId: 'budesonide_formoterol' });
+    expect(result).not.toBeNull();
+    expect(result!.displayDose).toContain('160/4.5');
+    expect(result!.safetyLabel).toBe('reference');
+  });
+});
+
+describe('calculateDose — fixed (Theophylline)', () => {
+  test('고정 dose 반환 — μg/mL 혈중 농도 문구 포함', () => {
+    const result = calculateDose({ drugId: 'theophylline' });
+    expect(result).not.toBeNull();
+    expect(result!.displayDose).toContain('μg/mL');
+    expect(result!.safetyLabel).toBe('reference');
+  });
+});
+
+describe('calculateDose — fixed (Roflumilast)', () => {
+  test('고정 dose 반환 — 500 mcg 문구 포함', () => {
+    const result = calculateDose({ drugId: 'roflumilast' });
+    expect(result).not.toBeNull();
+    expect(result!.displayDose).toContain('500 mcg');
+    expect(result!.safetyLabel).toBe('reference');
+  });
+});
+
+// 내분비
+describe('calculateDose — weight-eGFR (Empagliflozin)', () => {
+  test('eGFR 50, 체중 70 kg → reference (eGFR≥45, 감량 경고 없음)', () => {
+    const result = calculateDose({ drugId: 'empagliflozin', weightKg: 70, eGFR: 50 });
+    expect(result).not.toBeNull();
+    expect(result!.safetyLabel).toBe('reference');
+    expect(result!.warnings).toHaveLength(0);
+  });
+
+  test('eGFR 30 → caution (eGFR<45 감량 범위)', () => {
+    const result = calculateDose({ drugId: 'empagliflozin', weightKg: 70, eGFR: 30 });
+    expect(result).not.toBeNull();
+    expect(result!.safetyLabel).toBe('caution');
+    expect(result!.warnings.length).toBeGreaterThan(0);
+    expect(result!.safeRange).toBeDefined();
+  });
+
+  test('eGFR 15 → contraindicated (eGFR<20 금기)', () => {
+    const result = calculateDose({ drugId: 'empagliflozin', weightKg: 70, eGFR: 15 });
+    expect(result).not.toBeNull();
+    expect(result!.safetyLabel).toBe('contraindicated');
+    expect(result!.warnings.some((w) => w.includes('금기'))).toBe(true);
+  });
+
+  test('eGFR 없음 → caution + eGFR 경고', () => {
+    const result = calculateDose({ drugId: 'empagliflozin', weightKg: 70 });
+    expect(result).not.toBeNull();
+    expect(result!.safetyLabel).toBe('caution');
+    expect(result!.warnings.some((w) => w.includes('eGFR'))).toBe(true);
+  });
+});
+
+describe('calculateDose — fixed (Semaglutide)', () => {
+  test('고정 dose 반환 — 0.25 mg/week 문구 포함', () => {
+    const result = calculateDose({ drugId: 'semaglutide' });
+    expect(result).not.toBeNull();
+    expect(result!.displayDose).toContain('0.25 mg');
+    expect(result!.safetyLabel).toBe('reference');
+  });
+});
+
+describe('calculateDose — fixed (Methimazole)', () => {
+  test('고정 dose 반환 — 5-15 mg/day 문구 포함', () => {
+    const result = calculateDose({ drugId: 'methimazole' });
+    expect(result).not.toBeNull();
+    expect(result!.displayDose).toContain('5-15 mg');
+    expect(result!.safetyLabel).toBe('reference');
+  });
+});
+
+// 이비인후·알레르기
+describe('calculateDose — fixed (Loratadine)', () => {
+  test('고정 dose 반환 — 10 mg 문구 포함', () => {
+    const result = calculateDose({ drugId: 'loratadine' });
+    expect(result).not.toBeNull();
+    expect(result!.displayDose).toContain('10 mg');
+    expect(result!.safetyLabel).toBe('reference');
+  });
+});
+
+describe('calculateDose — fixed (Fluticasone Nasal)', () => {
+  test('고정 dose 반환 — 50 mcg 문구 포함', () => {
+    const result = calculateDose({ drugId: 'fluticasone_nasal' });
+    expect(result).not.toBeNull();
+    expect(result!.displayDose).toContain('50 mcg');
+    expect(result!.safetyLabel).toBe('reference');
+  });
+});
+
+// 소아
+describe('calculateDose — weight-mg-per-kg (Ibuprofen 소아)', () => {
+  test('20 kg → 100-200 mg q6h (5×20=100, 10×20=200, 상한 400 미만)', () => {
+    const result = calculateDose({ drugId: 'ibuprofen_peds', weightKg: 20 });
+    expect(result).not.toBeNull();
+    expect(result!.displayDose).toContain('100');
+    expect(result!.displayDose).toContain('200');
+    expect(result!.safetyLabel).toBe('reference');
+  });
+
+  test('50 kg → 상한 400 mg 적용 (10×50=500 → capped)', () => {
+    const result = calculateDose({ drugId: 'ibuprofen_peds', weightKg: 50 });
+    expect(result).not.toBeNull();
+    expect(result!.displayDose).toContain('400');
+    expect(result!.warnings.some((w) => w.includes('상한'))).toBe(true);
+  });
+
+  test('체중 없음 → 체중 입력 필요', () => {
+    const result = calculateDose({ drugId: 'ibuprofen_peds' });
+    expect(result).not.toBeNull();
+    expect(result!.displayDose).toContain('체중 입력 필요');
+    expect(result!.safetyLabel).toBe('caution');
+  });
+});
+
+describe('calculateDose — fixed (Cetirizine)', () => {
+  test('고정 dose 반환 — 2.5 mg 문구 포함 (소아 용량)', () => {
+    const result = calculateDose({ drugId: 'cetirizine' });
+    expect(result).not.toBeNull();
+    expect(result!.displayDose).toContain('2.5 mg');
+    expect(result!.safetyLabel).toBe('reference');
+  });
+});
+
+// 심혈관
+describe('calculateDose — fixed (Bisoprolol)', () => {
+  test('고정 dose 반환 — 1.25 mg 시작 문구 포함', () => {
+    const result = calculateDose({ drugId: 'bisoprolol' });
+    expect(result).not.toBeNull();
+    expect(result!.displayDose).toContain('1.25 mg');
+    expect(result!.safetyLabel).toBe('reference');
+  });
+});
+
+describe('calculateDose — eGFR-stage (Spironolactone)', () => {
+  test('eGFR 60 → reference, 25 mg 문구 포함', () => {
+    const result = calculateDose({ drugId: 'spironolactone', eGFR: 60 });
+    expect(result).not.toBeNull();
+    expect(result!.safetyLabel).toBe('reference');
+    expect(result!.displayDose).toContain('25 mg');
+  });
+
+  test('eGFR 35 → reference (30-45 구간, contraindicated=false, eGFR≥30)', () => {
+    const result = calculateDose({ drugId: 'spironolactone', eGFR: 35 });
+    expect(result).not.toBeNull();
+    expect(result!.safetyLabel).toBe('reference');
+    expect(result!.displayDose).toContain('격일');
+  });
+
+  test('eGFR 20 → caution (eGFR<30, contraindicated=false)', () => {
+    const result = calculateDose({ drugId: 'spironolactone', eGFR: 20 });
+    expect(result).not.toBeNull();
+    expect(result!.safetyLabel).toBe('caution');
+  });
+
+  test('eGFR 없음 → caution + eGFR 입력 필요', () => {
+    const result = calculateDose({ drugId: 'spironolactone' });
+    expect(result).not.toBeNull();
+    expect(result!.safetyLabel).toBe('caution');
+    expect(result!.displayDose).toContain('eGFR 입력 필요');
+  });
+});
+
+// 정신과
+describe('calculateDose — fixed (Sertraline)', () => {
+  test('고정 dose 반환 — 25-50 mg 문구 포함', () => {
+    const result = calculateDose({ drugId: 'sertraline' });
+    expect(result).not.toBeNull();
+    expect(result!.displayDose).toContain('25-50 mg');
+    expect(result!.safetyLabel).toBe('reference');
+  });
+});
+
+describe('calculateDose — fixed (Risperidone)', () => {
+  test('고정 dose 반환 — 0.5-2 mg 문구 포함', () => {
+    const result = calculateDose({ drugId: 'risperidone' });
+    expect(result).not.toBeNull();
+    expect(result!.displayDose).toContain('0.5-2 mg');
+    expect(result!.safetyLabel).toBe('reference');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// R169b — 신규 약물 ID 중복 없음 검증
+// ---------------------------------------------------------------------------
+
+describe('R169b — 신규 약물 ID 고유성', () => {
+  const NEW_IDS = [
+    'salbutamol', 'budesonide_formoterol', 'theophylline', 'roflumilast',
+    'empagliflozin', 'semaglutide', 'methimazole',
+    'loratadine', 'fluticasone_nasal',
+    'ibuprofen_peds', 'cetirizine',
+    'bisoprolol', 'spironolactone',
+    'sertraline', 'risperidone',
+  ];
+
+  test.each(NEW_IDS)('"%s" — catalog 에 존재', (id) => {
+    expect(getDrug(id)).toBeDefined();
+  });
+
+  test('전체 catalog ID 중 중복 없음', () => {
+    const allIds = Object.keys(
+      Object.fromEntries(
+        Object.entries(DRUG_DOSE_CATALOG),
+      ),
+    );
+    const unique = new Set(allIds);
+    expect(unique.size).toBe(allIds.length);
   });
 });
