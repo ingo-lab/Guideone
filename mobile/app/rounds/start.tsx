@@ -45,6 +45,10 @@ import {
 } from '@/lib/queries/useRoundsSync';
 import { useAuthStore } from '@/stores/auth';
 import { useSettingsStore } from '@/stores/settings';
+import {
+  PRESETS,
+  type DisplayStatusPresetId,
+} from '@/data/displayStatusPresets';
 import type { DepartmentCode } from '@/data/departmentPresets';
 import type { RoleMode } from '@/features/rounds/types';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
@@ -81,6 +85,9 @@ export default function RoundsStartScreen() {
   // Round 152: 시작 호실 (사용자 설정).
   const roundsStartingRoom = useSettingsStore((s) => s.roundsStartingRoom);
   const setRoundsStartingRoom = useSettingsStore((s) => s.setRoundsStartingRoom);
+  // Round 160: 분야별 displayStatus preset.
+  const roundsPreset = useSettingsStore((s) => s.roundsPreset);
+  const setRoundsPreset = useSettingsStore((s) => s.setRoundsPreset);
   const user = useAuthStore((s) => s.user);
 
   const startSession = useRoundsStore((s) => s.startSession);
@@ -396,6 +403,46 @@ export default function RoundsStartScreen() {
             </View>
             <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-1.5 px-1">
               병동 첫 호실 번호. 환자가 추가된 순서대로 +1 씩 자동 할당됩니다.
+            </Text>
+          </View>
+
+          {/* Round 160 — 분야 preset 선택. 필터 chip 과 분류 picker 의 옵션 세트 결정. */}
+          <View className="mx-4 mb-4">
+            <View className="px-1 mb-1.5">
+              <Eyebrow>분류 체계</Eyebrow>
+            </View>
+            <View className="flex-row flex-wrap gap-2">
+              {(Object.keys(PRESETS) as DisplayStatusPresetId[]).map((id) => {
+                const preset = PRESETS[id];
+                const active = roundsPreset === id;
+                return (
+                  <Pressable
+                    key={id}
+                    onPress={() => setRoundsPreset(id)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${preset.label} 분류 체계 선택`}
+                    accessibilityState={{ selected: active }}
+                    className={`px-3 py-2 rounded-full border ${
+                      active
+                        ? 'bg-accent-500 border-accent-500'
+                        : 'bg-token-surface-elevated dark:bg-bg-d-secondary border-token-border dark:border-bg-d-tertiary'
+                    }`}
+                  >
+                    <Text
+                      className={`text-xs font-bold ${
+                        active
+                          ? 'text-white'
+                          : 'text-fg-secondary dark:text-fg-d-secondary'
+                      }`}
+                    >
+                      {preset.label}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-1.5 px-1">
+              {PRESETS[roundsPreset].description}
             </Text>
           </View>
 

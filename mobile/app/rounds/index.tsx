@@ -24,7 +24,7 @@
 
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Plus } from 'lucide-react-native';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Alert,
   Animated,
@@ -48,9 +48,12 @@ import {
 } from '@/lib/queries/useRoundsSync';
 import {
   PATIENT_TONE_COLORS,
-  type PatientDisplayStatus,
   type RoundsPatient,
 } from '@/features/rounds/types';
+import {
+  getPreset,
+  getStatusPriority,
+} from '@/data/displayStatusPresets';
 import { Fonts } from '@/constants/theme';
 import { useSettingsStore } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
@@ -69,9 +72,10 @@ const CTA_SHADOW_COLOR = 'rgba(15,117,117,0.25)';
 // ---------------------------------------------------------------------------
 // Filter chips
 // ---------------------------------------------------------------------------
-
-type FilterChip = '전체' | PatientDisplayStatus;
-const FILTER_CHIPS: FilterChip[] = ['전체', '신환', 'TODO', '중환자', '퇴원'];
+// Round 160: filter chips are now preset-driven — built at render time from
+// PRESETS[roundsPreset].options. The static FILTER_CHIPS array is replaced by
+// a per-render ['전체', ...preset.options] array inside the screen component.
+// FilterChip type kept as string to accommodate all preset option labels.
 
 // ---------------------------------------------------------------------------
 // Phase-0 room number helper
@@ -94,7 +98,9 @@ function deriveRoomNumber(index: number, startRoom: string = '601'): string {
 function getTone(patient: RoundsPatient): string {
   if (patient.tone) return patient.tone;
   const ds = patient.displayStatus ?? 'TODO';
-  return PATIENT_TONE_COLORS[ds];
+  // PATIENT_TONE_COLORS covers general preset values. Non-general preset values
+  // (ESI 1-5, pre-op, HD day etc.) fall back to the '전체' sky-blue tone.
+  return PATIENT_TONE_COLORS[ds as keyof typeof PATIENT_TONE_COLORS] ?? PATIENT_TONE_COLORS['전체'];
 }
 
 // ---------------------------------------------------------------------------
@@ -484,6 +490,9 @@ export default function RoundsIndexScreen() {
   const lang   = useSettingsStore((s) => s.lang);
   // Round 152: 시작 호실 사용자 설정 (default '601'). 빈 값/비숫자는 helper 가 fallback.
   const roundsStartingRoom = useSettingsStore((s) => s.roundsStartingRoom);
+  // Round 160: 분야별 displayStatus preset (general/er/surgery/dialysis).
+  const roundsPreset = useSettingsStore((s) => s.roundsPreset);
+  const activePreset = getPreset(roundsPreset);
 
   const getActiveSession      = useRoundsStore((s) => s.getActiveSession);
   const getSession            = useRoundsStore((s) => s.getSession);
@@ -507,7 +516,7 @@ export default function RoundsIndexScreen() {
   const [categorySheetPatientId, setCategorySheetPatientId] = useState<string | null>(null);
   const updatePatient = useRoundsStore((s) => s.updatePatient);
   const [refreshKey,   setRefreshKey]     = useState(0);
-  const [activeFilter, setActiveFilter]   = useState<FilterChip>('전체');
+  const [activeFilter, setActiveFilter]   = useState<string>('전체');
   // Index of current patient in the filtered list (for bottom CTA "next" logic)
   const [currentIdx,   setCurrentIdx]     = useState(0);
 
@@ -519,33 +528,31 @@ export default function RoundsIndexScreen() {
   // Progress bar values
   const doneCount = useMemo(() => patients.filter(isPatientDone).length, [patients]);
 
-  // R159 — displayStatus priority sort.
+  // Round 160 — reset filter when preset changes so a stale chip label is never active.
+  useEffect(() => {
+    setActiveFilter('전체');
+  }, [roundsPreset]);
+
+  // Round 160 — preset-driven priority sort (replaces R159 hard-coded DISPLAY_PRIORITY).
   //
-  // 사용자 보고: "신환 TODO 중환자 특성을 활용할 수 잇도록 설정도 해주고".
-  // 회진 모드의 환자 list 를 분류 별 우선순위로 자동 정렬:
-  //   중환자(높음) → 신환 → TODO → 퇴원(낮음)
-  // 필터 chip 사용 안 한 "전체" 보기에서 특히 가치.
-  const DISPLAY_PRIORITY: Record<string, number> = {
-    '중환자': 0,
-    '신환':   1,
-    'TODO':   2,
-    '퇴원':   3,
-  };
+  // activePreset.priority 에서 sort 우선순위를 읽음. preset 에 없는 legacy 값
+  // (예: general 환자가 er preset 으로 보면 '신환' → FALLBACK_PRIORITY) 은 리스트 하단.
+  // Graceful degradation: legacy status string 은 그대로 표시하되 sort 만 하단.
 
   // Filtered list for display
   const filteredPatients = useMemo(() => {
     const source =
       activeFilter === '전체'
         ? patients
-        : patients.filter((p) => (p.displayStatus ?? 'TODO') === activeFilter);
-    // Priority sort — 중환자 first, 퇴원 last. 동일 priority 내에서는 추가 순서 보존.
+        : patients.filter((p) => (p.displayStatus ?? activePreset.options[0]) === activeFilter);
+    // Priority sort — activePreset.priority 기준. 동일 priority 내 추가 순서 보존.
     return [...source].sort((a, b) => {
-      const ap = DISPLAY_PRIORITY[a.displayStatus ?? 'TODO'] ?? 2;
-      const bp = DISPLAY_PRIORITY[b.displayStatus ?? 'TODO'] ?? 2;
+      const ap = getStatusPriority(a.displayStatus, activePreset);
+      const bp = getStatusPriority(b.displayStatus, activePreset);
       return ap - bp;
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [patients, activeFilter]);
+  }, [patients, activeFilter, activePreset]);
 
   // Room numbers for Phase-0 — keyed by patient.id → stable across re-renders.
   //
@@ -726,7 +733,7 @@ export default function RoundsIndexScreen() {
             contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 14, paddingBottom: 4, gap: 6, alignItems: 'center' }}
             accessibilityRole="none"
           >
-            {FILTER_CHIPS.map((chip) => {
+            {(['전체', ...activePreset.options] as string[]).map((chip) => {
               const isActive = activeFilter === chip;
               return (
                 <Pressable
@@ -958,8 +965,9 @@ export default function RoundsIndexScreen() {
             <Text className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold mb-4">
               분류 변경
             </Text>
+            {/* Round 160: options driven by activePreset — no hard-coded list */}
             <View className="flex-row flex-wrap gap-2">
-              {(['신환', 'TODO', '중환자', '퇴원'] as const).map((opt) => {
+              {activePreset.options.map((opt) => {
                 const targetPatient =
                   categorySheetPatientId !== null
                     ? patients.find((p) => p.id === categorySheetPatientId)
@@ -974,7 +982,7 @@ export default function RoundsIndexScreen() {
                       setCategorySheetPatientId(null);
                     }}
                     accessibilityRole="button"
-                    accessibilityLabel={`${opt} 으로 분류`}
+                    accessibilityLabel={`${opt} 분류`}
                     accessibilityState={{ selected: active }}
                     className={`px-4 py-3 rounded-full border ${
                       active

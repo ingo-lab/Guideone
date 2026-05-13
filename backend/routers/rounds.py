@@ -84,6 +84,7 @@ def _patient_dict_to_out(p: dict[str, Any]) -> PatientOut:
         alias=p["alias"],
         diagnosis=p["diagnosis"],
         status=p["status"],
+        display_status=p.get("display_status"),  # R161: free-form specialty label
         room=p.get("room"),
         tasks=p.get("tasks", []),
         plan=p.get("plan"),
@@ -248,9 +249,12 @@ def add_patient(
             },
         )
 
-    # PHI validation on both user-provided text fields
+    # PHI validation on all user-provided text fields
     _guard_phi(body.alias, "alias")
     _guard_phi(body.diagnosis, "diagnosis")
+    # R161: PHI guard on display_status (free-form string)
+    if body.display_status is not None and body.display_status != "":
+        _guard_phi(body.display_status, "display_status")
 
     now = _now_utc()
     patient: dict[str, Any] = {
@@ -259,6 +263,7 @@ def add_patient(
         "alias": body.alias,
         "diagnosis": body.diagnosis,
         "status": body.status,
+        "display_status": body.display_status,  # R161: None by default
         "room": body.room,
         "tasks": [],
         "plan": None,
@@ -308,6 +313,11 @@ def update_patient(
     if body.plan is not None:
         _guard_phi(body.plan, "plan")
         patient["plan"] = body.plan
+    # R161: partial update for display_status; None = no change, "" = clear
+    if body.display_status is not None:
+        if body.display_status != "":
+            _guard_phi(body.display_status, "display_status")
+        patient["display_status"] = body.display_status if body.display_status != "" else None
 
     patient["updated_at"] = _now_utc()
 

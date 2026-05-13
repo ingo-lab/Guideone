@@ -22,12 +22,19 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { FAQ_CATEGORY_META, FAQ_ITEMS, type FaqCategory } from '@/data/faqItems';
+import {
+  FAQ_CATEGORY_META,
+  FAQ_ITEMS,
+  PERSONA_GROUP_META,
+  type FaqCategory,
+  type PersonaGroup,
+} from '@/data/faqItems';
 import { useSettingsStore } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 
 type FilterKey = 'all' | FaqCategory;
+type PersonaFilterKey = 'all' | PersonaGroup;
 
 const FILTER_CHIPS: { key: FilterKey; label: string }[] = [
   { key: 'all', label: '전체' },
@@ -38,11 +45,21 @@ const FILTER_CHIPS: { key: FilterKey; label: string }[] = [
   { key: 'privacy', label: FAQ_CATEGORY_META.privacy.label },
 ];
 
+const PERSONA_CHIPS: { key: PersonaFilterKey; label: string }[] = [
+  { key: 'all', label: '전체' },
+  { key: 'student',    label: PERSONA_GROUP_META.student.label },
+  { key: 'intern',     label: PERSONA_GROUP_META.intern.label },
+  { key: 'resident',   label: PERSONA_GROUP_META.resident.label },
+  { key: 'attending',  label: PERSONA_GROUP_META.attending.label },
+  { key: 'researcher', label: PERSONA_GROUP_META.researcher.label },
+];
+
 export default function FaqScreen() {
   const router = useRouter();
   const lang = useSettingsStore((s) => s.lang);
 
   const [filter, setFilter] = useState<FilterKey>('all');
+  const [personaFilter, setPersonaFilter] = useState<PersonaFilterKey>('all');
   const [query, setQuery] = useState('');
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
 
@@ -59,13 +76,17 @@ export default function FaqScreen() {
     const q = query.trim().toLowerCase();
     return FAQ_ITEMS.filter((item) => {
       if (filter !== 'all' && item.category !== filter) return false;
+      if (personaFilter !== 'all') {
+        const target = item.personas;
+        if (!target || !target.includes(personaFilter)) return false;
+      }
       if (q) {
         const haystack = `${item.question} ${item.answer}`.toLowerCase();
         if (!haystack.includes(q)) return false;
       }
       return true;
     });
-  }, [filter, query]);
+  }, [filter, personaFilter, query]);
 
   return (
     <View className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
@@ -121,7 +142,7 @@ export default function FaqScreen() {
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ gap: 8, paddingHorizontal: 20, paddingBottom: 12 }}
+            contentContainerStyle={{ gap: 8, paddingHorizontal: 20, paddingBottom: 8 }}
           >
             {FILTER_CHIPS.map((chip) => {
               const active = filter === chip.key;
@@ -141,6 +162,39 @@ export default function FaqScreen() {
                   <Text
                     className={`text-sm font-bold ${
                       active ? 'text-white' : 'text-fg-secondary dark:text-fg-d-secondary'
+                    }`}
+                  >
+                    {chip.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </ScrollView>
+
+          {/* Persona chip row */}
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ gap: 8, paddingHorizontal: 20, paddingBottom: 12 }}
+          >
+            {PERSONA_CHIPS.map((chip) => {
+              const active = personaFilter === chip.key;
+              return (
+                <Pressable
+                  key={chip.key}
+                  onPress={() => setPersonaFilter(chip.key)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${chip.label} 페르소나`}
+                  accessibilityState={{ selected: active }}
+                  className={`px-4 py-1.5 rounded-full border ${
+                    active
+                      ? 'bg-brand-700 border-brand-700'
+                      : 'bg-white dark:bg-bg-d-secondary border-bg-tertiary dark:border-bg-d-tertiary'
+                  }`}
+                >
+                  <Text
+                    className={`text-xs font-semibold ${
+                      active ? 'text-white' : 'text-fg-tertiary dark:text-fg-d-secondary'
                     }`}
                   >
                     {chip.label}
