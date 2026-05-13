@@ -58,6 +58,7 @@ import { Fonts } from '@/constants/theme';
 import { useSettingsStore } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
+import { ScorePanel } from '@/ui/molecules/ScorePanel';
 import { PhiWarningBanner } from '@/ui/organisms/PhiWarningBanner';
 import { RoundsSessionHeader } from '@/ui/organisms/RoundsSessionHeader';
 
@@ -514,6 +515,9 @@ export default function RoundsIndexScreen() {
   const [showAddPanel, setShowAddPanel]   = useState(false);
   // R157 — long-press 시 빠른 분류 sheet (patient.id null = closed)
   const [categorySheetPatientId, setCategorySheetPatientId] = useState<string | null>(null);
+  // R165 — 점수 panel (option 선택 후 아이콘 클릭)
+  const [scorePanelOption, setScorePanelOption] = useState<string>('');
+  const [scorePanelOpen, setScorePanelOpen] = useState(false);
   const updatePatient = useRoundsStore((s) => s.updatePatient);
   const [refreshKey,   setRefreshKey]     = useState(0);
   const [activeFilter, setActiveFilter]   = useState<string>('전체');
@@ -966,6 +970,7 @@ export default function RoundsIndexScreen() {
               분류 변경
             </Text>
             {/* Round 160: options driven by activePreset — no hard-coded list */}
+            {/* Round 165: 각 chip 행 = chip 버튼 + 점수 아이콘 버튼 */}
             <View className="flex-row flex-wrap gap-2">
               {activePreset.options.map((opt) => {
                 const targetPatient =
@@ -973,31 +978,66 @@ export default function RoundsIndexScreen() {
                     ? patients.find((p) => p.id === categorySheetPatientId)
                     : undefined;
                 const active = targetPatient?.displayStatus === opt;
+                const hasMappedScores =
+                  (activePreset.scoresByOption?.[opt]?.length ?? 0) > 0;
                 return (
-                  <Pressable
+                  <View
                     key={opt}
-                    onPress={() => {
-                      if (!categorySheetPatientId) return;
-                      updatePatient(categorySheetPatientId, { displayStatus: opt });
-                      setCategorySheetPatientId(null);
-                    }}
-                    accessibilityRole="button"
-                    accessibilityLabel={`${opt} 분류`}
-                    accessibilityState={{ selected: active }}
-                    className={`px-4 py-3 rounded-full border ${
-                      active
-                        ? 'bg-accent-500 border-accent-500'
-                        : 'bg-bg-secondary dark:bg-bg-d-secondary border-token-border dark:border-bg-d-tertiary'
-                    }`}
+                    style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}
                   >
-                    <Text
-                      className={`text-sm font-bold ${
-                        active ? 'text-white' : 'text-fg-secondary dark:text-fg-d-secondary'
+                    <Pressable
+                      onPress={() => {
+                        if (!categorySheetPatientId) return;
+                        updatePatient(categorySheetPatientId, { displayStatus: opt });
+                        setCategorySheetPatientId(null);
+                      }}
+                      accessibilityRole="button"
+                      accessibilityLabel={`${opt} 분류`}
+                      accessibilityState={{ selected: active }}
+                      className={`px-4 py-3 rounded-full border ${
+                        active
+                          ? 'bg-accent-500 border-accent-500'
+                          : 'bg-bg-secondary dark:bg-bg-d-secondary border-token-border dark:border-bg-d-tertiary'
                       }`}
                     >
-                      {opt}
-                    </Text>
-                  </Pressable>
+                      <Text
+                        className={`text-sm font-bold ${
+                          active ? 'text-white' : 'text-fg-secondary dark:text-fg-d-secondary'
+                        }`}
+                      >
+                        {opt}
+                      </Text>
+                    </Pressable>
+                    {/* R165: 점수 아이콘 — 매핑된 점수가 있는 옵션만 표시 */}
+                    {hasMappedScores ? (
+                      <Pressable
+                        onPress={() => {
+                          setScorePanelOption(opt);
+                          setScorePanelOpen(true);
+                        }}
+                        accessibilityRole="button"
+                        accessibilityLabel={`${opt} 점수 참고 정보`}
+                        style={{
+                          width: 28,
+                          height: 28,
+                          borderRadius: 14,
+                          backgroundColor: '#EEF2FF',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        <Text
+                          style={{
+                            fontFamily: Fonts.monoSemiBold,
+                            fontSize: 12,
+                            color: '#4338CA',
+                          }}
+                        >
+                          점
+                        </Text>
+                      </Pressable>
+                    ) : null}
+                  </View>
                 );
               })}
             </View>
@@ -1012,6 +1052,14 @@ export default function RoundsIndexScreen() {
           </Pressable>
         </Pressable>
       </Modal>
+
+      {/* R165 — 점수 참고 panel */}
+      <ScorePanel
+        visible={scorePanelOpen}
+        presetOption={scorePanelOption}
+        presetId={roundsPreset as import('@/data/displayStatusPresets').DisplayStatusPresetId}
+        onClose={() => setScorePanelOpen(false)}
+      />
 
       {/* F120 — DisclaimerFooter must be visible on all clinical screens */}
       <DisclaimerFooter lang={lang} />

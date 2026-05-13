@@ -51,6 +51,7 @@ import { PatientCard } from '@/ui/molecules/PatientCard';
 import { QuickGuidelineLookup } from '@/ui/molecules/QuickGuidelineLookup';
 import { RoundsCheckList } from '@/ui/molecules/RoundsCheckList';
 import { PhraseChips } from '@/ui/molecules/PhraseChips';
+import { ScorePanel } from '@/ui/molecules/ScorePanel';
 import { VoiceMemo } from '@/ui/molecules/VoiceMemo';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { PhiWarningBanner } from '@/ui/organisms/PhiWarningBanner';
@@ -125,6 +126,9 @@ export default function PatientDetailScreen() {
   const [editDisplayStatus, setEditDisplayStatus] = useState<string>('TODO');
   const [editRoom, setEditRoom] = useState(''); // R157: per-patient 호실
   const [editPhiWarning, setEditPhiWarning] = useState<string | null>(null);
+  // Round 165: 분류 chip 옆 점수 참고 panel
+  const [scorePanelOption, setScorePanelOption] = useState<string>('');
+  const [scorePanelOpen, setScorePanelOpen] = useState(false);
 
   // Live PHI check on memo
   function handleMemoChange(text: string) {
@@ -574,6 +578,14 @@ export default function PatientDetailScreen() {
 
       <DisclaimerFooter lang={lang} />
 
+      {/* Round 165 — 점수 참고 panel (edit modal 내 chip 옆 아이콘 진입) */}
+      <ScorePanel
+        visible={scorePanelOpen}
+        presetOption={scorePanelOption}
+        presetId={roundsPreset as import('@/data/displayStatusPresets').DisplayStatusPresetId}
+        onClose={() => setScorePanelOpen(false)}
+      />
+
       {/* Round 154 — 환자 정보 수정 sheet */}
       <Modal
         visible={editOpen}
@@ -652,32 +664,68 @@ export default function PatientDetailScreen() {
             </View>
 
             {/* Round 160 — 분류 chip picker: preset-driven options */}
+            {/* Round 165 — chip 옆 점수 아이콘 버튼 추가 */}
             <View className="mb-5">
               <Eyebrow>분류</Eyebrow>
               <View className="flex-row flex-wrap gap-2 mt-1.5">
                 {activePreset.options.map((opt) => {
                   const active = editDisplayStatus === opt;
+                  const hasMappedScores =
+                    (activePreset.scoresByOption?.[opt]?.length ?? 0) > 0;
                   return (
-                    <Pressable
+                    <View
                       key={opt}
-                      onPress={() => setEditDisplayStatus(opt)}
-                      accessibilityRole="button"
-                      accessibilityLabel={`${opt} 분류`}
-                      accessibilityState={{ selected: active }}
-                      className={`px-4 py-2 rounded-full border ${
-                        active
-                          ? 'bg-accent-500 border-accent-500'
-                          : 'bg-bg-secondary dark:bg-bg-d-secondary border-token-border dark:border-bg-d-tertiary'
-                      }`}
+                      style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}
                     >
-                      <Text
-                        className={`text-sm font-bold ${
-                          active ? 'text-white' : 'text-fg-secondary dark:text-fg-d-secondary'
+                      <Pressable
+                        onPress={() => setEditDisplayStatus(opt)}
+                        accessibilityRole="button"
+                        accessibilityLabel={`${opt} 분류`}
+                        accessibilityState={{ selected: active }}
+                        className={`px-4 py-2 rounded-full border ${
+                          active
+                            ? 'bg-accent-500 border-accent-500'
+                            : 'bg-bg-secondary dark:bg-bg-d-secondary border-token-border dark:border-bg-d-tertiary'
                         }`}
                       >
-                        {opt}
-                      </Text>
-                    </Pressable>
+                        <Text
+                          className={`text-sm font-bold ${
+                            active ? 'text-white' : 'text-fg-secondary dark:text-fg-d-secondary'
+                          }`}
+                        >
+                          {opt}
+                        </Text>
+                      </Pressable>
+                      {/* R165: 매핑된 점수가 있는 옵션에만 아이콘 표시 */}
+                      {hasMappedScores ? (
+                        <Pressable
+                          onPress={() => {
+                            setScorePanelOption(opt);
+                            setScorePanelOpen(true);
+                          }}
+                          accessibilityRole="button"
+                          accessibilityLabel={`${opt} 점수 참고 정보`}
+                          style={{
+                            width: 26,
+                            height: 26,
+                            borderRadius: 13,
+                            backgroundColor: '#EEF2FF',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                          }}
+                        >
+                          <Text
+                            style={{
+                              fontFamily: Fonts.monoSemiBold,
+                              fontSize: 11,
+                              color: '#4338CA',
+                            }}
+                          >
+                            점
+                          </Text>
+                        </Pressable>
+                      ) : null}
+                    </View>
                   );
                 })}
               </View>
