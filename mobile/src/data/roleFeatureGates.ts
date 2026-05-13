@@ -307,6 +307,41 @@ const RESEARCHER_GATE: RoleFeatureGate = {
   homeLayout: ['research', 'daily_learning', 'trending', 'recent_calc'],
 };
 
+// Private practitioner (개원의) — outpatient-focused, no rounds/handoff/oncall.
+// Primary use: 5-min consultation cards, insurance reimbursement, chronic disease
+// management checklists, dosing reference. No residency-style training features.
+const PRIVATE_GATE: RoleFeatureGate = {
+  segment: 'private',
+  features: {
+    // Education — no exam prep needed
+    caseSimulation: false,
+    mcqPractice: false,
+    tutorQA: false,
+    textbookNavigator: true,
+    srCards: false,
+    // Clinical tools — primary daily use (outpatient reference)
+    clinicalSearch: true,
+    differentialHelper: true,
+    dosingReference: true,
+    calculators: true,
+    // Workflow — outpatient only; no ward rounds, handoff, or on-call
+    rounds: false,
+    handoff: false,
+    oncall: false,
+    followupTracker: true,
+    // Research — not a primary workflow
+    pubmedSearch: false,
+    guidelineEvidence: true,
+    // Community — can read and post; no teaching-case authoring
+    communityPosts: true,
+    teachingCases: false,
+  },
+  defaultTab: 'home',
+  // Outpatient-centric layout: quick calc, daily learning, trending.
+  // followup/oncall/rounds widgets intentionally absent.
+  homeLayout: ['recent_calc', 'daily_learning', 'trending'],
+};
+
 // ---------------------------------------------------------------------------
 // Registry
 // ---------------------------------------------------------------------------
@@ -321,6 +356,7 @@ export const ROLE_FEATURE_GATES: Record<Segment, RoleFeatureGate> = {
   fellow: FELLOW_GATE,
   attending: ATTENDING_GATE,
   researcher: RESEARCHER_GATE,
+  private: PRIVATE_GATE,
 };
 
 /** Get feature gate for a segment. Falls back to student if segment is unknown. */

@@ -44,10 +44,11 @@ const SEGMENT_META: Record<
   fellow: { labelKo: 'Fellow', labelEn: 'Fellow', emoji: '🔬' },
   attending: { labelKo: '전문의/교수', labelEn: 'Attending', emoji: '👨‍⚕️' },
   researcher: { labelKo: '연구자', labelEn: 'Researcher', emoji: '🧪' },
+  private: { labelKo: '개원의', labelEn: 'Private practitioner', emoji: '🏥' },
 };
 
 const ALL_SEGMENTS: Segment[] = [
-  'student', 'intern', 'r1', 'r2', 'r3', 'r4', 'fellow', 'attending', 'researcher',
+  'student', 'intern', 'r1', 'r2', 'r3', 'r4', 'fellow', 'attending', 'researcher', 'private',
 ];
 
 /**
@@ -167,6 +168,18 @@ const SEGMENT_CAPABILITIES: Record<Segment, { ko: string[]; en: string[] }> = {
       'Guideline citations + source tracking',
     ],
   },
+  private: {
+    ko: [
+      '외래 5분 카드 — 가이드라인 핵심 요점 빠른 참고',
+      '약 보험 급여 코드 + 자기부담률 즉시 확인',
+      '만성질환 팔로업 체크리스트 (고혈압·당뇨·이상지질혈증 등)',
+    ],
+    en: [
+      '5-min outpatient cards — quick guideline reference',
+      'Drug insurance codes + copay at a glance',
+      'Chronic disease follow-up checklists (HTN, DM, dyslipidemia…)',
+    ],
+  },
 };
 
 // Time-aware greeting prefix per segment
@@ -201,6 +214,7 @@ function buildWelcomeSub(segment: Segment, lang: 'ko' | 'en'): string {
     intern: '당직 중 빠른 답변, GuideOne이 함께합니다.',
     attending: '더 나은 진료를 위해 GuideOne이 함께합니다.',
     researcher: '연구 아이디어를 GuideOne으로 발전시켜보세요.',
+    private: '외래 진료에 GuideOne이 함께합니다.',
   };
 
   return map[segment] ?? 'GuideOne이 함께합니다.';

@@ -38,6 +38,7 @@ const STRINGS: Dict = {
   'tab.learn': { ko: '학습', en: 'Learn' },
   'tab.cards': { ko: '카드', en: 'Cards' },
   'tab.insurance': { ko: '보험', en: 'Insurance' },
+  'tab.rounds': { ko: '회진', en: 'Rounds' },
 
   // ---------------------------------------------------------------
   // Home
@@ -367,6 +368,7 @@ const STRINGS: Dict = {
   'segment.fellow': { ko: 'Fellow', en: 'Fellow' },
   'segment.attending': { ko: '전문의/교수', en: 'Attending / Faculty' },
   'segment.researcher': { ko: '연구자', en: 'Researcher' },
+  'segment.private': { ko: '개원의', en: 'Private practitioner' },
 
   // Theme labels
   'theme.light': { ko: '라이트', en: 'Light' },
