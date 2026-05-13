@@ -51,6 +51,7 @@ import { PatientCard } from '@/ui/molecules/PatientCard';
 import { QuickGuidelineLookup } from '@/ui/molecules/QuickGuidelineLookup';
 import { RoundsCheckList } from '@/ui/molecules/RoundsCheckList';
 import { PhraseChips } from '@/ui/molecules/PhraseChips';
+import { DosePanel } from '@/ui/molecules/DosePanel';
 import { ScorePanel } from '@/ui/molecules/ScorePanel';
 import { VoiceMemo } from '@/ui/molecules/VoiceMemo';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
@@ -126,9 +127,16 @@ export default function PatientDetailScreen() {
   const [editDisplayStatus, setEditDisplayStatus] = useState<string>('TODO');
   const [editRoom, setEditRoom] = useState(''); // R157: per-patient 호실
   const [editPhiWarning, setEditPhiWarning] = useState<string | null>(null);
+  // Round 167: 체중 + eGFR
+  const [editWeightKg, setEditWeightKg] = useState('');
+  const [editEGFR, setEditEGFR] = useState('');
+  const [weightError, setWeightError] = useState<string | null>(null);
+  const [eGFRError, setEGFRError] = useState<string | null>(null);
   // Round 165: 분류 chip 옆 점수 참고 panel
   const [scorePanelOption, setScorePanelOption] = useState<string>('');
   const [scorePanelOpen, setScorePanelOpen] = useState(false);
+  // Round 167 Track C: 약물 dose 참고 panel
+  const [dosePanelOpen, setDosePanelOpen] = useState(false);
 
   // Live PHI check on memo
   function handleMemoChange(text: string) {
@@ -244,11 +252,44 @@ export default function PatientDetailScreen() {
     setEditDisplayStatus(patient.displayStatus ?? 'TODO');
     setEditRoom(patient.room ?? ''); // R157: 빈 문자열 = auto-derive
     setEditPhiWarning(null);
+    // R167: pre-populate weight / eGFR from stored values
+    setEditWeightKg(patient.weightKg != null ? String(patient.weightKg) : '');
+    setEditEGFR(patient.eGFR != null ? String(patient.eGFR) : '');
+    setWeightError(null);
+    setEGFRError(null);
     setEditOpen(true);
+  }
+
+  /** R167: validate a decimal field, return parsed number, '' (clear), or null on error. */
+  function validateNumericField(
+    raw: string,
+    min: number,
+    max: number,
+    label: string,
+    setError: (msg: string | null) => void,
+  ): number | '' | null {
+    const trimmed = raw.trim();
+    if (trimmed === '') {
+      setError(null);
+      return ''; // signals "clear stored value"
+    }
+    const n = parseFloat(trimmed);
+    if (isNaN(n) || n < min || n > max) {
+      setError(`${label} 유효 범위: ${min}–${max}`);
+      return null; // invalid
+    }
+    setError(null);
+    return n;
   }
 
   function saveEdit() {
     if (!patient) return;
+
+    // R167: validate weight + eGFR before attempting store update
+    const weightVal = validateNumericField(editWeightKg, 0.1, 300, '체중 (kg)', setWeightError);
+    const eGFRVal = validateNumericField(editEGFR, 0, 200, 'eGFR (ml/min/1.73㎡)', setEGFRError);
+    if (weightVal === null || eGFRVal === null) return; // validation failed
+
     // Empty-string fields: 기존 값 유지 (store action 의 no-op 분기)
     // R157: editRoom 은 빈 문자열을 명시적으로 전달 → store 가 undefined 로 변환 → auto-derive
     const ok = updatePatient(patient.id, {
@@ -256,6 +297,9 @@ export default function PatientDetailScreen() {
       diagnosis: editDiagnosis.trim() || undefined,
       displayStatus: editDisplayStatus,
       room: editRoom, // 빈 문자열 그대로 보내 store action 에서 undefined 처리
+      // R167: '' means clear, number means set, undefined means no-op
+      weightKg: weightVal === '' ? '' : weightVal,
+      eGFR: eGFRVal === '' ? '' : eGFRVal,
     });
     if (!ok) {
       // PHI 거부 또는 비어있음 — banner 표시
@@ -436,6 +480,72 @@ export default function PatientDetailScreen() {
             ))}
           </View>
 
+          {/* Round 167 — 체중 / eGFR 보조 행 (값이 있을 때만 표시) */}
+          {(patient.weightKg != null || patient.eGFR != null) ? (
+            <View
+              style={{
+                marginHorizontal: 16,
+                marginTop: 6,
+                backgroundColor: '#F0FDF4',
+                borderRadius: 10,
+                paddingHorizontal: 14,
+                paddingVertical: 8,
+                flexDirection: 'row',
+                gap: 16,
+              }}
+              accessibilityLabel="체중 및 신기능 정보"
+            >
+              {patient.weightKg != null ? (
+                <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 3 }}>
+                  <Text
+                    style={{
+                      fontFamily: Fonts.displayExtraBold,
+                      fontSize: 10,
+                      color: '#6B7280',
+                      letterSpacing: 0.5,
+                    }}
+                  >
+                    체중
+                  </Text>
+                  <Text
+                    style={{
+                      fontFamily: Fonts.monoSemiBold,
+                      fontSize: 13,
+                      color: '#191F28',
+                    }}
+                    accessibilityLabel={`체중 ${patient.weightKg} kg`}
+                  >
+                    {patient.weightKg} kg
+                  </Text>
+                </View>
+              ) : null}
+              {patient.eGFR != null ? (
+                <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 3 }}>
+                  <Text
+                    style={{
+                      fontFamily: Fonts.displayExtraBold,
+                      fontSize: 10,
+                      color: '#6B7280',
+                      letterSpacing: 0.5,
+                    }}
+                  >
+                    eGFR
+                  </Text>
+                  <Text
+                    style={{
+                      fontFamily: Fonts.monoSemiBold,
+                      fontSize: 13,
+                      color: '#191F28',
+                    }}
+                    accessibilityLabel={`eGFR ${patient.eGFR} ml/min/1.73㎡`}
+                  >
+                    {patient.eGFR} ml/min
+                  </Text>
+                </View>
+              ) : null}
+            </View>
+          ) : null}
+
           {/* Vitals disclaimer — not for clinical decision making */}
           <Text
             style={{
@@ -495,6 +605,75 @@ export default function PatientDetailScreen() {
               patientId={patient.id}
               onSearchPress={() => router.push('/search')}
             />
+          </View>
+
+          {/* Divider */}
+          <View className="h-px bg-token-border dark:bg-bg-d-tertiary" />
+
+          {/* Round 167 Track C — 약물 dose 참고 진입점 */}
+          <View className="px-4 py-3">
+            <Eyebrow>약물 dose 참고</Eyebrow>
+            <Pressable
+              onPress={() => setDosePanelOpen(true)}
+              accessibilityRole="button"
+              accessibilityLabel="약물 dose 참고 정보 열기"
+              className="mt-2 flex-row items-center gap-2 bg-bg-secondary dark:bg-bg-d-secondary border border-token-border dark:border-bg-d-tertiary rounded-2xl px-4 py-3 active:opacity-70"
+            >
+              <Text
+                style={{
+                  fontFamily: Fonts.displayExtraBold,
+                  fontSize: 18,
+                }}
+              >
+                💊
+              </Text>
+              <View className="flex-1">
+                <Text
+                  style={{
+                    fontFamily: Fonts.sansSemiBold,
+                    fontSize: 14,
+                    color: '#191F28',
+                  }}
+                >
+                  약물 dose 참고
+                </Text>
+                {patient.weightKg != null || patient.eGFR != null ? (
+                  <Text
+                    style={{
+                      fontFamily: Fonts.monoRegular,
+                      fontSize: 11,
+                      color: '#6B7280',
+                      marginTop: 1,
+                      fontVariant: ['tabular-nums'],
+                    }}
+                  >
+                    {patient.weightKg != null ? `체중 ${patient.weightKg} kg` : ''}
+                    {patient.weightKg != null && patient.eGFR != null ? ' · ' : ''}
+                    {patient.eGFR != null ? `eGFR ${patient.eGFR}` : ''}
+                  </Text>
+                ) : (
+                  <Text
+                    style={{
+                      fontFamily: Fonts.sansRegular,
+                      fontSize: 11,
+                      color: '#9CA3AF',
+                      marginTop: 1,
+                    }}
+                  >
+                    체중·eGFR 미입력 — 기준 범위 출력
+                  </Text>
+                )}
+              </View>
+              <Text
+                style={{
+                  fontFamily: Fonts.sansSemiBold,
+                  fontSize: 13,
+                  color: '#084848',
+                }}
+              >
+                열기 →
+              </Text>
+            </Pressable>
           </View>
 
           {/* Divider */}
@@ -577,6 +756,19 @@ export default function PatientDetailScreen() {
       </KeyboardAvoidingView>
 
       <DisclaimerFooter lang={lang} />
+
+      {/* Round 167 Track C — 약물 dose 참고 panel */}
+      <DosePanel
+        visible={dosePanelOpen}
+        weightKg={patient.weightKg}
+        eGFR={patient.eGFR}
+        departmentFilter={patient.department ?? undefined}
+        onClose={() => setDosePanelOpen(false)}
+        onRequestPatientEdit={() => {
+          setDosePanelOpen(false);
+          openEditSheet();
+        }}
+      />
 
       {/* Round 165 — 점수 참고 panel (edit modal 내 chip 옆 아이콘 진입) */}
       <ScorePanel
@@ -731,16 +923,64 @@ export default function PatientDetailScreen() {
               </View>
             </View>
 
+            {/* Round 167 — 체중 + eGFR 입력 */}
+            <View className="mb-3">
+              <Eyebrow>체중 (kg)</Eyebrow>
+              <TextInput
+                value={editWeightKg}
+                onChangeText={(v) => {
+                  setEditWeightKg(v);
+                  setWeightError(null);
+                }}
+                keyboardType="decimal-pad"
+                placeholder="예: 68.5 (0.1–300)"
+                placeholderTextColor="#9CA3AF"
+                className="mt-1.5 bg-token-surface-elevated dark:bg-bg-d-secondary rounded-2xl border border-token-border dark:border-bg-d-tertiary px-4 py-3 text-sm text-fg-primary dark:text-fg-d-primary"
+                accessibilityLabel="환자 체중 (킬로그램)"
+              />
+              {weightError ? (
+                <Text style={{ color: '#E11D48', fontSize: 11, marginTop: 4, marginLeft: 4 }}>
+                  {weightError}
+                </Text>
+              ) : null}
+            </View>
+
+            <View className="mb-4">
+              <Eyebrow>eGFR (ml/min/1.73㎡)</Eyebrow>
+              <TextInput
+                value={editEGFR}
+                onChangeText={(v) => {
+                  setEditEGFR(v);
+                  setEGFRError(null);
+                }}
+                keyboardType="decimal-pad"
+                placeholder="예: 45 (0–200)"
+                placeholderTextColor="#9CA3AF"
+                className="mt-1.5 bg-token-surface-elevated dark:bg-bg-d-secondary rounded-2xl border border-token-border dark:border-bg-d-tertiary px-4 py-3 text-sm text-fg-primary dark:text-fg-d-primary"
+                accessibilityLabel="환자 사구체 여과율 (eGFR)"
+              />
+              {eGFRError ? (
+                <Text style={{ color: '#E11D48', fontSize: 11, marginTop: 4, marginLeft: 4 }}>
+                  {eGFRError}
+                </Text>
+              ) : null}
+            </View>
+
             <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mb-4 leading-4">
               PHI(이름·주민번호·차트번호) 입력 금지. 익명 라벨만 사용하세요.
             </Text>
 
             <Pressable
               onPress={saveEdit}
+              disabled={weightError !== null || eGFRError !== null}
               accessibilityRole="button"
               accessibilityLabel="환자 정보 저장"
+              accessibilityState={{ disabled: weightError !== null || eGFRError !== null }}
               className="bg-accent-500 active:bg-accent-600 rounded-2xl items-center justify-center"
-              style={{ height: 52 }}
+              style={{
+                height: 52,
+                opacity: weightError !== null || eGFRError !== null ? 0.4 : 1,
+              }}
             >
               <Text className="text-white font-extrabold text-base">저장</Text>
             </Pressable>

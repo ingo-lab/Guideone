@@ -166,6 +166,16 @@ interface RoundsActions {
       displayStatus?: string;
       /** Round 157 — per-patient room number override. 빈 문자열 → undefined 처리. */
       room?: string;
+      /**
+       * Round 167 — 체중 (kg). 유효 범위: 0.1–300.
+       * 빈 string / null → undefined (입력 삭제). 음수/0/범위 초과 → false 반환.
+       */
+      weightKg?: number | string | null;
+      /**
+       * Round 167 — 신기능 eGFR (ml/min/1.73㎡). 유효 범위: 0–200.
+       * 빈 string / null → undefined (입력 삭제). 음수/범위 초과 → false 반환.
+       */
+      eGFR?: number | string | null;
     },
   ) => boolean;
 
@@ -392,11 +402,33 @@ export const useRoundsStore = create<RoundsStore>()(
         const diagnosisNew = fields.diagnosis?.trim();
         const displayStatusNew = fields.displayStatus;
         const roomRaw = fields.room?.trim();
+
+        // Round 167 — weightKg / eGFR validation helpers.
+        // Accepts number, numeric string, '' (delete), or null/undefined (no-op).
+        function parseOptionalPositive(
+          raw: number | string | null | undefined,
+          min: number,
+          max: number,
+        ): { value: number | undefined; valid: boolean } {
+          if (raw === undefined) return { value: undefined, valid: true }; // no-op
+          if (raw === null || raw === '') return { value: undefined, valid: true }; // delete
+          const n = typeof raw === 'number' ? raw : parseFloat(String(raw));
+          if (isNaN(n) || n < min || n > max) return { value: undefined, valid: false };
+          return { value: n, valid: true };
+        }
+
+        const weightResult = parseOptionalPositive(fields.weightKg, 0.1, 300);
+        if (!weightResult.valid) return false;
+
+        const eGFRResult = parseOptionalPositive(fields.eGFR, 0, 200);
+        if (!eGFRResult.valid) return false;
+
         // Validate PHI for each non-empty field
         if (aliasNew && !isPhiSafeAlias(aliasNew)) return false;
         if (diagnosisNew && !isPhiSafeAlias(diagnosisNew)) return false;
         const current = get().patients.find((p) => p.id === patientId);
         if (!current) return false;
+
         set((state) => ({
           patients: state.patients.map((p) =>
             p.id === patientId
@@ -407,6 +439,10 @@ export const useRoundsStore = create<RoundsStore>()(
                   displayStatus: displayStatusNew ?? p.displayStatus,
                   // R157: 빈 문자열은 undefined 로 보내 자동 할당 복귀 가능하게
                   room: roomRaw === undefined ? p.room : roomRaw || undefined,
+                  // R167: undefined = no-op (field absent from call); parsed value or clear
+                  ...(fields.weightKg !== undefined && { weightKg: weightResult.value }),
+                  ...(fields.eGFR !== undefined && { eGFR: eGFRResult.value }),
+                  updatedAt: Date.now(),
                 }
               : p,
           ),
