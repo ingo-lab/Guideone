@@ -1,5 +1,6 @@
 /**
  * Round 160 — displayStatus preset 카테고리 시스템
+ * Round 165 — scoresByOption 매핑 추가 (분과별 임상 점수 panel)
  *
  * 페르소나 검증 결과 (ER 인턴 / R2 신장 / R4 외과):
  *   - ER: ESI triage tier (1-5) 이 일상 분류 기준.
@@ -22,6 +23,17 @@
 
 export type DisplayStatusPresetId = 'general' | 'er' | 'surgery' | 'dialysis';
 
+/**
+ * Round 165 — 분과별 옵션에 매핑되는 임상 점수 참조 (표시용 슬림 구조).
+ * 상세 정보는 clinicalScores.ts 의 getClinicalScore(id) 로 런타임 조회.
+ */
+export interface ScoreReference {
+  /** clinicalScores.ts ClinicalScoreId 와 동일한 값 */
+  id: string;
+  /** 한국어 점수 이름 — 빠른 렌더링용 캐시 */
+  nameKo: string;
+}
+
 export interface DisplayStatusPreset {
   /** Unique identifier — stored in settings. */
   id: DisplayStatusPresetId;
@@ -37,6 +49,12 @@ export interface DisplayStatusPreset {
    * preset 에 없는 legacy 값은 fallback priority (999) 를 받아 리스트 하단 배치.
    */
   priority: Record<string, number>;
+  /**
+   * Round 165 — 옵션 별 매핑된 임상 점수 참조 목록 (info-only, F250).
+   * 없는 옵션 key 는 빈 배열로 처리. scoresByOption 자체가 undefined 이면
+   * ScorePanel 이 "이 분류에 매핑된 점수가 없습니다" 표시.
+   */
+  scoresByOption?: Record<string, ScoreReference[]>;
 }
 
 // ---------------------------------------------------------------------------
@@ -59,6 +77,15 @@ export const PRESETS: Record<DisplayStatusPresetId, DisplayStatusPreset> = {
       'TODO':   2,
       '퇴원':   3,
     },
+    scoresByOption: {
+      '신환':  [],
+      'TODO':  [],
+      '중환자': [
+        { id: 'qsofa',  nameKo: 'qSOFA' },
+        { id: 'news2',  nameKo: 'NEWS2' },
+      ],
+      '퇴원':  [],
+    },
   },
 
   /**
@@ -76,6 +103,19 @@ export const PRESETS: Record<DisplayStatusPresetId, DisplayStatusPreset> = {
       'ESI 3': 2,
       'ESI 4': 3,
       'ESI 5': 4,
+    },
+    scoresByOption: {
+      'ESI 1': [],
+      'ESI 2': [
+        { id: 'qsofa',  nameKo: 'qSOFA' },
+        { id: 'nihss',  nameKo: 'NIHSS' },
+      ],
+      'ESI 3': [
+        { id: 'wells-dvt', nameKo: 'Wells DVT/PE 점수' },
+        { id: 'curb-65',   nameKo: 'CURB-65' },
+      ],
+      'ESI 4': [],
+      'ESI 5': [],
     },
   },
 
@@ -96,6 +136,20 @@ export const PRESETS: Record<DisplayStatusPresetId, DisplayStatusPreset> = {
       'POD 3':    4,
       '퇴원 준비': 5,
     },
+    scoresByOption: {
+      'pre-op': [
+        { id: 'asa-ps',    nameKo: 'ASA 신체등급' },
+        { id: 'stop-bang', nameKo: 'STOP-BANG' },
+        { id: 'rcri',      nameKo: 'RCRI' },
+      ],
+      'OR':      [],
+      'POD 1':   [
+        { id: 'ponv-risk', nameKo: 'PONV 위험도 (Apfel)' },
+      ],
+      'POD 2':      [],
+      'POD 3':      [],
+      '퇴원 준비':  [],
+    },
   },
 
   /**
@@ -114,6 +168,18 @@ export const PRESETS: Record<DisplayStatusPresetId, DisplayStatusPreset> = {
       'MWF':      3,
       'TTS':      4,
       '비투석':   5,
+    },
+    scoresByOption: {
+      'HD day 1': [
+        { id: 'kdigo-aki', nameKo: 'KDIGO AKI 병기' },
+      ],
+      'HD day 2': [
+        { id: 'ktv', nameKo: 'Kt/V (투석 충분도)' },
+      ],
+      'HD day 3': [],
+      'MWF':      [],
+      'TTS':      [],
+      '비투석':   [],
     },
   },
 };

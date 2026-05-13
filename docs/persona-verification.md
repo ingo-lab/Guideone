@@ -271,3 +271,78 @@ R149-R160 누적 회진 모드 + FAQ 출시 이후 다음 라운드 후보 도�
 > 3. **메모 caseType 분과/시간 sub-filter** (2/5 — R2 신장 + R4 외과) — M, ~3-4시간.
 >
 > **R161 진행**: 우선순위 1+2 + Phase 1 backend prep (3 트랙 병렬).
+
+---
+
+## R164 Multi-Dimensional Rigorous Audit (2026-05-13)
+
+R163 의 248 페르소나 풀에서 **50 random sample (segment × 분과 stratified)** 로 14 라운드 (R149-R163) 누적 feature 8-dim 까다로운 review.
+
+### 8 평가 차원
+
+| Dim | 항목 |
+|---|---|
+| D1 | 임상 정확성 (한국 KSC/KDIGO 등 표준 부합) |
+| D2 | 워크플로우 적합성 |
+| D3 | 시간 절약 (분/일 측정 가능) |
+| D4 | 안전성 (SaMD/F250/PHI) |
+| D5 | **학습 leverage** — 페르소나가 어떤 임상 지식 학습 가능 |
+| D6 | 경쟁 우위 (MDCalc/UpToDate/EMR 대비) |
+| D7 | 장기 채택 (6개월 후) |
+| D8 | 비판적 약점 (까다로운 시각) |
+
+### 전체 평균 점수표 (14 feature × 8 dim, 50 페르소나)
+
+| Dim | 평균 |
+|---|---|
+| D1 임상 | 3.8 |
+| D2 워크플로 | 3.9 (외래/연구/개원의 segment 만 2.5) |
+| D3 시간 | 2.6 |
+| D4 안전 | 5.0 |
+| **D5 학습 leverage** | **1.6** ← 가장 약함 |
+| D6 경쟁 | 3.0 |
+| D7 장기 채택 | 3.6 (실습+연구+개원의 만 3.1) |
+| **Mean (전체)** | **3.36** |
+
+### Bottom 5 dimensions
+
+1. **D5 학습 leverage = 1.6** — 페르소나 48/50 이 학습 wish 명시. 14 라운드는 UX 만, 임상 지식 자원 부재.
+2. **D3 시간 절약 = 2.6** — 측정 가능한 분/일 단축 부족 (R157 ~3-5분 외)
+3. **D6 경쟁 우위 = 3.0** — EMR/MDCalc 대비 명확 우위 R157 (long-press) 만
+4. **D7 장기 채택 (외래·연구·개원의) = 3.1** — 회진 중심으로 이탈 위험
+5. **D2 워크플로우 (비-회진 segment) = 2.5** — 외래 50건/일 페르소나 흡수 X
+
+### Top 5 unmet wishes (ROI 순)
+
+| # | Wish | Hit/50 | D5 학습 | D1 임상 | Size | ROI |
+|---|---|---|---|---|---|---|
+| 1 | 분과 학회 가이드 diff feed | 24 | 5 | 5 | L | 1 |
+| 2 | 분과 score panel ↔ displayStatus chip | 22 | 4 | 4 | M | **2** |
+| 3 | 약물 dose calculator ↔ 환자 weight/eGFR | 18 | 5 | 5 | M | 3 |
+| 4 | 회진 → DDx 학습 카드 자동 추출 | 17 | 5 | 4 | L | 4 |
+| 5 | 외래 segment / 비대면 워크플로 | 14 | 3 | 4 | L | 5 |
+
+### 잘 작동하는 기존 feature (계속 유지)
+
+1. R157 long-press 빠른 분류 (D2 4.6 / D7 4.0)
+2. R155 displayStatus chip + R161 preset (D2 4.5 / D7 4.0)
+3. R154 Edit modal (D2 4.4 / D7 4.0)
+4. R152-153 시작 호실 settings (D2 4.1)
+5. R159 메모 caseType 필터 (D2 4.0)
+
+### R165+ 진행 계획
+
+- **R165**: ROI #2 분과 score panel — R155/R161 chip 위 append (Size M)
+- R166: ROI #1 가이드 diff feed (Size L, R161 backend prep 위 stack)
+- R167: ROI #3 약물 dose ↔ 환자 weight/eGFR (Size M)
+- R168: ROI #4 회진 → DDx 학습 카드 (Size L)
+- R169: ROI #5 외래 segment (Size L)
+
+### 검증 통계 누적
+
+- R126: 30 mini-assessments (6 features × 5 personas)
+- R161: 5 페르소나 × 1 feature = 5
+- R164: **50 페르소나 × 3-4 feature × 8 dim = ~150-200 mini-assessments**
+- 총 누적 ~200 mini-assessments
+
+페르소나 audit cycle 의 첫 valid iteration 완료. R165+ 부터 모든 feature 가 248 페르소나 데이터에 grounded.
