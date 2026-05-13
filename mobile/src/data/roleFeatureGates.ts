@@ -53,6 +53,22 @@ export type HomeWidgetType =
   | 'research'
   | 'teaching_cases';
 
+/** R171 — Rounds 탭 dashboard widget discriminated union */
+export type RoundsWidgetType =
+  | 'active-session'
+  | 'start-cta'
+  | 'study-cards'
+  | 'recent-history';
+
+/** R171 — Notes 탭 default filter */
+export type NotesDefaultFilter = 'all' | 'general' | 'rounds' | 'study';
+
+/** R171 — Segment-specific dashboard banner copy */
+export interface DashboardBanner {
+  readonly titleKo: string;
+  readonly subtitleKo: string;
+}
+
 export interface RoleFeatureGate {
   segment: Segment;
   features: FeatureFlags;
@@ -60,6 +76,23 @@ export interface RoleFeatureGate {
   defaultTab: string;
   /** Home screen layout priority — widget types in order */
   homeLayout: HomeWidgetType[];
+  /**
+   * R171 — Rounds 탭 dashboard 의 widget 순서.
+   * undefined = 이 segment 는 회진 탭 hidden (개원의·연구자·학생).
+   * 인턴/R1-R4: ['active-session', 'start-cta', 'study-cards', 'recent-history']
+   * 펠로우/attending: ['active-session', 'recent-history', 'study-cards', 'start-cta']
+   */
+  roundsLayout?: readonly RoundsWidgetType[];
+  /**
+   * R171 — Notes 탭의 default 필터 (첫 진입 시 chip 초기값).
+   * 실습생: 'study' | 연구자: 'general' | 기타: 'all'
+   */
+  notesDefaultFilter: NotesDefaultFilter;
+  /**
+   * R171 — Home/Rounds 화면 상단 segment 강조 banner.
+   * 개원의: 외래 5분 카드 / 연구자: RCT 가이드 / 실습생: KMLE 카드
+   */
+  dashboardBanner: DashboardBanner;
 }
 
 // ---------------------------------------------------------------------------
@@ -94,6 +127,13 @@ const STUDENT_GATE: RoleFeatureGate = {
   },
   defaultTab: 'learn',
   homeLayout: ['daily_learning', 'trending', 'recent_calc'],
+  // R171 — 회진 탭 hidden (학생은 병동 근무 X)
+  roundsLayout: undefined,
+  notesDefaultFilter: 'study',
+  dashboardBanner: {
+    titleKo: 'KMLE 준비 중',
+    subtitleKo: '오늘 학습 카드와 가이드 변경을 확인하세요',
+  },
 };
 
 const INTERN_GATE: RoleFeatureGate = {
@@ -124,6 +164,13 @@ const INTERN_GATE: RoleFeatureGate = {
   },
   defaultTab: 'home',
   homeLayout: ['followup', 'oncall', 'daily_learning', 'recent_calc', 'trending'],
+  // R171 — 인턴: 시작 CTA 강조, 학습 카드도 보여줌
+  roundsLayout: ['active-session', 'start-cta', 'study-cards', 'recent-history'],
+  notesDefaultFilter: 'all',
+  dashboardBanner: {
+    titleKo: '인턴 회진 가이드',
+    subtitleKo: '오늘 회진과 학습 카드를 한눈에 확인하세요',
+  },
 };
 
 const R1_GATE: RoleFeatureGate = {
@@ -149,6 +196,13 @@ const R1_GATE: RoleFeatureGate = {
   },
   defaultTab: 'home',
   homeLayout: ['followup', 'rounds', 'oncall', 'daily_learning', 'recent_calc'],
+  // R171 — R1: 회진 시작 CTA 우선 (아직 루틴 미정착)
+  roundsLayout: ['active-session', 'start-cta', 'study-cards', 'recent-history'],
+  notesDefaultFilter: 'all',
+  dashboardBanner: {
+    titleKo: '레지던트 1년차',
+    subtitleKo: '회진 루틴과 학습 카드를 함께 관리하세요',
+  },
 };
 
 const R2_GATE: RoleFeatureGate = {
@@ -174,6 +228,13 @@ const R2_GATE: RoleFeatureGate = {
   },
   defaultTab: 'home',
   homeLayout: ['followup', 'rounds', 'oncall', 'daily_learning', 'recent_calc'],
+  // R171 — R2: 회진 시작 CTA 우선, 학습 카드도 강조
+  roundsLayout: ['active-session', 'start-cta', 'study-cards', 'recent-history'],
+  notesDefaultFilter: 'all',
+  dashboardBanner: {
+    titleKo: '레지던트 2년차',
+    subtitleKo: '분과 가이드라인 변경과 회진 기록을 확인하세요',
+  },
 };
 
 const R3_GATE: RoleFeatureGate = {
@@ -199,6 +260,13 @@ const R3_GATE: RoleFeatureGate = {
   },
   defaultTab: 'home',
   homeLayout: ['followup', 'rounds', 'oncall', 'daily_learning', 'recent_calc'],
+  // R171 — R3: 회진 시작 CTA 우선
+  roundsLayout: ['active-session', 'start-cta', 'study-cards', 'recent-history'],
+  notesDefaultFilter: 'all',
+  dashboardBanner: {
+    titleKo: '레지던트 3년차',
+    subtitleKo: '전공 가이드라인과 회진 기록을 한눈에',
+  },
 };
 
 const R4_GATE: RoleFeatureGate = {
@@ -224,6 +292,13 @@ const R4_GATE: RoleFeatureGate = {
   },
   defaultTab: 'home',
   homeLayout: ['followup', 'rounds', 'oncall', 'daily_learning', 'research'],
+  // R171 — R4: 회진 시작 CTA 우선 (시니어이나 여전히 직접 회진)
+  roundsLayout: ['active-session', 'start-cta', 'study-cards', 'recent-history'],
+  notesDefaultFilter: 'all',
+  dashboardBanner: {
+    titleKo: '레지던트 4년차',
+    subtitleKo: '전임의 준비와 최신 가이드라인을 확인하세요',
+  },
 };
 
 const FELLOW_GATE: RoleFeatureGate = {
@@ -250,6 +325,13 @@ const FELLOW_GATE: RoleFeatureGate = {
   },
   defaultTab: 'home',
   homeLayout: ['rounds', 'followup', 'research', 'oncall', 'teaching_cases'],
+  // R171 — 펠로우: 기록·히스토리 우선, 시작 CTA 후순위
+  roundsLayout: ['active-session', 'recent-history', 'study-cards', 'start-cta'],
+  notesDefaultFilter: 'all',
+  dashboardBanner: {
+    titleKo: '전임의 대시보드',
+    subtitleKo: '회진 기록과 최신 분과 가이드라인을 확인하세요',
+  },
 };
 
 const ATTENDING_GATE: RoleFeatureGate = {
@@ -275,6 +357,13 @@ const ATTENDING_GATE: RoleFeatureGate = {
   },
   defaultTab: 'home',
   homeLayout: ['rounds', 'teaching_cases', 'research', 'followup', 'trending'],
+  // R171 — 교수/attending: 히스토리 우선, 시작 CTA 맨 뒤
+  roundsLayout: ['active-session', 'recent-history', 'study-cards', 'start-cta'],
+  notesDefaultFilter: 'all',
+  dashboardBanner: {
+    titleKo: '교수 대시보드',
+    subtitleKo: '분과 회진 기록과 최신 근거 가이드라인',
+  },
 };
 
 const RESEARCHER_GATE: RoleFeatureGate = {
@@ -305,6 +394,13 @@ const RESEARCHER_GATE: RoleFeatureGate = {
   },
   defaultTab: 'home',
   homeLayout: ['research', 'daily_learning', 'trending', 'recent_calc'],
+  // R171 — 회진 탭 hidden (연구자는 병동 회진 X)
+  roundsLayout: undefined,
+  notesDefaultFilter: 'general',
+  dashboardBanner: {
+    titleKo: '연구자 대시보드',
+    subtitleKo: 'RCT 기반 가이드라인 변경과 PubMed 최신 근거',
+  },
 };
 
 // Private practitioner (개원의) — outpatient-focused, no rounds/handoff/oncall.
@@ -340,6 +436,13 @@ const PRIVATE_GATE: RoleFeatureGate = {
   // Outpatient-centric layout: quick calc, daily learning, trending.
   // followup/oncall/rounds widgets intentionally absent.
   homeLayout: ['recent_calc', 'daily_learning', 'trending'],
+  // R171 — 회진 탭 hidden (개원의는 외래 전문, 병동 회진 X)
+  roundsLayout: undefined,
+  notesDefaultFilter: 'all',
+  dashboardBanner: {
+    titleKo: '외래 5분 참고 카드',
+    subtitleKo: '만성질환 관리 체크리스트와 최신 용량 기준',
+  },
 };
 
 // ---------------------------------------------------------------------------
