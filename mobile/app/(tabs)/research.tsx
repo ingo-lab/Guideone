@@ -21,6 +21,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuthStore } from '@/stores/auth';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
+import { PubMedQueryBuilder } from '@/ui/molecules/PubMedQueryBuilder';
 
 interface QuickLink {
   id: string;
@@ -29,13 +30,8 @@ interface QuickLink {
   url: string;
 }
 
-const QUICK_LINKS: readonly QuickLink[] = [
-  {
-    id: 'pubmed',
-    titleKo: 'PubMed',
-    subtitleKo: 'NIH 의학 논문 검색',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/',
-  },
+/** Secondary external links — PubMed has its own dedicated builder above. */
+const SECONDARY_LINKS: readonly QuickLink[] = [
   {
     id: 'scholar',
     titleKo: 'Google Scholar',
@@ -56,13 +52,15 @@ const QUICK_LINKS: readonly QuickLink[] = [
   },
 ] as const;
 
-function QuickLinkRow({ link }: { link: QuickLink }) {
+function QuickLinkRow({ link, isLast }: { link: QuickLink; isLast: boolean }) {
   return (
     <Pressable
       onPress={() => Linking.openURL(link.url)}
       accessibilityRole="link"
       accessibilityLabel={`${link.titleKo} 열기`}
-      className="flex-row items-center justify-between px-4 py-3.5 border-b border-bg-tertiary dark:border-bg-d-tertiary active:opacity-70"
+      className={`flex-row items-center justify-between px-4 py-3.5${
+        isLast ? '' : ' border-b border-bg-tertiary dark:border-bg-d-tertiary'
+      } active:opacity-70`}
     >
       <View className="flex-1">
         <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-semibold">
@@ -105,12 +103,25 @@ export default function ResearchTabScreen() {
           </Text>
         </View>
 
-        {/* Phase 1 Quick Links */}
+        {/* PubMed query builder (R173b) */}
         <View className="mb-6">
-          <Eyebrow>빠른 진입</Eyebrow>
+          <Eyebrow>PubMed 검색</Eyebrow>
+          <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-1 mb-3">
+            chip 클릭으로 조건 추가 · 순서 조정 후 검색
+          </Text>
+          <PubMedQueryBuilder />
+        </View>
+
+        {/* Secondary external links */}
+        <View className="mb-6">
+          <Eyebrow>기타 검색 사이트</Eyebrow>
           <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm mt-3">
-            {QUICK_LINKS.map((link) => (
-              <QuickLinkRow key={link.id} link={link} />
+            {SECONDARY_LINKS.map((link, idx, arr) => (
+              <QuickLinkRow
+                key={link.id}
+                link={link}
+                isLast={idx === arr.length - 1}
+              />
             ))}
           </View>
         </View>
