@@ -134,11 +134,13 @@ describe('SegmentBanner — correct title rendered per segment', () => {
 
 // ── 2. Unauthenticated → no segment banner ────────────────────────────────────
 
-describe('SegmentBanner — unauthenticated user', () => {
-  it('user null → segment-specific banner titles not rendered', () => {
-    // user is null from beforeEach
+describe('SegmentBanner — unauthenticated user (demo mode)', () => {
+  it('user null → falls back to intern banner (R169d demo fallback)', () => {
+    // user is null from beforeEach; rounds screen falls back to intern + im
+    // so unauthed Cloudflare preview shows a populated dashboard.
     render(<RoundsDashboardScreen />);
-    expect(screen.queryByText('인턴 회진 가이드')).toBeNull();
+    expect(screen.getByText('인턴 회진 가이드')).toBeTruthy();
+    // non-fallback segments should NOT show
     expect(screen.queryByText('레지던트 2년차')).toBeNull();
     expect(screen.queryByText('전임의 대시보드')).toBeNull();
     expect(screen.queryByText('교수 대시보드')).toBeNull();
