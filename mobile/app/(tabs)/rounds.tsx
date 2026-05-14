@@ -209,12 +209,15 @@ function HistoryRow({ session, patientCount, onPress }: HistoryRowProps) {
 export default function RoundsDashboardScreen() {
   const router = useRouter();
 
-  // Segment-aware feature gate (R171)
-  const segment = useAuthStore((s) => s.user?.segment ?? null);
-  const department = useAuthStore((s) =>
+  // Segment-aware feature gate (R171) — falls back to intern+im for demo /
+  // visitor mode so unauthed Cloudflare preview shows a populated dashboard.
+  const rawSegment = useAuthStore((s) => s.user?.segment ?? null);
+  const rawDepartment = useAuthStore((s) =>
     s.user && 'department' in s.user ? (s.user.department ?? null) : null,
   );
-  const gate = segment ? getRoleFeatureGate(segment) : null;
+  const segment = rawSegment ?? 'intern';
+  const department = rawDepartment ?? 'im';
+  const gate = getRoleFeatureGate(segment);
 
   // R169d — User dashboard prefs (Zustand persist)
   const prefsEnabled = useRoundsDashboardPrefs((s) => s.enabled);
