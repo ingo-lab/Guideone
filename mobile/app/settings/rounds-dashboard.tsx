@@ -29,85 +29,20 @@ import React, { useCallback, useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import type { DepartmentCode } from '@/data/departmentPresets';
+import { getBlocksByCategory } from '@/data/roundsDashboardBlocks';
 import {
   CATEGORY_LABELS_KO,
   CATEGORY_ORDER,
   type BlockId,
+  type DashboardBlock,
 } from '@/data/roundsDashboardTypes';
+import { computeSeedEnabled, resolveDashboard } from '@/lib/roundsDashboardResolver';
+import type { Segment } from '@/stores/auth';
 import { useAuthStore } from '@/stores/auth';
+import { useRoundsDashboardPrefs } from '@/stores/roundsDashboardPrefs';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
-
-// ---------------------------------------------------------------------------
-// Lazy imports — Track A / Track B may not be complete yet during parallel dev.
-// We use a safe try/require wrapper so this file compiles independently.
-// Operations Lead integrates all tracks before final push.
-// ---------------------------------------------------------------------------
-
-type DepartmentCode = import('@/data/departmentPresets').DepartmentCode;
-type Segment = import('@/stores/auth').Segment;
-type EnabledMap = import('@/data/roundsDashboardTypes').EnabledMap;
-type DashboardBlock = import('@/data/roundsDashboardTypes').DashboardBlock;
-type BlockCategory = import('@/data/roundsDashboardTypes').BlockCategory;
-type ResolvedDashboard = import('@/data/roundsDashboardTypes').ResolvedDashboard;
-
-interface BlockCatalogModule {
-  DASHBOARD_BLOCKS: DashboardBlock[];
-  getBlocksByCategory?: (cat: BlockCategory) => DashboardBlock[];
-}
-
-interface ResolverModule {
-  resolveDashboard: (opts: {
-    segment: Segment | null;
-    department: DepartmentCode | null;
-    prefs: { enabled: EnabledMap };
-  }) => ResolvedDashboard;
-  computeSeedEnabled?: (opts: {
-    segment: Segment | null;
-    department: DepartmentCode | null;
-  }) => EnabledMap;
-}
-
-interface RoundsDashboardPrefsStore {
-  enabled: EnabledMap;
-  setBlockEnabled: (id: BlockId, value: boolean) => void;
-  resetToDefault: () => void;
-  countNewlyRelevant?: (seedMap: EnabledMap) => number;
-  lastSeededSegment: Segment | null;
-  lastSeededDept: DepartmentCode | null;
-}
-
-interface PrefsModule {
-  useRoundsDashboardPrefs: () => RoundsDashboardPrefsStore;
-}
-
-function tryRequire<T>(modulePath: string): T | null {
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    return require(modulePath) as T;
-  } catch {
-    return null;
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Fallbacks used when parallel-track modules are absent
-// ---------------------------------------------------------------------------
-
-const FALLBACK_RESOLVED: ResolvedDashboard = {
-  visibleBlocks: [],
-  togglableBlocks: [],
-  dimmedBlocks: [],
-};
-
-const FALLBACK_PREFS: RoundsDashboardPrefsStore = {
-  enabled: {},
-  setBlockEnabled: (_id: BlockId, _v: boolean) => undefined,
-  resetToDefault: () => undefined,
-  countNewlyRelevant: undefined,
-  lastSeededSegment: null,
-  lastSeededDept: null,
-};
 
 // ---------------------------------------------------------------------------
 // BlockRow sub-component
@@ -213,39 +148,33 @@ export default function RoundsDashboardSettingsScreen() {
       : null,
   );
 
-  // Lazy-load Track A + Track B modules (may be absent during parallel dev)
-  const catalogMod = useMemo(() => tryRequire<BlockCatalogModule>('@/data/roundsDashboardBlocks'), []);
-  const resolverMod = useMemo(() => tryRequire<ResolverModule>('@/lib/roundsDashboardResolver'), []);
-  const prefsMod = useMemo(() => tryRequire<PrefsModule>('@/stores/roundsDashboardPrefs'), []);
+  // Layer 3 — user prefs store (direct hook, all tracks shipped)
+  const prefsEnabled = useRoundsDashboardPrefs((s) => s.enabled);
+  const lastSeededSegment = useRoundsDashboardPrefs((s) => s.lastSeededSegment);
+  const lastSeededDept = useRoundsDashboardPrefs((s) => s.lastSeededDept);
+  const setBlockEnabled = useRoundsDashboardPrefs((s) => s.setBlockEnabled);
+  const resetToDefault = useRoundsDashboardPrefs((s) => s.resetToDefault);
+  const countNewlyRelevant = useRoundsDashboardPrefs((s) => s.countNewlyRelevant);
 
-  // Prefs — real store or fallback
-  const prefsHook = prefsMod?.useRoundsDashboardPrefs;
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const prefsFromStore: RoundsDashboardPrefsStore | null = prefsHook ? prefsHook() : null;
-  const prefs = prefsFromStore ?? FALLBACK_PREFS;
-
-  // Resolve dashboard
-  const resolved = useMemo(() => {
-    if (!resolverMod?.resolveDashboard) return FALLBACK_RESOLVED;
-    return resolverMod.resolveDashboard({
-      segment,
-      department,
-      prefs: { enabled: prefs.enabled },
-    });
-  // prefs.enabled reference changes when toggles fire — use enabled as dep
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [resolverMod, segment, department, prefs.enabled]);
+  // Resolve dashboard via direct resolver call
+  const resolved = useMemo(
+    () =>
+      resolveDashboard({
+        segment,
+        department,
+        prefs: { enabled: prefsEnabled, lastSeededSegment, lastSeededDept },
+      }),
+    [segment, department, prefsEnabled, lastSeededSegment, lastSeededDept],
+  );
 
   // Newly-relevant banner
   const [bannerDismissed, setBannerDismissed] = useState(false);
 
   const newlyRelevantCount = useMemo(() => {
     if (bannerDismissed) return 0;
-    if (!resolverMod?.computeSeedEnabled) return 0;
-    if (!prefs.countNewlyRelevant) return 0;
-    const seedMap = resolverMod.computeSeedEnabled({ segment, department });
-    return prefs.countNewlyRelevant(seedMap);
-  }, [bannerDismissed, resolverMod, segment, department, prefs]);
+    const seedMap = computeSeedEnabled(segment, department);
+    return countNewlyRelevant(seedMap);
+  }, [bannerDismissed, segment, department, countNewlyRelevant]);
 
   // Group all interactable blocks by category
   const sectionedBlocks = useMemo(() => {
@@ -254,15 +183,8 @@ export default function RoundsDashboardSettingsScreen() {
     const dimmedSet = new Set(resolved.dimmedBlocks);
     const relevantIds = new Set([...visibleSet, ...togglableSet]);
 
-    const allBlocks: DashboardBlock[] = catalogMod?.DASHBOARD_BLOCKS ?? [];
-
     return CATEGORY_ORDER.map((cat) => {
-      let catBlocks: DashboardBlock[];
-      if (catalogMod?.getBlocksByCategory) {
-        catBlocks = catalogMod.getBlocksByCategory(cat);
-      } else {
-        catBlocks = allBlocks.filter((b) => b.category === cat);
-      }
+      const catBlocks: readonly DashboardBlock[] = getBlocksByCategory(cat);
 
       const rows = catBlocks
         .filter((b) => relevantIds.has(b.id))
@@ -278,13 +200,13 @@ export default function RoundsDashboardSettingsScreen() {
 
       return { category: cat, rows };
     }).filter((s) => s.rows.length > 0);
-  }, [resolved, catalogMod]);
+  }, [resolved]);
 
   const handleToggle = useCallback(
     (id: BlockId, value: boolean) => {
-      prefs.setBlockEnabled(id, value);
+      setBlockEnabled(id, value);
     },
-    [prefs],
+    [setBlockEnabled],
   );
 
   const handleReset = useCallback(() => {
@@ -297,12 +219,12 @@ export default function RoundsDashboardSettingsScreen() {
           text: '복원',
           style: 'destructive',
           onPress: () => {
-            prefs.resetToDefault();
+            resetToDefault();
           },
         },
       ],
     );
-  }, [prefs]);
+  }, [resetToDefault]);
 
   const handleDismissBanner = useCallback(() => {
     setBannerDismissed(true);
@@ -322,8 +244,6 @@ export default function RoundsDashboardSettingsScreen() {
       </View>
     );
   }
-
-  const hasCatalog = catalogMod !== null;
 
   return (
     <View className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
@@ -368,47 +288,35 @@ export default function RoundsDashboardSettingsScreen() {
         />
 
         {/* Block sections */}
-        {hasCatalog ? (
-          sectionedBlocks.length > 0 ? (
-            sectionedBlocks.map(({ category, rows }) => (
-              <View key={category} className="px-5 mb-6">
-                <View className="px-1">
-                  <Eyebrow>{CATEGORY_LABELS_KO[category]}</Eyebrow>
-                </View>
-                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
-                  {rows.map((row) => (
-                    <BlockRow
-                      key={row.id}
-                      id={row.id}
-                      titleKo={row.titleKo}
-                      descriptionKo={row.descriptionKo}
-                      isOn={row.isOn}
-                      isDimmed={row.isDimmed}
-                      isLast={row.isLast}
-                      onToggle={handleToggle}
-                    />
-                  ))}
-                </View>
+        {sectionedBlocks.length > 0 ? (
+          sectionedBlocks.map(({ category, rows }) => (
+            <View key={category} className="px-5 mb-6">
+              <View className="px-1">
+                <Eyebrow>{CATEGORY_LABELS_KO[category]}</Eyebrow>
               </View>
-            ))
-          ) : (
-            <View className="px-5 py-8 items-center">
-              <Text
-                className="text-fg-tertiary dark:text-fg-d-tertiary text-sm text-center"
-                accessibilityRole="text"
-              >
-                현재 분과에 해당하는 블록이 없습니다
-              </Text>
+              <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+                {rows.map((row) => (
+                  <BlockRow
+                    key={row.id}
+                    id={row.id}
+                    titleKo={row.titleKo}
+                    descriptionKo={row.descriptionKo}
+                    isOn={row.isOn}
+                    isDimmed={row.isDimmed}
+                    isLast={row.isLast}
+                    onToggle={handleToggle}
+                  />
+                ))}
+              </View>
             </View>
-          )
+          ))
         ) : (
-          /* Track A not yet deployed — loading placeholder */
           <View className="px-5 py-8 items-center">
             <Text
               className="text-fg-tertiary dark:text-fg-d-tertiary text-sm text-center"
               accessibilityRole="text"
             >
-              블록 목록을 불러오는 중입니다
+              현재 분과에 해당하는 블록이 없습니다
             </Text>
           </View>
         )}
