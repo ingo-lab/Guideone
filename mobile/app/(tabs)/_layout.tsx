@@ -1,23 +1,31 @@
 import { Tabs } from 'expo-router';
 import {
   BookOpen,
+  Briefcase,
   ClipboardList,
   Compass,
+  GraduationCap,
   Home,
   Library,
+  Microscope,
   NotebookPen,
   Pill,
   Stethoscope,
   UserRound,
   Users,
 } from 'lucide-react-native';
-import React, { useCallback } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { Platform, useWindowDimensions } from 'react-native';
 
 import { HapticTab } from '@/components/haptic-tab';
 import { t } from '@/i18n/strings';
 import { useAuthStore } from '@/stores/auth';
 import { hideRoundsTab } from '@/data/tabVisibility';
+import {
+  DEFAULT_TAB_MANIFEST,
+  getRoleFeatureGate,
+  type TabName,
+} from '@/data/roleFeatureGates';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useSettingsStore } from '@/stores/settings';
 
@@ -29,19 +37,41 @@ import { useSettingsStore } from '@/stores/settings';
  */
 export default function TabLayout() {
   const segment = useAuthStore((s) => s.user?.segment ?? null);
-  const isStudent = segment === 'student';
   const lang = useSettingsStore((s) => s.lang);
+
+  // R173 — Per-segment tab manifest. Tabs not in manifest → href:null (hidden).
+  // Labels overridable via TabSpec.titleKey.
+  const manifestMap = useMemo(() => {
+    const manifest = segment
+      ? (getRoleFeatureGate(segment).tabManifest ?? DEFAULT_TAB_MANIFEST)
+      : DEFAULT_TAB_MANIFEST;
+    const m = new Map<TabName, string | undefined>();
+    for (const spec of manifest) m.set(spec.name, spec.titleKey);
+    return m;
+  }, [segment]);
+
+  const tabTitle = useCallback(
+    (name: TabName, defaultKey: string): string => {
+      const override = manifestMap.get(name);
+      return t(lang, override ?? defaultKey);
+    },
+    [manifestMap, lang],
+  );
+
+  // expo-router has strict route literal typing on href; cast to any since
+  // route paths are validated at runtime by file presence.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const tabHref = useCallback(
+    (name: TabName, defaultHref: string): any =>
+      manifestMap.has(name) ? defaultHref : null,
+    [manifestMap],
+  );
+
+  // Static labels for hidden-by-default tabs (cards/insurance/learn — not in manifest)
   const L = {
-    home: t(lang, 'tab.home'),
-    guidelines: t(lang, 'tab.guidelines'),
     cards: t(lang, 'tab.cards'),
-    notes: t(lang, 'tab.notes'),
     insurance: t(lang, 'tab.insurance'),
-    community: t(lang, 'tab.community'),
-    explore: t(lang, 'tab.explore'),
-    profile: t(lang, 'tab.profile'),
     learn: t(lang, 'tab.learn'),
-    rounds: t(lang, 'tab.rounds'),
   };
   const colorScheme = useColorScheme();
   const themePref = useSettingsStore((s) => s.theme);
@@ -111,11 +141,11 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: L.home,
+          title: tabTitle('home', 'tab.home'),
+          href: tabHref('home', '/(tabs)'),
           tabBarIcon: ({ color, focused }) => (
             <Home size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
-          // UX02 — Long-press on Home tab opens universal command palette
           tabBarButtonTestID: 'tab-home',
         }}
         listeners={{
@@ -125,17 +155,19 @@ export default function TabLayout() {
       <Tabs.Screen
         name="guidelines"
         options={{
-          title: L.guidelines,
+          title: tabTitle('guidelines', 'tab.guidelines'),
+          href: tabHref('guidelines', '/(tabs)/guidelines'),
           tabBarIcon: ({ color, focused }) => (
             <Library size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
         }}
       />
-      {/* Round 27: 카드 탭 → 메모 탭 swap. 카드는 발견 빠른 진입 + 검색에서. */}
+      {/* Round 27: 카드 탭 → 메모 탭 swap. R173 — 학생 segment 는 label '학습'. */}
       <Tabs.Screen
         name="notes"
         options={{
-          title: L.notes,
+          title: tabTitle('notes', 'tab.notes'),
+          href: tabHref('notes', '/(tabs)/notes'),
           tabBarIcon: ({ color, focused }) => (
             <NotebookPen size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
@@ -151,18 +183,16 @@ export default function TabLayout() {
           ),
         }}
       />
-      {/* 커뮤니티 — Round 26 IA 변경. 보험 탭 자리 차지. 보험은 발견 탭 +
-          검색 + 카드 상세에서 진입 가능. */}
       <Tabs.Screen
         name="community"
         options={{
-          title: L.community,
+          title: tabTitle('community', 'tab.community'),
+          href: tabHref('community', '/(tabs)/community'),
           tabBarIcon: ({ color, focused }) => (
             <Users size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
         }}
       />
-      {/* 보험 — 탭 바에서는 hide, 라우트는 살아있어 직접 URL 진입 가능. */}
       <Tabs.Screen
         name="insurance"
         options={{
@@ -173,28 +203,63 @@ export default function TabLayout() {
           ),
         }}
       />
-      {/* 발견 — Round 16 부활. 오늘의 시나리오 + 분과별 + 인기 계산기 + 신규. */}
       <Tabs.Screen
         name="explore"
         options={{
-          title: L.explore,
+          title: tabTitle('explore', 'tab.explore'),
+          href: tabHref('explore', '/(tabs)/explore'),
           tabBarIcon: ({ color, focused }) => (
             <Compass size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
         }}
       />
 
-      {/* Round 160 — 회진 탭: segment-aware visibility.
-          researcher / private (Track 1) 는 rounds: false → href: null → 탭바 숨김.
-          미인증(null segment) 및 기타 임상 segment 는 탭 표시 → (tabs)/rounds.tsx → /rounds/start.
-      */}
+      {/* R173 — 회진 탭: tabManifest 결정. researcher/private/student 는
+          manifest 에 'rounds' 없음 → href:null. hideRoundsTab() backwards-compat
+          유지 (test 호환성). */}
       <Tabs.Screen
         name="rounds"
         options={{
-          title: L.rounds,
-          href: hideRoundsTab(segment) ? null : '/(tabs)/rounds',
+          title: tabTitle('rounds', 'tab.rounds'),
+          href: hideRoundsTab(segment) ? null : tabHref('rounds', '/(tabs)/rounds'),
           tabBarIcon: ({ color, focused }) => (
             <ClipboardList size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
+          ),
+        }}
+      />
+
+      {/* R173 — 연구 탭: researcher / fellow / attending tabManifest 에서 visible */}
+      <Tabs.Screen
+        name="research"
+        options={{
+          title: tabTitle('research', 'tab.research'),
+          href: tabHref('research', '/(tabs)/research'),
+          tabBarIcon: ({ color, focused }) => (
+            <Microscope size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
+          ),
+        }}
+      />
+
+      {/* R173 — 교육 탭: attending segment 만 visible */}
+      <Tabs.Screen
+        name="teach"
+        options={{
+          title: tabTitle('teach', 'tab.teach'),
+          href: tabHref('teach', '/(tabs)/teach'),
+          tabBarIcon: ({ color, focused }) => (
+            <GraduationCap size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
+          ),
+        }}
+      />
+
+      {/* R173 — 외래 탭: private (개원의) segment 만 visible */}
+      <Tabs.Screen
+        name="opd"
+        options={{
+          title: tabTitle('opd', 'tab.opd'),
+          href: tabHref('opd', '/(tabs)/opd'),
+          tabBarIcon: ({ color, focused }) => (
+            <Briefcase size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
         }}
       />
@@ -202,7 +267,8 @@ export default function TabLayout() {
       <Tabs.Screen
         name="profile"
         options={{
-          title: L.profile,
+          title: tabTitle('profile', 'tab.profile'),
+          href: tabHref('profile', '/(tabs)/profile'),
           tabBarIcon: ({ color, focused }) => (
             <UserRound size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
