@@ -503,3 +503,46 @@ R163 의 248 페르소나 풀에서 **50 random sample (segment × 분과 strati
 
 ### File appended: yes
 
+---
+
+## R173-T0 round-zero tab manifest critique (date: 2026-05-15)
+
+R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Researcher / Private) 별로 탭 manifest 가 dashboard 안이 아니라 bottom-bar 자체에서 차별화되는 매트릭스 제안. 신규 탭 3종 (연구 / 교육 / 외래) 의 fit 을 5 페르소나 직접 critique.
+
+### Sample (5)
+
+| # | Persona code | Category | 분과·역할 | Rationale |
+|---|---|---|---|---|
+| 1 | stu-001 | 실습생 | 본과 3학년 (tertiary) | Student segment 의 학습 탭 label 변경 (메모 → 학습) 적합성 검증 |
+| 2 | fel-card-001 | 교수님 (Fellow tier) | 심장 펠로우 1년차 (cath + 외래 + 학회) | Fellow segment 의 커뮤 → 연구 swap 합리성 검증 |
+| 3 | att-im-003 | 교수님 (Attending) | 호흡기 노년 교수 (외래 + 학회 + 후학) | Attending segment 의 메모 → 교육 + 커뮤 → 연구 동시 swap 검증 (가장 큰 변경) |
+| 4 | researcher-001 | 연구자 | 임상연구 RCT designer (IRB + 통계) | Researcher segment 의 메모 → 연구 swap + 회진 hide 검증 |
+| 5 | priv-fm-001 | 개원의 | 가정의학과 단독 개원 (만성질환 외래 50건/일) | Private segment 의 회진 → 외래 swap (가장 자연스러운 분리) 검증 |
+
+### Per-persona critique
+
+**1. stu-001 (본과 3학년)** — "학습" label 은 메모보다 즉시 인식 가능. 본3 일과 = 회진 동행 + 야마 정리 + KMLE 강의 3시간 → 탭 7개 중 학습/가이드/홈 3개가 daily 사용, 발견/커뮤는 주 1–2회, 회진 hidden 도 합리적 (학생은 차팅 권한 없음, R1 따라 동행만). T3 label 변경만으로도 segment 분리 체감. Phase 1 stub OK — 학생에게 신규 탭 3종 (연구/교육/외래) 은 무관. 빠진 것: **선배 R1 차팅 패턴 reference** (지금 가이드 탭 안 sub-section 으로 끼우면 됨, 별 탭 X). 가장 중요한 wish 1개: **5초 안에 환자 케이스 lookup** — T2 가이드 탭 search latency 가 segment 가치 결정.
+
+**2. fel-card-001 (심장 펠로우)** — 펠로우 일과 = cath 시술 + 외래 senior + 학회. 커뮤니티 탭은 fellow 단계에선 사실상 dead — 동기 단톡 이미 충분, 앱 안 커뮤는 R1-R3 만남의 장. **커뮤 → 연구 swap 매우 합리적.** 학회 슬라이드 PubMed 리서치가 매주 fellow 의 평일 야간 일과 — 연구 탭에 분과별 update feed + bookmark 만 있어도 D1 (해결 깊이) 점프. Phase 1 stub 으로도 OK — 단, citation export (bib/RIS) 는 풀 구현 우선순위. 빠진 wish: **cath 시술 follow-up 환자 longitudinal tracking** — 회진 탭으로 충분히 흡수 가능. 가장 중요한 wish 1개: **분과 (cardiology) update feed** — 연구 탭의 핵심 가치.
+
+**3. att-im-003 (호흡기 노년 교수)** — 교수 일과 = 외래 + 회진 lead + 학회 임원 + 후학 양성. 메모 → 교육 + 커뮤 → 연구 동시 swap 은 spec 상 맞지만, **노년 교수 디지털 적응 cost 무시 X** (페르소나 quote: "복잡한 앱 안 써요 — 5초 안에 검색되면 OK"). 교육 탭의 학습 카드 share + 케이스 컨퍼런스 template 는 daily leverage 직결 — 매주 컨퍼런스 자료 reuse 가 가장 큰 시간 절약. 연구 탭은 학회 위원 활동에 fit. Phase 1 stub: 교육 탭은 풀 구현 권장 (share + template 둘 다 있어야 사용 시작), 연구 탭 stub OK. 빠진 것: **분과 가이드 alert** (페르소나 guideone_uses 명시) — 가이드 탭 sub-section 으로 흡수. 가장 중요한 wish 1개: **케이스 컨퍼런스 template + 후학 progress 가시화** — 교육 탭 가치 명확.
+
+**4. researcher-001 (임상연구 RCT designer)** — 연구자 일과 = RCT protocol + IRB + manuscript + 통계. **메모 → 연구 swap 은 segment 정체성 그 자체.** 회진 hidden 은 정확 — RCT designer 는 ward presence 0. PubMed alert + citation manager + IRB 동의서 빌더 셋이 페르소나 guideone_uses 전부 → 연구 탭이 single hub. Phase 1 stub: PubMed alert + bookmark 만 있어도 D5 (학습 leverage) 1.0 → 4.0 점프 예상, IRB·통계 link 는 풀 구현 wave 2. 커뮤 탭은 그대로 유지 합리적 (collaborator 모집 채널). 빠진 wish: **통계 helper (R/SAS 코드 snippet)** — 연구 탭 sub-section 으로 흡수 가능. 가장 중요한 wish 1개: **RCT 1개 = 3년 + IRB 6개월 + 통계 1년 — 일관된 도구 hub** — 연구 탭이 그 hub.
+
+**5. priv-fm-001 (가정의학과 개원)** — 개원의 일과 = 만성질환 follow-up 50건/일 + 검진 + 예방접종. 회진은 0건 — 따라서 **회진 → 외래 swap 가장 자연스러운 분리.** 외래 탭 spec (OPD 환자 list + 다음 진료 예약 + 처방 history — F250 점수만, 약물명 X) 는 1차 의료 daily 직결: 동일 환자 만성질환 추적 + 보험 코드 sidebar 가 페르소나 quote ("환자 5분 보는데 가이드라인 1장 안 펴면 옛날 지식") 의 직접 해소. Phase 1 stub 으로는 부족 — **외래 탭은 풀 구현 필요** (환자 list 가 단순 placeholder 면 사용 자체 X). 빠진 것: **보험 청구 코드 + 만성질환 산정특례 sidebar** (페르소나 guideone_uses 명시) — 외래 탭의 sub-section 필수. 가장 중요한 wish 1개: **만성질환 5종 (DM/HTN/지질/COPD/CKD) quick-reference + 환자 historical comparison** — 외래 탭 핵심 가치.
+
+### Synthesis + 매트릭스 권고
+
+**매트릭스 권고**: 매트릭스 그대로 OK 하되 **2가지 미세 조정 권장**.
+
+1. **Phase 1 풀 구현 필요 탭 = 외래 (Private) 와 교육 (Attending)** — 두 탭 모두 페르소나 daily leverage 가 stub 으로 검증 불가. 외래 탭은 환자 list + 보험 코드 sidebar 없으면 사용 시작 자체 X (priv-fm-001 신호). 교육 탭은 share + case-template 둘 다 있어야 첫 진입 후 재방문 발생 (att-im-003 신호 + 노년 교수 디지털 진입장벽 고려). 연구 탭은 PubMed alert + bookmark 만으로도 D5 점프 가능, stub OK.
+
+2. **Student segment 의 T3 "학습" label 변경은 메모 기능 자체를 학습 카드 중심으로 재편 동반 권장** — 단순 label rename 만 하면 stu-001 의 SOAP 노트 템플릿 사용성이 떨어짐. 학습 카드를 primary surface 로, SOAP 노트 / 야마 노트를 sub-tab 으로 두는 IA 권장.
+
+**추가 변경 권고**:
+- (a) **분과 가이드 alert** 는 7 segment 모두에서 페르소나 guideone_uses 1위로 등장 — 가이드 탭 (T2) 의 default landing 을 "분과 alert feed" 로 정렬. 별 탭 신설 X.
+- (b) **발견 탭 (T5)** 은 5 페르소나 중 stu-001 만 주 1–2회 사용 — 사용 빈도 낮은 segment 에서 T5 를 hide 또는 "둘러보기" sub-section 으로 압축 검토. R173 본 round 에선 보류, R175 에서 retention 데이터 본 후 결정.
+- (c) **신규 탭 외 추가 변경**: 회진 hide 룰 (Student / Researcher) 은 OK, 그 외 reorder 불필요. Bottom-bar 7-tab cap 유지.
+
+### File appended: yes
+

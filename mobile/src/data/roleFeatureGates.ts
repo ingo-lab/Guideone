@@ -69,6 +69,33 @@ export interface DashboardBanner {
   readonly subtitleKo: string;
 }
 
+/**
+ * R173 — Per-segment tab manifest.
+ * Lists the bottom-bar tabs visible for this segment, in JSX-fixed display
+ * order. Tabs not in the array are href:null (hidden in tab bar; route still
+ * reachable via in-app navigation if registered).
+ *
+ * `titleKey` overrides the default i18n label for that tab (e.g. student's
+ * 'notes' tab shows '학습' instead of '메모').
+ */
+export type TabName =
+  | 'home'
+  | 'guidelines'
+  | 'notes'
+  | 'community'
+  | 'explore'
+  | 'rounds'
+  | 'profile'
+  | 'research'
+  | 'teach'
+  | 'opd';
+
+export interface TabSpec {
+  readonly name: TabName;
+  /** Optional i18n key override; default = `tab.<name>`. */
+  readonly titleKey?: string;
+}
+
 export interface RoleFeatureGate {
   segment: Segment;
   features: FeatureFlags;
@@ -93,7 +120,81 @@ export interface RoleFeatureGate {
    * 개원의: 외래 5분 카드 / 연구자: RCT 가이드 / 실습생: KMLE 카드
    */
   dashboardBanner: DashboardBanner;
+  /**
+   * R173 — Bottom-bar tab manifest. Lists tabs visible for this segment.
+   * undefined = use default (home, guidelines, notes, community, explore,
+   * rounds, profile — intern-equivalent layout).
+   */
+  tabManifest?: readonly TabSpec[];
 }
+
+// ---------------------------------------------------------------------------
+// R173 — Tab manifest presets (per-segment)
+// ---------------------------------------------------------------------------
+
+/** Default manifest used when a gate's tabManifest is undefined. */
+export const DEFAULT_TAB_MANIFEST: readonly TabSpec[] = [
+  { name: 'home' },
+  { name: 'guidelines' },
+  { name: 'notes' },
+  { name: 'community' },
+  { name: 'explore' },
+  { name: 'rounds' },
+  { name: 'profile' },
+] as const;
+
+/** Student manifest — notes 탭 label '학습' 로 override, 회진 hidden. */
+const STUDENT_TAB_MANIFEST: readonly TabSpec[] = [
+  { name: 'home' },
+  { name: 'guidelines' },
+  { name: 'notes', titleKey: 'tab.notes.student' },
+  { name: 'community' },
+  { name: 'explore' },
+  { name: 'profile' },
+] as const;
+
+/** Fellow manifest — community → research swap. */
+const FELLOW_TAB_MANIFEST: readonly TabSpec[] = [
+  { name: 'home' },
+  { name: 'guidelines' },
+  { name: 'notes' },
+  { name: 'research' },
+  { name: 'explore' },
+  { name: 'rounds' },
+  { name: 'profile' },
+] as const;
+
+/** Attending manifest — notes → teach, community → research. */
+const ATTENDING_TAB_MANIFEST: readonly TabSpec[] = [
+  { name: 'home' },
+  { name: 'guidelines' },
+  { name: 'teach' },
+  { name: 'research' },
+  { name: 'explore' },
+  { name: 'rounds' },
+  { name: 'profile' },
+] as const;
+
+/** Researcher manifest — notes → research, no rounds. */
+const RESEARCHER_TAB_MANIFEST: readonly TabSpec[] = [
+  { name: 'home' },
+  { name: 'guidelines' },
+  { name: 'research' },
+  { name: 'community' },
+  { name: 'explore' },
+  { name: 'profile' },
+] as const;
+
+/** Private (개원의) manifest — rounds → opd. */
+const PRIVATE_TAB_MANIFEST: readonly TabSpec[] = [
+  { name: 'home' },
+  { name: 'guidelines' },
+  { name: 'notes' },
+  { name: 'community' },
+  { name: 'explore' },
+  { name: 'opd' },
+  { name: 'profile' },
+] as const;
 
 // ---------------------------------------------------------------------------
 // Gate Definitions
@@ -134,6 +235,7 @@ const STUDENT_GATE: RoleFeatureGate = {
     titleKo: 'KMLE 준비 중',
     subtitleKo: '오늘 학습 카드와 가이드 변경을 확인하세요',
   },
+  tabManifest: STUDENT_TAB_MANIFEST,
 };
 
 const INTERN_GATE: RoleFeatureGate = {
@@ -332,6 +434,7 @@ const FELLOW_GATE: RoleFeatureGate = {
     titleKo: '전임의 대시보드',
     subtitleKo: '회진 기록과 최신 분과 가이드라인을 확인하세요',
   },
+  tabManifest: FELLOW_TAB_MANIFEST,
 };
 
 const ATTENDING_GATE: RoleFeatureGate = {
@@ -364,6 +467,7 @@ const ATTENDING_GATE: RoleFeatureGate = {
     titleKo: '교수 대시보드',
     subtitleKo: '분과 회진 기록과 최신 근거 가이드라인',
   },
+  tabManifest: ATTENDING_TAB_MANIFEST,
 };
 
 const RESEARCHER_GATE: RoleFeatureGate = {
@@ -401,6 +505,7 @@ const RESEARCHER_GATE: RoleFeatureGate = {
     titleKo: '연구자 대시보드',
     subtitleKo: 'RCT 기반 가이드라인 변경과 PubMed 최신 근거',
   },
+  tabManifest: RESEARCHER_TAB_MANIFEST,
 };
 
 // Private practitioner (개원의) — outpatient-focused, no rounds/handoff/oncall.
@@ -443,6 +548,7 @@ const PRIVATE_GATE: RoleFeatureGate = {
     titleKo: '외래 5분 참고 카드',
     subtitleKo: '만성질환 관리 체크리스트와 최신 용량 기준',
   },
+  tabManifest: PRIVATE_TAB_MANIFEST,
 };
 
 // ---------------------------------------------------------------------------

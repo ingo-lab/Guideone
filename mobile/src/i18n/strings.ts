@@ -39,6 +39,11 @@ const STRINGS: Dict = {
   'tab.cards': { ko: '카드', en: 'Cards' },
   'tab.insurance': { ko: '보험', en: 'Insurance' },
   'tab.rounds': { ko: '회진', en: 'Rounds' },
+  // R173 — per-segment tab manifest (연구자/펠로우/교수/개원의)
+  'tab.research': { ko: '연구', en: 'Research' },
+  'tab.teach': { ko: '교육', en: 'Teaching' },
+  'tab.opd': { ko: '외래', en: 'OPD' },
+  'tab.notes.student': { ko: '학습', en: 'Study' },
 
   // ---------------------------------------------------------------
   // Home
