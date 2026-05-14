@@ -23,7 +23,7 @@
 
 import { useRouter } from 'expo-router';
 import { ClipboardList, Clock, Users } from 'lucide-react-native';
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo } from 'react';
 import {
   Pressable,
   ScrollView,
@@ -36,8 +36,19 @@ import { elapsedLabel } from '@/features/rounds/lifecycle';
 import type { RoundsSession } from '@/features/rounds/types';
 import { useRoundsStore } from '@/features/rounds/store';
 import { getRoleFeatureGate } from '@/data/roleFeatureGates';
+import type { BlockId } from '@/data/roundsDashboardTypes';
+import { resolveDashboard } from '@/lib/roundsDashboardResolver';
 import { useAuthStore } from '@/stores/auth';
+import { useRoundsDashboardPrefs } from '@/stores/roundsDashboardPrefs';
 import { useStudyCardsStore } from '@/stores/studyCards';
+import {
+  RoundsBlockGuidelineChanges,
+  RoundsBlockMissedItems,
+  RoundsBlockNewAdmits,
+  RoundsBlockScoreQuick,
+  RoundsBlockStudyCardsRecent,
+  RoundsBlockTodoAggregate,
+} from '@/ui/blocks/RoundsBlocks';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { SegmentBanner } from '@/ui/molecules/SegmentBanner';
@@ -199,14 +210,35 @@ export default function RoundsDashboardScreen() {
   const router = useRouter();
 
   // Segment-aware feature gate (R171)
-  const segment = useAuthStore((s) => s.user?.segment);
+  const segment = useAuthStore((s) => s.user?.segment ?? null);
+  const department = useAuthStore((s) =>
+    s.user && 'department' in s.user ? (s.user.department ?? null) : null,
+  );
   const gate = segment ? getRoleFeatureGate(segment) : null;
-  const roundsLayout = gate?.roundsLayout ?? [
-    'active-session',
-    'start-cta',
-    'study-cards',
-    'recent-history',
-  ] as const;
+
+  // R169d — User dashboard prefs (Zustand persist)
+  const prefsEnabled = useRoundsDashboardPrefs((s) => s.enabled);
+  const markSeeded = useRoundsDashboardPrefs((s) => s.markSeeded);
+  const lastSeededSegment = useRoundsDashboardPrefs((s) => s.lastSeededSegment);
+  const lastSeededDept = useRoundsDashboardPrefs((s) => s.lastSeededDept);
+
+  // R169d — Resolve dashboard layout from catalog + dept + user prefs
+  const resolved = useMemo(
+    () =>
+      resolveDashboard({
+        segment,
+        department,
+        prefs: { enabled: prefsEnabled, lastSeededSegment, lastSeededDept },
+      }),
+    [segment, department, prefsEnabled, lastSeededSegment, lastSeededDept],
+  );
+
+  // Track last-seeded for soft-merge affordance in settings
+  useEffect(() => {
+    if (lastSeededSegment !== segment || lastSeededDept !== department) {
+      markSeeded(segment, department);
+    }
+  }, [segment, department, lastSeededSegment, lastSeededDept, markSeeded]);
 
   // Rounds store selectors
   const activeSessionId = useRoundsStore((s) => s.activeSessionId);
@@ -297,9 +329,9 @@ export default function RoundsDashboardScreen() {
           </View>
         ) : null}
 
-        {/* R171 — Dynamic widget order driven by roundsLayout */}
-        {(roundsLayout as readonly string[]).map((widget) => {
-          switch (widget) {
+        {/* R169d — Resolver-driven block rendering */}
+        {resolved.visibleBlocks.map((id: BlockId) => {
+          switch (id) {
             case 'active-session':
               return activeSession ? (
                 <ActiveSessionCard
@@ -316,10 +348,23 @@ export default function RoundsDashboardScreen() {
                 <StartCTA key="start-cta" onPress={handleStartSession} />
               ) : null;
 
-            case 'study-cards':
+            case 'missed-items':
+              return <RoundsBlockMissedItems key="missed-items" />;
+            case 'todo-aggregate':
+              return <RoundsBlockTodoAggregate key="todo-aggregate" />;
+            case 'new-admits':
+              return <RoundsBlockNewAdmits key="new-admits" />;
+            case 'guideline-changes':
+              return <RoundsBlockGuidelineChanges key="guideline-changes" />;
+            case 'score-quick':
+              return <RoundsBlockScoreQuick key="score-quick" />;
+            case 'study-cards-recent':
+              return <RoundsBlockStudyCardsRecent key="study-cards-recent" />;
+
+            case 'study-cards-due':
               return dueCount > 0 ? (
                 <Pressable
-                  key="study-cards"
+                  key="study-cards-due"
                   onPress={handleStudyCards}
                   accessibilityRole="button"
                   accessibilityLabel={`오늘 복습할 학습 카드 ${dueCount}장`}
