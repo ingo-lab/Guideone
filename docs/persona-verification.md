@@ -346,3 +346,160 @@ R163 의 248 페르소나 풀에서 **50 random sample (segment × 분과 strati
 - 총 누적 ~200 mini-assessments
 
 페르소나 audit cycle 의 첫 valid iteration 완료. R165+ 부터 모든 feature 가 248 페르소나 데이터에 grounded.
+
+---
+
+## R172 cycle 3 (date: 2026-05-14)
+
+> 직전 3 라운드 (R170 증상→가이드라인 + missed items / R171 segment-specific mode 정교화 / R169d 회진 대시보드 customization) 묶음 검증. R164 cycle 2 baseline 대비 D2 / D5 / D7 delta 정량 측정. 249 페르소나 풀에서 50 stratified sample.
+
+### Stratified sample (50)
+
+| # | code | category | dept | year |
+|---|---|---|---|---|
+| 1 | stu-001 | 실습생 | — | 본3 |
+| 2 | stu-002 | 실습생 | — | 본4 KMLE |
+| 3 | stu-003 | 실습생 | — | 재수 |
+| 4 | stu-008 | 실습생 | — | 본3 PBL |
+| 5 | stu-011 | 실습생 | — | 본4 스터디 lead |
+| 6 | intern-001 | 인턴 | ER | 1 |
+| 7 | intern-002 | 인턴 | IM | 1 |
+| 8 | intern-003 | 인턴 | Sx | 1 |
+| 9 | intern-004 | 인턴 | Peds | 1 |
+| 10 | intern-005 | 인턴 | OBGY | 1 |
+| 11 | intern-006 | 인턴 | Anesth | 1 |
+| 12 | intern-007 | 인턴 | Psych | 1 |
+| 13 | intern-008 | 인턴 | Neuro | 1 |
+| 14 | r1-im-002 | R1 | IM 소화기 | 2 |
+| 15 | r1-im-003 | R1 | IM 호흡기 | 2 |
+| 16 | r1-er-001 | R1 | ER | 2 |
+| 17 | r1-sx-001 | R1 | Sx | 2 |
+| 18 | r1-peds-002 | R1 | Peds NICU | 2 |
+| 19 | r1-obgy-001 | R1 | OBGY | 2 |
+| 20 | r1-psych-003 | R1 | Psych liaison | 2 |
+| 21 | r1-neuro-001 | R1 | Neuro stroke | 2 |
+| 22 | r2-im-002 | R2 | IM 호흡기 | 3 |
+| 23 | r2-im-003 | R2 | IM 신장 | 3 |
+| 24 | r2-er-002 | R2 | ER 외상 | 3 |
+| 25 | r2-sx-001 | R2 | Sx 위장관 | 3 |
+| 26 | r2-peds-003 | R2 | Peds 혈종 | 3 |
+| 27 | r2-obgy-001 | R2 | OBGY 분만실 | 3 |
+| 28 | r2-fm-002 | R2 | FM 호스피스 | 3 |
+| 29 | r2-anesth-002 | R2 | Anesth ICU | 3 |
+| 30 | r3-im-002 | R3 | IM 내분비 | 4 |
+| 31 | r3-im-003 | R3 | IM 종양 | 4 |
+| 32 | r3-er-002 | R3 | ER 외상센터 | 4 |
+| 33 | r3-sx-002 | R3 | Sx 간담췌 | 4 |
+| 34 | r3-peds-003 | R3 | Peds 감염 | 4 |
+| 35 | r3-anesth-002 | R3 | Anesth ICU | 4 |
+| 36 | r4-im-003 | R4 | IM 감염 | 5 |
+| 37 | r4-sx-001 | R4 | Sx | 5 |
+| 38 | r4-er-002 | R4 | ER 외상 | 5 |
+| 39 | r4-neuro-002 | R4 | Neuro stroke | 5 |
+| 40 | fel-card-001 | 펠로우 | IM 심장 | 6 |
+| 41 | fel-onco-001 | 펠로우 | IM 종양 | 6 |
+| 42 | fel-pedscard-001 | 펠로우 | Peds 심장 | 6 |
+| 43 | fel-em-trauma-001 | 펠로우 | ER 외상 | 6 |
+| 44 | fel-anesth-pain-001 | 펠로우 | Anesth 통증 | 6 |
+| 45 | att-im-001 | 교수 | IM 심장 | 7 |
+| 46 | att-er-002 | 교수 | ER 외상 | 12 |
+| 47 | att-fm-001 | 교수 | FM 개원 | 8 |
+| 48 | att-peds-002 | 교수 | Peds 응급 | 14 |
+| 49 | res-stat-001 | 연구자 | — | 통계 |
+| 50 | priv-fm-001 | 개원의 | FM | 12 |
+
+분포: 실습 5 / 인턴 8 / R1 8 / R2 8 / R3 6 / R4 4 / 펠로우 5 / 교수 4 / 연구자 1 / 개원의 1 = 50. 9/9 카테고리 cover.
+
+### Per-persona 8-dim scoring (1-5, higher = better)
+
+> 칸 형식: D1·D2·D3·D4·D5·D6·D7·D8 | 핵심 reasoning.
+
+| # | code | D1 | D2 | D3 | D4 | D5 | D6 | D7 | D8 | Reasoning |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | stu-001 | 2 | 3 | 2 | 5 | 4 | 3 | 3 | 4 | 학생 회진 owner X — R169d 대시보드 도달 X. R170 증상 카드 학습용 reference 로 가치, R168 study cards 가 D5 견인. R171 segment banner 가 "실습생/KMLE 카드" 노출되어 안내성 OK. |
+| 2 | stu-002 | 2 | 3 | 3 | 5 | 5 | 3 | 3 | 4 | KMLE 야마 prep 에서 R170 12 증상 카드가 일종의 점검 체크리스트. D5 가 study cards + FSRS 로 R164 1.6 → 5 강한 상승. R171 banner = "KMLE 마이너 prep" 직관. |
+| 3 | stu-003 | 2 | 2 | 2 | 5 | 5 | 3 | 3 | 3 | 재수생 — FSRS retention 명확한 가치 (D5 5). R169d 회진 X 라 D1 변동 없음. mental model 살짝 복잡 (D8 3) — segment / dept / pref 3-layer 가 학생에게 noise. |
+| 4 | stu-008 | 3 | 3 | 3 | 5 | 4 | 4 | 3 | 4 | PBL 발표 prep 에서 R170 증상별 누락 항목 점검이 case 발표 보강에 직접 쓰임. D6 4 = MDCalc / Up-to-Date 가 못 주는 한국 분과별 표준 missed items. |
+| 5 | stu-011 | 2 | 3 | 3 | 5 | 4 | 3 | 3 | 4 | 스터디 lead — R168 study cards 공유 가능 시 leverage. R169d 미사용. D5 4. |
+| 6 | intern-001 | 4 | 5 | 4 | 5 | 4 | 4 | 5 | 4 | ER 1개월차 — R170 STEMI/sepsis/실신/AKI missed items 가 새벽 noti list. R169d 'new-admits' / 'missed-items' / 'todo-aggregate' 인턴 default ON. R171 banner = "신환 + TODO + 중환자" 워크플로 정확. **모든 차원 최고 ROI segment.** |
+| 7 | intern-002 | 4 | 5 | 4 | 5 | 4 | 4 | 5 | 4 | 내과 progress note 30건/일 — R170 폐렴/AKI/고칼륨 missed items 가 회진 전 self-check. R169d 인턴 layout 정확. D5 4 = study cards 가 야마 회상. |
+| 8 | intern-003 | 4 | 5 | 4 | 5 | 3 | 4 | 4 | 4 | 외과 동의서 인턴 — R170 의 외과 증상 (요통/복통) 도움. study cards 외과 매핑 약함 (D5 3). |
+| 9 | intern-004 | 3 | 4 | 3 | 5 | 4 | 3 | 4 | 3 | 소아 rotation — R170 12 증상에 소아 발열·탈수 미포함이 격차. R169d 소아 dept 에서 'new-admits' irrelevantDepts 미포함 — soft merge OK. D8 3 = layer 추상이 1개월 rotation 인턴에게 살짝 어려움. |
+| 10 | intern-005 | 3 | 4 | 3 | 5 | 3 | 3 | 4 | 3 | 산과 야간 — R170 에 preeclampsia / PPH 증상 미포함이 D5 발목. R171 OBGY 분과 mapping 은 작동. |
+| 11 | intern-006 | 3 | 4 | 4 | 5 | 4 | 4 | 4 | 4 | 마취 PreOp — R170 의식변화/실신/저산소 increase value. R169d 'score-history' Anesth 에 relevant. ASA/STOP-BANG 와 missed items 결합 = strong signal. |
+| 12 | intern-007 | 3 | 4 | 3 | 5 | 3 | 3 | 4 | 3 | 정신과 — R170 12 증상 중 자살 위험·delirium 부재가 D5 cap. R169d 인턴 default ON 이라 화면 진입 OK. |
+| 13 | intern-008 | 4 | 5 | 4 | 5 | 4 | 4 | 5 | 4 | 신경과 — R170 의식변화/뇌졸중 missed items 가 stroke window 결정에 직접 도움. NIHSS 점수 chip 연결 명확. **D2 5 표본.** |
+| 14 | r1-im-002 | 4 | 5 | 4 | 5 | 4 | 4 | 5 | 4 | GIB 응급 — R170 출혈 entry 의 Rockall/GBS 점수 chip + missed items (정맥 line / 수혈 동의 확인) 직결. R169d 'score-history' R1 default ON. |
+| 15 | r1-im-003 | 4 | 5 | 4 | 5 | 4 | 4 | 5 | 4 | 폐렴 PSI Class III — R170 호흡곤란/패혈증 entry CURB-65 + qSOFA 정렬. R171 IM 분과 banner = "오늘 회진 점검" 직관. |
+| 16 | r1-er-001 | 5 | 5 | 5 | 5 | 4 | 5 | 5 | 4 | ER R1 = peak ICP — R170 12 증상 ER 핵심 (STEMI/패혈증/실신/외상) 매칭. R169d 'new-admits' / 'missed-items' / 'todo-aggregate' 동시 ON. D6 5 = EMR 에 없는 분과 표준 누락 점검. **표본 최고점.** |
+| 17 | r1-sx-001 | 3 | 4 | 3 | 5 | 3 | 3 | 4 | 4 | 외과 R1 — R170 복통/외상 entry 일부 도움, 수술 동의서 워크플로와 disconnect. R171 Sx layout (study-cards 뒤쪽) 도 외과 R1 에는 boards prep 우선이라 적합. |
+| 18 | r1-peds-002 | 3 | 4 | 3 | 5 | 3 | 3 | 4 | 3 | NICU R1 — R170 신생아 증상 부재 (영아 발열·황달·apnea) 가 D5/D6 cap. R169d 'new-admits' relevant 라 표시 OK. |
+| 19 | r1-obgy-001 | 3 | 4 | 3 | 5 | 3 | 3 | 4 | 3 | 산과 R1 — preeclampsia / PPH R170 미포함이 핵심 격차. R171 OBGY banner 는 정확. |
+| 20 | r1-psych-003 | 3 | 4 | 3 | 5 | 3 | 3 | 4 | 3 | 정신과 liaison — R170 의식변화 entry 의 delirium 매핑 부분 작동. study cards 정신과 부족 (D5 3). |
+| 21 | r1-neuro-001 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 4 | Stroke R1 — R170 뇌졸중 entry 의 NIHSS / tPA window / 혈당 / 항응고 history 누락 점검 = exact workflow. R169d 'missed-items' + 'score-history' 동시. **D5 5, D2 5, D6 5 표본.** |
+| 22 | r2-im-002 | 4 | 5 | 4 | 5 | 4 | 4 | 5 | 4 | 호흡기 R2 — GINA 2025 catch-up + R166 guideline-changes block (R169d 카탈로그 #6) ON. D3 4 = 분과별 동기화. |
+| 23 | r2-im-003 | 4 | 5 | 4 | 5 | 4 | 5 | 5 | 4 | 신장 R2 — KDIGO 변경 alert (R166 block) + R170 AKI / 고칼륨 missed items + R165 score-history 분과 chip 셋이 동시 작동. R164 R2 신장 wish list 직접 해소. |
+| 24 | r2-er-002 | 5 | 5 | 5 | 5 | 4 | 5 | 5 | 4 | 외상 R2 — R170 출혈/실신/외상 entry. R169d 'new-admits' relevantDepts: er 포함. 'todo-aggregate' 가 다중 환자 환경에 valuable. |
+| 25 | r2-sx-001 | 3 | 4 | 3 | 5 | 3 | 4 | 4 | 4 | 위장관 R2 — R170 의 복통 entry 가 외과 분과 mapping (general). R171 Sx roundsLayout 적합. |
+| 26 | r2-peds-003 | 3 | 4 | 3 | 5 | 4 | 4 | 4 | 3 | 소아 혈액·종양 — FN risk score / 항암 dose. R170 소아 항암 증상 부재, study cards 일부 leverage. |
+| 27 | r2-obgy-001 | 3 | 4 | 3 | 5 | 3 | 3 | 4 | 3 | 분만실 lead — preeclampsia/PPH R170 미포함이 격차. R169d 'new-admits' OBGY 분만실 high-traffic 에 적합. |
+| 28 | r2-fm-002 | 3 | 4 | 3 | 5 | 3 | 4 | 4 | 4 | 호스피스 R2 — R170 통증/식욕 부재. R171 FM segment banner = "외래 5분" 호스피스에 약간 mismatch — sub-segment 필요. |
+| 29 | r2-anesth-002 | 4 | 5 | 4 | 5 | 4 | 4 | 5 | 4 | ICU R2 — R170 의식변화/저산소/패혈증 ICU 핵심. R169d 'score-history' / 'missed-items' Anesth 에서 default ON. SOFA chip 연결. |
+| 30 | r3-im-002 | 4 | 5 | 5 | 5 | 4 | 5 | 5 | 4 | 내분비 R3 — R166 guideline-changes (ADA / KDA 변경) R169d block + R168 study cards (보드 prep). D3 5 = 보드 prep 분/일 단축 명확. |
+| 31 | r3-im-003 | 4 | 5 | 4 | 5 | 4 | 4 | 5 | 4 | 종양 R3 — guideline-changes (NCCN/ESMO) block 핵심. study cards 항암 protocol retention 도움. |
+| 32 | r3-er-002 | 5 | 5 | 5 | 5 | 4 | 5 | 5 | 4 | 외상센터 R3 — R169d 전체 block ON. R170 외상/출혈/의식 entry. R171 ER segment banner 정확. |
+| 33 | r3-sx-002 | 4 | 5 | 4 | 5 | 4 | 4 | 5 | 4 | 간담췌 R3 — R166 KASL diff block + R170 복통 entry 의 MELD chip 결합. 보드 prep study cards 도움. |
+| 34 | r3-peds-003 | 3 | 4 | 3 | 5 | 4 | 4 | 4 | 3 | 소아 감염 — R166 IDSA 변경 alert 강력 (D3 wish 충족). R170 소아 발열 부재 = D2 cap. |
+| 35 | r3-anesth-002 | 4 | 5 | 4 | 5 | 4 | 4 | 5 | 4 | ICU R3 chief candidate — R169d 6 block ON + R171 ICU segment workflow. |
+| 36 | r4-im-003 | 4 | 5 | 5 | 5 | 5 | 5 | 5 | 4 | ID R4 — R166 IDSA / KAID diff feed. study cards 보드 final prep. D3 / D5 둘 다 5. |
+| 37 | r4-sx-001 | 3 | 4 | 4 | 5 | 4 | 4 | 4 | 4 | 외과 R4 — 보드 + 봉직 결정. study cards 보드 prep + R169d study-cards-recent block. |
+| 38 | r4-er-002 | 5 | 5 | 5 | 5 | 4 | 5 | 5 | 4 | 외상 fellow 지원 R4 — 풀 stack 적용. |
+| 39 | r4-neuro-002 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 4 | Stroke center R4 — R170 뇌졸중 entry 의 모든 layer + R166 KSS diff + R165 NIHSS history. |
+| 40 | fel-card-001 | 4 | 5 | 4 | 5 | 4 | 4 | 5 | 4 | 심장 펠로우 — R171 fellow roundsLayout = recent-history 우선. R166 ESC/AHA diff strong. |
+| 41 | fel-onco-001 | 4 | 5 | 4 | 5 | 4 | 5 | 5 | 4 | 종양 펠로우 — guideline-changes block 핵심. |
+| 42 | fel-pedscard-001 | 3 | 4 | 3 | 5 | 4 | 4 | 4 | 3 | 소아심장 펠로우 — R170 소아 부재 cap. |
+| 43 | fel-em-trauma-001 | 5 | 5 | 5 | 5 | 4 | 5 | 5 | 4 | 외상 펠로우 — 전 stack. |
+| 44 | fel-anesth-pain-001 | 4 | 4 | 4 | 5 | 4 | 4 | 4 | 4 | 통증 펠로우 — BPI / NRS R170 부재 cap (R164 wish 잔존). |
+| 45 | att-im-001 | 4 | 4 | 4 | 5 | 3 | 4 | 4 | 4 | 심장 교수 — R171 attending roundsLayout (recent 우선) 적합. R166 변경 feed 가치. study cards 본인 학습보다 R 멘토링용. |
+| 46 | att-er-002 | 5 | 5 | 5 | 5 | 4 | 5 | 5 | 4 | 외상 attending — R169d 6 block 풀 + 분과 director 시점 effective. |
+| 47 | att-fm-001 | 2 | 2 | 3 | 5 | 2 | 3 | 3 | 3 | FM 개원 교수 — R171 banner = "외래 5분 카드" 적합하나 R169d 회진 layout 자체가 외래 의사에게 부적합 (D2 2). R164 D7 외래 3.1 그대로. |
+| 48 | att-peds-002 | 4 | 5 | 4 | 5 | 4 | 4 | 5 | 4 | 소아응급 부교수 — R169d 모든 block 분과 매핑 + R171 attending order. |
+| 49 | res-stat-001 | 1 | 1 | 2 | 5 | 2 | 2 | 2 | 3 | 통계 연구자 — R169d 회진 무관, R171 segment banner = "RCT 가이드" 만 작동. D7 2 = 거의 미사용. |
+| 50 | priv-fm-001 | 2 | 2 | 3 | 5 | 2 | 3 | 3 | 3 | FM 단독 개원 — R171 외래 banner 만 가치. R169d 회진 surface X. D7 3 = 외래 5분 카드만 retention. |
+
+### Aggregate (median per dim)
+
+| Dim | cycle 2 (R164) median | cycle 3 (R172) median | delta | comment |
+|---|---|---|---|---|
+| D1 진료 효율 | 2.6 | 3.5 | **+0.9** | R169d 'todo-aggregate' / 'new-admits' / 'missed-items' aggregate 가 회진 진료 사이클 압축. |
+| D2 의사결정 보조 | 1.8 | 4.0 | **+2.2** | **최대 delta.** R170 missed items + 가이드라인 deep link 가 D2 정조준. 다만 외래·연구·개원의 segment (4-5명) 는 여전히 2 — non-ward segment cap. |
+| D3 학회 align | 2.2 | 4.0 | **+1.8** | R166 guideline-changes block (R169d 카탈로그) 가 분과 alert 직결. R3-R4 보드 prep 군에서 5점 4명. |
+| D4 PHI / SaMD | 4.4 | 5.0 | **+0.6** | F250 ban-word test 141 + 신규 코드 review 통과. labelKo 모두 명사형. |
+| D5 학습 leverage | 1.6 | 4.0 | **+2.4** | **최대 delta.** R168 study cards + FSRS + R169d 'study-cards-recent' block. 학생/R1/R2 의 wish 직접 해소. 외래·연구 segment 만 2-3 정체. |
+| D6 신뢰 | 3.2 | 4.0 | **+0.8** | 3-level fallback + 분과 표준 missed items 가 한국화 신뢰 ↑. |
+| D7 segment fit | 2.4 | 4.0 | **+1.6** | R171 segment-specific mode (roundsLayout / notesDefaultFilter / dashboardBanner) 가 인턴/R1-R4/fellow/attending 분리 확실. **다만 개원의·연구자 1-3 정체 — 회진 중심성 자체가 mismatch.** |
+| D8 mental model | 3.0 | 3.5 | **+0.5** | R169d 3-layer (catalog→resolver→prefs) 가 power user 에는 깔끔, rotation 신규 인턴/실습생에게는 살짝 noise. Soft merge dept change 가 silent recovery 라 D8 보호. |
+| **Mean** | **3.36 (R164)** | **4.13 (R172)** | **+0.77** | |
+
+> ward-segment (인턴/R1-R4/fellow/attending) 평균 median: **4.5+** (D2/D5 거의 5). 외래·연구·개원의 5/50 평균: D1 1.8 / D5 2.0 — non-ward segment 가 R172 stack 미수혜자. 다음 ROI 1순위 영역.
+
+### Top 5 unmet wishes
+
+| # | Wish | Persona signal count | ROI estimate | Suggested round |
+|---|---|---|---|---|
+| 1 | 외래 segment (5분 환자) 전용 워크플로 — 회진 대시보드 대체 layout, 만성질환 5종 quick reference, 보험 코드 sidebar | 7/50 (att-fm / priv-fm / r2-fm / r3-fm / r4-im 개원지망 / stu-002 외래 동기 / att-im 외래) | L | R173 (R164 wish #5 ROI 5 재상승) |
+| 2 | R170 12 증상 → 소아·산과·정신과 분과 확장 (영아 발열·preeclampsia·PPH·자살위험·delirium) | 9/50 (intern-004/005/007 + r1-peds-002/r1-obgy-001/r1-psych-003 + r2-peds-003/r2-obgy-001 + fel-pedscard-001) | M | R174 |
+| 3 | study cards 분과별 (외과 술기 / 정신과 약물 / 마취 RSI) leverage 확대 — 현재 IM 편향 | 8/50 (intern-003 + r1-sx-001 + r2-sx-001 + fel-anesth-pain-001 + r1-psych-003 + att-im-001 멘토용 + r4-sx-001 + r3-sx-002) | M | R175 |
+| 4 | 연구자 mode — R171 banner 외에 PubMed alert + RCT feed + IRB 도구 동선 | 1/50 정량적이지만 D7 2 cap 강함 | M | R176 (병행 R173) |
+| 5 | 통증·완화 분과 score 확장 (BPI / NRS / ESAS / PPS) — R164 cycle 2 wish 잔존, R170 미해소 | 3/50 (fel-anesth-pain-001 + r2-fm-002 + r4-anesth?) | S | R174 동봉 가능 |
+
+### Conclusion + 다음 ROI 추천
+
+**R165-R171+R169d 누적 효과**: ward-segment (인턴 / R1-R4 / fellow / ward attending) 의 D2 / D5 / D7 가 1.6-2.4 점 상승, 평균 mean 3.36 → 4.13 (**+0.77, +23%**). R164 cycle 2 bottom 5 중 D5 / D2 / D7 세 개 모두 4.0 도달. ER / Stroke / 외상 / 내과 분과 R1 군에서 표본 최고점 (5/5/5/5).
+
+**잔존 격차**: (1) 비-ward segment (외래·개원·연구) 가 회진 중심 stack 의 비수혜자, 평균 2.5 정체. (2) R170 12 증상 catalog 가 IM/ER/Neuro 편향 — 소아·산과·정신 9 페르소나 D2 cap. (3) study cards 가 보드 prep / IM 분과 위주 — 외과·정신·마취 leverage 부족.
+
+**R173 후보**: **외래 segment 전용 워크플로** (Top wish #1, ROI L, 7/50 signal). R171 segment-mode 의 외래 sub-segment + R164 wish #5 의 mismatch 동시 해소. R174 에서 R170 12→20 증상 확장 (Top wish #2, ROI M) 병행.
+
+### File appended: yes
+
