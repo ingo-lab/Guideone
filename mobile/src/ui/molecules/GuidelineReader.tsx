@@ -40,6 +40,12 @@ interface Props {
    * BodySections applies this to paragraph text size and line-height.
    */
   readingFontScale?: number;
+  /**
+   * F102 — Global font scale preference from settings (0.9–1.3).
+   * Combined multiplicatively with readingFontScale in BodySections.
+   * Defaults to 1.0 when not provided.
+   */
+  globalFontScale?: number;
   /** Lang-aware copy injected by parent screen */
   copy: {
     loadingBody: string;
@@ -82,7 +88,7 @@ interface Props {
  * On native (RN), we render a CTA tile instead of an iframe (RN web-view
  * dependency would balloon the bundle on web). Tap → Linking.openURL.
  */
-export function GuidelineReader({ guidelineId, fallbackUrl, copy, readingFontScale = 1.0, quickRefNav }: Props) {
+export function GuidelineReader({ guidelineId, fallbackUrl, copy, readingFontScale = 1.0, globalFontScale = 1.0, quickRefNav }: Props) {
   const bodyQ = useQuery({
     queryKey: ['guideline-body', guidelineId],
     queryFn: ({ signal }) => fetchGuidelineBody(guidelineId, signal),
@@ -165,6 +171,7 @@ export function GuidelineReader({ guidelineId, fallbackUrl, copy, readingFontSca
         officialUrl={data.official_url}
         copy={copy}
         readingFontScale={readingFontScale}
+        globalFontScale={globalFontScale}
         quickRefNav={quickRefNav}
       />
     );
@@ -331,6 +338,7 @@ function BodyShell({
   officialUrl,
   copy,
   readingFontScale,
+  globalFontScale = 1.0,
   quickRefNav,
 }: {
   body: GuidelineBodyDoc;
@@ -338,6 +346,7 @@ function BodyShell({
   officialUrl?: string;
   copy: Props['copy'];
   readingFontScale: number;
+  globalFontScale?: number;
   quickRefNav?: Props['quickRefNav'];
 }) {
   const { isWide } = useResponsive();
@@ -540,6 +549,7 @@ function BodyShell({
               sectionMatches={matchCounts.sectionMatches}
               isLong={isLong}
               readingFontScale={readingFontScale}
+              globalFontScale={globalFontScale}
             />
           </View>
           <View style={{ flex: 1 }}>
@@ -590,6 +600,7 @@ function BodyShell({
           sectionMatches={matchCounts.sectionMatches}
           isLong={isLong}
           readingFontScale={readingFontScale}
+          globalFontScale={globalFontScale}
         />
       )}
 
@@ -645,6 +656,9 @@ function ModeTab({
  *
  * Pattern C: readingFontScale scales paragraph font size and line-height
  * when reading mode is active. Heading size stays fixed for navigation clarity.
+ *
+ * F102: globalFontScale applies the user's persistent font size preference
+ * (0.9–1.3) from settings. Combined multiplicatively with readingFontScale.
  */
 function BodySections({
   body,
@@ -652,12 +666,14 @@ function BodySections({
   sectionMatches,
   isLong,
   readingFontScale = 1.0,
+  globalFontScale = 1.0,
 }: {
   body: GuidelineBodyDoc;
   query?: string;
   sectionMatches: Record<number, number>;
   isLong: boolean;
   readingFontScale?: number;
+  globalFontScale?: number;
 }) {
   const q = query.trim();
 
@@ -712,12 +728,15 @@ function BodySections({
     }
   }, [allExpanded, body.sections]);
 
-  // Pattern C — derive scaled font size and line height from readingFontScale.
-  // Base paragraph: 14px / 24px. Scaled: base * readingFontScale.
+  // F102 + Pattern C — derive scaled font size and line height.
+  // Base paragraph: 14px / 24px.
+  // effectiveScale = globalFontScale (F102, 0.9–1.3) * readingFontScale (Pattern C, 0.8–2.0).
+  // Minimum rendered size is clamped to 13px so recommendation-grade markers stay legible.
   const BASE_FONT = 14;
   const BASE_LINE = 24;
-  const scaledFontSize = BASE_FONT * readingFontScale;
-  const scaledLineHeight = readingFontScale > 1.0 ? scaledFontSize * 1.8 : BASE_LINE;
+  const effectiveScale = globalFontScale * readingFontScale;
+  const scaledFontSize = Math.max(13, BASE_FONT * effectiveScale);
+  const scaledLineHeight = effectiveScale > 1.0 ? scaledFontSize * 1.8 : BASE_LINE;
 
   return (
     <View>
@@ -789,10 +808,11 @@ function BodySections({
                       key={j}
                       text={p}
                       query={query}
-                      // Pattern C: apply scaled font size via style when reading mode active
+                      // F102 + Pattern C: apply scaled font size via style
+                      // when either globalFontScale or readingFontScale differ from 1.0
                       className="text-fg-secondary leading-6 mb-1.5"
                       style={
-                        readingFontScale !== 1.0
+                        effectiveScale !== 1.0
                           ? { fontSize: scaledFontSize, lineHeight: scaledLineHeight }
                           : { fontSize: BASE_FONT }
                       }
