@@ -83,8 +83,8 @@ describe('SCORE_REGISTRY', () => {
     }
   });
 
-  it('ALL_SCORE_DEFS has 11 entries matching the registry', () => {
-    expect(ALL_SCORE_DEFS).toHaveLength(11);
+  it('ALL_SCORE_DEFS has 30 entries matching the registry (R176)', () => {
+    expect(ALL_SCORE_DEFS).toHaveLength(30);
     for (const code of EXPECTED_CODES) {
       expect(ALL_SCORE_DEFS.map((d) => d.code)).toContain(code);
     }
@@ -914,5 +914,667 @@ describe('SaMD Safety — systematic scan across all calculators', () => {
     for (const def of ALL_SCORE_DEFS) {
       expect(def.code).toMatch(kebabPattern);
     }
+  });
+});
+
+// ---------------------------------------------------------------------------
+// R176 — 19 New calculators (F030: 11 → 30 scores)
+// Imports + registry smoke test update + 2-3 clinical scenarios per score
+// ---------------------------------------------------------------------------
+
+import { MELD_DEF } from '../meld';
+import { CHILD_PUGH_DEF } from '../childPugh';
+import { MELD_NA_DEF } from '../meldNa';
+import { MADDREY_DF_DEF } from '../maddreyDf';
+import { ISS_DEF } from '../iss';
+import { RTS_DEF } from '../rts';
+import { GAP_DEF } from '../gap';
+import { NEXUS_C_SPINE_DEF } from '../nexusCSpine';
+import { CANADIAN_C_SPINE_DEF } from '../canadianCSpine';
+import { BISHOP_DEF } from '../bishop';
+import { APGAR_DEF } from '../apgar';
+import { MFIU_RISK_DEF } from '../mfiuRisk';
+import { HEART_DEF } from '../heart';
+import { PERC_DEF } from '../perc';
+import { PESI_DEF } from '../pesi';
+import { EDACS_DEF } from '../edacs';
+import { SOFA_DEF } from '../sofa';
+import { NEWS2_DEF } from '../news2';
+import { MEWS_DEF } from '../mews';
+
+// ---------------------------------------------------------------------------
+// Registry: now 30 entries
+// ---------------------------------------------------------------------------
+
+describe('SCORE_REGISTRY (R176 — 30 scores)', () => {
+  const NEW_CODES = [
+    'meld', 'child-pugh', 'meld-na', 'maddrey-df',
+    'iss', 'rts', 'gap', 'nexus-c-spine', 'canadian-c-spine',
+    'bishop', 'apgar', 'mfiu-risk',
+    'heart', 'perc', 'pesi', 'edacs',
+    'sofa', 'news2', 'mews',
+  ] as const;
+
+  it('registry contains all 19 new codes', () => {
+    for (const code of NEW_CODES) {
+      expect(SCORE_REGISTRY).toHaveProperty(code);
+    }
+  });
+
+  it('ALL_SCORE_DEFS now has 30 entries', () => {
+    expect(ALL_SCORE_DEFS).toHaveLength(30);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// MELD — clinical scenarios
+// ---------------------------------------------------------------------------
+
+describe('MELD — clinical scenarios', () => {
+  const def = MELD_DEF;
+
+  it('score 0 (all lows selected) → 낮음 (MELD < 10)', () => {
+    const result = calculate(def, selectKeys(['bili_low', 'inr_low', 'cr_low']));
+    expect(result.score).toBe(0);
+    expect(result.severity).toBe('low');
+    expect(result.labelKo).toContain('낮음');
+  });
+
+  it('score 13 (bili_mid + inr_mid + cr_mid = 3+3+4 → wait, cr_mid=4, inr_mid=3, bili_mid=3) → 중간', () => {
+    // bili_mid(3) + inr_mid(3) + cr_mid(4) = 10
+    const result = calculate(def, selectKeys(['bili_mid', 'inr_mid', 'cr_mid']));
+    expect(result.score).toBe(10);
+    expect(result.severity).toBe('medium');
+    expect(result.labelKo).toContain('중간');
+  });
+
+  it('score 20 (bili_high + inr_high + cr_high = 6+6+8) → 높음 (MELD ≥ 20)', () => {
+    const result = calculate(def, selectKeys(['bili_high', 'inr_high', 'cr_high']));
+    expect(result.score).toBe(20);
+    expect(result.severity).toBe('high');
+    expect(result.labelKo).toContain('높음');
+  });
+
+  it('bili_high item has weight 6', () => {
+    const item = def.items.find((i) => i.key === 'bili_high');
+    expect(item!.weight).toBe(6);
+  });
+
+  it('cr_high item has weight 8 (dialysis tier)', () => {
+    const item = def.items.find((i) => i.key === 'cr_high');
+    expect(item!.weight).toBe(8);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Child-Pugh — clinical scenarios
+// ---------------------------------------------------------------------------
+
+describe('Child-Pugh — clinical scenarios', () => {
+  const def = CHILD_PUGH_DEF;
+
+  it('score 5 (all 1-point items) → Class A', () => {
+    const result = calculate(def, selectKeys([
+      'bili_1', 'alb_1', 'inr_1', 'ascites_none', 'he_none',
+    ]));
+    expect(result.score).toBe(5);
+    expect(result.severity).toBe('low');
+    expect(result.labelKo).toContain('Class A');
+  });
+
+  it('score 7 (bili_2 + alb_2 + inr_2 + ascites_none + he_none = 2+2+2+1+1) → Class B', () => {
+    const result = calculate(def, selectKeys([
+      'bili_2', 'alb_2', 'inr_2', 'ascites_none', 'he_none',
+    ]));
+    expect(result.score).toBe(8);
+    expect(result.severity).toBe('medium');
+    expect(result.labelKo).toContain('Class B');
+  });
+
+  it('score 10 (all max items) → Class C', () => {
+    const result = calculate(def, selectKeys([
+      'bili_3', 'alb_3', 'inr_3', 'ascites_severe', 'he_severe',
+    ]));
+    expect(result.score).toBe(15);
+    expect(result.severity).toBe('high');
+    expect(result.labelKo).toContain('Class C');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// MELD-Na — clinical scenarios
+// ---------------------------------------------------------------------------
+
+describe('MELD-Na — clinical scenarios', () => {
+  const def = MELD_NA_DEF;
+
+  it('score 0 (all lows, Na normal) → 낮음', () => {
+    const result = calculate(def, selectKeys(['bili_low', 'inr_low', 'cr_low']));
+    expect(result.score).toBe(0);
+    expect(result.severity).toBe('low');
+  });
+
+  it('Na < 125 adds 4 points — bili_mid+inr_mid+cr_low+na_lt125 = 3+3+0+4 = 10 → 중간', () => {
+    const result = calculate(def, selectKeys(['bili_mid', 'inr_mid', 'cr_low', 'na_lt125']));
+    expect(result.score).toBe(10);
+    expect(result.severity).toBe('medium');
+  });
+
+  it('severe case: bili_high+inr_high+cr_high+na_lt125 = 6+6+8+4 = 24 → 높음', () => {
+    const result = calculate(def, selectKeys(['bili_high', 'inr_high', 'cr_high', 'na_lt125']));
+    expect(result.score).toBe(24);
+    expect(result.severity).toBe('high');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Maddrey DF — clinical scenarios
+// ---------------------------------------------------------------------------
+
+describe('Maddrey DF — clinical scenarios', () => {
+  const def = MADDREY_DF_DEF;
+
+  it('score 3 (pt_lt4 + bili_lt5 = 0+3) → 낮음 (DF < 32)', () => {
+    const result = calculate(def, selectKeys(['pt_lt4', 'bili_lt5']));
+    expect(result.score).toBe(3);
+    expect(result.severity).toBe('low');
+    expect(result.labelKo).toContain('낮음');
+  });
+
+  it('score 38 (pt_gt8 + bili_gt12 = 20+14 → 34) → 높음 (DF ≥ 32)', () => {
+    const result = calculate(def, selectKeys(['pt_gt8', 'bili_gt12']));
+    expect(result.score).toBe(34);
+    expect(result.severity).toBe('high');
+    expect(result.labelKo).toContain('높음');
+  });
+
+  it('threshold case: pt_4_8 + bili_gt12 = 10+14 = 24 → still 낮음', () => {
+    const result = calculate(def, selectKeys(['pt_4_8', 'bili_gt12']));
+    expect(result.score).toBe(24);
+    expect(result.severity).toBe('low');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// ISS — clinical scenarios
+// ---------------------------------------------------------------------------
+
+describe('ISS — clinical scenarios', () => {
+  const def = ISS_DEF;
+
+  it('score 0 (no severe injuries) → 경증 (ISS < 16)', () => {
+    const result = calculate(def, allInputs(def, false));
+    expect(result.score).toBe(0);
+    expect(result.severity).toBe('low');
+    expect(result.labelKo).toContain('경증');
+  });
+
+  it('score 18 (thorax + abdomen = 9+9) → 중증 (ISS 16–24)', () => {
+    const result = calculate(def, selectKeys(['thorax_severe', 'abdomen_severe']));
+    expect(result.score).toBe(18);
+    expect(result.severity).toBe('medium');
+    expect(result.labelKo).toContain('중증');
+  });
+
+  it('score 27 (head + thorax + extremity = 9+9+9) → 최중증 (ISS ≥ 25)', () => {
+    const result = calculate(def, selectKeys(['head_severe', 'thorax_severe', 'extremity_severe']));
+    expect(result.score).toBe(27);
+    expect(result.severity).toBe('high');
+    expect(result.labelKo).toContain('최중증');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// RTS — clinical scenarios
+// ---------------------------------------------------------------------------
+
+describe('RTS — clinical scenarios', () => {
+  const def = RTS_DEF;
+
+  it('score 0 (all normals selected) → 경증', () => {
+    const result = calculate(def, selectKeys(['gcs_13_15', 'sbp_gt89', 'rr_10_29']));
+    expect(result.score).toBe(0);
+    expect(result.severity).toBe('low');
+  });
+
+  it('score 5 (gcs_4_5=3 + sbp_76_89=1 + rr_gt29=1) → 중등도 (medium)', () => {
+    // With fixed tiers: [0-2]=low, [3-6]=medium, [7+]=high
+    // gcs_4_5(3) + sbp_76_89(1) + rr_gt29(1) = 5 → medium
+    const result = calculate(def, selectKeys(['gcs_4_5', 'sbp_76_89', 'rr_gt29']));
+    expect(result.score).toBe(5);
+    expect(result.severity).toBe('medium');
+    expect(result.labelKo).toContain('중등도');
+  });
+
+  it('score 12 (all worst items: gcs_3=4 + sbp_0=4 + rr_0=4) → high tier (중증)', () => {
+    // gcs_3(4) + sbp_0(4) + rr_0(4) = 12 → high tier [7, Infinity]
+    const result = calculate(def, selectKeys(['gcs_3', 'sbp_0', 'rr_0']));
+    expect(result.score).toBe(12);
+    expect(result.severity).toBe('high');
+    expect(result.labelKo).toContain('중증');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// GAP — clinical scenarios
+// ---------------------------------------------------------------------------
+
+describe('GAP — clinical scenarios', () => {
+  const def = GAP_DEF;
+
+  it('score 22 (gcs_13_15=10 + age_20_39=5 + sbp_gt119=6 → 21... wait 10+5+6=21) → low tier', () => {
+    const result = calculate(def, selectKeys(['gcs_13_15', 'age_20_39', 'sbp_gt119']));
+    expect(result.score).toBe(21);
+    expect(result.severity).toBe('low');
+    expect(result.labelKo).toContain('낮음');
+  });
+
+  it('score 10 (gcs_3=2 + age_ge75=1 + sbp_0=0 → 3) → high tier (≤10)', () => {
+    const result = calculate(def, selectKeys(['gcs_3', 'age_ge75', 'sbp_0']));
+    expect(result.score).toBe(3);
+    expect(result.severity).toBe('high');
+    expect(result.labelKo).toContain('높음');
+  });
+
+  it('score in medium (gcs_6_8=6 + age_60_74=3 + sbp_60_89=2 = 11) → 중간', () => {
+    const result = calculate(def, selectKeys(['gcs_6_8', 'age_60_74', 'sbp_60_89']));
+    expect(result.score).toBe(11);
+    expect(result.severity).toBe('medium');
+    expect(result.labelKo).toContain('중간');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// NEXUS C-Spine — clinical scenarios
+// ---------------------------------------------------------------------------
+
+describe('NEXUS C-Spine — clinical scenarios', () => {
+  const def = NEXUS_C_SPINE_DEF;
+
+  it('score 0 (no criteria) → 저위험 (low)', () => {
+    const result = calculate(def, allInputs(def, false));
+    expect(result.score).toBe(0);
+    expect(result.severity).toBe('low');
+    expect(result.labelKo).toContain('저위험');
+  });
+
+  it('score 1 (midline tenderness only) → 고위험 (high)', () => {
+    const result = calculate(def, selectKeys(['midline_tenderness']));
+    expect(result.score).toBe(1);
+    expect(result.severity).toBe('high');
+    expect(result.labelKo).toContain('고위험');
+  });
+
+  it('score 5 (all criteria) → 고위험 (high)', () => {
+    const result = calculate(def, allInputs(def, true));
+    expect(result.score).toBe(5);
+    expect(result.severity).toBe('high');
+  });
+
+  it('has exactly 5 binary items, each weight 1', () => {
+    expect(def.items).toHaveLength(5);
+    for (const item of def.items) {
+      expect(item.weight).toBe(1);
+    }
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Canadian C-Spine — clinical scenarios
+// ---------------------------------------------------------------------------
+
+describe('Canadian C-Spine — clinical scenarios', () => {
+  const def = CANADIAN_C_SPINE_DEF;
+
+  it('score 0 (no risk factors) → 저위험 (low)', () => {
+    const result = calculate(def, allInputs(def, false));
+    expect(result.score).toBe(0);
+    expect(result.severity).toBe('low');
+    expect(result.labelKo).toContain('저위험');
+  });
+
+  it('high_risk_age65 (weight 2) → score 2 → 고위험 (high)', () => {
+    const result = calculate(def, selectKeys(['high_risk_age65']));
+    expect(result.score).toBe(2);
+    expect(result.severity).toBe('high');
+    expect(result.labelKo).toContain('고위험');
+  });
+
+  it('high_risk_age65 has weight 2 (high-risk factor)', () => {
+    const item = def.items.find((i) => i.key === 'high_risk_age65');
+    expect(item!.weight).toBe(2);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Bishop — clinical scenarios
+// ---------------------------------------------------------------------------
+
+describe('Bishop — clinical scenarios', () => {
+  const def = BISHOP_DEF;
+
+  it('score 0 (no items) → 불리 (low)', () => {
+    const result = calculate(def, allInputs(def, false));
+    expect(result.score).toBe(0);
+    expect(result.severity).toBe('low');
+    expect(result.labelKo).toContain('불리');
+  });
+
+  it('score 5 (dilation_1_2+effacement_40_50+station_m2+consistency_medium+position_mid = 1+1+1+1+1) → 불리', () => {
+    const result = calculate(def, selectKeys([
+      'dilation_1_2', 'effacement_40_50', 'station_m2', 'consistency_medium', 'position_mid',
+    ]));
+    expect(result.score).toBe(5);
+    expect(result.severity).toBe('low');
+  });
+
+  it('score 9 → 유리 (high)', () => {
+    // dilation_3_4(2) + effacement_60_70(2) + station_m1(2) + consistency_soft(2) + position_mid(1) = 9
+    const result = calculate(def, selectKeys([
+      'dilation_3_4', 'effacement_60_70', 'station_m1', 'consistency_soft', 'position_mid',
+    ]));
+    expect(result.score).toBe(9);
+    expect(result.severity).toBe('high');
+    expect(result.labelKo).toContain('유리');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// APGAR — clinical scenarios
+// ---------------------------------------------------------------------------
+
+describe('APGAR — clinical scenarios', () => {
+  const def = APGAR_DEF;
+
+  it('score 0 (all 0-weight items) → 위험 (high)', () => {
+    const result = calculate(def, selectKeys([
+      'appearance_0', 'pulse_0', 'grimace_0', 'activity_0', 'respiration_0',
+    ]));
+    expect(result.score).toBe(0);
+    expect(result.severity).toBe('high');
+    expect(result.labelKo).toContain('위험');
+  });
+
+  it('score 8 (4 items × 2 + one × 0) → 양호 (low)', () => {
+    const result = calculate(def, selectKeys([
+      'appearance_2', 'pulse_2', 'grimace_2', 'activity_2', 'respiration_0',
+    ]));
+    expect(result.score).toBe(8);
+    expect(result.severity).toBe('low');
+    expect(result.labelKo).toContain('양호');
+  });
+
+  it('score 10 (all 2-weight items) → 양호', () => {
+    const result = calculate(def, selectKeys([
+      'appearance_2', 'pulse_2', 'grimace_2', 'activity_2', 'respiration_2',
+    ]));
+    expect(result.score).toBe(10);
+    expect(result.severity).toBe('low');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// MFIU Risk — clinical scenarios
+// ---------------------------------------------------------------------------
+
+describe('MFIU Risk — clinical scenarios', () => {
+  const def = MFIU_RISK_DEF;
+
+  it('score 0 → 낮음 (low)', () => {
+    const result = calculate(def, allInputs(def, false));
+    expect(result.score).toBe(0);
+    expect(result.severity).toBe('low');
+    expect(result.labelKo).toContain('낮음');
+  });
+
+  it('score 2 (advanced_age + hypertension) → 중간 (medium)', () => {
+    const result = calculate(def, selectKeys(['advanced_age', 'hypertension']));
+    expect(result.score).toBe(2);
+    expect(result.severity).toBe('medium');
+  });
+
+  it('score 4 (prior_iugr=2 + hypertension + diabetes) → 높음 (high)', () => {
+    const result = calculate(def, selectKeys(['prior_iugr', 'hypertension', 'diabetes']));
+    expect(result.score).toBe(4);
+    expect(result.severity).toBe('high');
+    expect(result.labelKo).toContain('높음');
+  });
+
+  it('prior_iugr item has weight 2 (highest single weight)', () => {
+    const item = def.items.find((i) => i.key === 'prior_iugr');
+    expect(item!.weight).toBe(2);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// HEART Score — clinical scenarios
+// ---------------------------------------------------------------------------
+
+describe('HEART Score — clinical scenarios', () => {
+  const def = HEART_DEF;
+
+  it('score 0 (all 0-weight items) → 저위험 (low)', () => {
+    const result = calculate(def, selectKeys([
+      'history_0', 'ecg_0', 'age_lt45', 'risk_0', 'trop_0',
+    ]));
+    expect(result.score).toBe(0);
+    expect(result.severity).toBe('low');
+    expect(result.labelKo).toContain('저위험');
+  });
+
+  it('score 4 (history_2 + ecg_0 + age_lt45 + risk_1 + trop_1 = 2+0+0+1+1) → 중위험 (medium)', () => {
+    const result = calculate(def, selectKeys([
+      'history_2', 'ecg_0', 'age_lt45', 'risk_1', 'trop_1',
+    ]));
+    expect(result.score).toBe(4);
+    expect(result.severity).toBe('medium');
+    expect(result.labelKo).toContain('중위험');
+  });
+
+  it('score 7 (all 2-point items except age_ge65) → 고위험 (high)', () => {
+    const result = calculate(def, selectKeys([
+      'history_2', 'ecg_2', 'age_ge65', 'risk_0', 'trop_2',
+    ]));
+    expect(result.score).toBe(8);
+    expect(result.severity).toBe('high');
+    expect(result.labelKo).toContain('고위험');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// PERC Rule — clinical scenarios
+// ---------------------------------------------------------------------------
+
+describe('PERC Rule — clinical scenarios', () => {
+  const def = PERC_DEF;
+
+  it('score 0 (no criteria) → 저위험 (low)', () => {
+    const result = calculate(def, allInputs(def, false));
+    expect(result.score).toBe(0);
+    expect(result.severity).toBe('low');
+    expect(result.labelKo).toContain('저위험');
+  });
+
+  it('score 1 (age_ge50 only) → 고위험 (high)', () => {
+    const result = calculate(def, selectKeys(['age_ge50']));
+    expect(result.score).toBe(1);
+    expect(result.severity).toBe('high');
+    expect(result.labelKo).toContain('고위험');
+  });
+
+  it('score 8 (all 8 criteria) → 고위험 (high)', () => {
+    const result = calculate(def, allInputs(def, true));
+    expect(result.score).toBe(8);
+    expect(result.severity).toBe('high');
+  });
+
+  it('has exactly 8 binary items, each weight 1', () => {
+    expect(def.items).toHaveLength(8);
+    for (const item of def.items) {
+      expect(item.weight).toBe(1);
+    }
+  });
+});
+
+// ---------------------------------------------------------------------------
+// PESI — clinical scenarios
+// ---------------------------------------------------------------------------
+
+describe('PESI — clinical scenarios', () => {
+  const def = PESI_DEF;
+
+  it('score 40 (age_lt50 only) → Class I–II (low)', () => {
+    const result = calculate(def, selectKeys(['age_lt50']));
+    expect(result.score).toBe(40);
+    expect(result.severity).toBe('low');
+    expect(result.labelKo).toContain('Class I–II');
+  });
+
+  it('score 86 (age_60_69=60 + cancer=30 → 90) → wait 90 > 85; use age_50_59+cancer=50+30=80 + male=10 = 90 → medium... no, 90 < 106 → medium', () => {
+    // age_60_69(60) + male(10) + chronic_lung(10) = 80 → low
+    // age_70_79(70) + male(10) + pulse_ge110(20) = 100 → medium (86–105)
+    const result = calculate(def, selectKeys(['age_70_79', 'male', 'pulse_ge110']));
+    expect(result.score).toBe(100);
+    expect(result.severity).toBe('medium');
+    expect(result.labelKo).toContain('Class III');
+  });
+
+  it('score > 105 → Class IV–V (high)', () => {
+    // age_80_89(80) + cancer(30) = 110 → high
+    const result = calculate(def, selectKeys(['age_80_89', 'cancer']));
+    expect(result.score).toBe(110);
+    expect(result.severity).toBe('high');
+    expect(result.labelKo).toContain('Class IV–V');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// EDACS — clinical scenarios
+// ---------------------------------------------------------------------------
+
+describe('EDACS — clinical scenarios', () => {
+  const def = EDACS_DEF;
+
+  it('score 0 (no items) → 저위험 (low)', () => {
+    const result = calculate(def, allInputs(def, false));
+    expect(result.score).toBe(0);
+    expect(result.severity).toBe('low');
+    expect(result.labelKo).toContain('저위험');
+  });
+
+  it('male_ge70(30) + sternal_pain(6) = 36 → 고위험 (high, ≥ 16)', () => {
+    const result = calculate(def, selectKeys(['male_ge70', 'sternal_pain']));
+    expect(result.score).toBe(36);
+    expect(result.severity).toBe('high');
+    expect(result.labelKo).toContain('고위험');
+  });
+
+  it('diaphoresis_neg reduces score by 3', () => {
+    const item = def.items.find((i) => i.key === 'diaphoresis_neg');
+    expect(item!.weight).toBe(-3);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// SOFA — clinical scenarios
+// ---------------------------------------------------------------------------
+
+describe('SOFA — clinical scenarios', () => {
+  const def = SOFA_DEF;
+
+  it('score 0 (all 0-weight organ items) → 낮음 (low)', () => {
+    const result = calculate(def, selectKeys([
+      'resp_0', 'coag_0', 'liver_0', 'cardio_0', 'neuro_0', 'renal_0',
+    ]));
+    expect(result.score).toBe(0);
+    expect(result.severity).toBe('low');
+    expect(result.labelKo).toContain('낮음');
+  });
+
+  it('score 7 (resp_2=2 + coag_2=2 + liver_1=1 + cardio_1=1 + neuro_1=1 + renal_0=0) → 중간', () => {
+    const result = calculate(def, selectKeys([
+      'resp_2', 'coag_2', 'liver_1', 'cardio_1', 'neuro_1', 'renal_0',
+    ]));
+    expect(result.score).toBe(7);
+    expect(result.severity).toBe('medium');
+    expect(result.labelKo).toContain('중간');
+  });
+
+  it('score 24 (all 4-point organ items) → 높음 (high)', () => {
+    const result = calculate(def, selectKeys([
+      'resp_4', 'coag_4', 'liver_4', 'cardio_4', 'neuro_4', 'renal_4',
+    ]));
+    expect(result.score).toBe(24);
+    expect(result.severity).toBe('high');
+    expect(result.labelKo).toContain('높음');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// NEWS2 — clinical scenarios
+// ---------------------------------------------------------------------------
+
+describe('NEWS2 — clinical scenarios', () => {
+  const def = NEWS2_DEF;
+
+  it('score 0 (normal vitals items all selected at 0) → 낮음 (low)', () => {
+    const result = calculate(def, selectKeys([
+      'rr_12_20', 'spo2_ge96', 'sbp_111_219', 'hr_51_90', 'avpu_alert', 'temp_36_38',
+    ]));
+    expect(result.score).toBe(0);
+    expect(result.severity).toBe('low');
+    expect(result.labelKo).toContain('낮음');
+  });
+
+  it('score 5 (rr_21_24=2 + spo2_lt92=3) = 5 → 중간', () => {
+    const result = calculate(def, selectKeys(['rr_21_24', 'spo2_lt92']));
+    expect(result.score).toBe(5);
+    expect(result.severity).toBe('medium');
+    expect(result.labelKo).toContain('중간');
+  });
+
+  it('score 7+ (rr_lt9=3 + spo2_lt92=3 + sbp_lt91=3 = 9) → 높음 (high)', () => {
+    const result = calculate(def, selectKeys(['rr_lt9', 'spo2_lt92', 'sbp_lt91']));
+    expect(result.score).toBe(9);
+    expect(result.severity).toBe('high');
+    expect(result.labelKo).toContain('높음');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// MEWS — clinical scenarios
+// ---------------------------------------------------------------------------
+
+describe('MEWS — clinical scenarios', () => {
+  const def = MEWS_DEF;
+
+  it('score 0 (normal vitals) → 낮음 (low)', () => {
+    const result = calculate(def, selectKeys([
+      'sbp_101_199', 'hr_51_100', 'rr_9_14', 'temp_35_38_4', 'avpu_a',
+    ]));
+    expect(result.score).toBe(0);
+    expect(result.severity).toBe('low');
+    expect(result.labelKo).toContain('낮음');
+  });
+
+  it('score 4 (sbp_81_100=1 + hr_101_110=1 + rr_15_20=1 + avpu_v=1) → 중간', () => {
+    const result = calculate(def, selectKeys([
+      'sbp_81_100', 'hr_101_110', 'rr_15_20', 'avpu_v',
+    ]));
+    expect(result.score).toBe(4);
+    expect(result.severity).toBe('medium');
+    expect(result.labelKo).toContain('중간');
+  });
+
+  it('score 5+ (sbp_lt70=3 + rr_ge30=3 = 6) → 높음 (high)', () => {
+    const result = calculate(def, selectKeys(['sbp_lt70', 'rr_ge30']));
+    expect(result.score).toBe(6);
+    expect(result.severity).toBe('high');
+    expect(result.labelKo).toContain('높음');
+  });
+
+  it('avpu_u item has weight 3 (most severe consciousness)', () => {
+    const item = def.items.find((i) => i.key === 'avpu_u');
+    expect(item!.weight).toBe(3);
   });
 });

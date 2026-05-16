@@ -1,10 +1,13 @@
 import { Link, Stack, useRouter } from 'expo-router';
 import {
   Activity,
+  Baby,
   ChevronLeft,
   ChevronRight,
   Clock,
+  Droplets,
   HeartPulse,
+  ShieldAlert,
   Stethoscope,
   Wind,
 } from 'lucide-react-native';
@@ -55,6 +58,9 @@ const CATEGORY_ICON: Record<string, React.ComponentType<{ size?: number; color?:
   심혈관: HeartPulse,
   '호흡·중환자': Wind,
   신경: Activity,
+  간: Droplets,
+  외상: ShieldAlert,
+  임신: Baby,
 };
 
 // DS color variants per specialty — maps category label → QuickActionVariant colors
@@ -72,6 +78,8 @@ const CATEGORY_VARIANT: Record<string, QuickActionVariant> = {
   '호흡·중환자': 'rose',
   신경: 'sky',
   간: 'amber',
+  외상: 'violet',
+  임신: 'emerald',
   신장: 'sky',
   DVT: 'violet',
   PE: 'violet',

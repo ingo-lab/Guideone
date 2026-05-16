@@ -776,3 +776,89 @@ R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Res
 - **Common friction patterns**: dark/font/lang 토글이 카드 본문 변경 X (한국 학회 원문 보존), 약관 last_updated 신뢰성, search 20건 cap 부족.
 - **Common risk patterns**: footer 잘림 (캡처 시), 환자 앞 화면 dark/lang 우연 노출, search history 노이즈.
 
+---
+
+## Round 176 Batch — Score calculators (F030 + F031) × 5 personas
+
+> 30 점수 list (F030) + 개별 점수 계산기 (F031) — 임상 핵심. F250 SaMD enforced (tier label only, no action verbs). 30 scores across 6 categories: 심혈관 (10) / 호흡·중환자 (6) / 신경 (2) / 외상 (5) / 임신 (3) / 간 (4).
+
+---
+
+## Feature: F030 — 점수 계산기 list (30개)
+
+> Category 별 grouping + 1-탭 진입. ScoreDef registry 가 single source. CATEGORY_ICON / CATEGORY_VARIANT 가 NativeWind 색상 + lucide icon 매핑.
+
+### `r1-er-001` — 응급의학과 R1 외상 활동 (고ㅇㅇ)
+- **(a) When**: 다발성 외상 환자 도착 즉시 — 외상 카테고리 1-탭 진입해서 ISS / RTS / GAP 빠른 lookup.
+- **(b) Replaces**: ATLS 한국형 매뉴얼 색인 + 외상센터 분과장 카톡 + 다른 trauma app (영문).
+- **(c) Friction**: 30 score → 6 category — 외상 활동 중 손가락 dirty 상태에서 category icon 만으로 즉시 식별 필요. 한글 라벨도 큼.
+- **(d) Risk**: 외상 score 가 너무 많아서 (5개) 어떤 걸 먼저 쓸지 헷갈림 — 활동 흐름 깨짐. 분류 가이드 부재.
+
+### `r2-im-002` — 내과 R2 호흡기 (최ㅇㅎ)
+- **(a) When**: 폐렴 입원 결정 시 CURB-65 + qSOFA + PESI 비교 — 호흡·중환자 카테고리 6개 score 한 화면.
+- **(b) Replaces**: 의국 게시판 score 표 + UpToDate score calculator (한국 IP 차단).
+- **(c) Friction**: 6 score 동시 봐야 하는데 list 가 한 줄씩 → scroll 부담. tablet/web 에선 grid 면 좋음.
+- **(d) Risk**: 같은 환자 6 score 입력 = 시간 소요 큼. 다중 score 한꺼번에 입력 못하는 UX = R2 외래/회진 압박 시간 손실.
+
+### `att-im-001` — 내과 교수 심장 펠로우 (최ㅇㅇ)
+- **(a) When**: AF 외래 환자 → CHA₂DS₂-VASc + HAS-BLED 동시 평가. 두 score 화면 토글.
+- **(b) Replaces**: AHA score 카드 종이 + 외래 EMR plugin (병원별 다름).
+- **(c) Friction**: 두 score 화면 사이 이동 시 입력 값 안 유지 → 환자 정보 다시 입력. 시간 낭비.
+- **(d) Risk**: bookmark / favorite 없으면 매번 list 에서 검색. 교수님 자주 쓰는 4-5 score "최근 사용" 자동 정렬 부재.
+
+### `intern-001` — ER 인턴 (최ㅇㅇ)
+- **(a) When**: 첫 야간 ER shift — 어떤 score 가 어떤 상황에 쓰는지 모름. List 화면을 학습 시작점으로 활용.
+- **(b) Replaces**: 의국 인턴 교과서 부록 + 카톡 그룹 "이건 뭐예요" 질문.
+- **(c) Friction**: 30 score 의 이름만 봐서 의미 모름. 1-line description 이 list 항목에 필요 (현재는 nameKo + nameEn 만).
+- **(d) Risk**: 인턴이 score 의미 모른 채 random tap → 환자에게 부적절한 score 시도. 학습 부담 가중.
+
+### `stu-002` — 본과 4학년 KMLE prep (이ㅁㅅ)
+- **(a) When**: KMLE 임상 score 30개 외울 때 list 자체가 study aid. 카테고리별 grouping 이 야마 정리와 일치.
+- **(b) Replaces**: KMLE 강의 score 챕터 + 야마 노트 score 표.
+- **(c) Friction**: 30개 score 전부 외워야 → list 가 너무 길어 학습 압박. "필수 11개 vs 추가 19개" 우선순위 미분리.
+- **(d) Risk**: KMLE 시험장 직전 list 보고 외운 score 가 실제 시험에 안 나오는 비율 큼. 시간 ROI 낮음.
+
+---
+
+## Feature: F031 — 점수 계산 + 해석
+
+> 각 항목 입력 (radio/checkbox/number) → 즉시 총점 갱신 + tier 해석 + 관련 가이드라인 link + DisclaimerFooter.
+
+### `intern-001` — ER 인턴 새벽 STEMI 의증 (최ㅇㅇ)
+- **(a) When**: 새벽 3시 흉통 환자 입실 — TIMI Risk STEMI + GRACE 입력하면서 attending 콜 준비.
+- **(b) Replaces**: 분과 R1 콜 + 의국 score 표 종이 (낡음).
+- **(c) Friction**: GRACE 26 input — 새벽 졸린 인턴이 다 채우면 1-2분 소요. 일부 항목 (Killip class) 은 별도 score 라 cross-ref 필요.
+- **(d) Risk**: GRACE 입력 중 한 항목 누락 → 결과가 underestimate. tier 가 medium 보다 low 로 나와서 attending 콜 늦어짐 → D2B 지연.
+
+### `r1-er-001` — 응급 R1 (고ㅇㅇ)
+- **(a) When**: 외상 환자 도착 → RTS / GAP 입력 동시. 시간 압박 큼.
+- **(b) Replaces**: 종이 trauma flowchart.
+- **(c) Friction**: RTS GCS-range + SBP-range + RR-range 셋 다 입력해야 — 활동 중 손에 묻은 혈액으로 화면 터치 부정확.
+- **(d) Risk**: 외상 활동 중 한 입력 실수 → tier 가 high 로 나와서 mass transfusion protocol activation. 잘못된 protocol 시작은 비용 + 리스크 둘 다 큼.
+
+### `r2-im-002` — 내과 R2 폐렴 입원 결정 (최ㅇㅎ)
+- **(a) When**: 외래 폐렴 → CURB-65 입력 후 admission 결정. PESI 도 같이 확인.
+- **(b) Replaces**: UpToDate CURB-65 calculator + 외래 EMR plugin.
+- **(c) Friction**: tier 해석 영역에서 "낮음/중간/높음" + probability% 만 보임 — admission decision 의 actionable text 부재 (F250 by design). 매번 references 클릭해서 학회 PDF 봐야.
+- **(d) Risk**: tier 결과 "낮음" 인데 외래 환자가 사회적 사정 (혼자 거주, 만성질환) 있으면 admission 정당화 어려움. 다른 score (HEART, PESI) cross-ref 필수.
+
+### `att-fm-001` — 가정의학과 개원의 (신ㅎㅁ)
+- **(a) When**: 외래 환자 본인 앞에서 score 입력 — Bishop score 분만 induction 준비 (1차 의료 임신 case).
+- **(b) Replaces**: 산부인과 referral 직접 + KSGOG 가이드.
+- **(c) Friction**: 환자 앞 input — labelKo 길어서 환자가 옆에서 "내 정보 다 입력하네" 불안. detailKo 가 환자에게 어렵.
+- **(d) Risk**: 개원의 가 Bishop score 결과 보고 induction 결정 → 환자 본인 앞에서 score 보여주면 "이 점수 보고 결정한다고?" 신뢰 떨어짐.
+
+### `stu-002` — 본과 4학년 KMLE prep (이ㅁㅅ)
+- **(a) When**: KMLE 직전 11개 score 한 번 다 풀어보기 — 모든 항목 체크 / 모두 체크 안 함 2 케이스.
+- **(b) Replaces**: 종이 야마 score 표 손으로 더하기 + 학원 모의고사 풀이.
+- **(c) Friction**: 즉시 총점 갱신 = 학습용 instant feedback 좋음. 그러나 tier 해석이 KMLE 정답과 다른 경우 (학회 cutoff vs KMLE 답안 차이) 학생 혼란.
+- **(d) Risk**: KMLE 시험에 나오는 score interpretation 이 학회 update 와 달라서 — 시험장에서 앱 답 vs 시험 답 불일치 → 1-2점 실점.
+
+---
+
+### Coverage summary (R176 batch)
+- **5/8 카테고리** (실습생 / 인턴 / R1 / R2 / 교수님) — 외래·외상·응급·내과 분과 핵심 커버.
+- **2 features × 5 personas = 10 mini-assessments**.
+- **Common friction**: 30 score list 너무 길어서 즉시 식별 어려움, 다중 score 입력 시 환자 정보 cross-ref 필요, F250 enforced 라 actionable text 부재 (by design).
+- **Common risk**: 입력 실수 / 누락 → tier 잘못 매핑 → 잘못된 protocol 시작. References 클릭 필수 (학회 가이드 PDF).
+
