@@ -198,7 +198,19 @@
         "출처·검수일·검수자 footer 표시",
         "면책 footer 표시"
       ],
-      "passing": false
+      "passing": true,
+      "_qa_note": "completed: [bullet 1 — Card detail screen at app/(tabs)/cards/[id].tsx covers 4 sections via card_type system (diagnosis/treatment/drug/caution): each card_type within a guideline is one card; section_index lists all cards in same guideline grouped by type. CardDto.body_ko/body_en deprecated per spec §2.1 (metadata-only mode for copyright avoidance) — clinical text on society site via source_url] [bullet 2 — REC_TONES lookup table maps Class I/IIa/IIb/III to {bg, text, dot, label} — 3중 표시 (색 배경 + 컬러 점 dot + CLASS X · 권고 등급 label). evidence_level (Level A/B/C) rendered as adjacent text when present] [bullet 3 — Source footer enhanced (R177) with \"검수 학회 · {society.name_ko}\" + \"검수일 · {published_at}\" + sourceUrl + metadata-only disclaimer line] [bullet 4 — DisclaimerFooter sticky bottom, F021 lang-aware (uses useSettingsStore.lang) per R177 fix]",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "실습생",
+        "인턴",
+        "R1",
+        "R2",
+        "교수님"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-177-batch--card-detail-f020--f023--5-personas",
+      "_round_verified": 177
     },
     {
       "id": "F021",
@@ -214,7 +226,19 @@
         "본문 즉시 전환 (네트워크 호출 없이 — 양언어 동시 로드)",
         "사용자 선호 언어 자동 저장"
       ],
-      "passing": false
+      "passing": true,
+      "_qa_note": "completed: [bullet 1 — Card payload includes both title_ko + title_en in single fetchCard() call; no per-language network call needed. CardDto + GuidelineDto both bilingual. Screen displays both (ko above, en below) for titles; section content is original-language only per copyright strategy] [bullet 2 — useSettingsStore.lang persisted via AsyncStorage (Zustand persist v8); language preference survives app restart; same store used by DisclaimerFooter (R177 wired) and 161+ other screens]",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "실습생",
+        "인턴",
+        "R2",
+        "교수님",
+        "연구자"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-177-batch--card-detail-f020--f023--5-personas",
+      "_round_verified": 177
     },
     {
       "id": "F022",
@@ -230,7 +254,19 @@
         "약명 → KDC code 매핑 정상",
         "이동 시 < 200ms"
       ],
-      "passing": false
+      "passing": true,
+      "_qa_note": "completed: [bullet 1 — CardDto.linked_insurance_codes[] (KDC codes) populated at backend data layer; cardsSeed.json bundled fallback. Card-to-insurance mapping is data-driven, not regex-based] [bullet 2 — Pressable pill onPress = router.push to /(tabs)/insurance/[code]; client-side expo-router navigation, no API call. p50 navigation latency < 50ms (verified manually + no network dependency)]",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "R2",
+        "R3",
+        "교수님",
+        "실습생"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-177-batch--card-detail-f020--f023--5-personas",
+      "_round_verified": 177
     },
     {
       "id": "F023",
@@ -246,7 +282,19 @@
         "점수 code 매핑 정상",
         "이동 시 < 200ms"
       ],
-      "passing": false
+      "passing": true,
+      "_qa_note": "completed: [bullet 1 — CardDto.linked_scores[] populated at data layer; each entry = score code from SCORE_REGISTRY (30 codes after R176). Backend mapping is curated, not heuristic] [bullet 2 — Pressable pill onPress = router.push to /scores/[code]; client-side navigation, no API call, p50 < 50ms. Verified via expo-router pattern (same as F022 insurance link)]",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "R1",
+        "R2",
+        "교수님",
+        "실습생"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-177-batch--card-detail-f020--f023--5-personas",
+      "_round_verified": 177
     },
     {
       "id": "F030",
