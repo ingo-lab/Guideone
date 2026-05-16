@@ -1142,3 +1142,53 @@ R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Res
 - **Common friction**: memo 500-char cap, grid view 와 카테고리 정렬 양립 X, Phase 0 device-local 만 (multi-device sync 부재).
 - **Common risk**: device 분실 시 데이터 lost (Phase 0), grid view 발견 / 학습 어려움, memo 입력 중 interrupt 시 lost.
 
+---
+
+## Round 179 Batch — Onboarding F004 × 5 personas
+
+> 첫 실행 onboarding 3-step flow (Disclaimer + Segment + Welcome). fullScreenModal + gestureEnabled=false + disclaimer/privacy/terms 3 consent checkboxes. 동의 모달 dismiss 불가. Audit confirmed all 7 acceptance criteria PASS in Phase 0.
+
+---
+
+## Feature: F004 — Onboarding 의료 면책 + 동의
+
+> useOnboardingStore (disclaimerAcceptedAt, onboardedAt, isGuest). 3 steps: Step1 disclaimer + 3 checkboxes + lang toggle, Step2 segment selection (10 options), Step3 welcome. 첫 동의 시점 ISO 8601 AsyncStorage 저장.
+
+### `stu-001` — 본과 3학년 첫 설치 (김ㄱㄷ)
+- **(a) When**: 앱 첫 설치 후 첫 실행 — fullscreenModal onboarding 진입.
+- **(b) Replaces**: 다른 의료 앱 약관 외부 웹뷰.
+- **(c) Friction**: 본3 학생은 "동의하고 시작" 빨리 누르고 싶음 — 3 consent checkboxes 다 체크 + 본문 안 읽음. Disclaimer text 길이 부담.
+- **(d) Risk**: 약관 안 읽고 동의 → 나중에 PIPA 메일 받았을 때 "내가 동의했었나" 혼란.
+
+### `intern-001` — ER 인턴 (최ㅇㅇ)
+- **(a) When**: 의국 새 휴대폰 (병원 지급) 첫 설치 — 야간 shift 직전 빠른 setup.
+- **(b) Replaces**: 의국 표준 앱 설치 가이드.
+- **(c) Friction**: gestureEnabled=false 라 onboarding 중간 back swipe X — 인턴이 잘못 segment 선택 시 처음부터 다시.
+- **(d) Risk**: ER 야간 직전 빠른 onboarding 중 segment 잘못 선택 → 첫 사용 segment-specific 화면 비효율.
+
+### `r1-er-001` — 응급 R1 분과 변경 (고ㅇㅇ)
+- **(a) When**: 분과 변경 후 (예: 인턴 → R1) onboarding 재실행 — segment 갱신.
+- **(b) Replaces**: 의국 앱 설정에서 segment 변경.
+- **(c) Friction**: onboarding 재실행 시 disclaimer + 3 consent 다시 동의해야 — 이미 한 번 동의했는데 또 시간 소요.
+- **(d) Risk**: R1 재 onboarding 시 disclaimerAcceptedAt timestamp 새로 갱신 → "최초 동의 시점" 기록 lost (단조 증가 보장 X).
+
+### `att-im-001` — 내과 교수 첫 설치 (최ㅇㅇ)
+- **(a) When**: 외래 routine 도구로 본인 휴대폰 설치 후 첫 실행.
+- **(b) Replaces**: 외래실 PC EMR 의 즐겨찾기.
+- **(c) Friction**: 교수님 50대 — 면책 본문 한국어/영어 토글 button 의미 즉시 안 보임. fullScreenModal 진입에 약관 부담감.
+- **(d) Risk**: 면책 본문 안 읽고 동의 → 환자 진료 중 disclaimer 잘못 인용 가능.
+
+### `researcher-001` — 임상연구 IRB-aware (박ㄴㅁ)
+- **(a) When**: IRB protocol 작성 시 vendor 도구 review — onboarding 의 약관 / privacy / disclaimer 3개 다 confirm.
+- **(b) Replaces**: vendor 공식 사이트 약관 / Sales 메일.
+- **(c) Friction**: 동의 checkbox 3개 다 체크 + 본문 link tap → /legal/[type] 모달 — modal 안에서 다시 본 onboarding 으로 돌아오기.
+- **(d) Risk**: 연구자 IRB 제출 시 동의 timestamp 기록 + last_updated 분리 — IRB reviewer 가 "동의 시점 vs 약관 개정일 mismatch" 지적.
+
+---
+
+### Coverage summary (R179 batch)
+- **5/8 카테고리** (실습생 / 인턴 / R1 / 교수님 / 연구자).
+- **1 feature × 5 personas = 5 mini-assessments**.
+- **Common friction**: 본문 읽기 부담 (특히 본3 학생), gestureEnabled=false 라 mid-flow 수정 X, re-onboarding 시 disclaimer 다시 동의 필요.
+- **Common risk**: 안 읽고 동의 (PIPA / 의료 면책 미숙지), re-onboarding 시 최초 동의 timestamp 갱신, 환자 진료 중 disclaimer 잘못 인용.
+

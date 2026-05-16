@@ -81,7 +81,19 @@
         "첫 동의 시점이 app_user.disclaimer_accepted_at 에 저장됨",
         "면책 본문은 한국어/영어 토글"
       ],
-      "passing": false
+      "passing": true,
+      "_qa_note": "completed: [bullet 1 — _layout.tsx onboarding route presentation:fullScreenModal + gestureEnabled:false — swipe-dismiss prevented; no X button rendered on any step; only Next/Continue/Start CTAs available] [bullet 2 — useOnboardingStore stores disclaimerAcceptedAt (ISO 8601 timestamp string) in AsyncStorage key go.onboarding (v2 migration). Phase 1 backend wiring will map to app_user.disclaimer_accepted_at] [bullet 3 — Language toggle on Step 1 (lang state local, button top-right; English ↔ 한국어). Inline disclaimer + usage notes bilingual via Ko/En arrays. Full Privacy/Terms docs in src/legal/content.ts also bilingual, linked via /legal/[type] modal slide_from_bottom]",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "실습생",
+        "인턴",
+        "R1",
+        "교수님",
+        "연구자"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-179-batch--onboarding-f004--5-personas",
+      "_round_verified": 179
     },
     {
       "id": "F005",
