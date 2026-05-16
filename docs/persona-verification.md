@@ -862,3 +862,161 @@ R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Res
 - **Common friction**: 30 score list 너무 길어서 즉시 식별 어려움, 다중 score 입력 시 환자 정보 cross-ref 필요, F250 enforced 라 actionable text 부재 (by design).
 - **Common risk**: 입력 실수 / 누락 → tier 잘못 매핑 → 잘못된 protocol 시작. References 클릭 필수 (학회 가이드 PDF).
 
+---
+
+## Round 177 Batch — Card detail (F020 + F021 + F022 + F023) × 5 personas
+
+> 가이드라인 카드 상세 화면 4 features. 메타데이터 + 권고 등급 badge + 학회 deep link (저작권 회피). 본문 0 byte 저장 원칙 유지.
+
+---
+
+## Feature: F020 — 가이드라인 카드 detail (진단·치료·약·주의사항·면책)
+
+> CardDto + GuidelineDto 메타데이터 표시. card_type 별 grouping (diagnosis/treatment/drug/score/caution). REC_TONES badge + 출처 footer (검수 학회/검수일/source_url) + DisclaimerFooter.
+
+### `intern-001` — ER 인턴 STEMI 차팅 (최ㅇㅇ)
+- **(a) When**: 새벽 STEMI 환자 management plan 차팅 직전, 표준 권고 등급 confirm 위해 카드 진입.
+- **(b) Replaces**: KSC 가이드 PDF 60 페이지 색인 + 의국 R1 콜 ("Class I 인가요").
+- **(c) Friction**: 본문 본격 내용은 학회 source_url 만 — 카드 안에서 진단 알고리즘 직접 못 봄. external link tap = ER 와이파이 약하면 spinner.
+- **(d) Risk**: 새벽 ER 와이파이 issue 로 학회 사이트 안 열림 → 인턴이 메모리 의존 → 권고 등급만 보고 잘못된 plan.
+
+### `r1-er-001` — 응급 R1 외상 활동 (고ㅇㅇ)
+- **(a) When**: 외상 환자 활동 중 카드 detail tap — 권고 등급 색 (red) 즉시 식별 위해.
+- **(b) Replaces**: 외상 단어카드 종이.
+- **(c) Friction**: REC_TONES 의 Class I red dot = Class III 의 red dot 과 시각 혼동 가능 (둘 다 빨강 계열). 외상 활동 중 misidentification 가능.
+- **(d) Risk**: 외상 활동 중 Class III 를 Class I 로 잘못 봄 → 부적절한 시술 시도 → 환자 위험.
+
+### `r2-im-002` — 내과 R2 외래 follow-up (최ㅇㅎ)
+- **(a) When**: 만성질환 follow-up 외래 환자 — COPD AE 카드 detail 보고 다음 처방 가이드 확인.
+- **(b) Replaces**: KATRD 가이드 PDF + UpToDate (한국 IP 차단).
+- **(c) Friction**: 카드 안에 약명 link 있어도 약물 dose 직접 표시 X — 약명 tap → 보험 카드 이동 → 다시 와서 dose 봐야.
+- **(d) Risk**: 외래 5분 안에 카드 → 보험 → 점수 → 다시 카드 sequence — 환자 앞 시간 낭비. 환자가 "왜 이렇게 오래 봐요" 불만.
+
+### `att-im-001` — 내과 교수 (최ㅇㅇ)
+- **(a) When**: 외래 환자에게 학회 가이드 인용해서 설명 — 카드 source URL 환자에게 직접 보여줌.
+- **(b) Replaces**: KSC 가이드 종이책 환자에게 보여주기.
+- **(c) Friction**: source URL 표시되지만 1줄만 — 환자가 학회 사이트 직접 가서 확인하긴 어려움. QR 코드 부재.
+- **(d) Risk**: 환자 본인 휴대폰으로 URL 입력해서 학회 사이트 직접 확인 → 환자 가이드라인 자가 해석 → 다른 의사와 의견 충돌.
+
+### `stu-002` — 본과 4학년 KMLE prep (이ㅁㅅ)
+- **(a) When**: KMLE 임상 야마 외울 때 카드 detail 의 권고 등급 + evidence level 표 형식으로 외움.
+- **(b) Replaces**: KMLE 강의 야마 노트.
+- **(c) Friction**: 카드 본문 외부 link 만 — 야마 정리 시 외울 핵심 문장 부재. 학생이 source_url 열어서 본문 외우면 학회 PDF = 100 페이지.
+- **(d) Risk**: 학생이 본문 못 보니 권고 등급 + class 만 외움 → 시험에 "왜 그 등급인가" 문제 나오면 답 못 함.
+
+---
+
+## Feature: F021 — 가이드라인 카드 한/영 toggle
+
+> 카드 payload 가 title_ko + title_en 동시 로드 (single fetch). useSettingsStore.lang persist via AsyncStorage.
+
+### `stu-002` — 본과 4학년 (이ㅁㅅ)
+- **(a) When**: KMLE 영어 약명 외울 때 EN toggle — 카드 영어 제목 보고 영문 abbreviation 익힘.
+- **(b) Replaces**: KMLE 영문 기출 PDF + 야마 영문 색인.
+- **(c) Friction**: 카드 안 본문은 한국 학회 원문 (한국어) → EN toggle 해도 진단 알고리즘 본문 안 바뀜. 학습 limitation.
+- **(d) Risk**: EN 토글로 영문 학습 충분하다 오해 → 실제 영문 KMLE 문제에서 한국식 표현 어색.
+
+### `intern-001` — ER 인턴 외국인 환자 (최ㅇㅇ)
+- **(a) When**: 외국인 환자 카드 보여주려고 EN 토글 — 환자에게 영어 권고 등급 + 약명 영문 보임.
+- **(b) Replaces**: 의국 영문 약명 사전 + 영문 가이드 앱 (라이선스 필요).
+- **(c) Friction**: 환자 앞에서 EN 토글 → 환자가 영문 disclaimer 일부 못 읽음. 한/영 동시 노출 모드 부재.
+- **(d) Risk**: 외국인 환자에게 한국 학회 원문 (한국어) 노출 → 환자 신뢰 떨어짐.
+
+### `r2-im-002` — 내과 R2 (최ㅇㅎ)
+- **(a) When**: UpToDate cross-ref 위해 카드 EN 토글 — 영문 약명 cross-check.
+- **(b) Replaces**: UpToDate 직접 검색 (한국 IP 차단으로 wifi 필요).
+- **(c) Friction**: 토글 즉시 반영 좋음. 그러나 가이드라인 본문은 그대로 한국어 → 영문 cross-ref 위해선 source URL 클릭 후 학회 영문 PDF 봐야.
+- **(d) Risk**: 영문 토글 후 잊고 다음 환자 카드 봐도 EN 그대로 → 한국 환자 차팅에 EN 카드 인용 → 어색.
+
+### `att-im-001` — 내과 교수 학회 발표 (최ㅇㅇ)
+- **(a) When**: 영문 학회 발표 자료 만들 때 EN 토글 후 카드 스크린샷.
+- **(b) Replaces**: 영문 의료 앱 별도 라이선스 구매.
+- **(c) Friction**: 영문 스크린샷 시 한국 학회 출처 (society.name_ko) 가 한국어로 나오면 영문 deck 와 어색.
+- **(d) Risk**: 영문 deck 에 한국어 학회명 (e.g. 대한심장학회) 노출 → 해외 청중 confusion.
+
+### `researcher-001` — 임상연구 (박ㄴㅁ)
+- **(a) When**: 영문 paper 작성 시 카드 인용 — EN 토글 후 인용 string capture.
+- **(b) Replaces**: 학회 영문 PDF 직접 인용.
+- **(c) Friction**: 카드 title_en 만 영문, source 정보 (society.name_en 옵션) 가 fallback ko 일 수 있음.
+- **(d) Risk**: paper reviewer 가 "한국어 출처 표기 inconsistency" 지적.
+
+---
+
+## Feature: F022 — 카드 안 약명 → 보험 카드 이동
+
+> CardDto.linked_insurance_codes[] (KDC codes) → router.push to /(tabs)/insurance/[code]. Client-side navigation, no API call.
+
+### `intern-001` — ER 인턴 차팅 (최ㅇㅇ)
+- **(a) When**: STEMI 카드에서 aspirin pill 보고 → KDC 코드 보험 카드 즉시 이동 → 보험 인정 확인.
+- **(b) Replaces**: HIRA 사이트 직접 검색 + 의국 약사 콜.
+- **(c) Friction**: pill 클릭 = 1탭이지만 보험 카드에서 다시 카드로 돌아오기 = back button 1탭. 시퀀스 길어짐.
+- **(d) Risk**: 차팅 중 보험 카드 화면에서 다른 약 검색하다 원래 카드 detail 잊음.
+
+### `r2-im-002` — 내과 R2 외래 (최ㅇㅎ)
+- **(a) When**: 외래 처방 전 약명 KDC 코드 확인 — 1-탭 보험 카드 진입.
+- **(b) Replaces**: 외래 EMR 자체 약사전 (병원별 다름).
+- **(c) Friction**: 약명 pill 표시는 KDC 코드 (숫자) 만 — 약명 한글 보고 싶을 때 다시 보험 카드 진입해야.
+- **(d) Risk**: KDC 코드 만 보고 약 선택 → 코드 mistake (한 자리 차이) → 다른 약 처방.
+
+### `r3-sx-001` — 외과 R3 수술 plan (이ㄴㅁ)
+- **(a) When**: 수술 전 항생제 prophylaxis 카드에서 약명 → 보험 카드 (예방적 항생제 보험 인정 여부).
+- **(b) Replaces**: 외과 protocol 종이 + 의국 약사 콜.
+- **(c) Friction**: 외과 수술 전 시간 짧음 — 보험 카드까지 가서 다시 카드 돌아오기 비효율.
+- **(d) Risk**: 보험 인정 여부 모른 상태로 prophylaxis 처방 → 보험 거부 → 환자 비용 부담.
+
+### `att-im-001` — 내과 교수 외래 (최ㅇㅇ)
+- **(a) When**: 외래 만성질환 환자에게 처방 전 보험 인정 + 약명 confirm.
+- **(b) Replaces**: HIRA 검색 + EMR 약사전.
+- **(c) Friction**: 외래 5분 — 카드 → 보험 카드 → 다시 카드 sequence 가 환자 앞 부정적 인상.
+- **(d) Risk**: 환자 앞에서 약명 + 보험 코드 switching → 환자 신뢰 영향 (의사가 "외워둔 약" vs "찾아보는 약").
+
+### `stu-002` — 본과 4학년 KMLE prep (이ㅁㅅ)
+- **(a) When**: KMLE 약리학 외울 때 카드 → 보험 카드 cross-ref 학습.
+- **(b) Replaces**: 학원 약물 챕터 강의.
+- **(c) Friction**: 학생은 보험 카드 (KDC 코드) 의미 모름 — 임상 외 학습 noise.
+- **(d) Risk**: 학생이 KDC 코드 외우려다 시간 낭비 (KMLE 출제 X).
+
+---
+
+## Feature: F023 — 카드 안 점수명 → 점수 계산기 이동
+
+> CardDto.linked_scores[] → router.push to /scores/[code]. R176 score registry 30개와 연동.
+
+### `intern-001` — ER 인턴 STEMI plan (최ㅇㅇ)
+- **(a) When**: STEMI 카드에서 GRACE pill → 점수 계산기 1-탭 이동 → 환자 점수 입력.
+- **(b) Replaces**: 의국 GRACE 종이 카드 + 분과장 콜.
+- **(c) Friction**: pill 코드 (e.g. "grace") — 학습 안 된 인턴은 코드 의미 모름. nameKo 미표시.
+- **(d) Risk**: 인턴이 cross-ref 위해 자주 사용하면 같은 score 반복 입력 — bookmark / recent 없으면 효율 떨어짐.
+
+### `r1-er-001` — 응급 R1 (고ㅇㅇ)
+- **(a) When**: 외상 카드에서 ISS pill 클릭 → 점수 계산기 진입 → ISS 입력.
+- **(b) Replaces**: 외상 score 표 종이.
+- **(c) Friction**: 외상 카드 안 ISS + RTS + GAP 3개 pill 동시 → 어느 거 먼저? 우선순위 가이드 부재.
+- **(d) Risk**: 외상 활동 중 잘못된 score 선택 → trauma triage 잘못.
+
+### `r2-im-002` — 내과 R2 외래 (최ㅇㅎ)
+- **(a) When**: 폐렴 카드에서 CURB-65 + PESI 점수 cross-ref — 외래 admission 결정.
+- **(b) Replaces**: 의국 score 표.
+- **(c) Friction**: 2개 score pill 동시 → 환자 정보 양쪽에 다시 입력 필요. 자동 share 없음.
+- **(d) Risk**: 두 score 입력 시간 합산 = 외래 5분 압박.
+
+### `att-im-001` — 내과 교수 (최ㅇㅇ)
+- **(a) When**: AF 외래 환자 카드에서 CHA₂DS₂-VASc + HAS-BLED pill cross-ref.
+- **(b) Replaces**: AHA score 카드 종이.
+- **(c) Friction**: 교수님이 자주 쓰는 4-5 score 가 매번 다른 카드에서 등장 → bookmark / favorite UX 부재.
+- **(d) Risk**: 환자 진료 흐름 끊김 — pill 탭 후 score 화면 입력 후 다시 돌아오기.
+
+### `stu-002` — 본과 4학년 KMLE prep (이ㅁㅅ)
+- **(a) When**: 카드 학습 중 score pill 보고 → score 계산기 진입 → score 학습.
+- **(b) Replaces**: 학원 score 챕터 강의.
+- **(c) Friction**: pill 코드 (e.g. "chads-vasc") — 카드 안에서 score nameKo (CHA₂DS₂-VASc) 보임. 학생에게 충분.
+- **(d) Risk**: score 30개 중 일부 만 카드에 link → 학생 학습 범위 한정.
+
+---
+
+### Coverage summary (R177 batch)
+- **6/8 카테고리** (실습생 / 인턴 / R1 / R2 / R3 / 교수님 / 연구자) — outpatient · trauma · ER · IM · 학회 발표 / 연구 커버.
+- **4 features × 5 personas = 20 mini-assessments**.
+- **Common friction**: 본문 학회 deep link (저작권 by design) → wifi 의존, 약명/점수 pill 의 KDC/code 만 표시 (학생 학습 어려움), 환자 앞 시간 압박.
+- **Common risk**: 권고 등급 색 시각 혼동 (Class I/III 둘 다 red 계열), 카드 → 보험/점수 sequence 흐름 끊김, source URL 만으로 본문 학습 불충분.
+
