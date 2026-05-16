@@ -1,5 +1,5 @@
 /**
- * F340 — Bookmarks Store (v2)
+ * F340 — Bookmarks Store (v3)
  *
  * Supports multi-type bookmarks: card | score | calc | insurance | guideline | note
  *
@@ -16,10 +16,13 @@
  *   - top20()                 → top 20 by accessCount in last 7 days
  *   - getByType(type)         → filter by target_type
  *   - search(query)           → in-memory fuzzy filter on titleSnapshot + targetId
+ *   - setMemo(id, memo)       → set / clear the freeform memo field (max 500 chars)
  *
  * Persistence: AsyncStorage via zustand/middleware persist (device-local, no login required).
  * Drizzle write (bookmark_v2 table) happens lazily when DB is available; the in-memory
  * Zustand state is always the source of truth for the UI.
+ *
+ * v2 → v3: added optional `memo` field to BookmarkV2Entry. Existing entries get memo: undefined.
  */
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -51,6 +54,12 @@ export interface BookmarkV2Entry {
   createdAt: number; // unix ms
   lastAccessedAt: number; // unix ms
   accessCount: number;
+  /**
+   * v3 — Optional freeform memo. Device-local only (Phase 0).
+   * Supabase sync / RLS deferred to Phase 1 backend.
+   * UI enforces max 500 chars.
+   */
+  memo?: string;
 }
 
 /** Legacy shape kept for backward-compat with cards/[id].tsx and bookmarks.tsx */
@@ -90,6 +99,13 @@ interface BookmarksState {
   getByType: (type: BookmarkTargetType) => BookmarkV2Entry[];
   /** In-memory fuzzy filter over titleSnapshot + targetId. p95 < 50ms for 1000 entries. */
   search: (query: string) => BookmarkV2Entry[];
+  /**
+   * Set or clear the freeform memo on a bookmark.
+   * Passing an empty string clears the memo (sets to undefined).
+   * No-op if the id does not exist.
+   * UI enforces max 500 chars before calling this.
+   */
+  setMemo: (id: string, memo: string) => void;
 
   // ---- legacy API (backward compat with cards/[id].tsx + old bookmarks.tsx) ----
   isBookmarked: (cardId: string) => boolean;
@@ -216,6 +232,21 @@ export const useBookmarksStore = create<BookmarksState>()(
           .sort((a, b) => b.createdAt - a.createdAt);
       },
 
+      setMemo: (id, memo) => {
+        const entry = get().entriesById[id];
+        if (!entry) return;
+        const trimmed = memo.trim();
+        set((s) => ({
+          entriesById: {
+            ...s.entriesById,
+            [id]: {
+              ...entry,
+              memo: trimmed.length > 0 ? trimmed : undefined,
+            },
+          },
+        }));
+      },
+
       // ---- legacy API ----
 
       isBookmarked: (cardId) =>
@@ -257,7 +288,19 @@ export const useBookmarksStore = create<BookmarksState>()(
     {
       name: 'go.bookmarks.v2',
       storage: createJSONStorage(() => AsyncStorage),
-      version: 2,
+      version: 3,
+      migrate: (persistedState, fromVersion) => {
+        const s = (persistedState ?? {}) as { entriesById?: Record<string, BookmarkV2Entry> };
+        if (fromVersion < 3) {
+          // v2 → v3: add memo field (undefined) to all existing entries
+          const migratedEntries: Record<string, BookmarkV2Entry> = {};
+          for (const [key, entry] of Object.entries(s.entriesById ?? {})) {
+            migratedEntries[key] = { memo: undefined, ...entry };
+          }
+          return { ...s, entriesById: migratedEntries };
+        }
+        return s;
+      },
     },
   ),
 );

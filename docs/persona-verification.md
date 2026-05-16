@@ -1020,3 +1020,125 @@ R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Res
 - **Common friction**: 본문 학회 deep link (저작권 by design) → wifi 의존, 약명/점수 pill 의 KDC/code 만 표시 (학생 학습 어려움), 환자 앞 시간 압박.
 - **Common risk**: 권고 등급 색 시각 혼동 (Class I/III 둘 다 red 계열), 카드 → 보험/점수 sequence 흐름 끊김, source URL 만으로 본문 학습 불충분.
 
+---
+
+## Round 178 Batch — Bookmarks (F050 + F051 + F340) × 5 personas
+
+> 즐겨찾기 add/remove/memo + 탭 list + 외래 5분 quick-card (1/3 grid + top 20). R178 추가: memo field + grid view toggle + long-press editor.
+
+---
+
+## Feature: F050 — 즐겨찾기 add/remove + 메모
+
+> BookmarkButton (cards/scores/calc/insurance/guidelines/checklist) + toggleV2() optimistic + memo field (R178) + BookmarkMemoEditor long-press. RLS/sync deferred to Phase 1.
+
+### `intern-001` — ER 인턴 차팅 (최ㅇㅇ)
+- **(a) When**: STEMI 카드 detail 우상단 ★ tap → bookmark 추가. 새벽 시간 빠른 access.
+- **(b) Replaces**: 의국 카톡 본인에게 카드 link 보내기.
+- **(c) Friction**: long-press memo editor 진입에 300ms delay — 활동 중 시간 손실.
+- **(d) Risk**: memo 입력 중 다른 환자 콜 받으면 입력 lost (no autosave).
+
+### `r2-im-002` — 내과 R2 외래 (최ㅇㅎ)
+- **(a) When**: 외래 폐렴 환자 카드 bookmark + "이 환자 다음 주 follow-up: GOLD score 재평가" memo.
+- **(b) Replaces**: 외래 EMR memo 또는 종이 카드.
+- **(c) Friction**: memo 500-char cap — R2 환자 상세 정보 다 못 넣음. 짧게 만 가능.
+- **(d) Risk**: 다른 의사와 환자 공유 시 memo 가 보임 (Phase 0 device-local 이지만 의사 본인 폰 잃으면 PHI 노출).
+
+### `r3-sx-001` — 외과 R3 수술 plan (이ㄴㅁ)
+- **(a) When**: 수술 전 protocol 카드 bookmark + "ANE protocol 2026 변경점" memo.
+- **(b) Replaces**: 의국 게시판 memo.
+- **(c) Friction**: bookmark 추가 시 haptic + 80ms 애니메이션 — 외과 활동 중 손에 묻은 혈액으로 long-press 어색.
+- **(d) Risk**: memo 가 prepoperatice protocol 인용 → 다른 환자에게 그대로 적용 위험.
+
+### `r1-er-001` — 응급 R1 (고ㅇㅇ)
+- **(a) When**: 외상 score 화면 ★ bookmark — 활동 종료 후 case review.
+- **(b) Replaces**: 종이 case log.
+- **(c) Friction**: F050 memo 는 free text — case ID 같은 structured field 없음.
+- **(d) Risk**: 활동 후 memo 작성하다 시간 부족 → 다음 환자 진입 시 memo 미입력 → bookmark 만 남고 context 잃음.
+
+### `att-im-001` — 내과 교수 (최ㅇㅇ)
+- **(a) When**: 교수님 favorite 4-5 score / 카드 bookmark 으로 1-탭 access.
+- **(b) Replaces**: EMR 의 즐겨찾기 (병원별 다름).
+- **(c) Friction**: Phase 0 = device-local — 외래실 PC 와 휴대폰 sync X. Phase 1 백엔드 도착 전까지 multi-device 불편.
+- **(d) Risk**: 휴대폰 분실 시 즐겨찾기 + memo 전부 lost (no backup).
+
+---
+
+## Feature: F051 — Bookmarks 탭 list
+
+> app/bookmarks.tsx. FlatList virtualized + 4 sort (최근/알파벳/카테고리/빈도) + inline search. p95 search < 50ms verified.
+
+### `intern-001` — ER 인턴 (최ㅇㅇ)
+- **(a) When**: 야간 ER shift 사이 의국 침대 — bookmark 리스트 review.
+- **(b) Replaces**: 카톡 본인 메모.
+- **(c) Friction**: 최근 정렬 default — 빈도 정렬 (top20) 모드 모르면 학습 안 됨.
+- **(d) Risk**: 100+ bookmark 누적 시 list 가 너무 길어 검색 dependency 증가.
+
+### `r2-im-002` — 내과 R2 (최ㅇㅎ)
+- **(a) When**: 외래 5분 환자 사이 빠른 lookup — bookmark 검색.
+- **(b) Replaces**: 외래 EMR 검색.
+- **(c) Friction**: 검색 substring 만 — 부분 동일 키워드 (예: "STEMI") bookmark 여러 개면 dropdown 같이 보임.
+- **(d) Risk**: 외래 시간 압박 → 빠른 검색 못 하면 본 list 로 scroll → 5분 lost.
+
+### `att-im-001` — 내과 교수 외래 (최ㅇㅇ)
+- **(a) When**: 외래 routine — favorite 4-5 카드 빈도 정렬로 top.
+- **(b) Replaces**: 외래실 PC 즐겨찾기.
+- **(c) Friction**: 빈도 정렬 (top20) 가 의미 있으려면 매번 access — 첫 사용 시 데이터 부족.
+- **(d) Risk**: 빈도 정렬 의도와 달리 검색 dropdown 에 들어와 잘못된 카드 access.
+
+### `stu-002` — 본과 4학년 KMLE prep (이ㅁㅅ)
+- **(a) When**: KMLE 직전 핵심 카드 bookmark 으로 review.
+- **(b) Replaces**: 야마 노트 핵심 표시.
+- **(c) Friction**: 학생은 카테고리 정렬이 가장 유용 (분과별 grouping) — 학습 일관성.
+- **(d) Risk**: bookmark 너무 많이 쌓이면 list scroll 부담 → 정작 핵심 카드 못 봄.
+
+### `researcher-001` — 임상연구 (박ㄴㅁ)
+- **(a) When**: PubMed alert / paper-relevant 카드 bookmark — paper 작성 시 인용.
+- **(b) Replaces**: Zotero / Mendeley reference manager.
+- **(c) Friction**: bookmark 의 source URL 인용 가능하지만 paper 인용 format 자동 생성 X — 수동 BibTeX.
+- **(d) Risk**: paper 마감 시 bookmark URL 만 보고 학회 사이트 직접 가서 인용 → 시간 손실.
+
+---
+
+## Feature: F340 — 외래 5분 quick-card (1/3 grid + top 20)
+
+> R178 추가: bookmarksViewMode (list|grid) toggle + 1/3-width BookmarkGridCard. top20() 7-day window. 100 entries < 100ms verified.
+
+### `intern-001` — ER 인턴 (최ㅇㅇ)
+- **(a) When**: 야간 ER shift idle 30분 — grid 모드로 자주 쓰는 score / 카드 한 화면.
+- **(b) Replaces**: 의국 score 표 종이.
+- **(c) Friction**: 1/3 grid card 가 화면 작은 폰에서는 title 2 line 줄여서 가독성 낮음.
+- **(d) Risk**: grid 에서 잘못된 card tap → 외래/응급 시간 손실.
+
+### `r2-im-002` — 내과 R2 외래 (최ㅇㅎ)
+- **(a) When**: 외래 5분 환자 사이 grid view → 자주 쓰는 카드 6-9개 한 화면.
+- **(b) Replaces**: 외래실 PC 즐겨찾기 메뉴.
+- **(c) Friction**: grid 가 category 정렬 mode 에서 비활성 — 카테고리 grouping 과 grid 양립 X.
+- **(d) Risk**: grid 진입했는데 카테고리 grouping 안 되면 R2 가 분과별 grouping 기대했다 실망.
+
+### `att-im-001` — 내과 교수 외래 (최ㅇㅇ)
+- **(a) When**: 외래 시작 전 grid → 오늘 routine 카드 5분 brief.
+- **(b) Replaces**: EMR 의 즐겨찾기 + 외래 시작 routine.
+- **(c) Friction**: grid 에서 memo 가 dot 만 표시 — 본문 못 봄. tap 해서 진입해야.
+- **(d) Risk**: 외래 환자 다양 → top20 자동 계산이 매번 다른 카드 → grid layout consistency 부족.
+
+### `att-fm-001` — 가정의학과 개원의 (신ㅎㅁ)
+- **(a) When**: 외래 50명 routine — grid 모드 자주 쓰는 만성질환 카드 (DM/HTN/지질) brief.
+- **(b) Replaces**: 외래실 PC 즐겨찾기 (자체 EMR 한정).
+- **(c) Friction**: 50대 개원의 — grid view toggle button (LayoutGrid 아이콘) 의미 모름.
+- **(d) Risk**: 잘못 grid 모드 진입 후 list 로 돌아오는 방법 모름 → 외래 시간 손실.
+
+### `stu-001` — 본과 3학년 (김ㄱㄷ)
+- **(a) When**: 야마 정리 후 핵심 카드 grid 모드 study aid.
+- **(b) Replaces**: 야마 노트 핵심 카드 표시.
+- **(c) Friction**: 학생 KMLE prep 에는 카테고리 정렬이 더 유용 — grid 가 visual but study 효과 의문.
+- **(d) Risk**: grid 에 너무 많은 카드 → 학생이 우선순위 못 가림.
+
+---
+
+### Coverage summary (R178 batch)
+- **7/8 카테고리** (실습생 / 인턴 / R1 / R2 / R3 / 교수님 / 개원의 / 연구자) — outpatient · ER · IM · 외과 · 학회 / 연구 + 개원의 추가.
+- **3 features × 5 personas = 15 mini-assessments**.
+- **Common friction**: memo 500-char cap, grid view 와 카테고리 정렬 양립 X, Phase 0 device-local 만 (multi-device sync 부재).
+- **Common risk**: device 분실 시 데이터 lost (Phase 0), grid view 발견 / 학습 어려움, memo 입력 중 interrupt 시 lost.
+

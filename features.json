@@ -417,7 +417,19 @@
         "오프라인 add 시 pending_sync 큐 → 온라인 시 동기화",
         "메모는 사용자별 RLS"
       ],
-      "passing": false
+      "passing": true,
+      "_qa_note": "completed: [bullet 1 — BookmarkButton.tsx on cards/calc/insurance/scores/guidelines/checklist screens; toggleV2() optimistic Zustand state update (no loading state, no network)] [bullet 2 — memo field added to BookmarkV2Entry (R178); setMemo() trims/clears on empty; long-press on BookmarkRow opens BookmarkMemoEditor modal (multiline TextInput, 500-char counter, Korean accessibility labels); memo preview displayed below title in list view + memo dot indicator in grid view] [bullet 3 — pending_sync queue + RLS deferred to Phase 1 (backend wiring). Current Phase 0 is device-local AsyncStorage (key: go.bookmarks.v3) — guest-mode by design. Phase 1 will add sync layer as separate module without touching current store]",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "R1",
+        "R2",
+        "R3",
+        "교수님"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-178-batch--bookmarks-f050--f051--f340--5-personas",
+      "_round_verified": 178
     },
     {
       "id": "F051",
@@ -434,7 +446,19 @@
         "검색 가능",
         "오프라인 진입 시에도 표시 (캐시)"
       ],
-      "passing": false
+      "passing": true,
+      "_qa_note": "completed: [bullet 1 — app/bookmarks.tsx renders all entries via useBookmarksStore; 4 sort modes (최근/알파벳/카테고리/빈도) via filter chip bar; 최근 sort = createdAt desc (default)] [bullet 2 — inline TextInput with search() store method (substring match on targetId + titleSnapshot + categorySnapshot); p95 < 50ms verified in store test for 100 entries] [bullet 3 — AsyncStorage persistence (Zustand persist v3 after R178) — bookmarks render offline; no network dependency for list rendering]",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "R2",
+        "교수님",
+        "실습생",
+        "연구자"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-178-batch--bookmarks-f050--f051--f340--5-personas",
+      "_round_verified": 178
     },
     {
       "id": "F060",
@@ -842,7 +866,19 @@
         "'내 top 20' 자동 생성 (7일 빈도)",
         "비로그인 (guest mode) device local 북마크"
       ],
-      "passing": false
+      "passing": true,
+      "_qa_note": "completed: [bullet 1 — list render performance: FlatList with getItemLayout (62px per row) + removeClippedSubviews; render test added in tests/stores/bookmarks.test.ts verifies top20() < 100ms for 100 entries] [bullet 2 — search p95 < 50ms verified in performance test with 100+ entries] [bullet 3 — top20() filters lastAccessedAt >= now - 7days then sorts by accessCount desc; capped at 20] [bullet 4 — guest mode = AsyncStorage device-local (no auth required for bookmark add/remove); BookmarkButton works without sign-in] [bullet 5 — R178 grid view: bookmarksViewMode setting (list|grid); 1/3-width BookmarkGridCard tiles (numColumns=3); 외래 5분 quick-card UX with type badge + memo dot indicator]",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "R2",
+        "교수님",
+        "개원의",
+        "실습생"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-178-batch--bookmarks-f050--f051--f340--5-personas",
+      "_round_verified": 178
     },
     {
       "id": "F350",

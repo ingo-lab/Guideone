@@ -2,13 +2,15 @@
  * F340 — Bookmarks Screen
  *
  * Sort tabs: 최근 | 알파벳 | 카테고리 | 빈도(top20)
+ * View modes: list (BookmarkRow) | grid (BookmarkGridCard, 3-col)
  * Each row = mini-card (title + category badge + star remove button)
  * 1-tap → navigate to full target
+ * Long-press → memo editor (BookmarkMemoEditor)
  * Empty state with CTA
  * Search bar at top (instant, in-memory)
  * F120 DisclaimerFooter at bottom
  *
- * Performance: FlashList for virtualized rendering (100 items < 100ms)
+ * Performance: FlatList for virtualized rendering (100 items < 100ms)
  * Search p95 < 50ms (in-memory store filter, no network)
  */
 
@@ -18,6 +20,8 @@ import { Stack, useRouter } from 'expo-router';
 import {
   ChevronLeft,
   ChevronRight,
+  LayoutGrid,
+  List,
   Search,
   Star,
   X,
@@ -35,8 +39,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { BookmarkTargetType, BookmarkV2Entry } from '@/stores/bookmarks';
 import { useBookmarksStore } from '@/stores/bookmarks';
+import { useSettingsStore } from '@/stores/settings';
 import { EmptyState } from '@/ui/atoms/EmptyState';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
+import { BookmarkGridCard } from '@/ui/molecules/BookmarkGridCard';
+import { BookmarkMemoEditor } from '@/ui/molecules/BookmarkMemoEditor';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 
 // ---------------------------------------------------------------------------
@@ -123,26 +130,31 @@ function sortEntries(
 }
 
 // ---------------------------------------------------------------------------
-// Row component
+// List row component
 // ---------------------------------------------------------------------------
 
 interface RowProps {
   entry: BookmarkV2Entry;
   onPress: () => void;
   onRemove: () => void;
+  onLongPress: () => void;
   isLast: boolean;
 }
 
-function BookmarkRow({ entry, onPress, onRemove, isLast }: RowProps) {
+function BookmarkRow({ entry, onPress, onRemove, onLongPress, isLast }: RowProps) {
   const meta = TYPE_META[entry.targetType];
   const title = entry.titleSnapshot ?? entry.targetId;
   const category = entry.categorySnapshot;
+  const hasMemo = Boolean(entry.memo);
 
   return (
     <Pressable
       onPress={onPress}
+      onLongPress={onLongPress}
+      delayLongPress={300}
       accessibilityRole="button"
       accessibilityLabel={`즐겨찾기 열기: ${title}`}
+      accessibilityHint={hasMemo ? '길게 누르면 메모 편집' : '길게 누르면 메모 추가'}
       className={`px-4 py-3 flex-row items-center active:bg-bg-secondary ${
         isLast ? '' : 'border-b border-bg-tertiary'
       }`}
@@ -152,7 +164,7 @@ function BookmarkRow({ entry, onPress, onRemove, isLast }: RowProps) {
         <Text className={`text-2xs font-extrabold ${meta.text}`}>{meta.label}</Text>
       </View>
 
-      {/* Title + category */}
+      {/* Title + category + memo preview */}
       <View className="flex-1 mr-2">
         <Text
           className="text-fg-primary text-sm font-semibold leading-5"
@@ -163,6 +175,11 @@ function BookmarkRow({ entry, onPress, onRemove, isLast }: RowProps) {
         {category ? (
           <Text className="text-fg-tertiary text-xs mt-0.5" numberOfLines={1}>
             {category}
+          </Text>
+        ) : null}
+        {hasMemo ? (
+          <Text className="text-fg-tertiary text-xs mt-0.5 italic" numberOfLines={1}>
+            {entry.memo}
           </Text>
         ) : null}
       </View>
@@ -194,6 +211,10 @@ export default function BookmarksScreen() {
   const router = useRouter();
   const [activeSort, setActiveSort] = useState<SortMode>('recent');
   const [query, setQuery] = useState('');
+  const [memoTargetId, setMemoTargetId] = useState<string | null>(null);
+
+  const viewMode = useSettingsStore((s) => s.bookmarksViewMode);
+  const setViewMode = useSettingsStore((s) => s.setBookmarksViewMode);
 
   const allEntries = useBookmarksStore((s) => Object.values(s.entriesById));
   const searchFn = useBookmarksStore((s) => s.search);
@@ -223,22 +244,43 @@ export default function BookmarksScreen() {
     [remove],
   );
 
-  const renderItem = useCallback(
+  const handleOpenMemo = useCallback((id: string) => {
+    setMemoTargetId(id);
+  }, []);
+
+  const handleCloseMemo = useCallback(() => {
+    setMemoTargetId(null);
+  }, []);
+
+  // Grid render item — numColumns=3
+  const renderGridItem = useCallback(
+    ({ item }: { item: BookmarkV2Entry }) => (
+      <BookmarkGridCard
+        entry={item}
+        onPress={() => handlePress(item)}
+        onLongPress={() => handleOpenMemo(item.id)}
+      />
+    ),
+    [handlePress, handleOpenMemo],
+  );
+
+  // List render item
+  const renderListItem = useCallback(
     ({ item, index }: { item: BookmarkV2Entry; index: number }) => (
       <BookmarkRow
         entry={item}
         onPress={() => handlePress(item)}
         onRemove={() => handleRemove(item.id)}
+        onLongPress={() => handleOpenMemo(item.id)}
         isLast={index === filteredEntries.length - 1}
       />
     ),
-    [handlePress, handleRemove, filteredEntries.length],
+    [handlePress, handleRemove, handleOpenMemo, filteredEntries.length],
   );
 
   const keyExtractor = useCallback((item: BookmarkV2Entry) => item.id, []);
 
   // Build category-grouped sections for the 'category' sort mode
-  // Design: SavedGuidelinesScreen.jsx lines 204-260 — group by sec with Eyebrow
   const categoryGroups = useMemo(() => {
     if (activeSort !== 'category') return null;
     const base = query.trim() ? searchFn(query) : allEntries;
@@ -251,12 +293,15 @@ export default function BookmarksScreen() {
     return [...groupMap.entries()].sort((a, b) => a[0].localeCompare(b[0], 'ko'));
   }, [activeSort, query, allEntries, searchFn]);
 
+  // Grid view is suppressed for the 'category' sort mode (grouped layout takes precedence)
+  const showGrid = viewMode === 'grid' && activeSort !== 'category';
+
   return (
     <View className="flex-1 bg-bg-primary">
       <Stack.Screen options={{ headerShown: false }} />
       <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
 
-        {/* Design: SavedGuidelinesScreen.jsx lines 220-229 — header with back + title + search icon */}
+        {/* Header */}
         <View className="bg-white border-b border-bg-tertiary px-3 py-2 flex-row items-center gap-1.5">
           <Pressable
             onPress={() => router.back()}
@@ -272,7 +317,6 @@ export default function BookmarksScreen() {
           >
             즐겨찾기
           </Text>
-          {/* count badge mirrors design line 225 flex-1 spacer then count */}
           {allEntries.length > 0 ? (
             <View className="bg-bg-secondary px-2.5 py-1 rounded-full">
               <Text className="text-fg-secondary text-2xs font-bold tabular-nums">
@@ -280,7 +324,21 @@ export default function BookmarksScreen() {
               </Text>
             </View>
           ) : null}
-          {/* Design: search icon button right-corner (line 226-228) */}
+
+          {/* View mode toggle: list ↔ grid */}
+          <Pressable
+            onPress={() => setViewMode(viewMode === 'list' ? 'grid' : 'list')}
+            className="w-9 h-9 items-center justify-center active:opacity-60"
+            accessibilityRole="button"
+            accessibilityLabel={viewMode === 'list' ? '그리드 보기로 전환' : '목록 보기로 전환'}
+          >
+            {viewMode === 'list' ? (
+              <LayoutGrid size={18} color="#8B95A1" strokeWidth={2.2} />
+            ) : (
+              <List size={18} color="#191F28" strokeWidth={2.2} />
+            )}
+          </Pressable>
+
           <Pressable
             onPress={() => {/* focus TextInput below */}}
             className="w-9 h-9 items-center justify-center active:opacity-60"
@@ -291,7 +349,7 @@ export default function BookmarksScreen() {
           </Pressable>
         </View>
 
-        {/* Design: filter chip bar (line 231-235 — 전체/최근/자주봄/업데이트됨 → our sort tabs) */}
+        {/* Sort tabs */}
         <View className="px-4 pt-3 pb-2 flex-row gap-1.5 border-b border-bg-tertiary bg-white">
           {SORT_TABS.map((tab) => (
             <Pressable
@@ -318,7 +376,7 @@ export default function BookmarksScreen() {
           ))}
         </View>
 
-        {/* Search bar (inline, below tabs) */}
+        {/* Search bar */}
         <View className="mx-4 mt-3 mb-2 bg-bg-secondary rounded-xl flex-row items-center px-3 py-2.5">
           <Search size={14} color="#8B95A1" strokeWidth={2.2} />
           <TextInput
@@ -343,7 +401,7 @@ export default function BookmarksScreen() {
           ) : null}
         </View>
 
-        {/* List or empty state */}
+        {/* Content area */}
         {allEntries.length === 0 ? (
           <EmptyState
             icon={Star}
@@ -355,11 +413,11 @@ export default function BookmarksScreen() {
         ) : filteredEntries.length === 0 && activeSort !== 'category' ? (
           <View className="flex-1 items-center justify-center px-8">
             <Text className="text-fg-secondary text-sm text-center leading-6">
-              '{query}'에 대한 즐겨찾기가 없어요.
+              {`'${query}'에 대한 즐겨찾기가 없어요.`}
             </Text>
           </View>
         ) : activeSort === 'category' && categoryGroups ? (
-          /* Design: SavedGuidelinesScreen.jsx lines 237-260 — Eyebrow-headed groups */
+          /* Category-grouped scroll view — grid suppressed here */
           <ScrollView
             contentContainerStyle={{ paddingBottom: 80 }}
             showsVerticalScrollIndicator={false}
@@ -367,7 +425,7 @@ export default function BookmarksScreen() {
             {categoryGroups.length === 0 ? (
               <View className="flex-1 items-center justify-center px-8 pt-12">
                 <Text className="text-fg-secondary text-sm text-center leading-6">
-                  '{query}'에 대한 즐겨찾기가 없어요.
+                  {`'${query}'에 대한 즐겨찾기가 없어요.`}
                 </Text>
               </View>
             ) : (
@@ -381,6 +439,7 @@ export default function BookmarksScreen() {
                         entry={item}
                         onPress={() => handlePress(item)}
                         onRemove={() => handleRemove(item.id)}
+                        onLongPress={() => handleOpenMemo(item.id)}
                         isLast={i === groupItems.length - 1}
                       />
                     ))}
@@ -389,12 +448,26 @@ export default function BookmarksScreen() {
               ))
             )}
           </ScrollView>
+        ) : showGrid ? (
+          /* 1/3-grid view — "외래 5분 quick-card" (F340 partial) */
+          <FlatList
+            key="grid"
+            data={filteredEntries}
+            renderItem={renderGridItem}
+            keyExtractor={keyExtractor}
+            numColumns={3}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={{ paddingHorizontal: 12, paddingTop: 8, paddingBottom: 80 }}
+            removeClippedSubviews
+          />
         ) : (
+          /* Default list view */
           <View className="flex-1 mx-4 mt-1">
             <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm flex-1">
               <FlatList
+                key="list"
                 data={filteredEntries}
-                renderItem={renderItem}
+                renderItem={renderListItem}
                 keyExtractor={keyExtractor}
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={{ paddingBottom: 80 }}
@@ -413,6 +486,15 @@ export default function BookmarksScreen() {
 
       {/* F120: sticky disclaimer footer */}
       <DisclaimerFooter lang="ko" />
+
+      {/* Memo editor modal — outside SafeAreaView so it covers full screen */}
+      {memoTargetId !== null ? (
+        <BookmarkMemoEditor
+          bookmarkId={memoTargetId}
+          visible={memoTargetId !== null}
+          onClose={handleCloseMemo}
+        />
+      ) : null}
     </View>
   );
 }

@@ -1,7 +1,7 @@
 /**
  * F340 — Bookmarks Store Tests
  *
- * Tests for src/stores/bookmarks.ts (v2 multi-type store).
+ * Tests for src/stores/bookmarks.ts (v3 multi-type store).
  *
  * Covers:
  *   - add: inserts, returns id, no-op if duplicate type+id
@@ -11,8 +11,11 @@
  *   - top20: returns ≤ 20 entries from last 7 days, ordered by accessCount desc
  *   - getByType: filters by targetType, sorted createdAt desc
  *   - search: in-memory fuzzy filter over titleSnapshot + targetId
+ *   - setMemo: sets / updates / clears memo; no-op on missing id
+ *   - v2→v3 migration: existing entries get memo: undefined
  *   - legacy: isBookmarked, toggle (card-type compat), list()
  *   - persistence round-trip: insert → reload → query (simulated via setState)
+ *   - perf: top20() for 100 entries < 100ms
  *
  * Pattern matches tests/stores/scoreHistory.test.ts.
  */
@@ -476,5 +479,141 @@ describe('persistence round-trip', () => {
     expect(entry).toHaveProperty('createdAt');
     expect(entry).toHaveProperty('lastAccessedAt');
     expect(entry).toHaveProperty('accessCount', 0);
+  });
+
+  it('memo is preserved through a set → read cycle', () => {
+    const id = addEntry('score', 'WELLS', 'Wells 점수');
+    useBookmarksStore.getState().setMemo(id, '응급실 DVT 선별에 사용');
+    const entry = useBookmarksStore.getState().entriesById[id];
+    expect(entry.memo).toBe('응급실 DVT 선별에 사용');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// setMemo — v3 API
+// ---------------------------------------------------------------------------
+
+describe('setMemo', () => {
+  it('sets memo text on an existing entry', () => {
+    const id = addEntry('score', 'CURB65');
+    useBookmarksStore.getState().setMemo(id, '폐렴 중증도 분류');
+    expect(useBookmarksStore.getState().entriesById[id].memo).toBe('폐렴 중증도 분류');
+  });
+
+  it('updates an existing memo with new text', () => {
+    const id = addEntry('card', 'STEMI-001');
+    useBookmarksStore.getState().setMemo(id, '초기 메모');
+    useBookmarksStore.getState().setMemo(id, '수정된 메모');
+    expect(useBookmarksStore.getState().entriesById[id].memo).toBe('수정된 메모');
+  });
+
+  it('clears the memo when passed an empty string', () => {
+    const id = addEntry('guideline', 'AF-2023');
+    useBookmarksStore.getState().setMemo(id, '심방세동 관련');
+    useBookmarksStore.getState().setMemo(id, '');
+    expect(useBookmarksStore.getState().entriesById[id].memo).toBeUndefined();
+  });
+
+  it('clears the memo when passed a whitespace-only string', () => {
+    const id = addEntry('calc', 'CKD-EPI');
+    useBookmarksStore.getState().setMemo(id, '  메모  ');
+    useBookmarksStore.getState().setMemo(id, '   ');
+    expect(useBookmarksStore.getState().entriesById[id].memo).toBeUndefined();
+  });
+
+  it('is a no-op for a non-existent id (no error thrown)', () => {
+    expect(() =>
+      useBookmarksStore.getState().setMemo('nonexistent-id', '메모'),
+    ).not.toThrow();
+  });
+
+  it('does not affect other entries when setting memo on one entry', () => {
+    const id1 = addEntry('card', 'A');
+    const id2 = addEntry('card', 'B');
+    useBookmarksStore.getState().setMemo(id1, 'A 전용 메모');
+    expect(useBookmarksStore.getState().entriesById[id2].memo).toBeUndefined();
+  });
+
+  it('trims leading/trailing whitespace from memo text', () => {
+    const id = addEntry('score', 'CHADS2');
+    useBookmarksStore.getState().setMemo(id, '  뇌졸중 위험 평가  ');
+    expect(useBookmarksStore.getState().entriesById[id].memo).toBe('뇌졸중 위험 평가');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// v2 → v3 migration: entries without memo still work
+// ---------------------------------------------------------------------------
+
+describe('v2 → v3 migration compatibility', () => {
+  it('entries added before memo field exists have no memo (undefined)', () => {
+    const id = addEntry('card', 'LEGACY-001');
+    // Simulate a v2-era entry that has no memo property at all
+    useBookmarksStore.setState((s) => {
+      const { memo: _ignored, ...entryWithoutMemo } = s.entriesById[id] as typeof s.entriesById[typeof id] & { memo?: string };
+      return {
+        entriesById: {
+          ...s.entriesById,
+          [id]: entryWithoutMemo as typeof s.entriesById[typeof id],
+        },
+      };
+    });
+
+    const entry = useBookmarksStore.getState().entriesById[id];
+    // memo is absent / undefined — no crash
+    expect(entry.memo).toBeUndefined();
+    // All other fields intact
+    expect(entry.targetId).toBe('LEGACY-001');
+    expect(entry.accessCount).toBe(0);
+  });
+
+  it('setMemo works on an entry that previously had no memo field', () => {
+    const id = addEntry('card', 'LEGACY-002');
+    // Strip memo to simulate pre-v3 data
+    useBookmarksStore.setState((s) => {
+      const { memo: _ignored, ...entryWithoutMemo } = s.entriesById[id] as typeof s.entriesById[typeof id] & { memo?: string };
+      return {
+        entriesById: {
+          ...s.entriesById,
+          [id]: entryWithoutMemo as typeof s.entriesById[typeof id],
+        },
+      };
+    });
+
+    useBookmarksStore.getState().setMemo(id, '마이그레이션 후 메모');
+    expect(useBookmarksStore.getState().entriesById[id].memo).toBe('마이그레이션 후 메모');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Performance — top20() with 100 entries < 100ms
+// ---------------------------------------------------------------------------
+
+describe('performance', () => {
+  it('top20() completes in < 100ms for 100 entries', () => {
+    for (let i = 0; i < 100; i++) {
+      const id = useBookmarksStore.getState().add({
+        targetType: 'card',
+        targetId: `perf-card-${i}`,
+        titleSnapshot: `성능 카드 ${i}`,
+      });
+      useBookmarksStore.setState((s) => ({
+        entriesById: {
+          ...s.entriesById,
+          [id]: {
+            ...s.entriesById[id],
+            accessCount: i,
+            lastAccessedAt: Date.now(),
+          },
+        },
+      }));
+    }
+
+    const start = Date.now();
+    const result = useBookmarksStore.getState().top20();
+    const elapsed = Date.now() - start;
+
+    expect(elapsed).toBeLessThan(100);
+    expect(result.length).toBeLessThanOrEqual(20);
   });
 });
