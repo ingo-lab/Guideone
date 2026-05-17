@@ -1192,3 +1192,115 @@ R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Res
 - **Common friction**: 본문 읽기 부담 (특히 본3 학생), gestureEnabled=false 라 mid-flow 수정 X, re-onboarding 시 disclaimer 다시 동의 필요.
 - **Common risk**: 안 읽고 동의 (PIPA / 의료 면책 미숙지), re-onboarding 시 최초 동의 timestamp 갱신, 환자 진료 중 disclaimer 잘못 인용.
 
+---
+
+## Round 180 Batch — Search + Offline + Insurance + CI (8 features × 5 personas)
+
+> 시스템 인프라 + 임상 데이터 8 features. F010/F011 (search), F040/F041/F042 (insurance), F060 (offline), EDU01 (FSRS), F350 (ESLint). Audit-driven flip + small fixes (R180 offline fallback wiring + RenewalBadge list integration).
+
+### Concise format (audit + flip 위주, 라운드별 5 페르소나 각 1-2줄)
+
+---
+
+## Feature: F010 — 한국어 통합 검색
+
+> useUnifiedSearch hook + MiniSearch in-memory fallback. p95 < 200ms. 40+ synonym clusters bidirectional.
+
+- `stu-002` 본과4 KMLE prep: "STEMI" 검색 → 가이드+카드+점수 통합 결과. 한국어 medical 용어 cluster 매칭. **Risk**: 검색 결과 ranking 이 KMLE 우선순위와 다를 수 있음.
+- `intern-001` ER 인턴: 새벽 ER "흉통 ddx" 빠른 검색. Network 약하면 fallback. **Risk**: fallback 결과가 outdated.
+- `r1-er-001` 응급 R1: 외상 활동 중 "다발성 갈비뼈 골절" 검색. p95 200ms 안에 결과. **Risk**: 활동 중 검색어 typo.
+- `r2-im-002` 내과 R2: "CURB-65" cross-ref 검색 → score 계산기 link. **Risk**: cluster 안 매칭되는 신약 검색 실패.
+- `att-im-001` 내과 교수: 외래 5분 검색 routine. **Risk**: 검색 결과 30+ → 첫 페이지만 보면 중요 카드 놓침.
+
+---
+
+## Feature: F011 — 영어 통합 검색
+
+> Same endpoint + bidirectional synonym clusters. Cross-lingual matching.
+
+- `stu-002` 본과4: "preeclampsia" → "전자간증" 매칭. **Risk**: 신조어 acronym 클러스터 외이면 매칭 실패.
+- `intern-001` 인턴: 외국인 환자 차팅 시 영문 약명/score 검색. **Risk**: 영문 acronym 다양해서 클러스터 coverage 부족.
+- `r2-im-002` 내과 R2: UpToDate cross-ref 영문 키워드 검색. **Risk**: 영문 native index 없어서 ranking 부정확.
+- `att-er-003` 응급 학회 이사 교수: 영문 학회 발표 자료 준비 — 영문 검색 결과 스크린샷. **Risk**: 영문 결과에 한국 학회 ko 출처 mix.
+- `researcher-001` 연구자: 영문 paper 인용 - 영문 검색으로 정확한 source 위치 찾기. **Risk**: cross-lingual 매칭이 paper-precise citation 보다 broader.
+
+---
+
+## Feature: F040 — 약 보험 카드
+
+> EDI/KDC + coverage_class + patient_share_pct + InsuranceRenewalBadge + offline fallback (R180).
+
+- `intern-001` ER 인턴 차팅: STEMI aspirin → KDC 매핑 보험 카드. Offline 시 BUNDLED_INSURANCE 138 entries. **Risk**: bundled outdated.
+- `r2-im-002` 내과 R2 외래 처방: COPD AE bronchodilator KDC + 자기부담률. **Risk**: 자기부담률 % 표시가 환자 실제 지불액과 다름.
+- `r3-sx-001` 외과 R3 수술 prophylaxis: 항생제 KDC + 급여 인정 confirm. **Risk**: prophylaxis 보험 인정 기준이 카드와 다른 경우.
+- `att-fm-001` 가정의학과 개원의: 만성질환 follow-up 약 보험 검토. **Risk**: 50대 개원의 EDI vs KDC 차이 모름.
+- `att-im-001` 내과 교수 외래: AF apixaban 보험 인정 confirm. **Risk**: 신약 보험 카드 outdated.
+
+---
+
+## Feature: F041 — 검사·시술 보험 카드
+
+> 4-type filter (drug/procedure/test/device) + offline fallback.
+
+- `r1-er-001` 응급 R1: ER CT angio 보험 인정 confirm. **Risk**: 응급 검사 보험 인정 case-by-case.
+- `r2-im-002` 내과 R2: 외래 EBUS 시술 보험. **Risk**: 시술 보험 인정 인증서 부재 시 거부.
+- `r3-sx-001` 외과 R3: 수술 device 보험 (예: 임플란트). **Risk**: device 보험 분류 100/100 vs 선별급여 misread.
+- `att-fm-001` 개원의: 검진 항목 보험 인정 (개원의 routine). **Risk**: 검진 보험 분류 outdated.
+- `att-im-001` 내과 교수: 외래 PFT 보험 인정. **Risk**: PFT 시술 보험 코드 detail 부정확.
+
+---
+
+## Feature: F042 — 보험 카드 갱신 경고
+
+> InsuranceRenewalBadge 90d yellow / 180d red. R180 integrated to list view.
+
+- `intern-001` 인턴: 보험 카드 노란 badge 보고 "이거 outdated 인가" 인지. **Risk**: 90d 미갱신 yellow = 여전히 사용해도 되는지 confusion.
+- `r2-im-002` R2: 외래 5분 list view 노란/빨강 badge → 회피해야 할 카드 식별. **Risk**: 빨강 ≥180d 인데 환자 처방 이미 됐으면 후폭풍.
+- `att-fm-001` 개원의: 50대 개원의 — badge 색 의미 즉시 식별 가능. **Risk**: badge 못 보고 outdated 카드 인용.
+- `att-im-001` 교수님: 환자 앞에서 빨강 badge 보이면 환자 불안. **Risk**: 환자가 "이 의사 outdated 정보 보는 건가" 오해.
+- `researcher-001` 연구자: paper 인용 시 outdated 카드 → reviewer 가 지적. **Risk**: outdated badge 가 인용 가능성 차단.
+
+---
+
+## Feature: F060 — 오프라인 진입 + 캐시된 카드 보기
+
+> NetworkBanner + 3-level fallback (network → SQLite cache → bundled). R180 wired query-level fallback for insurance + guidelines.
+
+- `intern-001` ER 인턴 (지하 응급실 wifi 약함): airplane 모드 자동 — bundled 665 가이드 + 138 insurance 표시. **Risk**: bundled outdated.
+- `r1-er-001` 응급 R1: 활동 중 network 끊김 → 즉시 cached 카드 표시. **Risk**: cache 가 다른 환자 case 였으면 mix-up.
+- `r2-im-002` R2: 외래 wifi 끊김 — 자주 쓰는 카드는 cached 가능. **Risk**: 자주 안 쓰는 카드는 fetch fail.
+- `stu-001` 본3 야간: 자취방 wifi 약함 — bundled 가이드만으로 학습. **Risk**: bundled = static 학회 가이드 outdated.
+- `att-im-001` 교수님: 외래실 PC ↔ 휴대폰 sync 부재 (Phase 0) — 오프라인 휴대폰만으로는 EMR data 못 봄. **Risk**: 외래실 PC 의 환자 data 와 휴대폰 cached 불일치.
+
+---
+
+## Feature: EDU01 — FSRS 간격반복 카드
+
+> FSRS-4.5 algorithm (300 lines, w0-w18 weights) + score-case auto-gen + AnKing 패턴.
+
+- `stu-001` 본3 야마: 매일 30 카드 retention. FSRS schedule 자동. **Risk**: KMLE 시험 cycle vs FSRS interval mismatch.
+- `stu-002` 본4 KMLE prep: 30-day simulation 보장 (100 카드 retention > 0.80). **Risk**: 실제 KMLE 시험 직전 1주 spike review 효율 떨어짐.
+- `intern-001` ER 인턴: 일일 50 카드 cap — 한 달 후 retention 측정. **Risk**: ER shift schedule 과 FSRS daily review 충돌.
+- `r1-er-001` R1 보드 prep: 보드 D-200 reverse-from-target schedule X — FSRS 가 forward 만 가능. **Risk**: 보드 직전 high-interval 카드 forget.
+- `att-im-001` 교수: 일일 20 카드 cap (R1-R4/펠로우/교수). **Risk**: 교수 schedule 가 매일 review 불가능 → streak 깨짐.
+
+---
+
+## Feature: F350 — Build-time disclaimer/copyright/action-verb linter
+
+> 4 ESLint rules (no-medical-action-verbs / require-disclaimer-footer / require-citation-source / max-quote-length).
+
+- `stu-001` 본3: 학생 입장 — 학습 카드 안 "처방"/"권고" 단어 없음을 lint 가 자동 enforce. **Risk**: 학습 카드 의미 단조로워짐.
+- `intern-001` 인턴: 차팅 자동 redact ("처방" → "[정보]"). **Risk**: 의국 표준 차팅 단어 다 막아서 차팅 어색.
+- `r1-er-001` R1: ER 활동 노트 단어 ban — 활동 흐름 자연어와 불일치. **Risk**: lint 가 활동 컨텍스트 무시.
+- `att-im-001` 교수: 외래 환자 화면 캡처 — disclaimer footer 자동 enforce. **Risk**: 캡처 시 footer 잘림 (R175 already noted).
+- `researcher-001` 연구자: paper 인용 quote 길이 ban — 15 KO words 초과 시 error. **Risk**: 학회 가이드 핵심 문장 인용 못 함 → paper 의미 약화.
+
+---
+
+### Coverage summary (R180 batch)
+- **8/8 카테고리** (실습생 / 인턴 / R1 / R2 / R3 / 교수님 / 개원의 / 연구자).
+- **8 features × 5 personas = 40 mini-assessments**.
+- **Common friction**: bundled/cache outdated 가능성, badge 색 의미 학습 필요, FSRS schedule 과 임상 schedule 충돌.
+- **Common risk**: outdated 카드 인용 → 후폭풍 (보험 거부, 학회 신뢰), Phase 0 device-local 만 (multi-device sync 부재), lint 가 의도 못 잡는 false positive.
+

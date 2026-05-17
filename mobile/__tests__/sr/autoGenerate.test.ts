@@ -216,14 +216,14 @@ describe('generateCardFromScore() — no PHI in front text', () => {
 });
 
 // ---------------------------------------------------------------------------
-// All 11 registered scores produce valid cards
+// All 30 registered scores produce valid cards (R176 expanded 11→30)
 // ---------------------------------------------------------------------------
 
-describe('generateCardFromScore() — all 11 registered scores', () => {
+describe('generateCardFromScore() — all 30 registered scores', () => {
   it('every score in SCORE_REGISTRY produces a valid AutoGenCard', () => {
     const scoreDefs = ALL_SCORE_DEFS;
-    // We expect exactly 11 scores in the registry
-    expect(scoreDefs.length).toBe(11);
+    // We expect exactly 30 scores in the registry (R176: F030 expansion)
+    expect(scoreDefs.length).toBe(30);
 
     for (const def of scoreDefs) {
       const inputs = selectFirst(def);

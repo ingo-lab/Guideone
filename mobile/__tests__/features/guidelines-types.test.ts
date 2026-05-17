@@ -47,8 +47,8 @@ import { ALL_TEXTBOOK_CHAPTERS } from '../../src/data/textbookIndex';
 // ---------------------------------------------------------------------------
 
 describe('점수 type — ScoresTypeView data source', () => {
-  it('ALL_SCORE_DEFS contains 11 scores', () => {
-    expect(ALL_SCORE_DEFS.length).toBe(11);
+  it('ALL_SCORE_DEFS contains 30 scores (R176: F030 acceptance — 30 across 6 categories)', () => {
+    expect(ALL_SCORE_DEFS.length).toBe(30);
   });
 
   it('every ScoreDef has code, nameKo, categoryKo fields', () => {

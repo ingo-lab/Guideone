@@ -16,6 +16,11 @@ import { useHospitalConfigStore } from '../stores/hospitalConfig';
 // 미해결 가능성 있었음 → 사용자가 여전히 "불러오지 못함" 보고. 정적 import 로 교체.
 import insuranceSeed from '../data/insuranceSeed.json';
 import cardsSeed from '../data/cardsSeed.json';
+// Round 180 — 3-level offline fallback wiring (F040/F041/F042/F060).
+// fetchInsurance(code): network → BUNDLED_INSURANCE code-match → re-throw
+// fetchGuidelinesIndex(): network → BUNDLED_GUIDELINES
+import { BUNDLED_INSURANCE } from '../data/bundledInsurance';
+import { BUNDLED_GUIDELINES } from '../data/bundledGuidelines';
 
 const DEFAULT_API_URL = 'http://localhost:8000/api/v1';
 
@@ -219,7 +224,18 @@ export async function fetchCards(): Promise<CardsResponse> {
 }
 
 export async function fetchInsurance(code: string): Promise<{ insurance_card: InsuranceDto }> {
-  return request<{ insurance_card: InsuranceDto }>(`/insurance/${encodeURIComponent(code)}`);
+  try {
+    return await request<{ insurance_card: InsuranceDto }>(`/insurance/${encodeURIComponent(code)}`);
+  } catch (err) {
+    // Round 180 — offline fallback: search bundled catalog by EDI or KDC code.
+    const match = BUNDLED_INSURANCE.find(
+      (c) => c.edi_code === code || c.kdc_code === code,
+    );
+    if (match) {
+      return { insurance_card: match as unknown as InsuranceDto };
+    }
+    throw err;
+  }
 }
 
 // ─── Round 23: guideline assets (PDF / fact sheet / drive links) ──────
@@ -420,7 +436,12 @@ export interface GuidelineIndexEntry {
 }
 
 export async function fetchGuidelinesIndex(): Promise<{ guidelines: GuidelineIndexEntry[] }> {
-  return request<{ guidelines: GuidelineIndexEntry[] }>('/guidelines');
+  try {
+    return await request<{ guidelines: GuidelineIndexEntry[] }>('/guidelines');
+  } catch {
+    // Round 180 — offline fallback: 665-entry bundled catalog.
+    return { guidelines: BUNDLED_GUIDELINES };
+  }
 }
 
 /**
