@@ -48,6 +48,8 @@ import { useRoundsUpdatePatient } from '@/lib/queries/useRoundsSync';
 import { useSettingsStore } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { PatientCard } from '@/ui/molecules/PatientCard';
+import { PatientQuickFlags } from '@/ui/molecules/PatientQuickFlags';
+import { PatientQuickFlagsSheet } from '@/ui/molecules/PatientQuickFlagsSheet';
 import { QuickGuidelineLookup } from '@/ui/molecules/QuickGuidelineLookup';
 import { RoundsCheckList } from '@/ui/molecules/RoundsCheckList';
 import { PhraseChips } from '@/ui/molecules/PhraseChips';
@@ -89,6 +91,8 @@ export default function PatientDetailScreen() {
   const endSession = useRoundsStore((s) => s.endSession);
   // Round 154 — 환자 alias/diagnosis 수정 (사용자 오타/누락 수정)
   const updatePatient = useRoundsStore((s) => s.updatePatient);
+  // Round 183 — Feature 1: PatientQuickFlags toggle action
+  const togglePatientFlag = useRoundsStore((s) => s.togglePatientFlag);
   // Round 116: sync state
   const syncMode = useRoundsStore((s) => s.syncMode);
   const backendSessionId = useRoundsStore((s) => s.backendSessionId);
@@ -121,6 +125,8 @@ export default function PatientDetailScreen() {
   const [memoText, setMemoText] = useState('');
   const [phiWarning, setPhiWarning] = useState<string | null>(null);
   const [memoSaved, setMemoSaved] = useState(false);
+  // Round 183 — Feature 1: PatientQuickFlags edit sheet
+  const [flagsSheetOpen, setFlagsSheetOpen] = useState(false);
   // Round 154 → R155 → R157 — 환자 정보 수정 sheet 상태
   const [editOpen, setEditOpen] = useState(false);
   const [editAlias, setEditAlias] = useState('');
@@ -568,6 +574,33 @@ export default function PatientDetailScreen() {
           >
             활력징후는 참고용 — 직접 확인 필요
           </Text>
+
+          {/* Round 183 — Feature 1: PatientQuickFlags inline strip
+              Tap any active flag to toggle (instant). Long-press or tap "주의 항목" header → edit sheet. */}
+          <View style={{ paddingHorizontal: 16, paddingTop: 4 }}>
+            <Pressable
+              onPress={() => setFlagsSheetOpen(true)}
+              onLongPress={() => setFlagsSheetOpen(true)}
+              accessibilityRole="button"
+              accessibilityLabel="주의 항목 편집 시트 열기"
+              style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}
+            >
+              <Text
+                style={{
+                  fontFamily: Fonts.sansSemiBold,
+                  fontSize: 11,
+                  color: '#6B7280',
+                  letterSpacing: 0.4,
+                }}
+              >
+                주의 항목 · 탭하여 편집
+              </Text>
+            </Pressable>
+            <PatientQuickFlags
+              flags={patient.flags}
+              onToggleFlag={(flag) => togglePatientFlag(patient.id, flag)}
+            />
+          </View>
 
           {/* Divider */}
           <View className="h-px bg-token-border dark:bg-bg-d-tertiary" />
@@ -1073,6 +1106,14 @@ export default function PatientDetailScreen() {
           </View>
         </View>
       </Modal>
+
+      {/* Round 183 — Feature 1: PatientQuickFlags edit sheet (modal). */}
+      <PatientQuickFlagsSheet
+        visible={flagsSheetOpen}
+        patient={patient}
+        onToggleFlag={(flag) => togglePatientFlag(patient.id, flag)}
+        onClose={() => setFlagsSheetOpen(false)}
+      />
     </SafeAreaView>
   );
 }

@@ -384,6 +384,341 @@ COMMENT ON COLUMN notes.patient_label IS
     'No real patient names or MRNs permitted (PIPA 23조 / HIPAA).';
 
 -- ═══════════════════════════════════════════════════════════════════════════════
+-- 7. rounds_sessions — persisted Rounds sessions (Round 183)
+--    Previously held in-memory in routers/rounds.py
+-- ═══════════════════════════════════════════════════════════════════════════════
+
+CREATE TABLE IF NOT EXISTS rounds_sessions (
+    id TEXT PRIMARY KEY
+);
+
+ALTER TABLE rounds_sessions ADD COLUMN IF NOT EXISTS user_id          TEXT;
+ALTER TABLE rounds_sessions ADD COLUMN IF NOT EXISTS hospital_id      TEXT;
+ALTER TABLE rounds_sessions ADD COLUMN IF NOT EXISTS department_code  TEXT;
+ALTER TABLE rounds_sessions ADD COLUMN IF NOT EXISTS role_mode        TEXT;
+ALTER TABLE rounds_sessions ADD COLUMN IF NOT EXISTS ward             TEXT;
+ALTER TABLE rounds_sessions ADD COLUMN IF NOT EXISTS started_at       TIMESTAMPTZ NOT NULL DEFAULT NOW();
+ALTER TABLE rounds_sessions ADD COLUMN IF NOT EXISTS ended_at         TIMESTAMPTZ;
+ALTER TABLE rounds_sessions ADD COLUMN IF NOT EXISTS status           TEXT NOT NULL DEFAULT 'active';
+ALTER TABLE rounds_sessions ADD COLUMN IF NOT EXISTS display_status   TEXT;
+ALTER TABLE rounds_sessions ADD COLUMN IF NOT EXISTS metadata         JSONB DEFAULT '{}'::jsonb;
+ALTER TABLE rounds_sessions ADD COLUMN IF NOT EXISTS created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW();
+ALTER TABLE rounds_sessions ADD COLUMN IF NOT EXISTS updated_at       TIMESTAMPTZ NOT NULL DEFAULT NOW();
+
+-- Backfill before NOT NULL
+UPDATE rounds_sessions SET user_id         = 'unknown'  WHERE user_id         IS NULL;
+UPDATE rounds_sessions SET department_code = 'unknown'  WHERE department_code IS NULL;
+UPDATE rounds_sessions SET role_mode       = 'resident' WHERE role_mode       IS NULL;
+
+DO $$ BEGIN
+  ALTER TABLE rounds_sessions ALTER COLUMN user_id SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE rounds_sessions ALTER COLUMN department_code SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE rounds_sessions ALTER COLUMN role_mode SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE rounds_sessions ADD CONSTRAINT rounds_sessions_status_check
+    CHECK (status IN ('active', 'ended', 'abandoned'));
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+
+CREATE INDEX IF NOT EXISTS ix_rounds_sessions_user
+    ON rounds_sessions (user_id);
+
+CREATE INDEX IF NOT EXISTS ix_rounds_sessions_hospital
+    ON rounds_sessions (hospital_id)
+    WHERE hospital_id IS NOT NULL;
+
+CREATE INDEX IF NOT EXISTS ix_rounds_sessions_active
+    ON rounds_sessions (status)
+    WHERE status = 'active';
+
+COMMENT ON TABLE rounds_sessions IS
+    'Round 183: Persisted Rounds sessions (previously in-memory). '
+    'hospital_id is nullable — guest mode has no hospital affiliation.';
+
+-- RLS: user sees only their own sessions
+ALTER TABLE rounds_sessions ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS rounds_sessions_select_own ON rounds_sessions;
+DROP POLICY IF EXISTS rounds_sessions_insert_own ON rounds_sessions;
+DROP POLICY IF EXISTS rounds_sessions_update_own ON rounds_sessions;
+DROP POLICY IF EXISTS rounds_sessions_delete_own ON rounds_sessions;
+
+CREATE POLICY rounds_sessions_select_own ON rounds_sessions
+    FOR SELECT TO authenticated
+    USING (user_id = auth.uid()::text);
+
+CREATE POLICY rounds_sessions_insert_own ON rounds_sessions
+    FOR INSERT TO authenticated
+    WITH CHECK (user_id = auth.uid()::text);
+
+CREATE POLICY rounds_sessions_update_own ON rounds_sessions
+    FOR UPDATE TO authenticated
+    USING (user_id = auth.uid()::text)
+    WITH CHECK (user_id = auth.uid()::text);
+
+CREATE POLICY rounds_sessions_delete_own ON rounds_sessions
+    FOR DELETE TO authenticated
+    USING (user_id = auth.uid()::text);
+
+-- ═══════════════════════════════════════════════════════════════════════════════
+-- 8. rounds_patients — per-session patient roster (PHI-guarded aliases only)
+--    Round 183: Previously in-memory patient dict
+-- ═══════════════════════════════════════════════════════════════════════════════
+
+CREATE TABLE IF NOT EXISTS rounds_patients (
+    id TEXT PRIMARY KEY
+);
+
+ALTER TABLE rounds_patients ADD COLUMN IF NOT EXISTS session_id     TEXT;
+ALTER TABLE rounds_patients ADD COLUMN IF NOT EXISTS alias          TEXT;
+ALTER TABLE rounds_patients ADD COLUMN IF NOT EXISTS diagnosis      TEXT;
+ALTER TABLE rounds_patients ADD COLUMN IF NOT EXISTS room           TEXT;
+ALTER TABLE rounds_patients ADD COLUMN IF NOT EXISTS display_status TEXT;
+ALTER TABLE rounds_patients ADD COLUMN IF NOT EXISTS weight_kg      NUMERIC(5,2);
+ALTER TABLE rounds_patients ADD COLUMN IF NOT EXISTS egfr           NUMERIC(5,2);
+ALTER TABLE rounds_patients ADD COLUMN IF NOT EXISTS plan           TEXT;
+ALTER TABLE rounds_patients ADD COLUMN IF NOT EXISTS tasks          JSONB DEFAULT '[]'::jsonb;
+ALTER TABLE rounds_patients ADD COLUMN IF NOT EXISTS vitals         JSONB DEFAULT '{}'::jsonb;
+ALTER TABLE rounds_patients ADD COLUMN IF NOT EXISTS created_at     TIMESTAMPTZ NOT NULL DEFAULT NOW();
+ALTER TABLE rounds_patients ADD COLUMN IF NOT EXISTS updated_at     TIMESTAMPTZ NOT NULL DEFAULT NOW();
+
+-- Backfill before NOT NULL
+UPDATE rounds_patients SET session_id = 'unknown' WHERE session_id IS NULL;
+UPDATE rounds_patients SET alias      = '환자'    WHERE alias      IS NULL;
+
+DO $$ BEGIN
+  ALTER TABLE rounds_patients ALTER COLUMN session_id SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE rounds_patients ALTER COLUMN alias SET NOT NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+-- FK to rounds_sessions (defensive — skip if already present)
+DO $$ BEGIN
+  ALTER TABLE rounds_patients ADD CONSTRAINT rounds_patients_session_id_fkey
+    FOREIGN KEY (session_id) REFERENCES rounds_sessions(id) ON DELETE CASCADE;
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+
+-- PHI guard constraints
+DO $$ BEGIN
+  ALTER TABLE rounds_patients ADD CONSTRAINT rounds_patients_alias_len
+    CHECK (length(alias) BETWEEN 1 AND 120);
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE rounds_patients ADD CONSTRAINT rounds_patients_diagnosis_len
+    CHECK (length(diagnosis) <= 200);
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+
+CREATE INDEX IF NOT EXISTS ix_rounds_patients_session
+    ON rounds_patients (session_id);
+
+COMMENT ON TABLE rounds_patients IS
+    'Round 183: Persisted Rounds patient roster. alias is PHI-guarded — '
+    'application must call phi_guard.is_phi_safe() before any INSERT (PIPA 23조).';
+
+COMMENT ON COLUMN rounds_patients.alias IS
+    'PHI-safe short label only — e.g. "침대7 ㄱ", "602-A". '
+    'Real patient names / MRNs / RRNs rejected at application layer.';
+
+-- RLS: access via session ownership
+ALTER TABLE rounds_patients ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS rounds_patients_select_own ON rounds_patients;
+DROP POLICY IF EXISTS rounds_patients_insert_own ON rounds_patients;
+DROP POLICY IF EXISTS rounds_patients_update_own ON rounds_patients;
+DROP POLICY IF EXISTS rounds_patients_delete_own ON rounds_patients;
+
+CREATE POLICY rounds_patients_select_own ON rounds_patients
+    FOR SELECT TO authenticated
+    USING (
+        EXISTS (
+            SELECT 1 FROM rounds_sessions s
+            WHERE s.id = session_id AND s.user_id = auth.uid()::text
+        )
+    );
+
+CREATE POLICY rounds_patients_insert_own ON rounds_patients
+    FOR INSERT TO authenticated
+    WITH CHECK (
+        EXISTS (
+            SELECT 1 FROM rounds_sessions s
+            WHERE s.id = session_id AND s.user_id = auth.uid()::text
+        )
+    );
+
+CREATE POLICY rounds_patients_update_own ON rounds_patients
+    FOR UPDATE TO authenticated
+    USING (
+        EXISTS (
+            SELECT 1 FROM rounds_sessions s
+            WHERE s.id = session_id AND s.user_id = auth.uid()::text
+        )
+    );
+
+CREATE POLICY rounds_patients_delete_own ON rounds_patients
+    FOR DELETE TO authenticated
+    USING (
+        EXISTS (
+            SELECT 1 FROM rounds_sessions s
+            WHERE s.id = session_id AND s.user_id = auth.uid()::text
+        )
+    );
+
+-- ═══════════════════════════════════════════════════════════════════════════════
+-- 9. notes — Round 183 column additions
+--    Base table was created in section 6 above (patient_label, followup_due_at,
+--    followup_status, followup_type, reminder_at already present).
+--    Add: body, followup_at (canonical alias), tags, and extend status check.
+-- ═══════════════════════════════════════════════════════════════════════════════
+
+ALTER TABLE notes ADD COLUMN IF NOT EXISTS body        TEXT;
+ALTER TABLE notes ADD COLUMN IF NOT EXISTS followup_at TIMESTAMPTZ;
+ALTER TABLE notes ADD COLUMN IF NOT EXISTS tags        JSONB DEFAULT '[]'::jsonb;
+
+-- Body size limit (50 KB)
+DO $$ BEGIN
+  ALTER TABLE notes ADD CONSTRAINT notes_body_len
+    CHECK (length(COALESCE(body, content, '')) <= 50000);
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+
+-- Extend followup_status to include 'completed' and 'overdue' (R183 spec)
+DO $$ BEGIN
+  ALTER TABLE notes DROP CONSTRAINT notes_followup_status_check;
+EXCEPTION WHEN undefined_object THEN NULL; END $$;
+
+DO $$ BEGIN
+  ALTER TABLE notes ADD CONSTRAINT notes_followup_status_check
+    CHECK (followup_status IN ('pending', 'done', 'dismissed', 'completed', 'overdue'));
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+
+-- RLS: notes are user-scoped
+ALTER TABLE notes ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS notes_select_own ON notes;
+DROP POLICY IF EXISTS notes_insert_own ON notes;
+DROP POLICY IF EXISTS notes_update_own ON notes;
+DROP POLICY IF EXISTS notes_delete_own ON notes;
+
+CREATE POLICY notes_select_own ON notes
+    FOR SELECT TO authenticated
+    USING (user_id = auth.uid()::text);
+
+CREATE POLICY notes_insert_own ON notes
+    FOR INSERT TO authenticated
+    WITH CHECK (user_id = auth.uid()::text);
+
+CREATE POLICY notes_update_own ON notes
+    FOR UPDATE TO authenticated
+    USING (user_id = auth.uid()::text)
+    WITH CHECK (user_id = auth.uid()::text);
+
+CREATE POLICY notes_delete_own ON notes
+    FOR DELETE TO authenticated
+    USING (user_id = auth.uid()::text);
+
+-- ═══════════════════════════════════════════════════════════════════════════════
+-- 10. education_cases — Round 183 column additions
+--     Base table created in section 3. Add: user_id, case_type, payload,
+--     is_fictional constraint, expires_at (PIPA §23 30-day retention).
+-- ═══════════════════════════════════════════════════════════════════════════════
+
+ALTER TABLE education_cases ADD COLUMN IF NOT EXISTS user_id      TEXT;
+ALTER TABLE education_cases ADD COLUMN IF NOT EXISTS case_type    TEXT;
+ALTER TABLE education_cases ADD COLUMN IF NOT EXISTS payload      JSONB;
+ALTER TABLE education_cases ADD COLUMN IF NOT EXISTS is_fictional BOOLEAN NOT NULL DEFAULT TRUE;
+ALTER TABLE education_cases ADD COLUMN IF NOT EXISTS expires_at   TIMESTAMPTZ;
+
+-- Backfill expires_at for existing rows (PIPA 23조: 30-day retention)
+UPDATE education_cases
+SET expires_at = created_at + INTERVAL '30 days'
+WHERE expires_at IS NULL;
+
+DO $$ BEGIN
+  ALTER TABLE education_cases ALTER COLUMN expires_at
+    SET DEFAULT NOW() + INTERVAL '30 days';
+EXCEPTION WHEN others THEN NULL; END $$;
+
+-- All education cases must be fictional — SaMD avoidance
+DO $$ BEGIN
+  ALTER TABLE education_cases ADD CONSTRAINT education_cases_is_fictional_true
+    CHECK (is_fictional = TRUE);
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+
+CREATE INDEX IF NOT EXISTS ix_education_cases_user
+    ON education_cases (user_id)
+    WHERE user_id IS NOT NULL;
+
+CREATE INDEX IF NOT EXISTS ix_education_cases_expiry
+    ON education_cases (expires_at);
+
+COMMENT ON COLUMN education_cases.is_fictional IS
+    'Must always be TRUE — DB constraint enforced. SaMD-avoidance: no real patient data.';
+
+COMMENT ON COLUMN education_cases.expires_at IS
+    'PIPA 23조 retention: rows expire 30 days post-creation. '
+    'Periodic DELETE WHERE expires_at < NOW() required by application layer.';
+
+-- RLS: education_cases user-scoped
+ALTER TABLE education_cases ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS education_cases_select_own ON education_cases;
+DROP POLICY IF EXISTS education_cases_insert_own ON education_cases;
+DROP POLICY IF EXISTS education_cases_update_own ON education_cases;
+DROP POLICY IF EXISTS education_cases_delete_own ON education_cases;
+
+CREATE POLICY education_cases_select_own ON education_cases
+    FOR SELECT TO authenticated
+    USING (user_id = auth.uid()::text OR user_id IS NULL);
+
+CREATE POLICY education_cases_insert_own ON education_cases
+    FOR INSERT TO authenticated
+    WITH CHECK (user_id = auth.uid()::text);
+
+CREATE POLICY education_cases_update_own ON education_cases
+    FOR UPDATE TO authenticated
+    USING (user_id = auth.uid()::text)
+    WITH CHECK (user_id = auth.uid()::text);
+
+CREATE POLICY education_cases_delete_own ON education_cases
+    FOR DELETE TO authenticated
+    USING (user_id = auth.uid()::text);
+
+-- ═══════════════════════════════════════════════════════════════════════════════
+-- 11. education_progress — Round 183: add answer (JSONB) column + RLS
+--     Base table created in section 4 with answer_text (TEXT).
+-- ═══════════════════════════════════════════════════════════════════════════════
+
+ALTER TABLE education_progress ADD COLUMN IF NOT EXISTS answer JSONB;
+
+-- RLS: education_progress user-scoped
+ALTER TABLE education_progress ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS education_progress_select_own ON education_progress;
+DROP POLICY IF EXISTS education_progress_insert_own ON education_progress;
+DROP POLICY IF EXISTS education_progress_delete_own ON education_progress;
+
+CREATE POLICY education_progress_select_own ON education_progress
+    FOR SELECT TO authenticated
+    USING (user_id = auth.uid()::text);
+
+CREATE POLICY education_progress_insert_own ON education_progress
+    FOR INSERT TO authenticated
+    WITH CHECK (user_id = auth.uid()::text);
+
+CREATE POLICY education_progress_delete_own ON education_progress
+    FOR DELETE TO authenticated
+    USING (user_id = auth.uid()::text);
+
+-- ═══════════════════════════════════════════════════════════════════════════════
 -- Verification query — run after migration to confirm tables exist.
 -- ═══════════════════════════════════════════════════════════════════════════════
 
@@ -400,6 +735,8 @@ WHERE table_schema = 'public'
       'education_cases',
       'education_progress',
       'calculator_logs',
-      'notes'
+      'notes',
+      'rounds_sessions',
+      'rounds_patients'
   )
 ORDER BY table_name;

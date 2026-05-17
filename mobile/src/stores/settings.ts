@@ -100,6 +100,13 @@ export interface SettingsState {
    * Persisted so the user's last choice is remembered across sessions.
    */
   bookmarksViewMode: 'list' | 'grid';
+  /**
+   * Round 183 — 회진 타이머 목표 (분/환자).
+   *
+   * RoundsTimerDisplay 의 페이스 미터 기준값.
+   * 유효 범위: 1–30분. Default 5분/환자.
+   */
+  roundsTimerTargetMinPerPatient: number;
   setLang: (lang: Lang) => void;
   setTheme: (theme: Theme) => void;
   setFontScale: (fontScale: number) => void;
@@ -114,6 +121,7 @@ export interface SettingsState {
   setRoundsStartingRoom: (v: string) => void;
   setRoundsPreset: (id: DisplayStatusPresetId) => void;
   setBookmarksViewMode: (mode: 'list' | 'grid') => void;
+  setRoundsTimerTargetMinPerPatient: (v: number) => void;
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -135,6 +143,7 @@ export const useSettingsStore = create<SettingsState>()(
       roundsStartingRoom: '601',
       roundsPreset: DEFAULT_PRESET,
       bookmarksViewMode: 'list',
+      roundsTimerTargetMinPerPatient: 5,
       setLang: (lang) => set({ lang }),
       setTheme: (theme) => set({ theme }),
       setFontScale: (fontScale) => set({ fontScale }),
@@ -155,11 +164,15 @@ export const useSettingsStore = create<SettingsState>()(
       },
       setRoundsPreset: (roundsPreset) => set({ roundsPreset }),
       setBookmarksViewMode: (bookmarksViewMode) => set({ bookmarksViewMode }),
+      setRoundsTimerTargetMinPerPatient: (v) => {
+        const clamped = Math.max(1, Math.min(30, Math.round(v)));
+        set({ roundsTimerTargetMinPerPatient: clamped });
+      },
     }),
     {
       name: 'go.settings',
       storage: createJSONStorage(() => AsyncStorage),
-      version: 9,
+      version: 10,
       migrate: (persistedState, _version) => {
         const s = (persistedState ?? {}) as Partial<SettingsState>;
         // v1 → v2: emrVisionEnabled 추가.
@@ -170,6 +183,7 @@ export const useSettingsStore = create<SettingsState>()(
         // v6 → v7: roundsStartingRoom 추가 (R152, default '601').
         // v7 → v8: roundsPreset 추가 (R160, default 'general').
         // v8 → v9: bookmarksViewMode 추가 (R178, default 'list').
+        // v9 → v10: roundsTimerTargetMinPerPatient 추가 (R183, default 5).
         return {
           ...s,
           emrVisionEnabled: s.emrVisionEnabled ?? false,
@@ -183,6 +197,7 @@ export const useSettingsStore = create<SettingsState>()(
           roundsStartingRoom: s.roundsStartingRoom ?? '601',
           roundsPreset: s.roundsPreset ?? DEFAULT_PRESET,
           bookmarksViewMode: s.bookmarksViewMode ?? 'list',
+          roundsTimerTargetMinPerPatient: s.roundsTimerTargetMinPerPatient ?? 5,
         } as SettingsState;
       },
     },

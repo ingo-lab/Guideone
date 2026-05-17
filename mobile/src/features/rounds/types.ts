@@ -168,6 +168,33 @@ export interface RoundsPatient {
     t?: number;
     spo2?: number;
   };
+  /**
+   * Round 183 — Feature 1: Patient Quick-Flags.
+   *
+   * Five at-a-glance status toggles set by the clinician.
+   * All flags default to false / absent. F250 compliant: no action verbs.
+   * Displayed as icon pills on the patient card and editable via PatientQuickFlagsSheet.
+   */
+  flags?: {
+    npo?: boolean;               // 금식
+    contactPrecaution?: boolean; // 접촉주의
+    dnar?: boolean;              // DNR / Code Status
+    allergy?: boolean;           // Allergy 주의
+    isolation?: boolean;         // 격리
+  };
+  /**
+   * Round 183 — Feature 4: Critical Labs.
+   *
+   * Manually-entered critical lab values for Phase 0. Phase 1 will integrate
+   * with EMR backend. F250: informational display only, no clinical decisions.
+   */
+  criticalLabs?: {
+    name: string;
+    value: string;
+    refRange: string;
+    severity: 'high' | 'medium' | 'low';
+    flagDirection: 'up' | 'down';
+  }[];
   checklist: CheckListItem[];
   notes: RoundsNote[];
   guidelineLookups: RoundsLookup[];
