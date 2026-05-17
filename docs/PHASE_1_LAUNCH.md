@@ -8,14 +8,18 @@
 
 ---
 
-## 현재 상태 (2026-05-10)
+## 현재 상태 (2026-05-17, R185 시점)
 
-✅ **모든 코드 준비 완료** (R116-R135 21 라운드 누적)
+✅ **모든 코드 준비 완료** (R116-R185 70 라운드 누적)
 
-- 모바일: 3,703 tests, web 자동 배포 라이브 (`https://guideone.pages.dev`)
-- 백엔드: 224 tests, in-memory mode 작동, SQL 모드 코드 준비 완료
-- 마이그레이션: 002 (clinref tables) + 003 (Supabase linter) + 004 (의국 protocols + RLS) 작성 완료
-- CI/CD: GitHub Actions 워크플로우 준비됨 (`.github/workflows/deploy-backend-cloud-run.yml`, `eas-build.yml`)
+- **features.json: 47/54 passing (86.7% Phase 0 max)** — R175-R184 10 라운드에 +31 features flipped
+- 모바일: 5,957 tests / 122 suites, web 자동 배포 라이브 (`https://guideone.pages.dev`)
+- 백엔드: ~329 tests (224 + R183 신규 105 phi_guard + migration_002), in-memory mode 작동, SQL 모드 자동 swap 준비 완료
+- 마이그레이션 5종 idempotent: 001 (RLS) + 002 (clinref + rounds + notes + education, R183 완성) + 003 (linter fixes) + 004 (protocols) + 005 (display_status flex)
+- CI/CD: GitHub Actions 준비됨 (`deploy-backend-cloud-run.yml`, `eas-build.yml`, `deploy-cloudflare.yml`)
+- **Phase 1 wiring 가이드: [`docs/PHASE_1_BACKEND_WIRING.md`](./PHASE_1_BACKEND_WIRING.md)** ← step-by-step swap procedure
+
+남은 7 features = 모두 Phase 1 backend 의존 (auth / push / kakao / nightly sync). 본 문서의 5 단계 사용자 액션 완료 시 자동 활성화.
 
 ❌ **사용자 액션 대기 중** (5 항목)
 
