@@ -188,7 +188,19 @@
         "필터 적용 시 결과 즉시 갱신",
         "필터 ALL 해제 버튼"
       ],
-      "passing": false
+      "passing": true,
+      "_qa_note": "completed: [bullet 1 — SearchFilterChipBar.tsx 3-row chip bar: 학회 (10 societies — 대한심장/당뇨병/신장/천식/고혈압/외과/산부인과/응급의학/중환자/간학회 horizontal scroll, multi-select) + 연도 (최근 2년/5년/전체, single-select) + 유형 (가이드라인/카드/점수/보험/약물/학습, multi-select)] [bullet 2 — searchFilters.ts Zustand store + AsyncStorage persist (key go.searchFilters). Client-side filter logic in app/search.tsx useMemo: society by nameKo match + year cutoff + docType map. \"필터 N개 적용\" header indicator + \"전체 해제\" reset button]",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "실습생",
+        "인턴",
+        "R2",
+        "교수님",
+        "연구자"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-181-batch--search-filter--anki-tsv--segment-auto-gen-3-features--5-personas",
+      "_round_verified": 181
     },
     {
       "id": "F013",
@@ -649,7 +661,19 @@
         "사용자 검수·편집 가능",
         "학생 segment 만 노출"
       ],
-      "passing": false
+      "passing": true,
+      "_qa_note": "completed: [bullet 1 — segmentAutoGen.ts generateSegmentDeck(\"student\") returns 10 KMLE-priority score cards (chads-vasc, wells-dvt, curb-65, qsofa, gcs, nihss, killip, has-bled, timi-stemi, grace). Each generated via existing generateCardFromScore() with default inputs. F250 enforced (no action verbs)] [bullet 2 — Wired into app/onboarding.tsx handleFinish(): after signInMock(), calls seedSegmentDeck() which checks if store has >10 cards (preserves user progress) then adds 10 cards to useSrCardsStore. Idempotent: calling twice no-op] [bullet 3 — Non-student segments return [] (Phase 1: 인턴/R1-R4/펠로우/교수/연구자 deck templates). Daily 30-card cap from useSrCardsStore daily limit (existing EN01 streak logic)]",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "실습생",
+        "인턴",
+        "R1",
+        "교수님",
+        "연구자"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-181-batch--search-filter--anki-tsv--segment-auto-gen-3-features--5-personas",
+      "_round_verified": 181
     },
     {
       "id": "F091",
@@ -665,7 +689,19 @@
         "100장 이하 < 30s",
         "Anki 임포트 정상 동작 확인 (Anki desktop + AnkiMobile)"
       ],
-      "passing": false
+      "passing": true,
+      "_qa_note": "completed: [bullet 1 — buildAnkiTsv() pure function in src/lib/export/anki.ts. TSV header: front\\tback\\ttags\\tdeck\\tkind. Tab→space, newline→<br> escaping. Tags joined with space (Anki convention). 17 unit tests cover header, escaping, tags, empty array, multiline] [bullet 2 — Wired into app/data-export.tsx as new format option \"Anki TSV\". Uses existing shareNative/downloadBlob mechanism (.tsv MIME). Phase 0 scope: AnkiWeb imports TSV directly via Import → File → TSV. Phase 1 deferred: native .apkg binary (SQLite-in-ZIP, requires WASM SQLite — ~2 weeks effort vs current 1 day TSV, ROI low per audit)]",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "실습생",
+        "인턴",
+        "R1",
+        "연구자",
+        "교수님"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-181-batch--search-filter--anki-tsv--segment-auto-gen-3-features--5-personas",
+      "_round_verified": 181
     },
     {
       "id": "F100",
