@@ -20,6 +20,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { fetchInsuranceList, type InsuranceDto } from '@/lib/api';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
+import { InsuranceRenewalBadge } from '@/ui/molecules/InsuranceRenewalBadge';
 import { SubTabBar, type SubTab } from '@/ui/molecules/SubTabBar';
 import { TierLegendStrip, type TierLegendItem } from '@/ui/molecules/TierLegendStrip';
 
@@ -145,6 +146,9 @@ export default function InsuranceTab() {
                   {ic.coverage_class}
                 </Text>
               </View>
+              {ic.notice_date ? (
+                <InsuranceRenewalBadge noticeDate={ic.notice_date} />
+              ) : null}
             </View>
             <Text className="text-fg-primary dark:text-fg-d-primary text-base font-semibold leading-5" numberOfLines={2}>
               {ic.name_ko}
