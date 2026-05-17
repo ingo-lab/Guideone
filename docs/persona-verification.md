@@ -1304,3 +1304,53 @@ R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Res
 - **Common friction**: bundled/cache outdated 가능성, badge 색 의미 학습 필요, FSRS schedule 과 임상 schedule 충돌.
 - **Common risk**: outdated 카드 인용 → 후폭풍 (보험 거부, 학회 신뢰), Phase 0 device-local 만 (multi-device sync 부재), lint 가 의도 못 잡는 false positive.
 
+---
+
+## Round 181 Batch — Search filter + Anki TSV + Segment auto-gen (3 features × 5 personas)
+
+> 3 real implementations: F012 (검색 필터 chip bar 3-row), F091 (Anki TSV export — Phase 0 scope, AnkiWeb 호환), F090 (학생 segment auto-deck — 10 KMLE 우선 score 카드 onboarding 후 자동 seed).
+
+---
+
+## Feature: F012 — 검색 필터 (학회·연도·doc_type)
+
+> SearchFilterChipBar 3-row (학회 10개 multi / 연도 single / 유형 multi) + Zustand persist. Client-side filter in app/search.tsx useMemo.
+
+- `stu-002` 본과4 KMLE prep: "STEMI" + 학회 chip "대한심장학회" multi 선택 → 노이즈 차단. 야마 정리 효율 ↑. **Risk**: 학회 chip 선택 잊고 다른 분과 검색하면 결과 0.
+- `intern-001` ER 인턴 차팅: 외상 검색 시 "대한외상학회" + 최근 2년 → 활동 중 fast lookup. **Risk**: 활동 중 chip tap miss → 부정확한 필터.
+- `r2-im-002` 내과 R2 외래: COPD 검색 + 유형 "가이드라인"만 → 카드 noise 제거. **Risk**: 유형 multi 다 선택 안 하면 결과 너무 좁아짐.
+- `att-im-001` 내과 교수 외래: 최근 5년 + 대한심장학회 + 가이드라인 → routine 검색 filter 저장. **Risk**: 저장된 filter 다른 환자 case 에 그대로 적용 → 무의식 검색 bias.
+- `researcher-001` 연구자 paper 작성: 학회 multi 선택 (paper inclusion criteria) + 최근 2년. **Risk**: filter persisted (AsyncStorage) → 다음 session 까지 잠재 bias.
+
+---
+
+## Feature: F091 — Anki TSV export (Phase 0 scope)
+
+> buildAnkiTsv() → header front\tback\ttags\tdeck\tkind. Tab→space, newline→<br> escape. AnkiWeb Import → File → TSV.
+
+- `stu-001` 본과3 학습: KMLE 직전 SR 카드 TSV → Anki desktop 으로 retention. **Risk**: AnkiWeb TSV import 시 한국어 charset 인코딩 issue 가능 (UTF-8 BOM 부재).
+- `stu-002` 본과4: 본인 score-case 카드 TSV export → 친구와 공유. **Risk**: TSV 공유 시 환자 anonymized 라도 case context 노출.
+- `intern-001` 인턴: 인턴 1개월 누적 카드 → 다음 rotation 전 export 정리. **Risk**: tags="guideone score-case" 같은 generic tag — Anki 에서 specialty 별 분류 어려움.
+- `researcher-001` 연구자: paper 부속 자료로 score 카드 TSV → reviewer 검토 자료. **Risk**: paper 인용 quality 와 educational TSV 의 mismatch.
+- `att-im-001` 내과 교수: SR 학습 카드 → 본인 강의 자료로 변환. **Risk**: 강의 자료 변환 시 본 앱 면책 footer 누락 → 강의 disclaimer 따로 추가 필요.
+
+---
+
+## Feature: F090 — 학생 segment 학습 카드 자동 생성
+
+> onboarding handleFinish() → seedSegmentDeck("student") → 10 KMLE 우선 score 카드 (chads-vasc, wells-dvt, curb-65, qsofa, gcs, nihss, killip, has-bled, timi-stemi, grace) auto-seed.
+
+- `stu-001` 본과3 첫 설치: onboarding 끝나면 10 카드 자동 — 첫 학습 친화. **Risk**: 본3 KMLE 출제 빈도 priority 가 실제 보드와 다름.
+- `stu-002` 본과4 KMLE prep: 10 카드만으로 부족 — 30 카드 cap 까지 본인 추가 필요. **Risk**: 본4 입장에서 10 카드 = trivial, 학습 의욕 떨어짐.
+- `intern-001` 인턴 (non-student): 인턴 segment 라 자동 카드 [] (Phase 1 deferred). **Risk**: 인턴이 본인 segment 학습 자료 없어 의국 카톡 의존.
+- `att-im-001` 교수 (non-student): 교수 segment auto-deck X — Phase 1 추가 (5-10 카드 reference). **Risk**: 교수 segment 의 daily reference deck 부재.
+- `researcher-001` 연구자: researcher segment auto-deck X. paper-relevant 카드 본인 bookmark 의존. **Risk**: researcher segment 학습 흐름 없음.
+
+---
+
+### Coverage summary (R181 batch)
+- **5/8 카테고리** (실습생 / 인턴 / R1 / R2 / 교수님 / 연구자).
+- **3 features × 5 personas = 15 mini-assessments**.
+- **Common friction**: filter / segment selection 의 학습 부담 (본3 학생, 50대 교수), TSV charset / tag generic 함, Phase 0 scope 가 segment student 만.
+- **Common risk**: filter persisted 가 다음 session bias, TSV 공유 시 case context 노출, segment auto-deck KMLE priority 와 실제 시험 mismatch.
+

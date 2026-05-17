@@ -35,7 +35,9 @@ import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { useClinicalSearch } from '@/lib/queries/useClinicalSearch';
 import { useUnifiedSearch } from '@/lib/queries/useUnifiedSearch';
 import { useRecentSearchesStore } from '@/stores/recentSearches';
+import { useSearchFiltersStore } from '@/stores/searchFilters';
 import { useSettingsStore } from '@/stores/settings';
+import { SearchFilterChipBar } from '@/ui/molecules/SearchFilterChipBar';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
@@ -151,6 +153,11 @@ export default function SearchScreen() {
   const guidelinesQ = useGuidelinesIndex();
   const clinicalSearch = useClinicalSearch();
 
+  // F012 — search filters
+  const selectedSocieties = useSearchFiltersStore((s) => s.selectedSocieties);
+  const yearRange = useSearchFiltersStore((s) => s.yearRange);
+  const selectedDocTypes = useSearchFiltersStore((s) => s.selectedDocTypes);
+
   // Unified search — fires on every keystroke once query >= 3 chars.
   // Network-first with offline fallback: source='network' or source='fallback'.
   const unifiedQ = useUnifiedSearch(deferredQ, '전체', deferredQ.trim().length > 2);
@@ -169,10 +176,47 @@ export default function SearchScreen() {
 
   const indexReady = Boolean(cardsQ.data && insQ.data);
 
+  const currentYear = new Date().getFullYear();
+
   const results: SearchResult[] = useMemo(() => {
     if (!indexReady) return [];
-    return searchAll(deferredQ);
-  }, [deferredQ, indexReady]);
+    const rawResults = searchAll(deferredQ);
+
+    // F012 — client-side filtering
+    return rawResults.filter((r) => {
+      // Society filter: if any societies selected, result must match one
+      if (selectedSocieties.length > 0) {
+        const code = r.societyNameKo ?? '';
+        const matched = selectedSocieties.some(
+          (sc) =>
+            code.toLowerCase().includes(sc.toLowerCase()) ||
+            (r as SearchResult & { societyCode?: string }).societyCode === sc,
+        );
+        if (!matched) return false;
+      }
+
+      // Year range filter
+      if (yearRange !== 'all' && r.publicationYear) {
+        const cutoff = yearRange === 'last2' ? currentYear - 2 : currentYear - 5;
+        if (r.publicationYear < cutoff) return false;
+      }
+
+      // Doc type filter: empty = accept all
+      if (selectedDocTypes.length > 0) {
+        const typeMap: Record<string, string> = {
+          card: '카드',
+          insurance: '보험',
+          guideline: '가이드라인',
+        };
+        const mappedType = typeMap[r.docType] ?? r.docType;
+        if (!selectedDocTypes.includes(mappedType as import('@/stores/searchFilters').DocTypeFilter)) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+  }, [deferredQ, indexReady, selectedSocieties, yearRange, selectedDocTypes, currentYear]);
 
   const showResults = q.trim().length > 0;
 
@@ -321,10 +365,8 @@ export default function SearchScreen() {
           ) : null}
         </View>
 
-        {/* Filter row removed in 2026-04-30 IA redesign — sub-tab navigation
-            now lives inside dedicated 가이드라인 / 카드 / 보험 tabs. Search
-            stays a unified result list; users browse via tabs for filtered
-            views. */}
+        {/* F012 — 검색 필터 (학회 · 연도 · doc_type) */}
+        <SearchFilterChipBar />
 
         <ScrollView contentContainerClassName="pb-36" showsVerticalScrollIndicator={false}>
           {/* Empty state — show recents + suggestions */}
