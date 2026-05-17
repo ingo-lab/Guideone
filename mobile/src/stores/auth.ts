@@ -296,6 +296,8 @@ export const useAuthStore = create<AuthState>()(
           const { useUserPostsStore } = require('@/stores/userPosts') as typeof import('@/stores/userPosts');
           const { usePagingStore } = require('@/stores/paging') as typeof import('@/stores/paging');
           const { useNoteCommentsStore } = require('@/stores/noteComments') as typeof import('@/stores/noteComments');
+          // R184: PIPA §39 — PIN credential must also be wiped on account deletion.
+          const { usePinStore } = require('@/stores/pin') as typeof import('@/stores/pin');
           /* eslint-enable @typescript-eslint/no-require-imports */
 
           useBookmarksStore.setState({ entriesById: {} });
@@ -312,6 +314,8 @@ export const useAuthStore = create<AuthState>()(
           useUserPostsStore.setState({ posts: {}, replies: {} });
           usePagingStore.setState({ messages: [], _auditLog: [] });
           useNoteCommentsStore.setState({ byNoteId: {} });
+          // R184: clear PIN credential (store action handles persist invalidation)
+          usePinStore.getState().clearPin();
         } catch {
           // Partial store clear is acceptable — best-effort PIPA erasure for Phase 0.
           // Phase 1: server-side cascade DELETE handles authoritative erasure.

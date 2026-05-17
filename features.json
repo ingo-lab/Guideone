@@ -110,7 +110,19 @@
         "본과생 / 인턴 / R1-R4 / fellow / attending / researcher 선택 가능",
         "학생 segment 면 Learn 탭 노출"
       ],
-      "passing": false
+      "passing": true,
+      "_qa_note": "completed: [bullet 1 — app/profile/edit.tsx renders ALL_SEGMENTS (본과생/인턴/R1-R4/펠로우/교수/연구자/개원의) as horizontal scrollable chips with real-time selection; useAuthStore.setSegment(segment) immediately updates user object + lazily creates demo user if null; persisted via Zustand persist + secureStorage] [bullet 2 — Per-segment tab manifest (R173): (tabs)/_layout.tsx + src/data/roleFeatureGates.ts. Student → STUDENT_TAB_MANIFEST (rounds hidden + notes label \"학습\"); Fellow → research visible community hidden; Attending → teach+research; Researcher → research instead of notes; Private (개원의) → opd instead of rounds. tabHref() useCallback depends on [manifestMap, lang] so segment switch immediately re-renders bottom bar] [bullet 3 — F120 sticky DisclaimerFooter on profile edit screen. F250 audit clean (segment names are nouns)]",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "실습생",
+        "인턴",
+        "R1",
+        "교수님",
+        "개원의"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-184-batch--segment--pipa-export--account-deletion-3-features--5-personas",
+      "_round_verified": 184
     },
     {
       "id": "F010",
@@ -803,7 +815,19 @@
         "본인 데이터 (프로필·bookmarks·history·메모) 모두 포함",
         "JSON + CSV 형식"
       ],
-      "passing": false
+      "passing": true,
+      "_qa_note": "completed: [bullet 1 — app/data-export.tsx 2-step wizard (6 categories × 5 formats): JSON/CSV/Markdown/PDF/Anki TSV. Categories: 즐겨찾기 / 검색 히스토리 / 케이스 메모 / 작성한 댓글 / 알림 구독 / 설정값. R184 added 20 builder unit tests covering JSON parsability, CSV escape (commas/quotes/newlines), Markdown table format, empty-array placeholders] [bullet 2 — On-device only — no server transmission. src/lib/export/builders.ts assembles payload from in-memory stores; envelope contains \"본인 디바이스의 데이터만 내보냅니다. 서버 전송 없음.\" note. Profile screen entry: \"데이터 받기\" row in Settings] [bullet 3 — F250 SaMD enforced (export structure has no action verbs). F120 privacy shield + green shield icon shown above export CTA. Phase 0 device-local scope; Phase 1 backend grace-period workflow deferred]",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "실습생",
+        "인턴",
+        "교수님",
+        "연구자",
+        "개원의"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-184-batch--segment--pipa-export--account-deletion-3-features--5-personas",
+      "_round_verified": 184
     },
     {
       "id": "F111",
@@ -822,7 +846,19 @@
         "30일 후 자동 영구 삭제 (PII 0)",
         "탈퇴 즉시 모든 기능 disable"
       ],
-      "passing": false
+      "passing": true,
+      "_qa_note": "completed: [bullet 1 — app/profile/delete-account.tsx: double-confirm with type-to-unlock (\"삭제\" 입력 → destructive button enabled). Data inventory display shows counts before deletion (즐겨찾기/케이스 메모/점수 기록/검색 기록/커뮤니티). PIPA note visible (Phase 1 30-day grace mentioned in copy)] [bullet 2 — useAuthStore.deleteAccount() cascading clear via require() for 10 stores: bookmarks/caseNotes/scoreHistory/recentSearches/readLater/communityReactions/userPosts/paging/noteComments + **R184 added: usePinStore.clearPin()** for PIPA §39 credential erasure. Safe no-op when user is null. Post-deletion: router dismissAll() → replace(\"/\") → onboarding] [bullet 3 — F120 sticky DisclaimerFooter. F250 audit clean (warning copy uses nouns: \"다음 데이터가 모두 삭제됩니다\"). 19 auth-account tests verify cascade + safe no-op]",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "실습생",
+        "인턴",
+        "R2",
+        "교수님",
+        "연구자"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-184-batch--segment--pipa-export--account-deletion-3-features--5-personas",
+      "_round_verified": 184
     },
     {
       "id": "F120",

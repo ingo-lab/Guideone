@@ -1376,3 +1376,53 @@ R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Res
 - **Common friction**: 29 drugs 만 — 외래 routine 모든 약 cover X, eGFR/체중 default 값 가정의 위험.
 - **Common risk**: dose calc 결과 reuse misclick, eGFR unknown 응급 default 가정, Phase 1 advisory 가 hepatic adjustment 부재 노출.
 
+---
+
+## Round 184 Batch — Segment + PIPA export + Account deletion (3 features × 5 personas)
+
+> 모두 device-local Phase 0 가능. F005 segment 변경 / F110 PIPA export / F111 PIPA 탈퇴. 누적 47/54 (86.7%).
+
+---
+
+## Feature: F005 — Profile · segment 변경
+
+> ALL_SEGMENTS chips + useAuthStore.setSegment + Per-segment tab manifest (R173).
+
+- `stu-002` 본과4: 졸업 후 인턴 시작 → segment 즉시 변경 → STUDENT_TAB → DEFAULT (rounds 노출). **Risk**: segment 변경 history 없어서 "언제 졸업했는지" 사용자 데이터 추적 X.
+- `intern-001` 인턴: rotation 변경 시 segment 유지 (그대로 인턴) — segment + specialty 분리. **Risk**: rotation 별 학습 데이터 segment 변경 없이는 분리 안 됨.
+- `r1-er-001` 응급 R1: R1 → R2 승급 시 segment change 빠른 access — settings/profile/edit 1탭. **Risk**: 의국 변경 / 분과 변경이 segment 변경 만으로 부족.
+- `att-im-001` 교수: 교수 segment → researcher mode 가끔 사용. **Risk**: 두 mode 동시 사용 (외래 + 연구) 시 tab 잦은 toggle 부담.
+- `att-fm-001` 개원의: 개원 후 segment 변경 → OPD tab 노출 → rounds 숨김. **Risk**: 개원의 segment label 의미를 50대 사용자가 즉시 못 알아챌 가능.
+
+---
+
+## Feature: F110 — 데이터 export 요청 (PIPA)
+
+> 6 categories × 5 formats (JSON/CSV/MD/PDF/Anki TSV). On-device only. 20 builder unit tests added in R184.
+
+- `stu-001` 본과3 학습: 야마 노트 + 즐겨찾기 export → Notion 으로 정리. **Risk**: 일부 카테고리만 선택 가능 — 어떤 데이터가 export 됐는지 confirm 후 forget.
+- `intern-001` 인턴 차팅: 검색 history + 케이스 메모 backup → device 변경 전. **Risk**: device-local backup 만 — 분실 시 lost.
+- `att-im-001` 교수: 외래 case 누적 → SR card TSV export → Anki 학습 자료. **Risk**: Anki TSV 한국어 charset (UTF-8 BOM 부재) → AnkiWeb import 시 charset issue.
+- `researcher-001` 연구자: IRB 제출용 데이터 history JSON export → reviewer 검토 자료. **Risk**: JSON envelope 의 privacy note 만으로 PIPA §17 (제3자 제공) 의무 충족 의문.
+- `att-fm-001` 개원의: 만성질환 환자 case 누적 → CSV 외래실 PC sync. **Risk**: CSV 의 한국어 escape (newline in titleKo) 가 Excel 한국어 charset 과 충돌 → 데이터 깨짐.
+
+---
+
+## Feature: F111 — 계정 탈퇴 (PIPA)
+
+> Double-confirm ("삭제" type-to-unlock) + 10 stores cascade clear (R184 +usePinStore). PIPA §39 right to erasure.
+
+- `stu-001` 본과3 본인 device 분실: 분실 후 새 device 로 데이터 wipe 의도 — but local-only 이므로 잃은 device 의 data 는 안 지워짐. **Risk**: PIPA §39 의 server-side 삭제 부재 (Phase 1 backend 필요).
+- `intern-001` 인턴 rotation 종료: 의국 device 반납 전 personal data 삭제. **Risk**: usePinStore clear 후 의국 다음 사용자가 PIN 재설정 시 stale data 가능.
+- `r2-im-002` R2 의국 전환: 의국 변경 시 본인 case notes + bookmark wipe → 새 의국에서 fresh start. **Risk**: PIPA §39 grace 30일 없이 즉시 wipe → 실수 / 후회 case 부재.
+- `att-im-001` 교수 은퇴: 은퇴 후 본인 case notes + 강의 자료 archive 후 wipe. **Risk**: Phase 1 backend 미연동 → server-side data (case notes sync) 못 wipe.
+- `researcher-001` 연구자 IRB 종료: IRB 종료 후 모든 case notes wipe (협약 의무). **Risk**: 연구자 입장에서 server-side hold 필요 — Phase 1 deferred.
+
+---
+
+### Coverage summary (R184 batch)
+- **7/8 카테고리** (실습생 / 인턴 / R1 / R2 / 교수님 / 개원의 / 연구자).
+- **3 features × 5 personas = 15 mini-assessments**.
+- **Common friction**: device-local only (multi-device sync 부재), categorical export 의 user expectation gap (한국어 charset / PIPA §17 footnote).
+- **Common risk**: PIPA §39 grace period 부재 (즉시 wipe 만), Phase 1 backend 미연동 시 server-side data hold X, segment change history 부재.
+
