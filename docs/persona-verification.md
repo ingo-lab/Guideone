@@ -1354,3 +1354,25 @@ R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Res
 - **Common friction**: filter / segment selection 의 학습 부담 (본3 학생, 50대 교수), TSV charset / tag generic 함, Phase 0 scope 가 segment student 만.
 - **Common risk**: filter persisted 가 다음 session bias, TSV 공유 시 case context 노출, segment auto-deck KMLE priority 와 실제 시험 mismatch.
 
+---
+
+## Round 182 Batch — Drug dose calculator C2 × 5 personas
+
+> /calc/drug/[drugId] dynamic route + /calc/drug/index listing (29 drugs). 신기능 wired (eGFR/CrCl); 간 advisory banner (Phase 1 자동 calc 예정); DUR/HIRA Phase 1.
+
+## Feature: C2 — 약물 dose 계산기 (신/간 조정 + KFDA + DUR + HIRA)
+
+> Phase 0 scope: 29 drugs catalog + eGFR/CrCl 신기능 + hepatic advisory + 학회/KFDA deep link. Phase 1: 간 auto calc, DUR matrix, HIRA OpenAPI.
+
+- `intern-001` ER 인턴 차팅: STEMI heparin dose — 체중 70kg + eGFR 60 입력 → displayDose 즉시. **Risk**: eGFR 알 수 없는 응급 환자 (Cr 안 확인) → default 60 으로 가정 시 dose overshoot.
+- `r1-er-001` 응급 R1 외상 활동: 진통제 morphine 체중 기반 — 신기능 unknown 시 advisory 노출. **Risk**: 활동 중 체중 estimate 부정확 → 1-2 mg/kg 차이로 dose 1.5x 위험.
+- `r2-im-002` 내과 R2 외래: 만성질환 환자 metformin eGFR-stage 조정. **Risk**: eGFR 입력 후 결과 reuse 시 다른 환자에 적용 misclick.
+- `att-im-001` 내과 교수 외래: 5분 환자 신약 dose lookup. 29 drugs listing 검색. **Risk**: 29개 drug 만 — 외래 routine 모든 약 cover 안 됨 (Phase 1 확장 필요).
+- `att-fm-001` 가정의학과 개원의: 만성질환 follow-up apixaban dose — 신기능 + 체중. **Risk**: 50대 개원의 hepatic advisory 의 "Phase 1 추가 예정" 문구 보고 신뢰 떨어짐.
+
+### Coverage summary (R182 batch)
+- **5/8 카테고리** (인턴 / R1 / R2 / 교수님 / 개원의).
+- **1 feature × 5 personas = 5 mini-assessments**.
+- **Common friction**: 29 drugs 만 — 외래 routine 모든 약 cover X, eGFR/체중 default 값 가정의 위험.
+- **Common risk**: dose calc 결과 reuse misclick, eGFR unknown 응급 default 가정, Phase 1 advisory 가 hepatic adjustment 부재 노출.
+

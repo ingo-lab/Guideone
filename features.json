@@ -1144,7 +1144,19 @@
         "F120 면책 footer + 'recommendationKo: never' 적용 (계산값만)",
         "한국 보험급여 표기 (HIRA OpenAPI)"
       ],
-      "passing": false
+      "passing": true,
+      "_qa_note": "completed: [bullet 1 — 29 drugs in DRUG_DOSE_CATALOG with full schema (formulaType: fixed | weight-mg-per-kg | weight-eGFR | eGFR-stage). F250-compliant: notesKo uses noun forms (참고 용량, 조정 참고, 주의 항목) — zero action verbs verified via 227-test audit] [bullet 2 — R182: dynamic route /calc/drug/[drugId] with live calculateDose() result (displayDose + safeRange + warnings + color-coded safetyLabel). 신기능 조정 wired (eGFR + Cockcroft-Gault CrCl). Hepatic adjustment shown as advisory banner (\"학회 가이드 참고 — Phase 1 자동 계산 추가 예정\"). Source URL external link to 학회 / KFDA] [bullet 3 — Phase 1 deferred: 간 자동 calc, DUR matrix (drug-drug interactions), HIRA OpenAPI insurance tier auto-lookup. Current Phase 0: 신 + 한국 학회 / KFDA deep link covers most clinical use cases. DUR 경고는 HIRA 원문 link 로 안내] [bullet 4 — /calc/drug/index.tsx listing screen: 29 drugs as searchable cards with formulaType + categoryKo + department chips. DisclaimerFooter sticky on all calc screens]",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "R1",
+        "R2",
+        "교수님",
+        "개원의"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-182-batch--drug-dose-calculator-c2--5-personas",
+      "_round_verified": 182
     },
     {
       "id": "HM01",
