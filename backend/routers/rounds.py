@@ -31,6 +31,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Path, Query
+from fastapi.responses import Response
 
 from db.connection import DB_MODE
 from db.repos.sessions import get_sessions_repo

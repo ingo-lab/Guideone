@@ -42,6 +42,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { isPhiSafeAlias, phiRejectionReason } from '@/features/rounds/aliasGuard';
 import { useRoundsStore } from '@/features/rounds/store';
+import { useRoundsTimerStore } from '@/stores/roundsTimer';
 import {
   useRoundsAddPatient,
   useRoundsRemovePatient,
@@ -57,7 +58,9 @@ import {
 import { Fonts } from '@/constants/theme';
 import { useSettingsStore } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
+import { CriticalLabsAlert } from '@/ui/molecules/CriticalLabsAlert';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
+import { RoundsTimerDisplay } from '@/ui/molecules/RoundsTimerDisplay';
 import { ScorePanel } from '@/ui/molecules/ScorePanel';
 import { PhiWarningBanner } from '@/ui/organisms/PhiWarningBanner';
 import { RoundsSessionHeader } from '@/ui/organisms/RoundsSessionHeader';
@@ -494,6 +497,10 @@ export default function RoundsIndexScreen() {
   // Round 160: 분야별 displayStatus preset (general/er/surgery/dialysis).
   const roundsPreset = useSettingsStore((s) => s.roundsPreset);
   const activePreset = getPreset(roundsPreset);
+  // Round 183 — Feature 3: 회진 timer target (분/환자).
+  const roundsTimerTarget = useSettingsStore((s) => s.roundsTimerTargetMinPerPatient);
+  const timerStart = useRoundsTimerStore((s) => s.start);
+  const timerSessionId = useRoundsTimerStore((s) => s.sessionId);
 
   const getActiveSession      = useRoundsStore((s) => s.getActiveSession);
   const getSession            = useRoundsStore((s) => s.getSession);
@@ -531,6 +538,14 @@ export default function RoundsIndexScreen() {
 
   // Progress bar values
   const doneCount = useMemo(() => patients.filter(isPatientDone).length, [patients]);
+
+  // Round 183 — Feature 3: auto-start round timer when session begins.
+  // Only starts if timer is not already running for this session (idempotent).
+  useEffect(() => {
+    if (sessionId && timerSessionId !== sessionId) {
+      timerStart(sessionId, roundsTimerTarget);
+    }
+  }, [sessionId, timerSessionId, timerStart, roundsTimerTarget]);
 
   // Round 160 — reset filter when preset changes so a stale chip label is never active.
   useEffect(() => {
@@ -716,6 +731,16 @@ export default function RoundsIndexScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={{ flex: 1 }}
       >
+        {/* Round 183 — Feature 4: Critical Labs Alert
+            Aggregates critical lab values across all patients in the session.
+            Auto-expanded when any patient has criticalLabs; renders null otherwise. */}
+        <CriticalLabsAlert
+          patients={patients}
+          onSelectPatient={(patientId) =>
+            router.push({ pathname: '/rounds/patient/[id]', params: { id: patientId } })
+          }
+        />
+
         {/* Quick-add panel */}
         {showAddPanel ? (
           <QuickAddPanel
@@ -1060,6 +1085,23 @@ export default function RoundsIndexScreen() {
         presetId={roundsPreset as import('@/data/displayStatusPresets').DisplayStatusPresetId}
         onClose={() => setScorePanelOpen(false)}
       />
+
+      {/* Round 183 — Feature 3: floating round timer (top-right, auto-collapses).
+          Positioned absolute to avoid disrupting list scrolling. */}
+      <View
+        pointerEvents="box-none"
+        style={{
+          position: 'absolute',
+          top: 90,
+          right: 12,
+          zIndex: 50,
+        }}
+      >
+        <RoundsTimerDisplay
+          patientsCompleted={doneCount}
+          totalPatients={patients.length}
+        />
+      </View>
 
       {/* F120 — DisclaimerFooter must be visible on all clinical screens */}
       <DisclaimerFooter lang={lang} />
