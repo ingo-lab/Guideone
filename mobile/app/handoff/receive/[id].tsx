@@ -64,11 +64,11 @@ function MatchCard({ match }: { match: SymptomMatch }) {
     >
       <View className="flex-row items-center gap-2 mb-2">
         <View className={`${c.bg} rounded-md px-1.5 py-0.5`}>
-          <Text className={`${c.text} text-[10px] font-extrabold`}>
+          <Text className={`${c.text} text-xs font-extrabold`}>
             {(match.score * 100).toFixed(0)}%
           </Text>
         </View>
-        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-[10px] font-bold">
+        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs font-bold">
           {c.label}
         </Text>
         <View className="ml-auto">
@@ -95,20 +95,20 @@ function MatchCard({ match }: { match: SymptomMatch }) {
               key={kw}
               className="bg-emerald-50 dark:bg-emerald-900/20 rounded-md px-1.5 py-0.5"
             >
-              <Text className="text-emerald-700 dark:text-emerald-400 text-[10px] font-bold">
+              <Text className="text-emerald-700 dark:text-emerald-400 text-xs font-bold">
                 {kw}
               </Text>
             </View>
           ))}
           {match.matchedKeywords.length > 6 ? (
-            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-[10px] py-0.5">
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs py-0.5">
               +{match.matchedKeywords.length - 6}
             </Text>
           ) : null}
         </View>
       ) : null}
       {match.matchReason ? (
-        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-[10px] mt-1.5 italic">
+        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-1.5 italic">
           {match.matchReason}
         </Text>
       ) : null}
@@ -207,7 +207,7 @@ export default function HandoffReceiveDetailScreen() {
             의뢰서 상세
           </Text>
           <View className={`${STATUS_COLOR[packet.status]} rounded-full px-2.5 py-1`}>
-            <Text className="text-white text-[10px] font-extrabold">
+            <Text className="text-white text-xs font-extrabold">
               {STATUS_LABEL_KO[packet.status]}
             </Text>
           </View>
@@ -221,7 +221,7 @@ export default function HandoffReceiveDetailScreen() {
           <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-3.5 mb-3">
             <View className="flex-row items-center gap-2 mb-2.5">
               <User size={14} color="#6B7280" strokeWidth={2.4} />
-              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-[10px] font-extrabold tracking-widest uppercase">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs font-extrabold tracking-widest uppercase">
                 환자 (익명화)
               </Text>
             </View>
@@ -239,12 +239,12 @@ export default function HandoffReceiveDetailScreen() {
           <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-3.5 mb-3">
             <View className="flex-row items-center gap-2 mb-2">
               <Stethoscope size={14} color="#6B7280" strokeWidth={2.4} />
-              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-[10px] font-extrabold tracking-widest uppercase">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs font-extrabold tracking-widest uppercase">
                 의뢰 정보
               </Text>
             </View>
             <View className="mb-2">
-              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-[10px] font-bold">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs font-bold">
                 보낸 측
               </Text>
               <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold">
@@ -255,7 +255,7 @@ export default function HandoffReceiveDetailScreen() {
               </Text>
             </View>
             <View>
-              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-[10px] font-bold">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs font-bold">
                 받는 측
               </Text>
               <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold">
@@ -273,7 +273,7 @@ export default function HandoffReceiveDetailScreen() {
           <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-3.5 mb-3">
             <View className="flex-row items-center gap-2 mb-2.5">
               <FileText size={14} color="#6B7280" strokeWidth={2.4} />
-              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-[10px] font-extrabold tracking-widest uppercase">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs font-extrabold tracking-widest uppercase">
                 의뢰 사유
               </Text>
             </View>
@@ -281,7 +281,7 @@ export default function HandoffReceiveDetailScreen() {
               {packet.reason}
             </Text>
             <View className="border-t border-bg-tertiary dark:border-bg-d-tertiary pt-3">
-              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-[10px] font-extrabold tracking-widest uppercase mb-1.5">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs font-extrabold tracking-widest uppercase mb-1.5">
                 현 상태 요약
               </Text>
               <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs leading-5">
@@ -290,7 +290,7 @@ export default function HandoffReceiveDetailScreen() {
             </View>
             {packet.complaintTags.length > 0 ? (
               <View className="border-t border-bg-tertiary dark:border-bg-d-tertiary pt-3 mt-3">
-                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-[10px] font-extrabold tracking-widest uppercase mb-1.5">
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs font-extrabold tracking-widest uppercase mb-1.5">
                   주 호소
                 </Text>
                 <View className="flex-row flex-wrap gap-1">
@@ -312,7 +312,7 @@ export default function HandoffReceiveDetailScreen() {
           {/* Extracted symptom keywords (transparency for matcher) */}
           {extractedKeywords.length > 0 ? (
             <View className="bg-bg-secondary dark:bg-bg-d-secondary rounded-2xl px-4 py-3 mb-3">
-              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-[10px] font-extrabold tracking-widest uppercase mb-1.5">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs font-extrabold tracking-widest uppercase mb-1.5">
                 추출된 증상 키워드 ({extractedKeywords.length})
               </Text>
               <Text className="text-fg-secondary dark:text-fg-d-secondary text-[11px] leading-5">
@@ -334,7 +334,7 @@ export default function HandoffReceiveDetailScreen() {
                 accessibilityRole="button"
                 accessibilityLabel="가이드라인 다시 매칭"
               >
-                <Text className="text-emerald-700 dark:text-emerald-400 text-[10px] font-bold">
+                <Text className="text-emerald-700 dark:text-emerald-400 text-xs font-bold">
                   다시 매칭
                 </Text>
               </Pressable>
@@ -348,7 +348,7 @@ export default function HandoffReceiveDetailScreen() {
             ) : (
               matches.map((m) => <MatchCard key={m.guidelineId} match={m} />)
             )}
-            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-[10px] mt-1.5 px-1">
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-1.5 px-1">
               · 일치도는 키워드 + ICD-10 + 분과 가중 점수 기반 (참고용)
               {'\n'}· 표시는 학회 가이드라인 메타데이터만 — 본문은 학회 사이트로 이동
             </Text>
@@ -357,7 +357,7 @@ export default function HandoffReceiveDetailScreen() {
           {/* Attachments */}
           {packet.attachmentRefs.length > 0 ? (
             <View className="bg-bg-secondary dark:bg-bg-d-secondary rounded-2xl px-4 py-3 mb-3">
-              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-[10px] font-extrabold tracking-widest uppercase mb-1.5">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs font-extrabold tracking-widest uppercase mb-1.5">
                 첨부 자료 ({packet.attachmentRefs.length})
               </Text>
               {packet.attachmentRefs.map((a) => (
@@ -368,7 +368,7 @@ export default function HandoffReceiveDetailScreen() {
                   · {a}
                 </Text>
               ))}
-              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-[10px] mt-1.5 italic">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-1.5 italic">
                 첨부 파일은 송신측 기기에 보관 — 직접 요청 필요
               </Text>
             </View>

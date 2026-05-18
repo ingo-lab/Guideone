@@ -37,8 +37,10 @@ import { useUnifiedSearch } from '@/lib/queries/useUnifiedSearch';
 import { useRecentSearchesStore } from '@/stores/recentSearches';
 import { useSearchFiltersStore } from '@/stores/searchFilters';
 import { useSettingsStore } from '@/stores/settings';
+import { useTimeout } from '@/lib/hooks/useTimeout';
 import { SearchFilterChipBar } from '@/ui/molecules/SearchFilterChipBar';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
+import { TimeoutOverlay } from '@/ui/molecules/TimeoutOverlay';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 const SUGGESTIONS = ['고혈압', '당뇨병', '결핵', 'STEMI', '폐렴', '심방세동', '갑상선', '예방접종'];
@@ -219,6 +221,9 @@ export default function SearchScreen() {
   }, [deferredQ, indexReady, selectedSocieties, yearRange, selectedDocTypes, currentYear]);
 
   const showResults = q.trim().length > 0;
+
+  // R188 Tier 1 #5 — 5s timeout on AI search pending
+  const aiSearchTimedOut = useTimeout(clinicalSearch.isPending, 5000);
 
   // AI search results — only populated when aiSearchEnabled and user submitted
   const aiResults = clinicalSearch.data;
@@ -695,6 +700,17 @@ export default function SearchScreen() {
 
         {/* F120 / F350 — DisclaimerFooter required on all clinical screens */}
         <DisclaimerFooter lang="ko" />
+
+        {/* R188 Tier 1 #5 — AI search 5s timeout overlay */}
+        <TimeoutOverlay
+          visible={aiSearchTimedOut}
+          onRetry={() => {
+            clinicalSearch.reset();
+            handleAiSearch();
+          }}
+          onCancel={() => clinicalSearch.reset()}
+          message={'AI 검색 응답이 없어요.\n네트워크 상태를 확인하고 다시 시도해 주세요.'}
+        />
       </SafeAreaView>
     </View>
   );

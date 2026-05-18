@@ -53,6 +53,8 @@ import {
 import { fetchGuidelinesIndex } from '@/lib/api';
 import { newCaseNoteId, useCaseNotesStore } from '@/stores/caseNotes';
 import { useSettingsStore } from '@/stores/settings';
+import { useTimeout } from '@/lib/hooks/useTimeout';
+import { TimeoutOverlay } from '@/ui/molecules/TimeoutOverlay';
 import { buildMemoTemplate } from '@/features/emr-vision/memoTemplate';
 
 // ---------------------------------------------------------------------------
@@ -79,6 +81,10 @@ export default function EmrCaptureScreen() {
 
   const [step, setStep] = useState<FlowStep>('disclaimer');
   const [disclaimerReady, setDisclaimerReady] = useState(false);
+
+  // R188 Tier 1 #5 — 5s timeout watches for OCR and processing steps
+  const ocrTimedOut = useTimeout(step === 'extracting', 5000);
+  const processingTimedOut = useTimeout(step === 'processing', 5000);
   const [memo, setMemo] = useState<AnonymizedMemo | null>(null);
   const [reviewedText, setReviewedText] = useState('');
   const [matches, setMatches] = useState<MatchResult[]>([]);
@@ -247,7 +253,22 @@ export default function EmrCaptureScreen() {
           />
         )}
         {step === 'extracting' && (
-          <FullScreenStatus icon="extracting" label="OCR 및 PHI 마스킹 중…" />
+          <View style={{ flex: 1 }}>
+            <FullScreenStatus icon="extracting" label="OCR 및 PHI 마스킹 중…" />
+            {/* R188 Tier 1 #5 — explicit cancel for OCR stall */}
+            <TimeoutOverlay
+              visible={ocrTimedOut}
+              onRetry={() => {
+                setStep('capture');
+                setExtractError(null);
+              }}
+              onCancel={() => {
+                setStep('capture');
+                setExtractError(null);
+              }}
+              message={'OCR 처리 중 응답이 없어요.\n다시 촬영하거나 취소해 주세요.'}
+            />
+          </View>
         )}
         {step === 'review' && memo && (
           <ReviewView
@@ -259,7 +280,19 @@ export default function EmrCaptureScreen() {
           />
         )}
         {step === 'processing' && (
-          <FullScreenStatus icon="processing" label="가이드라인 매칭 중…" />
+          <View style={{ flex: 1 }}>
+            <FullScreenStatus icon="processing" label="가이드라인 매칭 중…" />
+            {/* R188 Tier 1 #5 — explicit cancel for processing stall */}
+            <TimeoutOverlay
+              visible={processingTimedOut}
+              onRetry={onReviewConfirm}
+              onCancel={() => {
+                setStep('review');
+                setExtractError(null);
+              }}
+              message={'가이드라인 매칭 중 응답이 없어요.\n검토 화면으로 돌아가거나 다시 시도해 주세요.'}
+            />
+          </View>
         )}
         {step === 'confirm' && (
           <ConfirmView

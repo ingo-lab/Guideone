@@ -233,24 +233,113 @@ export function isPhiSafeAlias(input: string): boolean {
   return true;
 }
 
+// ---------------------------------------------------------------------------
+// Structured rejection reason (R188 — Tier 1 #3)
+// ---------------------------------------------------------------------------
+
 /**
- * Returns a human-readable reason why the alias was rejected.
- * Used in the PHI warning banner.
+ * Structured PHI rejection reason — R188.
+ *
+ * Returns a typed object so callers can show specific, actionable messages.
+ * Returns null when the input is PHI-safe.
+ *
+ * kind     → machine-readable category
+ * message  → user-facing Korean message (해요체)
+ * hint     → actionable suggestion for the user
  */
-export function phiRejectionReason(input: string): string {
+export type PhiRejectionKind =
+  | 'rrn'
+  | 'phone'
+  | 'mrn'
+  | 'korean_name'
+  | 'romanized_name'
+  | 'standalone_surname'
+  | 'masking_attempt'
+  | 'long_hangul'
+  | 'unknown';
+
+export interface PhiRejectionDetail {
+  kind: PhiRejectionKind;
+  message: string;
+  hint: string;
+}
+
+export function phiRejectionDetail(input: string): PhiRejectionDetail | null {
+  if (!input || input.trim().length === 0) return null;
+
   RRN_RE.lastIndex = 0;
   PHONE_RE.lastIndex = 0;
   MRN_RE.lastIndex = 0;
 
-  if (RRN_RE.test(input)) return '주민등록번호가 포함된 것 같습니다';
-  if (PHONE_RE.test(input)) return '전화번호가 포함된 것 같습니다';
-  if (KOREAN_NAME_RE.test(input)) return '환자 이름이 포함된 것 같습니다';
-  if (ROMANIZED_KOREAN_NAME_RE.test(input)) return '영문 이름이 포함된 것 같습니다';
-  if (STANDALONE_ROMANIZED_RE.test(input)) return '영문 성씨가 포함된 것 같습니다';
-  if (MASKING_ATTEMPT_RE.test(input)) return '개인정보 마스킹 형태가 감지됩니다';
-  if (LONG_HANGUL_RE.test(input)) return '개인정보가 포함될 수 있는 긴 한글 문자열입니다';
-  if (MRN_RE.test(input)) return '병원 번호(MRN)처럼 보이는 숫자가 포함되어 있습니다';
-  return '개인정보가 포함된 것 같습니다';
+  if (RRN_RE.test(input)) {
+    return {
+      kind: 'rrn',
+      message: '주민등록번호 형식이 감지됐어요.',
+      hint: '별칭(예: 침대7 ㄱ) 또는 익명 처리해 주세요.',
+    };
+  }
+  if (PHONE_RE.test(input)) {
+    return {
+      kind: 'phone',
+      message: '전화번호 형식이 감지됐어요.',
+      hint: '연락처 대신 별칭을 사용해 주세요.',
+    };
+  }
+  if (KOREAN_NAME_RE.test(input)) {
+    return {
+      kind: 'korean_name',
+      message: '한국 이름 패턴이 감지됐어요.',
+      hint: '이니셜+호실(예: ㄱ 5호)로 대체해 주세요.',
+    };
+  }
+  if (ROMANIZED_KOREAN_NAME_RE.test(input)) {
+    return {
+      kind: 'romanized_name',
+      message: '영문 이름 형식이 감지됐어요.',
+      hint: '이니셜(예: K.M.)로 대체해 주세요.',
+    };
+  }
+  if (STANDALONE_ROMANIZED_RE.test(input)) {
+    return {
+      kind: 'standalone_surname',
+      message: '영문 성씨 형식이 감지됐어요.',
+      hint: '이니셜+호실로 대체해 주세요.',
+    };
+  }
+  if (MASKING_ATTEMPT_RE.test(input)) {
+    return {
+      kind: 'masking_attempt',
+      message: '개인정보 마스킹 형태(김OO 등)가 감지됐어요.',
+      hint: '침대번호+초성(예: 침대7 ㄱ) 형식을 사용해 주세요.',
+    };
+  }
+  if (LONG_HANGUL_RE.test(input)) {
+    return {
+      kind: 'long_hangul',
+      message: '12자 이상 한글이 감지됐어요.',
+      hint: '개인정보가 포함될 수 있어요. 짧은 별칭을 사용해 주세요.',
+    };
+  }
+  if (MRN_RE.test(input)) {
+    return {
+      kind: 'mrn',
+      message: '병원 번호(MRN) 형식의 숫자가 감지됐어요.',
+      hint: '13자리 숫자 대신 침대번호+초성을 사용해 주세요.',
+    };
+  }
+  return null;
+}
+
+/**
+ * Returns a human-readable reason why the alias was rejected.
+ * Used in the PHI warning banner.
+ *
+ * R188: now delegates to phiRejectionDetail for consistent messaging.
+ */
+export function phiRejectionReason(input: string): string {
+  const detail = phiRejectionDetail(input);
+  if (!detail) return '개인정보가 포함된 것 같습니다';
+  return `${detail.message} ${detail.hint}`;
 }
 
 /**

@@ -54,7 +54,9 @@ import { fetchGuidelineBody, type GuidelineBodyDoc } from '@/lib/guidelineBody';
 import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { useComparisonsStore } from '@/stores/comparisons';
 import { useSettingsStore } from '@/stores/settings';
+import { useTimeout } from '@/lib/hooks/useTimeout';
 import { ComparisonView } from '@/ui/molecules/ComparisonView';
+import { TimeoutOverlay } from '@/ui/molecules/TimeoutOverlay';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
 
 // ---------------------------------------------------------------------------
@@ -198,6 +200,9 @@ export default function CompareScreen() {
 
   const isLoading = catalogQ.isLoading || isBodyLoading;
 
+  // R188 Tier 1 #5 — 5s timeout on compare data loading
+  const compareTimedOut = useTimeout(isLoading, 5000);
+
   return (
     <View style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
       <Stack.Screen options={{ headerShown: false }} />
@@ -321,7 +326,19 @@ export default function CompareScreen() {
 
         {/* Main content */}
         {isLoading ? (
-          <LoadingScreen />
+          <View style={{ flex: 1 }}>
+            <LoadingScreen />
+            {/* R188 Tier 1 #5 — 5s timeout overlay */}
+            <TimeoutOverlay
+              visible={compareTimedOut}
+              onRetry={() => {
+                catalogQ.refetch();
+                bodyQueries.forEach((q) => q.refetch());
+              }}
+              onCancel={() => router.back()}
+              message={'비교 데이터 로딩이 지연되고 있어요.\n네트워크 상태를 확인하고 다시 시도해 주세요.'}
+            />
+          </View>
         ) : guidelines.length < ids.length ? (
           // Some IDs not found in catalog
           <ErrorScreen

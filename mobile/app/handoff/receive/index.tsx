@@ -93,23 +93,23 @@ function PacketRow({
       {/* Top row: badges */}
       <View className="flex-row items-center gap-1.5 mb-2 flex-wrap">
         <View className={`${urgencyBadgeColor(packet.urgency)} rounded-md px-1.5 py-0.5`}>
-          <Text className="text-white text-[10px] font-extrabold tracking-wide">
+          <Text className="text-white text-xs font-extrabold tracking-wide">
             {URGENCY_LABEL[packet.urgency]}
           </Text>
         </View>
         <View className={`${STATUS_COLOR[packet.status]} rounded-md px-1.5 py-0.5`}>
-          <Text className="text-white text-[10px] font-extrabold">
+          <Text className="text-white text-xs font-extrabold">
             {STATUS_LABEL_KO[packet.status]}
           </Text>
         </View>
         <View className="bg-bg-secondary dark:bg-bg-d-tertiary rounded-md px-1.5 py-0.5">
-          <Text className="text-fg-secondary dark:text-fg-d-secondary text-[10px] font-bold">
+          <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs font-bold">
             {KIND_LABEL[packet.kind]}
           </Text>
         </View>
         <View className="ml-auto flex-row items-center gap-1">
           <Clock size={10} color="#9CA3AF" strokeWidth={2.4} />
-          <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-[10px] font-semibold">
+          <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs font-semibold">
             {formatTimeAgo(packet.receivedAt, now)}
           </Text>
         </View>
@@ -296,7 +296,7 @@ export default function HandoffReceiveIndexScreen() {
 
           {/* Privacy notice */}
           <View className="mt-2 bg-bg-secondary dark:bg-bg-d-secondary rounded-2xl px-4 py-3">
-            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-[10px] leading-4.5">
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs leading-4.5">
               · 모든 환자 정보는 송신 측에서 익명화되어 도착합니다
               {'\n'}· 기기 로컬 저장 (서버 전송 0건) — PIPA 23조
               {'\n'}· 30일 후 자동 삭제 (수동 삭제 가능)

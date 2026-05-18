@@ -209,6 +209,29 @@ export default function NotesIndexScreen() {
             </Pressable>
           </View>
 
+          {/* F500 — Discharge Summary entry (R188) */}
+          <View className="px-5 mt-3">
+            <Pressable
+              onPress={() => router.push('/notes/discharge-summary' as never)}
+              className="bg-white border border-bg-tertiary rounded-2xl px-4 py-3.5 flex-row items-center active:bg-bg-secondary shadow-sm"
+              accessibilityRole="button"
+              accessibilityLabel="퇴원 요약 작성"
+            >
+              <View className="w-8 h-8 rounded-lg bg-amber-50 items-center justify-center mr-3">
+                <ClipboardList size={16} color="#B45309" strokeWidth={2.2} />
+              </View>
+              <View className="flex-1">
+                <Text className="text-fg-primary text-sm font-bold" allowFontScaling>
+                  퇴원 요약
+                </Text>
+                <Text className="text-fg-tertiary text-xs" allowFontScaling>
+                  8섹션 구조화 요약 · 최대 30개 저장
+                </Text>
+              </View>
+              <ChevronRight size={14} color="#C5CBD5" strokeWidth={2.2} />
+            </Pressable>
+          </View>
+
           {/* R159 — caseType 필터 chip (전체 / 일반 / 회진 기록) */}
           <View className="mt-5 px-5">
             <ScrollView
