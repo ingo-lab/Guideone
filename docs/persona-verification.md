@@ -1426,3 +1426,29 @@ R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Res
 - **Common friction**: device-local only (multi-device sync 부재), categorical export 의 user expectation gap (한국어 charset / PIPA §17 footnote).
 - **Common risk**: PIPA §39 grace period 부재 (즉시 wipe 만), Phase 1 backend 미연동 시 server-side data hold X, segment change history 부재.
 
+---
+
+## Round 191 Batch — Personal Library (F501)
+
+> Local PDF import + 3-strategy filename matcher + in-app viewer. On-device only (no upload). Accessed via Profile row or card detail PersonalLibraryLinkRow.
+
+### Feature: F501 — 개인 PDF 라이브러리
+
+**본과4 (`stu-004`)** — 학교 도서관에서 내려받은 고혈압 진료지침 2022 PDF 를 앱에 연결하고 싶다. 파일명이 `고혈압_가이드라인_2022.pdf` 이라 ID-prefix 전략이 아닌 bigram fuzzy 로 `C01` 매칭. 파일 선택 후 후보 3개가 뜨고 올바른 가이드라인을 탭 → 카드 상세에서 '내 PDF 열기' 버튼 등장. **교체하는 행동**: 외부 PDF 뷰어 앱 이탈 없이 GuideOne 내 원문 확인. **마찰**: bigram 점수 0.68 이지만 후보 3개 중 어느 게 맞는지 긴 한국어 제목으로 판단해야 함 — 제목 미리보기 없으면 혼란. **위험**: 파일명이 일반적 (`진료지침.pdf`) 이면 후보 6개 가이드라인이 모두 0.3대 점수로 top 3 안에 잘못된 것 선택 가능.
+
+**인턴 (`intern-003`)** — 응급실 rotation 중 뇨 패혈증 프로토콜 PDF 를 즉시 보고 싶다. `Sepsis_Bundle_2023.pdf` 파일명 → Strategy 3 English fuzzy 로 `C05` (sepsis 가이드라인) 매칭 성공. 라이브러리 목록 → 탭 → in-app PDF 뷰어 오픈. **교체하는 행동**: 카카오톡 의국 채널 PDF 공유 → 찾기 시간 절약. **마찰**: Expo Go 환경에서는 뷰어가 "EAS Build 에서 사용 가능합니다" fallback 카드만 보임 — 병원 내 실제 사용 불가 friction. **위험**: 응급 상황에서 fallback 화면을 만나면 앱 신뢰도 하락; EAS Build 배포 전까지 적절한 안내 필요.
+
+**내과 R2 (`r2-im-002`)** — 순환기내과 rotation 에서 심부전 가이드라인 PDF 를 이미 보유. `C10_심부전가이드라인.pdf` → Strategy 1 ID-prefix `C10` 완벽 매칭(1.0). 카드 상세 → 녹색 '내 PDF 열기' 버튼 탭 → 해당 페이지 즉시. **교체하는 행동**: Dropbox/iCloud 앱 전환 없이 가이드라인 카드와 원문 PDF 동시 참조. **마찰**: 여러 버전 PDF 보유 시 (2020 vs 2022) 두 파일 모두 `C10` 매칭 → 같은 guidelineId 에 덮어쓰기 아닌 별도 entry 로 분리됨 — 어느 버전인지 UI 에서 미표시. **위험**: `lastOpenedAt` 갱신만 있고 파일 버전 구분 없어 구버전 PDF 를 최신으로 오인 가능.
+
+**외과 R3 (`r3-sx-001`)** — 외상외과 rotation. 외상 지침 PDF `(R01)_외상진료지침_2021.pdf` → Strategy 2 ID-in-brackets → `R01` 매칭(0.95). 가이드라인 카드 없이 직접 라이브러리 목록에서 접근. **교체하는 행동**: 수술실 입실 전 30초 안에 특정 프로토콜 확인. **마찰**: 라이브러리 목록이 plain list — guideline 매칭 안 된 PDF (guidelineId: null) 와 매칭된 PDF 가 섞여 구분 어려움; 목록 상단에 고정 즐겨찾기 없음. **위험**: 수술 중 장갑 낀 손가락으로 정확한 탭 어려움 — 행 높이가 작으면 터치 실수.
+
+**가정의학과 교수 (`att-fm-001`)** — 학생 교육용으로 여러 학회 가이드라인 PDF 20개 관리. 일괄 추가 (multiple: true DocumentPicker 지원). 파일 20개 선택 → 각각 매칭 후 순차 import. **교체하는 행동**: 개인 NAS/iCloud 폴더 대신 GuideOne 내 카탈로그 연결로 강의 준비 시간 단축. **마찰**: 20개 파일 매칭 시 UI 가 각 파일마다 후보 선택 요구 → 20회 탭 필요; 배치 자동 매칭 + 수동 override 가 더 효율적. **위험**: 기기 변경 시 (iOS → 새 iPhone) localUri 가 무효화 — 재import 절차 없어 라이브러리 전체 깨짐; Phase 1 iCloud Backup 연동 필요.
+
+---
+
+### Coverage summary (R191 batch)
+- **5/8 카테고리** (실습생/본과4 / 인턴 / R2 / R3 / 교수님).
+- **1 feature × 5 personas = 5 mini-assessments** (F501 Personal Library).
+- **Common friction**: Expo Go fallback (EAS Build 전 뷰어 불가), 다중 버전 PDF 구분 없음, 대량 import 시 수동 매칭 반복.
+- **Common risk**: 기기 교체 시 localUri 무효화, 구버전 PDF 최신 오인, 일반적 파일명 시 fuzzy 오매칭 가능성.
+

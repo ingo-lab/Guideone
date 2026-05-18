@@ -17,6 +17,7 @@ import {
   HelpCircle,
   KeyRound,
   LayoutGrid,
+  Library,
   Lock,
   LogIn,
   LogOut,
@@ -46,6 +47,7 @@ import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { canAccessProtocols } from '@/lib/queries/useHospitalProtocols';
 import { useResponsive } from '@/lib/useResponsive';
 import { getRoleFeatureGate } from '@/data/roleFeatureGates';
+import { useLibraryStore } from '@/features/personalLibrary/store';
 import { useAuthStore } from '@/stores/auth';
 import { useBookmarksStore } from '@/stores/bookmarks';
 import { useGuidelineChangesReadStore } from '@/stores/guidelineChangesRead';
@@ -192,6 +194,7 @@ export default function ProfileScreen() {
   const readLaterCount = useReadLaterStore((s) => Object.keys(s.byId).length);
   const recentCount = useRecentSearchesStore((s) => s.queries.length);
   const notifCount = useNotificationsStore((s) => Object.keys(s.subscriptions).length);
+  const libraryCount = useLibraryStore((s) => s.entries.length);
   const unreadUpdates = useNotificationsStore((s) => s.unreadCount(GUIDELINE_UPDATES));
   const guidelineChangesUnread = useGuidelineChangesReadStore((s) =>
     s.getUnreadCount(GUIDELINE_CHANGES, user?.segment),
@@ -514,6 +517,12 @@ export default function ProfileScreen() {
                     label={t(lang, 'profile.searchHistory')}
                     value={recentCount > 0 ? t(lang, 'profile.bookmarksCount').replace('{count}', String(recentCount)) : t(lang, 'common.none')}
                     onPress={() => router.push('/profile/search-history')}
+                  />
+                  <SettingRow
+                    icon={Library}
+                    label={t(lang, 'library.profileRow').replace('{count}', String(libraryCount))}
+                    iconVariant="brand"
+                    onPress={() => router.push('/library' as never)}
                   />
                   <SettingRow icon={Download} label={t(lang, 'profile.dataExport')} isLast onPress={() => router.push('/data-export')} />
                 </View>

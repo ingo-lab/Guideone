@@ -427,6 +427,62 @@ const STRINGS: Dict = {
     ko: '교육·참고용. 진료 판단은 의료진 책임.',
     en: 'Educational reference only — clinical judgment remains with the clinician.',
   },
+
+  // ---------------------------------------------------------------
+  // Personal Library (F011) — Round 191
+  // F250: no action verbs. 교육·참고용 only.
+  // ---------------------------------------------------------------
+  'library.title': { ko: '내 라이브러리', en: 'My Library' },
+  'library.emptyTitle': { ko: '라이브러리가 비어있어요', en: 'Library is empty' },
+  'library.emptyBody': {
+    ko: '학회에서 받은 PDF 를 추가해서 시작해보세요.',
+    en: 'Add PDFs you obtained from medical societies to get started.',
+  },
+  'library.emptyChecklistLink': { ko: '다운로드 체크리스트 보기', en: 'View download checklist' },
+  'library.addFab': { ko: '+ PDF 추가', en: '+ Add PDF' },
+  'library.entryCount': { ko: '{count}개', en: '{count} files' },
+  'library.sizeTotal': { ko: '총 {size}', en: 'Total {size}' },
+  'library.matchLabel.exact': { ko: '자동 매칭', en: 'Auto-matched' },
+  'library.matchLabel.fuzzy': { ko: '유사 매칭', en: 'Fuzzy-matched' },
+  'library.matchLabel.manual': { ko: '직접 선택', en: 'Manually linked' },
+  'library.matchLabel.unmatched': { ko: '미연결', en: 'Unlinked' },
+
+  // Add flow
+  'library.add.title': { ko: 'PDF 추가', en: 'Add PDF' },
+  'library.add.pickButton': { ko: 'PDF 파일 선택', en: 'Select PDF' },
+  'library.add.matchHeading': { ko: '가이드라인 연결', en: 'Link to guideline' },
+  'library.add.matchSubtitle': {
+    ko: '이 PDF 와 가장 가까운 가이드라인을 선택해주세요.',
+    en: 'Select the closest matching guideline for this PDF.',
+  },
+  'library.add.noMatch': { ko: '일치하는 항목 없음', en: 'No match found' },
+  'library.add.searchManual': { ko: '직접 검색', en: 'Search manually' },
+  'library.add.skipMatch': { ko: '건너뛰기', en: 'Skip' },
+  'library.add.confirm': { ko: '추가하기', en: 'Add to library' },
+  'library.add.adding': { ko: '추가 중…', en: 'Adding…' },
+  'library.add.successToast': { ko: '라이브러리에 추가됐습니다', en: 'Added to library' },
+  'library.add.errorToast': { ko: 'PDF 추가 중 문제가 생겼습니다', en: 'Could not add PDF' },
+
+  // Viewer
+  'library.viewer.openError': { ko: 'PDF 를 열 수 없습니다', en: 'Cannot open PDF' },
+  'library.viewer.easRequired': {
+    ko: 'PDF 뷰어는 EAS Build 에서 사용 가능합니다.',
+    en: 'The PDF viewer is available in EAS Build.',
+  },
+  'library.viewer.changeMatch': { ko: '매칭 변경', en: 'Change match' },
+  'library.viewer.removeEntry': { ko: '라이브러리에서 제거', en: 'Remove from library' },
+  'library.viewer.removeConfirmTitle': { ko: '라이브러리에서 제거', en: 'Remove from library' },
+  'library.viewer.removeConfirmBody': {
+    ko: '이 PDF 가 라이브러리에서 제거됩니다. 기기에서 삭제되어요.',
+    en: 'This PDF will be removed from your library and deleted from your device.',
+  },
+
+  // Profile row
+  'library.profileRow': { ko: '내 PDF 라이브러리 ({count}개)', en: 'My PDF Library ({count} files)' },
+
+  // Molecule link row
+  'library.linkRow.openPdf': { ko: '내 PDF 열기', en: 'Open my PDF' },
+  'library.linkRow.addPdf': { ko: '내 PDF 연결', en: 'Link my PDF' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {

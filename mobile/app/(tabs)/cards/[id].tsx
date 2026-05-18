@@ -25,6 +25,7 @@ import { BookmarkButton } from '@/ui/molecules/BookmarkButton';
 import { CommunityNotes } from '@/ui/molecules/CommunityNotes';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { HospitalTimerBadge } from '@/ui/molecules/HospitalTimerBadge';
+import { PersonalLibraryLinkRow } from '@/ui/molecules/PersonalLibraryLinkRow';
 import { ShareButton } from '@/ui/molecules/ShareButton';
 
 const REC_TONES: Record<string, { bg: string; text: string; dot: string; label: string }> = {
@@ -321,6 +322,11 @@ export default function CardDetailScreen() {
               </View>
             </View>
           ) : null}
+
+          {/* F011: Personal Library link row — R191 */}
+          <View className="mt-6 mx-5">
+            <PersonalLibraryLinkRow guidelineId={guideline.id} />
+          </View>
 
           {/* Source / disclosure (F020 출처·검수 footer) */}
           <View className="mt-8 mx-5 bg-bg-secondary rounded-2xl p-5">

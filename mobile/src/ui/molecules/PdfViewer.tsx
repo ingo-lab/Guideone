@@ -995,6 +995,71 @@ function divider_style(): Record<string, unknown> {
   return { width: 1, height: 20, background: '#E5E7EB', margin: '0 4px', flexShrink: 0 };
 }
 
+// ─── Native PDF renderer (react-native-pdf via lazy require) ────────
+//
+// R191: react-native-pdf is lazy-loaded so it never crashes in Expo Go
+// (native modules are unavailable there even when listed in package.json).
+// try/catch → graceful degradation to external-app CTA.
+//
+// NOTE: Requires EAS Build or bare workflow for native module linking.
+
+type RnPdfComponent = React.ComponentType<{
+  source: { uri: string };
+  style: object;
+  trustAllCerts?: boolean;
+}>;
+
+let _NativePdf: RnPdfComponent | null = null;
+let _nativePdfLoadAttempted = false;
+
+function tryLoadNativePdf(): void {
+  if (_nativePdfLoadAttempted) return;
+  _nativePdfLoadAttempted = true;
+  try {
+    // reason: conditional native module load at runtime — dynamic require intentional
+    // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-var-requires
+    _NativePdf = (require('react-native-pdf') as { default: RnPdfComponent }).default;
+  } catch {
+    _NativePdf = null;
+  }
+}
+
+/** Renders the PDF with react-native-pdf when available, or falls back to external CTA. */
+function NativePdfViewer({ pdfUrl }: { pdfUrl: string }) {
+  tryLoadNativePdf();
+
+  if (_NativePdf) {
+    const NativePdf = _NativePdf;
+    return (
+      <View style={{ flex: 1 }}>
+        <NativePdf
+          source={{ uri: pdfUrl }}
+          // reason: RN style flex requires number; width accepts string at runtime
+          style={{ flex: 1, width: '100%' as unknown as number }}
+          trustAllCerts={false}
+        />
+      </View>
+    );
+  }
+
+  // EAS Build required card
+  return (
+    <View className="bg-white border border-bg-tertiary rounded-2xl p-6 items-center gap-3">
+      <View className="w-14 h-14 bg-accent-50 rounded-2xl items-center justify-center">
+        <FileText size={28} color="#0F7575" strokeWidth={2.2} />
+      </View>
+      <View className="items-center">
+        <Text className="text-fg-primary text-base font-extrabold">인앱 PDF 뷰어</Text>
+        <Text className="text-fg-tertiary text-xs mt-1 text-center leading-5">
+          PDF 뷰어는 EAS Build 에서 사용 가능합니다.{'\n'}
+          지금은 외부 앱에서 열 수 있습니다.
+        </Text>
+      </View>
+      <NativePdfCta pdfUrl={pdfUrl} />
+    </View>
+  );
+}
+
 // ─── Native CTA (Expo Go / iOS / Android) ──────────────────────────
 
 function NativePdfCta({ pdfUrl }: { pdfUrl: string }) {
@@ -1073,7 +1138,8 @@ export function PdfViewer({
       />
     );
   }
-  return <NativePdfCta pdfUrl={pdfUrl} />;
+  // R191: NativePdfViewer tries react-native-pdf first; falls back to CTA.
+  return <NativePdfViewer pdfUrl={pdfUrl} />;
 }
 
 // ─── License blocked empty state ────────────────────────────────────
