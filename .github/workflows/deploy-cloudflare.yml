@@ -41,7 +41,10 @@ jobs:
       - name: Build (mobile Expo + web Next.js)
         env:
           EXPO_PUBLIC_API_URL: ${{ vars.EXPO_PUBLIC_API_URL }}
-          EXPO_PUBLIC_DEMO_MODE: 'true'
+          # R189: backend + Supabase + Cloud Run 모두 live 상태. demo mode hybrid 종료.
+          # Guest mode (useAuthStore lazy demo-user)는 별도 path라 auth 없이도 사용 가능.
+          # GitHub variable EXPO_PUBLIC_DEMO_MODE 로 override 가능 ('true' 로 set 시 hybrid 복귀).
+          EXPO_PUBLIC_DEMO_MODE: ${{ vars.EXPO_PUBLIC_DEMO_MODE || 'false' }}
           NODE_ENV: production
         run: bash scripts/build-cloudflare.sh
 
