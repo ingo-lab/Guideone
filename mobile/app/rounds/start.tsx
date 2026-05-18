@@ -82,9 +82,8 @@ const DEMO_MODE = process.env.EXPO_PUBLIC_DEMO_MODE === 'true';
 export default function RoundsStartScreen() {
   const router = useRouter();
   const lang = useSettingsStore((s) => s.lang);
-  // Round 152: 시작 호실 (사용자 설정).
-  const roundsStartingRoom = useSettingsStore((s) => s.roundsStartingRoom);
-  const setRoundsStartingRoom = useSettingsStore((s) => s.setRoundsStartingRoom);
+  // Round 188 — R152 "시작 호실" 사용자 설정 제거. 환자별 호실 직접 입력 (R159 path).
+  // 호실 미입력 patient는 빈 호실로 표시, 순서는 입력 순서 (createdAt) 유지.
   // Round 160: 분야별 displayStatus preset.
   const roundsPreset = useSettingsStore((s) => s.roundsPreset);
   const setRoundsPreset = useSettingsStore((s) => s.setRoundsPreset);
@@ -383,28 +382,7 @@ export default function RoundsStartScreen() {
             </Pressable>
           </View>
 
-          {/* Round 152 — 시작 호실 설정. 사용자가 자기 병동 첫 호실 입력. */}
-          <View className="mx-4 mb-4">
-            <View className="px-1 mb-1.5">
-              <Eyebrow>시작 호실</Eyebrow>
-            </View>
-            <View className="flex-row items-center bg-token-surface-elevated dark:bg-bg-d-secondary rounded-2xl border border-token-border dark:border-bg-d-tertiary px-4 py-3">
-              <TextInput
-                value={roundsStartingRoom}
-                onChangeText={(v) => setRoundsStartingRoom(v.replace(/[^0-9]/g, ''))}
-                keyboardType="number-pad"
-                placeholder="601"
-                placeholderTextColor="#9CA3AF"
-                maxLength={4}
-                className="flex-1 text-sm text-fg-primary dark:text-fg-d-primary"
-                accessibilityLabel="시작 호실 번호"
-              />
-              <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm ml-2">호 부터 순차</Text>
-            </View>
-            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-1.5 px-1">
-              병동 첫 호실 번호. 환자가 추가된 순서대로 +1 씩 자동 할당됩니다.
-            </Text>
-          </View>
+          {/* Round 188 — 시작 호실 설정 제거. 환자별로 호실을 직접 입력. */}
 
           {/* Round 160 — 분야 preset 선택. 필터 chip 과 분류 picker 의 옵션 세트 결정. */}
           <View className="mx-4 mb-4">

@@ -35,6 +35,7 @@ import Animated, {
 
 import type { BookmarkTargetType } from '@/stores/bookmarks';
 import { useBookmarksStore } from '@/stores/bookmarks';
+import { useToast } from '@/ui/atoms/Toast';
 
 interface BookmarkButtonProps {
   targetType: BookmarkTargetType;
@@ -67,6 +68,7 @@ export function BookmarkButton({
 
   const isActive = useBookmarksStore((s) => s.isBookmarkedV2(targetType, targetId));
   const toggleV2 = useBookmarksStore((s) => s.toggleV2);
+  const { show: showToast } = useToast();
 
   const scale = useSharedValue(1);
 
@@ -75,7 +77,7 @@ export function BookmarkButton({
   }));
 
   const handlePress = useCallback(() => {
-    // Haptic
+    // Haptic — R188 Tier-1 #2
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {
       // Ignore haptic errors on web/simulator
     });
@@ -86,8 +88,10 @@ export function BookmarkButton({
       withTiming(1, { duration: 80 }),
     );
 
+    // Toggle first, then toast with new state (isActive is the OLD state here)
     toggleV2({ targetType, targetId, titleSnapshot, categorySnapshot });
-  }, [targetType, targetId, titleSnapshot, categorySnapshot, toggleV2, scale]);
+    showToast(isActive ? '즐겨찾기에서 빠졌어요' : '즐겨찾기에 저장됐어요');
+  }, [targetType, targetId, titleSnapshot, categorySnapshot, toggleV2, scale, isActive, showToast]);
 
   return (
     <Pressable

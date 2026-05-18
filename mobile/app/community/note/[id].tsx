@@ -242,12 +242,17 @@ export default function NoteDetailScreen() {
 
           <View className="bg-white border border-bg-tertiary rounded-2xl px-4 overflow-hidden">
             {comments.length === 0 ? (
-              <View className="py-8 items-center">
+              <Pressable
+                onPress={() => scrollRef.current?.scrollToEnd({ animated: true })}
+                className="py-8 items-center active:opacity-70"
+                accessibilityRole="button"
+                accessibilityLabel="댓글 작성란으로 이동"
+              >
                 <MessageCircle size={28} color="#C5CBD5" strokeWidth={1.8} />
                 <Text className="text-fg-tertiary text-sm mt-3 text-center leading-5">
-                  아직 댓글이 없어요.{'\n'}첫 댓글을 남겨보세요.
+                  아직 댓글이 없어요.{'\n'}탭하면 작성란으로 이동해요.
                 </Text>
-              </View>
+              </Pressable>
             ) : (
               comments.map((c) => <CommentRow key={c.id} comment={c} />)
             )}

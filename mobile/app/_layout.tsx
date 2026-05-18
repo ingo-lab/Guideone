@@ -24,6 +24,7 @@ import { NetworkBanner } from '@/ui/molecules/NetworkBanner';
 import { ShortcutToast } from '@/ui/molecules/ShortcutToast';
 import { ShortcutsModal } from '@/ui/molecules/ShortcutsModal';
 import { TutorialOverlay } from '@/ui/organisms/TutorialOverlay';
+import { ToastProvider } from '@/ui/atoms/Toast';
 
 /*
  * DS01 — GuideOne Design System font stack.
@@ -219,6 +220,7 @@ export default function RootLayout() {
          * `dark:` variants in every descendant. The View is flex-1 so it does not
          * alter layout.
          */}
+        <ToastProvider>
         <View className={isDark ? 'dark flex-1' : 'flex-1'}>
         {/* F240: Offline indicator banner — mounted at root so every screen benefits */}
         <NetworkBanner />
@@ -419,6 +421,11 @@ export default function RootLayout() {
             name="notes/followups"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
+          {/* F500 — Discharge Summary Organizer (R188) */}
+          <Stack.Screen
+            name="notes/discharge-summary"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
           {/* Round 106 — Notes Templates (회진/문진/동의서/노트) */}
           <Stack.Screen
             name="notes/templates/index"
@@ -452,6 +459,7 @@ export default function RootLayout() {
         {/* Tutorial coach-mark overlay — floats above all screens */}
         <TutorialOverlay />
         </View>
+        </ToastProvider>
       </ThemeProvider>
     </QueryClientProvider>
   );

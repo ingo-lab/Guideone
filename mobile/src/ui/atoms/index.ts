@@ -38,3 +38,10 @@ export type { RoundsEntryButtonProps } from './RoundsEntryButton';
 
 export { PatientAlias } from './PatientAlias';
 export type { PatientAliasProps } from './PatientAlias';
+
+// R188 — StateButton (disabled border pattern)
+export { StateButton } from './StateButton';
+export type { StateButtonProps, StateButtonVariant, StateButtonSize } from './StateButton';
+
+// R188 — Toast system
+export { ToastProvider, useToast } from './Toast';

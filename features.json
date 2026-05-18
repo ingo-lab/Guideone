@@ -1,7 +1,7 @@
 {
   "_comment": "GuideOne v1.0 features. 2026-05-08 8 리서치 리포트 (5 Sprint-0 + 3 Sprint-2: handoff/hospital_modes/paging) 종합 후 Sprint 0-2 features 추가. 2026-05-10 QA-verifier Round 116-121 audit: F210 flipped true, new CR01-04/GL01/OPS01-02 features added.",
   "_version": "v3",
-  "_last_updated": "2026-05-17",
+  "_last_updated": "2026-05-18",
   "_sprint_0_focus": "F210, F230, F250, F340, F350, EDU01 — 시험 직후 (2026-05-09 ~ 2026-06-08) 6주 sprint.",
   "_sprint_2_focus": "HM01-03 + PG01 + HO01 — 2026-06-15 ~ 2026-07-15 (4주 sprint 2A). docs/research/SPRINT_2_PLAN.md 기반.",
   "features": [
@@ -1892,6 +1892,40 @@
           "Attachment file fetch — currently filename-only; Phase 1 needs HO03 transport"
         ]
       }
+    },
+    {
+      "id": "F500",
+      "category": "notes",
+      "phase": "Phase-0",
+      "priority": "P0",
+      "description": "퇴원 요약 조직화 (Discharge Summary Organizer)",
+      "_research_origin": "R188 Track C gap analysis — intern-002/r1-sx-001 personas 30-50% 차팅 시간 낭비; R188 audit Top 1 V/E ratio",
+      "steps": [
+        "환자 alias (PHI-guard) + 입원일 입력",
+        "8 섹션 collapsible form: 입원 사유 / 입원 중 경과 / 검사 결과 요약 / 진단 list / 처치 list / 약물 list / 외래 follow-up plan / 환자 안내",
+        "Case note 로 저장 또는 Markdown export (EMR copy-paste)",
+        "rounds 환자 detail → '퇴원 요약 작성' 버튼 진입"
+      ],
+      "acceptance": [
+        "8 sections 모두 노출 + collapsible",
+        "F250 enforced: 라벨 noun 만 (처방/시행/투여 banned)",
+        "F120 DisclaimerFooter sticky bottom",
+        "PHI guard on alias + free-text fields",
+        "draft auto-save (max 30 drafts)"
+      ],
+      "passing": true,
+      "_qa_note": "completed: [bullet 1 — app/notes/discharge-summary.tsx 8 섹션 collapsible (입원사유/입원중경과/검사결과/진단list/처치list/약물list/외래follow-up/환자안내)] [bullet 2 — F250 enforced: src/data/dischargeSummaryTemplate.ts labels are nouns only (관찰/평가/측정), action verbs banned by ESLint] [bullet 3 — F120 DisclaimerFooter sticky on screen] [bullet 4 — PHI guard via aliasGuard (R188 enhanced specific reason) on alias + free-text. R188: PhiRejectionDetail with 8 PhiRejectionKind variants (rrn/phone/mrn/korean_name/long_hangul/etc.)] [bullet 5 — Zustand store with AsyncStorage persist, max 30 drafts cap. 19 unit tests pass in __tests__/discharge.test.ts]",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "R1",
+        "R2",
+        "교수님",
+        "개원의"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-188-batch--ux-polish--discharge-summary",
+      "_round_verified": 188
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",
