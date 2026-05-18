@@ -84,9 +84,19 @@ def get_engine() -> Engine | None:
                 pool_pre_ping=True,
             )
         else:
-            # Postgres / Supabase via psycopg3
+            # Postgres / Supabase via psycopg3.
+            # SQLAlchemy 2.x defaults to psycopg2 for plain `postgresql://`. Rewrite
+            # to `postgresql+psycopg://` so the installed psycopg3 driver is used.
+            # R186: discovered during first real Supabase wiring — fresh installs
+            # don't have psycopg2, only psycopg[binary]==3.x per requirements.txt.
+            postgres_url = DATABASE_URL
+            if postgres_url.startswith("postgresql://"):
+                postgres_url = "postgresql+psycopg://" + postgres_url[len("postgresql://"):]
+            elif postgres_url.startswith("postgres://"):
+                # Heroku-style alias — also normalize.
+                postgres_url = "postgresql+psycopg://" + postgres_url[len("postgres://"):]
             _engine = create_engine(
-                DATABASE_URL,
+                postgres_url,
                 pool_pre_ping=True,
             )
 

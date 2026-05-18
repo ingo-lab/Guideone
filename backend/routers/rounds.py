@@ -331,11 +331,15 @@ def update_patient(
     return _patient_dict_to_out(patient)
 
 
-@router.delete("/sessions/{session_id}/patients/{patient_id}", status_code=204)
+@router.delete(
+    "/sessions/{session_id}/patients/{patient_id}",
+    status_code=204,
+    response_class=Response,  # R186: FastAPI 0.115+ requires no-body Response class for 204
+)
 def delete_patient(
     session_id: str = Path(..., min_length=1, max_length=100),
     patient_id: str = Path(..., min_length=1, max_length=100),
-) -> None:
+) -> Response:
     """Remove a patient from an active session.
 
     Returns 409 if session is ended. Returns 204 No Content on success.
@@ -366,6 +370,8 @@ def delete_patient(
         session_id,
         patient_id,
     )
+
+    return Response(status_code=204)
 
 
 @router.post("/sessions/{session_id}/end", response_model=SessionOut)
