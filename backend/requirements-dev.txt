@@ -1,0 +1,14 @@
+# Development / testing dependencies.
+# Install both runtime + dev in local dev:
+#   pip install -r backend/requirements.txt -r backend/requirements-dev.txt
+#
+# Production Cloud Run image (Dockerfile) only installs requirements.txt.
+# R186: separated from runtime to fix pytest==9 / pytest-asyncio==0.25 conflict
+# on fresh installs (Docker build).
+
+-r requirements.txt
+
+# Pin pytest 8.x for pytest-asyncio 0.25.x compatibility.
+# When upgrading pytest to 9.x, also upgrade pytest-asyncio to 0.26+ (compatible).
+pytest==8.3.5
+pytest-asyncio==0.25.3

@@ -1,9 +1,11 @@
+# Production runtime dependencies only.
+# Dev / test dependencies (pytest, pytest-asyncio, etc.) live in requirements-dev.txt.
+# R186: separated pytest deps from runtime to fix Cloud Run build (pytest==9 vs
+# pytest-asyncio==0.25 conflict + pytest doesn't belong in production image).
 fastapi==0.115.5
 uvicorn[standard]==0.32.1
 pydantic==2.10.3
 httpx==0.28.1
-pytest==9.0.3
-pytest-asyncio==0.25.3
 sqlalchemy==2.0.36
 aiosqlite==0.20.0
 psycopg[binary]==3.2.3
