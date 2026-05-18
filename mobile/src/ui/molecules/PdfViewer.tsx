@@ -21,6 +21,8 @@ import {
   View,
 } from 'react-native';
 
+import { loadNativePdf, type RnPdfComponent } from './nativePdfLoader';
+
 /** 섹션-페이지 매핑 항목 */
 export interface SectionAnchor {
   heading: string;
@@ -995,19 +997,23 @@ function divider_style(): Record<string, unknown> {
   return { width: 1, height: 20, background: '#E5E7EB', margin: '0 4px', flexShrink: 0 };
 }
 
-// ─── Native PDF renderer (react-native-pdf via lazy require) ────────
+// ─── Native PDF renderer (react-native-pdf via Platform extension) ──
 //
-// R191: react-native-pdf is lazy-loaded so it never crashes in Expo Go
-// (native modules are unavailable there even when listed in package.json).
-// try/catch → graceful degradation to external-app CTA.
+// R191: react-native-pdf is loaded from `nativePdfLoader` which is a
+// Platform-extension pair:
+//   - nativePdfLoader.ts        → web stub (returns null)
+//   - nativePdfLoader.native.ts → iOS/Android require
+//
+// This keeps `react-native-pdf` (and its native-only peer deps like
+// `react-native-blob-util`) out of the web bundle entirely, fixing the
+// Cloudflare Pages build that was failing with "Unable to resolve module
+// react-native-blob-util".
+//
+// On native, the require may still throw in Expo Go (no linked native
+// code) — the loader's try/catch returns null and we fall back to the
+// external-app CTA.
 //
 // NOTE: Requires EAS Build or bare workflow for native module linking.
-
-type RnPdfComponent = React.ComponentType<{
-  source: { uri: string };
-  style: object;
-  trustAllCerts?: boolean;
-}>;
 
 let _NativePdf: RnPdfComponent | null = null;
 let _nativePdfLoadAttempted = false;
@@ -1015,13 +1021,7 @@ let _nativePdfLoadAttempted = false;
 function tryLoadNativePdf(): void {
   if (_nativePdfLoadAttempted) return;
   _nativePdfLoadAttempted = true;
-  try {
-    // reason: conditional native module load at runtime — dynamic require intentional
-    // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-var-requires
-    _NativePdf = (require('react-native-pdf') as { default: RnPdfComponent }).default;
-  } catch {
-    _NativePdf = null;
-  }
+  _NativePdf = loadNativePdf();
 }
 
 /** Renders the PDF with react-native-pdf when available, or falls back to external CTA. */
