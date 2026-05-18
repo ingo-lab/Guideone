@@ -37,7 +37,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { ExportCategory, ExportPayload } from '@/lib/export/builders';
 import { buildCsv, buildJson, buildMarkdownDoc, buildPrintHtml } from '@/lib/export/builders';
+import { buildAnkiTsv } from '@/lib/export/anki';
 import { useBookmarksStore } from '@/stores/bookmarks';
+import { useSrCardsStore } from '@/stores/srCards';
 import { useCaseNotesStore } from '@/stores/caseNotes';
 import { useNoteCommentsStore } from '@/stores/noteComments';
 import { useNotificationsStore } from '@/stores/notifications';
@@ -229,7 +231,7 @@ function SuccessHero({ onReset }: SuccessHeroProps) {
 // ─── Main screen ──────────────────────────────────────────────────────────────
 
 type Step = 'select' | 'format' | 'done';
-type FormatKey = 'json' | 'csv' | 'markdown' | 'pdf';
+type FormatKey = 'json' | 'csv' | 'markdown' | 'pdf' | 'anki';
 
 export default function DataExportScreen() {
   const router = useRouter();
@@ -241,6 +243,8 @@ export default function DataExportScreen() {
   const commentsByNoteId = useNoteCommentsStore((s) => s.byNoteId);
   const subscriptions = useNotificationsStore((s) => s.subscriptions);
   const { lang, theme, fontScale, emrVisionEnabled } = useSettingsStore();
+  // F091 — SR cards for Anki export
+  const srCards = Object.values(useSrCardsStore((s) => s.cards));
 
   // Wizard state
   const [step, setStep] = useState<Step>('select');
@@ -384,6 +388,14 @@ export default function DataExportScreen() {
         } else {
           shareNative(content, 'text/markdown');
         }
+      } else if (format === 'anki') {
+        const content = buildAnkiTsv(srCards);
+        const fname = `guideone-anki-${stamp}.tsv`;
+        if (Platform.OS === 'web' || isWeb()) {
+          downloadBlob(content, fname, 'text/tab-separated-values');
+        } else {
+          shareNative(content, 'text/tab-separated-values');
+        }
       } else if (format === 'pdf') {
         if (!isWeb()) {
           Alert.alert('PDF 인쇄', '이 기능은 웹 브라우저에서만 지원됩니다.');
@@ -504,6 +516,14 @@ export default function DataExportScreen() {
               selected={format === 'pdf'}
               disabled={webOnly}
               onPress={() => setFormat('pdf')}
+            />
+            <FormatCard
+              icon={FileSpreadsheet}
+              title="Anki TSV"
+              description={`학습 카드 ${srCards.length}개 export — AnkiWeb에서 import → TSV 선택`}
+              previewLine="front\tback\ttags\tdeck\tkind"
+              selected={format === 'anki'}
+              onPress={() => setFormat('anki')}
             />
 
             {/* Privacy disclaimer */}

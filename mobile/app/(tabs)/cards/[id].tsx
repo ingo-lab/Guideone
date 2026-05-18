@@ -20,6 +20,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { fetchCard, fetchCards } from '@/lib/api';
+import { useSettingsStore } from '@/stores/settings';
 import { BookmarkButton } from '@/ui/molecules/BookmarkButton';
 import { CommunityNotes } from '@/ui/molecules/CommunityNotes';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
@@ -44,6 +45,7 @@ const CARD_TYPE_LABEL_KO: Record<string, string> = {
 export default function CardDetailScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
+  const lang = useSettingsStore((s) => s.lang);
   // Bookmark state now managed by BookmarkButton component via useBookmarksStore internally
 
   const cardQ = useQuery({
@@ -320,16 +322,28 @@ export default function CardDetailScreen() {
             </View>
           ) : null}
 
-          {/* Source / disclosure */}
+          {/* Source / disclosure (F020 출처·검수 footer) */}
           <View className="mt-8 mx-5 bg-bg-secondary rounded-2xl p-5">
             <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
               출처
             </Text>
             <Text className="text-fg-primary text-sm leading-6">
-              {guideline.title_ko} · {guideline.society.name_ko} · {guideline.version}
+              {guideline.title_ko} · {guideline.version}
             </Text>
+            <View className="flex-row flex-wrap mt-2 gap-x-3 gap-y-1">
+              <Text className="text-fg-tertiary text-xs">
+                <Text className="font-bold">검수 학회 · </Text>
+                {guideline.society.name_ko}
+              </Text>
+              {guideline.published_at ? (
+                <Text className="text-fg-tertiary text-xs">
+                  <Text className="font-bold">검수일 · </Text>
+                  {guideline.published_at}
+                </Text>
+              ) : null}
+            </View>
             {sourceUrl ? (
-              <Text className="text-fg-tertiary text-xs mt-1" numberOfLines={1}>
+              <Text className="text-fg-tertiary text-xs mt-1.5" numberOfLines={1}>
                 {sourceUrl}
               </Text>
             ) : null}
@@ -340,8 +354,8 @@ export default function CardDetailScreen() {
         </ScrollView>
       </SafeAreaView>
 
-      {/* F120: sticky disclaimer footer */}
-      <DisclaimerFooter lang="ko" />
+      {/* F120: sticky disclaimer footer (F021 lang-aware) */}
+      <DisclaimerFooter lang={lang} />
     </View>
   );
 }

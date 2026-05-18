@@ -33,6 +33,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { secureStorage } from '@/lib/secureStorage';
 
 import type { DepartmentCode } from '@/data/departmentPresets';
+import { getDiagnosisChecklistItems } from '@/data/diagnosisChecklists';
 import { isPhiSafeAlias, redactPhi } from './aliasGuard';
 import {
   completeSession,
@@ -194,6 +195,26 @@ interface RoundsActions {
   /** Record a guideline lookup event. */
   recordLookup: (patientId: string, lookup: Omit<RoundsLookup, 'id'>) => void;
 
+  /**
+   * Round 183 — Feature 1: Toggle a patient quick-flag.
+   * Idempotent: toggling the same flag twice restores the original value.
+   * F250: flag labels are nouns (npo/contactPrecaution/dnar/allergy/isolation).
+   */
+  togglePatientFlag: (
+    patientId: string,
+    flag: keyof NonNullable<RoundsPatient['flags']>,
+  ) => void;
+
+  /**
+   * Round 183 — Feature 4: Set critical labs for a patient (manual entry).
+   * Phase 0: entered by clinician. Phase 1: EMR sync.
+   * F250: informational display only — no clinical decision logic.
+   */
+  setPatientCriticalLabs: (
+    patientId: string,
+    labs: NonNullable<RoundsPatient['criticalLabs']>,
+  ) => void;
+
   /** Purge sessions older than 30 days. Returns count of purged sessions. */
   purgeOldSessions: () => number;
 
@@ -343,6 +364,17 @@ export const useRoundsStore = create<RoundsStore>()(
           ...item,
           id: generateId(),
         }));
+
+        // R183 Feature 2: append diagnosis-specific items
+        const diagItems = getDiagnosisChecklistItems(safeDiagnosis);
+        for (const entry of diagItems) {
+          checklist.push({
+            id: generateId(),
+            labelKo: entry.labelKo,
+            checked: false,
+            category: entry.category,
+          });
+        }
 
         const patient: RoundsPatient = {
           id: patientId,
@@ -541,6 +573,32 @@ export const useRoundsStore = create<RoundsStore>()(
             if (!patient || s.id !== patient.sessionId) return s;
             return { ...s, totalLookups: s.totalLookups + 1 };
           }),
+        }));
+      },
+
+      // R183 Feature 1: toggle patient quick-flag
+      togglePatientFlag(patientId, flag) {
+        set((state) => ({
+          patients: state.patients.map((p) => {
+            if (p.id !== patientId) return p;
+            const current = p.flags?.[flag] ?? false;
+            return {
+              ...p,
+              flags: { ...p.flags, [flag]: !current },
+              updatedAt: Date.now(),
+            };
+          }),
+        }));
+      },
+
+      // R183 Feature 4: set critical labs (manual entry)
+      setPatientCriticalLabs(patientId, labs) {
+        set((state) => ({
+          patients: state.patients.map((p) =>
+            p.id === patientId
+              ? { ...p, criticalLabs: labs, updatedAt: Date.now() }
+              : p,
+          ),
         }));
       },
 

@@ -24,6 +24,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { fetchInsurance, type InsuranceDto } from '@/lib/api';
 import { LicenseBadge } from '@/ui/molecules/LicenseBadge';
+import { InsuranceRenewalBadge } from '@/ui/molecules/InsuranceRenewalBadge';
 
 const COVERAGE_TONES: Record<string, { bg: string; text: string; label: string; dot: string }> = {
   급여: { bg: 'bg-ins-covered/10', text: 'text-ins-covered', label: '급여', dot: 'bg-ins-covered' },
@@ -38,34 +39,6 @@ const ITEM_TYPE_LABEL: Record<string, string> = {
   test: '검사',
   device: '재료',
 };
-
-function daysSince(isoDate: string): number {
-  const then = new Date(isoDate).getTime();
-  if (Number.isNaN(then)) return 0;
-  return Math.floor((Date.now() - then) / (1000 * 60 * 60 * 24));
-}
-
-function RenewalBadge({ noticeDate }: { noticeDate: string }) {
-  const days = daysSince(noticeDate);
-  if (days < 90) return null;
-  const isRed = days >= 180;
-  return (
-    <View
-      className={`flex-row items-center px-2.5 py-1 rounded-full ${
-        isRed ? 'bg-rec-classIII/10' : 'bg-warning/10'
-      }`}
-    >
-      <View className={`w-1.5 h-1.5 rounded-full ${isRed ? 'bg-rec-classIII' : 'bg-warning'} mr-1.5`} />
-      <Text
-        className={`text-2xs font-extrabold tracking-wide ${
-          isRed ? 'text-rec-classIII' : 'text-warning'
-        }`}
-      >
-        {isRed ? `${days}일 미갱신 — 검토 중` : `${days}일 미갱신`}
-      </Text>
-    </View>
-  );
-}
 
 export default function InsuranceDetailScreen() {
   const router = useRouter();
@@ -165,7 +138,7 @@ export default function InsuranceDetailScreen() {
                   {codeLabel}
                 </Text>
               </View>
-              <RenewalBadge noticeDate={ins.notice_date} />
+              <InsuranceRenewalBadge noticeDate={ins.notice_date} />
             </View>
 
             <Text className="text-fg-primary text-3xl font-extrabold tracking-tight leading-9">

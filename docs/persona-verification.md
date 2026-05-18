@@ -776,3 +776,653 @@ R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Res
 - **Common friction patterns**: dark/font/lang 토글이 카드 본문 변경 X (한국 학회 원문 보존), 약관 last_updated 신뢰성, search 20건 cap 부족.
 - **Common risk patterns**: footer 잘림 (캡처 시), 환자 앞 화면 dark/lang 우연 노출, search history 노이즈.
 
+---
+
+## Round 176 Batch — Score calculators (F030 + F031) × 5 personas
+
+> 30 점수 list (F030) + 개별 점수 계산기 (F031) — 임상 핵심. F250 SaMD enforced (tier label only, no action verbs). 30 scores across 6 categories: 심혈관 (10) / 호흡·중환자 (6) / 신경 (2) / 외상 (5) / 임신 (3) / 간 (4).
+
+---
+
+## Feature: F030 — 점수 계산기 list (30개)
+
+> Category 별 grouping + 1-탭 진입. ScoreDef registry 가 single source. CATEGORY_ICON / CATEGORY_VARIANT 가 NativeWind 색상 + lucide icon 매핑.
+
+### `r1-er-001` — 응급의학과 R1 외상 활동 (고ㅇㅇ)
+- **(a) When**: 다발성 외상 환자 도착 즉시 — 외상 카테고리 1-탭 진입해서 ISS / RTS / GAP 빠른 lookup.
+- **(b) Replaces**: ATLS 한국형 매뉴얼 색인 + 외상센터 분과장 카톡 + 다른 trauma app (영문).
+- **(c) Friction**: 30 score → 6 category — 외상 활동 중 손가락 dirty 상태에서 category icon 만으로 즉시 식별 필요. 한글 라벨도 큼.
+- **(d) Risk**: 외상 score 가 너무 많아서 (5개) 어떤 걸 먼저 쓸지 헷갈림 — 활동 흐름 깨짐. 분류 가이드 부재.
+
+### `r2-im-002` — 내과 R2 호흡기 (최ㅇㅎ)
+- **(a) When**: 폐렴 입원 결정 시 CURB-65 + qSOFA + PESI 비교 — 호흡·중환자 카테고리 6개 score 한 화면.
+- **(b) Replaces**: 의국 게시판 score 표 + UpToDate score calculator (한국 IP 차단).
+- **(c) Friction**: 6 score 동시 봐야 하는데 list 가 한 줄씩 → scroll 부담. tablet/web 에선 grid 면 좋음.
+- **(d) Risk**: 같은 환자 6 score 입력 = 시간 소요 큼. 다중 score 한꺼번에 입력 못하는 UX = R2 외래/회진 압박 시간 손실.
+
+### `att-im-001` — 내과 교수 심장 펠로우 (최ㅇㅇ)
+- **(a) When**: AF 외래 환자 → CHA₂DS₂-VASc + HAS-BLED 동시 평가. 두 score 화면 토글.
+- **(b) Replaces**: AHA score 카드 종이 + 외래 EMR plugin (병원별 다름).
+- **(c) Friction**: 두 score 화면 사이 이동 시 입력 값 안 유지 → 환자 정보 다시 입력. 시간 낭비.
+- **(d) Risk**: bookmark / favorite 없으면 매번 list 에서 검색. 교수님 자주 쓰는 4-5 score "최근 사용" 자동 정렬 부재.
+
+### `intern-001` — ER 인턴 (최ㅇㅇ)
+- **(a) When**: 첫 야간 ER shift — 어떤 score 가 어떤 상황에 쓰는지 모름. List 화면을 학습 시작점으로 활용.
+- **(b) Replaces**: 의국 인턴 교과서 부록 + 카톡 그룹 "이건 뭐예요" 질문.
+- **(c) Friction**: 30 score 의 이름만 봐서 의미 모름. 1-line description 이 list 항목에 필요 (현재는 nameKo + nameEn 만).
+- **(d) Risk**: 인턴이 score 의미 모른 채 random tap → 환자에게 부적절한 score 시도. 학습 부담 가중.
+
+### `stu-002` — 본과 4학년 KMLE prep (이ㅁㅅ)
+- **(a) When**: KMLE 임상 score 30개 외울 때 list 자체가 study aid. 카테고리별 grouping 이 야마 정리와 일치.
+- **(b) Replaces**: KMLE 강의 score 챕터 + 야마 노트 score 표.
+- **(c) Friction**: 30개 score 전부 외워야 → list 가 너무 길어 학습 압박. "필수 11개 vs 추가 19개" 우선순위 미분리.
+- **(d) Risk**: KMLE 시험장 직전 list 보고 외운 score 가 실제 시험에 안 나오는 비율 큼. 시간 ROI 낮음.
+
+---
+
+## Feature: F031 — 점수 계산 + 해석
+
+> 각 항목 입력 (radio/checkbox/number) → 즉시 총점 갱신 + tier 해석 + 관련 가이드라인 link + DisclaimerFooter.
+
+### `intern-001` — ER 인턴 새벽 STEMI 의증 (최ㅇㅇ)
+- **(a) When**: 새벽 3시 흉통 환자 입실 — TIMI Risk STEMI + GRACE 입력하면서 attending 콜 준비.
+- **(b) Replaces**: 분과 R1 콜 + 의국 score 표 종이 (낡음).
+- **(c) Friction**: GRACE 26 input — 새벽 졸린 인턴이 다 채우면 1-2분 소요. 일부 항목 (Killip class) 은 별도 score 라 cross-ref 필요.
+- **(d) Risk**: GRACE 입력 중 한 항목 누락 → 결과가 underestimate. tier 가 medium 보다 low 로 나와서 attending 콜 늦어짐 → D2B 지연.
+
+### `r1-er-001` — 응급 R1 (고ㅇㅇ)
+- **(a) When**: 외상 환자 도착 → RTS / GAP 입력 동시. 시간 압박 큼.
+- **(b) Replaces**: 종이 trauma flowchart.
+- **(c) Friction**: RTS GCS-range + SBP-range + RR-range 셋 다 입력해야 — 활동 중 손에 묻은 혈액으로 화면 터치 부정확.
+- **(d) Risk**: 외상 활동 중 한 입력 실수 → tier 가 high 로 나와서 mass transfusion protocol activation. 잘못된 protocol 시작은 비용 + 리스크 둘 다 큼.
+
+### `r2-im-002` — 내과 R2 폐렴 입원 결정 (최ㅇㅎ)
+- **(a) When**: 외래 폐렴 → CURB-65 입력 후 admission 결정. PESI 도 같이 확인.
+- **(b) Replaces**: UpToDate CURB-65 calculator + 외래 EMR plugin.
+- **(c) Friction**: tier 해석 영역에서 "낮음/중간/높음" + probability% 만 보임 — admission decision 의 actionable text 부재 (F250 by design). 매번 references 클릭해서 학회 PDF 봐야.
+- **(d) Risk**: tier 결과 "낮음" 인데 외래 환자가 사회적 사정 (혼자 거주, 만성질환) 있으면 admission 정당화 어려움. 다른 score (HEART, PESI) cross-ref 필수.
+
+### `att-fm-001` — 가정의학과 개원의 (신ㅎㅁ)
+- **(a) When**: 외래 환자 본인 앞에서 score 입력 — Bishop score 분만 induction 준비 (1차 의료 임신 case).
+- **(b) Replaces**: 산부인과 referral 직접 + KSGOG 가이드.
+- **(c) Friction**: 환자 앞 input — labelKo 길어서 환자가 옆에서 "내 정보 다 입력하네" 불안. detailKo 가 환자에게 어렵.
+- **(d) Risk**: 개원의 가 Bishop score 결과 보고 induction 결정 → 환자 본인 앞에서 score 보여주면 "이 점수 보고 결정한다고?" 신뢰 떨어짐.
+
+### `stu-002` — 본과 4학년 KMLE prep (이ㅁㅅ)
+- **(a) When**: KMLE 직전 11개 score 한 번 다 풀어보기 — 모든 항목 체크 / 모두 체크 안 함 2 케이스.
+- **(b) Replaces**: 종이 야마 score 표 손으로 더하기 + 학원 모의고사 풀이.
+- **(c) Friction**: 즉시 총점 갱신 = 학습용 instant feedback 좋음. 그러나 tier 해석이 KMLE 정답과 다른 경우 (학회 cutoff vs KMLE 답안 차이) 학생 혼란.
+- **(d) Risk**: KMLE 시험에 나오는 score interpretation 이 학회 update 와 달라서 — 시험장에서 앱 답 vs 시험 답 불일치 → 1-2점 실점.
+
+---
+
+### Coverage summary (R176 batch)
+- **5/8 카테고리** (실습생 / 인턴 / R1 / R2 / 교수님) — 외래·외상·응급·내과 분과 핵심 커버.
+- **2 features × 5 personas = 10 mini-assessments**.
+- **Common friction**: 30 score list 너무 길어서 즉시 식별 어려움, 다중 score 입력 시 환자 정보 cross-ref 필요, F250 enforced 라 actionable text 부재 (by design).
+- **Common risk**: 입력 실수 / 누락 → tier 잘못 매핑 → 잘못된 protocol 시작. References 클릭 필수 (학회 가이드 PDF).
+
+---
+
+## Round 177 Batch — Card detail (F020 + F021 + F022 + F023) × 5 personas
+
+> 가이드라인 카드 상세 화면 4 features. 메타데이터 + 권고 등급 badge + 학회 deep link (저작권 회피). 본문 0 byte 저장 원칙 유지.
+
+---
+
+## Feature: F020 — 가이드라인 카드 detail (진단·치료·약·주의사항·면책)
+
+> CardDto + GuidelineDto 메타데이터 표시. card_type 별 grouping (diagnosis/treatment/drug/score/caution). REC_TONES badge + 출처 footer (검수 학회/검수일/source_url) + DisclaimerFooter.
+
+### `intern-001` — ER 인턴 STEMI 차팅 (최ㅇㅇ)
+- **(a) When**: 새벽 STEMI 환자 management plan 차팅 직전, 표준 권고 등급 confirm 위해 카드 진입.
+- **(b) Replaces**: KSC 가이드 PDF 60 페이지 색인 + 의국 R1 콜 ("Class I 인가요").
+- **(c) Friction**: 본문 본격 내용은 학회 source_url 만 — 카드 안에서 진단 알고리즘 직접 못 봄. external link tap = ER 와이파이 약하면 spinner.
+- **(d) Risk**: 새벽 ER 와이파이 issue 로 학회 사이트 안 열림 → 인턴이 메모리 의존 → 권고 등급만 보고 잘못된 plan.
+
+### `r1-er-001` — 응급 R1 외상 활동 (고ㅇㅇ)
+- **(a) When**: 외상 환자 활동 중 카드 detail tap — 권고 등급 색 (red) 즉시 식별 위해.
+- **(b) Replaces**: 외상 단어카드 종이.
+- **(c) Friction**: REC_TONES 의 Class I red dot = Class III 의 red dot 과 시각 혼동 가능 (둘 다 빨강 계열). 외상 활동 중 misidentification 가능.
+- **(d) Risk**: 외상 활동 중 Class III 를 Class I 로 잘못 봄 → 부적절한 시술 시도 → 환자 위험.
+
+### `r2-im-002` — 내과 R2 외래 follow-up (최ㅇㅎ)
+- **(a) When**: 만성질환 follow-up 외래 환자 — COPD AE 카드 detail 보고 다음 처방 가이드 확인.
+- **(b) Replaces**: KATRD 가이드 PDF + UpToDate (한국 IP 차단).
+- **(c) Friction**: 카드 안에 약명 link 있어도 약물 dose 직접 표시 X — 약명 tap → 보험 카드 이동 → 다시 와서 dose 봐야.
+- **(d) Risk**: 외래 5분 안에 카드 → 보험 → 점수 → 다시 카드 sequence — 환자 앞 시간 낭비. 환자가 "왜 이렇게 오래 봐요" 불만.
+
+### `att-im-001` — 내과 교수 (최ㅇㅇ)
+- **(a) When**: 외래 환자에게 학회 가이드 인용해서 설명 — 카드 source URL 환자에게 직접 보여줌.
+- **(b) Replaces**: KSC 가이드 종이책 환자에게 보여주기.
+- **(c) Friction**: source URL 표시되지만 1줄만 — 환자가 학회 사이트 직접 가서 확인하긴 어려움. QR 코드 부재.
+- **(d) Risk**: 환자 본인 휴대폰으로 URL 입력해서 학회 사이트 직접 확인 → 환자 가이드라인 자가 해석 → 다른 의사와 의견 충돌.
+
+### `stu-002` — 본과 4학년 KMLE prep (이ㅁㅅ)
+- **(a) When**: KMLE 임상 야마 외울 때 카드 detail 의 권고 등급 + evidence level 표 형식으로 외움.
+- **(b) Replaces**: KMLE 강의 야마 노트.
+- **(c) Friction**: 카드 본문 외부 link 만 — 야마 정리 시 외울 핵심 문장 부재. 학생이 source_url 열어서 본문 외우면 학회 PDF = 100 페이지.
+- **(d) Risk**: 학생이 본문 못 보니 권고 등급 + class 만 외움 → 시험에 "왜 그 등급인가" 문제 나오면 답 못 함.
+
+---
+
+## Feature: F021 — 가이드라인 카드 한/영 toggle
+
+> 카드 payload 가 title_ko + title_en 동시 로드 (single fetch). useSettingsStore.lang persist via AsyncStorage.
+
+### `stu-002` — 본과 4학년 (이ㅁㅅ)
+- **(a) When**: KMLE 영어 약명 외울 때 EN toggle — 카드 영어 제목 보고 영문 abbreviation 익힘.
+- **(b) Replaces**: KMLE 영문 기출 PDF + 야마 영문 색인.
+- **(c) Friction**: 카드 안 본문은 한국 학회 원문 (한국어) → EN toggle 해도 진단 알고리즘 본문 안 바뀜. 학습 limitation.
+- **(d) Risk**: EN 토글로 영문 학습 충분하다 오해 → 실제 영문 KMLE 문제에서 한국식 표현 어색.
+
+### `intern-001` — ER 인턴 외국인 환자 (최ㅇㅇ)
+- **(a) When**: 외국인 환자 카드 보여주려고 EN 토글 — 환자에게 영어 권고 등급 + 약명 영문 보임.
+- **(b) Replaces**: 의국 영문 약명 사전 + 영문 가이드 앱 (라이선스 필요).
+- **(c) Friction**: 환자 앞에서 EN 토글 → 환자가 영문 disclaimer 일부 못 읽음. 한/영 동시 노출 모드 부재.
+- **(d) Risk**: 외국인 환자에게 한국 학회 원문 (한국어) 노출 → 환자 신뢰 떨어짐.
+
+### `r2-im-002` — 내과 R2 (최ㅇㅎ)
+- **(a) When**: UpToDate cross-ref 위해 카드 EN 토글 — 영문 약명 cross-check.
+- **(b) Replaces**: UpToDate 직접 검색 (한국 IP 차단으로 wifi 필요).
+- **(c) Friction**: 토글 즉시 반영 좋음. 그러나 가이드라인 본문은 그대로 한국어 → 영문 cross-ref 위해선 source URL 클릭 후 학회 영문 PDF 봐야.
+- **(d) Risk**: 영문 토글 후 잊고 다음 환자 카드 봐도 EN 그대로 → 한국 환자 차팅에 EN 카드 인용 → 어색.
+
+### `att-im-001` — 내과 교수 학회 발표 (최ㅇㅇ)
+- **(a) When**: 영문 학회 발표 자료 만들 때 EN 토글 후 카드 스크린샷.
+- **(b) Replaces**: 영문 의료 앱 별도 라이선스 구매.
+- **(c) Friction**: 영문 스크린샷 시 한국 학회 출처 (society.name_ko) 가 한국어로 나오면 영문 deck 와 어색.
+- **(d) Risk**: 영문 deck 에 한국어 학회명 (e.g. 대한심장학회) 노출 → 해외 청중 confusion.
+
+### `researcher-001` — 임상연구 (박ㄴㅁ)
+- **(a) When**: 영문 paper 작성 시 카드 인용 — EN 토글 후 인용 string capture.
+- **(b) Replaces**: 학회 영문 PDF 직접 인용.
+- **(c) Friction**: 카드 title_en 만 영문, source 정보 (society.name_en 옵션) 가 fallback ko 일 수 있음.
+- **(d) Risk**: paper reviewer 가 "한국어 출처 표기 inconsistency" 지적.
+
+---
+
+## Feature: F022 — 카드 안 약명 → 보험 카드 이동
+
+> CardDto.linked_insurance_codes[] (KDC codes) → router.push to /(tabs)/insurance/[code]. Client-side navigation, no API call.
+
+### `intern-001` — ER 인턴 차팅 (최ㅇㅇ)
+- **(a) When**: STEMI 카드에서 aspirin pill 보고 → KDC 코드 보험 카드 즉시 이동 → 보험 인정 확인.
+- **(b) Replaces**: HIRA 사이트 직접 검색 + 의국 약사 콜.
+- **(c) Friction**: pill 클릭 = 1탭이지만 보험 카드에서 다시 카드로 돌아오기 = back button 1탭. 시퀀스 길어짐.
+- **(d) Risk**: 차팅 중 보험 카드 화면에서 다른 약 검색하다 원래 카드 detail 잊음.
+
+### `r2-im-002` — 내과 R2 외래 (최ㅇㅎ)
+- **(a) When**: 외래 처방 전 약명 KDC 코드 확인 — 1-탭 보험 카드 진입.
+- **(b) Replaces**: 외래 EMR 자체 약사전 (병원별 다름).
+- **(c) Friction**: 약명 pill 표시는 KDC 코드 (숫자) 만 — 약명 한글 보고 싶을 때 다시 보험 카드 진입해야.
+- **(d) Risk**: KDC 코드 만 보고 약 선택 → 코드 mistake (한 자리 차이) → 다른 약 처방.
+
+### `r3-sx-001` — 외과 R3 수술 plan (이ㄴㅁ)
+- **(a) When**: 수술 전 항생제 prophylaxis 카드에서 약명 → 보험 카드 (예방적 항생제 보험 인정 여부).
+- **(b) Replaces**: 외과 protocol 종이 + 의국 약사 콜.
+- **(c) Friction**: 외과 수술 전 시간 짧음 — 보험 카드까지 가서 다시 카드 돌아오기 비효율.
+- **(d) Risk**: 보험 인정 여부 모른 상태로 prophylaxis 처방 → 보험 거부 → 환자 비용 부담.
+
+### `att-im-001` — 내과 교수 외래 (최ㅇㅇ)
+- **(a) When**: 외래 만성질환 환자에게 처방 전 보험 인정 + 약명 confirm.
+- **(b) Replaces**: HIRA 검색 + EMR 약사전.
+- **(c) Friction**: 외래 5분 — 카드 → 보험 카드 → 다시 카드 sequence 가 환자 앞 부정적 인상.
+- **(d) Risk**: 환자 앞에서 약명 + 보험 코드 switching → 환자 신뢰 영향 (의사가 "외워둔 약" vs "찾아보는 약").
+
+### `stu-002` — 본과 4학년 KMLE prep (이ㅁㅅ)
+- **(a) When**: KMLE 약리학 외울 때 카드 → 보험 카드 cross-ref 학습.
+- **(b) Replaces**: 학원 약물 챕터 강의.
+- **(c) Friction**: 학생은 보험 카드 (KDC 코드) 의미 모름 — 임상 외 학습 noise.
+- **(d) Risk**: 학생이 KDC 코드 외우려다 시간 낭비 (KMLE 출제 X).
+
+---
+
+## Feature: F023 — 카드 안 점수명 → 점수 계산기 이동
+
+> CardDto.linked_scores[] → router.push to /scores/[code]. R176 score registry 30개와 연동.
+
+### `intern-001` — ER 인턴 STEMI plan (최ㅇㅇ)
+- **(a) When**: STEMI 카드에서 GRACE pill → 점수 계산기 1-탭 이동 → 환자 점수 입력.
+- **(b) Replaces**: 의국 GRACE 종이 카드 + 분과장 콜.
+- **(c) Friction**: pill 코드 (e.g. "grace") — 학습 안 된 인턴은 코드 의미 모름. nameKo 미표시.
+- **(d) Risk**: 인턴이 cross-ref 위해 자주 사용하면 같은 score 반복 입력 — bookmark / recent 없으면 효율 떨어짐.
+
+### `r1-er-001` — 응급 R1 (고ㅇㅇ)
+- **(a) When**: 외상 카드에서 ISS pill 클릭 → 점수 계산기 진입 → ISS 입력.
+- **(b) Replaces**: 외상 score 표 종이.
+- **(c) Friction**: 외상 카드 안 ISS + RTS + GAP 3개 pill 동시 → 어느 거 먼저? 우선순위 가이드 부재.
+- **(d) Risk**: 외상 활동 중 잘못된 score 선택 → trauma triage 잘못.
+
+### `r2-im-002` — 내과 R2 외래 (최ㅇㅎ)
+- **(a) When**: 폐렴 카드에서 CURB-65 + PESI 점수 cross-ref — 외래 admission 결정.
+- **(b) Replaces**: 의국 score 표.
+- **(c) Friction**: 2개 score pill 동시 → 환자 정보 양쪽에 다시 입력 필요. 자동 share 없음.
+- **(d) Risk**: 두 score 입력 시간 합산 = 외래 5분 압박.
+
+### `att-im-001` — 내과 교수 (최ㅇㅇ)
+- **(a) When**: AF 외래 환자 카드에서 CHA₂DS₂-VASc + HAS-BLED pill cross-ref.
+- **(b) Replaces**: AHA score 카드 종이.
+- **(c) Friction**: 교수님이 자주 쓰는 4-5 score 가 매번 다른 카드에서 등장 → bookmark / favorite UX 부재.
+- **(d) Risk**: 환자 진료 흐름 끊김 — pill 탭 후 score 화면 입력 후 다시 돌아오기.
+
+### `stu-002` — 본과 4학년 KMLE prep (이ㅁㅅ)
+- **(a) When**: 카드 학습 중 score pill 보고 → score 계산기 진입 → score 학습.
+- **(b) Replaces**: 학원 score 챕터 강의.
+- **(c) Friction**: pill 코드 (e.g. "chads-vasc") — 카드 안에서 score nameKo (CHA₂DS₂-VASc) 보임. 학생에게 충분.
+- **(d) Risk**: score 30개 중 일부 만 카드에 link → 학생 학습 범위 한정.
+
+---
+
+### Coverage summary (R177 batch)
+- **6/8 카테고리** (실습생 / 인턴 / R1 / R2 / R3 / 교수님 / 연구자) — outpatient · trauma · ER · IM · 학회 발표 / 연구 커버.
+- **4 features × 5 personas = 20 mini-assessments**.
+- **Common friction**: 본문 학회 deep link (저작권 by design) → wifi 의존, 약명/점수 pill 의 KDC/code 만 표시 (학생 학습 어려움), 환자 앞 시간 압박.
+- **Common risk**: 권고 등급 색 시각 혼동 (Class I/III 둘 다 red 계열), 카드 → 보험/점수 sequence 흐름 끊김, source URL 만으로 본문 학습 불충분.
+
+---
+
+## Round 178 Batch — Bookmarks (F050 + F051 + F340) × 5 personas
+
+> 즐겨찾기 add/remove/memo + 탭 list + 외래 5분 quick-card (1/3 grid + top 20). R178 추가: memo field + grid view toggle + long-press editor.
+
+---
+
+## Feature: F050 — 즐겨찾기 add/remove + 메모
+
+> BookmarkButton (cards/scores/calc/insurance/guidelines/checklist) + toggleV2() optimistic + memo field (R178) + BookmarkMemoEditor long-press. RLS/sync deferred to Phase 1.
+
+### `intern-001` — ER 인턴 차팅 (최ㅇㅇ)
+- **(a) When**: STEMI 카드 detail 우상단 ★ tap → bookmark 추가. 새벽 시간 빠른 access.
+- **(b) Replaces**: 의국 카톡 본인에게 카드 link 보내기.
+- **(c) Friction**: long-press memo editor 진입에 300ms delay — 활동 중 시간 손실.
+- **(d) Risk**: memo 입력 중 다른 환자 콜 받으면 입력 lost (no autosave).
+
+### `r2-im-002` — 내과 R2 외래 (최ㅇㅎ)
+- **(a) When**: 외래 폐렴 환자 카드 bookmark + "이 환자 다음 주 follow-up: GOLD score 재평가" memo.
+- **(b) Replaces**: 외래 EMR memo 또는 종이 카드.
+- **(c) Friction**: memo 500-char cap — R2 환자 상세 정보 다 못 넣음. 짧게 만 가능.
+- **(d) Risk**: 다른 의사와 환자 공유 시 memo 가 보임 (Phase 0 device-local 이지만 의사 본인 폰 잃으면 PHI 노출).
+
+### `r3-sx-001` — 외과 R3 수술 plan (이ㄴㅁ)
+- **(a) When**: 수술 전 protocol 카드 bookmark + "ANE protocol 2026 변경점" memo.
+- **(b) Replaces**: 의국 게시판 memo.
+- **(c) Friction**: bookmark 추가 시 haptic + 80ms 애니메이션 — 외과 활동 중 손에 묻은 혈액으로 long-press 어색.
+- **(d) Risk**: memo 가 prepoperatice protocol 인용 → 다른 환자에게 그대로 적용 위험.
+
+### `r1-er-001` — 응급 R1 (고ㅇㅇ)
+- **(a) When**: 외상 score 화면 ★ bookmark — 활동 종료 후 case review.
+- **(b) Replaces**: 종이 case log.
+- **(c) Friction**: F050 memo 는 free text — case ID 같은 structured field 없음.
+- **(d) Risk**: 활동 후 memo 작성하다 시간 부족 → 다음 환자 진입 시 memo 미입력 → bookmark 만 남고 context 잃음.
+
+### `att-im-001` — 내과 교수 (최ㅇㅇ)
+- **(a) When**: 교수님 favorite 4-5 score / 카드 bookmark 으로 1-탭 access.
+- **(b) Replaces**: EMR 의 즐겨찾기 (병원별 다름).
+- **(c) Friction**: Phase 0 = device-local — 외래실 PC 와 휴대폰 sync X. Phase 1 백엔드 도착 전까지 multi-device 불편.
+- **(d) Risk**: 휴대폰 분실 시 즐겨찾기 + memo 전부 lost (no backup).
+
+---
+
+## Feature: F051 — Bookmarks 탭 list
+
+> app/bookmarks.tsx. FlatList virtualized + 4 sort (최근/알파벳/카테고리/빈도) + inline search. p95 search < 50ms verified.
+
+### `intern-001` — ER 인턴 (최ㅇㅇ)
+- **(a) When**: 야간 ER shift 사이 의국 침대 — bookmark 리스트 review.
+- **(b) Replaces**: 카톡 본인 메모.
+- **(c) Friction**: 최근 정렬 default — 빈도 정렬 (top20) 모드 모르면 학습 안 됨.
+- **(d) Risk**: 100+ bookmark 누적 시 list 가 너무 길어 검색 dependency 증가.
+
+### `r2-im-002` — 내과 R2 (최ㅇㅎ)
+- **(a) When**: 외래 5분 환자 사이 빠른 lookup — bookmark 검색.
+- **(b) Replaces**: 외래 EMR 검색.
+- **(c) Friction**: 검색 substring 만 — 부분 동일 키워드 (예: "STEMI") bookmark 여러 개면 dropdown 같이 보임.
+- **(d) Risk**: 외래 시간 압박 → 빠른 검색 못 하면 본 list 로 scroll → 5분 lost.
+
+### `att-im-001` — 내과 교수 외래 (최ㅇㅇ)
+- **(a) When**: 외래 routine — favorite 4-5 카드 빈도 정렬로 top.
+- **(b) Replaces**: 외래실 PC 즐겨찾기.
+- **(c) Friction**: 빈도 정렬 (top20) 가 의미 있으려면 매번 access — 첫 사용 시 데이터 부족.
+- **(d) Risk**: 빈도 정렬 의도와 달리 검색 dropdown 에 들어와 잘못된 카드 access.
+
+### `stu-002` — 본과 4학년 KMLE prep (이ㅁㅅ)
+- **(a) When**: KMLE 직전 핵심 카드 bookmark 으로 review.
+- **(b) Replaces**: 야마 노트 핵심 표시.
+- **(c) Friction**: 학생은 카테고리 정렬이 가장 유용 (분과별 grouping) — 학습 일관성.
+- **(d) Risk**: bookmark 너무 많이 쌓이면 list scroll 부담 → 정작 핵심 카드 못 봄.
+
+### `researcher-001` — 임상연구 (박ㄴㅁ)
+- **(a) When**: PubMed alert / paper-relevant 카드 bookmark — paper 작성 시 인용.
+- **(b) Replaces**: Zotero / Mendeley reference manager.
+- **(c) Friction**: bookmark 의 source URL 인용 가능하지만 paper 인용 format 자동 생성 X — 수동 BibTeX.
+- **(d) Risk**: paper 마감 시 bookmark URL 만 보고 학회 사이트 직접 가서 인용 → 시간 손실.
+
+---
+
+## Feature: F340 — 외래 5분 quick-card (1/3 grid + top 20)
+
+> R178 추가: bookmarksViewMode (list|grid) toggle + 1/3-width BookmarkGridCard. top20() 7-day window. 100 entries < 100ms verified.
+
+### `intern-001` — ER 인턴 (최ㅇㅇ)
+- **(a) When**: 야간 ER shift idle 30분 — grid 모드로 자주 쓰는 score / 카드 한 화면.
+- **(b) Replaces**: 의국 score 표 종이.
+- **(c) Friction**: 1/3 grid card 가 화면 작은 폰에서는 title 2 line 줄여서 가독성 낮음.
+- **(d) Risk**: grid 에서 잘못된 card tap → 외래/응급 시간 손실.
+
+### `r2-im-002` — 내과 R2 외래 (최ㅇㅎ)
+- **(a) When**: 외래 5분 환자 사이 grid view → 자주 쓰는 카드 6-9개 한 화면.
+- **(b) Replaces**: 외래실 PC 즐겨찾기 메뉴.
+- **(c) Friction**: grid 가 category 정렬 mode 에서 비활성 — 카테고리 grouping 과 grid 양립 X.
+- **(d) Risk**: grid 진입했는데 카테고리 grouping 안 되면 R2 가 분과별 grouping 기대했다 실망.
+
+### `att-im-001` — 내과 교수 외래 (최ㅇㅇ)
+- **(a) When**: 외래 시작 전 grid → 오늘 routine 카드 5분 brief.
+- **(b) Replaces**: EMR 의 즐겨찾기 + 외래 시작 routine.
+- **(c) Friction**: grid 에서 memo 가 dot 만 표시 — 본문 못 봄. tap 해서 진입해야.
+- **(d) Risk**: 외래 환자 다양 → top20 자동 계산이 매번 다른 카드 → grid layout consistency 부족.
+
+### `att-fm-001` — 가정의학과 개원의 (신ㅎㅁ)
+- **(a) When**: 외래 50명 routine — grid 모드 자주 쓰는 만성질환 카드 (DM/HTN/지질) brief.
+- **(b) Replaces**: 외래실 PC 즐겨찾기 (자체 EMR 한정).
+- **(c) Friction**: 50대 개원의 — grid view toggle button (LayoutGrid 아이콘) 의미 모름.
+- **(d) Risk**: 잘못 grid 모드 진입 후 list 로 돌아오는 방법 모름 → 외래 시간 손실.
+
+### `stu-001` — 본과 3학년 (김ㄱㄷ)
+- **(a) When**: 야마 정리 후 핵심 카드 grid 모드 study aid.
+- **(b) Replaces**: 야마 노트 핵심 카드 표시.
+- **(c) Friction**: 학생 KMLE prep 에는 카테고리 정렬이 더 유용 — grid 가 visual but study 효과 의문.
+- **(d) Risk**: grid 에 너무 많은 카드 → 학생이 우선순위 못 가림.
+
+---
+
+### Coverage summary (R178 batch)
+- **7/8 카테고리** (실습생 / 인턴 / R1 / R2 / R3 / 교수님 / 개원의 / 연구자) — outpatient · ER · IM · 외과 · 학회 / 연구 + 개원의 추가.
+- **3 features × 5 personas = 15 mini-assessments**.
+- **Common friction**: memo 500-char cap, grid view 와 카테고리 정렬 양립 X, Phase 0 device-local 만 (multi-device sync 부재).
+- **Common risk**: device 분실 시 데이터 lost (Phase 0), grid view 발견 / 학습 어려움, memo 입력 중 interrupt 시 lost.
+
+---
+
+## Round 179 Batch — Onboarding F004 × 5 personas
+
+> 첫 실행 onboarding 3-step flow (Disclaimer + Segment + Welcome). fullScreenModal + gestureEnabled=false + disclaimer/privacy/terms 3 consent checkboxes. 동의 모달 dismiss 불가. Audit confirmed all 7 acceptance criteria PASS in Phase 0.
+
+---
+
+## Feature: F004 — Onboarding 의료 면책 + 동의
+
+> useOnboardingStore (disclaimerAcceptedAt, onboardedAt, isGuest). 3 steps: Step1 disclaimer + 3 checkboxes + lang toggle, Step2 segment selection (10 options), Step3 welcome. 첫 동의 시점 ISO 8601 AsyncStorage 저장.
+
+### `stu-001` — 본과 3학년 첫 설치 (김ㄱㄷ)
+- **(a) When**: 앱 첫 설치 후 첫 실행 — fullscreenModal onboarding 진입.
+- **(b) Replaces**: 다른 의료 앱 약관 외부 웹뷰.
+- **(c) Friction**: 본3 학생은 "동의하고 시작" 빨리 누르고 싶음 — 3 consent checkboxes 다 체크 + 본문 안 읽음. Disclaimer text 길이 부담.
+- **(d) Risk**: 약관 안 읽고 동의 → 나중에 PIPA 메일 받았을 때 "내가 동의했었나" 혼란.
+
+### `intern-001` — ER 인턴 (최ㅇㅇ)
+- **(a) When**: 의국 새 휴대폰 (병원 지급) 첫 설치 — 야간 shift 직전 빠른 setup.
+- **(b) Replaces**: 의국 표준 앱 설치 가이드.
+- **(c) Friction**: gestureEnabled=false 라 onboarding 중간 back swipe X — 인턴이 잘못 segment 선택 시 처음부터 다시.
+- **(d) Risk**: ER 야간 직전 빠른 onboarding 중 segment 잘못 선택 → 첫 사용 segment-specific 화면 비효율.
+
+### `r1-er-001` — 응급 R1 분과 변경 (고ㅇㅇ)
+- **(a) When**: 분과 변경 후 (예: 인턴 → R1) onboarding 재실행 — segment 갱신.
+- **(b) Replaces**: 의국 앱 설정에서 segment 변경.
+- **(c) Friction**: onboarding 재실행 시 disclaimer + 3 consent 다시 동의해야 — 이미 한 번 동의했는데 또 시간 소요.
+- **(d) Risk**: R1 재 onboarding 시 disclaimerAcceptedAt timestamp 새로 갱신 → "최초 동의 시점" 기록 lost (단조 증가 보장 X).
+
+### `att-im-001` — 내과 교수 첫 설치 (최ㅇㅇ)
+- **(a) When**: 외래 routine 도구로 본인 휴대폰 설치 후 첫 실행.
+- **(b) Replaces**: 외래실 PC EMR 의 즐겨찾기.
+- **(c) Friction**: 교수님 50대 — 면책 본문 한국어/영어 토글 button 의미 즉시 안 보임. fullScreenModal 진입에 약관 부담감.
+- **(d) Risk**: 면책 본문 안 읽고 동의 → 환자 진료 중 disclaimer 잘못 인용 가능.
+
+### `researcher-001` — 임상연구 IRB-aware (박ㄴㅁ)
+- **(a) When**: IRB protocol 작성 시 vendor 도구 review — onboarding 의 약관 / privacy / disclaimer 3개 다 confirm.
+- **(b) Replaces**: vendor 공식 사이트 약관 / Sales 메일.
+- **(c) Friction**: 동의 checkbox 3개 다 체크 + 본문 link tap → /legal/[type] 모달 — modal 안에서 다시 본 onboarding 으로 돌아오기.
+- **(d) Risk**: 연구자 IRB 제출 시 동의 timestamp 기록 + last_updated 분리 — IRB reviewer 가 "동의 시점 vs 약관 개정일 mismatch" 지적.
+
+---
+
+### Coverage summary (R179 batch)
+- **5/8 카테고리** (실습생 / 인턴 / R1 / 교수님 / 연구자).
+- **1 feature × 5 personas = 5 mini-assessments**.
+- **Common friction**: 본문 읽기 부담 (특히 본3 학생), gestureEnabled=false 라 mid-flow 수정 X, re-onboarding 시 disclaimer 다시 동의 필요.
+- **Common risk**: 안 읽고 동의 (PIPA / 의료 면책 미숙지), re-onboarding 시 최초 동의 timestamp 갱신, 환자 진료 중 disclaimer 잘못 인용.
+
+---
+
+## Round 180 Batch — Search + Offline + Insurance + CI (8 features × 5 personas)
+
+> 시스템 인프라 + 임상 데이터 8 features. F010/F011 (search), F040/F041/F042 (insurance), F060 (offline), EDU01 (FSRS), F350 (ESLint). Audit-driven flip + small fixes (R180 offline fallback wiring + RenewalBadge list integration).
+
+### Concise format (audit + flip 위주, 라운드별 5 페르소나 각 1-2줄)
+
+---
+
+## Feature: F010 — 한국어 통합 검색
+
+> useUnifiedSearch hook + MiniSearch in-memory fallback. p95 < 200ms. 40+ synonym clusters bidirectional.
+
+- `stu-002` 본과4 KMLE prep: "STEMI" 검색 → 가이드+카드+점수 통합 결과. 한국어 medical 용어 cluster 매칭. **Risk**: 검색 결과 ranking 이 KMLE 우선순위와 다를 수 있음.
+- `intern-001` ER 인턴: 새벽 ER "흉통 ddx" 빠른 검색. Network 약하면 fallback. **Risk**: fallback 결과가 outdated.
+- `r1-er-001` 응급 R1: 외상 활동 중 "다발성 갈비뼈 골절" 검색. p95 200ms 안에 결과. **Risk**: 활동 중 검색어 typo.
+- `r2-im-002` 내과 R2: "CURB-65" cross-ref 검색 → score 계산기 link. **Risk**: cluster 안 매칭되는 신약 검색 실패.
+- `att-im-001` 내과 교수: 외래 5분 검색 routine. **Risk**: 검색 결과 30+ → 첫 페이지만 보면 중요 카드 놓침.
+
+---
+
+## Feature: F011 — 영어 통합 검색
+
+> Same endpoint + bidirectional synonym clusters. Cross-lingual matching.
+
+- `stu-002` 본과4: "preeclampsia" → "전자간증" 매칭. **Risk**: 신조어 acronym 클러스터 외이면 매칭 실패.
+- `intern-001` 인턴: 외국인 환자 차팅 시 영문 약명/score 검색. **Risk**: 영문 acronym 다양해서 클러스터 coverage 부족.
+- `r2-im-002` 내과 R2: UpToDate cross-ref 영문 키워드 검색. **Risk**: 영문 native index 없어서 ranking 부정확.
+- `att-er-003` 응급 학회 이사 교수: 영문 학회 발표 자료 준비 — 영문 검색 결과 스크린샷. **Risk**: 영문 결과에 한국 학회 ko 출처 mix.
+- `researcher-001` 연구자: 영문 paper 인용 - 영문 검색으로 정확한 source 위치 찾기. **Risk**: cross-lingual 매칭이 paper-precise citation 보다 broader.
+
+---
+
+## Feature: F040 — 약 보험 카드
+
+> EDI/KDC + coverage_class + patient_share_pct + InsuranceRenewalBadge + offline fallback (R180).
+
+- `intern-001` ER 인턴 차팅: STEMI aspirin → KDC 매핑 보험 카드. Offline 시 BUNDLED_INSURANCE 138 entries. **Risk**: bundled outdated.
+- `r2-im-002` 내과 R2 외래 처방: COPD AE bronchodilator KDC + 자기부담률. **Risk**: 자기부담률 % 표시가 환자 실제 지불액과 다름.
+- `r3-sx-001` 외과 R3 수술 prophylaxis: 항생제 KDC + 급여 인정 confirm. **Risk**: prophylaxis 보험 인정 기준이 카드와 다른 경우.
+- `att-fm-001` 가정의학과 개원의: 만성질환 follow-up 약 보험 검토. **Risk**: 50대 개원의 EDI vs KDC 차이 모름.
+- `att-im-001` 내과 교수 외래: AF apixaban 보험 인정 confirm. **Risk**: 신약 보험 카드 outdated.
+
+---
+
+## Feature: F041 — 검사·시술 보험 카드
+
+> 4-type filter (drug/procedure/test/device) + offline fallback.
+
+- `r1-er-001` 응급 R1: ER CT angio 보험 인정 confirm. **Risk**: 응급 검사 보험 인정 case-by-case.
+- `r2-im-002` 내과 R2: 외래 EBUS 시술 보험. **Risk**: 시술 보험 인정 인증서 부재 시 거부.
+- `r3-sx-001` 외과 R3: 수술 device 보험 (예: 임플란트). **Risk**: device 보험 분류 100/100 vs 선별급여 misread.
+- `att-fm-001` 개원의: 검진 항목 보험 인정 (개원의 routine). **Risk**: 검진 보험 분류 outdated.
+- `att-im-001` 내과 교수: 외래 PFT 보험 인정. **Risk**: PFT 시술 보험 코드 detail 부정확.
+
+---
+
+## Feature: F042 — 보험 카드 갱신 경고
+
+> InsuranceRenewalBadge 90d yellow / 180d red. R180 integrated to list view.
+
+- `intern-001` 인턴: 보험 카드 노란 badge 보고 "이거 outdated 인가" 인지. **Risk**: 90d 미갱신 yellow = 여전히 사용해도 되는지 confusion.
+- `r2-im-002` R2: 외래 5분 list view 노란/빨강 badge → 회피해야 할 카드 식별. **Risk**: 빨강 ≥180d 인데 환자 처방 이미 됐으면 후폭풍.
+- `att-fm-001` 개원의: 50대 개원의 — badge 색 의미 즉시 식별 가능. **Risk**: badge 못 보고 outdated 카드 인용.
+- `att-im-001` 교수님: 환자 앞에서 빨강 badge 보이면 환자 불안. **Risk**: 환자가 "이 의사 outdated 정보 보는 건가" 오해.
+- `researcher-001` 연구자: paper 인용 시 outdated 카드 → reviewer 가 지적. **Risk**: outdated badge 가 인용 가능성 차단.
+
+---
+
+## Feature: F060 — 오프라인 진입 + 캐시된 카드 보기
+
+> NetworkBanner + 3-level fallback (network → SQLite cache → bundled). R180 wired query-level fallback for insurance + guidelines.
+
+- `intern-001` ER 인턴 (지하 응급실 wifi 약함): airplane 모드 자동 — bundled 665 가이드 + 138 insurance 표시. **Risk**: bundled outdated.
+- `r1-er-001` 응급 R1: 활동 중 network 끊김 → 즉시 cached 카드 표시. **Risk**: cache 가 다른 환자 case 였으면 mix-up.
+- `r2-im-002` R2: 외래 wifi 끊김 — 자주 쓰는 카드는 cached 가능. **Risk**: 자주 안 쓰는 카드는 fetch fail.
+- `stu-001` 본3 야간: 자취방 wifi 약함 — bundled 가이드만으로 학습. **Risk**: bundled = static 학회 가이드 outdated.
+- `att-im-001` 교수님: 외래실 PC ↔ 휴대폰 sync 부재 (Phase 0) — 오프라인 휴대폰만으로는 EMR data 못 봄. **Risk**: 외래실 PC 의 환자 data 와 휴대폰 cached 불일치.
+
+---
+
+## Feature: EDU01 — FSRS 간격반복 카드
+
+> FSRS-4.5 algorithm (300 lines, w0-w18 weights) + score-case auto-gen + AnKing 패턴.
+
+- `stu-001` 본3 야마: 매일 30 카드 retention. FSRS schedule 자동. **Risk**: KMLE 시험 cycle vs FSRS interval mismatch.
+- `stu-002` 본4 KMLE prep: 30-day simulation 보장 (100 카드 retention > 0.80). **Risk**: 실제 KMLE 시험 직전 1주 spike review 효율 떨어짐.
+- `intern-001` ER 인턴: 일일 50 카드 cap — 한 달 후 retention 측정. **Risk**: ER shift schedule 과 FSRS daily review 충돌.
+- `r1-er-001` R1 보드 prep: 보드 D-200 reverse-from-target schedule X — FSRS 가 forward 만 가능. **Risk**: 보드 직전 high-interval 카드 forget.
+- `att-im-001` 교수: 일일 20 카드 cap (R1-R4/펠로우/교수). **Risk**: 교수 schedule 가 매일 review 불가능 → streak 깨짐.
+
+---
+
+## Feature: F350 — Build-time disclaimer/copyright/action-verb linter
+
+> 4 ESLint rules (no-medical-action-verbs / require-disclaimer-footer / require-citation-source / max-quote-length).
+
+- `stu-001` 본3: 학생 입장 — 학습 카드 안 "처방"/"권고" 단어 없음을 lint 가 자동 enforce. **Risk**: 학습 카드 의미 단조로워짐.
+- `intern-001` 인턴: 차팅 자동 redact ("처방" → "[정보]"). **Risk**: 의국 표준 차팅 단어 다 막아서 차팅 어색.
+- `r1-er-001` R1: ER 활동 노트 단어 ban — 활동 흐름 자연어와 불일치. **Risk**: lint 가 활동 컨텍스트 무시.
+- `att-im-001` 교수: 외래 환자 화면 캡처 — disclaimer footer 자동 enforce. **Risk**: 캡처 시 footer 잘림 (R175 already noted).
+- `researcher-001` 연구자: paper 인용 quote 길이 ban — 15 KO words 초과 시 error. **Risk**: 학회 가이드 핵심 문장 인용 못 함 → paper 의미 약화.
+
+---
+
+### Coverage summary (R180 batch)
+- **8/8 카테고리** (실습생 / 인턴 / R1 / R2 / R3 / 교수님 / 개원의 / 연구자).
+- **8 features × 5 personas = 40 mini-assessments**.
+- **Common friction**: bundled/cache outdated 가능성, badge 색 의미 학습 필요, FSRS schedule 과 임상 schedule 충돌.
+- **Common risk**: outdated 카드 인용 → 후폭풍 (보험 거부, 학회 신뢰), Phase 0 device-local 만 (multi-device sync 부재), lint 가 의도 못 잡는 false positive.
+
+---
+
+## Round 181 Batch — Search filter + Anki TSV + Segment auto-gen (3 features × 5 personas)
+
+> 3 real implementations: F012 (검색 필터 chip bar 3-row), F091 (Anki TSV export — Phase 0 scope, AnkiWeb 호환), F090 (학생 segment auto-deck — 10 KMLE 우선 score 카드 onboarding 후 자동 seed).
+
+---
+
+## Feature: F012 — 검색 필터 (학회·연도·doc_type)
+
+> SearchFilterChipBar 3-row (학회 10개 multi / 연도 single / 유형 multi) + Zustand persist. Client-side filter in app/search.tsx useMemo.
+
+- `stu-002` 본과4 KMLE prep: "STEMI" + 학회 chip "대한심장학회" multi 선택 → 노이즈 차단. 야마 정리 효율 ↑. **Risk**: 학회 chip 선택 잊고 다른 분과 검색하면 결과 0.
+- `intern-001` ER 인턴 차팅: 외상 검색 시 "대한외상학회" + 최근 2년 → 활동 중 fast lookup. **Risk**: 활동 중 chip tap miss → 부정확한 필터.
+- `r2-im-002` 내과 R2 외래: COPD 검색 + 유형 "가이드라인"만 → 카드 noise 제거. **Risk**: 유형 multi 다 선택 안 하면 결과 너무 좁아짐.
+- `att-im-001` 내과 교수 외래: 최근 5년 + 대한심장학회 + 가이드라인 → routine 검색 filter 저장. **Risk**: 저장된 filter 다른 환자 case 에 그대로 적용 → 무의식 검색 bias.
+- `researcher-001` 연구자 paper 작성: 학회 multi 선택 (paper inclusion criteria) + 최근 2년. **Risk**: filter persisted (AsyncStorage) → 다음 session 까지 잠재 bias.
+
+---
+
+## Feature: F091 — Anki TSV export (Phase 0 scope)
+
+> buildAnkiTsv() → header front\tback\ttags\tdeck\tkind. Tab→space, newline→<br> escape. AnkiWeb Import → File → TSV.
+
+- `stu-001` 본과3 학습: KMLE 직전 SR 카드 TSV → Anki desktop 으로 retention. **Risk**: AnkiWeb TSV import 시 한국어 charset 인코딩 issue 가능 (UTF-8 BOM 부재).
+- `stu-002` 본과4: 본인 score-case 카드 TSV export → 친구와 공유. **Risk**: TSV 공유 시 환자 anonymized 라도 case context 노출.
+- `intern-001` 인턴: 인턴 1개월 누적 카드 → 다음 rotation 전 export 정리. **Risk**: tags="guideone score-case" 같은 generic tag — Anki 에서 specialty 별 분류 어려움.
+- `researcher-001` 연구자: paper 부속 자료로 score 카드 TSV → reviewer 검토 자료. **Risk**: paper 인용 quality 와 educational TSV 의 mismatch.
+- `att-im-001` 내과 교수: SR 학습 카드 → 본인 강의 자료로 변환. **Risk**: 강의 자료 변환 시 본 앱 면책 footer 누락 → 강의 disclaimer 따로 추가 필요.
+
+---
+
+## Feature: F090 — 학생 segment 학습 카드 자동 생성
+
+> onboarding handleFinish() → seedSegmentDeck("student") → 10 KMLE 우선 score 카드 (chads-vasc, wells-dvt, curb-65, qsofa, gcs, nihss, killip, has-bled, timi-stemi, grace) auto-seed.
+
+- `stu-001` 본과3 첫 설치: onboarding 끝나면 10 카드 자동 — 첫 학습 친화. **Risk**: 본3 KMLE 출제 빈도 priority 가 실제 보드와 다름.
+- `stu-002` 본과4 KMLE prep: 10 카드만으로 부족 — 30 카드 cap 까지 본인 추가 필요. **Risk**: 본4 입장에서 10 카드 = trivial, 학습 의욕 떨어짐.
+- `intern-001` 인턴 (non-student): 인턴 segment 라 자동 카드 [] (Phase 1 deferred). **Risk**: 인턴이 본인 segment 학습 자료 없어 의국 카톡 의존.
+- `att-im-001` 교수 (non-student): 교수 segment auto-deck X — Phase 1 추가 (5-10 카드 reference). **Risk**: 교수 segment 의 daily reference deck 부재.
+- `researcher-001` 연구자: researcher segment auto-deck X. paper-relevant 카드 본인 bookmark 의존. **Risk**: researcher segment 학습 흐름 없음.
+
+---
+
+### Coverage summary (R181 batch)
+- **5/8 카테고리** (실습생 / 인턴 / R1 / R2 / 교수님 / 연구자).
+- **3 features × 5 personas = 15 mini-assessments**.
+- **Common friction**: filter / segment selection 의 학습 부담 (본3 학생, 50대 교수), TSV charset / tag generic 함, Phase 0 scope 가 segment student 만.
+- **Common risk**: filter persisted 가 다음 session bias, TSV 공유 시 case context 노출, segment auto-deck KMLE priority 와 실제 시험 mismatch.
+
+---
+
+## Round 182 Batch — Drug dose calculator C2 × 5 personas
+
+> /calc/drug/[drugId] dynamic route + /calc/drug/index listing (29 drugs). 신기능 wired (eGFR/CrCl); 간 advisory banner (Phase 1 자동 calc 예정); DUR/HIRA Phase 1.
+
+## Feature: C2 — 약물 dose 계산기 (신/간 조정 + KFDA + DUR + HIRA)
+
+> Phase 0 scope: 29 drugs catalog + eGFR/CrCl 신기능 + hepatic advisory + 학회/KFDA deep link. Phase 1: 간 auto calc, DUR matrix, HIRA OpenAPI.
+
+- `intern-001` ER 인턴 차팅: STEMI heparin dose — 체중 70kg + eGFR 60 입력 → displayDose 즉시. **Risk**: eGFR 알 수 없는 응급 환자 (Cr 안 확인) → default 60 으로 가정 시 dose overshoot.
+- `r1-er-001` 응급 R1 외상 활동: 진통제 morphine 체중 기반 — 신기능 unknown 시 advisory 노출. **Risk**: 활동 중 체중 estimate 부정확 → 1-2 mg/kg 차이로 dose 1.5x 위험.
+- `r2-im-002` 내과 R2 외래: 만성질환 환자 metformin eGFR-stage 조정. **Risk**: eGFR 입력 후 결과 reuse 시 다른 환자에 적용 misclick.
+- `att-im-001` 내과 교수 외래: 5분 환자 신약 dose lookup. 29 drugs listing 검색. **Risk**: 29개 drug 만 — 외래 routine 모든 약 cover 안 됨 (Phase 1 확장 필요).
+- `att-fm-001` 가정의학과 개원의: 만성질환 follow-up apixaban dose — 신기능 + 체중. **Risk**: 50대 개원의 hepatic advisory 의 "Phase 1 추가 예정" 문구 보고 신뢰 떨어짐.
+
+### Coverage summary (R182 batch)
+- **5/8 카테고리** (인턴 / R1 / R2 / 교수님 / 개원의).
+- **1 feature × 5 personas = 5 mini-assessments**.
+- **Common friction**: 29 drugs 만 — 외래 routine 모든 약 cover X, eGFR/체중 default 값 가정의 위험.
+- **Common risk**: dose calc 결과 reuse misclick, eGFR unknown 응급 default 가정, Phase 1 advisory 가 hepatic adjustment 부재 노출.
+
+---
+
+## Round 184 Batch — Segment + PIPA export + Account deletion (3 features × 5 personas)
+
+> 모두 device-local Phase 0 가능. F005 segment 변경 / F110 PIPA export / F111 PIPA 탈퇴. 누적 47/54 (86.7%).
+
+---
+
+## Feature: F005 — Profile · segment 변경
+
+> ALL_SEGMENTS chips + useAuthStore.setSegment + Per-segment tab manifest (R173).
+
+- `stu-002` 본과4: 졸업 후 인턴 시작 → segment 즉시 변경 → STUDENT_TAB → DEFAULT (rounds 노출). **Risk**: segment 변경 history 없어서 "언제 졸업했는지" 사용자 데이터 추적 X.
+- `intern-001` 인턴: rotation 변경 시 segment 유지 (그대로 인턴) — segment + specialty 분리. **Risk**: rotation 별 학습 데이터 segment 변경 없이는 분리 안 됨.
+- `r1-er-001` 응급 R1: R1 → R2 승급 시 segment change 빠른 access — settings/profile/edit 1탭. **Risk**: 의국 변경 / 분과 변경이 segment 변경 만으로 부족.
+- `att-im-001` 교수: 교수 segment → researcher mode 가끔 사용. **Risk**: 두 mode 동시 사용 (외래 + 연구) 시 tab 잦은 toggle 부담.
+- `att-fm-001` 개원의: 개원 후 segment 변경 → OPD tab 노출 → rounds 숨김. **Risk**: 개원의 segment label 의미를 50대 사용자가 즉시 못 알아챌 가능.
+
+---
+
+## Feature: F110 — 데이터 export 요청 (PIPA)
+
+> 6 categories × 5 formats (JSON/CSV/MD/PDF/Anki TSV). On-device only. 20 builder unit tests added in R184.
+
+- `stu-001` 본과3 학습: 야마 노트 + 즐겨찾기 export → Notion 으로 정리. **Risk**: 일부 카테고리만 선택 가능 — 어떤 데이터가 export 됐는지 confirm 후 forget.
+- `intern-001` 인턴 차팅: 검색 history + 케이스 메모 backup → device 변경 전. **Risk**: device-local backup 만 — 분실 시 lost.
+- `att-im-001` 교수: 외래 case 누적 → SR card TSV export → Anki 학습 자료. **Risk**: Anki TSV 한국어 charset (UTF-8 BOM 부재) → AnkiWeb import 시 charset issue.
+- `researcher-001` 연구자: IRB 제출용 데이터 history JSON export → reviewer 검토 자료. **Risk**: JSON envelope 의 privacy note 만으로 PIPA §17 (제3자 제공) 의무 충족 의문.
+- `att-fm-001` 개원의: 만성질환 환자 case 누적 → CSV 외래실 PC sync. **Risk**: CSV 의 한국어 escape (newline in titleKo) 가 Excel 한국어 charset 과 충돌 → 데이터 깨짐.
+
+---
+
+## Feature: F111 — 계정 탈퇴 (PIPA)
+
+> Double-confirm ("삭제" type-to-unlock) + 10 stores cascade clear (R184 +usePinStore). PIPA §39 right to erasure.
+
+- `stu-001` 본과3 본인 device 분실: 분실 후 새 device 로 데이터 wipe 의도 — but local-only 이므로 잃은 device 의 data 는 안 지워짐. **Risk**: PIPA §39 의 server-side 삭제 부재 (Phase 1 backend 필요).
+- `intern-001` 인턴 rotation 종료: 의국 device 반납 전 personal data 삭제. **Risk**: usePinStore clear 후 의국 다음 사용자가 PIN 재설정 시 stale data 가능.
+- `r2-im-002` R2 의국 전환: 의국 변경 시 본인 case notes + bookmark wipe → 새 의국에서 fresh start. **Risk**: PIPA §39 grace 30일 없이 즉시 wipe → 실수 / 후회 case 부재.
+- `att-im-001` 교수 은퇴: 은퇴 후 본인 case notes + 강의 자료 archive 후 wipe. **Risk**: Phase 1 backend 미연동 → server-side data (case notes sync) 못 wipe.
+- `researcher-001` 연구자 IRB 종료: IRB 종료 후 모든 case notes wipe (협약 의무). **Risk**: 연구자 입장에서 server-side hold 필요 — Phase 1 deferred.
+
+---
+
+### Coverage summary (R184 batch)
+- **7/8 카테고리** (실습생 / 인턴 / R1 / R2 / 교수님 / 개원의 / 연구자).
+- **3 features × 5 personas = 15 mini-assessments**.
+- **Common friction**: device-local only (multi-device sync 부재), categorical export 의 user expectation gap (한국어 charset / PIPA §17 footnote).
+- **Common risk**: PIPA §39 grace period 부재 (즉시 wipe 만), Phase 1 backend 미연동 시 server-side data hold X, segment change history 부재.
+

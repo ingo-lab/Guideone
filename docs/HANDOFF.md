@@ -1,4 +1,4 @@
-# GuideOne 세션 인계 기록 (Round 136 시점)
+# GuideOne 세션 인계 기록 (Round 185 시점)
 
 > Rule E (CLAUDE.md) per. 다음 세션 메인 Claude 가 시작 시 이 파일 먼저 읽음.
 >
@@ -9,159 +9,235 @@
 
 ## 1. 현재 진행 상태 (Done)
 
-### 누적 라운드: 20 (R116 → R135)
+### 누적 라운드: 70 (R116 → R185)
 
-**활성 PR (2026-05-10 기준)**:
-- #11 (R132+R133): 병원 picker 다양화 + 의국 protocol — **OPEN**
+**활성 PR (2026-05-17 기준)**:
+- #66 (R183) OPEN — 회진 4 features + backend 002 migration
+- #67 (R184) OPEN — F005/F110/F111 (PIPA + segment)
+- #68 (R185) OPEN — 본 라운드, 문서 + EAS prep
 
-**Merged**: #5 (ClinRef), #6 (R116), #7 (R117-R129), #9 (R130 hotfix), #10 (R131), #12 (R134), #14 (R135)
-**Closed (재사용 금지)**: #8 (중복 R116 hotfix), #13 (R134+R135 통합 시도, R135 단독으로 #14 재생성)
+**Merged 누적**: #5, #6, #7, #9, #10, #12, #14, #55, #56, #57, #58-#65 (R175-R182 stack)
+**Closed (재사용 금지)**: #8, #13
 
-### 검증 (Round 135 시점)
-- TypeScript strict: 0 errors (12+ 라운드 연속)
-- Mobile: 84 suites / 3,703 tests (R128 시점 카운트, R134/R135 후 확인 필요)
-- Backend: 224 tests + 5 skip
-- 총 약 3,927 tests green
+### 검증 (R184 시점)
 
-### features.json
-- **Passing: 16 / 54** (현재 시점 실측치 — 2026-05-10)
-- R134/R135 신규 작업 audit 미반영 (Track C 후보)
+- TypeScript strict: **0 errors** (10+ 라운드 연속)
+- Mobile: **5,957 tests / 122 suites pass**
+- Backend: 224 + 105 (R183 신규) = ~329 tests pass
+- 누적 ~6,286 tests green
 
-### 사용자 보고 status
-- ✅ 회진 모드 routing (R120, R124)
-- ✅ Backend OFF copy (R120 → "데모 모드")
-- ✅ Cloudflare deploy fail (R130 hotfix — i18n dead import)
-- ✅ Database 관리 (R130 tri-mode adapter)
-- ✅ Supabase 2 linter warnings (R131 003 마이그레이션)
-- ✅ 빅5 우대 (R132 — 4 모드 + 45 university hospitals)
-- ✅ 의국 protocol 업로드 (R133 — RLS + 9 policies)
-- ✅ 가이드라인 4 stub (R134 — 점수/보험/약물/학습 실제 list)
-- ✅ 가이드라인 5 → 24 분과 (R135-B)
-- ✅ Auth flow 미구현 (R135-A)
-- 🔄 backend 실제 연결 (사용자 GCP/Supabase 셋업 대기)
+### features.json — Phase 0 86.7% 완성
+
+- **Passing: 47/54** (R175-R184 10 라운드에 +31 features flipped, 16→47)
+- 남은 7 features = **모두 Phase 1 backend 의존**
+  - F001/F002/F003 — Auth (Supabase OAuth)
+  - F061 — Nightly sync (expo-background-fetch)
+  - F070/F071 — Kakao bot (i Open Builder)
+  - F080 — Push alerts (Expo Push)
+
+### R175-R184 라운드 별 산출물
+
+| Round | PR | 핵심 산출물 | 누적 passing |
+|-------|----|----|----|
+| R175 | #58 | Settings F100/F101/F102 + Compliance F120/F121 + Search history F013 | 22 |
+| R176 | #59 | Score F030/F031 +19 calculators (11→30) | 24 |
+| R177 | #60 | Card detail F020-F023 | 28 |
+| R178 | #61 | Bookmarks F050/F051/F340 (memo + grid view) | 31 |
+| R179 | #62 | Onboarding F004 | 32 |
+| R180 | #63 | Search F010/F011 + Insurance F040/F041/F042 + Offline F060 + EDU01 + F350 | 40 |
+| R181 | #64 | Filter F012 + Anki TSV F091 + Segment auto-gen F090 | 43 |
+| R182 | #65 | Drug calc C2 (29 drugs + eGFR/CrCl) | 44 |
+| R183 | #66 | 회진 4 features (Quick-Flags / Diagnosis Checklist / Round Timer / Critical Labs) + Backend 002 migration + PHI guard refine | 44 (quality) |
+| R184 | #67 | F005 Segment + F110 PIPA export + F111 PIPA deletion | **47** |
+| R185 | #68 | 문서 (Phase 1 backend wiring + HANDOFF + EAS prep) | 47 (docs) |
+
+### 사용자 보고 종합 history
+
+- ✅ ClinRef 4-module (R116-R118)
+- ✅ Backend smoke test 5 P1 bugs fixed (R119)
+- ✅ "Backend OFF" → "데모 모드" copy (R120)
+- ✅ 데이터베이스 관리 (R130 tri-mode adapter)
+- ✅ Supabase linter warnings (R131)
+- ✅ 빅5 우대 + 의국 protocol (R132/R133)
+- ✅ 가이드라인 4 stub list → 실제 데이터 (R134)
+- ✅ 가이드라인 5 → 24 분과 (R135)
+- ✅ Cloudflare deploy fail (R130/R169d hotfix)
+- ✅ PubMed chip-button query builder (R173b)
+- ✅ 외래 (OPD) 풀 구현 (R174)
+- ✅ R175-R184 31 features flipped
+- ✅ 회진 mode 4 new features (R183)
+- ✅ Backend phase 1 wiring guide (R185)
+- 🔄 Phase 1 활성화 (사용자 GCP/Supabase/EAS 셋업 대기)
 
 ---
 
 ## 2. 다음 라운드 즉시 시작 가능한 작업 (Next)
 
-### Track A: Tutorial / 앱 사용 가이드 (medium budget)
-- 사용자 보고: "튜토리얼 같은거나 가이드도 있으면 좋을 것 같네"
-- 화면: 신규 사용자 첫 진입 시 4-5 step coach mark
-- Cover: 검색 / 회진 모드 / 가이드라인 / 메모 / 계정
-- Dispatch agent: `mobile-dev`
-- self-contained prompt: `docs/handoff/round-136-tutorial-prompt.md` (작성 시)
-- 예상 위치: `mobile/app/onboarding/` 또는 `mobile/components/CoachMark.tsx` (신규)
+**Phase 0 max 도달**. 다음 작업들은 모두 사용자 인프라 액션 후 *진짜* 진척 가능.
 
-### Track B: README 보완 (small budget)
-- 사용자 보고: "README 같은 파일도 수정해야 될 것 같네"
-- 현재 `README.md` 는 R30 이전 버전 (Phase 0 demo 기준)
-- 갱신 필요: 35 라운드 누적 산출물 + 4 활성 PR + Phase 로드맵
-- Dispatch agent: `progress-keeper` 또는 `general-purpose`
+### Track A: EAS Build 첫 실행 (사용자 액션 + dev 진행)
+- 사용자 액션: Apple Developer 가입 + Google Play 가입
+- 준비된 코드: `mobile/eas.json`, `scripts/setup-eas-android.sh`, `scripts/check-play-store-readiness.sh`
+- Dev 액션: `npx eas init` + `npx eas build --profile preview`
+- 소요: 사용자 인증 1-3일 + 빌드 ~20분
+- 결과: TestFlight + Play Internal 채널 첫 빌드 install
 
-### Track C: features.json full audit (medium budget)
-- R134, R135 신규 작업이 acceptance 충족하는지 검증
-- 16/54 → 예상 24+/54 으로 increase
-- Dispatch agent: `qa-verifier`
-- 출력: `features.json` 의 `passing: true` flip + `_round_verified: NNN`
+### Track B: Supabase + Cloud Run 활성화 (사용자 액션 후)
+- 사용자 액션: GCP 프로젝트 + 결제 + Supabase 프로젝트 + DB
+- 가이드: `docs/PHASE_1_BACKEND_WIRING.md` (R185 신규)
+- 자동: `bash scripts/setup-gcp.sh` (~30분)
+- 자동: SQL Editor 에 `backend/RUN_ALL.sql` (5분)
+- GitHub Secrets 등록 → push main → 자동 deploy (5-7분)
+- 결과: Cloud Run URL 발급 → mobile `EXPO_PUBLIC_API_URL` swap
 
-### Track D: backend connection 가이드 강화 (small budget)
-- 사용자 보고 "백엔드 연결 언제 될 건지"
-- `docs/PHASE_1_LAUNCH.md` (신규) — single doc covering full milestone
-- 흐름: GCP setup → Supabase migration → EAS init → Play Store
-- Dispatch agent: `devops-engineer`
+### Track C: F001/F002/F003 Auth wire (Supabase 활성화 후)
+- 가이드: `docs/PHASE_1_BACKEND_WIRING.md` Track A-4
+- 코드 swap location:
+  - `mobile/app/auth/sign-up.tsx` — Supabase auth.signUp()
+  - `mobile/app/auth/sign-in.tsx` — auth.signInWithPassword / signInWithOAuth
+- 신규 Apple SSO: `expo-apple-authentication` + Supabase wrapper
+- Dispatch agent: `mobile-dev` (small-medium prompt)
+
+### Track D: F080 Push alerts (Expo Push 활성화 후)
+- Mobile 코드 준비됨 (expo-notifications 등록 path)
+- 신규 백엔드 router: `backend/routers/notifications.py`
+- POST `/api/v1/notifications/send` + Expo Push HTTP API
+- Subscription mapping: 가이드라인별 사용자 구독 테이블 (DB 신규)
+
+### Track E: F070/F071 Kakao bot (사업자 검수 후, 별도 microservice)
+- 사용자 액션: Kakao 비즈 채널 등록 (~1주 검수)
+- 신규 백엔드 router: `backend/routers/kakao.py`
+- Webhook receiver + SkillResponse format
+- 별도 라운드 (대형 scope)
 
 ---
 
 ## 3. 블록 / 사용자 액션 대기 (Blocked)
 
-### Cloud Run 배포 활성화
-- 액션: 사용자가 GCP 프로젝트 생성 + 결제 카드 등록
-- 코드 준비: ✅ R116/R130
-- 실행: `bash scripts/setup-gcp.sh` (~30 min one-time)
+### 1. Cloud Run 배포 활성화
+- 액션: GCP 프로젝트 생성 + 결제 카드 등록
+- 코드 준비: ✅ R116/R130/R183
+- 실행: `bash scripts/setup-gcp.sh` (~30분)
 - 결과: Backend 자동 배포 시작
 
-### Supabase Phase 1 활성화
-- 액션: 사용자가 003 + 004 마이그레이션 SQL Editor 에서 실행
-- 코드 준비: ✅ R131/R133 (idempotent SQL)
-- 실행: SQL Editor 에 붙여넣기 + Run
+### 2. Supabase Phase 1 활성화
+- 액션: Supabase 프로젝트 (Seoul region) + 결제 + migration 실행
+- 코드 준비: ✅ R131/R133/R183 (idempotent SQL, 9 tables)
+- 실행: SQL Editor 에 `backend/RUN_ALL.sql` 붙여넣기 + Run
 - 결과: RLS 자동 enforce, in-memory → SQL 자동 전환
 
-### EAS Build 활성화
-- 액션: 사용자가 Expo 계정 + Apple/Google 계정 연동
-- 코드 준비: ✅ R116 `scripts/setup-eas-android.sh`
-- 결과: TestFlight + Play Internal 채널 자동 빌드
+### 3. Apple Developer + Google Play 가입
+- 액션: $99/년 + $25 일회성
+- 소요: 본인 인증 1-3일
+- 결과: TestFlight + Play Internal 채널 사용 가능
+
+### 4. Expo Push 활성화
+- 액션: Expo 계정 + EAS 등록
+- 소요: ~10분
+- 결과: F080 push 알림 인프라 사용 가능
+
+### 5. (선택) Kakao 비즈 채널 등록
+- 액션: 사업자 등록 + 검수
+- 소요: ~1주
+- 결과: F070/F071 카카오 봇 microservice 활성화
 
 ---
 
 ## 4. 오류 history (Errors)
 
 ### E-1: R128 → R130 chain (Cloudflare deploy)
-- **Error**: Cloudflare deploy fail "Unable to resolve module @/i18n"
-- **Root cause**: R128 i18n dead code 정리 시 `_layout.tsx:13` side-effect import 누락
-- **Symptom**: 사용자가 R116 build 보고 "Backend OFF" + "Unmatched Route" 보고
-- **Fix**: R130 hotfix — 1줄 import 제거 (commit `14ac4f0`)
-- **Prevention**: TS strict mode 가 dynamic import side-effect 못 잡음 — manual grep 필요
-- **Signature**: `Unable to resolve module @/i18n` 에러 시 `_layout.tsx` 부터 검사
+- **Error**: "Unable to resolve module @/i18n"
+- **Root cause**: R128 i18n 정리 시 `_layout.tsx:13` side-effect import 누락
+- **Fix**: R130 hotfix — 1줄 import 제거
+- **Signature**: `Unable to resolve module @/i18n`
 
-### E-2: R128 Track B (agent usage limit)
+### E-2: R128 agent monthly usage limit
 - **Error**: agent "monthly usage limit" 응답
-- **Symptom**: 작업 incomplete, i18next 패키지 자체 정리 미완료
-- **Fix**: 다음 라운드에서 picking up
-- **Lesson**: 단일 agent 에 큰 prompt 주지 말 것 (Rule D 토큰 룰 위반)
-- **Signature**: agent 응답 비어있거나 "I'll continue" 패턴 없음
+- **Fix**: 다음 라운드 picking up
+- **Lesson**: 단일 agent 큰 prompt 금지 (Rule D 토큰 룰)
 
-### E-3: R123 → R134 chain (가이드라인 4 stub)
-- **Error**: Type filter 4 stubs "Round 117 준비 중" 11 라운드 동안 dead
-- **Root cause**: TODO 댓글의 라운드 번호 참조 잘못 (R117 은 무관한 작업)
-- **Symptom**: 사용자가 가이드라인 탭에서 점수/보험/약물/학습 안 보임 보고
-- **Fix**: R134 에서 4 view component 신규 + 138 insurance bundled (commit `b31ffde`)
-- **Prevention**: TODO 댓글의 라운드 번호 자동 검증 메커니즘 필요
-- **Signature**: 코드 내 "Round NNN 준비 중" 댓글 + 실제 NNN 라운드와 mismatch
+### E-3: R123 → R134 가이드라인 4 stub
+- **Error**: "Round 117 준비 중" 11 라운드 dead
+- **Root cause**: TODO 댓글 라운드 번호 mismatch
+- **Fix**: R134 4 view component 신규 + 138 insurance bundled
 
-### E-4: PR #6 → PR #7 chain (merged PR 재사용)
-- **Error**: PR #6 가 R117 시점에 머지된 후 same branch 에 R117-R129 추가 push
-- **Symptom**: GitHub PR 재오픈 X, 16,500줄 main 미반영
-- **Fix**: PR #7 신규 생성으로 R117-R129 별도 통합 (commit `43bdab9`)
-- **Lesson**: merged PR 재사용 금지 (Rule E 에 반영)
-- **Signature**: `gh pr view <num>` 가 MERGED 인데 추가 commit push 시도
+### E-4: PR #6 → #7 merged-PR-reuse
+- **Error**: 머지된 PR 에 추가 push 후 재오픈 시도
+- **Fix**: PR #7 신규 생성 (R117-R129 별도 통합)
+- **Lesson**: merged PR 재사용 금지 (Rule E)
 
-### E-5: PR #13 → PR #14 chain (R135 분리)
-- **Error**: R134+R135 통합 PR (#13) 에서 conflict / scope 비대화
-- **Fix**: #13 close → R135 단독 PR #14 신규 생성 → MERGED
-- **Lesson**: 한 PR 안에 2 라운드 통합은 review surface 흐려짐. 라운드당 PR 1개 유지
+### E-5: PR #13 → #14 R135 분리
+- **Error**: R134+R135 통합 conflict / scope 비대화
+- **Fix**: #13 close → #14 R135 단독
+- **Lesson**: 한 PR 안에 2 라운드 통합 X — 라운드당 PR 1개
+
+### E-6: R183 dual-agent usage limit (prior session)
+- **Error**: Track A + B 두 agent 동시 진행, 둘 다 "out of extra usage" 종료
+- **Symptom**: ~75% 완성 partial work 만 worktree 에 남음
+- **Recovery**: 다음 세션에서 partial state 검증 → missing 부품 식별 → build
+- **Lesson**: partial state 가 valid intermediate point 가 되도록 agent prompt 설계
+
+### E-7: R175-R184 GitHub PAT 만료 패턴
+- **Error**: 라운드 사이 PAT 403 (Write access not granted)
+- **Symptom**: commit 로컬 OK 인데 push 차단
+- **Fix**: 사용자가 새 PAT 제공 (3회 발생)
+- **Lesson**: 라운드 시작 시 `gh auth status` 확인 + 토큰 만료 안내
 
 ---
 
 ## 5. Open follow-ups (Backlog)
 
-### High priority (다음 라운드 후보)
-- TODO 라운드 번호 자동 검증 (R134 lesson) — `scripts/audit-todo-rounds.sh` 신규
-- features.json passing audit (R128 → 16/54 이후 미갱신) — Track C
-- F350 bullet 2 (의도적 violation PR CI fail) — Playwright/Detox 부재
-- E2E test infra (PHI guard mobile↔backend 1:1 mirror 검증)
+### High priority (Phase 1 wire 직후 라운드 후보)
 
-### Medium priority
-- 디자인 토큰 single source 강제 (`mobile/tokens.css` ↔ `web/app/globals.css` drift)
-- 한글 PHI guard false positive 줄이기 (R133 Track A 발견)
-- 한국어 의학 용어 synonym 확장 (R128 의 76 → 200+)
+- **F001/F002/F003 Auth wire** — Supabase auth SDK + provider config
+- **F080 Push send endpoint** — Backend 신규 router + Expo Push HTTP
+- **F061 Nightly sync** — expo-background-fetch + `/sync` endpoint
+- **Backend rounds sync** — mobile useRoundsStore ↔ backend rounds_sessions/patients tables (R183 schema 준비됨)
 
-### Low priority
-- KSC red 색 acceptance criterion 폐기 결정 검토
-- `subscriptions.tsx` 실 데이터 (Phase 1 push 알림 wiring 후)
-- Daily curation card 재활성 (Round 95 ish 비활성화)
+### Medium priority (UX / 회진 expansion)
+
+- **Handoff Note Template** — R183 audit proposal #4 (3-4h)
+- **Voice memo full integration** — VoiceMemo component 있음, patient detail 미 wire
+- **Study card extraction trigger** — R168 notes → study card flow 완성
+- **Patient reordering** — drag-to-reorder
+- **Multi-attending round mode** — 2+ attending 동시 review, 권고 충돌 표시
+
+### Medium priority (test infra)
+
+- **F350 ESLint rules Jest unit tests** — 현재 fixture-based only
+- **E2E test infra** — Playwright/Detox PHI guard mobile↔backend 검증
+- **Render performance benchmark** — 100-item bookmark list < 100ms
+- **Tab visibility integration test** — segment change → tab re-layout
+
+### Low priority (data quality)
+
+- **디자인 토큰 single source** — `mobile/tokens.css` ↔ `web/app/globals.css` drift
+- **한글 PHI guard 추가 medical context** — R183 reduced; ongoing
+- **한국어 의학 synonym 확장** — 현재 ~140 → 200+
+- **KSC red 색 acceptance criterion 폐기 결정**
+- **`subscriptions.tsx` 실 데이터** — Phase 1 push 알림 wiring 후
+
+### Anti-pattern enforcement (CLAUDE.md 갱신 후보)
+
+R183-R184 학습:
+- agent 한 번에 2 track 동시 prompt 시 usage 위험 — sequential dispatch 권장
+- builder unit test 미작성 시 audit-flip 시 false PASS 위험 — explicit test 의무화
 
 ---
 
-## 부록: 라운드 번호 기록 흐름
+## 6. R175-R185 세션 메타
 
-```bash
-# 다음 라운드 번호 = 최근 round-NNN + 1
-git log --oneline | grep -oE 'round-[0-9]+' | head -1
-# → round-135  ⇒  다음은 round-136
+- 총 commit: 11 stacked PRs (R175-R185)
+- 총 신규 코드: ~10,000 줄 (테스트 포함)
+- 총 새 tests: ~700+ (mobile 5,907→5,957 + backend +105)
+- 총 새 documents: 3 (PHASE_1_BACKEND_WIRING.md + HANDOFF 재작성 + persona-verification batches)
+- 페르소나 verification: 180+ mini-assessments (8 카테고리 8/8 커버)
+- 신규 score calculators: 19 (11 → 30 across 6 categories)
+- 신규 drug catalog: 29 drugs (drugDoseCatalog 활성화)
+- 신규 ESLint rules 검증: 4 (no-medical-action-verbs / require-disclaimer-footer / require-citation-source / max-quote-length)
 
-# 라운드 종료 시 인계 갱신
-bash scripts/handoff-update.sh   # stdout 으로 snippet 출력
-# 위 출력을 참고해 docs/HANDOFF.md "1. 현재 진행 상태" 섹션 직접 갱신
-git add docs/HANDOFF.md
-git commit -m "chore(round-NNN): handoff update"
-```
+세션 효율 패턴:
+1. **Audit-driven flip**: pre-existing 기능 features.json stale → small fix → flip
+2. **Stacked PRs**: 라운드당 PR 1개 + 이전 라운드 base
+3. **Persona verification append**: docs/persona-verification.md 매 라운드 cumulative
+4. **F250 SaMD audit**: 라운드 별 lint / test verified

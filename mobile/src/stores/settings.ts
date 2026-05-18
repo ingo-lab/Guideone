@@ -93,6 +93,20 @@ export interface SettingsState {
    * 맞지 않는다고 보고. RoundsPatient.displayStatus: string 은 변경 없음.
    */
   roundsPreset: DisplayStatusPresetId;
+  /**
+   * F340 / R178 — Bookmarks screen view mode.
+   *   'list' — default list view (BookmarkRow)
+   *   'grid' — 1/3-column grid "외래 5분 quick-card" view (BookmarkGridCard)
+   * Persisted so the user's last choice is remembered across sessions.
+   */
+  bookmarksViewMode: 'list' | 'grid';
+  /**
+   * Round 183 — 회진 타이머 목표 (분/환자).
+   *
+   * RoundsTimerDisplay 의 페이스 미터 기준값.
+   * 유효 범위: 1–30분. Default 5분/환자.
+   */
+  roundsTimerTargetMinPerPatient: number;
   setLang: (lang: Lang) => void;
   setTheme: (theme: Theme) => void;
   setFontScale: (fontScale: number) => void;
@@ -106,6 +120,8 @@ export interface SettingsState {
   setAiSummaryEnabled: (v: boolean) => void;
   setRoundsStartingRoom: (v: string) => void;
   setRoundsPreset: (id: DisplayStatusPresetId) => void;
+  setBookmarksViewMode: (mode: 'list' | 'grid') => void;
+  setRoundsTimerTargetMinPerPatient: (v: number) => void;
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -126,6 +142,8 @@ export const useSettingsStore = create<SettingsState>()(
       aiSummaryEnabled: false,
       roundsStartingRoom: '601',
       roundsPreset: DEFAULT_PRESET,
+      bookmarksViewMode: 'list',
+      roundsTimerTargetMinPerPatient: 5,
       setLang: (lang) => set({ lang }),
       setTheme: (theme) => set({ theme }),
       setFontScale: (fontScale) => set({ fontScale }),
@@ -145,11 +163,16 @@ export const useSettingsStore = create<SettingsState>()(
         set({ roundsStartingRoom: isNumeric ? cleaned : '601' });
       },
       setRoundsPreset: (roundsPreset) => set({ roundsPreset }),
+      setBookmarksViewMode: (bookmarksViewMode) => set({ bookmarksViewMode }),
+      setRoundsTimerTargetMinPerPatient: (v) => {
+        const clamped = Math.max(1, Math.min(30, Math.round(v)));
+        set({ roundsTimerTargetMinPerPatient: clamped });
+      },
     }),
     {
       name: 'go.settings',
       storage: createJSONStorage(() => AsyncStorage),
-      version: 8,
+      version: 10,
       migrate: (persistedState, _version) => {
         const s = (persistedState ?? {}) as Partial<SettingsState>;
         // v1 → v2: emrVisionEnabled 추가.
@@ -159,6 +182,8 @@ export const useSettingsStore = create<SettingsState>()(
         // v5 → v6: aiSummaryEnabled 추가 (Round 48 Pattern E LLM smart summary).
         // v6 → v7: roundsStartingRoom 추가 (R152, default '601').
         // v7 → v8: roundsPreset 추가 (R160, default 'general').
+        // v8 → v9: bookmarksViewMode 추가 (R178, default 'list').
+        // v9 → v10: roundsTimerTargetMinPerPatient 추가 (R183, default 5).
         return {
           ...s,
           emrVisionEnabled: s.emrVisionEnabled ?? false,
@@ -171,6 +196,8 @@ export const useSettingsStore = create<SettingsState>()(
           aiSummaryEnabled: s.aiSummaryEnabled ?? false,
           roundsStartingRoom: s.roundsStartingRoom ?? '601',
           roundsPreset: s.roundsPreset ?? DEFAULT_PRESET,
+          bookmarksViewMode: s.bookmarksViewMode ?? 'list',
+          roundsTimerTargetMinPerPatient: s.roundsTimerTargetMinPerPatient ?? 5,
         } as SettingsState;
       },
     },

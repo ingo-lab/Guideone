@@ -8,6 +8,7 @@ import { useAuthStore } from '@/stores/auth';
 import type { Segment } from '@/stores/auth';
 import { useOnboardingStore } from '@/stores/onboarding';
 import { useSettingsStore } from '@/stores/settings';
+import { seedSegmentDeck } from '@/features/sr/segmentAutoGen';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 
 /**
@@ -735,6 +736,8 @@ export default function OnboardingScreen() {
     persistLang(lang); // commit chosen language to global settingsStore
     markOnboarded();
     signInMock({ email: 'demo@local', segment: selectedSegment });
+    // F090 — seed KMLE-priority SR deck for student segment
+    seedSegmentDeck(selectedSegment);
     router.replace('/(tabs)');
   }
 
