@@ -103,7 +103,14 @@ jobs:
             --concurrency=80
           env_vars: |
             ENV=production
+            ENVIRONMENT=production
+            LOG_LEVEL=info
             PDF_GATE_PHASE=0
+            DATABASE_URL=${{ secrets.DATABASE_URL }}
+            SUPABASE_URL=${{ secrets.SUPABASE_URL }}
+            SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
+            SUPABASE_SERVICE_KEY=${{ secrets.SUPABASE_SERVICE_KEY }}
+            ANTHROPIC_API_KEY=${{ secrets.ANTHROPIC_API_KEY }}
 
       - name: Show deployed URL
         if: steps.gcp_check.outputs.skip != 'true'
