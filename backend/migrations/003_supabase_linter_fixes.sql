@@ -60,43 +60,56 @@ COMMENT ON FUNCTION public.update_updated_at IS
 -- Fix #2: public.waitlist — RLS 정책 교체
 -- 현재 상태: USING (true) / WITH CHECK (true) → 모든 역할에 전체 접근 허용.
 -- 목표: 익명 INSERT 만 허용 (이메일 형식 검증 포함), 나머지 서비스 역할 전용.
+--
+-- R186 patch: waitlist 테이블이 없는 fresh project (Phase 1 신규 배포) 에서도
+-- 안전하게 skip 하도록 conditional DO block 으로 감쌈. R131 시점에는 대시보드에서
+-- 수동 생성된 waitlist 테이블이 있다고 가정한 코드였음.
 -- ═══════════════════════════════════════════════════════════════════════════════
 
--- Step 1: RLS 활성화 (이미 활성화돼 있으면 noop).
-ALTER TABLE public.waitlist ENABLE ROW LEVEL SECURITY;
+DO $waitlist_fix$
+BEGIN
+  -- waitlist 테이블이 존재할 때만 RLS 정책 교체.
+  -- 베타 출시 후 waitlist 만들면 그때 이 마이그레이션 재실행 (idempotent).
+  IF EXISTS (
+    SELECT 1 FROM pg_tables
+    WHERE schemaname = 'public' AND tablename = 'waitlist'
+  ) THEN
+    -- Step 1: RLS 활성화 (이미 활성화돼 있으면 noop).
+    EXECUTE 'ALTER TABLE public.waitlist ENABLE ROW LEVEL SECURITY';
 
--- Step 2: 기존 over-permissive 정책 제거.
--- 대시보드에서 만들어진 정책명이 다양할 수 있으므로 알려진 패턴을 모두 DROP.
-DROP POLICY IF EXISTS "Anyone can insert"           ON public.waitlist;
-DROP POLICY IF EXISTS "Anyone can select"           ON public.waitlist;
-DROP POLICY IF EXISTS "Public access"               ON public.waitlist;
-DROP POLICY IF EXISTS "Enable read access for all"  ON public.waitlist;
-DROP POLICY IF EXISTS "Enable insert for all"       ON public.waitlist;
-DROP POLICY IF EXISTS "anon_can_insert_waitlist"    ON public.waitlist;
+    -- Step 2: 기존 over-permissive 정책 제거.
+    EXECUTE 'DROP POLICY IF EXISTS "Anyone can insert"           ON public.waitlist';
+    EXECUTE 'DROP POLICY IF EXISTS "Anyone can select"           ON public.waitlist';
+    EXECUTE 'DROP POLICY IF EXISTS "Public access"               ON public.waitlist';
+    EXECUTE 'DROP POLICY IF EXISTS "Enable read access for all"  ON public.waitlist';
+    EXECUTE 'DROP POLICY IF EXISTS "Enable insert for all"       ON public.waitlist';
+    EXECUTE 'DROP POLICY IF EXISTS "anon_can_insert_waitlist"    ON public.waitlist';
 
--- Step 3: 안전한 INSERT 전용 정책 생성.
--- TO anon, authenticated: 미인증(anon) + 인증된 사용자 모두 신청 가능.
--- WITH CHECK 조건:
---   - 이메일 최소 길이 6자 (a@b.co)
---   - 이메일 최대 길이 255자 (RFC 5321)
---   - '@' 와 '.' 을 포함하는 최소 패턴 (LIKE '%@%.%')
--- 참고: 정확한 이메일 regex 검증은 애플리케이션 레이어(FastAPI) 에서 추가 수행.
-CREATE POLICY "anon_can_insert_waitlist"
-  ON public.waitlist
-  FOR INSERT
-  TO anon, authenticated
-  WITH CHECK (
-    char_length(email) >= 6
-    AND char_length(email) <= 255
-    AND email LIKE '%@%.%'
-  );
+    -- Step 3: 안전한 INSERT 전용 정책 생성.
+    EXECUTE $policy$
+      CREATE POLICY "anon_can_insert_waitlist"
+        ON public.waitlist
+        FOR INSERT
+        TO anon, authenticated
+        WITH CHECK (
+          char_length(email) >= 6
+          AND char_length(email) <= 255
+          AND email LIKE '%@%.%'
+        )
+    $policy$;
 
--- SELECT / UPDATE / DELETE: service_role 은 RLS 를 무시하므로 별도 정책 불필요.
--- Supabase service_role 키로만 대시보드 + 백엔드 관리 쿼리 수행 가능.
+    EXECUTE $cm$
+      COMMENT ON POLICY "anon_can_insert_waitlist" ON public.waitlist IS
+        'Round 131: anon + authenticated 은 이메일 형식 검증을 통과한 INSERT 만 허용. '
+        'SELECT / UPDATE / DELETE 는 service_role (RLS bypass) 만 가능.'
+    $cm$;
 
-COMMENT ON POLICY "anon_can_insert_waitlist" ON public.waitlist IS
-  'Round 131: anon + authenticated 은 이메일 형식 검증을 통과한 INSERT 만 허용. '
-  'SELECT / UPDATE / DELETE 는 service_role (RLS bypass) 만 가능.';
+    RAISE NOTICE 'waitlist RLS policies applied (R131 Fix #2)';
+  ELSE
+    RAISE NOTICE 'waitlist table not present — Fix #2 skipped (fresh project, R186 patch)';
+  END IF;
+END
+$waitlist_fix$;
 
 
 -- ═══════════════════════════════════════════════════════════════════════════════
