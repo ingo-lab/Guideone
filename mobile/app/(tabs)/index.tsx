@@ -281,8 +281,11 @@ export default function HomeScreen() {
         >
           {/* Top row: backend health pill + bell */}
           <View className="px-5 pt-3 pb-1 flex-row items-center justify-between">
+            {/* R191: hide backend version (v0.2.0) from user-facing pill —
+                looked like a "dev/demo" badge to users. Version is still
+                shown inside the backend-details modal on tap. */}
             <Pressable onPress={showBackendDetails} className="active:opacity-70">
-              <BackendHealthPill state={pillState} version={health.data?.version} />
+              <BackendHealthPill state={pillState} />
             </Pressable>
             <Pressable
               onPress={() => router.push('/updates' as never)}
