@@ -546,3 +546,233 @@ R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Res
 
 ### File appended: yes
 
+---
+
+## Round 175 Batch — Settings · Compliance · Search history (6 features × 5 personas)
+
+> 시스템 / utility 성격 feature 6종. 카테고리 커버: 실습생 / 인턴 / R1 / R2 / R3 / R4 / 교수님 / 연구자 (8/8).
+
+---
+
+## Feature: F100 — 언어 토글 (한국어/영어)
+
+> `useSettingsStore.lang` ('ko'|'en') + `t(lang, key)` i18n + AsyncStorage persist. UI 문자열 즉시 반영, 카드 본문은 학회 원문 보존 (한국 학회 = 한국어).
+
+### `stu-002` — 본과 4학년 KMLE prep (이ㅁㅅ)
+- **(a) When**: KMLE 마이너 분과 야마 정리 중 영문 abbreviation (e.g. "PSI", "CURB-65") 풀네임 확인하려고 EN 토글.
+- **(b) Replaces**: 야마 교재 영문 색인 검색 + 영문 KMLE 기출 PDF 따로 열기.
+- **(c) Friction**: 카드 본문은 한국 학회 원문 그대로 한국어 — 토글해도 안 바뀌어요. UI 라벨만 바뀌어서 기대와 어긋남.
+- **(d) Risk**: "영문 카드 있다"고 오해해서 시험 직전 영문 자료 외울 거 생각하다가 시간 낭비.
+
+### `intern-001` — ER 인턴 1개월차 (최ㅇㅇ)
+- **(a) When**: 외국인 환자 의국 차팅 시 영어 약명 / 점수명 확인 위해 잠깐 EN.
+- **(b) Replaces**: 의국 약명 사전 책 + 인턴 카톡 "이거 영어로 뭐예요" 콜.
+- **(c) Friction**: 외국인 환자 차팅 중 자주 토글하면 토글 자체가 friction. Quick swap 단축키 없어요.
+- **(d) Risk**: 영어 모드에서 인턴이 외국인 환자에게 화면 직접 보여주려다 한국어 disclaimer 노출 → 환자 혼란.
+
+### `r2-im-002` — 내과 R2 호흡기 (최ㅇㅎ)
+- **(a) When**: UpToDate cross-ref 위해 영어 약명 검색 전 EN 토글.
+- **(b) Replaces**: UpToDate 직접 입력 + 영어 약명 헷갈릴 때 wiki.
+- **(c) Friction**: 한 번 토글 후 카드 본문 한국어 그대로 → expectation mismatch.
+- **(d) Risk**: 영문 모드 사용 빈도 낮아 잊고 그대로 두면, 한국 학회 회진 발표 시 영문 라벨 출력 → 어색.
+
+### `att-er-003` — 응급 학회 이사 교수 (이ㅎㅈ)
+- **(a) When**: 해외 학회 발표 자료 준비 중, 영문 UI 스크린샷 필요할 때.
+- **(b) Replaces**: 다른 영문 가이드 앱 (별도 라이선스) 스크린샷.
+- **(c) Friction**: 영문 토글 후에도 한국 학회 원문은 한국어 — 발표용 deck 에서 어색.
+- **(d) Risk**: 발표장에서 영문 모드 잊고 청중에게 한국어 disclaimer 그대로 노출 → 학회 신뢰도.
+
+### `researcher-001` — 임상연구 RCT designer (박ㄴㅁ)
+- **(a) When**: 영문 paper 작성 중 정의 인용 위해 영문 UI 스크린샷.
+- **(b) Replaces**: 학회 영문 PDF 직접 인용 + 별도 도구.
+- **(c) Friction**: 토글 즉시 반영되지만, 카드 본문 그대로 → 영문 인용은 결국 학회 원문 PDF 사용.
+- **(d) Risk**: 영문 모드 스크린샷이 한국어 medical disclaimer 포함 → reviewer 가 "language inconsistency" 지적.
+
+---
+
+## Feature: F101 — 다크/라이트/시스템 테마
+
+> `useSettingsStore.theme` ('light'|'dark'|'system') + NativeWind `darkMode: 'class'`. 'system' = OS preference follow.
+
+### `intern-001` — ER 인턴 1개월차 야간 shift (최ㅇㅇ)
+- **(a) When**: 새벽 2시 의국 노트북에서 ER 환자 차팅, 눈 피로 줄이려고 dark 강제.
+- **(b) Replaces**: OS 다크모드만 켜기 (앱 별도 토글 없으면 OS 다크여도 앱은 light 남는 경우).
+- **(c) Friction**: 'system' 옵션 있어도 ER 의국 PC OS 자체 라이트 — 앱 별도 dark 강제 필요. 의식적 선택 필요.
+- **(d) Risk**: Dark 모드에서 권고 등급 색 (red/green) 가독성 떨어지면 STEMI ECG 판독 실수.
+
+### `r1-er-001` — 응급의학과 R1 (고ㅇㅇ)
+- **(a) When**: Shift 중 환자 베드 옆 휴대폰 — 환자 안 깨우려고 dark.
+- **(b) Replaces**: 화면 밝기 최소 + light 모드.
+- **(c) Friction**: dark 모드에서 작은 텍스트 (점수 입력 필드) 가독성 light 보다 낮음. 점수 입력 실수 가능.
+- **(d) Risk**: 환자 옆 dark 화면이 흐릿하게 보여 약명 misread → drug error.
+
+### `r3-sx-001` — 외과 R3 대장항문 (이ㄴㅁ)
+- **(a) When**: OR briefing 전 light 모드로 환자 정보 빠르게 review.
+- **(b) Replaces**: 종이 차트 + EMR scroll.
+- **(c) Friction**: OR 입장 직전 시간 짧음 — theme 설정 화면 들어갈 시간 없어요. 'system' 자동이 베스트.
+- **(d) Risk**: light/dark 전환 중 화면 깜빡임 (FOUC) 으로 0.5초 손실 — OR 입장 시간 압박.
+
+### `stu-001` — 본과 3학년 (김ㄱㄷ)
+- **(a) When**: 자취방 새벽 1시 침대에서 야마 정리 — dark 모드.
+- **(b) Replaces**: 침대 옆 lamp 끄고 휴대폰 화면 밝기 최소.
+- **(c) Friction**: dark 모드 새벽 1시 = 잠 안 옴. 본인 의도와 다르게 학습 시간 늘어남.
+- **(d) Risk**: 자취방에서 dark 너무 길게 사용 → 안구 피로 누적.
+
+### `att-fm-001` — 가정의학과 교수 개원의 (신ㅎㅁ)
+- **(a) When**: 외래실 형광등 아래 — light 모드 강제.
+- **(b) Replaces**: 다른 의료 앱 (자동 dark 됨) 직접 light 강제 설정.
+- **(c) Friction**: 50대 개원의 — 'system' 의미 모름. 라벨만으로는 OS = ?.
+- **(d) Risk**: 'system' 선택해놓고 휴대폰 OS dark 자동 전환 → 외래실 환자 앞 화면 dark → 환자가 "혹시 폰 꺼졌나요" 오해.
+
+---
+
+## Feature: F102 — 폰트 크기 조정 (Dynamic Type 0.9–1.3x)
+
+> `useSettingsStore.fontScale` 0.9 / 1.0 / 1.15 / 1.3 preset. 권고 등급 색·아이콘 16px+ 유지.
+
+### `att-im-001` — 내과 교수 (심장 펠로우 후 1년차, 최ㅇㅇ)
+- **(a) When**: 외래 5분 환자 사이 빠른 lookup — 노안 시작, 1.15x 로 키워서 default 로 둠.
+- **(b) Replaces**: 휴대폰 OS 폰트 키우기 (모든 앱 영향) + 돋보기 앱.
+- **(c) Friction**: 1.15x 에서 카드 layout 이 좁아져서 한 줄 readable count 떨어짐 — 5분 외래에서 페이지 넘기는 횟수 증가.
+- **(d) Risk**: 폰트 키우면서 권고 등급 색·아이콘 cap 이 16px 에 머무는 게 안 보임 → 교수가 "왜 안 커지지" 오해.
+
+### `att-fm-001` — 가정의학과 교수 개원의 (50대, 신ㅎㅁ)
+- **(a) When**: 외래실 PC 화면이 작아서 휴대폰 lookup 위주 — 1.3x 최대.
+- **(b) Replaces**: 휴대폰 OS 전역 폰트 키우기 + 돋보기.
+- **(c) Friction**: 1.3x 에서 score 입력 필드 (radio button) 가 layout 깨짐 — 어떤 항목 체크했는지 헷갈림.
+- **(d) Risk**: 노안 + 1.3x 에서도 작은 sub-label (e.g. "단위: mg/dL") 못 보고 단위 오해 → 처방 의심.
+
+### `stu-001` — 본과 3학년 (김ㄱㄷ)
+- **(a) When**: default 1.0x 그대로 — 시력 좋음, 화면 정보량 최대 원함.
+- **(b) Replaces**: N/A (기본값 유지).
+- **(c) Friction**: default 1.0x 가 정보량과 가독성 균형 OK — friction 없음.
+- **(d) Risk**: 본인 시력 좋아 1.0x 사용해도, 다른 사용자 (선배 교수) 가 본인 폰 빌려보면 작아서 못 봄.
+
+### `intern-001` — ER 인턴 (최ㅇㅇ)
+- **(a) When**: 새벽 ER 의국 노트북 화면 작아서 1.15x 로 한 단계 키움.
+- **(b) Replaces**: 노트북 OS 디스플레이 scaling.
+- **(c) Friction**: 1.15x 에서 노트북 화면에 표시되는 카드 개수 줄어 — scroll 자주.
+- **(d) Risk**: 1.15x 에서 카드 안 약명 link 가 더 커져서 tap 정확도 OK. 그러나 hit area 가 line-break 위치에서 헷갈림.
+
+### `r4-im-001` — 내과 R4 보드 통과 직전 (김ㄱㅂ)
+- **(a) When**: 보드 prep 야간 5시간 세션 — 눈 피로 줄이려 1.15x.
+- **(b) Replaces**: PDF reader OS 폰트 zoom (Goodnotes ipad).
+- **(c) Friction**: 5시간 동안 1.15x — 화면 정보량 부족해 page 넘기는 횟수 ↑, 손목 피로.
+- **(d) Risk**: 보드 직전 외워야 할 microdetail (small footnote 단위) 1.15x 에서도 작아서 무시 → 보드 단위 변환 문제 틀림.
+
+---
+
+## Feature: F120 — 모든 카드 면책 footer 강제 표시
+
+> `DisclaimerFooter.tsx` molecule + ESLint `require-disclaimer-footer.js` (F350) + Jest compliance test (161+ screens).
+
+### `intern-001` — ER 인턴 (최ㅇㅇ)
+- **(a) When**: 차팅 직전, "이 점수 결과 그대로 인용해도 되나" 확신 차원에서 footer 다시 확인.
+- **(b) Replaces**: 의국 카톡 "이거 R1 한테 confirm 받아도 되죠?" 콜.
+- **(c) Friction**: footer 항상 노출 → 차팅 화면 캡처 시 disclaimer 까지 같이 캡처되어 carbon copy 길이 길어짐.
+- **(d) Risk**: 인턴이 footer 를 "그냥 항상 있는 것"으로 무시 → 점수 결과를 액션 인디케이터로 오해.
+
+### `r1-er-001` — 응급 R1 (고ㅇㅇ)
+- **(a) When**: 새벽 STEMI 의증 환자 score 결과 attending 에게 보여주기 직전, footer 동반 캡처.
+- **(b) Replaces**: 의국 표준 disclaimer 카톡 forward.
+- **(c) Friction**: 캡처 시 footer 한국어 길이 2줄 → 카톡 카드 미리보기에서 잘림 — attending 이 disclaimer 못 봄.
+- **(d) Risk**: 캡처 footer 잘림 = 법적 보호 약화. R1 본인 책임 분담 불명확.
+
+### `att-fm-001` — 가정의학과 개원의 (신ㅎㅁ)
+- **(a) When**: 외래 환자 본인에게 카드 직접 보여줄 때 footer 가 환자 안심시킴.
+- **(b) Replaces**: 종이 환자 안내문 + 의료 광고법 disclaimer 인쇄물.
+- **(c) Friction**: footer 한국어 "교육·참고용 · 진료 판단은 의료진의 책임" — 환자가 "그럼 의사가 책임진다" 로 오해 가능.
+- **(d) Risk**: 환자가 footer 캡처해서 SNS 공유 시 개원의 책임 확대 해석 → 실비보험 분쟁.
+
+### `researcher-001` — 임상연구 RCT designer (박ㄴㅁ)
+- **(a) When**: 임상연구 IRB 제출용 reference 인용 시 카드 캡처 — footer 가 academic context 명확.
+- **(b) Replaces**: 학회 PDF 인용 + 별도 disclaimer 추가 작성.
+- **(c) Friction**: footer = "교육·참고용" → 임상연구 protocol 인용 적합성 모호. IRB 가 "이게 reference quality 인가" 묻는 위험.
+- **(d) Risk**: footer 의 educational 성격이 RCT design 의 evidence basis 가 안 됨 → IRB 가 인용 거부.
+
+### `stu-002` — 본과 4학년 KMLE prep (이ㅁㅅ)
+- **(a) When**: KMLE 시험 직전 score 카드 외울 때 footer 항상 보임.
+- **(b) Replaces**: 야마 노트 본인이 직접 "이건 교육용" 라벨링.
+- **(c) Friction**: footer 가 점수 입력 화면에서 sticky bottom → 입력 필드 일부 가려서 가끔 scroll 필요.
+- **(d) Risk**: KMLE 시험장에서 답 적을 때 footer 의 "참고용" 이라는 인식이 무의식 자신감 떨어뜨림.
+
+---
+
+## Feature: F121 — Privacy Policy + Terms 접근 (한/영)
+
+> `app/legal/[type].tsx` 동적 라우트 + `src/legal/content.ts` (privacy/terms/disclaimer 3종) + 마지막 개정일 / 버전 / search / 다크모드 / external link.
+
+### `stu-001` — 본과 3학년 첫 설치 (김ㄱㄷ)
+- **(a) When**: 첫 설치 시 onboarding 동의 화면에서 "약관 보기" tap.
+- **(b) Replaces**: 다른 의료 앱의 약관 외부 웹뷰 (오프라인 시 404).
+- **(c) Friction**: privacy 본문 길어서 스크롤 압박 → 본과 3학년 마음에는 "동의 누르고 빨리 시작" 욕구.
+- **(d) Risk**: 약관 안 읽고 동의 → 나중에 PIPA 관련 메일 받았을 때 "내가 동의했었나" 혼란.
+
+### `intern-001` — ER 인턴 (최ㅇㅇ)
+- **(a) When**: 의국 병원장이 "이 앱 데이터 어디로 가냐" 물을 때 privacy 화면 캡처 forward.
+- **(b) Replaces**: 앱 공식 사이트 약관 URL 복사 + 캡처.
+- **(c) Friction**: privacy 화면 내 search 기능 있어도 "데이터 위치" 키워드는 한국어/영어 어휘 다양 — 한 번에 못 찾음.
+- **(d) Risk**: 캡처 forward 한 약관이 outdated 버전이면 의국 신뢰 깎임 (last_updated 날짜 확인 필수).
+
+### `att-fm-001` — 가정의학과 개원의 (신ㅎㅁ)
+- **(a) When**: 환자가 "의사가 쓰는 앱 안전한가" 물을 때 privacy 보여줌.
+- **(b) Replaces**: 직접 약관 요약 종이 인쇄.
+- **(c) Friction**: 50대 개원의 — 영문 토글 시 영문 약관 깔리지만 본인 영문 reading 속도 느려 환자 앞 5초 가 부족.
+- **(d) Risk**: 환자 앞 privacy 화면 보여주다 last_updated 가 6개월 전 → 환자가 "이 의사 게으른가" 오해.
+
+### `researcher-001` — 임상연구 IRB-aware (박ㄴㅁ)
+- **(a) When**: IRB protocol 작성 시 vendor 약관 / data flow 확인.
+- **(b) Replaces**: 회사 공식 사이트 / 영업 메일 답변 대기.
+- **(c) Friction**: privacy 한국 PIPA 준수 vs IRB 가 요구하는 IRB-friendly 약관 표현이 다름 — 직접 mapping 필요.
+- **(d) Risk**: 약관 내 "처리 위탁 업체" 항목 vendor list 미공개 → IRB 가 "third-party disclosure 부족" 으로 reject.
+
+### `att-er-003` — 응급 학회 이사 교수 (이ㅎㅈ)
+- **(a) When**: 학회 endorsement 검토 — 학회 명의로 인용 가능한지 약관 확인.
+- **(b) Replaces**: 학회 법무 자문 검토 발의 (시간 비용 큼).
+- **(c) Friction**: terms 안에 학회 / 의료기관 endorsement 조항 unclear — 따로 사업개발팀에 문의 필요.
+- **(d) Risk**: 학회 이름으로 인용 안 되는데 endorsement 통과 시키면 학회 ethics committee 에서 후폭풍.
+
+---
+
+## Feature: F013 — 최근 검색 history (로컬 10건+)
+
+> `useRecentSearchesStore` (Zustand + AsyncStorage, max 20) + `app/profile/search-history.tsx` 풀 화면 + `app/search.tsx` dropdown + per-item X / 전체 삭제 confirm.
+
+### `intern-001` — ER 인턴 (최ㅇㅇ)
+- **(a) When**: ER shift 중 같은 진단 (예: "흉통 ddx") 여러 번 검색 — 두 번째부터 dropdown.
+- **(b) Replaces**: 검색 키워드 메모장에 복사 + 재입력.
+- **(c) Friction**: 인턴 1개월 동안 검색 키워드 다양 → 20건 cap 도달 시 자동 oldest pop. 1주일 전 검색어 사라져요.
+- **(d) Risk**: ER 야간 다급할 때 dropdown 에 비슷한 단어 (흉통 / 흉부통증 / chest pain) 섞여서 오타 선택 → 다른 가이드 진입.
+
+### `r2-im-002` — 내과 R2 호흡기 (최ㅇㅎ)
+- **(a) When**: 외래 매일 같은 환자 follow-up — "GOLD criteria", "COPD AE" 등 매번 동일.
+- **(b) Replaces**: 외래 EMR 의 즐겨찾기 검색.
+- **(c) Friction**: 20건 cap — 외래 다양한 분과 환자 다 보면 1주일 내 oldest pop. R2 의 routine 검색어가 사라짐.
+- **(d) Risk**: 같은 검색어 매일 입력 → 빈도 정렬 (F340) 없어서 "내 top 5" 자동 생성 없음. UX 비효율.
+
+### `stu-001` — 본과 3학년 야마 정리 (김ㄱㄷ)
+- **(a) When**: 야마 마이너 분과 정리 중 동일 키워드 (예: "STEMI ECG") 반복 검색.
+- **(b) Replaces**: 본인 야마 노트 색인 reverse 검색.
+- **(c) Friction**: 본3 = 검색 카테고리 너무 다양 (10개 분과 야마 동시) → dropdown 이 잡탕.
+- **(d) Risk**: 야마 정리 중 "전체 삭제" 실수 tap 시 본인 야마 동선 sequence 잃어요.
+
+### `r1-er-001` — 응급 R1 외상 활동 (고ㅇㅇ)
+- **(a) When**: 다발성 외상 환자 활동 중 "다발성 갈비뼈 골절" 자주 검색.
+- **(b) Replaces**: ATLS 한국형 매뉴얼 색인.
+- **(c) Friction**: dropdown 에 매번 "다발성 갈비뼈 골절" 첫 줄 — 외상 끝나면 의미 없음, 그러나 cap 차서 안 사라짐.
+- **(d) Risk**: 외상 후 cool-down 검색 (예: 가족력 / 정신과 협진) 키워드를 외상 활동 검색 history 가 가려서 dropdown 노이즈.
+
+### `att-im-001` — 내과 교수 외래 (최ㅇㅇ)
+- **(a) When**: 외래 5분 환자 사이 "metformin renal" 등 약리 lookup 자주.
+- **(b) Replaces**: 외래 EMR 검색 history (병원 내부망 한정).
+- **(c) Friction**: 교수님 외래 환자 다양 → 검색 키워드 종류 많음 → 20건 cap 부족.
+- **(d) Risk**: 외래실 PC 휴대폰 동기화 X — search history 가 휴대폰에만 남음 → 외래실 PC 에서 같은 lookup 다시 입력.
+
+---
+
+### Coverage summary (R175 batch)
+- **8/8 카테고리** 충족: 실습생 (stu-001/002), 인턴 (intern-001), R1 (r1-er-001), R2 (r2-im-002), R3 (r3-sx-001), R4 (r4-im-001), 교수님 (att-im-001/fm-001/er-003), 연구자 (researcher-001).
+- **6 features × 5 personas = 30 mini-assessments**.
+- **Common friction patterns**: dark/font/lang 토글이 카드 본문 변경 X (한국 학회 원문 보존), 약관 last_updated 신뢰성, search 20건 cap 부족.
+- **Common risk patterns**: footer 잘림 (캡처 시), 환자 앞 화면 dark/lang 우연 노출, search history 노이즈.
+

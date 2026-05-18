@@ -177,6 +177,8 @@ export default function GuidelineDetailScreen() {
   const bodyReadingMode = useSettingsStore((s) => s.bodyReadingMode);
   const readingFontScale = useSettingsStore((s) => s.readingFontScale);
   const isReading = bodyReadingMode === 'reading';
+  // F102 — global font scale preference (0.9–1.3)
+  const globalFontScale = useSettingsStore((s) => s.fontScale);
   // Pattern F — algorithm flowchart entry button gates on the same flag as
   // Pattern E (AI summary). Shared opt-in.
   const aiSummaryEnabled = useSettingsStore((s) => s.aiSummaryEnabled);
@@ -456,6 +458,7 @@ export default function GuidelineDetailScreen() {
               guidelineId={guideline.id}
               fallbackUrl={guideline.official_url}
               readingFontScale={isReading ? readingFontScale : 1.0}
+              globalFontScale={globalFontScale}
               copy={{
                 loadingBody: t.readerLoadingBody,
                 bodySource: t.readerBodySource,
