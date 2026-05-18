@@ -323,6 +323,22 @@ export interface AuthState {
   sendPasswordReset: (email: string) => Promise<AuthResult>;
 
   /**
+   * Sign in with an OAuth provider (Google for R190.2; Apple/Kakao stubs
+   * return `unknown` until F002/F003 are implemented).
+   *
+   * Flow on native (Expo):
+   *   1. Ask Supabase for the provider's authorisation URL.
+   *   2. Open it via WebBrowser.openAuthSessionAsync with redirect
+   *      `guideone://auth/callback`.
+   *   3. On success, parse access/refresh tokens from the returned URL hash
+   *      and call setSession — the onAuthStateChange listener (set up in
+   *      _layout.tsx via initSupabaseListener) updates the store user.
+   *
+   * Returns AuthResult — `success: true` when the session is set.
+   */
+  signInWithOAuth: (provider: 'google' | 'apple' | 'kakao') => Promise<AuthResult>;
+
+  /**
    * Register the Supabase onAuthStateChange listener.
    * Call once at app startup (in _layout.tsx) to keep the store in sync with
    * the Supabase session (handles deep-link callback, token refresh, etc.).
@@ -739,6 +755,124 @@ export const useAuthStore = create<AuthState>()(
         } catch (err: unknown) {
           const msg = err instanceof Error ? err.message : String(err);
           return { success: false, error: 'unknown', message: `비밀번호 재설정 중 오류가 발생했어요. (${msg})` };
+        }
+      },
+
+      // R190.2: OAuth provider sign-in. Google is wired live; Apple/Kakao
+      // return a polite "coming soon" until F002/F003 ship.
+      signInWithOAuth: async (provider) => {
+        if (provider === 'apple' || provider === 'kakao') {
+          return {
+            success: false,
+            error: 'unknown',
+            message: provider === 'apple'
+              ? 'Apple 로그인은 곧 출시됩니다. 그동안 Google 또는 이메일을 이용해주세요.'
+              : '카카오 로그인은 곧 출시됩니다. 그동안 Google 또는 이메일을 이용해주세요.',
+          };
+        }
+
+        const sb = getSupabase();
+        if (!sb) {
+          return {
+            success: false,
+            error: 'unknown',
+            message: 'Supabase가 설정되지 않았어요. EXPO_PUBLIC_SUPABASE_URL/_ANON_KEY 확인 필요.',
+          };
+        }
+
+        try {
+          // Lazy import — expo-web-browser is a sizeable native dep we only need
+          // when OAuth is actually triggered.
+          const WebBrowser = await import('expo-web-browser');
+
+          const { data, error } = await sb.auth.signInWithOAuth({
+            provider: 'google',
+            options: {
+              redirectTo: 'guideone://auth/callback',
+              // skipBrowserRedirect: we handle the browser open manually
+              // so we can capture the redirect URL on native.
+              skipBrowserRedirect: true,
+            },
+          });
+
+          if (error || !data?.url) {
+            return {
+              success: false,
+              error: 'unknown',
+              message: `Google 로그인 시작 중 오류: ${error?.message ?? '알 수 없음'}`,
+            };
+          }
+
+          const result = await WebBrowser.openAuthSessionAsync(
+            data.url,
+            'guideone://auth/callback',
+          );
+
+          if (result.type !== 'success' || !result.url) {
+            return {
+              success: false,
+              error: 'unknown',
+              message: result.type === 'cancel' || result.type === 'dismiss'
+                ? '로그인이 취소되었어요.'
+                : '로그인 흐름이 중단되었어요.',
+            };
+          }
+
+          // The callback URL carries access_token / refresh_token in the URL
+          // hash fragment (Supabase implicit flow). Normalise # → ? to use
+          // URLSearchParams safely.
+          const normalised = result.url.includes('#')
+            ? result.url.replace('#', '?')
+            : result.url;
+          const parsed = new URL(normalised);
+          const accessToken = parsed.searchParams.get('access_token');
+          const refreshToken = parsed.searchParams.get('refresh_token');
+
+          if (!accessToken || !refreshToken) {
+            return {
+              success: false,
+              error: 'unknown',
+              message: '인증 토큰을 가져오지 못했어요. 다시 시도해주세요.',
+            };
+          }
+
+          const { data: sessionData, error: setError } = await sb.auth.setSession({
+            access_token: accessToken,
+            refresh_token: refreshToken,
+          });
+          if (setError || !sessionData.session) {
+            return {
+              success: false,
+              error: 'unknown',
+              message: `세션 저장 중 오류: ${setError?.message ?? '알 수 없음'}`,
+            };
+          }
+
+          // onAuthStateChange listener will set the AuthedUser on the store,
+          // but we also set it here defensively so callers can navigate
+          // immediately without waiting for the listener tick.
+          const sbUser = sessionData.session.user;
+          const meta = sbUser.user_metadata as Record<string, unknown> | undefined;
+          const segment = (meta?.segment as Segment | undefined) ?? 'student';
+
+          const authedUser: AuthedUser = {
+            kind: 'authed',
+            supabaseId: sbUser.id,
+            email: sbUser.email ?? '',
+            emailVerified: true,
+            segment,
+            displayName:
+              (meta?.full_name as string | undefined)
+              ?? (meta?.name as string | undefined)
+              ?? (meta?.display_name as string | undefined)
+              ?? undefined,
+          };
+
+          set({ user: authedUser });
+          return { success: true };
+        } catch (err: unknown) {
+          const msg = err instanceof Error ? err.message : String(err);
+          return { success: false, error: 'unknown', message: `Google 로그인 중 오류가 발생했어요. (${msg})` };
         }
       },
 

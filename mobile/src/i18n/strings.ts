@@ -215,6 +215,12 @@ const STRINGS: Dict = {
   // Auth screen — tab/form labels (Phase 0 local auth)
   'auth.tabSignIn': { ko: '로그인', en: 'Sign in' },
   'auth.tabSignUp': { ko: '회원가입', en: 'Sign up' },
+  // R190.2 — OAuth labels
+  'auth.oauthGoogleCta': { ko: 'Google로 계속하기', en: 'Continue with Google' },
+  'auth.oauthAppleCta': { ko: 'Apple', en: 'Apple' },
+  'auth.oauthKakaoCta': { ko: '카카오', en: 'Kakao' },
+  'auth.oauthComingSoon': { ko: '곧 출시', en: 'Soon' },
+  'auth.oauthOrEmail': { ko: '또는 이메일로', en: 'or with email' },
   'auth.emailLabel': { ko: '이메일', en: 'Email' },
   'auth.emailPlaceholder': { ko: 'your@email.com', en: 'your@email.com' },
   'auth.displayNameLabel': { ko: '닉네임', en: 'Display name' },

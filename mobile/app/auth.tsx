@@ -285,6 +285,7 @@ export default function AuthScreen() {
   const signUpEmail = useAuthStore((s) => s.signUpEmail);
   const signInEmail = useAuthStore((s) => s.signInEmail);
   const sendPasswordReset = useAuthStore((s) => s.sendPasswordReset);
+  const signInWithOAuth = useAuthStore((s) => s.signInWithOAuth);
 
   const [tab, setTab] = useState<Tab>('signIn');
   const [loading, setLoading] = useState(false);
@@ -466,6 +467,27 @@ export default function AuthScreen() {
 
   function handleGuest() {
     router.back();
+  }
+
+  // ── OAuth handler (R190.2 — Google live, Apple/Kakao stubs) ─────────────
+
+  async function handleOAuth(provider: 'google' | 'apple' | 'kakao') {
+    setLoading(true);
+    setSiGeneralError('');
+    try {
+      const result = await signInWithOAuth(provider);
+      if (!result.success) {
+        // Surface a friendly inline message; for Apple/Kakao this is the
+        // "coming soon" notice, for Google it's the actual auth failure.
+        setSiGeneralError(result.message ?? '로그인 중 오류가 발생했어요. 다시 시도해주세요.');
+        return;
+      }
+      // onAuthStateChange listener will also navigate, but we route immediately
+      // to avoid a perceptible delay after the browser closes.
+      router.replace('/(tabs)' as never);
+    } finally {
+      setLoading(false);
+    }
   }
 
   // ── Forgot password handler ──────────────────────────────────────────────
@@ -686,12 +708,118 @@ export default function AuthScreen() {
               </Text>
             </View>
 
+            {/* OAuth row — Google live, Apple/Kakao coming soon (R190.2) */}
+            <View style={{ paddingHorizontal: 20, marginTop: 28 }}>
+              <Pressable
+                onPress={() => handleOAuth('google')}
+                disabled={loading}
+                accessibilityRole="button"
+                accessibilityLabel={t(lang, 'auth.oauthGoogleCta')}
+                style={{
+                  backgroundColor: '#FFFFFF',
+                  borderWidth: 1,
+                  borderColor: '#E0E5EB',
+                  borderRadius: 14,
+                  paddingVertical: 14,
+                  paddingHorizontal: 16,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginBottom: 10,
+                }}
+              >
+                {/* Google "G" mark — simple coloured circle (avoid bundling
+                    a remote SVG; keeps offline-first guarantee) */}
+                <View
+                  style={{
+                    width: 22,
+                    height: 22,
+                    borderRadius: 11,
+                    backgroundColor: '#FFFFFF',
+                    borderWidth: 1.5,
+                    borderColor: '#4285F4',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    marginRight: 10,
+                  }}
+                >
+                  <Text style={{ fontSize: 13, fontWeight: '800', color: '#4285F4' }}>G</Text>
+                </View>
+                <Text style={{ fontSize: 15, fontWeight: '700', color: '#191F28' }}>
+                  {t(lang, 'auth.oauthGoogleCta')}
+                </Text>
+              </Pressable>
+
+              <View style={{ flexDirection: 'row', gap: 10 }}>
+                <Pressable
+                  onPress={() => handleOAuth('apple')}
+                  disabled={loading}
+                  accessibilityRole="button"
+                  accessibilityLabel={t(lang, 'auth.oauthAppleCta')}
+                  style={{
+                    flex: 1,
+                    backgroundColor: '#FFFFFF',
+                    borderWidth: 1,
+                    borderColor: '#E0E5EB',
+                    borderRadius: 14,
+                    paddingVertical: 12,
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    opacity: 0.6,
+                  }}
+                >
+                  <Text style={{ fontSize: 14, fontWeight: '700', color: '#191F28' }}>
+                    {t(lang, 'auth.oauthAppleCta')}
+                  </Text>
+                  <Text style={{ fontSize: 10, color: '#8B95A1', marginLeft: 6 }}>
+                    {t(lang, 'auth.oauthComingSoon')}
+                  </Text>
+                </Pressable>
+
+                <Pressable
+                  onPress={() => handleOAuth('kakao')}
+                  disabled={loading}
+                  accessibilityRole="button"
+                  accessibilityLabel={t(lang, 'auth.oauthKakaoCta')}
+                  style={{
+                    flex: 1,
+                    backgroundColor: '#FFFFFF',
+                    borderWidth: 1,
+                    borderColor: '#E0E5EB',
+                    borderRadius: 14,
+                    paddingVertical: 12,
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    opacity: 0.6,
+                  }}
+                >
+                  <Text style={{ fontSize: 14, fontWeight: '700', color: '#191F28' }}>
+                    {t(lang, 'auth.oauthKakaoCta')}
+                  </Text>
+                  <Text style={{ fontSize: 10, color: '#8B95A1', marginLeft: 6 }}>
+                    {t(lang, 'auth.oauthComingSoon')}
+                  </Text>
+                </Pressable>
+              </View>
+
+              {/* Divider */}
+              <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 22, marginBottom: 6 }}>
+                <View style={{ flex: 1, height: 1, backgroundColor: '#E0E5EB' }} />
+                <Text style={{ fontSize: 12, color: '#8B95A1', marginHorizontal: 12, fontWeight: '600' }}>
+                  {t(lang, 'auth.oauthOrEmail')}
+                </Text>
+                <View style={{ flex: 1, height: 1, backgroundColor: '#E0E5EB' }} />
+              </View>
+            </View>
+
             {/* Tab switcher */}
             <View
               style={{
                 flexDirection: 'row',
                 marginHorizontal: 20,
-                marginTop: 28,
+                marginTop: 14,
                 backgroundColor: '#F2F4F6',
                 borderRadius: 14,
                 padding: 4,
