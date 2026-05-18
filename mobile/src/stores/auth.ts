@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { secureStorage } from '@/lib/secureStorage';
+import { getSupabase } from '@/lib/supabase';
 import type { DepartmentCode } from '@/data/departmentPresets';
 
 // ---------------------------------------------------------------------------
@@ -40,6 +41,35 @@ const AC_KR_EMAIL_RE = /^[\w.-]+@[\w.-]+\.ac\.kr$/i;
 const STUDENT_NUMBER_RE = /^\d{4}-?\d{4,8}$/;
 
 const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
+
+// ---------------------------------------------------------------------------
+// Password strength — F001 acceptance: minimum 8 characters
+// ---------------------------------------------------------------------------
+export const MIN_PASSWORD_LENGTH = 8;
+
+/** Validate password meets F001 minimum requirements. */
+export function validatePassword(pw: string): { ok: boolean; error: string } {
+  if (pw.length < MIN_PASSWORD_LENGTH) {
+    return { ok: false, error: `비밀번호는 ${MIN_PASSWORD_LENGTH}자 이상이어야 해요.` };
+  }
+  return { ok: true, error: '' };
+}
+
+/**
+ * Validate minimum age (14세 미만 차단).
+ * Returns true when age is acceptable (>= 14 years).
+ * Requires strict ISO YYYY-MM-DD format — rejects slash-separated dates.
+ */
+export function validateMinAge(birthdateIso: string): boolean {
+  // Strict ISO date format guard: YYYY-MM-DD only
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(birthdateIso)) return false;
+  const birthMs = new Date(birthdateIso).getTime();
+  if (Number.isNaN(birthMs)) return false;
+  const nowMs = Date.now();
+  if (nowMs <= birthMs) return false; // future dates
+  const ageYears = (nowMs - birthMs) / (365.25 * 24 * 60 * 60 * 1000);
+  return ageYears >= 14;
+}
 
 // ---------------------------------------------------------------------------
 // DemoUser
@@ -84,11 +114,67 @@ export interface DemoUser {
 }
 
 // ---------------------------------------------------------------------------
+// AuthedUser — R190 Supabase-backed authenticated user
+// ---------------------------------------------------------------------------
+
+/**
+ * AuthedUser wraps a verified Supabase session. It shares the same profile
+ * fields as DemoUser (segment, specialty, etc.) so the rest of the app can
+ * pattern-match on `user.kind` to distinguish live from demo contexts.
+ *
+ * `supabaseId` = Supabase auth.users.id (UUID).
+ * `emailVerified` flips true once the user clicks their verification email.
+ */
+export interface AuthedUser {
+  kind: 'authed';
+  supabaseId: string;
+  email: string;
+  emailVerified: boolean;
+  segment: Segment;
+  displayName?: string;
+  university?: string;
+  specialty?: string;
+  hospital?: string;
+  department?: DepartmentCode | null;
+  licenseTier?: LicenseTier;
+  licenseStatus?: LicenseStatus;
+  licenseSubmittedAt?: number;
+  licenseRejectReason?: string;
+  licenseExpiresAt?: number;
+  studentNumber?: string;
+  schoolDomain?: string;
+}
+
+/** Union type for the active user — null when not signed in. */
+export type AppUser = DemoUser | AuthedUser;
+
+// ---------------------------------------------------------------------------
+// Supabase auth error codes we surface to the UI with specific Korean messages
+// ---------------------------------------------------------------------------
+
+export type AuthErrorCode =
+  | 'email_invalid'
+  | 'password_too_short'
+  | 'age_too_young'
+  | 'consents_incomplete'
+  | 'email_not_confirmed'
+  | 'invalid_credentials'
+  | 'email_taken'
+  | 'unknown';
+
+export interface AuthResult {
+  success: boolean;
+  error?: AuthErrorCode;
+  /** Human-readable Korean message ready to surface in UI. */
+  message?: string;
+}
+
+// ---------------------------------------------------------------------------
 // AuthState
 // ---------------------------------------------------------------------------
 
 export interface AuthState {
-  user: DemoUser | null;
+  user: AppUser | null;
   /**
    * False until secure-store rehydrates the persisted user. Tab visibility
    * gates that read `user?.segment` (e.g. (tabs)/_layout.tsx for the Learn
@@ -193,6 +279,56 @@ export interface AuthState {
    * Downgrades status to 'rejected', records reason, tier stays 'visitor'.
    */
   adminRejectLicense: (userId: string, reason: string) => void;
+
+  // ── R190 — Supabase email auth (F001) ─────────────────────────────────────
+
+  /**
+   * Sign up with email + password via Supabase.
+   * On success, Supabase sends a verification email.
+   * The store does NOT sign the user in yet — they must click the link first.
+   *
+   * Returns AuthResult indicating success or specific error code.
+   *
+   * Validation applied before the network call:
+   *   - email format check
+   *   - password >= 8 chars
+   *   - birthdate age >= 14
+   *   - consentsAllChecked must be true
+   */
+  signUpEmail: (params: {
+    email: string;
+    password: string;
+    segment: Segment;
+    displayName?: string;
+    birthdateIso: string;
+    consentsAllChecked: boolean;
+  }) => Promise<AuthResult>;
+
+  /**
+   * Sign in with email + password via Supabase.
+   * On success the store updates `user` to an AuthedUser.
+   *
+   * Returns AuthResult with specific error codes for:
+   *   - invalid_credentials (wrong email/password)
+   *   - email_not_confirmed (signed up but did not click verification link)
+   *   - email_invalid
+   *   - unknown
+   */
+  signInEmail: (email: string, password: string) => Promise<AuthResult>;
+
+  /**
+   * Send password reset email via Supabase.
+   * User receives an email with a reset link.
+   */
+  sendPasswordReset: (email: string) => Promise<AuthResult>;
+
+  /**
+   * Register the Supabase onAuthStateChange listener.
+   * Call once at app startup (in _layout.tsx) to keep the store in sync with
+   * the Supabase session (handles deep-link callback, token refresh, etc.).
+   * Returns the unsubscribe function.
+   */
+  initSupabaseListener: () => (() => void) | undefined;
 }
 
 // ---------------------------------------------------------------------------
@@ -269,8 +405,17 @@ export const useAuthStore = create<AuthState>()(
         return null;
       },
 
-      // signOut: clears session user but NOT personal data (PIPA §39 separation)
-      signOut: () => set({ user: null }),
+      // signOut: clears session user but NOT personal data (PIPA §39 separation).
+      // R190: also revokes Supabase session when user is 'authed'.
+      signOut: () => {
+        const current = useAuthStore.getState().user;
+        const sb = getSupabase();
+        if (current?.kind === 'authed' && sb) {
+          // Fire-and-forget; local state clears immediately regardless.
+          void sb.auth.signOut();
+        }
+        set({ user: null });
+      },
 
       // deleteAccount: PIPA §39 right to erasure — clears user + ALL personal stores
       deleteAccount: async () => {
@@ -461,6 +606,173 @@ export const useAuthStore = create<AuthState>()(
             licenseRejectReason: reason,
           },
         });
+      },
+
+      // ── R190 — Supabase email auth (F001) ─────────────────────────────────
+
+      signUpEmail: async ({ email, password, segment, displayName, birthdateIso, consentsAllChecked }) => {
+        const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!EMAIL_RE.test(email.trim())) {
+          return { success: false, error: 'email_invalid', message: '올바른 이메일 형식으로 입력해주세요.' };
+        }
+        const pwCheck = validatePassword(password);
+        if (!pwCheck.ok) {
+          return { success: false, error: 'password_too_short', message: pwCheck.error };
+        }
+        if (!validateMinAge(birthdateIso)) {
+          return { success: false, error: 'age_too_young', message: '만 14세 이상만 가입할 수 있어요.' };
+        }
+        if (!consentsAllChecked) {
+          return { success: false, error: 'consents_incomplete', message: '이용약관, 개인정보처리방침, 의료 면책 동의가 모두 필요해요.' };
+        }
+
+        const sb = getSupabase();
+        if (!sb) {
+          // Supabase not configured — fall back to demo sign-up
+          const demoUser: DemoUser = {
+            kind: 'demo',
+            email: email.trim().toLowerCase(),
+            segment,
+            displayName: displayName?.trim(),
+          };
+          set({ user: demoUser });
+          return { success: true };
+        }
+
+        try {
+          const { error } = await sb.auth.signUp({
+            email: email.trim().toLowerCase(),
+            password,
+            options: {
+              data: { segment, display_name: displayName?.trim() ?? '' },
+            },
+          });
+
+          if (error) {
+            if (error.message.toLowerCase().includes('already registered') ||
+                error.message.toLowerCase().includes('user already exists')) {
+              return { success: false, error: 'email_taken', message: '이미 가입된 이메일이에요. 로그인해주세요.' };
+            }
+            return { success: false, error: 'unknown', message: `가입 중 오류가 발생했어요. (${error.message})` };
+          }
+
+          // Supabase email provider sends verification email.
+          // Do NOT sign the user in yet — they must verify email first.
+          return { success: true };
+        } catch (err: unknown) {
+          const msg = err instanceof Error ? err.message : String(err);
+          return { success: false, error: 'unknown', message: `가입 중 오류가 발생했어요. (${msg})` };
+        }
+      },
+
+      signInEmail: async (email, password) => {
+        const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!EMAIL_RE.test(email.trim())) {
+          return { success: false, error: 'email_invalid', message: '올바른 이메일 형식으로 입력해주세요.' };
+        }
+
+        const sb = getSupabase();
+        if (!sb) {
+          // Supabase not configured — fall back to demo sign-in
+          const found = await get().signIn(email);
+          if (found) return { success: true };
+          return { success: false, error: 'invalid_credentials', message: '이메일 또는 비밀번호가 일치하지 않아요.' };
+        }
+
+        try {
+          const { data, error } = await sb.auth.signInWithPassword({
+            email: email.trim().toLowerCase(),
+            password,
+          });
+
+          if (error) {
+            if (error.message.toLowerCase().includes('email not confirmed')) {
+              return { success: false, error: 'email_not_confirmed', message: '이메일 인증을 먼저 완료해주세요. 받은 편지함을 확인해주세요.' };
+            }
+            if (error.message.toLowerCase().includes('invalid login credentials') ||
+                error.message.toLowerCase().includes('invalid credentials')) {
+              return { success: false, error: 'invalid_credentials', message: '이메일 또는 비밀번호가 일치하지 않아요.' };
+            }
+            return { success: false, error: 'unknown', message: `로그인 중 오류가 발생했어요. (${error.message})` };
+          }
+
+          if (!data.session || !data.user) {
+            return { success: false, error: 'unknown', message: '로그인에 실패했어요. 다시 시도해주세요.' };
+          }
+
+          const sbUser = data.user;
+          const meta = sbUser.user_metadata as Record<string, unknown> | undefined;
+          const segment = (meta?.segment as Segment | undefined) ?? 'student';
+
+          const authedUser: AuthedUser = {
+            kind: 'authed',
+            supabaseId: sbUser.id,
+            email: sbUser.email ?? email.trim().toLowerCase(),
+            emailVerified: !!sbUser.confirmed_at,
+            segment,
+            displayName: (meta?.display_name as string | undefined) ?? undefined,
+          };
+
+          set({ user: authedUser });
+          return { success: true };
+        } catch (err: unknown) {
+          const msg = err instanceof Error ? err.message : String(err);
+          return { success: false, error: 'unknown', message: `로그인 중 오류가 발생했어요. (${msg})` };
+        }
+      },
+
+      sendPasswordReset: async (email) => {
+        const sb = getSupabase();
+        if (!sb) {
+          return { success: false, error: 'unknown', message: '데모 모드에서는 비밀번호 재설정을 지원하지 않아요.' };
+        }
+        try {
+          const { error } = await sb.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
+            redirectTo: 'guideone://auth/callback?type=recovery',
+          });
+          if (error) {
+            return { success: false, error: 'unknown', message: `비밀번호 재설정 이메일 발송 중 오류가 발생했어요. (${error.message})` };
+          }
+          return { success: true };
+        } catch (err: unknown) {
+          const msg = err instanceof Error ? err.message : String(err);
+          return { success: false, error: 'unknown', message: `비밀번호 재설정 중 오류가 발생했어요. (${msg})` };
+        }
+      },
+
+      initSupabaseListener: () => {
+        const sb = getSupabase();
+        if (!sb) return undefined;
+
+        const { data: listenerData } = sb.auth.onAuthStateChange((_event, session) => {
+          if (!session) {
+            // Session ended (sign-out, token expiry) — clear authed user.
+            const current = useAuthStore.getState().user;
+            if (current?.kind === 'authed') {
+              set({ user: null });
+            }
+            return;
+          }
+
+          const sbUser = session.user;
+          const meta = sbUser.user_metadata as Record<string, unknown> | undefined;
+          const segment = (meta?.segment as Segment | undefined) ?? 'student';
+
+          const authedUser: AuthedUser = {
+            kind: 'authed',
+            supabaseId: sbUser.id,
+            email: sbUser.email ?? '',
+            emailVerified: !!sbUser.confirmed_at,
+            segment,
+            displayName: (meta?.display_name as string | undefined) ?? undefined,
+          };
+
+          set({ user: authedUser });
+        });
+
+        return () => listenerData.subscription.unsubscribe();
       },
     }),
     {

@@ -266,14 +266,19 @@ export default function ProfileScreen() {
           contentContainerClassName="pb-32"
           showsVerticalScrollIndicator={false}
         >
-          {/* Top row: DEMO badge + bell */}
+          {/* Top row: DEMO badge (only when EXPO_PUBLIC_DEMO_MODE=true) + bell.
+              R190: hide DEMO badge in production builds — backend + Supabase live. */}
           <View className="px-5 pt-3 pb-2 flex-row items-center justify-between">
-            <View className="bg-accent-50 border border-accent-100 px-2.5 py-1 rounded-full flex-row items-center">
-              <View className="w-1.5 h-1.5 rounded-full bg-accent-500 mr-1.5" />
-              <Text className="text-accent-700 text-2xs font-bold tracking-wide">
-                {t(lang, 'profile.demo')}
-              </Text>
-            </View>
+            {process.env.EXPO_PUBLIC_DEMO_MODE === 'true' ? (
+              <View className="bg-accent-50 border border-accent-100 px-2.5 py-1 rounded-full flex-row items-center">
+                <View className="w-1.5 h-1.5 rounded-full bg-accent-500 mr-1.5" />
+                <Text className="text-accent-700 text-2xs font-bold tracking-wide">
+                  {t(lang, 'profile.demo')}
+                </Text>
+              </View>
+            ) : (
+              <View />
+            )}
             <Pressable
               onPress={() => router.push('/profile/subscriptions')}
               accessibilityRole="button"

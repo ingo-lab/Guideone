@@ -25,7 +25,19 @@
         "동의 체크박스 3개 모두 체크해야 가입 가능",
         "활성화 이메일 1분 이내 도착"
       ],
-      "passing": false
+      "passing": true,
+      "_qa_note": "completed: [supabase.ts client singleton + getSupabase() lazy accessor] [auth.ts signUpEmail() — email/password/birthdate/consents validation + Supabase signup call + demo fallback] [auth.tsx — email+password+생년월일+segment+3 consents form, verification-sent screen, forgot-password inline, guest path] [validatePassword + validateMinAge (strict ISO format) exported utilities] [app/auth/callback.tsx — deep-link email verification handler, routes to home on success] [initSupabaseListener in _layout.tsx root — syncs session state on token refresh/sign-out]",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "실습생",
+        "인턴",
+        "R1",
+        "교수님",
+        "연구자"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-190-batch-f001",
+      "_round_verified": 190
     },
     {
       "id": "F002",

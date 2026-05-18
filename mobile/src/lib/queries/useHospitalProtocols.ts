@@ -338,7 +338,7 @@ export function useDeleteProtocol() {
 // ---------------------------------------------------------------------------
 
 import type { HospitalSelection } from '@/stores/hospitalConfig';
-import type { DemoUser } from '@/stores/auth';
+import type { AppUser } from '@/stores/auth';
 
 /**
  * Access gate for hospital protocols feature.
@@ -352,7 +352,7 @@ import type { DemoUser } from '@/stores/auth';
  *   - Additionally requires licenseVerified via Round 113 flow
  */
 export function canAccessProtocols(
-  user: DemoUser | null,
+  user: AppUser | null,
   hospitalSelection: HospitalSelection,
 ): boolean {
   if (hospitalSelection.mode !== '대학병원') return false;
