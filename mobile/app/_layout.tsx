@@ -160,6 +160,18 @@ export default function RootLayout() {
     store.checkStreakIntegrity();
   }, []);
 
+  // R190 — Supabase auth state listener (F001).
+  // Keeps Zustand auth store in sync with Supabase session on deep-link
+  // callback, token refresh, and sign-out events.
+  // No-op when Supabase env vars are not set (demo / guest mode).
+  useEffect(() => {
+    const authStore = useAuthStore.getState();
+    const unsub = authStore.initSupabaseListener?.();
+    return () => {
+      unsub?.();
+    };
+  }, []);
+
   // PIPA §23 — Fix #1 (Round 115): 30-day hard purge + 90-min idle expire.
   // Must wait for Zustand persist hydration before calling purge — otherwise
   // the store is empty and 0 sessions are purged (P1-8 hydration race fix).
@@ -261,6 +273,11 @@ export default function RootLayout() {
           <Stack.Screen
             name="auth"
             options={{ headerShown: false, presentation: 'modal', animation: 'slide_from_bottom' }}
+          />
+          {/* R190 — Email verification deep-link landing screen */}
+          <Stack.Screen
+            name="auth/callback"
+            options={{ headerShown: false, animation: 'fade' }}
           />
           <Stack.Screen
             name="legal/[type]"
