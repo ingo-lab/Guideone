@@ -7,6 +7,10 @@ on:
   pull_request:
     branches:
       - main
+  # R187: enable manual trigger for stacked-PR rounds (e.g. backend wiring rounds
+  # that target a sibling branch before merging to main). Without this, the
+  # workflow only fires on direct push/PR to main.
+  workflow_dispatch:
 
 concurrency:
   group: cloudflare-pages-${{ github.ref }}
