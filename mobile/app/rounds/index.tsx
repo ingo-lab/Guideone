@@ -83,16 +83,13 @@ const CTA_SHADOW_COLOR = 'rgba(15,117,117,0.25)';
 
 // ---------------------------------------------------------------------------
 // Phase-0 room number helper
-// TODO: remove when EMR integration supplies patient.room
-//
-// Round 152: 시작 호실을 settings 에서 읽기. 빈 값/비숫자 fallback '601'.
-// 사용자 보고: "왜 601호부터 무조건 시작하는지 이것도 설정해둘 수 있도록 해주고"
+// Round 188 — 시작 호실 설정 제거. 사용자가 환자별로 호실 직접 입력 (R159).
+// 호실 미입력 시 '—' placeholder. 순서는 입력 순서 (RoundsPatient.createdAt).
+// 사용자 요청: "회진 돌 때 시작 호실 입력하는 거 제거해줘 그냥 호실 입력하고 이 순서대로 뜨게"
 // ---------------------------------------------------------------------------
 
-function deriveRoomNumber(index: number, startRoom: string = '601'): string {
-  const base = parseInt(startRoom, 10);
-  if (Number.isNaN(base)) return String(601 + index);
-  return String(base + index);
+function deriveRoomNumber(_index: number, explicitRoom?: string): string {
+  return explicitRoom?.trim() || '—';
 }
 
 // ---------------------------------------------------------------------------
@@ -492,8 +489,7 @@ export default function RoundsIndexScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ sessionId?: string }>();
   const lang   = useSettingsStore((s) => s.lang);
-  // Round 152: 시작 호실 사용자 설정 (default '601'). 빈 값/비숫자는 helper 가 fallback.
-  const roundsStartingRoom = useSettingsStore((s) => s.roundsStartingRoom);
+  // Round 188 — R152 시작 호실 의존성 제거. 호실은 환자별 직접 입력 (R159).
   // Round 160: 분야별 displayStatus preset (general/er/surgery/dialysis).
   const roundsPreset = useSettingsStore((s) => s.roundsPreset);
   const activePreset = getPreset(roundsPreset);
@@ -575,18 +571,17 @@ export default function RoundsIndexScreen() {
 
   // Room numbers for Phase-0 — keyed by patient.id → stable across re-renders.
   //
-  // Round 153: roundsStartingRoom 을 deps 배열에 추가 (closure stale dep fix).
-  // Round 157: patient.room (per-patient override) 우선. 사용자가 자기 환자에
-  //            특정 호실 지정한 경우 (예: 712호) sequential 무시. 사용자 보고:
-  //            "호실 설정이 아직 미흡하네 ... 연동이 자유롭게 이루어 질 수 있도록"
+  // Round 188: roundsStartingRoom 의존성 제거됨. 환자별 호실 직접 입력.
+  // Round 188 — 환자별 호실 직접 입력 (R159). 시작 호실 sequential auto-derive 제거.
+  // 호실 미입력 환자는 '—' placeholder 표시.
   const roomMap = useMemo(() => {
     const map = new Map<string, string>();
     patients.forEach((p, i) => {
-      const room = p.room?.trim() || deriveRoomNumber(i, roundsStartingRoom);
+      const room = deriveRoomNumber(i, p.room);
       map.set(p.id, room);
     });
     return map;
-  }, [patients, roundsStartingRoom]);
+  }, [patients]);
 
   // Bottom CTA: "다음 환자 N호로" / "회진 종료"
   const safeIdx        = Math.min(currentIdx, filteredPatients.length - 1);
@@ -889,7 +884,7 @@ export default function RoundsIndexScreen() {
             renderItem={({ item, index }) => (
               <NewPatientCard
                 patient={item}
-                roomNumber={roomMap.get(item.id) ?? deriveRoomNumber(index, roundsStartingRoom)}
+                roomNumber={roomMap.get(item.id) ?? deriveRoomNumber(index, item.room)}
                 onPress={() => handlePatientPress(item, index)}
                 onLongPress={() => setCategorySheetPatientId(item.id)}
               />
