@@ -24,7 +24,9 @@ import { memo, useMemo } from 'react';
 import { Text, View } from 'react-native';
 
 import type { GuidelineIndexEntry } from '@/lib/api';
+import { isRecentlyChanged, daysSinceRevision } from '@/lib/guidelineRevision';
 import { rec } from '@/theme/tokens';
+import { RecentlyChangedBadge } from '@/ui/atoms/RecentlyChangedBadge';
 import { CardLongPressPreview } from './CardLongPressPreview';
 import { getSocietyVariant } from './societyVariant';
 
@@ -91,6 +93,13 @@ function GuidelineRowImpl({
   // Memoize variant lookup (stable as long as society ref is stable)
   const variant = useMemo(() => getSocietyVariant(g.society), [g.society]);
   const pill = useMemo(() => deriveRecPill(g), [g]);
+
+  // R195 — F080: recently-changed badge
+  const recentlyChanged = useMemo(() => isRecentlyChanged(g), [g]);
+  const revisionDays = useMemo(
+    () => (recentlyChanged ? (daysSinceRevision(g) ?? 0) : null),
+    [g, recentlyChanged],
+  );
 
   // Subtitle: prefer keywords_ko joined, else title_en as cross-lang subtitle
   const subtitle = useMemo(() => {
@@ -244,13 +253,24 @@ function GuidelineRowImpl({
               fontWeight: '700',
               color: '#191F28',
               letterSpacing: -0.01 * 15,
-              marginBottom: subtitle ? 3 : 0,
+              marginBottom: recentlyChanged || subtitle ? 3 : 0,
             }}
             className="dark:text-fg-d-primary"
             numberOfLines={2}
           >
             {title}
           </Text>
+
+          {/* R195 — Recently changed badge (compact) */}
+          {recentlyChanged && revisionDays !== null ? (
+            <View className="mb-1.5">
+              <RecentlyChangedBadge
+                daysSince={revisionDays}
+                compact
+                lang={isEn ? 'en' : 'ko'}
+              />
+            </View>
+          ) : null}
 
           {/* Subtitle */}
           {subtitle ? (

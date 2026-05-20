@@ -488,6 +488,13 @@ const STRINGS: Dict = {
   // Molecule link row
   'library.linkRow.openPdf': { ko: '내 PDF 열기', en: 'Open my PDF' },
   'library.linkRow.addPdf': { ko: '내 PDF 연결', en: 'Link my PDF' },
+
+  // ---------------------------------------------------------------
+  // R195 — F080 Guideline revision tracking
+  // ---------------------------------------------------------------
+  'guideline.recentlyChanged': { ko: '최근 개정', en: 'Recently changed' },
+  /** Use manual .replace('{days}', String(days)) — t() does not interpolate. */
+  'guideline.daysAgo': { ko: '{days}일 전 개정', en: 'Revised {days}d ago' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {

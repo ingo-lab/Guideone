@@ -433,6 +433,17 @@ export interface GuidelineIndexEntry {
   previous_versions?: PreviousVersion[];
   /** Round 39 — handbooks/pocket-cards/position papers from same society. */
   ancillary_refs?: AncillaryRef[];
+  /**
+   * R195 — F080: date this edition was first published (ISO YYYY-MM-DD).
+   * Used by guidelineRevision.ts to compute "최근 개정" badge.
+   * Optional — entries without this field will not show the badge.
+   */
+  published_date?: string;
+  /**
+   * R195 — F080: date of the most recent revision / errata (ISO YYYY-MM-DD).
+   * Takes precedence over published_date when more recent.
+   */
+  last_revised_date?: string;
 }
 
 export async function fetchGuidelinesIndex(): Promise<{ guidelines: GuidelineIndexEntry[] }> {

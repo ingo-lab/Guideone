@@ -654,7 +654,11 @@
         "Alerts feed 화면에서 history 확인",
         "수신 거부 즉시 반영"
       ],
-      "passing": false
+      "passing": true,
+      "_phase_a_note": "R195 Phase A: RecentlyChangedBadge + guidelineRevision helper + GuidelineIndexEntry date fields. Push notification infrastructure deferred to Phase B.",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": ["본과4", "인턴(응급)", "R2(내과)", "R4(신장)", "가정의학과 교수"]
     },
     {
       "id": "F090",

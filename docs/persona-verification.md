@@ -1452,3 +1452,45 @@ R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Res
 - **Common friction**: Expo Go fallback (EAS Build 전 뷰어 불가), 다중 버전 PDF 구분 없음, 대량 import 시 수동 매칭 반복.
 - **Common risk**: 기기 교체 시 localUri 무효화, 구버전 PDF 최신 오인, 일반적 파일명 시 fuzzy 오매칭 가능성.
 
+---
+
+## Feature: F080 — 가이드라인 개정 알림 + Recently Changed 배지 (R195 Phase A)
+
+> RecentlyChangedBadge atom + `guidelineRevision.ts` helper. 6개월 이내 개정 가이드라인에 "최근 개정" 배지 표시. Phase B (push notification)는 deferred.
+
+### `stu-004` — 본과 4학년 KMLE prep 막바지 (이ㅁㅅ)
+- **(a) When**: KMLE 2달 전, 고혈압 가이드라인을 찾아볼 때 "JNC7, JNC8, ESH/ESC, ACC/AHA 중 어느 게 최신이야?" 헷갈려서 GuideOne 목록에 들어와요. 배지가 보이면 어느 항목이 최근에 바뀐 건지 한눈에 파악돼요.
+- **(b) Replaces**: KMLE 강의 커뮤니티 게시판에서 "가이드라인 업데이트됐나요?" 질문 글 찾기 + 학회 사이트 직접 접속하여 발간일 확인 2-step.
+- **(c) Friction**: `published_date` 없는 가이드라인은 배지가 안 뜨는데, 배지 없음이 "구버전"인지 "날짜 미입력"인지 구분이 안 돼요.
+- **(d) Risk**: 배지 없는 가이드라인을 최신이라고 믿고 공부했다가 실제로는 새 에디션이 나온 것을 놓쳐 KMLE 에서 오답을 고를 수 있어요.
+
+### `intern-003` — 응급실 인턴 2개월차 (박ㅇㅇ)
+- **(a) When**: 응급실 오버나이트 중 패혈증 번들 적용 전에 Sepsis-3 vs SIRS 기준을 빠르게 체크할 때, 검색 결과에서 "최근 개정" 배지가 붙은 항목을 먼저 탭해요.
+- **(b) Replaces**: UpToDate 원내 접속 → 가이드라인 버전 날짜 확인 → PubMed 검색으로 최신 메타 확인하는 3-step 루틴.
+- **(c) Friction**: compact 배지에 일수 텍스트가 숨겨져 있어서 "얼마나 최근인지"를 바로 알 수 없고, 상세 화면까지 들어가야 full 배지가 보여요.
+- **(d) Risk**: 응급 상황에서 배지 유무에 과신해 개정 날짜보다 내용 변화(evidence grade 변경)를 놓칠 가능성.
+
+### `r2-im-002` — 내과 R2 심장학 지망 (정ㅁㅇ)
+- **(a) When**: 회진 직전 AF ablation 후 항응고 요법 관련 ACC/AHA vs ESC 최신 가이드라인을 비교할 때 열어요. 두 가이드라인 row 에 배지가 각각 달리 붙어 있으면 어느 게 더 최근 개정인지 바로 파악돼요.
+- **(b) Replaces**: 두 학회 사이트 탭을 동시에 열고 발간일을 메모장에 적어 비교하는 수동 작업.
+- **(c) Friction**: AF 처럼 여러 버전이 공존하는 경우 배지가 가장 최신 entry 에만 붙는데, previous_versions 와의 관계가 UI 에서 명시되지 않아서 혼란스러울 수 있어요.
+- **(d) Risk**: 최근 개정 가이드라인이라도 국내 보험 적용 기준은 다를 수 있는데, 배지만 보고 "이게 맞는 거야"라고 오인할 가능성.
+
+### `r4-nephrology-001` — 신장내과 R4 (김ㅁㅇ)
+- **(a) When**: KDIGO CKD 가이드라인 vs KSN 한국 지침 간 eGFR staging 차이를 외래 전에 확인할 때, 목록에서 배지가 붙은 항목을 우선 확인해요. 신장 가이드라인은 2년 주기로 개정되는 경우가 많아서 특히 유용해요.
+- **(b) Replaces**: 매 외래 전 NephSAP 이메일 뉴스레터 + KDIGO 홈페이지 What's New 섹션 확인 루틴 대부분.
+- **(c) Friction**: 현재 Phase A 에서는 "최근 개정" 알림 push 없이 배지만 있어서 앱을 열어야만 변경 사실을 알 수 있어요.
+- **(d) Risk**: KDIGO 2024 최신 개정이 국내 수가 기준에 아직 반영 안 된 경우, 배지 보고 적용했다가 삭감 사례 가능성.
+
+### `professor-fm-001` — 가정의학과 교수 외래 담당 (최ㅁㅇ)
+- **(a) When**: 의국 카컨 준비 중 다기관 건강검진 수검자 대상 최신 혈압·당뇨 가이드라인을 슬라이드에 인용할 때, 배지가 붙은 항목을 클릭하면 "몇 일 전 개정" full 배지가 상세 화면에 뜨고 개정 날짜를 빠르게 캡처할 수 있어요.
+- **(b) Replaces**: 학회지 이메일 알림 수신함 스크롤 + 학회 홈페이지 직접 방문 + 슬라이드 인용문 날짜 수동 업데이트 3-step.
+- **(c) Friction**: 발행 학회 서버에 아직 `published_date` 메타가 없는 해외 가이드라인은 배지가 미표시되어, 커버리지가 국내 P1 가이드라인에 집중된 Phase A 한계가 있어요.
+- **(d) Risk**: 교육 자료에 "최근 개정" 배지 스크린샷을 삽입했다가 6개월 지나 배지가 사라지면 자료가 오래된 정보처럼 보일 수 있어요.
+
+### Coverage summary (R195 batch)
+- **카테고리 커버**: 5/8 (실습생/본과4 · 인턴 응급 · R2 내과 · R4 신장 · 교수님 가정의학)
+- **1 feature × 5 personas = 5 mini-assessments** (F080 Phase A)
+- **Common friction**: `published_date` 없는 entry 는 배지 미표시 (날짜 미입력인지 최신인지 불명), compact 배지에 일수 숨김, push notification Phase B 없음.
+- **Common risk**: 배지 없음 ≠ 최신이 아님 (메타 미입력), 해외 가이드라인 커버리지 제한, 개정 날짜 ≠ 국내 보험 적용 날짜 혼용.
+
