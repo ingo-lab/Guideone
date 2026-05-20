@@ -1386,7 +1386,10 @@
         "Guidelines",
         "심폐소생술",
         "ACC/AHA"
-      ]
+      ],
+      "published_date": "2026-01-29",
+      "last_revised_date": "2026-01-29",
+      "_date_inferred": true
     },
     {
       "region": "us",
@@ -6345,7 +6348,10 @@
         "Guidelines",
         "심폐소생술",
         "ECC"
-      ]
+      ],
+      "published_date": "2026-01-29",
+      "last_revised_date": "2026-01-29",
+      "_date_inferred": false
     },
     {
       "region": "kr",
@@ -18362,5 +18368,8 @@
       "title_ja": "心臓植込み型電子デバイスのMRI検査に関する合同声明"
     }
   ],
-  "_revision_note": "Round 31 — international catalog 확장 271 → 355\nRound 39 (2026-05-02): added version_status / previous_versions / ancillary_refs to 32 top-cited entries. | Round-36 enrich-translations: term-map driven title_ko + keywords_ko"
+  "_revision_note": "Round 31 — international catalog 확장 271 → 355\nRound 39 (2026-05-02): added version_status / previous_versions / ancillary_refs to 32 top-cited entries. | Round-36 enrich-translations: term-map driven title_ko + keywords_ko",
+  "_phase_a6_seeded_at": "2026-05-21",
+  "_phase_a6_seeded_count": 2,
+  "_phase_a6_note": "2025 KACPR (Korean Association of CardioPulmonary Resuscitation) full 5-year guideline revision, published 2026-01-29. Lights up Recently Changed badge for all CPR-related entries. Audit found 6 CPR-adjacent entries; seeded the 2 currently-active 2025 cycle guidelines (KR_EM02 verified, INT_C21 inferred). 2020/2017 superseded versions intentionally not seeded — they are not 'recently changed', they are 'recently superseded'. Future round may ADD discrete BLS/ALS/PALS/신생아 소생술 sub-entries to broaden badge coverage."
 }
