@@ -193,10 +193,13 @@ const STRINGS: Dict = {
   // ---------------------------------------------------------------
   // Auth
   // ---------------------------------------------------------------
+  // R194 UX audit: legacy DEMO badge — only shown when EXPO_PUBLIC_DEMO_MODE=true
+  // (build-time flag, disabled in production since R189). Copy below explains the
+  // demo posture for the rare developer build that still uses demo mode.
   'auth.demoBadge': { ko: 'DEMO 모드', en: 'DEMO mode' },
   'auth.demoBody': {
-    ko: '실제 인증은 시험 후 Supabase 연결 시 활성. 지금은 데모 사용자가 즉시 로그인됩니다.',
-    en: 'Real auth ships post-exam (Supabase). Demo mode signs you in instantly.',
+    ko: '데모 빌드입니다. 실제 인증·동기화는 일반 빌드에서 활성화됩니다.',
+    en: 'Demo build. Real authentication and sync are enabled in standard builds.',
   },
   'auth.heroTitle': { ko: 'GuideOne 에\n오신 것을 환영해요', en: 'Welcome to\nGuideOne' },
   'auth.heroSubtitle': {
@@ -304,9 +307,11 @@ const STRINGS: Dict = {
   'profile.deleteAccount': { ko: '계정 탈퇴 (PIPA)', en: 'Delete account (PIPA)' },
   'profile.signIn': { ko: '로그인 · 회원가입', en: 'Sign in · sign up' },
   'profile.accountInfo': { ko: '계정 정보', en: 'Account info' },
-  'profile.demoMode': { ko: '데모 모드', en: 'Demo mode' },
-  'profile.demoNote': { ko: '지금은 로컬 데모 — Supabase 연결은 시험 후.', en: 'Local demo for now — Supabase ships post-exam.' },
-  'profile.appSettingsHint': { ko: '각 항목 탭 → 옵션 선택 화면 (Round 33).', en: 'Tap a row to open its options.' },
+  // R194 UX audit: post-R190 corrections. Supabase is now wired in production,
+  // and internal "Round 33" naming should never leak into user-facing copy.
+  'profile.demoMode': { ko: '게스트', en: 'Guest' },
+  'profile.demoNote': { ko: '로그인 또는 게스트로 계속할 수 있어요.', en: 'Sign in or continue as guest.' },
+  'profile.appSettingsHint': { ko: '각 항목을 탭하면 옵션 화면이 열려요.', en: 'Tap a row to open its options.' },
   'profile.specialtyHint': {
     ko: '설정 시 가이드라인 / 커뮤니티 화면에 내 분과 · 병원 노트가 우선 노출됩니다.',
     en: 'Once set, your specialty and hospital notes float to the top.',

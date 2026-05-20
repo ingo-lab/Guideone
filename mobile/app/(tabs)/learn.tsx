@@ -272,8 +272,10 @@ export default function LearnScreen() {
               <Text className="text-fg-secondary text-base font-bold">홈으로</Text>
             </Pressable>
 
+            {/* R194 UX audit: dropped "Phase 0" prefix — user-facing copy
+                shouldn't expose internal phase naming. */}
             <Text className="text-fg-tertiary text-2xs text-center mt-6 px-4 leading-4">
-              Phase 0 · 10장 데모 deck · Anki TSV export 와 segment 별 deck · KMLE 출제빈도는 v1.0
+              10장 데모 deck · Anki TSV export 와 segment 별 deck · KMLE 출제빈도는 v1.0
               에서 활성됩니다.
             </Text>
           </ScrollView>
