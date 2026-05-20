@@ -61,7 +61,6 @@ export const NEONATE_ACETAMINOPHEN_DEF: CalcDef = {
   description: 'GA + 생후 일수 기반 신생아 참고 용량 범위',
   formulaKo: 'GA ≥32주 · 0-28일: 10-15 mg/kg q6-8h PO/PR (일 최대 60 mg/kg 참고)',
   source: 'NeoFax 2024 · KPEDS 2024',
-  betaNote: 'NICU v2 준비 중 — 정밀 체중·GA 계층화 기능 강화 예정',
   reviewedAt: null,
   references: [
     'Young TE et al. Neofax 2024.',
@@ -236,7 +235,6 @@ export const PEDS_GENTAMICIN_DEF: CalcDef = {
   description: 'GA + 생후 일수 기반 신생아 참고 용량 범위 (once-daily dosing)',
   formulaKo: '≥36주 · >7일: 5 mg/kg q24h · 미숙아: 3.5-4 mg/kg q24-36h 참고',
   source: 'NeoFax 2024 · KPEDS 2024',
-  betaNote: 'NICU v2 준비 중 — 정밀 체중·GA 계층화 기능 강화 예정',
   reviewedAt: null,
   references: [
     'Young TE et al. Neofax 2024.',
@@ -333,7 +331,6 @@ export const PEDS_VANCOMYCIN_DEF: CalcDef = {
   description: '소아/신생아 체중 기반 초기 용량 — AUC-guided TDM 참고 범위',
   formulaKo: '소아: 15 mg/kg q6h · 신생아 GA<29주: 15 mg/kg q18-24h 참고',
   source: 'PIDS/IDSA 2024 · NeoFax 2024',
-  betaNote: 'NICU v2 준비 중 — 정밀 체중·GA 계층화 기능 강화 예정',
   reviewedAt: null,
   references: [
     'PIDS/IDSA Vancomycin TDM Guidance 2024.',

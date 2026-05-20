@@ -302,8 +302,8 @@ describe('Registry integration', () => {
     expect(group!.codes.length).toBe(14);
   });
 
-  it('CALC_REGISTRY now has 83 calcs (R195 Phase C: +12 extended = 83 total)', () => {
-    // R41: 63, R105: +8=71, R195 Phase C: +12=83
-    expect(Object.keys(CALC_REGISTRY).length).toBe(83);
+  it('CALC_REGISTRY now has 87 calcs (R196 Phase E: +4 NICU v2 = 87 total)', () => {
+    // R41: 63, R105: +8=71, R195 Phase C: +12=83, R196 Phase E: +4=87
+    expect(Object.keys(CALC_REGISTRY).length).toBe(87);
   });
 });

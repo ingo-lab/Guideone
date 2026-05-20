@@ -977,6 +977,178 @@ export const DOSING_REGISTRY: DrugEntry[] = [
     ],
     references: ['KAID 2024', 'IDSA HAP/VAP 2023', 'MERINO Trial 2018'],
   },
+
+  // ---------------------------------------------------------------------------
+  // Round 196 Phase E — NICU v2 drug registry (10 entries)
+  // ---------------------------------------------------------------------------
+
+  {
+    id: 'gentamicin_nicu',
+    nameKo: '젠타마이신 (NICU·PMA 계층화)',
+    nameEn: 'Gentamicin (NICU PMA-stratified)',
+    drugClass: '아미노글리코사이드계 (NICU)',
+    indications: ['신생아 패혈증 경험적', 'GBS 감염 (synergy)', '그람음성 요로감염 (신생아)'],
+    doses: [
+      { indication: 'PMA <28주', route: 'IV', doseRange: '4-5 mg/kg q36-48h', requiresMonitoring: true, notes: 'TDM trough <1 mcg/mL 참고' },
+      { indication: 'PMA 28-34주', route: 'IV', doseRange: '4-5 mg/kg q36h', requiresMonitoring: true, notes: 'TDM 참고' },
+      { indication: 'PMA 35-37주', route: 'IV', doseRange: '4 mg/kg q24h', requiresMonitoring: true, notes: 'TDM 참고' },
+      { indication: 'PMA >=38주', route: 'IV', doseRange: '4 mg/kg q24h', requiresMonitoring: true, notes: 'TDM 참고' },
+    ],
+    warnings: [
+      '신독성·이독성 — TDM 필수 (trough <1, peak 5-10 mcg/mL 참고)',
+      'GA 낮을수록 반감기 연장 — 간격 연장 필수',
+    ],
+    references: ['Young TE et al. Neofax 2024.', '대한신생아학회 진료지침 2023.'],
+  },
+  {
+    id: 'ampicillin_nicu',
+    nameKo: '암피실린 (NICU)',
+    nameEn: 'Ampicillin (NICU)',
+    drugClass: '아미노페니실린계 (신생아)',
+    indications: ['신생아 패혈증 경험적 (GBS, Listeria)', '신생아 수막염', '신생아 요로감염'],
+    doses: [
+      { indication: 'PMA <28주', route: 'IV', doseRange: '50 mg/kg q12h', notes: '수막염: 100 mg/kg q8h 참고' },
+      { indication: 'PMA 28-33주', route: 'IV', doseRange: '50 mg/kg q8-12h' },
+      { indication: 'PMA >=34주', route: 'IV', doseRange: '50 mg/kg q6-8h' },
+    ],
+    warnings: [
+      '단독 사용 시 그람음성 coverage 불충분 — 젠타마이신 병용 참고',
+      '페니실린 알레르기 교차 반응 가능',
+    ],
+    references: ['Young TE et al. Neofax 2024.', 'KPEDS 2024.'],
+  },
+  {
+    id: 'cefotaxime_nicu',
+    nameKo: '세포탁심 (NICU)',
+    nameEn: 'Cefotaxime (NICU)',
+    drugClass: '3세대 세팔로스포린 (신생아)',
+    indications: ['신생아 수막염 (그람음성)', '신생아 패혈증', '신생아 요로감염'],
+    doses: [
+      { indication: 'PMA <28주', route: 'IV', doseRange: '50 mg/kg q12h' },
+      { indication: 'PMA 28-33주', route: 'IV', doseRange: '50 mg/kg q8-12h' },
+      { indication: 'PMA >=34주', route: 'IV', doseRange: '50 mg/kg q6-8h' },
+    ],
+    warnings: [
+      '광범위 사용 시 ESBL 선택압 위험 — 꼭 필요 시 참고',
+      '세프트리악손 대신 신생아 수막염에 더 선호 (칼슘 침전 위험 없음)',
+    ],
+    references: ['Young TE et al. Neofax 2024.', 'KPEDS 2024.'],
+  },
+  {
+    id: 'vancomycin_nicu',
+    nameKo: '반코마이신 (NICU·PMA 계층화)',
+    nameEn: 'Vancomycin (NICU PMA-stratified)',
+    drugClass: '글라이코펩타이드계 (NICU)',
+    indications: ['MRSA 신생아 감염', '코아귤라아제 음성 포도구균 (CoNS) sepsis', '심내막염 (신생아)'],
+    doses: [
+      { indication: 'PMA <28주', route: 'IV', doseRange: '15 mg/kg q18-24h', requiresMonitoring: true, notes: 'AUC-TDM 참고' },
+      { indication: 'PMA 28-31주', route: 'IV', doseRange: '15 mg/kg q12-18h', requiresMonitoring: true, notes: 'AUC-TDM 참고' },
+      { indication: 'PMA 32-35주', route: 'IV', doseRange: '15 mg/kg q12h', requiresMonitoring: true, notes: 'AUC-TDM 참고' },
+      { indication: 'PMA >=36주', route: 'IV', doseRange: '15 mg/kg q8-12h', requiresMonitoring: true, notes: 'AUC-TDM 참고' },
+    ],
+    warnings: [
+      'AUC/MIC 기반 TDM 필수 — 목표 AUC 400-600 mg·h/L 참고',
+      '신독성 — 타 신독성 약물 병용 시 위험 증가',
+    ],
+    references: ['PIDS/IDSA Vancomycin TDM Guidance 2024.', 'Young TE et al. Neofax 2024.'],
+  },
+  {
+    id: 'caffeine_citrate',
+    nameKo: '카페인 시트르산염 (미숙아 무호흡)',
+    nameEn: 'Caffeine Citrate (Apnea of Prematurity)',
+    drugClass: '메틸잔틴계 (무호흡 예방)',
+    indications: ['미숙아 무호흡 (AOP)', '발관 보조 (extubation)', '기관지폐이형성 예방'],
+    doses: [
+      { indication: '부하 (loading)', route: 'IV/PO', doseRange: '20 mg/kg', maxDose: '20 mg/kg 단회', notes: '카페인 시트르산염 기준 (base의 2배). 24h 후 유지 시작 참고.' },
+      { indication: '유지 (maintenance)', route: 'IV/PO', doseRange: '5-10 mg/kg q24h', notes: 'CAF trial: 3 mg/kg/day 최소 → 10 mg/kg/day 범위 참고.' },
+    ],
+    warnings: [
+      '빈맥 — 심박수 >180 시 감량 참고',
+      '고혈당 주의 (일시적)',
+      'NEC 발생 시 중단 고려 참고',
+    ],
+    references: ['Schmidt B et al. CAF Trial NEJM 2006.', 'Young TE et al. Neofax 2024.'],
+  },
+  {
+    id: 'surfactant_nicu',
+    nameKo: '계면활성제 (신생아 RDS)',
+    nameEn: 'Surfactant (Neonatal RDS)',
+    drugClass: '계면활성제 (폐성숙 보조)',
+    indications: ['신생아 호흡곤란증후군 (RDS)', '태변 흡인 증후군', '폐출혈 (선택적)'],
+    doses: [
+      { indication: '예방적 (<30주, INSURE/LISA)', route: '기관내', doseRange: '100-200 mg/kg 단회', notes: 'Poractant alfa: 200 mg/kg 초회 선호. INSURE 또는 LISA 기법 참고.' },
+      { indication: '치료적 RDS', route: '기관내', doseRange: '100-200 mg/kg', maxDose: 'q12h x 2-3회 참고', notes: 'FiO2 >0.30 또는 MAP >7 cmH2O 기준 참고.' },
+    ],
+    warnings: [
+      '일시적 산소포화도 저하 — 투여 후 모니터링 필수',
+      '폐출혈 위험 (투여 직후) — 혈압 보정 참고',
+    ],
+    references: ['Polin RA et al. AAP 2014.', '대한신생아학회 RDS 지침 2023.'],
+  },
+  {
+    id: 'phenobarbital_nicu',
+    nameKo: '페노바르비탈 (신생아 경련)',
+    nameEn: 'Phenobarbital (Neonatal Seizure)',
+    drugClass: '바르비투르산계 항경련제',
+    indications: ['신생아 경련 1차 선택', '히포산소성-허혈성 뇌증 (HIE) 경련'],
+    doses: [
+      { indication: '부하 (loading)', route: 'IV', doseRange: '20 mg/kg', maxDose: '추가 5-10 mg/kg q30min, 누적 최대 40 mg/kg 참고', notes: '10분 이상 천천히 주입 참고.' },
+      { indication: '유지 (maintenance)', route: 'IV/PO', doseRange: '3-5 mg/kg q24h', requiresMonitoring: true, notes: 'TDM 목표 20-40 mcg/mL 참고. 24-48h 후 시작.' },
+    ],
+    warnings: [
+      '호흡 억제 — 부하 투여 시 ventilatory support 준비 참고',
+      'TDM 필수 (독성: >40 mcg/mL)',
+    ],
+    references: ['Painter MJ et al. NEJM 1999.', 'Young TE et al. Neofax 2024.'],
+  },
+  {
+    id: 'fluconazole_nicu',
+    nameKo: '플루코나졸 (NICU 칸디다 예방)',
+    nameEn: 'Fluconazole (NICU Candida Prophylaxis)',
+    drugClass: '트리아졸계 항진균제',
+    indications: ['ELBW (<1000g) 칸디다 감염 예방', '신생아 칸디다 혈증 치료'],
+    doses: [
+      { indication: '예방 (PMA <28주, ELBW)', route: 'IV/PO', doseRange: '3-6 mg/kg 주 2회', notes: '4-6주 참고. 내성 모니터링 필요.' },
+      { indication: '치료 (신생아 칸디다 혈증)', route: 'IV', doseRange: '12 mg/kg q24h', maxDose: '첫 날 부하 12 mg/kg 참고', notes: '2-4주 참고 (혈액 배양 음성화 + 2주).' },
+    ],
+    warnings: [
+      '간독성 모니터링 참고 (LFT)',
+      '비뇨기계 칸디다: 경구 참고',
+    ],
+    references: ['Kaufman DA et al. Pediatrics 2014.', 'Young TE et al. Neofax 2024.'],
+  },
+  {
+    id: 'indomethacin_nicu',
+    nameKo: '인도메타신 (PDA)',
+    nameEn: 'Indomethacin (Patent Ductus Arteriosus)',
+    drugClass: 'COX 억제제 (동맥관 폐쇄)',
+    indications: ['증상적 동맥관 개존증 (PDA)', 'PDA 예방적 (초극소 미숙아)'],
+    doses: [
+      { indication: 'PMA <28주 (PDA 치료)', route: 'IV', doseRange: '0.1-0.2 mg/kg q24h x 3회', notes: '소변량 1 mL/kg/h 확인 참고. 혈소판·신기능 모니터링.' },
+      { indication: 'PMA 28-33주 (PDA 치료)', route: 'IV', doseRange: '0.2 mg/kg q12-24h x 3회', requiresMonitoring: true, notes: '저출력 에코 확인 후 참고.' },
+    ],
+    warnings: [
+      '신기능 저하 — 소변량 <1 mL/kg/h 시 중단 참고',
+      '혈소판 감소 주의',
+      'NEC 위험 — 장 혈류 감소 가능',
+    ],
+    references: ['Schmidt B et al. Cochrane 2011.', 'Young TE et al. Neofax 2024.'],
+  },
+  {
+    id: 'dexamethasone_nicu_bpd',
+    nameKo: '덱사메타손 (NICU·BPD)',
+    nameEn: 'Dexamethasone (NICU BPD)',
+    drugClass: '코르티코스테로이드 (발관 보조)',
+    indications: ['기관지폐이형성 (BPD) 발관 보조', 'extubation 준비'],
+    doses: [
+      { indication: 'BPD 발관 보조 (DART 프로토콜)', route: 'IV/PO', doseRange: '0.075 mg/kg q12h x 3일 → 0.05 q12h x 3일 → 0.025 q12h x 2일 → 0.01 q12h x 2일', notes: 'DART 단기 저용량 프로토콜 참고.' },
+    ],
+    warnings: [
+      '장기 고용량 스테로이드: 신경 발달 영향 가능 (단기 저용량 DART 기준)',
+      '혈당 상승 모니터링 참고',
+    ],
+    references: ['Doyle LW et al. DART Trial Lancet 2006.', 'Young TE et al. Neofax 2024.'],
+  },
 ];
 
 /** Look up a drug by ID */

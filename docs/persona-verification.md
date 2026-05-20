@@ -1683,3 +1683,48 @@ R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Res
 - **Common friction**: FSRS due date 미리보기 없음, stem 길이로 인한 피로도, 해설 근거 추가 필요, deck 커버리지 불균형 우려.
 - **Common risk**: FSRS 과잉 쉬움 → 시험 직전 공백, 가이드라인 연도 불명확, 임상 적용 오해(MgSO4).
 
+---
+
+## Feature: R196 Phase E — NICU dose v2 (Bhutani + TPN + Fluid + GA-dose)
+
+> 4 신규 계산기: Bhutani 황달 광선치료 참고 cutoff nomogram, TPN 시작 rate, NICU maintenance fluid, GA-보정 PMA 약물 dose. 10종 NICU 약물 registry 확장. Safety-critical: 23주 600g 0.5 mL 오차 context.
+
+### `r2-peds-001` — 소아과 R2 (NICU 로테이션 2주차, 이ㅅㅅ)
+
+- **(a) When**: 야간 당직 중 GA 27주 신생아 빌리루빈 8.3 mg/dL (생후 36시간) 결과가 뜨면서 교수님이 오전에 "광선치료 언제 시작해야 했어?" 물어볼 것 같아서 미리 확인할 때 켜요.
+- **(b) Replaces**: Bhutani nomogram PDF 출력물 핀치 줌 + NeoFax 앱 월 구독료 결제 + 신생아과 R3 선배 카톡 새벽 3시 깨우기.
+- **(c) Friction**: GA 27주 선택 시 cutoff 값이 매우 낮아서 "이게 맞나?" 의심이 들어요. 참고 cutoff 아래에 AAP 2022 출처 링크가 있으면 즉시 신뢰가 오를 텐데 deep-link 없음.
+- **(d) Risk**: Bhutani nomogram 참고값을 exchange transfusion threshold 로 오해해서 교수님께 잘못 보고할 수 있어요.
+
+### `r1-nicu-001` — 신생아과 R1 (L3 NICU, 김ㅇㅈ)
+
+- **(a) When**: 출생 체중 620g GA 24주 신생아 TPN 오더 넣기 전 "AA 얼마부터 시작하지?" 확인하려고 켜요. 교수님 오더 템플릿이 없는 분과 첫날이라 정말 막막한 시점.
+- **(b) Replaces**: 신생아과 교수님 연구실 노크 (새벽엔 안 계심) + 보관된 이전 환자 오더지 복사본 뒤지기 + ESPGHAN 2018 PDF 전문 검색.
+- **(c) Friction**: "ELBW day 0 lipid hold" 정책이 병원마다 다른데, 앱이 제시하는 값이 우리 병원 프로토콜과 다를 경우 혼동. 병원별 커스터마이징 불가.
+- **(d) Risk**: AA 시작값을 0.5 g/kg/day 적게 입력해도 출력이 같아 보여서 오더 실수를 못 잡는 상황. 소수점 단위 오류가 23주 신생아에서는 생명 위협.
+
+### `fellow-nicu-001` — 신생아과 펠로우 (고볼륨 L3 NICU, 박ㅇㅇ)
+
+- **(a) When**: 후배 전공의가 올린 TPN 오더 검토할 때, 빠른 sanity check 용도. GA 28주 생후 3일차인데 lipid 2 g/kg/day 부터 시작한 오더 보고 "너무 빨리 올린 거 아냐?" 확인할 때.
+- **(b) Replaces**: 머릿속 기억에만 의존하거나, Neofax 앱 (연간 $99) 구독 확인. 화상회의 중 화면공유로 근거 보여주기가 훨씬 쉬워질 것.
+- **(c) Friction**: TPN 계산기가 "시작 rate" 만 주고 IV 조제 용량 (g/kg/day → mL/h 환산) 은 안 줘서 실제 오더 입력 단계에서 추가 계산 필요.
+- **(d) Risk**: 복수 스크린샷을 회진 슬라이드에 넣었는데 "참고용" 면책 문구가 너무 작아서 교수님이 "이 앱이 권고한 거냐"고 오해할 수 있음.
+
+### `intern-er-001` — 응급 ER 인턴 (신생아 이송 pick-up, 최ㅇㅇ)
+
+- **(a) When**: 분만실에서 GA 33주 신생아 이송 준비 중 신생아과 fellow 와 통화하면서 "maintenance fluid 얼마로 줄까요?" 물어보기 전 스스로 먼저 계산해보고 싶을 때.
+- **(b) Replaces**: 핸드폰 계산기로 60 x 1.2 x 체중 직접 계산 (단위 혼동 잦음) + 지도전공의 전화 재확인.
+- **(c) Friction**: 환경 선택지 (인큐베이터 vs 복사 가온기 vs 광선치료) 가 영어 섞인 표현이라 응급 상황에서 한 번 멈칫하게 됨.
+- **(d) Risk**: 분만실에서 인큐베이터 선택했는데 실제로는 복사 가온기 사용 → 수액량 20% 부족으로 이송 중 탈수 가능성.
+
+### `r2-peds-opd-001` — 소아과 R2 외래 (NICU 퇴원 후 follow-up, 오ㅇㅅ)
+
+- **(a) When**: GA 28주 퇴원 후 교정연령 3개월 환아 외래. 모르핀 감량 중인데 "PMA 몇 주에 어떤 약이 맞았지?" 복기하려고 NICU v2 GA-dose 계산기 켜요.
+- **(b) Replaces**: 과거 입원 기록지 PDF 수십 페이지 검색 + 신생아과 교수님 협진 카톡.
+- **(c) Friction**: 외래에서 PMA-stratified dose 화면을 보호자에게 보여줬다가 "의사도 앱으로 확인해요?" 라는 신뢰도 불안 유발 가능.
+- **(d) Risk**: 교정연령 계산을 잘못 입력해서 (생후일수 대신 교정월수 입력) 엉뚱한 PMA dose tier 참고. 입력 레이블이 더 명확해야 함.
+
+- **`_persona_verified`: true, `_persona_count`: 5, `_persona_categories`: ["소아과 R2 NICU", "신생아과 R1", "신생아과 펠로우", "응급 ER 인턴", "소아과 R2 외래"]**
+- **Common friction**: 참고값과 병원 프로토콜 불일치, 면책 문구 시인성, TPN mL/h 환산 미제공, 환경 선택지 레이블.
+- **Common risk**: Bhutani cutoff ↔ exchange threshold 오해, 소수점 오류 → ELBW 안전 위협, 보호자 신뢰도 저하.
+

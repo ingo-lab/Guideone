@@ -122,32 +122,25 @@ describe('R196 Fix 3 — Mg dose unit + monitoring', () => {
 // Fix 4 — NICU v2 betaNote on neonate calc defs
 // ---------------------------------------------------------------------------
 
-describe('R196 Fix 4 — NICU v2 betaNote on neonate calc defs', () => {
-  it('NEONATE_ACETAMINOPHEN_DEF has betaNote string', () => {
-    expect(NEONATE_ACETAMINOPHEN_DEF.betaNote).toBeDefined();
-    expect(typeof NEONATE_ACETAMINOPHEN_DEF.betaNote).toBe('string');
+describe('R196 Fix 4 → Phase E — NICU v2 shipped: betaNote removed', () => {
+  // R196 Phase E shipped NICU v2 (Bhutani + TPN + fluid + GA-dose).
+  // The "준비 중" betaNote placeholder has been intentionally removed.
+  it('NEONATE_ACETAMINOPHEN_DEF betaNote is now undefined (NICU v2 live)', () => {
+    expect(NEONATE_ACETAMINOPHEN_DEF.betaNote).toBeUndefined();
   });
 
-  it('PEDS_GENTAMICIN_DEF has betaNote string', () => {
-    expect(PEDS_GENTAMICIN_DEF.betaNote).toBeDefined();
-    expect(typeof PEDS_GENTAMICIN_DEF.betaNote).toBe('string');
+  it('PEDS_GENTAMICIN_DEF betaNote is now undefined (NICU v2 live)', () => {
+    expect(PEDS_GENTAMICIN_DEF.betaNote).toBeUndefined();
   });
 
-  it('PEDS_VANCOMYCIN_DEF has betaNote string', () => {
-    expect(PEDS_VANCOMYCIN_DEF.betaNote).toBeDefined();
-    expect(typeof PEDS_VANCOMYCIN_DEF.betaNote).toBe('string');
+  it('PEDS_VANCOMYCIN_DEF betaNote is now undefined (NICU v2 live)', () => {
+    expect(PEDS_VANCOMYCIN_DEF.betaNote).toBeUndefined();
   });
 
-  it('calc.nicu.comingSoon i18n key has correct ko text', () => {
-    const entry = __STRINGS_FOR_TEST['calc.nicu.comingSoon'];
-    expect(entry).toBeDefined();
-    expect(entry.ko).toBe('NICU v2 준비 중');
-  });
-
-  it('betaNote strings reference NICU v2 on all three defs', () => {
+  it('all three defs have no betaNote (Phase E shipped)', () => {
     [NEONATE_ACETAMINOPHEN_DEF, PEDS_GENTAMICIN_DEF, PEDS_VANCOMYCIN_DEF].forEach(
       (def) => {
-        expect(def.betaNote).toMatch(/NICU v2/);
+        expect(def.betaNote).toBeUndefined();
       },
     );
   });
