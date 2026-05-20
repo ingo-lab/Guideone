@@ -495,6 +495,26 @@ const STRINGS: Dict = {
   'guideline.recentlyChanged': { ko: '최근 개정', en: 'Recently changed' },
   /** Use manual .replace('{days}', String(days)) — t() does not interpolate. */
   'guideline.daysAgo': { ko: '{days}일 전 개정', en: 'Revised {days}d ago' },
+
+  // ---------------------------------------------------------------
+  // R195 Phase B — OPD 5-minute Quick-Card (F081)
+  // ---------------------------------------------------------------
+  'opd.title': { ko: '외래 카드', en: 'OPD Card' },
+  'opd.section.guideline': { ko: '가이드라인', en: 'Guideline' },
+  'opd.section.drugs': { ko: '관련 약물', en: 'Related drugs' },
+  'opd.section.icd10': { ko: 'ICD-10', en: 'ICD-10' },
+  'opd.section.note': { ko: '환자 메모', en: 'Patient note' },
+  'opd.section.openOfficial': { ko: '원본 가이드라인 보기', en: 'Open original' },
+  'opd.cta.openCard': { ko: '외래 카드로 보기', en: 'Open OPD card' },
+  'opd.cta.dosecalc': { ko: '용량 계산기 진입', en: 'Open dose calc' },
+  'opd.cta.copyIcd10': { ko: '복사', en: 'Copy' },
+  'opd.empty.guideline': { ko: '가이드라인 정보 준비 중', en: 'Guideline info pending' },
+  'opd.note.placeholder': { ko: '외래 관련 메모 (환자 식별 정보 제외)', en: 'OPD note (no patient identifiers)' },
+  'opd.note.save': { ko: '저장', en: 'Save' },
+  'opd.note.saved': { ko: '저장됐어요', en: 'Saved' },
+  'opd.note.phiWarning': { ko: '환자 식별 정보가 감지됐어요. 수정 후 저장해주세요.', en: 'Patient identifier detected. Please revise before saving.' },
+  'opd.drugs.referenceLabel': { ko: '참고 용량 범위', en: 'Reference dose range' },
+  'opd.icd10.copied': { ko: 'ICD-10 복사됐어요', en: 'ICD-10 copied' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {
