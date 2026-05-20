@@ -1,6 +1,7 @@
 import { BMI_DEF } from './bmi';
 import { BSA_MOSTELLER_DEF } from './bsaMosteller';
 import { DRUG_DOSE_DEFS } from './drugDose';
+import { DRUG_DOSE_EXTENDED_DEFS } from './drugDoseExtended';
 import { EGFR_CKD_EPI_DEF } from './egfrCkdEpi';
 import { EXTRA_DEFS } from './extras';
 import { EXTRA_DEFS_2 } from './extras2';
@@ -13,6 +14,7 @@ import type { CalcDef } from './types';
  * Round 14: 3 → 13. Round 25: +14 = 27. Round 34: +18 = 45 total.
  * Round 41: +18 = 63 total (NIHSS, SOFA, APACHE II, GRACE, ICH, etc.).
  * Round 105 (C2 light v1): +8 drug-dose adjust = 71 total.
+ * Round 195 Phase C: +12 extended (소아/NICU/산부인과/감염 empiric) = 83 total.
  */
 const BASE: CalcDef[] = [BSA_MOSTELLER_DEF, BMI_DEF, EGFR_CKD_EPI_DEF];
 
@@ -24,6 +26,7 @@ export const CALC_REGISTRY: Record<string, CalcDef> = Object.fromEntries(
     ...EXTRA_DEFS_3,
     ...EXTRA_DEFS_4,
     ...DRUG_DOSE_DEFS,
+    ...DRUG_DOSE_EXTENDED_DEFS,
   ].map((def) => [def.code, def]),
 );
 
@@ -65,6 +68,33 @@ export const CALC_GROUPS: CalcCategoryGroup[] = [
       'lisinopril_dose',
       'spironolactone_dose',
       'gentamicin_dose',
+      // Round 195 Phase C — 감염 매트릭스 (β8)
+      'meropenem_coverage',
+      'pip_tazo_coverage',
+      'ceftazidime_coverage',
+    ],
+  },
+  // Round 195 Phase C — 소아·신생아 (β5)
+  {
+    key: 'pediatrics_dose',
+    labelKo: '소아·신생아 용량',
+    codes: [
+      'neonate_acetaminophen',
+      'peds_amox_clav',
+      'peds_gentamicin',
+      'peds_vancomycin',
+    ],
+  },
+  // Round 195 Phase C — 산부인과 (β6)
+  {
+    key: 'obstetrics',
+    labelKo: '산부인과',
+    codes: [
+      'ob_methyldopa',
+      'ob_labetalol',
+      'ob_magnesium',
+      'ob_betamethasone',
+      'ob_nifedipine',
     ],
   },
   { key: 'anesthesia', labelKo: '마취', codes: ['asa_status', 'stop_bang'] },

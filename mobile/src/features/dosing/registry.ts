@@ -315,6 +315,653 @@ export const DOSING_REGISTRY: DrugEntry[] = [
     ],
     references: ['ACC/AHA Heart Failure Guidelines 2022', 'KDIGO AKI 2012'],
   },
+
+  // ---------------------------------------------------------------------------
+  // Round 195 Phase C — 소아 (β5), 산부인과 (β6), 감염 매트릭스 (β8)
+  // ---------------------------------------------------------------------------
+
+  // --- 소아 추가 (β5) ---
+  {
+    id: 'amoxicillin_clavulanate_peds',
+    nameKo: '아목시실린/클라불란산 (소아)',
+    nameEn: 'Amoxicillin-Clavulanate (Pediatric)',
+    drugClass: '페니실린계 + β-락타마아제 억제제',
+    indications: ['급성 중이염', '부비동염', '지역사회 획득 폐렴 (소아)', '피부연조직 감염'],
+    doses: [
+      {
+        indication: '경증-중등도 감염',
+        route: '경구',
+        doseRange: '25-45 mg/kg/일 (아목시실린 성분 기준) 분할 2-3회',
+        maxDose: '1,500 mg/일 (아목시실린 성분 참고)',
+        notes: '14:1 제형(고용량) vs 4:1 제형 구분 참고.',
+      },
+      {
+        indication: '중증 감염',
+        route: '경구',
+        doseRange: '45-90 mg/kg/일 분할 2-3회',
+        maxDose: '3,000 mg/일 (아목시실린 성분 참고)',
+      },
+    ],
+    renalAdjustment: 'eGFR < 30: 간격 연장 (q12h → q24h) 참고.',
+    warnings: [
+      '페니실린 알레르기 교차 반응 가능',
+      '아목시실린 성분 기준으로 용량 계산 — 클라불란산 비율 별도 확인 참고',
+    ],
+    references: ['AAP AOM Guidelines 2024', 'KPEDS 항생제 가이드라인 2024'],
+  },
+  {
+    id: 'azithromycin_peds',
+    nameKo: '아지트로마이신 (소아)',
+    nameEn: 'Azithromycin (Pediatric)',
+    drugClass: '마크로라이드계 항생제',
+    indications: ['지역사회 획득 폐렴 (소아)', '세균성 인두염 (페니실린 알레르기)', '중이염'],
+    doses: [
+      {
+        indication: '폐렴 (5일 코스)',
+        route: '경구',
+        doseRange: '10 mg/kg 1일차 (최대 500 mg) → 5 mg/kg 2-5일차 (최대 250 mg)',
+        notes: '비정형균 (Mycoplasma, Chlamydia) 포함 참고.',
+      },
+      {
+        indication: '인두염 (5일 코스)',
+        route: '경구',
+        doseRange: '12 mg/kg/일 × 5일 (최대 500 mg/일)',
+      },
+    ],
+    warnings: [
+      'QT 연장 주의 — QT 연장 약물 병용 시',
+      '간독성 드물게 보고',
+      '마크로라이드 내성 증가 추세 — 내성 확인 참고',
+    ],
+    references: ['IDSA CAP Guidelines 2019', 'KPEDS 항생제 가이드라인 2024'],
+  },
+  {
+    id: 'ceftriaxone_peds',
+    nameKo: '세프트리악손 (소아)',
+    nameEn: 'Ceftriaxone (Pediatric)',
+    drugClass: '3세대 세팔로스포린',
+    indications: ['중증 지역사회 획득 폐렴', '세균성 수막염', '패혈증', '중이염 (1회 요법)'],
+    doses: [
+      {
+        indication: '폐렴 / 패혈증',
+        route: '정맥/근육',
+        doseRange: '50-75 mg/kg q24h',
+        maxDose: '2,000 mg/일',
+      },
+      {
+        indication: '세균성 수막염',
+        route: '정맥',
+        doseRange: '100 mg/kg/일 분할 q12h',
+        maxDose: '4,000 mg/일',
+        notes: 'Dexamethasone 병용 여부 별도 판단 참고.',
+      },
+      {
+        indication: '중이염 (1회 요법)',
+        route: '근육',
+        doseRange: '50 mg/kg 단회',
+        maxDose: '1,000 mg',
+      },
+    ],
+    renalAdjustment: '신기능 저하 시 일반적 감량 불필요 (담즙 배설 우세). 중증 신부전 시 모니터링 참고.',
+    warnings: [
+      '칼슘 함유 수액과 혼합 금기 (신생아 기간 IV 투여 시 침전 위험)',
+      '담즙 슬러지 — 장기 사용 시',
+    ],
+    references: ['KPEDS 소아 항생제 가이드라인 2024', 'IDSA 2023'],
+  },
+  {
+    id: 'ondansetron_peds',
+    nameKo: '온단세트론 (소아)',
+    nameEn: 'Ondansetron (Pediatric)',
+    drugClass: '5-HT3 수용체 길항제 (구토 억제)',
+    indications: ['급성 위장염 구토', '항암제 유발 구역/구토', '수술 후 구역/구토'],
+    doses: [
+      {
+        indication: '급성 위장염 (경구)',
+        route: '경구',
+        doseRange: '체중 8-15 kg: 2 mg · 15-30 kg: 4 mg · >30 kg: 8 mg (각 1회)',
+        notes: '반복 시 8h 간격 참고. 탈수 경구 수액 병행 참고.',
+      },
+      {
+        indication: '항암제 유발 구역/구토',
+        route: '정맥',
+        doseRange: '0.15 mg/kg q4h × 3회 (항암 전, 4h 후, 8h 후)',
+        maxDose: '8 mg/회',
+      },
+    ],
+    warnings: [
+      'QT 연장 — 선천성 QT 연장 증후군, 저칼륨혈증 환자 주의',
+      '세로토닌 증후군 — 세로토닌 작용 약물 병용 시 드물게',
+    ],
+    references: ['AAP Acute Gastroenteritis Guidelines 2023', 'KPEDS 2024'],
+  },
+  {
+    id: 'dexamethasone_peds',
+    nameKo: '덱사메타손 (소아)',
+    nameEn: 'Dexamethasone (Pediatric)',
+    drugClass: '코르티코스테로이드',
+    indications: ['세균성 수막염', '크루프 (의사후두염)', '천식 급성 악화', '뇌부종'],
+    doses: [
+      {
+        indication: '세균성 수막염',
+        route: '정맥',
+        doseRange: '0.15 mg/kg q6h × 4일',
+        maxDose: '10 mg/회',
+        notes: '항생제 투여 10-20분 전 또는 동시 투여 참고.',
+      },
+      {
+        indication: '크루프 (중등도-중증)',
+        route: '경구/IM',
+        doseRange: '0.6 mg/kg 단회',
+        maxDose: '16 mg',
+      },
+      {
+        indication: '천식 급성 악화',
+        route: '경구',
+        doseRange: '1-2 mg/kg/일 × 3-5일',
+        maxDose: '40 mg/일',
+      },
+    ],
+    warnings: [
+      '면역 억제 — 감염 악화 위험',
+      '혈당 상승',
+      '장기 사용 시 성장 억제 (소아 주의)',
+    ],
+    references: ['KPEDS 소아 응급 가이드라인 2024', 'IDSA Bacterial Meningitis 2023'],
+  },
+  {
+    id: 'methylprednisolone_peds',
+    nameKo: '메틸프레드니솔론 (소아)',
+    nameEn: 'Methylprednisolone (Pediatric)',
+    drugClass: '전신 코르티코스테로이드',
+    indications: ['천식 중증 악화', '알레르기 반응', '류마티스 질환 (소아)', '척수 손상'],
+    doses: [
+      {
+        indication: '천식 중증 악화 (IV)',
+        route: '정맥',
+        doseRange: '1-2 mg/kg q6h (초기 처치)',
+        maxDose: '125 mg/회',
+      },
+      {
+        indication: '아나필락시스 (IV)',
+        route: '정맥',
+        doseRange: '1-2 mg/kg 단회',
+        maxDose: '125 mg',
+      },
+    ],
+    warnings: [
+      '혈당 급격 상승 (IV 투여 시)',
+      '전해질 불균형',
+      '급성 스테로이드 근병증 — 고용량 장기 사용',
+    ],
+    references: ['KPEDS 소아 알레르기 가이드라인 2024', 'NIH Asthma Guidelines 2020'],
+  },
+  {
+    id: 'fluticasone_peds',
+    nameKo: '플루티카손 흡입 (소아)',
+    nameEn: 'Fluticasone Inhaled (Pediatric)',
+    drugClass: '흡입 코르티코스테로이드 (ICS)',
+    indications: ['소아 지속성 천식 (유지)', '알레르기 비염'],
+    doses: [
+      {
+        indication: '경증 지속성 천식 (MDI)',
+        route: '흡입',
+        doseRange: '88-176 mcg/일 (2회 분할)',
+        notes: '나이·중증도에 따라 용량 범위 상이. 스페이서 사용 필수 참고.',
+      },
+      {
+        indication: '중등도-중증 지속성 천식',
+        route: '흡입',
+        doseRange: '176-440 mcg/일 (2회 분할)',
+        maxDose: '440 mcg/일 (소아 참고)',
+      },
+    ],
+    warnings: [
+      '구인두 칸디다증 — 흡입 후 양치 참고',
+      '성장 속도 경미 감소 (고용량 장기 사용) — 모니터링 참고',
+      '부신 억제 — 고용량 장기 사용',
+    ],
+    references: ['GINA Guidelines 2024', 'KPEDS 소아 천식 가이드라인 2024'],
+  },
+  {
+    id: 'levothyroxine_peds',
+    nameKo: '레보티록신 (소아)',
+    nameEn: 'Levothyroxine (Pediatric)',
+    drugClass: '갑상선 호르몬제',
+    indications: ['소아 갑상선 기능 저하증', '선천성 갑상선 기능 저하증'],
+    doses: [
+      {
+        indication: '선천성 갑상선 기능 저하증 (신생아)',
+        route: '경구',
+        doseRange: '10-15 μg/kg/일 (초기 치료)',
+        notes: 'TSH 목표 0.5-2.0 mIU/L (치료 초기 1-2년). 조기 시작 참고.',
+      },
+      {
+        indication: '소아 갑상선 기능 저하증 (나이별)',
+        route: '경구',
+        doseRange: '1-12개월: 5-6 μg/kg/일 · 1-5세: 4-5 μg/kg/일 · 6-12세: 3-4 μg/kg/일',
+      },
+    ],
+    warnings: [
+      '용량 과다 시 심계항진·성장 가속·행동 변화',
+      '철분·칼슘 제제와 동시 복용 흡수 저해 — 최소 4h 간격 참고',
+    ],
+    references: ['대한갑상선학회 소아 갑상선 가이드라인 2024', 'AAP Congenital Hypothyroidism 2006'],
+  },
+  {
+    id: 'montelukast_peds',
+    nameKo: '몬테루카스트 (소아)',
+    nameEn: 'Montelukast (Pediatric)',
+    drugClass: '루코트리엔 수용체 길항제',
+    indications: ['소아 천식 (유지)', '알레르기 비염 (소아)', '운동 유발 기관지 수축'],
+    doses: [
+      {
+        indication: '천식/알레르기 비염',
+        route: '경구',
+        doseRange: '6-23개월: 4 mg/일 (과립) · 2-5세: 4 mg/일 · 6-14세: 5 mg/일',
+        notes: '취침 전 복용 참고. ICS 보조제로 사용 참고.',
+      },
+    ],
+    warnings: [
+      'FDA 블랙박스 경고: 신경정신계 부작용 (악몽·자살 사고·행동 변화) — 모니터링 참고',
+    ],
+    references: ['FDA Montelukast Boxed Warning 2020', 'GINA Guidelines 2024'],
+  },
+  {
+    id: 'salbutamol_peds',
+    nameKo: '살부타몰 (소아 급성 천식)',
+    nameEn: 'Salbutamol (Pediatric Acute Asthma)',
+    drugClass: '단기 β2 작용제 (SABA)',
+    indications: ['소아 급성 천식 발작', '기관지 수축'],
+    doses: [
+      {
+        indication: '급성 발작 (MDI + 스페이서)',
+        route: '흡입',
+        doseRange: '<20 kg: 200-400 mcg q20min × 3회',
+        maxDose: '600-800 mcg/1시간 참고',
+      },
+      {
+        indication: '중증 발작 (네뷸라이저)',
+        route: '흡입',
+        doseRange: '2.5-5 mg q20-30min (<20 kg: 2.5 mg · ≥20 kg: 5 mg)',
+      },
+    ],
+    warnings: [
+      '빈맥·저칼륨혈증 (고용량/반복 사용)',
+      '스페이서 사용 효율 향상 참고',
+    ],
+    references: ['GINA Pediatric Asthma Guidelines 2024', 'KPEDS 소아 천식 가이드라인 2024'],
+  },
+  {
+    id: 'ranitidine_alt_ppi_peds',
+    nameKo: 'PPI (소아 GERD)',
+    nameEn: 'Proton Pump Inhibitor (Pediatric GERD)',
+    drugClass: '양성자 펌프 억제제 (PPI)',
+    indications: ['소아 위식도역류질환 (GERD)', '소화성 궤양', 'H. pylori 제균 (소아)'],
+    doses: [
+      {
+        indication: 'GERD (오메프라졸 기준)',
+        route: '경구',
+        doseRange: '<20 kg: 10 mg/일 · ≥20 kg: 20 mg/일',
+        notes: '식전 30분 복용. 1 mg/kg/일 참고.',
+      },
+    ],
+    warnings: [
+      '장기 사용 시 마그네슘·칼슘 흡수 저해',
+      'C. difficile 감염 위험 경미 증가',
+    ],
+    references: ['NASPGHAN GERD Guidelines 2022', 'KPEDS 2024'],
+  },
+
+  // --- 산부인과 추가 (β6) ---
+  {
+    id: 'methyldopa_ob',
+    nameKo: '메틸도파 (임신 고혈압)',
+    nameEn: 'Methyldopa (Obstetric Hypertension)',
+    drugClass: '중추성 α2 작용제',
+    indications: ['임신 중 만성 고혈압', '전자간증 혈압 조절'],
+    doses: [
+      {
+        indication: '임신 중 만성 고혈압',
+        route: '경구',
+        doseRange: '250 mg BID-TID (시작) → 250-500 mg TID-QID (유지)',
+        maxDose: '3,000 mg/일',
+        notes: '1차 선택 약물. 태반 통과 — 장기 안전성 데이터 많음 참고.',
+      },
+    ],
+    hepaticAdjustment: '심한 간기능 저하: 사용 주의 참고.',
+    warnings: [
+      '기립성 저혈압',
+      '졸음·피로 (투여 초기)',
+      '용혈성 빈혈 (드물게, 장기 사용 시)',
+    ],
+    references: ['ACOG Practice Bulletin 203 2020', '대한산부인과학회 임신 고혈압 지침 2024'],
+  },
+  {
+    id: 'labetalol_ob',
+    nameKo: '라베탈롤 (임신 급성 중증 고혈압)',
+    nameEn: 'Labetalol IV (Acute Severe HTN in Pregnancy)',
+    drugClass: 'α/β 차단제',
+    indications: ['임신 중 급성 중증 고혈압 (SBP ≥160 or DBP ≥110)', '전자간증·자간증'],
+    doses: [
+      {
+        indication: '급성 중증 고혈압 (IV)',
+        route: '정맥',
+        doseRange: '20 mg → 40 mg (10분 후) → 80 mg (10분 후) IV',
+        maxDose: '300 mg 누적 참고',
+        notes: '목표 SBP 140-159 / DBP 90-109 mmHg 범위 참고.',
+      },
+    ],
+    warnings: [
+      '천식 환자 사용 주의 (β차단 효과)',
+      '신생아 서맥·저혈당 — 분만 전 사용 시 모니터링 참고',
+    ],
+    references: ['ACOG Committee Opinion 767 2022', 'SMFM Consult Series 38 2022'],
+  },
+  {
+    id: 'nifedipine_ob',
+    nameKo: '니페디핀 (임신 고혈압/조기진통)',
+    nameEn: 'Nifedipine (Obstetric)',
+    drugClass: '칼슘채널차단제 (DHP)',
+    indications: ['임신 중 급성 중증 고혈압', '조기진통 억제'],
+    doses: [
+      {
+        indication: '급성 중증 고혈압 (즉시방출)',
+        route: '경구',
+        doseRange: '10-20 mg q20-30min × 3회 참고',
+        notes: '혀 밑 투여 금지 (급격한 혈압 강하 위험) — 반드시 경구 삼킴 참고.',
+      },
+      {
+        indication: '조기진통 억제',
+        route: '경구',
+        doseRange: 'loading 30 mg PO → 10-20 mg q4-6h 유지',
+      },
+      {
+        indication: '만성 고혈압 (서방형)',
+        route: '경구',
+        doseRange: '30-60 mg/일',
+      },
+    ],
+    warnings: [
+      '황산마그네슘 병용 시 저혈압 및 신경근 차단 가능',
+      '혈압 급격 강하 주의 (즉시방출형)',
+    ],
+    references: ['ACOG Committee Opinion 767 2022', 'Cochrane Tocolytics Review 2023'],
+  },
+  {
+    id: 'magnesium_sulfate_ob',
+    nameKo: '황산마그네슘 (전자간증/자간증)',
+    nameEn: 'Magnesium Sulfate (Pre-eclampsia / Eclampsia)',
+    drugClass: 'MgSO4 — 자간 예방 + 태아 신경 보호',
+    indications: ['전자간증 자간 예방', '자간증 경련 조절', '태아 신경 보호 (<32주)', '조기진통 억제 (단기)'],
+    doses: [
+      {
+        indication: '자간 예방/치료 (IV)',
+        route: '정맥',
+        doseRange: '부하 4-6 g IV × 15-20분 → 유지 1-2 g/h 지속 주입',
+        notes: '심건반사·호흡·소변량 모니터링 필수. 길항제 칼슘 gluconate 1g IV 비치 참고.',
+      },
+      {
+        indication: '태아 신경 보호 (<32주)',
+        route: '정맥',
+        doseRange: '부하 4 g IV × 20-30분 → 1 g/h × 12h 참고',
+      },
+    ],
+    warnings: [
+      '독성 징후: 심건반사 소실 (혈중 7-10 mEq/L) → 호흡 억제 (>10 mEq/L) 참고',
+      '신기능 저하 시 축적 위험 — 소변량 모니터링 참고',
+    ],
+    references: ['ACOG Practice Bulletin 222 2021', 'Magpie Trial Collaborative 2002'],
+  },
+  {
+    id: 'oxytocin_ob',
+    nameKo: '옥시토신',
+    nameEn: 'Oxytocin',
+    drugClass: '자궁 수축제',
+    indications: ['분만 유도/촉진', '산후 출혈 예방·치료'],
+    doses: [
+      {
+        indication: '분만 유도/촉진',
+        route: '정맥',
+        doseRange: '0.5-2 mU/min (시작) → 1-2 mU/min씩 증량 (30-60분마다)',
+        maxDose: '20-40 mU/min 이하 참고',
+        notes: '전자 태아 모니터링 하 투여 참고.',
+      },
+      {
+        indication: '산후 출혈 예방',
+        route: '정맥/근육',
+        doseRange: '10-20 IU IV (서서히) 또는 10 IU IM',
+        notes: '태반 만출 후 즉시 투여 참고.',
+      },
+    ],
+    warnings: [
+      '과자극 (Tachysystole) — 태아 심박수 이상 시 주입 중단 참고',
+      '저나트륨혈증 — 다량 수액 병용 시',
+    ],
+    references: ['ACOG Practice Bulletin 107 2009 (reaffirmed 2022)', '대한산부인과학회 분만 지침 2024'],
+  },
+  {
+    id: 'heparin_lmwh_ob',
+    nameKo: '헤파린/LMWH (임신 중 항응고)',
+    nameEn: 'Heparin / LMWH (Obstetric Anticoagulation)',
+    drugClass: '항응고제 (임신 안전)',
+    indications: ['임신 중 VTE 치료', 'VTE 예방 (고위험)', '인공판막 항응고', 'APS (항인지질항체증후군)'],
+    doses: [
+      {
+        indication: 'VTE 치료 (에녹사파린)',
+        route: '피하주사',
+        doseRange: '1 mg/kg q12h (실제 체중 기준)',
+        notes: '임신 중 용량 증가 필요 가능 — 항 Xa 모니터링 참고 (목표 0.6-1.0 IU/mL).',
+      },
+      {
+        indication: 'VTE 예방',
+        route: '피하주사',
+        doseRange: '40 mg q24h (에녹사파린) 또는 체중 기반 조정',
+      },
+    ],
+    warnings: [
+      '와파린 — 임신 1기·분만 전 태아 독성으로 사용 금기',
+      'LMWH는 태반 통과 없음 — 임신 중 선호 참고',
+      '경막외마취 전 중단 시점 — 마취과 협의 참고',
+    ],
+    references: ['ACOG Practice Bulletin 197 2018', 'ASH VTE Guidelines 2021'],
+  },
+  {
+    id: 'folic_acid_ob',
+    nameKo: '엽산 (임신 전·중)',
+    nameEn: 'Folic Acid (Periconceptional)',
+    drugClass: '비타민 B9',
+    indications: ['신경관 결손 예방', '임신 중 엽산 보충'],
+    doses: [
+      {
+        indication: '일반 임신 예방',
+        route: '경구',
+        doseRange: '0.4-0.8 mg/일 (임신 전 최소 1개월 ~ 임신 12주)',
+      },
+      {
+        indication: '고위험 (이전 신경관 결손 분만)',
+        route: '경구',
+        doseRange: '4 mg/일 (임신 전 최소 1개월 ~ 12주)',
+      },
+    ],
+    warnings: [
+      '비타민 B12 결핍 가리기 가능 — 대용량 복용 시',
+    ],
+    references: ['ACOG Committee Opinion 804 2020', '대한산부인과학회 산전 진찰 지침 2024'],
+  },
+  {
+    id: 'iron_supplement_ob',
+    nameKo: '철분제 (임신 중)',
+    nameEn: 'Iron Supplementation (Pregnancy)',
+    drugClass: '철분제 (oral)',
+    indications: ['임신 중 철결핍성 빈혈', '임신 중 철분 보충'],
+    doses: [
+      {
+        indication: '예방적 보충',
+        route: '경구',
+        doseRange: '27-30 mg/일 (원소 철 기준)',
+        notes: '공복 복용 시 흡수 우수. 오렌지주스 병용 참고.',
+      },
+      {
+        indication: '철결핍성 빈혈 치료',
+        route: '경구',
+        doseRange: '120-200 mg/일 (원소 철 기준) 분할 복용',
+        notes: 'ferrous sulfate 325 mg = 원소 철 65 mg 참고.',
+      },
+    ],
+    warnings: [
+      '변비·오심·위장 장애 흔함',
+      '제산제·칼슘제·차/커피와 동시 복용 흡수 저해',
+    ],
+    references: ['WHO Iron Supplementation in Pregnancy 2020', '대한산부인과학회 2024'],
+  },
+  {
+    id: 'betamethasone_ob',
+    nameKo: '베타메타손 (태아 폐성숙)',
+    nameEn: 'Betamethasone (Antenatal Corticosteroid)',
+    drugClass: '장기작용 코르티코스테로이드',
+    indications: ['태아 폐성숙 (24-34주 조기분만 위험)', '신생아 호흡곤란증후군 예방'],
+    doses: [
+      {
+        indication: '태아 폐성숙',
+        route: '근육',
+        doseRange: '12 mg IM × 2회 (24h 간격)',
+        notes: '분만 예상 1주 이내 투여 시 효과 최대. 34주 미만 권장.',
+      },
+    ],
+    warnings: [
+      '산모 혈당 상승 — 임신성 당뇨 환자 주의',
+      '반복 코스 — 태아 성장·신경 발달에 영향 가능 (단일 코스 선호) 참고',
+    ],
+    references: ['ACOG Practice Bulletin 171 2020', 'Crowley P. Cochrane 2006'],
+  },
+
+  // --- 감염 매트릭스 추가 (β8) ---
+  {
+    id: 'aztreonam',
+    nameKo: '아즈트레오남',
+    nameEn: 'Aztreonam',
+    drugClass: '모노박탐계 항생제',
+    indications: ['중증 그람음성균 감염 (페니실린 알레르기 대안)', '녹농균 감염'],
+    doses: [
+      {
+        indication: '중증 감염',
+        route: '정맥',
+        doseRange: '1-2 g q8h',
+        notes: '그람음성균 단독 (그람양성·혐기성 무효). 페니실린 알레르기 대안.',
+      },
+      {
+        indication: '중등도 감염 (UTI 등)',
+        route: '정맥/근육',
+        doseRange: '1 g q8-12h',
+      },
+    ],
+    renalAdjustment: 'eGFR 10-30: 50% 감량 또는 간격 연장 참고. eGFR < 10: 부하 500mg → 25% 유지.',
+    warnings: [
+      '그람양성균·혐기성균 무효 — 추가 항생제 병용 고려 참고',
+      '페니실린 교차 알레르기 매우 드물게 보고',
+    ],
+    references: ['KAID 2024', 'Sanford Guide 2024'],
+  },
+  {
+    id: 'meropenem',
+    nameKo: '메로페넴',
+    nameEn: 'Meropenem',
+    drugClass: '카르바페넴계 항생제',
+    indications: ['중증 그람음성 감염', 'ESBL 생성균 감염', '발열성 호중구감소증', '세균성 수막염'],
+    doses: [
+      {
+        indication: '중등도-중증 감염',
+        route: '정맥',
+        doseRange: '500 mg-1 g q8h',
+      },
+      {
+        indication: '중증 감염/뇌막염',
+        route: '정맥',
+        doseRange: '2 g q8h (연장 주입 3h 고려)',
+        notes: 'AUC 최적화 위해 연장 주입 참고.',
+      },
+    ],
+    renalAdjustment: 'eGFR 26-50: q12h 참고. eGFR 10-25: 50% 감량 q12h. eGFR < 10: 50% 감량 q24h.',
+    warnings: [
+      'CRE (카르바페넴 내성 장내세균) 증가 추세 — 내성 감시 참고',
+      '경련 역치 저하 (imipenem보다 낮음)',
+    ],
+    references: ['KAID 2024', 'IDSA HAP/VAP Guidelines 2023'],
+  },
+  {
+    id: 'ertapenem',
+    nameKo: '에르타페넴',
+    nameEn: 'Ertapenem',
+    drugClass: '카르바페넴계 항생제 (장기작용)',
+    indications: ['복잡성 복강 내 감염', '복잡성 요로감염', 'ESBL 생성균 감염', '지역사회 획득 폐렴 (중등도-중증)'],
+    doses: [
+      {
+        indication: '복잡성 감염',
+        route: '정맥/근육',
+        doseRange: '1 g q24h',
+        notes: 'P.aeruginosa·Acinetobacter 무효 — 병원 획득 감염에는 사용 주의.',
+      },
+    ],
+    renalAdjustment: 'eGFR < 30: 500 mg q24h 참고.',
+    warnings: [
+      'Pseudomonas·Acinetobacter 활성 없음',
+      'P.aeruginosa 위험 병원 획득 감염에 단독 사용 부적합',
+    ],
+    references: ['KAID 2024', 'Sanford Guide 2024'],
+  },
+  {
+    id: 'ceftazidime',
+    nameKo: '세프타지딤',
+    nameEn: 'Ceftazidime',
+    drugClass: '3세대 세팔로스포린 (항녹농균)',
+    indications: ['P.aeruginosa 감염', '발열성 호중구감소증', '중증 요로감염', '뇌막염 (그람음성)'],
+    doses: [
+      {
+        indication: '중등도-중증 감염',
+        route: '정맥',
+        doseRange: '1-2 g q8h',
+      },
+      {
+        indication: '뇌막염',
+        route: '정맥',
+        doseRange: '2 g q8h',
+      },
+    ],
+    renalAdjustment: 'eGFR 31-50: 1 g q12h. eGFR 16-30: 1 g q24h. eGFR < 16: 500 mg q24-48h.',
+    warnings: [
+      '그람양성 활성 약함 — 병용 필요 여부 판단 참고',
+      '혐기성균 무효',
+      'ESBL 생성 장내세균 무효',
+    ],
+    references: ['KAID 2024', 'Sanford Guide 2024'],
+  },
+  {
+    id: 'piperacillin_tazobactam',
+    nameKo: '피페라실린-타조박탐',
+    nameEn: 'Piperacillin-Tazobactam',
+    drugClass: '광범위 β-락탐/β-락타마아제 억제제',
+    indications: ['병원 획득 폐렴', '복잡성 복강 내 감염', '중증 요로감염', '발열성 호중구감소증', 'P.aeruginosa 포함 그람음성 감염'],
+    doses: [
+      {
+        indication: '중등도 감염',
+        route: '정맥',
+        doseRange: '3.375 g q6h IV',
+      },
+      {
+        indication: '중증 감염 / HAP / VAP',
+        route: '정맥',
+        doseRange: '4.5 g q6h IV (연장 주입 4h 고려)',
+        notes: 'P.aeruginosa 고위험 시 연장 주입 참고.',
+      },
+    ],
+    renalAdjustment: 'eGFR 20-40: 2.25 g q8h. eGFR < 20: 2.25 g q12h. CRRT: 2.25-3.375 g q8h.',
+    warnings: [
+      'Vancomycin 병용 시 AKI 위험 증가 연구 결과 참고 (MERINO trial)',
+      '저칼륨혈증·저나트륨혈증 (나트륨 함량 높음)',
+    ],
+    references: ['KAID 2024', 'IDSA HAP/VAP 2023', 'MERINO Trial 2018'],
+  },
 ];
 
 /** Look up a drug by ID */

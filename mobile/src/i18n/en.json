@@ -171,6 +171,33 @@
     "insurance_footer": "This is reference data drawn from HIRA notices and society guidelines. Final billing must be verified with hospital admin or HIRA.",
     "score_footer": "Educational and reference use only — clinical judgment remains with the clinician."
   },
+  "calc": {
+    "input": {
+      "neonate": {
+        "ga": "GA (weeks)",
+        "postnatal": "Postnatal days"
+      },
+      "pediatric": {
+        "age": "Pediatric age"
+      },
+      "pregnancy": {
+        "week": "Gestational week"
+      }
+    },
+    "section": {
+      "coverage": "Empiric coverage ref"
+    }
+  },
+  "drug": {
+    "adultDoseRef": "Adult ref dose",
+    "pediatricDoseRef": "Pediatric ref dose",
+    "neonateDoseRef": "Neonate ref dose",
+    "renalAdjustRef": "Renal adj ref",
+    "hepaticAdjustRef": "Hepatic adj ref",
+    "pregnancyTier": "Pregnancy tier",
+    "lactationNotes": "Lactation notes",
+    "empiricCoverage": "Empiric coverage"
+  },
   "errors": {
     "card_not_found": "Card not found",
     "insurance_not_found": "Insurance card not found",

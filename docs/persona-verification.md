@@ -1593,3 +1593,53 @@ R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Res
 - **Common friction**: 토스트 가시성 (화면 상단 주시 패턴), 풀스크린 기본값 변경 시 toggle 비용, EMR 모바일→PC 클립보드 미연동.
 - **Common risk**: 잘못된 ICD 코드 급여 청구, 클립보드 덮어쓰기 타이밍.
 
+---
+
+## Feature: R195 Phase C — Extended Dose Calc + Drug Registry (소아/NICU/산부인과/감염)
+
+> 신생아 GA·생후일수, 소아 나이·체중, 임신주수 입력 추가. DOSING_REGISTRY β5(소아 11) + β6(산부인과 9) + β8(감염 5) = 25개 DrugEntry. CalcDef 12개 추가 (소아·신생아 4, 산부인과 5, empiric 항생제 3). F250: 모든 dose 표시 "참고 범위" 프레이밍.
+
+### `peds-r2-001` — 소아과 R2 (이ㅇㅇ, 병동 전담)
+
+- **(a) When**: 새벽 2시 체중 12 kg, 24개월 아이 급성 중이염 amoxicillin-clavulanate 용량 결정 시. 제형이 14:1 / 4:1 두 가지 있어서 항상 헷갈려요.
+- **(b) Replaces**: NeoFax 책 뒤지기 + UpToDate pediatric dosing table 검색 + 약사 호출 3단계를 앱 1탭으로.
+- **(c) Friction**: "경증-중등도"와 "중증" 분기가 체중 기반 계산 결과만 주고 제형 비율(14:1 vs 4:1) 안내를 안 해서 결국 추가 확인 필요. GA 입력칸이 소아 환자에도 뜨면 혼란.
+- **(d) Risk**: 아목시실린 성분 기준 계산을 클라불란산 포함 총량으로 오해하면 실제 처방 시 과용량 우려. 필드 레이블 명확화 필요.
+
+### `nicu-r1-001` — 신생아과 R1 (박ㅇㅇ, NICU 첫 달)
+
+- **(a) When**: 극소 미숙아 GA 27주 체중 0.8 kg 젠타마이신 초기 용량 계산 시. NeoFax 를 매번 펼쳐야 했는데 모바일로 접근.
+- **(b) Replaces**: NeoFax 2024 (물리책, 병동 1권) + 선임 R2 문자 + 계산기 3단계 조합.
+- **(c) Friction**: GA 23-44주 범위 입력인데 최대값이 44주여서 교정 연령 계산이 필요한 late preterm 입력 시 혼동. 생후 일수 입력이 숫자 키보드가 아닌 텍스트 키보드로 뜨면 느려요.
+- **(d) Risk**: TDM 참고 문구("TDM 모니터링 참고")만 있고 목표 trough/peak 범위를 제공하지 않아서 NICU R1 이 "이 앱 믿어도 되나" 판단이 흐려짐. 신뢰성 저하 위험.
+
+### `obgyn-r3-001` — 산부인과 R3 (김ㅇㅇ, 고위험 산모 병동)
+
+- **(a) When**: PE 환자 SBP 172 mmHg, 임신 31주 — labetalol IV 프로토콜 확인. ACOG 2022 emergent BP management 순서가 기억 안 날 때.
+- **(b) Replaces**: ACOG Committee Opinion 767 PDF 스크롤 + 병원 order set 확인 2단계.
+- **(c) Friction**: "20 → 40 → 80 mg 순차" 프로토콜이 한 화면에 표시되는 건 좋은데, 투여 간격(q10min) 정보가 결과 formatted 문자열에 있어야 하는데 없어서 unit 필드를 다시 봐야 함.
+- **(d) Risk**: magnesium def 에서 eclampsia/neuroprotection/tocolysis 구분 없이 진입하면 기본값(eclampsia)으로 계산되는데, tocolysis 용량이 다르니 indication 선택을 실수하면 잘못된 참고값 확인 위험.
+
+### `id-r2-001` — 감염내과 R2 (최ㅇㅇ, consult 서비스)
+
+- **(a) When**: HAP/VAP 환자 eGFR 18 — pip-tazo 용량 조정 참고 시. 신기능에 따른 경험적 항생제 범위를 빠르게 확인.
+- **(b) Replaces**: Sanford Guide 앱 유료 구독($44.99/년) + 병원 약물 DUR 시스템 조회 2단계.
+- **(c) Friction**: eGFR 입력값이 CKD-EPI 기반인지 CrCl 기반인지 라벨이 없어서 어떤 값을 넣어야 하는지 모호. 감염내과 실무에서는 CrCl 이 더 직접 사용됨.
+- **(d) Risk**: P.aeruginosa 커버리지 태그가 "일부(pip-tazo)"로 표시되는데, 이걸 완전한 커버리지로 오인하면 MRSA 추가 필요 여부를 간과할 수 있음.
+
+### `fm-r1-preg-001` — 가정의학과 R1 (이ㅇㅇ, 임산부 외래)
+
+- **(a) When**: 임신 24주 만성 고혈압 산모 methyldopa 시작 용량 확인 시. 가정의학과에서 산부인과 전과 전까지 단기 관리 필요.
+- **(b) Replaces**: ACOG Practice Bulletin 203 검색 + 내과 attending 에게 "산부인과 약 물어봐도 되나요" 카톡 3단계.
+- **(c) Friction**: "시작"/"유지" 단계 구분은 좋은데, 가정의학과 R1 에게 임신 주수별 혈압 목표(140-160 SBP)가 첫 화면에 안 보여서 결과의 맥락을 이해하는 데 추가 스크롤 필요.
+- **(d) Risk**: methyldopa 최대 3g/일 제한을 참고용 upper limit 으로만 표시하는데, R1 이 이걸 넘어도 되는 값으로 오인할 수 있어요. max dose bold 처리 필요.
+
+### Coverage summary (R195 Phase C batch)
+- **카테고리 커버**: 5/8 (소아과 R2 · NICU R1 · 산부인과 R3 · 감염내과 R2 · 가정의학과 R1)
+- **β5 해소**: 소아/신생아 GA·postnatal·체중 기반 dose calc 12개 + DrugEntry 25개 추가
+- **β6 해소**: 산부인과 gestational week 입력 + OB 5개 CalcDef (methyldopa/labetalol/magnesium/betamethasone/nifedipine)
+- **β8 해소**: 감염 empiric coverage 3개 (meropenem/pip-tazo/ceftazidime) + eGFR 신기능 tier
+- **`_persona_verified`: true, `_persona_count`: 5, `_persona_categories`: ["소아과 R2", "NICU R1", "산부인과 R3", "감염내과 R2", "가정의학과 R1"]**
+- **Common friction**: GA 입력 소아/성인 혼용 혼란, eGFR vs CrCl 라벨 미구분, TDM 목표 범위 미제공.
+- **Common risk**: 제형 비율 오해(소아 amox-clav), indication 기본값으로 잘못된 용량 참조(magnesium), MRSA 커버리지 오인(pip-tazo).
+
