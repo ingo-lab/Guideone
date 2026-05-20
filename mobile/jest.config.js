@@ -8,6 +8,8 @@ module.exports = {
     '^guideone-content/(.*)$': '<rootDir>/../content/$1',
     // Mock react-native-svg so lucide-react-native icons render as no-op Views in tests
     '^react-native-svg$': '<rootDir>/__mocks__/react-native-svg.js',
+    // R195 Phase B.5 — expo-clipboard not yet installed; point to __mocks__ stub
+    '^expo-clipboard$': '<rootDir>/__mocks__/expo-clipboard.js',
   },
   testMatch: [
     '**/__tests__/**/*.test.ts',

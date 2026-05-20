@@ -32,6 +32,7 @@
  * Called by: mobile/app/opd/[id].tsx
  */
 
+import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
 import * as Linking from 'expo-linking';
 import {
@@ -62,6 +63,7 @@ import { t } from '@/i18n/strings';
 import { brand, fg, bg, semantic } from '@/theme/tokens';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { RecentlyChangedBadge } from '@/ui/atoms/RecentlyChangedBadge';
+import { useToast } from '@/ui/atoms/Toast';
 import { PersonalLibraryLinkRow } from '@/ui/molecules/PersonalLibraryLinkRow';
 
 // ---------------------------------------------------------------------------
@@ -87,6 +89,12 @@ export interface OpdQuickCardProps {
   guidelineId: string;
   /** Optional pre-populated note (e.g. from navigation params). */
   prefilledNote?: string;
+  /**
+   * R195 Phase B.5 — fullscreen presentation mode.
+   * When true the base body font size is bumped from 16 → 18sp for readability
+   * (노년 60대+ 교수 페르소나 preference).
+   */
+  fullscreen?: boolean;
 }
 
 // ---------------------------------------------------------------------------
@@ -140,8 +148,11 @@ function SectionHeader({
 // Main organism
 // ---------------------------------------------------------------------------
 
-export function OpdQuickCard({ guidelineId, prefilledNote }: OpdQuickCardProps) {
+export function OpdQuickCard({ guidelineId, prefilledNote, fullscreen = false }: OpdQuickCardProps) {
   const lang = useSettingsStore((s) => s.lang);
+  const toast = useToast();
+  // fullscreen mode bumps body text 16 → 18sp (β9 노년 교수 페르소나 readability)
+  const bodyFontSize = fullscreen ? 18 : 16;
   const guidelinesQ = useGuidelinesIndex();
 
   const storedNote = useOpdNotesStore((s) => s.get(guidelineId));
@@ -190,18 +201,15 @@ export function OpdQuickCard({ guidelineId, prefilledNote }: OpdQuickCardProps) 
     if (!entry?.icd10_codes?.length) return;
     const text = entry.icd10_codes.join(', ');
     try {
-      // Use Share as clipboard fallback — expo-clipboard not yet in package.json.
-      // We attempt dynamic clipboard via react-native Share API (which copies on iOS)
-      // and on Android surfaces the share sheet with the code string.
-      const { Share } = await import('react-native');
-      await Share.share({ message: text });
+      await Clipboard.setStringAsync(text);
       await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+      toast.show(t(lang, 'opd.copied.icd10'));
       setIcd10Copied(true);
       setTimeout(() => setIcd10Copied(false), 2000);
     } catch {
-      // Share may be dismissed (cancellation) or unavailable in test env — ignore
+      // Clipboard may be unavailable in certain test / web environments — ignore
     }
-  }, [entry?.icd10_codes]);
+  }, [entry?.icd10_codes, lang, toast]);
 
   // ── Note save ────────────────────────────────────────────────────────────
 
@@ -306,10 +314,10 @@ export function OpdQuickCard({ guidelineId, prefilledNote }: OpdQuickCardProps) 
         <View style={{ padding: 16, gap: 6 }}>
           <Text
             style={{
-              fontSize: 15,
+              fontSize: fullscreen ? 17 : 15,
               fontWeight: '700',
               color: TEXT_PRI,
-              lineHeight: 22,
+              lineHeight: fullscreen ? 26 : 22,
             }}
             numberOfLines={3}
             accessibilityRole="header"
@@ -542,10 +550,10 @@ export function OpdQuickCard({ guidelineId, prefilledNote }: OpdQuickCardProps) 
               borderColor: phiWarning ? semantic.danger : BORDER,
               borderRadius: 10,
               padding: 12,
-              fontSize: 14,
+              fontSize: fullscreen ? 16 : 14,
               color: TEXT_PRI,
               backgroundColor: phiWarning ? '#FEF2F2' : bg.secondary,
-              lineHeight: 20,
+              lineHeight: fullscreen ? 24 : 20,
               textAlignVertical: 'top',
             }}
             accessibilityLabel={t(lang, 'opd.section.note')}

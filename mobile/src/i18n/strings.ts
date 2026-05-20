@@ -515,6 +515,12 @@ const STRINGS: Dict = {
   'opd.note.phiWarning': { ko: '환자 식별 정보가 감지됐어요. 수정 후 저장해주세요.', en: 'Patient identifier detected. Please revise before saving.' },
   'opd.drugs.referenceLabel': { ko: '참고 용량 범위', en: 'Reference dose range' },
   'opd.icd10.copied': { ko: 'ICD-10 복사됐어요', en: 'ICD-10 copied' },
+  // R195 Phase B.5 — clipboard + fullscreen mode
+  'opd.copied.icd10': { ko: 'ICD-10 코드 복사됨', en: 'ICD-10 code copied' },
+  'opd.mode.sheet': { ko: '카드 (시트)', en: 'Card (sheet)' },
+  'opd.mode.fullscreen': { ko: '풀스크린', en: 'Fullscreen' },
+  'settings.opdMode.label': { ko: '외래 카드 표시 방식', en: 'OPD card display' },
+  'settings.opdMode.hint': { ko: '시트 = 작게 / 풀스크린 = 크게 (가독성 우선)', en: 'Sheet = compact / Fullscreen = larger (readability)' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {

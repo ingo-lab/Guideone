@@ -17,6 +17,7 @@ import {
   HelpCircle,
   KeyRound,
   LayoutGrid,
+  LayoutList,
   Library,
   Lock,
   LogIn,
@@ -186,6 +187,8 @@ export default function ProfileScreen() {
   const emrVisionEnabled = useSettingsStore((s) => s.emrVisionEnabled);
   const setEmrVisionEnabled = useSettingsStore((s) => s.setEmrVisionEnabled);
   const aiSummaryEnabled = useSettingsStore((s) => s.aiSummaryEnabled);
+  const opdCardMode = useSettingsStore((s) => s.opdCardMode);
+  const setOpdCardMode = useSettingsStore((s) => s.setOpdCardMode);
 
   // Round 33+: real counts (was hard-coded "25개"/"0개")
   const guidelinesQ = useGuidelinesIndex();
@@ -472,12 +475,22 @@ export default function ProfileScreen() {
                     icon={Type}
                     label={t(lang, 'profile.fontScale')}
                     value={`${fontScale.toFixed(1)}x`}
-                    isLast
                     onPress={() => router.push('/profile/font-scale')}
+                  />
+                  {/* R195 Phase B.5 — OPD card display mode preference */}
+                  <SettingRow
+                    icon={LayoutList}
+                    label={t(lang, 'settings.opdMode.label')}
+                    value={opdCardMode === 'fullscreen' ? t(lang, 'opd.mode.fullscreen') : t(lang, 'opd.mode.sheet')}
+                    isLast
+                    chevron={false}
+                    onPress={() =>
+                      setOpdCardMode(opdCardMode === 'sheet' ? 'fullscreen' : 'sheet')
+                    }
                   />
                 </View>
                 <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 px-1">
-                  {t(lang, 'profile.appSettingsHint')}
+                  {t(lang, 'settings.opdMode.hint')}
                 </Text>
               </View>
             </View>

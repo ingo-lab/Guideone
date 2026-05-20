@@ -1,7 +1,7 @@
 /**
- * OpdQuickCard organism tests — R195 Phase B
+ * OpdQuickCard organism tests — R195 Phase B / B.5
  *
- * Tests (17 total):
+ * Tests (27 total):
  *   Rendering
  *     1. loading state shows spinner
  *     2. empty state (guideline not found) shows placeholder
@@ -20,12 +20,20 @@
  *    13. clean note upserts to store on save
  *    14. prefilledNote pre-populates the text input
  *
- *   ICD-10 copy
+ *   ICD-10 copy (Phase B.5)
  *    15. copy button has accessibilityLabel containing codes
+ *    16. copy calls Clipboard.setStringAsync with joined codes
+ *    17. copy triggers haptic light feedback
+ *    18. copy shows toast with 'opd.copied.icd10' message
+ *
+ *   Fullscreen mode (Phase B.5)
+ *    19. sheet mode: title renders at 15sp
+ *    20. fullscreen mode: title renders at 17sp
+ *    21. fullscreen mode: TextInput renders at 16sp
  *
  *   Accessibility
- *    16. guideline title has accessibilityRole="header"
- *    17. drug items have accessibilityRole="text"
+ *    22. guideline title has accessibilityRole="header"
+ *    23. drug items have accessibilityRole="text"
  */
 
 import { fireEvent, render, screen } from '@testing-library/react-native';
@@ -35,14 +43,22 @@ import React from 'react';
 // Mocks — declared before imports that trigger them
 // ---------------------------------------------------------------------------
 
-// Copy now uses react-native Share — mock it
-jest.mock('react-native/Libraries/Share/Share', () => ({
-  share: jest.fn(() => Promise.resolve({ action: 'sharedAction' })),
+// R195 Phase B.5 — expo-clipboard mock (replaces RN Share)
+const mockSetStringAsync = jest.fn<Promise<void>, [string]>(() => Promise.resolve());
+jest.mock('expo-clipboard', () => ({
+  setStringAsync: (text: string) => mockSetStringAsync(text),
 }));
 
+const mockHapticsImpact = jest.fn<Promise<void>, [string]>(() => Promise.resolve());
 jest.mock('expo-haptics', () => ({
-  impactAsync: jest.fn(() => Promise.resolve()),
+  impactAsync: (style: string) => mockHapticsImpact(style),
   ImpactFeedbackStyle: { Light: 'light', Medium: 'medium', Heavy: 'heavy' },
+}));
+
+// R195 Phase B.5 — Toast mock
+const mockToastShow = jest.fn();
+jest.mock('@/ui/atoms/Toast', () => ({
+  useToast: () => ({ show: mockToastShow }),
 }));
 
 jest.mock('expo-linking', () => ({
@@ -194,6 +210,9 @@ beforeEach(() => {
   mockIsLoading = false;
   mockGuidelines = [MOCK_ENTRY_WITH_DRUGS, MOCK_ENTRY_NO_DRUGS, MOCK_ENTRY_RECENT];
   mockUpsert.mockClear();
+  mockSetStringAsync.mockClear();
+  mockHapticsImpact.mockClear();
+  mockToastShow.mockClear();
 });
 
 // ---------------------------------------------------------------------------
@@ -373,7 +392,68 @@ describe('OpdQuickCard — ICD-10 copy accessibility', () => {
 });
 
 // ---------------------------------------------------------------------------
-// 16-17. Accessibility roles
+// 16-18. ICD-10 clipboard copy (Phase B.5)
+// ---------------------------------------------------------------------------
+
+describe('OpdQuickCard — ICD-10 clipboard copy (B.5)', () => {
+  it('pressing copy calls Clipboard.setStringAsync with joined ICD-10 codes', async () => {
+    renderCard('C01');
+    const copyBtn = screen.getByLabelText(/복사.*I10/);
+    fireEvent.press(copyBtn);
+    // Wait for async clipboard call
+    await new Promise((r) => setTimeout(r, 0));
+    expect(mockSetStringAsync).toHaveBeenCalledWith('I10, I11');
+  });
+
+  it('pressing copy triggers haptic light feedback', async () => {
+    renderCard('C01');
+    const copyBtn = screen.getByLabelText(/복사.*I10/);
+    fireEvent.press(copyBtn);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(mockHapticsImpact).toHaveBeenCalledWith('light');
+  });
+
+  it('pressing copy shows toast with ICD-10 copied message', async () => {
+    renderCard('C01');
+    const copyBtn = screen.getByLabelText(/복사.*I10/);
+    fireEvent.press(copyBtn);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(mockToastShow).toHaveBeenCalledWith(
+      expect.stringMatching(/ICD-10/i),
+    );
+  });
+});
+
+// ---------------------------------------------------------------------------
+// 19-21. Fullscreen mode font sizes (Phase B.5)
+// ---------------------------------------------------------------------------
+
+describe('OpdQuickCard — fullscreen mode (B.5)', () => {
+  it('sheet mode: guideline title renders at 15sp', () => {
+    renderCard('C01');
+    const title = screen.getByRole('header', {
+      name: '한국 고혈압 진료지침 2022',
+    });
+    expect(title.props.style?.fontSize).toBe(15);
+  });
+
+  it('fullscreen mode: guideline title renders at 17sp', () => {
+    render(<OpdQuickCard guidelineId="C01" fullscreen />);
+    const title = screen.getByRole('header', {
+      name: '한국 고혈압 진료지침 2022',
+    });
+    expect(title.props.style?.fontSize).toBe(17);
+  });
+
+  it('fullscreen mode: TextInput renders at 16sp', () => {
+    render(<OpdQuickCard guidelineId="C01" fullscreen />);
+    const input = screen.getByLabelText('환자 메모');
+    expect(input.props.style?.fontSize).toBe(16);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// 22-23. Accessibility roles
 // ---------------------------------------------------------------------------
 
 describe('OpdQuickCard — accessibility roles', () => {
