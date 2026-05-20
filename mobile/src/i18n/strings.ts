@@ -521,6 +521,14 @@ const STRINGS: Dict = {
   'opd.mode.fullscreen': { ko: '풀스크린', en: 'Fullscreen' },
   'settings.opdMode.label': { ko: '외래 카드 표시 방식', en: 'OPD card display' },
   'settings.opdMode.hint': { ko: '시트 = 작게 / 풀스크린 = 크게 (가독성 우선)', en: 'Sheet = compact / Fullscreen = larger (readability)' },
+  // R195 Phase D — 분과 보드 prep SR 카드
+  'learn.boardPrep.title': { ko: '분과 보드 prep', en: 'Board prep' },
+  'learn.boardPrep.subtitle': { ko: 'R3/R4 대상 · 한국 분과 보드 SR 카드', en: 'For R3/R4 · Korean board prep' },
+  'learn.boardPrep.select': { ko: '분과 선택', en: 'Select specialty' },
+  'learn.boardPrep.dueCount': { ko: '오늘 {count}장 due', en: '{count} due today' },
+  'learn.boardPrep.progress': { ko: '진행률 {percent}%', en: '{percent}% complete' },
+  'card.source': { ko: '참고 가이드라인', en: 'Source guideline' },
+  'card.keyKeywords': { ko: '핵심 키워드', en: 'Key keywords' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {

@@ -1643,3 +1643,43 @@ R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Res
 - **Common friction**: GA 입력 소아/성인 혼용 혼란, eGFR vs CrCl 라벨 미구분, TDM 목표 범위 미제공.
 - **Common risk**: 제형 비율 오해(소아 amox-clav), indication 기본값으로 잘못된 용량 참조(magnesium), MRSA 커버리지 오인(pip-tazo).
 
+---
+
+## Feature: R195 Phase D — 분과 보드 prep SR 카드 (`boardPrepCards`)
+
+> R3/R4 segment 전용. 7분과 (내과/외과/소아/산부/응급/가정/신경) × 5장 = 35 SR 카드. FSRS-4.5 스케줄링. F250 + Rule C 준수.
+
+### `r3-im-001` — 내과 R3 1년차 (박ㅇㅈ)
+- **(a) When**: 내과 보드 시험 D-45, 당직 끝나고 새벽 6시 30분 자기 직전에 앱 열어요. 이상지질혈증 초고위험군 LDL 목표 헷갈릴 때 MCQ 1장씩 돌려요.
+- **(b) Replaces**: 한국지질동맥경화학회 PDF 다운 + 표 찾기 + 동기 단톡방 "55냐 70이냐" 논쟁을 5분짜리 MCQ 1장으로.
+- **(c) Friction**: 새벽 피로 상태에서 4지선다 읽는 것 자체가 인지 부하. stem 이 좀 길어서 졸릴 때 첫 문장만 읽고 찍어요.
+- **(d) Risk**: FSRS "쉬움" 과다 선택 → 너무 긴 간격 스케줄링 → 시험 직전 카드가 안 떠서 공백 생길 수 있어요.
+
+### `r3-sx-002` — 외과 R3 (최ㅇㅎ)
+- **(a) When**: 보드 준비 중 대장암 TNM 병기 분류가 머릿속에서 자꾸 섞일 때. 병리과 rotation 이후 T/N/M 각 staging 기준이 혼동돼서 MCQ 로 재확인.
+- **(b) Replaces**: AJCC 8판 표 찾기 + 한국대장항문학회 가이드라인 pdf 열기 + 대학원 선배 카카오.
+- **(c) Friction**: 선택지에 "Stage IIIB vs IIIC" 구분이 미세해서 오답 고르면 정답 해설에 FIGO 등 외과 보드에 안 나오는 system 언급이 섞일까 걱정.
+- **(d) Risk**: 카드 source_guideline_id 가 실제 guidelines-index.json 에 없으면 deep link 끊기고 "참고 가이드라인 없음" 표시 → 학습 불신 유발.
+
+### `r4-og-003` — 산부인과 R4 (강ㅇ)
+- **(a) When**: 산부 보드 시험 3주 전 최후 점검. 전자간증 중증 기준과 PPROM 처치 원칙이 매번 헷갈려서 점심 식사 중 5분 MCQ 루프.
+- **(b) Replaces**: 대한산부인과학회 홈페이지 가이드라인 PDF scroll + 작년 보드 기출 오답 노트 손노트 펼치기.
+- **(c) Friction**: FSRS 채점 바 (다시/어려움/보통/쉬움) 4단계가 영어 rating 기준 몰라서 어떻게 고를지 고민. "어려움 = 2일 뒤?" 같은 due date 미리보기가 없어서 불안.
+- **(d) Risk**: 정답 해설에 나온 "MgSO4" 키워드를 진짜 투여 용량으로 오해 — 실제 임상에서 카드 내용 그대로 적용 시 overdose 위험.
+
+### `r4-nephrology-004` — 신장내과 R4 (이ㅅㅇ)
+- **(a) When**: 내과 보드 중 신장 파트 준비 중. 당뇨병콩팥병 UACR 기준이 300이냐 150이냐 매번 헷갈려서 출퇴근 지하철 5분 MCQ.
+- **(b) Replaces**: 대한신장학회 PDF 색인 + KDIGO 2024 guideline pocket card 검색 + 선배 R3 KakaoTalk 질문.
+- **(c) Friction**: "CKD G3b" 같은 전문 표현이 MCQ 해설에 나와도 G3a/G3b 분류 기준이 카드 어디에도 안 나와서 추가 검색해야 해요.
+- **(d) Risk**: 이 카드 내용이 신장학회 2024 기준인지 2022 기준인지 불분명 → 구 기준으로 외워서 보드에서 틀릴 위험.
+
+### `r3-em-005` — 응급의학과 R3 (문ㅇ)
+- **(a) When**: 응급 보드 직전 2주, 오전 8시 당직 인계 직후 30분 공부 타임. Sepsis Hour-1 Bundle 순서를 정확히 암기해야 해서 MCQ 로 돌려요.
+- **(b) Replaces**: SSC 2021 pocket card 핀치 줌 + 응급의학과 교수님 슬라이드 다시 열기 + 보드 기출 오답 복기.
+- **(c) Friction**: "혈액 배양 후 항생제 vs 항생제 동시 시작" 이 선택지 구분이 너무 미세해서 오답 고를 때마다 "정말 이게 틀린 거 맞아?" 싶어요. 해설에 더 명확한 근거 문장이 필요.
+- **(d) Risk**: FSRS "다시" 를 너무 많이 누르면 같은 카드가 매일 계속 떠서 다른 분과 카드를 못 봄 → 보드 전체 커버리지 떨어짐.
+
+- **`_persona_verified`: true, `_persona_count`: 5, `_persona_categories`: ["내과 R3", "외과 R3", "산부인과 R4", "신장내과 R4", "응급의학과 R3"]**
+- **Common friction**: FSRS due date 미리보기 없음, stem 길이로 인한 피로도, 해설 근거 추가 필요, deck 커버리지 불균형 우려.
+- **Common risk**: FSRS 과잉 쉬움 → 시험 직전 공백, 가이드라인 연도 불명확, 임상 적용 오해(MgSO4).
+

@@ -12,6 +12,15 @@ export default function LearnLayout() {
       <Stack.Screen name="questions" options={{ headerShown: false, animation: 'slide_from_right' }} />
       {/* EDU06 — Textbook Navigator */}
       <Stack.Screen name="textbook" options={{ headerShown: false, animation: 'slide_from_right' }} />
+      {/* R195 Phase D — 분과 보드 prep */}
+      <Stack.Screen
+        name="board-prep/index"
+        options={{ headerShown: false, animation: 'slide_from_right' }}
+      />
+      <Stack.Screen
+        name="board-prep/specialty"
+        options={{ headerShown: false, animation: 'slide_from_right' }}
+      />
     </Stack>
   );
 }
