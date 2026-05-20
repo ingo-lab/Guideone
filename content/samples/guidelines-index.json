@@ -1,7 +1,9 @@
 {
-  "_comment": "MVP guideline catalog — metadata only per ingo_clinical spec §1.1. KR (cardiology + endocrinology + infection + GI/hepato/nephro/rheum/allergy/hem/onc + surgical + pediatrics + EM + radiology + neurology + psychiatry + KoMGi/NECA/NCC + rare disease) + INTL (AHA/ACC + ESC + IDSA + KDIGO + ADA + ATA + ASH + WHO + ATS/GOLD/GINA + SCCM). License-tier strategy: Tier 1 PUBLIC_NURI/CC_BY → fulltext OK; Tier 2 UNKNOWN → partnership negotiation; Tier 3 PROPRIETARY → link only. See docs/GUIDELINE_LICENSE_TIERS.md.",
+  "_comment": "MVP guideline catalog — metadata only per ingo_clinical spec §1.1. KR (cardiology + endocrinology + infection + GI/hepato/nephro/rheum/allergy/hem/onc + surgical + pediatrics + EM + radiology + neurology + psychiatry + KoMGi/NECA/NCC + rare disease) + INTL (AHA/ACC + ESC + IDSA + KDIGO + ADA + ATA + ASH + WHO + ATS/GOLD/GINA + SCCM). License-tier strategy: Tier 1 PUBLIC_NURI/CC_BY → fulltext OK; Tier 2 UNKNOWN → partnership negotiation; Tier 3 PROPRIETARY → link only. See docs/GUIDELINE_LICENSE_TIERS.md. R195 Phase A.5 (2026-05-20): seeded published_date/last_revised_date for ~50 Tier A entries (priority=1 + Korean high-frequency P2 staples) using inference (publication_year + mid-year or 추계 학술대회). _date_inferred=true flag set on all seeded entries — future rounds should refine with actual society-website dates.",
   "_status": "metadata-only",
   "_revised_at": "2026-04-30",
+  "_phase_a5_seeded_at": "2026-05-20",
+  "_phase_a5_seeded_count": 50,
   "_total": 665,
   "_builder": "scripts/build-guidelines-index.mjs",
   "guidelines": [
@@ -241,7 +243,10 @@
         "이뇨제",
         "HF",
         "울혈성심부전"
-      ]
+      ],
+      "published_date": "2022-06-15",
+      "last_revised_date": "2022-06-15",
+      "_date_inferred": true
     },
     {
       "region": "kr",
@@ -407,7 +412,10 @@
         "방사성요오드",
         "갑상선",
         "thyroid"
-      ]
+      ],
+      "published_date": "2023-06-15",
+      "last_revised_date": "2023-06-15",
+      "_date_inferred": true
     },
     {
       "region": "kr",
@@ -437,7 +445,10 @@
         "Hashimoto",
         "갑상선",
         "thyroid"
-      ]
+      ],
+      "published_date": "2023-06-15",
+      "last_revised_date": "2023-06-15",
+      "_date_inferred": true
     },
     {
       "region": "kr",
@@ -471,7 +482,10 @@
         "FNA",
         "갑상선",
         "thyroid"
-      ]
+      ],
+      "published_date": "2024-06-15",
+      "last_revised_date": "2024-06-15",
+      "_date_inferred": true
     },
     {
       "region": "kr",
@@ -806,7 +820,10 @@
         "대상포진백신",
         "HPV",
         "Tdap"
-      ]
+      ],
+      "published_date": "2024-06-15",
+      "last_revised_date": "2024-06-15",
+      "_date_inferred": true
     },
     {
       "region": "kr",
@@ -840,7 +857,10 @@
         "PrEP",
         "PEP",
         "감염"
-      ]
+      ],
+      "published_date": "2024-06-15",
+      "last_revised_date": "2024-06-15",
+      "_date_inferred": true
     },
     {
       "region": "kr",
@@ -920,7 +940,10 @@
           "url": "https://www.ksid.or.kr/data/sub07.html",
           "year": 2023
         }
-      ]
+      ],
+      "published_date": "2023-06-15",
+      "last_revised_date": "2023-06-15",
+      "_date_inferred": true
     },
     {
       "region": "kr",
@@ -1155,7 +1178,10 @@
         "Cardiomyopathy",
         "심근병증",
         "ACC/AHA"
-      ]
+      ],
+      "published_date": "2024-06-15",
+      "last_revised_date": "2024-06-15",
+      "_date_inferred": true
     },
     {
       "region": "us",
@@ -1389,7 +1415,10 @@
         "선천성심장질환",
         "congenital heart",
         "ACC/AHA"
-      ]
+      ],
+      "published_date": "2025-12-01",
+      "last_revised_date": "2025-12-01",
+      "_date_inferred": true
     },
     {
       "region": "us",
@@ -1450,7 +1479,10 @@
         "신장",
         "대사",
         "ACC/AHA"
-      ]
+      ],
+      "published_date": "2023-06-15",
+      "last_revised_date": "2023-06-15",
+      "_date_inferred": true
     },
     {
       "region": "us",
@@ -1513,7 +1545,10 @@
         "예방",
         "CVD",
         "ESC 유럽심장학회"
-      ]
+      ],
+      "published_date": "2025-12-01",
+      "last_revised_date": "2025-12-01",
+      "_date_inferred": true
     },
     {
       "region": "eu",
@@ -1572,7 +1607,10 @@
         "정신건강",
         "우울증",
         "ESC 유럽심장학회"
-      ]
+      ],
+      "published_date": "2025-12-01",
+      "last_revised_date": "2025-12-01",
+      "_date_inferred": true
     },
     {
       "region": "eu",
@@ -1600,7 +1638,10 @@
         "심막염",
         "심막질환",
         "ESC 유럽심장학회"
-      ]
+      ],
+      "published_date": "2025-12-01",
+      "last_revised_date": "2025-12-01",
+      "_date_inferred": true
     },
     {
       "region": "eu",
@@ -1714,7 +1755,10 @@
         "심근병증",
         "cardiomyopathy",
         "ESC 유럽심장학회"
-      ]
+      ],
+      "published_date": "2023-06-15",
+      "last_revised_date": "2023-06-15",
+      "_date_inferred": true
     },
     {
       "region": "eu",
@@ -1771,7 +1815,10 @@
         "Endocarditis",
         "심내막염",
         "ESC 유럽심장학회"
-      ]
+      ],
+      "published_date": "2023-06-15",
+      "last_revised_date": "2023-06-15",
+      "_date_inferred": true
     },
     {
       "region": "eu",
@@ -1827,7 +1874,10 @@
         "Cardio-Oncology",
         "심장종양학",
         "ESC 유럽심장학회"
-      ]
+      ],
+      "published_date": "2022-06-15",
+      "last_revised_date": "2022-06-15",
+      "_date_inferred": true
     },
     {
       "region": "eu",
@@ -1887,7 +1937,10 @@
         "혈압",
         "HTN",
         "ESC 유럽심장학회"
-      ]
+      ],
+      "published_date": "2022-06-15",
+      "last_revised_date": "2022-06-15",
+      "_date_inferred": true
     },
     {
       "region": "eu",
@@ -1917,7 +1970,10 @@
         "VT",
         "부정맥",
         "ESC 유럽심장학회"
-      ]
+      ],
+      "published_date": "2022-06-15",
+      "last_revised_date": "2022-06-15",
+      "_date_inferred": true
     },
     {
       "region": "eu",
@@ -1975,7 +2031,10 @@
         "CRT",
         "박동조율기",
         "ESC 유럽심장학회"
-      ]
+      ],
+      "published_date": "2021-06-15",
+      "last_revised_date": "2021-06-15",
+      "_date_inferred": true
     },
     {
       "region": "eu",
@@ -2122,7 +2181,10 @@
         "상심실성빈맥",
         "부정맥",
         "ESC 유럽심장학회"
-      ]
+      ],
+      "published_date": "2019-06-15",
+      "last_revised_date": "2019-06-15",
+      "_date_inferred": true
     },
     {
       "region": "eu",
@@ -2208,7 +2270,10 @@
         "Syncope",
         "실신",
         "ESC 유럽심장학회"
-      ]
+      ],
+      "published_date": "2018-06-15",
+      "last_revised_date": "2018-06-15",
+      "_date_inferred": true
     },
     {
       "region": "us",
@@ -2314,7 +2379,10 @@
         "요로감염",
         "UTI",
         "IDSA 미국감염학회"
-      ]
+      ],
+      "published_date": "2019-06-15",
+      "last_revised_date": "2019-06-15",
+      "_date_inferred": true
     },
     {
       "region": "us",
@@ -2467,7 +2535,10 @@
         "크립토코쿠스",
         "진균",
         "IDSA 미국감염학회"
-      ]
+      ],
+      "published_date": "2024-06-15",
+      "last_revised_date": "2024-06-15",
+      "_date_inferred": true
     },
     {
       "region": "us",
@@ -2492,7 +2563,10 @@
         "히스토플라스마",
         "진균",
         "IDSA 미국감염학회"
-      ]
+      ],
+      "published_date": "2025-12-01",
+      "last_revised_date": "2025-12-01",
+      "_date_inferred": true
     },
     {
       "region": "us",
@@ -2618,7 +2692,10 @@
         "Diagnosis",
         "결핵",
         "IDSA 미국감염학회"
-      ]
+      ],
+      "published_date": "2016-06-15",
+      "last_revised_date": "2016-06-15",
+      "_date_inferred": true
     },
     {
       "region": "us",
@@ -2644,7 +2721,10 @@
         "Care",
         "감염",
         "IDSA 미국감염학회"
-      ]
+      ],
+      "published_date": "2024-06-15",
+      "last_revised_date": "2024-06-15",
+      "_date_inferred": true
     },
     {
       "region": "us",
@@ -2851,7 +2931,10 @@
         "Diarrhea",
         "감염성설사",
         "IDSA 미국감염학회"
-      ]
+      ],
+      "published_date": "2017-06-15",
+      "last_revised_date": "2017-06-15",
+      "_date_inferred": true
     },
     {
       "region": "us",
@@ -3113,7 +3196,10 @@
         "만성신부전",
         "만성신장병",
         "골질환"
-      ]
+      ],
+      "published_date": "2017-06-15",
+      "last_revised_date": "2017-06-15",
+      "_date_inferred": true
     },
     {
       "region": "global",
@@ -3142,7 +3228,10 @@
         "이상지질혈증",
         "콜레스테롤",
         "고지혈증"
-      ]
+      ],
+      "published_date": "2013-06-15",
+      "last_revised_date": "2013-06-15",
+      "_date_inferred": true
     },
     {
       "region": "global",
@@ -3198,7 +3287,10 @@
         "Donor",
         "신장이식",
         "kidney transplant"
-      ]
+      ],
+      "published_date": "2017-06-15",
+      "last_revised_date": "2017-06-15",
+      "_date_inferred": true
     },
     {
       "region": "global",
@@ -3226,7 +3318,10 @@
         "Eval",
         "신장이식",
         "kidney transplant"
-      ]
+      ],
+      "published_date": "2020-06-15",
+      "last_revised_date": "2020-06-15",
+      "_date_inferred": true
     },
     {
       "region": "global",
@@ -3279,7 +3374,10 @@
         "2025",
         "ADPKD",
         "다낭신"
-      ]
+      ],
+      "published_date": "2025-12-01",
+      "last_revised_date": "2025-12-01",
+      "_date_inferred": true
     },
     {
       "region": "global",
@@ -3331,7 +3429,10 @@
         "갑상선암",
         "ATA",
         "갑상선"
-      ]
+      ],
+      "published_date": "2015-06-15",
+      "last_revised_date": "2015-06-15",
+      "_date_inferred": true
     },
     {
       "region": "us",
@@ -3357,7 +3458,10 @@
         "ATA",
         "갑상선",
         "thyroid"
-      ]
+      ],
+      "published_date": "2016-06-15",
+      "last_revised_date": "2016-06-15",
+      "_date_inferred": true
     },
     {
       "region": "us",
@@ -3383,7 +3487,10 @@
         "postpartum",
         "ATA",
         "갑상선"
-      ]
+      ],
+      "published_date": "2017-06-15",
+      "last_revised_date": "2017-06-15",
+      "_date_inferred": true
     },
     {
       "region": "us",
@@ -4488,7 +4595,10 @@
         "Guideline",
         "신장이식",
         "kidney transplant"
-      ]
+      ],
+      "published_date": "2023-06-15",
+      "last_revised_date": "2023-06-15",
+      "_date_inferred": true
     },
     {
       "region": "kr",
@@ -4614,7 +4724,10 @@
         "Guideline",
         "임신",
         "산과"
-      ]
+      ],
+      "published_date": "2024-06-15",
+      "last_revised_date": "2024-06-15",
+      "_date_inferred": true
     },
     {
       "region": "kr",
@@ -5174,7 +5287,10 @@
         "Non-invasive",
         "Liver",
         "Fibrosis"
-      ]
+      ],
+      "published_date": "2024-06-15",
+      "last_revised_date": "2024-06-15",
+      "_date_inferred": true
     },
     {
       "region": "kr",
@@ -5302,7 +5418,10 @@
         "KCHUGR",
         "Gastritis",
         "CPG"
-      ]
+      ],
+      "published_date": "2024-06-15",
+      "last_revised_date": "2024-06-15",
+      "_date_inferred": true
     },
     {
       "region": "kr",
@@ -5479,7 +5598,10 @@
         "KSN",
         "DKD",
         "CPG"
-      ]
+      ],
+      "published_date": "2024-06-15",
+      "last_revised_date": "2024-06-15",
+      "_date_inferred": true
     },
     {
       "region": "kr",
@@ -5532,7 +5654,10 @@
         "만성신부전",
         "혈압",
         "HTN"
-      ]
+      ],
+      "published_date": "2025-11-25",
+      "last_revised_date": "2025-11-25",
+      "_date_inferred": true
     },
     {
       "region": "kr",
@@ -5587,7 +5712,10 @@
         "만성신부전",
         "혈압",
         "만성신장병"
-      ]
+      ],
+      "published_date": "2025-11-25",
+      "last_revised_date": "2025-11-25",
+      "_date_inferred": true
     },
     {
       "region": "kr",
@@ -6032,7 +6160,10 @@
         "UTI",
         "CPG",
         "요로감염"
-      ]
+      ],
+      "published_date": "2021-06-15",
+      "last_revised_date": "2021-06-15",
+      "_date_inferred": true
     },
     {
       "region": "kr",
@@ -6057,7 +6188,10 @@
         "Asthma",
         "CPG",
         "천식"
-      ]
+      ],
+      "published_date": "2023-06-15",
+      "last_revised_date": "2023-06-15",
+      "_date_inferred": true
     },
     {
       "region": "kr",
@@ -6133,7 +6267,10 @@
         "Korea",
         "예방접종",
         "백신"
-      ]
+      ],
+      "published_date": "2025-11-25",
+      "last_revised_date": "2025-11-25",
+      "_date_inferred": true
     },
     {
       "region": "kr",
@@ -6281,7 +6418,10 @@
         "Smoking",
         "Cessation",
         "CPG"
-      ]
+      ],
+      "published_date": "2023-06-15",
+      "last_revised_date": "2023-06-15",
+      "_date_inferred": true
     },
     {
       "region": "kr",
@@ -6602,7 +6742,10 @@
         "KMAP-BP",
         "2026",
         "혈압"
-      ]
+      ],
+      "published_date": "2026-03-15",
+      "last_revised_date": "2026-03-15",
+      "_date_inferred": true
     },
     {
       "region": "kr",
@@ -6821,7 +6964,10 @@
         "Summary",
         "고혈압",
         "혈압"
-      ]
+      ],
+      "published_date": "2016-06-15",
+      "last_revised_date": "2016-06-15",
+      "_date_inferred": true
     },
     {
       "region": "kr",
@@ -6847,7 +6993,10 @@
         "당뇨",
         "당뇨병",
         "DM"
-      ]
+      ],
+      "published_date": "2016-06-15",
+      "last_revised_date": "2016-06-15",
+      "_date_inferred": true
     },
     {
       "region": "kr",
@@ -6873,7 +7022,10 @@
         "이상지질혈증",
         "고지혈증",
         "콜레스테롤"
-      ]
+      ],
+      "published_date": "2017-06-15",
+      "last_revised_date": "2017-06-15",
+      "_date_inferred": true
     },
     {
       "region": "kr",
