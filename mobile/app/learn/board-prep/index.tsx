@@ -9,6 +9,7 @@
  */
 import { useRouter } from 'expo-router';
 import { BookOpen, ChevronLeft, ChevronRight } from 'lucide-react-native';
+import { useMemo } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -20,7 +21,29 @@ import {
   getCardCountsBySpecialty,
   type BoardPrepSpecialty,
 } from '@/data/boardPrepCards';
+import { useAuthStore } from '@/stores/auth';
 import { useSrCardsStore } from '@/stores/srCards';
+
+/**
+ * R196 Fix 6 — map user's specialty string to a BoardPrepSpecialty key.
+ * Auth store stores specialty as freeform string (e.g. 'internal', 'im', '내과').
+ * Normalises to a known BoardPrepSpecialty or returns null.
+ */
+const SPECIALTY_ALIASES: Record<string, BoardPrepSpecialty> = {
+  internal: 'internal', im: 'internal', '내과': 'internal',
+  surgery: 'surgery', sx: 'surgery', '외과': 'surgery',
+  peds: 'peds', '소아과': 'peds', '소아청소년과': 'peds',
+  obgyn: 'obgyn', ob: 'obgyn', '산부인과': 'obgyn',
+  em: 'em', '응급의학과': 'em', er: 'em',
+  fm: 'fm', '가정의학과': 'fm',
+  neuro: 'neuro', '신경과': 'neuro',
+};
+
+function resolveUserSpecialty(raw: string | undefined): BoardPrepSpecialty | null {
+  if (!raw) return null;
+  const key = raw.trim().toLowerCase();
+  return SPECIALTY_ALIASES[key] ?? null;
+}
 
 // Specialty accent background classes (design tokens — no hex)
 const SPECIALTY_BG: Record<BoardPrepSpecialty, string> = {
@@ -48,6 +71,22 @@ export default function BoardPrepIndexScreen() {
   const router = useRouter();
   const cardCounts = getCardCountsBySpecialty();
   const getDueCards = useSrCardsStore((s) => s.dueToday);
+  const user = useAuthStore((s) => s.user);
+
+  // R196 Fix 6 — resolve user's specialty from profile
+  const mySpecialty = useMemo(() => {
+    const raw = user?.specialty;
+    return resolveUserSpecialty(raw);
+  }, [user?.specialty]);
+
+  // Sort: user's specialty first, then others in original order
+  const sortedSpecialties = useMemo(() => {
+    if (!mySpecialty) return BOARD_PREP_SPECIALTIES;
+    return [
+      mySpecialty,
+      ...BOARD_PREP_SPECIALTIES.filter((s) => s !== mySpecialty),
+    ];
+  }, [mySpecialty]);
 
   function getDueCountForDeck(deckId: string): number {
     return getDueCards().filter(
@@ -82,14 +121,25 @@ export default function BoardPrepIndexScreen() {
         >
           <Eyebrow>분과 선택</Eyebrow>
 
+          {/* R196 Fix 6 — my specialty header chip when profile is set */}
+          {mySpecialty ? (
+            <View className="flex-row items-center mb-3 mt-1 gap-1.5">
+              <View className="bg-accent-100 border border-accent-200 rounded-full px-2.5 py-1">
+                <Text className="text-accent-700 text-2xs font-bold">내 분과 우선</Text>
+              </View>
+              <Text className="text-fg-tertiary text-2xs">{SPECIALTY_LABELS[mySpecialty]} 상단 표시</Text>
+            </View>
+          ) : null}
+
           <View className="gap-3">
-            {BOARD_PREP_SPECIALTIES.map((specialty) => {
+            {sortedSpecialties.map((specialty) => {
               const total = cardCounts[specialty];
               const deckId = `board_prep_${specialty}`;
               const dueCount = getDueCountForDeck(deckId);
               const bgClass = SPECIALTY_BG[specialty];
               const iconColor = SPECIALTY_ICON_COLOR[specialty];
               const label = SPECIALTY_LABELS[specialty];
+              const isMySpecialty = specialty === mySpecialty;
 
               return (
                 <Pressable
@@ -99,21 +149,26 @@ export default function BoardPrepIndexScreen() {
                       `/learn/board-prep/specialty?specialty=${specialty}` as never,
                     )
                   }
-                  className="bg-white border border-bg-tertiary rounded-2xl p-4 shadow-sm flex-row items-center active:bg-bg-secondary"
+                  className={`${isMySpecialty ? 'bg-white border-accent-300 shadow-md' : 'bg-bg-secondary border-bg-tertiary'} border rounded-2xl p-4 flex-row items-center active:bg-bg-secondary`}
                   accessibilityRole="button"
-                  accessibilityLabel={`${label} 보드 prep, ${total}장 카드`}
+                  accessibilityLabel={`${label} 보드 prep, ${total}장 카드${isMySpecialty ? ', 내 분과' : ''}`}
                 >
                   <View
-                    className={`w-10 h-10 rounded-xl ${bgClass} items-center justify-center mr-3`}
+                    className={`w-10 h-10 rounded-xl ${isMySpecialty ? bgClass : 'bg-bg-tertiary'} items-center justify-center mr-3`}
                   >
-                    <BookOpen size={18} color={iconColor} strokeWidth={2} />
+                    <BookOpen size={18} color={isMySpecialty ? iconColor : '#8B95A1'} strokeWidth={2} />
                   </View>
                   <View className="flex-1">
-                    <Text className="text-fg-primary text-sm font-extrabold">{label}</Text>
+                    <Text className={`${isMySpecialty ? 'text-fg-primary' : 'text-fg-secondary'} text-sm font-extrabold`}>{label}</Text>
                     <Text className="text-fg-tertiary text-xs mt-0.5">
                       핵심 키워드 {total}장
                     </Text>
                   </View>
+                  {isMySpecialty ? (
+                    <View className="bg-accent-100 border border-accent-200 rounded-full px-2 py-0.5 mr-2">
+                      <Text className="text-accent-700 text-2xs font-bold">내 분과</Text>
+                    </View>
+                  ) : null}
                   {dueCount > 0 ? (
                     <View className="bg-accent-500 rounded-full px-2.5 py-1 mr-2">
                       <Text

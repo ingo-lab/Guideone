@@ -6,6 +6,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
+  FilePlus,
   Pill,
   Search as SearchIcon,
   Stethoscope,
@@ -139,16 +140,17 @@ function GuidelineResultCard({
           <ExternalLink size={12} color="#0F7575" strokeWidth={2.4} />
         </Pressable>
 
-        {/* R195 Phase B — OPD Quick-Card entry point */}
+        {/* R195 Phase B / R196 Fix 5 — OPD Quick-Card entry point (enhanced discoverability) */}
         <Pressable
           onPress={onOpdPress}
-          className="flex-row items-center self-start bg-accent-50 border border-accent-200 rounded-xl px-3 py-2 mt-0.5 active:bg-accent-100"
+          className="flex-row items-center self-start bg-accent-500 rounded-xl px-3 py-2 mt-0.5 gap-1.5 active:opacity-80"
           accessibilityRole="button"
           accessibilityLabel={`외래 카드로 보기, ${result.titleKo}`}
           accessibilityHint="가이드라인·약물·ICD-10·메모를 한 화면에 모아봐요"
         >
-          <Text className="text-accent-700 text-xs font-bold">
-            → 외래 카드
+          <FilePlus size={12} color="#FFFFFF" strokeWidth={2.4} />
+          <Text className="text-white text-xs font-bold">
+            외래 카드
           </Text>
         </Pressable>
       </View>

@@ -20,6 +20,16 @@ export interface DoseEntry {
   /** e.g. "최대 2,000 mg/일" */
   maxDose?: string;
   notes?: string;
+  /**
+   * R196 Fix 3 — explicit unit label displayed alongside doseRange.
+   * e.g. 'g', 'mg', 'mEq/L', 'IU'.  Rendered as a suffix tag in DosePanel.
+   */
+  units?: string;
+  /**
+   * R196 Fix 3 — monitoring requirement flag.
+   * When true, DosePanel shows a "모니터링 필요" badge (i18n: dose.units.monitoring).
+   */
+  requiresMonitoring?: boolean;
 }
 
 export interface DrugEntry {
@@ -699,17 +709,22 @@ export const DOSING_REGISTRY: DrugEntry[] = [
         indication: '자간 예방/치료 (IV)',
         route: '정맥',
         doseRange: '부하 4-6 g IV × 15-20분 → 유지 1-2 g/h 지속 주입',
-        notes: '심건반사·호흡·소변량 모니터링 필수. 길항제 칼슘 gluconate 1g IV 비치 참고.',
+        units: 'g',
+        requiresMonitoring: true,
+        notes: '참고 용량 범위 — 심건반사·호흡수·소변량 모니터링 필수. 길항제 칼슘 gluconate 1 g IV 비치 참고.',
       },
       {
         indication: '태아 신경 보호 (<32주)',
         route: '정맥',
-        doseRange: '부하 4 g IV × 20-30분 → 1 g/h × 12h 참고',
+        doseRange: '부하 4 g IV × 20-30분 → 유지 1 g/h × 12h 참고',
+        units: 'g',
+        requiresMonitoring: true,
+        notes: '참고 용량 범위 — 신기능 저하 시 축적 위험, 소변량 모니터링 참고.',
       },
     ],
     warnings: [
-      '독성 징후: 심건반사 소실 (혈중 7-10 mEq/L) → 호흡 억제 (>10 mEq/L) 참고',
-      '신기능 저하 시 축적 위험 — 소변량 모니터링 참고',
+      '독성 징후: 심건반사 소실 (혈중 7-10 mEq/L) → 호흡 억제 (>10 mEq/L) 참고 — 용량 단위 g/h',
+      '신기능 저하 시 축적 위험 — 소변량 25 mL/h 이상 유지 확인 참고',
     ],
     references: ['ACOG Practice Bulletin 222 2021', 'Magpie Trial Collaborative 2002'],
   },

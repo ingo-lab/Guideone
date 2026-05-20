@@ -1,21 +1,26 @@
 /**
  * Round 138 — Korean not-found page with cache recovery UX.
+ * Round 196 — R196 Fix 2: deep link guard with friendly message for
+ *             `guideone://` deep links that hit unknown paths.
  *
  * Replaces expo-router's default English "Unmatched Route / Page could not
  * be found" page. Triggered when:
  *   - Browser cache holds stale entry.js that doesn't know newer routes
  *   - Direct visit to a route that was renamed/removed
  *   - Typo in URL bar
+ *   - `guideone://` deep link resolves to an unknown path
  *
  * UX:
+ *   - Detects `guideone://` deep link origin and shows specific message
  *   - Korean copy explaining the situation
  *   - Primary CTA: "홈으로" (router.replace)
- *   - Secondary CTA (web only): "새로고침" — hard reload to bust cache
+ *   - Secondary CTA: "검색으로" for deep-link variants; "새로고침" for web
  *   - Auto-redirect to home after 5 seconds (user can cancel by tapping)
  */
 
+import * as Linking from 'expo-linking';
 import { Link, Stack, useRouter } from 'expo-router';
-import { Home, RefreshCw } from 'lucide-react-native';
+import { Home, RefreshCw, Search } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -25,6 +30,18 @@ export default function NotFoundScreen() {
   const [secondsLeft, setSecondsLeft] = useState(5);
   const [autoRedirectCancelled, setAutoRedirectCancelled] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // R196 Fix 2 — detect guideone:// deep link origin
+  const [isDeepLink, setIsDeepLink] = useState(false);
+  useEffect(() => {
+    Linking.getInitialURL().then((url) => {
+      if (url && url.startsWith('guideone://')) {
+        setIsDeepLink(true);
+      }
+    }).catch(() => {
+      // Silently ignore — Linking.getInitialURL may fail in Expo Go
+    });
+  }, []);
 
   useEffect(() => {
     if (autoRedirectCancelled) return;
@@ -64,16 +81,26 @@ export default function NotFoundScreen() {
 
   return (
     <>
-      <Stack.Screen options={{ title: '페이지를 찾을 수 없어요' }} />
+      <Stack.Screen
+        options={{
+          title: isDeepLink ? '잘못된 링크' : '페이지를 찾을 수 없어요',
+        }}
+      />
       <SafeAreaView style={styles.container}>
         <View style={styles.content}>
-          <Text style={styles.emoji}>🔍</Text>
-          <Text style={styles.title}>페이지를 찾을 수 없어요</Text>
+          <Text style={styles.emoji}>{isDeepLink ? '🔗' : '🔍'}</Text>
+          <Text style={styles.title}>
+            {isDeepLink ? '잘못된 링크' : '페이지를 찾을 수 없어요'}
+          </Text>
           <Text style={styles.subtitle}>
-            요청하신 화면이 이동되었거나 일시적인 문제일 수 있어요.
+            {isDeepLink
+              ? '이 링크는 더 이상 사용되지 않거나 주소가 잘못되었어요.'
+              : '요청하신 화면이 이동되었거나 일시적인 문제일 수 있어요.'}
           </Text>
           <Text style={styles.hint}>
-            앱을 최근에 업데이트했다면 새로고침이 필요할 수 있어요.
+            {isDeepLink
+              ? '홈 화면에서 검색으로 원하시는 내용을 찾아보세요.'
+              : '앱을 최근에 업데이트했다면 새로고침이 필요할 수 있어요.'}
           </Text>
 
           <View style={styles.buttons}>
@@ -89,7 +116,19 @@ export default function NotFoundScreen() {
               </Pressable>
             </Link>
 
-            {Platform.OS === 'web' ? (
+            {isDeepLink ? (
+              <Link href="/search" asChild>
+                <Pressable
+                  style={styles.secondaryBtn}
+                  onPress={cancelAutoRedirect}
+                  accessibilityRole="button"
+                  accessibilityLabel="검색으로 이동"
+                >
+                  <Search size={16} color="#0B5C5C" strokeWidth={2.2} />
+                  <Text style={styles.secondaryBtnText}>검색으로</Text>
+                </Pressable>
+              </Link>
+            ) : Platform.OS === 'web' ? (
               <Pressable
                 style={styles.secondaryBtn}
                 onPress={handleHardReload}

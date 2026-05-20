@@ -529,6 +529,13 @@ const STRINGS: Dict = {
   'learn.boardPrep.progress': { ko: '진행률 {percent}%', en: '{percent}% complete' },
   'card.source': { ko: '참고 가이드라인', en: 'Source guideline' },
   'card.keyKeywords': { ko: '핵심 키워드', en: 'Key keywords' },
+  // R196 polish — β16+ friction fixes
+  'fsrs.preview.days': { ko: '{days}일 뒤 재출현', en: 'Next due in {days}d' },
+  'notFound.deepLink.title': { ko: '잘못된 링크', en: 'Invalid link' },
+  'notFound.deepLink.body': { ko: '이 링크는 더 이상 사용되지 않거나 주소가 잘못되었어요.', en: 'This link is invalid or no longer in use.' },
+  'dose.units.monitoring': { ko: '모니터링 필요', en: 'Monitoring required' },
+  'calc.nicu.comingSoon': { ko: 'NICU v2 준비 중', en: 'NICU v2 coming' },
+  'boardPrep.mySpecialty': { ko: '내 분과 우선', en: 'My specialty first' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {

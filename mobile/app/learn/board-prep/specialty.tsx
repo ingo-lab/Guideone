@@ -32,7 +32,19 @@ import {
   type BoardPrepSpecialty,
 } from '@/data/boardPrepCards';
 import { useSrCardsStore } from '@/stores/srCards';
-import type { Rating } from '@/features/sr/fsrs';
+import { schedule, type Rating, type SrCardState } from '@/features/sr/fsrs';
+
+/**
+ * R196 Fix 1 — FSRS due-date preview.
+ * Given the current card's SR state, preview how many days until next review
+ * for each rating (1=Again, 2=Hard, 3=Good, 4=Easy).
+ */
+function previewNextDueDays(state: SrCardState, rating: Rating): number {
+  const next = schedule(state, rating);
+  const msPerDay = 24 * 60 * 60 * 1000;
+  const days = Math.round((next.nextReview - Date.now()) / msPerDay);
+  return Math.max(0, days);
+}
 
 type ReviewPhase = 'list' | 'question' | 'answer';
 
@@ -310,7 +322,7 @@ export default function BoardPrepSpecialtyScreen() {
           ) : null}
         </ScrollView>
 
-        {/* FSRS rating bar */}
+        {/* FSRS rating bar — R196 Fix 1: per-button due-date preview */}
         {answered ? (
           <View className="absolute bottom-12 left-0 right-0 px-5">
             <View className="bg-bg-secondary rounded-2xl p-3">
@@ -320,22 +332,38 @@ export default function BoardPrepSpecialtyScreen() {
               <View className="flex-row gap-2">
                 {(
                   [
-                    { rating: 1 as Rating, label: '다시', bg: 'bg-red-50', border: 'border-red-200', text: 'text-red-600' },
-                    { rating: 2 as Rating, label: '어려움', bg: 'bg-orange-50', border: 'border-orange-200', text: 'text-orange-600' },
-                    { rating: 3 as Rating, label: '보통', bg: 'bg-accent-50', border: 'border-accent-200', text: 'text-accent-600' },
-                    { rating: 4 as Rating, label: '쉬움', bg: 'bg-sky-50', border: 'border-sky-200', text: 'text-sky-600' },
+                    { rating: 1 as Rating, label: '다시', bg: 'bg-red-50', border: 'border-red-200', text: 'text-red-600', previewText: 'text-red-400' },
+                    { rating: 2 as Rating, label: '어려움', bg: 'bg-orange-50', border: 'border-orange-200', text: 'text-orange-600', previewText: 'text-orange-400' },
+                    { rating: 3 as Rating, label: '보통', bg: 'bg-accent-50', border: 'border-accent-200', text: 'text-accent-600', previewText: 'text-accent-400' },
+                    { rating: 4 as Rating, label: '쉬움', bg: 'bg-sky-50', border: 'border-sky-200', text: 'text-sky-600', previewText: 'text-sky-400' },
                   ] as const
-                ).map(({ rating, label: rLabel, bg, border, text }) => (
-                  <Pressable
-                    key={rating}
-                    onPress={() => submitRating(rating)}
-                    className={`flex-1 ${bg} border ${border} rounded-xl py-3 items-center active:opacity-80`}
-                    accessibilityRole="button"
-                    accessibilityLabel={rLabel}
-                  >
-                    <Text className={`${text} text-xs font-extrabold`}>{rLabel}</Text>
-                  </Pressable>
-                ))}
+                ).map(({ rating, label: rLabel, bg, border, text, previewText }) => {
+                  const srId = srIdMap[activeCard.id];
+                  const srState = srId ? srCards[srId] : undefined;
+                  const dueDays = srState
+                    ? previewNextDueDays(srState, rating)
+                    : null;
+                  return (
+                    <Pressable
+                      key={rating}
+                      onPress={() => submitRating(rating)}
+                      className={`flex-1 ${bg} border ${border} rounded-xl py-2.5 items-center active:opacity-80`}
+                      accessibilityRole="button"
+                      accessibilityLabel={
+                        dueDays != null
+                          ? `${rLabel}, ${dueDays}일 뒤 재출현`
+                          : rLabel
+                      }
+                    >
+                      <Text className={`${text} text-xs font-extrabold`}>{rLabel}</Text>
+                      {dueDays != null ? (
+                        <Text className={`${previewText} text-2xs mt-0.5`}>
+                          {dueDays === 0 ? '오늘' : `${dueDays}일 뒤`}
+                        </Text>
+                      ) : null}
+                    </Pressable>
+                  );
+                })}
               </View>
             </View>
           </View>

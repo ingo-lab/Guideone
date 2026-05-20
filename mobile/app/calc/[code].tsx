@@ -335,6 +335,14 @@ function GenericCalcScreen({ def }: { def: CalcDef }) {
             </View>
           ) : null}
 
+          {/* R196 Fix 4 — NICU v2 beta note */}
+          {def.betaNote ? (
+            <View className="mt-3 mx-5 bg-bg-secondary border border-bg-tertiary rounded-2xl px-4 py-3 flex-row items-start">
+              <Text className="text-fg-tertiary text-2xs mr-2 mt-0.5">ℹ</Text>
+              <Text className="text-fg-tertiary text-xs leading-5 flex-1">{def.betaNote}</Text>
+            </View>
+          ) : null}
+
           {/* References */}
           <View className="mt-6 mx-5 bg-bg-secondary rounded-2xl p-5">
             <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
