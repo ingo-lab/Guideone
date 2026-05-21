@@ -85,9 +85,7 @@
       "reactCompiler": false
     },
     "extra": {
-      "eas": {
-        "projectId": "TBD-replace-after-eas-init"
-      }
+      "eas": {}
     }
   }
 }
