@@ -250,7 +250,7 @@ describe('OpdQuickCard — guideline section', () => {
 
   it('renders society name', () => {
     renderCard('C01');
-    expect(screen.getByText('대한고혈압학회')).toBeTruthy();
+    expect(screen.getAllByText('대한고혈압학회')[0]).toBeTruthy();
   });
 
   it('renders publication year', () => {

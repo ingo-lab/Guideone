@@ -127,6 +127,6 @@ describe('BackendHealthPill — version prop', () => {
 
   it('appends version in offline state too', () => {
     render(<BackendHealthPill state="offline" version="2.0.0" />);
-    expect(screen.getByText('데모 모드 · v2.0.0')).toBeTruthy();
+    expect(screen.getByText('캐시 모드 · v2.0.0')).toBeTruthy();
   });
 });

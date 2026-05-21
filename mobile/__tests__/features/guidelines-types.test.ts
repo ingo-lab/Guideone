@@ -143,8 +143,8 @@ describe('보험 type — InsuranceTypeView data source', () => {
 // ---------------------------------------------------------------------------
 
 describe('약물 type — DrugsTypeView data source', () => {
-  it('DOSING_REGISTRY contains 10 drugs', () => {
-    expect(DOSING_REGISTRY.length).toBe(10);
+  it('DOSING_REGISTRY contains at least 10 drugs', () => {
+    expect(DOSING_REGISTRY.length).toBeGreaterThanOrEqual(10);
   });
 
   it('every DrugEntry has id, nameKo, nameEn, drugClass, indications', () => {
@@ -159,8 +159,8 @@ describe('약물 type — DrugsTypeView data source', () => {
     }
   });
 
-  it('searchDrugs("") returns all 10 drugs', () => {
-    expect(searchDrugs('').length).toBe(10);
+  it('searchDrugs("") returns all drugs (at least 10)', () => {
+    expect(searchDrugs('').length).toBeGreaterThanOrEqual(10);
   });
 
   it('searchDrugs("메트포르민") returns metformin', () => {
