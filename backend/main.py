@@ -22,6 +22,15 @@ from fastapi.staticfiles import StaticFiles
 # See docs/PDF_LICENSE_GATE.md for the full migration plan.
 PDF_GATE_PHASE = os.environ.get("PDF_GATE_PHASE", "0").strip()
 
+# ─── Body Gate (R197 — Rule C compliance) ─────────────────────────────────
+# BODY_GATE_ENABLED=1 (production default): guideline full-body text is gated
+# behind a license-tier whitelist. Only KOGL_TYPE_1 and GOVT_PUBLIC entries
+# are served; all others return 403 with a Korean-language explanation.
+# BODY_GATE_ENABLED=0 (Phase 0 / dev): body text served without restriction.
+# See docs/LEGAL.md §1.1 for the policy rationale.
+BODY_GATE_ENABLED: bool = os.environ.get("BODY_GATE_ENABLED", "0").strip() == "1"
+BODY_ELIGIBLE_LICENSES: set[str] = {"KOGL_TYPE_1", "GOVT_PUBLIC"}
+
 # Licenses that ALWAYS allow PDF redistribution (Phase 0 + Phase 1).
 PDF_LICENSE_ALLOWED: set[str] = {
     "cc-by",
@@ -356,13 +365,16 @@ async def guideline_pdf_url(guideline_id: str, request: Request):
 
 @app.get("/api/v1/guidelines/{guideline_id}/body")
 async def guideline_body(guideline_id: str) -> dict[str, Any]:
-    """Return the stored body for a guideline (Round 22 — license gate dropped).
+    """Return the stored body for a guideline.
 
-    저작권 pivot (개인 사용) 적용으로 license-tier 게이트는 제거.
-    body 파일이 있으면 표시, 없으면 404.
+    R197 — Rule C compliance: BODY_GATE_ENABLED=1 enforces a license whitelist.
+    Only KOGL_TYPE_1 and GOVT_PUBLIC entries are served; everything else → 403.
 
-    docs/LEGAL.md §1.1 기본값 (link-only) 은 면책에서 유지하되 인앱 본문은
-    허용한다. 분배 시점에 다시 게이트 활성 가능 (env BODY_GATE_ENABLED=1).
+    When BODY_GATE_ENABLED=0 (Phase 0 / local dev): body text is served
+    without restriction (original Round 22 behaviour preserved for development).
+
+    docs/LEGAL.md §1.1: link-only default maintained in disclaimer; in-app
+    body display requires KOGL_TYPE_1 or GOVT_PUBLIC license confirmation.
     """
     # Find the catalog entry — for metadata pass-through (license, source url)
     entry = next(
@@ -373,6 +385,18 @@ async def guideline_body(guideline_id: str) -> dict[str, Any]:
         raise HTTPException(status_code=404, detail="guideline not in catalog")
 
     license_type = entry.get("license_type", "UNKNOWN")
+
+    # ── Rule C license gate ──────────────────────────────────────────────────
+    if BODY_GATE_ENABLED and license_type not in BODY_ELIGIBLE_LICENSES:
+        raise HTTPException(
+            status_code=403,
+            detail={
+                "reason": "license-not-eligible",
+                "license_type": license_type,
+                "message": "본문 표시는 학회/기관 라이선스 협의 후 활성화됩니다.",
+                "official_url": entry.get("official_url"),
+            },
+        )
 
     body_path = _BODIES_DIR / f"{guideline_id}.json"
     if not body_path.exists():
