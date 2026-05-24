@@ -35,16 +35,17 @@ const STATE_STYLES: Record<BackendHealthState, {
     dot: '#10B981',    // accent-500
     label: '온라인',
   },
-  // Round 120: "Backend OFF" → "데모 모드". The app fully functions in offline
-  // mode (local seed data covers Phase 0 demo). The old red "Backend OFF" pill
-  // implied a broken state to users; "데모 모드" + neutral teal accurately
-  // describes the actual UX (everything works, just no Anthropic AI calls).
+  // Round 120 → Round 194: "Backend OFF" → "데모 모드" → "캐시 모드".
+  // R190 wired Supabase + Cloud Run, so this pill no longer means "we have
+  // no backend" — it means the app couldn't reach the backend this session
+  // and is rendering from local cache. "캐시 모드" matches the language
+  // already used in the 4 cache-fallback surfaces shipped in R128.
   offline: {
     bg: '#E6F4F4',     // brand-50 — calm teal, not alarming danger red
     border: '#BFE3E3', // brand-100
     text: '#084848',   // brand-700
     dot: '#0F7575',    // brand-500
-    label: '데모 모드',
+    label: '캐시 모드',
   },
   loading: {
     bg: '#F2F4F6',     // bg-secondary

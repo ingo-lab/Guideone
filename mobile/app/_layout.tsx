@@ -262,6 +262,13 @@ export default function RootLayout() {
             name="auth"
             options={{ headerShown: false, presentation: 'modal', animation: 'slide_from_bottom' }}
           />
+          {/* R197 fix: Supabase magic-link + OAuth deep-link return target.
+              guideone://auth/callback → this screen.
+              gestureEnabled=false prevents accidental swipe-back mid-verify. */}
+          <Stack.Screen
+            name="auth/callback"
+            options={{ headerShown: false, animation: 'fade', gestureEnabled: false }}
+          />
           <Stack.Screen
             name="legal/[type]"
             options={{ headerShown: false, presentation: 'modal', animation: 'slide_from_bottom' }}

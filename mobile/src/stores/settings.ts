@@ -107,6 +107,15 @@ export interface SettingsState {
    * 유효 범위: 1–30분. Default 5분/환자.
    */
   roundsTimerTargetMinPerPatient: number;
+  /**
+   * R195 Phase B.5 — 외래 카드 표시 방식.
+   *
+   * 'sheet'      — bottom-sheet (기본값, 검색 결과 context 유지)
+   * 'fullscreen' — 풀스크린 modal (노년/가독성 우선 페르소나 선호)
+   *
+   * query param ?mode=fullscreen 이 최우선; 미지정 시 이 설정 사용.
+   */
+  opdCardMode: 'sheet' | 'fullscreen';
   setLang: (lang: Lang) => void;
   setTheme: (theme: Theme) => void;
   setFontScale: (fontScale: number) => void;
@@ -122,6 +131,7 @@ export interface SettingsState {
   setRoundsPreset: (id: DisplayStatusPresetId) => void;
   setBookmarksViewMode: (mode: 'list' | 'grid') => void;
   setRoundsTimerTargetMinPerPatient: (v: number) => void;
+  setOpdCardMode: (mode: 'sheet' | 'fullscreen') => void;
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -144,6 +154,7 @@ export const useSettingsStore = create<SettingsState>()(
       roundsPreset: DEFAULT_PRESET,
       bookmarksViewMode: 'list',
       roundsTimerTargetMinPerPatient: 5,
+      opdCardMode: 'sheet',
       setLang: (lang) => set({ lang }),
       setTheme: (theme) => set({ theme }),
       setFontScale: (fontScale) => set({ fontScale }),
@@ -168,11 +179,12 @@ export const useSettingsStore = create<SettingsState>()(
         const clamped = Math.max(1, Math.min(30, Math.round(v)));
         set({ roundsTimerTargetMinPerPatient: clamped });
       },
+      setOpdCardMode: (opdCardMode) => set({ opdCardMode }),
     }),
     {
       name: 'go.settings',
       storage: createJSONStorage(() => AsyncStorage),
-      version: 10,
+      version: 11,
       migrate: (persistedState, _version) => {
         const s = (persistedState ?? {}) as Partial<SettingsState>;
         // v1 → v2: emrVisionEnabled 추가.
@@ -184,6 +196,7 @@ export const useSettingsStore = create<SettingsState>()(
         // v7 → v8: roundsPreset 추가 (R160, default 'general').
         // v8 → v9: bookmarksViewMode 추가 (R178, default 'list').
         // v9 → v10: roundsTimerTargetMinPerPatient 추가 (R183, default 5).
+        // v10 → v11: opdCardMode 추가 (R195 Phase B.5, default 'sheet').
         return {
           ...s,
           emrVisionEnabled: s.emrVisionEnabled ?? false,
@@ -198,6 +211,7 @@ export const useSettingsStore = create<SettingsState>()(
           roundsPreset: s.roundsPreset ?? DEFAULT_PRESET,
           bookmarksViewMode: s.bookmarksViewMode ?? 'list',
           roundsTimerTargetMinPerPatient: s.roundsTimerTargetMinPerPatient ?? 5,
+          opdCardMode: (s as Partial<SettingsState>).opdCardMode ?? 'sheet',
         } as SettingsState;
       },
     },

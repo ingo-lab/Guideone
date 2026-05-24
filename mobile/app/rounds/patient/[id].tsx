@@ -815,7 +815,7 @@ export default function PatientDetailScreen() {
             {/* Existing notes */}
             {patient.notes.length > 0 ? (
               <View className="px-4 mb-3">
-                <Eyebrow>메모 {patient.notes.length}건</Eyebrow>
+                <Eyebrow>회진 메모 {patient.notes.length}건</Eyebrow>
                 {patient.notes.map((note) => (
                   <View
                     key={note.id}
@@ -839,7 +839,7 @@ export default function PatientDetailScreen() {
             <View className="px-4 mb-2">
               <View className="flex-row items-center mb-2">
                 <View className="flex-1">
-                  <Eyebrow>메모</Eyebrow>
+                  <Eyebrow>회진 메모 입력</Eyebrow>
                 </View>
                 <VoiceMemo patientId={patient.id} disabled />
               </View>

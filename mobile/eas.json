@@ -38,7 +38,8 @@
         "buildType": "app-bundle"
       },
       "env": {
-        "EXPO_PUBLIC_DEMO_MODE": "false"
+        "EXPO_PUBLIC_DEMO_MODE": "false",
+        "EXPO_PUBLIC_API_URL": "https://guideone-api-u2tyasg3yq-du.a.run.app/api/v1"
       }
     }
   },

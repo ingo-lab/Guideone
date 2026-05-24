@@ -295,13 +295,15 @@ describe('Registry integration', () => {
     }
   });
 
-  it('drug_dosing group lists all 8 + original 3', () => {
+  it('drug_dosing group lists 8 drugs + 3 base + 3 empiric (R195 Phase C)', () => {
+    // R105: 8 drug-dose defs added. R195 Phase C: +3 empiric antibiotic codes = 14 total
     const group = CALC_GROUPS.find((g) => g.key === 'drug_dosing');
     expect(group).toBeDefined();
-    expect(group!.codes.length).toBe(11);
+    expect(group!.codes.length).toBe(14);
   });
 
-  it('CALC_REGISTRY now has 71 calcs (was 63)', () => {
-    expect(Object.keys(CALC_REGISTRY).length).toBe(71);
+  it('CALC_REGISTRY now has 87 calcs (R196 Phase E: +4 NICU v2 = 87 total)', () => {
+    // R41: 63, R105: +8=71, R195 Phase C: +12=83, R196 Phase E: +4=87
+    expect(Object.keys(CALC_REGISTRY).length).toBe(87);
   });
 });

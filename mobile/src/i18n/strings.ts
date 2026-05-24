@@ -31,7 +31,7 @@ const STRINGS: Dict = {
   // ---------------------------------------------------------------
   'tab.home': { ko: '홈', en: 'Home' },
   'tab.guidelines': { ko: '가이드라인', en: 'Guidelines' },
-  'tab.notes': { ko: '메모', en: 'Notes' },
+  'tab.notes': { ko: '케이스 기록', en: 'Case records' },
   'tab.community': { ko: '커뮤니티', en: 'Community' },
   'tab.explore': { ko: '발견', en: 'Discover' },
   'tab.profile': { ko: '내 정보', en: 'Profile' },
@@ -193,10 +193,13 @@ const STRINGS: Dict = {
   // ---------------------------------------------------------------
   // Auth
   // ---------------------------------------------------------------
+  // R194 UX audit: legacy DEMO badge — only shown when EXPO_PUBLIC_DEMO_MODE=true
+  // (build-time flag, disabled in production since R189). Copy below explains the
+  // demo posture for the rare developer build that still uses demo mode.
   'auth.demoBadge': { ko: 'DEMO 모드', en: 'DEMO mode' },
   'auth.demoBody': {
-    ko: '실제 인증은 시험 후 Supabase 연결 시 활성. 지금은 데모 사용자가 즉시 로그인됩니다.',
-    en: 'Real auth ships post-exam (Supabase). Demo mode signs you in instantly.',
+    ko: '데모 빌드입니다. 실제 인증·동기화는 일반 빌드에서 활성화됩니다.',
+    en: 'Demo build. Real authentication and sync are enabled in standard builds.',
   },
   'auth.heroTitle': { ko: 'GuideOne 에\n오신 것을 환영해요', en: 'Welcome to\nGuideOne' },
   'auth.heroSubtitle': {
@@ -232,6 +235,33 @@ const STRINGS: Dict = {
   'auth.errorEmailInvalid': { ko: '올바른 이메일 형식으로 입력해주세요.', en: 'Enter a valid email.' },
   'auth.errorNameEmpty': { ko: '닉네임을 입력해주세요.', en: 'Display name is required.' },
   'auth.errorNameTooLong': { ko: '닉네임은 20자 이하로 입력해주세요.', en: 'Display name must be 20 chars or fewer.' },
+
+  // ── Round 198 — Supabase resilience copy ─────────────────────────────────
+  // All keys below are informational (F250). No action verbs.
+  'auth.networkDown': {
+    ko: '인증 서버 응답이 잠시 느려요. 잠시 후 다시 시도하거나, 둘러보기로 먼저 살펴봐 주세요.',
+    en: 'Authentication server is slow right now. You can try again later, or browse as a guest in the meantime.',
+  },
+  'auth.guestFallbackCta': {
+    ko: '둘러보기 (게스트) 로 시작',
+    en: 'Browse as guest',
+  },
+  'auth.guestFallbackHint': {
+    ko: '게스트 모드에서도 가이드라인·계산기 같은 참고 기능은 그대로예요. 로그인은 나중에 프로필에서 이어가실 수 있어요.',
+    en: 'Guest mode keeps reference features like guidelines and calculators available. You can sign in later from the profile screen.',
+  },
+  'auth.reloginHint': {
+    ko: '오랜만에 오셨네요. 보안을 위해 다시 한번 로그인 부탁드려요.',
+    en: 'It has been a while. For security, signing in again is required.',
+  },
+  'auth.magicLinkNotReceived': {
+    ko: '이메일이 안 보이면 스팸함도 한번 확인해 주세요. 24시간 안에 안 도착하면 새 링크를 요청해 주세요.',
+    en: 'If the email is missing, please check the spam folder. After 24 hours, a fresh link can be requested.',
+  },
+  'auth.linkExpiredHint': {
+    ko: '인증 링크는 24시간만 유효해요. 새 링크는 로그인 화면에서 요청할 수 있어요.',
+    en: 'Verification links are valid for 24 hours. A new link can be requested from the sign-in screen.',
+  },
 
   // Profile edit screen
   'profileEdit.title': { ko: '프로필 편집', en: 'Edit profile' },
@@ -304,9 +334,11 @@ const STRINGS: Dict = {
   'profile.deleteAccount': { ko: '계정 탈퇴 (PIPA)', en: 'Delete account (PIPA)' },
   'profile.signIn': { ko: '로그인 · 회원가입', en: 'Sign in · sign up' },
   'profile.accountInfo': { ko: '계정 정보', en: 'Account info' },
-  'profile.demoMode': { ko: '데모 모드', en: 'Demo mode' },
-  'profile.demoNote': { ko: '지금은 로컬 데모 — Supabase 연결은 시험 후.', en: 'Local demo for now — Supabase ships post-exam.' },
-  'profile.appSettingsHint': { ko: '각 항목 탭 → 옵션 선택 화면 (Round 33).', en: 'Tap a row to open its options.' },
+  // R194 UX audit: post-R190 corrections. Supabase is now wired in production,
+  // and internal "Round 33" naming should never leak into user-facing copy.
+  'profile.demoMode': { ko: '게스트', en: 'Guest' },
+  'profile.demoNote': { ko: '로그인 또는 게스트로 계속할 수 있어요.', en: 'Sign in or continue as guest.' },
+  'profile.appSettingsHint': { ko: '각 항목을 탭하면 옵션 화면이 열려요.', en: 'Tap a row to open its options.' },
   'profile.specialtyHint': {
     ko: '설정 시 가이드라인 / 커뮤니티 화면에 내 분과 · 병원 노트가 우선 노출됩니다.',
     en: 'Once set, your specialty and hospital notes float to the top.',
@@ -427,6 +459,110 @@ const STRINGS: Dict = {
     ko: '교육·참고용. 진료 판단은 의료진 책임.',
     en: 'Educational reference only — clinical judgment remains with the clinician.',
   },
+
+  // ---------------------------------------------------------------
+  // Personal Library (F011) — Round 191
+  // F250: no action verbs. 교육·참고용 only.
+  // ---------------------------------------------------------------
+  'library.title': { ko: '내 라이브러리', en: 'My Library' },
+  'library.emptyTitle': { ko: '라이브러리가 비어있어요', en: 'Library is empty' },
+  'library.emptyBody': {
+    ko: '학회에서 받은 PDF 를 추가해서 시작해보세요.',
+    en: 'Add PDFs you obtained from medical societies to get started.',
+  },
+  'library.emptyChecklistLink': { ko: '다운로드 체크리스트 보기', en: 'View download checklist' },
+  'library.addFab': { ko: '+ PDF 추가', en: '+ Add PDF' },
+  'library.entryCount': { ko: '{count}개', en: '{count} files' },
+  'library.sizeTotal': { ko: '총 {size}', en: 'Total {size}' },
+  'library.matchLabel.exact': { ko: '자동 매칭', en: 'Auto-matched' },
+  'library.matchLabel.fuzzy': { ko: '유사 매칭', en: 'Fuzzy-matched' },
+  'library.matchLabel.manual': { ko: '직접 선택', en: 'Manually linked' },
+  'library.matchLabel.unmatched': { ko: '미연결', en: 'Unlinked' },
+
+  // Add flow
+  'library.add.title': { ko: 'PDF 추가', en: 'Add PDF' },
+  'library.add.pickButton': { ko: 'PDF 파일 선택', en: 'Select PDF' },
+  'library.add.matchHeading': { ko: '가이드라인 연결', en: 'Link to guideline' },
+  'library.add.matchSubtitle': {
+    ko: '이 PDF 와 가장 가까운 가이드라인을 선택해주세요.',
+    en: 'Select the closest matching guideline for this PDF.',
+  },
+  'library.add.noMatch': { ko: '일치하는 항목 없음', en: 'No match found' },
+  'library.add.searchManual': { ko: '직접 검색', en: 'Search manually' },
+  'library.add.skipMatch': { ko: '건너뛰기', en: 'Skip' },
+  'library.add.confirm': { ko: '추가하기', en: 'Add to library' },
+  'library.add.adding': { ko: '추가 중…', en: 'Adding…' },
+  'library.add.successToast': { ko: '라이브러리에 추가됐습니다', en: 'Added to library' },
+  'library.add.errorToast': { ko: 'PDF 추가 중 문제가 생겼습니다', en: 'Could not add PDF' },
+
+  // Viewer
+  'library.viewer.openError': { ko: 'PDF 를 열 수 없습니다', en: 'Cannot open PDF' },
+  'library.viewer.easRequired': {
+    ko: 'PDF 뷰어는 EAS Build 에서 사용 가능합니다.',
+    en: 'The PDF viewer is available in EAS Build.',
+  },
+  'library.viewer.changeMatch': { ko: '매칭 변경', en: 'Change match' },
+  'library.viewer.removeEntry': { ko: '라이브러리에서 제거', en: 'Remove from library' },
+  'library.viewer.removeConfirmTitle': { ko: '라이브러리에서 제거', en: 'Remove from library' },
+  'library.viewer.removeConfirmBody': {
+    ko: '이 PDF 가 라이브러리에서 제거됩니다. 기기에서 삭제되어요.',
+    en: 'This PDF will be removed from your library and deleted from your device.',
+  },
+
+  // Profile row
+  'library.profileRow': { ko: '내 PDF 라이브러리 ({count}개)', en: 'My PDF Library ({count} files)' },
+
+  // Molecule link row
+  'library.linkRow.openPdf': { ko: '내 PDF 열기', en: 'Open my PDF' },
+  'library.linkRow.addPdf': { ko: '내 PDF 연결', en: 'Link my PDF' },
+
+  // ---------------------------------------------------------------
+  // R195 — F080 Guideline revision tracking
+  // ---------------------------------------------------------------
+  'guideline.recentlyChanged': { ko: '최근 개정', en: 'Recently changed' },
+  /** Use manual .replace('{days}', String(days)) — t() does not interpolate. */
+  'guideline.daysAgo': { ko: '{days}일 전 개정', en: 'Revised {days}d ago' },
+
+  // ---------------------------------------------------------------
+  // R195 Phase B — OPD 5-minute Quick-Card (F081)
+  // ---------------------------------------------------------------
+  'opd.title': { ko: '외래 카드', en: 'OPD Card' },
+  'opd.section.guideline': { ko: '가이드라인', en: 'Guideline' },
+  'opd.section.drugs': { ko: '관련 약물', en: 'Related drugs' },
+  'opd.section.icd10': { ko: 'ICD-10', en: 'ICD-10' },
+  'opd.section.note': { ko: '외래 메모', en: 'OPD note' },
+  'opd.section.openOfficial': { ko: '원본 가이드라인 보기', en: 'Open original' },
+  'opd.cta.openCard': { ko: '외래 카드로 보기', en: 'Open OPD card' },
+  'opd.cta.dosecalc': { ko: '용량 계산기 진입', en: 'Open dose calc' },
+  'opd.cta.copyIcd10': { ko: '복사', en: 'Copy' },
+  'opd.empty.guideline': { ko: '가이드라인 정보 준비 중', en: 'Guideline info pending' },
+  'opd.note.placeholder': { ko: '외래 관련 메모 (환자 식별 정보 제외)', en: 'OPD note (no patient identifiers)' },
+  'opd.note.save': { ko: '저장', en: 'Save' },
+  'opd.note.saved': { ko: '저장됐어요', en: 'Saved' },
+  'opd.note.phiWarning': { ko: '환자 식별 정보가 감지됐어요. 수정 후 저장해주세요.', en: 'Patient identifier detected. Please revise before saving.' },
+  'opd.drugs.referenceLabel': { ko: '참고 용량 범위', en: 'Reference dose range' },
+  'opd.icd10.copied': { ko: 'ICD-10 복사됐어요', en: 'ICD-10 copied' },
+  // R195 Phase B.5 — clipboard + fullscreen mode
+  'opd.copied.icd10': { ko: 'ICD-10 코드 복사됨', en: 'ICD-10 code copied' },
+  'opd.mode.sheet': { ko: '카드 (시트)', en: 'Card (sheet)' },
+  'opd.mode.fullscreen': { ko: '풀스크린', en: 'Fullscreen' },
+  'settings.opdMode.label': { ko: '외래 카드 표시 방식', en: 'OPD card display' },
+  'settings.opdMode.hint': { ko: '시트 = 작게 / 풀스크린 = 크게 (가독성 우선)', en: 'Sheet = compact / Fullscreen = larger (readability)' },
+  // R195 Phase D — 분과 보드 prep SR 카드
+  'learn.boardPrep.title': { ko: '분과 보드 prep', en: 'Board prep' },
+  'learn.boardPrep.subtitle': { ko: 'R3/R4 대상 · 한국 분과 보드 SR 카드', en: 'For R3/R4 · Korean board prep' },
+  'learn.boardPrep.select': { ko: '분과 선택', en: 'Select specialty' },
+  'learn.boardPrep.dueCount': { ko: '오늘 {count}장 due', en: '{count} due today' },
+  'learn.boardPrep.progress': { ko: '진행률 {percent}%', en: '{percent}% complete' },
+  'card.source': { ko: '참고 가이드라인', en: 'Source guideline' },
+  'card.keyKeywords': { ko: '핵심 키워드', en: 'Key keywords' },
+  // R196 polish — β16+ friction fixes
+  'fsrs.preview.days': { ko: '{days}일 뒤 재출현', en: 'Next due in {days}d' },
+  'notFound.deepLink.title': { ko: '잘못된 링크', en: 'Invalid link' },
+  'notFound.deepLink.body': { ko: '이 링크는 더 이상 사용되지 않거나 주소가 잘못되었어요.', en: 'This link is invalid or no longer in use.' },
+  'dose.units.monitoring': { ko: '모니터링 필요', en: 'Monitoring required' },
+  'calc.nicu.comingSoon': { ko: 'NICU v2 준비 중', en: 'NICU v2 coming' },
+  'boardPrep.mySpecialty': { ko: '내 분과 우선', en: 'My specialty first' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {

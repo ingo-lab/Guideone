@@ -4,6 +4,7 @@ import {
   BookOpen,
   Check,
   ChevronLeft,
+  ClipboardList,
   Eye,
   GraduationCap,
   Library,
@@ -24,9 +25,11 @@ import { QuickActionTile } from '@/ui/molecules/QuickActionTile';
 import { StreakWidget } from '@/ui/molecules/StreakWidget';
 import { DailyCurationCard } from '@/ui/molecules/DailyCurationCard';
 import { useSrCardsStore } from '@/stores/srCards';
+import { useAuthStore } from '@/stores/auth';
 import { useDailyCurationStore } from '@/stores/dailyCuration';
 import { seedSrCardsIfEmpty } from '@/features/sr/seedOnLaunch';
 import { formatDateKey } from '@/features/curation/dailyGuideline';
+import { isBoardPrepSegment, getCardCountsBySpecialty } from '@/data/boardPrepCards';
 
 /**
  * 학습 모드 — Round 16 + EDU01 (Round 76).
@@ -168,6 +171,14 @@ export default function LearnScreen() {
   const todayKey = formatDateKey(new Date());
   const curationAckedToday = hasAcked(todayKey);
 
+  // R195 Phase D — Board prep segment guard
+  const userSegment = useAuthStore((s) => s.user?.segment ?? 'student');
+  const showBoardPrep = isBoardPrepSegment(userSegment);
+  const boardPrepCounts = showBoardPrep ? getCardCountsBySpecialty() : null;
+  const totalBoardPrepCards = boardPrepCounts
+    ? Object.values(boardPrepCounts).reduce((a, b) => a + b, 0)
+    : 0;
+
   // Seed 30 sample cards if none exist (idempotent)
   useEffect(() => {
     seedSrCardsIfEmpty();
@@ -272,8 +283,10 @@ export default function LearnScreen() {
               <Text className="text-fg-secondary text-base font-bold">홈으로</Text>
             </Pressable>
 
+            {/* R194 UX audit: dropped "Phase 0" prefix — user-facing copy
+                shouldn't expose internal phase naming. */}
             <Text className="text-fg-tertiary text-2xs text-center mt-6 px-4 leading-4">
-              Phase 0 · 10장 데모 deck · Anki TSV export 와 segment 별 deck · KMLE 출제빈도는 v1.0
+              10장 데모 deck · Anki TSV export 와 segment 별 deck · KMLE 출제빈도는 v1.0
               에서 활성됩니다.
             </Text>
           </ScrollView>
@@ -396,6 +409,30 @@ export default function LearnScreen() {
             ) : null}
             <ArrowRight size={16} color="#6B7684" strokeWidth={2.2} />
           </Pressable>
+
+          {/* R195 Phase D — 분과 보드 prep entry (R3/R4 only) */}
+          {showBoardPrep ? (
+            <>
+              <Eyebrow>분과 보드 prep</Eyebrow>
+              <Pressable
+                onPress={() => router.push('/learn/board-prep' as never)}
+                className="bg-white border border-bg-tertiary rounded-2xl p-4 mb-5 shadow-sm flex-row items-center active:bg-bg-secondary"
+                accessibilityRole="button"
+                accessibilityLabel={`분과 보드 prep — ${totalBoardPrepCards}장 SR 카드`}
+              >
+                <View className="w-10 h-10 rounded-xl bg-violet-50 items-center justify-center mr-3">
+                  <ClipboardList size={20} color="#7C3AED" strokeWidth={2} />
+                </View>
+                <View className="flex-1">
+                  <Text className="text-fg-primary text-sm font-extrabold">분과 보드 prep</Text>
+                  <Text className="text-fg-tertiary text-xs mt-0.5">
+                    R3/R4 대상 · 한국 분과 보드 SR 카드 · {totalBoardPrepCards}장
+                  </Text>
+                </View>
+                <ArrowRight size={16} color="#6B7684" strokeWidth={2.2} />
+              </Pressable>
+            </>
+          ) : null}
 
           {/* Flashcard eyebrow */}
           <Eyebrow color="#0F7575">Flashcard #{idx + 1}</Eyebrow>

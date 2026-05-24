@@ -171,6 +171,51 @@
     "insurance_footer": "본 정보는 HIRA 고시·학회 가이드라인 참고용이며, 정확한 보험 처리는 원무과 또는 건강보험심사평가원 확인이 필요합니다.",
     "score_footer": "교육·참고용. 진료 판단은 의료진 책임."
   },
+  "calc": {
+    "input": {
+      "neonate": {
+        "ga": "재태주수 (weeks)",
+        "postnatal": "생후 일수"
+      },
+      "pediatric": {
+        "age": "소아 나이"
+      },
+      "pregnancy": {
+        "week": "임신 주수"
+      },
+      "ga": "재태주수 (주)",
+      "postnatalDay": "생후 (일)",
+      "postnatalHour": "생후 (시간)"
+    },
+    "section": {
+      "coverage": "경험적 항균 범위 참고"
+    },
+    "nicu": {
+      "biliLight": {
+        "title": "Bhutani 광선치료 참고 cutoff"
+      },
+      "tpn": {
+        "title": "NICU TPN 시작 참고 rate"
+      },
+      "fluid": {
+        "title": "신생아 maintenance fluid 참고"
+      },
+      "doseGa": {
+        "title": "GA-보정 약물 dose 참고"
+      },
+      "disclaimer": "참고: 환아 임상상황에 따라 의료진 판단 우선"
+    }
+  },
+  "drug": {
+    "adultDoseRef": "성인 참고 용량",
+    "pediatricDoseRef": "소아 참고 용량",
+    "neonateDoseRef": "신생아 참고 용량",
+    "renalAdjustRef": "신장 보정 참고",
+    "hepaticAdjustRef": "간 보정 참고",
+    "pregnancyTier": "임신 등급",
+    "lactationNotes": "수유 참고",
+    "empiricCoverage": "경험적 범위"
+  },
   "errors": {
     "card_not_found": "카드를 찾을 수 없어요",
     "insurance_not_found": "보험 카드를 찾을 수 없어요",

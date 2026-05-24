@@ -1426,3 +1426,305 @@ R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Res
 - **Common friction**: device-local only (multi-device sync 부재), categorical export 의 user expectation gap (한국어 charset / PIPA §17 footnote).
 - **Common risk**: PIPA §39 grace period 부재 (즉시 wipe 만), Phase 1 backend 미연동 시 server-side data hold X, segment change history 부재.
 
+---
+
+## Round 191 Batch — Personal Library (F501)
+
+> Local PDF import + 3-strategy filename matcher + in-app viewer. On-device only (no upload). Accessed via Profile row or card detail PersonalLibraryLinkRow.
+
+### Feature: F501 — 개인 PDF 라이브러리
+
+**본과4 (`stu-004`)** — 학교 도서관에서 내려받은 고혈압 진료지침 2022 PDF 를 앱에 연결하고 싶다. 파일명이 `고혈압_가이드라인_2022.pdf` 이라 ID-prefix 전략이 아닌 bigram fuzzy 로 `C01` 매칭. 파일 선택 후 후보 3개가 뜨고 올바른 가이드라인을 탭 → 카드 상세에서 '내 PDF 열기' 버튼 등장. **교체하는 행동**: 외부 PDF 뷰어 앱 이탈 없이 GuideOne 내 원문 확인. **마찰**: bigram 점수 0.68 이지만 후보 3개 중 어느 게 맞는지 긴 한국어 제목으로 판단해야 함 — 제목 미리보기 없으면 혼란. **위험**: 파일명이 일반적 (`진료지침.pdf`) 이면 후보 6개 가이드라인이 모두 0.3대 점수로 top 3 안에 잘못된 것 선택 가능.
+
+**인턴 (`intern-003`)** — 응급실 rotation 중 뇨 패혈증 프로토콜 PDF 를 즉시 보고 싶다. `Sepsis_Bundle_2023.pdf` 파일명 → Strategy 3 English fuzzy 로 `C05` (sepsis 가이드라인) 매칭 성공. 라이브러리 목록 → 탭 → in-app PDF 뷰어 오픈. **교체하는 행동**: 카카오톡 의국 채널 PDF 공유 → 찾기 시간 절약. **마찰**: Expo Go 환경에서는 뷰어가 "EAS Build 에서 사용 가능합니다" fallback 카드만 보임 — 병원 내 실제 사용 불가 friction. **위험**: 응급 상황에서 fallback 화면을 만나면 앱 신뢰도 하락; EAS Build 배포 전까지 적절한 안내 필요.
+
+**내과 R2 (`r2-im-002`)** — 순환기내과 rotation 에서 심부전 가이드라인 PDF 를 이미 보유. `C10_심부전가이드라인.pdf` → Strategy 1 ID-prefix `C10` 완벽 매칭(1.0). 카드 상세 → 녹색 '내 PDF 열기' 버튼 탭 → 해당 페이지 즉시. **교체하는 행동**: Dropbox/iCloud 앱 전환 없이 가이드라인 카드와 원문 PDF 동시 참조. **마찰**: 여러 버전 PDF 보유 시 (2020 vs 2022) 두 파일 모두 `C10` 매칭 → 같은 guidelineId 에 덮어쓰기 아닌 별도 entry 로 분리됨 — 어느 버전인지 UI 에서 미표시. **위험**: `lastOpenedAt` 갱신만 있고 파일 버전 구분 없어 구버전 PDF 를 최신으로 오인 가능.
+
+**외과 R3 (`r3-sx-001`)** — 외상외과 rotation. 외상 지침 PDF `(R01)_외상진료지침_2021.pdf` → Strategy 2 ID-in-brackets → `R01` 매칭(0.95). 가이드라인 카드 없이 직접 라이브러리 목록에서 접근. **교체하는 행동**: 수술실 입실 전 30초 안에 특정 프로토콜 확인. **마찰**: 라이브러리 목록이 plain list — guideline 매칭 안 된 PDF (guidelineId: null) 와 매칭된 PDF 가 섞여 구분 어려움; 목록 상단에 고정 즐겨찾기 없음. **위험**: 수술 중 장갑 낀 손가락으로 정확한 탭 어려움 — 행 높이가 작으면 터치 실수.
+
+**가정의학과 교수 (`att-fm-001`)** — 학생 교육용으로 여러 학회 가이드라인 PDF 20개 관리. 일괄 추가 (multiple: true DocumentPicker 지원). 파일 20개 선택 → 각각 매칭 후 순차 import. **교체하는 행동**: 개인 NAS/iCloud 폴더 대신 GuideOne 내 카탈로그 연결로 강의 준비 시간 단축. **마찰**: 20개 파일 매칭 시 UI 가 각 파일마다 후보 선택 요구 → 20회 탭 필요; 배치 자동 매칭 + 수동 override 가 더 효율적. **위험**: 기기 변경 시 (iOS → 새 iPhone) localUri 가 무효화 — 재import 절차 없어 라이브러리 전체 깨짐; Phase 1 iCloud Backup 연동 필요.
+
+---
+
+### Coverage summary (R191 batch)
+- **5/8 카테고리** (실습생/본과4 / 인턴 / R2 / R3 / 교수님).
+- **1 feature × 5 personas = 5 mini-assessments** (F501 Personal Library).
+- **Common friction**: Expo Go fallback (EAS Build 전 뷰어 불가), 다중 버전 PDF 구분 없음, 대량 import 시 수동 매칭 반복.
+- **Common risk**: 기기 교체 시 localUri 무효화, 구버전 PDF 최신 오인, 일반적 파일명 시 fuzzy 오매칭 가능성.
+
+---
+
+## Feature: F080 — 가이드라인 개정 알림 + Recently Changed 배지 (R195 Phase A)
+
+> RecentlyChangedBadge atom + `guidelineRevision.ts` helper. 6개월 이내 개정 가이드라인에 "최근 개정" 배지 표시. Phase B (push notification)는 deferred.
+
+### `stu-004` — 본과 4학년 KMLE prep 막바지 (이ㅁㅅ)
+- **(a) When**: KMLE 2달 전, 고혈압 가이드라인을 찾아볼 때 "JNC7, JNC8, ESH/ESC, ACC/AHA 중 어느 게 최신이야?" 헷갈려서 GuideOne 목록에 들어와요. 배지가 보이면 어느 항목이 최근에 바뀐 건지 한눈에 파악돼요.
+- **(b) Replaces**: KMLE 강의 커뮤니티 게시판에서 "가이드라인 업데이트됐나요?" 질문 글 찾기 + 학회 사이트 직접 접속하여 발간일 확인 2-step.
+- **(c) Friction**: `published_date` 없는 가이드라인은 배지가 안 뜨는데, 배지 없음이 "구버전"인지 "날짜 미입력"인지 구분이 안 돼요.
+- **(d) Risk**: 배지 없는 가이드라인을 최신이라고 믿고 공부했다가 실제로는 새 에디션이 나온 것을 놓쳐 KMLE 에서 오답을 고를 수 있어요.
+
+### `intern-003` — 응급실 인턴 2개월차 (박ㅇㅇ)
+- **(a) When**: 응급실 오버나이트 중 패혈증 번들 적용 전에 Sepsis-3 vs SIRS 기준을 빠르게 체크할 때, 검색 결과에서 "최근 개정" 배지가 붙은 항목을 먼저 탭해요.
+- **(b) Replaces**: UpToDate 원내 접속 → 가이드라인 버전 날짜 확인 → PubMed 검색으로 최신 메타 확인하는 3-step 루틴.
+- **(c) Friction**: compact 배지에 일수 텍스트가 숨겨져 있어서 "얼마나 최근인지"를 바로 알 수 없고, 상세 화면까지 들어가야 full 배지가 보여요.
+- **(d) Risk**: 응급 상황에서 배지 유무에 과신해 개정 날짜보다 내용 변화(evidence grade 변경)를 놓칠 가능성.
+
+### `r2-im-002` — 내과 R2 심장학 지망 (정ㅁㅇ)
+- **(a) When**: 회진 직전 AF ablation 후 항응고 요법 관련 ACC/AHA vs ESC 최신 가이드라인을 비교할 때 열어요. 두 가이드라인 row 에 배지가 각각 달리 붙어 있으면 어느 게 더 최근 개정인지 바로 파악돼요.
+- **(b) Replaces**: 두 학회 사이트 탭을 동시에 열고 발간일을 메모장에 적어 비교하는 수동 작업.
+- **(c) Friction**: AF 처럼 여러 버전이 공존하는 경우 배지가 가장 최신 entry 에만 붙는데, previous_versions 와의 관계가 UI 에서 명시되지 않아서 혼란스러울 수 있어요.
+- **(d) Risk**: 최근 개정 가이드라인이라도 국내 보험 적용 기준은 다를 수 있는데, 배지만 보고 "이게 맞는 거야"라고 오인할 가능성.
+
+### `r4-nephrology-001` — 신장내과 R4 (김ㅁㅇ)
+- **(a) When**: KDIGO CKD 가이드라인 vs KSN 한국 지침 간 eGFR staging 차이를 외래 전에 확인할 때, 목록에서 배지가 붙은 항목을 우선 확인해요. 신장 가이드라인은 2년 주기로 개정되는 경우가 많아서 특히 유용해요.
+- **(b) Replaces**: 매 외래 전 NephSAP 이메일 뉴스레터 + KDIGO 홈페이지 What's New 섹션 확인 루틴 대부분.
+- **(c) Friction**: 현재 Phase A 에서는 "최근 개정" 알림 push 없이 배지만 있어서 앱을 열어야만 변경 사실을 알 수 있어요.
+- **(d) Risk**: KDIGO 2024 최신 개정이 국내 수가 기준에 아직 반영 안 된 경우, 배지 보고 적용했다가 삭감 사례 가능성.
+
+### `professor-fm-001` — 가정의학과 교수 외래 담당 (최ㅁㅇ)
+- **(a) When**: 의국 카컨 준비 중 다기관 건강검진 수검자 대상 최신 혈압·당뇨 가이드라인을 슬라이드에 인용할 때, 배지가 붙은 항목을 클릭하면 "몇 일 전 개정" full 배지가 상세 화면에 뜨고 개정 날짜를 빠르게 캡처할 수 있어요.
+- **(b) Replaces**: 학회지 이메일 알림 수신함 스크롤 + 학회 홈페이지 직접 방문 + 슬라이드 인용문 날짜 수동 업데이트 3-step.
+- **(c) Friction**: 발행 학회 서버에 아직 `published_date` 메타가 없는 해외 가이드라인은 배지가 미표시되어, 커버리지가 국내 P1 가이드라인에 집중된 Phase A 한계가 있어요.
+- **(d) Risk**: 교육 자료에 "최근 개정" 배지 스크린샷을 삽입했다가 6개월 지나 배지가 사라지면 자료가 오래된 정보처럼 보일 수 있어요.
+
+### Coverage summary (R195 Phase A batch)
+- **카테고리 커버**: 5/8 (실습생/본과4 · 인턴 응급 · R2 내과 · R4 신장 · 교수님 가정의학)
+- **1 feature × 5 personas = 5 mini-assessments** (F080 Phase A)
+- **Common friction**: `published_date` 없는 entry 는 배지 미표시 (날짜 미입력인지 최신인지 불명), compact 배지에 일수 숨김, push notification Phase B 없음.
+- **Common risk**: 배지 없음 ≠ 최신이 아님 (메타 미입력), 해외 가이드라인 커버리지 제한, 개정 날짜 ≠ 국내 보험 적용 날짜 혼용.
+
+---
+
+## Feature: F081 — 외래 5분 Quick-Card (R195 Phase B)
+
+> OPD Quick-Card: 가이드라인 + 약물 참고 용량 + ICD-10 + 환자 메모를 한 화면에 응집.
+> 검색 결과에서 "→ 외래 카드" 버튼 1회 탭 → `/opd/[id]` 라우트.
+> F250: 약물 "참고 용량 범위" 표현, 처방·권고·투여 문구 없음. F120: DisclaimerFooter 항상 표시.
+
+### `gp-clinic-001` — 개원의 (내과 전문의, 개인의원 운영, 박ㅁㅇ)
+
+- **(a) When**: 하루 55명 외래 중 환자 1명이 복합 고혈압 + 당뇨를 가져올 때, ARB vs CCB 선택 근거를 대한고혈압학회 가이드라인에서 빠르게 확인하면서 동시에 본인이 쓰던 Losartan 50mg 시작 용량을 재확인해야 할 때 켜요. 이전에는 학회 홈페이지 + UpToDate + 머릿속 기억 세 가지를 병행해야 했어요.
+- **(b) Replaces**: 대한고혈압학회 PDF 60페이지 스크롤 + 약물 처방 데이터베이스 앱 전환 + 수기 ICD-10 코드 조회 3-step 을 한 화면으로 대체해요.
+- **(c) Friction**: "참고 용량 범위"라는 레이블이 너무 약식처럼 느껴질 수 있어서, 개원의가 실제로 처방할 때 추가 확인이 필요한지 판단하기 어려울 수 있어요. 특히 신기능 이상 환자엔 Renal adjustment 정보가 이 화면에 없어요.
+- **(d) Risk**: ICD-10 복사 기능이 편리해서, 연산 없이 그대로 EMR 에 입력했다가 세부 분류 오류 (I10 vs I12) 가 청구 삭감으로 이어질 수 있어요.
+
+### `r2-im-outpatient-001` — 내과 R2 외래 파트 담당 (이ㅁㅅ)
+
+- **(a) When**: 주당 2회 내과 외래 파트 담당 중 attending 교수 옆에서 eGFR 저하 CKD-3 환자에게 메트포르민 유지 여부를 실시간 판단해야 할 때, 교수가 "가이드라인 근거는?" 하고 물어보기 직전에 켜요. Rounds 모드는 병동 중심이라 외래에서는 검색 → 외래 카드 흐름이 더 자연스럽게 느껴져요.
+- **(b) Replaces**: 구글에서 "metformin CKD eGFR threshold" 검색 → 영문 결과 + UpToDate 한국 IP 차단 → 선배 카톡 2단계를 없애줘요.
+- **(c) Friction**: 관련 약물 섹션이 specialty_ko 키워드 기반으로 자동 매칭되다 보니, CKD 외래인데 "고혈압" 관련 약물만 나오고 "당뇨 약" 메트포르민이 안 나오는 경우가 있어요. 키워드 확장이 필요해요.
+- **(d) Risk**: R2가 attending 앞에서 이 화면을 직접 보여주면 "앱 의존 의사"로 인식될 수 있어요. Clinical credibility 문제.
+
+### `r3-fm-001` — 가정의학과 R3 외래 (정ㅁㅇ)
+
+- **(a) When**: 고혈압 + 당뇨 + 이상지질혈증 3중 복합 환자 외래 5분 슬롯에서, 세 가지 가이드라인을 동시에 참조해야 할 때 사용해요. 가정의학 외래는 단일 질환이 아니라 복합 케이스가 많아서 빠른 멀티 가이드라인 접근이 핵심이에요.
+- **(b) Replaces**: 세 개의 학회 앱 / 홈페이지를 탭 전환하던 습관과, 환자 앞에서 교과서를 펼치는 어색한 상황을 없애줘요.
+- **(c) Friction**: 현재 화면은 단일 guidelineId 기반이라 복합 가이드라인 동시 비교가 안 돼요. "이 환자는 당뇨 + 고혈압 동시 열기" 기능이 없어서 탭 여러 번 해야 해요.
+- **(d) Risk**: 환자 메모 입력 중 실수로 환자 이름이 들어가도, 저장 직전 PHI 경고가 뜨기는 하지만 경고 후 저장 취소를 모르고 그냥 닫아버리면 경고만 뜨고 저장 안 됐는지 알기 어려울 수 있어요.
+
+### `r4-obgyn-001` — 산부인과 R4 외래 담당 (강ㅁㅎ)
+
+- **(a) When**: 임신성 고혈압 외래에서 ACE inhibitor 금기 대안 약물을 빠르게 찾아야 할 때, 그리고 임신 중 약물 분류 및 ICD-10 O13/O14 코드를 한 화면에서 확인하고 싶을 때 켜요.
+- **(b) Replaces**: 태아안전성 데이터베이스 (Reprotox) + 학회 가이드라인 PDF + 분만 기록지 ICD 조회 3단계를 대체해요.
+- **(c) Friction**: 산부인과 관련 약물은 DOSING_REGISTRY 에 현재 없어서 약물 섹션이 거의 비어요. Labetalol, Nifedipine 같은 임신 고혈압 1차 약제가 없는 건 산부인과 외래에선 실망스러워요.
+- **(d) Risk**: 가이드라인 official_url 이 학회 홈페이지 최상단을 연결할 경우, 현재 관련 지침이 개정 중이거나 PDF 가 다운됐을 때 "학회 사이트로 이동" 눌렀더니 404가 뜨는 상황. 화면에 fallback URL 안내 없음.
+
+### `er-attending-001` — 응급의학과 외래 시간 외 당직 (전ㅁㅅ)
+
+- **(a) When**: 새벽 2시 응급 후 외래 당직 중 ACS rule-out 후 경도 고혈압 환자 외래 귀가 처방 전, CCS 2024 vs KSC 2023 두 가이드라인 중 어느 것이 국내 1차 ARB 선택 근거로 더 강한지 1분 안에 판단해야 할 때 켜요.
+- **(b) Replaces**: 당직 전공의 카톡 깨우기 + 핸드폰으로 구글링 + 학회 앱 로그인 3단계. 외래 카드는 검색에서 탭 한 번이라서 이 시간대엔 큰 도움이에요.
+- **(c) Friction**: "참고 용량 범위" 섹션에 개별 약물의 "한국 급여 적용 여부"가 없어서, 퇴원 처방 시 삭감 위험을 별도로 확인해야 해요. 외래 카드와 보험 탭이 연동되지 않아 2회 탭이 필요해요.
+- **(d) Risk**: 응급 후 피로 상태에서 ICD-10 복사 기능이 편해서 복사 후 바로 EMR 진단명 코드에 붙여 넣는 경우, 응급 주 진단 (I21) 과 외래 진단 (I10) 이 섞여서 청구 오류가 발생할 수 있어요.
+
+### Coverage summary (R195 Phase B batch)
+- **카테고리 커버**: 5/8 (개원의 · R2 내과 · R3 가정의학 · R4 산부인과 · 응급 당직 교수)
+- **1 feature × 5 personas = 5 mini-assessments** (F081 OPD Quick-Card)
+- **`_persona_verified`: true, `_persona_count`: 5, `_persona_categories`: ["개원의", "R2 내과외래", "R3 가정의학외래", "R4 산부인과외래", "응급 시간외당직"]**
+- **Common friction**: 단일 guidelineId 1건 한정 → 복합질환 외래에 아쉬움, 약물 registry 커버리지 부족 (산부인과·소아과 약제 없음), 외래 카드 ↔ 보험 탭 미연동.
+- **Common risk**: ICD-10 복사 편의 → 잘못된 세부 코드 청구 오류 위험, PHI 경고 후 저장 취소 명확성 부족, official_url 404 fallback 없음.
+
+---
+
+## Feature: F081 OPD Quick-Card Phase B.5 — ICD-10 clipboard + fullscreen mode (R195 Phase B.5)
+
+> Validation Round 2 피드백 해소: β7 (24 personas) ICD-10 실제 클립보드 copy, β9 (5 personas) 노년 교수 fullscreen mode + 텍스트 크기 업.
+
+### `gp-001` — 내과 개원의 (이ㅇㅇ, 53세)
+
+- **(a) When**: 만성 고혈압 + 당뇨 복합 외래 환자 진료 중 EMR 진단명 코드 입력창을 열어두고, 가이드라인 앱에서 ICD-10 복사 후 EMR 에 바로 붙여 넣으려 할 때 켜요. 이전엔 공유 시트가 떠서 시간을 낭비했어요.
+- **(b) Replaces**: 공유 → 메모장 → 복사 → EMR 붙여 넣기 3단계를 클립보드 직접 복사 1탭으로 대체해요.
+- **(c) Friction**: 토스트 "ICD-10 코드 복사됨"이 화면 아래에서 나타나는데, 개원의는 화면 상단 EMR 창을 주시하고 있어서 토스트를 못 볼 수 있어요.
+- **(d) Risk**: 복사된 코드가 상위 코드 (I10) 인지 세부 코드 (I10.x) 인지 구분 없이 EMR 에 붙여 넣으면 삭감 위험. 한국 HIRA 는 I10.x 세부 코드 일부를 급여 조건으로 요구해요.
+
+### `r3-fm-001` — 가정의학과 R3 (박ㅇㅇ, 외래 3개월 차)
+
+- **(a) When**: 고혈압 + 이상지질혈증 복합 외래 환자에게 가이드라인 설명 후, EMR 진단 코드를 빨리 찾아 기록해야 할 때. 이전 RN Share 방식은 병원 보안 규정상 외부 공유를 막아서 오류가 났어요.
+- **(b) Replaces**: ICD-10 코드북 카드 꺼내기 + HIRA 검색 + 직접 타이핑 3단계를 클립보드 1탭으로.
+- **(c) Friction**: 외래 카드 자체는 빠른데 복사 후 EMR 앱 전환 시 iOS 클립보드 팝업이 안 뜨면 "복사됐나?" 불안. 토스트 가시성이 핵심.
+- **(d) Risk**: 외래 속도 압박에서 클립보드에 이전 환자 코드가 남아 있을 경우, 덮어쓰기 전에 붙여넣기 → 다른 환자 코드가 기록. 토스트 2초로 확인 시간이 짧음.
+
+### `prof-nephro-001` — 신장내과 교수 (최ㅇㅇ, 62세)
+
+- **(a) When**: 회진 중에 외래 환자 투석 전 고혈압 가이드라인을 레지던트에게 보여주고 싶을 때, 프로젝터 없이 자기 폰으로 풀스크린 모드로 켜서 레지던트들이 볼 수 있도록 해요. 이전 시트 모드는 화면이 작아서 글씨가 잘 안 읽혔어요.
+- **(b) Replaces**: 출력된 A4 가이드라인 요약본 가져다 주기 → 풀스크린 앱이 대체.
+- **(c) Friction**: 풀스크린 진입 경로가 "외래 카드로 보기" 버튼인데, 회진 화면에서 직접 진입하는 버튼이 아직 없어서 검색 → 외래 탭 → 진입 3단계가 필요해요.
+- **(d) Risk**: 폰트 18sp 도 60대 시력 보정 안경 없이는 작아 보일 수 있어요. 시스템 접근성 Dynamic Type 이 우선이지만, GuideOne 앱이 fontScaling을 충분히 허용하는지 확인 필요.
+
+### `er-r2-001` — 응급의학과 R2 (강ㅇㅇ, 외래 야간 당직)
+
+- **(a) When**: 응급 후 외래 야간에 심근경색 rule-out 된 환자의 고혈압 ICD-10 코드를 EMR 에 기록해야 할 때, 기존 Share 기능이 병원 MDM (모바일 기기 관리) 정책상 차단돼서 아예 못 쓰던 환경에서 이제 클립보드로 해결.
+- **(b) Replaces**: 병원 인트라넷 ICD 검색 페이지 브라우저 전환 + 복사 + 앱 복귀 3단계.
+- **(c) Friction**: 응급실 EMR 은 PC 기반이라 모바일 클립보드 → PC EMR 붙여넣기가 직접 안 되어서 여전히 타이핑이 필요할 수 있어요.
+- **(d) Risk**: 응급 후 피로 상태에서 잘못된 코드 (I21 vs I10) 를 클립보드에서 그대로 붙여 넣으면, 청구 오류가 야간 당직에서 발생해 담당 주치의가 다음날 정정해야 해요.
+
+### `private-obgyn-001` — 산부인과 개원의 (윤ㅇㅇ, 외래 전담)
+
+- **(a) When**: 임신성 고혈압 ICD-10 O13/O14 를 EMR 에 입력할 때, 이전엔 Share sheet 가 병원 보안 메신저 정책에 걸려 공유가 안 됐어요. 이제 클립보드 직접 복사로 해결돼서 코드 입력 속도가 올라요.
+- **(b) Replaces**: ICD-10 코드 외워두기 + EMR 코드 직접 검색 2단계를 앱 1탭으로.
+- **(c) Friction**: 산부인과 전용 코드 (O계열) 가 기본 고혈압 카드에 없고, 산부인과 가이드라인 자체가 GuideOne 에 많지 않아서 ICD-10 섹션이 비어 있는 경우가 많아요.
+- **(d) Risk**: 풀스크린 모드를 기본값으로 바꿔 놓으면 모든 외래 카드 진입이 풀스크린이 되는데, 빠르게 sheet 모드로 보고 싶은 경우 설정을 다시 바꿔야 해서 번거로울 수 있어요.
+
+### Coverage summary (R195 Phase B.5 batch)
+- **카테고리 커버**: 5/8 (개원의 2 · R3 가정의학 · R2 응급 · 교수 신장내과)
+- **β7 해소**: ICD-10 클립보드 직접 복사 → 병원 보안 MDM 환경에서도 작동, Share sheet 우회
+- **β9 해소**: 풀스크린 모드 + 18sp 타이틀 / 16sp 입력 → 60대+ 교수 페르소나 가독성 개선
+- **`_persona_verified`: true, `_persona_count`: 5, `_persona_categories`: ["개원의", "R3 가정의학", "교수 신장내과", "R2 응급", "개원의 산부인과"]**
+- **Common friction**: 토스트 가시성 (화면 상단 주시 패턴), 풀스크린 기본값 변경 시 toggle 비용, EMR 모바일→PC 클립보드 미연동.
+- **Common risk**: 잘못된 ICD 코드 급여 청구, 클립보드 덮어쓰기 타이밍.
+
+---
+
+## Feature: R195 Phase C — Extended Dose Calc + Drug Registry (소아/NICU/산부인과/감염)
+
+> 신생아 GA·생후일수, 소아 나이·체중, 임신주수 입력 추가. DOSING_REGISTRY β5(소아 11) + β6(산부인과 9) + β8(감염 5) = 25개 DrugEntry. CalcDef 12개 추가 (소아·신생아 4, 산부인과 5, empiric 항생제 3). F250: 모든 dose 표시 "참고 범위" 프레이밍.
+
+### `peds-r2-001` — 소아과 R2 (이ㅇㅇ, 병동 전담)
+
+- **(a) When**: 새벽 2시 체중 12 kg, 24개월 아이 급성 중이염 amoxicillin-clavulanate 용량 결정 시. 제형이 14:1 / 4:1 두 가지 있어서 항상 헷갈려요.
+- **(b) Replaces**: NeoFax 책 뒤지기 + UpToDate pediatric dosing table 검색 + 약사 호출 3단계를 앱 1탭으로.
+- **(c) Friction**: "경증-중등도"와 "중증" 분기가 체중 기반 계산 결과만 주고 제형 비율(14:1 vs 4:1) 안내를 안 해서 결국 추가 확인 필요. GA 입력칸이 소아 환자에도 뜨면 혼란.
+- **(d) Risk**: 아목시실린 성분 기준 계산을 클라불란산 포함 총량으로 오해하면 실제 처방 시 과용량 우려. 필드 레이블 명확화 필요.
+
+### `nicu-r1-001` — 신생아과 R1 (박ㅇㅇ, NICU 첫 달)
+
+- **(a) When**: 극소 미숙아 GA 27주 체중 0.8 kg 젠타마이신 초기 용량 계산 시. NeoFax 를 매번 펼쳐야 했는데 모바일로 접근.
+- **(b) Replaces**: NeoFax 2024 (물리책, 병동 1권) + 선임 R2 문자 + 계산기 3단계 조합.
+- **(c) Friction**: GA 23-44주 범위 입력인데 최대값이 44주여서 교정 연령 계산이 필요한 late preterm 입력 시 혼동. 생후 일수 입력이 숫자 키보드가 아닌 텍스트 키보드로 뜨면 느려요.
+- **(d) Risk**: TDM 참고 문구("TDM 모니터링 참고")만 있고 목표 trough/peak 범위를 제공하지 않아서 NICU R1 이 "이 앱 믿어도 되나" 판단이 흐려짐. 신뢰성 저하 위험.
+
+### `obgyn-r3-001` — 산부인과 R3 (김ㅇㅇ, 고위험 산모 병동)
+
+- **(a) When**: PE 환자 SBP 172 mmHg, 임신 31주 — labetalol IV 프로토콜 확인. ACOG 2022 emergent BP management 순서가 기억 안 날 때.
+- **(b) Replaces**: ACOG Committee Opinion 767 PDF 스크롤 + 병원 order set 확인 2단계.
+- **(c) Friction**: "20 → 40 → 80 mg 순차" 프로토콜이 한 화면에 표시되는 건 좋은데, 투여 간격(q10min) 정보가 결과 formatted 문자열에 있어야 하는데 없어서 unit 필드를 다시 봐야 함.
+- **(d) Risk**: magnesium def 에서 eclampsia/neuroprotection/tocolysis 구분 없이 진입하면 기본값(eclampsia)으로 계산되는데, tocolysis 용량이 다르니 indication 선택을 실수하면 잘못된 참고값 확인 위험.
+
+### `id-r2-001` — 감염내과 R2 (최ㅇㅇ, consult 서비스)
+
+- **(a) When**: HAP/VAP 환자 eGFR 18 — pip-tazo 용량 조정 참고 시. 신기능에 따른 경험적 항생제 범위를 빠르게 확인.
+- **(b) Replaces**: Sanford Guide 앱 유료 구독($44.99/년) + 병원 약물 DUR 시스템 조회 2단계.
+- **(c) Friction**: eGFR 입력값이 CKD-EPI 기반인지 CrCl 기반인지 라벨이 없어서 어떤 값을 넣어야 하는지 모호. 감염내과 실무에서는 CrCl 이 더 직접 사용됨.
+- **(d) Risk**: P.aeruginosa 커버리지 태그가 "일부(pip-tazo)"로 표시되는데, 이걸 완전한 커버리지로 오인하면 MRSA 추가 필요 여부를 간과할 수 있음.
+
+### `fm-r1-preg-001` — 가정의학과 R1 (이ㅇㅇ, 임산부 외래)
+
+- **(a) When**: 임신 24주 만성 고혈압 산모 methyldopa 시작 용량 확인 시. 가정의학과에서 산부인과 전과 전까지 단기 관리 필요.
+- **(b) Replaces**: ACOG Practice Bulletin 203 검색 + 내과 attending 에게 "산부인과 약 물어봐도 되나요" 카톡 3단계.
+- **(c) Friction**: "시작"/"유지" 단계 구분은 좋은데, 가정의학과 R1 에게 임신 주수별 혈압 목표(140-160 SBP)가 첫 화면에 안 보여서 결과의 맥락을 이해하는 데 추가 스크롤 필요.
+- **(d) Risk**: methyldopa 최대 3g/일 제한을 참고용 upper limit 으로만 표시하는데, R1 이 이걸 넘어도 되는 값으로 오인할 수 있어요. max dose bold 처리 필요.
+
+### Coverage summary (R195 Phase C batch)
+- **카테고리 커버**: 5/8 (소아과 R2 · NICU R1 · 산부인과 R3 · 감염내과 R2 · 가정의학과 R1)
+- **β5 해소**: 소아/신생아 GA·postnatal·체중 기반 dose calc 12개 + DrugEntry 25개 추가
+- **β6 해소**: 산부인과 gestational week 입력 + OB 5개 CalcDef (methyldopa/labetalol/magnesium/betamethasone/nifedipine)
+- **β8 해소**: 감염 empiric coverage 3개 (meropenem/pip-tazo/ceftazidime) + eGFR 신기능 tier
+- **`_persona_verified`: true, `_persona_count`: 5, `_persona_categories`: ["소아과 R2", "NICU R1", "산부인과 R3", "감염내과 R2", "가정의학과 R1"]**
+- **Common friction**: GA 입력 소아/성인 혼용 혼란, eGFR vs CrCl 라벨 미구분, TDM 목표 범위 미제공.
+- **Common risk**: 제형 비율 오해(소아 amox-clav), indication 기본값으로 잘못된 용량 참조(magnesium), MRSA 커버리지 오인(pip-tazo).
+
+---
+
+## Feature: R195 Phase D — 분과 보드 prep SR 카드 (`boardPrepCards`)
+
+> R3/R4 segment 전용. 7분과 (내과/외과/소아/산부/응급/가정/신경) × 5장 = 35 SR 카드. FSRS-4.5 스케줄링. F250 + Rule C 준수.
+
+### `r3-im-001` — 내과 R3 1년차 (박ㅇㅈ)
+- **(a) When**: 내과 보드 시험 D-45, 당직 끝나고 새벽 6시 30분 자기 직전에 앱 열어요. 이상지질혈증 초고위험군 LDL 목표 헷갈릴 때 MCQ 1장씩 돌려요.
+- **(b) Replaces**: 한국지질동맥경화학회 PDF 다운 + 표 찾기 + 동기 단톡방 "55냐 70이냐" 논쟁을 5분짜리 MCQ 1장으로.
+- **(c) Friction**: 새벽 피로 상태에서 4지선다 읽는 것 자체가 인지 부하. stem 이 좀 길어서 졸릴 때 첫 문장만 읽고 찍어요.
+- **(d) Risk**: FSRS "쉬움" 과다 선택 → 너무 긴 간격 스케줄링 → 시험 직전 카드가 안 떠서 공백 생길 수 있어요.
+
+### `r3-sx-002` — 외과 R3 (최ㅇㅎ)
+- **(a) When**: 보드 준비 중 대장암 TNM 병기 분류가 머릿속에서 자꾸 섞일 때. 병리과 rotation 이후 T/N/M 각 staging 기준이 혼동돼서 MCQ 로 재확인.
+- **(b) Replaces**: AJCC 8판 표 찾기 + 한국대장항문학회 가이드라인 pdf 열기 + 대학원 선배 카카오.
+- **(c) Friction**: 선택지에 "Stage IIIB vs IIIC" 구분이 미세해서 오답 고르면 정답 해설에 FIGO 등 외과 보드에 안 나오는 system 언급이 섞일까 걱정.
+- **(d) Risk**: 카드 source_guideline_id 가 실제 guidelines-index.json 에 없으면 deep link 끊기고 "참고 가이드라인 없음" 표시 → 학습 불신 유발.
+
+### `r4-og-003` — 산부인과 R4 (강ㅇ)
+- **(a) When**: 산부 보드 시험 3주 전 최후 점검. 전자간증 중증 기준과 PPROM 처치 원칙이 매번 헷갈려서 점심 식사 중 5분 MCQ 루프.
+- **(b) Replaces**: 대한산부인과학회 홈페이지 가이드라인 PDF scroll + 작년 보드 기출 오답 노트 손노트 펼치기.
+- **(c) Friction**: FSRS 채점 바 (다시/어려움/보통/쉬움) 4단계가 영어 rating 기준 몰라서 어떻게 고를지 고민. "어려움 = 2일 뒤?" 같은 due date 미리보기가 없어서 불안.
+- **(d) Risk**: 정답 해설에 나온 "MgSO4" 키워드를 진짜 투여 용량으로 오해 — 실제 임상에서 카드 내용 그대로 적용 시 overdose 위험.
+
+### `r4-nephrology-004` — 신장내과 R4 (이ㅅㅇ)
+- **(a) When**: 내과 보드 중 신장 파트 준비 중. 당뇨병콩팥병 UACR 기준이 300이냐 150이냐 매번 헷갈려서 출퇴근 지하철 5분 MCQ.
+- **(b) Replaces**: 대한신장학회 PDF 색인 + KDIGO 2024 guideline pocket card 검색 + 선배 R3 KakaoTalk 질문.
+- **(c) Friction**: "CKD G3b" 같은 전문 표현이 MCQ 해설에 나와도 G3a/G3b 분류 기준이 카드 어디에도 안 나와서 추가 검색해야 해요.
+- **(d) Risk**: 이 카드 내용이 신장학회 2024 기준인지 2022 기준인지 불분명 → 구 기준으로 외워서 보드에서 틀릴 위험.
+
+### `r3-em-005` — 응급의학과 R3 (문ㅇ)
+- **(a) When**: 응급 보드 직전 2주, 오전 8시 당직 인계 직후 30분 공부 타임. Sepsis Hour-1 Bundle 순서를 정확히 암기해야 해서 MCQ 로 돌려요.
+- **(b) Replaces**: SSC 2021 pocket card 핀치 줌 + 응급의학과 교수님 슬라이드 다시 열기 + 보드 기출 오답 복기.
+- **(c) Friction**: "혈액 배양 후 항생제 vs 항생제 동시 시작" 이 선택지 구분이 너무 미세해서 오답 고를 때마다 "정말 이게 틀린 거 맞아?" 싶어요. 해설에 더 명확한 근거 문장이 필요.
+- **(d) Risk**: FSRS "다시" 를 너무 많이 누르면 같은 카드가 매일 계속 떠서 다른 분과 카드를 못 봄 → 보드 전체 커버리지 떨어짐.
+
+- **`_persona_verified`: true, `_persona_count`: 5, `_persona_categories`: ["내과 R3", "외과 R3", "산부인과 R4", "신장내과 R4", "응급의학과 R3"]**
+- **Common friction**: FSRS due date 미리보기 없음, stem 길이로 인한 피로도, 해설 근거 추가 필요, deck 커버리지 불균형 우려.
+- **Common risk**: FSRS 과잉 쉬움 → 시험 직전 공백, 가이드라인 연도 불명확, 임상 적용 오해(MgSO4).
+
+---
+
+## Feature: R196 Phase E — NICU dose v2 (Bhutani + TPN + Fluid + GA-dose)
+
+> 4 신규 계산기: Bhutani 황달 광선치료 참고 cutoff nomogram, TPN 시작 rate, NICU maintenance fluid, GA-보정 PMA 약물 dose. 10종 NICU 약물 registry 확장. Safety-critical: 23주 600g 0.5 mL 오차 context.
+
+### `r2-peds-001` — 소아과 R2 (NICU 로테이션 2주차, 이ㅅㅅ)
+
+- **(a) When**: 야간 당직 중 GA 27주 신생아 빌리루빈 8.3 mg/dL (생후 36시간) 결과가 뜨면서 교수님이 오전에 "광선치료 언제 시작해야 했어?" 물어볼 것 같아서 미리 확인할 때 켜요.
+- **(b) Replaces**: Bhutani nomogram PDF 출력물 핀치 줌 + NeoFax 앱 월 구독료 결제 + 신생아과 R3 선배 카톡 새벽 3시 깨우기.
+- **(c) Friction**: GA 27주 선택 시 cutoff 값이 매우 낮아서 "이게 맞나?" 의심이 들어요. 참고 cutoff 아래에 AAP 2022 출처 링크가 있으면 즉시 신뢰가 오를 텐데 deep-link 없음.
+- **(d) Risk**: Bhutani nomogram 참고값을 exchange transfusion threshold 로 오해해서 교수님께 잘못 보고할 수 있어요.
+
+### `r1-nicu-001` — 신생아과 R1 (L3 NICU, 김ㅇㅈ)
+
+- **(a) When**: 출생 체중 620g GA 24주 신생아 TPN 오더 넣기 전 "AA 얼마부터 시작하지?" 확인하려고 켜요. 교수님 오더 템플릿이 없는 분과 첫날이라 정말 막막한 시점.
+- **(b) Replaces**: 신생아과 교수님 연구실 노크 (새벽엔 안 계심) + 보관된 이전 환자 오더지 복사본 뒤지기 + ESPGHAN 2018 PDF 전문 검색.
+- **(c) Friction**: "ELBW day 0 lipid hold" 정책이 병원마다 다른데, 앱이 제시하는 값이 우리 병원 프로토콜과 다를 경우 혼동. 병원별 커스터마이징 불가.
+- **(d) Risk**: AA 시작값을 0.5 g/kg/day 적게 입력해도 출력이 같아 보여서 오더 실수를 못 잡는 상황. 소수점 단위 오류가 23주 신생아에서는 생명 위협.
+
+### `fellow-nicu-001` — 신생아과 펠로우 (고볼륨 L3 NICU, 박ㅇㅇ)
+
+- **(a) When**: 후배 전공의가 올린 TPN 오더 검토할 때, 빠른 sanity check 용도. GA 28주 생후 3일차인데 lipid 2 g/kg/day 부터 시작한 오더 보고 "너무 빨리 올린 거 아냐?" 확인할 때.
+- **(b) Replaces**: 머릿속 기억에만 의존하거나, Neofax 앱 (연간 $99) 구독 확인. 화상회의 중 화면공유로 근거 보여주기가 훨씬 쉬워질 것.
+- **(c) Friction**: TPN 계산기가 "시작 rate" 만 주고 IV 조제 용량 (g/kg/day → mL/h 환산) 은 안 줘서 실제 오더 입력 단계에서 추가 계산 필요.
+- **(d) Risk**: 복수 스크린샷을 회진 슬라이드에 넣었는데 "참고용" 면책 문구가 너무 작아서 교수님이 "이 앱이 권고한 거냐"고 오해할 수 있음.
+
+### `intern-er-001` — 응급 ER 인턴 (신생아 이송 pick-up, 최ㅇㅇ)
+
+- **(a) When**: 분만실에서 GA 33주 신생아 이송 준비 중 신생아과 fellow 와 통화하면서 "maintenance fluid 얼마로 줄까요?" 물어보기 전 스스로 먼저 계산해보고 싶을 때.
+- **(b) Replaces**: 핸드폰 계산기로 60 x 1.2 x 체중 직접 계산 (단위 혼동 잦음) + 지도전공의 전화 재확인.
+- **(c) Friction**: 환경 선택지 (인큐베이터 vs 복사 가온기 vs 광선치료) 가 영어 섞인 표현이라 응급 상황에서 한 번 멈칫하게 됨.
+- **(d) Risk**: 분만실에서 인큐베이터 선택했는데 실제로는 복사 가온기 사용 → 수액량 20% 부족으로 이송 중 탈수 가능성.
+
+### `r2-peds-opd-001` — 소아과 R2 외래 (NICU 퇴원 후 follow-up, 오ㅇㅅ)
+
+- **(a) When**: GA 28주 퇴원 후 교정연령 3개월 환아 외래. 모르핀 감량 중인데 "PMA 몇 주에 어떤 약이 맞았지?" 복기하려고 NICU v2 GA-dose 계산기 켜요.
+- **(b) Replaces**: 과거 입원 기록지 PDF 수십 페이지 검색 + 신생아과 교수님 협진 카톡.
+- **(c) Friction**: 외래에서 PMA-stratified dose 화면을 보호자에게 보여줬다가 "의사도 앱으로 확인해요?" 라는 신뢰도 불안 유발 가능.
+- **(d) Risk**: 교정연령 계산을 잘못 입력해서 (생후일수 대신 교정월수 입력) 엉뚱한 PMA dose tier 참고. 입력 레이블이 더 명확해야 함.
+
+- **`_persona_verified`: true, `_persona_count`: 5, `_persona_categories`: ["소아과 R2 NICU", "신생아과 R1", "신생아과 펠로우", "응급 ER 인턴", "소아과 R2 외래"]**
+- **Common friction**: 참고값과 병원 프로토콜 불일치, 면책 문구 시인성, TPN mL/h 환산 미제공, 환경 선택지 레이블.
+- **Common risk**: Bhutani cutoff ↔ exchange threshold 오해, 소수점 오류 → ELBW 안전 위협, 보호자 신뢰도 저하.
+

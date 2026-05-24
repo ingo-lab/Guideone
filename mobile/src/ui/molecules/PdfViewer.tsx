@@ -21,6 +21,8 @@ import {
   View,
 } from 'react-native';
 
+import { loadNativePdf, type RnPdfComponent } from './nativePdfLoader';
+
 /** 섹션-페이지 매핑 항목 */
 export interface SectionAnchor {
   heading: string;
@@ -995,6 +997,69 @@ function divider_style(): Record<string, unknown> {
   return { width: 1, height: 20, background: '#E5E7EB', margin: '0 4px', flexShrink: 0 };
 }
 
+// ─── Native PDF renderer (react-native-pdf via Platform extension) ──
+//
+// R191: react-native-pdf is loaded from `nativePdfLoader` which is a
+// Platform-extension pair:
+//   - nativePdfLoader.ts        → web stub (returns null)
+//   - nativePdfLoader.native.ts → iOS/Android require
+//
+// This keeps `react-native-pdf` (and its native-only peer deps like
+// `react-native-blob-util`) out of the web bundle entirely, fixing the
+// Cloudflare Pages build that was failing with "Unable to resolve module
+// react-native-blob-util".
+//
+// On native, the require may still throw in Expo Go (no linked native
+// code) — the loader's try/catch returns null and we fall back to the
+// external-app CTA.
+//
+// NOTE: Requires EAS Build or bare workflow for native module linking.
+
+let _NativePdf: RnPdfComponent | null = null;
+let _nativePdfLoadAttempted = false;
+
+function tryLoadNativePdf(): void {
+  if (_nativePdfLoadAttempted) return;
+  _nativePdfLoadAttempted = true;
+  _NativePdf = loadNativePdf();
+}
+
+/** Renders the PDF with react-native-pdf when available, or falls back to external CTA. */
+function NativePdfViewer({ pdfUrl }: { pdfUrl: string }) {
+  tryLoadNativePdf();
+
+  if (_NativePdf) {
+    const NativePdf = _NativePdf;
+    return (
+      <View style={{ flex: 1 }}>
+        <NativePdf
+          source={{ uri: pdfUrl }}
+          // reason: RN style flex requires number; width accepts string at runtime
+          style={{ flex: 1, width: '100%' as unknown as number }}
+          trustAllCerts={false}
+        />
+      </View>
+    );
+  }
+
+  // EAS Build required card
+  return (
+    <View className="bg-white border border-bg-tertiary rounded-2xl p-6 items-center gap-3">
+      <View className="w-14 h-14 bg-accent-50 rounded-2xl items-center justify-center">
+        <FileText size={28} color="#0F7575" strokeWidth={2.2} />
+      </View>
+      <View className="items-center">
+        <Text className="text-fg-primary text-base font-extrabold">인앱 PDF 뷰어</Text>
+        <Text className="text-fg-tertiary text-xs mt-1 text-center leading-5">
+          PDF 뷰어는 EAS Build 에서 사용 가능합니다.{'\n'}
+          지금은 외부 앱에서 열 수 있습니다.
+        </Text>
+      </View>
+      <NativePdfCta pdfUrl={pdfUrl} />
+    </View>
+  );
+}
+
 // ─── Native CTA (Expo Go / iOS / Android) ──────────────────────────
 
 function NativePdfCta({ pdfUrl }: { pdfUrl: string }) {
@@ -1073,7 +1138,8 @@ export function PdfViewer({
       />
     );
   }
-  return <NativePdfCta pdfUrl={pdfUrl} />;
+  // R191: NativePdfViewer tries react-native-pdf first; falls back to CTA.
+  return <NativePdfViewer pdfUrl={pdfUrl} />;
 }
 
 // ─── License blocked empty state ────────────────────────────────────

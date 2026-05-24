@@ -106,6 +106,7 @@ jobs:
             ENVIRONMENT=production
             LOG_LEVEL=info
             PDF_GATE_PHASE=0
+            BODY_GATE_ENABLED=1
             DATABASE_URL=${{ secrets.DATABASE_URL }}
             SUPABASE_URL=${{ secrets.SUPABASE_URL }}
             SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}

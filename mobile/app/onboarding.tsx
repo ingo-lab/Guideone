@@ -644,11 +644,13 @@ function Step3Welcome({ lang, segment, onFinish }: Step3Props) {
           </View>
         </View>
 
-        {/* Phase note */}
+        {/* Beta note — R194 UX audit: replaced legacy "Phase 0" copy after
+            Supabase wiring shipped in R190. Sets honest beta expectations
+            without exposing internal phase naming to users. */}
         <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs text-center px-4">
           {lang === 'ko'
-            ? 'Phase 0 · 로컬 데모 데이터 · 시험 후 Supabase 연결 예정'
-            : 'Phase 0 · Local demo data · Supabase integration after exams'}
+            ? '베타 · 회원가입 또는 게스트로 시작 · 신장내과 베타 진행 중'
+            : 'Beta · Sign up or continue as guest · Nephrology beta in progress'}
         </Text>
       </ScrollView>
 

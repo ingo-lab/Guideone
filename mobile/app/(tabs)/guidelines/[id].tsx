@@ -35,6 +35,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { fetchCards, type GuidelineIndexEntry } from '@/lib/api';
+import { isRecentlyChanged, daysSinceRevision } from '@/lib/guidelineRevision';
 import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import {
   clinicalTrialsUrl,
@@ -46,6 +47,7 @@ import { findSiblings, buildCompareUrl } from '@/lib/compare/sameTopic';
 import { useResponsive } from '@/lib/useResponsive';
 import { useNotificationsStore } from '@/stores/notifications';
 import { useSettingsStore } from '@/stores/settings';
+import { RecentlyChangedBadge } from '@/ui/atoms/RecentlyChangedBadge';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 import { CommunityNotes } from '@/ui/molecules/CommunityNotes';
 import { GuidelineAssets } from '@/ui/molecules/GuidelineAssets';
@@ -398,7 +400,15 @@ export default function GuidelineDetailScreen() {
               <Text className="text-fg-primary text-2xl font-extrabold tracking-tight leading-8 mb-2">
                 {title}
               </Text>
-              <Text className="text-fg-secondary text-sm leading-5">{society}</Text>
+              <Text className="text-fg-secondary text-sm leading-5 mb-3">{society}</Text>
+              {/* R195 — F080: full recently-changed badge */}
+              {isRecentlyChanged(guideline) ? (
+                <RecentlyChangedBadge
+                  daysSince={daysSinceRevision(guideline) ?? 0}
+                  compact={false}
+                  lang={isEn ? 'en' : 'ko'}
+                />
+              ) : null}
             </View>
           ) : (
             /* Compact header in reading mode — just title */

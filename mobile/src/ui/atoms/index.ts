@@ -45,3 +45,7 @@ export type { StateButtonProps, StateButtonVariant, StateButtonSize } from './St
 
 // R188 — Toast system
 export { ToastProvider, useToast } from './Toast';
+
+// R195 — F080 Recently Changed badge
+export { RecentlyChangedBadge } from './RecentlyChangedBadge';
+export type { RecentlyChangedBadgeProps } from './RecentlyChangedBadge';

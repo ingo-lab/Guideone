@@ -54,9 +54,9 @@ describe('BackendHealthPill — ok state', () => {
 // ---------------------------------------------------------------------------
 
 describe('BackendHealthPill — offline state', () => {
-  it('shows "데모 모드" label', () => {
+  it('shows "캐시 모드" label', () => {
     render(<BackendHealthPill state="offline" />);
-    expect(screen.getByText('데모 모드')).toBeTruthy();
+    expect(screen.getByText('캐시 모드')).toBeTruthy();
   });
 
   it('applies brand-50 background (#FEF2F2)', () => {
@@ -67,7 +67,7 @@ describe('BackendHealthPill — offline state', () => {
 
   it('applies brand-700 text color (#991B1B)', () => {
     render(<BackendHealthPill state="offline" />);
-    const label = screen.getByText('데모 모드');
+    const label = screen.getByText('캐시 모드');
     expect(label.props.style).toMatchObject({ color: '#084848' });
   });
 
@@ -127,6 +127,6 @@ describe('BackendHealthPill — version prop', () => {
 
   it('appends version in offline state too', () => {
     render(<BackendHealthPill state="offline" version="2.0.0" />);
-    expect(screen.getByText('데모 모드 · v2.0.0')).toBeTruthy();
+    expect(screen.getByText('캐시 모드 · v2.0.0')).toBeTruthy();
   });
 });

@@ -6,6 +6,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
+  FilePlus,
   Pill,
   Search as SearchIcon,
   Stethoscope,
@@ -63,10 +64,13 @@ function GuidelineResultCard({
   result,
   isLast,
   onPress,
+  onOpdPress,
 }: {
   result: SearchResult;
   isLast: boolean;
   onPress: () => void;
+  /** R195 Phase B — navigate to /opd/[id] */
+  onOpdPress: () => void;
 }) {
   const tone = result.recommendation ? REC_TONES[result.recommendation] : null;
 
@@ -121,19 +125,35 @@ function GuidelineResultCard({
         </View>
       ) : null}
 
-      {/* Row 4: "학회 사이트로 이동" deep-link button */}
-      <Pressable
-        onPress={onPress}
-        className="flex-row items-center self-start bg-brand-50 border border-brand-200 rounded-xl px-3 py-2 mt-0.5 active:bg-brand-100"
-        accessibilityRole="link"
-        accessibilityLabel={`학회 사이트로 이동, ${result.societyNameKo ?? '학회'}`}
-        accessibilityHint="외부 브라우저에서 학회 공식 페이지가 열립니다"
-      >
-        <Text className="text-brand-700 text-xs font-bold mr-1.5">
-          학회 사이트로 이동
-        </Text>
-        <ExternalLink size={12} color="#0F7575" strokeWidth={2.4} />
-      </Pressable>
+      {/* Row 4: CTA row — "학회 사이트로 이동" + "→ 외래 카드" (R195-B) */}
+      <View className="flex-row items-center gap-2 flex-wrap">
+        <Pressable
+          onPress={onPress}
+          className="flex-row items-center self-start bg-brand-50 border border-brand-200 rounded-xl px-3 py-2 mt-0.5 active:bg-brand-100"
+          accessibilityRole="link"
+          accessibilityLabel={`학회 사이트로 이동, ${result.societyNameKo ?? '학회'}`}
+          accessibilityHint="외부 브라우저에서 학회 공식 페이지가 열립니다"
+        >
+          <Text className="text-brand-700 text-xs font-bold mr-1.5">
+            학회 사이트로 이동
+          </Text>
+          <ExternalLink size={12} color="#0F7575" strokeWidth={2.4} />
+        </Pressable>
+
+        {/* R195 Phase B / R196 Fix 5 — OPD Quick-Card entry point (enhanced discoverability) */}
+        <Pressable
+          onPress={onOpdPress}
+          className="flex-row items-center self-start bg-accent-500 rounded-xl px-3 py-2 mt-0.5 gap-1.5 active:opacity-80"
+          accessibilityRole="button"
+          accessibilityLabel={`외래 카드로 보기, ${result.titleKo}`}
+          accessibilityHint="가이드라인·약물·ICD-10·메모를 한 화면에 모아봐요"
+        >
+          <FilePlus size={12} color="#FFFFFF" strokeWidth={2.4} />
+          <Text className="text-white text-xs font-bold">
+            외래 카드
+          </Text>
+        </Pressable>
+      </View>
     </View>
   );
 }
@@ -554,6 +574,9 @@ export default function SearchScreen() {
                           result={r}
                           isLast={i === arr.length - 1}
                           onPress={() => onGuidelinePress(r)}
+                          onOpdPress={() =>
+                            router.push(`/opd/${encodeURIComponent(r.id)}` as Parameters<typeof router.push>[0])
+                          }
                         />
                       ))}
                   </View>

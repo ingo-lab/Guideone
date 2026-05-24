@@ -426,8 +426,10 @@ function CaptureView({
       {/* Viewfinder mock */}
       <View className="mx-5 aspect-[3/4] bg-fg-primary/90 rounded-3xl items-center justify-center overflow-hidden">
         <Camera size={56} color="#FFFFFF" strokeWidth={1.4} />
+        {/* R194 UX audit: dropped "Phase 0 mock" — "베타" is the user-facing
+            beta indicator throughout the rest of the app. */}
         <Text className="text-white text-xs mt-3 opacity-80">
-          {permission === 'granted' ? '미리보기 (Phase 0 mock)' : '카메라 권한 필요'}
+          {permission === 'granted' ? '미리보기 (베타)' : '카메라 권한 필요'}
         </Text>
       </View>
 

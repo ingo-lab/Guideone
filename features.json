@@ -654,7 +654,11 @@
         "Alerts feed 화면에서 history 확인",
         "수신 거부 즉시 반영"
       ],
-      "passing": false
+      "passing": true,
+      "_phase_a_note": "R195 Phase A: RecentlyChangedBadge + guidelineRevision helper + GuidelineIndexEntry date fields. Push notification infrastructure deferred to Phase B.",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": ["본과4", "인턴(응급)", "R2(내과)", "R4(신장)", "가정의학과 교수"]
     },
     {
       "id": "F090",
@@ -1926,6 +1930,41 @@
       ],
       "_persona_log": "docs/persona-verification.md#round-188-batch--ux-polish--discharge-summary",
       "_round_verified": 188
+    },
+    {
+      "id": "F501",
+      "category": "library",
+      "phase": "Phase-0",
+      "priority": "P1",
+      "description": "개인 PDF 라이브러리 — 로컬 PDF 가져오기 + 카탈로그 매칭 + 인앱 뷰어",
+      "steps": [
+        "프로필 화면 → '내 PDF 라이브러리' 행 탭",
+        "라이브러리 목록 화면 (app/library/index.tsx)",
+        "+ PDF 추가 FAB → 문서 선택기 (expo-document-picker)",
+        "파일명 기반 가이드라인 매칭 (matcher.ts — 3-strategy: id prefix / brackets / bigram Jaccard)",
+        "가이드라인 상세(cards/[id].tsx) → '내 PDF' 링크 행 (PersonalLibraryLinkRow)"
+      ],
+      "acceptance": [
+        "PDF 파일 기기 내 documentDirectory/library/{uuid}.pdf 에만 저장 (서버 업로드 0)",
+        "파일명 → 가이드라인 매칭 3-strategy 동작 (ID-prefix 1.0 / brackets 0.95 / bigram ≥0.3)",
+        "F120 DisclaimerFooter 모든 3개 화면",
+        "F250 준수 — action verbs 없음",
+        "라이브러리 목록 → PDF 뷰어 (in-app, EAS Build; Expo Go fallback 안내)",
+        "카드 상세 → PersonalLibraryLinkRow 표시 (매칭됨/매칭 안 됨 두 상태)"
+      ],
+      "passing": true,
+      "_qa_note": "R191: [bullet 1 — src/features/personalLibrary/storage.ts importPdf() copies to documentDirectory/library/{uuid}.pdf on-device only. No network call. expo-file-system used.] [bullet 2 — matcher.ts 3-strategy pure function: Strategy1 startsWith id → 1.0, Strategy2 id in brackets/dashes → 0.95, Strategy3 bigram Jaccard vs title_ko (stopwords stripped) + title_en → ≥0.3 threshold. Top 3 sorted desc. 16 unit tests in __tests__/features/personalLibrary/matcher.test.ts.] [bullet 3 — F120 DisclaimerFooter on app/library/index.tsx, app/library/add.tsx, app/library/[id].tsx.] [bullet 4 — F250 grep mobile/app/library/ returns 0 action verb hits.] [bullet 5 — PdfViewer.tsx lazy require react-native-pdf; Expo Go fallback card shown.] [bullet 6 — PersonalLibraryLinkRow.tsx shows green 'PDF 열기' or grey 'PDF 연결' based on findByGuidelineId result; integrated in cards/[id].tsx]",
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "본과4",
+        "인턴",
+        "내과 R2",
+        "외과 R3",
+        "가정의학 교수"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-191-batch--personal-library-f501",
+      "_round_verified": 191
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",

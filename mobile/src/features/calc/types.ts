@@ -66,4 +66,10 @@ export interface CalcDef {
   compute: (inputs: CalcInputs) => CalcResult | null;
   /** Optional URL to a related guideline that interprets the result. */
   relatedGuidelineUrl?: string;
+  /**
+   * R196 Fix 4 — NICU v2 carry-over note.
+   * Displayed below the calc result as a small gray callout.
+   * e.g. 'NICU v2 준비 중' (i18n key: calc.nicu.comingSoon).
+   */
+  betaNote?: string;
 }
