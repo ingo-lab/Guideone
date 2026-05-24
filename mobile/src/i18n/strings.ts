@@ -236,6 +236,33 @@ const STRINGS: Dict = {
   'auth.errorNameEmpty': { ko: '닉네임을 입력해주세요.', en: 'Display name is required.' },
   'auth.errorNameTooLong': { ko: '닉네임은 20자 이하로 입력해주세요.', en: 'Display name must be 20 chars or fewer.' },
 
+  // ── Round 198 — Supabase resilience copy ─────────────────────────────────
+  // All keys below are informational (F250). No action verbs.
+  'auth.networkDown': {
+    ko: '인증 서버 응답이 잠시 느려요. 잠시 후 다시 시도하거나, 둘러보기로 먼저 살펴봐 주세요.',
+    en: 'Authentication server is slow right now. You can try again later, or browse as a guest in the meantime.',
+  },
+  'auth.guestFallbackCta': {
+    ko: '둘러보기 (게스트) 로 시작',
+    en: 'Browse as guest',
+  },
+  'auth.guestFallbackHint': {
+    ko: '게스트 모드에서도 가이드라인·계산기 같은 참고 기능은 그대로예요. 로그인은 나중에 프로필에서 이어가실 수 있어요.',
+    en: 'Guest mode keeps reference features like guidelines and calculators available. You can sign in later from the profile screen.',
+  },
+  'auth.reloginHint': {
+    ko: '오랜만에 오셨네요. 보안을 위해 다시 한번 로그인 부탁드려요.',
+    en: 'It has been a while. For security, signing in again is required.',
+  },
+  'auth.magicLinkNotReceived': {
+    ko: '이메일이 안 보이면 스팸함도 한번 확인해 주세요. 24시간 안에 안 도착하면 새 링크를 요청해 주세요.',
+    en: 'If the email is missing, please check the spam folder. After 24 hours, a fresh link can be requested.',
+  },
+  'auth.linkExpiredHint': {
+    ko: '인증 링크는 24시간만 유효해요. 새 링크는 로그인 화면에서 요청할 수 있어요.',
+    en: 'Verification links are valid for 24 hours. A new link can be requested from the sign-in screen.',
+  },
+
   // Profile edit screen
   'profileEdit.title': { ko: '프로필 편집', en: 'Edit profile' },
   'profileEdit.displayName': { ko: '닉네임', en: 'Display name' },

@@ -87,6 +87,34 @@ export interface DemoUser {
 // AuthState
 // ---------------------------------------------------------------------------
 
+/**
+ * Round 198 — Supabase resilience helpers.
+ *
+ * The Phase 1 sign-in/sign-up functions (added in a later round) will return
+ * a discriminated result so callers can distinguish a network-layer failure
+ * (Supabase unreachable, DNS, TLS) from a credential-layer failure (wrong
+ * password, unknown email). `auth.tsx` uses the discriminator to decide
+ * whether to nudge the user toward 게스트 모드.
+ */
+export type AuthErrorKind = 'network' | 'credential' | 'rate_limit' | 'unknown';
+
+export interface AuthFailure {
+  ok: false;
+  kind: AuthErrorKind;
+  /** Free-form i18n key suggestion — UI maps to localized copy. */
+  messageKey?: string;
+}
+
+export interface AuthSuccess {
+  ok: true;
+  user: DemoUser;
+}
+
+export type AuthResult = AuthSuccess | AuthFailure;
+
+/** 24 hours, in ms — grace window before forcing re-login on cold-start. */
+export const REAUTH_GRACE_MS = 24 * 60 * 60 * 1000;
+
 export interface AuthState {
   user: DemoUser | null;
   /**
@@ -96,7 +124,35 @@ export interface AuthState {
    * on every cold start for student-segment users.
    */
   _hasHydrated: boolean;
+  /**
+   * Round 198 — last successful authenticated backend round-trip (unix ms).
+   * Used by `requiresReauth()` to detect a stale session after extended
+   * offline periods (e.g. cold-start after refresh-token expiry).
+   * Not PII: just a timestamp.
+   */
+  lastSeenAuthedAt?: number;
   setHasHydrated: (v: boolean) => void;
+  /** Round 198 — record a successful backend round-trip. */
+  setLastSeenAuthedAt: (ts: number) => void;
+  /**
+   * Round 198 — derive "should we prompt re-login?".
+   * Returns true when the user is signed in AND lastSeenAuthedAt is older
+   * than REAUTH_GRACE_MS. Pure read — no side effects.
+   */
+  requiresReauth: () => boolean;
+  /**
+   * Round 198 — Supabase outage / first-launch fallback. Lazy-creates a
+   * visitor-tier demo user so the app stays usable when sign-in is
+   * unavailable. Idempotent: keeps existing user if one is signed in.
+   */
+  startGuestSession: () => DemoUser;
+  /**
+   * Round 198 — Phase 1 listener placeholder. Wraps `supabase.auth
+   * .onAuthStateChange` registration in try/catch so a failed listener
+   * NEVER kicks the user out of the app. The current implementation just
+   * returns a no-op disposer; the Phase 1 round will wire the real client.
+   */
+  initSupabaseListener: () => () => void;
   signInMock: (input: {
     email: string;
     segment: Segment;
@@ -220,7 +276,51 @@ export const useAuthStore = create<AuthState>()(
     (set, get) => ({
       user: null,
       _hasHydrated: false,
+      lastSeenAuthedAt: undefined,
       setHasHydrated: (v) => set({ _hasHydrated: v }),
+
+      // ── Round 198 — Supabase resilience helpers ────────────────────────────
+
+      setLastSeenAuthedAt: (ts) => set({ lastSeenAuthedAt: ts }),
+
+      requiresReauth: () => {
+        const { user, lastSeenAuthedAt } = get();
+        if (!user) return false;
+        if (!lastSeenAuthedAt) return false;
+        return Date.now() - lastSeenAuthedAt > REAUTH_GRACE_MS;
+      },
+
+      startGuestSession: () => {
+        const existing = get().user;
+        if (existing) return existing;
+        const guest: DemoUser = {
+          kind: 'demo',
+          email: 'demo@local',
+          segment: 'student',
+          licenseTier: 'visitor',
+        };
+        set({ user: guest });
+        return guest;
+      },
+
+      initSupabaseListener: () => {
+        // Round 198: Phase 1 will replace this body with the real Supabase
+        // `onAuthStateChange` registration. The wrapper guarantees a thrown
+        // exception in client setup NEVER unsets the persisted user.
+        try {
+          // No-op for Phase 0 — Supabase JS not installed yet.
+          // When wired: `const sub = supabase.auth.onAuthStateChange(...)`
+          return () => {
+            /* disposer no-op */
+          };
+        } catch {
+          // Defensive: never lose the user just because listener wiring failed.
+          return () => {
+            /* disposer no-op */
+          };
+        }
+      },
+
       signInMock: (input) =>
         set({ user: { kind: 'demo', ...input } }),
 
@@ -270,12 +370,13 @@ export const useAuthStore = create<AuthState>()(
       },
 
       // signOut: clears session user but NOT personal data (PIPA §39 separation)
-      signOut: () => set({ user: null }),
+      // Round 198: also clears lastSeenAuthedAt so a future sign-in starts fresh.
+      signOut: () => set({ user: null, lastSeenAuthedAt: undefined }),
 
       // deleteAccount: PIPA §39 right to erasure — clears user + ALL personal stores
       deleteAccount: async () => {
-        // 1. Clear auth user first
-        set({ user: null });
+        // 1. Clear auth user first (and last-seen marker — Round 198)
+        set({ user: null, lastSeenAuthedAt: undefined });
 
         // 2. Remove from local registry
         try {

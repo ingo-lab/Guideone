@@ -131,9 +131,14 @@ export default function AuthScreen() {
   const lang = useSettingsStore((s) => s.lang);
   const signIn = useAuthStore((s) => s.signIn);
   const signUp = useAuthStore((s) => s.signUp);
+  const startGuestSession = useAuthStore((s) => s.startGuestSession);
 
   const [tab, setTab] = useState<Tab>('signIn');
   const [loading, setLoading] = useState(false);
+
+  // Round 198 — network-error banner state. When set, surfaces an inline
+  // 안내 + 게스트 시작 CTA. Cleared whenever the user retries.
+  const [networkBanner, setNetworkBanner] = useState(false);
 
   // Sign-in fields
   const [siEmail, setSiEmail] = useState('');
@@ -154,6 +159,7 @@ export default function AuthScreen() {
 
   async function handleSignIn() {
     setSiEmailError('');
+    setNetworkBanner(false);
     const email = siEmail.trim();
     if (!email) {
       setSiEmailError(t(lang, 'auth.errorEmailEmpty'));
@@ -173,6 +179,12 @@ export default function AuthScreen() {
         return;
       }
       router.back();
+    } catch {
+      // Round 198 — Phase 0 signIn cannot throw, but the Phase 1 Supabase
+      // implementation will. A thrown error here = network / server problem
+      // (NOT a credential miss → that path returns null). Surface the inline
+      // banner with the guest CTA.
+      setNetworkBanner(true);
     } finally {
       setLoading(false);
     }
@@ -183,6 +195,7 @@ export default function AuthScreen() {
   async function handleSignUp() {
     setSuEmailError('');
     setSuNameError('');
+    setNetworkBanner(false);
     let hasError = false;
 
     const email = suEmail.trim();
@@ -211,6 +224,9 @@ export default function AuthScreen() {
       Alert.alert('', t(lang, 'auth.signUpSuccess'), [
         { text: t(lang, 'common.ok'), onPress: () => router.back() },
       ]);
+    } catch {
+      // Round 198 — Phase 1 Supabase signUp throws on network/server failure.
+      setNetworkBanner(true);
     } finally {
       setLoading(false);
     }
@@ -219,7 +235,9 @@ export default function AuthScreen() {
   // ── Guest handler ────────────────────────────────────────────────────────
 
   function handleGuest() {
-    // Lazy-creates a demo user via setSegment (already exists in store)
+    // Round 198 — explicit guest entry. Lazy-creates a visitor-tier demo user
+    // when none exists (Supabase outage fallback path). Idempotent.
+    startGuestSession();
     router.back();
   }
 
@@ -361,6 +379,47 @@ export default function AuthScreen() {
                 </Pressable>
               ))}
             </View>
+
+            {/* Round 198 — Network-down banner with guest fallback CTA. */}
+            {networkBanner ? (
+              <View
+                accessibilityRole="alert"
+                accessibilityLabel={t(lang, 'auth.networkDown')}
+                style={{
+                  marginHorizontal: 20,
+                  marginTop: 20,
+                  backgroundColor: 'rgba(244,162,97,0.10)',
+                  borderWidth: 1,
+                  borderColor: 'rgba(244,162,97,0.40)',
+                  borderRadius: 16,
+                  paddingHorizontal: 16,
+                  paddingVertical: 14,
+                }}
+              >
+                <Text style={{ fontSize: 13, fontWeight: '700', color: '#9A5A1F', lineHeight: 20 }}>
+                  {t(lang, 'auth.networkDown')}
+                </Text>
+                <Text style={{ fontSize: 12, color: '#4E5968', lineHeight: 18, marginTop: 6 }}>
+                  {t(lang, 'auth.guestFallbackHint')}
+                </Text>
+                <Pressable
+                  onPress={handleGuest}
+                  accessibilityRole="button"
+                  accessibilityLabel={t(lang, 'auth.guestFallbackCta')}
+                  style={({ pressed }) => ({
+                    marginTop: 12,
+                    backgroundColor: pressed ? '#0A5F5F' : '#0F7575',
+                    borderRadius: 12,
+                    paddingVertical: 12,
+                    alignItems: 'center' as const,
+                  })}
+                >
+                  <Text style={{ fontSize: 14, fontWeight: '700', color: '#FFFFFF' }}>
+                    {t(lang, 'auth.guestFallbackCta')}
+                  </Text>
+                </Pressable>
+              </View>
+            ) : null}
 
             {/* Form */}
             <View style={{ paddingHorizontal: 20, paddingTop: 28 }}>
