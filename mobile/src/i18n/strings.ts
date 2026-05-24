@@ -31,7 +31,7 @@ const STRINGS: Dict = {
   // ---------------------------------------------------------------
   'tab.home': { ko: '홈', en: 'Home' },
   'tab.guidelines': { ko: '가이드라인', en: 'Guidelines' },
-  'tab.notes': { ko: '메모', en: 'Notes' },
+  'tab.notes': { ko: '케이스 기록', en: 'Case records' },
   'tab.community': { ko: '커뮤니티', en: 'Community' },
   'tab.explore': { ko: '발견', en: 'Discover' },
   'tab.profile': { ko: '내 정보', en: 'Profile' },
@@ -503,7 +503,7 @@ const STRINGS: Dict = {
   'opd.section.guideline': { ko: '가이드라인', en: 'Guideline' },
   'opd.section.drugs': { ko: '관련 약물', en: 'Related drugs' },
   'opd.section.icd10': { ko: 'ICD-10', en: 'ICD-10' },
-  'opd.section.note': { ko: '환자 메모', en: 'Patient note' },
+  'opd.section.note': { ko: '외래 메모', en: 'OPD note' },
   'opd.section.openOfficial': { ko: '원본 가이드라인 보기', en: 'Open original' },
   'opd.cta.openCard': { ko: '외래 카드로 보기', en: 'Open OPD card' },
   'opd.cta.dosecalc': { ko: '용량 계산기 진입', en: 'Open dose calc' },

@@ -304,7 +304,7 @@ describe('OpdQuickCard — ICD-10 section', () => {
 describe('OpdQuickCard — note section', () => {
   it('renders patient memo text input', () => {
     renderCard('C01');
-    expect(screen.getByLabelText('환자 메모')).toBeTruthy();
+    expect(screen.getByLabelText('외래 메모')).toBeTruthy();
   });
 });
 
@@ -348,7 +348,7 @@ describe('OpdQuickCard — note save', () => {
   it('saves clean note to store on press', () => {
     renderCard('C01');
 
-    const input = screen.getByLabelText('환자 메모');
+    const input = screen.getByLabelText('외래 메모');
     fireEvent.changeText(input, '고혈압 외래 참고');
     fireEvent.press(screen.getByLabelText('저장'));
 
@@ -358,7 +358,7 @@ describe('OpdQuickCard — note save', () => {
   it('does NOT call upsert when note contains PHI (주민번호)', () => {
     renderCard('C01');
 
-    const input = screen.getByLabelText('환자 메모');
+    const input = screen.getByLabelText('외래 메모');
     // 주민번호 pattern — triggers looksLikePhi
     fireEvent.changeText(input, '850101-1234567 참고');
     fireEvent.press(screen.getByLabelText('저장'));
@@ -374,7 +374,7 @@ describe('OpdQuickCard — note save', () => {
 describe('OpdQuickCard — prefilledNote', () => {
   it('pre-populates the note input from prefilledNote prop', () => {
     renderCard('C01', '미리 입력된 메모');
-    const input = screen.getByLabelText('환자 메모');
+    const input = screen.getByLabelText('외래 메모');
     expect(input.props.value).toBe('미리 입력된 메모');
   });
 });
@@ -447,7 +447,7 @@ describe('OpdQuickCard — fullscreen mode (B.5)', () => {
 
   it('fullscreen mode: TextInput renders at 16sp', () => {
     render(<OpdQuickCard guidelineId="C01" fullscreen />);
-    const input = screen.getByLabelText('환자 메모');
+    const input = screen.getByLabelText('외래 메모');
     expect(input.props.style?.fontSize).toBe(16);
   });
 });
