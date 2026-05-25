@@ -4,6 +4,8 @@ import {
   AlertTriangle,
   ChevronRight,
   HeartPulse,
+  Lightbulb,
+  Newspaper,
   Pill,
   Stethoscope,
 } from 'lucide-react-native';
@@ -176,6 +178,52 @@ export default function CardsTab() {
                 ? t(lang, 'cards.heroSubtitle').replace('{count}', String(guidelines.length))
                 : t(lang, 'cards.heroSubtitleEmpty')}
             </Text>
+          </View>
+
+          {/* PP01 — 이번 주 논문 navigation card */}
+          <View className="px-5 pt-4">
+            <Pressable
+              onPress={() => router.push('/(tabs)/cards/papers')}
+              accessibilityRole="button"
+              accessibilityLabel="이번 주 논문 — 내 분과 최신 PubMed 문헌"
+              className="bg-accent-50 dark:bg-accent-900/20 rounded-2xl px-4 py-4 flex-row items-center active:opacity-80"
+            >
+              <View className="w-10 h-10 rounded-full bg-accent-500 items-center justify-center mr-3">
+                <Newspaper size={18} color="#fff" strokeWidth={2} />
+              </View>
+              <View className="flex-1">
+                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
+                  이번 주 논문
+                </Text>
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
+                  내 분과 최신 PubMed 문헌 자동 수집
+                </Text>
+              </View>
+              <ChevronRight size={16} color="#10B981" strokeWidth={2.2} />
+            </Pressable>
+          </View>
+
+          {/* CT01 — 임상 팁 navigation card */}
+          <View className="px-5 pt-3">
+            <Pressable
+              onPress={() => router.push('/(tabs)/cards/tips')}
+              accessibilityRole="button"
+              accessibilityLabel="임상 팁 — 동료 의사들의 진료 참고 팁 30개"
+              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
+            >
+              <View className="w-10 h-10 rounded-full bg-green-50 items-center justify-center mr-3">
+                <Lightbulb size={18} color="#16A34A" strokeWidth={2} />
+              </View>
+              <View className="flex-1">
+                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
+                  임상 팁
+                </Text>
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
+                  동료 의사들의 진료 참고 팁 · 9개 분과
+                </Text>
+              </View>
+              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+            </Pressable>
           </View>
 
           {/* Inline search bar */}

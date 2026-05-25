@@ -1969,7 +1969,9 @@
         "도움됨 카운트 증가",
         "오프라인 시 캐시된 팁 표시"
       ],
-      "passing": false
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5
     },
     {
       "id": "CT02",
@@ -2011,7 +2013,9 @@
         "저장 논문 북마크 표시",
         "오프라인 시 캐시된 메타데이터 표시"
       ],
-      "passing": false
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5
     },
     {
       "id": "CP01",

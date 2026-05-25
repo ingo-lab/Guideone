@@ -15,6 +15,10 @@ export default function CardsStack() {
       <Stack.Screen name="[id]" />
       {/* Round 192 — NS01 당직 서바이벌 키트 */}
       <Stack.Screen name="night-shift" />
+      {/* PP01 — 내 분과 최신 논문 */}
+      <Stack.Screen name="papers" />
+      {/* CT01 — 임상 팁 */}
+      <Stack.Screen name="tips" />
     </Stack>
   );
 }
