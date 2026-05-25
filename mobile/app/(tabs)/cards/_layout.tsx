@@ -33,6 +33,10 @@ export default function CardsStack() {
       <Stack.Screen name="antibiotics" />
       {/* DR04 — 인수인계 체크리스트 */}
       <Stack.Screen name="handoff" />
+      {/* DR05 — 환자 설명 카드 */}
+      <Stack.Screen name="patient-explain" />
+      {/* DR06 — 약물 상호작용 퀵체크 */}
+      <Stack.Screen name="drug-interactions" />
     </Stack>
   );
 }

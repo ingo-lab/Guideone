@@ -8,6 +8,7 @@ import {
   ClipboardCheck,
   Compass,
   FileText,
+  FlaskConical,
   HeartPulse,
   Lightbulb,
   Moon,
@@ -15,6 +16,7 @@ import {
   Pill,
   Shield,
   Stethoscope,
+  Users,
 } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import {
@@ -400,6 +402,52 @@ export default function CardsTab() {
                 </Text>
                 <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
                   SBAR · I-PASS · 외과 수술 후 — 3개 템플릿
+                </Text>
+              </View>
+              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+            </Pressable>
+          </View>
+
+          {/* DR05 — 환자 설명 카드 navigation card */}
+          <View className="px-5 pt-3">
+            <Pressable
+              onPress={() => router.push('/(tabs)/cards/patient-explain')}
+              accessibilityRole="button"
+              accessibilityLabel="환자 설명 카드 — 쉬운 한국어로 설명하기"
+              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
+            >
+              <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
+                <Users size={18} color="#10B981" strokeWidth={2} />
+              </View>
+              <View className="flex-1">
+                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
+                  환자 설명 카드
+                </Text>
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
+                  쉬운 한국어로 설명하기 · 질환·시술·약물·생활
+                </Text>
+              </View>
+              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+            </Pressable>
+          </View>
+
+          {/* DR06 — 약물 상호작용 퀵체크 navigation card */}
+          <View className="px-5 pt-3">
+            <Pressable
+              onPress={() => router.push('/(tabs)/cards/drug-interactions')}
+              accessibilityRole="button"
+              accessibilityLabel="약물 상호작용 — 다제약물 상호작용 참고"
+              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
+            >
+              <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
+                <FlaskConical size={18} color="#10B981" strokeWidth={2} />
+              </View>
+              <View className="flex-1">
+                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
+                  약물 상호작용
+                </Text>
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
+                  다제약물 상호작용 참고 · 45개 주요 조합
                 </Text>
               </View>
               <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
