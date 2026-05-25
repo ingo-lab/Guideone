@@ -37,6 +37,10 @@ export default function CardsStack() {
       <Stack.Screen name="patient-explain" />
       {/* DR06 — 약물 상호작용 퀵체크 */}
       <Stack.Screen name="drug-interactions" />
+      {/* DR07 — 수가코드 검색 */}
+      <Stack.Screen name="fee-codes" />
+      {/* DR08 — 교수 라운드 프렙 */}
+      <Stack.Screen name="round-prep" />
     </Stack>
   );
 }

@@ -9,11 +9,13 @@ import {
   Compass,
   FileText,
   FlaskConical,
+  GraduationCap,
   HeartPulse,
   Lightbulb,
   Moon,
   Newspaper,
   Pill,
+  Receipt,
   Shield,
   Stethoscope,
   Users,
@@ -448,6 +450,52 @@ export default function CardsTab() {
                 </Text>
                 <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
                   다제약물 상호작용 참고 · 45개 주요 조합
+                </Text>
+              </View>
+              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+            </Pressable>
+          </View>
+
+          {/* DR07 — 수가코드 검색 navigation card */}
+          <View className="px-5 pt-3">
+            <Pressable
+              onPress={() => router.push('/(tabs)/cards/fee-codes')}
+              accessibilityRole="button"
+              accessibilityLabel="수가코드 검색 — HIRA 수가 코드 빠른 검색"
+              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
+            >
+              <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
+                <Receipt size={18} color="#10B981" strokeWidth={2} />
+              </View>
+              <View className="flex-1">
+                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
+                  수가코드 검색
+                </Text>
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
+                  HIRA 수가 코드 빠른 검색 · 50개 항목
+                </Text>
+              </View>
+              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+            </Pressable>
+          </View>
+
+          {/* DR08 — 교수 라운드 프렙 navigation card */}
+          <View className="px-5 pt-3">
+            <Pressable
+              onPress={() => router.push('/(tabs)/cards/round-prep')}
+              accessibilityRole="button"
+              accessibilityLabel="교수 라운드 프렙 — 회진 준비 체크리스트"
+              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
+            >
+              <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
+                <GraduationCap size={18} color="#10B981" strokeWidth={2} />
+              </View>
+              <View className="flex-1">
+                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
+                  교수 라운드 프렙
+                </Text>
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
+                  회진 준비 체크리스트 · 12개 분과별 템플릿
                 </Text>
               </View>
               <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
