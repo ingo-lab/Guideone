@@ -36,10 +36,12 @@ import {
   segmentToSpecialtyCode,
   type RecommendedPaper,
 } from '@/lib/paperRecommendations';
+import { buildSharePayload } from '@/lib/sharing';
 import { useAuthStore } from '@/stores/auth';
 import { usePaperRecommendationsStore } from '@/stores/paperRecommendations';
 import { useSettingsStore } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
+import { ShareButton } from '@/ui/atoms/ShareButton';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 
 // ---------------------------------------------------------------------------
@@ -258,6 +260,18 @@ const PaperCard = memo(function PaperCard({
             <IFBadge value={paper.impactFactor} isHigh={hasHighIF} />
           ) : null}
         </View>
+
+        {/* Share button — RS01 */}
+        <ShareButton
+          payload={buildSharePayload(
+            'paper',
+            paper.pmid,
+            paper.title,
+            paper.journal ? `${paper.journal}${paper.year ? ` · ${paper.year}` : ''}` : '논문 참고 자료',
+          )}
+          size="sm"
+          variant="icon"
+        />
 
         {/* Save toggle */}
         <Pressable

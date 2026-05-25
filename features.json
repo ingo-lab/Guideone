@@ -2113,6 +2113,36 @@
       "passing": true,
       "_persona_verified": true,
       "_persona_count": 5
+    },
+    {
+      "id": "RS01",
+      "category": "sharing",
+      "phase": "Phase-0",
+      "priority": "P1",
+      "description": "자료 공유 — 가이드라인·팁·논문 등 1탭 공유 (딥링크·클립보드·QR)",
+      "_research_origin": "R195 사용자 요청 — 협력관계 기반 빠른 자료 공유",
+      "steps": [
+        "임상 콘텐츠 화면에서 공유 버튼 탭",
+        "공유 방식 선택 (OS 공유/링크 복사/QR)",
+        "수신자가 딥링크로 해당 콘텐츠 열람"
+      ],
+      "acceptance": [
+        "팁/논문/프로토콜/알림 카드에 공유 버튼 표시",
+        "OS 네이티브 공유 시트 정상 동작",
+        "클립보드 복사 시 포맷된 텍스트 + 딥링크",
+        "QR 모달에 딥링크 표시",
+        "공유 이력 최대 50건 저장"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "레지던트 R1",
+        "레지던트 R3",
+        "펠로우",
+        "본과4"
+      ]
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",

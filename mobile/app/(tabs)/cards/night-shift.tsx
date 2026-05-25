@@ -36,7 +36,9 @@ import {
   type NightShiftSpecialty,
   type ProtocolUrgency,
 } from '@/data/nightShiftKit';
+import { buildSharePayload } from '@/lib/sharing';
 import { useSettingsStore } from '@/stores/settings';
+import { ShareButton } from '@/ui/atoms/ShareButton';
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -205,6 +207,18 @@ function ProtocolCard({ protocol, onScorePress, onDrugPress }: ProtocolCardProps
               {protocol.when}
             </Text>
           </View>
+
+          {/* Share button — RS01 */}
+          <ShareButton
+            payload={buildSharePayload(
+              'protocol',
+              protocol.id,
+              protocol.title,
+              `${URGENCY_META[protocol.urgency].label} · ${protocol.titleEn}`,
+            )}
+            size="sm"
+            variant="icon"
+          />
 
           {/* Chevron */}
           <View style={{ marginLeft: 8, paddingTop: 4 }}>

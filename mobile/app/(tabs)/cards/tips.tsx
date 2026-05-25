@@ -22,8 +22,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
+import { ShareButton } from '@/ui/atoms/ShareButton';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
+import { buildSharePayload } from '@/lib/sharing';
 import { useSettingsStore } from '@/stores/settings';
 import { useClinicalTipsStore, type SpecialtyFilter, type CategoryFilter } from '@/stores/clinicalTips';
 import {
@@ -78,6 +80,16 @@ interface TipCardProps {
   helpful: boolean;
   helpfulCount: number;
   onToggleHelpful: (id: string) => void;
+}
+
+// RS01: build share payload from a ClinicalTip
+function buildTipSharePayload(tip: ClinicalTip) {
+  return buildSharePayload(
+    'tip',
+    tip.id,
+    tip.title,
+    `${tip.specialtyKo} · ${CATEGORY_META[tip.category].ko}`,
+  );
 }
 
 function TipCard({ tip, helpful, helpfulCount, onToggleHelpful }: TipCardProps) {
@@ -232,6 +244,13 @@ function TipCard({ tip, helpful, helpfulCount, onToggleHelpful }: TipCardProps) 
               </Text>
             </View>
           </View>
+
+          {/* Share button — RS01 */}
+          <ShareButton
+            payload={buildTipSharePayload(tip)}
+            size="sm"
+            variant="icon"
+          />
 
           {/* Helpful button */}
           <Pressable

@@ -27,7 +27,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
+import { ShareButton } from '@/ui/atoms/ShareButton';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
+import { buildSharePayload } from '@/lib/sharing';
 import { useSettingsStore } from '@/stores/settings';
 import { useAuthStore } from '@/stores/auth';
 import {
@@ -308,6 +310,18 @@ function ChangeCard({ change, read, onRead }: ChangeCardProps) {
               {change.departmentKo}
             </Text>
           </View>
+
+          {/* Share button — RS01 */}
+          <ShareButton
+            payload={buildSharePayload(
+              'guideline',
+              change.id,
+              change.versionLabel,
+              `${change.society} · ${change.departmentKo}`,
+            )}
+            size="sm"
+            variant="icon"
+          />
 
           {expanded ? (
             <ChevronUp size={14} color="#9CA3AF" strokeWidth={2.2} />
