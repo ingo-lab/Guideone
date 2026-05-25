@@ -1946,7 +1946,9 @@
         "변환 텍스트로 검색 결과 표시",
         "권한 거부 시 텍스트 검색 graceful fallback"
       ],
-      "passing": false
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5
     },
     {
       "id": "CT01",
@@ -2036,7 +2038,9 @@
         "점수 계산기 링크 표시",
         "메모 저장 + 텍스트 복사/공유"
       ],
-      "passing": false
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5
     },
     {
       "id": "CP02",
@@ -2057,7 +2061,9 @@
         "체크 항목 저장",
         "평가 요약 텍스트 복사"
       ],
-      "passing": false
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5
     },
     {
       "id": "NS01",
@@ -2081,7 +2087,9 @@
         "오프라인 전체 동작",
         "F250 액션 동사 금지 준수"
       ],
-      "passing": false
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5
     },
     {
       "id": "GA01",
@@ -2102,7 +2110,9 @@
         "알림에서 가이드라인 네비게이션",
         "읽음/안읽음 상태 관리"
       ],
-      "passing": false
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",

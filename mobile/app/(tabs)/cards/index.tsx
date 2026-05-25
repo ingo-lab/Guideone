@@ -2,7 +2,10 @@ import { useQuery } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import {
   AlertTriangle,
+  Bell,
+  BookOpen,
   ChevronRight,
+  FileText,
   HeartPulse,
   Lightbulb,
   Newspaper,
@@ -21,6 +24,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { t } from '@/i18n/strings';
 import { fetchCards, type CardDto, type GuidelineDto } from '@/lib/api';
+import { useGuidelineAlertsStore } from '@/stores/guidelineAlerts';
 import { useSettingsStore } from '@/stores/settings';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 import { SubTabBar, type SubTab } from '@/ui/molecules/SubTabBar';
@@ -45,6 +49,7 @@ export default function CardsTab() {
   const [query, setQuery] = useState<string>('');
   const cardsQ = useQuery({ queryKey: ['cards'], queryFn: fetchCards });
   const lang = useSettingsStore((s) => s.lang);
+  const alertsUnreadCount = useGuidelineAlertsStore((s) => s.getUnreadCount());
 
   const allRaw = cardsQ.data?.cards ?? [];
   // Apply search across title (ko/en) + linked drugs/scores + recommendation
@@ -203,6 +208,39 @@ export default function CardsTab() {
             </Pressable>
           </View>
 
+          {/* GA01 — 가이드라인 알림 navigation card */}
+          <View className="px-5 pt-3">
+            <Pressable
+              onPress={() => router.push('/(tabs)/cards/guideline-alerts')}
+              accessibilityRole="button"
+              accessibilityLabel={`가이드라인 알림 — 내 분과 최신 가이드라인 변경 사항${alertsUnreadCount > 0 ? `, 미열람 ${alertsUnreadCount}건` : ''}`}
+              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
+            >
+              <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
+                <Bell size={18} color="#059669" strokeWidth={2} />
+              </View>
+              <View className="flex-1">
+                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
+                  가이드라인 알림
+                </Text>
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
+                  내 분과 최신 가이드라인 변경 사항
+                </Text>
+              </View>
+              {alertsUnreadCount > 0 ? (
+                <View
+                  className="bg-accent-500 rounded-full px-2 py-0.5 mr-2"
+                  accessibilityLabel={`미열람 ${alertsUnreadCount}건`}
+                >
+                  <Text className="text-white text-2xs font-extrabold">
+                    {alertsUnreadCount}
+                  </Text>
+                </View>
+              ) : null}
+              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+            </Pressable>
+          </View>
+
           {/* CT01 — 임상 팁 navigation card */}
           <View className="px-5 pt-3">
             <Pressable
@@ -211,7 +249,7 @@ export default function CardsTab() {
               accessibilityLabel="임상 팁 — 동료 의사들의 진료 참고 팁 30개"
               className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
             >
-              <View className="w-10 h-10 rounded-full bg-green-50 items-center justify-center mr-3">
+              <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
                 <Lightbulb size={18} color="#16A34A" strokeWidth={2} />
               </View>
               <View className="flex-1">
@@ -220,6 +258,52 @@ export default function CardsTab() {
                 </Text>
                 <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
                   동료 의사들의 진료 참고 팁 · 9개 분과
+                </Text>
+              </View>
+              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+            </Pressable>
+          </View>
+
+          {/* CP02 — 저널클럽 논문 비평 체크리스트 navigation card */}
+          <View className="px-5 pt-3">
+            <Pressable
+              onPress={() => router.push('/(tabs)/cards/journal-club')}
+              accessibilityRole="button"
+              accessibilityLabel="저널클럽 — RCT·관찰·메타분석·증례 논문 비평 체크리스트"
+              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
+            >
+              <View className="w-10 h-10 rounded-full bg-bg-secondary dark:bg-bg-d-tertiary items-center justify-center mr-3">
+                <BookOpen size={18} color="#2563EB" strokeWidth={2} />
+              </View>
+              <View className="flex-1">
+                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
+                  저널클럽
+                </Text>
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
+                  RCT · 관찰 · 메타분석 · 증례 논문 비평 가이드
+                </Text>
+              </View>
+              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+            </Pressable>
+          </View>
+
+          {/* CP01 — 케이스 발표 navigation card */}
+          <View className="px-5 pt-3">
+            <Pressable
+              onPress={() => router.push('/(tabs)/cards/case-presentation')}
+              accessibilityRole="button"
+              accessibilityLabel="케이스 발표 — 의국회의 발표 준비 체크리스트"
+              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
+            >
+              <View className="w-10 h-10 rounded-full bg-bg-secondary dark:bg-bg-d-tertiary items-center justify-center mr-3">
+                <FileText size={18} color="#0F7575" strokeWidth={2} />
+              </View>
+              <View className="flex-1">
+                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
+                  케이스 발표
+                </Text>
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
+                  의국회의 발표 준비 · 4개 발표 유형
                 </Text>
               </View>
               <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />

@@ -19,6 +19,12 @@ export default function CardsStack() {
       <Stack.Screen name="papers" />
       {/* CT01 — 임상 팁 */}
       <Stack.Screen name="tips" />
+      {/* CP01 — 케이스 발표 템플릿 */}
+      <Stack.Screen name="case-presentation" />
+      {/* GA01 — 가이드라인 업데이트 알림 */}
+      <Stack.Screen name="guideline-alerts" />
+      {/* CP02 — 저널클럽 논문 비평 체크리스트 */}
+      <Stack.Screen name="journal-club" />
     </Stack>
   );
 }
