@@ -233,6 +233,18 @@ const STRINGS: Dict = {
   'auth.errorNameEmpty': { ko: '닉네임을 입력해주세요.', en: 'Display name is required.' },
   'auth.errorNameTooLong': { ko: '닉네임은 20자 이하로 입력해주세요.', en: 'Display name must be 20 chars or fewer.' },
 
+  // Phase 1 password + SSO strings (R190)
+  'auth.passwordLabel': { ko: '비밀번호', en: 'Password' },
+  'auth.passwordPlaceholder': { ko: '8자 이상', en: '8+ characters' },
+  'auth.passwordConfirmLabel': { ko: '비밀번호 확인', en: 'Confirm password' },
+  'auth.passwordConfirmPlaceholder': { ko: '비밀번호를 다시 입력해주세요', en: 'Re-enter your password' },
+  'auth.errorPasswordEmpty': { ko: '비밀번호를 입력해주세요.', en: 'Password is required.' },
+  'auth.errorPasswordTooShort': { ko: '비밀번호는 8자 이상이어야 합니다.', en: 'Password must be at least 8 characters.' },
+  'auth.errorPasswordMismatch': { ko: '비밀번호가 일치하지 않습니다.', en: 'Passwords do not match.' },
+  'auth.forgotPassword': { ko: '비밀번호 찾기', en: 'Forgot password?' },
+  'auth.resetPasswordSent': { ko: '비밀번호 재설정 메일을 보냈어요. 받은 편지함을 확인해주세요.', en: 'Password reset email sent. Check your inbox.' },
+  'auth.google': { ko: 'Google 로 시작', en: 'Continue with Google' },
+
   // Profile edit screen
   'profileEdit.title': { ko: '프로필 편집', en: 'Edit profile' },
   'profileEdit.displayName': { ko: '닉네임', en: 'Display name' },

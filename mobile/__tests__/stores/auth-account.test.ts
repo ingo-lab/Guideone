@@ -44,6 +44,7 @@ describe('signUp', () => {
   it('creates user and sets it in store', async () => {
     await useAuthStore.getState().signUp({
       email: 'test@snu.ac.kr',
+      password: '',
       displayName: 'TestUser',
       segment: 'r1',
     });
@@ -55,6 +56,7 @@ describe('signUp', () => {
   it('sets segment correctly', async () => {
     await useAuthStore.getState().signUp({
       email: 'test@snu.ac.kr',
+      password: '',
       displayName: 'TestUser',
       segment: 'r3',
     });
@@ -64,6 +66,7 @@ describe('signUp', () => {
   it('normalises email to lowercase', async () => {
     await useAuthStore.getState().signUp({
       email: 'TEST@SNU.AC.KR',
+      password: '',
       displayName: 'Tester',
       segment: 'student',
     });
@@ -73,6 +76,7 @@ describe('signUp', () => {
   it('sets displayName correctly', async () => {
     await useAuthStore.getState().signUp({
       email: 'doc@hospital.com',
+      password: '',
       displayName: '  김철수  ',
       segment: 'attending',
     });
@@ -83,6 +87,7 @@ describe('signUp', () => {
   it('returns the created user object', async () => {
     const user = await useAuthStore.getState().signUp({
       email: 'user@med.snu.ac.kr',
+      password: '',
       displayName: 'DrPark',
       segment: 'fellow',
     });
@@ -116,6 +121,7 @@ describe('signOut', () => {
   beforeEach(async () => {
     await useAuthStore.getState().signUp({
       email: 'signed@snu.ac.kr',
+      password: '',
       displayName: 'Kim',
       segment: 'intern',
     });
@@ -156,6 +162,7 @@ describe('deleteAccount', () => {
   beforeEach(async () => {
     await useAuthStore.getState().signUp({
       email: 'delete@test.com',
+      password: '',
       displayName: 'ToDelete',
       segment: 'student',
     });
@@ -228,6 +235,7 @@ describe('setDisplayName', () => {
   it('updates displayName when user exists', async () => {
     await useAuthStore.getState().signUp({
       email: 'u@test.com',
+      password: '',
       displayName: 'OldName',
       segment: 'r2',
     });
@@ -244,6 +252,7 @@ describe('setDisplayName', () => {
   it('preserves other user fields when updating name', async () => {
     await useAuthStore.getState().signUp({
       email: 'u2@test.com',
+      password: '',
       displayName: 'Old',
       segment: 'r4',
     });

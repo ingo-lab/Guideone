@@ -10,3 +10,6 @@ sqlalchemy==2.0.36
 aiosqlite==0.20.0
 psycopg[binary]==3.2.3
 python-dotenv==1.0.1
+# R190: Auth middleware — Supabase JWT verification
+python-jose[cryptography]==3.5.0
+supabase==2.30.0
