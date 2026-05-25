@@ -2143,6 +2143,128 @@
         "펠로우",
         "본과4"
       ]
+    },
+    {
+      "id": "DR01",
+      "category": "duty",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "당직 모드 — 야간 당직 시 즉시 접근 가능한 응급 프로토콜 + 약물 + 에스컬레이션 트리거",
+      "steps": [
+        "Cards 탭 → '당직 모드' 카드 탭",
+        "분과 선택 (9개 분과)",
+        "응급 약물/프로토콜/계산기 3개 섹션 확인",
+        "에스컬레이션 트리거 amber 표시 확인",
+        "라이브 시계 + 경과시간 표시"
+      ],
+      "acceptance": [
+        "forced dark 테마 적용",
+        "분과 선택 시 해당 분과 데이터 로드",
+        "3개 섹션 (약물/프로토콜/계산기) 아코디언 동작",
+        "에스컬레이션 트리거 amber 색상",
+        "활성화 시각 + 경과 시간 라이브 업데이트"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "내과R1",
+        "외과R2",
+        "응급R3",
+        "소아R1"
+      ]
+    },
+    {
+      "id": "DR02",
+      "category": "duty",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "로테이션 퀵스타트 — 새 로테이션 첫날 필수 정보 (약물/계산기/시니어 연락 기준)",
+      "steps": [
+        "Cards 탭 → '로테이션 퀵스타트' 카드 탭",
+        "분과 선택 (9개 분과)",
+        "5개 섹션 아코디언 확인 (첫날 필수/흔한 입원/기본 약물/계산기/시니어 연락)",
+        "분과별 완료 배지 확인"
+      ],
+      "acceptance": [
+        "9개 분과 모두 데이터 존재",
+        "5개 섹션 각각 아코디언 동작",
+        "우선순위 도트 색상 표시 (P1/P2/P3)",
+        "분과 완료 상태 AsyncStorage persist",
+        "완료 배지 UI 반영"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "내과R1",
+        "외과R1",
+        "소아R2",
+        "응급R1"
+      ]
+    },
+    {
+      "id": "DR03",
+      "category": "duty",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "경험적 항생제 가이드 — 감염 부위별 1차/대체 항생제 레지멘 퀵레퍼런스",
+      "steps": [
+        "Cards 탭 → '경험적 항생제' 카드 탭",
+        "카테고리 필터 (7개: 호흡기/비뇨기/복강/피부/CNS/혈류/골관절)",
+        "감염 부위 카드 확인",
+        "1차 선택 + 대체 레지멘 확인"
+      ],
+      "acceptance": [
+        "7개 카테고리 필터 동작",
+        "20개 감염 부위 카드 존재",
+        "각 카드에 1st-line + alternative 레지멘",
+        "F250 위반 없음 (액션 동사 미사용)",
+        "카테고리 all 선택 시 전체 표시"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "내과R1",
+        "외과R2",
+        "응급R1",
+        "내과R3"
+      ]
+    },
+    {
+      "id": "DR04",
+      "category": "duty",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "인수인계 체크리스트 — SBAR/I-PASS/외과 수술 후 3가지 템플릿 기반 인수인계",
+      "steps": [
+        "Cards 탭 → '인수인계' 카드 탭",
+        "템플릿 선택 (SBAR/I-PASS/외과 수술 후)",
+        "아코디언 체크리스트 확인",
+        "진행률 바 확인",
+        "항목 체크/언체크"
+      ],
+      "acceptance": [
+        "3개 템플릿 존재 (SBAR/I-PASS/외과 수술 후)",
+        "42개 총 체크리스트 항목",
+        "체크 시 진행률 바 업데이트",
+        "F250 위반 없음",
+        "아코디언 섹션 접기/펼치기"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "내과R1",
+        "외과R1",
+        "응급R2",
+        "내과R4"
+      ]
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",
