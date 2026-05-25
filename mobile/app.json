@@ -24,7 +24,10 @@
         "NSAppTransportSecurity": {
           "NSAllowsArbitraryLoads": false
         },
-        "CFBundleLocalizations": ["ko", "en"],
+        "CFBundleLocalizations": [
+          "ko",
+          "en"
+        ],
         "CFBundleDevelopmentRegion": "ko",
         "NSHumanReadableCopyright": "© 2026 INGO Lab. All rights reserved.",
         "LSApplicationCategoryType": "public.app-category.medical"
@@ -51,10 +54,19 @@
           "action": "VIEW",
           "autoVerify": true,
           "data": [
-            { "scheme": "https", "host": "guideone.app" },
-            { "scheme": "https", "host": "guideone.pages.dev" }
+            {
+              "scheme": "https",
+              "host": "guideone.app"
+            },
+            {
+              "scheme": "https",
+              "host": "guideone.pages.dev"
+            }
           ],
-          "category": ["BROWSABLE", "DEFAULT"]
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
         }
       ]
     },
@@ -77,6 +89,13 @@
           "dark": {
             "backgroundColor": "#000000"
           }
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "가이드라인 검색을 위해 마이크 접근이 필요합니다",
+          "speechRecognitionPermission": "음성으로 가이드라인을 검색할 수 있습니다"
         }
       ]
     ],
