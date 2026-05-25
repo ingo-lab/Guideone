@@ -25,6 +25,14 @@ export default function CardsStack() {
       <Stack.Screen name="guideline-alerts" />
       {/* CP02 — 저널클럽 논문 비평 체크리스트 */}
       <Stack.Screen name="journal-club" />
+      {/* DR01 — 당직 모드 */}
+      <Stack.Screen name="night-mode" />
+      {/* DR02 — 로테이션 퀵스타트 */}
+      <Stack.Screen name="rotation-start" />
+      {/* DR03 — 경험적 항생제 가이드 */}
+      <Stack.Screen name="antibiotics" />
+      {/* DR04 — 인수인계 체크리스트 */}
+      <Stack.Screen name="handoff" />
     </Stack>
   );
 }
