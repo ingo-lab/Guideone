@@ -11,7 +11,7 @@ import {
   Eye,
   GraduationCap,
   Library,
-  Mic,
+  Moon,
   NotebookPen,
   Pill,
   Ruler,
@@ -22,6 +22,7 @@ import {
   Stethoscope,
   Users,
 } from 'lucide-react-native';
+import { VoiceSearchButton } from '@/ui/atoms/VoiceSearchButton';
 import type { LucideIcon } from 'lucide-react-native';
 import { useMemo } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
@@ -96,6 +97,8 @@ function emojiToTile(emoji: string): { icon: LucideIcon; variant: QuickActionVar
   if (['🔔', '⏰'].includes(emoji))                return { icon: Bell, variant: 'rose' };
   // Compass / explore
   if (['🧭', '🌐'].includes(emoji))                return { icon: Compass, variant: 'sky' };
+  // Night shift / moon / on-call
+  if (['🌙', '🌛', '🌚'].includes(emoji)) return { icon: Moon, variant: 'rose' };
   // Default fallback
   return { icon: BookOpen, variant: 'brand' };
 }
@@ -141,18 +144,26 @@ function quickActionsForSegment(segment: string | undefined, lang: 'ko' | 'en') 
     learn: { emoji: '📚', label: t(lang, 'qa.learn'), sub: 'Flashcard', href: '/(tabs)/learn' },
     guidelines: { emoji: '📖', label: t(lang, 'qa.guidelines'), sub: lang === 'en' ? 'Related' : '관련 가이드', href: '/(tabs)/guidelines' },
     symptom: { emoji: '🔎', label: lang === 'en' ? 'Symptom Search' : '증상으로 검색', sub: lang === 'en' ? 'Section match' : '가이드라인 섹션', href: '/match/symptom' },
+    // Round 192 — NS01 당직 서바이벌 키트
+    nightShift: {
+      emoji: '🌙',
+      label: lang === 'en' ? 'On-Call Kit' : '당직 키트',
+      sub: lang === 'en' ? '9 specialties · offline' : '9개 분과 · 오프라인',
+      href: '/(tabs)/cards/night-shift',
+    },
   } as const;
   if (segment === 'student') {
     return [COMMON.symptom, COMMON.learn, COMMON.calc, COMMON.notes, COMMON.community];
   }
   if (segment === 'intern') {
-    return [COMMON.symptom, COMMON.calc, COMMON.notes, COMMON.community, COMMON.insurance];
+    // R192: 인턴에게 당직 키트 최우선
+    return [COMMON.nightShift, COMMON.symptom, COMMON.calc, COMMON.notes, COMMON.insurance];
   }
   if (segment === 'attending' || segment === 'fellow' || segment === 'researcher') {
     return [COMMON.symptom, COMMON.guidelines, COMMON.research, COMMON.notes, COMMON.community];
   }
-  // r1/r2/r3/r4 default — specialty 가이드라인 + 보험 + 메모
-  return [COMMON.symptom, COMMON.guidelines, COMMON.insurance, COMMON.notes, COMMON.community];
+  // r1/r2/r3/r4 default — 당직 키트 포함
+  return [COMMON.nightShift, COMMON.symptom, COMMON.guidelines, COMMON.insurance, COMMON.notes];
 }
 
 const PEER_TRENDING = [
@@ -343,20 +354,27 @@ export default function HomeScreen() {
           ) : null}
 
           {/* Search trigger — Link wrapper for web compat */}
-          <View className="mt-4">
-            <Link href="/search" asChild>
+          {/* VS01: outer flex-row lets VoiceSearchButton sit outside the Link
+              so its Pressable doesn't conflict with the navigation gesture. */}
+          <View className="mt-4 mx-5 flex-row items-center">
+            <Link href="/search" asChild className="flex-1">
               <Pressable
-                className="mx-5 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
+                className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
                 style={{ height: 54 }}
               >
                 <Search size={22} color="#084848" strokeWidth={2.2} />
                 <Text className="text-fg-secondary dark:text-fg-d-secondary text-base ml-3 flex-1 font-medium">
                   {t(lang, 'home.search.placeholder')}
                 </Text>
-                <View className="w-px h-4 bg-bg-tertiary dark:bg-bg-d-tertiary mx-3" />
-                <Mic size={20} color="#059669" strokeWidth={2} />
               </Pressable>
             </Link>
+            {/* Mic button outside Link — routes to /search?q=<voice text> */}
+            <View className="ml-2 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl items-center justify-center shadow-sm" style={{ width: 54, height: 54 }}>
+              <VoiceSearchButton
+                size={22}
+                onResult={(text) => router.push({ pathname: '/search', params: { q: text } })}
+              />
+            </View>
           </View>
 
           {/* Rounds Mode entry — role-gated single hero CTA (Round 114 / 116) */}

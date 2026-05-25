@@ -165,6 +165,14 @@ const STRINGS: Dict = {
   'search.filter.drug': { ko: '약물', en: 'Drugs' },
   'search.filter.learning': { ko: '학습', en: 'Learning' },
 
+  // Round 192 — VS01 voice search
+  'search.voice': { ko: '음성 검색', en: 'Voice search' },
+  'search.voiceListening': { ko: '듣고 있습니다…', en: 'Listening…' },
+  'search.voiceError': { ko: '음성 인식에 실패했습니다', en: 'Voice recognition failed' },
+  'search.voicePermissionDenied': { ko: '마이크 권한이 필요합니다', en: 'Microphone permission required' },
+  'search.voiceNotAvailable': { ko: '음성 검색을 사용할 수 없습니다', en: 'Voice search unavailable' },
+  'search.voiceStop': { ko: '음성 인식 중지', en: 'Stop listening' },
+
   // ---------------------------------------------------------------
   // Cards tab (Round 128 — BUGS Top 50 #31, 32)
   // ---------------------------------------------------------------
@@ -423,6 +431,35 @@ const STRINGS: Dict = {
   'cache.questions': { ko: '캐시 문제', en: 'Cached questions' },
   'cache.results': { ko: '캐시 결과', en: 'Cached results' },
   'cache.catalog_count': { ko: '캐시된 카탈로그 · {{count}}건', en: 'Cached catalog · {{count}} entries' },
+
+  // ---------------------------------------------------------------
+  // Round 192 — NS01 당직 서바이벌 키트
+  // ---------------------------------------------------------------
+  'nightShift.eyebrow': { ko: '당직 서바이벌 키트', en: 'Night Shift Survival Kit' },
+  'nightShift.title': { ko: '첫 당직 프로토콜', en: 'First On-Call Protocols' },
+  'nightShift.subtitle': {
+    ko: '분과별 첫 당직 퀵레퍼런스 · 오프라인 완전 지원',
+    en: 'Specialty quick-reference · fully offline',
+  },
+  'nightShift.selectSpecialty': { ko: '분과 선택', en: 'Select Specialty' },
+  'nightShift.urgencyCritical': { ko: '긴급', en: 'Critical' },
+  'nightShift.urgencyHigh': { ko: '높음', en: 'High' },
+  'nightShift.urgencyModerate': { ko: '보통', en: 'Moderate' },
+  'nightShift.initialChecklist': { ko: '초기 대응 참고 목록', en: 'Initial Response Checklist' },
+  'nightShift.relatedScores': { ko: '관련 점수 참고', en: 'Related Scores' },
+  'nightShift.relatedDrugs': { ko: '관련 약물 참고', en: 'Related Drugs' },
+  'nightShift.relatedGuidelines': { ko: '관련 가이드라인 키워드', en: 'Related Guideline Keywords' },
+  'nightShift.practicalTips': { ko: '실용 팁', en: 'Practical Tips' },
+  'nightShift.searchPlaceholder': {
+    ko: '프로토콜 검색 (예: 흉통, 발열, 출혈)',
+    en: 'Search protocols (e.g. chest pain, fever)',
+  },
+  'nightShift.emptyTitle': { ko: '검색 결과 없음', en: 'No results' },
+  'nightShift.emptyBody': {
+    ko: '다른 키워드로 검색하거나 분과를 변경해보세요',
+    en: 'Try a different keyword or select another specialty',
+  },
+  'nightShift.tabLabel': { ko: '당직 키트', en: 'On-Call Kit' },
 
   // ---------------------------------------------------------------
   // Disclaimer

@@ -13,6 +13,8 @@ export default function CardsStack() {
     <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>
       <Stack.Screen name="index" />
       <Stack.Screen name="[id]" />
+      {/* Round 192 — NS01 당직 서바이벌 키트 */}
+      <Stack.Screen name="night-shift" />
     </Stack>
   );
 }
