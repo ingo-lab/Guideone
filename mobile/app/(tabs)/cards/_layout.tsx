@@ -47,6 +47,8 @@ export default function CardsStack() {
       <Stack.Screen name="physical-exam" />
       {/* DR10 — 가이드라인 변경 비교 */}
       <Stack.Screen name="guideline-changes" />
+      {/* MS03 — OSCE/CPX 준비 */}
+      <Stack.Screen name="osce" />
     </Stack>
   );
 }

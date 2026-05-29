@@ -6,6 +6,7 @@ import {
   BookOpen,
   ChevronRight,
   ClipboardCheck,
+  ClipboardList,
   Compass,
   FileEdit,
   FileText,
@@ -567,6 +568,29 @@ export default function CardsTab() {
                 </Text>
                 <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
                   계통별 진찰 단계 참고
+                </Text>
+              </View>
+              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+            </Pressable>
+          </View>
+
+          {/* MS03 — OSCE/CPX 준비 navigation card */}
+          <View className="px-5 pt-3">
+            <Pressable
+              onPress={() => router.push('/(tabs)/cards/osce')}
+              accessibilityRole="button"
+              accessibilityLabel="OSCE/CPX 준비 — 임상 술기 스테이션 체크리스트"
+              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
+            >
+              <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
+                <ClipboardList size={18} color="#10B981" strokeWidth={2} />
+              </View>
+              <View className="flex-1">
+                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
+                  OSCE/CPX 준비
+                </Text>
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
+                  임상 술기 스테이션 체크리스트
                 </Text>
               </View>
               <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />

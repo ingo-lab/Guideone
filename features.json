@@ -2483,6 +2483,37 @@
         "신경과R2",
         "감염내과펠로우"
       ]
+    },
+    {
+      "id": "MS03",
+      "category": "student",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "OSCE/CPX 준비 — 임상 술기 스테이션 체크리스트 (12 stations)",
+      "steps": [
+        "Cards 탭 → 'OSCE/CPX 준비'",
+        "유형 필터(병력청취/의사소통/신체진찰/술기) + 검색",
+        "스테이션 선택 → 시나리오 + 체크리스트",
+        "항목 체크 → 점수 요약(필수 미체크 표시)",
+        "핵심 포인트/감점 요인 확인"
+      ],
+      "acceptance": [
+        "12개 스테이션(병력6/의사소통3/신체2/술기1)",
+        "각 10-12 체크 항목 + weight",
+        "F250 위반 없음",
+        "PII 없음(가상 환자)",
+        "면책 문구"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "본과3",
+        "본과4",
+        "인턴",
+        "가정의학R1",
+        "내과R1"
+      ]
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",
