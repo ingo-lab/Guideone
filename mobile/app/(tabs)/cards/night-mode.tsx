@@ -283,7 +283,7 @@ export default function NightModeScreen() {
                   >
                     <View className="w-7 h-7 rounded-full items-center justify-center mr-3 mt-0.5"
                       style={{ backgroundColor: 'rgba(127,29,29,0.5)' }}>
-                      <Text className="text-red-400 text-xs font-extrabold">{idx + 1}</Text>
+                      <Text className="text-danger-400 text-xs font-extrabold">{idx + 1}</Text>
                     </View>
                     <View className="flex-1">
                       <Text className="text-gray-50 text-base font-bold leading-5">{drug.nameKo}</Text>
@@ -361,11 +361,11 @@ export default function NightModeScreen() {
 
           {/* Escalation triggers */}
           <View className="px-5 mt-2">
-            <View className="rounded-2xl border border-amber-700/50 px-4 py-4"
+            <View className="rounded-2xl border border-warning-700/50 px-4 py-4"
               style={{ backgroundColor: 'rgba(120,53,15,0.2)' }}>
               <View className="flex-row items-center mb-3">
                 <AlertTriangle size={18} color="#FCD34D" strokeWidth={2} />
-                <Text className="text-amber-300 text-sm font-extrabold tracking-wide ml-2 uppercase">
+                <Text className="text-warning-300 text-sm font-extrabold tracking-wide ml-2 uppercase">
                   시니어 연락 기준
                 </Text>
               </View>
@@ -373,11 +373,11 @@ export default function NightModeScreen() {
                 <View
                   key={`trigger-${idx}`}
                   className={`flex-row items-start py-2.5 ${
-                    idx < config.escalationTriggers.length - 1 ? 'border-b border-amber-800/40' : ''
+                    idx < config.escalationTriggers.length - 1 ? 'border-b border-warning-800/40' : ''
                   }`}
                 >
-                  <View className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-2 mr-3" />
-                  <Text className="flex-1 text-amber-100 leading-5" style={{ fontSize: 15 }}>
+                  <View className="w-1.5 h-1.5 rounded-full bg-warning-400 mt-2 mr-3" />
+                  <Text className="flex-1 text-warning-100 leading-5" style={{ fontSize: 15 }}>
                     {trigger}
                   </Text>
                 </View>

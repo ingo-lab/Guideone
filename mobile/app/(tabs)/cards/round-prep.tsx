@@ -67,7 +67,7 @@ const PRIORITY_CONFIG: Record<
   RoundPrepItem['priority'],
   { dotColor: string; labelKo: string; order: number }
 > = {
-  essential: { dotColor: 'bg-red-500', labelKo: '필수', order: 0 },
+  essential: { dotColor: 'bg-danger-500', labelKo: '필수', order: 0 },
   recommended: { dotColor: 'bg-accent-500', labelKo: '권장', order: 1 },
   'nice-to-have': { dotColor: 'bg-fg-tertiary', labelKo: '참고', order: 2 },
 };
@@ -75,7 +75,7 @@ const PRIORITY_CONFIG: Record<
 const CATEGORY_BADGE: Record<PrepCategory, { bgClass: string; textClass: string; labelKo: string }> = {
   general: { bgClass: 'bg-accent-50', textClass: 'text-accent-700', labelKo: '일반' },
   'post-op': { bgClass: 'bg-orange-50', textClass: 'text-orange-700', labelKo: '수술 후' },
-  icu: { bgClass: 'bg-red-50', textClass: 'text-red-700', labelKo: 'ICU' },
+  icu: { bgClass: 'bg-danger-50', textClass: 'text-danger-700', labelKo: 'ICU' },
   'condition-specific': { bgClass: 'bg-purple-50', textClass: 'text-purple-700', labelKo: '질환별' },
 };
 
@@ -421,7 +421,7 @@ function TemplateCard({ template }: TemplateCardProps) {
               accessibilityLabel={favorite ? '즐겨찾기 해제' : '즐겨찾기 추가'}
               className={`flex-row items-center px-3 py-2 rounded-xl active:opacity-70 ${
                 favorite
-                  ? 'bg-red-50 dark:bg-red-900/20'
+                  ? 'bg-danger-50 dark:bg-danger-900/20'
                   : 'bg-bg-secondary dark:bg-bg-d-tertiary'
               }`}
             >
@@ -433,7 +433,7 @@ function TemplateCard({ template }: TemplateCardProps) {
               />
               <Text
                 className={`text-xs font-semibold ml-1.5 ${
-                  favorite ? 'text-red-500' : 'text-fg-secondary dark:text-fg-d-secondary'
+                  favorite ? 'text-danger-500' : 'text-fg-secondary dark:text-fg-d-secondary'
                 }`}
               >
                 {favorite ? '즐겨찾기' : '즐겨찾기 추가'}

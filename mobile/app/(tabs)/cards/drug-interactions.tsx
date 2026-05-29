@@ -44,15 +44,15 @@ const SEVERITY_CONFIG: Record<
   { bg: string; text: string; border: string; labelKo: string }
 > = {
   severe: {
-    bg: 'bg-red-50',
-    text: 'text-red-600',
-    border: 'border-red-200',
+    bg: 'bg-danger-50',
+    text: 'text-danger-600',
+    border: 'border-danger-200',
     labelKo: '심각',
   },
   moderate: {
-    bg: 'bg-amber-50',
-    text: 'text-amber-600',
-    border: 'border-amber-200',
+    bg: 'bg-warning-50',
+    text: 'text-warning-600',
+    border: 'border-warning-200',
     labelKo: '중등도',
   },
   mild: {
@@ -404,9 +404,9 @@ export default function DrugInteractionsScreen() {
                 {interactions.length > 0 ? (
                   <View className="flex-row items-center">
                     {severeCounts > 0 ? (
-                      <View className="flex-row items-center bg-red-50 border border-red-200 rounded-full px-2 py-0.5 mr-2">
+                      <View className="flex-row items-center bg-danger-50 border border-danger-200 rounded-full px-2 py-0.5 mr-2">
                         <AlertTriangle size={11} color="#DC2626" strokeWidth={2.5} />
-                        <Text className="text-red-600 text-2xs font-extrabold ml-1">
+                        <Text className="text-danger-600 text-2xs font-extrabold ml-1">
                           심각 {severeCounts}건
                         </Text>
                       </View>
@@ -447,8 +447,8 @@ export default function DrugInteractionsScreen() {
               )}
 
               {/* Extra disclaimer for results section */}
-              <View className="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 mt-2">
-                <Text className="text-amber-700 text-xs leading-4 text-center">
+              <View className="bg-warning-50 border border-warning-200 rounded-2xl px-4 py-3 mt-2">
+                <Text className="text-warning-700 text-xs leading-4 text-center">
                   이 정보는 참고용이며, 약물 선택은 담당 의사의 판단에 따릅니다.
                   모든 상호작용이 포함되지 않을 수 있습니다.
                 </Text>
@@ -469,8 +469,8 @@ export default function DrugInteractionsScreen() {
                 위 검색창에서 약물을 선택하세요.{'\n'}
                 2개 이상 선택 시 상호작용 정보를 참고할 수 있습니다.
               </Text>
-              <View className="bg-amber-50 border border-amber-100 rounded-xl px-4 py-3 mt-4">
-                <Text className="text-amber-700 text-xs text-center leading-4">
+              <View className="bg-warning-50 border border-warning-100 rounded-xl px-4 py-3 mt-4">
+                <Text className="text-warning-700 text-xs text-center leading-4">
                   참고 정보 전용 · 임상 판단 대체 불가
                 </Text>
               </View>

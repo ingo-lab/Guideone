@@ -337,18 +337,18 @@ function GuideCard({ guide }: GuideCardProps) {
           <View className="border-t border-bg-tertiary dark:border-bg-d-tertiary px-4 pt-3 pb-1">
             <View className="flex-row items-center mb-2">
               <AlertTriangle size={13} color="#DC2626" strokeWidth={2} />
-              <Text className="text-red-700 dark:text-red-400 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+              <Text className="text-danger-700 dark:text-danger-400 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
                 주의 관찰 소견
               </Text>
             </View>
-            <View className="bg-red-50 dark:bg-red-900/20 rounded-xl px-3 py-2.5">
+            <View className="bg-danger-50 dark:bg-danger-900/20 rounded-xl px-3 py-2.5">
               {guide.redFlagsKo.map((flag, idx) => (
                 <View
                   key={`${guide.id}-rf-${idx}`}
                   className={`flex-row items-start ${idx > 0 ? 'mt-1.5' : ''}`}
                 >
-                  <View className="w-1.5 h-1.5 rounded-full bg-red-500 mr-2 mt-1.5" />
-                  <Text className="flex-1 text-red-700 dark:text-red-300 text-xs leading-5">
+                  <View className="w-1.5 h-1.5 rounded-full bg-danger-500 mr-2 mt-1.5" />
+                  <Text className="flex-1 text-danger-700 dark:text-danger-300 text-xs leading-5">
                     {flag}
                   </Text>
                 </View>
@@ -376,7 +376,7 @@ function GuideCard({ guide }: GuideCardProps) {
               accessibilityLabel={favorite ? '즐겨찾기 해제' : '즐겨찾기 추가'}
               className={`flex-row items-center px-3 py-2 rounded-xl active:opacity-70 ${
                 favorite
-                  ? 'bg-red-50 dark:bg-red-900/20'
+                  ? 'bg-danger-50 dark:bg-danger-900/20'
                   : 'bg-bg-secondary dark:bg-bg-d-tertiary'
               }`}
             >
@@ -388,7 +388,7 @@ function GuideCard({ guide }: GuideCardProps) {
               />
               <Text
                 className={`text-xs font-semibold ml-1.5 ${
-                  favorite ? 'text-red-500' : 'text-fg-secondary dark:text-fg-d-secondary'
+                  favorite ? 'text-danger-500' : 'text-fg-secondary dark:text-fg-d-secondary'
                 }`}
               >
                 {favorite ? '즐겨찾기' : '즐겨찾기 추가'}

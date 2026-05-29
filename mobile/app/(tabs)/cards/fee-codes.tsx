@@ -478,8 +478,8 @@ export default function FeeCodesScreen() {
           ) : null}
 
           {/* Inline fee code disclaimer */}
-          <View className="mx-4 mt-4 mb-2 bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800 rounded-xl px-4 py-3">
-            <Text className="text-amber-700 dark:text-amber-400 text-xs leading-5">
+          <View className="mx-4 mt-4 mb-2 bg-warning-50 dark:bg-warning-900/10 border border-warning-200 dark:border-warning-800 rounded-xl px-4 py-3">
+            <Text className="text-warning-700 dark:text-warning-400 text-xs leading-5">
               수가 코드 및 점수는 참고용이며, 실제 수가는 의료기관 및 심평원 고시에 따라 다를 수 있습니다.
             </Text>
           </View>
