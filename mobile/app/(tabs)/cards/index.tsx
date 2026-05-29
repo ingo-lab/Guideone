@@ -10,6 +10,7 @@ import {
   FileEdit,
   FileText,
   FlaskConical,
+  GitCompare,
   GraduationCap,
   HeartPulse,
   Lightbulb,
@@ -292,6 +293,29 @@ export default function CardsTab() {
                   </Text>
                 </View>
               ) : null}
+              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+            </Pressable>
+          </View>
+
+          {/* DR10 — 가이드라인 변경 비교 navigation card */}
+          <View className="px-5 pt-3">
+            <Pressable
+              onPress={() => router.push('/(tabs)/cards/guideline-changes')}
+              accessibilityRole="button"
+              accessibilityLabel="가이드라인 변경 비교 — 버전 간 핵심 변경사항"
+              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
+            >
+              <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
+                <GitCompare size={18} color="#059669" strokeWidth={2} />
+              </View>
+              <View className="flex-1">
+                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
+                  가이드라인 변경 비교
+                </Text>
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
+                  버전 간 핵심 변경사항
+                </Text>
+              </View>
               <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
             </Pressable>
           </View>

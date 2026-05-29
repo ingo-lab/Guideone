@@ -2451,6 +2451,38 @@
         "외과R1",
         "소아R1"
       ]
+    },
+    {
+      "id": "DR10",
+      "category": "duty",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "가이드라인 변경 비교 — 진료지침 버전 간 핵심 변경사항 (7 diffs, 저작권 안전 메타+deep link)",
+      "steps": [
+        "Cards 탭 → '가이드라인 변경 비교'",
+        "분과/변경유형 필터 + 검색",
+        "diff 카드 선택 → 버전 전환(2022→2024) 확인",
+        "변경유형별(신규/개정/삭제/재구성) 항목 열람",
+        "원문 보기 deep link"
+      ],
+      "acceptance": [
+        "7개 버전 diff",
+        "변경항목 4-8개/diff",
+        "모든 항목 sourceUrl https",
+        "summaryKo ≤120자 (본문 미복제)",
+        "F250 위반 없음",
+        "면책 문구"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "내과교수",
+        "내과펠로우",
+        "내과R3",
+        "신경과R2",
+        "감염내과펠로우"
+      ]
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",
