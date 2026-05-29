@@ -54,6 +54,208 @@ const CARD_TYPE_META: Record<string, { labelKo: string; Icon: React.ComponentTyp
   caution: { labelKo: '주의', Icon: AlertTriangle },
 };
 
+type NavCardVariant = 'standard' | 'dark';
+
+interface NavCardItem {
+  route: string;
+  Icon: React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>;
+  iconColor: string;
+  iconBgClass: string;
+  titleKo: string;
+  subtitleKo: string;
+  a11yLabel: string;
+  variant?: NavCardVariant;
+  showAlertsBadge?: boolean;
+}
+
+interface NavSection {
+  titleKo: string;
+  accentClass: string;
+  items: NavCardItem[];
+}
+
+const FEATURE_SECTIONS: NavSection[] = [
+  {
+    titleKo: '당직 · 응급',
+    accentClass: 'text-rec-classIII',
+    items: [
+      {
+        route: '/(tabs)/cards/night-mode',
+        Icon: Moon,
+        iconColor: '#fff',
+        iconBgClass: 'bg-violet-600',
+        titleKo: '당직 모드',
+        subtitleKo: '응급 약물 · 핵심 프로토콜 · 시니어 연락 기준',
+        a11yLabel: '당직 모드 — 응급 약물·핵심 프로토콜·시니어 연락 기준 참고',
+        variant: 'dark',
+      },
+      {
+        route: '/(tabs)/cards/antibiotics',
+        Icon: Shield,
+        iconColor: '#059669',
+        iconBgClass: 'bg-bg-secondary dark:bg-bg-d-tertiary',
+        titleKo: '경험적 항생제 참고',
+        subtitleKo: '20개 감염 부위 · 7개 카테고리 · 항생제 스펙트럼',
+        a11yLabel: '경험적 항생제 참고 — 20개 감염 부위 × 7개 카테고리',
+      },
+      {
+        route: '/(tabs)/cards/handoff',
+        Icon: ClipboardCheck,
+        iconColor: '#7C3AED',
+        iconBgClass: 'bg-bg-secondary dark:bg-bg-d-tertiary',
+        titleKo: '인수인계 체크리스트',
+        subtitleKo: 'SBAR · I-PASS · 외과 수술 후 — 3개 템플릿',
+        a11yLabel: '인수인계 체크리스트 — SBAR · I-PASS · 외과 수술 후',
+      },
+    ],
+  },
+  {
+    titleKo: '임상 참조',
+    accentClass: 'text-rec-levelA',
+    items: [
+      {
+        route: '/(tabs)/cards/papers',
+        Icon: Newspaper,
+        iconColor: '#10B981',
+        iconBgClass: 'bg-accent-50',
+        titleKo: '이번 주 논문',
+        subtitleKo: '내 분과 최신 PubMed 문헌 자동 수집',
+        a11yLabel: '이번 주 논문 — 내 분과 최신 PubMed 문헌',
+      },
+      {
+        route: '/(tabs)/cards/guideline-alerts',
+        Icon: Bell,
+        iconColor: '#059669',
+        iconBgClass: 'bg-accent-50',
+        titleKo: '가이드라인 알림',
+        subtitleKo: '내 분과 최신 가이드라인 변경 사항',
+        a11yLabel: '가이드라인 알림 — 내 분과 최신 가이드라인 변경 사항',
+        showAlertsBadge: true,
+      },
+      {
+        route: '/(tabs)/cards/guideline-changes',
+        Icon: GitCompare,
+        iconColor: '#059669',
+        iconBgClass: 'bg-accent-50',
+        titleKo: '가이드라인 변경 비교',
+        subtitleKo: '버전 간 핵심 변경사항',
+        a11yLabel: '가이드라인 변경 비교 — 버전 간 핵심 변경사항',
+      },
+      {
+        route: '/(tabs)/cards/drug-interactions',
+        Icon: FlaskConical,
+        iconColor: '#10B981',
+        iconBgClass: 'bg-accent-50',
+        titleKo: '약물 상호작용',
+        subtitleKo: '다제약물 상호작용 참고 · 45개 주요 조합',
+        a11yLabel: '약물 상호작용 — 다제약물 상호작용 참고',
+      },
+      {
+        route: '/(tabs)/cards/tips',
+        Icon: Lightbulb,
+        iconColor: '#16A34A',
+        iconBgClass: 'bg-accent-50',
+        titleKo: '임상 팁',
+        subtitleKo: '동료 의사들의 진료 참고 팁 · 9개 분과',
+        a11yLabel: '임상 팁 — 동료 의사들의 진료 참고 팁 30개',
+      },
+    ],
+  },
+  {
+    titleKo: '학습 · 본과',
+    accentClass: 'text-accent-600',
+    items: [
+      {
+        route: '/(tabs)/cards/physical-exam',
+        Icon: Stethoscope,
+        iconColor: '#10B981',
+        iconBgClass: 'bg-accent-50',
+        titleKo: '신체 진찰 가이드',
+        subtitleKo: '계통별 진찰 단계 참고',
+        a11yLabel: '신체 진찰 가이드 — 계통별 진찰 단계 참고',
+      },
+      {
+        route: '/(tabs)/cards/osce',
+        Icon: ClipboardList,
+        iconColor: '#10B981',
+        iconBgClass: 'bg-accent-50',
+        titleKo: 'OSCE/CPX 준비',
+        subtitleKo: '임상 술기 스테이션 체크리스트',
+        a11yLabel: 'OSCE/CPX 준비 — 임상 술기 스테이션 체크리스트',
+      },
+      {
+        route: '/(tabs)/cards/medical-records',
+        Icon: FileEdit,
+        iconColor: '#10B981',
+        iconBgClass: 'bg-accent-50',
+        titleKo: '의무기록 작성 가이드',
+        subtitleKo: 'SOAP·H&P 템플릿 + 약어',
+        a11yLabel: '의무기록 작성 가이드 — SOAP·H&P 템플릿 + 약어',
+      },
+      {
+        route: '/(tabs)/cards/journal-club',
+        Icon: BookOpen,
+        iconColor: '#2563EB',
+        iconBgClass: 'bg-bg-secondary dark:bg-bg-d-tertiary',
+        titleKo: '저널클럽',
+        subtitleKo: 'RCT · 관찰 · 메타분석 · 증례 논문 비평 가이드',
+        a11yLabel: '저널클럽 — RCT·관찰·메타분석·증례 논문 비평 체크리스트',
+      },
+      {
+        route: '/(tabs)/cards/case-presentation',
+        Icon: FileText,
+        iconColor: '#0F7575',
+        iconBgClass: 'bg-bg-secondary dark:bg-bg-d-tertiary',
+        titleKo: '케이스 발표',
+        subtitleKo: '의국회의 발표 준비 · 4개 발표 유형',
+        a11yLabel: '케이스 발표 — 의국회의 발표 준비 체크리스트',
+      },
+    ],
+  },
+  {
+    titleKo: '진료 도구',
+    accentClass: 'text-rec-classIIb',
+    items: [
+      {
+        route: '/(tabs)/cards/rotation-start',
+        Icon: Compass,
+        iconColor: '#10B981',
+        iconBgClass: 'bg-accent-50',
+        titleKo: '로테이션 퀵스타트',
+        subtitleKo: '새 과 첫날 생존 가이드 · 9개 분과',
+        a11yLabel: '로테이션 퀵스타트 — 새 과 첫날 생존 가이드 9개 분과',
+      },
+      {
+        route: '/(tabs)/cards/round-prep',
+        Icon: GraduationCap,
+        iconColor: '#10B981',
+        iconBgClass: 'bg-accent-50',
+        titleKo: '교수 라운드 프렙',
+        subtitleKo: '회진 준비 체크리스트 · 12개 분과별 템플릿',
+        a11yLabel: '교수 라운드 프렙 — 회진 준비 체크리스트',
+      },
+      {
+        route: '/(tabs)/cards/fee-codes',
+        Icon: Receipt,
+        iconColor: '#10B981',
+        iconBgClass: 'bg-accent-50',
+        titleKo: '수가코드 검색',
+        subtitleKo: 'HIRA 수가 코드 빠른 검색 · 50개 항목',
+        a11yLabel: '수가코드 검색 — HIRA 수가 코드 빠른 검색',
+      },
+      {
+        route: '/(tabs)/cards/patient-explain',
+        Icon: Users,
+        iconColor: '#10B981',
+        iconBgClass: 'bg-accent-50',
+        titleKo: '환자 설명 카드',
+        subtitleKo: '쉬운 한국어로 설명하기 · 질환·시술·약물·생활',
+        a11yLabel: '환자 설명 카드 — 쉬운 한국어로 설명하기',
+      },
+    ],
+  },
+];
+
 export default function CardsTab() {
   const router = useRouter();
   const [active, setActive] = useState<string>('all');
@@ -175,6 +377,72 @@ export default function CardsTab() {
     );
   }
 
+  function renderNavCard(item: NavCardItem) {
+    const Icon = item.Icon;
+    const showBadge = item.showAlertsBadge === true && alertsUnreadCount > 0;
+    const a11yLabel = item.showAlertsBadge
+      ? `${item.a11yLabel}${alertsUnreadCount > 0 ? `, 미열람 ${alertsUnreadCount}건` : ''}`
+      : item.a11yLabel;
+
+    if (item.variant === 'dark') {
+      return (
+        <Pressable
+          key={item.route}
+          onPress={() => router.push(item.route as never)}
+          accessibilityRole="button"
+          accessibilityLabel={a11yLabel}
+          className="bg-gray-900 rounded-2xl px-4 py-4 flex-row items-center active:opacity-90"
+        >
+          <View className={`w-10 h-10 rounded-full ${item.iconBgClass} items-center justify-center mr-3`}>
+            <Icon size={18} color={item.iconColor} strokeWidth={2} />
+          </View>
+          <View className="flex-1">
+            <Text className="text-white text-sm font-extrabold leading-5">
+              {item.titleKo}
+            </Text>
+            <Text className="text-gray-400 text-xs mt-0.5">
+              {item.subtitleKo}
+            </Text>
+          </View>
+          <ChevronRight size={16} color="#6B7280" strokeWidth={2.2} />
+        </Pressable>
+      );
+    }
+
+    return (
+      <Pressable
+        key={item.route}
+        onPress={() => router.push(item.route as never)}
+        accessibilityRole="button"
+        accessibilityLabel={a11yLabel}
+        className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
+      >
+        <View className={`w-10 h-10 rounded-full ${item.iconBgClass} items-center justify-center mr-3`}>
+          <Icon size={18} color={item.iconColor} strokeWidth={2} />
+        </View>
+        <View className="flex-1">
+          <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
+            {item.titleKo}
+          </Text>
+          <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
+            {item.subtitleKo}
+          </Text>
+        </View>
+        {showBadge ? (
+          <View
+            className="bg-accent-500 rounded-full px-2 py-0.5 mr-2"
+            accessibilityLabel={`미열람 ${alertsUnreadCount}건`}
+          >
+            <Text className="text-white text-2xs font-extrabold">
+              {alertsUnreadCount}
+            </Text>
+          </View>
+        ) : null}
+        <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+      </Pressable>
+    );
+  }
+
   return (
     <View className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
       <SafeAreaView edges={['top']} className="bg-bg-primary dark:bg-bg-d-primary flex-1">
@@ -196,406 +464,16 @@ export default function CardsTab() {
             </Text>
           </View>
 
-          {/* DR01 — 당직 모드 navigation card (visually distinct: dark bg, top position) */}
-          <View className="px-5 pt-4">
-            <Pressable
-              onPress={() => router.push('/(tabs)/cards/night-mode')}
-              accessibilityRole="button"
-              accessibilityLabel="당직 모드 — 응급 약물·핵심 프로토콜·시니어 연락 기준 참고"
-              className="bg-gray-900 rounded-2xl px-4 py-4 flex-row items-center active:opacity-90"
-            >
-              <View className="w-10 h-10 rounded-full bg-violet-600 items-center justify-center mr-3">
-                <Moon size={18} color="#fff" strokeWidth={2} />
+          {FEATURE_SECTIONS.map((section) => (
+            <View key={section.titleKo} className="px-5 pt-5">
+              <Text className={`${section.accentClass} text-2xs font-extrabold tracking-widest uppercase mb-2`}>
+                {section.titleKo}
+              </Text>
+              <View className="gap-2.5">
+                {section.items.map((item) => renderNavCard(item))}
               </View>
-              <View className="flex-1">
-                <Text className="text-white text-sm font-extrabold leading-5">
-                  당직 모드
-                </Text>
-                <Text className="text-gray-400 text-xs mt-0.5">
-                  응급 약물 · 핵심 프로토콜 · 시니어 연락 기준
-                </Text>
-              </View>
-              <ChevronRight size={16} color="#6B7280" strokeWidth={2.2} />
-            </Pressable>
-          </View>
-
-          {/* DR02 — 로테이션 퀵스타트 navigation card */}
-          <View className="px-5 pt-3">
-            <Pressable
-              onPress={() => router.push('/(tabs)/cards/rotation-start')}
-              accessibilityRole="button"
-              accessibilityLabel="로테이션 퀵스타트 — 새 과 첫날 생존 가이드 9개 분과"
-              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
-            >
-              <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
-                <Compass size={18} color="#10B981" strokeWidth={2} />
-              </View>
-              <View className="flex-1">
-                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
-                  로테이션 퀵스타트
-                </Text>
-                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
-                  새 과 첫날 생존 가이드 · 9개 분과
-                </Text>
-              </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
-            </Pressable>
-          </View>
-
-          {/* PP01 — 이번 주 논문 navigation card */}
-          <View className="px-5 pt-3">
-            <Pressable
-              onPress={() => router.push('/(tabs)/cards/papers')}
-              accessibilityRole="button"
-              accessibilityLabel="이번 주 논문 — 내 분과 최신 PubMed 문헌"
-              className="bg-accent-50 dark:bg-accent-900/20 rounded-2xl px-4 py-4 flex-row items-center active:opacity-80"
-            >
-              <View className="w-10 h-10 rounded-full bg-accent-500 items-center justify-center mr-3">
-                <Newspaper size={18} color="#fff" strokeWidth={2} />
-              </View>
-              <View className="flex-1">
-                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
-                  이번 주 논문
-                </Text>
-                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
-                  내 분과 최신 PubMed 문헌 자동 수집
-                </Text>
-              </View>
-              <ChevronRight size={16} color="#10B981" strokeWidth={2.2} />
-            </Pressable>
-          </View>
-
-          {/* GA01 — 가이드라인 알림 navigation card */}
-          <View className="px-5 pt-3">
-            <Pressable
-              onPress={() => router.push('/(tabs)/cards/guideline-alerts')}
-              accessibilityRole="button"
-              accessibilityLabel={`가이드라인 알림 — 내 분과 최신 가이드라인 변경 사항${alertsUnreadCount > 0 ? `, 미열람 ${alertsUnreadCount}건` : ''}`}
-              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
-            >
-              <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
-                <Bell size={18} color="#059669" strokeWidth={2} />
-              </View>
-              <View className="flex-1">
-                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
-                  가이드라인 알림
-                </Text>
-                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
-                  내 분과 최신 가이드라인 변경 사항
-                </Text>
-              </View>
-              {alertsUnreadCount > 0 ? (
-                <View
-                  className="bg-accent-500 rounded-full px-2 py-0.5 mr-2"
-                  accessibilityLabel={`미열람 ${alertsUnreadCount}건`}
-                >
-                  <Text className="text-white text-2xs font-extrabold">
-                    {alertsUnreadCount}
-                  </Text>
-                </View>
-              ) : null}
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
-            </Pressable>
-          </View>
-
-          {/* DR10 — 가이드라인 변경 비교 navigation card */}
-          <View className="px-5 pt-3">
-            <Pressable
-              onPress={() => router.push('/(tabs)/cards/guideline-changes')}
-              accessibilityRole="button"
-              accessibilityLabel="가이드라인 변경 비교 — 버전 간 핵심 변경사항"
-              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
-            >
-              <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
-                <GitCompare size={18} color="#059669" strokeWidth={2} />
-              </View>
-              <View className="flex-1">
-                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
-                  가이드라인 변경 비교
-                </Text>
-                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
-                  버전 간 핵심 변경사항
-                </Text>
-              </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
-            </Pressable>
-          </View>
-
-          {/* CT01 — 임상 팁 navigation card */}
-          <View className="px-5 pt-3">
-            <Pressable
-              onPress={() => router.push('/(tabs)/cards/tips')}
-              accessibilityRole="button"
-              accessibilityLabel="임상 팁 — 동료 의사들의 진료 참고 팁 30개"
-              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
-            >
-              <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
-                <Lightbulb size={18} color="#16A34A" strokeWidth={2} />
-              </View>
-              <View className="flex-1">
-                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
-                  임상 팁
-                </Text>
-                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
-                  동료 의사들의 진료 참고 팁 · 9개 분과
-                </Text>
-              </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
-            </Pressable>
-          </View>
-
-          {/* CP02 — 저널클럽 논문 비평 체크리스트 navigation card */}
-          <View className="px-5 pt-3">
-            <Pressable
-              onPress={() => router.push('/(tabs)/cards/journal-club')}
-              accessibilityRole="button"
-              accessibilityLabel="저널클럽 — RCT·관찰·메타분석·증례 논문 비평 체크리스트"
-              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
-            >
-              <View className="w-10 h-10 rounded-full bg-bg-secondary dark:bg-bg-d-tertiary items-center justify-center mr-3">
-                <BookOpen size={18} color="#2563EB" strokeWidth={2} />
-              </View>
-              <View className="flex-1">
-                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
-                  저널클럽
-                </Text>
-                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
-                  RCT · 관찰 · 메타분석 · 증례 논문 비평 가이드
-                </Text>
-              </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
-            </Pressable>
-          </View>
-
-          {/* CP01 — 케이스 발표 navigation card */}
-          <View className="px-5 pt-3">
-            <Pressable
-              onPress={() => router.push('/(tabs)/cards/case-presentation')}
-              accessibilityRole="button"
-              accessibilityLabel="케이스 발표 — 의국회의 발표 준비 체크리스트"
-              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
-            >
-              <View className="w-10 h-10 rounded-full bg-bg-secondary dark:bg-bg-d-tertiary items-center justify-center mr-3">
-                <FileText size={18} color="#0F7575" strokeWidth={2} />
-              </View>
-              <View className="flex-1">
-                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
-                  케이스 발표
-                </Text>
-                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
-                  의국회의 발표 준비 · 4개 발표 유형
-                </Text>
-              </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
-            </Pressable>
-          </View>
-
-          {/* DR03 — 경험적 항생제 가이드 navigation card */}
-          <View className="px-5 pt-3">
-            <Pressable
-              onPress={() => router.push('/(tabs)/cards/antibiotics')}
-              accessibilityRole="button"
-              accessibilityLabel="경험적 항생제 참고 — 20개 감염 부위 × 7개 카테고리"
-              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
-            >
-              <View className="w-10 h-10 rounded-full bg-bg-secondary dark:bg-bg-d-tertiary items-center justify-center mr-3">
-                <Shield size={18} color="#059669" strokeWidth={2} />
-              </View>
-              <View className="flex-1">
-                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
-                  경험적 항생제 참고
-                </Text>
-                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
-                  20개 감염 부위 · 7개 카테고리 · 항생제 스펙트럼
-                </Text>
-              </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
-            </Pressable>
-          </View>
-
-          {/* DR04 — 인수인계 체크리스트 navigation card */}
-          <View className="px-5 pt-3">
-            <Pressable
-              onPress={() => router.push('/(tabs)/cards/handoff')}
-              accessibilityRole="button"
-              accessibilityLabel="인수인계 체크리스트 — SBAR · I-PASS · 외과 수술 후"
-              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
-            >
-              <View className="w-10 h-10 rounded-full bg-bg-secondary dark:bg-bg-d-tertiary items-center justify-center mr-3">
-                <ClipboardCheck size={18} color="#7C3AED" strokeWidth={2} />
-              </View>
-              <View className="flex-1">
-                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
-                  인수인계 체크리스트
-                </Text>
-                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
-                  SBAR · I-PASS · 외과 수술 후 — 3개 템플릿
-                </Text>
-              </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
-            </Pressable>
-          </View>
-
-          {/* DR05 — 환자 설명 카드 navigation card */}
-          <View className="px-5 pt-3">
-            <Pressable
-              onPress={() => router.push('/(tabs)/cards/patient-explain')}
-              accessibilityRole="button"
-              accessibilityLabel="환자 설명 카드 — 쉬운 한국어로 설명하기"
-              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
-            >
-              <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
-                <Users size={18} color="#10B981" strokeWidth={2} />
-              </View>
-              <View className="flex-1">
-                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
-                  환자 설명 카드
-                </Text>
-                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
-                  쉬운 한국어로 설명하기 · 질환·시술·약물·생활
-                </Text>
-              </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
-            </Pressable>
-          </View>
-
-          {/* DR06 — 약물 상호작용 퀵체크 navigation card */}
-          <View className="px-5 pt-3">
-            <Pressable
-              onPress={() => router.push('/(tabs)/cards/drug-interactions')}
-              accessibilityRole="button"
-              accessibilityLabel="약물 상호작용 — 다제약물 상호작용 참고"
-              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
-            >
-              <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
-                <FlaskConical size={18} color="#10B981" strokeWidth={2} />
-              </View>
-              <View className="flex-1">
-                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
-                  약물 상호작용
-                </Text>
-                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
-                  다제약물 상호작용 참고 · 45개 주요 조합
-                </Text>
-              </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
-            </Pressable>
-          </View>
-
-          {/* DR07 — 수가코드 검색 navigation card */}
-          <View className="px-5 pt-3">
-            <Pressable
-              onPress={() => router.push('/(tabs)/cards/fee-codes')}
-              accessibilityRole="button"
-              accessibilityLabel="수가코드 검색 — HIRA 수가 코드 빠른 검색"
-              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
-            >
-              <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
-                <Receipt size={18} color="#10B981" strokeWidth={2} />
-              </View>
-              <View className="flex-1">
-                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
-                  수가코드 검색
-                </Text>
-                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
-                  HIRA 수가 코드 빠른 검색 · 50개 항목
-                </Text>
-              </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
-            </Pressable>
-          </View>
-
-          {/* DR08 — 교수 라운드 프렙 navigation card */}
-          <View className="px-5 pt-3">
-            <Pressable
-              onPress={() => router.push('/(tabs)/cards/round-prep')}
-              accessibilityRole="button"
-              accessibilityLabel="교수 라운드 프렙 — 회진 준비 체크리스트"
-              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
-            >
-              <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
-                <GraduationCap size={18} color="#10B981" strokeWidth={2} />
-              </View>
-              <View className="flex-1">
-                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
-                  교수 라운드 프렙
-                </Text>
-                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
-                  회진 준비 체크리스트 · 12개 분과별 템플릿
-                </Text>
-              </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
-            </Pressable>
-          </View>
-
-          {/* MS02 — 의무기록 작성 가이드 navigation card */}
-          <View className="px-5 pt-3">
-            <Pressable
-              onPress={() => router.push('/(tabs)/cards/medical-records')}
-              accessibilityRole="button"
-              accessibilityLabel="의무기록 작성 가이드 — SOAP·H&P 템플릿 + 약어"
-              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
-            >
-              <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
-                <FileEdit size={18} color="#10B981" strokeWidth={2} />
-              </View>
-              <View className="flex-1">
-                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
-                  의무기록 작성 가이드
-                </Text>
-                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
-                  SOAP·H&P 템플릿 + 약어
-                </Text>
-              </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
-            </Pressable>
-          </View>
-
-          {/* MS01 — 신체 진찰 가이드 navigation card */}
-          <View className="px-5 pt-3">
-            <Pressable
-              onPress={() => router.push('/(tabs)/cards/physical-exam')}
-              accessibilityRole="button"
-              accessibilityLabel="신체 진찰 가이드 — 계통별 진찰 단계 참고"
-              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
-            >
-              <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
-                <Stethoscope size={18} color="#10B981" strokeWidth={2} />
-              </View>
-              <View className="flex-1">
-                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
-                  신체 진찰 가이드
-                </Text>
-                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
-                  계통별 진찰 단계 참고
-                </Text>
-              </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
-            </Pressable>
-          </View>
-
-          {/* MS03 — OSCE/CPX 준비 navigation card */}
-          <View className="px-5 pt-3">
-            <Pressable
-              onPress={() => router.push('/(tabs)/cards/osce')}
-              accessibilityRole="button"
-              accessibilityLabel="OSCE/CPX 준비 — 임상 술기 스테이션 체크리스트"
-              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
-            >
-              <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
-                <ClipboardList size={18} color="#10B981" strokeWidth={2} />
-              </View>
-              <View className="flex-1">
-                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
-                  OSCE/CPX 준비
-                </Text>
-                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
-                  임상 술기 스테이션 체크리스트
-                </Text>
-              </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
-            </Pressable>
-          </View>
+            </View>
+          ))}
 
           {/* Inline search bar */}
           <View className="px-5 pt-3">
