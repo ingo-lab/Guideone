@@ -1,7 +1,7 @@
 {
   "_comment": "GuideOne v1.0 features. 2026-05-08 8 리서치 리포트 (5 Sprint-0 + 3 Sprint-2: handoff/hospital_modes/paging) 종합 후 Sprint 0-2 features 추가. 2026-05-10 QA-verifier Round 116-121 audit: F210 flipped true, new CR01-04/GL01/OPS01-02 features added.",
   "_version": "v3",
-  "_last_updated": "2026-05-18",
+  "_last_updated": "2026-05-29",
   "_sprint_0_focus": "F210, F230, F250, F340, F350, EDU01 — 시험 직후 (2026-05-09 ~ 2026-06-08) 6주 sprint.",
   "_sprint_2_focus": "HM01-03 + PG01 + HO01 — 2026-06-15 ~ 2026-07-15 (4주 sprint 2A). docs/research/SPRINT_2_PLAN.md 기반.",
   "features": [
@@ -1926,6 +1926,625 @@
       ],
       "_persona_log": "docs/persona-verification.md#round-188-batch--ux-polish--discharge-summary",
       "_round_verified": 188
+    },
+    {
+      "id": "VS01",
+      "category": "search",
+      "phase": "Phase-1",
+      "priority": "P1",
+      "description": "음성 검색 (Voice Search) — 마이크 버튼으로 가이드라인/계산기 검색",
+      "_research_origin": "R192 Ambient AI 리서치 — v1 (2-3일 공수, SaMD 아님, $0)",
+      "steps": [
+        "검색 바 우측 마이크 아이콘 탭",
+        "한국어 음성 입력 (OS 내장 STT, ko-KR)",
+        "STT 텍스트 → 기존 검색 로직",
+        "가이드라인/계산기/약물 결과 표시"
+      ],
+      "acceptance": [
+        "마이크 버튼이 검색 바에 표시됨",
+        "한국어 음성 → 텍스트 변환 성공",
+        "변환 텍스트로 검색 결과 표시",
+        "권한 거부 시 텍스트 검색 graceful fallback"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5
+    },
+    {
+      "id": "CT01",
+      "category": "tips",
+      "phase": "Phase-1",
+      "priority": "P1",
+      "description": "임상 팁 (Clinical Tips) — 분과별 구조화된 진료 팁 열람",
+      "_research_origin": "R192 임상 팁 리서치 — 카톡방보다 팁은 여기서 (축적·검색·구조화)",
+      "steps": [
+        "ClinRef 내 '임상 팁' 섹션 진입",
+        "분과별 필터",
+        "팁 카드 열람 (200자, 근거 수준, 가이드라인 링크)",
+        "도움됨 투표",
+        "검색으로 팁 찾기"
+      ],
+      "acceptance": [
+        "분과별 팁 리스트 표시",
+        "팁 카드에 분과 태그 + 본문 + 근거 수준",
+        "관련 가이드라인 딥링크 동작",
+        "도움됨 카운트 증가",
+        "오프라인 시 캐시된 팁 표시"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5
+    },
+    {
+      "id": "CT02",
+      "category": "tips",
+      "phase": "Phase-2",
+      "priority": "P2",
+      "description": "임상 팁 작성 (UGC) — 의사 인증 사용자 팁 기여",
+      "_research_origin": "R192 임상 팁 리서치 Phase 2",
+      "steps": [
+        "팁 작성 버튼 (의사 인증만)",
+        "구조화 폼: 분과 + 시술 + 본문 + 근거",
+        "AI pre-screen (PHI + F250)",
+        "게시 후 peer upvote"
+      ],
+      "acceptance": [
+        "미인증 사용자 작성 비활성",
+        "PHI 포함 시 차단",
+        "액션 동사 포함 시 차단 (F250)",
+        "필수 필드 미입력 시 에러"
+      ],
+      "passing": false
+    },
+    {
+      "id": "PP01",
+      "category": "papers",
+      "phase": "Phase-1",
+      "priority": "P1",
+      "description": "논문 추천 피드 — 전공 분과별 최신 논문 자동 추천",
+      "_research_origin": "R192 논문 추천 리서치 — PubMed + MeSH 매핑",
+      "steps": [
+        "ClinRef '이번 주 논문' 진입",
+        "specialty 기반 PubMed 최신 논문",
+        "논문 카드: 제목/저자/저널/DOI",
+        "저장 + 관련 가이드라인 링크"
+      ],
+      "acceptance": [
+        "specialty 맞는 논문 최소 5개 표시",
+        "DOI 링크 외부 브라우저 오픈",
+        "저장 논문 북마크 표시",
+        "오프라인 시 캐시된 메타데이터 표시"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5
+    },
+    {
+      "id": "CP01",
+      "category": "conference",
+      "phase": "Phase-1",
+      "priority": "P1",
+      "description": "케이스 발표 템플릿 — 의국회의 발표 준비 도구",
+      "_research_origin": "R192 학회 리서치 — 준비 2-4시간 중 가이드라인 검색이 bottleneck",
+      "steps": [
+        "ClinRef '케이스 발표' 진입",
+        "템플릿 선택 (SOAP/ISBAR/증례토론)",
+        "질환명 → 관련 가이드라인 + 점수 자동 링크",
+        "메모 작성 후 내보내기"
+      ],
+      "acceptance": [
+        "3개 템플릿 선택 가능",
+        "질환명 입력 시 가이드라인 제안",
+        "점수 계산기 링크 표시",
+        "메모 저장 + 텍스트 복사/공유"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5
+    },
+    {
+      "id": "CP02",
+      "category": "conference",
+      "phase": "Phase-1",
+      "priority": "P2",
+      "description": "저널클럽 체크리스트 — Critical Appraisal 가이드",
+      "_research_origin": "R192 학회 리서치 — ROOTs/CASP 기반",
+      "steps": [
+        "ClinRef '저널클럽' 진입",
+        "PMID/DOI 입력 → 메타데이터 자동",
+        "연구 유형별 체크리스트",
+        "평가 요약 카드 생성"
+      ],
+      "acceptance": [
+        "PMID 입력 시 논문 정보 자동 표시",
+        "연구 유형별 체크리스트 최소 3종",
+        "체크 항목 저장",
+        "평가 요약 텍스트 복사"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5
+    },
+    {
+      "id": "NS01",
+      "category": "emergency",
+      "phase": "Phase-0",
+      "priority": "P0",
+      "description": "당직 서바이벌 키트 — 분과별 첫 당직 프로토콜 퀵레퍼런스",
+      "_research_origin": "R192 경쟁 분석 — R1 첫날 설치 킬러피처",
+      "steps": [
+        "홈 '당직 키트' 진입",
+        "분과 선택",
+        "Top 5 응급 프로토콜",
+        "초기 대응 체크리스트 + 점수 + 약물 + 가이드라인",
+        "오프라인 완전 동작"
+      ],
+      "acceptance": [
+        "최소 6개 분과 당직 키트",
+        "각 분과 최소 5개 프로토콜",
+        "점수 계산기 링크 동작",
+        "약물 용량 계산기 링크 동작",
+        "오프라인 전체 동작",
+        "F250 액션 동사 금지 준수"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5
+    },
+    {
+      "id": "GA01",
+      "category": "alerts",
+      "phase": "Phase-1",
+      "priority": "P1",
+      "description": "가이드라인 업데이트 알림 — 분과별 변경 추적",
+      "_research_origin": "R192 파이프라인 리서치 — 학회별 업데이트 산발적",
+      "steps": [
+        "설정에서 관심 분과 선택",
+        "가이드라인 업데이트 시 알림",
+        "알림 탭에서 최근 업데이트 확인",
+        "해당 가이드라인 카드로 이동"
+      ],
+      "acceptance": [
+        "관심 분과 최소 3개 선택",
+        "가이드라인 메타 변경 시 알림",
+        "알림에서 가이드라인 네비게이션",
+        "읽음/안읽음 상태 관리"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5
+    },
+    {
+      "id": "RS01",
+      "category": "sharing",
+      "phase": "Phase-0",
+      "priority": "P1",
+      "description": "자료 공유 — 가이드라인·팁·논문 등 1탭 공유 (딥링크·클립보드·QR)",
+      "_research_origin": "R195 사용자 요청 — 협력관계 기반 빠른 자료 공유",
+      "steps": [
+        "임상 콘텐츠 화면에서 공유 버튼 탭",
+        "공유 방식 선택 (OS 공유/링크 복사/QR)",
+        "수신자가 딥링크로 해당 콘텐츠 열람"
+      ],
+      "acceptance": [
+        "팁/논문/프로토콜/알림 카드에 공유 버튼 표시",
+        "OS 네이티브 공유 시트 정상 동작",
+        "클립보드 복사 시 포맷된 텍스트 + 딥링크",
+        "QR 모달에 딥링크 표시",
+        "공유 이력 최대 50건 저장"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "레지던트 R1",
+        "레지던트 R3",
+        "펠로우",
+        "본과4"
+      ]
+    },
+    {
+      "id": "DR01",
+      "category": "duty",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "당직 모드 — 야간 당직 시 즉시 접근 가능한 응급 프로토콜 + 약물 + 에스컬레이션 트리거",
+      "steps": [
+        "Cards 탭 → '당직 모드' 카드 탭",
+        "분과 선택 (9개 분과)",
+        "응급 약물/프로토콜/계산기 3개 섹션 확인",
+        "에스컬레이션 트리거 amber 표시 확인",
+        "라이브 시계 + 경과시간 표시"
+      ],
+      "acceptance": [
+        "forced dark 테마 적용",
+        "분과 선택 시 해당 분과 데이터 로드",
+        "3개 섹션 (약물/프로토콜/계산기) 아코디언 동작",
+        "에스컬레이션 트리거 amber 색상",
+        "활성화 시각 + 경과 시간 라이브 업데이트"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "내과R1",
+        "외과R2",
+        "응급R3",
+        "소아R1"
+      ]
+    },
+    {
+      "id": "DR02",
+      "category": "duty",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "로테이션 퀵스타트 — 새 로테이션 첫날 필수 정보 (약물/계산기/시니어 연락 기준)",
+      "steps": [
+        "Cards 탭 → '로테이션 퀵스타트' 카드 탭",
+        "분과 선택 (9개 분과)",
+        "5개 섹션 아코디언 확인 (첫날 필수/흔한 입원/기본 약물/계산기/시니어 연락)",
+        "분과별 완료 배지 확인"
+      ],
+      "acceptance": [
+        "9개 분과 모두 데이터 존재",
+        "5개 섹션 각각 아코디언 동작",
+        "우선순위 도트 색상 표시 (P1/P2/P3)",
+        "분과 완료 상태 AsyncStorage persist",
+        "완료 배지 UI 반영"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "내과R1",
+        "외과R1",
+        "소아R2",
+        "응급R1"
+      ]
+    },
+    {
+      "id": "DR03",
+      "category": "duty",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "경험적 항생제 가이드 — 감염 부위별 1차/대체 항생제 레지멘 퀵레퍼런스",
+      "steps": [
+        "Cards 탭 → '경험적 항생제' 카드 탭",
+        "카테고리 필터 (7개: 호흡기/비뇨기/복강/피부/CNS/혈류/골관절)",
+        "감염 부위 카드 확인",
+        "1차 선택 + 대체 레지멘 확인"
+      ],
+      "acceptance": [
+        "7개 카테고리 필터 동작",
+        "20개 감염 부위 카드 존재",
+        "각 카드에 1st-line + alternative 레지멘",
+        "F250 위반 없음 (액션 동사 미사용)",
+        "카테고리 all 선택 시 전체 표시"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "내과R1",
+        "외과R2",
+        "응급R1",
+        "내과R3"
+      ]
+    },
+    {
+      "id": "DR04",
+      "category": "duty",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "인수인계 체크리스트 — SBAR/I-PASS/외과 수술 후 3가지 템플릿 기반 인수인계",
+      "steps": [
+        "Cards 탭 → '인수인계' 카드 탭",
+        "템플릿 선택 (SBAR/I-PASS/외과 수술 후)",
+        "아코디언 체크리스트 확인",
+        "진행률 바 확인",
+        "항목 체크/언체크"
+      ],
+      "acceptance": [
+        "3개 템플릿 존재 (SBAR/I-PASS/외과 수술 후)",
+        "42개 총 체크리스트 항목",
+        "체크 시 진행률 바 업데이트",
+        "F250 위반 없음",
+        "아코디언 섹션 접기/펼치기"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "내과R1",
+        "외과R1",
+        "응급R2",
+        "내과R4"
+      ]
+    },
+    {
+      "id": "DR05",
+      "category": "duty",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "환자 설명 카드 — 쉬운 한국어 설명 자료 (질환/시술/약물/생활 4개 카테고리, 25 cards)",
+      "steps": [
+        "Cards 탭 → '환자 설명 카드'",
+        "카테고리/분과 필터 + 검색",
+        "카드 탭 → 확장 (설명/핵심포인트/Q&A)",
+        "환자에게 보여주기 모드 (큰 글씨)",
+        "즐겨찾기 등록"
+      ],
+      "acceptance": [
+        "25+ 설명 카드",
+        "4개 카테고리 필터",
+        "F250 위반 없음",
+        "즐겨찾기 persist",
+        "면책 문구 표시"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "내과R2",
+        "외과R1",
+        "소아R1",
+        "응급펠로우"
+      ]
+    },
+    {
+      "id": "DR06",
+      "category": "duty",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "약물 상호작용 퀵체크 — 다제약물 상호작용 참고 정보 (33약물 × 45상호작용)",
+      "steps": [
+        "Cards 탭 → '약물 상호작용'",
+        "약물 검색(한/영) + 칩 선택",
+        "2개 이상 선택 시 확인",
+        "결과: 심각도 배지 + 설명",
+        "최근 체크 이력"
+      ],
+      "acceptance": [
+        "30+ 약물 DB",
+        "40+ 상호작용 쌍",
+        "심각도 3단계 표시",
+        "F250 위반 없음",
+        "면책 문구 표시"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "내과R1",
+        "외과R3",
+        "응급R2",
+        "내과교수"
+      ]
+    },
+    {
+      "id": "DR07",
+      "category": "duty",
+      "phase": "S0",
+      "priority": "P1",
+      "description": "수가코드 검색 — HIRA 수가 코드 빠른 검색 (50 codes, 7 categories)",
+      "steps": [
+        "Cards 탭 → '수가코드 검색'",
+        "검색(코드/한글/영문/별칭)",
+        "카테고리 필터",
+        "결과 카드 확장",
+        "즐겨찾기 등록"
+      ],
+      "acceptance": [
+        "50+ 수가코드",
+        "7개 카테고리 필터",
+        "한/영/별칭 검색",
+        "즐겨찾기+최근검색 persist",
+        "면책 문구"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "내과R1",
+        "외과R2",
+        "응급R1",
+        "내과R3"
+      ]
+    },
+    {
+      "id": "DR08",
+      "category": "duty",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "교수 라운드 프렙 — 회진 준비 체크리스트 + 교수님 빈출 질문 (12 templates)",
+      "steps": [
+        "Cards 탭 → '교수 라운드 프렙'",
+        "분과/카테고리 필터",
+        "템플릿 선택 → 확장",
+        "체크리스트 항목 체크",
+        "교수님 빈출 질문 확인"
+      ],
+      "acceptance": [
+        "12개 템플릿",
+        "8-15 prep items/template",
+        "3-5 commonQuestions/template",
+        "F250 위반 없음",
+        "면책 문구"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "내과R1",
+        "외과R1",
+        "소아R2",
+        "내과R2"
+      ]
+    },
+    {
+      "id": "MS01",
+      "category": "student",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "신체 진찰 가이드 — 계통별 진찰 단계 체크리스트 + 정상 소견 참고 (8 systems)",
+      "steps": [
+        "Cards 탭 → '신체 진찰 가이드'",
+        "계통 필터 + 검색",
+        "가이드 선택 → 확장",
+        "술기별 단계 체크",
+        "정상 소견/주의 관찰 항목 확인"
+      ],
+      "acceptance": [
+        "8개 계통 가이드",
+        "술기별 단계(시진/촉진/타진/청진)",
+        "F250 위반 없음",
+        "진행률+즐겨찾기",
+        "면책 문구"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "본과3",
+        "본과4",
+        "인턴",
+        "내과R1",
+        "가정의학R1"
+      ]
+    },
+    {
+      "id": "MS02",
+      "category": "student",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "의무기록 작성 가이드 — SOAP/H&P/경과/입원/퇴원 템플릿 + 의학 약어 사전 (40)",
+      "steps": [
+        "Cards 탭 → '의무기록 작성 가이드'",
+        "기록 템플릿/약어 사전 탭",
+        "템플릿 선택 → 섹션별 예시",
+        "약어 검색 + 카테고리 필터",
+        "즐겨찾기 등록"
+      ],
+      "acceptance": [
+        "5개 기록 템플릿",
+        "40+ 약어",
+        "가상 비식별 예시 (PII 0)",
+        "F250 위반 없음",
+        "면책 문구"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "본과3",
+        "본과4",
+        "인턴",
+        "외과R1",
+        "소아R1"
+      ]
+    },
+    {
+      "id": "DR10",
+      "category": "duty",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "가이드라인 변경 비교 — 진료지침 버전 간 핵심 변경사항 (7 diffs, 저작권 안전 메타+deep link)",
+      "steps": [
+        "Cards 탭 → '가이드라인 변경 비교'",
+        "분과/변경유형 필터 + 검색",
+        "diff 카드 선택 → 버전 전환(2022→2024) 확인",
+        "변경유형별(신규/개정/삭제/재구성) 항목 열람",
+        "원문 보기 deep link"
+      ],
+      "acceptance": [
+        "7개 버전 diff",
+        "변경항목 4-8개/diff",
+        "모든 항목 sourceUrl https",
+        "summaryKo ≤120자 (본문 미복제)",
+        "F250 위반 없음",
+        "면책 문구"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "내과교수",
+        "내과펠로우",
+        "내과R3",
+        "신경과R2",
+        "감염내과펠로우"
+      ]
+    },
+    {
+      "id": "MS03",
+      "category": "student",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "OSCE/CPX 준비 — 임상 술기 스테이션 체크리스트 (12 stations)",
+      "steps": [
+        "Cards 탭 → 'OSCE/CPX 준비'",
+        "유형 필터(병력청취/의사소통/신체진찰/술기) + 검색",
+        "스테이션 선택 → 시나리오 + 체크리스트",
+        "항목 체크 → 점수 요약(필수 미체크 표시)",
+        "핵심 포인트/감점 요인 확인"
+      ],
+      "acceptance": [
+        "12개 스테이션(병력6/의사소통3/신체2/술기1)",
+        "각 10-12 체크 항목 + weight",
+        "F250 위반 없음",
+        "PII 없음(가상 환자)",
+        "면책 문구"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "본과3",
+        "본과4",
+        "인턴",
+        "가정의학R1",
+        "내과R1"
+      ]
+    },
+    {
+      "id": "LB01",
+      "category": "reference",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "검사 수치 해석 참고 — 정상범위 + 상승/감소 연관 소견 (30개 검사, 10 카테고리)",
+      "steps": [
+        "Cards 탭 → '검사 수치 해석'",
+        "검사명 검색(한/영/약어) 또는 카테고리 필터",
+        "검사 카드 → 확장",
+        "정상범위 + 위험수치 + 상승/감소 연관 소견 확인",
+        "즐겨찾기 등록"
+      ],
+      "acceptance": [
+        "30+ 검사, 10 카테고리 각 3+",
+        "한/영/약어 검색",
+        "F250 위반 없음(연관 표현만)",
+        "즐겨찾기+최근본 persist",
+        "면책 문구(검사실별 변동 안내)"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "본과4",
+        "인턴",
+        "내과R1",
+        "응급R2",
+        "가정의학R1"
+      ]
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",
@@ -2732,5 +3351,6 @@
     "Failing tests get fixed, never deleted.",
     "passing: true 는 qa-verifier 가 acceptance 모든 bullet 통과 확인 후만.",
     "면책 (F120, F121) 은 어떤 build 에서도 깨지면 안 됨 — 자동 monitor."
-  ]
+  ],
+  "_sprint_3_focus": "VS01 + CT01 + PP01 + CP01 + NS01 — R192 deep research 기반."
 }

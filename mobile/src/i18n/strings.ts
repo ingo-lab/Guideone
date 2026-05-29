@@ -165,6 +165,14 @@ const STRINGS: Dict = {
   'search.filter.drug': { ko: '약물', en: 'Drugs' },
   'search.filter.learning': { ko: '학습', en: 'Learning' },
 
+  // Round 192 — VS01 voice search
+  'search.voice': { ko: '음성 검색', en: 'Voice search' },
+  'search.voiceListening': { ko: '듣고 있습니다…', en: 'Listening…' },
+  'search.voiceError': { ko: '음성 인식에 실패했습니다', en: 'Voice recognition failed' },
+  'search.voicePermissionDenied': { ko: '마이크 권한이 필요합니다', en: 'Microphone permission required' },
+  'search.voiceNotAvailable': { ko: '음성 검색을 사용할 수 없습니다', en: 'Voice search unavailable' },
+  'search.voiceStop': { ko: '음성 인식 중지', en: 'Stop listening' },
+
   // ---------------------------------------------------------------
   // Cards tab (Round 128 — BUGS Top 50 #31, 32)
   // ---------------------------------------------------------------
@@ -232,6 +240,18 @@ const STRINGS: Dict = {
   'auth.errorEmailInvalid': { ko: '올바른 이메일 형식으로 입력해주세요.', en: 'Enter a valid email.' },
   'auth.errorNameEmpty': { ko: '닉네임을 입력해주세요.', en: 'Display name is required.' },
   'auth.errorNameTooLong': { ko: '닉네임은 20자 이하로 입력해주세요.', en: 'Display name must be 20 chars or fewer.' },
+
+  // Phase 1 password + SSO strings (R190)
+  'auth.passwordLabel': { ko: '비밀번호', en: 'Password' },
+  'auth.passwordPlaceholder': { ko: '8자 이상', en: '8+ characters' },
+  'auth.passwordConfirmLabel': { ko: '비밀번호 확인', en: 'Confirm password' },
+  'auth.passwordConfirmPlaceholder': { ko: '비밀번호를 다시 입력해주세요', en: 'Re-enter your password' },
+  'auth.errorPasswordEmpty': { ko: '비밀번호를 입력해주세요.', en: 'Password is required.' },
+  'auth.errorPasswordTooShort': { ko: '비밀번호는 8자 이상이어야 합니다.', en: 'Password must be at least 8 characters.' },
+  'auth.errorPasswordMismatch': { ko: '비밀번호가 일치하지 않습니다.', en: 'Passwords do not match.' },
+  'auth.forgotPassword': { ko: '비밀번호 찾기', en: 'Forgot password?' },
+  'auth.resetPasswordSent': { ko: '비밀번호 재설정 메일을 보냈어요. 받은 편지함을 확인해주세요.', en: 'Password reset email sent. Check your inbox.' },
+  'auth.google': { ko: 'Google 로 시작', en: 'Continue with Google' },
 
   // Profile edit screen
   'profileEdit.title': { ko: '프로필 편집', en: 'Edit profile' },
@@ -411,6 +431,35 @@ const STRINGS: Dict = {
   'cache.questions': { ko: '캐시 문제', en: 'Cached questions' },
   'cache.results': { ko: '캐시 결과', en: 'Cached results' },
   'cache.catalog_count': { ko: '캐시된 카탈로그 · {{count}}건', en: 'Cached catalog · {{count}} entries' },
+
+  // ---------------------------------------------------------------
+  // Round 192 — NS01 당직 서바이벌 키트
+  // ---------------------------------------------------------------
+  'nightShift.eyebrow': { ko: '당직 서바이벌 키트', en: 'Night Shift Survival Kit' },
+  'nightShift.title': { ko: '첫 당직 프로토콜', en: 'First On-Call Protocols' },
+  'nightShift.subtitle': {
+    ko: '분과별 첫 당직 퀵레퍼런스 · 오프라인 완전 지원',
+    en: 'Specialty quick-reference · fully offline',
+  },
+  'nightShift.selectSpecialty': { ko: '분과 선택', en: 'Select Specialty' },
+  'nightShift.urgencyCritical': { ko: '긴급', en: 'Critical' },
+  'nightShift.urgencyHigh': { ko: '높음', en: 'High' },
+  'nightShift.urgencyModerate': { ko: '보통', en: 'Moderate' },
+  'nightShift.initialChecklist': { ko: '초기 대응 참고 목록', en: 'Initial Response Checklist' },
+  'nightShift.relatedScores': { ko: '관련 점수 참고', en: 'Related Scores' },
+  'nightShift.relatedDrugs': { ko: '관련 약물 참고', en: 'Related Drugs' },
+  'nightShift.relatedGuidelines': { ko: '관련 가이드라인 키워드', en: 'Related Guideline Keywords' },
+  'nightShift.practicalTips': { ko: '실용 팁', en: 'Practical Tips' },
+  'nightShift.searchPlaceholder': {
+    ko: '프로토콜 검색 (예: 흉통, 발열, 출혈)',
+    en: 'Search protocols (e.g. chest pain, fever)',
+  },
+  'nightShift.emptyTitle': { ko: '검색 결과 없음', en: 'No results' },
+  'nightShift.emptyBody': {
+    ko: '다른 키워드로 검색하거나 분과를 변경해보세요',
+    en: 'Try a different keyword or select another specialty',
+  },
+  'nightShift.tabLabel': { ko: '당직 키트', en: 'On-Call Kit' },
 
   // ---------------------------------------------------------------
   // Disclaimer

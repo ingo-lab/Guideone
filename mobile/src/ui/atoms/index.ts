@@ -45,3 +45,7 @@ export type { StateButtonProps, StateButtonVariant, StateButtonSize } from './St
 
 // R188 — Toast system
 export { ToastProvider, useToast } from './Toast';
+
+// R192 — VS01 voice search
+export { VoiceSearchButton } from './VoiceSearchButton';
+export type { VoiceSearchButtonProps } from './VoiceSearchButton';

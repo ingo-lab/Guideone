@@ -1,11 +1,11 @@
 /**
- * auth.tsx — Login / Sign-up screen (Phase 0 local auth)
+ * auth.tsx — Login / Sign-up screen (Phase 0 demo + Phase 1 Supabase dual-mode)
  *
  * Phase 0: single-device local persistence via secureStorage.
- * Phase 1: swap signUp / signIn store actions for Supabase Auth calls —
- *   the UI + validation layer stays identical.
+ *   - Password + SSO fields hidden; only email required.
+ * Phase 1 (isSupabaseConfigured): email + password required;
+ *   SSO buttons (카카오 / Apple / Google) shown; 비밀번호 찾기 link shown.
  *
- * F120: DisclaimerFooter shown at bottom.
  * F250: no action verbs.
  * PIPA: 14세 미만 등록 불가 notice in fine print.
  */
@@ -26,14 +26,16 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { t } from '@/i18n/strings';
+import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 import { ALL_SEGMENTS, type Segment, useAuthStore } from '@/stores/auth';
 import type { Lang } from '@/stores/settings';
 import { useSettingsStore } from '@/stores/settings';
 
 // ---------------------------------------------------------------------------
-// Email validation helper
+// Validation helpers
 // ---------------------------------------------------------------------------
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MIN_PASSWORD_LENGTH = 8;
 
 // ---------------------------------------------------------------------------
 // Segment picker — scrollable horizontal row
@@ -88,7 +90,7 @@ function SegmentPicker({
 }
 
 // ---------------------------------------------------------------------------
-// Field label + input
+// Field label + input wrapper
 // ---------------------------------------------------------------------------
 function Field({
   label,
@@ -122,6 +124,60 @@ function Field({
 }
 
 // ---------------------------------------------------------------------------
+// SSO button
+// ---------------------------------------------------------------------------
+function SsoButton({
+  label,
+  onPress,
+  disabled,
+  bgColor,
+  textColor,
+}: {
+  label: string;
+  onPress: () => void;
+  disabled: boolean;
+  bgColor: string;
+  textColor: string;
+}) {
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      style={{
+        backgroundColor: bgColor,
+        borderRadius: 14,
+        paddingVertical: 14,
+        alignItems: 'center',
+        marginBottom: 10,
+        borderWidth: 1,
+        borderColor: '#E0E5EB',
+        opacity: disabled ? 0.5 : 1,
+      }}
+    >
+      <Text style={{ fontSize: 15, fontWeight: '700', color: textColor }}>{label}</Text>
+    </Pressable>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Shared input style helper
+// ---------------------------------------------------------------------------
+function inputStyle(hasError: boolean) {
+  return {
+    backgroundColor: '#FFFFFF',
+    borderWidth: hasError ? 2 : 1,
+    borderColor: hasError ? '#DC2626' : '#E0E5EB',
+    borderRadius: 14,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    fontSize: 16,
+    color: '#191F28',
+  } as const;
+}
+
+// ---------------------------------------------------------------------------
 // Main screen
 // ---------------------------------------------------------------------------
 type Tab = 'signIn' | 'signUp';
@@ -131,6 +187,7 @@ export default function AuthScreen() {
   const lang = useSettingsStore((s) => s.lang);
   const signIn = useAuthStore((s) => s.signIn);
   const signUp = useAuthStore((s) => s.signUp);
+  const socialSignIn = useAuthStore((s) => s.socialSignIn);
 
   const [tab, setTab] = useState<Tab>('signIn');
   const [loading, setLoading] = useState(false);
@@ -138,41 +195,70 @@ export default function AuthScreen() {
   // Sign-in fields
   const [siEmail, setSiEmail] = useState('');
   const [siEmailError, setSiEmailError] = useState('');
+  const [siPassword, setSiPassword] = useState('');
+  const [siPasswordError, setSiPasswordError] = useState('');
 
   // Sign-up fields
   const [suEmail, setSuEmail] = useState('');
   const [suEmailError, setSuEmailError] = useState('');
   const [suName, setSuName] = useState('');
   const [suNameError, setSuNameError] = useState('');
+  const [suPassword, setSuPassword] = useState('');
+  const [suPasswordError, setSuPasswordError] = useState('');
+  const [suPasswordConfirm, setSuPasswordConfirm] = useState('');
+  const [suPasswordConfirmError, setSuPasswordConfirmError] = useState('');
   const [suSegment, setSuSegment] = useState<Segment>('student');
 
   const siEmailRef = useRef<TextInput>(null);
+  const siPasswordRef = useRef<TextInput>(null);
   const suEmailRef = useRef<TextInput>(null);
   const suNameRef = useRef<TextInput>(null);
+  const suPasswordRef = useRef<TextInput>(null);
+  const suPasswordConfirmRef = useRef<TextInput>(null);
 
   // ── Sign-in handler ──────────────────────────────────────────────────────
 
   async function handleSignIn() {
     setSiEmailError('');
+    setSiPasswordError('');
     const email = siEmail.trim();
+    let hasError = false;
+
     if (!email) {
       setSiEmailError(t(lang, 'auth.errorEmailEmpty'));
-      siEmailRef.current?.focus();
-      return;
-    }
-    if (!EMAIL_RE.test(email)) {
+      hasError = true;
+    } else if (!EMAIL_RE.test(email)) {
       setSiEmailError(t(lang, 'auth.errorEmailInvalid'));
-      siEmailRef.current?.focus();
+      hasError = true;
+    }
+
+    if (isSupabaseConfigured) {
+      if (!siPassword) {
+        setSiPasswordError(t(lang, 'auth.errorPasswordEmpty'));
+        hasError = true;
+      } else if (siPassword.length < MIN_PASSWORD_LENGTH) {
+        setSiPasswordError(t(lang, 'auth.errorPasswordTooShort'));
+        hasError = true;
+      }
+    }
+
+    if (hasError) {
+      if (!email || !EMAIL_RE.test(email)) siEmailRef.current?.focus();
+      else if (isSupabaseConfigured && !siPassword) siPasswordRef.current?.focus();
       return;
     }
+
     setLoading(true);
     try {
-      const user = await signIn(email);
+      const user = await signIn(email, isSupabaseConfigured ? siPassword : undefined);
       if (!user) {
         setSiEmailError(t(lang, 'auth.signInNotFound'));
         return;
       }
       router.back();
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : t(lang, 'common.errorGeneric');
+      setSiEmailError(message);
     } finally {
       setLoading(false);
     }
@@ -183,6 +269,8 @@ export default function AuthScreen() {
   async function handleSignUp() {
     setSuEmailError('');
     setSuNameError('');
+    setSuPasswordError('');
+    setSuPasswordConfirmError('');
     let hasError = false;
 
     const email = suEmail.trim();
@@ -203,14 +291,59 @@ export default function AuthScreen() {
       hasError = true;
     }
 
+    if (isSupabaseConfigured) {
+      if (!suPassword) {
+        setSuPasswordError(t(lang, 'auth.errorPasswordEmpty'));
+        hasError = true;
+      } else if (suPassword.length < MIN_PASSWORD_LENGTH) {
+        setSuPasswordError(t(lang, 'auth.errorPasswordTooShort'));
+        hasError = true;
+      }
+      if (suPassword && suPasswordConfirm && suPassword !== suPasswordConfirm) {
+        setSuPasswordConfirmError(t(lang, 'auth.errorPasswordMismatch'));
+        hasError = true;
+      }
+    }
+
     if (hasError) return;
 
     setLoading(true);
     try {
-      await signUp({ email, displayName: name, segment: suSegment });
+      await signUp({
+        email,
+        password: isSupabaseConfigured ? suPassword : '',
+        displayName: name,
+        segment: suSegment,
+      });
       Alert.alert('', t(lang, 'auth.signUpSuccess'), [
         { text: t(lang, 'common.ok'), onPress: () => router.back() },
       ]);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : t(lang, 'common.errorGeneric');
+      setSuEmailError(message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // ── Password reset handler ───────────────────────────────────────────────
+
+  async function handleForgotPassword() {
+    const email = siEmail.trim();
+    if (!email || !EMAIL_RE.test(email)) {
+      setSiEmailError(t(lang, 'auth.errorEmailInvalid'));
+      siEmailRef.current?.focus();
+      return;
+    }
+    if (!isSupabaseConfigured || !supabase) return;
+    setLoading(true);
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email);
+      if (error) {
+        Alert.alert('', t(lang, 'common.errorGeneric'));
+      } else {
+        Alert.alert('', t(lang, 'auth.resetPasswordSent'));
+      }
     } finally {
       setLoading(false);
     }
@@ -219,8 +352,21 @@ export default function AuthScreen() {
   // ── Guest handler ────────────────────────────────────────────────────────
 
   function handleGuest() {
-    // Lazy-creates a demo user via setSegment (already exists in store)
     router.back();
+  }
+
+  // ── SSO handler ──────────────────────────────────────────────────────────
+
+  async function handleSso(provider: 'kakao' | 'apple' | 'google') {
+    setLoading(true);
+    try {
+      await socialSignIn(provider);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : t(lang, 'common.errorGeneric');
+      Alert.alert('', message);
+    } finally {
+      setLoading(false);
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -266,33 +412,35 @@ export default function AuthScreen() {
               </Pressable>
             </View>
 
-            {/* DEMO banner */}
-            <View
-              style={{
-                marginHorizontal: 20,
-                backgroundColor: 'rgba(245,158,11,0.08)',
-                borderWidth: 1,
-                borderColor: 'rgba(245,158,11,0.3)',
-                borderRadius: 16,
-                paddingHorizontal: 16,
-                paddingVertical: 12,
-              }}
-            >
-              <Text
+            {/* DEMO banner — only shown when Supabase is NOT configured */}
+            {!isSupabaseConfigured && (
+              <View
                 style={{
-                  fontSize: 10,
-                  fontWeight: '800',
-                  letterSpacing: 1.2,
-                  color: '#B45309',
-                  textTransform: 'uppercase',
+                  marginHorizontal: 20,
+                  backgroundColor: 'rgba(245,158,11,0.08)',
+                  borderWidth: 1,
+                  borderColor: 'rgba(245,158,11,0.3)',
+                  borderRadius: 16,
+                  paddingHorizontal: 16,
+                  paddingVertical: 12,
                 }}
               >
-                {t(lang, 'auth.demoBadge')}
-              </Text>
-              <Text style={{ fontSize: 13, fontWeight: '600', color: '#191F28', marginTop: 4, lineHeight: 20 }}>
-                {t(lang, 'auth.demoBody')}
-              </Text>
-            </View>
+                <Text
+                  style={{
+                    fontSize: 10,
+                    fontWeight: '800',
+                    letterSpacing: 1.2,
+                    color: '#B45309',
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  {t(lang, 'auth.demoBadge')}
+                </Text>
+                <Text style={{ fontSize: 13, fontWeight: '600', color: '#191F28', marginTop: 4, lineHeight: 20 }}>
+                  {t(lang, 'auth.demoBody')}
+                </Text>
+              </View>
+            )}
 
             {/* Hero title */}
             <View style={{ paddingHorizontal: 20, paddingTop: 28 }}>
@@ -366,6 +514,7 @@ export default function AuthScreen() {
             <View style={{ paddingHorizontal: 20, paddingTop: 28 }}>
               {tab === 'signIn' ? (
                 <>
+                  {/* Email */}
                   <Field label={t(lang, 'auth.emailLabel')}>
                     <TextInput
                       ref={siEmailRef}
@@ -376,19 +525,13 @@ export default function AuthScreen() {
                       keyboardType="email-address"
                       autoCapitalize="none"
                       autoCorrect={false}
-                      returnKeyType="go"
-                      onSubmitEditing={handleSignIn}
-                      accessibilityLabel={t(lang, 'auth.emailLabel')}
-                      style={{
-                        backgroundColor: '#FFFFFF',
-                        borderWidth: siEmailError ? 2 : 1,
-                        borderColor: siEmailError ? '#DC2626' : '#E0E5EB',
-                        borderRadius: 14,
-                        paddingHorizontal: 16,
-                        paddingVertical: 14,
-                        fontSize: 16,
-                        color: '#191F28',
+                      returnKeyType={isSupabaseConfigured ? 'next' : 'go'}
+                      onSubmitEditing={() => {
+                        if (isSupabaseConfigured) siPasswordRef.current?.focus();
+                        else handleSignIn();
                       }}
+                      accessibilityLabel={t(lang, 'auth.emailLabel')}
+                      style={inputStyle(Boolean(siEmailError))}
                     />
                     {siEmailError ? (
                       <Text style={{ fontSize: 12, color: '#DC2626', marginTop: 4 }}>
@@ -396,6 +539,31 @@ export default function AuthScreen() {
                       </Text>
                     ) : null}
                   </Field>
+
+                  {/* Password — only when Supabase configured */}
+                  {isSupabaseConfigured && (
+                    <Field label={t(lang, 'auth.passwordLabel')}>
+                      <TextInput
+                        ref={siPasswordRef}
+                        value={siPassword}
+                        onChangeText={(v) => { setSiPassword(v); setSiPasswordError(''); }}
+                        placeholder={t(lang, 'auth.passwordPlaceholder')}
+                        placeholderTextColor="#B0B9C5"
+                        secureTextEntry
+                        autoCapitalize="none"
+                        autoCorrect={false}
+                        returnKeyType="go"
+                        onSubmitEditing={handleSignIn}
+                        accessibilityLabel={t(lang, 'auth.passwordLabel')}
+                        style={inputStyle(Boolean(siPasswordError))}
+                      />
+                      {siPasswordError ? (
+                        <Text style={{ fontSize: 12, color: '#DC2626', marginTop: 4 }}>
+                          {siPasswordError}
+                        </Text>
+                      ) : null}
+                    </Field>
+                  )}
 
                   <Pressable
                     onPress={handleSignIn}
@@ -414,9 +582,25 @@ export default function AuthScreen() {
                       {loading ? t(lang, 'auth.signInLoading') : t(lang, 'auth.signInCta')}
                     </Text>
                   </Pressable>
+
+                  {/* 비밀번호 찾기 — only when Supabase configured */}
+                  {isSupabaseConfigured && (
+                    <Pressable
+                      onPress={handleForgotPassword}
+                      disabled={loading}
+                      accessibilityRole="button"
+                      accessibilityLabel={t(lang, 'auth.forgotPassword')}
+                      style={{ alignItems: 'center', marginTop: 14, paddingVertical: 6 }}
+                    >
+                      <Text style={{ fontSize: 13, color: '#0F7575', fontWeight: '600' }}>
+                        {t(lang, 'auth.forgotPassword')}
+                      </Text>
+                    </Pressable>
+                  )}
                 </>
               ) : (
                 <>
+                  {/* Email */}
                   <Field label={t(lang, 'auth.emailLabel')}>
                     <TextInput
                       ref={suEmailRef}
@@ -430,16 +614,7 @@ export default function AuthScreen() {
                       returnKeyType="next"
                       onSubmitEditing={() => suNameRef.current?.focus()}
                       accessibilityLabel={t(lang, 'auth.emailLabel')}
-                      style={{
-                        backgroundColor: '#FFFFFF',
-                        borderWidth: suEmailError ? 2 : 1,
-                        borderColor: suEmailError ? '#DC2626' : '#E0E5EB',
-                        borderRadius: 14,
-                        paddingHorizontal: 16,
-                        paddingVertical: 14,
-                        fontSize: 16,
-                        color: '#191F28',
-                      }}
+                      style={inputStyle(Boolean(suEmailError))}
                     />
                     {suEmailError ? (
                       <Text style={{ fontSize: 12, color: '#DC2626', marginTop: 4 }}>
@@ -448,6 +623,7 @@ export default function AuthScreen() {
                     ) : null}
                   </Field>
 
+                  {/* Display name */}
                   <Field
                     label={t(lang, 'auth.displayNameLabel')}
                     hint={t(lang, 'profileEdit.displayNameHint')}
@@ -459,19 +635,13 @@ export default function AuthScreen() {
                       placeholder={t(lang, 'auth.displayNamePlaceholder')}
                       placeholderTextColor="#B0B9C5"
                       maxLength={20}
-                      returnKeyType="done"
-                      onSubmitEditing={handleSignUp}
-                      accessibilityLabel={t(lang, 'auth.displayNameLabel')}
-                      style={{
-                        backgroundColor: '#FFFFFF',
-                        borderWidth: suNameError ? 2 : 1,
-                        borderColor: suNameError ? '#DC2626' : '#E0E5EB',
-                        borderRadius: 14,
-                        paddingHorizontal: 16,
-                        paddingVertical: 14,
-                        fontSize: 16,
-                        color: '#191F28',
+                      returnKeyType={isSupabaseConfigured ? 'next' : 'done'}
+                      onSubmitEditing={() => {
+                        if (isSupabaseConfigured) suPasswordRef.current?.focus();
+                        else handleSignUp();
                       }}
+                      accessibilityLabel={t(lang, 'auth.displayNameLabel')}
+                      style={inputStyle(Boolean(suNameError))}
                     />
                     {suNameError ? (
                       <Text style={{ fontSize: 12, color: '#DC2626', marginTop: 4 }}>
@@ -480,6 +650,56 @@ export default function AuthScreen() {
                     ) : null}
                   </Field>
 
+                  {/* Password fields — only when Supabase configured */}
+                  {isSupabaseConfigured && (
+                    <>
+                      <Field label={t(lang, 'auth.passwordLabel')}>
+                        <TextInput
+                          ref={suPasswordRef}
+                          value={suPassword}
+                          onChangeText={(v) => { setSuPassword(v); setSuPasswordError(''); }}
+                          placeholder={t(lang, 'auth.passwordPlaceholder')}
+                          placeholderTextColor="#B0B9C5"
+                          secureTextEntry
+                          autoCapitalize="none"
+                          autoCorrect={false}
+                          returnKeyType="next"
+                          onSubmitEditing={() => suPasswordConfirmRef.current?.focus()}
+                          accessibilityLabel={t(lang, 'auth.passwordLabel')}
+                          style={inputStyle(Boolean(suPasswordError))}
+                        />
+                        {suPasswordError ? (
+                          <Text style={{ fontSize: 12, color: '#DC2626', marginTop: 4 }}>
+                            {suPasswordError}
+                          </Text>
+                        ) : null}
+                      </Field>
+
+                      <Field label={t(lang, 'auth.passwordConfirmLabel')}>
+                        <TextInput
+                          ref={suPasswordConfirmRef}
+                          value={suPasswordConfirm}
+                          onChangeText={(v) => { setSuPasswordConfirm(v); setSuPasswordConfirmError(''); }}
+                          placeholder={t(lang, 'auth.passwordConfirmPlaceholder')}
+                          placeholderTextColor="#B0B9C5"
+                          secureTextEntry
+                          autoCapitalize="none"
+                          autoCorrect={false}
+                          returnKeyType="done"
+                          onSubmitEditing={handleSignUp}
+                          accessibilityLabel={t(lang, 'auth.passwordConfirmLabel')}
+                          style={inputStyle(Boolean(suPasswordConfirmError))}
+                        />
+                        {suPasswordConfirmError ? (
+                          <Text style={{ fontSize: 12, color: '#DC2626', marginTop: 4 }}>
+                            {suPasswordConfirmError}
+                          </Text>
+                        ) : null}
+                      </Field>
+                    </>
+                  )}
+
+                  {/* Segment picker */}
                   <Field label={t(lang, 'auth.segmentLabel')}>
                     <SegmentPicker value={suSegment} onChange={setSuSegment} lang={lang} />
                   </Field>
@@ -502,6 +722,48 @@ export default function AuthScreen() {
                     </Text>
                   </Pressable>
                 </>
+              )}
+
+              {/* SSO buttons — only when Supabase configured */}
+              {isSupabaseConfigured && (
+                <View style={{ marginTop: 24 }}>
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      marginBottom: 20,
+                      gap: 12,
+                    }}
+                  >
+                    <View style={{ flex: 1, height: 1, backgroundColor: '#E0E5EB' }} />
+                    <Text style={{ fontSize: 12, color: '#8B95A1', fontWeight: '600' }}>
+                      {t(lang, 'auth.or')}
+                    </Text>
+                    <View style={{ flex: 1, height: 1, backgroundColor: '#E0E5EB' }} />
+                  </View>
+
+                  <SsoButton
+                    label={t(lang, 'auth.kakao')}
+                    onPress={() => handleSso('kakao')}
+                    disabled={loading}
+                    bgColor="#FEE500"
+                    textColor="#191F28"
+                  />
+                  <SsoButton
+                    label={t(lang, 'auth.apple')}
+                    onPress={() => handleSso('apple')}
+                    disabled={loading}
+                    bgColor="#000000"
+                    textColor="#FFFFFF"
+                  />
+                  <SsoButton
+                    label={t(lang, 'auth.google')}
+                    onPress={() => handleSso('google')}
+                    disabled={loading}
+                    bgColor="#FFFFFF"
+                    textColor="#191F28"
+                  />
+                </View>
               )}
 
               {/* Guest / skip */}
@@ -534,7 +796,7 @@ export default function AuthScreen() {
         </KeyboardAvoidingView>
       </SafeAreaView>
 
-      {/* F120 — sticky disclaimer */}
+      {/* Sticky disclaimer */}
       <View
         style={{
           position: 'absolute',

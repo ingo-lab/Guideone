@@ -1,11 +1,28 @@
 import { useQuery } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import {
+  Activity,
   AlertTriangle,
+  Bell,
+  BookOpen,
   ChevronRight,
+  ClipboardCheck,
+  ClipboardList,
+  Compass,
+  FileEdit,
+  FileText,
+  FlaskConical,
+  GitCompare,
+  GraduationCap,
   HeartPulse,
+  Lightbulb,
+  Moon,
+  Newspaper,
   Pill,
+  Receipt,
+  Shield,
   Stethoscope,
+  Users,
 } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import {
@@ -19,6 +36,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { t } from '@/i18n/strings';
 import { fetchCards, type CardDto, type GuidelineDto } from '@/lib/api';
+import { useGuidelineAlertsStore } from '@/stores/guidelineAlerts';
 import { useSettingsStore } from '@/stores/settings';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 import { SubTabBar, type SubTab } from '@/ui/molecules/SubTabBar';
@@ -37,12 +55,224 @@ const CARD_TYPE_META: Record<string, { labelKo: string; Icon: React.ComponentTyp
   caution: { labelKo: '주의', Icon: AlertTriangle },
 };
 
+type NavCardVariant = 'standard' | 'dark';
+
+interface NavCardItem {
+  route: string;
+  Icon: React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>;
+  iconColor: string;
+  iconBgClass: string;
+  titleKo: string;
+  subtitleKo: string;
+  a11yLabel: string;
+  variant?: NavCardVariant;
+  showAlertsBadge?: boolean;
+}
+
+interface NavSection {
+  titleKo: string;
+  accentClass: string;
+  items: NavCardItem[];
+}
+
+const FEATURE_SECTIONS: NavSection[] = [
+  {
+    titleKo: '당직 · 응급',
+    accentClass: 'text-rec-classIII',
+    items: [
+      {
+        route: '/(tabs)/cards/night-mode',
+        Icon: Moon,
+        iconColor: '#fff',
+        iconBgClass: 'bg-violet-600',
+        titleKo: '당직 모드',
+        subtitleKo: '응급 약물 · 핵심 프로토콜 · 시니어 연락 기준',
+        a11yLabel: '당직 모드 — 응급 약물·핵심 프로토콜·시니어 연락 기준 참고',
+        variant: 'dark',
+      },
+      {
+        route: '/(tabs)/cards/antibiotics',
+        Icon: Shield,
+        iconColor: '#059669',
+        iconBgClass: 'bg-bg-secondary dark:bg-bg-d-tertiary',
+        titleKo: '경험적 항생제 참고',
+        subtitleKo: '20개 감염 부위 · 7개 카테고리 · 항생제 스펙트럼',
+        a11yLabel: '경험적 항생제 참고 — 20개 감염 부위 × 7개 카테고리',
+      },
+      {
+        route: '/(tabs)/cards/handoff',
+        Icon: ClipboardCheck,
+        iconColor: '#7C3AED',
+        iconBgClass: 'bg-bg-secondary dark:bg-bg-d-tertiary',
+        titleKo: '인수인계 체크리스트',
+        subtitleKo: 'SBAR · I-PASS · 외과 수술 후 — 3개 템플릿',
+        a11yLabel: '인수인계 체크리스트 — SBAR · I-PASS · 외과 수술 후',
+      },
+    ],
+  },
+  {
+    titleKo: '임상 참조',
+    accentClass: 'text-rec-levelA',
+    items: [
+      {
+        route: '/(tabs)/cards/papers',
+        Icon: Newspaper,
+        iconColor: '#10B981',
+        iconBgClass: 'bg-accent-50',
+        titleKo: '이번 주 논문',
+        subtitleKo: '내 분과 최신 PubMed 문헌 자동 수집',
+        a11yLabel: '이번 주 논문 — 내 분과 최신 PubMed 문헌',
+      },
+      {
+        route: '/(tabs)/cards/guideline-alerts',
+        Icon: Bell,
+        iconColor: '#059669',
+        iconBgClass: 'bg-accent-50',
+        titleKo: '가이드라인 알림',
+        subtitleKo: '내 분과 최신 가이드라인 변경 사항',
+        a11yLabel: '가이드라인 알림 — 내 분과 최신 가이드라인 변경 사항',
+        showAlertsBadge: true,
+      },
+      {
+        route: '/(tabs)/cards/guideline-changes',
+        Icon: GitCompare,
+        iconColor: '#059669',
+        iconBgClass: 'bg-accent-50',
+        titleKo: '가이드라인 변경 비교',
+        subtitleKo: '버전 간 핵심 변경사항',
+        a11yLabel: '가이드라인 변경 비교 — 버전 간 핵심 변경사항',
+      },
+      {
+        route: '/(tabs)/cards/drug-interactions',
+        Icon: FlaskConical,
+        iconColor: '#10B981',
+        iconBgClass: 'bg-accent-50',
+        titleKo: '약물 상호작용',
+        subtitleKo: '다제약물 상호작용 참고 · 45개 주요 조합',
+        a11yLabel: '약물 상호작용 — 다제약물 상호작용 참고',
+      },
+      {
+        route: '/(tabs)/cards/tips',
+        Icon: Lightbulb,
+        iconColor: '#16A34A',
+        iconBgClass: 'bg-accent-50',
+        titleKo: '임상 팁',
+        subtitleKo: '동료 의사들의 진료 참고 팁 · 9개 분과',
+        a11yLabel: '임상 팁 — 동료 의사들의 진료 참고 팁 30개',
+      },
+      {
+        route: '/(tabs)/cards/lab-values',
+        Icon: Activity,
+        iconColor: '#2563EB',
+        iconBgClass: 'bg-bg-secondary dark:bg-bg-d-tertiary',
+        titleKo: '검사 수치 해석',
+        subtitleKo: '정상범위 + 연관 소견 참고 · 30개 검사',
+        a11yLabel: '검사 수치 해석 — 정상범위와 연관 소견 참고',
+      },
+    ],
+  },
+  {
+    titleKo: '학습 · 본과',
+    accentClass: 'text-accent-600',
+    items: [
+      {
+        route: '/(tabs)/cards/physical-exam',
+        Icon: Stethoscope,
+        iconColor: '#10B981',
+        iconBgClass: 'bg-accent-50',
+        titleKo: '신체 진찰 가이드',
+        subtitleKo: '계통별 진찰 단계 참고',
+        a11yLabel: '신체 진찰 가이드 — 계통별 진찰 단계 참고',
+      },
+      {
+        route: '/(tabs)/cards/osce',
+        Icon: ClipboardList,
+        iconColor: '#10B981',
+        iconBgClass: 'bg-accent-50',
+        titleKo: 'OSCE/CPX 준비',
+        subtitleKo: '임상 술기 스테이션 체크리스트',
+        a11yLabel: 'OSCE/CPX 준비 — 임상 술기 스테이션 체크리스트',
+      },
+      {
+        route: '/(tabs)/cards/medical-records',
+        Icon: FileEdit,
+        iconColor: '#10B981',
+        iconBgClass: 'bg-accent-50',
+        titleKo: '의무기록 작성 가이드',
+        subtitleKo: 'SOAP·H&P 템플릿 + 약어',
+        a11yLabel: '의무기록 작성 가이드 — SOAP·H&P 템플릿 + 약어',
+      },
+      {
+        route: '/(tabs)/cards/journal-club',
+        Icon: BookOpen,
+        iconColor: '#2563EB',
+        iconBgClass: 'bg-bg-secondary dark:bg-bg-d-tertiary',
+        titleKo: '저널클럽',
+        subtitleKo: 'RCT · 관찰 · 메타분석 · 증례 논문 비평 가이드',
+        a11yLabel: '저널클럽 — RCT·관찰·메타분석·증례 논문 비평 체크리스트',
+      },
+      {
+        route: '/(tabs)/cards/case-presentation',
+        Icon: FileText,
+        iconColor: '#0F7575',
+        iconBgClass: 'bg-bg-secondary dark:bg-bg-d-tertiary',
+        titleKo: '케이스 발표',
+        subtitleKo: '의국회의 발표 준비 · 4개 발표 유형',
+        a11yLabel: '케이스 발표 — 의국회의 발표 준비 체크리스트',
+      },
+    ],
+  },
+  {
+    titleKo: '진료 도구',
+    accentClass: 'text-rec-classIIb',
+    items: [
+      {
+        route: '/(tabs)/cards/rotation-start',
+        Icon: Compass,
+        iconColor: '#10B981',
+        iconBgClass: 'bg-accent-50',
+        titleKo: '로테이션 퀵스타트',
+        subtitleKo: '새 과 첫날 생존 가이드 · 9개 분과',
+        a11yLabel: '로테이션 퀵스타트 — 새 과 첫날 생존 가이드 9개 분과',
+      },
+      {
+        route: '/(tabs)/cards/round-prep',
+        Icon: GraduationCap,
+        iconColor: '#10B981',
+        iconBgClass: 'bg-accent-50',
+        titleKo: '교수 라운드 프렙',
+        subtitleKo: '회진 준비 체크리스트 · 12개 분과별 템플릿',
+        a11yLabel: '교수 라운드 프렙 — 회진 준비 체크리스트',
+      },
+      {
+        route: '/(tabs)/cards/fee-codes',
+        Icon: Receipt,
+        iconColor: '#10B981',
+        iconBgClass: 'bg-accent-50',
+        titleKo: '수가코드 검색',
+        subtitleKo: 'HIRA 수가 코드 빠른 검색 · 50개 항목',
+        a11yLabel: '수가코드 검색 — HIRA 수가 코드 빠른 검색',
+      },
+      {
+        route: '/(tabs)/cards/patient-explain',
+        Icon: Users,
+        iconColor: '#10B981',
+        iconBgClass: 'bg-accent-50',
+        titleKo: '환자 설명 카드',
+        subtitleKo: '쉬운 한국어로 설명하기 · 질환·시술·약물·생활',
+        a11yLabel: '환자 설명 카드 — 쉬운 한국어로 설명하기',
+      },
+    ],
+  },
+];
+
 export default function CardsTab() {
   const router = useRouter();
   const [active, setActive] = useState<string>('all');
   const [query, setQuery] = useState<string>('');
   const cardsQ = useQuery({ queryKey: ['cards'], queryFn: fetchCards });
   const lang = useSettingsStore((s) => s.lang);
+  const alertsUnreadCount = useGuidelineAlertsStore((s) => s.getUnreadCount());
 
   const allRaw = cardsQ.data?.cards ?? [];
   // Apply search across title (ko/en) + linked drugs/scores + recommendation
@@ -157,6 +387,72 @@ export default function CardsTab() {
     );
   }
 
+  function renderNavCard(item: NavCardItem) {
+    const Icon = item.Icon;
+    const showBadge = item.showAlertsBadge === true && alertsUnreadCount > 0;
+    const a11yLabel = item.showAlertsBadge
+      ? `${item.a11yLabel}${alertsUnreadCount > 0 ? `, 미열람 ${alertsUnreadCount}건` : ''}`
+      : item.a11yLabel;
+
+    if (item.variant === 'dark') {
+      return (
+        <Pressable
+          key={item.route}
+          onPress={() => router.push(item.route as never)}
+          accessibilityRole="button"
+          accessibilityLabel={a11yLabel}
+          className="bg-gray-900 rounded-2xl px-4 py-4 flex-row items-center active:opacity-90"
+        >
+          <View className={`w-10 h-10 rounded-full ${item.iconBgClass} items-center justify-center mr-3`}>
+            <Icon size={18} color={item.iconColor} strokeWidth={2} />
+          </View>
+          <View className="flex-1">
+            <Text className="text-white text-sm font-extrabold leading-5">
+              {item.titleKo}
+            </Text>
+            <Text className="text-gray-400 text-xs mt-0.5">
+              {item.subtitleKo}
+            </Text>
+          </View>
+          <ChevronRight size={16} color="#6B7280" strokeWidth={2.2} />
+        </Pressable>
+      );
+    }
+
+    return (
+      <Pressable
+        key={item.route}
+        onPress={() => router.push(item.route as never)}
+        accessibilityRole="button"
+        accessibilityLabel={a11yLabel}
+        className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
+      >
+        <View className={`w-10 h-10 rounded-full ${item.iconBgClass} items-center justify-center mr-3`}>
+          <Icon size={18} color={item.iconColor} strokeWidth={2} />
+        </View>
+        <View className="flex-1">
+          <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
+            {item.titleKo}
+          </Text>
+          <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
+            {item.subtitleKo}
+          </Text>
+        </View>
+        {showBadge ? (
+          <View
+            className="bg-accent-500 rounded-full px-2 py-0.5 mr-2"
+            accessibilityLabel={`미열람 ${alertsUnreadCount}건`}
+          >
+            <Text className="text-white text-2xs font-extrabold">
+              {alertsUnreadCount}
+            </Text>
+          </View>
+        ) : null}
+        <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+      </Pressable>
+    );
+  }
+
   return (
     <View className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
       <SafeAreaView edges={['top']} className="bg-bg-primary dark:bg-bg-d-primary flex-1">
@@ -177,6 +473,17 @@ export default function CardsTab() {
                 : t(lang, 'cards.heroSubtitleEmpty')}
             </Text>
           </View>
+
+          {FEATURE_SECTIONS.map((section) => (
+            <View key={section.titleKo} className="px-5 pt-5">
+              <Text className={`${section.accentClass} text-2xs font-extrabold tracking-widest uppercase mb-2`}>
+                {section.titleKo}
+              </Text>
+              <View className="gap-2.5">
+                {section.items.map((item) => renderNavCard(item))}
+              </View>
+            </View>
+          ))}
 
           {/* Inline search bar */}
           <View className="px-5 pt-3">

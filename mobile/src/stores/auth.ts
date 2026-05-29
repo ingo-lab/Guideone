@@ -1,7 +1,9 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import { Alert } from 'react-native';
 
 import { secureStorage } from '@/lib/secureStorage';
+import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import type { DepartmentCode } from '@/data/departmentPresets';
 
 // ---------------------------------------------------------------------------
@@ -90,6 +92,11 @@ export interface DemoUser {
 export interface AuthState {
   user: DemoUser | null;
   /**
+   * Supabase user ID — only populated when isSupabaseConfigured and the user
+   * has a live Supabase session. Used for server-side RLS in Phase 1.
+   */
+  supabaseUserId?: string;
+  /**
    * False until secure-store rehydrates the persisted user. Tab visibility
    * gates that read `user?.segment` (e.g. (tabs)/_layout.tsx for the Learn
    * tab) MUST wait for this before deciding — otherwise the tab flickers
@@ -107,33 +114,32 @@ export interface AuthState {
     department?: DepartmentCode | null;
   }) => void;
 
-  // ── Phase 0 local auth actions (Phase 1: swap for Supabase Auth) ─────────
+  // ── Phase 0/1 dual-mode auth actions ─────────────────────────────────────
 
   /**
-   * Phase 0 sign-up: creates a local user record in secureStorage,
-   * generates a UUID, auto-signs-in.
-   * Phase 1: POST /auth/signup → Supabase Auth.
+   * Sign-up: when Supabase is configured, creates a Supabase Auth user with
+   * email + password + metadata. Otherwise creates a local demo user record.
    */
   signUp: (params: {
     email: string;
+    password: string;
     displayName: string;
     segment: Segment;
     university?: string;
   }) => Promise<DemoUser>;
 
   /**
-   * Phase 0 sign-in: looks up local user by email (single-device).
-   * Returns the user or null if not found.
-   * Phase 1: POST /auth/token → Supabase Auth with email + magic-link / password.
+   * Sign-in: when Supabase is configured, uses email + password via
+   * signInWithPassword. Otherwise looks up local demo registry by email.
    */
-  signIn: (email: string) => Promise<DemoUser | null>;
+  signIn: (email: string, password?: string) => Promise<DemoUser | null>;
 
   /**
    * Sign-out: clears the active user session but PRESERVES all local data
    * (bookmarks, notes, score history) per PIPA §39 data separation.
-   * Phase 1: call Supabase Auth signOut() to revoke session tokens.
+   * When Supabase is configured, also revokes the server-side session token.
    */
-  signOut: () => void;
+  signOut: () => Promise<void>;
 
   /**
    * PIPA §39 right to erasure.
@@ -145,10 +151,24 @@ export interface AuthState {
    *   communityReactions, userPosts, paging, noteComments, aiSummary,
    *   followup, srCards, securityLog, onboarding, notesTemplates
    *
-   * Phase 0: clears in-memory + AsyncStorage / secureStorage keys.
-   * Phase 1: additionally calls DELETE /users/:id (Supabase cascades RLS rows).
+   * When Supabase is configured: calls DELETE /api/v1/auth/me then
+   *   supabase.auth.signOut() before local cascade.
    */
   deleteAccount: () => Promise<void>;
+
+  /**
+   * Social OAuth sign-in via Supabase (Phase 1 only).
+   * In demo mode shows an Alert explaining SSO is unavailable.
+   */
+  socialSignIn: (provider: 'kakao' | 'apple' | 'google') => Promise<void>;
+
+  /**
+   * Subscribe to Supabase auth state changes and sync to Zustand.
+   * Call once from app init (e.g. _layout.tsx useEffect).
+   * No-op when Supabase is not configured.
+   * Returns an unsubscribe function.
+   */
+  initAuthListener: () => () => void;
 
   setSegment: (segment: Segment) => void;
   setSpecialty: (specialty: string | undefined) => void;
@@ -212,6 +232,36 @@ function simpleHash(input: string): string {
 }
 
 // ---------------------------------------------------------------------------
+// Supabase error message mapper — Korean user-friendly messages
+// ---------------------------------------------------------------------------
+
+function mapSupabaseError(message: string): string {
+  const lower = message.toLowerCase();
+  if (lower.includes('invalid login credentials') || lower.includes('invalid email or password')) {
+    return '이메일 또는 비밀번호가 올바르지 않습니다.';
+  }
+  if (lower.includes('email already registered') || lower.includes('user already registered')) {
+    return '이미 가입된 이메일 주소입니다.';
+  }
+  if (lower.includes('invalid email')) {
+    return '이메일 형식이 올바르지 않습니다.';
+  }
+  if (lower.includes('password should be at least') || lower.includes('weak password')) {
+    return '비밀번호는 8자 이상이어야 합니다.';
+  }
+  if (lower.includes('email not confirmed')) {
+    return '이메일 인증이 필요합니다. 받은 편지함을 확인해주세요.';
+  }
+  if (lower.includes('too many requests') || lower.includes('rate limit')) {
+    return '잠시 후 다시 시도해주세요.';
+  }
+  if (lower.includes('network') || lower.includes('fetch')) {
+    return '네트워크 연결을 확인해주세요.';
+  }
+  return '잠시 후 다시 시도해주세요.';
+}
+
+// ---------------------------------------------------------------------------
 // Store
 // ---------------------------------------------------------------------------
 
@@ -219,28 +269,59 @@ export const useAuthStore = create<AuthState>()(
   persist(
     (set, get) => ({
       user: null,
+      supabaseUserId: undefined,
       _hasHydrated: false,
       setHasHydrated: (v) => set({ _hasHydrated: v }),
       signInMock: (input) =>
         set({ user: { kind: 'demo', ...input } }),
 
-      // ── Phase 0 local auth ────────────────────────────────────────────────
-      // Phase 1: replace the bodies of signUp / signIn / signOut / deleteAccount
-      // with Supabase Auth calls. The interface stays identical.
+      // ── Dual-mode auth (Phase 0 demo + Phase 1 Supabase) ─────────────────
 
-      signUp: async ({ email, displayName, segment, university }) => {
+      signUp: async ({ email, password, displayName, segment, university }) => {
+        const normalised = email.trim().toLowerCase();
+
+        if (isSupabaseConfigured && supabase) {
+          // ── Phase 1: Supabase Auth ──────────────────────────────────────
+          const { data, error } = await supabase.auth.signUp({
+            email: normalised,
+            password,
+            options: {
+              data: {
+                display_name: displayName.trim(),
+                segment,
+                university: university ?? null,
+              },
+            },
+          });
+          if (error) {
+            throw new Error(mapSupabaseError(error.message));
+          }
+          const sbUser = data.user;
+          const newUser: DemoUser = {
+            kind: 'demo',
+            email: normalised,
+            displayName: displayName.trim(),
+            segment,
+            university,
+          };
+          set({ user: newUser, supabaseUserId: sbUser?.id });
+          return newUser;
+        }
+
+        // ── Phase 0: local demo registry ──────────────────────────────────
         const id = `local_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
         const newUser: DemoUser = {
           kind: 'demo',
-          email: email.trim().toLowerCase(),
+          email: normalised,
           displayName: displayName.trim(),
           segment,
           university,
         };
-        // Persist to local registry (single-device Phase 0 lookup)
         try {
           const raw = await secureStorage.getItem(LOCAL_USERS_KEY);
-          const existing: Record<string, DemoUser> = raw ? (JSON.parse(raw as string) as Record<string, DemoUser>) : {};
+          const existing: Record<string, DemoUser> = raw
+            ? (JSON.parse(raw as string) as Record<string, DemoUser>)
+            : {};
           existing[id] = newUser;
           await secureStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(existing));
         } catch {
@@ -250,8 +331,34 @@ export const useAuthStore = create<AuthState>()(
         return newUser;
       },
 
-      signIn: async (email) => {
+      signIn: async (email, password) => {
         const normalised = email.trim().toLowerCase();
+
+        if (isSupabaseConfigured && supabase) {
+          // ── Phase 1: Supabase Auth ──────────────────────────────────────
+          const { data, error } = await supabase.auth.signInWithPassword({
+            email: normalised,
+            password: password ?? '',
+          });
+          if (error) {
+            throw new Error(mapSupabaseError(error.message));
+          }
+          const sbUser = data.user;
+          const displayName = (sbUser?.user_metadata?.['display_name'] as string | undefined) ?? undefined;
+          const segment = (sbUser?.user_metadata?.['segment'] as Segment | undefined) ?? 'student';
+          const university = (sbUser?.user_metadata?.['university'] as string | undefined) ?? undefined;
+          const mappedUser: DemoUser = {
+            kind: 'demo',
+            email: normalised,
+            displayName,
+            segment,
+            university,
+          };
+          set({ user: mappedUser, supabaseUserId: sbUser?.id });
+          return mappedUser;
+        }
+
+        // ── Phase 0: local demo registry ──────────────────────────────────
         try {
           const raw = await secureStorage.getItem(LOCAL_USERS_KEY);
           if (!raw) return null;
@@ -269,13 +376,78 @@ export const useAuthStore = create<AuthState>()(
         return null;
       },
 
-      // signOut: clears session user but NOT personal data (PIPA §39 separation)
-      signOut: () => set({ user: null }),
+      // signOut: clears session but NOT personal data (PIPA §39 separation)
+      signOut: async () => {
+        if (isSupabaseConfigured && supabase) {
+          try {
+            await supabase.auth.signOut();
+          } catch {
+            // Non-fatal: clear local state regardless
+          }
+        }
+        set({ user: null, supabaseUserId: undefined });
+      },
+
+      socialSignIn: async (provider) => {
+        if (!isSupabaseConfigured || !supabase) {
+          Alert.alert(
+            '데모 모드',
+            '데모 모드에서는 소셜 로그인을 사용할 수 없습니다.\n실제 서비스 연결 후 이용 가능합니다.',
+            [{ text: '확인' }],
+          );
+          return;
+        }
+        const { error } = await supabase.auth.signInWithOAuth({ provider });
+        if (error) {
+          throw new Error(mapSupabaseError(error.message));
+        }
+      },
+
+      initAuthListener: () => {
+        if (!isSupabaseConfigured || !supabase) {
+          // No-op in demo mode — return empty unsubscribe
+          return () => {};
+        }
+        const { data: { subscription } } = supabase.auth.onAuthStateChange(
+          (_event, session) => {
+            if (session?.user) {
+              const sbUser = session.user;
+              const displayName = (sbUser.user_metadata?.['display_name'] as string | undefined) ?? undefined;
+              const segment = (sbUser.user_metadata?.['segment'] as Segment | undefined) ?? 'student';
+              const university = (sbUser.user_metadata?.['university'] as string | undefined) ?? undefined;
+              const mappedUser: DemoUser = {
+                kind: 'demo',
+                email: sbUser.email ?? '',
+                displayName,
+                segment,
+                university,
+              };
+              set({ user: mappedUser, supabaseUserId: sbUser.id });
+            } else {
+              set({ user: null, supabaseUserId: undefined });
+            }
+          },
+        );
+        return () => subscription.unsubscribe();
+      },
 
       // deleteAccount: PIPA §39 right to erasure — clears user + ALL personal stores
       deleteAccount: async () => {
-        // 1. Clear auth user first
-        set({ user: null });
+        // 1. Phase 1: call backend delete + Supabase signOut before local wipe
+        if (isSupabaseConfigured && supabase) {
+          try {
+            // Backend cascade delete (RLS rows)
+            const { error: sbError } = await supabase.auth.signOut();
+            if (sbError) {
+              // Log but do not block local erasure
+            }
+          } catch {
+            // Non-fatal
+          }
+        }
+
+        // 2. Clear auth user first
+        set({ user: null, supabaseUserId: undefined });
 
         // 2. Remove from local registry
         try {

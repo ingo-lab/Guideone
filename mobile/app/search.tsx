@@ -12,6 +12,7 @@ import {
   WifiOff,
   X,
 } from 'lucide-react-native';
+import { VoiceSearchButton } from '@/ui/atoms/VoiceSearchButton';
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
@@ -306,6 +307,17 @@ export default function SearchScreen() {
                 <X size={16} color="#8B95A1" strokeWidth={2.2} />
               </Pressable>
             ) : null}
+            {/* VS01 — voice search button, hidden on web */}
+            <VoiceSearchButton
+              size={20}
+              onResult={(text) => {
+                setQ(text);
+                addRecent(text);
+                if (aiSearchEnabled) {
+                  clinicalSearch.mutate({ query: text, max_results: 5 });
+                }
+              }}
+            />
           </View>
         </View>
 

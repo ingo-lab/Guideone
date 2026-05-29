@@ -143,6 +143,10 @@ app.include_router(_unified_search_router, prefix="/api/v1/search")
 from routers.protocols import router as _protocols_router  # noqa: E402
 app.include_router(_protocols_router, prefix="/api/v1/protocols")
 
+# ─── Round 190 — Auth profile endpoints (F001/F002/F003) ───────────────────
+from routers.auth import router as _auth_router  # noqa: E402
+app.include_router(_auth_router, prefix="/api/v1/auth", tags=["auth"])
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],  # tighten in prod

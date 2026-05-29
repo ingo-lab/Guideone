@@ -49,6 +49,30 @@ jest.mock('expo-secure-store', () => {
   };
 });
 
+// expo-speech-recognition global mock — native module; unavailable in Jest.
+// VoiceSearchButton uses this; the global mock prevents requireNativeModule
+// errors in test suites that import from the atoms barrel.
+jest.mock('expo-speech-recognition', () => ({
+  ExpoSpeechRecognitionModule: {
+    start: jest.fn(),
+    stop: jest.fn(),
+    abort: jest.fn(),
+    requestPermissionsAsync: jest.fn().mockResolvedValue({
+      granted: false,
+      canAskAgain: true,
+      status: 'undetermined',
+      expires: 'never',
+    }),
+    getPermissionsAsync: jest.fn().mockResolvedValue({
+      granted: false,
+      canAskAgain: true,
+      status: 'undetermined',
+      expires: 'never',
+    }),
+  },
+  useSpeechRecognitionEvent: jest.fn(),
+}));
+
 // expo-crypto global mock — used by pin.ts on native path.
 // Provides getRandomBytesAsync (CSPRNG) and digestStringAsync (SHA-256).
 jest.mock('expo-crypto', () => {
