@@ -24,7 +24,13 @@ export type ClinicalScoreId =
   | 'kdigo-aki'
   | 'news2'
   | 'ponv-risk'
-  | 'ktv';
+  | 'ktv'
+  | 'cha2ds2-vasc'
+  | 'has-bled'
+  | 'gcs'
+  | 'centor'
+  | 'alvarado'
+  | 'perc';
 
 export interface ClinicalScore {
   id: ClinicalScoreId;
@@ -179,6 +185,72 @@ export const CLINICAL_SCORES: Record<ClinicalScoreId, ClinicalScore> = {
     range: '≥ 1.2 (목표)',
     sourceUrl: 'https://www.ksn.or.kr/guideline',
     whenToUse: '혈액투석 환자의 투석 충분도 평가 참고 시',
+    calcRoute: null,
+  },
+
+  'cha2ds2-vasc': {
+    id: 'cha2ds2-vasc',
+    nameKo: 'CHA₂DS₂-VASc',
+    nameEn: 'CHA2DS2-VASc Score',
+    description: '비판막성 심방세동 뇌졸중 위험도 참고 점수 (0-9점 범위)',
+    range: '0-9',
+    sourceUrl: 'https://www.circulation.or.kr/clinical-guideline',
+    whenToUse: '비판막성 심방세동 환자의 뇌졸중 위험도 참고 시',
+    calcRoute: null,
+  },
+
+  'has-bled': {
+    id: 'has-bled',
+    nameKo: 'HAS-BLED',
+    nameEn: 'HAS-BLED Bleeding Risk Score',
+    description: '항응고 중 주요 출혈 위험도 참고 점수 (0-9점 범위)',
+    range: '0-9',
+    sourceUrl: 'https://www.circulation.or.kr/clinical-guideline',
+    whenToUse: '심방세동 항응고 환자의 출혈 위험도 참고 시',
+    calcRoute: null,
+  },
+
+  gcs: {
+    id: 'gcs',
+    nameKo: 'GCS (글래스고 혼수척도)',
+    nameEn: 'Glasgow Coma Scale',
+    description: '의식 수준 참고 점수 (눈·언어·운동, 3-15점 범위)',
+    range: '3-15',
+    sourceUrl: 'https://www.neuro.or.kr/guideline',
+    whenToUse: '의식 저하 환자의 신경학적 의식 수준 참고 평가 시',
+    calcRoute: null,
+  },
+
+  centor: {
+    id: 'centor',
+    nameKo: 'Centor / McIsaac',
+    nameEn: 'Centor (McIsaac) Score',
+    description: '인두염 연쇄구균 가능성 참고 점수 (0-5점 범위)',
+    range: '0-5',
+    sourceUrl: 'https://www.ksid.or.kr/guideline',
+    whenToUse: '급성 인두염 환자의 연쇄구균 가능성 참고 시',
+    calcRoute: null,
+  },
+
+  alvarado: {
+    id: 'alvarado',
+    nameKo: 'Alvarado',
+    nameEn: 'Alvarado Score for Appendicitis',
+    description: '급성 충수염 가능성 참고 점수 (0-10점 범위)',
+    range: '0-10',
+    sourceUrl: 'https://www.surgery.or.kr/guideline',
+    whenToUse: '급성 우하복부 통증 환자의 충수염 가능성 참고 시',
+    calcRoute: null,
+  },
+
+  perc: {
+    id: 'perc',
+    nameKo: 'PERC 규칙',
+    nameEn: 'PERC Rule for PE',
+    description: '저위험군 폐색전 배제 참고 기준 (8개 항목)',
+    range: '0-8 (모두 음성 시 배제 참고)',
+    sourceUrl: 'https://www.ksth.or.kr/clinical-guideline',
+    whenToUse: '저위험 폐색전 의심 환자의 추가 검사 필요성 참고 시',
     calcRoute: null,
   },
 };
