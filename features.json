@@ -1,7 +1,7 @@
 {
   "_comment": "GuideOne v1.0 features. 2026-05-08 8 리서치 리포트 (5 Sprint-0 + 3 Sprint-2: handoff/hospital_modes/paging) 종합 후 Sprint 0-2 features 추가. 2026-05-10 QA-verifier Round 116-121 audit: F210 flipped true, new CR01-04/GL01/OPS01-02 features added.",
   "_version": "v3",
-  "_last_updated": "2026-05-25",
+  "_last_updated": "2026-05-29",
   "_sprint_0_focus": "F210, F230, F250, F340, F350, EDU01 — 시험 직후 (2026-05-09 ~ 2026-06-08) 6주 sprint.",
   "_sprint_2_focus": "HM01-03 + PG01 + HO01 — 2026-06-15 ~ 2026-07-15 (4주 sprint 2A). docs/research/SPRINT_2_PLAN.md 기반.",
   "features": [
@@ -2264,6 +2264,192 @@
         "외과R1",
         "응급R2",
         "내과R4"
+      ]
+    },
+    {
+      "id": "DR05",
+      "category": "duty",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "환자 설명 카드 — 쉬운 한국어 설명 자료 (질환/시술/약물/생활 4개 카테고리, 25 cards)",
+      "steps": [
+        "Cards 탭 → '환자 설명 카드'",
+        "카테고리/분과 필터 + 검색",
+        "카드 탭 → 확장 (설명/핵심포인트/Q&A)",
+        "환자에게 보여주기 모드 (큰 글씨)",
+        "즐겨찾기 등록"
+      ],
+      "acceptance": [
+        "25+ 설명 카드",
+        "4개 카테고리 필터",
+        "F250 위반 없음",
+        "즐겨찾기 persist",
+        "면책 문구 표시"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "내과R2",
+        "외과R1",
+        "소아R1",
+        "응급펠로우"
+      ]
+    },
+    {
+      "id": "DR06",
+      "category": "duty",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "약물 상호작용 퀵체크 — 다제약물 상호작용 참고 정보 (33약물 × 45상호작용)",
+      "steps": [
+        "Cards 탭 → '약물 상호작용'",
+        "약물 검색(한/영) + 칩 선택",
+        "2개 이상 선택 시 확인",
+        "결과: 심각도 배지 + 설명",
+        "최근 체크 이력"
+      ],
+      "acceptance": [
+        "30+ 약물 DB",
+        "40+ 상호작용 쌍",
+        "심각도 3단계 표시",
+        "F250 위반 없음",
+        "면책 문구 표시"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "내과R1",
+        "외과R3",
+        "응급R2",
+        "내과교수"
+      ]
+    },
+    {
+      "id": "DR07",
+      "category": "duty",
+      "phase": "S0",
+      "priority": "P1",
+      "description": "수가코드 검색 — HIRA 수가 코드 빠른 검색 (50 codes, 7 categories)",
+      "steps": [
+        "Cards 탭 → '수가코드 검색'",
+        "검색(코드/한글/영문/별칭)",
+        "카테고리 필터",
+        "결과 카드 확장",
+        "즐겨찾기 등록"
+      ],
+      "acceptance": [
+        "50+ 수가코드",
+        "7개 카테고리 필터",
+        "한/영/별칭 검색",
+        "즐겨찾기+최근검색 persist",
+        "면책 문구"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "내과R1",
+        "외과R2",
+        "응급R1",
+        "내과R3"
+      ]
+    },
+    {
+      "id": "DR08",
+      "category": "duty",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "교수 라운드 프렙 — 회진 준비 체크리스트 + 교수님 빈출 질문 (12 templates)",
+      "steps": [
+        "Cards 탭 → '교수 라운드 프렙'",
+        "분과/카테고리 필터",
+        "템플릿 선택 → 확장",
+        "체크리스트 항목 체크",
+        "교수님 빈출 질문 확인"
+      ],
+      "acceptance": [
+        "12개 템플릿",
+        "8-15 prep items/template",
+        "3-5 commonQuestions/template",
+        "F250 위반 없음",
+        "면책 문구"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "내과R1",
+        "외과R1",
+        "소아R2",
+        "내과R2"
+      ]
+    },
+    {
+      "id": "MS01",
+      "category": "student",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "신체 진찰 가이드 — 계통별 진찰 단계 체크리스트 + 정상 소견 참고 (8 systems)",
+      "steps": [
+        "Cards 탭 → '신체 진찰 가이드'",
+        "계통 필터 + 검색",
+        "가이드 선택 → 확장",
+        "술기별 단계 체크",
+        "정상 소견/주의 관찰 항목 확인"
+      ],
+      "acceptance": [
+        "8개 계통 가이드",
+        "술기별 단계(시진/촉진/타진/청진)",
+        "F250 위반 없음",
+        "진행률+즐겨찾기",
+        "면책 문구"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "본과3",
+        "본과4",
+        "인턴",
+        "내과R1",
+        "가정의학R1"
+      ]
+    },
+    {
+      "id": "MS02",
+      "category": "student",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "의무기록 작성 가이드 — SOAP/H&P/경과/입원/퇴원 템플릿 + 의학 약어 사전 (40)",
+      "steps": [
+        "Cards 탭 → '의무기록 작성 가이드'",
+        "기록 템플릿/약어 사전 탭",
+        "템플릿 선택 → 섹션별 예시",
+        "약어 검색 + 카테고리 필터",
+        "즐겨찾기 등록"
+      ],
+      "acceptance": [
+        "5개 기록 템플릿",
+        "40+ 약어",
+        "가상 비식별 예시 (PII 0)",
+        "F250 위반 없음",
+        "면책 문구"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "본과3",
+        "본과4",
+        "인턴",
+        "외과R1",
+        "소아R1"
       ]
     }
   ],
