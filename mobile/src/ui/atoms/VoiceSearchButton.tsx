@@ -19,10 +19,7 @@
  */
 
 import * as Haptics from 'expo-haptics';
-import {
-  ExpoSpeechRecognitionModule,
-  useSpeechRecognitionEvent,
-} from 'expo-speech-recognition';
+import type * as SpeechRecognition from 'expo-speech-recognition';
 import { Mic, MicOff } from 'lucide-react-native';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -32,6 +29,18 @@ import {
   Platform,
   Pressable,
 } from 'react-native';
+
+// expo-speech-recognition is a native module that is absent from the Expo Go
+// binary. A static import evaluates the package at load time and throws there,
+// crashing any screen that mounts this button. Loading it via a guarded require
+// lets the app degrade gracefully (button hidden) in Expo Go while resolving
+// normally in dev/prod builds; tests mock the module so it resolves too.
+let speech: typeof SpeechRecognition | null = null;
+try {
+  speech = require('expo-speech-recognition') as typeof SpeechRecognition;
+} catch {
+  speech = null;
+}
 
 // ---------------------------------------------------------------------------
 // Types
@@ -56,6 +65,8 @@ type VoiceState = 'idle' | 'listening' | 'processing' | 'error';
  */
 export function VoiceSearchButton({ onResult, size = 20 }: VoiceSearchButtonProps) {
   if (Platform.OS === 'web') return null;
+  // Native module unavailable (e.g. Expo Go) — hide rather than crash.
+  if (!speech) return null;
   return <VoiceSearchButtonNative onResult={onResult} size={size} />;
 }
 
@@ -64,6 +75,9 @@ export function VoiceSearchButton({ onResult, size = 20 }: VoiceSearchButtonProp
 // ---------------------------------------------------------------------------
 
 function VoiceSearchButtonNative({ onResult, size }: Required<VoiceSearchButtonProps>) {
+  // Guaranteed present: the parent returns null when `speech` is unavailable.
+  const { ExpoSpeechRecognitionModule, useSpeechRecognitionEvent } = speech!;
+
   const [state, setState] = useState<VoiceState>('idle');
 
   // Pulse animation value for the listening ring.
