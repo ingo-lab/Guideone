@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import {
+  Activity,
   AlertTriangle,
   Bell,
   BookOpen,
@@ -158,6 +159,15 @@ const FEATURE_SECTIONS: NavSection[] = [
         titleKo: '임상 팁',
         subtitleKo: '동료 의사들의 진료 참고 팁 · 9개 분과',
         a11yLabel: '임상 팁 — 동료 의사들의 진료 참고 팁 30개',
+      },
+      {
+        route: '/(tabs)/cards/lab-values',
+        Icon: Activity,
+        iconColor: '#2563EB',
+        iconBgClass: 'bg-bg-secondary dark:bg-bg-d-tertiary',
+        titleKo: '검사 수치 해석',
+        subtitleKo: '정상범위 + 연관 소견 참고 · 30개 검사',
+        a11yLabel: '검사 수치 해석 — 정상범위와 연관 소견 참고',
       },
     ],
   },

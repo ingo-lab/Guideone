@@ -2514,6 +2514,37 @@
         "가정의학R1",
         "내과R1"
       ]
+    },
+    {
+      "id": "LB01",
+      "category": "reference",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "검사 수치 해석 참고 — 정상범위 + 상승/감소 연관 소견 (30개 검사, 10 카테고리)",
+      "steps": [
+        "Cards 탭 → '검사 수치 해석'",
+        "검사명 검색(한/영/약어) 또는 카테고리 필터",
+        "검사 카드 → 확장",
+        "정상범위 + 위험수치 + 상승/감소 연관 소견 확인",
+        "즐겨찾기 등록"
+      ],
+      "acceptance": [
+        "30+ 검사, 10 카테고리 각 3+",
+        "한/영/약어 검색",
+        "F250 위반 없음(연관 표현만)",
+        "즐겨찾기+최근본 persist",
+        "면책 문구(검사실별 변동 안내)"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "본과4",
+        "인턴",
+        "내과R1",
+        "응급R2",
+        "가정의학R1"
+      ]
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",

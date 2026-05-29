@@ -49,6 +49,8 @@ export default function CardsStack() {
       <Stack.Screen name="guideline-changes" />
       {/* MS03 — OSCE/CPX 준비 */}
       <Stack.Screen name="osce" />
+      {/* LB01 — 검사 수치 해석 참고 */}
+      <Stack.Screen name="lab-values" />
     </Stack>
   );
 }
