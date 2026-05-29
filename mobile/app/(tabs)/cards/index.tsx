@@ -7,6 +7,7 @@ import {
   ChevronRight,
   ClipboardCheck,
   Compass,
+  FileEdit,
   FileText,
   FlaskConical,
   GraduationCap,
@@ -496,6 +497,52 @@ export default function CardsTab() {
                 </Text>
                 <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
                   회진 준비 체크리스트 · 12개 분과별 템플릿
+                </Text>
+              </View>
+              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+            </Pressable>
+          </View>
+
+          {/* MS02 — 의무기록 작성 가이드 navigation card */}
+          <View className="px-5 pt-3">
+            <Pressable
+              onPress={() => router.push('/(tabs)/cards/medical-records')}
+              accessibilityRole="button"
+              accessibilityLabel="의무기록 작성 가이드 — SOAP·H&P 템플릿 + 약어"
+              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
+            >
+              <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
+                <FileEdit size={18} color="#10B981" strokeWidth={2} />
+              </View>
+              <View className="flex-1">
+                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
+                  의무기록 작성 가이드
+                </Text>
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
+                  SOAP·H&P 템플릿 + 약어
+                </Text>
+              </View>
+              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+            </Pressable>
+          </View>
+
+          {/* MS01 — 신체 진찰 가이드 navigation card */}
+          <View className="px-5 pt-3">
+            <Pressable
+              onPress={() => router.push('/(tabs)/cards/physical-exam')}
+              accessibilityRole="button"
+              accessibilityLabel="신체 진찰 가이드 — 계통별 진찰 단계 참고"
+              className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
+            >
+              <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
+                <Stethoscope size={18} color="#10B981" strokeWidth={2} />
+              </View>
+              <View className="flex-1">
+                <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
+                  신체 진찰 가이드
+                </Text>
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-0.5">
+                  계통별 진찰 단계 참고
                 </Text>
               </View>
               <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />

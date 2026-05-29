@@ -41,6 +41,10 @@ export default function CardsStack() {
       <Stack.Screen name="fee-codes" />
       {/* DR08 — 교수 라운드 프렙 */}
       <Stack.Screen name="round-prep" />
+      {/* MS02 — 의무기록 작성 가이드 */}
+      <Stack.Screen name="medical-records" />
+      {/* MS01 — 신체 진찰 가이드 */}
+      <Stack.Screen name="physical-exam" />
     </Stack>
   );
 }
