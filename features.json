@@ -2545,6 +2545,38 @@
         "응급R2",
         "가정의학R1"
       ]
+    },
+    {
+      "id": "MT01",
+      "category": "engagement",
+      "phase": "S0",
+      "priority": "P1",
+      "description": "내 관(My Tube) — 자주 지나는 화면 동선을 \"관\"으로 저장, 사용량에 따라 굵어지는 개인화 홈 섹션 + 반복 동선 생성 제안 (Idea-Collider #3)",
+      "steps": [
+        "Cards 탭 진입 → useTubeTrail 이 화면 이동 동선 수집(탭 루트 복귀 시 분절)",
+        "같은 동선 5회+ 반복 → \"내 관\" 섹션에 \"관으로 만들기\" 제안",
+        "제안 수락 → 명명된 관 생성(홈 상단 표시)",
+        "관 탭 → 첫 스텝으로 이동 + 사용량(굵기) 증가",
+        "굵기 tier = 최근 30일 통과 횟수(new/mid/strong)"
+      ],
+      "acceptance": [
+        "동선 분절: 탭 루트 복귀 시 ≥2 스텝 시퀀스만 기록",
+        "반복 ≥5회 동선만 제안(이미 관이면 제외)",
+        "굵기 tier = 최근 30일 사용량(6/16 임계)",
+        "PHI 0 · 본문 0byte(경로 키만) · F250 명사형",
+        "persist(go.my-tubes.v1) · 디바이스 로컬 · 35 unit tests"
+      ],
+      "passing": false,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "본과4",
+        "인턴",
+        "내과R2",
+        "외과R3",
+        "응급펠로우"
+      ],
+      "_persona_log": "docs/persona-verification.md#feature-mt01--내-관-my-tube"
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",
