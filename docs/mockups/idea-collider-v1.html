@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GuideOne · Idea-Collider UI v1 — 사이길 · 미리 굵어진 관 · 내 관</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+/* ── GuideOne design tokens (mirror of tailwind.config.ts / tokens.ts) ── */
+:root{
+  --bg-primary:#FFFFFF; --bg-secondary:#F2F4F6; --bg-tertiary:#E5E8EB; --bg-elevated:#FFFFFF;
+  --bg-d-primary:#0B0F19; --bg-d-secondary:#151B28; --bg-d-tertiary:#1F2735; --bg-d-elevated:#252E3F;
+  --fg-primary:#191F28; --fg-secondary:#4E5968; --fg-tertiary:#8B95A1; --fg-inverse:#FFFFFF;
+  --fg-d-primary:#F4F6FA; --fg-d-secondary:#B8C0CE; --fg-d-tertiary:#7A8497;
+  --brand-50:#E6F4F4; --brand-500:#0F7575; --brand-600:#0B5C5C; --brand-700:#084848;
+  --accent-50:#ECFDF5; --accent-400:#34D399; --accent-500:#10B981; --accent-600:#059669; --accent-700:#047857;
+  --rec-classI:#16A34A; --rec-IIb:#F59E0B; --rec-III:#DC2626; --rec-levelA:#2563EB; --rec-levelB:#7C3AED;
+  --n400:#9CA3AF; --n500:#6B7280; --n600:#4B5563; --n900:#111827;
+  --r-sm:6px; --r-md:10px; --r-lg:14px; --r-xl:18px; --r-2xl:22px; --r-full:9999px;
+  --display:"Plus Jakarta Sans",Pretendard,system-ui,sans-serif;
+  --sans:Pretendard,"Plus Jakarta Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --sh-sm:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.05);
+  --sh-md:0 6px 16px -4px rgba(16,24,40,.10),0 2px 6px -2px rgba(16,24,40,.06);
+  --sh-lg:0 24px 48px -12px rgba(11,92,92,.18),0 8px 16px -8px rgba(16,24,40,.10);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{
+  font-family:var(--sans); color:var(--fg-primary); line-height:1.45;
+  background:
+    radial-gradient(1200px 600px at 12% -8%, var(--brand-50), transparent 60%),
+    radial-gradient(1000px 520px at 95% 4%, var(--accent-50), transparent 55%),
+    var(--bg-secondary);
+  min-height:100vh; padding:clamp(20px,4vw,56px);
+}
+/* faint mycelial texture */
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><g fill='none' stroke='%230F7575' stroke-opacity='0.05' stroke-width='1'><path d='M0 120 C60 60 90 180 240 100'/><path d='M120 0 C160 90 60 150 140 240'/><path d='M0 30 C90 80 150 20 240 70'/></g></svg>");
+}
+.wrap{position:relative; z-index:1; max-width:1280px; margin:0 auto}
+
+/* ── header ── */
+.masthead{margin-bottom:clamp(24px,3vw,44px); max-width:760px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--brand-600);
+  background:var(--bg-elevated);border:1px solid var(--bg-tertiary);padding:7px 12px;border-radius:var(--r-full);box-shadow:var(--sh-sm)}
+.kicker .pulse{width:7px;height:7px;border-radius:50%;background:var(--accent-500);box-shadow:0 0 0 0 rgba(16,185,129,.5);animation:pulse 2.4s var(--ease) infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.45)}70%{box-shadow:0 0 0 10px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+h1{font-family:var(--display);font-weight:800;letter-spacing:-.025em;line-height:1.04;
+  font-size:clamp(2rem,1.1rem+3.4vw,3.4rem);margin:18px 0 12px}
+h1 em{font-style:normal;color:var(--brand-500);position:relative;white-space:nowrap}
+h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.34em;background:var(--accent-400);opacity:.28;border-radius:2px;z-index:-1}
+.dek{font-size:clamp(15px,.6vw+14px,17px);color:var(--fg-secondary);max-width:62ch}
+.dek b{color:var(--fg-primary);font-weight:700}
+
+/* ── gallery ── */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(20px,2.4vw,40px);
+  align-items:start;margin-top:clamp(28px,3vw,48px)}
+.panel{opacity:0;transform:translateY(22px);animation:rise .9s var(--ease) forwards}
+.panel:nth-child(1){animation-delay:.05s}
+.panel:nth-child(2){animation-delay:.18s}
+.panel:nth-child(3){animation-delay:.31s}
+@keyframes rise{to{opacity:1;transform:none}}
+.cap{margin:0 4px 16px}
+.cap .idx{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent-600)}
+.cap h2{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.01em;margin:3px 0 6px}
+.cap p{font-size:13.5px;color:var(--fg-secondary)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.tag{font-size:11px;font-weight:600;color:var(--fg-secondary);background:var(--bg-tertiary);
+  border-radius:var(--r-full);padding:4px 9px;white-space:nowrap}
+.tag.fix{color:var(--brand-700);background:var(--brand-50)}
+
+/* ── phone frame ── */
+.phone{width:100%;max-width:360px;margin:0 auto;aspect-ratio:360/720;border-radius:42px;
+  background:var(--bg-primary);box-shadow:var(--sh-lg);border:1px solid rgba(16,24,40,.06);
+  position:relative;overflow:hidden;display:flex;flex-direction:column}
+.phone.dark{background:var(--bg-d-primary)}
+.notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:108px;height:26px;
+  background:var(--n900);border-radius:var(--r-full);z-index:9}
+.scr{flex:1;display:flex;flex-direction:column;overflow:hidden;padding-top:42px}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:0 22px 6px;
+  font-family:var(--mono);font-size:11px;font-weight:600;color:var(--fg-secondary)}
+.dark .statusbar{color:var(--fg-d-secondary)}
+
+/* shared bits */
+.hdr{padding:6px 18px 10px}
+.eyebrow{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-600)}
+.title{font-family:var(--display);font-weight:800;font-size:23px;letter-spacing:-.02em;margin-top:5px;color:var(--fg-primary)}
+.sub{font-size:12.5px;color:var(--fg-secondary);margin-top:5px}
+.seg{display:flex;gap:4px;background:var(--bg-secondary);padding:4px;border-radius:var(--r-full);margin:12px 18px 0}
+.seg button{flex:1;border:0;background:transparent;font-family:var(--sans);font-weight:700;font-size:12.5px;
+  color:var(--fg-tertiary);padding:8px 0;border-radius:var(--r-full);cursor:pointer;transition:.25s var(--ease)}
+.seg button.on{background:var(--bg-primary);color:var(--brand-600);box-shadow:var(--sh-sm)}
+.disc{margin-top:auto;border-top:1px solid var(--bg-tertiary);padding:9px 18px;
+  font-size:10.5px;color:var(--fg-tertiary);text-align:center;background:rgba(255,255,255,.7);backdrop-filter:blur(6px)}
+.dark .disc{border-color:var(--bg-d-tertiary);background:rgba(11,15,25,.6);color:var(--fg-d-tertiary)}
+
+/* ── screen 1: 사이길 (between-path canvas) ── */
+.canvas{position:relative;flex:1;margin:12px 14px 0;border-radius:var(--r-xl);overflow:hidden;
+  background:linear-gradient(180deg,#FBFDFD,var(--bg-secondary));border:1px solid var(--bg-tertiary)}
+.canvas svg{position:absolute;inset:0;width:100%;height:100%}
+.flow{stroke-dasharray:5 9;animation:flow 1.8s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.seed{position:absolute;display:flex;flex-direction:column;align-items:center;gap:5px;transform:translate(-50%,-50%);z-index:3}
+.seed .dot{width:13px;height:13px;border-radius:50%;background:var(--brand-500);
+  box-shadow:0 0 0 5px rgba(15,117,117,.12),var(--sh-sm)}
+.seed b{font-size:11.5px;font-weight:700;color:var(--fg-primary);background:var(--bg-elevated);
+  padding:4px 9px;border-radius:var(--r-full);box-shadow:var(--sh-sm);white-space:nowrap;font-family:var(--mono)}
+.between{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;width:182px}
+.bcard{background:var(--bg-elevated);border:1px solid var(--bg-tertiary);border-radius:var(--r-lg);
+  padding:10px 11px;box-shadow:var(--sh-md);margin-bottom:8px;animation:pop .6s var(--ease) backwards}
+.bcard:nth-child(2){animation-delay:.5s}.bcard:nth-child(3){animation-delay:.66s}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.bcard .rt{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;
+  letter-spacing:.02em;padding:2px 7px;border-radius:var(--r-sm)}
+.rt.c1{color:var(--rec-classI);background:rgba(22,163,74,.10)}
+.rt.a{color:var(--rec-levelA);background:rgba(37,99,235,.10)}
+.rt.b{color:var(--rec-levelB);background:rgba(124,58,237,.10)}
+.bcard h4{font-size:13px;font-weight:700;margin:7px 0 2px;letter-spacing:-.01em}
+.bcard small{font-size:10.5px;color:var(--fg-tertiary)}
+.hint{margin:11px 18px 4px;font-size:11.5px;color:var(--fg-secondary);display:flex;gap:7px;align-items:flex-start}
+.hint .k{flex:none;font-family:var(--mono);font-weight:700;color:var(--brand-600)}
+
+/* ── screen 2: lock-screen glance ── */
+.lock{flex:1;display:flex;flex-direction:column;padding:8px 18px 0;color:var(--fg-d-primary)}
+.clock{text-align:center;margin:14px 0 22px}
+.clock .t{font-family:var(--display);font-weight:700;font-size:62px;letter-spacing:-.03em;line-height:1}
+.clock .d{font-size:13px;color:var(--fg-d-secondary);margin-top:6px;font-weight:600}
+.widget{background:linear-gradient(160deg,var(--bg-d-elevated),var(--bg-d-secondary));
+  border:1px solid rgba(255,255,255,.07);border-radius:var(--r-2xl);padding:15px 15px 13px;box-shadow:var(--sh-lg)}
+.wtop{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.wlogo{width:30px;height:30px;border-radius:9px;background:linear-gradient(150deg,var(--brand-500),var(--accent-600));
+  display:grid;place-items:center;color:#fff;font-family:var(--display);font-weight:800;font-size:15px}
+.wtop .wt{font-weight:700;font-size:13px;color:var(--fg-d-primary)}
+.wtop .wp{font-family:var(--mono);font-size:10px;color:var(--accent-400);margin-top:1px;font-weight:600}
+.wtop .live{margin-left:auto;font-size:9.5px;font-weight:700;color:var(--bg-d-primary);background:var(--accent-400);
+  padding:3px 7px;border-radius:var(--r-full)}
+.kv{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid rgba(255,255,255,.06)}
+.kv span{font-size:12px;color:var(--fg-d-secondary)}
+.kv b{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--fg-d-primary)}
+.kv b u{text-decoration:none;color:var(--accent-400)}
+.wfoot{display:flex;gap:8px;margin-top:12px}
+.wbtn{flex:1;text-align:center;font-size:11.5px;font-weight:700;padding:9px 0;border-radius:var(--r-md);cursor:pointer;border:0;font-family:var(--sans)}
+.wbtn.go{background:var(--accent-500);color:#04261b}
+.wbtn.no{background:rgba(255,255,255,.07);color:var(--fg-d-secondary)}
+.thickbar{margin:16px 2px 0}
+.thickbar .lab{display:flex;justify-content:space-between;font-size:10.5px;color:var(--fg-d-tertiary);margin-bottom:6px;font-family:var(--mono)}
+.tube-h{height:9px;border-radius:var(--r-full);background:rgba(255,255,255,.07);overflow:hidden}
+.tube-h i{display:block;height:100%;width:74%;border-radius:var(--r-full);
+  background:linear-gradient(90deg,var(--brand-500),var(--accent-400));transition:width .5s var(--ease)}
+.lockcap{margin-top:auto;padding:12px 0 14px;text-align:center;font-size:10.5px;color:var(--fg-d-tertiary)}
+
+/* ── screen 3: my tubes ── */
+.tubes{flex:1;overflow:hidden;padding:10px 16px 0;display:flex;flex-direction:column;gap:11px}
+.tube{position:relative;border-radius:var(--r-lg);border:1px solid var(--bg-tertiary);background:var(--bg-elevated);
+  padding:13px 14px;box-shadow:var(--sh-sm);overflow:hidden}
+.tube .vein{position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--accent-500);opacity:.9}
+.tube.t-strong .vein{width:11px;background:linear-gradient(180deg,var(--brand-500),var(--accent-500))}
+.tube.t-mid .vein{width:7px}
+.tube.t-new .vein{width:4px;background:var(--rec-levelB)}
+.tube .row1{display:flex;align-items:center;gap:8px;margin-left:8px}
+.tube .row1 h3{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:-.01em}
+.tube .usage{margin-left:auto;font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--fg-tertiary)}
+.tube .usage.hi{color:var(--accent-600)}
+.badge-new{font-size:9.5px;font-weight:800;color:var(--rec-levelB);background:rgba(124,58,237,.10);padding:2px 6px;border-radius:var(--r-sm)}
+.path{display:flex;align-items:center;gap:6px;margin:9px 0 0 8px;flex-wrap:wrap}
+.step{font-size:11px;font-weight:600;color:var(--fg-secondary);background:var(--bg-secondary);padding:4px 8px;border-radius:var(--r-full)}
+.arr{color:var(--fg-tertiary);font-size:11px}
+.sheet{margin:2px 16px 0;border-radius:var(--r-lg);padding:13px 14px;
+  background:linear-gradient(150deg,var(--brand-50),var(--accent-50));border:1px solid var(--brand-50);box-shadow:var(--sh-sm)}
+.sheet .sh-h{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--brand-700)}
+.sheet .sh-h .n{font-family:var(--mono);background:var(--brand-500);color:#fff;border-radius:var(--r-full);padding:2px 8px;font-size:10.5px}
+.sheet .sh-p{display:flex;align-items:center;gap:6px;margin:9px 0;flex-wrap:wrap}
+.sheet .mk{align-self:flex-start;border:0;font-family:var(--sans);font-weight:700;font-size:12px;color:#fff;
+  background:var(--brand-600);padding:8px 14px;border-radius:var(--r-full);cursor:pointer;box-shadow:var(--sh-sm);transition:.2s var(--ease)}
+.sheet .mk:active{transform:scale(.97)}
+
+/* ── legend / footer ── */
+.legend{margin-top:clamp(30px,3vw,52px);display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;
+  padding:18px 22px;background:var(--bg-elevated);border:1px solid var(--bg-tertiary);border-radius:var(--r-xl);box-shadow:var(--sh-sm)}
+.legend .li{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--fg-secondary)}
+.legend .sw{width:26px;height:9px;border-radius:var(--r-full)}
+.legend b{color:var(--fg-primary)}
+.foot{margin-top:20px;font-size:12px;color:var(--fg-tertiary);max-width:70ch}
+.foot code{font-family:var(--mono);font-size:11px;background:var(--bg-tertiary);padding:2px 6px;border-radius:5px;color:var(--fg-secondary)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <span class="kicker"><span class="pulse"></span>Idea-Collider · GuideOne × 점균 길찾기 · v1</span>
+    <h1>검색을 <em>관(管)</em>으로 바꾸면<br>UI가 살아 움직인다</h1>
+    <p class="dek">아이디에이션에서 나온 3개 컨셉을 GuideOne 실제 디자인 토큰으로 그렸습니다.
+      공통 시각 언어는 <b>관(tube)</b> — 쓸수록 굵어지고, 아는 것 사이를 잇고, 오기 전에 미리 뻗는다.
+      모든 화면은 <b>본문 0byte·행위동사 0·PHI 0</b> 제약 안에서 동작합니다.</p>
+  </header>
+
+  <div class="gallery">
+
+    <!-- ════ 1. 사이길 ════ -->
+    <section class="panel">
+      <div class="cap">
+        <div class="idx">아이디어 #1</div>
+        <h2>사이길 — Between-Path</h2>
+        <p>아는 것 2개 이상을 놓으면, 그 <b>사이</b>에 놓인 자료가 떠오른다. 이름을 몰라도 도달.</p>
+        <div class="tags"><span class="tag fix">마찰 해결: 이름 모르면 검색 불가</span><span class="tag">삼각측량 내비</span></div>
+      </div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="scr">
+          <div class="statusbar"><span>9:41</span><span>네트워크 · 캐시</span></div>
+          <div class="hdr">
+            <div class="eyebrow">ClinRef · 임상 레퍼런스</div>
+            <div class="title">무엇 사이를 볼까요</div>
+          </div>
+          <div class="seg"><button>검색</button><button class="on">사이길</button></div>
+          <div class="canvas">
+            <svg viewBox="0 0 320 360" preserveAspectRatio="none">
+              <g fill="none" stroke="#0F7575" stroke-opacity=".22" stroke-linecap="round">
+                <path class="flow" d="M58 70 C120 120 150 150 160 178" stroke-width="3"/>
+                <path class="flow" d="M262 96 C200 130 175 150 160 178" stroke-width="4"/>
+                <path class="flow" d="M70 300 C120 250 150 210 160 196" stroke-width="3.4"/>
+              </g>
+            </svg>
+            <div class="seed" style="left:18%;top:19%"><span class="dot"></span><b>와파린</b></div>
+            <div class="seed" style="left:82%;top:27%"><span class="dot"></span><b>INR 4.5</b></div>
+            <div class="seed" style="left:22%;top:83%"><span class="dot"></span><b>발치 예정</b></div>
+            <div class="between">
+              <div class="bcard"><span class="rt a">근거 A</span><h4>치과 시술 전 항응고 참고</h4><small>학회 가이드라인 · 딥링크</small></div>
+              <div class="bcard"><span class="rt c1">분류 점수</span><h4>출혈 위험 분류 참고표</h4><small>HAS-BLED · 점수만 표시</small></div>
+              <div class="bcard"><span class="rt b">근거 B</span><h4>와파린 중단 일정 참고</h4><small>반감기 기반 참고 정보</small></div>
+            </div>
+          </div>
+          <div class="hint"><span class="k">사이길</span><span>세 점을 잇는 길 위에서 떠오른 3개 — 검색어를 한 번도 안 적었습니다.</span></div>
+          <div class="disc">교육·참고용 · 진료 판단은 의료진의 책임입니다</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ 2. 미리 굵어진 관 ════ -->
+    <section class="panel">
+      <div class="cap">
+        <div class="idx">아이디어 #2</div>
+        <h2>미리 굵어진 관 — Anticipatory Tube</h2>
+        <p>시간·연차 <b>리듬</b>만으로 다음 한 장을 예측해 <b>앱 열기 전</b> 잠금화면에 미리 조립.</p>
+        <div class="tags"><span class="tag fix">마찰 해결: 폰 꺼내면 unprofessional</span><span class="tag">PHI 0 · 오프라인</span></div>
+      </div>
+      <div class="phone dark">
+        <div class="notch"></div>
+        <div class="scr">
+          <div class="statusbar" style="color:var(--fg-d-secondary)"><span>월 · 5월 30일</span><span>📶 🔋</span></div>
+          <div class="lock">
+            <div class="clock"><div class="t">06:40</div><div class="d">곧 당직 인계 · 예측 신뢰 73%</div></div>
+            <div class="widget">
+              <div class="wtop">
+                <div class="wlogo">G</div>
+                <div><div class="wt">오늘 당직 인계</div><div class="wp">RHYTHM · 평일 06:40</div></div>
+                <div class="live">예측 한 장</div>
+              </div>
+              <div class="kv"><span>SBAR 인계 체크</span><b>4 / 5</b></div>
+              <div class="kv"><span>핵심 약물 · 야간</span><b><u>3</u> 참고</b></div>
+              <div class="kv"><span>시니어 연락 기준</span><b>참고표</b></div>
+              <div class="wfoot">
+                <button class="wbtn go">2초 글랜스</button>
+                <button class="wbtn no" id="thinBtn">아니야</button>
+              </div>
+            </div>
+            <div class="thickbar">
+              <div class="lab"><span>이 관의 굵기 (최근 30일)</span><span id="thinPct">21회</span></div>
+              <div class="tube-h"><i id="tubeFill"></i></div>
+            </div>
+            <div class="lockcap">잠금 해제 없이 · 본문은 딥링크 · 빗나가면 ‘아니야’로 관이 가늘어짐</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ 3. 내 관 ════ -->
+    <section class="panel">
+      <div class="cap">
+        <div class="idx">아이디어 #3</div>
+        <h2>내 관 — My Tube</h2>
+        <p>자주 거치는 동선을 유저가 <b>명명</b>하면, <b>쓸수록 굵어지는</b> 길이 홈에 남는다.</p>
+        <div class="tags"><span class="tag fix">마찰 해결: retention·지속감</span><span class="tag">가산식 · 아무것도 안 숨김</span></div>
+      </div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="scr">
+          <div class="statusbar"><span>9:41</span><span>내과 · R2</span></div>
+          <div class="hdr">
+            <div class="eyebrow">홈 · 내가 빚은 길</div>
+            <div class="title">내 관</div>
+            <div class="sub">굵기 = 최근 30일 사용량 · 전체 메뉴는 그대로</div>
+          </div>
+          <div class="tubes" id="tubeList">
+            <div class="tube t-strong"><span class="vein"></span>
+              <div class="row1"><h3>감염 회진</h3><span class="usage hi">24회 / 30일</span></div>
+              <div class="path"><span class="step">항생제 참고</span><span class="arr">→</span><span class="step">용량 계산</span><span class="arr">→</span><span class="step">신기능 보정</span></div>
+            </div>
+            <div class="tube t-mid"><span class="vein"></span>
+              <div class="row1"><h3>당직 셋업</h3><span class="usage">11회 / 30일</span></div>
+              <div class="path"><span class="step">야간 약물</span><span class="arr">→</span><span class="step">SBAR 인계</span><span class="arr">→</span><span class="step">연락 기준</span></div>
+            </div>
+            <div class="tube t-new"><span class="vein"></span>
+              <div class="row1"><h3>저널클럽</h3><span class="badge-new">NEW</span><span class="usage">3회 / 30일</span></div>
+              <div class="path"><span class="step">비평 체크</span><span class="arr">→</span><span class="step">이번 주 논문</span></div>
+            </div>
+          </div>
+          <div class="sheet">
+            <div class="sh-h"><span class="n">8회</span><span>최근 이 동선을 지났어요 — ‘관’으로 만들까요?</span></div>
+            <div class="sh-p"><span class="step">수가코드</span><span class="arr">→</span><span class="step">청구 참고</span><span class="arr">→</span><span class="step">의무기록</span></div>
+            <button class="mk" id="makeTube">관으로 만들기</button>
+          </div>
+          <div class="disc">교육·참고용 · 진료 판단은 의료진의 책임입니다</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="legend">
+    <div class="li"><span class="sw" style="background:linear-gradient(90deg,var(--brand-500),var(--accent-500));height:11px"></span><b>굵은 관</b> 검증된 일상 동선</div>
+    <div class="li"><span class="sw" style="background:var(--accent-500);height:7px"></span>중간 — 자리잡는 중</div>
+    <div class="li"><span class="sw" style="background:var(--rec-levelB);height:4px"></span>새 관 — 탐험 가장자리</div>
+    <div class="li"><span class="sw flow" style="background:repeating-linear-gradient(90deg,var(--brand-500) 0 5px,transparent 5px 12px)"></span>흐르는 사이길</div>
+  </div>
+
+  <p class="foot">전부 GuideOne 실제 토큰만 사용 — <code>--brand-500 #0F7575</code> <code>--accent-500 #10B981</code>
+    <code>--rec-levelA #2563EB</code> <code>--fg-tertiary #8B95A1</code> + 방금 추가한 <code>--n500 #6B7280</code>.
+    폰트는 앱 스택(Plus Jakarta Sans · Pretendard · IBM Plex Mono). “관 굵기 = <code>stroke-width</code>” 매핑은
+    RN에서 토큰 한 줄로 구현 가능 — 목업이 곧 구현 명세.</p>
+
+</div>
+
+<script>
+  // #2 — '아니야'로 관 가늘어짐 (feedback loop 시연)
+  (function(){
+    var pct=74, cnt=21, fill=document.getElementById('tubeFill'),
+        lab=document.getElementById('thinPct'), btn=document.getElementById('thinBtn');
+    if(fill) fill.style.width=pct+'%';
+    if(btn) btn.addEventListener('click',function(){
+      pct=Math.max(12,pct-14); cnt=Math.max(0,cnt-3);
+      fill.style.width=pct+'%'; lab.textContent=cnt+'회';
+      btn.textContent= pct<=20 ? '관이 흡수됨' : '아니야';
+    });
+  })();
+
+  // #3 — 제안 시트 → 새 관 생성 (가산식, 아무것도 안 숨김)
+  (function(){
+    var mk=document.getElementById('makeTube'), list=document.getElementById('tubeList');
+    if(!mk) return;
+    mk.addEventListener('click',function(){
+      var t=document.createElement('div');
+      t.className='tube t-new'; t.style.animation='pop .5s var(--ease)';
+      t.innerHTML='<span class="vein"></span><div class="row1"><h3>청구 정리</h3>'+
+        '<span class="badge-new">NEW</span><span class="usage">8회 / 30일</span></div>'+
+        '<div class="path"><span class="step">수가코드</span><span class="arr">→</span>'+
+        '<span class="step">청구 참고</span><span class="arr">→</span><span class="step">의무기록</span></div>';
+      list.appendChild(t);
+      mk.textContent='관 생성됨 · 쓸수록 굵어져요'; mk.disabled=true; mk.style.opacity=.6;
+    });
+  })();
+</script>
+</body>
+</html>

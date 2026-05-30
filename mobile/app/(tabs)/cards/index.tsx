@@ -38,6 +38,7 @@ import { t } from '@/i18n/strings';
 import { fetchCards, type CardDto, type GuidelineDto } from '@/lib/api';
 import { useGuidelineAlertsStore } from '@/stores/guidelineAlerts';
 import { useSettingsStore } from '@/stores/settings';
+import { ICON_COLORS } from '@/theme/iconColors';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 import { SubTabBar, type SubTab } from '@/ui/molecules/SubTabBar';
 
@@ -83,7 +84,7 @@ const FEATURE_SECTIONS: NavSection[] = [
       {
         route: '/(tabs)/cards/night-mode',
         Icon: Moon,
-        iconColor: '#fff',
+        iconColor: ICON_COLORS.inverse,
         iconBgClass: 'bg-violet-600',
         titleKo: '당직 모드',
         subtitleKo: '응급 약물 · 핵심 프로토콜 · 시니어 연락 기준',
@@ -93,7 +94,7 @@ const FEATURE_SECTIONS: NavSection[] = [
       {
         route: '/(tabs)/cards/antibiotics',
         Icon: Shield,
-        iconColor: '#059669',
+        iconColor: ICON_COLORS.accentStrong,
         iconBgClass: 'bg-bg-secondary dark:bg-bg-d-tertiary',
         titleKo: '경험적 항생제 참고',
         subtitleKo: '20개 감염 부위 · 7개 카테고리 · 항생제 스펙트럼',
@@ -102,7 +103,7 @@ const FEATURE_SECTIONS: NavSection[] = [
       {
         route: '/(tabs)/cards/handoff',
         Icon: ClipboardCheck,
-        iconColor: '#7C3AED',
+        iconColor: ICON_COLORS.recLevelB,
         iconBgClass: 'bg-bg-secondary dark:bg-bg-d-tertiary',
         titleKo: '인수인계 체크리스트',
         subtitleKo: 'SBAR · I-PASS · 외과 수술 후 — 3개 템플릿',
@@ -117,7 +118,7 @@ const FEATURE_SECTIONS: NavSection[] = [
       {
         route: '/(tabs)/cards/papers',
         Icon: Newspaper,
-        iconColor: '#10B981',
+        iconColor: ICON_COLORS.accent,
         iconBgClass: 'bg-accent-50',
         titleKo: '이번 주 논문',
         subtitleKo: '내 분과 최신 PubMed 문헌 자동 수집',
@@ -126,7 +127,7 @@ const FEATURE_SECTIONS: NavSection[] = [
       {
         route: '/(tabs)/cards/guideline-alerts',
         Icon: Bell,
-        iconColor: '#059669',
+        iconColor: ICON_COLORS.accentStrong,
         iconBgClass: 'bg-accent-50',
         titleKo: '가이드라인 알림',
         subtitleKo: '내 분과 최신 가이드라인 변경 사항',
@@ -136,7 +137,7 @@ const FEATURE_SECTIONS: NavSection[] = [
       {
         route: '/(tabs)/cards/guideline-changes',
         Icon: GitCompare,
-        iconColor: '#059669',
+        iconColor: ICON_COLORS.accentStrong,
         iconBgClass: 'bg-accent-50',
         titleKo: '가이드라인 변경 비교',
         subtitleKo: '버전 간 핵심 변경사항',
@@ -145,7 +146,7 @@ const FEATURE_SECTIONS: NavSection[] = [
       {
         route: '/(tabs)/cards/drug-interactions',
         Icon: FlaskConical,
-        iconColor: '#10B981',
+        iconColor: ICON_COLORS.accent,
         iconBgClass: 'bg-accent-50',
         titleKo: '약물 상호작용',
         subtitleKo: '다제약물 상호작용 참고 · 45개 주요 조합',
@@ -154,7 +155,7 @@ const FEATURE_SECTIONS: NavSection[] = [
       {
         route: '/(tabs)/cards/tips',
         Icon: Lightbulb,
-        iconColor: '#16A34A',
+        iconColor: ICON_COLORS.recClassI,
         iconBgClass: 'bg-accent-50',
         titleKo: '임상 팁',
         subtitleKo: '동료 의사들의 진료 참고 팁 · 9개 분과',
@@ -163,7 +164,7 @@ const FEATURE_SECTIONS: NavSection[] = [
       {
         route: '/(tabs)/cards/lab-values',
         Icon: Activity,
-        iconColor: '#2563EB',
+        iconColor: ICON_COLORS.recLevelA,
         iconBgClass: 'bg-bg-secondary dark:bg-bg-d-tertiary',
         titleKo: '검사 수치 해석',
         subtitleKo: '정상범위 + 연관 소견 참고 · 30개 검사',
@@ -178,7 +179,7 @@ const FEATURE_SECTIONS: NavSection[] = [
       {
         route: '/(tabs)/cards/physical-exam',
         Icon: Stethoscope,
-        iconColor: '#10B981',
+        iconColor: ICON_COLORS.accent,
         iconBgClass: 'bg-accent-50',
         titleKo: '신체 진찰 가이드',
         subtitleKo: '계통별 진찰 단계 참고',
@@ -187,7 +188,7 @@ const FEATURE_SECTIONS: NavSection[] = [
       {
         route: '/(tabs)/cards/osce',
         Icon: ClipboardList,
-        iconColor: '#10B981',
+        iconColor: ICON_COLORS.accent,
         iconBgClass: 'bg-accent-50',
         titleKo: 'OSCE/CPX 준비',
         subtitleKo: '임상 술기 스테이션 체크리스트',
@@ -196,7 +197,7 @@ const FEATURE_SECTIONS: NavSection[] = [
       {
         route: '/(tabs)/cards/medical-records',
         Icon: FileEdit,
-        iconColor: '#10B981',
+        iconColor: ICON_COLORS.accent,
         iconBgClass: 'bg-accent-50',
         titleKo: '의무기록 작성 가이드',
         subtitleKo: 'SOAP·H&P 템플릿 + 약어',
@@ -205,7 +206,7 @@ const FEATURE_SECTIONS: NavSection[] = [
       {
         route: '/(tabs)/cards/journal-club',
         Icon: BookOpen,
-        iconColor: '#2563EB',
+        iconColor: ICON_COLORS.recLevelA,
         iconBgClass: 'bg-bg-secondary dark:bg-bg-d-tertiary',
         titleKo: '저널클럽',
         subtitleKo: 'RCT · 관찰 · 메타분석 · 증례 논문 비평 가이드',
@@ -214,7 +215,7 @@ const FEATURE_SECTIONS: NavSection[] = [
       {
         route: '/(tabs)/cards/case-presentation',
         Icon: FileText,
-        iconColor: '#0F7575',
+        iconColor: ICON_COLORS.brand,
         iconBgClass: 'bg-bg-secondary dark:bg-bg-d-tertiary',
         titleKo: '케이스 발표',
         subtitleKo: '의국회의 발표 준비 · 4개 발표 유형',
@@ -229,7 +230,7 @@ const FEATURE_SECTIONS: NavSection[] = [
       {
         route: '/(tabs)/cards/rotation-start',
         Icon: Compass,
-        iconColor: '#10B981',
+        iconColor: ICON_COLORS.accent,
         iconBgClass: 'bg-accent-50',
         titleKo: '로테이션 퀵스타트',
         subtitleKo: '새 과 첫날 생존 가이드 · 9개 분과',
@@ -238,7 +239,7 @@ const FEATURE_SECTIONS: NavSection[] = [
       {
         route: '/(tabs)/cards/round-prep',
         Icon: GraduationCap,
-        iconColor: '#10B981',
+        iconColor: ICON_COLORS.accent,
         iconBgClass: 'bg-accent-50',
         titleKo: '교수 라운드 프렙',
         subtitleKo: '회진 준비 체크리스트 · 12개 분과별 템플릿',
@@ -247,7 +248,7 @@ const FEATURE_SECTIONS: NavSection[] = [
       {
         route: '/(tabs)/cards/fee-codes',
         Icon: Receipt,
-        iconColor: '#10B981',
+        iconColor: ICON_COLORS.accent,
         iconBgClass: 'bg-accent-50',
         titleKo: '수가코드 검색',
         subtitleKo: 'HIRA 수가 코드 빠른 검색 · 50개 항목',
@@ -256,7 +257,7 @@ const FEATURE_SECTIONS: NavSection[] = [
       {
         route: '/(tabs)/cards/patient-explain',
         Icon: Users,
-        iconColor: '#10B981',
+        iconColor: ICON_COLORS.accent,
         iconBgClass: 'bg-accent-50',
         titleKo: '환자 설명 카드',
         subtitleKo: '쉬운 한국어로 설명하기 · 질환·시술·약물·생활',
@@ -351,7 +352,7 @@ export default function CardsTab() {
         }`}
       >
         <View className="w-9 h-9 rounded-full bg-bg-secondary dark:bg-bg-d-tertiary items-center justify-center mr-3 mt-0.5">
-          <Icon size={16} color="#4E5968" strokeWidth={2} />
+          <Icon size={16} color={ICON_COLORS.secondary} strokeWidth={2} />
         </View>
         <View className="flex-1 mr-2">
           <View className="flex-row items-center gap-2 mb-1 flex-wrap">
@@ -382,7 +383,7 @@ export default function CardsTab() {
             </Text>
           ) : null}
         </View>
-        <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+        <ChevronRight size={16} color={ICON_COLORS.muted} strokeWidth={2.2} />
       </Pressable>
     );
   }
@@ -414,7 +415,7 @@ export default function CardsTab() {
               {item.subtitleKo}
             </Text>
           </View>
-          <ChevronRight size={16} color="#6B7280" strokeWidth={2.2} />
+          <ChevronRight size={16} color={ICON_COLORS.onDarkMuted} strokeWidth={2.2} />
         </Pressable>
       );
     }
@@ -448,7 +449,7 @@ export default function CardsTab() {
             </Text>
           </View>
         ) : null}
-        <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+        <ChevronRight size={16} color={ICON_COLORS.muted} strokeWidth={2.2} />
       </Pressable>
     );
   }
@@ -503,7 +504,7 @@ export default function CardsTab() {
           {/* Loading */}
           {cardsQ.isLoading ? (
             <View className="items-center pt-12">
-              <ActivityIndicator color="#10B981" />
+              <ActivityIndicator color={ICON_COLORS.accent} />
               <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-3">{t(lang, 'cards.loading')}</Text>
             </View>
           ) : null}
@@ -543,7 +544,7 @@ export default function CardsTab() {
                 return (
                   <View key={gid} className="mt-5 px-5">
                     <View className="flex-row items-center mb-3">
-                      <Stethoscope size={14} color="#8B95A1" strokeWidth={2.2} />
+                      <Stethoscope size={14} color={ICON_COLORS.muted} strokeWidth={2.2} />
                       <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5" numberOfLines={1}>
                         {g.society.name_ko} · {g.version}
                       </Text>
