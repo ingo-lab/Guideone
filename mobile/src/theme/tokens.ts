@@ -69,6 +69,23 @@ export const semantic = {
   info: '#3B82F6',
 } as const;
 
+// Tailwind's default `gray-*` scale, inherited via the config's `extend`.
+// Used on intentionally neutral surfaces (e.g. the 당직 모드 dark card) whose
+// className styling — bg-gray-900 / text-gray-400 — sits outside the Toss-aligned
+// brand/accent/fg palette. Mirrored here so JS color props don't fall back to raw hex.
+export const neutral = {
+  50: '#F9FAFB',
+  100: '#F3F4F6',
+  200: '#E5E7EB',
+  300: '#D1D5DB',
+  400: '#9CA3AF',
+  500: '#6B7280',
+  600: '#4B5563',
+  700: '#374151',
+  800: '#1F2937',
+  900: '#111827',
+} as const;
+
 export const rec = {
   classI: '#16A34A',
   classIIa: '#84CC16',
@@ -79,6 +96,6 @@ export const rec = {
   levelC: '#A78BFA',
 } as const;
 
-export const tokens = { brand, accent, fg, bg, semantic, rec } as const;
+export const tokens = { brand, accent, fg, bg, semantic, rec, neutral } as const;
 
 export type ColorToken = typeof tokens;

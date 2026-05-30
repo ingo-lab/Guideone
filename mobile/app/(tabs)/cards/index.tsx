@@ -35,6 +35,7 @@ import { t } from '@/i18n/strings';
 import { fetchCards, type CardDto, type GuidelineDto } from '@/lib/api';
 import { useGuidelineAlertsStore } from '@/stores/guidelineAlerts';
 import { useSettingsStore } from '@/stores/settings';
+import { ICON_COLORS } from '@/theme/iconColors';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 import { SubTabBar, type SubTab } from '@/ui/molecules/SubTabBar';
 
@@ -137,7 +138,7 @@ export default function CardsTab() {
         }`}
       >
         <View className="w-9 h-9 rounded-full bg-bg-secondary dark:bg-bg-d-tertiary items-center justify-center mr-3 mt-0.5">
-          <Icon size={16} color="#4E5968" strokeWidth={2} />
+          <Icon size={16} color={ICON_COLORS.secondary} strokeWidth={2} />
         </View>
         <View className="flex-1 mr-2">
           <View className="flex-row items-center gap-2 mb-1 flex-wrap">
@@ -168,7 +169,7 @@ export default function CardsTab() {
             </Text>
           ) : null}
         </View>
-        <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+        <ChevronRight size={16} color={ICON_COLORS.muted} strokeWidth={2.2} />
       </Pressable>
     );
   }
@@ -203,7 +204,7 @@ export default function CardsTab() {
               className="bg-gray-900 rounded-2xl px-4 py-4 flex-row items-center active:opacity-90"
             >
               <View className="w-10 h-10 rounded-full bg-violet-600 items-center justify-center mr-3">
-                <Moon size={18} color="#fff" strokeWidth={2} />
+                <Moon size={18} color={ICON_COLORS.inverse} strokeWidth={2} />
               </View>
               <View className="flex-1">
                 <Text className="text-white text-sm font-extrabold leading-5">
@@ -213,7 +214,7 @@ export default function CardsTab() {
                   응급 약물 · 핵심 프로토콜 · 시니어 연락 기준
                 </Text>
               </View>
-              <ChevronRight size={16} color="#6B7280" strokeWidth={2.2} />
+              <ChevronRight size={16} color={ICON_COLORS.onDarkMuted} strokeWidth={2.2} />
             </Pressable>
           </View>
 
@@ -226,7 +227,7 @@ export default function CardsTab() {
               className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
             >
               <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
-                <Compass size={18} color="#10B981" strokeWidth={2} />
+                <Compass size={18} color={ICON_COLORS.accent} strokeWidth={2} />
               </View>
               <View className="flex-1">
                 <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
@@ -236,7 +237,7 @@ export default function CardsTab() {
                   새 과 첫날 생존 가이드 · 9개 분과
                 </Text>
               </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+              <ChevronRight size={16} color={ICON_COLORS.muted} strokeWidth={2.2} />
             </Pressable>
           </View>
 
@@ -249,7 +250,7 @@ export default function CardsTab() {
               className="bg-accent-50 dark:bg-accent-900/20 rounded-2xl px-4 py-4 flex-row items-center active:opacity-80"
             >
               <View className="w-10 h-10 rounded-full bg-accent-500 items-center justify-center mr-3">
-                <Newspaper size={18} color="#fff" strokeWidth={2} />
+                <Newspaper size={18} color={ICON_COLORS.inverse} strokeWidth={2} />
               </View>
               <View className="flex-1">
                 <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
@@ -259,7 +260,7 @@ export default function CardsTab() {
                   내 분과 최신 PubMed 문헌 자동 수집
                 </Text>
               </View>
-              <ChevronRight size={16} color="#10B981" strokeWidth={2.2} />
+              <ChevronRight size={16} color={ICON_COLORS.accent} strokeWidth={2.2} />
             </Pressable>
           </View>
 
@@ -272,7 +273,7 @@ export default function CardsTab() {
               className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
             >
               <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
-                <Bell size={18} color="#059669" strokeWidth={2} />
+                <Bell size={18} color={ICON_COLORS.accentStrong} strokeWidth={2} />
               </View>
               <View className="flex-1">
                 <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
@@ -292,7 +293,7 @@ export default function CardsTab() {
                   </Text>
                 </View>
               ) : null}
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+              <ChevronRight size={16} color={ICON_COLORS.muted} strokeWidth={2.2} />
             </Pressable>
           </View>
 
@@ -305,7 +306,7 @@ export default function CardsTab() {
               className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
             >
               <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
-                <Lightbulb size={18} color="#16A34A" strokeWidth={2} />
+                <Lightbulb size={18} color={ICON_COLORS.recClassI} strokeWidth={2} />
               </View>
               <View className="flex-1">
                 <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
@@ -315,7 +316,7 @@ export default function CardsTab() {
                   동료 의사들의 진료 참고 팁 · 9개 분과
                 </Text>
               </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+              <ChevronRight size={16} color={ICON_COLORS.muted} strokeWidth={2.2} />
             </Pressable>
           </View>
 
@@ -328,7 +329,7 @@ export default function CardsTab() {
               className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
             >
               <View className="w-10 h-10 rounded-full bg-bg-secondary dark:bg-bg-d-tertiary items-center justify-center mr-3">
-                <BookOpen size={18} color="#2563EB" strokeWidth={2} />
+                <BookOpen size={18} color={ICON_COLORS.recLevelA} strokeWidth={2} />
               </View>
               <View className="flex-1">
                 <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
@@ -338,7 +339,7 @@ export default function CardsTab() {
                   RCT · 관찰 · 메타분석 · 증례 논문 비평 가이드
                 </Text>
               </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+              <ChevronRight size={16} color={ICON_COLORS.muted} strokeWidth={2.2} />
             </Pressable>
           </View>
 
@@ -351,7 +352,7 @@ export default function CardsTab() {
               className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
             >
               <View className="w-10 h-10 rounded-full bg-bg-secondary dark:bg-bg-d-tertiary items-center justify-center mr-3">
-                <FileText size={18} color="#0F7575" strokeWidth={2} />
+                <FileText size={18} color={ICON_COLORS.brand} strokeWidth={2} />
               </View>
               <View className="flex-1">
                 <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
@@ -361,7 +362,7 @@ export default function CardsTab() {
                   의국회의 발표 준비 · 4개 발표 유형
                 </Text>
               </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+              <ChevronRight size={16} color={ICON_COLORS.muted} strokeWidth={2.2} />
             </Pressable>
           </View>
 
@@ -374,7 +375,7 @@ export default function CardsTab() {
               className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
             >
               <View className="w-10 h-10 rounded-full bg-bg-secondary dark:bg-bg-d-tertiary items-center justify-center mr-3">
-                <Shield size={18} color="#059669" strokeWidth={2} />
+                <Shield size={18} color={ICON_COLORS.accentStrong} strokeWidth={2} />
               </View>
               <View className="flex-1">
                 <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
@@ -384,7 +385,7 @@ export default function CardsTab() {
                   20개 감염 부위 · 7개 카테고리 · 항생제 스펙트럼
                 </Text>
               </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+              <ChevronRight size={16} color={ICON_COLORS.muted} strokeWidth={2.2} />
             </Pressable>
           </View>
 
@@ -397,7 +398,7 @@ export default function CardsTab() {
               className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
             >
               <View className="w-10 h-10 rounded-full bg-bg-secondary dark:bg-bg-d-tertiary items-center justify-center mr-3">
-                <ClipboardCheck size={18} color="#7C3AED" strokeWidth={2} />
+                <ClipboardCheck size={18} color={ICON_COLORS.recLevelB} strokeWidth={2} />
               </View>
               <View className="flex-1">
                 <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
@@ -407,7 +408,7 @@ export default function CardsTab() {
                   SBAR · I-PASS · 외과 수술 후 — 3개 템플릿
                 </Text>
               </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+              <ChevronRight size={16} color={ICON_COLORS.muted} strokeWidth={2.2} />
             </Pressable>
           </View>
 
@@ -420,7 +421,7 @@ export default function CardsTab() {
               className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
             >
               <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
-                <Users size={18} color="#10B981" strokeWidth={2} />
+                <Users size={18} color={ICON_COLORS.accent} strokeWidth={2} />
               </View>
               <View className="flex-1">
                 <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
@@ -430,7 +431,7 @@ export default function CardsTab() {
                   쉬운 한국어로 설명하기 · 질환·시술·약물·생활
                 </Text>
               </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+              <ChevronRight size={16} color={ICON_COLORS.muted} strokeWidth={2.2} />
             </Pressable>
           </View>
 
@@ -443,7 +444,7 @@ export default function CardsTab() {
               className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
             >
               <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
-                <FlaskConical size={18} color="#10B981" strokeWidth={2} />
+                <FlaskConical size={18} color={ICON_COLORS.accent} strokeWidth={2} />
               </View>
               <View className="flex-1">
                 <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
@@ -453,7 +454,7 @@ export default function CardsTab() {
                   다제약물 상호작용 참고 · 45개 주요 조합
                 </Text>
               </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+              <ChevronRight size={16} color={ICON_COLORS.muted} strokeWidth={2.2} />
             </Pressable>
           </View>
 
@@ -466,7 +467,7 @@ export default function CardsTab() {
               className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
             >
               <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
-                <Receipt size={18} color="#10B981" strokeWidth={2} />
+                <Receipt size={18} color={ICON_COLORS.accent} strokeWidth={2} />
               </View>
               <View className="flex-1">
                 <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
@@ -476,7 +477,7 @@ export default function CardsTab() {
                   HIRA 수가 코드 빠른 검색 · 50개 항목
                 </Text>
               </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+              <ChevronRight size={16} color={ICON_COLORS.muted} strokeWidth={2.2} />
             </Pressable>
           </View>
 
@@ -489,7 +490,7 @@ export default function CardsTab() {
               className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
             >
               <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
-                <GraduationCap size={18} color="#10B981" strokeWidth={2} />
+                <GraduationCap size={18} color={ICON_COLORS.accent} strokeWidth={2} />
               </View>
               <View className="flex-1">
                 <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
@@ -499,7 +500,7 @@ export default function CardsTab() {
                   회진 준비 체크리스트 · 12개 분과별 템플릿
                 </Text>
               </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+              <ChevronRight size={16} color={ICON_COLORS.muted} strokeWidth={2.2} />
             </Pressable>
           </View>
 
@@ -512,7 +513,7 @@ export default function CardsTab() {
               className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
             >
               <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
-                <FileEdit size={18} color="#10B981" strokeWidth={2} />
+                <FileEdit size={18} color={ICON_COLORS.accent} strokeWidth={2} />
               </View>
               <View className="flex-1">
                 <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
@@ -522,7 +523,7 @@ export default function CardsTab() {
                   SOAP·H&P 템플릿 + 약어
                 </Text>
               </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+              <ChevronRight size={16} color={ICON_COLORS.muted} strokeWidth={2.2} />
             </Pressable>
           </View>
 
@@ -535,7 +536,7 @@ export default function CardsTab() {
               className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center active:opacity-80 shadow-sm"
             >
               <View className="w-10 h-10 rounded-full bg-accent-50 items-center justify-center mr-3">
-                <Stethoscope size={18} color="#10B981" strokeWidth={2} />
+                <Stethoscope size={18} color={ICON_COLORS.accent} strokeWidth={2} />
               </View>
               <View className="flex-1">
                 <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold leading-5">
@@ -545,7 +546,7 @@ export default function CardsTab() {
                   계통별 진찰 단계 참고
                 </Text>
               </View>
-              <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+              <ChevronRight size={16} color={ICON_COLORS.muted} strokeWidth={2.2} />
             </Pressable>
           </View>
 
@@ -567,7 +568,7 @@ export default function CardsTab() {
           {/* Loading */}
           {cardsQ.isLoading ? (
             <View className="items-center pt-12">
-              <ActivityIndicator color="#10B981" />
+              <ActivityIndicator color={ICON_COLORS.accent} />
               <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-3">{t(lang, 'cards.loading')}</Text>
             </View>
           ) : null}
@@ -607,7 +608,7 @@ export default function CardsTab() {
                 return (
                   <View key={gid} className="mt-5 px-5">
                     <View className="flex-row items-center mb-3">
-                      <Stethoscope size={14} color="#8B95A1" strokeWidth={2.2} />
+                      <Stethoscope size={14} color={ICON_COLORS.muted} strokeWidth={2.2} />
                       <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5" numberOfLines={1}>
                         {g.society.name_ko} · {g.version}
                       </Text>
