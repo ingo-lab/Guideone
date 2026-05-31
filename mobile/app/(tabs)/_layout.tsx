@@ -69,7 +69,6 @@ export default function TabLayout() {
 
   // Static labels for hidden-by-default tabs (cards/insurance/learn — not in manifest)
   const L = {
-    cards: t(lang, 'tab.cards'),
     insurance: t(lang, 'tab.insurance'),
     learn: t(lang, 'tab.learn'),
   };
@@ -176,8 +175,8 @@ export default function TabLayout() {
       <Tabs.Screen
         name="cards"
         options={{
-          title: L.cards,
-          href: null,
+          title: tabTitle('cards', 'tab.cards'),
+          href: tabHref('cards', '/(tabs)/cards'),
           tabBarIcon: ({ color, focused }) => (
             <Stethoscope size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
