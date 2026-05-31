@@ -55,6 +55,9 @@ import { useDailyCurationStore } from '@/stores/dailyCuration';
 import { formatDateKey } from '@/features/curation/dailyGuideline';
 import { RoundsEntryButton } from '@/ui/atoms/RoundsEntryButton';
 import { RoundsModeBadge } from '@/ui/atoms/RoundsModeBadge';
+import { MetricStrip, type Metric } from '@/ui/molecules/MetricStrip';
+import { NextStepRail } from '@/ui/molecules/NextStepRail';
+import { MyTubesSection } from '@/ui/molecules/MyTubesSection';
 import { useRoundsStore } from '@/features/rounds/store';
 import { elapsedMinutes } from '@/features/rounds/lifecycle';
 import { getRoleFeatureGate } from '@/data/roleFeatureGates';
@@ -281,6 +284,18 @@ export default function HomeScreen() {
   const pillState: 'ok' | 'offline' | 'loading' =
     health.status === 'ok' ? 'ok' : health.status === 'offline' ? 'offline' : 'loading';
 
+  // B×A×E 홈 상단 — stable `now` for NextStepRail (avoids per-render recompute)
+  const now = useMemo(() => new Date(), []);
+  // NextStepRail expects Segment | null; the auth selector yields Segment | undefined.
+  const segmentForRail = segment ?? null;
+  // 한눈 메트릭 — reuse the SAME demo values that feed the bottom stats card
+  // (searches 23 / bookmarks 8 / scoresRun 2). PHI 0 — no patient counts.
+  const homeMetrics: Metric[] = [
+    { label: '최근 검색', value: '23' },
+    { label: '즐겨찾기', value: '8', tone: 'accent' },
+    { label: '점수', value: '2', tone: 'info' },
+  ];
+
   return (
     <View className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
       <GuestBanner />
@@ -375,6 +390,17 @@ export default function HomeScreen() {
                 onResult={(text) => router.push({ pathname: '/search', params: { q: text } })}
               />
             </View>
+          </View>
+
+          {/* B×A×E 홈 상단 — 한눈 메트릭 + 다음 한 걸음 + 당신을 위한 동선 */}
+          <View className="px-5 mt-4">
+            <MetricStrip items={homeMetrics} testID="home-metrics" />
+          </View>
+          <View className="px-5 mt-5">
+            <NextStepRail segment={segmentForRail} now={now} testID="home-nextstep" />
+          </View>
+          <View className="px-5 mt-2">
+            <MyTubesSection />
           </View>
 
           {/* Rounds Mode entry — role-gated single hero CTA (Round 114 / 116) */}
@@ -650,58 +676,11 @@ export default function HomeScreen() {
             </View>
           </View>{/* end calc+trending 2-col container */}
 
-          {/* Personal stats card (Toss 잔액 카드 패턴) — Hero accent */}
-          <View className="mt-8 px-5">
-            <View className="bg-accent-500 rounded-3xl p-6 overflow-hidden">
-              {/* Decorative blob */}
-              <View className="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-accent-400 opacity-50" />
-              <View className="absolute -right-2 -bottom-10 w-24 h-24 rounded-full bg-accent-600 opacity-30" />
-
-              <View className="flex-row items-center mb-1">
-                <Activity size={14} color="#ECFDF5" strokeWidth={2.4} />
-                <Text className="text-accent-50 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                  {t(lang, 'home.stats.title')}
-                </Text>
-              </View>
-              <Text className="text-white text-sm mt-1 font-semibold">
-                {t(lang, 'home.stats.subtitle')}
-              </Text>
-
-              {/*
-               * DS01 smoke-test: numeric values use IBMPlexMono-SemiBold with
-               * tabular-nums for digit alignment across all three stats.
-               */}
-              <View className="flex-row mt-6">
-                <View className="flex-1">
-                  <Text
-                    className="text-white text-3xl tabular-nums"
-                    style={{ fontFamily: Fonts.monoSemiBold, fontVariant: ['tabular-nums'] }}
-                  >
-                    23
-                  </Text>
-                  <Text className="text-accent-50 text-2xs mt-1 font-semibold">{t(lang, 'home.stats.searches')}</Text>
-                </View>
-                <View className="flex-1">
-                  <Text
-                    className="text-white text-3xl tabular-nums"
-                    style={{ fontFamily: Fonts.monoSemiBold, fontVariant: ['tabular-nums'] }}
-                  >
-                    8
-                  </Text>
-                  <Text className="text-accent-50 text-2xs mt-1 font-semibold">{t(lang, 'home.stats.bookmarks')}</Text>
-                </View>
-                <View className="flex-1">
-                  <Text
-                    className="text-white text-3xl tabular-nums"
-                    style={{ fontFamily: Fonts.monoSemiBold, fontVariant: ['tabular-nums'] }}
-                  >
-                    2
-                  </Text>
-                  <Text className="text-accent-50 text-2xs mt-1 font-semibold">{t(lang, 'home.stats.scoresRun')}</Text>
-                </View>
-              </View>
-            </View>
-          </View>
+          {/*
+            Round 207 — Personal stats card removed: its demo values (23/8/2)
+            are now surfaced by the MetricStrip at the top of the screen
+            (home-metrics). Removed to avoid duplicate numbers on one screen.
+          */}
 
           {/* Tail breathing space */}
           <View className="h-8" />
