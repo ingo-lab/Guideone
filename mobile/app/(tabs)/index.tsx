@@ -24,7 +24,7 @@ import {
 } from 'lucide-react-native';
 import { VoiceSearchButton } from '@/ui/atoms/VoiceSearchButton';
 import type { LucideIcon } from 'lucide-react-native';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -57,6 +57,8 @@ import { RoundsEntryButton } from '@/ui/atoms/RoundsEntryButton';
 import { RoundsModeBadge } from '@/ui/atoms/RoundsModeBadge';
 import { MetricStrip, type Metric } from '@/ui/molecules/MetricStrip';
 import { NextStepRail } from '@/ui/molecules/NextStepRail';
+import { ContextChips } from '@/ui/molecules/ContextChips';
+import type { ContextMode } from '@/lib/clinicalContext';
 import { MyTubesSection } from '@/ui/molecules/MyTubesSection';
 import { useRoundsStore } from '@/features/rounds/store';
 import { elapsedMinutes } from '@/features/rounds/lifecycle';
@@ -288,6 +290,8 @@ export default function HomeScreen() {
   const now = useMemo(() => new Date(), []);
   // NextStepRail expects Segment | null; the auth selector yields Segment | undefined.
   const segmentForRail = segment ?? null;
+  // Wayfinder 맥락 칩 — null = 자동(추론), 그 외는 NextStepRail 의 manual override.
+  const [manualCtx, setManualCtx] = useState<ContextMode | null>(null);
   // 한눈 메트릭 — reuse the SAME demo values that feed the bottom stats card
   // (searches 23 / bookmarks 8 / scoresRun 2). PHI 0 — no patient counts.
   const homeMetrics: Metric[] = [
@@ -397,7 +401,19 @@ export default function HomeScreen() {
             <MetricStrip items={homeMetrics} testID="home-metrics" />
           </View>
           <View className="px-5 mt-5">
-            <NextStepRail segment={segmentForRail} now={now} testID="home-nextstep" />
+            <ContextChips
+              value={manualCtx}
+              onChange={setManualCtx}
+              testID="home-context-chips"
+            />
+            <View className="mt-3">
+              <NextStepRail
+                segment={segmentForRail}
+                now={now}
+                manual={manualCtx ?? undefined}
+                testID="home-nextstep"
+              />
+            </View>
           </View>
           <View className="px-5 mt-2">
             <MyTubesSection />
