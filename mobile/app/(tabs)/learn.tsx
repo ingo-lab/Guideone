@@ -20,6 +20,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
+import { ExpandableSection } from '@/ui/molecules/ExpandableSection';
 import { QuickActionTile } from '@/ui/molecules/QuickActionTile';
 import { StreakWidget } from '@/ui/molecules/StreakWidget';
 import { DailyCurationCard } from '@/ui/molecules/DailyCurationCard';
@@ -370,11 +371,11 @@ export default function LearnScreen() {
             </View>
           </View>
 
-          {/* EDU01 — FSRS "오늘의 카드" entry */}
-          <Eyebrow>SR 카드</Eyebrow>
+          {/* ── 오늘의 복습 (FSRS 간격반복) — modern spaced repetition ── */}
+          <Eyebrow>오늘의 복습</Eyebrow>
           <Pressable
             onPress={() => router.push('/learn/sr' as never)}
-            className="bg-white border border-bg-tertiary rounded-2xl p-4 mb-5 shadow-sm flex-row items-center active:bg-bg-secondary"
+            className="bg-white border border-bg-tertiary rounded-2xl p-4 mb-6 shadow-sm flex-row items-center active:bg-bg-secondary"
             accessibilityRole="button"
             accessibilityLabel={`간격반복 학습 — 오늘의 카드 ${fsrsStats.dueToday}장`}
           >
@@ -397,66 +398,68 @@ export default function LearnScreen() {
             <ArrowRight size={16} color="#6B7684" strokeWidth={2.2} />
           </Pressable>
 
-          {/* Flashcard eyebrow */}
-          <Eyebrow color="#0F7575">Flashcard #{idx + 1}</Eyebrow>
+          {/* ── 학습 카드 (Phase 0 데모 deck) — static flashcards ────── */}
+          <ExpandableSection title="학습 카드" count={total} testID="learn-deck-section">
+            <Eyebrow color="#0F7575">Flashcard #{idx + 1}</Eyebrow>
 
-          {/* Question card */}
-          <View className="bg-white border border-bg-tertiary rounded-3xl p-6 shadow-sm min-h-[280px]">
+            {/* Question card */}
+            <View className="bg-white border border-bg-tertiary rounded-3xl p-6 shadow-sm min-h-[280px]">
+              {!revealed ? (
+                <>
+                  <Text className="text-fg-primary text-2xl font-extrabold tracking-tight leading-8">
+                    {card.front}
+                  </Text>
+                  {card.frontHint ? (
+                    <View className="mt-4 bg-bg-secondary rounded-xl px-4 py-3">
+                      <Text className="text-fg-tertiary text-2xs font-bold tracking-wide uppercase mb-1">
+                        힌트
+                      </Text>
+                      <Text className="text-fg-secondary text-sm leading-5">{card.frontHint}</Text>
+                    </View>
+                  ) : null}
+                </>
+              ) : (
+                <>
+                  <Text className="text-fg-tertiary text-2xs font-bold tracking-widest uppercase mb-2">
+                    정답
+                  </Text>
+                  <Text className="text-accent-600 text-3xl font-extrabold tracking-tight leading-9">
+                    {card.back.keyword}
+                  </Text>
+                  <View className="h-px bg-bg-tertiary my-4" />
+                  <Text className="text-fg-tertiary text-2xs font-bold tracking-widest uppercase mb-1">
+                    출처
+                  </Text>
+                  <Text className="text-fg-primary text-sm font-semibold">{card.back.society}</Text>
+
+                  {card.back.deepLink ? (
+                    <Pressable
+                      onPress={() => router.push(card.back.deepLink!.href as never)}
+                      className="mt-5 bg-brand-50 border border-brand-100 rounded-xl px-4 py-3 flex-row items-center active:opacity-80"
+                    >
+                      <Text className="text-brand-700 text-sm font-bold flex-1">
+                        {card.back.deepLink.label}
+                      </Text>
+                      <ArrowRight size={16} color="#0F7575" strokeWidth={2.4} />
+                    </Pressable>
+                  ) : null}
+                </>
+              )}
+            </View>
+
+            {/* Reveal button */}
             {!revealed ? (
-              <>
-                <Text className="text-fg-primary text-2xl font-extrabold tracking-tight leading-8">
-                  {card.front}
-                </Text>
-                {card.frontHint ? (
-                  <View className="mt-4 bg-bg-secondary rounded-xl px-4 py-3">
-                    <Text className="text-fg-tertiary text-2xs font-bold tracking-wide uppercase mb-1">
-                      힌트
-                    </Text>
-                    <Text className="text-fg-secondary text-sm leading-5">{card.frontHint}</Text>
-                  </View>
-                ) : null}
-              </>
-            ) : (
-              <>
-                <Text className="text-fg-tertiary text-2xs font-bold tracking-widest uppercase mb-2">
-                  정답
-                </Text>
-                <Text className="text-accent-600 text-3xl font-extrabold tracking-tight leading-9">
-                  {card.back.keyword}
-                </Text>
-                <View className="h-px bg-bg-tertiary my-4" />
-                <Text className="text-fg-tertiary text-2xs font-bold tracking-widest uppercase mb-1">
-                  출처
-                </Text>
-                <Text className="text-fg-primary text-sm font-semibold">{card.back.society}</Text>
-
-                {card.back.deepLink ? (
-                  <Pressable
-                    onPress={() => router.push(card.back.deepLink!.href as never)}
-                    className="mt-5 bg-brand-50 border border-brand-100 rounded-xl px-4 py-3 flex-row items-center active:opacity-80"
-                  >
-                    <Text className="text-brand-700 text-sm font-bold flex-1">
-                      {card.back.deepLink.label}
-                    </Text>
-                    <ArrowRight size={16} color="#0F7575" strokeWidth={2.4} />
-                  </Pressable>
-                ) : null}
-              </>
-            )}
-          </View>
-
-          {/* Reveal button */}
-          {!revealed ? (
-            <Pressable
-              onPress={() => setRevealed(true)}
-              className="mt-6 bg-fg-primary active:opacity-90 rounded-2xl py-4 items-center flex-row justify-center"
-              accessibilityRole="button"
-              accessibilityLabel="정답 보기"
-            >
-              <Eye size={16} color="#FFFFFF" strokeWidth={2.4} />
-              <Text className="text-white text-base font-extrabold ml-2">정답 보기</Text>
-            </Pressable>
-          ) : null}
+              <Pressable
+                onPress={() => setRevealed(true)}
+                className="mt-6 bg-fg-primary active:opacity-90 rounded-2xl py-4 items-center flex-row justify-center"
+                accessibilityRole="button"
+                accessibilityLabel="정답 보기"
+              >
+                <Eye size={16} color="#FFFFFF" strokeWidth={2.4} />
+                <Text className="text-white text-base font-extrabold ml-2">정답 보기</Text>
+              </Pressable>
+            ) : null}
+          </ExpandableSection>
         </ScrollView>
 
         {/* Sticky action bar — only when revealed */}
