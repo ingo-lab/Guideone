@@ -24,4 +24,21 @@ describe('MetricStrip', () => {
     render(<MetricStrip items={four} />);
     expect(screen.queryByText('99')).toBeNull();
   });
+  it('progress 가 주어져도 크래시 없이 값/라벨을 렌더한다', () => {
+    const withProgress: Metric[] = [
+      { label: '진척', value: '7', progress: 0.6 },
+      { label: '완료', value: '10', tone: 'accent', progress: 1 },
+    ];
+    render(<MetricStrip items={withProgress} testID="metric-strip" />);
+    expect(screen.getByTestId('metric-strip')).toBeTruthy();
+    expect(screen.getByText('7')).toBeTruthy();
+    expect(screen.getByText('진척')).toBeTruthy();
+    expect(screen.getByText('10')).toBeTruthy();
+  });
+  it('범위를 벗어난 progress 도 안전하게 처리한다', () => {
+    const outOfRange: Metric[] = [{ label: '초과', value: '5', progress: 1.8 }];
+    render(<MetricStrip items={outOfRange} />);
+    expect(screen.getByText('5')).toBeTruthy();
+    expect(screen.getByText('초과')).toBeTruthy();
+  });
 });
