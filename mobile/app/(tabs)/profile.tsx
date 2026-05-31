@@ -57,8 +57,8 @@ import { useRecentSearchesStore } from '@/stores/recentSearches';
 import { useSettingsStore } from '@/stores/settings';
 import type { Lang } from '@/stores/settings';
 import { useTutorialStore } from '@/stores/tutorial';
-import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
+import { ExpandableSection } from '@/ui/molecules/ExpandableSection';
 
 /**
  * 내 정보 — Profile / MyPage
@@ -166,11 +166,41 @@ function SettingRow({ icon: Icon, label, value, chevron = true, destructive = fa
   );
 }
 
-function SectionLabel({ children }: { children: string }) {
+/**
+ * SettingsGroup — collapsible category wrapper for the profile screen.
+ *
+ * Round 207: replaces the old `SectionLabel` (Eyebrow) + bordered-View pairing.
+ * Each settings category is now a tappable `ExpandableSection` so the screen
+ * collapses into a short, scannable outline. `SettingRow` carries its own
+ * `px-4` padding and dividers, so we cancel ExpandableSection's inner
+ * horizontal padding with a negative-margin container to keep rows flush.
+ *
+ * `hint` renders the old per-section helper caption below the rows, inside the
+ * section so it only shows when expanded.
+ */
+function SettingsGroup({
+  title,
+  count,
+  defaultOpen = false,
+  hint,
+  testID,
+  children,
+}: {
+  title: string;
+  count?: number;
+  defaultOpen?: boolean;
+  hint?: string;
+  testID?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <View className="px-1">
-      <Eyebrow>{children}</Eyebrow>
-    </View>
+    <ExpandableSection title={title} count={count} defaultOpen={defaultOpen} testID={testID}>
+      {/* Cancel ExpandableSection's px-4/pt-1 so rows reach the card edges. */}
+      <View style={{ marginHorizontal: -16, marginTop: -4 }}>{children}</View>
+      {hint ? (
+        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-3">{hint}</Text>
+      ) : null}
+    </ExpandableSection>
   );
 }
 
@@ -373,10 +403,14 @@ export default function ProfileScreen() {
           >
             {/* LEFT column */}
             <View style={isTwoCol ? { flex: 1 } : undefined}>
-              {/* 계정 */}
+              {/* 계정 — open by default (most-used entry point) */}
               <View className={isTwoCol ? '' : 'mt-7 px-5'}>
-                <SectionLabel>{t(lang, 'profile.section.account')}</SectionLabel>
-                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <SettingsGroup
+                  title={t(lang, 'profile.section.account')}
+                  defaultOpen
+                  testID="profile-group-account"
+                  hint={!user ? t(lang, 'profile.demoNote') : undefined}
+                >
                   {user ? (
                     <>
                       <SettingRow
@@ -403,18 +437,16 @@ export default function ProfileScreen() {
                       onPress={() => router.push('/auth')}
                     />
                   )}
-                </View>
-                {!user ? (
-                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 px-1">
-                    {t(lang, 'profile.demoNote')}
-                  </Text>
-                ) : null}
+                </SettingsGroup>
               </View>
 
               {/* 내 분과 / 병원 */}
               <View className={isTwoCol ? 'mt-6' : 'mt-6 px-5'}>
-                <SectionLabel>{t(lang, 'profile.section.specialty')}</SectionLabel>
-                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <SettingsGroup
+                  title={t(lang, 'profile.section.specialty')}
+                  testID="profile-group-specialty"
+                  hint={t(lang, 'profile.specialtyHint')}
+                >
                   <SettingRow
                     icon={HeartPulse}
                     label={t(lang, 'profile.specialty')}
@@ -453,16 +485,17 @@ export default function ProfileScreen() {
                       }
                     />
                   ) : null}
-                </View>
-                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 px-1">
-                  {t(lang, 'profile.specialtyHint')}
-                </Text>
+                </SettingsGroup>
               </View>
 
-              {/* 앱 설정 */}
+              {/* 앱 설정 — open by default (frequent: 언어 · 테마 · 글자 크기) */}
               <View className={isTwoCol ? 'mt-6' : 'mt-6 px-5'}>
-                <SectionLabel>{t(lang, 'profile.section.appSettings')}</SectionLabel>
-                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <SettingsGroup
+                  title={t(lang, 'profile.section.appSettings')}
+                  defaultOpen
+                  testID="profile-group-app-settings"
+                  hint={t(lang, 'profile.appSettingsHint')}
+                >
                   <SettingRow icon={Globe} label={t(lang, 'profile.lang')} value={langLabel(lang, lang)} onPress={() => router.push('/profile/language')} />
                   <SettingRow icon={Moon} label={t(lang, 'profile.theme')} value={themeLabel(lang, theme)} onPress={() => router.push('/profile/theme')} />
                   <SettingRow
@@ -472,10 +505,7 @@ export default function ProfileScreen() {
                     isLast
                     onPress={() => router.push('/profile/font-scale')}
                   />
-                </View>
-                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 px-1">
-                  {t(lang, 'profile.appSettingsHint')}
-                </Text>
+                </SettingsGroup>
               </View>
             </View>
 
@@ -483,8 +513,11 @@ export default function ProfileScreen() {
             <View style={isTwoCol ? { flex: 1 } : undefined}>
               {/* 콘텐츠 */}
               <View className={isTwoCol ? '' : 'mt-6 px-5'}>
-                <SectionLabel>{t(lang, 'profile.section.content')}</SectionLabel>
-                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <SettingsGroup
+                  title={t(lang, 'profile.section.content')}
+                  count={6}
+                  testID="profile-group-content"
+                >
                   <SettingRow
                     icon={ClipboardList}
                     label={t(lang, 'profile.checklist')}
@@ -516,13 +549,16 @@ export default function ProfileScreen() {
                     onPress={() => router.push('/profile/search-history')}
                   />
                   <SettingRow icon={Download} label={t(lang, 'profile.dataExport')} isLast onPress={() => router.push('/data-export')} />
-                </View>
+                </SettingsGroup>
               </View>
 
               {/* 알림 */}
               <View className={isTwoCol ? 'mt-6' : 'mt-6 px-5'}>
-                <SectionLabel>{t(lang, 'profile.section.alerts')}</SectionLabel>
-                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <SettingsGroup
+                  title={t(lang, 'profile.section.alerts')}
+                  testID="profile-group-alerts"
+                  hint={t(lang, 'profile.alertsHint')}
+                >
                   <SettingRow
                     icon={Bell}
                     label={t(lang, 'profile.alertsLabel')}
@@ -536,16 +572,16 @@ export default function ProfileScreen() {
                     isLast
                     onPress={() => router.push('/profile/subscriptions')}
                   />
-                </View>
-                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 px-1">
-                  {t(lang, 'profile.alertsHint')}
-                </Text>
+                </SettingsGroup>
               </View>
 
               {/* 보안 */}
               <View className={isTwoCol ? 'mt-6' : 'mt-6 px-5'}>
-                <SectionLabel>{t(lang, 'profile.section.security')}</SectionLabel>
-                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <SettingsGroup
+                  title={t(lang, 'profile.section.security')}
+                  count={2}
+                  testID="profile-group-security"
+                >
                   <SettingRow
                     icon={Lock}
                     label={t(lang, 'profile.autolock')}
@@ -559,13 +595,17 @@ export default function ProfileScreen() {
                     isLast
                     onPress={() => router.push('/profile/pin-setup')}
                   />
-                </View>
+                </SettingsGroup>
               </View>
 
               {/* 실험실 (Labs) */}
               <View className={isTwoCol ? 'mt-6' : 'mt-6 px-5'}>
-                <SectionLabel>{t(lang, 'profile.section.labs')}</SectionLabel>
-                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <SettingsGroup
+                  title={t(lang, 'profile.section.labs')}
+                  count={3}
+                  testID="profile-group-labs"
+                  hint={t(lang, 'profile.labsHint')}
+                >
                   <SettingRow
                     icon={ScanEye}
                     label={t(lang, 'profile.emrVision')}
@@ -604,16 +644,17 @@ export default function ProfileScreen() {
                     isLast
                     onPress={() => router.push('/profile/anthropic-key')}
                   />
-                </View>
-                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 px-1">
-                  {t(lang, 'profile.labsHint')}
-                </Text>
+                </SettingsGroup>
               </View>
 
               {/* 도움말 */}
               <View className={isTwoCol ? 'mt-6' : 'mt-6 px-5'}>
-                <SectionLabel>도움말</SectionLabel>
-                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <SettingsGroup
+                  title="도움말"
+                  count={4}
+                  testID="profile-group-help"
+                  hint="튜토리얼은 언제든지 다시 볼 수 있어요"
+                >
                   <SettingRow
                     icon={PlayCircle}
                     label="앱 사용 가이드"
@@ -646,29 +687,34 @@ export default function ProfileScreen() {
                       ).catch(() => {})
                     }
                   />
-                </View>
-                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 px-1">
-                  튜토리얼은 언제든지 다시 볼 수 있어요
-                </Text>
+                </SettingsGroup>
               </View>
 
               {/* 약관 · 면책 */}
               <View className={isTwoCol ? 'mt-6' : 'mt-6 px-5'}>
-                <SectionLabel>{t(lang, 'profile.section.legal')}</SectionLabel>
-                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <SettingsGroup
+                  title={t(lang, 'profile.section.legal')}
+                  count={3}
+                  testID="profile-group-legal"
+                >
                   <SettingRow icon={FileText} label={t(lang, 'profile.legalPrivacy')} onPress={() => router.push('/legal/privacy')} />
                   <SettingRow icon={FileText} label={t(lang, 'profile.legalTerms')} onPress={() => router.push('/legal/terms')} />
                   <SettingRow icon={AlertCircle} label={t(lang, 'profile.legalDisclaimer')} isLast onPress={() => router.push('/legal/disclaimer')} />
-                </View>
+                </SettingsGroup>
               </View>
             </View>
           </View>{/* end 2-col settings grid */}
 
-          {/* 위험 영역 — user 가 있을 때만 노출 */}
+          {/* 위험 영역 — user 가 있을 때만 노출. 로그아웃/탈퇴는 짧고 자주 찾는
+              동작이라 기본 펼침 (collapse 시 1차 동작이 숨겨지는 것 방지). */}
           {user ? (
             <View className="mt-6 px-5">
-              <SectionLabel>{t(lang, 'profile.section.dangerZone')}</SectionLabel>
-              <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+              <SettingsGroup
+                title={t(lang, 'profile.section.dangerZone')}
+                defaultOpen
+                testID="profile-group-danger"
+                hint={t(lang, 'deleteAccount.pipaNote')}
+              >
                 <SettingRow
                   icon={LogOut}
                   label={t(lang, 'profile.signOut')}
@@ -682,10 +728,7 @@ export default function ProfileScreen() {
                   isLast
                   onPress={() => router.push('/profile/delete-account' as never)}
                 />
-              </View>
-              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 px-1">
-                {t(lang, 'deleteAccount.pipaNote')}
-              </Text>
+              </SettingsGroup>
             </View>
           ) : null}
 
