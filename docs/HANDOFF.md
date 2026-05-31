@@ -1,9 +1,34 @@
-# GuideOne 세션 인계 기록 (Round 185 시점)
+# GuideOne 세션 인계 기록 (Round 207 시점)
 
 > Rule E (CLAUDE.md) per. 다음 세션 메인 Claude 가 시작 시 이 파일 먼저 읽음.
 >
 > 갱신 방법: 매 commit 직후 또는 토큰 한도 신호 감지 시 5 섹션 강제 갱신 → commit + push.
 > 자동 헬퍼: `bash scripts/handoff-update.sh` (read-only, stdout snippet 출력).
+
+---
+
+## 0. Round 207 (최신, 2026-06-01) — IA 5탭 재설계
+
+**PR #79 OPEN** (`feat/round-207-ia-5tab-redesign`, base=#78 stacked → #78 머지 후 base를 main 으로 retarget).
+
+**Done (round-207, ~21 commits)**:
+- **Plan 1** ContextResolver(`src/lib/clinicalContext.ts`) + NextStepMatrix(`src/data/nextStepMatrix.ts`, F250 ban-word 가드) + `src/lib/nextSteps.ts` 셀렉터 — 순수 로직.
+- **Plan 2** 5탭 셸: 홈·병동·레퍼런스·도구·내정보. `roleFeatureGates` manifest 5탭 축소 + i18n 재라벨(tab.reference/ward/tools/myinfo), `_layout` cards 탭 manifest-driven. **route-preserving**(빠진 탭은 href:null, 화면 보존).
+- **Plan 3** WayfinderHome: `MetricStrip` + `NextStepRail`(Plan 1 엔진) + 기존 `MyTubesSection` 홈 additive 통합.
+- 5탭 아이콘 임상화(LayoutDashboard·Activity·BookOpen·Calculator·User).
+- **직군 모드 완성**: research(논문·북마크·학회업데이트·IRB/통계) / opd(외래 5분카드·보험코드 ref·외래 도구) / teach(학습카드 공유·컨퍼런스 템플릿·교육 레퍼런스) — PHI0/PII0/F250 재스코핑(환자목록·진도추적 의도적 제외).
+- **가독성 분류**: learn·explore·research·profile → `src/ui/molecules/ExpandableSection.tsx`(신규 재사용) 접이식 카테고리 + explore 인라인 검색.
+- 문서: spec v2(`docs/superpowers/specs/`) + Plan 1/2/3(`docs/superpowers/plans/`) + 목업 13종(`docs/mockups/`) + 페르소나 검증(`docs/persona-verification.md` R207).
+
+**검증**: TypeScript strict **0 errors** · **177 suites · 10,603 tests · 0 실패**.
+
+**Next (다음 세션 즉시 가능)**:
+- Plan 4 **ReferenceHub**(세그먼트+밀도). ⚠️ REC 라벨 reconcile 필요: 기존 BUCKET_META(`강권고/권고/선택적/반대`) ↔ 목업(`권고/타당/고려/비권고`).
+- Plan 1 인계 minor: 화면 렌더 시 NextStep 매트릭스 라벨 사용(미등록 `/research`는 labelForRoute 영문 fallback), `인계`↔`인수인계` 어휘 통일.
+- 시각 폴리시: MetricStrip SVG 링, profile 설정 검색(이번 skip).
+- 머지: #78(My Tube) → #79 base main retarget → merge.
+
+**Blocked**: 없음(외부 GCP/Supabase/EAS 별도 트랙).
 
 ---
 
