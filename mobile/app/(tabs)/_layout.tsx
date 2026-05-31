@@ -1,17 +1,16 @@
 import { Tabs } from 'expo-router';
 import {
+  Activity,
   BookOpen,
   Briefcase,
-  ClipboardList,
+  Calculator,
   Compass,
   GraduationCap,
-  Home,
-  Library,
+  LayoutDashboard,
   Microscope,
   NotebookPen,
   Pill,
-  Stethoscope,
-  UserRound,
+  User,
   Users,
 } from 'lucide-react-native';
 import React, { useCallback, useMemo } from 'react';
@@ -143,7 +142,7 @@ export default function TabLayout() {
           title: tabTitle('home', 'tab.home'),
           href: tabHref('home', '/(tabs)'),
           tabBarIcon: ({ color, focused }) => (
-            <Home size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
+            <LayoutDashboard size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
           tabBarButtonTestID: 'tab-home',
         }}
@@ -157,7 +156,7 @@ export default function TabLayout() {
           title: tabTitle('guidelines', 'tab.guidelines'),
           href: tabHref('guidelines', '/(tabs)/guidelines'),
           tabBarIcon: ({ color, focused }) => (
-            <Library size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
+            <BookOpen size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
         }}
       />
@@ -178,7 +177,7 @@ export default function TabLayout() {
           title: tabTitle('cards', 'tab.cards'),
           href: tabHref('cards', '/(tabs)/cards'),
           tabBarIcon: ({ color, focused }) => (
-            <Stethoscope size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
+            <Calculator size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
         }}
       />
@@ -222,7 +221,7 @@ export default function TabLayout() {
           title: tabTitle('rounds', 'tab.rounds'),
           href: hideRoundsTab(segment) ? null : tabHref('rounds', '/(tabs)/rounds'),
           tabBarIcon: ({ color, focused }) => (
-            <ClipboardList size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
+            <Activity size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
         }}
       />
@@ -269,7 +268,7 @@ export default function TabLayout() {
           title: tabTitle('profile', 'tab.profile'),
           href: tabHref('profile', '/(tabs)/profile'),
           tabBarIcon: ({ color, focused }) => (
-            <UserRound size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
+            <User size={24} color={color} strokeWidth={focused ? 2.6 : 2} />
           ),
         }}
       />
