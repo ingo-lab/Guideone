@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GuideOne · 최종 IA v1 — 5탭 골격 + Wayfinder 소울</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root{
+  --bg:#FFFFFF;--bg2:#F2F4F6;--bg3:#E5E8EB;
+  --fg:#191F28;--fg2:#4E5968;--fg3:#8B95A1;
+  --brand-50:#E6F4F4;--brand:#0F7575;--brand-600:#0B5C5C;--brand-700:#084848;
+  --acc-50:#ECFDF5;--acc:#10B981;--acc-600:#059669;--acc-700:#047857;
+  --lvA:#2563EB;--lvB:#7C3AED;--warn:#F59E0B;--n900:#111827;
+  --r:16px;--rs:11px;--rf:9999px;
+  --disp:"Plus Jakarta Sans",Pretendard,system-ui,sans-serif;
+  --sans:Pretendard,"Plus Jakarta Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Menlo,monospace;
+  --sh:0 6px 16px -4px rgba(16,24,40,.10),0 2px 6px -2px rgba(16,24,40,.06);
+  --shL:0 24px 48px -12px rgba(11,92,92,.18),0 8px 16px -8px rgba(16,24,40,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--fg);line-height:1.45;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(1100px 560px at 10% -10%,var(--brand-50),transparent 60%),radial-gradient(900px 480px at 95% 0,var(--acc-50),transparent 55%),var(--bg2);
+  padding:clamp(20px,4vw,52px)}
+.wrap{max-width:1320px;margin:0 auto}
+.kick{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--brand-600);background:#fff;border:1px solid var(--bg3);padding:7px 12px;border-radius:var(--rf);box-shadow:var(--sh)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+h1{font-family:var(--disp);font-weight:800;letter-spacing:-.025em;line-height:1.05;font-size:clamp(1.9rem,1rem+3vw,3rem);margin:16px 0 10px}
+h1 em{font-style:normal;color:var(--brand)}
+.dek{font-size:clamp(14px,.5vw+13px,16px);color:var(--fg2);max-width:66ch}
+.dek b{color:var(--fg);font-weight:700}
+.gallery{display:flex;flex-wrap:wrap;gap:clamp(20px,2.4vw,40px);align-items:flex-start;margin-top:34px}
+.col{flex:1;min-width:300px;max-width:360px}
+.cap{margin:0 4px 14px}
+.cap .ix{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--acc-600)}
+.cap h2{font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:-.01em;margin:3px 0 5px}
+.cap p{font-size:13px;color:var(--fg2)}
+.phone{width:100%;aspect-ratio:360/740;border-radius:40px;background:var(--bg);box-shadow:var(--shL);border:1px solid rgba(16,24,40,.06);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:100px;height:24px;background:var(--n900);border-radius:var(--rf);z-index:9}
+.scr{flex:1;display:flex;flex-direction:column;overflow:hidden;padding-top:40px}
+.sb{display:flex;justify-content:space-between;padding:0 20px 6px;font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--fg2)}
+.body{flex:1;overflow:hidden;padding:4px 14px 0;display:flex;flex-direction:column}
+.ctx{display:flex;gap:7px}
+.ctx .c{flex:1;text-align:center;font-size:11px;font-weight:800;padding:9px 0;border-radius:var(--rf);background:var(--bg2);color:var(--fg3)}
+.ctx .c .g{font-size:15px;display:block;margin-bottom:1px}
+.ctx .c.on{background:var(--brand);color:#fff;box-shadow:var(--sh)}
+.here{display:flex;align-items:center;gap:8px;margin:14px 2px 4px}
+.here .pin{font-size:14px}
+.here b{font-family:var(--disp);font-size:15px;font-weight:800;letter-spacing:-.01em}
+.here small{color:var(--fg3);font-size:11px;font-family:var(--mono);margin-left:auto}
+.ask{font-size:12.5px;color:var(--fg2);margin:2px 2px 12px}
+.steps{display:flex;flex-direction:column;gap:9px}
+.step{display:flex;align-items:center;gap:12px;border:1px solid var(--bg3);border-radius:var(--r);background:#fff;padding:13px;box-shadow:var(--sh)}
+.step .pg{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:none}
+.step h3{font-family:var(--disp);font-size:15px;font-weight:800;letter-spacing:-.01em}
+.step small{display:block;font-size:11px;color:var(--fg3);margin-top:1px}
+.step .arr{margin-left:auto;color:var(--brand);font-size:18px;font-weight:700}
+.p-brand{background:var(--brand-50);color:var(--brand)} .p-acc{background:var(--acc-50);color:var(--acc-700)}
+.p-blue{background:#E0EDFF;color:var(--lvA)} .p-amb{background:#FEF3C7;color:#B45309} .p-vio{background:#EDE7FF;color:var(--lvB)}
+.sect{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--fg3);margin:15px 2px 8px}
+.row1{display:flex;align-items:center;gap:11px;padding:11px 4px;border-bottom:1px solid var(--bg2)}
+.row1 .pg{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px;flex:none}
+.row1 h4{font-size:13.5px;font-weight:700}
+.row1 .go{margin-left:auto;color:var(--fg3)}
+.searchmini{margin-top:auto;margin-bottom:8px;display:flex;align-items:center;gap:7px;background:var(--bg2);border-radius:var(--rf);padding:9px 13px;color:var(--fg3);font-size:12px;font-weight:500}
+.tabbar{border-top:1px solid var(--bg3);background:#fff;display:flex;padding:7px 4px 12px}
+.tab{flex:1;text-align:center;font-size:9px;font-weight:700;color:var(--fg3);display:flex;flex-direction:column;align-items:center;gap:3px}
+.tab .g{font-size:17px;line-height:1}
+.tab.on{color:var(--brand)}
+.tab.anchor{position:relative}
+.tab.anchor::after{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:18px;height:2px;border-radius:2px;background:var(--acc)}
+.compare{margin-top:42px;background:#fff;border:1px solid var(--bg3);border-radius:18px;box-shadow:var(--sh);padding:22px}
+.compare h2{font-family:var(--disp);font-weight:800;font-size:20px;margin-bottom:4px}
+.compare .n{font-size:13px;color:var(--fg2);margin-bottom:18px}
+.cmp{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:11px}
+.cmp .role{font-family:var(--mono);font-size:11px;font-weight:700;background:var(--bg2);border-radius:var(--rf);padding:6px 12px;min-width:118px}
+.cmp .bar{display:flex;gap:6px;flex-wrap:wrap}
+.t{font-size:11px;font-weight:700;padding:6px 12px;border-radius:var(--rs)}
+.t.fix{background:var(--brand-50);color:var(--brand-700);border:1px solid #cfe7e7}
+.t.var{background:var(--acc-50);color:var(--acc-700)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--fg2)}
+.note{margin-top:24px;background:#fff;border:1px solid var(--bg3);border-radius:18px;box-shadow:var(--sh);padding:22px;max-width:900px}
+.note h2{font-family:var(--disp);font-weight:800;font-size:18px;margin-bottom:10px}
+.note ul{margin-left:18px;font-size:13.5px;color:var(--fg2);line-height:1.7}.note b{color:var(--fg)}
+.foot{margin-top:18px;font-size:12px;color:var(--fg3);max-width:74ch}
+.foot code{font-family:var(--mono);font-size:11px;background:var(--bg3);padding:2px 6px;border-radius:5px;color:var(--fg2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="kick"><span class="dot"></span>GuideOne · 최종 IA v1 · 5탭 골격 + Wayfinder 소울</span>
+  <h1>5탭은 <em>공간</em>, 안내판은 <em>시간</em></h1>
+  <p class="dek">탭(B)은 "어디로 갈 수 있나"(공간축), 안내판(Wayfinder)은 "지금 다음 한 걸음"(시간축). 충돌이 아니라 합성 —
+    <b>홈 = 안내판</b>, 나머지 탭은 <b>역할 가변(B)</b>이되 전부 Wayfinder 원칙(You-are-here·다음 걸음·역명 밀도)을 입음.
+    한 엔진(<b>ContextResolver = My Tube 승격</b>)이 홈의 다음-걸음과 탭 상단 추천을 동시에 구동.</p>
+
+  <div class="gallery">
+
+    <!-- 1. 안내판 홈 + 5탭 -->
+    <div class="col">
+      <div class="cap"><div class="ix">화면 1 · 홈 = 안내판 (전공의)</div><h2>맥락 → 다음 걸음 + 5탭</h2><p>홈은 Wayfinder, 하단은 5탭(B). 두 방향이 한 화면에서 합쳐짐.</p></div>
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="sb"><span>22:40</span><span>내과 R2 · 당직</span></div>
+        <div class="body">
+          <div class="ctx">
+            <div class="c on"><span class="g">🌙</span>당직</div>
+            <div class="c"><span class="g">🩺</span>회진</div>
+            <div class="c"><span class="g">🏥</span>외래</div>
+            <div class="c"><span class="g">📖</span>공부</div>
+          </div>
+          <div class="here"><span class="pin">📍</span><b>당직 모드</b><small>22:40 · 자동</small></div>
+          <div class="ask">지금 다음 한 걸음 — 빗나가면 위 칩 1탭</div>
+          <div class="steps">
+            <div class="step"><div class="pg p-brand">🦠</div><div><h3>경험적 항생제</h3><small>부위 → 스펙트럼 한 장</small></div><span class="arr">›</span></div>
+            <div class="step"><div class="pg p-amb">💊</div><div><h3>야간 약물</h3><small>용량·금기 2초</small></div><span class="arr">›</span></div>
+            <div class="step"><div class="pg p-acc">📋</div><div><h3>인계 조립</h3><small>SBAR 탭으로</small></div><span class="arr">›</span></div>
+          </div>
+          <div class="searchmini">🔍 직접 목적지 입력 (검색)</div>
+        </div>
+        <div class="tabbar">
+          <div class="tab on anchor"><span class="g">🧭</span>안내판</div>
+          <div class="tab"><span class="g">🏥</span>병동</div>
+          <div class="tab"><span class="g">📚</span>레퍼런스</div>
+          <div class="tab"><span class="g">🛠️</span>도구</div>
+          <div class="tab anchor"><span class="g">👤</span>내정보</div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- 2. 병동 탭 -->
+    <div class="col">
+      <div class="cap"><div class="ix">화면 2 · 병동 탭 (역할 가변·B)</div><h2>역할 탭도 Wayfinder 옷</h2><p>You-are-here + 역명 한 줄 밀도. 탭이지만 "다음 걸음" 정렬.</p></div>
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="sb"><span>22:41</span><span>내과 R2 · 병동</span></div>
+        <div class="body">
+          <div class="here"><span class="pin">📍</span><b>병동 · 당직</b><small>담당 12</small></div>
+          <div class="sect">지금 자주 쓰는</div>
+          <div class="row1"><div class="pg p-acc">📋</div><h4>당직 인계 조립</h4><span class="go">›</span></div>
+          <div class="row1"><div class="pg p-brand">🦠</div><h4>경험적 항생제</h4><span class="go">›</span></div>
+          <div class="row1"><div class="pg p-amb">💊</div><h4>야간 약물 · 용량</h4><span class="go">›</span></div>
+          <div class="sect">병동 도구</div>
+          <div class="row1"><div class="pg p-blue">🔄</div><h4>인수인계 (SBAR·I-PASS)</h4><span class="go">›</span></div>
+          <div class="row1"><div class="pg p-vio">☎️</div><h4>시니어 연락 기준</h4><span class="go">›</span></div>
+          <div class="row1"><div class="pg p-acc">🚩</div><h4>환자 플래그</h4><span class="go">›</span></div>
+          <div class="searchmini">🔍 병동 안에서 찾기</div>
+        </div>
+        <div class="tabbar">
+          <div class="tab anchor"><span class="g">🧭</span>안내판</div>
+          <div class="tab on"><span class="g">🏥</span>병동</div>
+          <div class="tab"><span class="g">📚</span>레퍼런스</div>
+          <div class="tab"><span class="g">🛠️</span>도구</div>
+          <div class="tab anchor"><span class="g">👤</span>내정보</div>
+        </div>
+      </div></div>
+    </div>
+
+  </div>
+
+  <div class="compare">
+    <h2>역할별 5탭 (B 중심 · 안내판·내정보 고정)</h2>
+    <p class="n">양끝 <b>안내판(홈)·내정보</b>는 고정 앵커(A). 가운데 3탭이 역할로 스왑(B). <b>레퍼런스</b>는 거의 모든 역할에 등장 = 소프트 앵커. 모든 탭은 Wayfinder 옷(You-are-here·다음걸음·밀도).</p>
+    <div class="cmp"><span class="role">인턴·전공의</span><div class="bar"><span class="t fix">🧭 안내판</span><span class="t var">병동</span><span class="t var">레퍼런스</span><span class="t var">도구</span><span class="t fix">👤 내정보</span></div></div>
+    <div class="cmp"><span class="role">본과·실습생</span><div class="bar"><span class="t fix">🧭 안내판</span><span class="t var">학습</span><span class="t var">레퍼런스</span><span class="t var">연습</span><span class="t fix">👤 내정보</span></div></div>
+    <div class="cmp"><span class="role">임상의·교수</span><div class="bar"><span class="t fix">🧭 안내판</span><span class="t var">레퍼런스</span><span class="t var">회진·교육</span><span class="t var">도구</span><span class="t fix">👤 내정보</span></div></div>
+    <div class="cmp"><span class="role">연구자</span><div class="bar"><span class="t fix">🧭 안내판</span><span class="t var">논문·연구</span><span class="t var">레퍼런스</span><span class="t var">노트</span><span class="t fix">👤 내정보</span></div></div>
+    <div class="legend"><span><i class="t fix" style="padding:0;width:22px;height:11px;display:inline-block;border-radius:5px"></i> 고정 앵커(A)</span><span><i class="t var" style="padding:0;width:22px;height:11px;display:inline-block;border-radius:5px"></i> 역할 가변(B)</span></div>
+  </div>
+
+  <div class="note">
+    <h2>합성 규칙 (B + A + C + Wayfinder)</h2>
+    <ul>
+      <li><b>B(50%)</b> — 가운데 3탭이 역할로 스왑. 역할 정체성 유지.</li>
+      <li><b>A(30%)</b> — 안내판·내정보 고정 앵커 + 레퍼런스 소프트 앵커 + 같은 탭도 콘텐츠 적응.</li>
+      <li><b>C(20%)</b> — 5탭 상한, 안내판 홈이 진입점을 흡수해 탭 수 억제. 롱테일은 검색.</li>
+      <li><b>Wayfinder 소울</b> — 홈=맥락→다음걸음, 모든 화면 You-are-here, 작업은 turn-by-turn + 1탭 되돌리기, 역명 한 줄·픽토그램·한 손.</li>
+      <li><b>한 엔진</b> — <code>ContextResolver</code>(My Tube routeTrail 승격)가 홈의 "다음 걸음"과 탭 상단 "자주 쓰는"을 동시 구동. 추측은 하되 1탭 교정.</li>
+    </ul>
+  </div>
+
+  <p class="foot">실제 토큰 — <code>--brand #0F7575</code> <code>--acc #10B981</code>. 14탭 기능은 *삭제가 아니라 5탭+다음걸음+검색으로 재배치*.
+    SaMD: 행위 권고 아님(정보·점수로 가는 길 안내). 이모지는 placeholder(구현 시 lucide·표준 픽토그램).</p>
+</div>
+</body>
+</html>

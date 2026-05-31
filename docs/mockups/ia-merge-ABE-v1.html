@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>합성 방향 — B(Wayfinder) × A(기존) × E(메트릭·개인화)</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root{--bg:#FFF;--bg2:#F2F4F6;--bg3:#E5E8EB;--fg:#191F28;--fg2:#4E5968;--fg3:#8B95A1;
+--brand-50:#E6F4F4;--brand:#0F7575;--brand-700:#084848;--acc-50:#ECFDF5;--acc:#10B981;--acc-700:#047857;
+--cI:#16A34A;--cIIa:#84CC16;--cIIb:#F59E0B;--cIII:#DC2626;--lvA:#2563EB;--lvB:#7C3AED;--amber:#F59E0B;--n900:#111827;
+--rxl:18px;--rc:14px;--rf:9999px;--disp:"Plus Jakarta Sans",Pretendard,system-ui,sans-serif;--sans:Pretendard,system-ui,sans-serif;--mono:"IBM Plex Mono",Menlo,monospace;
+--sh1:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.04);--sh:0 8px 20px -6px rgba(16,24,40,.10),0 2px 6px -2px rgba(16,24,40,.05);--shL:0 26px 52px -14px rgba(11,92,92,.18),0 8px 18px -10px rgba(16,24,40,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--fg);line-height:1.45;-webkit-font-smoothing:antialiased;background:radial-gradient(1100px 560px at 8% -10%,var(--brand-50),transparent 60%),radial-gradient(900px 480px at 96% 0,var(--acc-50),transparent 55%),var(--bg2);padding:clamp(20px,4vw,52px)}
+.wrap{max-width:1240px;margin:0 auto}
+.kick{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--brand-700);background:#fff;border:1px solid var(--bg3);padding:7px 12px;border-radius:var(--rf)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+h1{font-family:var(--disp);font-weight:800;letter-spacing:-.025em;font-size:clamp(1.7rem,1rem+2.4vw,2.5rem);margin:14px 0 8px}
+.dek{font-size:15px;color:var(--fg2);max-width:74ch}.dek b{color:var(--fg);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.lg{font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:var(--rf);border:1px solid var(--bg3);background:#fff}
+.lg .s{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.gallery{display:flex;flex-wrap:wrap;gap:clamp(18px,2vw,34px);margin-top:30px}
+.col{flex:1;min-width:300px;max-width:340px}
+.cap{margin:0 4px 12px}.cap .ix{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--acc-700)}.cap h2{font-family:var(--disp);font-weight:800;font-size:17px;margin:3px 0}.cap p{font-size:12px;color:var(--fg2);line-height:1.5}
+.phone{width:100%;aspect-ratio:340/720;border-radius:40px;background:#fff;box-shadow:var(--shL);border:1px solid rgba(16,24,40,.06);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:94px;height:22px;background:var(--n900);border-radius:var(--rf);z-index:9}
+.scr{flex:1;display:flex;flex-direction:column;overflow:hidden;padding-top:38px}
+.sb{display:flex;justify-content:space-between;padding:0 18px 4px;font-family:var(--mono);font-size:10px;font-weight:600;color:var(--fg2)}
+.body{flex:1;overflow:hidden;display:flex;flex-direction:column}.pad{padding:0 16px;overflow:hidden}
+.disc{border-top:1px solid var(--bg3);padding:8px 16px 10px;text-align:center;font-size:10px;color:var(--fg3);margin-top:auto}
+.tabbar{border-top:1px solid var(--bg3);background:#fff;display:flex;padding:6px 3px 11px}.tab{flex:1;text-align:center;font-size:8.5px;font-weight:700;color:var(--fg3);display:flex;flex-direction:column;align-items:center;gap:3px}.tab .g{font-size:16px}.tab.on{color:var(--brand)}
+.spacer{flex:1}
+.src{position:absolute;top:46px;right:14px;font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.05em;color:var(--fg3);background:rgba(255,255,255,.8);border:1px solid var(--bg3);border-radius:var(--rf);padding:3px 7px;z-index:8}
+.eyebrow{display:inline-block;background:var(--acc-50);color:var(--acc-700);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:var(--rf);margin:12px 0 8px}
+.htitle{font-family:var(--disp);font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.youhere{display:flex;align-items:center;gap:7px;margin-top:9px;font-size:12.5px;color:var(--fg2);font-weight:600}.youhere .pin{color:var(--brand);font-weight:800}
+.youhere b{color:var(--fg);font-weight:800}
+.metrics{display:flex;gap:9px;margin-top:13px}
+.met{flex:1;background:#fff;border:1px solid var(--bg3);border-radius:var(--rc);padding:11px 8px;box-shadow:var(--sh1);text-align:center}
+.met .ring2{width:36px;height:36px;margin:0 auto 6px;position:relative}.met .ring2 svg{transform:rotate(-90deg)}.met .ring2 i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:13px}
+.met .v{font-family:var(--mono);font-weight:700;font-size:15px}.met small{font-size:9.5px;color:var(--fg3);font-weight:600}
+.hl{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--fg3);margin:18px 2px 9px;display:flex;justify-content:space-between}.hl span{color:var(--brand);text-transform:none;letter-spacing:0;font-family:var(--sans);font-weight:700}
+.fcard{border-radius:var(--rxl);padding:15px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--sh)}
+.fcard.f1{background:linear-gradient(135deg,#0F7575,#10B981)}
+.fcard .k{font-family:var(--mono);font-size:9.5px;opacity:.9;letter-spacing:.08em}.fcard h4{font-family:var(--disp);font-size:16px;font-weight:800;margin-top:4px}.fcard p{font-size:11px;opacity:.9;margin-top:5px}
+.vein{display:flex;align-items:center;gap:5px;margin-top:11px}
+.vein .n{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.9)}.vein .ln{flex:1;height:3px;background:rgba(255,255,255,.5);border-radius:2px}.vein .lab{font-size:9px;opacity:.92;font-weight:700;white-space:nowrap}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ncard{background:#fff;border:1px solid var(--bg3);border-radius:var(--rc);padding:13px;box-shadow:var(--sh1);display:flex;align-items:center;gap:10px}
+.ncard .ci{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:16px;flex:none}
+.c-brand{background:var(--brand-50)}.c-acc{background:var(--acc-50)}.c-blue{background:#E0EDFF}.c-violet{background:#F3E8FF}
+.ncard h4{font-size:13px;font-weight:800}.ncard small{font-size:10px;color:var(--fg3)}
+.cta{margin:14px 16px 9px;background:var(--brand);color:#fff;text-align:center;border-radius:var(--rc);padding:15px;font-family:var(--disp);font-weight:800;font-size:15px;box-shadow:var(--sh)}
+.search{display:flex;align-items:center;gap:9px;background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--rc);padding:11px 13px;margin-top:12px;color:var(--fg3);font-size:13px;font-weight:500}
+.minirow{display:flex;gap:7px;margin-top:9px}.chip{font-size:10.5px;font-weight:700;padding:5px 10px;border-radius:var(--rf);background:#fff;border:1px solid var(--bg3);color:var(--fg2)}.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.rcard{background:#fff;border:1px solid var(--bg3);border-radius:var(--rc);padding:13px;margin-top:9px;box-shadow:var(--sh1)}
+.rcard .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.rcard h4{font-size:14px;font-weight:800}.rcard .meta{font-size:10.5px;color:var(--fg3);margin-top:3px}
+.tone{font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:var(--rf);white-space:nowrap}
+.t1{background:rgba(22,163,74,.12);color:var(--cI)}.t2a{background:rgba(132,204,22,.16);color:#4d7c0f}.t2b{background:rgba(245,158,11,.16);color:#b45309}.t3{background:rgba(220,38,38,.1);color:var(--cIII)}
+.lvtag{font-family:var(--mono);font-size:9px;font-weight:700;padding:2px 6px;border-radius:5px;margin-top:8px;display:inline-block}.lva{background:rgba(37,99,235,.1);color:var(--lvA)}.lvb{background:rgba(124,58,237,.1);color:var(--lvB)}
+.bsteps{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:9px;font-weight:700;color:var(--fg3)}.bsteps .on{color:var(--brand)}
+.qa{font-family:var(--disp);font-size:16px;font-weight:800;margin:14px 0 4px}.qsub{font-size:11.5px;color:var(--fg3);margin-bottom:9px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font-size:12.5px;font-weight:700;padding:10px 14px;border-radius:var(--rc);background:#fff;border:1.5px solid var(--bg3);color:var(--fg)}
+.opt.on{background:var(--brand);color:#fff;border-color:var(--brand);box-shadow:var(--sh)}
+.readout{background:var(--brand-700);color:#fff;border-radius:var(--rxl);padding:16px;margin-top:16px;box-shadow:var(--sh)}
+.readout .k{font-family:var(--mono);font-size:9px;letter-spacing:.12em;opacity:.7}.readout .big{font-family:var(--mono);font-weight:700;font-size:30px;margin-top:5px}.readout .u{font-size:13px;opacity:.8}.readout p{font-size:10.5px;opacity:.8;margin-top:7px}
+.foot{margin-top:24px;font-size:12px;color:var(--fg3);max-width:82ch}
+.foot code{font-family:var(--mono);font-size:11px;background:var(--bg3);padding:2px 6px;border-radius:5px;color:var(--fg2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="kick"><span class="dot"></span>합성 업그레이드 · B × A × E</span>
+<h1>한눈 <span style="color:var(--brand)">메트릭</span> + Wayfinder + 익숙한 밀도</h1>
+<p class="dek"><b>B</b>(idea-collider v2 확정 — Wayfinder 골격, 토스65/기존35)에 <b>A</b>(기존 카드·섹션 밀도)와 <b>E</b>(Apple Health 메트릭 링 + Spotify 개인화 동선)를 층으로 합성. 3화면 풀세트.</p>
+<div class="legend">
+  <span class="lg"><span class="s" style="background:var(--brand)"></span>B · Wayfinder 골격</span>
+  <span class="lg"><span class="s" style="background:var(--amber)"></span>A · 기존 밀도</span>
+  <span class="lg"><span class="s" style="background:var(--acc)"></span>E · 메트릭·개인화</span>
+</div>
+<div class="gallery">
+
+  <div class="col">
+    <div class="cap"><div class="ix">탭 1 · 안내판 (홈)</div><h2>오늘의 당직 한 장</h2><p>메트릭 요약(E) → 개인화 동선(E) → 빠른 진입(A) → 다음 한 걸음(B).</p></div>
+    <div class="phone"><div class="notch"></div><div class="src">B+A+E</div><div class="scr">
+      <div class="sb"><span>22:40</span><span>내과 R2 · 당직</span></div>
+      <div class="body"><div class="pad">
+        <div class="eyebrow">당직 · 안내판</div>
+        <div class="htitle">오늘의 당직</div>
+        <div class="youhere"><span class="pin">📍</span>지금 <b>병동</b> · <b>6:40</b> 뒤 인계</div>
+        <div class="metrics">
+          <div class="met"><div class="ring2"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#E5E8EB" stroke-width="4"/><circle cx="18" cy="18" r="14" fill="none" stroke="#10B981" stroke-width="4" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="32"/></svg><i>👥</i></div><div class="v">12</div><small>담당</small></div>
+          <div class="met"><div class="ring2"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#E5E8EB" stroke-width="4"/><circle cx="18" cy="18" r="14" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="64"/></svg><i>📥</i></div><div class="v">2</div><small>새 오더</small></div>
+          <div class="met"><div class="ring2"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#E5E8EB" stroke-width="4"/><circle cx="18" cy="18" r="14" fill="none" stroke="#2563EB" stroke-width="4" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="22"/></svg><i>⏱</i></div><div class="v">6:40</div><small>인계까지</small></div>
+        </div>
+        <div class="hl">당신을 위한 동선 <span>내 관 ›</span></div>
+        <div class="fcard f1">
+          <div class="k">자주 쓰는 동선 · 24회</div>
+          <h4>감염 회진 묶음</h4>
+          <p>당직 22시대에 가장 많이 따라간 길</p>
+          <div class="vein"><span class="n"></span><span class="ln"></span><span class="lab">항생제</span><span class="ln"></span><span class="n"></span><span class="lab">용량</span><span class="ln"></span><span class="n"></span><span class="lab">신기능</span></div>
+        </div>
+        <div class="hl">빠른 진입</div>
+        <div class="nav">
+          <div class="ncard"><div class="ci c-acc">🦠</div><div><h4>항생제</h4><small>부위별 스펙트럼</small></div></div>
+          <div class="ncard"><div class="ci c-brand">💊</div><div><h4>약물</h4><small>상호작용 45</small></div></div>
+          <div class="ncard"><div class="ci c-blue">🧮</div><div><h4>계산기</h4><small>점수 27+</small></div></div>
+          <div class="ncard"><div class="ci c-violet">📋</div><div><h4>인계</h4><small>탭 조립</small></div></div>
+        </div>
+      </div><div class="spacer"></div><div class="cta">▸ 다음 한 걸음 · 인계 준비</div><div class="disc">교육·참고용 · 진료 판단은 의료진의 책임</div></div>
+      <div class="tabbar"><div class="tab on"><span class="g">🧭</span>안내판</div><div class="tab"><span class="g">🏥</span>병동</div><div class="tab"><span class="g">📚</span>레퍼런스</div><div class="tab"><span class="g">🛠️</span>도구</div><div class="tab"><span class="g">👤</span>내정보</div></div>
+    </div></div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><div class="ix">탭 3 · 레퍼런스</div><h2>찾기 + 권고 등급 밀도</h2><p>검색·이어보기(E) 위에 REC_TONES 카드 리스트(A) — 정보 밀도 회복.</p></div>
+    <div class="phone"><div class="notch"></div><div class="src">A+E</div><div class="scr">
+      <div class="sb"><span>22:41</span><span>레퍼런스</span></div>
+      <div class="body"><div class="pad">
+        <div class="htitle" style="margin-top:10px;font-size:23px">레퍼런스</div>
+        <div class="search">🔎 약물·점수·가이드라인 검색</div>
+        <div class="minirow"><span class="chip on">전체</span><span class="chip">항생제</span><span class="chip">순환기</span><span class="chip">신장</span></div>
+        <div class="hl">이어보기 <span>최근 12 · ★ 8</span></div>
+        <div class="fcard f1" style="padding:13px"><div class="k">어제 보던 곳</div><h4>CAP 경험적 항생제</h4><p>호흡기 · 중증도 분류 이어서</p></div>
+        <div class="hl">권고 등급</div>
+        <div class="rcard"><div class="top"><div><h4>지역사회 폐렴 · 경험적</h4><div class="meta">호흡기 · 입원 비중증</div></div><span class="tone t1">Class I · 권고</span></div><span class="lvtag lva">Level A</span></div>
+        <div class="rcard"><div class="top"><div><h4>베타락탐 + 마크로라이드</h4><div class="meta">병용 요법</div></div><span class="tone t2a">IIa · 타당</span></div><span class="lvtag lvb">Level B</span></div>
+        <div class="rcard"><div class="top"><div><h4>루틴 스테로이드 병용</h4><div class="meta">비중증 일반</div></div><span class="tone t3">III · 비권고</span></div><span class="lvtag lva">Level A</span></div>
+      </div><div class="spacer"></div><div class="disc">학회 사이트 원문 링크 · 본문 미저장</div></div>
+      <div class="tabbar"><div class="tab"><span class="g">🧭</span>안내판</div><div class="tab"><span class="g">🏥</span>병동</div><div class="tab on"><span class="g">📚</span>레퍼런스</div><div class="tab"><span class="g">🛠️</span>도구</div><div class="tab"><span class="g">👤</span>내정보</div></div>
+    </div></div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><div class="ix">탭 4 · 도구</div><h2>탭으로 조립 → 메트릭 결과</h2><p>탭-조립 입력(B) + 큰 메트릭 readout(E). 타이핑 최소.</p></div>
+    <div class="phone"><div class="notch"></div><div class="src">B+E</div><div class="scr">
+      <div class="sb"><span>22:42</span><span>도구 · 계산기</span></div>
+      <div class="body"><div class="pad">
+        <div class="htitle" style="margin-top:10px;font-size:23px">CHA₂DS₂-VASc</div>
+        <div class="bsteps"><span class="on">● 입력</span>—<span>○ 결과</span>—<span>○ 다음</span></div>
+        <div class="qa">해당 항목을 탭하세요</div>
+        <div class="qsub">타이핑 없이 칩만 — 켜진 것만 합산.</div>
+        <div class="opts">
+          <span class="opt on">고혈압</span><span class="opt on">75세 이상</span><span class="opt">당뇨</span><span class="opt on">여성</span><span class="opt">심부전</span><span class="opt">뇌졸중 과거력</span><span class="opt">혈관질환</span>
+        </div>
+        <div class="readout">
+          <div class="k">SCORE · 참고 점수</div>
+          <div class="big">4<span class="u"> 점</span></div>
+          <p>점수만 표기 — 처치·투약 판단은 의료진. 근거 링크 ›</p>
+        </div>
+      </div><div class="spacer"></div><div class="cta" style="background:var(--acc)">📋 점수·근거 복사</div><div class="disc">교육·참고용 · 액션 권고 아님</div></div>
+      <div class="tabbar"><div class="tab"><span class="g">🧭</span>안내판</div><div class="tab"><span class="g">🏥</span>병동</div><div class="tab"><span class="g">📚</span>레퍼런스</div><div class="tab on"><span class="g">🛠️</span>도구</div><div class="tab"><span class="g">👤</span>내정보</div></div>
+    </div></div>
+  </div>
+
+</div>
+<p class="foot">합성 규칙 — <code>B</code> Wayfinder(You-are-here·5탭·풀폭 CTA·탭조립) · <code>A</code> 밀도(REC_TONES 카드·빠른진입 navcards·검색) · <code>E</code> Apple Health 메트릭 링 + Spotify "당신을 위한"(=My Tube 동선). 우상단 배지 = 화면별 차용 소스. SaMD/F250/0byte/PHI0 가드 유지. 이모지 placeholder.</p>
+</div>
+</body>
+</html>

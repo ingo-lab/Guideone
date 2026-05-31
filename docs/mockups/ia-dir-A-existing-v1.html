@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>방향 A · 기존 업그레이드 — 홈 · 카드 · 퇴원요약</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root{--bg:#FFF;--bg2:#F2F4F6;--bg3:#E5E8EB;--fg:#191F28;--fg2:#4E5968;--fg3:#8B95A1;
+--brand-50:#E6F4F4;--brand:#0F7575;--brand-700:#084848;--acc-50:#ECFDF5;--acc:#10B981;--acc-700:#047857;
+--cI:#16A34A;--cIIa:#84CC16;--cIII:#DC2626;--lvA:#2563EB;--lvB:#7C3AED;--n900:#111827;
+--r2xl:16px;--rf:9999px;--disp:"Plus Jakarta Sans",Pretendard,system-ui,sans-serif;--sans:Pretendard,system-ui,sans-serif;--mono:"IBM Plex Mono",Menlo,monospace;
+--sh1:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.04);--shL:0 26px 52px -14px rgba(11,92,92,.20),0 8px 18px -10px rgba(16,24,40,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--fg);line-height:1.45;-webkit-font-smoothing:antialiased;background:radial-gradient(1100px 560px at 10% -10%,var(--brand-50),transparent 60%),var(--bg2);padding:clamp(20px,4vw,52px)}
+.wrap{max-width:1320px;margin:0 auto}
+.kick{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--brand-700);background:#fff;border:1px solid var(--bg3);padding:7px 12px;border-radius:var(--rf)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+h1{font-family:var(--disp);font-weight:800;letter-spacing:-.025em;font-size:clamp(1.7rem,1rem+2.4vw,2.5rem);margin:14px 0 8px}
+.dek{font-size:15px;color:var(--fg2);max-width:60ch}.dek b{color:var(--fg);font-weight:700}
+.gallery{display:flex;flex-wrap:wrap;gap:clamp(18px,2.2vw,36px);margin-top:30px}
+.col{flex:1;min-width:300px;max-width:350px}.cap{margin:0 4px 12px}.cap .ix{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--acc-700)}.cap h2{font-family:var(--disp);font-weight:800;font-size:17px;margin:3px 0}
+.phone{width:100%;aspect-ratio:350/740;border-radius:40px;background:#fff;box-shadow:var(--shL);border:1px solid rgba(16,24,40,.06);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:98px;height:23px;background:var(--n900);border-radius:var(--rf);z-index:9}
+.scr{flex:1;display:flex;flex-direction:column;overflow:hidden;padding-top:40px}
+.sb{display:flex;justify-content:space-between;padding:0 20px 4px;font-family:var(--mono);font-size:10px;font-weight:600;color:var(--fg2)}
+.nav{display:flex;align-items:center;gap:10px;padding:4px 16px}.nav .bk{font-size:20px;color:var(--fg2);font-weight:700}.nav .nt{font-size:13px;font-weight:700;color:var(--fg2)}
+.body{flex:1;overflow:hidden;display:flex;flex-direction:column}.pad{padding:0 18px;overflow:hidden}
+.eyebrow{display:inline-block;background:var(--acc-50);color:var(--acc-700);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:var(--rf);margin:12px 0 11px}
+.htitle{font-family:var(--disp);font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.hsub{font-size:13px;color:var(--fg2);margin-top:7px}
+.seclabel{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin:18px 0 9px}
+.s-red{color:var(--cIII)}.s-blue{color:var(--lvA)}.s-acc{color:var(--acc-700)}
+.ncard{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--bg3);border-radius:var(--r2xl);padding:13px;box-shadow:var(--sh1);margin-bottom:9px}
+.circ{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;flex:none}.c-acc{background:var(--acc-50)}.c-sec{background:var(--bg2)}
+.ncard h3{font-size:14px;font-weight:800}.ncard small{display:block;font-size:11.5px;color:var(--fg3);margin-top:2px}.ncard .chev{margin-left:auto;color:var(--fg3);font-size:18px}
+.gl{display:flex;gap:6px;align-items:center;margin:16px 0 8px}.gl b{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--fg3)}
+.gtitle{font-size:14px;font-weight:700;margin-bottom:9px}
+.lc{background:#fff;border:1px solid var(--bg3);border-radius:var(--r2xl);overflow:hidden;box-shadow:var(--sh1)}
+.crow{display:flex;gap:11px;padding:13px;border-bottom:1px solid var(--bg2)}.crow:last-child{border-bottom:0}
+.crow .ic{width:34px;height:34px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-size:14px;flex:none;margin-top:2px}
+.tone{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;padding:3px 8px;border-radius:7px}.tone .d{width:6px;height:6px;border-radius:50%}
+.t1{color:var(--cI);background:rgba(22,163,74,.1)}.t1 .d{background:var(--cI)}.t2a{color:#4d7c0f;background:rgba(132,204,22,.16)}.t2a .d{background:var(--cIIa)}.t3{color:var(--cIII);background:rgba(220,38,38,.1)}.t3 .d{background:var(--cIII)}
+.ev{font-size:10px;font-weight:700;color:var(--fg3)}.ti{font-size:14.5px;font-weight:700;margin-top:6px;line-height:1.3}.en{font-size:10px;color:var(--fg3);margin-top:2px}.crow .chev{margin-left:auto;color:var(--fg3);align-self:center}
+.fld{background:#fff;border:1px solid var(--bg3);border-radius:var(--r2xl);padding:13px;box-shadow:var(--sh1);margin-bottom:9px}
+.fld .fl{font-size:11px;font-weight:800;color:var(--fg3);margin-bottom:8px}
+.chk{display:flex;align-items:center;gap:9px;padding:7px 0;font-size:13px;font-weight:600}.box{width:19px;height:19px;border-radius:6px;border:2px solid var(--bg3);display:grid;place-items:center;font-size:11px;color:#fff}.box.on{background:var(--acc);border-color:var(--acc)}
+.spacer{flex:1}.cta{margin:0 18px 10px;background:var(--brand);color:#fff;text-align:center;border-radius:13px;padding:14px;font-family:var(--disp);font-weight:800;font-size:15px}
+.disc{border-top:1px solid var(--bg3);padding:9px 18px 11px;text-align:center;font-size:10.5px;color:var(--fg3);margin-top:auto}
+.tabbar{border-top:1px solid var(--bg3);background:#fff;display:flex;padding:7px 4px 11px}.tab{flex:1;text-align:center;font-size:9px;font-weight:700;color:var(--fg3);display:flex;flex-direction:column;align-items:center;gap:3px}.tab .g{font-size:16px}.tab.on{color:var(--brand)}
+.foot{margin-top:24px;font-size:12px;color:var(--fg3);max-width:74ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="kick"><span class="dot"></span>방향 A · 기존 업그레이드</span>
+<h1>지금 앱 그대로, <span style="color:var(--brand)">더 다듬기</span></h1>
+<p class="dek">IA·룩 유지(기존 탭·섹션·카드리스트). <b>위계·여백·깊이</b>만 향상. 재학습 0, 리스크 최저.</p>
+<div class="gallery">
+
+  <div class="col">
+    <div class="cap"><div class="ix">A · 홈</div><h2>섹션 + 네비카드</h2></div>
+    <div class="phone"><div class="notch"></div><div class="scr">
+      <div class="sb"><span>22:40</span><span>내과 R2</span></div>
+      <div class="body"><div class="pad">
+        <div class="eyebrow">임상 카드 · 142</div>
+        <div class="htitle">오늘의 진료,<br>한 곳에서</div>
+        <div class="hsub">분과 가이드라인 기반 임상 카드.</div>
+        <div class="seclabel s-red">당직 · 응급</div>
+        <div class="ncard"><div class="circ c-sec">🌙</div><div><h3>당직 모드</h3><small>응급 약물 · 프로토콜 · 연락 기준</small></div><span class="chev">›</span></div>
+        <div class="ncard"><div class="circ c-acc">🦠</div><div><h3>경험적 항생제 참고</h3><small>20개 부위 · 7개 카테고리</small></div><span class="chev">›</span></div>
+        <div class="seclabel s-blue">임상 참조</div>
+        <div class="ncard"><div class="circ c-acc">💊</div><div><h3>약물 상호작용</h3><small>45개 주요 조합</small></div><span class="chev">›</span></div>
+        <div class="ncard"><div class="circ c-acc">🧪</div><div><h3>검사 수치 해석</h3><small>30개 검사 · 연관 소견</small></div><span class="chev">›</span></div>
+      </div><div class="disc">교육·참고용 · 진료 판단은 의료진의 책임입니다</div></div>
+      <div class="tabbar"><div class="tab on"><span class="g">🗂️</span>카드</div><div class="tab"><span class="g">📖</span>가이드</div><div class="tab"><span class="g">📝</span>노트</div><div class="tab"><span class="g">🩺</span>회진</div><div class="tab"><span class="g">👤</span>프로필</div></div>
+    </div></div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><div class="ix">A · 카드 (레퍼런스)</div><h2>가이드라인 그룹 + Class 톤</h2></div>
+    <div class="phone"><div class="notch"></div><div class="scr">
+      <div class="sb"><span>22:41</span><span>카드</span></div>
+      <div class="body"><div class="pad">
+        <div class="eyebrow">임상 카드</div>
+        <div class="htitle">지역사회폐렴</div>
+        <div class="gl"><span>🩺</span><b>대한감염학회 · 2022</b></div>
+        <div class="gtitle">지역사회폐렴 항생제 치료 지침</div>
+        <div class="lc">
+          <div class="crow"><div class="ic">🦠</div><div style="flex:1"><span class="tone t1"><span class="d"></span>Class I · 권고</span> <span class="ev">근거 A</span><div class="ti">입원 비중환: β-lactam + macrolide</div><div class="en">Inpatient non-ICU</div></div><span class="chev">›</span></div>
+          <div class="crow"><div class="ic">💊</div><div style="flex:1"><span class="tone t2a"><span class="d"></span>Class IIa · 타당</span> <span class="ev">근거 B</span><div class="ti">호흡기 fluoroquinolone 단독</div><div class="en">Respiratory FQ</div></div><span class="chev">›</span></div>
+          <div class="crow"><div class="ic">🧪</div><div style="flex:1"><span class="tone t3"><span class="d"></span>Class III · 비권고</span> <span class="ev">근거 C</span><div class="ti">일상적 macrolide 단독</div><div class="en">Routine macrolide</div></div><span class="chev">›</span></div>
+        </div>
+      </div><div class="disc">교육·참고용 · 진료 판단은 의료진의 책임입니다</div></div>
+      <div class="tabbar"><div class="tab on"><span class="g">🗂️</span>카드</div><div class="tab"><span class="g">📖</span>가이드</div><div class="tab"><span class="g">📝</span>노트</div><div class="tab"><span class="g">🩺</span>회진</div><div class="tab"><span class="g">👤</span>프로필</div></div>
+    </div></div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><div class="ix">A · 퇴원요약 (도구)</div><h2>기존 폼 + 체크리스트</h2></div>
+    <div class="phone"><div class="notch"></div><div class="scr">
+      <div class="sb"><span>22:43</span><span>퇴원요약</span></div>
+      <div class="nav"><span class="bk">‹</span><span class="nt">퇴원요약</span></div>
+      <div class="body"><div class="pad">
+        <div class="eyebrow" style="margin-top:6px">SOAP 기반</div>
+        <div class="htitle" style="font-size:23px">퇴원요약 작성</div>
+        <div class="fld" style="margin-top:14px"><div class="fl">진단</div>
+          <div class="chk"><span class="box on">✓</span>지역사회폐렴</div>
+          <div class="chk"><span class="box on">✓</span>급성 신손상(AKI)</div>
+        </div>
+        <div class="fld"><div class="fl">경과</div>
+          <div class="chk"><span class="box on">✓</span>항생제 반응 양호</div>
+          <div class="chk"><span class="box">　</span>합병증 없음</div>
+          <div class="chk"><span class="box on">✓</span>신기능 회복</div>
+        </div>
+      </div><div class="spacer"></div>
+        <div class="cta">요약 생성</div>
+        <div class="disc">교육·참고용 · 진료 판단은 의료진의 책임입니다</div>
+      </div>
+      <div class="tabbar"><div class="tab on"><span class="g">🗂️</span>카드</div><div class="tab"><span class="g">📖</span>가이드</div><div class="tab"><span class="g">📝</span>노트</div><div class="tab"><span class="g">🩺</span>회진</div><div class="tab"><span class="g">👤</span>프로필</div></div>
+    </div></div>
+  </div>
+
+</div>
+<p class="foot">방향 A = 현재 IA(카드·가이드·노트·회진·프로필 탭) 유지 + 시각 폴리시. 비교용: <b>B</b>=ia-v2-canonical, <b>C</b>=ia-dir-C-hud-v2. 이모지 placeholder.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GuideOne · Wayfinder — 안내판 UX (맥락 1탭 → 다음 한 걸음)</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root{
+  --bg:#FFFFFF;--bg2:#F2F4F6;--bg3:#E5E8EB;
+  --fg:#191F28;--fg2:#4E5968;--fg3:#8B95A1;
+  --brand-50:#E6F4F4;--brand:#0F7575;--brand-600:#0B5C5C;--brand-700:#084848;
+  --acc-50:#ECFDF5;--acc:#10B981;--acc-600:#059669;--acc-700:#047857;
+  --lvA:#2563EB;--lvB:#7C3AED;--warn:#F59E0B;--n900:#111827;
+  --r:16px;--rs:11px;--rf:9999px;
+  --disp:"Plus Jakarta Sans",Pretendard,system-ui,sans-serif;
+  --sans:Pretendard,"Plus Jakarta Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Menlo,monospace;
+  --sh:0 6px 16px -4px rgba(16,24,40,.10),0 2px 6px -2px rgba(16,24,40,.06);
+  --shL:0 24px 48px -12px rgba(11,92,92,.18),0 8px 16px -8px rgba(16,24,40,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--fg);line-height:1.45;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(1100px 560px at 10% -10%,var(--brand-50),transparent 60%),radial-gradient(900px 480px at 95% 0,var(--acc-50),transparent 55%),var(--bg2);
+  padding:clamp(20px,4vw,52px)}
+.wrap{max-width:1320px;margin:0 auto}
+.kick{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--brand-600);background:#fff;border:1px solid var(--bg3);padding:7px 12px;border-radius:var(--rf);box-shadow:var(--sh)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+h1{font-family:var(--disp);font-weight:800;letter-spacing:-.025em;line-height:1.05;font-size:clamp(1.9rem,1rem+3vw,3rem);margin:16px 0 10px}
+h1 em{font-style:normal;color:var(--brand)}
+.dek{font-size:clamp(14px,.5vw+13px,16px);color:var(--fg2);max-width:66ch}
+.dek b{color:var(--fg);font-weight:700}
+.gallery{display:flex;flex-wrap:wrap;gap:clamp(20px,2.4vw,40px);align-items:flex-start;margin-top:34px}
+.col{flex:1;min-width:300px;max-width:360px}
+.cap{margin:0 4px 14px}
+.cap .ix{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--acc-600)}
+.cap h2{font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:-.01em;margin:3px 0 5px}
+.cap p{font-size:13px;color:var(--fg2)}
+.phone{width:100%;aspect-ratio:360/740;border-radius:40px;background:var(--bg);box-shadow:var(--shL);border:1px solid rgba(16,24,40,.06);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:100px;height:24px;background:var(--n900);border-radius:var(--rf);z-index:9}
+.scr{flex:1;display:flex;flex-direction:column;overflow:hidden;padding-top:40px}
+.sb{display:flex;justify-content:space-between;padding:0 20px 6px;font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--fg2)}
+.body{flex:1;overflow:hidden;padding:4px 14px 0;display:flex;flex-direction:column}
+.ctx{display:flex;gap:7px;overflow:hidden}
+.ctx .c{flex:1;text-align:center;font-size:11px;font-weight:800;padding:9px 0;border-radius:var(--rf);background:var(--bg2);color:var(--fg3)}
+.ctx .c .g{font-size:15px;display:block;margin-bottom:1px}
+.ctx .c.on{background:var(--brand);color:#fff;box-shadow:var(--sh)}
+.here{display:flex;align-items:center;gap:8px;margin:14px 2px 4px}
+.here .pin{font-size:14px}
+.here b{font-family:var(--disp);font-size:15px;font-weight:800;letter-spacing:-.01em}
+.here small{color:var(--fg3);font-size:11px;font-family:var(--mono);margin-left:auto}
+.ask{font-size:12.5px;color:var(--fg2);margin:2px 2px 12px}
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{display:flex;align-items:center;gap:13px;border:1px solid var(--bg3);border-radius:var(--r);background:#fff;padding:15px 15px;box-shadow:var(--sh)}
+.step .pg{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:22px;flex:none}
+.step h3{font-family:var(--disp);font-size:16px;font-weight:800;letter-spacing:-.01em}
+.step small{display:block;font-size:11.5px;color:var(--fg3);margin-top:2px}
+.step .arr{margin-left:auto;color:var(--brand);font-size:20px;font-weight:700}
+.p-brand{background:var(--brand-50);color:var(--brand)} .p-acc{background:var(--acc-50);color:var(--acc-700)}
+.p-blue{background:#E0EDFF;color:var(--lvA)} .p-amb{background:#FEF3C7;color:#B45309} .p-vio{background:#EDE7FF;color:var(--lvB)}
+.searchmini{margin-top:auto;margin-bottom:8px;display:flex;align-items:center;gap:7px;background:var(--bg2);border-radius:var(--rf);padding:9px 13px;color:var(--fg3);font-size:12px;font-weight:500}
+.tabbar{border-top:1px solid var(--bg3);background:#fff;display:flex;padding:8px 30px 13px}
+.tab{flex:1;text-align:center;font-size:10px;font-weight:800;color:var(--fg3);display:flex;flex-direction:column;align-items:center;gap:3px}
+.tab .g{font-size:18px}
+.tab.on{color:var(--brand)}
+.route{display:flex;align-items:center;gap:0;margin:14px 2px 12px}
+.node{width:13px;height:13px;border-radius:50%;background:var(--bg3);flex:none}
+.node.done{background:var(--acc)} .node.now{background:var(--brand);box-shadow:0 0 0 5px var(--brand-50)}
+.seg{flex:1;height:3px;background:var(--bg3)} .seg.done{background:var(--acc)}
+.routelab{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:var(--fg3);margin:0 2px 14px}
+.routelab b{color:var(--brand)}
+.bigq{font-family:var(--disp);font-size:20px;font-weight:800;letter-spacing:-.02em;margin:2px 2px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:6px}
+.chip{font-size:12.5px;font-weight:600;padding:8px 13px;border-radius:var(--rf);border:1px solid var(--bg3);background:#fff;color:var(--fg2)}
+.chip.sel{background:var(--brand);color:#fff;border-color:var(--brand)}
+.next{margin-top:auto;background:var(--brand-600);color:#fff;border-radius:var(--rf);padding:15px;text-align:center;font-family:var(--disp);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px}
+.undo{text-align:center;font-size:11.5px;font-weight:700;color:var(--fg3);padding:11px 0 6px}
+.note{margin-top:42px;background:#fff;border:1px solid var(--bg3);border-radius:18px;box-shadow:var(--sh);padding:22px;max-width:880px}
+.note h2{font-family:var(--disp);font-weight:800;font-size:19px;margin-bottom:10px}
+.note ul{margin-left:18px;font-size:13.5px;color:var(--fg2);line-height:1.7}
+.note b{color:var(--fg)}
+.foot{margin-top:20px;font-size:12px;color:var(--fg3);max-width:74ch}
+.foot code{font-family:var(--mono);font-size:11px;background:var(--bg3);padding:2px 6px;border-radius:5px;color:var(--fg2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="kick"><span class="dot"></span>GuideOne · Wayfinder · 임상 UX × 지하철 환승</span>
+  <h1>안내판 — <em>검색하지 말고, 따라오세요</em></h1>
+  <p class="dek">홈이 검색창·탭 그리드가 아니라 <b>"환승 안내판 한 장"</b>. 맥락(<b>당직/회진/외래/공부</b>)을 1탭으로 고르면
+    <b>지금의 다음 한 걸음</b>만 큰 카드로 떠오릅니다. "무엇을 찾을지" 고민이 사라짐 = 엄청 편함. 작업 안에서도 *역 → 다음 역* 따라가기.</p>
+
+  <div class="gallery">
+
+    <!-- 1. 안내판 (당직) -->
+    <div class="col">
+      <div class="cap"><div class="ix">화면 1 · 안내판 (당직 맥락)</div><h2>맥락 1탭 → 다음 한 걸음</h2><p>You-are-here 앵커 + 픽토그램 큰 카드. 한 손 엄지 영역.</p></div>
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="sb"><span>22:40</span><span>내과 R2 · 당직</span></div>
+        <div class="body">
+          <div class="ctx">
+            <div class="c on"><span class="g">🌙</span>당직</div>
+            <div class="c"><span class="g">🩺</span>회진</div>
+            <div class="c"><span class="g">🏥</span>외래</div>
+            <div class="c"><span class="g">📖</span>공부</div>
+          </div>
+          <div class="here"><span class="pin">📍</span><b>당직 모드</b><small>22:40</small></div>
+          <div class="ask">지금 다음에 무엇을 할까요?</div>
+          <div class="steps">
+            <div class="step"><div class="pg p-brand">🦠</div><div><h3>경험적 항생제</h3><small>부위 고르면 스펙트럼 한 장</small></div><span class="arr">›</span></div>
+            <div class="step"><div class="pg p-amb">💊</div><div><h3>야간 약물</h3><small>용량·금기 2초 조회</small></div><span class="arr">›</span></div>
+            <div class="step"><div class="pg p-acc">📋</div><div><h3>인계 조립</h3><small>SBAR 탭으로 만들기</small></div><span class="arr">›</span></div>
+            <div class="step"><div class="pg p-vio">☎️</div><div><h3>시니어 연락 기준</h3><small>언제 깨울지</small></div><span class="arr">›</span></div>
+          </div>
+          <div class="searchmini">🔍 직접 목적지 입력 (검색)</div>
+        </div>
+        <div class="tabbar"><div class="tab on"><span class="g">🧭</span>안내판</div><div class="tab"><span class="g">👤</span>내 정보</div></div>
+      </div></div>
+    </div>
+
+    <!-- 2. 안내판 (회진) -->
+    <div class="col">
+      <div class="cap"><div class="ix">화면 2 · 안내판 (회진 맥락)</div><h2>같은 골격, 콘텐츠만 스왑</h2><p>맥락 칩만 바꿔도 "다음 걸음"이 통째로 달라짐.</p></div>
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="sb"><span>08:10</span><span>내과 R2 · 회진</span></div>
+        <div class="body">
+          <div class="ctx">
+            <div class="c"><span class="g">🌙</span>당직</div>
+            <div class="c on"><span class="g">🩺</span>회진</div>
+            <div class="c"><span class="g">🏥</span>외래</div>
+            <div class="c"><span class="g">📖</span>공부</div>
+          </div>
+          <div class="here"><span class="pin">📍</span><b>회진 · 담당 8명</b><small>08:10</small></div>
+          <div class="ask">회진 30분 전 — 다음 한 걸음</div>
+          <div class="steps">
+            <div class="step"><div class="pg p-acc">📋</div><div><h3>회진 프렙</h3><small>환자별 체크 한 줄</small></div><span class="arr">›</span></div>
+            <div class="step"><div class="pg p-blue">🧪</div><div><h3>오늘 검사 수치</h3><small>결과·연관 소견 해석</small></div><span class="arr">›</span></div>
+            <div class="step"><div class="pg p-amb">💊</div><div><h3>약물 신기능 보정</h3><small>eGFR 자동 반영</small></div><span class="arr">›</span></div>
+            <div class="step"><div class="pg p-vio">🎓</div><div><h3>교수 질문 대비</h3><small>근거로 점프</small></div><span class="arr">›</span></div>
+          </div>
+          <div class="searchmini">🔍 직접 목적지 입력 (검색)</div>
+        </div>
+        <div class="tabbar"><div class="tab on"><span class="g">🧭</span>안내판</div><div class="tab"><span class="g">👤</span>내 정보</div></div>
+      </div></div>
+    </div>
+
+    <!-- 3. 따라가기 -->
+    <div class="col">
+      <div class="cap"><div class="ix">화면 3 · 따라가기 (작업 내 환승)</div><h2>역 → 다음 역</h2><p>작업 안에서도 한 번에 한 걸음 + breadcrumb + 1탭 되돌리기.</p></div>
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="sb"><span>22:42</span><span>인계 조립</span></div>
+        <div class="body">
+          <div class="route">
+            <div class="node done"></div><div class="seg done"></div>
+            <div class="node now"></div><div class="seg"></div>
+            <div class="node"></div>
+          </div>
+          <div class="routelab"><span>① 환자</span><b>② 상황(S)</b><span>③ 요청(R)</span></div>
+          <div class="here"><span class="pin">📍</span><b>지금: 상황(S)</b><small>2/3</small></div>
+          <div class="bigq">상황을 탭으로 고르세요</div>
+          <div class="chips">
+            <span class="chip sel">SpO₂ 88%로 하강</span><span class="chip">발열 38.9℃</span>
+            <span class="chip">소변량 감소</span><span class="chip sel">의식 처짐</span><span class="chip">+ 추가</span>
+          </div>
+          <div class="next">다음 → 요청(R)</div>
+          <div class="undo">↩ 한 정거장 되돌리기</div>
+        </div>
+        <div class="tabbar"><div class="tab on"><span class="g">🧭</span>안내판</div><div class="tab"><span class="g">👤</span>내 정보</div></div>
+      </div></div>
+    </div>
+
+  </div>
+
+  <div class="note">
+    <h2>이 목업이 보여주는 것 (왜 "엄청 편한"가)</h2>
+    <ul>
+      <li><b>결정 부담 제거</b> — 검색창("뭘 칠까")·탭 그리드("어디 있더라") 대신, <b>맥락 1탭</b>이면 그 순간의 다음 걸음만 떠오름. (idea #1 핵심)</li>
+      <li><b>You-are-here 앵커</b> — 화면 어디서나 "지금 너는 [당직]의 [이 단계]"가 고정 → 맥락 급변에도 길 안 잃음.</li>
+      <li><b>역명 한 줄 + 픽토그램 + 한 손</b> — 글 안 읽고 곁눈질 2초, 액션은 엄지 영역. (idea #2)</li>
+      <li><b>작업도 turn-by-turn</b> — 인계/퇴원요약도 한 번에 한 걸음 + breadcrumb + <b>한 정거장 되돌리기</b>(실수해도 저비용 → 두려움 없이 탭).</li>
+      <li><b>탭은 2개</b>(안내판·내 정보) — 14탭 → 2탭. 나머지는 전부 "다음 걸음"과 검색으로 도달.</li>
+    </ul>
+  </div>
+
+  <p class="foot">실제 토큰 사용 — <code>--brand #0F7575</code> <code>--acc #10B981</code>. 이모지는 placeholder(구현 시 lucide + 표준 임상 픽토그램).
+    "다음 걸음" 목록은 맥락별 데이터로 정의(역할×맥락 매트릭스). SaMD: 행위 권고 아님 — 정보·점수로 가는 *길 안내*만.</p>
+
+</div>
+</body>
+</html>
