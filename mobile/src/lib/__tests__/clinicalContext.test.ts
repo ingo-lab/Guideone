@@ -44,3 +44,24 @@ describe('resolveContext — 역할 우선 규칙', () => {
     expect(resolveContext({ segment: 'r2', now: at('2026-05-30T22:00:00+09:00') }).confidence).toBeLessThan(1);
   });
 });
+
+describe('resolveContext — 경계 시각(KST)', () => {
+  it('07:00 KST → rounds (oncall 끝)', () => {
+    expect(resolveContext({ segment: 'r2', now: at('2026-05-30T07:00:00+09:00') }).mode).toBe('rounds');
+  });
+  it('11:00 KST → opd (rounds 끝)', () => {
+    expect(resolveContext({ segment: 'r2', now: at('2026-05-30T11:00:00+09:00') }).mode).toBe('opd');
+  });
+  it('21:00 KST → oncall (opd 끝)', () => {
+    expect(resolveContext({ segment: 'r2', now: at('2026-05-30T21:00:00+09:00') }).mode).toBe('oncall');
+  });
+  it('06:59 KST → oncall', () => {
+    expect(resolveContext({ segment: 'r2', now: at('2026-05-30T06:59:00+09:00') }).mode).toBe('oncall');
+  });
+});
+
+describe('resolveContext — private 는 임상 family', () => {
+  it('private 낮(14시) → opd', () => {
+    expect(resolveContext({ segment: 'private', now: at('2026-05-30T14:00:00+09:00') }).mode).toBe('opd');
+  });
+});
