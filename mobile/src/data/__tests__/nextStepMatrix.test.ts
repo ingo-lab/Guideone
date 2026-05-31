@@ -10,6 +10,7 @@ import {
   type NextStep,
 } from '../nextStepMatrix';
 import type { ContextMode } from '@/lib/clinicalContext';
+import { labelForRoute } from '@/lib/routeLabels';
 
 const BANNED_VERBS = ['처방', '투여', '권고', '시행', '처치']; // F250 행위동사
 
@@ -49,6 +50,16 @@ describe('NEXT_STEP_MATRIX — F250 행위동사 0 (SaMD 가드)', () => {
       for (const v of BANNED_VERBS) {
         expect(hay.includes(v)).toBe(false);
       }
+    }
+  });
+});
+
+describe('NEXT_STEP_MATRIX — 라우트 정합', () => {
+  it('모든 라우트 키가 labelForRoute 로 비어있지 않은 문자열을 돌려준다', () => {
+    for (const s of allSteps()) {
+      const label = labelForRoute(s.key);
+      expect(typeof label).toBe('string');
+      expect(label.length).toBeGreaterThan(0);
     }
   });
 });
