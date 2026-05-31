@@ -1,12 +1,13 @@
 /**
  * R203 — 연구 탭 (researcher / fellow / attending segment).
  *
- * 구성:
- *   - PubMed 검색 (PubMedQueryBuilder)
- *   - 기타 검색 사이트 (Scholar / KAMS / Cochrane)
+ * 구성 (R207 — ExpandableSection 으로 스캔 가능한 카테고리화):
+ *   - 논문 검색 (PubMedQueryBuilder + 기타 검색 사이트) — defaultOpen
  *   - 북마크 · 읽을거리 (useReadLaterStore 재사용 — 메타데이터만)
  *   - 학회 업데이트 (GUIDELINE_UPDATES 메타 + deep link — 0byte rule)
  *   - IRB · 통계 레퍼런스 (external link card)
+ *
+ * 각 영역은 접을 수 있는 카테고리로 묶여 긴 평면 스크롤 대신 개요로 보임.
  *
  * 0byte: 가이드라인 본문 저장 X — 메타데이터 + 링크만.
  * PHI: 환자 데이터 입력/저장 X.
@@ -25,6 +26,7 @@ import { useReadLaterStore } from '@/stores/readLater';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { EmptyState } from '@/ui/atoms/EmptyState';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
+import { ExpandableSection } from '@/ui/molecules/ExpandableSection';
 import { PubMedQueryBuilder } from '@/ui/molecules/PubMedQueryBuilder';
 
 import { selectResearchUpdates } from '@/lib/researchUpdates';
@@ -156,34 +158,43 @@ export default function ResearchTabScreen() {
           </Text>
         </View>
 
-        {/* PubMed query builder (R173b) */}
-        <View className="mb-6">
-          <Eyebrow>PubMed 검색</Eyebrow>
-          <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-1 mb-3">
-            chip 클릭으로 조건 추가 · 순서 조정 후 검색
-          </Text>
-          <PubMedQueryBuilder />
-        </View>
+        {/* 논문 검색 — PubMed builder + 기타 검색 사이트 (defaultOpen) */}
+        <View className="mb-4">
+          <ExpandableSection
+            title="논문 검색"
+            defaultOpen
+            testID="research-search-section"
+          >
+            <Eyebrow>PubMed 검색</Eyebrow>
+            <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs mb-3">
+              chip 클릭으로 조건 추가 · 순서 조정 후 검색
+            </Text>
+            <PubMedQueryBuilder />
 
-        {/* Secondary external links */}
-        <View className="mb-6">
-          <Eyebrow>기타 검색 사이트</Eyebrow>
-          <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm mt-3">
-            {SECONDARY_LINKS.map((link, idx, arr) => (
-              <QuickLinkRow
-                key={link.id}
-                link={link}
-                isLast={idx === arr.length - 1}
-              />
-            ))}
-          </View>
+            <View className="mt-5">
+              <Eyebrow>기타 검색 사이트</Eyebrow>
+              <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+                {SECONDARY_LINKS.map((link, idx, arr) => (
+                  <QuickLinkRow
+                    key={link.id}
+                    link={link}
+                    isLast={idx === arr.length - 1}
+                  />
+                ))}
+              </View>
+            </View>
+          </ExpandableSection>
         </View>
 
         {/* 북마크 · 읽을거리 — useReadLaterStore 재사용 (메타데이터만) */}
-        <View className="mb-6">
-          <Eyebrow>북마크 · 읽을거리</Eyebrow>
-          {readLaterItems.length === 0 ? (
-            <View className="mt-3">
+        <View className="mb-4">
+          <ExpandableSection
+            title="북마크 · 읽을거리"
+            count={readLaterItems.length}
+            defaultOpen={readLaterItems.length > 0}
+            testID="research-bookmarks-section"
+          >
+            {readLaterItems.length === 0 ? (
               <EmptyState
                 icon={Bookmark}
                 title="저장한 읽을거리가 없어요"
@@ -191,124 +202,134 @@ export default function ResearchTabScreen() {
                 ctaLabel="가이드라인 보러가기"
                 onCta={() => router.push('/(tabs)/guidelines')}
               />
-            </View>
-          ) : (
-            <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm mt-3">
-              {readLaterItems.map((item, idx, arr) => (
-                <Pressable
-                  key={item.cardId}
-                  onPress={() =>
-                    router.push({
-                      pathname: '/(tabs)/guidelines/[id]',
-                      params: { id: item.cardId },
-                    })
-                  }
-                  accessibilityRole="button"
-                  accessibilityLabel={`${item.titleKo} 열기`}
-                  className={`flex-row items-center gap-3 px-4 py-3.5${
-                    idx === arr.length - 1
-                      ? ''
-                      : ' border-b border-bg-tertiary dark:border-bg-d-tertiary'
-                  } active:bg-bg-secondary dark:active:bg-bg-d-tertiary`}
-                >
-                  <View className="w-9 h-9 rounded-xl bg-accent-50 items-center justify-center flex-shrink-0">
-                    <Bookmark size={16} color="#10B981" strokeWidth={2} />
-                  </View>
-                  <View className="flex-1">
-                    <Text
-                      className="text-fg-primary dark:text-fg-d-primary text-sm font-semibold"
-                      numberOfLines={1}
-                    >
-                      {item.titleKo}
-                    </Text>
-                    <Text
-                      className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-0.5"
-                      numberOfLines={1}
-                    >
-                      {item.societyCode} · {item.guidelineTitleKo}
-                    </Text>
-                  </View>
-                </Pressable>
-              ))}
-            </View>
-          )}
+            ) : (
+              <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+                {readLaterItems.map((item, idx, arr) => (
+                  <Pressable
+                    key={item.cardId}
+                    onPress={() =>
+                      router.push({
+                        pathname: '/(tabs)/guidelines/[id]',
+                        params: { id: item.cardId },
+                      })
+                    }
+                    accessibilityRole="button"
+                    accessibilityLabel={`${item.titleKo} 열기`}
+                    className={`flex-row items-center gap-3 px-4 py-3.5${
+                      idx === arr.length - 1
+                        ? ''
+                        : ' border-b border-bg-tertiary dark:border-bg-d-tertiary'
+                    } active:bg-bg-secondary dark:active:bg-bg-d-tertiary`}
+                  >
+                    <View className="w-9 h-9 rounded-xl bg-accent-50 items-center justify-center flex-shrink-0">
+                      <Bookmark size={16} color="#10B981" strokeWidth={2} />
+                    </View>
+                    <View className="flex-1">
+                      <Text
+                        className="text-fg-primary dark:text-fg-d-primary text-sm font-semibold"
+                        numberOfLines={1}
+                      >
+                        {item.titleKo}
+                      </Text>
+                      <Text
+                        className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-0.5"
+                        numberOfLines={1}
+                      >
+                        {item.societyCode} · {item.guidelineTitleKo}
+                      </Text>
+                    </View>
+                  </Pressable>
+                ))}
+              </View>
+            )}
+          </ExpandableSection>
         </View>
 
         {/* 학회 업데이트 — GUIDELINE_UPDATES 메타 + deep link (0byte rule) */}
         {researchUpdates.length > 0 ? (
-          <View className="mb-6">
-            <Eyebrow>학회 업데이트</Eyebrow>
-            <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm mt-3">
-              {researchUpdates.map((u, idx, arr) => (
-                <Pressable
-                  key={u.id}
-                  onPress={() => {
-                    if (u.url) {
-                      Linking.openURL(u.url);
-                      return;
-                    }
-                    router.push({
-                      pathname: '/(tabs)/guidelines/[id]',
-                      params: { id: u.guidelineId },
-                    });
-                  }}
-                  accessibilityRole="button"
-                  accessibilityLabel={`${u.guidelineTitleKo} 업데이트 열기`}
-                  className={`flex-row items-start gap-3 px-4 py-3.5${
-                    idx === arr.length - 1
-                      ? ''
-                      : ' border-b border-bg-tertiary dark:border-bg-d-tertiary'
-                  } active:bg-bg-secondary dark:active:bg-bg-d-tertiary`}
-                >
-                  <View className="w-9 h-9 rounded-xl bg-accent-50 items-center justify-center flex-shrink-0">
-                    <Newspaper size={16} color="#10B981" strokeWidth={2} />
-                  </View>
-                  <View className="flex-1">
-                    <View className="flex-row items-center gap-2 flex-wrap">
-                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold">
-                        {u.societyCode}
+          <View className="mb-4">
+            <ExpandableSection
+              title="학회 업데이트"
+              count={researchUpdates.length}
+              testID="research-updates-section"
+            >
+              <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+                {researchUpdates.map((u, idx, arr) => (
+                  <Pressable
+                    key={u.id}
+                    onPress={() => {
+                      if (u.url) {
+                        Linking.openURL(u.url);
+                        return;
+                      }
+                      router.push({
+                        pathname: '/(tabs)/guidelines/[id]',
+                        params: { id: u.guidelineId },
+                      });
+                    }}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${u.guidelineTitleKo} 업데이트 열기`}
+                    className={`flex-row items-start gap-3 px-4 py-3.5${
+                      idx === arr.length - 1
+                        ? ''
+                        : ' border-b border-bg-tertiary dark:border-bg-d-tertiary'
+                    } active:bg-bg-secondary dark:active:bg-bg-d-tertiary`}
+                  >
+                    <View className="w-9 h-9 rounded-xl bg-accent-50 items-center justify-center flex-shrink-0">
+                      <Newspaper size={16} color="#10B981" strokeWidth={2} />
+                    </View>
+                    <View className="flex-1">
+                      <View className="flex-row items-center gap-2 flex-wrap">
+                        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold">
+                          {u.societyCode}
+                        </Text>
+                        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs">
+                          ·
+                        </Text>
+                        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs">
+                          {formatDate(u.publishedAt)}
+                        </Text>
+                      </View>
+                      <Text
+                        className="text-fg-primary dark:text-fg-d-primary text-sm font-semibold mt-1"
+                        numberOfLines={2}
+                      >
+                        {u.guidelineTitleKo}
                       </Text>
-                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs">
-                        ·
-                      </Text>
-                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs">
-                        {formatDate(u.publishedAt)}
+                      <Text
+                        className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-1 leading-5"
+                        numberOfLines={2}
+                      >
+                        {u.summaryKo}
                       </Text>
                     </View>
-                    <Text
-                      className="text-fg-primary dark:text-fg-d-primary text-sm font-semibold mt-1"
-                      numberOfLines={2}
-                    >
-                      {u.guidelineTitleKo}
-                    </Text>
-                    <Text
-                      className="text-fg-secondary dark:text-fg-d-secondary text-xs mt-1 leading-5"
-                      numberOfLines={2}
-                    >
-                      {u.summaryKo}
-                    </Text>
-                  </View>
-                  {u.url ? (
-                    <ExternalLink size={15} color="#8B95A1" />
-                  ) : null}
-                </Pressable>
-              ))}
-            </View>
+                    {u.url ? (
+                      <ExternalLink size={15} color="#8B95A1" />
+                    ) : null}
+                  </Pressable>
+                ))}
+              </View>
+            </ExpandableSection>
           </View>
         ) : null}
 
         {/* IRB · 통계 레퍼런스 — external link card */}
-        <View className="mb-6">
-          <Eyebrow>IRB · 통계 레퍼런스</Eyebrow>
-          <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm mt-3">
-            {REFERENCE_LINKS.map((link, idx, arr) => (
-              <QuickLinkRow
-                key={link.id}
-                link={link}
-                isLast={idx === arr.length - 1}
-              />
-            ))}
-          </View>
+        <View className="mb-4">
+          <ExpandableSection
+            title="IRB · 통계 레퍼런스"
+            count={REFERENCE_LINKS.length}
+            testID="research-reference-section"
+          >
+            <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+              {REFERENCE_LINKS.map((link, idx, arr) => (
+                <QuickLinkRow
+                  key={link.id}
+                  link={link}
+                  isLast={idx === arr.length - 1}
+                />
+              ))}
+            </View>
+          </ExpandableSection>
         </View>
 
         {/* Segment-aware tip */}
