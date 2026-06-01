@@ -51,6 +51,8 @@ export default function CardsStack() {
       <Stack.Screen name="osce" />
       {/* LB01 — 검사 수치 해석 참고 */}
       <Stack.Screen name="lab-values" />
+      {/* QZ01 — 학습 퀴즈 (offline curated MCQ) */}
+      <Stack.Screen name="quiz" />
     </Stack>
   );
 }

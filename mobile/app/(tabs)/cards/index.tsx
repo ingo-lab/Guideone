@@ -5,6 +5,7 @@ import {
   AlertTriangle,
   Bell,
   BookOpen,
+  Brain,
   ChevronRight,
   ClipboardCheck,
   ClipboardList,
@@ -178,6 +179,15 @@ const FEATURE_SECTIONS: NavSection[] = [
     titleKo: '학습 · 본과',
     accentClass: 'text-accent-600',
     items: [
+      {
+        route: '/(tabs)/cards/quiz',
+        Icon: Brain,
+        iconColor: ICON_COLORS.accent,
+        iconBgClass: 'bg-accent-50',
+        titleKo: '학습 퀴즈',
+        subtitleKo: '핵심 개념 객관식 점검 · 오프라인 · 12문항',
+        a11yLabel: '학습 퀴즈 — 핵심 개념 객관식 점검 (오프라인)',
+      },
       {
         route: '/(tabs)/cards/physical-exam',
         Icon: Stethoscope,
