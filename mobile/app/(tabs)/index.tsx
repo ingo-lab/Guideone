@@ -40,7 +40,10 @@ import { useResponsive } from '@/lib/useResponsive';
 import { useAuthStore } from '@/stores/auth';
 import { useHospitalConfigStore } from '@/stores/hospitalConfig';
 import { useHospitalProtocolsStore } from '@/stores/hospitalProtocols';
+import { useMyTubesStore } from '@/stores/myTubes';
 import { useNotificationsStore } from '@/stores/notifications';
+import { usePinnedToolsStore } from '@/stores/pinnedTools';
+import { useReadLaterStore } from '@/stores/readLater';
 import { useSettingsStore } from '@/stores/settings';
 import { BackendHealthPill } from '@/ui/atoms/BackendHealthPill';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
@@ -292,12 +295,16 @@ export default function HomeScreen() {
   const segmentForRail = segment ?? null;
   // Wayfinder 맥락 칩 — null = 자동(추론), 그 외는 NextStepRail 의 manual override.
   const [manualCtx, setManualCtx] = useState<ContextMode | null>(null);
-  // 한눈 메트릭 — reuse the SAME demo values that feed the bottom stats card
-  // (searches 23 / bookmarks 8 / scoresRun 2). PHI 0 — no patient counts.
+  // Round 208 — 한눈 메트릭은 로컬 스토어에서 파생한 REAL 카운트.
+  // 모든 값은 디바이스 로컬·PHI 0 (배열 길이만 노출, 항목 내용은 노출 X).
+  // 셀렉터는 React hooks 규칙대로 컴포넌트 최상위에서 무조건 호출.
+  const tubeCount = useMyTubesStore((s) => s.tubes).length;
+  const pinnedCount = usePinnedToolsStore((s) => s.pinned).length;
+  const savedCount = useReadLaterStore((s) => s.list()).length;
   const homeMetrics: Metric[] = [
-    { label: '최근 검색', value: '23' },
-    { label: '즐겨찾기', value: '8', tone: 'accent' },
-    { label: '점수', value: '2', tone: 'info' },
+    { label: '내 관', value: String(tubeCount) },
+    { label: '고정', value: String(pinnedCount), tone: 'accent' },
+    { label: '저장', value: String(savedCount), tone: 'info' },
   ];
 
   return (
