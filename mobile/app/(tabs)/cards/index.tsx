@@ -34,12 +34,14 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useTubeTrail } from '@/hooks/useTubeTrail';
 import { t } from '@/i18n/strings';
 import { fetchCards, type CardDto, type GuidelineDto } from '@/lib/api';
 import { useGuidelineAlertsStore } from '@/stores/guidelineAlerts';
 import { useSettingsStore } from '@/stores/settings';
 import { ICON_COLORS } from '@/theme/iconColors';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
+import { MyTubesSection } from '@/ui/molecules/MyTubesSection';
 import { SubTabBar, type SubTab } from '@/ui/molecules/SubTabBar';
 
 const REC_TONES: Record<string, { dot: string; text: string; bg: string; label: string }> = {
@@ -275,6 +277,9 @@ export default function CardsTab() {
   const lang = useSettingsStore((s) => s.lang);
   const alertsUnreadCount = useGuidelineAlertsStore((s) => s.getUnreadCount());
 
+  // 내비게이션 동선을 수집해 '내 관' 제안/굵기에 반영 (round-203)
+  useTubeTrail();
+
   const allRaw = cardsQ.data?.cards ?? [];
   // Apply search across title (ko/en) + linked drugs/scores + recommendation
   const all = useMemo(() => {
@@ -474,6 +479,9 @@ export default function CardsTab() {
                 : t(lang, 'cards.heroSubtitleEmpty')}
             </Text>
           </View>
+
+          {/* 내 관 (My Tube) — 동선 기반 개인화 섹션 (round-203) */}
+          <MyTubesSection />
 
           {FEATURE_SECTIONS.map((section) => (
             <View key={section.titleKo} className="px-5 pt-5">

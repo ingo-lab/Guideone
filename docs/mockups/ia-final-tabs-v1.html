@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GuideOne · 최종 IA v1 — 나머지 탭 (레퍼런스·도구·내정보 + 본과생 학습)</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root{
+  --bg:#FFFFFF;--bg2:#F2F4F6;--bg3:#E5E8EB;
+  --fg:#191F28;--fg2:#4E5968;--fg3:#8B95A1;
+  --brand-50:#E6F4F4;--brand:#0F7575;--brand-600:#0B5C5C;--brand-700:#084848;
+  --acc-50:#ECFDF5;--acc:#10B981;--acc-600:#059669;--acc-700:#047857;
+  --lvA:#2563EB;--lvB:#7C3AED;--warn:#F59E0B;--n900:#111827;
+  --r:16px;--rs:11px;--rf:9999px;
+  --disp:"Plus Jakarta Sans",Pretendard,system-ui,sans-serif;
+  --sans:Pretendard,"Plus Jakarta Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Menlo,monospace;
+  --sh:0 6px 16px -4px rgba(16,24,40,.10),0 2px 6px -2px rgba(16,24,40,.06);
+  --shL:0 24px 48px -12px rgba(11,92,92,.18),0 8px 16px -8px rgba(16,24,40,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--fg);line-height:1.45;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(1100px 560px at 10% -10%,var(--brand-50),transparent 60%),radial-gradient(900px 480px at 95% 0,var(--acc-50),transparent 55%),var(--bg2);
+  padding:clamp(20px,4vw,52px)}
+.wrap{max-width:1500px;margin:0 auto}
+.kick{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--brand-600);background:#fff;border:1px solid var(--bg3);padding:7px 12px;border-radius:var(--rf);box-shadow:var(--sh)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+h1{font-family:var(--disp);font-weight:800;letter-spacing:-.025em;line-height:1.05;font-size:clamp(1.8rem,1rem+2.6vw,2.6rem);margin:16px 0 10px}
+h1 em{font-style:normal;color:var(--brand)}
+.dek{font-size:clamp(14px,.5vw+13px,16px);color:var(--fg2);max-width:66ch}
+.dek b{color:var(--fg);font-weight:700}
+.gallery{display:flex;flex-wrap:wrap;gap:clamp(18px,2vw,32px);align-items:flex-start;margin-top:32px}
+.col{flex:1;min-width:290px;max-width:330px}
+.cap{margin:0 4px 12px}
+.cap .ix{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--acc-600)}
+.cap h2{font-family:var(--disp);font-weight:700;font-size:18px;letter-spacing:-.01em;margin:3px 0 5px}
+.cap p{font-size:12.5px;color:var(--fg2)}
+.phone{width:100%;aspect-ratio:330/700;border-radius:38px;background:var(--bg);box-shadow:var(--shL);border:1px solid rgba(16,24,40,.06);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:92px;height:22px;background:var(--n900);border-radius:var(--rf);z-index:9}
+.scr{flex:1;display:flex;flex-direction:column;overflow:hidden;padding-top:38px}
+.sb{display:flex;justify-content:space-between;padding:0 18px 6px;font-family:var(--mono);font-size:10px;font-weight:600;color:var(--fg2)}
+.body{flex:1;overflow:hidden;padding:4px 13px 0;display:flex;flex-direction:column}
+.here{display:flex;align-items:center;gap:8px;margin:8px 2px 4px}
+.here .pin{font-size:13px}
+.here b{font-family:var(--disp);font-size:15px;font-weight:800;letter-spacing:-.01em}
+.here small{color:var(--fg3);font-size:10.5px;font-family:var(--mono);margin-left:auto}
+.search{display:flex;align-items:center;gap:7px;background:var(--bg2);border-radius:var(--rf);padding:9px 13px;margin-top:8px;color:var(--fg3);font-size:12.5px;font-weight:500}
+.sect{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--fg3);margin:14px 2px 7px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.pill{font-size:11px;font-weight:700;padding:5px 10px;border-radius:var(--rf);background:var(--acc-50);color:var(--acc-700)}
+.pill.on{background:var(--brand);color:#fff}
+.row1{display:flex;align-items:center;gap:11px;padding:11px 4px;border-bottom:1px solid var(--bg2)}
+.row1 .pg{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px;flex:none}
+.row1 h4{font-size:13.5px;font-weight:700}
+.row1 small{display:block;font-size:10px;color:var(--fg3);margin-top:1px}
+.row1 .go{margin-left:auto;color:var(--fg3);font-weight:700}
+.tag{margin-left:auto;font-size:9.5px;font-weight:800;color:var(--brand);background:var(--brand-50);border-radius:var(--rf);padding:3px 8px}
+.p-brand{background:var(--brand-50);color:var(--brand)} .p-acc{background:var(--acc-50);color:var(--acc-700)}
+.p-blue{background:#E0EDFF;color:var(--lvA)} .p-amb{background:#FEF3C7;color:#B45309} .p-vio{background:#EDE7FF;color:var(--lvB)} .p-gray{background:var(--bg2);color:var(--fg2)}
+.zero{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:800;color:var(--acc-700);background:var(--acc-50);border-radius:var(--rf);padding:4px 9px;margin:8px 2px 2px}
+.prof{display:flex;align-items:center;gap:12px;background:linear-gradient(150deg,var(--brand),var(--brand-600));border-radius:var(--r);padding:14px;color:#fff;box-shadow:var(--shL);margin-top:6px}
+.prof .av{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:20px}
+.prof h3{font-family:var(--disp);font-weight:800;font-size:16px}
+.prof small{font-size:11px;color:#bfe9e1}
+.tube{position:relative;border:1px solid var(--bg3);border-radius:var(--r);background:#fff;padding:11px 12px;box-shadow:var(--sh);margin-bottom:7px;overflow:hidden}
+.tube .v{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,var(--brand),var(--acc))}
+.tube h4{font-family:var(--disp);font-weight:700;font-size:13.5px;margin-left:6px}
+.tube small{font-size:10px;color:var(--fg3);margin-left:6px}
+.searchmini{margin-top:auto;margin-bottom:8px;display:flex;align-items:center;gap:7px;background:var(--bg2);border-radius:var(--rf);padding:9px 13px;color:var(--fg3);font-size:12px;font-weight:500}
+.tabbar{border-top:1px solid var(--bg3);background:#fff;display:flex;padding:6px 3px 11px}
+.tab{flex:1;text-align:center;font-size:8.5px;font-weight:700;color:var(--fg3);display:flex;flex-direction:column;align-items:center;gap:3px}
+.tab .g{font-size:16px;line-height:1}
+.tab.on{color:var(--brand)}
+.tab.anchor{position:relative}
+.tab.anchor::after{content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:16px;height:2px;border-radius:2px;background:var(--acc)}
+.foot{margin-top:24px;font-size:12px;color:var(--fg3);max-width:74ch}
+.foot code{font-family:var(--mono);font-size:11px;background:var(--bg3);padding:2px 6px;border-radius:5px;color:var(--fg2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="kick"><span class="dot"></span>GuideOne · 최종 IA · 나머지 탭</span>
+  <h1>레퍼런스 · 도구 · 내정보 + <em>본과생 학습</em></h1>
+  <p class="dek">홈(안내판)·병동은 앞서 봤고, 여기 나머지 탭 + 역할이 다른 본과생의 변형 탭. 전부 같은 옷: <b>You-are-here · 역명 한 줄 밀도 · 한 손 · 5탭</b>.</p>
+
+  <div class="gallery">
+
+    <!-- 레퍼런스 -->
+    <div class="col">
+      <div class="cap"><div class="ix">탭 · 레퍼런스 (조회형 코어)</div><h2>2초 조회 + 역할 추천</h2><p>소프트 앵커(A). 상단 추천은 맥락 적응.</p></div>
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="sb"><span>9:41</span><span>내과 R2</span></div>
+        <div class="body">
+          <div class="here"><span class="pin">📍</span><b>레퍼런스</b><small>조회형</small></div>
+          <div class="search">🔍 약물·검사·점수·가이드라인</div>
+          <div class="sect">내과 R2 추천 (적응형)</div>
+          <div class="pills"><span class="pill on">eGFR 보정</span><span class="pill">CURB-65</span><span class="pill">반코마이신</span><span class="pill">K⁺ 교정</span></div>
+          <div class="sect">카테고리</div>
+          <div class="row1"><div class="pg p-brand">🦠</div><div><h4>경험적 항생제</h4><small>20개 부위·스펙트럼</small></div><span class="go">›</span></div>
+          <div class="row1"><div class="pg p-acc">💊</div><div><h4>약물 상호작용·용량</h4><small>다제·신기능</small></div><span class="go">›</span></div>
+          <div class="row1"><div class="pg p-blue">🧪</div><div><h4>검사 수치 해석</h4><small>정상범위·연관</small></div><span class="go">›</span></div>
+          <div class="row1"><div class="pg p-vio">📖</div><div><h4>가이드라인</h4><small>딥링크·변경비교</small></div><span class="go">›</span></div>
+          <div class="row1"><div class="pg p-amb">🧮</div><div><h4>점수·계산기</h4><small>27+ · 결과만</small></div><span class="go">›</span></div>
+        </div>
+        <div class="tabbar"><div class="tab anchor"><span class="g">🧭</span>안내판</div><div class="tab"><span class="g">🏥</span>병동</div><div class="tab on"><span class="g">📚</span>레퍼런스</div><div class="tab"><span class="g">🛠️</span>도구</div><div class="tab anchor"><span class="g">👤</span>내정보</div></div>
+      </div></div>
+    </div>
+
+    <!-- 도구 -->
+    <div class="col">
+      <div class="cap"><div class="ix">탭 · 도구 (Tap-over-type)</div><h2>전부 조립식 입력</h2><p>퇴원요약·인계 등 = 칩·템플릿·토글. 타이핑 0줄.</p></div>
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="sb"><span>9:41</span><span>내과 R2</span></div>
+        <div class="body">
+          <div class="here"><span class="pin">📍</span><b>도구</b><small>조립식 입력</small></div>
+          <div class="zero">⌨️ 손글씨·직타보다 빠르게 — 전부 탭</div>
+          <div class="sect">자주 쓰는</div>
+          <div class="row1"><div class="pg p-acc">📋</div><h4>당직 인계 (SBAR)</h4><span class="tag">탭 조립</span></div>
+          <div class="row1"><div class="pg p-brand">📝</div><h4>퇴원요약</h4><span class="tag">탭 조립</span></div>
+          <div class="row1"><div class="pg p-blue">👥</div><h4>환자 설명 카드</h4><span class="tag">탭 조립</span></div>
+          <div class="sect">전체</div>
+          <div class="row1"><div class="pg p-amb">🩺</div><h4>라운드 프렙</h4><span class="go">›</span></div>
+          <div class="row1"><div class="pg p-vio">🗂️</div><h4>의무기록 (SOAP·H&P)</h4><span class="go">›</span></div>
+          <div class="row1"><div class="pg p-gray">🔄</div><h4>인수인계 (I-PASS)</h4><span class="go">›</span></div>
+        </div>
+        <div class="tabbar"><div class="tab anchor"><span class="g">🧭</span>안내판</div><div class="tab"><span class="g">🏥</span>병동</div><div class="tab"><span class="g">📚</span>레퍼런스</div><div class="tab on"><span class="g">🛠️</span>도구</div><div class="tab anchor"><span class="g">👤</span>내정보</div></div>
+      </div></div>
+    </div>
+
+    <!-- 내정보 -->
+    <div class="col">
+      <div class="cap"><div class="ix">탭 · 내 정보 (고정 앵커)</div><h2>나·내 관·설정</h2><p>My Tube(굵어지는 관)·노트·맥락/역할 설정.</p></div>
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="sb"><span>9:41</span><span>내과 R2</span></div>
+        <div class="body">
+          <div class="prof"><div class="av">👤</div><div><h3>내과 R2</h3><small>병동 세그먼트 · 데모 모드</small></div></div>
+          <div class="sect">내 관 (자주 가는 길)</div>
+          <div class="tube"><span class="v" style="width:10px"></span><h4>감염 회진</h4><small>항생제 → 용량 → 신기능 · 24회/30일</small></div>
+          <div class="tube"><span class="v" style="width:6px"></span><h4>당직 셋업</h4><small>야간약물 → 인계 · 11회/30일</small></div>
+          <div class="sect">보관·설정</div>
+          <div class="row1"><div class="pg p-acc">🔖</div><h4>노트·북마크</h4><span class="go">›</span></div>
+          <div class="row1"><div class="pg p-blue">🧮</div><h4>저장한 점수·계산</h4><span class="go">›</span></div>
+          <div class="row1"><div class="pg p-brand">🧭</div><h4>맥락·역할 설정</h4><span class="go">›</span></div>
+          <div class="row1"><div class="pg p-gray">🌐</div><h4>언어·테마</h4><span class="go">›</span></div>
+          <div class="row1"><div class="pg p-gray">📄</div><h4>면책·개인정보</h4><span class="go">›</span></div>
+        </div>
+        <div class="tabbar"><div class="tab anchor"><span class="g">🧭</span>안내판</div><div class="tab"><span class="g">🏥</span>병동</div><div class="tab"><span class="g">📚</span>레퍼런스</div><div class="tab"><span class="g">🛠️</span>도구</div><div class="tab on anchor"><span class="g">👤</span>내정보</div></div>
+      </div></div>
+    </div>
+
+    <!-- 본과생 학습 (역할 변형) -->
+    <div class="col">
+      <div class="cap"><div class="ix">역할 변형 · 본과생 (학습 탭)</div><h2>역할 바뀌면 탭도</h2><p>가운데 3탭이 학습·레퍼런스·연습으로 스왑(B).</p></div>
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="sb"><span>23:10</span><span>본과4 · 공부</span></div>
+        <div class="body">
+          <div class="here"><span class="pin">📍</span><b>학습 · KMLE</b><small>D-120</small></div>
+          <div class="search">🔍 과목·키워드·기출</div>
+          <div class="sect">본과4 추천 (적응형)</div>
+          <div class="pills"><span class="pill on">순환기 빈출</span><span class="pill">신장 야마</span><span class="pill">항생제 정리</span></div>
+          <div class="sect">학습</div>
+          <div class="row1"><div class="pg p-brand">📚</div><div><h4>강의·요약 노트</h4><small>분과별</small></div><span class="go">›</span></div>
+          <div class="row1"><div class="pg p-amb">📝</div><div><h4>기출·야마</h4><small>빈출 태그</small></div><span class="go">›</span></div>
+          <div class="row1"><div class="pg p-acc">🧠</div><div><h4>핵심 점수·기준</h4><small>레퍼런스로 점프</small></div><span class="go">›</span></div>
+        </div>
+        <div class="tabbar"><div class="tab anchor"><span class="g">🧭</span>안내판</div><div class="tab on"><span class="g">📚</span>학습</div><div class="tab"><span class="g">🔎</span>레퍼런스</div><div class="tab"><span class="g">🎯</span>연습</div><div class="tab anchor"><span class="g">👤</span>내정보</div></div>
+      </div></div>
+    </div>
+
+  </div>
+
+  <p class="foot">전부 최종 IA 일관 옷 — You-are-here · 역명 한 줄 · 한 손 · 5탭(양끝 고정). 본과생은 가운데 3탭이 <code>학습·레퍼런스·연습</code>으로 스왑(B).
+    실제 토큰 사용. 도구의 "탭 조립" 표식 = tap-over-type(타이핑 0줄). 이모지는 placeholder(구현 시 lucide·표준 픽토그램).</p>
+</div>
+</body>
+</html>

@@ -44,6 +44,10 @@ const STRINGS: Dict = {
   'tab.teach': { ko: '교육', en: 'Teaching' },
   'tab.opd': { ko: '외래', en: 'OPD' },
   'tab.notes.student': { ko: '학습', en: 'Study' },
+  'tab.reference': { ko: '레퍼런스', en: 'Reference' },
+  'tab.ward': { ko: '병동', en: 'Ward' },
+  'tab.tools': { ko: '도구', en: 'Tools' },
+  'tab.myinfo': { ko: '내정보', en: 'My info' },
 
   // ---------------------------------------------------------------
   // Home

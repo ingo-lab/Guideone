@@ -88,7 +88,8 @@ export type TabName =
   | 'profile'
   | 'research'
   | 'teach'
-  | 'opd';
+  | 'opd'
+  | 'cards';
 
 export interface TabSpec {
   readonly name: TabName;
@@ -135,65 +136,55 @@ export interface RoleFeatureGate {
 /** Default manifest used when a gate's tabManifest is undefined. */
 export const DEFAULT_TAB_MANIFEST: readonly TabSpec[] = [
   { name: 'home' },
-  { name: 'guidelines' },
-  { name: 'notes' },
-  { name: 'community' },
-  { name: 'explore' },
-  { name: 'rounds' },
-  { name: 'profile' },
+  { name: 'rounds', titleKey: 'tab.ward' },
+  { name: 'guidelines', titleKey: 'tab.reference' },
+  { name: 'cards', titleKey: 'tab.tools' },
+  { name: 'profile', titleKey: 'tab.myinfo' },
 ] as const;
 
 /** Student manifest — notes 탭 label '학습' 로 override, 회진 hidden. */
 const STUDENT_TAB_MANIFEST: readonly TabSpec[] = [
   { name: 'home' },
-  { name: 'guidelines' },
   { name: 'notes', titleKey: 'tab.notes.student' },
-  { name: 'community' },
-  { name: 'explore' },
-  { name: 'profile' },
+  { name: 'guidelines', titleKey: 'tab.reference' },
+  { name: 'cards', titleKey: 'tab.tools' },
+  { name: 'profile', titleKey: 'tab.myinfo' },
 ] as const;
 
 /** Fellow manifest — community → research swap. */
 const FELLOW_TAB_MANIFEST: readonly TabSpec[] = [
   { name: 'home' },
-  { name: 'guidelines' },
-  { name: 'notes' },
-  { name: 'research' },
-  { name: 'explore' },
-  { name: 'rounds' },
-  { name: 'profile' },
+  { name: 'rounds', titleKey: 'tab.ward' },
+  { name: 'guidelines', titleKey: 'tab.reference' },
+  { name: 'cards', titleKey: 'tab.tools' },
+  { name: 'profile', titleKey: 'tab.myinfo' },
 ] as const;
 
 /** Attending manifest — notes → teach, community → research. */
 const ATTENDING_TAB_MANIFEST: readonly TabSpec[] = [
   { name: 'home' },
-  { name: 'guidelines' },
   { name: 'teach' },
-  { name: 'research' },
-  { name: 'explore' },
-  { name: 'rounds' },
-  { name: 'profile' },
+  { name: 'guidelines', titleKey: 'tab.reference' },
+  { name: 'cards', titleKey: 'tab.tools' },
+  { name: 'profile', titleKey: 'tab.myinfo' },
 ] as const;
 
 /** Researcher manifest — notes → research, no rounds. */
 const RESEARCHER_TAB_MANIFEST: readonly TabSpec[] = [
   { name: 'home' },
-  { name: 'guidelines' },
   { name: 'research' },
-  { name: 'community' },
-  { name: 'explore' },
-  { name: 'profile' },
+  { name: 'guidelines', titleKey: 'tab.reference' },
+  { name: 'notes' },
+  { name: 'profile', titleKey: 'tab.myinfo' },
 ] as const;
 
 /** Private (개원의) manifest — rounds → opd. */
 const PRIVATE_TAB_MANIFEST: readonly TabSpec[] = [
   { name: 'home' },
-  { name: 'guidelines' },
-  { name: 'notes' },
-  { name: 'community' },
-  { name: 'explore' },
   { name: 'opd' },
-  { name: 'profile' },
+  { name: 'guidelines', titleKey: 'tab.reference' },
+  { name: 'cards', titleKey: 'tab.tools' },
+  { name: 'profile', titleKey: 'tab.myinfo' },
 ] as const;
 
 // ---------------------------------------------------------------------------

@@ -16,7 +16,7 @@ import {
   Users,
   Wind,
 } from 'lucide-react-native';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -28,6 +28,8 @@ import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { useResponsive } from '@/lib/useResponsive';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
+import { ExpandableSection } from '@/ui/molecules/ExpandableSection';
+import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 import { QuickActionTile } from '@/ui/molecules/QuickActionTile';
 
 /**
@@ -141,6 +143,10 @@ export default function ExploreScreen() {
   const allGuidelines = guidelinesQ.data?.guidelines ?? [];
   const buckets = useMemo(() => bucketBySpecialty(allGuidelines), [allGuidelines]);
 
+  // 탭 내부 가이드라인 검색 — 제목·학회·분과 기준 (Round 207)
+  const [query, setQuery] = useState('');
+  const trimmedQuery = query.trim();
+
   const recent = useMemo(
     () =>
       [...allGuidelines]
@@ -148,6 +154,24 @@ export default function ExploreScreen() {
         .slice(0, 5),
     [allGuidelines],
   );
+
+  // 검색어가 있으면 전체 가이드라인에서 매칭 (최대 12개), 없으면 최근 발행 5개.
+  const guidelineMatches = useMemo(() => {
+    const q = trimmedQuery.toLowerCase();
+    if (q.length === 0) return recent;
+    return allGuidelines
+      .filter(
+        (g) =>
+          g.title_ko.toLowerCase().includes(q) ||
+          (g.title_en?.toLowerCase().includes(q) ?? false) ||
+          g.society.name_ko.toLowerCase().includes(q) ||
+          g.specialty_ko.toLowerCase().includes(q),
+      )
+      .sort((a, b) => (b.publication_year ?? 0) - (a.publication_year ?? 0))
+      .slice(0, 12);
+  }, [allGuidelines, recent, trimmedQuery]);
+
+  const isSearching = trimmedQuery.length > 0;
 
   // Round 33+: 5분리 카운트
   const regionCounts = useMemo(() => {
@@ -185,6 +209,16 @@ export default function ExploreScreen() {
             <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-2 leading-5">
               {allGuidelines.length}개 가이드라인 · {ALL_CALC_DEFS.length}개 계산기 · {ALL_SCORE_DEFS.length}개 점수
             </Text>
+          </View>
+
+          {/* 탭 내부 검색 — 가이드라인 제목/학회/분과 필터 (Round 207) */}
+          <View className="mt-5 px-5">
+            <InlineSearchBar
+              value={query}
+              onChange={setQuery}
+              placeholder="가이드라인 검색 — 제목·학회·분과"
+              accessibilityLabel="가이드라인 검색"
+            />
           </View>
 
           {/* (Round 27 reorder) — 빠른 진입 카드/보험 here, scenario after */}
@@ -260,45 +294,48 @@ export default function ExploreScreen() {
           {/* Specialty buckets */}
           {buckets.length > 0 ? (
             <View className="mt-8 px-5">
-              <View className="flex-row items-center justify-between">
-                <Eyebrow>분과별 가이드라인</Eyebrow>
+              <Eyebrow>분과별 가이드라인</Eyebrow>
+              <ExpandableSection
+                title="분과별 가이드라인"
+                count={buckets.length}
+                defaultOpen={false}
+                testID="explore-specialty-section"
+              >
+                <View className="flex-row flex-wrap gap-2 pt-1">
+                  {buckets.map((b) => {
+                    const Icon = SPECIALTY_ICON[b.key] ?? BookOpen;
+                    const dot = REC_DOT[b.key] ?? 'bg-fg-tertiary';
+                    return (
+                      <Pressable
+                        key={b.key}
+                        onPress={() =>
+                          router.push({
+                            pathname: '/(tabs)/guidelines',
+                            params: { specialty: b.key },
+                          })
+                        }
+                        className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-3.5 py-2.5 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
+                      >
+                        <View className={`w-1.5 h-1.5 rounded-full ${dot} mr-2`} />
+                        <Icon size={14} color="#4E5968" strokeWidth={2} />
+                        <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold ml-1.5">
+                          {b.labelKo}
+                        </Text>
+                        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs ml-1.5 tabular-nums">
+                          {b.count}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
                 <Pressable
                   onPress={() => router.push('/(tabs)/guidelines')}
-                  className="active:opacity-60 flex-row items-center"
-                  style={{ marginTop: -4 }}
+                  className="active:opacity-60 flex-row items-center mt-3"
                 >
                   <Text className="text-accent-600 text-2xs font-bold">전체 {allGuidelines.length}개</Text>
                   <ChevronRight size={12} color="#059669" strokeWidth={2.6} />
                 </Pressable>
-              </View>
-
-              <View className="flex-row flex-wrap gap-2">
-                {buckets.map((b) => {
-                  const Icon = SPECIALTY_ICON[b.key] ?? BookOpen;
-                  const dot = REC_DOT[b.key] ?? 'bg-fg-tertiary';
-                  return (
-                    <Pressable
-                      key={b.key}
-                      onPress={() =>
-                        router.push({
-                          pathname: '/(tabs)/guidelines',
-                          params: { specialty: b.key },
-                        })
-                      }
-                      className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-3.5 py-2.5 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
-                    >
-                      <View className={`w-1.5 h-1.5 rounded-full ${dot} mr-2`} />
-                      <Icon size={14} color="#4E5968" strokeWidth={2} />
-                      <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold ml-1.5">
-                        {b.labelKo}
-                      </Text>
-                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs ml-1.5 tabular-nums">
-                        {b.count}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
-              </View>
+              </ExpandableSection>
             </View>
           ) : null}
 
@@ -306,9 +343,15 @@ export default function ExploreScreen() {
           {allGuidelines.length > 0 ? (
             <View className="mt-8 px-5">
               <Eyebrow>지역별</Eyebrow>
+              <ExpandableSection
+                title="지역별 가이드라인"
+                count={5}
+                defaultOpen={false}
+                testID="explore-region-section"
+              >
               {/* Region cards: 2-col on tablet, 5-col (one per region) on wide, 3-col on mobile */}
               <View
-                className="flex-row flex-wrap gap-2"
+                className="flex-row flex-wrap gap-2 pt-1"
                 style={isWide ? { flexWrap: 'nowrap' } : undefined}
               >
                 {([
@@ -345,47 +388,51 @@ export default function ExploreScreen() {
                   </Pressable>
                 ))}
               </View>
+              </ExpandableSection>
             </View>
           ) : null}
 
           {/* Featured calculators */}
           <View className="mt-8 px-5">
-            <View className="flex-row items-center justify-between">
-              <Eyebrow>자주 쓰는 계산기</Eyebrow>
+            <Eyebrow>자주 쓰는 계산기</Eyebrow>
+            <ExpandableSection
+              title="자주 쓰는 계산기"
+              count={featuredCalcs.length}
+              defaultOpen={false}
+              testID="explore-calculators-section"
+            >
+              <View className="overflow-hidden pt-1">
+                {featuredCalcs.map((c, i) => (
+                  <Pressable
+                    key={c.code}
+                    onPress={() => router.push(`/calc/${c.code}`)}
+                    className={`px-1 py-3.5 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated ${
+                      i < featuredCalcs.length - 1 ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''
+                    }`}
+                  >
+                    <View className="w-9 h-9 rounded-full bg-accent-50 items-center justify-center mr-3">
+                      <Calculator size={14} color="#059669" strokeWidth={2.2} />
+                    </View>
+                    <View className="flex-1 mr-2">
+                      <Text className="text-fg-primary dark:text-fg-d-primary text-base font-semibold" numberOfLines={1}>
+                        {c.nameKo}
+                      </Text>
+                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5" numberOfLines={1}>
+                        {c.categoryKo} · {c.formulaKo}
+                      </Text>
+                    </View>
+                    <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+                  </Pressable>
+                ))}
+              </View>
               <Pressable
                 onPress={() => router.push('/calc')}
-                className="active:opacity-60 flex-row items-center"
-                style={{ marginTop: -4 }}
+                className="active:opacity-60 flex-row items-center mt-3"
               >
                 <Text className="text-accent-600 text-2xs font-bold">전체 {ALL_CALC_DEFS.length}개</Text>
                 <ChevronRight size={12} color="#059669" strokeWidth={2.6} />
               </Pressable>
-            </View>
-
-            <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
-              {featuredCalcs.map((c, i) => (
-                <Pressable
-                  key={c.code}
-                  onPress={() => router.push(`/calc/${c.code}`)}
-                  className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated ${
-                    i < featuredCalcs.length - 1 ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''
-                  }`}
-                >
-                  <View className="w-9 h-9 rounded-full bg-accent-50 items-center justify-center mr-3">
-                    <Calculator size={14} color="#059669" strokeWidth={2.2} />
-                  </View>
-                  <View className="flex-1 mr-2">
-                    <Text className="text-fg-primary dark:text-fg-d-primary text-base font-semibold" numberOfLines={1}>
-                      {c.nameKo}
-                    </Text>
-                    <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5" numberOfLines={1}>
-                      {c.categoryKo} · {c.formulaKo}
-                    </Text>
-                  </View>
-                  <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
-                </Pressable>
-              ))}
-            </View>
+            </ExpandableSection>
           </View>
 
           {/* 의국 노하우 (Round 25) — community 진입점 */}
@@ -452,58 +499,80 @@ export default function ExploreScreen() {
               <ChevronRight size={14} color="#8B95A1" strokeWidth={2.4} />
             </Pressable>
 
-            <View className="flex-row flex-wrap gap-2">
-              {RESEARCH_CATEGORIES.slice(0, 8).map((c) => (
-                <Pressable
-                  key={c.key}
-                  onPress={() =>
-                    router.push({ pathname: '/research', params: { cat: c.key } } as never)
-                  }
-                  className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-full px-3 py-1.5 flex-row items-center active:opacity-80 shadow-sm"
-                >
-                  <Text className="text-base mr-1">{c.emoji}</Text>
-                  <Text className="text-fg-primary dark:text-fg-d-primary text-2xs font-extrabold">{c.labelKo}</Text>
-                </Pressable>
-              ))}
-            </View>
-          </View>
-
-          {/* Recent additions */}
-          {recent.length > 0 ? (
-            <View className="mt-8 px-5">
-              <Eyebrow>최근 발행</Eyebrow>
-
-              <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
-                {recent.map((g, i) => (
+            <ExpandableSection
+              title="분과별 연구 토픽"
+              count={RESEARCH_CATEGORIES.slice(0, 8).length}
+              defaultOpen={false}
+              testID="explore-research-section"
+            >
+              <View className="flex-row flex-wrap gap-2 pt-1">
+                {RESEARCH_CATEGORIES.slice(0, 8).map((c) => (
                   <Pressable
-                    key={g.id}
+                    key={c.key}
                     onPress={() =>
-                      router.push({
-                        pathname: '/(tabs)/guidelines/[id]',
-                        params: { id: g.id },
-                      })
+                      router.push({ pathname: '/research', params: { cat: c.key } } as never)
                     }
-                    className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary dark:active:bg-bg-d-elevated ${
-                      i < recent.length - 1 ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''
-                    }`}
+                    className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-full px-3 py-1.5 flex-row items-center active:opacity-80 shadow-sm"
                   >
-                    <View className="bg-accent-50 px-2 py-0.5 rounded-md mr-3 mt-1">
-                      <Text className="text-accent-700 text-2xs font-extrabold tabular-nums">
-                        {g.publication_year}
-                      </Text>
-                    </View>
-                    <View className="flex-1 mr-2">
-                      <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-semibold" numberOfLines={2}>
-                        {g.title_ko}
-                      </Text>
-                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5" numberOfLines={1}>
-                        {g.society.name_ko} · {g.specialty_ko}
-                      </Text>
-                    </View>
-                    <ChevronRight size={14} color="#8B95A1" strokeWidth={2.2} />
+                    <Text className="text-base mr-1">{c.emoji}</Text>
+                    <Text className="text-fg-primary dark:text-fg-d-primary text-2xs font-extrabold">{c.labelKo}</Text>
                   </Pressable>
                 ))}
               </View>
+            </ExpandableSection>
+          </View>
+
+          {/* Recent additions / search results */}
+          {allGuidelines.length > 0 ? (
+            <View className="mt-8 px-5">
+              <View className="flex-row items-center justify-between">
+                <Eyebrow>{isSearching ? '검색 결과' : '최근 발행'}</Eyebrow>
+                {isSearching ? (
+                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold tabular-nums" style={{ marginTop: -4 }}>
+                    {guidelineMatches.length}건
+                  </Text>
+                ) : null}
+              </View>
+
+              {guidelineMatches.length > 0 ? (
+                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+                  {guidelineMatches.map((g, i) => (
+                    <Pressable
+                      key={g.id}
+                      onPress={() =>
+                        router.push({
+                          pathname: '/(tabs)/guidelines/[id]',
+                          params: { id: g.id },
+                        })
+                      }
+                      className={`px-4 py-3.5 flex-row items-start active:bg-bg-secondary dark:active:bg-bg-d-elevated ${
+                        i < guidelineMatches.length - 1 ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''
+                      }`}
+                    >
+                      <View className="bg-accent-50 px-2 py-0.5 rounded-md mr-3 mt-1">
+                        <Text className="text-accent-700 text-2xs font-extrabold tabular-nums">
+                          {g.publication_year}
+                        </Text>
+                      </View>
+                      <View className="flex-1 mr-2">
+                        <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-semibold" numberOfLines={2}>
+                          {g.title_ko}
+                        </Text>
+                        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5" numberOfLines={1}>
+                          {g.society.name_ko} · {g.specialty_ko}
+                        </Text>
+                      </View>
+                      <ChevronRight size={14} color="#8B95A1" strokeWidth={2.2} />
+                    </Pressable>
+                  ))}
+                </View>
+              ) : (
+                <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-6 shadow-sm">
+                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-sm text-center">
+                    “{trimmedQuery}” 에 맞는 가이드라인이 없습니다
+                  </Text>
+                </View>
+              )}
             </View>
           ) : null}
 

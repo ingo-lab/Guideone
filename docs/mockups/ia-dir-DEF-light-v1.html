@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>방향 C(light)·D·E·F — 시중 편한 앱 믹스</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root{--bg:#FFF;--bg2:#F2F4F6;--bg3:#E5E8EB;--fg:#191F28;--fg2:#4E5968;--fg3:#8B95A1;
+--brand-50:#E6F4F4;--brand:#0F7575;--brand-700:#084848;--acc-50:#ECFDF5;--acc:#10B981;--acc-700:#047857;
+--cI:#16A34A;--lvA:#2563EB;--lvB:#7C3AED;--amber:#F59E0B;--n900:#111827;
+--r2xl:16px;--rxl:18px;--rc:14px;--rf:9999px;--disp:"Plus Jakarta Sans",Pretendard,system-ui,sans-serif;--sans:Pretendard,system-ui,sans-serif;--mono:"IBM Plex Mono",Menlo,monospace;
+--sh1:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.04);--sh:0 8px 20px -6px rgba(16,24,40,.10),0 2px 6px -2px rgba(16,24,40,.05);--shL:0 26px 52px -14px rgba(11,92,92,.18),0 8px 18px -10px rgba(16,24,40,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--fg);line-height:1.45;-webkit-font-smoothing:antialiased;background:radial-gradient(1100px 560px at 10% -10%,var(--brand-50),transparent 60%),radial-gradient(900px 480px at 95% 0,var(--acc-50),transparent 55%),var(--bg2);padding:clamp(20px,4vw,52px)}
+.wrap{max-width:1500px;margin:0 auto}
+.kick{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--brand-700);background:#fff;border:1px solid var(--bg3);padding:7px 12px;border-radius:var(--rf)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+h1{font-family:var(--disp);font-weight:800;letter-spacing:-.025em;font-size:clamp(1.7rem,1rem+2.4vw,2.5rem);margin:14px 0 8px}
+.dek{font-size:15px;color:var(--fg2);max-width:72ch}.dek b{color:var(--fg);font-weight:700}
+.gallery{display:flex;flex-wrap:wrap;gap:clamp(18px,2vw,30px);margin-top:30px}
+.col{flex:1;min-width:290px;max-width:330px}
+.cap{margin:0 4px 12px}.cap .ix{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--acc-700)}.cap h2{font-family:var(--disp);font-weight:800;font-size:17px;margin:3px 0}.cap p{font-size:12px;color:var(--fg2);line-height:1.5}.cap p b{color:var(--fg)}
+.phone{width:100%;aspect-ratio:330/700;border-radius:38px;background:#fff;box-shadow:var(--shL);border:1px solid rgba(16,24,40,.06);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:92px;height:22px;background:var(--n900);border-radius:var(--rf);z-index:9}
+.scr{flex:1;display:flex;flex-direction:column;overflow:hidden;padding-top:38px}
+.sb{display:flex;justify-content:space-between;padding:0 18px 4px;font-family:var(--mono);font-size:10px;font-weight:600;color:var(--fg2)}
+.body{flex:1;overflow:hidden;display:flex;flex-direction:column}.pad{padding:0 16px;overflow:hidden}
+.disc{border-top:1px solid var(--bg3);padding:8px 16px 10px;text-align:center;font-size:10px;color:var(--fg3);margin-top:auto}
+.tabbar{border-top:1px solid var(--bg3);background:#fff;display:flex;padding:6px 3px 11px}.tab{flex:1;text-align:center;font-size:8.5px;font-weight:700;color:var(--fg3);display:flex;flex-direction:column;align-items:center;gap:3px}.tab .g{font-size:16px}.tab.on{color:var(--brand)}
+.spacer{flex:1}
+.eyebrow{display:inline-block;background:var(--acc-50);color:var(--acc-700);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:var(--rf);margin:12px 0 10px}
+.htitle{font-family:var(--disp);font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.12}
+.gauge{margin-top:13px;background:#fff;border:1px solid var(--bg3);border-radius:var(--rxl);padding:15px;display:flex;align-items:center;gap:14px;box-shadow:var(--sh1)}
+.ring{width:74px;height:74px;flex:none;position:relative;display:grid;place-items:center}.ring svg{transform:rotate(-90deg)}.ring .c{position:absolute;text-align:center}.ring .c b{font-family:var(--mono);font-weight:700;font-size:16px;color:var(--fg)}.ring .c small{display:block;font-size:8px;color:var(--fg3)}
+.gauge .lab{font-family:var(--mono);font-size:9.5px;color:var(--acc-700);letter-spacing:.1em}.gauge h2{font-family:var(--disp);font-weight:800;font-size:18px;margin-top:3px}.gauge p{font-size:11.5px;color:var(--fg3);margin-top:4px}
+.hl{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--fg3);margin:15px 2px 8px}
+.cluster{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.inst{background:#fff;border:1px solid var(--bg3);border-radius:var(--rc);padding:12px;box-shadow:var(--sh1)}.inst .ic{font-size:17px}.inst .val{font-family:var(--mono);font-weight:700;font-size:17px;color:var(--brand);margin-top:6px}.inst h4{font-size:12.5px;font-weight:800;margin-top:2px}.inst small{font-size:10px;color:var(--fg3)}
+.cta{margin:13px 16px 9px;background:var(--brand);color:#fff;text-align:center;border-radius:var(--rc);padding:14px;font-family:var(--disp);font-weight:800;font-size:15px;box-shadow:var(--sh)}
+.dhead{font-family:var(--disp);font-size:24px;font-weight:800;letter-spacing:-.02em;margin:12px 0 3px}
+.dsub{font-size:12.5px;color:var(--fg2);margin-bottom:12px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.dtile{border-radius:var(--rxl);padding:15px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--sh1)}
+.dtile .e{font-size:28px}.dtile h4{font-size:14px;font-weight:800}.dtile small{font-size:10.5px;opacity:.75;font-weight:600}
+.d1{background:#FFF4E0}.d1 h4{color:#B45309}.d2{background:var(--acc-50)}.d2 h4{color:var(--acc-700)}.d3{background:#E0EDFF}.d3 h4{color:var(--lvA)}.d4{background:#FCE7F0}.d4 h4{color:#BE185D}
+.dbanner{background:linear-gradient(150deg,#FFE08A,#FFC93C);border-radius:var(--rxl);padding:15px;margin-bottom:12px}.dbanner b{font-family:var(--disp);font-size:16px;color:#7c4a02;font-weight:800}.dbanner small{display:block;font-size:11px;color:#9a6a14;margin-top:3px;font-weight:600}
+.metrics{display:flex;gap:9px;margin-top:12px}
+.met{flex:1;background:#fff;border:1px solid var(--bg3);border-radius:var(--rc);padding:12px;box-shadow:var(--sh1);text-align:center}
+.met .ring2{width:34px;height:34px;margin:0 auto 6px}.met .ring2 svg{transform:rotate(-90deg)}
+.met .v{font-family:var(--mono);font-weight:700;font-size:15px}.met small{font-size:9.5px;color:var(--fg3);font-weight:600}
+.foryou{font-family:var(--disp);font-size:17px;font-weight:800;margin:18px 2px 9px}
+.fcard{border-radius:var(--rxl);padding:15px;margin-bottom:9px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--sh)}
+.f1{background:linear-gradient(135deg,#0F7575,#10B981)}.f2{background:linear-gradient(135deg,#2563EB,#7C3AED)}
+.fcard .k{font-family:var(--mono);font-size:9.5px;opacity:.85;letter-spacing:.08em}.fcard h4{font-family:var(--disp);font-size:16px;font-weight:800;margin-top:4px}.fcard p{font-size:11px;opacity:.85;margin-top:4px}
+.cmd{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--bg3);border-radius:var(--rc);padding:12px 14px;margin-top:12px;box-shadow:var(--sh1)}
+.cmd .ph{flex:1;color:var(--fg3);font-size:13px;font-weight:500}.cmd .kbd{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--fg2);background:var(--bg2);border:1px solid var(--bg3);border-radius:6px;padding:3px 7px}
+.blabel{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--fg3);margin:16px 2px 7px}
+.block{display:flex;align-items:center;gap:11px;padding:10px 4px;border-bottom:1px solid var(--bg2)}
+.block .bi{width:26px;height:26px;border-radius:7px;background:var(--bg2);display:grid;place-items:center;font-size:13px;flex:none}
+.block h4{font-size:13.5px;font-weight:600}.block .hot{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--fg3);background:var(--bg2);border-radius:5px;padding:2px 6px}
+.foot{margin-top:24px;font-size:12px;color:var(--fg3);max-width:80ch}.foot code{font-family:var(--mono);font-size:11px;background:var(--bg3);padding:2px 6px;border-radius:5px;color:var(--fg2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="kick"><span class="dot"></span>C(라이트) · D · E · F · 편한 앱 믹스</span>
+<h1>전부 <span style="color:var(--brand)">라이트</span>, 같은 "당직 홈"</h1>
+<p class="dek">다크/라이트는 토글이라 라이트로 통일. <b>C</b>=계기판(라이트) · <b>D</b>=카카오×배민(친근 그리드) · <b>E</b>=Apple Health×Spotify(메트릭+개인화) · <b>F</b>=Linear×Notion(⌘K 커맨드+블록). 색이 아니라 *편한 상호작용 패턴*을 이식.</p>
+<div class="gallery">
+
+  <div class="col">
+    <div class="cap"><div class="ix">C · 계기판 (라이트)</div><h2>HUD를 라이트로</h2><p>게이지 카운트다운 + 인스트루먼트. 다크 안 써도 같은 개념.</p></div>
+    <div class="phone"><div class="notch"></div><div class="scr">
+      <div class="sb"><span>22:40</span><span>내과 R2 · 당직</span></div>
+      <div class="body"><div class="pad">
+        <div class="eyebrow">당직 · ACTIVE</div>
+        <div class="gauge"><div class="ring"><svg width="74" height="74" viewBox="0 0 74 74"><circle cx="37" cy="37" r="31" fill="none" stroke="#E5E8EB" stroke-width="6"/><circle cx="37" cy="37" r="31" fill="none" stroke="#0F7575" stroke-width="6" stroke-linecap="round" stroke-dasharray="195" stroke-dashoffset="68"/></svg><div class="c"><b>06:40</b><small>인계까지</small></div></div><div><div class="lab">다음 임무</div><h2>당직 인계</h2><p>담당 12 · 새 오더 2</p></div></div>
+        <div class="hl">계기 · 곁눈질 조회</div>
+        <div class="cluster"><div class="inst"><div class="ic">🦠</div><div class="val">20</div><h4>항생제</h4><small>부위·스펙트럼</small></div><div class="inst"><div class="ic">💊</div><div class="val">45</div><h4>약물</h4><small>상호작용</small></div><div class="inst"><div class="ic">🧮</div><div class="val">27+</div><h4>계산기</h4><small>점수</small></div><div class="inst"><div class="ic">📋</div><div class="val">SBAR</div><h4>인계</h4><small>탭 조립</small></div></div>
+      </div><div class="spacer"></div><div class="cta">▸ 다음 한 걸음</div><div class="disc">교육·참고용 · 진료 판단은 의료진의 책임</div></div>
+      <div class="tabbar"><div class="tab on"><span class="g">🧭</span>HUD</div><div class="tab"><span class="g">🏥</span>병동</div><div class="tab"><span class="g">📚</span>레퍼런스</div><div class="tab"><span class="g">🛠️</span>도구</div><div class="tab"><span class="g">👤</span>나</div></div>
+    </div></div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><div class="ix">D · 카카오톡 × 배달의민족</div><h2>친근·플레이풀 그리드</h2><p>큰 친근한 타일 + 캐주얼 톤. 처음 봐도 안다, 부담 0. (접근성·익숙함)</p></div>
+    <div class="phone"><div class="notch"></div><div class="scr">
+      <div class="sb"><span>22:40</span><span>내과 R2</span></div>
+      <div class="body"><div class="pad">
+        <div class="dhead">뭐 찾아요? 🩺</div>
+        <div class="dsub">당직 중에 자주 쓰는 것들 모았어요.</div>
+        <div class="dbanner"><b>지금 당직 — 6시간 40분 뒤 인계</b><small>핵심 약물·프로토콜 바로가기</small></div>
+        <div class="dgrid">
+          <div class="dtile d2"><div class="e">🦠</div><div><h4>항생제</h4><small>부위별 스펙트럼</small></div></div>
+          <div class="dtile d1"><div class="e">💊</div><div><h4>약물 체크</h4><small>상호작용 45</small></div></div>
+          <div class="dtile d3"><div class="e">🧮</div><div><h4>계산기</h4><small>점수 27+</small></div></div>
+          <div class="dtile d4"><div class="e">📋</div><div><h4>인계</h4><small>탭으로 조립</small></div></div>
+        </div>
+      </div><div class="spacer"></div><div class="disc">교육·참고용 · 진료 판단은 의료진의 책임</div></div>
+      <div class="tabbar"><div class="tab on"><span class="g">🏠</span>홈</div><div class="tab"><span class="g">🏥</span>병동</div><div class="tab"><span class="g">📚</span>레퍼런스</div><div class="tab"><span class="g">🛠️</span>도구</div><div class="tab"><span class="g">👤</span>나</div></div>
+    </div></div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><div class="ix">E · Apple Health × Spotify</div><h2>메트릭 + 개인화 카드</h2><p>한눈 요약(메트릭 링) + "당신을 위한" 추천 카드. 데이터 포워드·프리미엄.</p></div>
+    <div class="phone"><div class="notch"></div><div class="scr">
+      <div class="sb"><span>22:40</span><span>내과 R2 · 당직</span></div>
+      <div class="body"><div class="pad">
+        <div class="htitle" style="margin-top:10px">오늘의 당직</div>
+        <div class="metrics">
+          <div class="met"><div class="ring2"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="none" stroke="#E5E8EB" stroke-width="4"/><circle cx="17" cy="17" r="13" fill="none" stroke="#10B981" stroke-width="4" stroke-linecap="round" stroke-dasharray="82" stroke-dashoffset="30"/></svg></div><div class="v">12</div><small>담당</small></div>
+          <div class="met"><div class="ring2"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="none" stroke="#E5E8EB" stroke-width="4"/><circle cx="17" cy="17" r="13" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" stroke-dasharray="82" stroke-dashoffset="60"/></svg></div><div class="v">2</div><small>새 오더</small></div>
+          <div class="met"><div class="ring2"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="none" stroke="#E5E8EB" stroke-width="4"/><circle cx="17" cy="17" r="13" fill="none" stroke="#2563EB" stroke-width="4" stroke-linecap="round" stroke-dasharray="82" stroke-dashoffset="20"/></svg></div><div class="v">6:40</div><small>인계까지</small></div>
+        </div>
+        <div class="foryou">당신을 위한</div>
+        <div class="fcard f1"><div class="k">자주 쓰는 동선</div><h4>감염 회진 묶음</h4><p>항생제 → 용량 → 신기능 · 24회</p></div>
+        <div class="fcard f2"><div class="k">이 시간대 추천</div><h4>야간 약물 · 용량</h4><p>당직 22시대 가장 많이 조회</p></div>
+      </div><div class="spacer"></div><div class="disc">교육·참고용 · 진료 판단은 의료진의 책임</div></div>
+      <div class="tabbar"><div class="tab on"><span class="g">🏠</span>홈</div><div class="tab"><span class="g">🏥</span>병동</div><div class="tab"><span class="g">📚</span>레퍼런스</div><div class="tab"><span class="g">🛠️</span>도구</div><div class="tab"><span class="g">👤</span>나</div></div>
+    </div></div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><div class="ix">F · Linear × Notion</div><h2>⌘K 커맨드 + 블록</h2><p>검색·명령이 1등 시민, 미니멀 블록 리스트. 고속·파워유저(speed test 정조준).</p></div>
+    <div class="phone"><div class="notch"></div><div class="scr">
+      <div class="sb"><span>22:40</span><span>내과 R2 · 당직</span></div>
+      <div class="body"><div class="pad">
+        <div class="htitle" style="margin-top:10px;font-size:22px">당직 · 내과 R2</div>
+        <div class="cmd"><span style="color:var(--fg3)">⌘</span><span class="ph">무엇이든 — 약물·점수·동선 입력</span><span class="kbd">⌘K</span></div>
+        <div class="blabel">지금 · 빠른 진입</div>
+        <div class="block"><div class="bi">🦠</div><h4>경험적 항생제</h4><span class="hot">A</span></div>
+        <div class="block"><div class="bi">💊</div><h4>약물 상호작용</h4><span class="hot">D</span></div>
+        <div class="block"><div class="bi">🧮</div><h4>계산기 · 점수</h4><span class="hot">C</span></div>
+        <div class="block"><div class="bi">📋</div><h4>당직 인계 조립</h4><span class="hot">H</span></div>
+        <div class="blabel">최근</div>
+        <div class="block"><div class="bi">🧪</div><h4>eGFR 보정 · CKD</h4></div>
+        <div class="block"><div class="bi">🦠</div><h4>폐렴 항생제 · CAP</h4></div>
+      </div><div class="spacer"></div><div class="disc">교육·참고용 · 진료 판단은 의료진의 책임</div></div>
+      <div class="tabbar"><div class="tab on"><span class="g">⚡</span>빠른</div><div class="tab"><span class="g">🏥</span>병동</div><div class="tab"><span class="g">📚</span>레퍼런스</div><div class="tab"><span class="g">🛠️</span>도구</div><div class="tab"><span class="g">👤</span>나</div></div>
+    </div></div>
+  </div>
+
+</div>
+<p class="foot">전부 라이트(다크/라이트 토글 예정). 믹스 출처·차용한 *편함 메커니즘*: D 배민(큰 친근 타일)·카카오(익숙한 단순) / E Apple Health(한눈 메트릭 링)·Spotify(개인화 카드) / F Linear(⌘K 속도·단축키)·Notion(유연 블록). 실제 토큰 사용. 이모지 placeholder.</p>
+</div>
+</body>
+</html>
