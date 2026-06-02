@@ -17,6 +17,7 @@ import {
   Award,
   CheckCircle2,
   ChevronLeft,
+  NotebookPen,
   RotateCcw,
   XCircle,
 } from 'lucide-react-native';
@@ -26,6 +27,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { pickQuestions, scoreQuiz } from '@/features/quiz/quizEngine';
 import { QUIZ_QUESTIONS } from '@/data/quizQuestions';
+import { useQuizReviewStore } from '@/stores/quizReview';
 import { ICON_COLORS } from '@/theme/iconColors';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
@@ -37,6 +39,8 @@ const OPTION_LABELS = ['A', 'B', 'C', 'D', 'E'] as const;
 
 export default function QuizScreen() {
   const router = useRouter();
+  const markWrong = useQuizReviewStore((s) => s.markWrong);
+  const reviewCount = useQuizReviewStore((s) => s.wrongIds.length);
 
   // A fixed deterministic session (offline curated). 다시 → 동일 세트 재시도.
   const questions = useMemo(
@@ -72,6 +76,12 @@ export default function QuizScreen() {
 
   function handleNext() {
     if (isLast) {
+      // 오답 문항을 오답노트에 누적(이미 있으면 무시).
+      questions.forEach((q, i) => {
+        if (answers[i] !== q.answerIndex) {
+          markWrong(q.id);
+        }
+      });
       setFinished(true);
       return;
     }
@@ -177,11 +187,27 @@ export default function QuizScreen() {
               ))}
             </View>
 
+            {reviewCount > 0 ? (
+              <Pressable
+                onPress={() => router.push('/(tabs)/cards/quiz-review')}
+                accessibilityRole="button"
+                accessibilityLabel={`오답 복습 ${reviewCount}문항`}
+                className="bg-white dark:bg-bg-d-secondary border border-accent-500 rounded-full px-5 py-4 mt-6 flex-row items-center justify-center active:opacity-80"
+              >
+                <NotebookPen size={16} color={ICON_COLORS.accent} strokeWidth={2.4} />
+                <Text className="text-accent-600 dark:text-accent-400 text-sm font-extrabold ml-2 tabular-nums">
+                  오답 복습 ({reviewCount})
+                </Text>
+              </Pressable>
+            ) : null}
+
             <Pressable
               onPress={handleRestart}
               accessibilityRole="button"
               accessibilityLabel="다시 풀기"
-              className="bg-accent-500 rounded-full px-5 py-4 mt-6 flex-row items-center justify-center active:opacity-90"
+              className={`bg-accent-500 rounded-full px-5 py-4 flex-row items-center justify-center active:opacity-90 ${
+                reviewCount > 0 ? 'mt-3' : 'mt-6'
+              }`}
             >
               <RotateCcw size={16} color={ICON_COLORS.inverse} strokeWidth={2.4} />
               <Text className="text-white text-sm font-extrabold ml-2">다시 풀기</Text>

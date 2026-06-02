@@ -123,6 +123,15 @@ const FEATURE_SECTIONS: NavSection[] = [
     accentClass: 'text-rec-levelA',
     items: [
       {
+        route: '/(tabs)/cards/symptom-navigator',
+        Icon: Compass,
+        iconColor: ICON_COLORS.accent,
+        iconBgClass: 'bg-accent-50',
+        titleKo: '증상 길잡이',
+        subtitleKo: '증상별 관련 가이드라인·점수 모음 (참고용 · 진단 X)',
+        a11yLabel: '증상 길잡이 — 증상별 관련 자료 모음, 참고용',
+      },
+      {
         route: '/(tabs)/cards/papers',
         Icon: Newspaper,
         iconColor: ICON_COLORS.accent,

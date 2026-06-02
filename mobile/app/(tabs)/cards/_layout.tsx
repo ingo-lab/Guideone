@@ -53,6 +53,10 @@ export default function CardsStack() {
       <Stack.Screen name="lab-values" />
       {/* QZ01 — 학습 퀴즈 (offline curated MCQ) */}
       <Stack.Screen name="quiz" />
+      {/* QZ02 — 오답노트 (틀린 문항 복습) */}
+      <Stack.Screen name="quiz-review" />
+      {/* SN01 — 증상 길잡이 (관련 자료 네비게이션) */}
+      <Stack.Screen name="symptom-navigator" />
     </Stack>
   );
 }
