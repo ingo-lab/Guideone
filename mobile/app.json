@@ -8,7 +8,7 @@
     "scheme": "guideone",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
-    "owner": "ingo-lab",
+    "owner": "ingo03",
     "runtimeVersion": {
       "policy": "appVersion"
     },
@@ -30,7 +30,9 @@
         ],
         "CFBundleDevelopmentRegion": "ko",
         "NSHumanReadableCopyright": "© 2026 INGO Lab. All rights reserved.",
-        "LSApplicationCategoryType": "public.app-category.medical"
+        "LSApplicationCategoryType": "public.app-category.medical",
+        "NSSpeechRecognitionUsageDescription": "음성으로 가이드라인을 검색할 수 있습니다",
+        "NSMicrophoneUsageDescription": "가이드라인 검색을 위해 마이크 접근이 필요합니다"
       },
       "associatedDomains": [
         "applinks:guideone.app",
@@ -48,7 +50,9 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "permissions": [],
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
       "intentFilters": [
         {
           "action": "VIEW",
@@ -105,8 +109,9 @@
     },
     "extra": {
       "eas": {
-        "projectId": "TBD-replace-after-eas-init"
-      }
+        "projectId": "1ae88410-a767-4740-9eef-ae2ed1120f84"
+      },
+      "router": {}
     }
   }
 }
