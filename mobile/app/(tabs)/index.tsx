@@ -30,7 +30,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { GUIDELINE_UPDATES } from '@/data/guidelineUpdates';
 import type { DepartmentCode } from '@/data/departmentPresets';
-import { isFeatureEnabled, getDefaultTab } from '@/data/roleFeatureGates';
+import { isFeatureEnabled, getDefaultTab , getRoleFeatureGate } from '@/data/roleFeatureGates';
 import { getSpecialtyMode } from '@/data/specialtyModes';
 import { t } from '@/i18n/strings';
 import { API_URL } from '@/lib/api';
@@ -65,7 +65,6 @@ import type { ContextMode } from '@/lib/clinicalContext';
 import { MyTubesSection } from '@/ui/molecules/MyTubesSection';
 import { useRoundsStore } from '@/features/rounds/store';
 import { elapsedMinutes } from '@/features/rounds/lifecycle';
-import { getRoleFeatureGate } from '@/data/roleFeatureGates';
 import { SegmentBanner } from '@/ui/molecules/SegmentBanner';
 
 /**
@@ -300,7 +299,9 @@ export default function HomeScreen() {
   // 셀렉터는 React hooks 규칙대로 컴포넌트 최상위에서 무조건 호출.
   const tubeCount = useMyTubesStore((s) => s.tubes).length;
   const pinnedCount = usePinnedToolsStore((s) => s.pinned).length;
-  const savedCount = useReadLaterStore((s) => s.list()).length;
+  // 안정 셀렉터: s.list()는 매 렌더 새 배열을 만들어 useSyncExternalStore 무한 루프
+  // (Maximum update depth exceeded). 카운트만 필요하므로 원시값(숫자)을 셀렉트.
+  const savedCount = useReadLaterStore((s) => Object.keys(s.byId).length);
   const homeMetrics: Metric[] = [
     { label: '내 관', value: String(tubeCount) },
     { label: '고정', value: String(pinnedCount), tone: 'accent' },

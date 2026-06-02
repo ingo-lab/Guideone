@@ -19,6 +19,7 @@ import { Bookmark, ExternalLink, Newspaper } from 'lucide-react-native';
 import React, { useMemo } from 'react';
 import { Linking, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useShallow } from 'zustand/react/shallow';
 
 import { GUIDELINE_UPDATES } from '@/data/guidelineUpdates';
 import { useAuthStore } from '@/stores/auth';
@@ -129,7 +130,8 @@ export default function ResearchTabScreen() {
     s.user && 'segment' in s.user ? s.user.segment : null,
   );
 
-  const readLaterItems = useReadLaterStore((s) => s.list());
+  // useShallow: s.list()는 매 렌더 새 배열 → 무한 루프 방지(얕은 비교로 내용 동일 시 캐시 참조).
+  const readLaterItems = useReadLaterStore(useShallow((s) => s.list()));
   const researchUpdates = useMemo(
     () => selectResearchUpdates(GUIDELINE_UPDATES),
     [],
