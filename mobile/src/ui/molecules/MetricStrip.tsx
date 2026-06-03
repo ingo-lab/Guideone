@@ -7,7 +7,7 @@
  *  - `progress`(0–1) 가 주어지면 그 비율만큼 채운다(의미 있는 게이지).
  *  - 없으면 깔끔한 고정 비율(0.75) 의 장식 링을 그린다(backward-compatible).
  */
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { tokens } from '@/theme/tokens';
 
@@ -19,6 +19,11 @@ export interface Metric {
   tone?: MetricTone;
   /** 0–1 게이지 비율. 생략 시 장식용 고정 링(0.75)을 그린다. */
   progress?: number;
+  /**
+   * 탭 시 동작(보통 router.push). 주어지면 카드를 Pressable 로 감싸고
+   * accessibilityRole="button" 을 부여한다. 생략 시(기존 동작) 일반 View.
+   */
+  onPress?: () => void;
 }
 
 const TONE_COLOR: Record<MetricTone, string> = {
@@ -59,11 +64,12 @@ export function MetricStrip({ items, testID }: MetricStripProps) {
         const fraction =
           m.progress === undefined ? DECORATIVE_FRACTION : clamp01(m.progress);
         const dashOffset = RING_CIRCUMFERENCE * (1 - fraction);
-        return (
-          <View
-            key={`${m.label}-${i}`}
-            className="flex-1 bg-bg-primary dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-xl px-2 py-3 items-center"
-          >
+
+        const cardClass =
+          'flex-1 bg-bg-primary dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-xl px-2 py-3 items-center';
+
+        const inner = (
+          <>
             <View
               style={{ width: RING_SIZE, height: RING_SIZE }}
               className="items-center justify-center"
@@ -105,6 +111,27 @@ export function MetricStrip({ items, testID }: MetricStripProps) {
             <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-semibold mt-1">
               {m.label}
             </Text>
+          </>
+        );
+
+        // onPress 가 있으면 탭 가능한 버튼 카드, 없으면 기존 View(backward-compatible).
+        if (m.onPress) {
+          return (
+            <Pressable
+              key={`${m.label}-${i}`}
+              onPress={m.onPress}
+              accessibilityRole="button"
+              accessibilityLabel={`${m.label} ${m.value}`}
+              className={`${cardClass} active:opacity-70`}
+            >
+              {inner}
+            </Pressable>
+          );
+        }
+
+        return (
+          <View key={`${m.label}-${i}`} className={cardClass}>
+            {inner}
           </View>
         );
       })}

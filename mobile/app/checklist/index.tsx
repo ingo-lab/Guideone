@@ -11,6 +11,7 @@ import { ChevronLeft, ChevronRight, ClipboardList } from 'lucide-react-native';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useSafeBack } from '@/lib/useSafeBack';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 
 // ---------------------------------------------------------------------------
@@ -93,6 +94,7 @@ const DISEASES: DiseaseCard[] = [
 
 export default function ChecklistIndexScreen() {
   const router = useRouter();
+  const onBack = useSafeBack();
 
   async function openSource(url: string) {
     const supported = await Linking.canOpenURL(url);
@@ -110,7 +112,12 @@ export default function ChecklistIndexScreen() {
 
           {/* Header */}
           <View className="flex-row items-center px-2 pt-1 pb-3">
-            <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
+            <Pressable
+              onPress={onBack}
+              className="p-3 active:opacity-60"
+              accessibilityRole="button"
+              accessibilityLabel="뒤로"
+            >
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
             <Text className="text-fg-primary dark:text-fg-d-primary text-lg font-extrabold ml-1 flex-1">

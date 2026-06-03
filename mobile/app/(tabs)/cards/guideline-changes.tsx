@@ -450,7 +450,7 @@ export default function GuidelineChangesScreen() {
               className="flex-row items-center gap-1 mb-3.5 self-start active:opacity-60"
             >
               <ChevronLeft size={18} color="#059669" strokeWidth={2.5} />
-              <Text className="text-accent-600 text-sm font-semibold">ClinRef</Text>
+              <Text className="text-accent-600 text-sm font-semibold">뒤로</Text>
             </Pressable>
 
             <View className="flex-row items-center gap-2 mb-1">

@@ -32,6 +32,7 @@ import {
 } from '@/features/search/searchEngine';
 import { t } from '@/i18n/strings';
 import { fetchCards, fetchInsuranceList } from '@/lib/api';
+import { useSafeBack } from '@/lib/useSafeBack';
 import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { useClinicalSearch } from '@/lib/queries/useClinicalSearch';
 import { useUnifiedSearch } from '@/lib/queries/useUnifiedSearch';
@@ -141,6 +142,7 @@ function GuidelineResultCard({
 
 export default function SearchScreen() {
   const router = useRouter();
+  const onBack = useSafeBack();
   const params = useLocalSearchParams<{ q?: string }>();
   const [q, setQ] = useState(params.q ?? '');
   const deferredQ = useDeferredValue(q);
@@ -281,7 +283,12 @@ export default function SearchScreen() {
       <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
         {/* Header — back + search input */}
         <View className="flex-row items-center px-2 pt-1 pb-2">
-          <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
+          <Pressable
+            onPress={onBack}
+            className="p-3 active:opacity-60"
+            accessibilityRole="button"
+            accessibilityLabel="뒤로"
+          >
             <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
           </Pressable>
           <View

@@ -25,6 +25,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { getCalc } from '@/features/calc/registry';
 import type { CalcDef, CalcInputs, CalcResult, Severity } from '@/features/calc/types';
 import { buildCalcMemoPrefill, prefillToNote } from '@/lib/notes/prefill';
+import { useSafeBack } from '@/lib/useSafeBack';
 import { useCaseNotesStore } from '@/stores/caseNotes';
 import { ICON_HIT_SLOP, TOUCH_TARGET } from '@/theme/spacing';
 import { StickyBottomCTA } from '@/ui/molecules/StickyBottomCTA';
@@ -37,7 +38,7 @@ const TONE: Record<Severity, { bg: string; text: string; dot: string }> = {
 };
 
 export default function CalcDetailScreen() {
-  const router = useRouter();
+  const onBack = useSafeBack();
   const { code } = useLocalSearchParams<{ code: string }>();
   const def = code ? getCalc(code) : null;
 
@@ -47,7 +48,12 @@ export default function CalcDetailScreen() {
         <Stack.Screen options={{ headerShown: false }} />
         <SafeAreaView edges={['top']} className="bg-bg-primary flex-1">
           <View className="flex-row items-center px-2 pt-1 pb-3">
-            <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
+            <Pressable
+              onPress={onBack}
+              className="p-3 active:opacity-60"
+              accessibilityRole="button"
+              accessibilityLabel="뒤로"
+            >
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
           </View>
@@ -72,6 +78,7 @@ export default function CalcDetailScreen() {
 
 function GenericCalcScreen({ def }: { def: CalcDef }) {
   const router = useRouter();
+  const onBack = useSafeBack();
   const upsert = useCaseNotesStore((s) => s.upsert);
 
   // Initialize choice inputs to their defaults
@@ -135,7 +142,7 @@ function GenericCalcScreen({ def }: { def: CalcDef }) {
           {/* Header */}
           <View className="flex-row items-center justify-between px-2 pt-1 pb-2">
             <Pressable
-              onPress={() => router.back()}
+              onPress={onBack}
               hitSlop={ICON_HIT_SLOP}
               accessibilityRole="button"
               accessibilityLabel="뒤로"

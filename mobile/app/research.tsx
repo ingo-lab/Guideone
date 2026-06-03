@@ -1,4 +1,4 @@
-import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
 import {
   ArrowDownAZ,
   CalendarDays,
@@ -21,6 +21,7 @@ import {
   getTopic,
   type ResearchTopic,
 } from '@/data/researchTopics';
+import { useSafeBack } from '@/lib/useSafeBack';
 import { NetworkBanner } from '@/ui/molecules/NetworkBanner';
 import { PubMedList } from '@/ui/molecules/PubMedList';
 import { RangeSlider } from '@/ui/molecules/RangeSlider';
@@ -54,7 +55,7 @@ const TAG_LABELS: Record<PopularTag, string> = {
 const ALL_TAGS: PopularTag[] = ['뜨는', '필독', '한국', '신토픽'];
 
 export default function ResearchScreen() {
-  const router = useRouter();
+  const onBack = useSafeBack();
   const params = useLocalSearchParams<{ cat?: string; topic?: string; q?: string }>();
 
   const initialCat = params.cat || 'cardiology';
@@ -150,7 +151,12 @@ export default function ResearchScreen() {
         <ScrollView contentContainerClassName="pb-24" showsVerticalScrollIndicator={false}>
           {/* Header */}
           <View className="flex-row items-center px-2 pt-1 pb-3">
-            <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
+            <Pressable
+              onPress={onBack}
+              className="p-3 active:opacity-60"
+              accessibilityRole="button"
+              accessibilityLabel="뒤로"
+            >
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
             <Text className="text-fg-primary text-base font-extrabold ml-1">임상 연구</Text>

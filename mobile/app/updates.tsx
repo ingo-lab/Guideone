@@ -17,6 +17,7 @@ import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { GUIDELINE_UPDATES } from '@/data/guidelineUpdates';
+import { useSafeBack } from '@/lib/useSafeBack';
 import { useNotificationsStore, type UpdateEntry } from '@/stores/notifications';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { PillTabBar, type PillTab } from '@/ui/molecules/PillTabBar';
@@ -70,6 +71,7 @@ function formatDate(iso: string): string {
 
 export default function UpdatesScreen() {
   const router = useRouter();
+  const onBack = useSafeBack();
   const subscriptions = useNotificationsStore((s) => s.subscriptions);
   const lastSeenAt = useNotificationsStore((s) => s.lastSeenAt);
   const markAllSeen = useNotificationsStore((s) => s.markAllSeen);
@@ -210,7 +212,7 @@ export default function UpdatesScreen() {
             NotificationsScreen.jsx lines 21-28 */}
         <View className="bg-white border-b border-bg-tertiary px-3 py-2.5 flex-row items-center gap-2">
           <Pressable
-            onPress={() => router.back()}
+            onPress={onBack}
             className="w-9 h-9 items-center justify-center active:opacity-60"
             accessibilityRole="button"
             accessibilityLabel="뒤로"

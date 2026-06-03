@@ -1,4 +1,4 @@
-import { Stack, useRouter } from 'expo-router';
+import { Stack } from 'expo-router';
 import { ChevronLeft, GraduationCap, Sparkles } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
@@ -9,6 +9,7 @@ import {
   prepForSpecialty,
   type PrepItem,
 } from '@/data/rotationPrep';
+import { useSafeBack } from '@/lib/useSafeBack';
 import { useAuthStore } from '@/stores/auth';
 
 /**
@@ -19,7 +20,7 @@ import { useAuthStore } from '@/stores/auth';
  */
 
 export default function PrepareScreen() {
-  const router = useRouter();
+  const onBack = useSafeBack();
   const userSpecialty = useAuthStore((s) => s.user?.specialty || '');
   const initial =
     PREP_SPECIALTIES.find((p) => p.key === userSpecialty)?.key ??
@@ -37,7 +38,12 @@ export default function PrepareScreen() {
         <ScrollView contentContainerClassName="pb-32" showsVerticalScrollIndicator={false}>
           {/* Header */}
           <View className="flex-row items-center px-2 pt-1 pb-3">
-            <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
+            <Pressable
+              onPress={onBack}
+              className="p-3 active:opacity-60"
+              accessibilityRole="button"
+              accessibilityLabel="뒤로"
+            >
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
             <Text className="text-fg-primary text-base font-extrabold ml-1">분과 준비</Text>
