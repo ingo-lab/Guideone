@@ -4,7 +4,7 @@
  * 검증 항목:
  *   1. 관·제안 없으면 빈 상태 안내
  *   2. 관이 있으면 이름 + 사용량 렌더
- *   3. 반복 동선이 쌓이면 제안 + '관으로 만들기' → 누르면 관 생성
+ *   3. 반복 동선이 쌓이면 제안 + '길로 저장' → 누르면 길 생성
  *   4. 관 누르면 recordTraversal + 첫 스텝으로 router.push
  */
 
@@ -52,13 +52,13 @@ describe('MyTubesSection', () => {
     expect(screen.getByText('1회 / 30일')).toBeTruthy();
   });
 
-  it('반복 동선이 쌓이면 제안을 보이고, 누르면 관이 생성된다', () => {
+  it('반복 동선이 쌓이면 제안을 보이고, 누르면 길이 생성된다', () => {
     const s = useMyTubesStore.getState();
     for (let i = 0; i < SUGGESTION_MIN_REPEATS; i++) s.recordSequence(PATH);
     render(<MyTubesSection />);
     expect(screen.getByTestId('mytubes-suggestion')).toBeTruthy();
 
-    fireEvent.press(screen.getByLabelText('이 동선을 관으로 만들기'));
+    fireEvent.press(screen.getByLabelText('이 동선을 길로 저장'));
     expect(useMyTubesStore.getState().tubes).toHaveLength(1);
   });
 

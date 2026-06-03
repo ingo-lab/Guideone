@@ -303,9 +303,9 @@ export default function HomeScreen() {
   // (Maximum update depth exceeded). 카운트만 필요하므로 원시값(숫자)을 셀렉트.
   const savedCount = useReadLaterStore((s) => Object.keys(s.byId).length);
   const homeMetrics: Metric[] = [
-    { label: '내 관', value: String(tubeCount) },
-    { label: '고정', value: String(pinnedCount), tone: 'accent' },
-    { label: '저장', value: String(savedCount), tone: 'info' },
+    { label: '자주 가는 길', value: String(tubeCount) },
+    { label: '내 도구', value: String(pinnedCount), tone: 'accent' },
+    { label: '읽을거리', value: String(savedCount), tone: 'info' },
   ];
 
   return (

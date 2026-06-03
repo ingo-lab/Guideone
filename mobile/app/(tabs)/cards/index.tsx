@@ -443,7 +443,7 @@ export default function CardsTab() {
         onPress={() => togglePin(route)}
         accessibilityRole="button"
         accessibilityState={{ selected: pinned }}
-        accessibilityLabel={pinned ? '고정 해제' : '고정'}
+        accessibilityLabel={pinned ? '내 도구에서 빼기' : '내 도구에 추가'}
         hitSlop={10}
         className="w-8 h-8 items-center justify-center rounded-full mr-1 active:opacity-60"
       >
@@ -543,7 +543,7 @@ export default function CardsTab() {
 
           {/* 고정한 도구 — 사용자가 핀으로 고정한 빠른 접근 섹션 (round-208) */}
           <View className="px-5 pt-5">
-            <Eyebrow color="#8B95A1">고정한 도구</Eyebrow>
+            <Eyebrow color="#8B95A1">내 도구</Eyebrow>
             {pinnedItems.length > 0 ? (
               <View className="gap-2.5">
                 {pinnedItems.map((item) => renderNavCard(item))}
@@ -554,7 +554,7 @@ export default function CardsTab() {
                   <Pin size={15} color={ICON_COLORS.muted} strokeWidth={2.2} />
                 </View>
                 <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs flex-1 leading-4">
-                  자주 쓰는 도구를 핀으로 고정해 보세요
+                  자주 쓰는 도구를 여기에 모아두세요
                 </Text>
               </View>
             )}
