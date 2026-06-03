@@ -1,4 +1,4 @@
-# GuideOne 세션 인계 기록 (Round 207 시점)
+# GuideOne 세션 인계 기록 (Round 208 시점)
 
 > Rule E (CLAUDE.md) per. 다음 세션 메인 Claude 가 시작 시 이 파일 먼저 읽음.
 >
@@ -7,9 +7,33 @@
 
 ---
 
-## 0. Round 207 (최신, 2026-06-01) — IA 5탭 재설계
+## 0. Round 208 (최신, 2026-06-02) — 새 학습/도구 기능
 
-**PR #79 OPEN** (`feat/round-207-ia-5tab-redesign`, base=#78 stacked → #78 머지 후 base를 main 으로 retarget).
+**PR #80 OPEN** (`feat/round-208-tools`, base=main). round-207은 #79로 main 머지 완료(#78 흡수 close).
+
+**Done (round-208, 5 commits)**:
+- **학습 퀴즈**(offline exam-prep): `src/features/quiz/quizEngine.ts` + `src/data/quizQuestions.ts`(12문항 **AI-draft**, 임상 사인오프 대기) + `app/(tabs)/cards/quiz.tsx` 탭조립 MCQ. F250/PHI0/SaMD-safe CI 가드(`src/data/__tests__/quizQuestions.test.ts`).
+- **오답노트**: `src/stores/quizReview.ts`(key `go.quiz-review.v1`) + `cards/quiz-review.tsx`. 퀴즈 결과 "오답 복습" 진입.
+- **도구 핀(즐겨찾기)**: `src/stores/pinnedTools.ts`(key `go.pinned-tools.v1`, MAX 12) + 카드 핀 토글 + "고정한 도구" 섹션.
+- **홈 메트릭 실데이터**: 가짜 23/8/2 → 내 관(tubes)·고정(pinned)·저장(readLater) 실 카운트.
+- **증상 길잡이**(SaMD-safe): `src/features/symptomNav/relatedContent.ts`(셀렉터, 진단/순위 필드 부재 가드) + `cards/symptom-navigator.tsx`. 기존 `symptomGuidelineMap`+점수 레지스트리 **네비게이션만**(진단·판단 X), draft+면책.
+- **Step 3 외부연동 준비**: `docs/STEP3-EXTERNAL-CHECKLIST.md` + `.env.example` 보강. 백엔드/Supabase/EAS 코드 ready + graceful degradation 확인.
+
+**검증**: tsc 0 · **183 suites · 10,660 tests · 0 실패**.
+
+**Next (다음 세션)**:
+- **Step 3 사용자 액션 필요**: EAS init(projectId) → GCP+WIF → Supabase(RUN_ALL.sql) → 스토어 계정(Apple $99 1-3일 인증 / Play $25). 상세·순서 = `docs/STEP3-EXTERNAL-CHECKLIST.md`.
+- **임상 콘텐츠 사인오프**: 퀴즈 12문항·증상 길잡이 = AI-draft → 임상 reviewer 검토 후 status=published.
+- 발견 이슈: Cloud Run workflow가 `SUPABASE_JWT_SECRET` 미주입(빠른 JWT 경로 fallback, 정상 동작) — `STEP3-EXTERNAL-CHECKLIST.md`에 문서화.
+- 머지: PR #80 → main (사용자 결정).
+
+**Blocked**: 외부 연동은 사용자 계정/키 셋업 대기(코드는 ready).
+
+---
+
+## 0b. Round 207 (MERGED → main, #79) — IA 5탭 재설계
+
+**PR #79 MERGED** (round-203 My Tube 흡수). #78 closed.
 
 **Done (round-207, ~21 commits)**:
 - **Plan 1** ContextResolver(`src/lib/clinicalContext.ts`) + NextStepMatrix(`src/data/nextStepMatrix.ts`, F250 ban-word 가드) + `src/lib/nextSteps.ts` 셀렉터 — 순수 로직.

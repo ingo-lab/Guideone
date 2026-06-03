@@ -17,6 +17,7 @@
 // NOTE: @shopify/flash-list not yet installed — using RN FlatList (virtualized, sufficient for < 1000 items).
 // Install with: cd mobile && npx expo install @shopify/flash-list, then swap import.
 import { Stack, useRouter } from 'expo-router';
+import { useShallow } from 'zustand/react/shallow';
 import {
   ChevronLeft,
   ChevronRight,
@@ -216,7 +217,8 @@ export default function BookmarksScreen() {
   const viewMode = useSettingsStore((s) => s.bookmarksViewMode);
   const setViewMode = useSettingsStore((s) => s.setBookmarksViewMode);
 
-  const allEntries = useBookmarksStore((s) => Object.values(s.entriesById));
+  // useShallow: Object.values()는 매 렌더 새 배열 → useSyncExternalStore 무한 루프 방지.
+  const allEntries = useBookmarksStore(useShallow((s) => Object.values(s.entriesById)));
   const searchFn = useBookmarksStore((s) => s.search);
   const top20Fn = useBookmarksStore((s) => s.top20);
   const remove = useBookmarksStore((s) => s.remove);

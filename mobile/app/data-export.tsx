@@ -9,6 +9,7 @@
  */
 
 import { Stack, useRouter } from 'expo-router';
+import { useShallow } from 'zustand/react/shallow';
 import {
   Bell,
   Bookmark,
@@ -237,9 +238,10 @@ export default function DataExportScreen() {
   const router = useRouter();
 
   // Store data
-  const bookmarks = useBookmarksStore((s) => s.list());
+  // useShallow: s.list()는 매 렌더 새 배열 → useSyncExternalStore 무한 루프 방지.
+  const bookmarks = useBookmarksStore(useShallow((s) => s.list()));
   const searches = useRecentSearchesStore((s) => s.queries);
-  const caseNotes = useCaseNotesStore((s) => s.list());
+  const caseNotes = useCaseNotesStore(useShallow((s) => s.list()));
   const commentsByNoteId = useNoteCommentsStore((s) => s.byNoteId);
   const subscriptions = useNotificationsStore((s) => s.subscriptions);
   const { lang, theme, fontScale, emrVisionEnabled } = useSettingsStore();

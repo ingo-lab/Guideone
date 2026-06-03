@@ -5,6 +5,7 @@ import {
   AlertTriangle,
   Bell,
   BookOpen,
+  Brain,
   ChevronRight,
   ClipboardCheck,
   ClipboardList,
@@ -19,6 +20,8 @@ import {
   Moon,
   Newspaper,
   Pill,
+  Pin,
+  PinOff,
   Receipt,
   Shield,
   Stethoscope,
@@ -38,8 +41,10 @@ import { useTubeTrail } from '@/hooks/useTubeTrail';
 import { t } from '@/i18n/strings';
 import { fetchCards, type CardDto, type GuidelineDto } from '@/lib/api';
 import { useGuidelineAlertsStore } from '@/stores/guidelineAlerts';
+import { usePinnedToolsStore } from '@/stores/pinnedTools';
 import { useSettingsStore } from '@/stores/settings';
 import { ICON_COLORS } from '@/theme/iconColors';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 import { MyTubesSection } from '@/ui/molecules/MyTubesSection';
 import { SubTabBar, type SubTab } from '@/ui/molecules/SubTabBar';
@@ -118,6 +123,15 @@ const FEATURE_SECTIONS: NavSection[] = [
     accentClass: 'text-rec-levelA',
     items: [
       {
+        route: '/(tabs)/cards/symptom-navigator',
+        Icon: Compass,
+        iconColor: ICON_COLORS.accent,
+        iconBgClass: 'bg-accent-50',
+        titleKo: '증상 길잡이',
+        subtitleKo: '증상별 관련 가이드라인·점수 모음 (참고용 · 진단 X)',
+        a11yLabel: '증상 길잡이 — 증상별 관련 자료 모음, 참고용',
+      },
+      {
         route: '/(tabs)/cards/papers',
         Icon: Newspaper,
         iconColor: ICON_COLORS.accent,
@@ -178,6 +192,15 @@ const FEATURE_SECTIONS: NavSection[] = [
     titleKo: '학습 · 본과',
     accentClass: 'text-accent-600',
     items: [
+      {
+        route: '/(tabs)/cards/quiz',
+        Icon: Brain,
+        iconColor: ICON_COLORS.accent,
+        iconBgClass: 'bg-accent-50',
+        titleKo: '학습 퀴즈',
+        subtitleKo: '핵심 개념 객관식 점검 · 오프라인 · 12문항',
+        a11yLabel: '학습 퀴즈 — 핵심 개념 객관식 점검 (오프라인)',
+      },
       {
         route: '/(tabs)/cards/physical-exam',
         Icon: Stethoscope,
@@ -269,6 +292,11 @@ const FEATURE_SECTIONS: NavSection[] = [
   },
 ];
 
+/** route → NavCardItem 조회용 평탄화 맵(고정한 도구 섹션 렌더에 사용). */
+const NAV_CARD_BY_ROUTE: Record<string, NavCardItem> = Object.fromEntries(
+  FEATURE_SECTIONS.flatMap((section) => section.items).map((item) => [item.route, item]),
+);
+
 export default function CardsTab() {
   const router = useRouter();
   const [active, setActive] = useState<string>('all');
@@ -276,6 +304,14 @@ export default function CardsTab() {
   const cardsQ = useQuery({ queryKey: ['cards'], queryFn: fetchCards });
   const lang = useSettingsStore((s) => s.lang);
   const alertsUnreadCount = useGuidelineAlertsStore((s) => s.getUnreadCount());
+  const pinnedRoutes = usePinnedToolsStore((s) => s.pinned);
+  const togglePin = usePinnedToolsStore((s) => s.toggle);
+
+  // 고정한 도구: 현재 FEATURE_SECTIONS 에 존재하는 라우트만(사라진 라우트는 skip).
+  const pinnedItems = useMemo(
+    () => pinnedRoutes.map((r) => NAV_CARD_BY_ROUTE[r]).filter((it): it is NavCardItem => Boolean(it)),
+    [pinnedRoutes],
+  );
 
   // 내비게이션 동선을 수집해 '내 관' 제안/굵기에 반영 (round-203)
   useTubeTrail();
@@ -393,6 +429,29 @@ export default function CardsTab() {
     );
   }
 
+  /** 카드 우측 모서리 핀 토글(별도 hit area — 카드 탭 내비게이션과 분리). */
+  function renderPinToggle(route: string, onDark: boolean) {
+    const pinned = pinnedRoutes.includes(route);
+    const PinIcon = pinned ? Pin : PinOff;
+    const color = pinned
+      ? ICON_COLORS.accent
+      : onDark
+        ? ICON_COLORS.onDarkMuted
+        : ICON_COLORS.muted;
+    return (
+      <Pressable
+        onPress={() => togglePin(route)}
+        accessibilityRole="button"
+        accessibilityState={{ selected: pinned }}
+        accessibilityLabel={pinned ? '고정 해제' : '고정'}
+        hitSlop={10}
+        className="w-8 h-8 items-center justify-center rounded-full mr-1 active:opacity-60"
+      >
+        <PinIcon size={16} color={color} strokeWidth={2.2} fill={pinned ? color : 'none'} />
+      </Pressable>
+    );
+  }
+
   function renderNavCard(item: NavCardItem) {
     const Icon = item.Icon;
     const showBadge = item.showAlertsBadge === true && alertsUnreadCount > 0;
@@ -420,6 +479,7 @@ export default function CardsTab() {
               {item.subtitleKo}
             </Text>
           </View>
+          {renderPinToggle(item.route, true)}
           <ChevronRight size={16} color={ICON_COLORS.onDarkMuted} strokeWidth={2.2} />
         </Pressable>
       );
@@ -454,6 +514,7 @@ export default function CardsTab() {
             </Text>
           </View>
         ) : null}
+        {renderPinToggle(item.route, false)}
         <ChevronRight size={16} color={ICON_COLORS.muted} strokeWidth={2.2} />
       </Pressable>
     );
@@ -478,6 +539,25 @@ export default function CardsTab() {
                 ? t(lang, 'cards.heroSubtitle').replace('{count}', String(guidelines.length))
                 : t(lang, 'cards.heroSubtitleEmpty')}
             </Text>
+          </View>
+
+          {/* 고정한 도구 — 사용자가 핀으로 고정한 빠른 접근 섹션 (round-208) */}
+          <View className="px-5 pt-5">
+            <Eyebrow color="#8B95A1">고정한 도구</Eyebrow>
+            {pinnedItems.length > 0 ? (
+              <View className="gap-2.5">
+                {pinnedItems.map((item) => renderNavCard(item))}
+              </View>
+            ) : (
+              <View className="bg-bg-secondary dark:bg-bg-d-tertiary rounded-2xl px-4 py-4 flex-row items-center">
+                <View className="w-8 h-8 rounded-full bg-white dark:bg-bg-d-secondary items-center justify-center mr-3">
+                  <Pin size={15} color={ICON_COLORS.muted} strokeWidth={2.2} />
+                </View>
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs flex-1 leading-4">
+                  자주 쓰는 도구를 핀으로 고정해 보세요
+                </Text>
+              </View>
+            )}
           </View>
 
           {/* 내 관 (My Tube) — 동선 기반 개인화 섹션 (round-203) */}
