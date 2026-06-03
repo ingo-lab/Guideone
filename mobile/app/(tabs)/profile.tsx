@@ -45,6 +45,7 @@ import { t } from '@/i18n/strings';
 import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { canAccessProtocols } from '@/lib/queries/useHospitalProtocols';
 import { useResponsive } from '@/lib/useResponsive';
+import { isSupabaseConfigured } from '@/lib/supabase';
 import { getRoleFeatureGate } from '@/data/roleFeatureGates';
 import { useAuthStore } from '@/stores/auth';
 import { useBookmarksStore } from '@/stores/bookmarks';
@@ -242,6 +243,11 @@ export default function ProfileScreen() {
   // (researcher/private/student have roundsLayout=undefined → tab hidden)
   const roundsSettingsAccessible =
     user?.segment ? getRoleFeatureGate(user.segment).roundsLayout !== undefined : false;
+
+  // R211 — 비밀번호 변경 row: real Supabase password change runs against the
+  // current session, so only surface it when Supabase is configured AND a user
+  // is signed in. Demo mode + guests never see it (uses local/no auth).
+  const showChangePassword = isSupabaseConfigured && Boolean(user);
 
   // Round 136 — Tutorial restart from "앱 사용 가이드" row in 도움말 section
   const resetTutorial = useTutorialStore((s) => s.resetTutorial);
@@ -579,7 +585,7 @@ export default function ProfileScreen() {
               <View className={isTwoCol ? 'mt-6' : 'mt-6 px-5'}>
                 <SettingsGroup
                   title={t(lang, 'profile.section.security')}
-                  count={2}
+                  count={showChangePassword ? 3 : 2}
                   testID="profile-group-security"
                 >
                   <SettingRow
@@ -592,9 +598,20 @@ export default function ProfileScreen() {
                     icon={Shield}
                     label={t(lang, 'profile.pinBio')}
                     value={t(lang, 'profile.autolockValue')}
-                    isLast
+                    isLast={!showChangePassword}
                     onPress={() => router.push('/profile/pin-setup')}
                   />
+                  {/* R211 — Change password. Supabase-only (current session);
+                      hidden in demo mode and for guests. */}
+                  {showChangePassword ? (
+                    <SettingRow
+                      icon={KeyRound}
+                      label={t(lang, 'profile.changePassword')}
+                      iconVariant="brand"
+                      isLast
+                      onPress={() => router.push('/change-password' as never)}
+                    />
+                  ) : null}
                 </SettingsGroup>
               </View>
 

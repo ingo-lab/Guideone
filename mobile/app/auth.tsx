@@ -12,7 +12,7 @@
 
 import { Stack, useRouter } from 'expo-router';
 import { ChevronLeft } from 'lucide-react-native';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Alert,
   KeyboardAvoidingView,
@@ -26,6 +26,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { t } from '@/i18n/strings';
+import { getResetRedirectUrl } from '@/lib/passwordReset';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 import { ALL_SEGMENTS, type Segment, useAuthStore } from '@/stores/auth';
 import type { Lang } from '@/stores/settings';
@@ -36,6 +37,9 @@ import { useSettingsStore } from '@/stores/settings';
 // ---------------------------------------------------------------------------
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_PASSWORD_LENGTH = 8;
+
+/** R211 — seconds the "확인 메일 다시 보내기" button stays disabled after a press. */
+const RESEND_COOLDOWN_SECONDS = 30;
 
 // ---------------------------------------------------------------------------
 // Segment picker — scrollable horizontal row
@@ -192,6 +196,10 @@ export default function AuthScreen() {
   const [tab, setTab] = useState<Tab>('signIn');
   const [loading, setLoading] = useState(false);
 
+  // R211 — Email-confirmation pending state (signup returned no session).
+  const [confirmPendingEmail, setConfirmPendingEmail] = useState<string | null>(null);
+  const [resendCooldown, setResendCooldown] = useState(0);
+
   // Sign-in fields
   const [siEmail, setSiEmail] = useState('');
   const [siEmailError, setSiEmailError] = useState('');
@@ -215,6 +223,13 @@ export default function AuthScreen() {
   const suNameRef = useRef<TextInput>(null);
   const suPasswordRef = useRef<TextInput>(null);
   const suPasswordConfirmRef = useRef<TextInput>(null);
+
+  // ── Resend-confirmation cooldown countdown ───────────────────────────────
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const id = setTimeout(() => setResendCooldown((s) => s - 1), 1000);
+    return () => clearTimeout(id);
+  }, [resendCooldown]);
 
   // ── Sign-in handler ──────────────────────────────────────────────────────
 
@@ -315,6 +330,20 @@ export default function AuthScreen() {
         displayName: name,
         segment: suSegment,
       });
+
+      // R211 — Supabase signup with email confirmation enabled returns a user
+      // but no active session. Detect that case and surface a "확인 메일 다시
+      // 보내기" affordance instead of routing straight in. Demo mode (no
+      // Supabase) always has an immediate local session → never pending.
+      if (isSupabaseConfigured && supabase) {
+        const { data } = await supabase.auth.getSession();
+        if (!data.session) {
+          setConfirmPendingEmail(email);
+          setResendCooldown(RESEND_COOLDOWN_SECONDS);
+          return;
+        }
+      }
+
       Alert.alert('', t(lang, 'auth.signUpSuccess'), [
         { text: t(lang, 'common.ok'), onPress: () => router.back() },
       ]);
@@ -323,6 +352,26 @@ export default function AuthScreen() {
       setSuEmailError(message);
     } finally {
       setLoading(false);
+    }
+  }
+
+  // ── Resend-confirmation handler ──────────────────────────────────────────
+
+  async function handleResendConfirm() {
+    if (!isSupabaseConfigured || !supabase || !confirmPendingEmail) return;
+    if (resendCooldown > 0) return;
+    setResendCooldown(RESEND_COOLDOWN_SECONDS);
+    try {
+      const { error } = await supabase.auth.resend({
+        type: 'signup',
+        email: confirmPendingEmail,
+      });
+      Alert.alert(
+        '',
+        error ? t(lang, 'common.errorGeneric') : t(lang, 'auth.resendConfirmSent'),
+      );
+    } catch {
+      Alert.alert('', t(lang, 'common.errorGeneric'));
     }
   }
 
@@ -338,7 +387,12 @@ export default function AuthScreen() {
     if (!isSupabaseConfigured || !supabase) return;
     setLoading(true);
     try {
-      const { error } = await supabase.auth.resetPasswordForEmail(email);
+      // R211 — include a redirect so the recovery email re-opens the app/SPA on
+      // /reset-password where the user sets a new password. The redirect URL
+      // must be allowlisted in Supabase Auth → URL Configuration.
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: getResetRedirectUrl(),
+      });
       if (error) {
         Alert.alert('', t(lang, 'common.errorGeneric'));
       } else {
@@ -721,6 +775,39 @@ export default function AuthScreen() {
                       {loading ? t(lang, 'auth.signUpLoading') : t(lang, 'auth.signUpCta')}
                     </Text>
                   </Pressable>
+
+                  {/* R211 — Email-confirmation pending notice + resend button.
+                      Only shown after a Supabase signup that returned no session. */}
+                  {isSupabaseConfigured && confirmPendingEmail ? (
+                    <View
+                      style={{
+                        marginTop: 16,
+                        backgroundColor: 'rgba(15,117,117,0.06)',
+                        borderWidth: 1,
+                        borderColor: 'rgba(15,117,117,0.2)',
+                        borderRadius: 14,
+                        paddingHorizontal: 16,
+                        paddingVertical: 14,
+                      }}
+                    >
+                      <Text style={{ fontSize: 13, color: '#191F28', lineHeight: 20, fontWeight: '600' }}>
+                        {t(lang, 'auth.confirmPending')}
+                      </Text>
+                      <Pressable
+                        onPress={handleResendConfirm}
+                        disabled={resendCooldown > 0}
+                        accessibilityRole="button"
+                        accessibilityLabel={t(lang, 'auth.resendConfirm')}
+                        style={{ marginTop: 10, alignSelf: 'flex-start', opacity: resendCooldown > 0 ? 0.5 : 1 }}
+                      >
+                        <Text style={{ fontSize: 13, color: '#0F7575', fontWeight: '700' }}>
+                          {resendCooldown > 0
+                            ? t(lang, 'auth.resendConfirmCooldown').replace('{sec}', String(resendCooldown))
+                            : t(lang, 'auth.resendConfirm')}
+                        </Text>
+                      </Pressable>
+                    </View>
+                  ) : null}
                 </>
               )}
 
