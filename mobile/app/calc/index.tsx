@@ -8,6 +8,7 @@ import {
   ChevronRight,
   Droplet,
   HeartPulse,
+  History,
   PillBottle,
   Sigma,
   Wind,
@@ -16,17 +17,19 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { filterCalculators, filterScores } from '@/features/calc/filterTools';
 import {
   ALL_CALC_DEFS,
   CALC_GROUPS,
   type CalcCategoryGroup,
   getCalc,
 } from '@/features/calc/registry';
-import { ALL_SCORE_DEFS } from '@/features/score/registry';
+import { ALL_SCORE_DEFS, getScore } from '@/features/score/registry';
 import { useSafeBack } from '@/lib/useSafeBack';
 import { useAuthStore } from '@/stores/auth';
-import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
+import { useRecentCalcsStore } from '@/stores/recentCalcs';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
+import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 
 // Round 33+: specialty → calc category mapping
 const SPECIALTY_TO_CALC_CAT: Record<string, string[]> = {
@@ -68,6 +71,10 @@ export default function CalcIndexScreen() {
   const [query, setQuery] = useState('');
   const userSpecialty = useAuthStore((s) => s.user?.specialty);
 
+  // 루프 안전: `recent` 배열은 set 시점에만 새 참조. `record` 는 안정 메서드.
+  const recentCodes = useRecentCalcsStore((s) => s.recent);
+  const recordRecent = useRecentCalcsStore((s) => s.record);
+
   const totalCalcs = ALL_CALC_DEFS.length;
   const totalScores = ALL_SCORE_DEFS.length;
 
@@ -78,29 +85,18 @@ export default function CalcIndexScreen() {
     return cats && cats.length > 0 ? cats : null;
   }, [userSpecialty]);
 
-  const q = query.trim().toLowerCase();
+  const isSearching = query.trim().length > 0;
 
-  const filteredScores = useMemo(() => {
-    if (!q) return ALL_SCORE_DEFS;
-    return ALL_SCORE_DEFS.filter((s) => {
-      const hay = [s.nameKo, s.nameEn, s.code].filter(Boolean).join(' ').toLowerCase();
-      return hay.includes(q);
-    });
-  }, [q]);
+  // Round 213: 검색 로직을 순수 helper (filterScores/filterCalculators) 로 통일.
+  const filteredScores = useMemo(() => filterScores(ALL_SCORE_DEFS, query), [query]);
 
   const filteredCalcGroups = useMemo(() => {
-    const base = q
+    // 검색어로 매칭되는 calc code 집합을 한 번 계산 → 그룹별로 교집합.
+    const matchedCodes = new Set(filterCalculators(ALL_CALC_DEFS, query).map((d) => d.code));
+    const base = isSearching
       ? CALC_GROUPS.map((g) => ({
           ...g,
-          codes: g.codes.filter((c) => {
-            const def = getCalc(c);
-            if (!def) return false;
-            const hay = [def.nameKo, def.nameEn, def.description, def.formulaKo]
-              .filter(Boolean)
-              .join(' ')
-              .toLowerCase();
-            return hay.includes(q);
-          }),
+          codes: g.codes.filter((c) => matchedCodes.has(c)),
         })).filter((g) => g.codes.length > 0)
       : CALC_GROUPS;
 
@@ -112,7 +108,29 @@ export default function CalcIndexScreen() {
       .filter((g): g is CalcCategoryGroup => !!g);
     const tail = base.filter((g) => !priority.has(g.key));
     return [...head, ...tail];
-  }, [q, prioritizedGroupKeys]);
+  }, [query, isSearching, prioritizedGroupKeys]);
+
+  // Round 213: 최근 사용 — 검색 중이 아닐 때만. score / calc 양쪽 registry 에서 해석.
+  const recentItems = useMemo<
+    Array<{ code: string; nameKo: string; sub: string; kind: 'score' | 'calc' }>
+  >(() => {
+    if (isSearching) return [];
+    return recentCodes
+      .map((code) => {
+        const score = getScore(code);
+        if (score) {
+          return { code, nameKo: score.nameKo, sub: score.nameEn, kind: 'score' as const };
+        }
+        const calc = getCalc(code);
+        if (calc) {
+          return { code, nameKo: calc.nameKo, sub: calc.description, kind: 'calc' as const };
+        }
+        return null;
+      })
+      .filter((x): x is { code: string; nameKo: string; sub: string; kind: 'score' | 'calc' } =>
+        Boolean(x),
+      );
+  }, [recentCodes, isSearching]);
 
   const showScoresSection = filteredScores.length > 0;
   const showCalcGroups = filteredCalcGroups.length > 0;
@@ -156,6 +174,75 @@ export default function CalcIndexScreen() {
             />
           </View>
 
+          {/* 최근 사용 — 검색 중이 아닐 때만 (Round 213) */}
+          {recentItems.length > 0 ? (
+            <View className="mt-5 px-5">
+              <View className="flex-row items-center mb-3">
+                <View
+                  style={{
+                    width: 20,
+                    height: 20,
+                    borderRadius: 6,
+                    backgroundColor: '#E6F4F4',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    marginRight: 8,
+                  }}
+                >
+                  <History size={12} color="#0F7575" strokeWidth={2.2} />
+                </View>
+                <Eyebrow color="#0F7575">최근 사용</Eyebrow>
+              </View>
+              <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                {recentItems.map((item, i) => {
+                  const RecentIcon = item.kind === 'score' ? Sigma : Calculator;
+                  return (
+                    <Pressable
+                      key={`recent-${item.code}`}
+                      onPress={() => {
+                        recordRecent(item.code);
+                        if (item.kind === 'score') {
+                          router.push(`/scores/${item.code}`);
+                        } else {
+                          router.push(`/calc/${item.code}`);
+                        }
+                      }}
+                      accessibilityRole="button"
+                      accessibilityLabel={`${item.nameKo}, 최근 사용`}
+                      className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary ${
+                        i !== recentItems.length - 1 ? 'border-b border-bg-tertiary' : ''
+                      }`}
+                    >
+                      <View
+                        style={{
+                          width: 32,
+                          height: 32,
+                          borderRadius: 8,
+                          backgroundColor: '#E6F4F4',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          marginRight: 12,
+                          flexShrink: 0,
+                        }}
+                      >
+                        <RecentIcon size={15} color="#0F7575" strokeWidth={2.2} />
+                      </View>
+                      <View className="flex-1 mr-2">
+                        <Text className="text-fg-primary text-base font-bold mb-0.5" numberOfLines={1}>
+                          {item.nameKo}
+                        </Text>
+                        <Text className="text-fg-tertiary text-2xs" numberOfLines={1}>
+                          {item.sub}
+                        </Text>
+                      </View>
+                      <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </View>
+          ) : null}
+
           {/* 점수 (Round 28 — 통합) */}
           {showScoresSection ? (
             <View className="mt-5 px-5">
@@ -171,7 +258,10 @@ export default function CalcIndexScreen() {
                 {filteredScores.map((def, i) => (
                   <Pressable
                     key={def.code}
-                    onPress={() => router.push(`/scores/${def.code}`)}
+                    onPress={() => {
+                      recordRecent(def.code);
+                      router.push(`/scores/${def.code}`);
+                    }}
                     className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary ${
                       i !== filteredScores.length - 1 ? 'border-b border-bg-tertiary' : ''
                     }`}
@@ -207,7 +297,7 @@ export default function CalcIndexScreen() {
 
           {/* Calculator groups */}
           {filteredCalcGroups.map((group) => (
-            <CalcGroup key={group.key} group={group} router={router} />
+            <CalcGroup key={group.key} group={group} router={router} onOpen={recordRecent} />
           ))}
 
           {!showScoresSection && !showCalcGroups ? (
@@ -236,9 +326,12 @@ export default function CalcIndexScreen() {
 function CalcGroup({
   group,
   router,
+  onOpen,
 }: {
   group: CalcCategoryGroup;
   router: ReturnType<typeof useRouter>;
+  /** 행을 열 때 호출 — 최근 사용 기록용. code 만 전달(PHI 없음). */
+  onOpen?: (code: string) => void;
 }) {
   const Icon = GROUP_ICON[group.key] ?? Calculator;
   const items = group.codes.map((c) => ({ code: c, def: getCalc(c) })).filter((x) => x.def);
@@ -259,7 +352,10 @@ function CalcGroup({
         {items.map(({ code, def }, i) => (
           <Pressable
             key={code}
-            onPress={() => router.push(`/calc/${code}`)}
+            onPress={() => {
+              onOpen?.(code);
+              router.push(`/calc/${code}`);
+            }}
             accessibilityRole="button"
             accessibilityLabel={`${def!.nameKo}, ${def!.description}`}
             className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary ${

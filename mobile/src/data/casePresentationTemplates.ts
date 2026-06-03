@@ -439,6 +439,480 @@ const PEDIATRICS_TEMPLATE: CasePresentationTemplate = {
 };
 
 // ---------------------------------------------------------------------------
+// Template 5 — 모닝 리포트 (Morning report)
+// ---------------------------------------------------------------------------
+
+const MORNING_REPORT_TEMPLATE: CasePresentationTemplate = {
+  id: 'morning-report',
+  nameKo: '모닝 리포트',
+  nameEn: 'Morning Report',
+  specialty: 'morning-report',
+  sections: [
+    {
+      id: 'mr-overview',
+      sectionKo: '간략 개요',
+      sectionEn: 'One-liner Overview',
+      items: [
+        { id: 'mr-ov-1', labelKo: '한 줄 요약', hint: '예: 00세 남/여, 주요 증상 한 줄', required: true },
+        { id: 'mr-ov-2', labelKo: '내원/입원 경위', hint: '야간 입원 경로 요약', required: true },
+        { id: 'mr-ov-3', labelKo: '발표 시점 상태', hint: '현재 안정/불안정 인상', required: false },
+      ],
+    },
+    {
+      id: 'mr-overnight',
+      sectionKo: '야간 경과',
+      sectionEn: 'Overnight Events',
+      items: [
+        { id: 'mr-on-1', labelKo: '야간 주요 사건', hint: '활력 징후 변화, 호출 내용', required: true },
+        { id: 'mr-on-2', labelKo: '야간 검사 결과', hint: '응급 검사 주요 이상치', required: true },
+        { id: 'mr-on-3', labelKo: '경과 관찰 항목', hint: '추적이 필요했던 지표', required: false },
+      ],
+    },
+    {
+      id: 'mr-hpi',
+      sectionKo: '현병력 요약',
+      sectionEn: 'Brief HPI',
+      items: [
+        { id: 'mr-hpi-1', labelKo: '증상 경과 핵심', hint: 'onset → now 시간 순서', required: true },
+        { id: 'mr-hpi-2', labelKo: '관련 기저 질환', hint: '발표와 연관된 과거력', required: true },
+      ],
+    },
+    {
+      id: 'mr-exam',
+      sectionKo: '핵심 소견',
+      sectionEn: 'Key Findings',
+      items: [
+        { id: 'mr-ex-1', labelKo: '활력 징후', hint: 'BP, HR, RR, BT, SpO₂', required: true },
+        { id: 'mr-ex-2', labelKo: '주요 신체 소견', hint: '발표 핵심 이학적 소견', required: true },
+        { id: 'mr-ex-3', labelKo: '주요 검사·영상 소견', hint: '결정에 영향 준 결과', required: false },
+      ],
+    },
+    {
+      id: 'mr-problem',
+      sectionKo: '문제 목록',
+      sectionEn: 'Problem List',
+      items: [
+        { id: 'mr-pr-1', labelKo: '활성 문제 목록', hint: '우선 순위별 문제 정리', required: true },
+        { id: 'mr-pr-2', labelKo: '감별 질환 목록', hint: '포함/배제 근거 요약', required: true },
+      ],
+    },
+    {
+      id: 'mr-question',
+      sectionKo: '논의 질문',
+      sectionEn: 'Discussion Question',
+      items: [
+        { id: 'mr-q-1', labelKo: '핵심 논의 질문', hint: '청중에게 던질 한 가지 질문', required: true },
+        { id: 'mr-q-2', labelKo: '불확실한 지점', hint: '판단이 갈린 부분', required: false },
+      ],
+    },
+    {
+      id: 'mr-takeaway',
+      sectionKo: '학습 포인트',
+      sectionEn: 'Take-home Point',
+      items: [
+        { id: 'mr-tk-1', labelKo: '핵심 학습 포인트', hint: '이 케이스의 한 가지 배울 점', required: true },
+        { id: 'mr-tk-2', labelKo: '관련 자료 참조', hint: '참고 지침/문헌 명칭 (본문 제외)', required: false },
+      ],
+    },
+  ],
+};
+
+// ---------------------------------------------------------------------------
+// Template 6 — M&M 컨퍼런스 (Mortality & Morbidity)
+// ---------------------------------------------------------------------------
+
+const MM_CONFERENCE_TEMPLATE: CasePresentationTemplate = {
+  id: 'mm-conference',
+  nameKo: 'M&M 컨퍼런스',
+  nameEn: 'M&M Conference',
+  specialty: 'mm-conference',
+  sections: [
+    {
+      id: 'mm-summary',
+      sectionKo: '케이스 요약',
+      sectionEn: 'Case Summary',
+      items: [
+        { id: 'mm-su-1', labelKo: '환자 개요 한 줄', hint: '예: 00세 남/여, 주요 상태', required: true },
+        { id: 'mm-su-2', labelKo: '입원 경위 및 초기 상태', hint: '내원 시 핵심 정보', required: true },
+        { id: 'mm-su-3', labelKo: '관련 기저 질환', hint: '사건과 연관된 과거력', required: false },
+      ],
+    },
+    {
+      id: 'mm-timeline',
+      sectionKo: '경과 타임라인',
+      sectionEn: 'Clinical Timeline',
+      items: [
+        { id: 'mm-tl-1', labelKo: '주요 사건 시간 순서', hint: '시점별 임상 경과 정리', required: true },
+        { id: 'mm-tl-2', labelKo: '주요 검사·영상 시점', hint: '결정 시점의 결과', required: true },
+        { id: 'mm-tl-3', labelKo: '경과 분기점', hint: '방향이 바뀐 지점', required: false },
+      ],
+    },
+    {
+      id: 'mm-outcome',
+      sectionKo: '결과',
+      sectionEn: 'Outcome',
+      items: [
+        { id: 'mm-oc-1', labelKo: '발생한 합병증/사건', hint: '명사형 사실 기술', required: true },
+        { id: 'mm-oc-2', labelKo: '최종 결과', hint: '회복/이송/사망 등 결과 사실', required: true },
+      ],
+    },
+    {
+      id: 'mm-factors',
+      sectionKo: '기여 요인',
+      sectionEn: 'Contributing Factors',
+      items: [
+        { id: 'mm-fa-1', labelKo: '환자 측 요인', hint: '기저 상태, 위험 인자', required: true },
+        { id: 'mm-fa-2', labelKo: '시스템·과정 요인', hint: '인계, 모니터링, 자원 등', required: true },
+        { id: 'mm-fa-3', labelKo: '예방 가능성 분류', hint: '예방 가능/불가능/불확실', required: false },
+      ],
+    },
+    {
+      id: 'mm-rca',
+      sectionKo: '근본 원인 분석',
+      sectionEn: 'Root Cause Analysis',
+      items: [
+        { id: 'mm-rc-1', labelKo: '핵심 원인 가설', hint: '주요 기여 요인 정리', required: true },
+        { id: 'mm-rc-2', labelKo: '분기점별 대안 분석', hint: '다른 경로 가능성 검토', required: false },
+      ],
+    },
+    {
+      id: 'mm-literature',
+      sectionKo: '문헌 비교',
+      sectionEn: 'Literature Context',
+      items: [
+        { id: 'mm-li-1', labelKo: '관련 가이드라인 참조', hint: '참고 지침 명칭 (본문 제외)', required: false },
+        { id: 'mm-li-2', labelKo: '유사 사례 비교', hint: '문헌상 유사 케이스 요약', required: false },
+      ],
+    },
+    {
+      id: 'mm-lessons',
+      sectionKo: '개선 포인트',
+      sectionEn: 'Lessons and Improvement',
+      items: [
+        { id: 'mm-le-1', labelKo: '시스템 개선 제안', hint: '재발 방지 관점 제안', required: true },
+        { id: 'mm-le-2', labelKo: '핵심 학습 포인트', hint: '팀 차원의 배울 점', required: true },
+      ],
+    },
+  ],
+};
+
+// ---------------------------------------------------------------------------
+// Template 7 — CPC (Clinicopathologic conference)
+// ---------------------------------------------------------------------------
+
+const CPC_TEMPLATE: CasePresentationTemplate = {
+  id: 'cpc-conference',
+  nameKo: 'CPC',
+  nameEn: 'Clinicopathologic Conference',
+  specialty: 'cpc',
+  sections: [
+    {
+      id: 'cpc-presentation',
+      sectionKo: '임상 제시',
+      sectionEn: 'Clinical Presentation',
+      items: [
+        { id: 'cpc-pr-1', labelKo: '환자 개요 및 주 호소', hint: '예: 00세 남/여, 주요 증상', required: true },
+        { id: 'cpc-pr-2', labelKo: '현병력 요약', hint: 'onset → now 경과 핵심', required: true },
+        { id: 'cpc-pr-3', labelKo: '관련 과거력', hint: '연관된 기저 질환', required: false },
+      ],
+    },
+    {
+      id: 'cpc-exam',
+      sectionKo: '신체 검진 소견',
+      sectionEn: 'Examination Findings',
+      items: [
+        { id: 'cpc-ex-1', labelKo: '활력 징후 및 전신 상태', hint: 'BP, HR, RR, BT, SpO₂', required: true },
+        { id: 'cpc-ex-2', labelKo: '계통별 핵심 소견', hint: '양성/음성 주요 소견', required: true },
+      ],
+    },
+    {
+      id: 'cpc-labs',
+      sectionKo: '검사 자료',
+      sectionEn: 'Laboratory Data',
+      items: [
+        { id: 'cpc-la-1', labelKo: '주요 혈액 검사', hint: 'CBC, chemistry 이상치', required: true },
+        { id: 'cpc-la-2', labelKo: '특수 검사 결과', hint: '케이스 관련 바이오마커', required: true },
+        { id: 'cpc-la-3', labelKo: '영상 소견 요약', hint: '핵심 영상 소견', required: false },
+      ],
+    },
+    {
+      id: 'cpc-differential',
+      sectionKo: '감별 논의',
+      sectionEn: 'Differential Discussion',
+      items: [
+        { id: 'cpc-df-1', labelKo: '감별 질환 목록', hint: '우선 순위별 후보 정리', required: true },
+        { id: 'cpc-df-2', labelKo: '포함/배제 근거', hint: '각 후보의 찬반 근거', required: true },
+        { id: 'cpc-df-3', labelKo: '토론자 추정', hint: '발표 전 잠정 추정 정리', required: false },
+      ],
+    },
+    {
+      id: 'cpc-clinical-imp',
+      sectionKo: '임상적 추정',
+      sectionEn: 'Clinical Impression',
+      items: [
+        { id: 'cpc-ci-1', labelKo: '가장 가능성 높은 추정', hint: '근거 요약과 함께', required: true },
+        { id: 'cpc-ci-2', labelKo: '확인을 위한 검사 제안', hint: '추가 확인 검사 항목', required: false },
+      ],
+    },
+    {
+      id: 'cpc-pathology',
+      sectionKo: '병리 소견',
+      sectionEn: 'Pathologic Findings',
+      items: [
+        { id: 'cpc-pa-1', labelKo: '조직/세포 소견', hint: '병리 판독 핵심 사실', required: true },
+        { id: 'cpc-pa-2', labelKo: '확정 결과', hint: '병리 기반 최종 명칭', required: true },
+      ],
+    },
+    {
+      id: 'cpc-correlation',
+      sectionKo: '임상-병리 연관',
+      sectionEn: 'Clinicopathologic Correlation',
+      items: [
+        { id: 'cpc-co-1', labelKo: '임상 소견과 병리 일치도', hint: '예측 대비 결과 비교', required: true },
+        { id: 'cpc-co-2', labelKo: '핵심 학습 포인트', hint: '이 케이스의 배울 점', required: true },
+      ],
+    },
+  ],
+};
+
+// ---------------------------------------------------------------------------
+// Template 8 — 그랜드 라운드 (Grand rounds)
+// ---------------------------------------------------------------------------
+
+const GRAND_ROUNDS_TEMPLATE: CasePresentationTemplate = {
+  id: 'grand-rounds',
+  nameKo: '그랜드 라운드',
+  nameEn: 'Grand Rounds',
+  specialty: 'grand-rounds',
+  sections: [
+    {
+      id: 'gr-intro',
+      sectionKo: '도입',
+      sectionEn: 'Introduction',
+      items: [
+        { id: 'gr-in-1', labelKo: '발표 주제 및 의의', hint: '왜 이 주제를 다루는가', required: true },
+        { id: 'gr-in-2', labelKo: '학습 목표', hint: '청중이 얻을 핵심 3가지', required: true },
+        { id: 'gr-in-3', labelKo: '관련 배경 통계', hint: '유병률/역학 개요', required: false },
+      ],
+    },
+    {
+      id: 'gr-case',
+      sectionKo: '대표 케이스',
+      sectionEn: 'Illustrative Case',
+      items: [
+        { id: 'gr-ca-1', labelKo: '케이스 개요', hint: '예: 00세 남/여, 핵심 상태', required: true },
+        { id: 'gr-ca-2', labelKo: '주요 경과 요약', hint: '시간 순서 핵심 사건', required: true },
+        { id: 'gr-ca-3', labelKo: '주요 검사·영상 소견', hint: '발표 핵심 결과', required: false },
+      ],
+    },
+    {
+      id: 'gr-background',
+      sectionKo: '배경 고찰',
+      sectionEn: 'Background Review',
+      items: [
+        { id: 'gr-bg-1', labelKo: '병태생리 개요', hint: '기전 핵심 정리', required: true },
+        { id: 'gr-bg-2', labelKo: '분류 체계', hint: '병명/중증도 분류 틀', required: false },
+      ],
+    },
+    {
+      id: 'gr-evidence',
+      sectionKo: '근거 고찰',
+      sectionEn: 'Evidence Review',
+      items: [
+        { id: 'gr-ev-1', labelKo: '핵심 문헌 요약', hint: '주요 연구 결론 (본문 제외)', required: true },
+        { id: 'gr-ev-2', labelKo: '관련 가이드라인 참조', hint: '참고 지침 명칭', required: true },
+        { id: 'gr-ev-3', labelKo: '근거 수준 정리', hint: '권위/한계 요약', required: false },
+      ],
+    },
+    {
+      id: 'gr-approach',
+      sectionKo: '임상 접근 정리',
+      sectionEn: 'Clinical Approach',
+      items: [
+        { id: 'gr-ap-1', labelKo: '평가 접근 흐름', hint: '단계별 평가 정보 정리', required: true },
+        { id: 'gr-ap-2', labelKo: '관련 임상 도구', hint: '스코어/알고리즘 참조', required: false },
+      ],
+    },
+    {
+      id: 'gr-controversy',
+      sectionKo: '논쟁 지점',
+      sectionEn: 'Controversies',
+      items: [
+        { id: 'gr-co-1', labelKo: '의견이 갈리는 영역', hint: '근거가 부족한 지점', required: false },
+        { id: 'gr-co-2', labelKo: '향후 연구 방향', hint: '미해결 질문', required: false },
+      ],
+    },
+    {
+      id: 'gr-summary',
+      sectionKo: '요약',
+      sectionEn: 'Summary',
+      items: [
+        { id: 'gr-sm-1', labelKo: '핵심 학습 포인트', hint: '청중이 가져갈 결론', required: true },
+        { id: 'gr-sm-2', labelKo: '참고 자료 목록', hint: '참고 문헌/지침 명칭', required: false },
+      ],
+    },
+  ],
+};
+
+// ---------------------------------------------------------------------------
+// Template 9 — 증례 보고 (Case report)
+// ---------------------------------------------------------------------------
+
+const CASE_REPORT_TEMPLATE: CasePresentationTemplate = {
+  id: 'case-report',
+  nameKo: '증례 보고',
+  nameEn: 'Case Report',
+  specialty: 'case-report',
+  sections: [
+    {
+      id: 'crp-title',
+      sectionKo: '제목·초록',
+      sectionEn: 'Title and Abstract',
+      items: [
+        { id: 'crp-ti-1', labelKo: '제목', hint: '핵심 소견을 담은 명사형 제목', required: true },
+        { id: 'crp-ti-2', labelKo: '초록 요약', hint: '배경·증례·결론 한 단락', required: true },
+        { id: 'crp-ti-3', labelKo: '핵심 단어', hint: '키워드 3–5개', required: false },
+      ],
+    },
+    {
+      id: 'crp-intro',
+      sectionKo: '서론',
+      sectionEn: 'Introduction',
+      items: [
+        { id: 'crp-in-1', labelKo: '배경 및 보고 의의', hint: '왜 보고 가치가 있는가', required: true },
+        { id: 'crp-in-2', labelKo: '희귀성/특이성', hint: '문헌상 빈도 개요', required: false },
+      ],
+    },
+    {
+      id: 'crp-case',
+      sectionKo: '증례',
+      sectionEn: 'Case Presentation',
+      items: [
+        { id: 'crp-ca-1', labelKo: '환자 개요 및 주 호소', hint: '예: 00세 남/여 (비식별)', required: true },
+        { id: 'crp-ca-2', labelKo: '현병력 및 과거력', hint: '시간 순서 경과', required: true },
+        { id: 'crp-ca-3', labelKo: '검사·영상 소견', hint: '핵심 결과 요약', required: true },
+        { id: 'crp-ca-4', labelKo: '경과 및 결과', hint: '추적 경과 사실 기술', required: false },
+      ],
+    },
+    {
+      id: 'crp-images',
+      sectionKo: '그림·표',
+      sectionEn: 'Figures and Tables',
+      items: [
+        { id: 'crp-im-1', labelKo: '비식별 영상·사진', hint: '식별 정보 제거 확인', required: true },
+        { id: 'crp-im-2', labelKo: '그림 설명', hint: '캡션 명사형 기술', required: false },
+      ],
+    },
+    {
+      id: 'crp-discussion',
+      sectionKo: '고찰',
+      sectionEn: 'Discussion',
+      items: [
+        { id: 'crp-di-1', labelKo: '문헌 비교', hint: '유사 보고와의 비교', required: true },
+        { id: 'crp-di-2', labelKo: '특이점 정리', hint: '본 증례의 차별점', required: true },
+        { id: 'crp-di-3', labelKo: '한계', hint: '보고의 제한점', required: false },
+      ],
+    },
+    {
+      id: 'crp-conclusion',
+      sectionKo: '결론',
+      sectionEn: 'Conclusion',
+      items: [
+        { id: 'crp-cl-1', labelKo: '핵심 메시지', hint: '한 문장 결론', required: true },
+        { id: 'crp-cl-2', labelKo: '시사점', hint: '임상·학술적 의의', required: false },
+      ],
+    },
+    {
+      id: 'crp-ethics',
+      sectionKo: '윤리·참고문헌',
+      sectionEn: 'Ethics and References',
+      items: [
+        { id: 'crp-et-1', labelKo: '동의·비식별 확인', hint: '환자 동의 및 식별 정보 제거', required: true },
+        { id: 'crp-et-2', labelKo: '참고문헌 목록', hint: '인용 문헌 명칭', required: true },
+      ],
+    },
+  ],
+};
+
+// ---------------------------------------------------------------------------
+// Template 10 — 학회 발표 (구연·포스터)
+// ---------------------------------------------------------------------------
+
+const CONFERENCE_ABSTRACT_TEMPLATE: CasePresentationTemplate = {
+  id: 'academic-presentation',
+  nameKo: '학회 발표',
+  nameEn: 'Academic Presentation',
+  specialty: 'academic',
+  sections: [
+    {
+      id: 'ap-format',
+      sectionKo: '발표 형식',
+      sectionEn: 'Presentation Format',
+      items: [
+        { id: 'ap-fo-1', labelKo: '구연/포스터 구분', hint: '발표 형식 및 시간 배정', required: true },
+        { id: 'ap-fo-2', labelKo: '대상 학회/세션', hint: '발표 맥락 및 청중', required: true },
+        { id: 'ap-fo-3', labelKo: '제출 마감 확인', hint: '초록 제출 기한', required: false },
+      ],
+    },
+    {
+      id: 'ap-title',
+      sectionKo: '제목·저자',
+      sectionEn: 'Title and Authors',
+      items: [
+        { id: 'ap-ti-1', labelKo: '제목', hint: '핵심을 담은 명사형 제목', required: true },
+        { id: 'ap-ti-2', labelKo: '저자·소속', hint: '저자 순서 및 소속 기관', required: true },
+      ],
+    },
+    {
+      id: 'ap-background',
+      sectionKo: '배경·목적',
+      sectionEn: 'Background and Objective',
+      items: [
+        { id: 'ap-bg-1', labelKo: '배경', hint: '연구/증례 동기', required: true },
+        { id: 'ap-bg-2', labelKo: '목적', hint: '한 문장 목표', required: true },
+      ],
+    },
+    {
+      id: 'ap-methods',
+      sectionKo: '방법',
+      sectionEn: 'Methods',
+      items: [
+        { id: 'ap-me-1', labelKo: '대상 및 설계', hint: '비식별 대상, 연구 형태', required: true },
+        { id: 'ap-me-2', labelKo: '분석 방법', hint: '측정 지표 및 통계', required: false },
+      ],
+    },
+    {
+      id: 'ap-results',
+      sectionKo: '결과',
+      sectionEn: 'Results',
+      items: [
+        { id: 'ap-re-1', labelKo: '주요 결과', hint: '핵심 수치 요약', required: true },
+        { id: 'ap-re-2', labelKo: '그림·표', hint: '비식별 그래프/표', required: true },
+        { id: 'ap-re-3', labelKo: '통계적 의미', hint: 'p값/신뢰구간 요약', required: false },
+      ],
+    },
+    {
+      id: 'ap-conclusion',
+      sectionKo: '결론',
+      sectionEn: 'Conclusion',
+      items: [
+        { id: 'ap-cl-1', labelKo: '핵심 메시지', hint: '한 문장 결론', required: true },
+        { id: 'ap-cl-2', labelKo: '한계 및 향후 방향', hint: '제한점과 후속 연구', required: false },
+      ],
+    },
+    {
+      id: 'ap-qa',
+      sectionKo: '질의응답 준비',
+      sectionEn: 'Q&A Preparation',
+      items: [
+        { id: 'ap-qa-1', labelKo: '예상 질문 목록', hint: '심사·청중 예상 질문', required: true },
+        { id: 'ap-qa-2', labelKo: '참고 자료 준비', hint: '근거 문헌 명칭', required: false },
+      ],
+    },
+  ],
+};
+
+// ---------------------------------------------------------------------------
 // Exports
 // ---------------------------------------------------------------------------
 
@@ -447,6 +921,12 @@ export const CASE_PRESENTATION_TEMPLATES: CasePresentationTemplate[] = [
   SURGERY_TEMPLATE,
   EMERGENCY_TEMPLATE,
   PEDIATRICS_TEMPLATE,
+  MORNING_REPORT_TEMPLATE,
+  MM_CONFERENCE_TEMPLATE,
+  CPC_TEMPLATE,
+  GRAND_ROUNDS_TEMPLATE,
+  CASE_REPORT_TEMPLATE,
+  CONFERENCE_ABSTRACT_TEMPLATE,
 ];
 
 /** 모든 템플릿 ID 목록 */

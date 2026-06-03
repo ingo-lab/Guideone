@@ -7,20 +7,24 @@ import {
   Clock,
   Droplets,
   HeartPulse,
+  History,
   ShieldAlert,
   Stethoscope,
   Wind,
 } from 'lucide-react-native';
-import { memo } from 'react';
+import { memo, useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { ALL_SCORE_DEFS } from '@/features/score/registry';
+import { filterScores } from '@/features/calc/filterTools';
+import { ALL_SCORE_DEFS, getScore } from '@/features/score/registry';
 import type { ScoreDef } from '@/features/score/types';
 import { useSafeBack } from '@/lib/useSafeBack';
+import { useRecentCalcsStore } from '@/stores/recentCalcs';
 import { useScoreHistoryStore } from '@/stores/scoreHistory';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
+import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 import type { QuickActionVariant } from '@/ui/molecules/QuickActionTile';
 
 interface ScoreEntry {
@@ -31,29 +35,33 @@ interface ScoreEntry {
   status: 'live' | 'soon';
 }
 
+function toEntry(d: ScoreDef): ScoreEntry {
+  return {
+    code: d.code,
+    nameKo: d.nameKo,
+    desc: d.description,
+    category: d.categoryKo,
+    status: 'live',
+  };
+}
+
 // Live entries from registry
-const LIVE_ENTRIES: ScoreEntry[] = ALL_SCORE_DEFS.map((d) => ({
-  code: d.code,
-  nameKo: d.nameKo,
-  desc: d.description,
-  category: d.categoryKo,
-  status: 'live',
-}));
+const LIVE_ENTRIES: ScoreEntry[] = ALL_SCORE_DEFS.map(toEntry);
 
 // Hand-curated upcoming list (one row per planned score)
 const SOON_ENTRIES: ScoreEntry[] = [];
 
 const ALL = [...LIVE_ENTRIES, ...SOON_ENTRIES];
 
-// Group by category preserving order
-const SCORES: Record<string, ScoreEntry[]> = (() => {
+/** Group a flat list of entries by category, preserving insertion order. */
+function groupByCategory(entries: ScoreEntry[]): Record<string, ScoreEntry[]> {
   const groups: Record<string, ScoreEntry[]> = {};
-  for (const e of ALL) {
+  for (const e of entries) {
     if (!groups[e.category]) groups[e.category] = [];
     groups[e.category].push(e);
   }
   return groups;
-})();
+}
 
 const CATEGORY_ICON: Record<string, React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>> = {
   심혈관: HeartPulse,
@@ -91,6 +99,32 @@ export default function ScoresIndexScreen() {
   const onBack = useSafeBack();
   const liveCount = LIVE_ENTRIES.length;
   const historyCount = useScoreHistoryStore((s) => s.records.length);
+
+  const [query, setQuery] = useState('');
+
+  // 루프 안전: `recent` 배열은 set 시점에만 새 참조 → useSyncExternalStore 안정적.
+  // `record` 는 안정 메서드 참조. Object.values()/list() 같은 불안정 셀렉터 미사용.
+  const recentCodes = useRecentCalcsStore((s) => s.recent);
+  const recordRecent = useRecentCalcsStore((s) => s.record);
+
+  // 검색어로 필터된 live 점수 → 카테고리 그룹.
+  const filteredGroups = useMemo(() => {
+    const matched = filterScores(ALL_SCORE_DEFS, query).map(toEntry);
+    const withSoon = query.trim() ? matched : [...matched, ...SOON_ENTRIES];
+    return groupByCategory(withSoon);
+  }, [query]);
+
+  // 최근 사용 점수 (registry 에 존재하는 code 만, 검색 중이 아닐 때만 표시).
+  const recentEntries = useMemo<ScoreEntry[]>(() => {
+    if (query.trim()) return [];
+    return recentCodes
+      .map((code) => getScore(code))
+      .filter((d): d is ScoreDef => Boolean(d))
+      .map(toEntry);
+  }, [recentCodes, query]);
+
+  const groupEntries = Object.entries(filteredGroups);
+  const hasResults = groupEntries.length > 0;
 
   return (
     <View className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
@@ -142,8 +176,51 @@ export default function ScoresIndexScreen() {
             </Text>
           </View>
 
-          {/* Categories */}
-          {Object.entries(SCORES).map(([cat, items]) => {
+          {/* Search — 바쁜 임상 상황에서 점수를 빠르게 찾기 (Round 213) */}
+          <View className="px-5 mt-4">
+            <InlineSearchBar
+              value={query}
+              onChange={setQuery}
+              placeholder="이름 / 약어 / 분과 (Wells, qSOFA, CURB-65, 심혈관…)"
+              accessibilityLabel="임상 점수 검색"
+            />
+          </View>
+
+          {/* 최근 사용 — 검색 중이 아닐 때만 (Round 213) */}
+          {recentEntries.length > 0 ? (
+            <View className="mt-6 px-5">
+              <View className="flex-row items-center mb-3">
+                <View
+                  style={{
+                    width: 20,
+                    height: 20,
+                    borderRadius: 6,
+                    backgroundColor: '#E6F4F4',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    marginRight: 8,
+                  }}
+                >
+                  <History size={12} color="#0F7575" strokeWidth={2.2} />
+                </View>
+                <Eyebrow color="#0F7575">최근 사용</Eyebrow>
+              </View>
+              <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
+                {recentEntries.map((s, i) => (
+                  <ScoreRow
+                    key={`recent-${s.code}`}
+                    score={s}
+                    isLast={i === recentEntries.length - 1}
+                    variant="brand"
+                    onOpen={recordRecent}
+                  />
+                ))}
+              </View>
+            </View>
+          ) : null}
+
+          {/* Categories (검색어로 필터됨) */}
+          {groupEntries.map(([cat, items]) => {
             const Icon = CATEGORY_ICON[cat] ?? Stethoscope;
             const variant: QuickActionVariant = CATEGORY_VARIANT[cat] ?? 'brand';
             const colors = VARIANT_COLORS[variant];
@@ -172,6 +249,7 @@ export default function ScoresIndexScreen() {
                       score={s}
                       isLast={i === items.length - 1}
                       variant={variant}
+                      onOpen={recordRecent}
                     />
                   ))}
                 </View>
@@ -179,9 +257,18 @@ export default function ScoresIndexScreen() {
             );
           })}
 
-          <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-6 px-6 text-center leading-5">
-            나머지 점수들은 시험 후 추가됩니다.
-          </Text>
+          {!hasResults ? (
+            <View className="mx-5 mt-8 bg-bg-secondary dark:bg-bg-d-secondary rounded-2xl p-8 items-center">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-sm">검색 결과 없음</Text>
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 text-center">
+                다른 키워드로 시도해보세요. 영문 약어 (Wells, qSOFA) 도 매칭.
+              </Text>
+            </View>
+          ) : (
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-6 px-6 text-center leading-5">
+              나머지 점수들은 시험 후 추가됩니다.
+            </Text>
+          )}
         </ScrollView>
       </SafeAreaView>
 
@@ -198,15 +285,19 @@ const ScoreRow = memo(function ScoreRow({
   score,
   isLast,
   variant = 'brand',
+  onOpen,
 }: {
   score: ScoreEntry;
   isLast: boolean;
   variant?: QuickActionVariant;
+  /** 행을 열 때 호출 — 최근 사용 기록용. code 만 전달(PHI 없음). */
+  onOpen?: (code: string) => void;
 }) {
   const live = score.status === 'live';
   const colors = VARIANT_COLORS[variant];
   const inner = (
     <Pressable
+      onPress={live && onOpen ? () => onOpen(score.code) : undefined}
       className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated ${
         !isLast ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''
       }`}

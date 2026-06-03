@@ -3,7 +3,7 @@
  *
  * 검증 항목:
  *   1. 스키마 유효성 — 모든 필수 필드 존재 (id, nameKo, nameEn, specialty, sections)
- *   2. 4개 전문과 템플릿 존재 (im, surgery, er, peds)
+ *   2. 10개 발표 유형 템플릿 존재 (im, surgery, er, peds + 5종 컨퍼런스 포맷)
  *   3. 섹션 수: 템플릿당 7-10개
  *   4. 항목 수: 섹션당 2-6개
  *   5. F250 금지 단어 (처방/투여/권고/시행/진단/처치) — labelKo + hint 전수 검사
@@ -51,8 +51,29 @@ describe('CASE_PRESENTATION_TEMPLATES array', () => {
     expect(CASE_PRESENTATION_TEMPLATES.length).toBeGreaterThan(0);
   });
 
-  it('has exactly 4 templates', () => {
-    expect(CASE_PRESENTATION_TEMPLATES).toHaveLength(4);
+  it('has at least the original 4 specialty templates plus added conference formats', () => {
+    expect(CASE_PRESENTATION_TEMPLATES.length).toBeGreaterThanOrEqual(10);
+  });
+
+  it('still includes the original 4 specialty templates (additive change)', () => {
+    const ids = CASE_PRESENTATION_TEMPLATES.map((t) => t.id);
+    ['im-general', 'surgery-general', 'er-general', 'peds-general'].forEach((id) => {
+      expect(ids).toContain(id);
+    });
+  });
+
+  it('includes the added conference/presentation formats', () => {
+    const ids = CASE_PRESENTATION_TEMPLATES.map((t) => t.id);
+    [
+      'morning-report',
+      'mm-conference',
+      'cpc-conference',
+      'grand-rounds',
+      'case-report',
+      'academic-presentation',
+    ].forEach((id) => {
+      expect(ids).toContain(id);
+    });
   });
 });
 
@@ -61,7 +82,18 @@ describe('CASE_PRESENTATION_TEMPLATES array', () => {
 // ---------------------------------------------------------------------------
 
 describe('Specialty coverage', () => {
-  const EXPECTED_SPECIALTIES = ['im', 'surgery', 'er', 'peds'];
+  const EXPECTED_SPECIALTIES = [
+    'im',
+    'surgery',
+    'er',
+    'peds',
+    'morning-report',
+    'mm-conference',
+    'cpc',
+    'grand-rounds',
+    'case-report',
+    'academic',
+  ];
 
   it('covers all required specialties', () => {
     const actualSpecialties = CASE_PRESENTATION_TEMPLATES.map((t) => t.specialty);
