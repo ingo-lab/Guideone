@@ -185,17 +185,17 @@ export function MyTubesSection() {
   return (
     <Animated.View style={containerStyle} testID={isEmpty ? 'mytubes-empty' : 'mytubes-section'}>
       <View className="px-5 pt-3">
-        <Eyebrow color={tokens.accent[600]}>{isEmpty ? '내 관' : '내 관 · 내가 빚은 길'}</Eyebrow>
+        <Eyebrow color={tokens.accent[600]}>{isEmpty ? '자주 가는 길' : '자주 가는 길 · 내가 빚은 길'}</Eyebrow>
 
         {__DEV__ ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="데모 관 채우기"
+            accessibilityLabel="데모 길 채우기"
             testID="mytubes-demo-seed"
             onPress={seedDemo}
             className="mb-2 self-start rounded-full border border-dashed border-brand-300 px-3 py-1.5 active:opacity-70"
           >
-            <Text className="text-brand-600 text-2xs font-bold">🧪 데모 관 채우기</Text>
+            <Text className="text-brand-600 text-2xs font-bold">🧪 데모 길 채우기</Text>
           </Pressable>
         ) : null}
 
@@ -205,7 +205,7 @@ export function MyTubesSection() {
               <Route size={18} color={ICON_COLORS.accent} strokeWidth={2} />
             </View>
             <Text className="flex-1 text-fg-secondary text-xs leading-5 dark:text-fg-d-secondary">
-              자주 지나는 화면이 모이면 여기 ‘관’으로 남아요 — 쓸수록 굵어집니다.
+              자주 지나는 화면이 모이면 여기 ‘길’로 남아요 — 쓸수록 굵어집니다.
             </Text>
           </View>
         ) : (
@@ -236,11 +236,11 @@ export function MyTubesSection() {
                 </View>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="이 동선을 관으로 만들기"
+                  accessibilityLabel="이 동선을 길로 저장"
                   onPress={makeTube}
                   className="mt-3 self-start rounded-full bg-brand-600 px-4 py-2 active:opacity-90"
                 >
-                  <Text className="text-white text-xs font-bold">관으로 만들기</Text>
+                  <Text className="text-white text-xs font-bold">길로 저장</Text>
                 </Pressable>
               </View>
             ) : null}
