@@ -1,0 +1,9 @@
+# GuideOne LOCAL admin dashboard — dependencies
+# Install into a local venv:  pip install -r requirements.txt
+# (LOCAL ONLY — never deploy. See README.md security warning.)
+
+streamlit==1.45.1
+# psycopg3 — matches backend/requirements.txt (psycopg[binary]==3.2.3)
+psycopg[binary]==3.2.3
+python-dotenv==1.0.1
+pandas==2.2.3
