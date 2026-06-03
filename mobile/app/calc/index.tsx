@@ -23,6 +23,7 @@ import {
   getCalc,
 } from '@/features/calc/registry';
 import { ALL_SCORE_DEFS } from '@/features/score/registry';
+import { useSafeBack } from '@/lib/useSafeBack';
 import { useAuthStore } from '@/stores/auth';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
@@ -63,6 +64,7 @@ const GROUP_ICON: Record<string, React.ComponentType<{ size?: number; color?: st
  */
 export default function CalcIndexScreen() {
   const router = useRouter();
+  const onBack = useSafeBack();
   const [query, setQuery] = useState('');
   const userSpecialty = useAuthStore((s) => s.user?.specialty);
 
@@ -122,9 +124,9 @@ export default function CalcIndexScreen() {
           {/* Back */}
           <View className="flex-row items-center px-2 pt-1 pb-2">
             <Pressable
-              onPress={() => router.back()}
+              onPress={onBack}
               accessibilityRole="button"
-              accessibilityLabel="돌아가기"
+              accessibilityLabel="뒤로"
               className="p-3 active:opacity-60"
             >
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />

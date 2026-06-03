@@ -302,10 +302,25 @@ export default function HomeScreen() {
   // 안정 셀렉터: s.list()는 매 렌더 새 배열을 만들어 useSyncExternalStore 무한 루프
   // (Maximum update depth exceeded). 카운트만 필요하므로 원시값(숫자)을 셀렉트.
   const savedCount = useReadLaterStore((s) => Object.keys(s.byId).length);
+  // R212 — 메트릭 카드 탭 → 관련 화면으로 이동(PHI 0, 단순 네비게이션).
   const homeMetrics: Metric[] = [
-    { label: '자주 가는 길', value: String(tubeCount) },
-    { label: '내 도구', value: String(pinnedCount), tone: 'accent' },
-    { label: '읽을거리', value: String(savedCount), tone: 'info' },
+    {
+      label: '자주 가는 길',
+      value: String(tubeCount),
+      onPress: () => router.push('/(tabs)/cards' as never),
+    },
+    {
+      label: '내 도구',
+      value: String(pinnedCount),
+      tone: 'accent',
+      onPress: () => router.push('/(tabs)/cards' as never),
+    },
+    {
+      label: '읽을거리',
+      value: String(savedCount),
+      tone: 'info',
+      onPress: () => router.push('/bookmarks' as never),
+    },
   ];
 
   return (
@@ -382,17 +397,31 @@ export default function HomeScreen() {
 
           {/* Search trigger — Link wrapper for web compat */}
           {/* VS01: outer flex-row lets VoiceSearchButton sit outside the Link
-              so its Pressable doesn't conflict with the navigation gesture. */}
+              so its Pressable doesn't conflict with the navigation gesture.
+              R212: the row now ends with a clearly visible accent search BUTTON
+              (filled teal circle + white Search icon) so the affordance reads as
+              tappable rather than a disabled text input. The whole row and the
+              button both route to /search. */}
           <View className="mt-4 mx-5 flex-row items-center">
             <Link href="/search" asChild className="flex-1">
               <Pressable
-                className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
+                className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl pl-4 pr-1.5 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
                 style={{ height: 54 }}
+                accessibilityRole="button"
+                accessibilityLabel={t(lang, 'home.search.placeholder')}
+                testID="home-search-trigger"
               >
                 <Search size={22} color="#084848" strokeWidth={2.2} />
                 <Text className="text-fg-secondary dark:text-fg-d-secondary text-base ml-3 flex-1 font-medium">
                   {t(lang, 'home.search.placeholder')}
                 </Text>
+                {/* Visible, tappable search button (accent circle). */}
+                <View
+                  className="bg-accent-600 rounded-full items-center justify-center"
+                  style={{ width: 42, height: 42 }}
+                >
+                  <Search size={20} color="#FFFFFF" strokeWidth={2.6} />
+                </View>
               </Pressable>
             </Link>
             {/* Mic button outside Link — routes to /search?q=<voice text> */}

@@ -15,6 +15,7 @@ import { BookmarkButton } from '@/ui/molecules/BookmarkButton';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { ShareButton } from '@/ui/molecules/ShareButton';
 import { buildScoreMemoPrefill, prefillToNote } from '@/lib/notes/prefill';
+import { useSafeBack } from '@/lib/useSafeBack';
 import { useCaseNotesStore } from '@/stores/caseNotes';
 import { severityToHex, useScoreHistoryStore } from '@/stores/scoreHistory';
 import { ICON_HIT_SLOP, TOUCH_TARGET } from '@/theme/spacing';
@@ -29,7 +30,7 @@ const SEVERITY_TONE: Record<Severity, { bg: string; text: string; dot: string }>
 };
 
 export default function ScoreDetailScreen() {
-  const router = useRouter();
+  const onBack = useSafeBack();
   const { code } = useLocalSearchParams<{ code: string }>();
   const def = code ? getScore(code) : null;
 
@@ -39,7 +40,12 @@ export default function ScoreDetailScreen() {
         <Stack.Screen options={{ headerShown: false }} />
         <SafeAreaView edges={['top']} className="bg-bg-primary dark:bg-bg-d-primary flex-1">
           <View className="flex-row items-center px-2 pt-1 pb-3">
-            <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
+            <Pressable
+              onPress={onBack}
+              className="p-3 active:opacity-60"
+              accessibilityRole="button"
+              accessibilityLabel="뒤로"
+            >
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
           </View>
@@ -64,6 +70,7 @@ export default function ScoreDetailScreen() {
 
 function GenericScoreCalculator({ def }: { def: ScoreDef }) {
   const router = useRouter();
+  const onBack = useSafeBack();
   const upsert = useCaseNotesStore((s) => s.upsert);
   const addRecord = useScoreHistoryStore((s) => s.addRecord);
   const addCard = useSrCardsStore((s) => s.addCard);
@@ -135,7 +142,7 @@ function GenericScoreCalculator({ def }: { def: ScoreDef }) {
           {/* Header */}
           <View className="flex-row items-center justify-between px-2 pt-1 pb-2">
             <Pressable
-              onPress={() => router.back()}
+              onPress={onBack}
               hitSlop={ICON_HIT_SLOP}
               accessibilityRole="button"
               accessibilityLabel="뒤로"

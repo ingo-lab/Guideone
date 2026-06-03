@@ -17,6 +17,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ALL_SCORE_DEFS } from '@/features/score/registry';
 import type { ScoreDef } from '@/features/score/types';
+import { useSafeBack } from '@/lib/useSafeBack';
 import { useScoreHistoryStore } from '@/stores/scoreHistory';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
@@ -87,6 +88,7 @@ const CATEGORY_VARIANT: Record<string, QuickActionVariant> = {
 
 export default function ScoresIndexScreen() {
   const router = useRouter();
+  const onBack = useSafeBack();
   const liveCount = LIVE_ENTRIES.length;
   const historyCount = useScoreHistoryStore((s) => s.records.length);
 
@@ -97,7 +99,12 @@ export default function ScoresIndexScreen() {
         <ScrollView contentContainerClassName="pb-24" showsVerticalScrollIndicator={false}>
           {/* Header */}
           <View className="flex-row items-center px-2 pt-1 pb-2">
-            <Pressable onPress={() => router.back()} className="p-3 active:opacity-60">
+            <Pressable
+              onPress={onBack}
+              className="p-3 active:opacity-60"
+              accessibilityRole="button"
+              accessibilityLabel="뒤로"
+            >
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>
             <View className="flex-1" />

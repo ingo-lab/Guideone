@@ -23,6 +23,8 @@ import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
+import { useColorScheme } from '@/hooks/use-color-scheme';
+
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import {
   LAB_VALUES,
@@ -46,12 +48,23 @@ const CATEGORY_FILTERS: { key: CategoryFilter; labelKo: string }[] = [
   ...LAB_CATEGORY_ORDER.map((c) => ({ key: c, labelKo: LAB_CATEGORY_META[c].labelKo })),
 ];
 
+// Theme-aware icon tints. Lucide icons take a hex `color` prop (not a NativeWind
+// class), so a hardcoded light-only hex (e.g. the back chevron at #4E5968) is
+// near-invisible on the dark background (#0B0F19). These mirror the fg-* tokens
+// per theme so header / search / chevron icons stay visible in BOTH themes.
+const ICON_COLORS = {
+  light: { primary: '#4E5968', muted: '#8B95A1' },
+  dark: { primary: '#B8C0CE', muted: '#7A8497' },
+} as const;
+
 // ---------------------------------------------------------------------------
 // Screen
 // ---------------------------------------------------------------------------
 
 export default function LabValuesScreen() {
   const router = useRouter();
+  const scheme = useColorScheme();
+  const icon = scheme === 'dark' ? ICON_COLORS.dark : ICON_COLORS.light;
   const [category, setCategory] = useState<CategoryFilter>('all');
   const [query, setQuery] = useState('');
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -90,7 +103,7 @@ export default function LabValuesScreen() {
             accessibilityLabel="뒤로"
             className="w-9 h-9 items-center justify-center -ml-1.5 mr-1"
           >
-            <ChevronLeft size={24} color="#4E5968" strokeWidth={2.2} />
+            <ChevronLeft size={24} color={icon.primary} strokeWidth={2.2} />
           </Pressable>
           <View className="flex-1">
             <Text className="text-fg-primary dark:text-fg-d-primary text-xl font-extrabold tracking-tight">
@@ -106,7 +119,7 @@ export default function LabValuesScreen() {
         {/* Search */}
         <View className="px-5 pb-2">
           <View className="flex-row items-center bg-bg-secondary dark:bg-bg-d-tertiary rounded-xl px-3 h-11">
-            <Search size={18} color="#8B95A1" strokeWidth={2} />
+            <Search size={18} color={icon.muted} strokeWidth={2} />
             <TextInput
               value={query}
               onChangeText={setQuery}
@@ -117,7 +130,7 @@ export default function LabValuesScreen() {
             />
             {query.length > 0 ? (
               <Pressable onPress={() => setQuery('')} accessibilityLabel="검색어 지우기">
-                <X size={18} color="#8B95A1" strokeWidth={2} />
+                <X size={18} color={icon.muted} strokeWidth={2} />
               </Pressable>
             ) : null}
           </View>
@@ -185,7 +198,7 @@ export default function LabValuesScreen() {
                         <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold">
                           {lab.nameKo}
                         </Text>
-                        <View className="bg-bg-secondary dark:bg-bg-d-tertiary rounded px-1.5 py-0.5 ml-2">
+                        <View className="bg-bg-secondary dark:bg-bg-d-tertiary rounded-sm px-1.5 py-0.5 ml-2">
                           <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold">
                             {LAB_CATEGORY_META[lab.category].labelKo}
                           </Text>
@@ -199,9 +212,9 @@ export default function LabValuesScreen() {
                       </Text>
                     </View>
                     {expanded ? (
-                      <ChevronUp size={18} color="#8B95A1" strokeWidth={2.2} />
+                      <ChevronUp size={18} color={icon.muted} strokeWidth={2.2} />
                     ) : (
-                      <ChevronDown size={18} color="#8B95A1" strokeWidth={2.2} />
+                      <ChevronDown size={18} color={icon.muted} strokeWidth={2.2} />
                     )}
                   </Pressable>
 
@@ -233,7 +246,7 @@ export default function LabValuesScreen() {
                       </Text>
                       {lab.lowAssocKo.map((a, i) => (
                         <View key={`l-${i}`} className="flex-row items-start mb-1">
-                          <Text className="text-rec-levelA text-xs mr-1.5">▼</Text>
+                          <Text className="text-rec-levelA dark:text-info text-xs mr-1.5">▼</Text>
                           <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm flex-1 leading-5">
                             {a}
                           </Text>

@@ -187,6 +187,13 @@ const STRINGS: Dict = {
     ko: '{count}개 가이드라인 · STEMI / 패혈증 / CAP / 당뇨 / 고혈압 / AF / PE / COPD / 뇌졸중',
     en: '{count} guidelines · STEMI / Sepsis / CAP / DM / HTN / AF / PE / COPD / Stroke',
   },
+  // 도구 탭 hero (round-212) — 가이드라인 카드 브라우저 제거 후 도구 카탈로그 중심 카피.
+  'tools.heroEyebrow': { ko: '임상 도구', en: 'Clinical tools' },
+  'tools.heroTitle': { ko: '진료 도구 {count}개', en: '{count} clinical tools' },
+  'tools.heroSubtitle': {
+    ko: '당직 · 임상 참조 · 학습 · 진료 보조를 한 곳에서',
+    en: 'On-call, clinical reference, study, and workflow aids in one place',
+  },
   'cards.searchPlaceholder': { ko: '카드 / 권고 / 약 / 점수 검색', en: 'Search cards / drugs / scores' },
   'cards.searchA11y': { ko: '카드 검색', en: 'Search cards' },
   'cards.loading': { ko: '불러오는 중…', en: 'Loading…' },

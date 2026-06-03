@@ -466,7 +466,7 @@ export default function JournalClubScreen() {
               })}
             >
               <ChevronLeft size={18} color="#0F7575" strokeWidth={2.5} />
-              <Text style={{ fontSize: 14, color: '#0F7575', fontWeight: '600' }}>ClinRef</Text>
+              <Text style={{ fontSize: 14, color: '#0F7575', fontWeight: '600' }}>뒤로</Text>
             </Pressable>
 
             <Eyebrow color="#0F7575">저널클럽</Eyebrow>

@@ -30,6 +30,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { fetchGuidelineBody, type GuidelineBodyDoc } from '@/lib/guidelineBody';
 import { buildChips, matchSections, parseQuery, type SectionMatch } from '@/lib/match/sectionMatch';
+import { useSafeBack } from '@/lib/useSafeBack';
 import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import { newCaseNoteId, useCaseNotesStore } from '@/stores/caseNotes';
 
@@ -145,6 +146,7 @@ function SectionCard({ match, selected, onToggle }: SectionCardProps) {
 // ---------------------------------------------------------------------------
 export default function SymptomSearchScreen() {
   const router = useRouter();
+  const onBack = useSafeBack();
   const [query, setQuery] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
@@ -256,10 +258,10 @@ export default function SymptomSearchScreen() {
           {/* Header */}
           <View className="flex-row items-center px-2 pt-1 pb-2">
             <Pressable
-              onPress={() => router.back()}
+              onPress={onBack}
               className="p-3 active:opacity-60"
               accessibilityRole="button"
-              accessibilityLabel="뒤로가기"
+              accessibilityLabel="뒤로"
             >
               <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
             </Pressable>

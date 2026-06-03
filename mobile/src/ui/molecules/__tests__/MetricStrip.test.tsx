@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
 import React from 'react';
 import { MetricStrip, type Metric } from '../MetricStrip';
 
@@ -40,5 +40,21 @@ describe('MetricStrip', () => {
     render(<MetricStrip items={outOfRange} />);
     expect(screen.getByText('5')).toBeTruthy();
     expect(screen.getByText('초과')).toBeTruthy();
+  });
+  it('onPress 가 있는 메트릭은 탭하면 onPress 를 호출한다', () => {
+    const onPress = jest.fn();
+    const tappable: Metric[] = [
+      { label: '내 도구', value: '4', onPress },
+      { label: '읽을거리', value: '2' },
+    ];
+    render(<MetricStrip items={tappable} />);
+    // accessibilityRole="button" + accessibilityLabel="<label> <value>"
+    fireEvent.press(screen.getByLabelText('내 도구 4'));
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+  it('onPress 가 없는 메트릭은 button role 을 갖지 않는다(backward-compatible)', () => {
+    const plain: Metric[] = [{ label: '읽을거리', value: '2' }];
+    render(<MetricStrip items={plain} />);
+    expect(screen.queryByLabelText('읽을거리 2')).toBeNull();
   });
 });

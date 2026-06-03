@@ -18,6 +18,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DEPARTMENT_PRESETS } from '@/data/departmentPresets';
+import { useSafeBack } from '@/lib/useSafeBack';
 import { useAuthStore } from '@/stores/auth';
 import { useHospitalConfigStore } from '@/stores/hospitalConfig';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
@@ -195,6 +196,7 @@ function AccessGateScreen({ onBack }: { onBack: () => void }) {
 
 export default function ProtocolsIndexScreen() {
   const router = useRouter();
+  const onBack = useSafeBack();
   const user = useAuthStore((s) => s.user);
   const selection = useHospitalConfigStore((s) => s.selection);
   const config = useHospitalConfigStore((s) => s.config);
@@ -230,7 +232,7 @@ export default function ProtocolsIndexScreen() {
         >
           <View className="flex-row items-center">
             <Pressable
-              onPress={() => router.back()}
+              onPress={onBack}
               className="p-3 active:opacity-60"
               accessibilityRole="button"
               accessibilityLabel="뒤로"
@@ -255,7 +257,7 @@ export default function ProtocolsIndexScreen() {
 
         {/* ---- Gate check ---- */}
         {!canAccess ? (
-          <AccessGateScreen onBack={() => router.back()} />
+          <AccessGateScreen onBack={onBack} />
         ) : (
           <ScrollView
             contentContainerClassName="pb-28"
