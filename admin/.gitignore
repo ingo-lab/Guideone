@@ -1,0 +1,9 @@
+# LOCAL admin — never commit secrets or local environments
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+venv/
+.streamlit/secrets.toml
