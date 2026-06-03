@@ -219,7 +219,7 @@ const FEATURE_SECTIONS: NavSection[] = [
         iconColor: ICON_COLORS.brand,
         iconBgClass: 'bg-bg-secondary dark:bg-bg-d-tertiary',
         titleKo: '케이스 발표',
-        subtitleKo: '의국회의 발표 준비 · 4개 발표 유형',
+        subtitleKo: '의국회의 발표 준비 · 10개 발표 유형',
         a11yLabel: '케이스 발표 — 의국회의 발표 준비 체크리스트',
       },
     ],
