@@ -262,6 +262,15 @@ export default function RootLayout() {
             name="auth"
             options={{ headerShown: false, presentation: 'modal', animation: 'slide_from_bottom' }}
           />
+          {/* R211 — Supabase password flows (gated; demo unaffected). */}
+          <Stack.Screen
+            name="reset-password"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="change-password"
+            options={{ headerShown: false, presentation: 'modal', animation: 'slide_from_bottom' }}
+          />
           <Stack.Screen
             name="legal/[type]"
             options={{ headerShown: false, presentation: 'modal', animation: 'slide_from_bottom' }}

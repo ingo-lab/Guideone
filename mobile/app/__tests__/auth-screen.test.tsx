@@ -272,3 +272,60 @@ describe('auth screen — password validation contract (F001 acceptance)', () =>
     }
   });
 });
+
+// ---------------------------------------------------------------------------
+// Suite 9 — R211 password-flow i18n keys (reset / resend / change)
+// ---------------------------------------------------------------------------
+
+describe('R211 password-flow i18n keys — ko + en present', () => {
+  const KEYS = [
+    'auth.confirmPending',
+    'auth.resendConfirm',
+    'auth.resendConfirmCooldown',
+    'auth.resendConfirmSent',
+    'auth.resetPassword.title',
+    'auth.resetPassword.newPassword',
+    'auth.resetPassword.confirmPassword',
+    'auth.resetPassword.save',
+    'auth.resetPassword.success',
+    'auth.resetPassword.expired',
+    'auth.resetPassword.weak',
+    'auth.resetPassword.mismatch',
+    'auth.resetPassword.empty',
+    'auth.resetPassword.demoUnavailable',
+    'auth.changePassword.title',
+    'auth.changePassword.success',
+    'profile.changePassword',
+  ] as const;
+
+  test.each(KEYS)('key "%s" resolves to non-empty Korean', (key) => {
+    const ko = t('ko', key);
+    expect(typeof ko).toBe('string');
+    expect(ko.length).toBeGreaterThan(0);
+    // Must not fall through to the raw key (t returns the key when missing).
+    expect(ko).not.toBe(key);
+    expect(/[가-힣]/.test(ko)).toBe(true);
+  });
+
+  test.each(KEYS)('key "%s" resolves to a non-empty English string', (key) => {
+    const en = t('en', key);
+    expect(typeof en).toBe('string');
+    expect(en.length).toBeGreaterThan(0);
+    expect(en).not.toBe(key);
+  });
+
+  test('cooldown string interpolates {sec}', () => {
+    const out = t('ko', 'auth.resendConfirmCooldown').replace('{sec}', '30');
+    expect(out).toContain('30');
+    expect(out).not.toContain('{sec}');
+  });
+
+  test('resolved validation keys match validateNewPassword reasons', () => {
+    // Each PasswordValidationError reason has a matching auth.resetPassword.<reason> key.
+    for (const reason of ['empty', 'weak', 'mismatch'] as const) {
+      const msg = t('ko', `auth.resetPassword.${reason}`);
+      expect(msg).not.toBe(`auth.resetPassword.${reason}`);
+      expect(/[가-힣]/.test(msg)).toBe(true);
+    }
+  });
+});

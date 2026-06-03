@@ -41,6 +41,10 @@ jobs:
       - name: Build (mobile Expo + web Next.js)
         env:
           EXPO_PUBLIC_API_URL: ${{ vars.EXPO_PUBLIC_API_URL }}
+          # R211: 클라이언트 Supabase 연결 — anon 키는 RLS 보호 공개키(service 키 아님).
+          # 둘 다 있어야 isSupabaseConfigured=true → 실제 이메일 인증 활성(없으면 데모 fallback).
+          EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
           # R189: backend + Supabase + Cloud Run 모두 live 상태. demo mode hybrid 종료.
           # Guest mode (useAuthStore lazy demo-user)는 별도 path라 auth 없이도 사용 가능.
           # GitHub variable EXPO_PUBLIC_DEMO_MODE 로 override 가능 ('true' 로 set 시 hybrid 복귀).

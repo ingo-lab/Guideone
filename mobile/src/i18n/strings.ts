@@ -257,6 +257,45 @@ const STRINGS: Dict = {
   'auth.resetPasswordSent': { ko: '비밀번호 재설정 메일을 보냈어요. 받은 편지함을 확인해주세요.', en: 'Password reset email sent. Check your inbox.' },
   'auth.google': { ko: 'Google 로 시작', en: 'Continue with Google' },
 
+  // R211 — Resend confirmation email (signup pending)
+  'auth.confirmPending': {
+    ko: '확인 메일을 보냈어요. 받은 편지함에서 인증 후 로그인해주세요.',
+    en: 'Confirmation email sent. Verify from your inbox, then sign in.',
+  },
+  'auth.resendConfirm': { ko: '확인 메일 다시 보내기', en: 'Resend confirmation email' },
+  'auth.resendConfirmCooldown': { ko: '{sec}초 후 다시 시도', en: 'Retry in {sec}s' },
+  'auth.resendConfirmSent': { ko: '확인 메일을 다시 보냈어요.', en: 'Confirmation email resent.' },
+
+  // R211 — Reset-password screen (recovery deep link → set new password)
+  'auth.resetPassword.title': { ko: '새 비밀번호 설정', en: 'Set a new password' },
+  'auth.resetPassword.subtitle': {
+    ko: '받은 편지함의 링크로 들어오셨어요. 새 비밀번호를 정해주세요.',
+    en: 'You arrived from your email link. Choose a new password.',
+  },
+  'auth.resetPassword.newPassword': { ko: '새 비밀번호', en: 'New password' },
+  'auth.resetPassword.confirmPassword': { ko: '새 비밀번호 확인', en: 'Confirm new password' },
+  'auth.resetPassword.save': { ko: '비밀번호 저장', en: 'Save password' },
+  'auth.resetPassword.saving': { ko: '저장 중…', en: 'Saving…' },
+  'auth.resetPassword.success': { ko: '비밀번호가 변경됐어요. 다시 로그인해주세요.', en: 'Password changed. Please sign in again.' },
+  'auth.resetPassword.expired': {
+    ko: '링크가 만료됐거나 유효하지 않아요. 비밀번호 찾기를 다시 시도해주세요.',
+    en: 'This link is expired or invalid. Request a new reset link.',
+  },
+  'auth.resetPassword.weak': { ko: '비밀번호는 8자 이상이어야 해요.', en: 'Password must be at least 8 characters.' },
+  'auth.resetPassword.mismatch': { ko: '비밀번호가 일치하지 않아요.', en: 'Passwords do not match.' },
+  'auth.resetPassword.empty': { ko: '새 비밀번호를 입력해주세요.', en: 'Enter your new password.' },
+  'auth.resetPassword.demoUnavailable': { ko: '데모 모드에서는 사용할 수 없어요.', en: 'Not available in demo mode.' },
+  'auth.resetPassword.back': { ko: '돌아가기', en: 'Back' },
+
+  // R211 — Change-password screen (logged-in user, current session)
+  'auth.changePassword.title': { ko: '비밀번호 변경', en: 'Change password' },
+  'auth.changePassword.subtitle': {
+    ko: '새 비밀번호를 입력하면 바로 적용돼요.',
+    en: 'Enter a new password to apply it right away.',
+  },
+  'auth.changePassword.success': { ko: '비밀번호가 변경됐어요.', en: 'Password changed.' },
+  'profile.changePassword': { ko: '비밀번호 변경', en: 'Change password' },
+
   // Profile edit screen
   'profileEdit.title': { ko: '프로필 편집', en: 'Edit profile' },
   'profileEdit.displayName': { ko: '닉네임', en: 'Display name' },
