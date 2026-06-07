@@ -22,12 +22,14 @@
 - **R223** 캐디 카드(#95) — idea-collider #2. `src/features/caddie/diagnosisToolMap.ts`(순수) + `CaddieCard.tsx`. 진단→자주 여는 도구 1–2개 무설정 사전개봉, 가이드라인/환자 상세 마운트. dead-link 0(레지스트리 교차검증), SaMD 비접촉(내비게이션).
 - **R224** HANDOFF 인계 갱신(#96).
 - **R225** 당직 콜 지진계(#97) — idea-collider #3. `src/features/callLog/*` + `src/stores/callLog.ts` + `app/call-log.tsx`. 콜 1탭 기록→24h 히트맵·사유/병동별·7일추이·내보내기. oncall.ts(roster)와 구분(개인 콜 부담). PHI 0(사유=범주, ward는 looksLikePhi 가드), SaMD 비접촉.
-- **검증 기준선**: tsc strict 0 · **jest 198 suites / 11,314 tests** 전부 통과. backend 순수모듈 42 tests(py3.9).
+- **R226** HANDOFF 인계 갱신(#98).
+- **R227** 집중 리더(#99) — idea-collider #4. `src/features/checklistReader/readerState.ts`(순수) + `app/checklist-reader.tsx`. 기존 체크리스트(handoff/회진)를 한 단계씩 거대표시 + tap-anywhere 진행(장갑 손). 수동 진행만(SaMD 경계), PHI 0, F250.
+- **검증 기준선**: tsc strict 0 · **jest 199 suites / 11,349 tests** 전부 통과. backend 순수모듈 42 tests(py3.9).
 - 의존성 점검 결론: mobile=R214 완료. backend=핀 최신·보안패치 상태(python-jose 3.5.0 post-CVE), 로컬 py3.12 부재로 블라인드 bump 보류(Cloud Run CI가 검증자).
 
 ### 2. 다음 라운드 즉시 시작 가능 (Next) — idea-collider /loop 백로그
-- **#1 로그북 ✅ R221 / #2 캐디카드 ✅ R223 / #3 콜 지진계 ✅ R225** 완료 ("내 활동" passive self-quantification 3종 구축).
-- **다음 회차 = 새 충돌**: idea-collider로 *고실현성·의료기기법 비접촉·실사용 높은* 신규 기능 1개 생성 후 빌드. 후보(미충돌·prior-art 검증 필수): "약어/용어 hands-free 펼침 reader(장갑 손)", "근무표×일정 한눈 위젯", "환자 인계 1줄 SBAR 셀프메모(내 입력만, handoffChecklists와 차별)", "투약 시각 타이머(에어프라이어 프리셋 충돌, 정보 알림만·권고X)". 이미 있으면 차별점 또는 폐기.
+- **#1 로그북 ✅R221 / #2 캐디카드 ✅R223 / #3 콜 지진계 ✅R225 / #4 집중 리더 ✅R227** 완료.
+- **다음 회차 = 새 충돌**: idea-collider로 *고실현성·의료기기법 비접촉·실사용 높은* 신규 기능 1개 생성 후 빌드. 잔여 후보(prior-art 검증 필수): "근무표×일정 한눈 위젯", "환자 인계 1줄 SBAR 셀프메모(내 입력만, handoffChecklists와 차별)", 또는 완전 새 충돌. srCards.addCard 존재하나 룩업→자동시드 미배선(단 0byte 본문 제약상 카드 content 자동생성 모호). 투약 타이머는 SaMD 경계로 보류 권장.
 - **블랙박스 음성메모**(영구 보류): 병원 상시마이크=타인PHI 장벽. 채택 시 온디바이스·수동토글·미전송 한정 재설계 필요.
 - 모드 잔여(분석 U6/U7): specialtyModes.homeWidgets dead config 정리(저위험 cleanup) / backend 역할별 trending 엔드포인트(PEER_TRENDING 대체, optional).
 
