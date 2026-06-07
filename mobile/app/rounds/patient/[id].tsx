@@ -47,6 +47,7 @@ import { useRoundsStore } from '@/features/rounds/store';
 import { useRoundsUpdatePatient } from '@/lib/queries/useRoundsSync';
 import { useSettingsStore } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
+import { CaddieCard } from '@/ui/molecules/CaddieCard';
 import { PatientCard } from '@/ui/molecules/PatientCard';
 import { PatientQuickFlags } from '@/ui/molecules/PatientQuickFlags';
 import { PatientQuickFlagsSheet } from '@/ui/molecules/PatientQuickFlagsSheet';
@@ -639,6 +640,12 @@ export default function PatientDetailScreen() {
 
           {/* Divider */}
           <View className="h-px bg-token-border dark:bg-bg-d-tertiary" />
+
+          {/* 캐디 카드 — 이 진단에서 자주 여는 도구 (navigation only, SaMD/F250 safe).
+              Renders null when no tool matches the diagnosis. */}
+          <View className="py-2">
+            <CaddieCard diagnosis={patient.diagnosis} />
+          </View>
 
           {/* Guideline lookup */}
           <View className="py-2">
