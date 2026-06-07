@@ -292,6 +292,11 @@ export default function RootLayout() {
             name="calc/dosing"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
+          {/* UC01 — Clinical unit converter (mg/dL ↔ mmol/L) */}
+          <Stack.Screen
+            name="calc/unit-convert"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
           <Stack.Screen
             name="scores/index"
             options={{ headerShown: false, animation: 'slide_from_right' }}
