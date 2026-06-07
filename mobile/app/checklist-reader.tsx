@@ -20,8 +20,15 @@
  */
 
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { CheckCircle2, ChevronLeft, ChevronUp, Hand, RotateCcw } from 'lucide-react-native';
-import { useMemo, useState } from 'react';
+import {
+  CheckCircle2,
+  ChevronLeft,
+  ChevronUp,
+  Hand,
+  RotateCcw,
+  Undo2,
+} from 'lucide-react-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -29,6 +36,7 @@ import { Fonts } from '@/constants/theme';
 import { getTemplateById } from '@/data/handoffChecklists';
 import {
   clampIndex,
+  isForwardAdvance,
   isLastStep,
   nextIndex,
   prevIndex,
@@ -156,6 +164,28 @@ export default function ChecklistReaderScreen() {
   const [index, setIndex] = useState(0);
   // "완료" 상태: 사용자가 마지막 단계에서 "완료" 탭 → finished. 자동 진행 아님.
   const [finished, setFinished] = useState(false);
+  // 되돌리기 affordance: 직전 탭이 "앞으로 한 단계" 였을 때만 노출, ~4초 후 자동 숨김.
+  // 사고성 탭(장갑 손 스침)으로 안전 단계가 경고 없이 넘어가는 것을 방어.
+  const [undoVisible, setUndoVisible] = useState(false);
+  // setTimeout 핸들 — 추가 이동 / 언마운트 시 정리(누수 방지).
+  const undoTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // 되돌리기 자동 숨김 타이머. undoVisible 이 true 로 바뀔 때마다 새로 무장하고,
+  // false 가 되거나 언마운트되면 cleanup 에서 해제 → 타이머 누수 없음.
+  const UNDO_VISIBLE_MS = 4000;
+  useEffect(() => {
+    if (!undoVisible) return;
+    undoTimerRef.current = setTimeout(() => {
+      setUndoVisible(false);
+      undoTimerRef.current = null;
+    }, UNDO_VISIBLE_MS);
+    return () => {
+      if (undoTimerRef.current !== null) {
+        clearTimeout(undoTimerRef.current);
+        undoTimerRef.current = null;
+      }
+    };
+  }, [undoVisible]);
 
   const safeIndex = clampIndex(index, total);
 
@@ -172,12 +202,19 @@ export default function ChecklistReaderScreen() {
   function goNext() {
     if (onLast) {
       setFinished(true);
+      setUndoVisible(false);
       return;
     }
-    setIndex((i) => nextIndex(i, total));
+    setIndex((i) => {
+      const to = nextIndex(i, total);
+      // 앞으로 한 단계 전진했을 때만 되돌리기 노출(제자리·뒤로는 제외).
+      setUndoVisible(isForwardAdvance(i, to));
+      return to;
+    });
   }
 
   function goPrev() {
+    setUndoVisible(false);
     if (finished) {
       setFinished(false);
       return;
@@ -186,8 +223,15 @@ export default function ChecklistReaderScreen() {
   }
 
   function restart() {
+    setUndoVisible(false);
     setFinished(false);
     setIndex(0);
+  }
+
+  // 되돌리기 탭 → 기존 prev 로직(한 단계 뒤로) 재사용. 사고성 전진 즉시 취소.
+  function undoAdvance() {
+    setUndoVisible(false);
+    setIndex((i) => prevIndex(i));
   }
 
   // -------------------------------------------------------------------------
@@ -340,6 +384,29 @@ export default function ChecklistReaderScreen() {
             </View>
           </ScrollView>
         </Pressable>
+
+        {/* 되돌리기 affordance — 직전 탭이 한 단계 전진했을 때만, ~4초간 노출.
+            사고성 탭으로 안전 단계가 경고 없이 넘어가는 것을 즉시 취소할 수 있게.
+            Alert 미사용(비방해). */}
+        {undoVisible ? (
+          <View className="px-5 pb-1">
+            <Pressable
+              onPress={undoAdvance}
+              accessibilityRole="button"
+              accessibilityLabel="되돌리기 · 한 단계 이전"
+              accessibilityHint="방금 넘어간 단계를 한 단계 뒤로 되돌립니다"
+              accessibilityLiveRegion="polite"
+              style={{ minHeight: 48 }}
+              className="flex-row items-center justify-between rounded-2xl px-4 bg-warning-50 border border-warning-200 active:opacity-70"
+            >
+              <Text className="text-warning-900 text-sm font-extrabold">방금 이동</Text>
+              <View className="flex-row items-center">
+                <Undo2 size={16} color="#92400E" strokeWidth={2.4} />
+                <Text className="text-warning-900 text-sm font-extrabold ml-1.5">되돌리기</Text>
+              </View>
+            </Pressable>
+          </View>
+        ) : null}
 
         {/* Controls — big targets for gloved hands */}
         <View className="px-5 pt-2 pb-3">
