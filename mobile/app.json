@@ -101,7 +101,9 @@
           "microphonePermission": "가이드라인 검색을 위해 마이크 접근이 필요합니다",
           "speechRecognitionPermission": "음성으로 가이드라인을 검색할 수 있습니다"
         }
-      ]
+      ],
+      "expo-font",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,
