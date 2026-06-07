@@ -1,9 +1,45 @@
-# GuideOne 세션 인계 기록 (Round 208 시점)
+# GuideOne 세션 인계 기록 (Round 221 시점)
 
 > Rule E (CLAUDE.md) per. 다음 세션 메인 Claude 가 시작 시 이 파일 먼저 읽음.
 >
 > 갱신 방법: 매 commit 직후 또는 토큰 한도 신호 감지 시 5 섹션 강제 갱신 → commit + push.
 > 자동 헬퍼: `bash scripts/handoff-update.sh` (read-only, stdout snippet 출력).
+
+---
+
+## ★ 세션 2026-06-07 (R214–R221) — 의존성·보류기능·모드·idea-collider
+
+### 1. 현재 진행 상태 (Done) — 전부 main 머지 완료
+- **R214** Expo SDK54 호환 의존성 정렬(#86) — expo 54.0.35 등 7패키지 + babel-preset-expo devDep hoist 복구.
+- **R215** #6 회진 차트 스캔 → alias-only 환자(#87) — `app/rounds/scan.tsx`, emr-vision 재사용, PHI 0, emrVisionEnabled 게이트.
+- **R216** #8 임상팁→커뮤니티 브리지(#88) — 과/직업 필터, 댓글 PHI 가드(submitReply), `communityDepartments.ts`. (커뮤니티 코어는 이미 존재).
+- **R217** 모드 기반(#89) — FELLOW 매니페스트 버그수정(cards→research), 홈 위젯 3종(ResearchSummary/TeachingCases/StudyProgress), 시니어 회진블록 3종(consult-queue/oversight/teaching-prep, useFollowupStore 재사용).
+- **R218** HomeWidgetRenderer(#90) — `homeLayout` 활성화(이전엔 dead config). 모드별 홈 실제 차별화. `src/ui/organisms/HomeWidgetRenderer.tsx`.
+- **R219** 백엔드 role-aware(#91) — `backend/lib/role_ranking.py`(순수, 42 tests/py3.9) + `/api/v1/search/unified` optional `segment`(None=바이트동일, 회귀0).
+- **R220** 검색 role-aware e2e(#92) — `useUnifiedSearch`가 segment 전달 + R218 잠재 tsc 에러('IM'→'im') 수정.
+- **R221** 자동 수련 로그북(#93) — idea-collider #1. 도구 열람에 piggyback(passive), `src/features/logbook/*` + `src/stores/logbook.ts` + `app/logbook.tsx`. PHI 0/F250/SaMD 비접촉.
+- **검증 기준선**: tsc strict 0 · **jest 195 suites / 11,252 tests** 전부 통과. backend 순수모듈 42 tests(py3.9).
+- 의존성 점검 결론: mobile=R214 완료. backend=핀 최신·보안패치 상태(python-jose 3.5.0 post-CVE), 로컬 py3.12 부재로 블라인드 bump 보류(Cloud Run CI가 검증자).
+
+### 2. 다음 라운드 즉시 시작 가능 (Next) — idea-collider /loop 백로그
+- **#2 캐디 카드** (다음 빌드): 진단 컨텍스트→필요 계산기/점수/용량 1–2개 무설정 사전개봉. `diagnosisGuidelineMap` + score/dosing registry 엮기. 가이드라인/환자 상세 하단 카드. (신규성7·실현성8). 빌드 에이전트 1명, mobile.
+- **#3 30초 블랙박스 음성메모**: 온디바이스 역방향 30초 버퍼 + 탭 저장 + PHI마스크. **실현성5(병원 상시마이크=타인PHI 장벽)** → 온디바이스·수동토글 한정 재설계 필요. 후순위.
+- 모드 잔여(분석 U6/U7): specialtyModes.homeWidgets dead config 정리(저위험 cleanup) / backend 역할별 trending 엔드포인트(PEER_TRENDING 대체, optional).
+
+### 3. 블록(Blocked) — 사용자 액션 대기
+- Supabase Dashboard: Auth URL Configuration(Site URL + redirect `https://guideone.pages.dev/reset-password`) + email confirm on/off → 실인증 e2e.
+- 외부연동(Apple $99 / Play $25 / GCP·Supabase 키) = `docs/STEP3-EXTERNAL-CHECKLIST.md`.
+- 임상 사인오프: 퀴즈·증상길잡이 AI-draft → reviewer 검토 후 published.
+
+### 4. 오류 history
+- **R214**: jest-expo 55→54 다운그레이드가 babel-preset-expo를 nested로 밀어 전체 jest 실패 → devDep 명시로 hoist 복구. (jest=babel이라 tsc는 통과했었음).
+- **R218**: 에이전트 "tsc 0" 보고를 권위검증 없이 신뢰 → `HomeWidgetRenderer.test.tsx`에 'IM'(DepartmentCode 소문자 위반) 잠재 에러 머지됨. R220에서 수정. **교훈: 머지 전 항상 메인이 직접 tsc 재실행** (jest 통과≠tsc 통과).
+- gh pr merge "main already used by worktree" = 무해(원격 squash 성공, 로컬 체크아웃 정리만 실패).
+
+### 5. Open follow-ups (Backlog)
+- idea-collider /loop 지속: 다음 회차 #2 캐디 카드 빌드 → #3 → 새 충돌 라운드. 매 회차: 생성→prior-art검증→PHI/F250/SaMD 가드→빌드→tsc+jest→squash merge.
+- tips.tsx는 inline StyleSheet(디자인토큰 미사용) — 별도 토큰 마이그레이션 cleanup 후보.
+- 페르소나 검증(Rule B): 신규 feature(로그북 등) ≥5 페르소나 daily-impact 기록 → `docs/persona-verification.md`.
 
 ---
 
