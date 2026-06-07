@@ -14,6 +14,7 @@ import type { HandoffTemplate } from '@/data/handoffChecklists';
 import type { CheckListItem } from '@/features/rounds/types';
 import {
   clampIndex,
+  isForwardAdvance,
   isLastStep,
   nextIndex,
   prevIndex,
@@ -180,6 +181,42 @@ describe('isLastStep', () => {
 
   test('treats out-of-range as clamped last', () => {
     expect(isLastStep(99, 4)).toBe(true);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// isForwardAdvance — 되돌리기 affordance 노출 판정 (clinical-safety undo)
+// ---------------------------------------------------------------------------
+
+describe('isForwardAdvance', () => {
+  test('true when index moved forward one step (tap-advance)', () => {
+    expect(isForwardAdvance(0, 1)).toBe(true);
+    expect(isForwardAdvance(2, 3)).toBe(true);
+  });
+
+  test('true for any forward jump (defensive — still an advance)', () => {
+    expect(isForwardAdvance(0, 3)).toBe(true);
+  });
+
+  test('false when index unchanged (last step — no real advance)', () => {
+    // goNext at the last step keeps i === i → no undo bar.
+    expect(isForwardAdvance(3, 3)).toBe(false);
+  });
+
+  test('false when index moved backward (이전 / 되돌리기)', () => {
+    expect(isForwardAdvance(2, 1)).toBe(false);
+    expect(isForwardAdvance(3, 0)).toBe(false);
+  });
+
+  test('false for non-finite inputs (safe default)', () => {
+    expect(isForwardAdvance(NaN, 1)).toBe(false);
+    expect(isForwardAdvance(0, NaN)).toBe(false);
+    expect(isForwardAdvance(Infinity, 5)).toBe(false);
+  });
+
+  test('floors fractional indices before comparing', () => {
+    expect(isForwardAdvance(0.9, 1.1)).toBe(true);
+    expect(isForwardAdvance(1.9, 1.1)).toBe(false);
   });
 });
 

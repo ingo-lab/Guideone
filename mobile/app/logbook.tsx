@@ -119,7 +119,11 @@ export default function LogbookScreen() {
               <BarChart3 size={28} color="#8B95A1" strokeWidth={1.8} />
               <Text className="text-fg-secondary text-sm font-bold mt-3">아직 활동 기록이 없습니다</Text>
               <Text className="text-fg-tertiary text-2xs mt-2 text-center leading-5">
-                점수·계산기·용량 참고 도구를 열면 여기에 자동으로 집계됩니다.
+                분과·도구별 활동량 자동 집계입니다. 수동 입력 없이 점수·계산기·용량 참고
+                도구 사용만으로 채워집니다.
+              </Text>
+              <Text className="text-fg-tertiary text-2xs mt-1.5 text-center leading-5">
+                로테이션 평가·포트폴리오 정리 때 한눈에 활동 근거 자료가 됩니다.
               </Text>
             </View>
           ) : (

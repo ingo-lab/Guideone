@@ -180,7 +180,11 @@ export default function CallLogScreen() {
               <BarChart3 size={28} color="#8B95A1" strokeWidth={1.8} />
               <Text className="text-fg-secondary text-sm font-bold mt-3">아직 콜 기록이 없습니다</Text>
               <Text className="text-fg-tertiary text-2xs mt-2 text-center leading-5">
-                위 빠른 기록에서 사유 칩을 누르면 여기에 패턴이 쌓입니다.
+                당직 콜 업무량 기록입니다. 위 빠른 기록의 사유 칩 한 번 탭이면 현재 시각으로
+                자동 기록됩니다.
+              </Text>
+              <Text className="text-fg-tertiary text-2xs mt-1.5 text-center leading-5">
+                시간대·사유별 패턴이 쌓여 인수인계·당직 부담 근거 자료가 됩니다.
               </Text>
             </View>
           ) : (

@@ -85,6 +85,22 @@ export function isLastStep(i: number, total: number): boolean {
   return clampIndex(i, total) >= total - 1;
 }
 
+/**
+ * 두 인덱스 사이의 이동이 "앞으로 한 단계 진행"인지 판정.
+ * 집중 리더의 탭(goNext)이 한 단계 전진할 때만 되돌리기 affordance 를 노출하기 위함.
+ *
+ * 의도:
+ *   - 사고성 탭(장갑 손 스침)으로 안전 단계가 경고 없이 넘어가는 것을 방어 →
+ *     전진했을 때만 "방금 이동 · 되돌리기" 바를 띄운다.
+ *   - 뒤로 가기(이전)·처음으로·제자리(마지막에서 더 못 감)는 affordance 불필요.
+ *
+ * 비유한수 입력은 안전하게 false.
+ */
+export function isForwardAdvance(from: number, to: number): boolean {
+  if (!Number.isFinite(from) || !Number.isFinite(to)) return false;
+  return Math.floor(to) > Math.floor(from);
+}
+
 // ---------------------------------------------------------------------------
 // Adapters: existing checklist data → ReaderStep[]
 // ---------------------------------------------------------------------------

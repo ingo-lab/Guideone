@@ -24,11 +24,13 @@
 - **R225** 당직 콜 지진계(#97) — idea-collider #3. `src/features/callLog/*` + `src/stores/callLog.ts` + `app/call-log.tsx`. 콜 1탭 기록→24h 히트맵·사유/병동별·7일추이·내보내기. oncall.ts(roster)와 구분(개인 콜 부담). PHI 0(사유=범주, ward는 looksLikePhi 가드), SaMD 비접촉.
 - **R226** HANDOFF 인계 갱신(#98).
 - **R227** 집중 리더(#99) — idea-collider #4. `src/features/checklistReader/readerState.ts`(순수) + `app/checklist-reader.tsx`. 기존 체크리스트(handoff/회진)를 한 단계씩 거대표시 + tap-anywhere 진행(장갑 손). 수동 진행만(SaMD 경계), PHI 0, F250.
-- **검증 기준선**: tsc strict 0 · **jest 199 suites / 11,349 tests** 전부 통과. backend 순수모듈 42 tests(py3.9).
+- **R229** 통합 라운드(#101) — Rule B 페르소나 검증(신기능 4종 × 5페르소나 = 20 assessment, 8/8 카테고리, 실제 라이브러리 코드 13명) + features.json 엔트리 LB02/CD01/DR11/CL02(_persona_verified 등). 루프 가드 발동(컴플라이언스 부채 정리). 발견: CL02 안전 갭 + 콜드스타트.
+- **R230** 안전·품질 라운드 — CL02 집중 리더 '되돌리기' 토스트(전진 advance 시만, 4초 auto-hide, 타이머 정리, a11y; tap-anywhere 속도 유지) + readerState `isForwardAdvance` 헬퍼 + 로그북/콜로그 콜드스타트 코칭(caddie는 null-render 유지). 수동 진행·SaMD 비접촉·F250 유지.
+- **검증 기준선**: tsc strict 0 · **jest 199 suites / 11,355 tests** 전부 통과. backend 순수모듈 42 tests(py3.9). 페르소나 라이브러리 실제 248명(doc 헤더 "141"은 stale).
 - 의존성 점검 결론: mobile=R214 완료. backend=핀 최신·보안패치 상태(python-jose 3.5.0 post-CVE), 로컬 py3.12 부재로 블라인드 bump 보류(Cloud Run CI가 검증자).
 
 ### 2. 다음 라운드 즉시 시작 가능 (Next) — idea-collider /loop 백로그
-- **#1 로그북 ✅R221 / #2 캐디카드 ✅R223 / #3 콜 지진계 ✅R225 / #4 집중 리더 ✅R227** 완료.
+- **#1 로그북 ✅R221 / #2 캐디카드 ✅R223 / #3 콜 지진계 ✅R225 / #4 집중 리더 ✅R227** 완료. R229 페르소나 검증 + R230 안전·품질(되돌리기·콜드스타트) 완료.
 - **다음 회차 = 새 충돌**: idea-collider로 *고실현성·의료기기법 비접촉·실사용 높은* 신규 기능 1개 생성 후 빌드. 잔여 후보(prior-art 검증 필수): "근무표×일정 한눈 위젯", "환자 인계 1줄 SBAR 셀프메모(내 입력만, handoffChecklists와 차별)", 또는 완전 새 충돌. srCards.addCard 존재하나 룩업→자동시드 미배선(단 0byte 본문 제약상 카드 content 자동생성 모호). 투약 타이머는 SaMD 경계로 보류 권장.
 - **블랙박스 음성메모**(영구 보류): 병원 상시마이크=타인PHI 장벽. 채택 시 온디바이스·수동토글·미전송 한정 재설계 필요.
 - 모드 잔여(분석 U6/U7): specialtyModes.homeWidgets dead config 정리(저위험 cleanup) / backend 역할별 trending 엔드포인트(PEER_TRENDING 대체, optional).
