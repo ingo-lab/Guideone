@@ -12,14 +12,16 @@ import {
   Stethoscope,
   Wind,
 } from 'lucide-react-native';
-import { memo, useMemo, useState } from 'react';
+import { memo, useCallback, useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { filterScores } from '@/features/calc/filterTools';
+import { categoryForCode } from '@/features/logbook/categoryForCode';
 import { ALL_SCORE_DEFS, getScore } from '@/features/score/registry';
 import type { ScoreDef } from '@/features/score/types';
 import { useSafeBack } from '@/lib/useSafeBack';
+import { useLogbookStore } from '@/stores/logbook';
 import { useRecentCalcsStore } from '@/stores/recentCalcs';
 import { useScoreHistoryStore } from '@/stores/scoreHistory';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
@@ -106,6 +108,16 @@ export default function ScoresIndexScreen() {
   // `record` 는 안정 메서드 참조. Object.values()/list() 같은 불안정 셀렉터 미사용.
   const recentCodes = useRecentCalcsStore((s) => s.recent);
   const recordRecent = useRecentCalcsStore((s) => s.record);
+  const recordLog = useLogbookStore((s) => s.record);
+
+  // 도구 열림 1건 = 최근 사용 + 자동 수련 로그북 동시 기록(passive). PHI 없음.
+  const recordOpen = useCallback(
+    (code: string) => {
+      recordRecent(code);
+      recordLog(code, categoryForCode(code));
+    },
+    [recordRecent, recordLog],
+  );
 
   // 검색어로 필터된 live 점수 → 카테고리 그룹.
   const filteredGroups = useMemo(() => {
@@ -212,7 +224,7 @@ export default function ScoresIndexScreen() {
                     score={s}
                     isLast={i === recentEntries.length - 1}
                     variant="brand"
-                    onOpen={recordRecent}
+                    onOpen={recordOpen}
                   />
                 ))}
               </View>
@@ -249,7 +261,7 @@ export default function ScoresIndexScreen() {
                       score={s}
                       isLast={i === items.length - 1}
                       variant={variant}
-                      onOpen={recordRecent}
+                      onOpen={recordOpen}
                     />
                   ))}
                 </View>

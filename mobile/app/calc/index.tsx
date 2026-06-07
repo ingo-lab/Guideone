@@ -13,7 +13,7 @@ import {
   Sigma,
   Wind,
 } from 'lucide-react-native';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -24,9 +24,11 @@ import {
   type CalcCategoryGroup,
   getCalc,
 } from '@/features/calc/registry';
+import { categoryForCode } from '@/features/logbook/categoryForCode';
 import { ALL_SCORE_DEFS, getScore } from '@/features/score/registry';
 import { useSafeBack } from '@/lib/useSafeBack';
 import { useAuthStore } from '@/stores/auth';
+import { useLogbookStore } from '@/stores/logbook';
 import { useRecentCalcsStore } from '@/stores/recentCalcs';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
@@ -74,6 +76,16 @@ export default function CalcIndexScreen() {
   // 루프 안전: `recent` 배열은 set 시점에만 새 참조. `record` 는 안정 메서드.
   const recentCodes = useRecentCalcsStore((s) => s.recent);
   const recordRecent = useRecentCalcsStore((s) => s.record);
+  const recordLog = useLogbookStore((s) => s.record);
+
+  // 도구 열림 1건 = 최근 사용 + 자동 수련 로그북 동시 기록(passive). PHI 없음.
+  const recordOpen = useCallback(
+    (code: string) => {
+      recordRecent(code);
+      recordLog(code, categoryForCode(code));
+    },
+    [recordRecent, recordLog],
+  );
 
   const totalCalcs = ALL_CALC_DEFS.length;
   const totalScores = ALL_SCORE_DEFS.length;
@@ -200,7 +212,7 @@ export default function CalcIndexScreen() {
                     <Pressable
                       key={`recent-${item.code}`}
                       onPress={() => {
-                        recordRecent(item.code);
+                        recordOpen(item.code);
                         if (item.kind === 'score') {
                           router.push(`/scores/${item.code}`);
                         } else {
@@ -259,7 +271,7 @@ export default function CalcIndexScreen() {
                   <Pressable
                     key={def.code}
                     onPress={() => {
-                      recordRecent(def.code);
+                      recordOpen(def.code);
                       router.push(`/scores/${def.code}`);
                     }}
                     className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary ${
@@ -297,7 +309,7 @@ export default function CalcIndexScreen() {
 
           {/* Calculator groups */}
           {filteredCalcGroups.map((group) => (
-            <CalcGroup key={group.key} group={group} router={router} onOpen={recordRecent} />
+            <CalcGroup key={group.key} group={group} router={router} onOpen={recordOpen} />
           ))}
 
           {!showScoresSection && !showCalcGroups ? (

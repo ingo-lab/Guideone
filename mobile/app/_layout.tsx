@@ -309,6 +309,10 @@ export default function RootLayout() {
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
           <Stack.Screen
+            name="logbook"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
             name="updates"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
