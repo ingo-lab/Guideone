@@ -1,7 +1,7 @@
 {
   "_comment": "GuideOne v1.0 features. 2026-05-08 8 리서치 리포트 (5 Sprint-0 + 3 Sprint-2: handoff/hospital_modes/paging) 종합 후 Sprint 0-2 features 추가. 2026-05-10 QA-verifier Round 116-121 audit: F210 flipped true, new CR01-04/GL01/OPS01-02 features added.",
   "_version": "v3",
-  "_last_updated": "2026-05-29",
+  "_last_updated": "2026-06-08",
   "_sprint_0_focus": "F210, F230, F250, F340, F350, EDU01 — 시험 직후 (2026-05-09 ~ 2026-06-08) 6주 sprint.",
   "_sprint_2_focus": "HM01-03 + PG01 + HO01 — 2026-06-15 ~ 2026-07-15 (4주 sprint 2A). docs/research/SPRINT_2_PLAN.md 기반.",
   "features": [
@@ -2577,6 +2577,134 @@
         "응급펠로우"
       ],
       "_persona_log": "docs/persona-verification.md#feature-mt01--내-관-my-tube"
+    },
+    {
+      "id": "LB02",
+      "category": "reference",
+      "phase": "S0",
+      "priority": "P1",
+      "description": "자동 수련 로그북 — 계산기·점수·용량 도구를 열면 자동 집계되는 수련 활동 로그 (app/logbook.tsx '내 활동'). passive, PHI 0, SaMD 비접촉",
+      "steps": [
+        "내정보 탭 → '내 활동' (app/logbook.tsx)",
+        "계산기·점수·용량 도구 사용 시 자동으로 활동 항목 기록 (수동 입력 0)",
+        "도구 유형·날짜별 집계 뷰 확인",
+        "기간 필터로 누적 활동 스캔"
+      ],
+      "acceptance": [
+        "도구 사용이 사용자 액션 없이 자동 집계됨 (passive)",
+        "환자 식별 정보 미저장 (PHI 0)",
+        "활동 라벨이 명사형 — F250 위반 없음 (액션 동사 없음)",
+        "기록은 기기 로컬에만 — 공유/네트워크 전송 없음",
+        "면책 문구(수련 활동 참고용, 공식 수련 기록 아님)"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "실습생",
+        "인턴",
+        "R1",
+        "R4",
+        "교수님"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-229--consolidation-batch--4-shipped-features-lb02--cd01--dr11--cl02",
+      "_round_verified": 229
+    },
+    {
+      "id": "CD01",
+      "category": "reference",
+      "phase": "S0",
+      "priority": "P1",
+      "description": "캐디 카드 — 보고 있는 진단에서 자주 여는 도구 1–2개를 무설정 사전개봉 (CaddieCard, 가이드라인/환자 상세). 내비게이션만, 권고 X",
+      "steps": [
+        "가이드라인 상세 또는 환자 상세 화면 진입 (CaddieCard.tsx)",
+        "해당 맥락에서 자주 열던 도구 1–2개가 카드로 미리 노출",
+        "카드 탭 → 해당 점수/계산기/용량 도구로 바로 이동",
+        "설정 없이 사용 빈도 기반 자동 선정"
+      ],
+      "acceptance": [
+        "맥락별 자주 쓰는 도구 1–2개만 노출 (무설정)",
+        "카드는 내비게이션 진입점만 — 진단 권고·임상 지시 없음",
+        "카드 라벨 명사형 — F250 위반 없음",
+        "사전개봉 도구 없으면 카드 미노출 (빈 상태 그레이스풀)",
+        "면책(참고 도구 바로가기, 임상 권고 아님) 유지"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "R1",
+        "R2",
+        "R3",
+        "개원의"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-229--consolidation-batch--4-shipped-features-lb02--cd01--dr11--cl02",
+      "_round_verified": 229
+    },
+    {
+      "id": "DR11",
+      "category": "duty",
+      "phase": "S0",
+      "priority": "P1",
+      "description": "당직 콜 지진계 — 콜 1탭 기록 → 24h 히트맵·사유/병동별 부담 가시화 (app/call-log.tsx '당직 콜 기록'). PHI 0",
+      "steps": [
+        "병동/내정보 → '당직 콜 기록' (app/call-log.tsx)",
+        "콜 받을 때마다 1탭으로 기록 (사유·병동 선택)",
+        "24시간 히트맵으로 콜 집중 시간대 확인",
+        "사유별·병동별 부담 분포 스캔"
+      ],
+      "acceptance": [
+        "콜 기록이 1탭 + 카테고리 선택으로 완료",
+        "24h 히트맵 + 사유/병동별 집계 표시",
+        "환자 식별 정보 미입력·미저장 (PHI 0)",
+        "라벨 명사형 — F250 위반 없음",
+        "기록은 기기 로컬, 면책(개인 부담 참고용) 유지"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "R1",
+        "R2",
+        "R4",
+        "교수님"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-229--consolidation-batch--4-shipped-features-lb02--cd01--dr11--cl02",
+      "_round_verified": 229
+    },
+    {
+      "id": "CL02",
+      "category": "checklist",
+      "phase": "S0",
+      "priority": "P1",
+      "description": "집중 리더 — 기존 체크리스트를 한 단계씩 거대표시 + tap-anywhere(장갑 손) 수동 진행 (app/checklist-reader.tsx). 수동 진행, SaMD 비접촉",
+      "steps": [
+        "체크리스트 → '집중 리더' 진입 (app/checklist-reader.tsx)",
+        "한 단계가 화면 가득 거대표시",
+        "화면 아무 곳이나 탭(tap-anywhere) → 다음 단계 (장갑 낀 손 대응)",
+        "마지막 단계까지 사용자가 직접 진행"
+      ],
+      "acceptance": [
+        "단계가 한 번에 하나씩 거대 폰트로 표시",
+        "tap-anywhere 로 진행 — 작은 버튼 정밀 터치 불필요",
+        "단계 진행은 전적으로 수동 (자동 advance 없음 → SaMD 비접촉)",
+        "체크리스트 항목 명사형 — F250 위반 없음",
+        "면책(절차 참고용, 임상 지시 아님) 유지"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "R1",
+        "R2",
+        "R3",
+        "교수님"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-229--consolidation-batch--4-shipped-features-lb02--cd01--dr11--cl02",
+      "_round_verified": 229
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",
