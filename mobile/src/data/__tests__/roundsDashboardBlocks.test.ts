@@ -28,11 +28,15 @@ const EXPECTED_IDS: readonly BlockId[] = [
   'study-cards-due',
   'study-cards-recent',
   'recent-history',
+  // R215 — senior-role differentiation blocks
+  'consult-queue',
+  'consult-oversight',
+  'teaching-prep',
 ];
 
 describe('roundsDashboardBlocks — catalog integrity', () => {
-  it('exposes exactly 10 entries', () => {
-    expect(DASHBOARD_BLOCKS).toHaveLength(10);
+  it('exposes exactly 13 entries', () => {
+    expect(DASHBOARD_BLOCKS).toHaveLength(13);
   });
 
   it('exposes one entry per BlockId', () => {
@@ -134,9 +138,13 @@ describe('roundsDashboardBlocks — helpers', () => {
     expect(sessionBlocks.map((b) => b.id).sort()).toEqual(['active-session', 'start-cta']);
   });
 
-  it('getBlocksByCategory("learning") returns 2 study blocks', () => {
+  it('getBlocksByCategory("learning") returns study blocks + R215 teaching-prep', () => {
     const learning = getBlocksByCategory('learning');
-    expect(learning).toHaveLength(2);
-    expect(learning.map((b) => b.id).sort()).toEqual(['study-cards-due', 'study-cards-recent']);
+    expect(learning).toHaveLength(3);
+    expect(learning.map((b) => b.id).sort()).toEqual([
+      'study-cards-due',
+      'study-cards-recent',
+      'teaching-prep',
+    ]);
   });
 });

@@ -42,11 +42,14 @@ import { useAuthStore } from '@/stores/auth';
 import { useRoundsDashboardPrefs } from '@/stores/roundsDashboardPrefs';
 import { useStudyCardsStore } from '@/stores/studyCards';
 import {
+  RoundsBlockConsultOversight,
+  RoundsBlockConsultQueue,
   RoundsBlockGuidelineChanges,
   RoundsBlockMissedItems,
   RoundsBlockNewAdmits,
   RoundsBlockScoreQuick,
   RoundsBlockStudyCardsRecent,
+  RoundsBlockTeachingPrep,
   RoundsBlockTodoAggregate,
 } from '@/ui/blocks/RoundsBlocks';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
@@ -363,6 +366,14 @@ export default function RoundsDashboardScreen() {
               return <RoundsBlockScoreQuick key="score-quick" />;
             case 'study-cards-recent':
               return <RoundsBlockStudyCardsRecent key="study-cards-recent" />;
+
+            // R215 — senior-role differentiation blocks
+            case 'consult-queue':
+              return <RoundsBlockConsultQueue key="consult-queue" />;
+            case 'consult-oversight':
+              return <RoundsBlockConsultOversight key="consult-oversight" />;
+            case 'teaching-prep':
+              return <RoundsBlockTeachingPrep key="teaching-prep" />;
 
             case 'study-cards-due':
               return dueCount > 0 ? (

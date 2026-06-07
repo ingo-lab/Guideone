@@ -12,6 +12,7 @@ import {
   isFeatureEnabled,
   getDefaultTab,
   ROLE_FEATURE_GATES,
+  DEFAULT_TAB_MANIFEST,
 } from '../roleFeatureGates';
 
 describe('PRIVATE_GATE — 개원의 segment', () => {
@@ -131,5 +132,40 @@ describe('PRIVATE_GATE — 개원의 segment', () => {
 
   it('ROLE_FEATURE_GATES.private.segment is private', () => {
     expect(ROLE_FEATURE_GATES.private.segment).toBe('private');
+  });
+});
+
+describe('FELLOW_GATE — research-forward tab manifest', () => {
+  const gate = getRoleFeatureGate('fellow');
+
+  it('tabManifest is defined (fellow has a custom manifest)', () => {
+    expect(gate.tabManifest).toBeDefined();
+  });
+
+  it('tabManifest surfaces the research tab', () => {
+    const names = (gate.tabManifest ?? []).map((t) => t.name);
+    expect(names).toContain('research');
+  });
+
+  it('tabManifest does NOT surface the generic cards (도구) tab', () => {
+    const names = (gate.tabManifest ?? []).map((t) => t.name);
+    expect(names).not.toContain('cards');
+  });
+
+  it('tabManifest order is [home, rounds, guidelines, research, profile]', () => {
+    const names = (gate.tabManifest ?? []).map((t) => t.name);
+    expect(names).toEqual(['home', 'rounds', 'guidelines', 'research', 'profile']);
+  });
+
+  it('tabManifest is NOT equal to DEFAULT_TAB_MANIFEST', () => {
+    expect(gate.tabManifest).not.toEqual(DEFAULT_TAB_MANIFEST);
+  });
+
+  it('keeps the fixed 5-tab anchors (home@0, profile@4 myinfo)', () => {
+    const m = gate.tabManifest ?? [];
+    expect(m).toHaveLength(5);
+    expect(m[0].name).toBe('home');
+    expect(m[4].name).toBe('profile');
+    expect(m[4].titleKey).toBe('tab.myinfo');
   });
 });

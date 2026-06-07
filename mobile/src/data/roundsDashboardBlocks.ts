@@ -1,7 +1,13 @@
 /**
  * R169d — 회진 대시보드 Block catalog (Layer 1).
  *
- * DASHBOARD_BLOCKS is the single source of truth for all 10 Phase-1 blocks.
+ * DASHBOARD_BLOCKS is the single source of truth for all 13 dashboard blocks
+ * (10 Phase-1 blocks + 3 R215 senior-role differentiation blocks).
+ *
+ * R215 — senior blocks (informational only, no backend call):
+ *   consult-queue     → r3/r4/fellow: pending consult count (followup store)
+ *   teaching-prep     → fellow/attending: teaching/conference prep quick access
+ *   consult-oversight → attending: consult oversight summary (followup store)
  *
  * F250 audit: all titleKo / descriptionKo are 명사형.
  *   Forbidden verbs: 처방·투여·권고·시행·진단
@@ -14,7 +20,7 @@ import type {
 } from '@/data/roundsDashboardTypes';
 
 // ---------------------------------------------------------------------------
-// Catalog — exactly 10 entries, one per BlockId
+// Catalog — exactly 13 entries, one per BlockId
 // ---------------------------------------------------------------------------
 
 export const DASHBOARD_BLOCKS: readonly DashboardBlock[] = [
@@ -76,6 +82,29 @@ export const DASHBOARD_BLOCKS: readonly DashboardBlock[] = [
     irrelevantDepts: ['fm', 'psych'],
     dependsOn: 'rounds-active-session',
   },
+  // R215 — senior consult blocks (informational; followup store, always available)
+  {
+    id: 'consult-queue',
+    category: 'today',
+    titleKo: '협진 대기',
+    descriptionKo: '미처리 협진 항목 합계',
+    iconName: 'Stethoscope',
+    defaultOnFor: ['r3', 'r4', 'fellow'],
+    relevantDepts: 'all',
+    irrelevantDepts: undefined,
+    dependsOn: null,
+  },
+  {
+    id: 'consult-oversight',
+    category: 'today',
+    titleKo: '협진 총괄',
+    descriptionKo: '미처리·기한 경과 협진 현황 요약',
+    iconName: 'ClipboardCheck',
+    defaultOnFor: ['attending'],
+    relevantDepts: 'all',
+    irrelevantDepts: undefined,
+    dependsOn: null,
+  },
 
   // ── signal ─────────────────────────────────────────────────────────────────
   {
@@ -123,6 +152,18 @@ export const DASHBOARD_BLOCKS: readonly DashboardBlock[] = [
     relevantDepts: 'all',
     irrelevantDepts: undefined,
     dependsOn: 'r168-study-cards',
+  },
+  // R215 — senior teaching block (informational quick access; always available)
+  {
+    id: 'teaching-prep',
+    category: 'learning',
+    titleKo: '강의·발표 준비',
+    descriptionKo: '컨퍼런스·교육 자료 빠른 진입',
+    iconName: 'Presentation',
+    defaultOnFor: ['fellow', 'attending'],
+    relevantDepts: 'all',
+    irrelevantDepts: undefined,
+    dependsOn: null,
   },
 
   // ── history ────────────────────────────────────────────────────────────────
