@@ -8,6 +8,7 @@ import {
   Bookmark,
   BookmarkPlus,
   BookOpen,
+  BrainCircuit,
   Building2,
   ChevronRight,
   ClipboardList,
@@ -34,7 +35,7 @@ import {
   UserMinus,
   UserRound,
 } from 'lucide-react-native';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -48,6 +49,7 @@ import { canAccessProtocols } from '@/lib/queries/useHospitalProtocols';
 import { useResponsive } from '@/lib/useResponsive';
 import { isSupabaseConfigured } from '@/lib/supabase';
 import { getRoleFeatureGate } from '@/data/roleFeatureGates';
+import { selectReviewCandidates } from '@/features/reviewQueue/selectCandidates';
 import { useAuthStore } from '@/stores/auth';
 import { useBookmarksStore } from '@/stores/bookmarks';
 import { useCallLogStore } from '@/stores/callLog';
@@ -227,6 +229,12 @@ export default function ProfileScreen() {
   const recentCount = useRecentSearchesStore((s) => s.queries.length);
   // 루프 안전: primitive 길이만 셀렉트.
   const logbookCount = useLogbookStore((s) => s.entries.length);
+  // 복습 큐 — 후보 개수(로그북 기록 → 간격 반복 학습 후보). 루프 안전: 배열 참조 셀렉트.
+  const logbookEntries = useLogbookStore((s) => s.entries);
+  const reviewCandidateCount = useMemo(
+    () => selectReviewCandidates(logbookEntries, Date.now()).length,
+    [logbookEntries],
+  );
   const callLogCount = useCallLogStore((s) => s.events.length);
   const notifCount = useNotificationsStore((s) => Object.keys(s.subscriptions).length);
   const unreadUpdates = useNotificationsStore((s) => s.unreadCount(GUIDELINE_UPDATES));
@@ -527,7 +535,7 @@ export default function ProfileScreen() {
               <View className={isTwoCol ? '' : 'mt-6 px-5'}>
                 <SettingsGroup
                   title={t(lang, 'profile.section.content')}
-                  count={8}
+                  count={9}
                   testID="profile-group-content"
                 >
                   <SettingRow
@@ -566,6 +574,13 @@ export default function ProfileScreen() {
                     value={logbookCount > 0 ? t(lang, 'profile.bookmarksCount').replace('{count}', String(logbookCount)) : t(lang, 'common.none')}
                     iconVariant="emerald"
                     onPress={() => router.push('/logbook' as never)}
+                  />
+                  <SettingRow
+                    icon={BrainCircuit}
+                    label="복습 큐"
+                    value={reviewCandidateCount > 0 ? `${reviewCandidateCount}개 후보` : t(lang, 'common.none')}
+                    iconVariant="violet"
+                    onPress={() => router.push('/review-queue' as never)}
                   />
                   <SettingRow
                     icon={BellRing}
