@@ -36,6 +36,7 @@ from typing import Any, Literal
 
 from fastapi import APIRouter, Query
 
+from lib.role_ranking import rerank_by_segment
 from models.clinref import DISCLAIMER, DisclaimerMixin
 from pydantic import BaseModel, Field
 
@@ -480,6 +481,38 @@ def _diversity_cap(
 
 
 # ---------------------------------------------------------------------------
+# Role-aware re-ranking (Round 215)
+# ---------------------------------------------------------------------------
+
+
+def _apply_segment_rerank(
+    results: list[SearchResultItem],
+    segment: str | None,
+) -> list[SearchResultItem]:
+    """Stably re-order `results` by the caller's role `segment`.
+
+    Delegates ordering to the pure, dependency-free `rerank_by_segment`. The
+    pure module operates on plain dicts; here we serialize each item to a dict
+    (with a stable index marker), let the pure reranker compute the new order,
+    then reorder the ORIGINAL pydantic objects accordingly. The objects
+    themselves are never re-validated or mutated.
+
+    When `segment` is None or unknown, the pure reranker returns the dicts in
+    their original order, so the original list is returned unchanged.
+    """
+    if segment is None:
+        # Fast path: byte-identical to pre-Round-215 behaviour. No re-rank call.
+        return results
+
+    indexed = [{"__idx": i, "type": r.type, "tags": r.tags,
+                "subtitle": r.subtitle, "society": r.society,
+                "title_ko": r.title_ko, "title_en": r.title_en}
+               for i, r in enumerate(results)]
+    reranked = rerank_by_segment(indexed, segment)
+    return [results[d["__idx"]] for d in reranked]
+
+
+# ---------------------------------------------------------------------------
 # Route
 # ---------------------------------------------------------------------------
 
@@ -489,6 +522,16 @@ def unified_search(
     q: str = Query(default="", max_length=500, description="Search query (empty = featured items)"),
     type: SearchType = Query(default="all", description="Content type filter"),
     limit: int = Query(default=20, ge=1, le=_MAX_LIMIT, description="Maximum results"),
+    segment: str | None = Query(
+        default=None,
+        max_length=50,
+        description=(
+            "Optional user role segment (student / intern / r1..r4 / fellow / "
+            "attending / researcher / private). When provided, results are "
+            "stably re-ranked to surface role-relevant content. Omit (default) "
+            "for the standard relevance ordering — behaviour is unchanged."
+        ),
+    ),
 ) -> UnifiedSearchResponse:
     """
     Unified cross-content search.
@@ -497,15 +540,20 @@ def unified_search(
     learning content. Pure local search — no AI calls. Fast.
 
     Returns results ranked by relevance with type diversity bias when type=all.
+    When the optional `segment` param is supplied, results are additionally
+    re-ranked (stably) by role preference; when omitted the ordering is the
+    standard relevance ordering (no behaviour change for existing clients).
     Disclaimer (F120) is always included in the response.
     """
     results = _run_search(q=q, type_filter=type, limit=limit)
+    results = _apply_segment_rerank(results, segment)
 
     logger.info(
-        "unified_search q=%r type=%s limit=%d results=%d",
+        "unified_search q=%r type=%s limit=%d segment=%s results=%d",
         q,
         type,
         limit,
+        segment,
         len(results),
     )
 
