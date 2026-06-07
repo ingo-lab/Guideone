@@ -22,6 +22,7 @@
 import { useQuery } from '@tanstack/react-query';
 
 import { API_URL } from '@/lib/api';
+import { useAuthStore } from '@/stores/auth';
 import { BUNDLED_GUIDELINES } from '@/data/bundledGuidelines';
 import { ALL_SCORE_DEFS } from '@/features/score/registry';
 import { DOSING_REGISTRY } from '@/features/dosing/registry';
@@ -265,9 +266,17 @@ function _buildFallback(q: string, type: ContentType): UnifiedSearchResult {
 // Network fetch
 // ---------------------------------------------------------------------------
 
-async function fetchUnified(query: string, backendType: string, type: ContentType): Promise<UnifiedSearchResult> {
+async function fetchUnified(
+  query: string,
+  backendType: string,
+  type: ContentType,
+  segment?: string | null,
+): Promise<UnifiedSearchResult> {
   try {
-    const url = `${API_URL}/search/unified?q=${encodeURIComponent(query)}&type=${encodeURIComponent(backendType)}&limit=20`;
+    // R220: role-aware re-ranking. segment is optional — when absent the
+    // backend returns the standard relevance ordering (byte-identical).
+    const segmentParam = segment ? `&segment=${encodeURIComponent(segment)}` : '';
+    const url = `${API_URL}/search/unified?q=${encodeURIComponent(query)}&type=${encodeURIComponent(backendType)}&limit=20${segmentParam}`;
     const res = await fetch(url, {
       signal: AbortSignal.timeout(15_000),
     });
@@ -334,9 +343,13 @@ export function useUnifiedSearch(
   enabled = true,
 ) {
   const backendType = TYPE_TO_BACKEND[type];
+  // R220: role-aware re-ranking — pass the signed-in user's segment so the
+  // backend orders results for their role. Primitive selector (loop-safe).
+  // When no user/segment, segment is undefined and ordering is unchanged.
+  const segment = useAuthStore((s) => s.user?.segment);
   return useQuery({
-    queryKey: ['unified-search', query.trim(), backendType] as const,
-    queryFn: () => fetchUnified(query.trim(), backendType, type),
+    queryKey: ['unified-search', query.trim(), backendType, segment ?? ''] as const,
+    queryFn: () => fetchUnified(query.trim(), backendType, type, segment),
     enabled: enabled && query.trim().length > 0,
     staleTime: 5 * 60_000, // 5 min — search results stable
     gcTime: 10 * 60_000,   // 10 min — keep in memory across re-renders

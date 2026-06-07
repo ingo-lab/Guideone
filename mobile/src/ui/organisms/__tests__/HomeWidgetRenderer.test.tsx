@@ -39,7 +39,7 @@ const baseProps = {
   showOncall: true,
   showRounds: true,
   showDailyCuration: true,
-  department: 'IM' as const,
+  department: 'im' as const,
   activeRoundsSession: null,
   onRoundsStart: noop,
   onRoundsResume: noop,
