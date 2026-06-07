@@ -309,6 +309,11 @@ export default function RootLayout() {
             name="bookmarks"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
+          {/* AB01 — 의학 약어 사전 (차트 약어 OFFLINE 사전) */}
+          <Stack.Screen
+            name="abbreviations"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
           <Stack.Screen
             name="data-export"
             options={{ headerShown: false, animation: 'slide_from_right' }}
