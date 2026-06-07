@@ -47,6 +47,7 @@ import { useResponsive } from '@/lib/useResponsive';
 import { useNotificationsStore } from '@/stores/notifications';
 import { useSettingsStore } from '@/stores/settings';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
+import { CaddieCard } from '@/ui/molecules/CaddieCard';
 import { CommunityNotes } from '@/ui/molecules/CommunityNotes';
 import { GuidelineAssets } from '@/ui/molecules/GuidelineAssets';
 import { GuidelineReader } from '@/ui/molecules/GuidelineReader';
@@ -408,6 +409,17 @@ export default function GuidelineDetailScreen() {
               </Text>
             </View>
           )}
+
+          {/* 캐디 카드 — 이 진단에서 자주 여는 도구 (navigation only, SaMD/F250 safe).
+              Keys on title + keywords (non-PHI clinical terms). Hidden in reading
+              mode and when no tool matches. */}
+          {!isReading ? (
+            <View className="px-1 pb-2">
+              <CaddieCard
+                diagnosis={`${guideline.title_ko} ${(guideline.keywords_ko ?? []).join(' ')}`}
+              />
+            </View>
+          ) : null}
 
           {/* Wide layout: 60/40 two-column split. Left = viewer body. Right = sidebar.
            * Pattern C: in reading mode, single full-width column only.
