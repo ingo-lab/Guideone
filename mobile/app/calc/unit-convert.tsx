@@ -1,0 +1,415 @@
+/**
+ * UC01 — 임상 단위 변환기 (Clinical Unit Converter) 화면.
+ *
+ * 국제 문헌·가이드라인의 SI 단위(mmol/L)와 국내 임상의 관용 단위(mg/dL)를
+ * 즉시 양방향 환산. 항목을 고르고 한쪽 칸에 값을 입력하면 반대 칸이 실시간
+ * 으로 갱신된다.
+ *
+ * 경계(SaMD 비접촉):
+ *   - 순수 수학 환산만. 정상/높음/낮음 같은 임상 해석 절대 X.
+ *   - F250 명사형 라벨: "항목 / 변환 / 결과 / 기준 단위 / 참고 범위".
+ *   - 참고 범위(선택)는 기존 labValues 데이터를 그대로 재사용한 *수동적 정보*
+ *     이며, 변환 결과와 분리해 회색 작은 글씨로만 표시한다.
+ *   - PHI 0: 항목 선택 + 숫자 한 개. 환자 식별자 없음.
+ *
+ * 루프 안전:
+ *   - 모든 store 셀렉터는 primitive / 안정 메서드.
+ *   - 텍스트 입력은 controlled state, 환산은 useMemo 파생(쓰기 루프 없음).
+ */
+
+import { Stack } from 'expo-router';
+import { ArrowLeftRight, ChevronLeft, FlaskConical } from 'lucide-react-native';
+import { useCallback, useMemo, useState } from 'react';
+import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { LAB_VALUES } from '@/data/labValues';
+import { categoryForCode } from '@/features/logbook/categoryForCode';
+import {
+  convert,
+  convertVital,
+  listAnalytes,
+  listVitals,
+  type AnalyteConversion,
+  type VitalConversion,
+} from '@/features/unitConvert/converters';
+import { useSafeBack } from '@/lib/useSafeBack';
+import { useLogbookStore } from '@/stores/logbook';
+import { useRecentCalcsStore } from '@/stores/recentCalcs';
+import { ICON_HIT_SLOP } from '@/theme/spacing';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
+import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
+
+// 자동 수련 로그북 / 최근 사용에 기록할 도구 code (PHI 없음).
+const TOOL_CODE = 'unit_convert';
+
+/**
+ * 변환기 key → labValues.ts id 매핑(깨끗하게 대응되는 항목만).
+ * 참고 범위는 *관용 단위* 기준이므로, 변환기의 관용 단위와 일치할 때만 노출.
+ */
+const ANALYTE_TO_LAB_ID: Readonly<Record<string, string>> = {
+  glucose: 'lab-glucose',
+  creatinine: 'lab-cr',
+  bun: 'lab-bun',
+  calcium: 'lab-ca',
+  bilirubin: 'lab-tbil',
+  albumin: 'lab-albumin',
+  hemoglobin: 'lab-hb',
+};
+
+/** 입력 정리: 숫자·소수점·음수만 허용. */
+function sanitizeNumeric(text: string): string {
+  const cleaned = text.replace(/[^0-9.-]/g, '');
+  const sign = cleaned.startsWith('-') ? '-' : '';
+  const body = cleaned.replace(/-/g, '');
+  const firstDot = body.indexOf('.');
+  const normalized =
+    firstDot === -1
+      ? body
+      : body.slice(0, firstDot + 1) + body.slice(firstDot + 1).replace(/\./g, '');
+  return sign + normalized;
+}
+
+/** 표시 문자열로 안전 변환(null/유효하지 않으면 빈 문자열). */
+function toDisplay(value: number | null): string {
+  if (value === null || !Number.isFinite(value)) return '';
+  return String(value);
+}
+
+type Mode = 'lab' | 'vital';
+
+export default function UnitConvertScreen() {
+  const onBack = useSafeBack();
+
+  const recordRecent = useRecentCalcsStore((s) => s.record);
+  const recordLog = useLogbookStore((s) => s.record);
+
+  const analytes = useMemo(() => listAnalytes(), []);
+  const vitals = useMemo(() => listVitals(), []);
+
+  const [mode, setMode] = useState<Mode>('lab');
+  const [analyteKey, setAnalyteKey] = useState<string>(analytes[0]?.key ?? '');
+  const [vitalKey, setVitalKey] = useState<string>(vitals[0]?.key ?? '');
+
+  // 양방향: 마지막으로 편집한 쪽을 source 로 두고 반대쪽을 파생.
+  const [leftText, setLeftText] = useState('');
+  const [rightText, setRightText] = useState('');
+  const [edited, setEdited] = useState<'left' | 'right' | null>(null);
+
+  const selectedAnalyte: AnalyteConversion | null = useMemo(
+    () => analytes.find((a) => a.key === analyteKey) ?? null,
+    [analytes, analyteKey],
+  );
+  const selectedVital: VitalConversion | null = useMemo(
+    () => vitals.find((v) => v.key === vitalKey) ?? null,
+    [vitals, vitalKey],
+  );
+
+  // 도구를 실제로 "사용" — 첫 유효 입력 시 1회 기록(passive, PHI 없음).
+  const recordOpenOnce = useCallback(() => {
+    recordRecent(TOOL_CODE);
+    recordLog(TOOL_CODE, categoryForCode(TOOL_CODE));
+  }, [recordRecent, recordLog]);
+
+  // 라벨(좌 = 관용/A, 우 = SI/B).
+  const leftUnit =
+    mode === 'lab' ? selectedAnalyte?.conventionalUnit ?? '' : selectedVital?.unitA ?? '';
+  const rightUnit = mode === 'lab' ? selectedAnalyte?.siUnit ?? '' : selectedVital?.unitB ?? '';
+
+  // 파생 표시값: 편집한 쪽 텍스트는 그대로, 반대쪽은 환산 결과.
+  const { leftValue, rightValue } = useMemo(() => {
+    const key = mode === 'lab' ? analyteKey : vitalKey;
+    const doConvert = (value: number, dir: 'forward' | 'backward'): number | null => {
+      if (mode === 'lab') {
+        return convert(key, value, dir === 'forward' ? 'toSi' : 'toConventional');
+      }
+      return convertVital(key, value, dir === 'forward' ? 'toB' : 'toA');
+    };
+
+    if (edited === 'left') {
+      const n = parseFloat(leftText);
+      const out = leftText.trim() === '' ? '' : toDisplay(doConvert(n, 'forward'));
+      return { leftValue: leftText, rightValue: out };
+    }
+    if (edited === 'right') {
+      const n = parseFloat(rightText);
+      const out = rightText.trim() === '' ? '' : toDisplay(doConvert(n, 'backward'));
+      return { leftValue: out, rightValue: rightText };
+    }
+    return { leftValue: leftText, rightValue: rightText };
+  }, [mode, analyteKey, vitalKey, edited, leftText, rightText]);
+
+  const onChangeLeft = useCallback(
+    (t: string) => {
+      const s = sanitizeNumeric(t);
+      setEdited('left');
+      setLeftText(s);
+      if (s.trim() !== '' && s !== '-' && s !== '.') recordOpenOnce();
+    },
+    [recordOpenOnce],
+  );
+  const onChangeRight = useCallback(
+    (t: string) => {
+      const s = sanitizeNumeric(t);
+      setEdited('right');
+      setRightText(s);
+      if (s.trim() !== '' && s !== '-' && s !== '.') recordOpenOnce();
+    },
+    [recordOpenOnce],
+  );
+
+  // 항목/모드 전환 시 입력 초기화(이전 값이 다른 단위로 남지 않도록).
+  const selectAnalyte = useCallback((key: string) => {
+    setAnalyteKey(key);
+    setLeftText('');
+    setRightText('');
+    setEdited(null);
+  }, []);
+  const selectVital = useCallback((key: string) => {
+    setVitalKey(key);
+    setLeftText('');
+    setRightText('');
+    setEdited(null);
+  }, []);
+  const switchMode = useCallback((next: Mode) => {
+    setMode(next);
+    setLeftText('');
+    setRightText('');
+    setEdited(null);
+  }, []);
+
+  // 참고 범위(선택, 수동적 정보) — labValues 재사용. lab 모드 + 매핑 존재 시만.
+  const refRangeText = useMemo(() => {
+    if (mode !== 'lab' || !selectedAnalyte) return null;
+    const labId = ANALYTE_TO_LAB_ID[selectedAnalyte.key];
+    if (!labId) return null;
+    const lab = LAB_VALUES.find((l) => l.id === labId);
+    return lab?.refRange.text ?? null;
+  }, [mode, selectedAnalyte]);
+
+  const chips =
+    mode === 'lab'
+      ? analytes.map((a) => ({ key: a.key, nameKo: a.nameKo }))
+      : vitals.map((v) => ({ key: v.key, nameKo: v.nameKo }));
+  const activeKey = mode === 'lab' ? analyteKey : vitalKey;
+  const onSelectChip = mode === 'lab' ? selectAnalyte : selectVital;
+  const titleNameEn =
+    mode === 'lab' ? selectedAnalyte?.nameEn ?? '' : selectedVital?.nameEn ?? '';
+
+  return (
+    <View className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
+      <Stack.Screen options={{ headerShown: false, animation: 'slide_from_right' }} />
+      <SafeAreaView edges={['top']} className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
+        {/* Header */}
+        <View className="flex-row items-center px-2 pt-1 pb-2">
+          <Pressable
+            onPress={onBack}
+            hitSlop={ICON_HIT_SLOP}
+            accessibilityRole="button"
+            accessibilityLabel="뒤로"
+            className="p-3 active:opacity-60"
+          >
+            <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
+          </Pressable>
+          <Text className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold ml-1">
+            단위 변환
+          </Text>
+        </View>
+
+        <ScrollView
+          contentContainerClassName="pb-44"
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+        >
+          {/* Title block */}
+          <View className="px-5 pt-1 pb-2">
+            <View className="flex-row items-center mb-2">
+              <FlaskConical size={12} color="#0F7575" strokeWidth={2.4} />
+              <Text className="text-brand-700 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                검사 수치 단위 변환
+              </Text>
+            </View>
+            <Text className="text-fg-primary dark:text-fg-d-primary text-2xl font-extrabold tracking-tight leading-8">
+              임상 단위 변환기
+            </Text>
+            <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-1.5 leading-5">
+              관용 단위(mg/dL)와 SI 단위(mmol/L)를 즉시 양방향 환산합니다. 한쪽 칸에
+              값을 입력하면 반대 칸이 자동으로 갱신됩니다.
+            </Text>
+          </View>
+
+          {/* Mode toggle: 검사 / 생체 */}
+          <View className="px-5 mt-3">
+            <View className="flex-row bg-bg-secondary dark:bg-bg-d-secondary rounded-full p-1">
+              {(
+                [
+                  { key: 'lab' as const, labelKo: '검사 수치' },
+                  { key: 'vital' as const, labelKo: '생체 단위' },
+                ]
+              ).map((opt) => {
+                const active = mode === opt.key;
+                return (
+                  <Pressable
+                    key={opt.key}
+                    onPress={() => switchMode(opt.key)}
+                    accessibilityRole="tab"
+                    accessibilityState={{ selected: active }}
+                    accessibilityLabel={opt.labelKo}
+                    className={`flex-1 py-2.5 rounded-full items-center ${
+                      active ? 'bg-white dark:bg-bg-d-tertiary shadow-sm' : 'active:opacity-70'
+                    }`}
+                  >
+                    <Text
+                      className={`text-sm font-bold ${
+                        active
+                          ? 'text-fg-primary dark:text-fg-d-primary'
+                          : 'text-fg-tertiary dark:text-fg-d-tertiary'
+                      }`}
+                    >
+                      {opt.labelKo}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+
+          {/* Analyte / Vital picker */}
+          <View className="mt-5 px-5">
+            <View className="mb-3">
+              <Eyebrow color="#0F7575">항목</Eyebrow>
+            </View>
+            <View className="flex-row flex-wrap gap-2">
+              {chips.map((chip) => {
+                const active = activeKey === chip.key;
+                return (
+                  <Pressable
+                    key={chip.key}
+                    onPress={() => onSelectChip(chip.key)}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected: active }}
+                    accessibilityLabel={chip.nameKo}
+                    className={`px-3.5 py-2 rounded-full border ${
+                      active
+                        ? 'bg-fg-primary border-fg-primary dark:bg-fg-d-primary dark:border-fg-d-primary'
+                        : 'bg-white border-bg-tertiary dark:bg-bg-d-secondary dark:border-bg-d-tertiary active:bg-bg-secondary'
+                    }`}
+                  >
+                    <Text
+                      className={`text-sm font-bold ${
+                        active
+                          ? 'text-white dark:text-bg-d-primary'
+                          : 'text-fg-secondary dark:text-fg-d-secondary'
+                      }`}
+                    >
+                      {chip.nameKo}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+
+          {/* Bidirectional converter */}
+          <View className="mt-6 px-5">
+            <View className="mb-3">
+              <Eyebrow color="#0F7575">변환</Eyebrow>
+            </View>
+            <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-3xl px-5 py-5 shadow-sm">
+              {/* Left (관용 / A) */}
+              <ConvertField
+                labelUnit={leftUnit}
+                value={leftValue}
+                onChange={onChangeLeft}
+                accessibilityLabel={`${leftUnit} 값 입력`}
+              />
+
+              {/* Swap indicator */}
+              <View className="flex-row items-center my-3">
+                <View className="flex-1 h-px bg-bg-tertiary dark:bg-bg-d-tertiary" />
+                <View className="mx-3 w-8 h-8 rounded-full bg-brand-50 dark:bg-bg-d-tertiary items-center justify-center">
+                  <ArrowLeftRight size={15} color="#0F7575" strokeWidth={2.4} />
+                </View>
+                <View className="flex-1 h-px bg-bg-tertiary dark:bg-bg-d-tertiary" />
+              </View>
+
+              {/* Right (SI / B) */}
+              <ConvertField
+                labelUnit={rightUnit}
+                value={rightValue}
+                onChange={onChangeRight}
+                accessibilityLabel={`${rightUnit} 값 입력`}
+              />
+            </View>
+
+            {/* Passive reference-range line (informational only) */}
+            {refRangeText ? (
+              <View className="mt-3 bg-bg-secondary dark:bg-bg-d-secondary rounded-2xl px-4 py-3">
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold mb-0.5">
+                  참고 범위 (관용 단위)
+                </Text>
+                <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs leading-5">
+                  {refRangeText}
+                </Text>
+              </View>
+            ) : null}
+
+            {/* Active item subtitle */}
+            {titleNameEn ? (
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-3 text-center">
+                {titleNameEn} · {leftUnit} ↔ {rightUnit}
+              </Text>
+            ) : null}
+          </View>
+
+          {/* Disclaimer / boundary note */}
+          <View className="mt-6 mx-5 bg-bg-secondary dark:bg-bg-d-secondary rounded-2xl p-4">
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs leading-5">
+              단순 단위 환산 결과만 표시합니다. 정상·이상 판정이나 임상 해석은 제공하지
+              않으며, 검사실·측정법에 따라 기준 단위가 다를 수 있습니다.
+            </Text>
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+
+      {/* F120: sticky disclaimer footer */}
+      <DisclaimerFooter lang="ko" />
+    </View>
+  );
+}
+
+/** 단일 단위 입력/표시 필드(양방향 중 한쪽). */
+function ConvertField({
+  labelUnit,
+  value,
+  onChange,
+  accessibilityLabel,
+}: {
+  labelUnit: string;
+  value: string;
+  onChange: (t: string) => void;
+  accessibilityLabel: string;
+}) {
+  return (
+    <View>
+      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold mb-1.5">
+        {labelUnit}
+      </Text>
+      <View className="flex-row items-baseline">
+        <TextInput
+          value={value}
+          onChangeText={onChange}
+          placeholder="0"
+          placeholderTextColor="#8B95A1"
+          keyboardType="numbers-and-punctuation"
+          inputMode="decimal"
+          className="flex-1 text-fg-primary dark:text-fg-d-primary text-3xl font-extrabold tabular-nums py-1"
+          accessibilityLabel={accessibilityLabel}
+        />
+        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-base ml-2">
+          {labelUnit}
+        </Text>
+      </View>
+    </View>
+  );
+}

@@ -27,7 +27,9 @@
 - **R229** 통합 라운드(#101) — Rule B 페르소나 검증(신기능 4종 × 5페르소나 = 20 assessment, 8/8 카테고리, 실제 라이브러리 코드 13명) + features.json 엔트리 LB02/CD01/DR11/CL02(_persona_verified 등). 루프 가드 발동(컴플라이언스 부채 정리). 발견: CL02 안전 갭 + 콜드스타트.
 - **R230** 안전·품질 라운드 — CL02 집중 리더 '되돌리기' 토스트(전진 advance 시만, 4초 auto-hide, 타이머 정리, a11y; tap-anywhere 속도 유지) + readerState `isForwardAdvance` 헬퍼 + 로그북/콜로그 콜드스타트 코칭(caddie는 null-render 유지). 수동 진행·SaMD 비접촉·F250 유지.
 - **R231** 복습 큐(idea-collider #5) — `src/features/reviewQueue/{selectCandidates,cardContent}.ts`(순수) + `app/review-queue.tsx` + profile 진입점. logbook 사용 이력에서 '오래 안 본'(COOLDOWN 3일) 도구를 복습 후보로 → 1탭으로 기존 srCards(FSRS)에 투입. 카드 content=레지스트리 name/desc 전용(가이드라인 본문 0), SaMD 비접촉, PHI 0. **Rule B 페르소나 검증 미실시(다음 통합 라운드 대상) + features.json 엔트리 필요.**
-- **검증 기준선**: tsc strict 0 · **jest 201 suites / 11,382 tests** 전부 통과. backend 순수모듈 42 tests(py3.9). 페르소나 라이브러리 실제 248명(doc 헤더 "141"은 stale).
+- **R232** 임상 단위 변환기(idea-collider #6) — `src/features/unitConvert/converters.ts`(순수, 15 검사항목 mg/dL↔mmol/L 등 분자량 factor + vitals) + `app/calc/unit-convert.tsx` + calc 진입점. 양방향 즉시 환산, 해석/판정 없음(순수 수학=SaMD 안전), PHI 0. 연구자·전공의 국제논문 SI↔conventional 마찰 해소. **Rule B 페르소나 검증 미실시 + features.json 엔트리 필요.**
+- **검증 기준선**: tsc strict 0 · **jest 202 suites / 11,414 tests** 전부 통과. backend 순수모듈 42 tests(py3.9). 페르소나 라이브러리 실제 248명(doc 헤더 "141"은 stale).
+- **⚠️ 가드 트리거: 신기능 2개(#5 복습큐·#6 단위변환기) 페르소나 검증·features.json 미실시 → 다음 회차(R233)는 반드시 통합 라운드(#5·#6 Rule B 검증 + features.json 엔트리).**
 - 의존성 점검 결론: mobile=R214 완료. backend=핀 최신·보안패치 상태(python-jose 3.5.0 post-CVE), 로컬 py3.12 부재로 블라인드 bump 보류(Cloud Run CI가 검증자).
 
 ### 2. 다음 라운드 즉시 시작 가능 (Next) — idea-collider /loop 백로그

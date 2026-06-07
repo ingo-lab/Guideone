@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import {
   Activity,
+  ArrowLeftRight,
   Beaker,
   Brain,
   Calculator,
@@ -185,6 +186,47 @@ export default function CalcIndexScreen() {
               accessibilityLabel="점수 / 계산기 검색"
             />
           </View>
+
+          {/* 도구 — 단위 변환기 진입 (검색 중이 아닐 때만) */}
+          {!isSearching ? (
+            <View className="mt-5 px-5">
+              <View className="mb-3">
+                <Eyebrow color="#0F7575">도구</Eyebrow>
+              </View>
+              <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+                <Pressable
+                  onPress={() => router.push('/calc/unit-convert')}
+                  accessibilityRole="button"
+                  accessibilityLabel="단위 변환, 검사 수치 단위 변환"
+                  className="px-4 py-3.5 flex-row items-center active:bg-bg-secondary"
+                >
+                  <View
+                    style={{
+                      width: 32,
+                      height: 32,
+                      borderRadius: 8,
+                      backgroundColor: '#E6F4F4',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      marginRight: 12,
+                      flexShrink: 0,
+                    }}
+                  >
+                    <ArrowLeftRight size={15} color="#0F7575" strokeWidth={2.2} />
+                  </View>
+                  <View className="flex-1 mr-2">
+                    <Text className="text-fg-primary text-base font-bold mb-0.5" numberOfLines={1}>
+                      단위 변환
+                    </Text>
+                    <Text className="text-fg-tertiary text-2xs" numberOfLines={1}>
+                      검사 수치 단위 변환 (mg/dL ↔ mmol/L)
+                    </Text>
+                  </View>
+                  <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+                </Pressable>
+              </View>
+            </View>
+          ) : null}
 
           {/* 최근 사용 — 검색 중이 아닐 때만 (Round 213) */}
           {recentItems.length > 0 ? (
