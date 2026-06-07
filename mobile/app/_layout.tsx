@@ -312,6 +312,11 @@ export default function RootLayout() {
             name="logbook"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
+          {/* 집중 리더 — 기존 체크리스트를 한 단계씩 크게 보여주는 hands-free 읽기 보조 */}
+          <Stack.Screen
+            name="checklist-reader"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
           {/* 당직 콜 지진계 — 받은 콜 self-log */}
           <Stack.Screen
             name="call-log"
