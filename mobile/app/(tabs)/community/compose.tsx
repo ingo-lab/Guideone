@@ -13,7 +13,7 @@
 
 import * as ImagePicker from 'expo-image-picker';
 import { Image } from 'expo-image';
-import { Stack, useRouter } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import {
   AlertCircle,
   Camera,
@@ -39,12 +39,20 @@ import {
   CATEGORY_META,
   type PostCategory,
 } from '@/data/communityCategories';
+
+/** Issue #8: narrow an untrusted ?category= param to a valid PostCategory. */
+function asPostCategory(value: unknown): PostCategory | null {
+  return typeof value === 'string' && (ALL_CATEGORIES as string[]).includes(value)
+    ? (value as PostCategory)
+    : null;
+}
 import {
   HOSPITAL_CATEGORIES,
   KIND_META,
   SEGMENT_LABELS,
   type CommunityNote,
 } from '@/data/communityNotes';
+import { DEPARTMENTS } from '@/data/communityDepartments';
 import { useGuestGuard } from '@/lib/useGuestGuard';
 import { looksLikePhi } from '@/stores/caseNotes';
 import { useAuthStore } from '@/stores/auth';
@@ -56,13 +64,11 @@ import {
   type UserPost,
 } from '@/stores/userPosts';
 
-const DEPARTMENTS = [
-  '내과', '순환기', '호흡기', '소화기', '신장', '내분비', '감염',
-  '혈액종양', '신경과', '응급의학', '중환자', '소아', '외과', '정형외과',
-];
-
 export default function ComposeScreen() {
   const router = useRouter();
+  // Issue #8: tips → community bridge passes ?category= to preset the composer.
+  const params = useLocalSearchParams<{ category?: string }>();
+  const presetCategory = asPostCategory(params.category);
   const userSegment = useAuthStore((s) => s.user?.segment ?? 'r1') as CommunityNote['segment'];
   const userHospital = useAuthStore((s) => s.user?.hospital);
   const userSpecialty = useAuthStore((s) => s.user?.specialty);
@@ -77,7 +83,7 @@ export default function ComposeScreen() {
     (userHospital as CommunityNote['hospitalCategory']) || 'university',
   );
   const [visibility, setVisibility] = useState<'hospital' | 'public'>('hospital');
-  const [category, setCategory] = useState<PostCategory>('note');
+  const [category, setCategory] = useState<PostCategory>(presetCategory ?? 'note');
   // Legacy postType derived from category for backward compat
   const postType = category === 'note' ? 'note' : 'board';
 
