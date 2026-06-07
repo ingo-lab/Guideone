@@ -18,12 +18,15 @@
 - **R219** 백엔드 role-aware(#91) — `backend/lib/role_ranking.py`(순수, 42 tests/py3.9) + `/api/v1/search/unified` optional `segment`(None=바이트동일, 회귀0).
 - **R220** 검색 role-aware e2e(#92) — `useUnifiedSearch`가 segment 전달 + R218 잠재 tsc 에러('IM'→'im') 수정.
 - **R221** 자동 수련 로그북(#93) — idea-collider #1. 도구 열람에 piggyback(passive), `src/features/logbook/*` + `src/stores/logbook.ts` + `app/logbook.tsx`. PHI 0/F250/SaMD 비접촉.
-- **검증 기준선**: tsc strict 0 · **jest 195 suites / 11,252 tests** 전부 통과. backend 순수모듈 42 tests(py3.9).
+- **R222** HANDOFF 인계 갱신(#94).
+- **R223** 캐디 카드(#95) — idea-collider #2. `src/features/caddie/diagnosisToolMap.ts`(순수) + `CaddieCard.tsx`. 진단→자주 여는 도구 1–2개 무설정 사전개봉, 가이드라인/환자 상세 마운트. dead-link 0(레지스트리 교차검증), SaMD 비접촉(내비게이션).
+- **검증 기준선**: tsc strict 0 · **jest 196 suites / 11,278 tests** 전부 통과. backend 순수모듈 42 tests(py3.9).
 - 의존성 점검 결론: mobile=R214 완료. backend=핀 최신·보안패치 상태(python-jose 3.5.0 post-CVE), 로컬 py3.12 부재로 블라인드 bump 보류(Cloud Run CI가 검증자).
 
 ### 2. 다음 라운드 즉시 시작 가능 (Next) — idea-collider /loop 백로그
-- **#2 캐디 카드** (다음 빌드): 진단 컨텍스트→필요 계산기/점수/용량 1–2개 무설정 사전개봉. `diagnosisGuidelineMap` + score/dosing registry 엮기. 가이드라인/환자 상세 하단 카드. (신규성7·실현성8). 빌드 에이전트 1명, mobile.
-- **#3 30초 블랙박스 음성메모**: 온디바이스 역방향 30초 버퍼 + 탭 저장 + PHI마스크. **실현성5(병원 상시마이크=타인PHI 장벽)** → 온디바이스·수동토글 한정 재설계 필요. 후순위.
+- **#1 자동 수련 로그북 ✅ R221 / #2 캐디 카드 ✅ R223** 완료.
+- **다음 회차 = 새 충돌**: #3(블랙박스 음성메모)는 실현성5(병원 상시마이크=타인PHI)로 강행 보류. 대신 idea-collider로 *고실현성·의료기기법 비접촉·실사용 높은* 신규 기능 1개 생성 후 빌드. 후보 방향(미충돌): "회진 인계 자동 요약(내 입력만)", "당직 콜 빈도/패턴 자기집계", "약어/용어 즉시 펼침 reader(장갑 손 hands-free)", "근무표×일정 한눈 위젯".
+- **#3 30초 블랙박스 음성메모**(보류): 온디바이스 역방향 30초 버퍼 + 탭 저장 + PHI마스크. 채택하려면 온디바이스·수동토글·미전송 한정 재설계 필요.
 - 모드 잔여(분석 U6/U7): specialtyModes.homeWidgets dead config 정리(저위험 cleanup) / backend 역할별 trending 엔드포인트(PEER_TRENDING 대체, optional).
 
 ### 3. 블록(Blocked) — 사용자 액션 대기
