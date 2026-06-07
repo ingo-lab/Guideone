@@ -312,6 +312,11 @@ export default function RootLayout() {
             name="logbook"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
+          {/* 복습 큐 — 로그북 사용 기록 → 간격 반복 학습 후보 */}
+          <Stack.Screen
+            name="review-queue"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
           {/* 집중 리더 — 기존 체크리스트를 한 단계씩 크게 보여주는 hands-free 읽기 보조 */}
           <Stack.Screen
             name="checklist-reader"

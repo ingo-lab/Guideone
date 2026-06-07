@@ -26,11 +26,13 @@
 - **R227** 집중 리더(#99) — idea-collider #4. `src/features/checklistReader/readerState.ts`(순수) + `app/checklist-reader.tsx`. 기존 체크리스트(handoff/회진)를 한 단계씩 거대표시 + tap-anywhere 진행(장갑 손). 수동 진행만(SaMD 경계), PHI 0, F250.
 - **R229** 통합 라운드(#101) — Rule B 페르소나 검증(신기능 4종 × 5페르소나 = 20 assessment, 8/8 카테고리, 실제 라이브러리 코드 13명) + features.json 엔트리 LB02/CD01/DR11/CL02(_persona_verified 등). 루프 가드 발동(컴플라이언스 부채 정리). 발견: CL02 안전 갭 + 콜드스타트.
 - **R230** 안전·품질 라운드 — CL02 집중 리더 '되돌리기' 토스트(전진 advance 시만, 4초 auto-hide, 타이머 정리, a11y; tap-anywhere 속도 유지) + readerState `isForwardAdvance` 헬퍼 + 로그북/콜로그 콜드스타트 코칭(caddie는 null-render 유지). 수동 진행·SaMD 비접촉·F250 유지.
-- **검증 기준선**: tsc strict 0 · **jest 199 suites / 11,355 tests** 전부 통과. backend 순수모듈 42 tests(py3.9). 페르소나 라이브러리 실제 248명(doc 헤더 "141"은 stale).
+- **R231** 복습 큐(idea-collider #5) — `src/features/reviewQueue/{selectCandidates,cardContent}.ts`(순수) + `app/review-queue.tsx` + profile 진입점. logbook 사용 이력에서 '오래 안 본'(COOLDOWN 3일) 도구를 복습 후보로 → 1탭으로 기존 srCards(FSRS)에 투입. 카드 content=레지스트리 name/desc 전용(가이드라인 본문 0), SaMD 비접촉, PHI 0. **Rule B 페르소나 검증 미실시(다음 통합 라운드 대상) + features.json 엔트리 필요.**
+- **검증 기준선**: tsc strict 0 · **jest 201 suites / 11,382 tests** 전부 통과. backend 순수모듈 42 tests(py3.9). 페르소나 라이브러리 실제 248명(doc 헤더 "141"은 stale).
 - 의존성 점검 결론: mobile=R214 완료. backend=핀 최신·보안패치 상태(python-jose 3.5.0 post-CVE), 로컬 py3.12 부재로 블라인드 bump 보류(Cloud Run CI가 검증자).
 
 ### 2. 다음 라운드 즉시 시작 가능 (Next) — idea-collider /loop 백로그
-- **#1 로그북 ✅R221 / #2 캐디카드 ✅R223 / #3 콜 지진계 ✅R225 / #4 집중 리더 ✅R227** 완료. R229 페르소나 검증 + R230 안전·품질(되돌리기·콜드스타트) 완료.
+- **#1 로그북 ✅R221 / #2 캐디카드 ✅R223 / #3 콜 지진계 ✅R225 / #4 집중 리더 ✅R227 / #5 복습 큐 ✅R231** 완료. R229 페르소나 검증 + R230 안전·품질 완료.
+- **가드**: #5 복습 큐는 Rule B 페르소나 검증 + features.json 엔트리 미실시 → 다음 통합 라운드(신기능 1개 더 나오면)에서 #5 포함 검증. 잔여 후보: 근무표 위젯/SBAR 셀프메모(PHI 주의)/새 충돌.
 - **다음 회차 = 새 충돌**: idea-collider로 *고실현성·의료기기법 비접촉·실사용 높은* 신규 기능 1개 생성 후 빌드. 잔여 후보(prior-art 검증 필수): "근무표×일정 한눈 위젯", "환자 인계 1줄 SBAR 셀프메모(내 입력만, handoffChecklists와 차별)", 또는 완전 새 충돌. srCards.addCard 존재하나 룩업→자동시드 미배선(단 0byte 본문 제약상 카드 content 자동생성 모호). 투약 타이머는 SaMD 경계로 보류 권장.
 - **블랙박스 음성메모**(영구 보류): 병원 상시마이크=타인PHI 장벽. 채택 시 온디바이스·수동토글·미전송 한정 재설계 필요.
 - 모드 잔여(분석 U6/U7): specialtyModes.homeWidgets dead config 정리(저위험 cleanup) / backend 역할별 trending 엔드포인트(PEER_TRENDING 대체, optional).
