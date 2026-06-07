@@ -1,7 +1,6 @@
 import { Link, useRouter } from 'expo-router';
 import { Fonts } from '@/constants/theme';
 import {
-  Activity,
   Bell,
   BookOpen,
   Calculator,
@@ -14,8 +13,6 @@ import {
   Moon,
   NotebookPen,
   Pill,
-  Ruler,
-  Scale,
   ScrollText,
   Search,
   Sparkles,
@@ -49,14 +46,11 @@ import { BackendHealthPill } from '@/ui/atoms/BackendHealthPill';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 import { GuestBanner } from '@/ui/molecules/GuestBanner';
-import { DailyCurationCard } from '@/ui/molecules/DailyCurationCard';
-import { OncallWidget } from '@/ui/molecules/OncallWidget';
 import { QuickActionTile, type QuickActionVariant } from '@/ui/molecules/QuickActionTile';
 import { StreakWidget } from '@/ui/molecules/StreakWidget';
 import { useSrCardsStore } from '@/stores/srCards';
 import { useDailyCurationStore } from '@/stores/dailyCuration';
 import { formatDateKey } from '@/features/curation/dailyGuideline';
-import { RoundsEntryButton } from '@/ui/atoms/RoundsEntryButton';
 import { RoundsModeBadge } from '@/ui/atoms/RoundsModeBadge';
 import { MetricStrip, type Metric } from '@/ui/molecules/MetricStrip';
 import { NextStepRail } from '@/ui/molecules/NextStepRail';
@@ -66,6 +60,7 @@ import { MyTubesSection } from '@/ui/molecules/MyTubesSection';
 import { useRoundsStore } from '@/features/rounds/store';
 import { elapsedMinutes } from '@/features/rounds/lifecycle';
 import { SegmentBanner } from '@/ui/molecules/SegmentBanner';
+import { HomeWidgetRenderer } from '@/ui/organisms/HomeWidgetRenderer';
 
 /**
  * Round 116 — Map quick-action emoji → Lucide icon + color variant.
@@ -173,12 +168,8 @@ function quickActionsForSegment(segment: string | undefined, lang: 'ko' | 'en') 
   return [COMMON.nightShift, COMMON.symptom, COMMON.guidelines, COMMON.insurance, COMMON.notes];
 }
 
-const PEER_TRENDING = [
-  { rank: 1, title: 'STEMI 재관류 결정', count: 142, society: 'ESC 2023', tag: 'Class I' },
-  { rank: 2, title: '흉통 환자 초기 평가', count: 98, society: '대한심장학회 2024', tag: 'Class I' },
-  { rank: 3, title: 'qSOFA · 패혈증 선별', count: 76, society: 'SCCM 2021', tag: 'Class IIa' },
-  { rank: 4, title: 'Wells score · DVT', count: 64, society: 'AHA 2020', tag: '점수' },
-] as const;
+// PEER_TRENDING moved to ui/molecules/PeerTrendingList.tsx (R215 extraction);
+// the trending block now renders via HomeWidgetRenderer's homeLayout order.
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -231,7 +222,7 @@ export default function HomeScreen() {
   // OR for guest/demo users so they can explore the feature.
   const isDemoMode = process.env.EXPO_PUBLIC_DEMO_MODE === 'true';
   const showRounds = segment ? isFeatureEnabled(segment, 'rounds') : isDemoMode;
-  const showFollowup = segment ? isFeatureEnabled(segment, 'followupTracker') : false;
+  // followupTracker gating now lives inside HomeWidgetRenderer (homeLayout-driven).
 
   // R171 — segment-specific dashboard banner
   const segmentGate = segment ? getRoleFeatureGate(segment) : null;
@@ -456,25 +447,6 @@ export default function HomeScreen() {
             <MyTubesSection />
           </View>
 
-          {/* Rounds Mode entry — role-gated single hero CTA (Round 114 / 116) */}
-          {/* showFollowup gates the follow-up tracker (future widget placement) */}
-          {showRounds || activeRoundsSession ? (
-            <View className="mt-5 px-5" style={{ marginHorizontal: 0, paddingHorizontal: 0 }}>
-              <View className="px-5">
-                <Eyebrow>{showFollowup ? '회진 · 팔로업' : '회진 모드'}</Eyebrow>
-              </View>
-              <RoundsEntryButton
-                activeSession={activeRoundsSession}
-                /* Round 138: navigate() 사용 — push() 가 (tabs) group 컨텍스트에서
-                   rounds/* 절대 path 매칭 실패하는 경우 회피. typedRoutes 와도 호환. */
-                onStartNew={() => router.navigate('/rounds/start')}
-                onResume={(sessionId) =>
-                  router.navigate({ pathname: '/rounds', params: { sessionId } })
-                }
-              />
-            </View>
-          ) : null}
-
           {/* Quick actions — 2×2 grid with colored icon tiles */}
           <View className="mt-6 px-5">
             <Eyebrow>{t(lang, 'home.section.quick')}</Eyebrow>
@@ -580,27 +552,6 @@ export default function HomeScreen() {
             </Link>
           </View>
 
-          {/* EN02 — Daily curation (student + intern only, hidden after ack) */}
-          {showDailyCuration ? (
-            <View className="mt-8 px-5">
-              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-3">
-                오늘의 5분 가이드라인
-              </Text>
-              <DailyCurationCard />
-            </View>
-          ) : null}
-
-          {/* PG02 — 오늘 당직 widget (role-gated + department configured) */}
-          {showOncall && department ? (
-            <View className="mt-8 px-5">
-              <Eyebrow>오늘 당직</Eyebrow>
-              <OncallWidget
-                department={department as DepartmentCode}
-                compact
-              />
-            </View>
-          ) : null}
-
           {/* Specialty-pinned scores — "내 분과에 맞춤" section */}
           {specialty && specialtyMode && pinnedScores.length > 0 ? (
             <View className="mt-8 px-5">
@@ -633,101 +584,30 @@ export default function HomeScreen() {
             </View>
           ) : null}
 
-          {/* Clinical calculators — 3 tiles; on tablet+ pair with peer-trending in a 2-col layout */}
-          <View
-            className="mt-8 px-5"
-            style={isTablet || isWide ? { flexDirection: 'row', gap: 16, alignItems: 'flex-start' } : undefined}
-          >
-            {/* Calc tiles */}
-            <View style={isTablet || isWide ? { flex: 1 } : undefined}>
-              <View className="flex-row items-center justify-between mb-3">
-                <View className="flex-row items-center">
-                  <Calculator size={14} color="#7A8497" strokeWidth={2} />
-                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                    {t(lang, 'home.section.calc')}
-                  </Text>
-                </View>
-                <Pressable
-                  onPress={() => router.push('/calc')}
-                  accessibilityRole="link"
-                  className="active:opacity-60 flex-row items-center"
-                >
-                  <Text className="text-accent-600 text-2xs font-bold">전체 13개</Text>
-                  <ChevronRight size={12} color="#059669" strokeWidth={2.6} />
-                </Pressable>
-              </View>
-              <View className="flex-row gap-2">
-                {[
-                  { code: 'bsa-mosteller', emoji: '🧮', label: 'BSA', sub: 'Mosteller', Icon: Ruler },
-                  { code: 'crcl_cg', emoji: '💊', label: 'CrCl', sub: 'Cockcroft-Gault', Icon: Activity },
-                  { code: 'meld_na', emoji: '🩸', label: 'MELD-Na', sub: '간이식 우선순위', Icon: Scale },
-                ].map((c) => (
-                  <Pressable
-                    key={c.code}
-                    onPress={() => router.push(`/calc/${c.code}`)}
-                    accessibilityRole="button"
-                    accessibilityLabel={`${c.label} 계산기, ${c.sub}`}
-                    className="flex-1 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl p-4 active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
-                  >
-                    <View className="flex-row items-center justify-between mb-2">
-                      <Text className="text-2xl">{c.emoji}</Text>
-                      <c.Icon size={14} color="#8B95A1" strokeWidth={2.2} />
-                    </View>
-                    <Text className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold tracking-tight">
-                      {c.label}
-                    </Text>
-                    <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5" numberOfLines={1}>
-                      {c.sub}
-                    </Text>
-                  </Pressable>
-                ))}
-              </View>
-            </View>
-
-            {/* Peer trending — inlined into the 2-col container on tablet+ */}
-            <View style={isTablet || isWide ? { flex: 1 } : { marginTop: 32 }}>
-              <View className="flex-row items-center justify-between mb-3">
-                <View className="flex-row items-center">
-                  <Sparkles size={14} color="#7A8497" strokeWidth={2} />
-                  <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                    {t(lang, 'home.section.peer')}
-                  </Text>
-                </View>
-                <Pressable className="active:opacity-60">
-                  <Text className="text-accent-600 text-2xs font-bold">{t(lang, 'home.cta.viewAll')}</Text>
-                </Pressable>
-              </View>
-
-              <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm">
-                {PEER_TRENDING.map((item, i) => (
-                  <Pressable
-                    key={item.rank}
-                    className={`px-4 py-3.5 flex-row items-center active:bg-bg-secondary dark:active:bg-bg-d-elevated ${
-                      i < PEER_TRENDING.length - 1 ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''
-                    }`}
-                  >
-                    <Text className="text-accent-600 text-base font-extrabold w-7">
-                      {item.rank}
-                    </Text>
-                    <View className="flex-1 mr-2">
-                      <Text className="text-fg-primary dark:text-fg-d-primary text-base font-semibold" numberOfLines={1}>
-                        {item.title}
-                      </Text>
-                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-0.5">
-                        {item.society} · {item.tag}
-                      </Text>
-                    </View>
-                    <View className="flex-row items-center">
-                      <Eye size={12} color="#8B95A1" strokeWidth={2} />
-                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs ml-1 tabular-nums">
-                        {item.count}
-                      </Text>
-                    </View>
-                  </Pressable>
-                ))}
-              </View>
-            </View>
-          </View>{/* end calc+trending 2-col container */}
+          {/*
+            R215 — Per-role home widget sequence.
+            Renders followup / daily_learning / oncall / rounds / trending /
+            recent_calc / research / teaching_cases in the segment's homeLayout
+            order (roleFeatureGates.ts). Replaces the previously hardcoded
+            rounds-entry / daily-curation / oncall / calc+trending blocks.
+            Per-widget conditions (showOncall/showRounds/showDailyCuration/
+            department/activeRoundsSession) are derived once on this host so the
+            renderer never re-reads stores → loop-safe; no double-rendering.
+          */}
+          <HomeWidgetRenderer
+            segment={segmentForRail}
+            showOncall={showOncall}
+            showRounds={showRounds}
+            showDailyCuration={showDailyCuration}
+            department={department as DepartmentCode | null | undefined}
+            activeRoundsSession={activeRoundsSession}
+            /* Round 138: navigate() — push() 가 (tabs) group 컨텍스트에서
+               rounds/* 절대 path 매칭 실패하는 경우 회피. typedRoutes 호환. */
+            onRoundsStart={() => router.navigate('/rounds/start')}
+            onRoundsResume={(sessionId) =>
+              router.navigate({ pathname: '/rounds', params: { sessionId } })
+            }
+          />
 
           {/*
             Round 207 — Personal stats card removed: its demo values (23/8/2)
