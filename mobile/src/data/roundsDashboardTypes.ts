@@ -26,9 +26,9 @@ import type { Segment } from '@/stores/auth';
 /** Categories group blocks in the settings UI (sectioned list). */
 export type BlockCategory =
   | 'session'      // active-session, start-cta
-  | 'today'        // today-now strip: missed-items, todo-aggregate, new-admits
+  | 'today'        // today-now strip: missed-items, todo-aggregate, new-admits, consult-queue, consult-oversight
   | 'signal'       // guideline-changes, dose-alerts, score-quick
-  | 'learning'     // study-cards-due, study-cards-recent
+  | 'learning'     // study-cards-due, study-cards-recent, teaching-prep
   | 'history';     // recent-history
 
 /**
@@ -60,7 +60,11 @@ export type BlockId =
   | 'score-quick'
   | 'study-cards-due'
   | 'study-cards-recent'
-  | 'recent-history';
+  | 'recent-history'
+  // R215 — senior-role differentiation blocks
+  | 'consult-queue'      // r3/r4/fellow: pending consult count (followup store)
+  | 'teaching-prep'      // fellow/attending: teaching/conference prep quick access
+  | 'consult-oversight'; // attending: consult oversight summary (followup store)
 
 /**
  * Optional data dependency — if the dep isn't available (e.g. R170 disabled),

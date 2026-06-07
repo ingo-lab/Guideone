@@ -217,6 +217,110 @@ describe('resolveDashboard — display ordering', () => {
   });
 });
 
+describe('resolveDashboard — R215 senior-role differentiation blocks', () => {
+  it('consult-queue visible by default for r3 / r4 / fellow', () => {
+    for (const segment of ['r3', 'r4', 'fellow'] as const) {
+      const r = resolveDashboard({
+        segment,
+        department: 'im',
+        prefs: emptyPrefs(),
+      });
+      expect(r.visibleBlocks).toContain('consult-queue');
+    }
+  });
+
+  it('consult-queue NOT default-on for intern / r2 / attending (togglable instead)', () => {
+    for (const segment of ['intern', 'r2', 'attending'] as const) {
+      const r = resolveDashboard({
+        segment,
+        department: 'im',
+        prefs: emptyPrefs(),
+      });
+      expect(r.visibleBlocks).not.toContain('consult-queue');
+      expect(r.togglableBlocks).toContain('consult-queue');
+    }
+  });
+
+  it('consult-oversight visible by default only for attending', () => {
+    const attending = resolveDashboard({
+      segment: 'attending',
+      department: 'im',
+      prefs: emptyPrefs(),
+    });
+    expect(attending.visibleBlocks).toContain('consult-oversight');
+
+    const fellow = resolveDashboard({
+      segment: 'fellow',
+      department: 'im',
+      prefs: emptyPrefs(),
+    });
+    expect(fellow.visibleBlocks).not.toContain('consult-oversight');
+    expect(fellow.togglableBlocks).toContain('consult-oversight');
+  });
+
+  it('teaching-prep visible by default for fellow / attending', () => {
+    for (const segment of ['fellow', 'attending'] as const) {
+      const r = resolveDashboard({
+        segment,
+        department: 'im',
+        prefs: emptyPrefs(),
+      });
+      expect(r.visibleBlocks).toContain('teaching-prep');
+    }
+  });
+
+  it('teaching-prep NOT default-on for r3 (togglable instead)', () => {
+    const r = resolveDashboard({
+      segment: 'r3',
+      department: 'im',
+      prefs: emptyPrefs(),
+    });
+    expect(r.visibleBlocks).not.toContain('teaching-prep');
+    expect(r.togglableBlocks).toContain('teaching-prep');
+  });
+
+  it('senior blocks have no data dependency — present even when all deps unavailable', () => {
+    const r = resolveDashboard({
+      segment: 'fellow',
+      department: 'im',
+      prefs: emptyPrefs(),
+      depAvailability: {
+        'rounds-active-session': false,
+        'r170-symptoms': false,
+        'r166-guideline-changes': false,
+        'r165-score-history': false,
+        'r168-study-cards': false,
+      },
+    });
+    expect(r.visibleBlocks).toContain('consult-queue');
+    expect(r.visibleBlocks).toContain('teaching-prep');
+  });
+
+  it('senior blocks are dept-agnostic (relevantDepts "all") — visible in psych too', () => {
+    const r = resolveDashboard({
+      segment: 'attending',
+      department: 'psych',
+      prefs: emptyPrefs(),
+    });
+    expect(r.visibleBlocks).toContain('consult-oversight');
+    expect(r.visibleBlocks).toContain('teaching-prep');
+    expect(r.dimmedBlocks).not.toContain('consult-oversight');
+  });
+
+  it('student / researcher never see senior blocks by default', () => {
+    for (const segment of ['student', 'researcher'] as const) {
+      const r = resolveDashboard({
+        segment,
+        department: 'im',
+        prefs: emptyPrefs(),
+      });
+      expect(r.visibleBlocks).not.toContain('consult-queue');
+      expect(r.visibleBlocks).not.toContain('consult-oversight');
+      expect(r.visibleBlocks).not.toContain('teaching-prep');
+    }
+  });
+});
+
 describe('computeSeedEnabled', () => {
   it('returns empty map for null segment', () => {
     expect(computeSeedEnabled(null, null)).toEqual({});

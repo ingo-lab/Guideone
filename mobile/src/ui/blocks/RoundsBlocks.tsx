@@ -14,8 +14,11 @@ import {
   AlertTriangle,
   BookOpen,
   Calculator,
+  ClipboardCheck,
   ListChecks,
+  Presentation,
   Sparkles,
+  Stethoscope,
   UserPlus,
 } from 'lucide-react-native';
 import React, { useMemo } from 'react';
@@ -25,6 +28,7 @@ import { GUIDELINE_CHANGES } from '@/data/guidelineChanges';
 import { matchSymptom } from '@/lib/symptomMatcher';
 import { useRoundsStore } from '@/features/rounds/store';
 import { useAuthStore } from '@/stores/auth';
+import { useFollowupStore } from '@/stores/followup';
 import { useGuidelineChangesReadStore } from '@/stores/guidelineChangesRead';
 import { useScoreHistoryStore } from '@/stores/scoreHistory';
 import { useStudyCardsStore } from '@/stores/studyCards';
@@ -289,6 +293,128 @@ export function RoundsBlockStudyCardsRecent() {
         </Text>
         <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-0.5">
           회진 종료 후 자동 생성
+        </Text>
+      </View>
+      <Text className="text-accent-500 dark:text-accent-400 text-xs font-semibold">{'›'}</Text>
+    </Pressable>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 7. RoundsBlockConsultQueue — 미처리 협진 합계 (R215, r3/r4/fellow)
+//
+// followup store 의 consult 타입 pending 항목 수만 표기. 정보 제공만 (no action).
+// 데이터 없으면 null. 탭 → notes 탭 (협진 follow-up 목록 surface).
+// ---------------------------------------------------------------------------
+
+export function RoundsBlockConsultQueue() {
+  const router = useRouter();
+  const byNoteId = useFollowupStore((s) => s.byNoteId);
+
+  const pendingConsults = useMemo(
+    () =>
+      Object.values(byNoteId).filter(
+        (f) => f.followupType === 'consult' && f.followupStatus === 'pending',
+      ).length,
+    [byNoteId],
+  );
+
+  if (pendingConsults === 0) return null;
+
+  return (
+    <Pressable
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onPress={() => router.push('/(tabs)/notes' as any)}
+      accessibilityRole="button"
+      accessibilityLabel={`협진 대기 ${pendingConsults}건 보기`}
+      className="bg-bg-secondary dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-3 mb-4 flex-row items-center active:opacity-80"
+    >
+      <Stethoscope size={18} color="#4E5968" />
+      <View className="flex-1 ml-3">
+        <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold">
+          {`협진 대기 ${pendingConsults}건`}
+        </Text>
+        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-0.5">
+          미처리 협진 항목
+        </Text>
+      </View>
+      <Text className="text-accent-500 dark:text-accent-400 text-xs font-semibold">{'›'}</Text>
+    </Pressable>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 8. RoundsBlockConsultOversight — 협진 총괄 요약 (R215, attending)
+//
+// followup store 의 consult pending 합계 + 기한 경과 (overdue) 분리 표기.
+// 정보 제공만. 데이터 없으면 null. 탭 → notes 탭.
+// ---------------------------------------------------------------------------
+
+export function RoundsBlockConsultOversight() {
+  const router = useRouter();
+  const byNoteId = useFollowupStore((s) => s.byNoteId);
+
+  const { pending, overdue } = useMemo(() => {
+    const today = new Date().toISOString().slice(0, 10); // YYYY-MM-DD
+    let p = 0;
+    let o = 0;
+    for (const f of Object.values(byNoteId)) {
+      if (f.followupType !== 'consult' || f.followupStatus !== 'pending') continue;
+      p++;
+      if (f.followupDueAt < today) o++;
+    }
+    return { pending: p, overdue: o };
+  }, [byNoteId]);
+
+  if (pending === 0) return null;
+
+  return (
+    <Pressable
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onPress={() => router.push('/(tabs)/notes' as any)}
+      accessibilityRole="button"
+      accessibilityLabel={`협진 총괄 — 미처리 ${pending}건, 기한 경과 ${overdue}건 보기`}
+      className="bg-bg-secondary dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-3 mb-4 flex-row items-center active:opacity-80"
+    >
+      <ClipboardCheck size={18} color="#4E5968" />
+      <View className="flex-1 ml-3">
+        <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold">
+          {`협진 총괄 ${pending}건`}
+        </Text>
+        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-0.5">
+          {overdue > 0 ? `기한 경과 ${overdue}건 포함` : '기한 경과 없음'}
+        </Text>
+      </View>
+      <Text className="text-accent-500 dark:text-accent-400 text-xs font-semibold">{'›'}</Text>
+    </Pressable>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 9. RoundsBlockTeachingPrep — 강의·발표 준비 빠른 진입 (R215, fellow/attending)
+//
+// 정적 정보 타일 (always render). 탭 → 교육 탭 (/(tabs)/teach).
+// 정보 제공 + 진입만. F250: 동사 없음.
+// ---------------------------------------------------------------------------
+
+export function RoundsBlockTeachingPrep() {
+  const router = useRouter();
+
+  return (
+    <Pressable
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onPress={() => router.push('/(tabs)/teach' as any)}
+      accessibilityRole="button"
+      accessibilityLabel="강의·발표 준비 — 교육 자료 보기"
+      className="bg-bg-secondary dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-3 mb-4 flex-row items-center active:opacity-80"
+    >
+      <Presentation size={18} color="#4E5968" />
+      <View className="flex-1 ml-3">
+        <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold">
+          강의·발표 준비
+        </Text>
+        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-0.5">
+          컨퍼런스·교육 자료 빠른 진입
         </Text>
       </View>
       <Text className="text-accent-500 dark:text-accent-400 text-xs font-semibold">{'›'}</Text>

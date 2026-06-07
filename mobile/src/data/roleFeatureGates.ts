@@ -151,12 +151,17 @@ const STUDENT_TAB_MANIFEST: readonly TabSpec[] = [
   { name: 'profile', titleKey: 'tab.myinfo' },
 ] as const;
 
-/** Fellow manifest — community → research swap. */
+/**
+ * Fellow manifest — research-forward within the fixed 5-tab IA.
+ * Swaps the generic cards (도구) tab for the research tab so the fellow's
+ * research-heavy intent surfaces in the bottom bar:
+ * [home, rounds(병동), guidelines(참고), research, profile(내정보)].
+ */
 const FELLOW_TAB_MANIFEST: readonly TabSpec[] = [
   { name: 'home' },
   { name: 'rounds', titleKey: 'tab.ward' },
   { name: 'guidelines', titleKey: 'tab.reference' },
-  { name: 'cards', titleKey: 'tab.tools' },
+  { name: 'research' },
   { name: 'profile', titleKey: 'tab.myinfo' },
 ] as const;
 
