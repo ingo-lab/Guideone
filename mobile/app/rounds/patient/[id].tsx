@@ -25,6 +25,7 @@ import {
   CheckCircle2,
   Circle,
   Pencil,
+  ScanLine,
 } from 'lucide-react-native';
 import { useCallback, useMemo, useState } from 'react';
 import {
@@ -608,6 +609,27 @@ export default function PatientDetailScreen() {
 
           {/* Checklist (grid layout for one-handed use) */}
           <View className="py-2">
+            {patient.checklist.length > 0 ? (
+              <Pressable
+                onPress={() =>
+                  router.push(
+                    `/checklist-reader?source=rounds&id=${encodeURIComponent(
+                      patient.id,
+                    )}&title=${encodeURIComponent('회진 체크리스트')}` as never,
+                  )
+                }
+                accessibilityRole="button"
+                accessibilityLabel="집중 리더로 한 단계씩 보기"
+                accessibilityHint="체크리스트를 한 단계씩 크게 표시합니다"
+                className="flex-row items-center self-start bg-brand-50 rounded-full px-3 py-2 mb-2 active:opacity-70"
+                style={{ marginHorizontal: 16 }}
+              >
+                <ScanLine size={14} color="#0F7575" strokeWidth={2.2} />
+                <Text className="text-brand-700 text-xs font-extrabold ml-1.5">
+                  집중 리더 · 한 단계씩 보기
+                </Text>
+              </Pressable>
+            ) : null}
             <RoundsCheckList
               patientId={patient.id}
               items={patient.checklist}

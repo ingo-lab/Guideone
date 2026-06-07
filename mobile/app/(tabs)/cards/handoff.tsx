@@ -14,6 +14,7 @@ import {
   Circle,
   ClipboardCheck,
   RefreshCw,
+  ScanLine,
 } from 'lucide-react-native';
 import React, { useCallback, useMemo, useState } from 'react';
 import {
@@ -538,6 +539,37 @@ export default function HandoffScreen() {
             <>
               {/* Progress bar */}
               <ProgressBar checked={progress.checked} total={progress.total} />
+
+              {/* 집중 리더 진입 — 한 단계씩 크게 보기 (hands-free 읽기 보조) */}
+              <Pressable
+                onPress={() =>
+                  router.push(
+                    `/checklist-reader?source=handoff&id=${encodeURIComponent(
+                      selectedTemplate.id,
+                    )}&title=${encodeURIComponent(selectedTemplate.nameKo)}` as never,
+                  )
+                }
+                accessibilityRole="button"
+                accessibilityLabel="집중 리더로 한 단계씩 보기"
+                accessibilityHint="체크리스트를 한 단계씩 크게 표시합니다"
+                style={({ pressed }) => ({
+                  marginHorizontal: 20,
+                  marginBottom: 12,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 8,
+                  paddingVertical: 13,
+                  borderRadius: 12,
+                  backgroundColor: '#0F7575',
+                  opacity: pressed ? 0.85 : 1,
+                })}
+              >
+                <ScanLine size={16} color="#FFFFFF" strokeWidth={2.2} />
+                <Text style={{ fontSize: 14, fontWeight: '800', color: '#FFFFFF' }}>
+                  집중 리더 · 한 단계씩 보기
+                </Text>
+              </Pressable>
 
               {/* Reset + section label */}
               <View
