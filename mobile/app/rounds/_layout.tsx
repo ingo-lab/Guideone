@@ -11,6 +11,7 @@ export default function RoundsLayout() {
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="start" />
+      <Stack.Screen name="scan" />
       <Stack.Screen name="index" />
       <Stack.Screen name="patient/[id]" />
       <Stack.Screen name="end" />

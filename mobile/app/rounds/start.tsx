@@ -23,9 +23,9 @@
  * PHI guard: isPhiSafeAlias + PhiWarningBanner on reject.
  */
 
-import { useRouter } from 'expo-router';
-import { ChevronLeft, Plus, X } from 'lucide-react-native';
-import { useCallback, useRef, useState } from 'react';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { ChevronLeft, Plus, ScanLine, X } from 'lucide-react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -38,6 +38,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { isPhiSafeAlias, phiRejectionReason } from '@/features/rounds/aliasGuard';
+import { decodeScanParams } from '@/features/rounds/scanSuggestion';
 import { useRoundsStore } from '@/features/rounds/store';
 import {
   useRoundsCreateSession,
@@ -87,7 +88,18 @@ export default function RoundsStartScreen() {
   // Round 160: 분야별 displayStatus preset.
   const roundsPreset = useSettingsStore((s) => s.roundsPreset);
   const setRoundsPreset = useSettingsStore((s) => s.setRoundsPreset);
+  // Round 215 — chart-scan entry is gated by emrVisionEnabled (default false).
+  const emrVisionEnabled = useSettingsStore((s) => s.emrVisionEnabled);
   const user = useAuthStore((s) => s.user);
+
+  // Round 215 — scan handoff: /rounds/scan returns the confirmed suggestion as
+  // string params. We consume it once (ref-guarded) and append it to the
+  // pending list with the SAME validation as manual add.
+  const scanParams = useLocalSearchParams<{
+    scannedAlias?: string;
+    scannedDiagnosis?: string;
+    scannedRoom?: string;
+  }>();
 
   const startSession = useRoundsStore((s) => s.startSession);
   const addPatient = useRoundsStore((s) => s.addPatient);
@@ -112,6 +124,10 @@ export default function RoundsStartScreen() {
 
   const aliasRef = useRef<TextInput>(null);
   const diagRef = useRef<TextInput>(null);
+
+  // Round 215 — dedupe key so a scan handoff is appended exactly once even if
+  // the screen re-renders with the same params still in the URL.
+  const lastScanKeyRef = useRef<string | null>(null);
 
   // Live PHI check on alias input
   function handleAliasChange(text: string) {
@@ -151,6 +167,32 @@ export default function RoundsStartScreen() {
   function removePending(idx: number) {
     setPendingPatients((prev) => prev.filter((_, i) => i !== idx));
   }
+
+  // Round 215 — consume a scan handoff from /rounds/scan. Same validation as
+  // addPending: alias must be PHI-safe, diagnosis falls back to "진단 미설정".
+  useEffect(() => {
+    const suggestion = decodeScanParams(scanParams);
+    if (!suggestion) return;
+
+    // Dedupe: append once per unique handoff payload.
+    const key = `${suggestion.alias}|${suggestion.diagnosis}|${suggestion.room}`;
+    if (lastScanKeyRef.current === key) return;
+    lastScanKeyRef.current = key;
+
+    if (!isPhiSafeAlias(suggestion.alias)) {
+      setPhiWarning(phiRejectionReason(suggestion.alias));
+      return;
+    }
+    setPendingPatients((prev) => [
+      ...prev,
+      {
+        alias: suggestion.alias,
+        diagnosis: suggestion.diagnosis.trim() || '진단 미설정',
+        room: suggestion.room.trim(),
+      },
+    ]);
+    setPhiWarning(null);
+  }, [scanParams]);
 
   const handleStart = useCallback(async () => {
     setStarting(true);
@@ -380,6 +422,22 @@ export default function RoundsStartScreen() {
                 목록에 추가
               </Text>
             </Pressable>
+
+            {/* Round 215 — chart-scan entry. Gated by emrVisionEnabled (default
+                false). Manual add above always works regardless of this flag. */}
+            {emrVisionEnabled ? (
+              <Pressable
+                onPress={() => router.push('/rounds/scan')}
+                accessibilityRole="button"
+                accessibilityLabel="차트 스캔으로 추가"
+                className="flex-row items-center justify-center py-3 mt-2 bg-token-surface-elevated dark:bg-bg-d-secondary border border-accent-200 dark:border-accent-800 rounded-xl active:bg-accent-50 dark:active:bg-accent-900/20"
+              >
+                <ScanLine size={18} color="#0B7285" strokeWidth={2.5} />
+                <Text className="ml-1.5 text-sm font-semibold text-accent-700 dark:text-accent-300">
+                  차트 스캔으로 추가
+                </Text>
+              </Pressable>
+            ) : null}
           </View>
 
           {/* Round 188 — 시작 호실 설정 제거. 환자별로 호실을 직접 입력. */}
