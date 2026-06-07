@@ -149,9 +149,9 @@ const FEATURE_SECTIONS: NavSection[] = [
         Icon: Lightbulb,
         iconColor: ICON_COLORS.recClassI,
         iconBgClass: 'bg-accent-50',
-        titleKo: '임상 팁',
-        subtitleKo: '동료 의사들의 진료 참고 팁 · 9개 분과',
-        a11yLabel: '임상 팁 — 동료 의사들의 진료 참고 팁 30개',
+        titleKo: '임상 팁 · 커뮤니티',
+        subtitleKo: '동료 의사들의 진료 참고 팁 · 글쓰기·댓글 연결',
+        a11yLabel: '임상 팁 · 커뮤니티 — 진료 참고 팁 + 커뮤니티 글쓰기·댓글',
       },
       {
         route: '/(tabs)/cards/lab-values',

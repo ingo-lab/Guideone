@@ -39,6 +39,7 @@ import {
   SEGMENT_LABELS,
   type CommunityNote,
 } from '@/data/communityNotes';
+import { DEPARTMENTS, ROLE_ORDER } from '@/data/communityDepartments';
 import { useResponsive } from '@/lib/useResponsive';
 import { topHashtags } from '@/lib/hashtags';
 import { useAuthStore } from '@/stores/auth';
@@ -66,6 +67,8 @@ export default function CommunityScreen() {
   const router = useRouter();
   const [activeCat, setActiveCat] = useState<HospitalCat>('all');
   const [activeSegment, setActiveSegment] = useState<'all' | CommunityNote['segment']>('all');
+  // Issue #8 — 과(department) filter. 'all' = 전체.
+  const [activeDepartment, setActiveDepartment] = useState<'all' | string>('all');
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<PostCategory | 'all'>('all');
   const { columns } = useResponsive();
@@ -101,6 +104,7 @@ export default function CommunityScreen() {
     let list = [...allNotes];
     if (activeCat !== 'all') list = list.filter((n) => n.hospitalCategory === activeCat);
     if (activeSegment !== 'all') list = list.filter((n) => n.segment === activeSegment);
+    if (activeDepartment !== 'all') list = list.filter((n) => n.department === activeDepartment);
     const q = query.trim().toLowerCase();
     if (q) {
       list = list.filter((n) => {
@@ -121,7 +125,7 @@ export default function CommunityScreen() {
     }
     list.sort((a, b) => b.upvotes - a.upvotes);
     return list;
-  }, [allNotes, activeCat, activeSegment, query]);
+  }, [allNotes, activeCat, activeSegment, activeDepartment, query]);
 
   // Top 5 hashtags from all posts
   const hotTags = useMemo(() => {
@@ -428,13 +432,13 @@ export default function CommunityScreen() {
             </View>
           ) : null}
 
-          {/* Segment chip */}
+          {/* Segment chip — Issue #8: all 10 직업 roles via ROLE_ORDER */}
           <View className="mt-4 px-5">
             <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
-              작성자 직역
+              작성자 직업
             </Text>
             <View className="flex-row flex-wrap gap-2">
-              {(['all', 'r1', 'r2', 'r3', 'r4', 'fellow', 'attending'] as const).map((s) => {
+              {(['all', ...ROLE_ORDER] as const).map((s) => {
                 const isActive = activeSegment === s;
                 const label = s === 'all' ? '전체' : SEGMENT_LABELS[s];
                 return (
@@ -460,6 +464,66 @@ export default function CommunityScreen() {
             </View>
           </View>
 
+          {/* Department chip — Issue #8: 과(분과) filter row */}
+          <View className="mt-4">
+            <Text className="px-5 text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
+              분과
+            </Text>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={{ paddingHorizontal: 20, gap: 8 }}
+            >
+              <Pressable
+                onPress={() => setActiveDepartment('all')}
+                className={`px-3 py-1.5 rounded-full active:opacity-80 ${
+                  activeDepartment === 'all'
+                    ? 'bg-fg-primary dark:bg-fg-d-primary'
+                    : 'bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary'
+                }`}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: activeDepartment === 'all' }}
+                accessibilityLabel="전체 분과"
+              >
+                <Text
+                  className={`text-2xs font-extrabold ${
+                    activeDepartment === 'all'
+                      ? 'text-white'
+                      : 'text-fg-secondary dark:text-fg-d-secondary'
+                  }`}
+                >
+                  전체
+                </Text>
+              </Pressable>
+              {DEPARTMENTS.map((d) => {
+                const isActive = activeDepartment === d;
+                return (
+                  <Pressable
+                    key={d}
+                    onPress={() => setActiveDepartment(isActive ? 'all' : d)}
+                    className={`px-3 py-1.5 rounded-full active:opacity-80 ${
+                      isActive
+                        ? 'bg-fg-primary dark:bg-fg-d-primary'
+                        : 'bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary'
+                    }`}
+                    accessibilityRole="tab"
+                    accessibilityState={{ selected: isActive }}
+                    accessibilityLabel={`${d} 분과`}
+                  >
+                    <Text
+                      className={`text-2xs font-extrabold ${
+                        isActive ? 'text-white' : 'text-fg-secondary dark:text-fg-d-secondary'
+                      }`}
+                    >
+                      {d}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+              <View style={{ width: 8 }} />
+            </ScrollView>
+          </View>
+
           {/* Feed */}
           <View className="mt-5 px-5">
             <View className="flex-row items-center justify-between mb-3">
@@ -481,6 +545,7 @@ export default function CommunityScreen() {
                 onCta={() => {
                   setActiveCat('all');
                   setActiveSegment('all');
+                  setActiveDepartment('all');
                   setActiveCategory('all');
                   setQuery('');
                 }}

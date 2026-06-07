@@ -9,9 +9,12 @@
 import {
   BookOpen,
   ChevronLeft,
+  MessageCircle,
+  PenLine,
   ThumbsUp,
+  Users,
 } from 'lucide-react-native';
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
   Pressable,
   ScrollView,
@@ -36,6 +39,13 @@ import {
   type ClinicalTip,
   type TipCategory,
 } from '@/data/clinicalTips';
+import {
+  DEPARTMENTS,
+  ROLE_LABELS,
+  ROLE_ORDER,
+  matchesDepartment,
+} from '@/data/communityDepartments';
+import type { Segment } from '@/stores/auth';
 
 // ---------------------------------------------------------------------------
 // Category visual config
@@ -80,6 +90,8 @@ interface TipCardProps {
   helpful: boolean;
   helpfulCount: number;
   onToggleHelpful: (id: string) => void;
+  /** Issue #8 — routes into the community so users can discuss this tip. */
+  onComment: (tip: ClinicalTip) => void;
 }
 
 // RS01: build share payload from a ClinicalTip
@@ -92,7 +104,7 @@ function buildTipSharePayload(tip: ClinicalTip) {
   );
 }
 
-function TipCard({ tip, helpful, helpfulCount, onToggleHelpful }: TipCardProps) {
+function TipCard({ tip, helpful, helpfulCount, onToggleHelpful, onComment }: TipCardProps) {
   const cs = CATEGORY_STYLE[tip.category];
   const cm = CATEGORY_META[tip.category];
 
@@ -251,6 +263,29 @@ function TipCard({ tip, helpful, helpfulCount, onToggleHelpful }: TipCardProps) 
             size="sm"
             variant="icon"
           />
+
+          {/* 댓글 — Issue #8: bridge into the community to discuss this tip */}
+          <Pressable
+            onPress={() => onComment(tip)}
+            accessibilityRole="button"
+            accessibilityLabel="커뮤니티에서 이 팁 의견 보기"
+            style={({ pressed }) => ({
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 4,
+              paddingHorizontal: 10,
+              paddingVertical: 6,
+              borderRadius: 999,
+              backgroundColor: pressed ? '#F3F4F6' : 'transparent',
+              borderWidth: 1,
+              borderColor: '#E5E7EB',
+            })}
+          >
+            <MessageCircle size={12} color="#0F7575" strokeWidth={2.2} />
+            <Text style={{ fontSize: 12, fontWeight: '700', color: '#0F7575' }}>
+              댓글
+            </Text>
+          </Pressable>
 
           {/* Helpful button */}
           <Pressable
@@ -453,10 +488,33 @@ export default function ClinicalTipsScreen() {
     getFilteredTips,
   } = useClinicalTipsStore();
 
+  // Issue #8 — 과(department) filter overlaid on the tips surface. Local state
+  // (transient, like the existing pills). 'all' = 전체. Filters the curated
+  // tips list by matching specialtyKo via the shared matchesDepartment helper.
+  const [activeDepartment, setActiveDepartment] = useState<'all' | string>('all');
+
   const filteredTips = useMemo(
-    () => getFilteredTips(),
+    () =>
+      getFilteredTips().filter((tip) =>
+        matchesDepartment(activeDepartment, tip.specialtyKo),
+      ),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [specialtyFilter, categoryFilter, searchQuery, helpfulVotes],
+    [specialtyFilter, categoryFilter, searchQuery, helpfulVotes, activeDepartment],
+  );
+
+  // Issue #8 — bridge handlers into the community surface.
+  const goWriteCommunity = useCallback(() => {
+    // Preset the composer to the clinical-note category (compose reads ?category=).
+    router.push('/(tabs)/community/compose?category=note');
+  }, [router]);
+
+  const handleComment = useCallback(
+    (_tip: ClinicalTip) => {
+      // Lowest-risk wiring: open the community feed where comment/reply threads
+      // live. The feed's 과/직업 filters let the user scope to the same topic.
+      router.push('/(tabs)/community');
+    },
+    [router],
   );
 
   const specialtyCounts = useMemo(() => {
@@ -475,11 +533,15 @@ export default function ClinicalTipsScreen() {
   );
 
   const hasActiveFilters =
-    specialtyFilter !== 'all' || categoryFilter !== 'all' || searchQuery.trim().length > 0;
+    specialtyFilter !== 'all' ||
+    categoryFilter !== 'all' ||
+    activeDepartment !== 'all' ||
+    searchQuery.trim().length > 0;
 
   const clearFilters = useCallback(() => {
     setSpecialtyFilter('all');
     setCategoryFilter('all');
+    setActiveDepartment('all');
     setSearchQuery('');
   }, [setSpecialtyFilter, setCategoryFilter, setSearchQuery]);
 
@@ -537,8 +599,55 @@ export default function ClinicalTipsScreen() {
             <Text
               style={{ fontSize: 13, color: '#6B7280', lineHeight: 18, marginBottom: 16 }}
             >
-              9개 분과 · {CLINICAL_TIPS.length}개 팁 · 완전 오프라인
+              9개 분과 · {CLINICAL_TIPS.length}개 팁 · 커뮤니티 연결
             </Text>
+
+            {/* Issue #8 — community bridge CTAs: 글쓰기 + 커뮤니티 보기 */}
+            <View style={{ flexDirection: 'row', gap: 8, marginBottom: 16 }}>
+              <Pressable
+                onPress={goWriteCommunity}
+                accessibilityRole="button"
+                accessibilityLabel="커뮤니티에 글쓰기"
+                style={({ pressed }) => ({
+                  flex: 1,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 6,
+                  paddingVertical: 11,
+                  borderRadius: 12,
+                  backgroundColor: '#0F7575',
+                  opacity: pressed ? 0.85 : 1,
+                })}
+              >
+                <PenLine size={15} color="#FFFFFF" strokeWidth={2.2} />
+                <Text style={{ fontSize: 13, fontWeight: '800', color: '#FFFFFF' }}>
+                  글쓰기
+                </Text>
+              </Pressable>
+              <Pressable
+                onPress={() => router.push('/(tabs)/community')}
+                accessibilityRole="button"
+                accessibilityLabel="커뮤니티 피드 보기"
+                style={({ pressed }) => ({
+                  flex: 1,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 6,
+                  paddingVertical: 11,
+                  borderRadius: 12,
+                  backgroundColor: pressed ? '#F3F4F6' : '#FFFFFF',
+                  borderWidth: 1.5,
+                  borderColor: '#0F7575',
+                })}
+              >
+                <Users size={15} color="#0F7575" strokeWidth={2.2} />
+                <Text style={{ fontSize: 13, fontWeight: '800', color: '#0F7575' }}>
+                  커뮤니티
+                </Text>
+              </Pressable>
+            </View>
 
             {/* Category stats badges */}
             <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
@@ -638,6 +747,71 @@ export default function ClinicalTipsScreen() {
             ))}
           </ScrollView>
 
+          {/* ── 과(department) filter pills — Issue #8 ────────────────────── */}
+          <View style={{ paddingHorizontal: 20, paddingBottom: 4 }}>
+            <Text style={{ fontSize: 10, fontWeight: '800', color: '#9CA3AF', letterSpacing: 0.6, textTransform: 'uppercase' }}>
+              분과
+            </Text>
+          </View>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 12, gap: 7 }}
+          >
+            <CategoryPill
+              label="전체"
+              isActive={activeDepartment === 'all'}
+              onPress={() => setActiveDepartment('all')}
+              category="all"
+            />
+            {DEPARTMENTS.map((d) => (
+              <CategoryPill
+                key={d}
+                label={d}
+                isActive={activeDepartment === d}
+                onPress={() => setActiveDepartment(activeDepartment === d ? 'all' : d)}
+                category="all"
+              />
+            ))}
+          </ScrollView>
+
+          {/* ── 직업(role) bridge pills — Issue #8 ─────────────────────────── */}
+          <View style={{ paddingHorizontal: 20, paddingBottom: 4 }}>
+            <Text style={{ fontSize: 10, fontWeight: '800', color: '#9CA3AF', letterSpacing: 0.6, textTransform: 'uppercase' }}>
+              직업 · 커뮤니티에서 보기
+            </Text>
+          </View>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 12, gap: 7 }}
+          >
+            {ROLE_ORDER.map((role: Segment) => (
+              <Pressable
+                key={role}
+                onPress={() => router.push('/(tabs)/community')}
+                accessibilityRole="button"
+                accessibilityLabel={`${ROLE_LABELS[role]} 커뮤니티 글 보기`}
+                style={({ pressed }) => ({
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 4,
+                  paddingHorizontal: 11,
+                  paddingVertical: 6,
+                  borderRadius: 999,
+                  backgroundColor: pressed ? '#F0FDFA' : '#FFFFFF',
+                  borderWidth: 1.5,
+                  borderColor: '#E5E7EB',
+                })}
+              >
+                <Users size={11} color="#0F7575" strokeWidth={2.2} />
+                <Text style={{ fontSize: 12, fontWeight: '700', color: '#374151' }}>
+                  {ROLE_LABELS[role]}
+                </Text>
+              </Pressable>
+            ))}
+          </ScrollView>
+
           {/* ── Results header ───────────────────────────────────────────── */}
           <View
             style={{
@@ -677,6 +851,7 @@ export default function ClinicalTipsScreen() {
                   helpful={isHelpful(tip.id)}
                   helpfulCount={getHelpfulCount(tip)}
                   onToggleHelpful={handleToggleHelpful}
+                  onComment={handleComment}
                 />
               ))
             )}

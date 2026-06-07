@@ -14,9 +14,14 @@
  *  - 시드 demo 데이터는 익명 + 병원 식별 정보 X
  */
 
+import type { Segment } from '@/stores/auth';
+import { ROLE_LABELS } from '@/data/communityDepartments';
+
 export interface NoteComment {
   id: string;
-  segment: 'r1' | 'r2' | 'r3' | 'r4' | 'fellow' | 'attending';
+  /** Issue #8: widened from the legacy 6-role union to the full 10-role
+   *  auth Segment so student/intern/researcher/private can comment too. */
+  segment: Segment;
   hospitalAlias: string;
   bodyKo: string;
   createdAt: string;
@@ -27,7 +32,8 @@ export interface CommunityNote {
   id: string;
   cardId?: string;
   guidelineId?: string;
-  segment: 'r1' | 'r2' | 'r3' | 'r4' | 'fellow' | 'attending';
+  /** Issue #8: widened to the full 10-role auth Segment (was 6 roles). */
+  segment: Segment;
   hospitalAlias: string;
   hospitalCategory: 'university' | 'general' | 'er' | 'specialty';
   /** Specialty department alias for filter — 순환기/감염/응급 etc */
@@ -55,14 +61,12 @@ export const KIND_META = {
   protocol: { labelKo: '프로토콜', emoji: '📐', tone: 'bg-violet-50 text-violet-700' },
 } as const;
 
-export const SEGMENT_LABELS: Record<CommunityNote['segment'], string> = {
-  r1: 'R1',
-  r2: 'R2',
-  r3: 'R3',
-  r4: 'R4',
-  fellow: 'Fellow',
-  attending: '전문의',
-};
+/**
+ * Issue #8: now covers ALL 10 auth Segment roles (was 6). Re-exports the
+ * shared ROLE_LABELS from communityDepartments so the feed/tips/compose
+ * surfaces and this seed module stay in lock-step.
+ */
+export const SEGMENT_LABELS: Record<CommunityNote['segment'], string> = ROLE_LABELS;
 
 export const COMMUNITY_NOTES: CommunityNote[] = [
   // ─────── STEMI / 순환기 ───────

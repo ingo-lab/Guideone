@@ -10,7 +10,7 @@ import {
   Users,
 } from 'lucide-react-native';
 import { useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Alert, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -20,6 +20,7 @@ import {
   SEGMENT_LABELS,
 } from '@/data/communityNotes';
 import { useAuthStore } from '@/stores/auth';
+import { looksLikePhi } from '@/stores/caseNotes';
 import {
   makeAnonymousHandle,
   newReplyId,
@@ -73,6 +74,17 @@ export default function CommunityNoteDetailScreen() {
 
   function submitReply() {
     if (!id || !draft.trim()) return;
+    // Issue #8 (Unit 1) — PHI guard before persist, mirroring compose.tsx.
+    // Every user-generated text path (post / comment / reply) must pass
+    // looksLikePhi. Block + abort when a patient identifier pattern appears.
+    if (looksLikePhi(draft)) {
+      Alert.alert(
+        '개인정보 패턴 감지',
+        '환자 식별 정보(이름·주민번호·병록번호)로 보이는 내용이 있습니다. 익명화 후 다시 등록해주세요.',
+        [{ text: '확인' }],
+      );
+      return;
+    }
     addReply({
       id: newReplyId(),
       postId: id,
