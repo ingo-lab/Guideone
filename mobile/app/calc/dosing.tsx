@@ -33,6 +33,7 @@ import {
 } from '@/features/dosing/registry';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { newCaseNoteId, useCaseNotesStore } from '@/stores/caseNotes';
+import { useLogbookStore } from '@/stores/logbook';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 // ---------------------------------------------------------------------------
@@ -88,9 +89,12 @@ function buildDosingMarkdown(drug: DrugEntry): string {
 function DrugCard({
   drug,
   onSaveToNote,
+  onOpen,
 }: {
   drug: DrugEntry;
   onSaveToNote: () => void;
+  /** 카드를 펼칠 때(접힘→펼침) 호출 — 자동 수련 로그북 기록용. PHI 없음. */
+  onOpen?: () => void;
 }) {
   const [expanded, setExpanded] = useState(true);
 
@@ -98,7 +102,13 @@ function DrugCard({
     <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm mb-4">
       {/* Header */}
       <Pressable
-        onPress={() => setExpanded((v) => !v)}
+        onPress={() =>
+          setExpanded((v) => {
+            const next = !v;
+            if (next) onOpen?.(); // 접힘→펼침 = "이 약물을 본다" 사용자 행동
+            return next;
+          })
+        }
         className="flex-row items-center px-4 py-4 active:bg-bg-secondary"
         accessibilityRole="button"
         accessibilityLabel={`${drug.nameKo} ${expanded ? '접기' : '펼치기'}`}
@@ -276,6 +286,7 @@ export default function DosingScreen() {
   const router = useRouter();
   const [query, setQuery] = useState('');
   const upsert = useCaseNotesStore((s) => s.upsert);
+  const recordLog = useLogbookStore((s) => s.record);
 
   const results = useMemo(() => searchDrugs(query), [query]);
 
@@ -380,6 +391,7 @@ export default function DosingScreen() {
                   key={drug.id}
                   drug={drug}
                   onSaveToNote={() => saveToNote(drug)}
+                  onOpen={() => recordLog(drug.id, drug.drugClass)}
                 />
               ))
             )}

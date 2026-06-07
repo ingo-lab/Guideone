@@ -1,6 +1,7 @@
 import * as Linking from 'expo-linking';
 import { useRouter } from 'expo-router';
 import {
+  Activity,
   AlertCircle,
   Bell,
   BellRing,
@@ -52,6 +53,7 @@ import { useBookmarksStore } from '@/stores/bookmarks';
 import { useGuidelineChangesReadStore } from '@/stores/guidelineChangesRead';
 import { useHospitalConfigStore } from '@/stores/hospitalConfig';
 import { useHospitalProtocolsStore } from '@/stores/hospitalProtocols';
+import { useLogbookStore } from '@/stores/logbook';
 import { useNotificationsStore } from '@/stores/notifications';
 import { useReadLaterStore } from '@/stores/readLater';
 import { useRecentSearchesStore } from '@/stores/recentSearches';
@@ -222,6 +224,8 @@ export default function ProfileScreen() {
   const bookmarkCount = useBookmarksStore((s) => Object.keys(s.entriesById).length);
   const readLaterCount = useReadLaterStore((s) => Object.keys(s.byId).length);
   const recentCount = useRecentSearchesStore((s) => s.queries.length);
+  // 루프 안전: primitive 길이만 셀렉트.
+  const logbookCount = useLogbookStore((s) => s.entries.length);
   const notifCount = useNotificationsStore((s) => Object.keys(s.subscriptions).length);
   const unreadUpdates = useNotificationsStore((s) => s.unreadCount(GUIDELINE_UPDATES));
   const guidelineChangesUnread = useGuidelineChangesReadStore((s) =>
@@ -521,7 +525,7 @@ export default function ProfileScreen() {
               <View className={isTwoCol ? '' : 'mt-6 px-5'}>
                 <SettingsGroup
                   title={t(lang, 'profile.section.content')}
-                  count={6}
+                  count={7}
                   testID="profile-group-content"
                 >
                   <SettingRow
@@ -553,6 +557,13 @@ export default function ProfileScreen() {
                     label={t(lang, 'profile.searchHistory')}
                     value={recentCount > 0 ? t(lang, 'profile.bookmarksCount').replace('{count}', String(recentCount)) : t(lang, 'common.none')}
                     onPress={() => router.push('/profile/search-history')}
+                  />
+                  <SettingRow
+                    icon={Activity}
+                    label="내 활동"
+                    value={logbookCount > 0 ? t(lang, 'profile.bookmarksCount').replace('{count}', String(logbookCount)) : t(lang, 'common.none')}
+                    iconVariant="emerald"
+                    onPress={() => router.push('/logbook' as never)}
                   />
                   <SettingRow icon={Download} label={t(lang, 'profile.dataExport')} isLast onPress={() => router.push('/data-export')} />
                 </SettingsGroup>
