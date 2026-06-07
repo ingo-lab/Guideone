@@ -312,6 +312,11 @@ export default function RootLayout() {
             name="logbook"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
+          {/* 당직 콜 지진계 — 받은 콜 self-log */}
+          <Stack.Screen
+            name="call-log"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
           <Stack.Screen
             name="updates"
             options={{ headerShown: false, animation: 'slide_from_right' }}

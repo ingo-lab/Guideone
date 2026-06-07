@@ -50,6 +50,7 @@ import { isSupabaseConfigured } from '@/lib/supabase';
 import { getRoleFeatureGate } from '@/data/roleFeatureGates';
 import { useAuthStore } from '@/stores/auth';
 import { useBookmarksStore } from '@/stores/bookmarks';
+import { useCallLogStore } from '@/stores/callLog';
 import { useGuidelineChangesReadStore } from '@/stores/guidelineChangesRead';
 import { useHospitalConfigStore } from '@/stores/hospitalConfig';
 import { useHospitalProtocolsStore } from '@/stores/hospitalProtocols';
@@ -226,6 +227,7 @@ export default function ProfileScreen() {
   const recentCount = useRecentSearchesStore((s) => s.queries.length);
   // 루프 안전: primitive 길이만 셀렉트.
   const logbookCount = useLogbookStore((s) => s.entries.length);
+  const callLogCount = useCallLogStore((s) => s.events.length);
   const notifCount = useNotificationsStore((s) => Object.keys(s.subscriptions).length);
   const unreadUpdates = useNotificationsStore((s) => s.unreadCount(GUIDELINE_UPDATES));
   const guidelineChangesUnread = useGuidelineChangesReadStore((s) =>
@@ -525,7 +527,7 @@ export default function ProfileScreen() {
               <View className={isTwoCol ? '' : 'mt-6 px-5'}>
                 <SettingsGroup
                   title={t(lang, 'profile.section.content')}
-                  count={7}
+                  count={8}
                   testID="profile-group-content"
                 >
                   <SettingRow
@@ -564,6 +566,13 @@ export default function ProfileScreen() {
                     value={logbookCount > 0 ? t(lang, 'profile.bookmarksCount').replace('{count}', String(logbookCount)) : t(lang, 'common.none')}
                     iconVariant="emerald"
                     onPress={() => router.push('/logbook' as never)}
+                  />
+                  <SettingRow
+                    icon={BellRing}
+                    label="당직 콜 기록"
+                    value={callLogCount > 0 ? t(lang, 'profile.bookmarksCount').replace('{count}', String(callLogCount)) : t(lang, 'common.none')}
+                    iconVariant="amber"
+                    onPress={() => router.push('/call-log' as never)}
                   />
                   <SettingRow icon={Download} label={t(lang, 'profile.dataExport')} isLast onPress={() => router.push('/data-export')} />
                 </SettingsGroup>
