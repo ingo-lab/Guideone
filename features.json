@@ -2705,6 +2705,71 @@
       ],
       "_persona_log": "docs/persona-verification.md#round-229--consolidation-batch--4-shipped-features-lb02--cd01--dr11--cl02",
       "_round_verified": 229
+    },
+    {
+      "id": "RQ01",
+      "category": "learn",
+      "phase": "S0",
+      "priority": "P1",
+      "description": "복습 큐 (Spaced Review Queue) — 로그북 사용 이력에서 '오래 안 본'(3일+) 도구를 복습 후보로 추려 1탭으로 기존 srCards(FSRS)에 투입 (mobile/app/review-queue.tsx + src/features/reviewQueue/). passive → active 학습, SaMD 비접촉, PHI 0",
+      "steps": [
+        "로그북/내정보 → '복습 큐' 진입 (mobile/app/review-queue.tsx)",
+        "마지막 사용 3일+ 이고 최근 1일 내 미사용인 도구를 복습 후보로 자동 추출 (오래 안 본 순 정렬)",
+        "후보 카드 탭 → 1탭으로 기존 SR(간격 반복, FSRS) 엔진에 복습 카드 추가",
+        "복습하기 진입으로 능동 학습 루프 전환"
+      ],
+      "acceptance": [
+        "후보 선정이 로그북 이력 기반으로 자동 (COOLDOWN_DAYS=3, EXCLUDE_RECENT_DAYS=1)",
+        "복습 카드 추가는 멱등 — 1탭으로 기존 srCards 에 투입",
+        "카드 본문은 앱 레지스트리 메타만 (가이드라인 본문 0 byte)",
+        "PHI 0 — 로그북 항목(toolCode/category/at)만 사용, 환자 식별 정보 없음",
+        "라벨 명사형(복습 큐/복습 후보/복습 카드 추가) — F250 위반 없음, 임상 권고 아님",
+        "후보 없으면 빈 상태 그레이스풀 (콜드 스타트)"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "실습생",
+        "인턴",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-233--consolidation-batch--2-shipped-idea-collider-features-rq01--uc01",
+      "_round_verified": 233
+    },
+    {
+      "id": "UC01",
+      "category": "reference",
+      "phase": "S0",
+      "priority": "P1",
+      "description": "임상 단위 변환기 (Clinical Unit Converter) — 검사 수치 SI↔관용 단위 양방향 환산 (15 검사 항목 + vitals) (mobile/app/calc/unit-convert.tsx + src/features/unitConvert/). 순수 수학(임상 해석 X = SaMD 비접촉), PHI 0",
+      "steps": [
+        "도구/계산기 → '임상 단위 변환기' 진입 (mobile/app/calc/unit-convert.tsx)",
+        "검사 항목 선택 (15 analyte + vitals)",
+        "한쪽 칸에 값 입력 → 반대 칸이 실시간 양방향 환산 (mg/dL↔mmol/L 등)",
+        "참고 범위(선택)는 기존 labValues 정보로 결과와 분리해 회색 작은 글씨로만 표시"
+      ],
+      "acceptance": [
+        "양방향 환산이 순수 수학 (표준 환산 상수 factorToSi 기반)",
+        "정상/높음/낮음 등 임상 해석 없음 (SaMD 비접촉)",
+        "참고 범위는 변환 결과와 분리 표시 — 해석 아님",
+        "PHI 0 — 항목 선택 + 숫자 한 개, 환자 식별자 없음",
+        "라벨 명사형(항목/변환/결과/기준 단위/참고 범위) — F250 위반 없음",
+        "도구 사용은 로그북/최근 사용에 PHI 없는 toolCode(unit_convert)로만 기록"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "연구자",
+        "R2",
+        "인턴",
+        "R3"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-233--consolidation-batch--2-shipped-idea-collider-features-rq01--uc01",
+      "_round_verified": 233
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",
