@@ -3,6 +3,7 @@ import {
   Activity,
   Bell,
   BookOpen,
+  BookText,
   Brain,
   ChevronRight,
   ClipboardCheck,
@@ -203,6 +204,15 @@ const FEATURE_SECTIONS: NavSection[] = [
         titleKo: '의무기록 작성 가이드',
         subtitleKo: 'SOAP·H&P 템플릿 + 약어',
         a11yLabel: '의무기록 작성 가이드 — SOAP·H&P 템플릿 + 약어',
+      },
+      {
+        route: '/abbreviations',
+        Icon: BookText,
+        iconColor: ICON_COLORS.accent,
+        iconBgClass: 'bg-accent-50',
+        titleKo: '의학 약어 사전',
+        subtitleKo: '차트 약어 빠른 검색 · s/p·NPO·BID·q6h · 오프라인 192개',
+        a11yLabel: '의학 약어 사전 — 차트 약어 빠른 검색, 오프라인 192개',
       },
       {
         route: '/(tabs)/cards/journal-club',

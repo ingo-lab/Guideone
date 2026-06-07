@@ -30,6 +30,7 @@
 - **R232** 임상 단위 변환기(idea-collider #6) — `src/features/unitConvert/converters.ts`(순수, 15 검사항목 mg/dL↔mmol/L 등 분자량 factor + vitals) + `app/calc/unit-convert.tsx` + calc 진입점. 양방향 즉시 환산, 해석/판정 없음(순수 수학=SaMD 안전), PHI 0. 연구자·전공의 국제논문 SI↔conventional 마찰 해소. **Rule B 페르소나 검증 미실시 + features.json 엔트리 필요.**
 - **검증 기준선**: tsc strict 0 · **jest 202 suites / 11,414 tests** 전부 통과. backend 순수모듈 42 tests(py3.9). 페르소나 라이브러리 실제 248명(doc 헤더 "141"은 stale).
 - **R233** 통합 라운드(완료) — RQ01(복습큐)·UC01(단위변환기) Rule B 페르소나 검증(각 5명) + features.json 엔트리(_persona_verified 등). 가드 해제. 후속 갭 기록: RQ01 콜드스타트·never-used 최신항목 미노출(비-이력 추천 시드 필요) / UC01 bulk·column 변환 + 단위라벨 복사. **가드 재무장: 다음 신기능 2개 후 다시 통합 라운드.**
+- **R234** 의학 약어 사전(idea-collider #7) — `src/data/medicalAbbreviations.ts`(192개 표준 약어, self-written·F250/PHI 스윕) + `src/features/abbrev/searchAbbrev.ts`(순수) + `app/abbreviations.tsx` + cards 진입점. 차트/노트 약어 즉시 오프라인 조회(인턴·실습생 under-served). 글로서리=SaMD 비접촉, PHI 0, 저작권 안전(표준 약어 factual). **검증 기준선 갱신: jest 204 suites / 11,630 tests.** **가드 카운트 1/2(신기능 #7) — 다음 신기능 1개 후 통합 라운드.** Rule B 페르소나 검증·features.json 엔트리 다음 통합 대상.
 - 의존성 점검 결론: mobile=R214 완료. backend=핀 최신·보안패치 상태(python-jose 3.5.0 post-CVE), 로컬 py3.12 부재로 블라인드 bump 보류(Cloud Run CI가 검증자).
 
 ### 2. 다음 라운드 즉시 시작 가능 (Next) — idea-collider /loop 백로그
