@@ -40,10 +40,20 @@ export interface ChecklistTemplate {
   id: string;
   /** 복제 시 새 체크리스트 제목으로 쓰일 한글 제목. */
   titleKo: string;
+  /** 영어 제목 (lang==='en' 표시용). KO 와 동일 의미·도메인. */
+  titleEn: string;
   /** 분류 라벨(목록 표시용, 한글). 행정/물류 도메인만. */
   category: string;
+  /** 영어 분류 라벨 (lang==='en' 표시용). */
+  categoryEn: string;
   /** 명사형 일반 단계 라벨 배열(4–8개). PHI 0, 액션 동사 0. */
   steps: readonly string[];
+  /**
+   * 영어 단계 라벨 배열. `steps` 와 1:1 평행(같은 길이·순서). 복제 시
+   * lang==='en' 이면 이쪽을 시드로 사용한다. 복제 후 사용자가 편집하므로
+   * 어디까지나 편집 가능한 예시다. PHI 0, 액션 동사 0.
+   */
+  stepsEn: readonly string[];
 }
 
 // ---------------------------------------------------------------------------
@@ -59,7 +69,9 @@ export const CHECKLIST_TEMPLATES: readonly ChecklistTemplate[] = [
   {
     id: 'tpl-night-handoff',
     titleKo: '당직 인수인계 항목',
+    titleEn: 'Night handoff items',
     category: '인수인계',
+    categoryEn: 'Handoff',
     steps: [
       '담당 병동·구역 범위',
       '주의 관찰 대상 목록',
@@ -68,11 +80,21 @@ export const CHECKLIST_TEMPLATES: readonly ChecklistTemplate[] = [
       '연락 가능한 담당자 연락망',
       '다음 근무 전달 사항 메모',
     ],
+    stepsEn: [
+      'Assigned wards and zones',
+      'Watch list of patients',
+      'Pending lab results list',
+      'Unfinished administrative tasks',
+      'Contact list for on-call staff',
+      'Notes to pass to the next shift',
+    ],
   },
   {
     id: 'tpl-discharge-admin',
     titleKo: '퇴원 행정 준비',
+    titleEn: 'Discharge paperwork prep',
     category: '퇴원 행정',
+    categoryEn: 'Discharge admin',
     steps: [
       '퇴원 서류 목록',
       '발급 필요 증명서 목록',
@@ -81,11 +103,21 @@ export const CHECKLIST_TEMPLATES: readonly ChecklistTemplate[] = [
       '귀가 안내문 전달 준비',
       '추후 연락처 안내',
     ],
+    stepsEn: [
+      'Discharge document list',
+      'Certificates to be issued',
+      'Outpatient appointment schedule',
+      'Insurance claim document check',
+      'Home care instruction sheet ready',
+      'Follow-up contact information',
+    ],
   },
   {
     id: 'tpl-conference-prep',
     titleKo: '의국 발표 준비',
+    titleEn: 'Conference presentation prep',
     category: '발표 준비',
+    categoryEn: 'Presentation prep',
     steps: [
       '발표 주제 확정',
       '슬라이드 초안 작성',
@@ -94,11 +126,21 @@ export const CHECKLIST_TEMPLATES: readonly ChecklistTemplate[] = [
       '예상 질문 정리',
       '발표 자료 사전 점검',
     ],
+    stepsEn: [
+      'Presentation topic finalized',
+      'Slide draft outline',
+      'Reference list organized',
+      'Time allocation plan',
+      'Anticipated questions list',
+      'Final review of materials',
+    ],
   },
   {
     id: 'tpl-procedure-logistics',
     titleKo: '술기 전 물품·서류 준비',
+    titleEn: 'Pre-procedure supplies and forms',
     category: '술기 준비',
+    categoryEn: 'Procedure prep',
     steps: [
       '동의서 준비',
       '필요 물품 목록 점검',
@@ -107,11 +149,21 @@ export const CHECKLIST_TEMPLATES: readonly ChecklistTemplate[] = [
       '담당 인력 배정 확인',
       '준비 완료 최종 점검',
     ],
+    stepsEn: [
+      'Consent form ready',
+      'Required supplies checklist',
+      'Sterile set readiness status',
+      'Record sheets and labels ready',
+      'Staff assignment confirmation',
+      'Final readiness check',
+    ],
   },
   {
     id: 'tpl-rounds-prep',
     titleKo: '회진 전 준비',
+    titleEn: 'Pre-rounds prep',
     category: '회진 준비',
+    categoryEn: 'Rounds prep',
     steps: [
       '담당 환자 목록 정리',
       '대기 중 검사 결과 목록',
@@ -119,17 +171,33 @@ export const CHECKLIST_TEMPLATES: readonly ChecklistTemplate[] = [
       '오늘 할 일 목록',
       '확인 필요 항목 표시',
     ],
+    stepsEn: [
+      'Patient list organized',
+      'Pending lab results list',
+      'Notes on overnight changes',
+      'Today’s task list',
+      'Items flagged for review',
+    ],
   },
   {
     id: 'tpl-admission-paperwork',
     titleKo: '입원 행정 준비',
+    titleEn: 'Admission paperwork prep',
     category: '입원 행정',
+    categoryEn: 'Admission admin',
     steps: [
       '입원 동의서 준비',
       '기본 정보 서식 목록',
       '병동 안내 자료 준비',
       '보호자 연락망 확인',
       '필요 서류 누락 점검',
+    ],
+    stepsEn: [
+      'Admission consent form ready',
+      'Basic information form list',
+      'Ward orientation materials ready',
+      'Guardian contact list check',
+      'Missing-document check',
     ],
   },
 ] as const;
@@ -144,9 +212,18 @@ export const CHECKLIST_TEMPLATES: readonly ChecklistTemplate[] = [
  * 불변: 입력 템플릿을 변경하지 않고 새 배열을 반환한다. store.addStep 에
  * 한 줄씩 넘기기 위한 trivial 변환(읽기 전용 → 가변 복사본).
  *
+ * lang==='en' 이면 `stepsEn` 을, 그 외에는 `steps`(KO) 를 시드로 사용한다.
+ * 복제 후 사용자가 직접 편집하므로 어느 쪽이든 편집 가능한 예시일 뿐이다.
+ * 영어 배열이 비어 있는(누락) 경우 KO 로 안전 폴백한다.
+ *
  * 실제 영속화는 호출부에서 PHI 가드가 적용된 store.create / store.addStep 을
  * 통해 이뤄진다(본 헬퍼는 가드를 우회하지 않는다).
  */
-export function cloneTemplateToSteps(template: ChecklistTemplate): string[] {
-  return template.steps.map((label) => label);
+export function cloneTemplateToSteps(
+  template: ChecklistTemplate,
+  lang: 'ko' | 'en' = 'ko',
+): string[] {
+  const source =
+    lang === 'en' && template.stepsEn.length > 0 ? template.stepsEn : template.steps;
+  return source.map((label) => label);
 }

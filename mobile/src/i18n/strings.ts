@@ -933,6 +933,161 @@ const STRINGS: Dict = {
   },
 
   // ---------------------------------------------------------------
+  // Custom checklist builder — "내 체크리스트" (builder.*) — UI chrome only.
+  // User-typed checklist titles and step text are USER DATA and are NOT
+  // translated. App-provided starter template content lives in
+  // checklistTemplates.ts ({ titleEn / categoryEn / stepsEn }). F250:
+  // noun-form controls only (Create / Add / Step / Run / Delete).
+  // ---------------------------------------------------------------
+  'builder.listTitle': { ko: '내 체크리스트', en: 'My Checklist' },
+  'builder.editTitle': { ko: '체크리스트 편집', en: 'Edit Checklist' },
+  'builder.eyebrow': { ko: '나만의 체크리스트', en: 'Your own checklist' },
+  'builder.heroTitle': { ko: '내 체크리스트', en: 'My Checklist' },
+  'builder.heroSubtitle': {
+    ko: '시술 준비·인수인계·병동 루틴을 직접 단계로 만들고 집중 리더로 한 단계씩 실행하세요.',
+    en: 'Build your own steps for procedure prep, handoffs, and ward routines, then run them one step at a time in the focus reader.',
+  },
+  'builder.newSection': { ko: '새 체크리스트', en: 'New checklist' },
+  'builder.titlePlaceholder': { ko: '제목 (예: 중심정맥관 준비)', en: 'Title (e.g. central line prep)' },
+  'builder.create': { ko: '만들기', en: 'Create' },
+  'builder.createA11y': { ko: '만들기', en: 'Create' },
+  'builder.newTitleA11y': { ko: '새 체크리스트 제목', en: 'New checklist title' },
+  'builder.phiHint': {
+    ko: '환자 식별정보 입력 금지 · 이름·주민번호·병록번호 X',
+    en: 'No patient identifiers · no names, ID numbers, or chart numbers',
+  },
+  'builder.phiReject': {
+    ko: '환자 정보로 보이는 텍스트는 저장되지 않습니다. 이름·주민번호는 입력하지 마세요.',
+    en: 'Text that looks like patient information is not stored. Do not enter names or ID numbers.',
+  },
+  'builder.emptyReject': { ko: '내용을 입력하세요.', en: 'Enter some content.' },
+  'builder.templateSection': { ko: '템플릿으로 시작', en: 'Start from a template' },
+  'builder.templateNote': {
+    ko: '예시 템플릿 · 직접 검토·수정하세요',
+    en: 'Example templates · review and edit them yourself',
+  },
+  'builder.templateRowA11y': {
+    ko: '{title} 예시, {category}, 단계 {count}개, 눌러서 복제',
+    en: '{title} example, {category}, {count} steps, tap to copy',
+  },
+  'builder.templateStepCount': { ko: '{category} · {count}개 단계', en: '{category} · {count} steps' },
+  'builder.cloneFail': {
+    ko: '템플릿을 복제하지 못했습니다. 잠시 후 다시 시도하세요.',
+    en: 'Could not copy the template. Please try again shortly.',
+  },
+  'builder.cloneDone': {
+    ko: '"{title}" 예시를 복제했습니다. 직접 검토·수정하세요.',
+    en: 'Copied the "{title}" example. Review and edit it yourself.',
+  },
+  'builder.capChecklists': {
+    ko: '체크리스트는 최대 {max}개까지 만들 수 있습니다.',
+    en: 'You can create up to {max} checklists.',
+  },
+  'builder.capSteps': {
+    ko: '단계는 최대 {max}개까지 추가할 수 있습니다.',
+    en: 'You can add up to {max} steps.',
+  },
+  'builder.deleteTitle': { ko: '체크리스트 삭제', en: 'Delete checklist' },
+  'builder.deleteBody': {
+    ko: '"{title}" 을(를) 삭제합니다. 되돌릴 수 없습니다.',
+    en: 'This deletes "{title}" and cannot be undone.',
+  },
+  'builder.deleteCancel': { ko: '취소', en: 'Cancel' },
+  'builder.deleteConfirm': { ko: '삭제', en: 'Delete' },
+  'builder.emptyStartTitle': { ko: '빈 페이지로 시작하기', en: 'Start from a blank page' },
+  'builder.emptyStartBody': {
+    ko: '위 예시 템플릿을 복제하거나, 직접 제목을 입력해 첫 체크리스트를 만들 수 있습니다. 단계는 자유롭게 추가·수정·순서이동이 가능하고, 집중 리더로 한 단계씩 크게 볼 수 있습니다.',
+    en: 'Copy an example template above, or enter your own title to make your first checklist. Steps can be freely added, edited, and reordered, and the focus reader shows them one at a time, large.',
+  },
+  'builder.listSection': { ko: '목록', en: 'List' },
+  'builder.listRowA11y': { ko: '{title}, 단계 {count}개', en: '{title}, {count} steps' },
+  'builder.stepCountLabel': { ko: '{count}개 단계', en: '{count} steps' },
+  'builder.deleteRowA11y': { ko: '{title} 삭제', en: 'Delete {title}' },
+  'builder.notFound': { ko: '체크리스트를 찾을 수 없습니다', en: 'Checklist not found' },
+  'builder.toList': { ko: '목록', en: 'List' },
+  'builder.toListA11y': { ko: '목록으로', en: 'Back to list' },
+  'builder.sectionTitle': { ko: '제목', en: 'Title' },
+  'builder.titleFieldPlaceholder': { ko: '체크리스트 제목', en: 'Checklist title' },
+  'builder.titleFieldA11y': { ko: '체크리스트 제목', en: 'Checklist title' },
+  'builder.sectionSteps': { ko: '단계', en: 'Steps' },
+  'builder.stepsEmpty': {
+    ko: '아직 단계가 없습니다. 아래에서 첫 단계를 추가하세요.',
+    en: 'No steps yet. Add your first step below.',
+  },
+  'builder.stepUpA11y': { ko: '{index}번째 단계 위로', en: 'Move step {index} up' },
+  'builder.stepDownA11y': { ko: '{index}번째 단계 아래로', en: 'Move step {index} down' },
+  'builder.stepEditA11y': { ko: '{index}번째 단계 수정', en: 'Edit step {index}' },
+  'builder.stepDeleteA11y': { ko: '{index}번째 단계 삭제', en: 'Delete step {index}' },
+  'builder.stepLabelEditA11y': { ko: '{label}, 눌러서 수정', en: '{label}, tap to edit' },
+  'builder.stepEditFieldA11y': { ko: '단계 내용 수정', en: 'Edit step content' },
+  'builder.stepPlaceholder': { ko: '단계 내용 (예: 동의서 확인)', en: 'Step content (e.g. consent check)' },
+  'builder.stepFieldA11y': { ko: '새 단계 내용', en: 'New step content' },
+  'builder.addStep': { ko: '추가', en: 'Add' },
+  'builder.addStepA11y': { ko: '단계 추가', en: 'Add step' },
+  'builder.runReader': { ko: '집중 리더로 실행', en: 'Run in focus reader' },
+  'builder.runReaderHint': {
+    ko: '만든 체크리스트를 한 단계씩 크게 봅니다',
+    en: 'Shows your checklist one step at a time, large',
+  },
+  'builder.runReaderNote': {
+    ko: '참고용 단계 표시 · 자동 진행 없음 · 모든 내용은 직접 입력한 항목입니다',
+    en: 'Reference step display · no auto-advance · all content is what you entered yourself',
+  },
+  'builder.noStepsToast': { ko: '단계를 먼저 추가하세요.', en: 'Add a step first.' },
+
+  // ---------------------------------------------------------------
+  // Rounds chart scan — "차트 스캔으로 추가" (scan.*) — UI chrome only.
+  // The alias, diagnosis, and room values a user types/edits are USER DATA
+  // and are NOT translated. F250: noun-form labels only ("Scan result",
+  // "Alias", "Diagnosis"), no action verbs.
+  // ---------------------------------------------------------------
+  'scan.headerTitle': { ko: '차트 스캔으로 추가', en: 'Add via chart scan' },
+  'scan.cancel': { ko: '취소', en: 'Cancel' },
+  'scan.cancelA11y': { ko: '취소', en: 'Cancel' },
+  'scan.gateTitle': { ko: '차트 스캔 (베타)', en: 'Chart Scan (beta)' },
+  'scan.gateBody': {
+    ko: '설정에서 활성화 후 다시 시도해 주세요. 환자는 직접 입력으로도 추가할 수 있어요.',
+    en: 'Enable it in Settings and try again. Patients can also be added by manual entry.',
+  },
+  'scan.back': { ko: '뒤로', en: 'Back' },
+  'scan.backA11y': { ko: '뒤로', en: 'Back' },
+  'scan.privacyReminder': {
+    ko: '사진은 디바이스에서 익명 처리 후 즉시 폐기돼요. 이름·번호는 저장되지 않아요.',
+    en: 'Photos are anonymized on-device and discarded immediately. Names and numbers are not stored.',
+  },
+  'scan.pickError': { ko: '이미지 선택 오류', en: 'Image selection error' },
+  'scan.extractError': { ko: '분석 중 오류가 발생했어요.', en: 'An error occurred during analysis.' },
+  'scan.viewfinderHint': { ko: '차트 이미지 선택 (Phase 0)', en: 'Pick a chart image (Phase 0)' },
+  'scan.pickImage': { ko: '차트 이미지 선택', en: 'Pick a chart image' },
+  'scan.pickImageA11y': { ko: '차트 이미지 선택', en: 'Pick a chart image' },
+  'scan.picking': { ko: '불러오는 중…', en: 'Loading…' },
+  'scan.extracting': { ko: '익명 처리 중…', en: 'Anonymizing…' },
+  'scan.extractingNote': { ko: '이미지는 처리 즉시 폐기돼요', en: 'The image is discarded right after processing' },
+  'scan.reviewEyebrow': { ko: '스캔 결과 (수정 가능)', en: 'Scan result (editable)' },
+  'scan.reviewNote': {
+    ko: '자동 생성된 별칭은 이름이 아닌 진단 태그 기반이에요. 필요하면 직접 수정한 뒤 목록에 추가하세요.',
+    en: 'The auto-generated alias is based on diagnosis tags, not a name. Edit it if needed, then add it to the list.',
+  },
+  'scan.aliasLabel': { ko: '별칭 (이름 입력 금지)', en: 'Alias (no name)' },
+  'scan.aliasPlaceholder': { ko: '예: 침대7 #폐렴', en: 'e.g. Bed 7 #pneumonia' },
+  'scan.aliasA11y': {
+    ko: '환자 별칭 — 침대번호와 진단 태그만 입력하세요',
+    en: 'Patient alias — enter bed number and diagnosis tags only',
+  },
+  'scan.diagnosisLabel': { ko: '진단명', en: 'Diagnosis' },
+  'scan.diagnosisPlaceholder': { ko: '예: 폐렴, 심부전', en: 'e.g. pneumonia, heart failure' },
+  'scan.diagnosisA11y': { ko: '진단명 입력', en: 'Enter diagnosis' },
+  'scan.diagnosisUnset': { ko: '진단 미설정', en: 'No diagnosis' },
+  'scan.roomLabel': { ko: '호실 (선택, 비우면 자동)', en: 'Room (optional, auto if blank)' },
+  'scan.roomPlaceholder': { ko: '예: 712', en: 'e.g. 712' },
+  'scan.roomA11y': { ko: '환자 호실 (선택)', en: 'Patient room (optional)' },
+  'scan.roomUnit': { ko: '호', en: 'Room' },
+  'scan.confirm': { ko: '목록에 추가', en: 'Add to list' },
+  'scan.confirmA11y': { ko: '스캔 결과를 목록에 추가', en: 'Add the scan result to the list' },
+  'scan.retry': { ko: '다시 선택', en: 'Pick again' },
+  'scan.retryA11y': { ko: '다시 선택', en: 'Pick again' },
+
+  // ---------------------------------------------------------------
   // Disclaimer
   // ---------------------------------------------------------------
   'disclaimer.short': {

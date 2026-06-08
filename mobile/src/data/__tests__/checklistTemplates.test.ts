@@ -33,6 +33,28 @@ function assertNoF250(text: string, context: string): void {
   });
 }
 
+// EN side mirror of __tests__/compliance/i18n-coverage.test.ts banned verbs.
+// The new EN template fields (titleEn / categoryEn / stepsEn) must stay
+// noun-form scaffolds — no clinician action verbs.
+const F250_BANNED_EN = [
+  'prescribe',
+  'administer',
+  'we recommend',
+  'we suggest',
+  'please take',
+  'you should',
+  'diagnose',
+] as const;
+
+function assertNoF250En(text: string, context: string): void {
+  const lowered = text.toLowerCase();
+  F250_BANNED_EN.forEach((word) => {
+    if (lowered.includes(word)) {
+      throw new Error(`F250(EN) 위반 in ${context}: 금지 단어 "${word}" 포함\n  값: "${text}"`);
+    }
+  });
+}
+
 // ---------------------------------------------------------------------------
 // PHI sweep — store 의 looksLikePhi(caseNotes.ts:141) 와 동일 패턴.
 // 템플릿이 실제 store.create / store.addStep 가드를 통과해야 복제가 성립하므로
@@ -73,9 +95,14 @@ describe('CHECKLIST_TEMPLATES — 스키마', () => {
       expect(tpl.id.length).toBeGreaterThan(0);
       expect(typeof tpl.titleKo).toBe('string');
       expect(tpl.titleKo.trim().length).toBeGreaterThan(0);
+      expect(typeof tpl.titleEn).toBe('string');
+      expect(tpl.titleEn.trim().length).toBeGreaterThan(0);
       expect(typeof tpl.category).toBe('string');
       expect(tpl.category.trim().length).toBeGreaterThan(0);
+      expect(typeof tpl.categoryEn).toBe('string');
+      expect(tpl.categoryEn.trim().length).toBeGreaterThan(0);
       expect(Array.isArray(tpl.steps)).toBe(true);
+      expect(Array.isArray(tpl.stepsEn)).toBe(true);
     },
   );
 
@@ -85,7 +112,13 @@ describe('CHECKLIST_TEMPLATES — 스키마', () => {
     });
   });
 
-  it('각 단계 라벨은 공백이 아닌 문자열이다', () => {
+  it('stepsEn 은 steps 와 1:1 평행이다 (같은 길이)', () => {
+    CHECKLIST_TEMPLATES.forEach((tpl) => {
+      expect(tpl.stepsEn.length).toBe(tpl.steps.length);
+    });
+  });
+
+  it('각 KO 단계 라벨은 공백이 아닌 문자열이다', () => {
     CHECKLIST_TEMPLATES.forEach((tpl) => {
       tpl.steps.forEach((step) => {
         expect(typeof step).toBe('string');
@@ -94,10 +127,26 @@ describe('CHECKLIST_TEMPLATES — 스키마', () => {
     });
   });
 
-  it('템플릿 내 단계는 중복되지 않는다', () => {
+  it('각 EN 단계 라벨은 공백이 아닌 문자열이다', () => {
+    CHECKLIST_TEMPLATES.forEach((tpl) => {
+      tpl.stepsEn.forEach((step) => {
+        expect(typeof step).toBe('string');
+        expect(step.trim().length).toBeGreaterThan(0);
+      });
+    });
+  });
+
+  it('템플릿 내 KO 단계는 중복되지 않는다', () => {
     CHECKLIST_TEMPLATES.forEach((tpl) => {
       const unique = new Set(tpl.steps);
       expect(unique.size).toBe(tpl.steps.length);
+    });
+  });
+
+  it('템플릿 내 EN 단계는 중복되지 않는다', () => {
+    CHECKLIST_TEMPLATES.forEach((tpl) => {
+      const unique = new Set(tpl.stepsEn);
+      expect(unique.size).toBe(tpl.stepsEn.length);
     });
   });
 });
@@ -118,12 +167,22 @@ describe('CHECKLIST_TEMPLATES — id 유일성', () => {
 // ---------------------------------------------------------------------------
 
 describe('CHECKLIST_TEMPLATES — F250 액션 동사 부재', () => {
-  it('제목·분류·단계 어디에도 금지 동사가 없다', () => {
+  it('KO 제목·분류·단계 어디에도 금지 동사가 없다', () => {
     CHECKLIST_TEMPLATES.forEach((tpl) => {
       assertNoF250(tpl.titleKo, `${tpl.id}.titleKo`);
       assertNoF250(tpl.category, `${tpl.id}.category`);
       tpl.steps.forEach((step, i) => {
         assertNoF250(step, `${tpl.id}.steps[${i}]`);
+      });
+    });
+  });
+
+  it('EN 제목·분류·단계 어디에도 금지 동사가 없다', () => {
+    CHECKLIST_TEMPLATES.forEach((tpl) => {
+      assertNoF250En(tpl.titleEn, `${tpl.id}.titleEn`);
+      assertNoF250En(tpl.categoryEn, `${tpl.id}.categoryEn`);
+      tpl.stepsEn.forEach((step, i) => {
+        assertNoF250En(step, `${tpl.id}.stepsEn[${i}]`);
       });
     });
   });
@@ -134,10 +193,19 @@ describe('CHECKLIST_TEMPLATES — F250 액션 동사 부재', () => {
 // ---------------------------------------------------------------------------
 
 describe('CHECKLIST_TEMPLATES — PHI 패턴 부재', () => {
-  it('제목·단계가 looksLikePhi 를 트리거하지 않는다 (저장 가드 통과)', () => {
+  it('KO 제목·단계가 looksLikePhi 를 트리거하지 않는다 (저장 가드 통과)', () => {
     CHECKLIST_TEMPLATES.forEach((tpl) => {
       expect(looksLikePhi(tpl.titleKo)).toBe(false);
       tpl.steps.forEach((step) => {
+        expect(looksLikePhi(step)).toBe(false);
+      });
+    });
+  });
+
+  it('EN 제목·단계가 looksLikePhi 를 트리거하지 않는다 (저장 가드 통과)', () => {
+    CHECKLIST_TEMPLATES.forEach((tpl) => {
+      expect(looksLikePhi(tpl.titleEn)).toBe(false);
+      tpl.stepsEn.forEach((step) => {
         expect(looksLikePhi(step)).toBe(false);
       });
     });
@@ -149,9 +217,21 @@ describe('CHECKLIST_TEMPLATES — PHI 패턴 부재', () => {
 // ---------------------------------------------------------------------------
 
 describe('cloneTemplateToSteps', () => {
-  it('템플릿 step 과 내용이 동일한 배열을 반환한다', () => {
+  it('lang 미지정(기본 ko)이면 KO step 과 동일한 배열을 반환한다', () => {
     CHECKLIST_TEMPLATES.forEach((tpl) => {
       expect(cloneTemplateToSteps(tpl)).toEqual([...tpl.steps]);
+    });
+  });
+
+  it("lang==='ko' 이면 KO step 과 동일한 배열을 반환한다", () => {
+    CHECKLIST_TEMPLATES.forEach((tpl) => {
+      expect(cloneTemplateToSteps(tpl, 'ko')).toEqual([...tpl.steps]);
+    });
+  });
+
+  it("lang==='en' 이면 EN step 과 동일한 배열을 반환한다", () => {
+    CHECKLIST_TEMPLATES.forEach((tpl) => {
+      expect(cloneTemplateToSteps(tpl, 'en')).toEqual([...tpl.stepsEn]);
     });
   });
 
@@ -159,6 +239,8 @@ describe('cloneTemplateToSteps', () => {
     const tpl = CHECKLIST_TEMPLATES[0];
     const cloned = cloneTemplateToSteps(tpl);
     expect(cloned).not.toBe(tpl.steps as unknown as string[]);
+    const clonedEn = cloneTemplateToSteps(tpl, 'en');
+    expect(clonedEn).not.toBe(tpl.stepsEn as unknown as string[]);
   });
 
   it('반환 배열 변경이 원본 템플릿에 영향을 주지 않는다 (불변)', () => {
@@ -169,13 +251,30 @@ describe('cloneTemplateToSteps', () => {
     expect(tpl.steps.length).toBe(before);
   });
 
+  it('stepsEn 이 비면 KO 로 안전 폴백한다', () => {
+    const synthetic: ChecklistTemplate = {
+      id: 'tpl-synthetic-empty-en',
+      titleKo: '합성 템플릿',
+      titleEn: 'Synthetic template',
+      category: '테스트',
+      categoryEn: 'Test',
+      steps: ['항목 하나', '항목 둘'],
+      stepsEn: [],
+    };
+    expect(cloneTemplateToSteps(synthetic, 'en')).toEqual(['항목 하나', '항목 둘']);
+  });
+
   it('합성 템플릿에서도 길이를 보존한다', () => {
     const synthetic: ChecklistTemplate = {
       id: 'tpl-synthetic',
       titleKo: '합성 템플릿',
+      titleEn: 'Synthetic template',
       category: '테스트',
+      categoryEn: 'Test',
       steps: ['항목 하나', '항목 둘'],
+      stepsEn: ['Item one', 'Item two'],
     };
     expect(cloneTemplateToSteps(synthetic)).toEqual(['항목 하나', '항목 둘']);
+    expect(cloneTemplateToSteps(synthetic, 'en')).toEqual(['Item one', 'Item two']);
   });
 });
