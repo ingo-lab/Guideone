@@ -1634,6 +1634,148 @@ const STRINGS: Dict = {
   'phrasechips.header': { ko: '빠른 입력', en: 'Quick insert' },
   'phrasechips.a11yList': { ko: '빠른 입력 문구 목록', en: 'Quick insert phrase list' },
   'phrasechips.a11yInsert': { ko: '"{phrase}" 입력', en: 'Insert “{phrase}”' },
+
+  // ---------------------------------------------------------------
+  // TutorialOverlay — onboarding coach-mark copy (chrome).
+  // All step titles/bodies are in-app onboarding copy → localized.
+  // 6 steps mirror TUTORIAL_STEPS in src/stores/tutorial.ts.
+  // F250: noun-form, no clinical action language.
+  // ---------------------------------------------------------------
+  'tutorial.step1.title': { ko: '통합 검색', en: 'Unified search' },
+  'tutorial.step1.body': {
+    ko: '여기서 가이드라인, 점수, 약물, 학습 내용을 한 번에 검색할 수 있어요.',
+    en: 'Search guidelines, scores, drugs, and study material all in one place.',
+  },
+  'tutorial.step2.title': { ko: '회진 모드', en: 'Rounds mode' },
+  'tutorial.step2.body': {
+    ko: '환자별 카드, 점수 계산기, 메모를 한 곳에 정리할 수 있어요.',
+    en: 'Keep per-patient cards, score calculators, and notes together in one place.',
+  },
+  'tutorial.step3.title': { ko: '가이드라인 탭', en: 'Guidelines tab' },
+  'tutorial.step3.body': {
+    ko: '24개 분과 + 5가지 type 필터로 필요한 가이드라인을 빠르게 찾아요.',
+    en: 'Find the right guideline fast with 24 specialties and 5 type filters.',
+  },
+  'tutorial.step4.title': { ko: '메모 · 팔로업', en: 'Notes · follow-up' },
+  'tutorial.step4.body': {
+    ko: '이름 없이 익명으로만 기록해요. 모든 메모는 30일 후 자동 삭제됩니다.',
+    en: 'Notes stay anonymous — no names. Every note is auto-deleted after 30 days.',
+  },
+  'tutorial.step5.title': { ko: '내 정보', en: 'My info' },
+  'tutorial.step5.body': {
+    ko: '분과·병원을 설정하면 내 역할에 맞는 가이드라인이 먼저 나와요.',
+    en: 'Set your specialty and hospital so role-matched guidelines surface first.',
+  },
+  'tutorial.step6.title': { ko: '의국 프로토콜', en: 'Department protocols' },
+  'tutorial.step6.body': {
+    ko: '대학병원 인증 후 의국 자체 프로토콜을 업로드할 수 있어요. 같은 병원 구성원만 열람 — RLS 로 다른 병원과 완전 격리됩니다.',
+    en: 'After hospital verification, your department can upload its own protocols. Only same-hospital members can view them — RLS fully isolates each hospital.',
+  },
+  'tutorial.skip': { ko: '건너뛰기', en: 'Skip' },
+  'tutorial.done': { ko: '완료', en: 'Done' },
+  'tutorial.next': { ko: '다음 ({step}/{total})', en: 'Next ({step}/{total})' },
+  'tutorial.a11yAnnounce': {
+    ko: '튜토리얼 {step}단계 / {total}단계: {title}',
+    en: 'Tutorial step {step} of {total}: {title}',
+  },
+  'tutorial.a11yBubble': {
+    ko: '튜토리얼 {step}단계 / {total}단계: {title}',
+    en: 'Tutorial step {step} of {total}: {title}',
+  },
+  'tutorial.a11yBackdrop': { ko: '튜토리얼 오버레이 배경', en: 'Tutorial overlay backdrop' },
+  'tutorial.a11ySkip': { ko: '튜토리얼 건너뛰기', en: 'Skip tutorial' },
+  'tutorial.a11yNext': { ko: '다음 — {step}단계로', en: 'Next — go to step {step}' },
+  'tutorial.a11yDone': { ko: '튜토리얼 완료', en: 'Finish tutorial' },
+
+  // ---------------------------------------------------------------
+  // AiSummaryCard — Pattern E renderer chrome.
+  // The AI-generated summary TEXT (summaryKo, recs, drugs, decision
+  // steps, citation headings) is runtime DATA from the model and is
+  // NOT translated. Only the card chrome below is localized.
+  // F250: noun-form, no clinical action language.
+  // ---------------------------------------------------------------
+  'aisummary.loading': { ko: 'Claude 가 요약 중… (~5초)', en: 'Claude is summarizing… (~5s)' },
+  'aisummary.header': { ko: 'AI 요약 (베타)', en: 'AI summary (beta)' },
+  'aisummary.regenerate': { ko: '재생성', en: 'Regenerate' },
+  'aisummary.a11yRegenerate': { ko: '요약 재생성', en: 'Regenerate summary' },
+  'aisummary.clear': { ko: '지움', en: 'Clear' },
+  'aisummary.a11yClear': { ko: '요약 지움', en: 'Clear summary' },
+  'aisummary.classUnknown': { ko: '미분류', en: 'Unclassified' },
+  'aisummary.keyRecs': { ko: '핵심 권고 ({count})', en: 'Key recommendations ({count})' },
+  'aisummary.keyDrugs': { ko: '핵심 약물 ({count})', en: 'Key drugs ({count})' },
+  'aisummary.decisionSteps': { ko: '의사결정 단계', en: 'Decision steps' },
+  'aisummary.citations': { ko: '인용 섹션', en: 'Cited sections' },
+  'aisummary.sectionFallback': { ko: '섹션 {num}', en: 'Section {num}' },
+  'aisummary.a11yCitation': {
+    ko: '섹션 {num} {heading} 로 이동',
+    en: 'Go to section {num} {heading}',
+  },
+  'aisummary.cost': { ko: '이번 요약: ₩{cost} · {model}', en: 'This summary: ₩{cost} · {model}' },
+  'aisummary.disclaimer': {
+    ko: 'AI 생성 · 오류 가능 · 반드시 원문 확인 · 교육 목적만',
+    en: 'AI-generated · may contain errors · always check the source · educational use only',
+  },
+  'aisummary.errorTitle': { ko: '요약 생성 실패', en: 'Summary generation failed' },
+  'aisummary.errorUnknown': {
+    ko: '알 수 없는 오류로 요약 생성에 실패했습니다.',
+    en: 'Summary generation failed due to an unknown error.',
+  },
+  'aisummary.errorNoKey': {
+    ko: 'Anthropic API 키가 설정되지 않았습니다. /profile 에서 키를 등록해 주세요.',
+    en: 'No Anthropic API key configured. Add a key under /profile.',
+  },
+  'aisummary.retry': { ko: '다시 시도', en: 'Try again' },
+  'aisummary.idleTitle': { ko: 'AI 요약 생성', en: 'Generate AI summary' },
+  'aisummary.idleBody': {
+    ko: '본문에서 핵심 권고 5-7개와 약물·의사결정 단계를 Claude 로 추출합니다.',
+    en: 'Claude extracts 5–7 key recommendations plus drugs and decision steps from the body.',
+  },
+  'aisummary.idleCta': { ko: 'AI 요약 생성', en: 'Generate AI summary' },
+  'aisummary.a11yIdleCta': { ko: 'AI 요약 생성', en: 'Generate AI summary' },
+  'aisummary.idleCost': {
+    ko: 'Anthropic API 키 필요 · 약 ₩2-15 / 1회 (본문 길이에 비례 · 사용자 키로 직접 과금)',
+    en: 'Anthropic API key required · about ₩2–15 per run (scales with body length · billed to your key)',
+  },
+
+  // ---------------------------------------------------------------
+  // PdfSectionNav — PDF table-of-contents nav chrome.
+  // Section headings (s.heading) come from the PDF/guideline DATA and
+  // are NOT translated. Only nav chrome (TOC labels, page labels,
+  // badges, a11y) is localized. F250: noun-form only.
+  // ---------------------------------------------------------------
+  'pdfnav.toc': { ko: '목차', en: 'Contents' },
+  'pdfnav.tocCollapse': { ko: '‹ 목차', en: '‹ Contents' },
+  'pdfnav.tocExpand': { ko: '목차 ›', en: 'Contents ›' },
+  'pdfnav.a11yCollapse': { ko: '목차 접기', en: 'Collapse contents' },
+  'pdfnav.a11yExpand': { ko: '목차 펼치기', en: 'Expand contents' },
+  'pdfnav.titleCollapse': { ko: '목차 접기 (Esc)', en: 'Collapse contents (Esc)' },
+  'pdfnav.titleExpand': { ko: '목차 펼치기', en: 'Expand contents' },
+  'pdfnav.a11ySidebar': { ko: 'PDF 목차', en: 'PDF contents' },
+  'pdfnav.headerCount': { ko: '목차 · {count}섹션', en: 'Contents · {count} sections' },
+  'pdfnav.a11yClose': { ko: '목차 닫기', en: 'Close contents' },
+  'pdfnav.titleClose': { ko: '닫기 (Esc)', en: 'Close (Esc)' },
+  'pdfnav.a11yJump': { ko: '{heading} ({page}페이지)로 이동', en: 'Go to {heading} (page {page})' },
+  'pdfnav.badgeEstimated': { ko: '추정', en: 'Estimated' },
+  'pdfnav.titleEstimated': {
+    ko: '추정 위치 — 휴리스틱 매칭 신뢰도 낮음',
+    en: 'Estimated position — low heuristic match confidence',
+  },
+  'pdfnav.badgeVerified': { ko: '검수됨', en: 'Verified' },
+  'pdfnav.titleVerified': {
+    ko: '검수됨 — 큐레이터가 수동으로 확인한 위치',
+    en: 'Verified — position manually confirmed by a curator',
+  },
+  'pdfnav.sectionCount': { ko: '{count}개 섹션', en: '{count} sections' },
+  'pdfnav.a11yToggle': { ko: '섹션 목차 펼치기/접기', en: 'Expand or collapse section contents' },
+  'pdfnav.a11yJumpNative': { ko: '{heading} {page}페이지로 이동', en: 'Go to {heading} page {page}' },
+  'pdfnav.a11yJumpEstimated': {
+    ko: '{heading} {page}페이지로 이동 (추정)',
+    en: 'Go to {heading} page {page} (estimated)',
+  },
+  'pdfnav.a11yJumpVerified': {
+    ko: '{heading} {page}페이지로 이동 (검수됨)',
+    en: 'Go to {heading} page {page} (verified)',
+  },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {

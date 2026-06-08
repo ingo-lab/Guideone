@@ -35,8 +35,10 @@ import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 
 import { generateSummary, AiSummaryError } from '@/features/ai-summary/generate';
 import type { RecClass } from '@/features/ai-summary/types';
+import { t } from '@/i18n/strings';
 import { getAnthropicKey } from '@/lib/anthropicKey';
 import { useAiSummaryStore } from '@/stores/aiSummary';
+import { useSettingsStore } from '@/stores/settings';
 import type { GuidelineBodyDoc } from '@/lib/guidelineBody';
 
 interface Props {
@@ -46,15 +48,19 @@ interface Props {
   onCitationPress?: (sectionIdx: number) => void;
 }
 
+// Class label DATA: "Class I/IIa/IIb/III" are clinical recommendation-class
+// labels (kept verbatim, not localized). Only the 'unknown' fallback label is
+// chrome → resolved from STRINGS ('aisummary.classUnknown') at render time.
 const CLASS_STYLE: Record<RecClass, { bg: string; text: string; label: string }> = {
   I: { bg: 'bg-green-50 border-green-200', text: 'text-green-700', label: 'Class I' },
   IIa: { bg: 'bg-lime-50 border-lime-200', text: 'text-lime-700', label: 'Class IIa' },
   IIb: { bg: 'bg-amber-50 border-amber-200', text: 'text-amber-700', label: 'Class IIb' },
   III: { bg: 'bg-rose-50 border-rose-200', text: 'text-rose-700', label: 'Class III' },
-  unknown: { bg: 'bg-bg-secondary border-bg-tertiary', text: 'text-fg-secondary', label: '미분류' },
+  unknown: { bg: 'bg-bg-secondary border-bg-tertiary', text: 'text-fg-secondary', label: '' },
 };
 
 export function AiSummaryCard({ guidelineId, body, onCitationPress }: Props) {
+  const lang = useSettingsStore((s) => s.lang);
   const cached = useAiSummaryStore((s) => s.byGuidelineId[guidelineId]);
   const setSummary = useAiSummaryStore((s) => s.setSummary);
   const removeSummary = useAiSummaryStore((s) => s.removeSummary);
@@ -68,9 +74,7 @@ export function AiSummaryCard({ guidelineId, body, onCitationPress }: Props) {
     try {
       const apiKey = await getAnthropicKey();
       if (!apiKey) {
-        throw new AiSummaryError(
-          'Anthropic API 키가 설정되지 않았습니다. /profile 에서 키를 등록해 주세요.',
-        );
+        throw new AiSummaryError(t(lang, 'aisummary.errorNoKey'));
       }
       // Inject guidelineId so generate.ts can include it in the result.
       const summary = await generateSummary(
@@ -79,15 +83,17 @@ export function AiSummaryCard({ guidelineId, body, onCitationPress }: Props) {
       );
       setSummary(guidelineId, summary);
     } catch (e) {
+      // e.userMessage is a runtime error payload from generate.ts (DATA, kept
+      // as-is); only the generic fallback is card chrome → localized.
       const msg =
         e instanceof AiSummaryError
           ? e.userMessage
-          : '알 수 없는 오류로 요약 생성에 실패했습니다.';
+          : t(lang, 'aisummary.errorUnknown');
       setError(msg);
     } finally {
       setLoading(false);
     }
-  }, [body, guidelineId, setSummary]);
+  }, [body, guidelineId, setSummary, lang]);
 
   const onClear = useCallback(() => {
     removeSummary(guidelineId);
@@ -102,7 +108,7 @@ export function AiSummaryCard({ guidelineId, body, onCitationPress }: Props) {
       <View className="bg-white border border-bg-tertiary rounded-2xl p-4 mb-4 flex-row items-center">
         <ActivityIndicator color="#10B981" />
         <Text className="text-fg-secondary text-xs ml-3 leading-5 flex-1">
-          Claude 가 요약 중… (~5초)
+          {t(lang, 'aisummary.loading')}
         </Text>
       </View>
     );
@@ -121,25 +127,29 @@ export function AiSummaryCard({ guidelineId, body, onCitationPress }: Props) {
         <View className="bg-accent-50 px-4 py-3 flex-row items-center border-b border-accent-100">
           <Sparkles size={14} color="#0B7285" strokeWidth={2.4} />
           <Text className="text-accent-700 text-2xs font-extrabold tracking-widest uppercase ml-1.5 flex-1">
-            AI 요약 (베타)
+            {t(lang, 'aisummary.header')}
           </Text>
           <Pressable
             onPress={onGenerate}
             accessibilityRole="button"
-            accessibilityLabel="요약 재생성"
+            accessibilityLabel={t(lang, 'aisummary.a11yRegenerate')}
             className="px-2 py-1 mr-1 rounded-full bg-white border border-accent-100 active:opacity-70 flex-row items-center"
           >
             <RefreshCw size={11} color="#0B7285" strokeWidth={2.2} />
-            <Text className="text-accent-700 text-2xs font-bold ml-1">재생성</Text>
+            <Text className="text-accent-700 text-2xs font-bold ml-1">
+              {t(lang, 'aisummary.regenerate')}
+            </Text>
           </Pressable>
           <Pressable
             onPress={onClear}
             accessibilityRole="button"
-            accessibilityLabel="요약 지움"
+            accessibilityLabel={t(lang, 'aisummary.a11yClear')}
             className="px-2 py-1 rounded-full bg-white border border-bg-tertiary active:opacity-70 flex-row items-center"
           >
             <Trash2 size={11} color="#8B95A1" strokeWidth={2.2} />
-            <Text className="text-fg-tertiary text-2xs font-bold ml-1">지움</Text>
+            <Text className="text-fg-tertiary text-2xs font-bold ml-1">
+              {t(lang, 'aisummary.clear')}
+            </Text>
           </Pressable>
         </View>
 
@@ -155,11 +165,18 @@ export function AiSummaryCard({ guidelineId, body, onCitationPress }: Props) {
               <View className="flex-row items-center mb-1.5">
                 <Check size={12} color="#16A34A" strokeWidth={2.6} />
                 <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1">
-                  핵심 권고 ({cached.keyRecs.length})
+                  {t(lang, 'aisummary.keyRecs').replace(
+                    '{count}',
+                    String(cached.keyRecs.length),
+                  )}
                 </Text>
               </View>
               {cached.keyRecs.map((rec, i) => {
                 const style = CLASS_STYLE[rec.class];
+                const classLabel =
+                  rec.class === 'unknown'
+                    ? t(lang, 'aisummary.classUnknown')
+                    : style.label;
                 return (
                   <View
                     key={`rec-${i}`}
@@ -167,7 +184,7 @@ export function AiSummaryCard({ guidelineId, body, onCitationPress }: Props) {
                   >
                     <View className="flex-row items-center mb-0.5">
                       <Text className={`text-2xs font-extrabold ${style.text}`}>
-                        {style.label}
+                        {classLabel}
                       </Text>
                     </View>
                     <Text className="text-fg-primary text-xs leading-5">· {rec.text}</Text>
@@ -183,7 +200,10 @@ export function AiSummaryCard({ guidelineId, body, onCitationPress }: Props) {
               <View className="flex-row items-center mb-1.5">
                 <Pill size={12} color="#0B7285" strokeWidth={2.6} />
                 <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1">
-                  핵심 약물 ({cached.keyDrugs.length})
+                  {t(lang, 'aisummary.keyDrugs').replace(
+                    '{count}',
+                    String(cached.keyDrugs.length),
+                  )}
                 </Text>
               </View>
               <View className="flex-row flex-wrap">
@@ -211,7 +231,7 @@ export function AiSummaryCard({ guidelineId, body, onCitationPress }: Props) {
               <View className="flex-row items-center mb-1.5">
                 <Brain size={12} color="#7C3AED" strokeWidth={2.6} />
                 <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1">
-                  의사결정 단계
+                  {t(lang, 'aisummary.decisionSteps')}
                 </Text>
               </View>
               {cached.decisionFlow.map((s, i) => (
@@ -238,19 +258,25 @@ export function AiSummaryCard({ guidelineId, body, onCitationPress }: Props) {
           {cached.citations.length > 0 ? (
             <View className="mb-2">
               <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-1.5">
-                인용 섹션
+                {t(lang, 'aisummary.citations')}
               </Text>
               <View className="flex-row flex-wrap">
                 {cached.citations.map((c, i) => {
+                  // Heading is DATA when present; only the numbered fallback is chrome.
                   const sectionHeading =
                     body.sections?.[c.sectionIdx]?.heading ??
-                    `섹션 ${c.sectionIdx + 1}`;
+                    t(lang, 'aisummary.sectionFallback').replace(
+                      '{num}',
+                      String(c.sectionIdx + 1),
+                    );
                   return (
                     <Pressable
                       key={`cite-${i}`}
                       onPress={() => onCitationPress?.(c.sectionIdx)}
                       accessibilityRole="link"
-                      accessibilityLabel={`섹션 ${c.sectionIdx + 1} ${sectionHeading} 로 이동`}
+                      accessibilityLabel={t(lang, 'aisummary.a11yCitation')
+                        .replace('{num}', String(c.sectionIdx + 1))
+                        .replace('{heading}', sectionHeading)}
                       className="mr-1.5 mb-1.5 px-2 py-1 rounded-full bg-accent-50 border border-accent-100 flex-row items-center active:opacity-70"
                     >
                       <Text className="text-accent-700 text-2xs font-bold">
@@ -267,11 +293,13 @@ export function AiSummaryCard({ guidelineId, body, onCitationPress }: Props) {
           {/* Footer — cost + disclaimer */}
           <View className="mt-1 pt-2 border-t border-bg-tertiary flex-row items-center">
             <Text className="text-fg-tertiary text-2xs flex-1">
-              이번 요약: ₩{cached.costEstimateKrw.toFixed(2)} · {cached.modelUsed}
+              {t(lang, 'aisummary.cost')
+                .replace('{cost}', cached.costEstimateKrw.toFixed(2))
+                .replace('{model}', cached.modelUsed)}
             </Text>
           </View>
           <Text className="text-fg-tertiary text-2xs leading-4 mt-1">
-            AI 생성 · 오류 가능 · 반드시 원문 확인 · 교육 목적만
+            {t(lang, 'aisummary.disclaimer')}
           </Text>
         </View>
       </View>
@@ -288,7 +316,7 @@ export function AiSummaryCard({ guidelineId, body, onCitationPress }: Props) {
           <X size={14} color="#DC2626" strokeWidth={2.4} />
           <View className="flex-1 ml-2">
             <Text className="text-rose-700 text-2xs font-extrabold tracking-widest uppercase">
-              요약 생성 실패
+              {t(lang, 'aisummary.errorTitle')}
             </Text>
             <Text className="text-fg-primary text-xs mt-1.5 leading-5">{error}</Text>
             <Pressable
@@ -297,7 +325,9 @@ export function AiSummaryCard({ guidelineId, body, onCitationPress }: Props) {
               className="self-start mt-3 px-3 py-1.5 rounded-full bg-white border border-rose-200 active:opacity-70 flex-row items-center"
             >
               <RefreshCw size={11} color="#DC2626" strokeWidth={2.2} />
-              <Text className="text-rose-700 text-2xs font-bold ml-1">다시 시도</Text>
+              <Text className="text-rose-700 text-2xs font-bold ml-1">
+                {t(lang, 'aisummary.retry')}
+              </Text>
             </Pressable>
           </View>
         </View>
@@ -315,22 +345,26 @@ export function AiSummaryCard({ guidelineId, body, onCitationPress }: Props) {
           <Sparkles size={14} color="#0B7285" strokeWidth={2.4} />
         </View>
         <View className="flex-1">
-          <Text className="text-fg-primary text-sm font-extrabold">AI 요약 생성</Text>
+          <Text className="text-fg-primary text-sm font-extrabold">
+            {t(lang, 'aisummary.idleTitle')}
+          </Text>
           <Text className="text-fg-secondary text-2xs leading-4 mt-0.5">
-            본문에서 핵심 권고 5-7개와 약물·의사결정 단계를 Claude 로 추출합니다.
+            {t(lang, 'aisummary.idleBody')}
           </Text>
         </View>
       </View>
       <Pressable
         onPress={onGenerate}
         accessibilityRole="button"
-        accessibilityLabel="AI 요약 생성"
+        accessibilityLabel={t(lang, 'aisummary.a11yIdleCta')}
         className="bg-accent-500 active:bg-accent-600 rounded-xl py-2.5 items-center"
       >
-        <Text className="text-white text-sm font-extrabold">AI 요약 생성</Text>
+        <Text className="text-white text-sm font-extrabold">
+          {t(lang, 'aisummary.idleCta')}
+        </Text>
       </Pressable>
       <Text className="text-fg-tertiary text-2xs mt-2 leading-4">
-        Anthropic API 키 필요 · 약 ₩2-15 / 1회 (본문 길이에 비례 · 사용자 키로 직접 과금)
+        {t(lang, 'aisummary.idleCost')}
       </Text>
     </View>
   );
