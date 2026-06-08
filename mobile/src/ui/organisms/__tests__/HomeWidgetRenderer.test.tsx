@@ -66,30 +66,38 @@ describe('HomeWidgetRenderer', () => {
   });
 
   it('researcher → research widget renders first', () => {
-    // researcher homeLayout: ['research', 'daily_learning', 'trending', 'recent_calc']
+    // researcher homeLayout:
+    //   ['research', 'daily_learning', 'my_tools', 'trending', 'recent_calc']
     const { toJSON } = render(
       <HomeWidgetRenderer {...baseProps} segment="researcher" />,
     );
     const json = toJSON();
 
     const research = indexOfTestId(json, 'home-research');
+    const myTools = indexOfTestId(json, 'home-my-tools');
     const trending = indexOfTestId(json, 'home-peer-trending');
     const recentCalc = indexOfTestId(json, 'home-recent-calc');
 
     expect(research).toBeGreaterThanOrEqual(0);
-    // research comes before trending and recent_calc
+    // research comes before my_tools, trending and recent_calc
+    expect(research).toBeLessThan(myTools);
     expect(research).toBeLessThan(trending);
     expect(research).toBeLessThan(recentCalc);
+    // my_tools (역할 추천 도구) renders before trending in layout order.
+    expect(myTools).toBeGreaterThanOrEqual(0);
+    expect(myTools).toBeLessThan(trending);
   });
 
   it('student → study/daily learning first; no research or teaching', () => {
-    // student homeLayout: ['daily_learning', 'trending', 'recent_calc']
+    // student homeLayout:
+    //   ['daily_learning', 'my_tools', 'trending', 'recent_calc']
     const { toJSON } = render(
       <HomeWidgetRenderer {...baseProps} segment="student" />,
     );
     const json = toJSON();
 
     const study = indexOfTestId(json, 'home-study-progress');
+    const myTools = indexOfTestId(json, 'home-my-tools');
     const trending = indexOfTestId(json, 'home-peer-trending');
     const research = indexOfTestId(json, 'home-research');
     const teaching = indexOfTestId(json, 'home-teaching');
@@ -97,6 +105,10 @@ describe('HomeWidgetRenderer', () => {
     // student gets the StudyProgressWidget in the daily_learning slot, first.
     expect(study).toBeGreaterThanOrEqual(0);
     expect(study).toBeLessThan(trending);
+    // my_tools renders after daily_learning and before trending.
+    expect(myTools).toBeGreaterThanOrEqual(0);
+    expect(study).toBeLessThan(myTools);
+    expect(myTools).toBeLessThan(trending);
     // research + teaching are NOT in student's homeLayout → absent.
     expect(research).toBe(-1);
     expect(teaching).toBe(-1);
@@ -125,6 +137,35 @@ describe('HomeWidgetRenderer', () => {
     // rounds before teaching_cases before research (layout order).
     expect(roundsLabel).toBeLessThan(teaching);
     expect(teaching).toBeLessThan(research);
+  });
+
+  it('my_tools (역할 추천 도구) renders for representative segments', () => {
+    // Every segment has a curated tool set → the rail renders with its eyebrow.
+    for (const segment of ['student', 'intern', 'attending', 'private'] as const) {
+      const { toJSON } = render(
+        <HomeWidgetRenderer {...baseProps} segment={segment} />,
+      );
+      const serialized = JSON.stringify(toJSON());
+      expect(serialized).toContain('"testID":"home-my-tools"');
+      expect(serialized).toContain('역할 추천 도구');
+    }
+  });
+
+  it('attending → my_tools renders after research, before trending', () => {
+    // attending homeLayout:
+    //   ['rounds', 'teaching_cases', 'research', 'followup', 'my_tools', 'trending']
+    const { toJSON } = render(
+      <HomeWidgetRenderer {...baseProps} segment="attending" />,
+    );
+    const json = toJSON();
+
+    const research = indexOfTestId(json, 'home-research');
+    const myTools = indexOfTestId(json, 'home-my-tools');
+    const trending = indexOfTestId(json, 'home-peer-trending');
+
+    expect(myTools).toBeGreaterThanOrEqual(0);
+    expect(research).toBeLessThan(myTools);
+    expect(myTools).toBeLessThan(trending);
   });
 
   it('skips oncall when department is null even if oncall is in the layout', () => {

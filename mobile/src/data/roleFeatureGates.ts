@@ -51,7 +51,9 @@ export type HomeWidgetType =
   | 'trending'
   | 'recent_calc'
   | 'research'
-  | 'teaching_cases';
+  | 'teaching_cases'
+  // R215 — AUTO role-curated tool rail (distinct from user-pinned tools).
+  | 'my_tools';
 
 /** R171 — Rounds 탭 dashboard widget discriminated union */
 export type RoundsWidgetType =
@@ -223,7 +225,7 @@ const STUDENT_GATE: RoleFeatureGate = {
     teachingCases: false,
   },
   defaultTab: 'learn',
-  homeLayout: ['daily_learning', 'trending', 'recent_calc'],
+  homeLayout: ['daily_learning', 'my_tools', 'trending', 'recent_calc'],
   // R171 — 회진 탭 hidden (학생은 병동 근무 X)
   roundsLayout: undefined,
   notesDefaultFilter: 'study',
@@ -261,7 +263,7 @@ const INTERN_GATE: RoleFeatureGate = {
     teachingCases: false,
   },
   defaultTab: 'home',
-  homeLayout: ['followup', 'oncall', 'daily_learning', 'recent_calc', 'trending'],
+  homeLayout: ['followup', 'oncall', 'daily_learning', 'my_tools', 'recent_calc', 'trending'],
   // R171 — 인턴: 시작 CTA 강조, 학습 카드도 보여줌
   roundsLayout: ['active-session', 'start-cta', 'study-cards', 'recent-history'],
   notesDefaultFilter: 'all',
@@ -293,7 +295,7 @@ const R1_GATE: RoleFeatureGate = {
     teachingCases: false,
   },
   defaultTab: 'home',
-  homeLayout: ['followup', 'rounds', 'oncall', 'daily_learning', 'recent_calc'],
+  homeLayout: ['followup', 'rounds', 'oncall', 'daily_learning', 'my_tools', 'recent_calc'],
   // R171 — R1: 회진 시작 CTA 우선 (아직 루틴 미정착)
   roundsLayout: ['active-session', 'start-cta', 'study-cards', 'recent-history'],
   notesDefaultFilter: 'all',
@@ -325,7 +327,7 @@ const R2_GATE: RoleFeatureGate = {
     teachingCases: false,
   },
   defaultTab: 'home',
-  homeLayout: ['followup', 'rounds', 'oncall', 'daily_learning', 'recent_calc'],
+  homeLayout: ['followup', 'rounds', 'oncall', 'daily_learning', 'my_tools', 'recent_calc'],
   // R171 — R2: 회진 시작 CTA 우선, 학습 카드도 강조
   roundsLayout: ['active-session', 'start-cta', 'study-cards', 'recent-history'],
   notesDefaultFilter: 'all',
@@ -357,7 +359,7 @@ const R3_GATE: RoleFeatureGate = {
     teachingCases: false,
   },
   defaultTab: 'home',
-  homeLayout: ['followup', 'rounds', 'oncall', 'daily_learning', 'recent_calc'],
+  homeLayout: ['followup', 'rounds', 'oncall', 'daily_learning', 'my_tools', 'recent_calc'],
   // R171 — R3: 회진 시작 CTA 우선
   roundsLayout: ['active-session', 'start-cta', 'study-cards', 'recent-history'],
   notesDefaultFilter: 'all',
@@ -389,7 +391,7 @@ const R4_GATE: RoleFeatureGate = {
     teachingCases: false,
   },
   defaultTab: 'home',
-  homeLayout: ['followup', 'rounds', 'oncall', 'daily_learning', 'research'],
+  homeLayout: ['followup', 'rounds', 'oncall', 'daily_learning', 'my_tools', 'research'],
   // R171 — R4: 회진 시작 CTA 우선 (시니어이나 여전히 직접 회진)
   roundsLayout: ['active-session', 'start-cta', 'study-cards', 'recent-history'],
   notesDefaultFilter: 'all',
@@ -422,7 +424,7 @@ const FELLOW_GATE: RoleFeatureGate = {
     teachingCases: true,
   },
   defaultTab: 'home',
-  homeLayout: ['rounds', 'followup', 'research', 'oncall', 'teaching_cases'],
+  homeLayout: ['rounds', 'followup', 'research', 'my_tools', 'oncall', 'teaching_cases'],
   // R171 — 펠로우: 기록·히스토리 우선, 시작 CTA 후순위
   roundsLayout: ['active-session', 'recent-history', 'study-cards', 'start-cta'],
   notesDefaultFilter: 'all',
@@ -455,7 +457,7 @@ const ATTENDING_GATE: RoleFeatureGate = {
     teachingCases: true,
   },
   defaultTab: 'home',
-  homeLayout: ['rounds', 'teaching_cases', 'research', 'followup', 'trending'],
+  homeLayout: ['rounds', 'teaching_cases', 'research', 'followup', 'my_tools', 'trending'],
   // R171 — 교수/attending: 히스토리 우선, 시작 CTA 맨 뒤
   roundsLayout: ['active-session', 'recent-history', 'study-cards', 'start-cta'],
   notesDefaultFilter: 'all',
@@ -493,7 +495,7 @@ const RESEARCHER_GATE: RoleFeatureGate = {
     teachingCases: false,
   },
   defaultTab: 'home',
-  homeLayout: ['research', 'daily_learning', 'trending', 'recent_calc'],
+  homeLayout: ['research', 'daily_learning', 'my_tools', 'trending', 'recent_calc'],
   // R171 — 회진 탭 hidden (연구자는 병동 회진 X)
   roundsLayout: undefined,
   notesDefaultFilter: 'general',
@@ -536,7 +538,7 @@ const PRIVATE_GATE: RoleFeatureGate = {
   defaultTab: 'home',
   // Outpatient-centric layout: quick calc, daily learning, trending.
   // followup/oncall/rounds widgets intentionally absent.
-  homeLayout: ['recent_calc', 'daily_learning', 'trending'],
+  homeLayout: ['recent_calc', 'daily_learning', 'my_tools', 'trending'],
   // R171 — 회진 탭 hidden (개원의는 외래 전문, 병동 회진 X)
   roundsLayout: undefined,
   notesDefaultFilter: 'all',
