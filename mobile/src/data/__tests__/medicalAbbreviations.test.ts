@@ -66,6 +66,45 @@ describe('스키마 — 모든 필드 non-empty', () => {
 });
 
 // ---------------------------------------------------------------------------
+// 2b. alsoMeans (동음이의 대체 의미) — 선택적이지만, 존재하면 well-formed.
+// ---------------------------------------------------------------------------
+
+describe('스키마 — alsoMeans(동음이의) 항목 well-formed', () => {
+  test('alsoMeans 는 (있다면) 배열이며 각 항목의 expansionEn/meaningKo 가 non-empty', () => {
+    const violations: string[] = [];
+    MEDICAL_ABBREVIATIONS.forEach((e) => {
+      if (e.alsoMeans === undefined) return;
+      if (!Array.isArray(e.alsoMeans)) {
+        violations.push(`${e.abbr}: alsoMeans 가 배열이 아님`);
+        return;
+      }
+      expect(e.alsoMeans.length).toBeGreaterThan(0);
+      e.alsoMeans.forEach((alt, j) => {
+        if (typeof alt.expansionEn !== 'string' || alt.expansionEn.trim().length === 0) {
+          violations.push(`${e.abbr}.alsoMeans[${j}]: expansionEn empty`);
+        }
+        if (typeof alt.meaningKo !== 'string' || alt.meaningKo.trim().length === 0) {
+          violations.push(`${e.abbr}.alsoMeans[${j}]: meaningKo empty`);
+        }
+        if (alt.category !== undefined) {
+          if (typeof alt.category !== 'string' || !VALID_CATEGORIES.has(alt.category)) {
+            violations.push(`${e.abbr}.alsoMeans[${j}]: invalid category "${alt.category}"`);
+          }
+        }
+      });
+    });
+    expect(violations).toEqual([]);
+  });
+
+  test('alsoMeans 를 가진 항목이 최소 10개 이상 존재 (동음이의 커버리지)', () => {
+    const withAlts = MEDICAL_ABBREVIATIONS.filter(
+      (e) => e.alsoMeans !== undefined && e.alsoMeans.length > 0,
+    );
+    expect(withAlts.length).toBeGreaterThanOrEqual(10);
+  });
+});
+
+// ---------------------------------------------------------------------------
 // 3. No duplicate abbr keys
 // ---------------------------------------------------------------------------
 
@@ -121,6 +160,23 @@ describe('F250 — meaningKo / expansionEn 에 금지 액션 동사 없음', () 
     });
     expect(violations).toEqual([]);
   });
+
+  test('alsoMeans sweep — 동음이의 대체 의미에도 금지 액션 동사 없음', () => {
+    const violations: string[] = [];
+    MEDICAL_ABBREVIATIONS.forEach((e) => {
+      (e.alsoMeans ?? []).forEach((alt, j) => {
+        F250_BANNED.forEach((word) => {
+          if (alt.meaningKo.includes(word)) {
+            violations.push(`${e.abbr}.alsoMeans[${j}] meaningKo: "${word}"`);
+          }
+          if (alt.expansionEn.includes(word)) {
+            violations.push(`${e.abbr}.alsoMeans[${j}] expansionEn: "${word}"`);
+          }
+        });
+      });
+    });
+    expect(violations).toEqual([]);
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -128,10 +184,13 @@ describe('F250 — meaningKo / expansionEn 에 금지 액션 동사 없음', () 
 // ---------------------------------------------------------------------------
 
 describe('PHI — 주민번호 / 실명 패턴 없음', () => {
-  test('abbr + expansionEn + meaningKo 전수 검사', () => {
+  test('abbr + expansionEn + meaningKo (+ alsoMeans) 전수 검사', () => {
     const violations: string[] = [];
     MEDICAL_ABBREVIATIONS.forEach((e) => {
-      const blob = `${e.abbr} ${e.expansionEn} ${e.meaningKo}`;
+      const altBlob = (e.alsoMeans ?? [])
+        .map((alt) => `${alt.expansionEn} ${alt.meaningKo}`)
+        .join(' ');
+      const blob = `${e.abbr} ${e.expansionEn} ${e.meaningKo} ${altBlob}`;
       if (RESIDENT_ID_RE.test(blob) || REAL_NAME_RE.test(blob)) {
         violations.push(e.abbr);
       }

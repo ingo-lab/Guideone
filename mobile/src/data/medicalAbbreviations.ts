@@ -16,6 +16,21 @@
  *   - 중복 abbr 없음. (test 로 enforce)
  */
 
+/**
+ * 동음이의(homonym) 대체 의미 한 건.
+ *
+ * 같은 약어가 분과(specialty)에 따라 다른 뜻을 가질 때, 1차 의미 외의
+ * "다른 뜻"을 사실적 명사형으로만 보관한다. (F250: 액션 동사 금지)
+ */
+export interface MedicalAbbreviationAlt {
+  /** 영문 원어 확장 (예: "complete response") */
+  expansionEn: string;
+  /** 한국어 의미 — 명사형 정의만 (예: "완전 관해") */
+  meaningKo: string;
+  /** (선택) 이 대체 의미가 주로 쓰이는 카테고리 코드. */
+  category?: string;
+}
+
 export interface MedicalAbbreviation {
   /** 약어 표기 (예: "BID", "s/p", "q6h") */
   abbr: string;
@@ -25,6 +40,12 @@ export interface MedicalAbbreviation {
   meaningKo: string;
   /** 카테고리 코드 (ABBREV_CATEGORY_META 의 key) */
   category: string;
+  /**
+   * (선택) 동음이의 대체 의미. 같은 약어가 분과별로 다른 뜻을 가져
+   * 오독 위험이 있을 때 1차 의미(위 필드들) 외의 "다른 뜻"을 나열한다.
+   * 모든 항목은 사실적 명사형 정의만 — 치료/약물/액션 의미는 제외한다.
+   */
+  alsoMeans?: readonly MedicalAbbreviationAlt[];
 }
 
 // ---------------------------------------------------------------------------
@@ -86,7 +107,15 @@ export const MEDICAL_ABBREVIATIONS: readonly MedicalAbbreviation[] = [
   { abbr: 'Tx', expansionEn: 'treatment', meaningKo: '치료', category: 'general' },
   { abbr: 'Sx', expansionEn: 'symptom', meaningKo: '증상', category: 'general' },
   { abbr: 'Px', expansionEn: 'prognosis', meaningKo: '예후', category: 'general' },
-  { abbr: 'Fx', expansionEn: 'fracture', meaningKo: '골절', category: 'general' },
+  {
+    abbr: 'Fx',
+    expansionEn: 'fracture',
+    meaningKo: '골절',
+    category: 'general',
+    alsoMeans: [
+      { expansionEn: 'factor', meaningKo: '인자 (응고 인자 등)', category: 'lab' },
+    ],
+  },
   { abbr: 'PMHx', expansionEn: 'past medical history', meaningKo: '과거 병력', category: 'general' },
   { abbr: 'FHx', expansionEn: 'family history', meaningKo: '가족력', category: 'general' },
   { abbr: 'SHx', expansionEn: 'social history', meaningKo: '사회력 (흡연·음주 등)', category: 'general' },
@@ -96,7 +125,15 @@ export const MEDICAL_ABBREVIATIONS: readonly MedicalAbbreviation[] = [
   { abbr: 'HPI', expansionEn: 'history of present illness', meaningKo: '현 병력 경과', category: 'general' },
   { abbr: 'A&O', expansionEn: 'alert and oriented', meaningKo: '의식 명료·지남력 유지', category: 'general' },
   { abbr: 'WNL', expansionEn: 'within normal limits', meaningKo: '정상 범위 이내', category: 'general' },
-  { abbr: 'NAD', expansionEn: 'no acute distress', meaningKo: '급성 불편감 없음', category: 'general' },
+  {
+    abbr: 'NAD',
+    expansionEn: 'no acute distress',
+    meaningKo: '급성 불편감 없음',
+    category: 'general',
+    alsoMeans: [
+      { expansionEn: 'no abnormality detected', meaningKo: '이상 소견 없음', category: 'general' },
+    ],
+  },
   { abbr: 'PERRLA', expansionEn: 'pupils equal, round, reactive to light and accommodation', meaningKo: '동공 대칭·원형·대광/조절 반사 정상', category: 'general' },
   { abbr: 'NKDA', expansionEn: 'no known drug allergies', meaningKo: '알려진 약물 알레르기 없음', category: 'general' },
   { abbr: 'VSS', expansionEn: 'vital signs stable', meaningKo: '활력징후 안정', category: 'general' },
@@ -111,6 +148,16 @@ export const MEDICAL_ABBREVIATIONS: readonly MedicalAbbreviation[] = [
   { abbr: 'b/c', expansionEn: 'because', meaningKo: '~ 때문에', category: 'general' },
   { abbr: 'w/', expansionEn: 'with', meaningKo: '~ 와 함께', category: 'general' },
   { abbr: 'w/o', expansionEn: 'without', meaningKo: '~ 없이', category: 'general' },
+  {
+    abbr: 'OD',
+    expansionEn: 'oculus dexter',
+    meaningKo: '오른쪽 눈',
+    category: 'general',
+    alsoMeans: [
+      { expansionEn: 'omni die (once daily)', meaningKo: '1일 1회', category: 'orders' },
+      { expansionEn: 'overdose', meaningKo: '과다 복용 상태', category: 'er' },
+    ],
+  },
 
   // -------------------------------------------------------------------------
   // Order frequencies & routes (처방 표기)
@@ -141,7 +188,15 @@ export const MEDICAL_ABBREVIATIONS: readonly MedicalAbbreviation[] = [
   { abbr: 'amp', expansionEn: 'ampule', meaningKo: '앰플', category: 'orders' },
   { abbr: 'supp', expansionEn: 'suppository', meaningKo: '좌제', category: 'orders' },
   { abbr: 'D/C', expansionEn: 'discontinue / discharge', meaningKo: '중단 또는 퇴원 (문맥에 따라)', category: 'orders' },
-  { abbr: 'NS', expansionEn: 'normal saline', meaningKo: '생리식염수', category: 'orders' },
+  {
+    abbr: 'NS',
+    expansionEn: 'normal saline',
+    meaningKo: '생리식염수',
+    category: 'orders',
+    alsoMeans: [
+      { expansionEn: 'neurosurgery', meaningKo: '신경외과', category: 'surgery' },
+    ],
+  },
   { abbr: 'D5W', expansionEn: 'dextrose 5% in water', meaningKo: '5% 포도당 수액', category: 'orders' },
   { abbr: 'TPN', expansionEn: 'total parenteral nutrition', meaningKo: '완전 비경구 영양', category: 'orders' },
   { abbr: 'NGT', expansionEn: 'nasogastric tube', meaningKo: '비위관', category: 'orders' },
@@ -162,7 +217,16 @@ export const MEDICAL_ABBREVIATIONS: readonly MedicalAbbreviation[] = [
   { abbr: 'GIB', expansionEn: 'gastrointestinal bleeding', meaningKo: '위장관 출혈', category: 'im' },
   { abbr: 'UTI', expansionEn: 'urinary tract infection', meaningKo: '요로 감염', category: 'im' },
   { abbr: 'DKA', expansionEn: 'diabetic ketoacidosis', meaningKo: '당뇨병성 케토산증', category: 'im' },
-  { abbr: 'RA', expansionEn: 'rheumatoid arthritis', meaningKo: '류마티스 관절염', category: 'im' },
+  {
+    abbr: 'RA',
+    expansionEn: 'rheumatoid arthritis',
+    meaningKo: '류마티스 관절염',
+    category: 'im',
+    alsoMeans: [
+      { expansionEn: 'right atrium', meaningKo: '우심방', category: 'cardio' },
+      { expansionEn: 'room air', meaningKo: '실내 공기 (보조 산소 없는 상태)', category: 'pulm' },
+    ],
+  },
   { abbr: 'SLE', expansionEn: 'systemic lupus erythematosus', meaningKo: '전신 홍반성 루푸스', category: 'im' },
   { abbr: 'OSA', expansionEn: 'obstructive sleep apnea', meaningKo: '폐쇄성 수면무호흡', category: 'im' },
   { abbr: 'BPH', expansionEn: 'benign prostatic hyperplasia', meaningKo: '양성 전립선 비대', category: 'im' },
@@ -187,11 +251,28 @@ export const MEDICAL_ABBREVIATIONS: readonly MedicalAbbreviation[] = [
   { abbr: 'post-op', expansionEn: 'post-operative', meaningKo: '수술 후', category: 'surgery' },
   { abbr: 'TKA', expansionEn: 'total knee arthroplasty', meaningKo: '슬관절 전치환술', category: 'surgery' },
   { abbr: 'THA', expansionEn: 'total hip arthroplasty', meaningKo: '고관절 전치환술', category: 'surgery' },
+  {
+    abbr: 'ROM',
+    expansionEn: 'range of motion',
+    meaningKo: '관절 가동 범위',
+    category: 'surgery',
+    alsoMeans: [
+      { expansionEn: 'rupture of membranes', meaningKo: '양막 파열', category: 'er' },
+    ],
+  },
 
   // -------------------------------------------------------------------------
   // Emergency / critical (응급)
   // -------------------------------------------------------------------------
-  { abbr: 'CP', expansionEn: 'chest pain', meaningKo: '흉통', category: 'er' },
+  {
+    abbr: 'CP',
+    expansionEn: 'chest pain',
+    meaningKo: '흉통',
+    category: 'er',
+    alsoMeans: [
+      { expansionEn: 'cerebral palsy', meaningKo: '뇌성마비', category: 'neuro' },
+    ],
+  },
   { abbr: 'SOB', expansionEn: 'shortness of breath', meaningKo: '호흡곤란', category: 'er' },
   { abbr: 'DOE', expansionEn: 'dyspnea on exertion', meaningKo: '운동 시 호흡곤란', category: 'er' },
   { abbr: 'LOC', expansionEn: 'loss of consciousness', meaningKo: '의식 소실', category: 'er' },
@@ -224,7 +305,16 @@ export const MEDICAL_ABBREVIATIONS: readonly MedicalAbbreviation[] = [
   { abbr: 'Hct', expansionEn: 'hematocrit', meaningKo: '적혈구 용적률', category: 'lab' },
   { abbr: 'Plt', expansionEn: 'platelet', meaningKo: '혈소판', category: 'lab' },
   { abbr: 'BUN', expansionEn: 'blood urea nitrogen', meaningKo: '혈중 요소질소', category: 'lab' },
-  { abbr: 'Cr', expansionEn: 'creatinine', meaningKo: '크레아티닌', category: 'lab' },
+  {
+    abbr: 'Cr',
+    expansionEn: 'creatinine',
+    meaningKo: '크레아티닌',
+    category: 'lab',
+    alsoMeans: [
+      { expansionEn: 'complete response', meaningKo: '완전 관해 (종양 반응 평가)', category: 'im' },
+      { expansionEn: 'cardiorespiratory', meaningKo: '심폐의 (심장·호흡 관련)', category: 'cardio' },
+    ],
+  },
   { abbr: 'GFR', expansionEn: 'glomerular filtration rate', meaningKo: '사구체 여과율', category: 'lab' },
   { abbr: 'Na', expansionEn: 'sodium', meaningKo: '나트륨', category: 'lab' },
   { abbr: 'K', expansionEn: 'potassium', meaningKo: '칼륨', category: 'lab' },
@@ -232,7 +322,16 @@ export const MEDICAL_ABBREVIATIONS: readonly MedicalAbbreviation[] = [
   { abbr: 'Ca', expansionEn: 'calcium', meaningKo: '칼슘', category: 'lab' },
   { abbr: 'Mg', expansionEn: 'magnesium', meaningKo: '마그네슘', category: 'lab' },
   { abbr: 'INR', expansionEn: 'international normalized ratio', meaningKo: '국제 표준화 비율 (응고)', category: 'lab' },
-  { abbr: 'PT', expansionEn: 'prothrombin time', meaningKo: '프로트롬빈 시간', category: 'lab' },
+  {
+    abbr: 'PT',
+    expansionEn: 'prothrombin time',
+    meaningKo: '프로트롬빈 시간',
+    category: 'lab',
+    alsoMeans: [
+      { expansionEn: 'physical therapy', meaningKo: '물리치료 (재활 분야)', category: 'general' },
+      { expansionEn: 'patient', meaningKo: '환자', category: 'general' },
+    ],
+  },
   { abbr: 'aPTT', expansionEn: 'activated partial thromboplastin time', meaningKo: '활성화 부분 트롬보플라스틴 시간', category: 'lab' },
   { abbr: 'CRP', expansionEn: 'C-reactive protein', meaningKo: 'C-반응성 단백', category: 'lab' },
   { abbr: 'ESR', expansionEn: 'erythrocyte sedimentation rate', meaningKo: '적혈구 침강 속도', category: 'lab' },
@@ -240,6 +339,16 @@ export const MEDICAL_ABBREVIATIONS: readonly MedicalAbbreviation[] = [
   { abbr: 'TSH', expansionEn: 'thyroid stimulating hormone', meaningKo: '갑상선 자극 호르몬', category: 'lab' },
   { abbr: 'UA', expansionEn: 'urinalysis', meaningKo: '소변 검사', category: 'lab' },
   { abbr: 'LDH', expansionEn: 'lactate dehydrogenase', meaningKo: '젖산 탈수소효소', category: 'lab' },
+  {
+    abbr: 'BS',
+    expansionEn: 'blood sugar',
+    meaningKo: '혈당',
+    category: 'lab',
+    alsoMeans: [
+      { expansionEn: 'breath sounds', meaningKo: '호흡음', category: 'pulm' },
+      { expansionEn: 'bowel sounds', meaningKo: '장음', category: 'im' },
+    ],
+  },
 
   // -------------------------------------------------------------------------
   // Cardiology (심장)
@@ -269,7 +378,16 @@ export const MEDICAL_ABBREVIATIONS: readonly MedicalAbbreviation[] = [
   // Pulmonology (호흡기)
   // -------------------------------------------------------------------------
   { abbr: 'COPD', expansionEn: 'chronic obstructive pulmonary disease', meaningKo: '만성 폐쇄성 폐질환', category: 'pulm' },
-  { abbr: 'PE', expansionEn: 'pulmonary embolism', meaningKo: '폐색전증', category: 'pulm' },
+  {
+    abbr: 'PE',
+    expansionEn: 'pulmonary embolism',
+    meaningKo: '폐색전증',
+    category: 'pulm',
+    alsoMeans: [
+      { expansionEn: 'physical exam', meaningKo: '신체 검진', category: 'general' },
+      { expansionEn: 'pleural effusion', meaningKo: '흉수 (가슴막 삼출)', category: 'pulm' },
+    ],
+  },
   { abbr: 'PNA', expansionEn: 'pneumonia', meaningKo: '폐렴', category: 'pulm' },
   { abbr: 'ARDS', expansionEn: 'acute respiratory distress syndrome', meaningKo: '급성 호흡곤란 증후군', category: 'pulm' },
   { abbr: 'CXR', expansionEn: 'chest X-ray', meaningKo: '흉부 X선', category: 'pulm' },
@@ -286,7 +404,15 @@ export const MEDICAL_ABBREVIATIONS: readonly MedicalAbbreviation[] = [
   // -------------------------------------------------------------------------
   // Neurology (신경)
   // -------------------------------------------------------------------------
-  { abbr: 'CVA', expansionEn: 'cerebrovascular accident', meaningKo: '뇌졸중', category: 'neuro' },
+  {
+    abbr: 'CVA',
+    expansionEn: 'cerebrovascular accident',
+    meaningKo: '뇌졸중',
+    category: 'neuro',
+    alsoMeans: [
+      { expansionEn: 'costovertebral angle', meaningKo: '늑골척추각 (옆구리 부위)', category: 'im' },
+    ],
+  },
   { abbr: 'TIA', expansionEn: 'transient ischemic attack', meaningKo: '일과성 허혈 발작', category: 'neuro' },
   { abbr: 'SAH', expansionEn: 'subarachnoid hemorrhage', meaningKo: '지주막하 출혈', category: 'neuro' },
   { abbr: 'ICH', expansionEn: 'intracerebral hemorrhage', meaningKo: '뇌실질 내 출혈', category: 'neuro' },
@@ -296,7 +422,16 @@ export const MEDICAL_ABBREVIATIONS: readonly MedicalAbbreviation[] = [
   { abbr: 'LP', expansionEn: 'lumbar puncture', meaningKo: '요추 천자', category: 'neuro' },
   { abbr: 'EEG', expansionEn: 'electroencephalogram', meaningKo: '뇌파 검사', category: 'neuro' },
   { abbr: 'ICP', expansionEn: 'intracranial pressure', meaningKo: '두개 내압', category: 'neuro' },
-  { abbr: 'MS', expansionEn: 'multiple sclerosis', meaningKo: '다발성 경화증', category: 'neuro' },
+  {
+    abbr: 'MS',
+    expansionEn: 'multiple sclerosis',
+    meaningKo: '다발성 경화증',
+    category: 'neuro',
+    alsoMeans: [
+      { expansionEn: 'mental status', meaningKo: '의식 상태', category: 'general' },
+      { expansionEn: 'mitral stenosis', meaningKo: '승모판 협착', category: 'cardio' },
+    ],
+  },
   { abbr: 'CNS', expansionEn: 'central nervous system', meaningKo: '중추신경계', category: 'neuro' },
   { abbr: 'CN', expansionEn: 'cranial nerve', meaningKo: '뇌신경', category: 'neuro' },
   { abbr: 'DTR', expansionEn: 'deep tendon reflex', meaningKo: '심부건 반사', category: 'neuro' },

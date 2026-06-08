@@ -5,7 +5,9 @@
  *
  * 매칭 규칙:
  *   - 대소문자 무시 (case-insensitive).
- *   - abbr OR meaningKo OR expansionEn 중 하나라도 검색어를 포함하면 매칭.
+ *   - abbr OR meaningKo OR expansionEn, 그리고 동음이의 대체 의미
+ *     (alsoMeans[].meaningKo / expansionEn) 중 하나라도 검색어를 포함하면 매칭.
+ *     → 예: "다발성 경화증" 으로 MS, "장음" 으로 BS(대체 의미) 가 검색됨.
  *   - 선택적 category 필터 (opts.category).
  *
  * 정렬 규칙 (stable):
@@ -75,12 +77,20 @@ export function searchAbbreviations(
     return scoped.slice().sort(byAbbrAlpha);
   }
 
-  // 3) 부분 일치 필터 (abbr OR meaningKo OR expansionEn).
+  // 3) 부분 일치 필터 (abbr OR meaningKo OR expansionEn OR 동음이의 대체 의미).
   const matched = scoped.filter((e) => {
-    return (
+    if (
       e.abbr.toLowerCase().includes(q) ||
       e.meaningKo.toLowerCase().includes(q) ||
       e.expansionEn.toLowerCase().includes(q)
+    ) {
+      return true;
+    }
+    // 동음이의 대체 의미(alsoMeans)도 검색 대상에 포함.
+    return (e.alsoMeans ?? []).some(
+      (alt) =>
+        alt.meaningKo.toLowerCase().includes(q) ||
+        alt.expansionEn.toLowerCase().includes(q),
     );
   });
 

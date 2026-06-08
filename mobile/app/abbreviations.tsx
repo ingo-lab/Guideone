@@ -126,7 +126,13 @@ const AbbrevRow = memo(function AbbrevRow({
         accessibilityRole="button"
         accessibilityLabel={`${item.abbr}, ${item.expansionEn}, ${item.meaningKo}, ${categoryLabel(
           item.category,
-        )}`}
+        )}${
+          item.alsoMeans && item.alsoMeans.length > 0
+            ? `, 다른 뜻: ${item.alsoMeans
+                .map((alt) => `${alt.expansionEn} ${alt.meaningKo}`)
+                .join(', ')}`
+            : ''
+        }`}
         className="flex-1 pl-4 py-3.5 flex-row items-start active:opacity-60"
       >
         {/* 약어 (큰 표기) */}
@@ -138,7 +144,7 @@ const AbbrevRow = memo(function AbbrevRow({
             {item.abbr}
           </Text>
         </View>
-        {/* 원어 + 의미 */}
+        {/* 원어 + 의미 (+ 동음이의 "다른 뜻") */}
         <View className="flex-1 mr-2">
           <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs" numberOfLines={1}>
             {item.expansionEn}
@@ -146,6 +152,41 @@ const AbbrevRow = memo(function AbbrevRow({
           <Text className="text-fg-primary dark:text-fg-d-primary text-sm mt-0.5" numberOfLines={2}>
             {item.meaningKo}
           </Text>
+
+          {/* 동음이의 대체 의미 — 같은 약어의 분과별 다른 뜻 (오독 방지). */}
+          {item.alsoMeans && item.alsoMeans.length > 0 && (
+            <View className="mt-1.5 pl-2 border-l-2 border-bg-tertiary dark:border-bg-d-tertiary">
+              <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold mb-0.5">
+                다른 뜻
+              </Text>
+              {item.alsoMeans.map((alt) => (
+                <View
+                  key={`${item.abbr}-${alt.expansionEn}`}
+                  className="flex-row items-baseline flex-wrap mt-0.5"
+                >
+                  <Text
+                    className="text-fg-secondary dark:text-fg-d-secondary text-2xs"
+                    numberOfLines={1}
+                  >
+                    {alt.expansionEn}
+                  </Text>
+                  <Text
+                    className="text-fg-primary dark:text-fg-d-primary text-xs ml-1"
+                    numberOfLines={1}
+                  >
+                    {alt.meaningKo}
+                  </Text>
+                  {alt.category != null && alt.category.length > 0 && (
+                    <View className="bg-bg-secondary dark:bg-bg-d-tertiary px-1.5 py-px rounded ml-1.5 self-center">
+                      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold">
+                        {categoryLabel(alt.category)}
+                      </Text>
+                    </View>
+                  )}
+                </View>
+              ))}
+            </View>
+          )}
         </View>
         {/* 카테고리 태그 */}
         <View className="bg-bg-secondary dark:bg-bg-d-tertiary px-2 py-0.5 rounded-md self-start mt-0.5">

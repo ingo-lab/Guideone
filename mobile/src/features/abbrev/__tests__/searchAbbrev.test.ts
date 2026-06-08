@@ -112,6 +112,43 @@ describe('searchAbbreviations — 불변성', () => {
   });
 });
 
+describe('searchAbbreviations — 동음이의(alsoMeans) 대체 의미 검색', () => {
+  // 대체 의미를 가진 항목을 포함한 픽스처.
+  const ALT_FIXTURE: readonly MedicalAbbreviation[] = [
+    {
+      abbr: 'MS',
+      expansionEn: 'multiple sclerosis',
+      meaningKo: '다발성 경화증',
+      category: 'neuro',
+      alsoMeans: [
+        { expansionEn: 'mental status', meaningKo: '의식 상태', category: 'general' },
+        { expansionEn: 'mitral stenosis', meaningKo: '승모판 협착', category: 'cardio' },
+      ],
+    },
+    { abbr: 'DM', expansionEn: 'diabetes mellitus', meaningKo: '당뇨병', category: 'im' },
+  ];
+
+  test('대체 의미의 meaningKo 로 매칭 — "승모판 협착" → MS', () => {
+    const r = searchAbbreviations('승모판 협착', { source: ALT_FIXTURE });
+    expect(r.map((e) => e.abbr)).toEqual(['MS']);
+  });
+
+  test('대체 의미의 expansionEn 으로 매칭 — "mental status" → MS', () => {
+    const r = searchAbbreviations('mental status', { source: ALT_FIXTURE });
+    expect(r.map((e) => e.abbr)).toEqual(['MS']);
+  });
+
+  test('1차 의미(meaningKo) 검색은 여전히 동작 — "다발성 경화증" → MS', () => {
+    const r = searchAbbreviations('다발성 경화증', { source: ALT_FIXTURE });
+    expect(r.map((e) => e.abbr)).toEqual(['MS']);
+  });
+
+  test('alsoMeans 가 없는 항목은 대체 의미 검색어에 매칭되지 않음', () => {
+    const r = searchAbbreviations('승모판', { source: ALT_FIXTURE });
+    expect(r.map((e) => e.abbr)).not.toContain('DM');
+  });
+});
+
 describe('listCategories', () => {
   test('데이터에 존재하는 카테고리만 반환', () => {
     const cats = listCategories(FIXTURE);
