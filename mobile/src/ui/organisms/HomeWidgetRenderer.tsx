@@ -34,11 +34,13 @@ import {
   getRoleFeatureGate,
   type HomeWidgetType,
 } from '@/data/roleFeatureGates';
+import { toolsForSegment } from '@/data/roleToolsMap';
 
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { RoundsEntryButton } from '@/ui/atoms/RoundsEntryButton';
 import { DailyCurationCard } from '@/ui/molecules/DailyCurationCard';
 import { FollowupWidget } from '@/ui/molecules/FollowupWidget';
+import { MyToolsWidget } from '@/ui/molecules/MyToolsWidget';
 import { OncallWidget } from '@/ui/molecules/OncallWidget';
 import { PeerTrendingList } from '@/ui/molecules/PeerTrendingList';
 import { RecentCalcTiles } from '@/ui/molecules/RecentCalcTiles';
@@ -106,6 +108,10 @@ export function HomeWidgetRenderer({
   // The host still shows guest-appropriate content above/below this block.
   if (!segment) return null;
 
+  // Non-null capture: TS narrows `segment` here, but that narrowing does not
+  // propagate into the nested renderWidget closure below — so bind a const.
+  const activeSegment = segment;
+
   const layout = getRoleFeatureGate(segment).homeLayout;
 
   /**
@@ -171,6 +177,17 @@ export function HomeWidgetRenderer({
             <RecentCalcTiles testID="home-recent-calc" />
           </Section>
         );
+
+      case 'my_tools':
+        // AUTO role-curated tool rail. Distinct from user-pinned tools.
+        // MyToolsWidget already renders null when the segment has no curated
+        // tools, and owns its own eyebrow, so it's placed in a bare Section
+        // (no label) to keep the home rhythm/gutter without an empty wrapper.
+        return toolsForSegment(activeSegment).length > 0 ? (
+          <Section>
+            <MyToolsWidget segment={activeSegment} testID="home-my-tools" />
+          </Section>
+        ) : null;
 
       case 'research':
         // ResearchSummaryWidget owns its own mx-5/mb-5 gutter.

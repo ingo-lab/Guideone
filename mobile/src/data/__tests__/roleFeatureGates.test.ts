@@ -30,8 +30,14 @@ describe('PRIVATE_GATE — 개원의 segment', () => {
 
   // ── homeLayout ─────────────────────────────────────────────────────────────
 
-  it('homeLayout contains recent_calc, daily_learning, trending', () => {
-    expect(gate.homeLayout).toEqual(['recent_calc', 'daily_learning', 'trending']);
+  it('homeLayout contains recent_calc, daily_learning, my_tools, trending', () => {
+    // R215 — my_tools (역할 추천 도구) inserted after daily_learning.
+    expect(gate.homeLayout).toEqual([
+      'recent_calc',
+      'daily_learning',
+      'my_tools',
+      'trending',
+    ]);
   });
 
   it('homeLayout does NOT contain rounds, oncall, or followup widgets', () => {
