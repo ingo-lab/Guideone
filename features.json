@@ -2770,6 +2770,71 @@
       ],
       "_persona_log": "docs/persona-verification.md#round-233--consolidation-batch--2-shipped-idea-collider-features-rq01--uc01",
       "_round_verified": 233
+    },
+    {
+      "id": "AB01",
+      "category": "reference",
+      "phase": "S0",
+      "priority": "P1",
+      "description": "의학 약어 사전 (Medical Abbreviation Lookup) — 차트·노트 약어(s/p, NPO, q6h, DNR, r/o…) 오프라인 조회 (app/abbreviations.tsx + src/data/medicalAbbreviations.ts + src/features/abbrev/searchAbbrev.ts). 표준 약어 192개·9 카테고리, 양방향 검색 + 분과 필터. 용어집 = SaMD 비접촉, PHI 0",
+      "steps": [
+        "도구/내정보 → '의학 약어 사전' 진입 (app/abbreviations.tsx)",
+        "약어→의미 또는 의미(한글)→약어 양방향 검색 (abbr/meaningKo/expansionEn 부분 일치, 대소문자 무시)",
+        "분과 카테고리 필터로 좁히기 (cardio/er/general/im/lab/neuro/orders/pulm/surgery)",
+        "오프라인 사전 항목 조회 — 임상 해석·권고 없이 풀이만 표시"
+      ],
+      "acceptance": [
+        "표준 약어 192개 · 9 카테고리 수록 (src/data/medicalAbbreviations.ts)",
+        "양방향 부분 일치 검색 (abbr OR meaningKo OR expansionEn, searchAbbreviations)",
+        "분과 카테고리 필터 (listCategories + ABBREV_CATEGORY_ORDER)",
+        "용어집 정보 표시만 — 임상 해석·권고 없음 (SaMD 비접촉)",
+        "PHI 0 — 입력은 검색어 한 줄, 환자 식별 정보 없음",
+        "라벨 명사형(약어/의미/검색/분과) — F250 위반 없음",
+        "오프라인 동작 — 번들 데이터, 네트워크 불필요"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "실습생",
+        "인턴",
+        "R1"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-236--consolidation-batch--2-shipped-idea-collider-features-ab01--cc01",
+      "_round_verified": 236
+    },
+    {
+      "id": "CC01",
+      "category": "checklist",
+      "phase": "S0",
+      "priority": "P1",
+      "description": "내 체크리스트 빌더 (Custom Checklist Builder) — 사용자가 직접 체크리스트(시술 준비·인계 항목)를 만들어 R227 집중 리더로 실행 (app/checklist/builder.tsx + src/stores/customChecklists.ts + src/features/customChecklists/model.ts). AI 생성 없는 본인 체크리스트 = SaMD 비접촉, PHI 가드",
+      "steps": [
+        "체크리스트 → '내 체크리스트 빌더' 진입 (app/checklist/builder.tsx)",
+        "체크리스트 생성 후 단계(라벨) 직접 입력 — 시술 준비·인계 항목 등",
+        "단계 추가/이동(up·down)/삭제로 개인 워크플로우 구성",
+        "저장한 체크리스트를 R227 집중 리더(한 단계씩 거대표시·수동 진행)로 실행"
+      ],
+      "acceptance": [
+        "사용자 본인 작성 체크리스트 — AI 생성 없음 (SaMD 비접촉)",
+        "한도 제약 (MAX_CHECKLISTS=50, MAX_STEPS_PER_CHECKLIST=100, MAX_LABEL_LEN=200)",
+        "입력 라벨만 저장 — PHI 감지 시 거부(no-op + 신호), 해당 텍스트 미저장 (PHI 0)",
+        "라벨 명사형(체크리스트/단계/항목) — F250 위반 없음, 임상 권고 아님",
+        "빈 라벨/무의미 입력 거부 (isMeaningful + normalizeLabel)",
+        "R227 집중 리더와 연동 — 본인 체크리스트를 한 단계씩 수동 진행"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "교수님"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-236--consolidation-batch--2-shipped-idea-collider-features-ab01--cc01",
+      "_round_verified": 236
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",
