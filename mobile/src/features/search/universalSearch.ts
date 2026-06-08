@@ -205,6 +205,14 @@ const STATIC_SHORTCUTS: StaticShortcut[] = [
     keywords: ['약어', 'abbreviation', '약어 사전', '용어', 'acronym', 'npo', 'dnr', '차트'],
   },
   {
+    id: 'sh-mnemonics',
+    title: '의학 니모닉',
+    subtitle: '암기법 모음 (MUDPILES · SOCRATES · SITS)',
+    href: '/mnemonics',
+    icon: '🧠',
+    keywords: ['니모닉', '암기법', 'mnemonic', '암기', 'mudpiles', 'socrates', '두문자', '외우기'],
+  },
+  {
     id: 'sh-unit-convert',
     title: '임상 단위 변환기',
     subtitle: 'mg/dL ↔ mmol/L 등 검사 수치 환산',

@@ -13,6 +13,8 @@ describe('R239 — 신규 도구 검색 발견성', () => {
     { query: '당직 콜', href: '/call-log', label: '당직 콜 기록' },
     { query: '복습', href: '/review-queue', label: '복습 큐' },
     { query: '약어', href: '/abbreviations', label: '약어 사전' },
+    { query: '니모닉', href: '/mnemonics', label: '의학 니모닉' },
+    { query: '암기법', href: '/mnemonics', label: '의학 니모닉(키워드)' },
     { query: '단위', href: '/calc/unit-convert', label: '단위 변환기' },
     { query: 'EBM', href: '/calc/ebm-stats', label: 'EBM 통계' },
     { query: '체크리스트', href: '/checklist/builder', label: '내 체크리스트' },
