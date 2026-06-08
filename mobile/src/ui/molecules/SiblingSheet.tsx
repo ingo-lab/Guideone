@@ -44,7 +44,10 @@ import {
 import { X, GitCompareArrows } from 'lucide-react-native';
 import { useState } from 'react';
 
+import { t } from '@/i18n/strings';
 import type { GuidelineIndexEntry } from '@/lib/api';
+import type { Lang } from '@/stores/settings';
+import { useSettingsStore } from '@/stores/settings';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -81,11 +84,13 @@ function SiblingRow({
   isSelected,
   onToggle,
   isLast,
+  lang,
 }: {
   guideline: GuidelineIndexEntry;
   isSelected: boolean;
   onToggle: () => void;
   isLast: boolean;
+  lang: Lang;
 }) {
   const emoji = REGION_EMOJI[guideline.region ?? 'global'] ?? '🌍';
   const isKr = guideline.region === 'kr';
@@ -95,7 +100,15 @@ function SiblingRow({
       onPress={onToggle}
       accessibilityRole="checkbox"
       accessibilityState={{ checked: isSelected }}
-      accessibilityLabel={`${guideline.society.name_ko} ${guideline.version} 비교 대상으로 ${isSelected ? '선택됨' : '선택'}`}
+      accessibilityLabel={t(lang, 'siblingsheet.a11yRow')
+        .replace('{society}', guideline.society.name_ko)
+        .replace('{version}', guideline.version)
+        .replace(
+          '{state}',
+          isSelected
+            ? t(lang, 'siblingsheet.a11yRowSelected')
+            : t(lang, 'siblingsheet.a11yRowUnselected'),
+        )}
       style={({ pressed }) => ({
         flexDirection: 'row',
         alignItems: 'center',
@@ -180,6 +193,7 @@ export function SiblingSheet({
   onClose,
   onCompare,
 }: SiblingSheetProps) {
+  const lang = useSettingsStore((s) => s.lang);
   const [picks, setPicks] = useState<Set<string>>(new Set());
 
   const togglePick = useCallback((id: string) => {
@@ -222,7 +236,7 @@ export function SiblingSheet({
         style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.45)' }}
         onPress={handleClose}
         accessibilityRole="button"
-        accessibilityLabel="비교 시트 닫기"
+        accessibilityLabel={t(lang, 'siblingsheet.a11yClose')}
       />
 
       {/* Sheet */}
@@ -251,16 +265,16 @@ export function SiblingSheet({
           <GitCompareArrows size={16} color="#0F7575" strokeWidth={2.4} />
           <View style={{ flex: 1, marginLeft: 8 }}>
             <Text style={{ color: '#1F2937', fontSize: 15, fontWeight: '800' }}>
-              다른 학회와 비교
+              {t(lang, 'siblingsheet.title')}
             </Text>
             <Text style={{ color: '#6B7280', fontSize: 11, marginTop: 1 }}>
-              최대 2개 선택 후 비교 보기
+              {t(lang, 'siblingsheet.subtitle')}
             </Text>
           </View>
           <Pressable
             onPress={handleClose}
             accessibilityRole="button"
-            accessibilityLabel="비교 시트 닫기"
+            accessibilityLabel={t(lang, 'siblingsheet.a11yClose')}
             style={({ pressed }) => ({
               width: 32,
               height: 32,
@@ -278,7 +292,9 @@ export function SiblingSheet({
         {picks.size > 0 ? (
           <View style={{ paddingHorizontal: 16, paddingVertical: 8, backgroundColor: '#F0FAFA' }}>
             <Text style={{ color: '#0F7575', fontSize: 11, fontWeight: '700' }}>
-              {picks.size}개 선택됨 (현재 가이드라인 포함 총 {picks.size + 1}개)
+              {t(lang, 'siblingsheet.pickCounter')
+                .replace('{count}', String(picks.size))
+                .replace('{total}', String(picks.size + 1))}
             </Text>
           </View>
         ) : null}
@@ -287,7 +303,7 @@ export function SiblingSheet({
         {siblings.length === 0 ? (
           <View style={{ padding: 32, alignItems: 'center' }}>
             <Text style={{ color: '#9CA3AF', fontSize: 13, textAlign: 'center', lineHeight: 20 }}>
-              동일 분과의 다른 학회 가이드라인을 찾지 못했습니다.{'\n'}카탈로그가 지속적으로 추가됩니다.
+              {t(lang, 'siblingsheet.empty')}
             </Text>
           </View>
         ) : (
@@ -299,6 +315,7 @@ export function SiblingSheet({
                 isSelected={picks.has(sibling.id)}
                 onToggle={() => togglePick(sibling.id)}
                 isLast={i === siblings.length - 1}
+                lang={lang}
               />
             ))}
           </ScrollView>
@@ -310,7 +327,11 @@ export function SiblingSheet({
             onPress={handleCompare}
             disabled={picks.size === 0}
             accessibilityRole="button"
-            accessibilityLabel={picks.size > 0 ? `${picks.size + 1}개 가이드라인 비교 보기` : '비교할 가이드라인을 선택하세요'}
+            accessibilityLabel={
+              picks.size > 0
+                ? t(lang, 'siblingsheet.ctaCount').replace('{total}', String(picks.size + 1))
+                : t(lang, 'siblingsheet.ctaEmpty')
+            }
             style={({ pressed }) => ({
               backgroundColor: picks.size === 0 ? '#D1D5DB' : pressed ? '#0A5F5F' : '#0F7575',
               borderRadius: 12,
@@ -324,8 +345,8 @@ export function SiblingSheet({
             <GitCompareArrows size={16} color="#FFFFFF" strokeWidth={2.4} />
             <Text style={{ color: '#FFFFFF', fontSize: 14, fontWeight: '800' }}>
               {picks.size === 0
-                ? '비교할 가이드라인을 선택하세요'
-                : `${picks.size + 1}개 가이드라인 비교 보기`}
+                ? t(lang, 'siblingsheet.ctaEmpty')
+                : t(lang, 'siblingsheet.ctaCount').replace('{total}', String(picks.size + 1))}
             </Text>
           </Pressable>
         </View>

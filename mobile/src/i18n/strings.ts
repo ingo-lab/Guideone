@@ -1776,6 +1776,90 @@ const STRINGS: Dict = {
     ko: '{heading} {page}페이지로 이동 (검수됨)',
     en: 'Go to {heading} page {page} (verified)',
   },
+
+  // ---------------------------------------------------------------
+  // HM02 — HospitalTimerBadge (R269)
+  //   Timer values/durations are DATA; chrome only here.
+  // ---------------------------------------------------------------
+  'hospitaltimer.nationalStandard': { ko: '전국 표준', en: 'National standard' },
+  'hospitaltimer.protocolBasis': { ko: '프로토콜 기준', en: 'Protocol target' },
+  'hospitaltimer.traumaActivation': { ko: 'Trauma 팀 활성화', en: 'Trauma activation' },
+  'hospitaltimer.minutes': { ko: '{value}분', en: '{value} min' },
+  'hospitaltimer.hours': { ko: '{value}시간', en: '{value} h' },
+  'hospitaltimer.oneHour': { ko: '1시간', en: '1 h' },
+  'hospitaltimer.estimateHint': { ko: '추정값 · 탭하여 병원 변경', en: 'Estimate · tap to switch hospital' },
+  'hospitaltimer.a11y': {
+    ko: '{hospital} 프로토콜 timer 기준값. 탭하면 병원 변경',
+    en: '{hospital} protocol timer targets. Tap to switch hospital',
+  },
+
+  // ---------------------------------------------------------------
+  // RoundsSessionHeader (R269)
+  //   Patient alias / session data = DATA; header chrome only here.
+  //   Ward label keeps department code (DATA) + localized noun.
+  // ---------------------------------------------------------------
+  'roundsheader.eyebrow': { ko: '회진 모드', en: 'Rounds mode' },
+  'roundsheader.endShort': { ko: '종료', en: 'End' },
+  'roundsheader.wardSuffix': { ko: '{dept} 병동', en: '{dept} ward' },
+  'roundsheader.wardGeneric': { ko: '병동 회진', en: 'Ward rounds' },
+  'roundsheader.title': { ko: '오전 회진 · {ward}', en: 'Morning rounds · {ward}' },
+  'roundsheader.privacySubtitle': {
+    ko: '식별정보 비공개 · 호실·임상 정보만 표시',
+    en: 'Identifiers hidden · room and clinical info only',
+  },
+  'roundsheader.confirmTitle': { ko: '회진 종료', en: 'End rounds' },
+  'roundsheader.confirmBody': { ko: '지금 회진을 종료하시겠습니까?', en: 'End rounds now?' },
+  'roundsheader.confirmCancel': { ko: '계속 회진', en: 'Keep going' },
+  'roundsheader.confirmEnd': { ko: '종료', en: 'End' },
+  'roundsheader.a11yBack': { ko: '뒤로', en: 'Back' },
+  'roundsheader.a11yEnd': { ko: '회진 종료', en: 'End rounds' },
+  'roundsheader.a11yHeader': {
+    ko: '회진 중 — {ward} · {elapsed} · {done}/{total} 완료',
+    en: 'In rounds — {ward} · {elapsed} · {done}/{total} done',
+  },
+  'roundsheader.a11yProgress': {
+    ko: '진행률 {done}/{total} · {pct}%',
+    en: 'Progress {done}/{total} · {pct}%',
+  },
+
+  // ---------------------------------------------------------------
+  // CalcPickerSheet (R269)
+  //   Calculator names/categories come from the calc registry = DATA.
+  //   Sheet chrome only here.
+  // ---------------------------------------------------------------
+  'calcpicker.runnerTitle': { ko: '계산기 실행', en: 'Calculator' },
+  'calcpicker.pickerTitle': { ko: '계산기 선택', en: 'Pick a calculator' },
+  'calcpicker.searchPlaceholder': { ko: '계산기 검색 (BSA, GCS, NIHSS…)', en: 'Search calculators (BSA, GCS, NIHSS…)' },
+  'calcpicker.empty': { ko: '검색 결과 없음', en: 'No results' },
+  'calcpicker.a11yBackToList': { ko: '목록으로 돌아가기', en: 'Back to list' },
+  'calcpicker.a11yClose': { ko: '닫기', en: 'Close' },
+  'calcpicker.a11ySearch': { ko: '계산기 검색', en: 'Search calculators' },
+  'calcpicker.a11ySheetClose': { ko: '시트 닫기', en: 'Close sheet' },
+  'calcpicker.a11yRow': { ko: '{name} 계산기 선택', en: 'Pick {name} calculator' },
+
+  // ---------------------------------------------------------------
+  // SiblingSheet (R269)
+  //   Sibling society/guideline names = DATA; sheet chrome only here.
+  // ---------------------------------------------------------------
+  'siblingsheet.title': { ko: '다른 학회와 비교', en: 'Compare societies' },
+  'siblingsheet.subtitle': { ko: '최대 2개 선택 후 비교 보기', en: 'Pick up to 2, then compare' },
+  'siblingsheet.empty': {
+    ko: '동일 분과의 다른 학회 가이드라인을 찾지 못했습니다.\n카탈로그가 지속적으로 추가됩니다.',
+    en: 'No other society guidelines found in this specialty.\nThe catalog keeps growing.',
+  },
+  'siblingsheet.pickCounter': {
+    ko: '{count}개 선택됨 (현재 가이드라인 포함 총 {total}개)',
+    en: '{count} selected (incl. current, {total} total)',
+  },
+  'siblingsheet.ctaEmpty': { ko: '비교할 가이드라인을 선택하세요', en: 'Pick a guideline to compare' },
+  'siblingsheet.ctaCount': { ko: '{total}개 가이드라인 비교 보기', en: 'Compare {total} guidelines' },
+  'siblingsheet.a11yClose': { ko: '비교 시트 닫기', en: 'Close compare sheet' },
+  'siblingsheet.a11yRow': {
+    ko: '{society} {version} 비교 대상으로 {state}',
+    en: '{society} {version} as compare item, {state}',
+  },
+  'siblingsheet.a11yRowSelected': { ko: '선택됨', en: 'selected' },
+  'siblingsheet.a11yRowUnselected': { ko: '선택', en: 'select' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {
