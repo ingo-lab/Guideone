@@ -30,6 +30,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/i18n/strings';
 import { fetchGuidelineBody, type GuidelineBodyDoc } from '@/lib/guidelineBody';
 import {
   buildChips,
@@ -39,6 +40,8 @@ import {
 } from '@/lib/match/sectionMatch';
 import { useGuidelinesIndex } from '@/lib/queries/useGuidelinesIndex';
 import type { CaseLink } from '@/stores/caseNotes';
+import type { Lang } from '@/stores/settings';
+import { useSettingsStore } from '@/stores/settings';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -94,19 +97,23 @@ function useBodiesMap(ids: string[], enabled: boolean): Map<string, GuidelineBod
 const SectionResultRow = memo(function SectionResultRow({
   match,
   onAttach,
+  lang,
 }: {
   match: SectionMatch;
   onAttach: () => void;
+  lang: Lang;
 }) {
-  const REGION_LABEL: Record<string, string> = {
-    kr: '한국',
-    us: '미국',
-    eu: '유럽',
-    jp: '일본',
-    global: '국제',
+  const REGION_KEYS: Record<string, string> = {
+    kr: 'symptomsheet.region.kr',
+    us: 'symptomsheet.region.us',
+    eu: 'symptomsheet.region.eu',
+    jp: 'symptomsheet.region.jp',
+    global: 'symptomsheet.region.global',
   };
   const regionLabel = match.guidelineRegion
-    ? (REGION_LABEL[match.guidelineRegion] ?? match.guidelineRegion)
+    ? (REGION_KEYS[match.guidelineRegion]
+        ? t(lang, REGION_KEYS[match.guidelineRegion])
+        : match.guidelineRegion)
     : '';
   const page = match.page !== undefined ? ` p.${match.page}` : '';
 
@@ -131,10 +138,12 @@ const SectionResultRow = memo(function SectionResultRow({
       <Pressable
         onPress={onAttach}
         accessibilityRole="button"
-        accessibilityLabel={`${match.heading} 메모에 첨부`}
+        accessibilityLabel={t(lang, 'symptomsheet.results.attachA11y').replace('{heading}', match.heading)}
         className="self-start bg-accent-50 border border-accent-200 rounded-full px-3 py-1.5 active:bg-accent-100"
       >
-        <Text className="text-accent-700 text-2xs font-extrabold">메모에 첨부</Text>
+        <Text className="text-accent-700 text-2xs font-extrabold">
+          {t(lang, 'symptomsheet.results.attach')}
+        </Text>
       </Pressable>
     </View>
   );
@@ -144,6 +153,7 @@ const SectionResultRow = memo(function SectionResultRow({
 // Main sheet
 // ---------------------------------------------------------------------------
 export function SymptomSearchSheet({ visible, memoBody, onAttach, onClose }: Props) {
+  const lang = useSettingsStore((s) => s.lang);
   const insets = useSafeAreaInsets();
   const [extraQuery, setExtraQuery] = useState('');
   const [searched, setSearched] = useState(false);
@@ -237,14 +247,14 @@ export function SymptomSearchSheet({ visible, memoBody, onAttach, onClose }: Pro
         <View className="flex-row items-center">
           <Search size={18} color="#191F28" strokeWidth={2.4} />
           <Text className="text-fg-primary text-base font-extrabold ml-2">
-            증상으로 가이드라인 찾기
+            {t(lang, 'symptomsheet.title')}
           </Text>
         </View>
         <Pressable
           onPress={onClose}
           className="p-2 active:opacity-60"
           accessibilityRole="button"
-          accessibilityLabel="닫기"
+          accessibilityLabel={t(lang, 'symptomsheet.a11yClose')}
         >
           <X size={20} color="#8B95A1" strokeWidth={2.2} />
         </Pressable>
@@ -259,7 +269,7 @@ export function SymptomSearchSheet({ visible, memoBody, onAttach, onClose }: Pro
         {chips.length > 0 ? (
           <View className="px-4 mb-3">
             <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
-              메모에서 추출된 토큰
+              {t(lang, 'symptomsheet.chips.header')}
             </Text>
             <ScrollView
               horizontal
@@ -287,11 +297,11 @@ export function SymptomSearchSheet({ visible, memoBody, onAttach, onClose }: Pro
               setExtraQuery(t);
               if (searched) setSearched(false);
             }}
-            placeholder="추가 증상/수치 입력 (선택)"
+            placeholder={t(lang, 'symptomsheet.input.placeholder')}
             placeholderTextColor="#B0B8C1"
             returnKeyType="search"
             onSubmitEditing={handleSearch}
-            accessibilityLabel="추가 증상/수치 입력"
+            accessibilityLabel={t(lang, 'symptomsheet.input.a11y')}
             className="flex-1 text-fg-primary text-sm ml-2"
           />
           {extraQuery.length > 0 ? (
@@ -309,7 +319,7 @@ export function SymptomSearchSheet({ visible, memoBody, onAttach, onClose }: Pro
           onPress={handleSearch}
           disabled={!combinedQuery.trim() || indexLoading}
           accessibilityRole="button"
-          accessibilityLabel="관련 섹션 검색"
+          accessibilityLabel={t(lang, 'symptomsheet.search.a11y')}
           className={`mx-4 mb-4 rounded-2xl py-3 flex-row items-center justify-center active:opacity-80 ${
             combinedQuery.trim() && !indexLoading ? 'bg-accent-500' : 'bg-bg-tertiary'
           }`}
@@ -319,14 +329,16 @@ export function SymptomSearchSheet({ visible, memoBody, onAttach, onClose }: Pro
               combinedQuery.trim() ? 'text-white' : 'text-fg-tertiary'
             }`}
           >
-            {indexLoading ? '로딩 중...' : '관련 섹션 찾기'}
+            {indexLoading
+              ? t(lang, 'symptomsheet.search.loading')
+              : t(lang, 'symptomsheet.search.cta')}
           </Text>
         </Pressable>
 
         {/* Disclaimer */}
         <View className="mx-4 mb-4 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
           <Text className="text-amber-800 text-2xs leading-4">
-            참고용 — 실제 진단·처방은 의료진의 판단에 따라야 합니다.
+            {t(lang, 'symptomsheet.disclaimer')}
           </Text>
         </View>
 
@@ -334,7 +346,9 @@ export function SymptomSearchSheet({ visible, memoBody, onAttach, onClose }: Pro
         {bodiesLoading ? (
           <View className="items-center py-8">
             <ActivityIndicator size="small" color="#0F7575" />
-            <Text className="text-fg-tertiary text-xs mt-2">가이드라인 로딩 중...</Text>
+            <Text className="text-fg-tertiary text-xs mt-2">
+              {t(lang, 'symptomsheet.bodiesLoading')}
+            </Text>
           </View>
         ) : null}
 
@@ -342,7 +356,7 @@ export function SymptomSearchSheet({ visible, memoBody, onAttach, onClose }: Pro
         {searched && !bodiesLoading && matches.length > 0 ? (
           <View className="mx-4">
             <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
-              관련 섹션 {matches.length}건
+              {t(lang, 'symptomsheet.results.header').replace('{n}', String(matches.length))}
             </Text>
             <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
               {matches.map((m) => (
@@ -350,6 +364,7 @@ export function SymptomSearchSheet({ visible, memoBody, onAttach, onClose }: Pro
                   key={`${m.guidelineId}::${m.sectionIdx}`}
                   match={m}
                   onAttach={() => handleAttach(m)}
+                  lang={lang}
                 />
               ))}
             </View>
@@ -360,9 +375,11 @@ export function SymptomSearchSheet({ visible, memoBody, onAttach, onClose }: Pro
         {searched && !bodiesLoading && matches.length === 0 && bodies.size > 0 ? (
           <View className="items-center py-8 mx-4">
             <BookOpen size={32} color="#B0B8C1" strokeWidth={1.5} />
-            <Text className="text-fg-tertiary text-sm font-semibold mt-2">관련 섹션 없음</Text>
+            <Text className="text-fg-tertiary text-sm font-semibold mt-2">
+              {t(lang, 'symptomsheet.empty.title')}
+            </Text>
             <Text className="text-fg-tertiary text-xs mt-1 text-center leading-5">
-              더 구체적인 증상이나 수치를 추가해보세요.
+              {t(lang, 'symptomsheet.empty.body')}
             </Text>
           </View>
         ) : null}
@@ -385,7 +402,7 @@ export function SymptomSearchSheet({ visible, memoBody, onAttach, onClose }: Pro
           style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
           onPress={onClose}
           accessibilityRole="button"
-          accessibilityLabel="시트 닫기"
+          accessibilityLabel={t(lang, 'symptomsheet.a11yBackdropClose')}
         />
         {content}
       </View>

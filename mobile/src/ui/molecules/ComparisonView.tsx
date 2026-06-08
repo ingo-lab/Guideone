@@ -53,9 +53,12 @@ import {
 } from 'react-native';
 import { GitCompareArrows, Minus, Check, X } from 'lucide-react-native';
 
+import { t } from '@/i18n/strings';
 import type { GuidelineIndexEntry } from '@/lib/api';
 import type { GuidelineBodyDoc, BodyRecommendation } from '@/lib/guidelineBody';
 import { useResponsive } from '@/lib/useResponsive';
+import type { Lang } from '@/stores/settings';
+import { useSettingsStore } from '@/stores/settings';
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -211,9 +214,11 @@ function RecBadge({ cls }: { cls: BodyRecommendation['class'] }) {
 function DiffCell({
   rec,
   diff,
+  lang,
 }: {
   rec: BodyRecommendation;
   diff: DiffLabel;
+  lang: Lang;
 }) {
   const diffBg =
     diff === 'differ' ? '#FEFCE8' :
@@ -223,6 +228,11 @@ function DiffCell({
     diff === 'differ' ? '#FDE047' :
     diff === 'new'    ? '#86EFAC' :
     undefined;
+
+  const a11yKey =
+    diff === 'new' ? 'comparison.a11y.recNew' :
+    diff === 'differ' ? 'comparison.a11y.recDiffer' :
+    'comparison.a11y.rec';
 
   return (
     <View
@@ -237,7 +247,7 @@ function DiffCell({
         alignItems: 'flex-start',
         gap: 5,
       }}
-      accessibilityLabel={`권고${diff === 'new' ? ' (신규)' : diff === 'differ' ? ' (차이)' : ''}: ${rec.text}`}
+      accessibilityLabel={t(lang, a11yKey).replace('{text}', rec.text)}
     >
       <View style={{ paddingTop: 2 }}>
         <RecBadge cls={rec.class} />
@@ -261,11 +271,11 @@ function EmptyColumn({ title }: { title: string }) {
 
 // ─── Diff legend ────────────────────────────────────────────────────────────
 
-function DiffLegend() {
+function DiffLegend({ lang }: { lang: Lang }) {
   const items: { bg: string; border: string; label: string }[] = [
-    { bg: '#F5F5F5', border: '#E5E7EB', label: '동일 권고' },
-    { bg: '#FEFCE8', border: '#FDE047', label: '수치 차이' },
-    { bg: '#F0FDF4', border: '#86EFAC', label: '신규 추가' },
+    { bg: '#F5F5F5', border: '#E5E7EB', label: t(lang, 'comparison.legend.same') },
+    { bg: '#FEFCE8', border: '#FDE047', label: t(lang, 'comparison.legend.differ') },
+    { bg: '#F0FDF4', border: '#86EFAC', label: t(lang, 'comparison.legend.new') },
   ];
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, paddingVertical: 10, paddingHorizontal: 16 }}>
@@ -294,10 +304,12 @@ function SummaryStrip({
   guidelines,
   counts,
   common,
+  lang,
 }: {
   guidelines: GuidelineIndexEntry[];
   counts: number[];
   common: number;
+  lang: Lang;
 }) {
   const hasCounts = counts.some((c) => c > 0);
   if (!hasCounts) return null;
@@ -319,18 +331,18 @@ function SummaryStrip({
       }}
     >
       <Text style={{ color: '#0F7575', fontSize: 11, fontWeight: '800', marginBottom: 3 }}>
-        권고 수
+        {t(lang, 'comparison.summary.recCount')}
       </Text>
       <Text style={{ color: '#374151', fontSize: 12, lineHeight: 18 }}>
         {recLabel}
       </Text>
       {common > 0 ? (
         <Text style={{ color: '#6B7280', fontSize: 11, marginTop: 3 }}>
-          공통 권고 {common}개
+          {t(lang, 'comparison.summary.common').replace('{n}', String(common))}
         </Text>
       ) : null}
       <Text style={{ color: '#9CA3AF', fontSize: 9, marginTop: 6 }}>
-        교육·참고용 · 진료 판단은 의료진의 책임입니다
+        {t(lang, 'comparison.summary.note')}
       </Text>
     </View>
   );
@@ -375,11 +387,13 @@ function WideLayout({
   bodies,
   allRecs,
   diffs,
+  lang,
 }: {
   guidelines: GuidelineIndexEntry[];
   bodies: Array<GuidelineBodyDoc | null>;
   allRecs: BodyRecommendation[][];
   diffs: DiffLabel[][];
+  lang: Lang;
 }) {
   const scrollRefs = useRef<Array<ScrollView | null>>([]);
   const isProgrammaticScroll = useRef(false);
@@ -423,21 +437,21 @@ function WideLayout({
             <ColumnHeader guideline={gl} />
 
             {!body ? (
-              <EmptyColumn title="본문 대기 중" />
+              <EmptyColumn title={t(lang, 'comparison.empty.short')} />
             ) : (
               <View style={{ padding: 10 }}>
                 {/* Recommendations section */}
                 {recs.length > 0 ? (
                   <View style={{ marginBottom: 8 }}>
                     <Text style={{ color: '#6B7280', fontSize: 9, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 6 }}>
-                      권고 사항
+                      {t(lang, 'comparison.col.recommendations')}
                     </Text>
                     {recs.slice(0, 12).map((rec, ri) => (
-                      <DiffCell key={`${ci}-rec-${ri}`} rec={rec} diff={colDiffs[ri] ?? 'none'} />
+                      <DiffCell key={`${ci}-rec-${ri}`} rec={rec} diff={colDiffs[ri] ?? 'none'} lang={lang} />
                     ))}
                     {recs.length > 12 ? (
                       <Text style={{ color: '#9CA3AF', fontSize: 10, marginTop: 4 }}>
-                        +{recs.length - 12}개 더 (원문 참조)
+                        {t(lang, 'comparison.col.moreRecs').replace('{n}', String(recs.length - 12))}
                       </Text>
                     ) : null}
                   </View>
@@ -456,7 +470,7 @@ function WideLayout({
                     ))}
                     {sec.paragraphs.length > 3 ? (
                       <Text style={{ color: '#9CA3AF', fontSize: 9 }}>
-                        +{sec.paragraphs.length - 3}개 문단
+                        {t(lang, 'comparison.col.moreParas').replace('{n}', String(sec.paragraphs.length - 3))}
                       </Text>
                     ) : null}
                   </View>
@@ -464,7 +478,7 @@ function WideLayout({
 
                 {body.sections.length > MAX_SECTIONS_DISPLAY ? (
                   <Text style={{ color: '#9CA3AF', fontSize: 10, textAlign: 'center', marginTop: 6 }}>
-                    전체 {body.sections.length}개 섹션 — 원문에서 확인
+                    {t(lang, 'comparison.col.allSections').replace('{n}', String(body.sections.length))}
                   </Text>
                 ) : null}
               </View>
@@ -487,6 +501,7 @@ function TabLayout({
   diffs,
   activeTab,
   onTabChange,
+  lang,
 }: {
   guidelines: GuidelineIndexEntry[];
   bodies: Array<GuidelineBodyDoc | null>;
@@ -494,6 +509,7 @@ function TabLayout({
   diffs: DiffLabel[][];
   activeTab: number;
   onTabChange: (idx: number) => void;
+  lang: Lang;
 }) {
   const gl = guidelines[activeTab];
   const body = bodies[activeTab];
@@ -513,7 +529,9 @@ function TabLayout({
               onPress={() => onTabChange(i)}
               accessibilityRole="tab"
               accessibilityState={{ selected: isActive }}
-              accessibilityLabel={`${g.society.name_ko} ${g.version} 탭`}
+              accessibilityLabel={t(lang, 'comparison.a11y.tab')
+                .replace('{name}', g.society.name_ko)
+                .replace('{version}', g.version)}
               style={{
                 flex: 1,
                 paddingVertical: 10,
@@ -540,20 +558,20 @@ function TabLayout({
         <ColumnHeader guideline={gl} />
 
         {!body ? (
-          <EmptyColumn title="본문이 아직 준비되지 않았습니다. 학회 원문을 직접 확인하세요." />
+          <EmptyColumn title={t(lang, 'comparison.empty.long')} />
         ) : (
           <View style={{ padding: 14 }}>
             {recs.length > 0 ? (
               <View style={{ marginBottom: 12 }}>
                 <Text style={{ color: '#6B7280', fontSize: 9, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 8 }}>
-                  권고 사항
+                  {t(lang, 'comparison.col.recommendations')}
                 </Text>
                 {recs.slice(0, 12).map((rec, ri) => (
-                  <DiffCell key={`tab-rec-${ri}`} rec={rec} diff={colDiffs[ri] ?? 'none'} />
+                  <DiffCell key={`tab-rec-${ri}`} rec={rec} diff={colDiffs[ri] ?? 'none'} lang={lang} />
                 ))}
                 {recs.length > 12 ? (
                   <Text style={{ color: '#9CA3AF', fontSize: 10, marginTop: 4 }}>
-                    +{recs.length - 12}개 더 (원문 참조)
+                    {t(lang, 'comparison.col.moreRecs').replace('{n}', String(recs.length - 12))}
                   </Text>
                 ) : null}
               </View>
@@ -571,7 +589,7 @@ function TabLayout({
                 ))}
                 {sec.paragraphs.length > 5 ? (
                   <Text style={{ color: '#9CA3AF', fontSize: 11 }}>
-                    +{sec.paragraphs.length - 5}개 문단
+                    {t(lang, 'comparison.col.moreParas').replace('{n}', String(sec.paragraphs.length - 5))}
                   </Text>
                 ) : null}
               </View>
@@ -579,7 +597,7 @@ function TabLayout({
 
             {body.sections.length > MAX_SECTIONS_DISPLAY ? (
               <Text style={{ color: '#9CA3AF', fontSize: 11, textAlign: 'center', marginTop: 8 }}>
-                전체 {body.sections.length}개 섹션 — 원문에서 확인
+                {t(lang, 'comparison.col.allSections').replace('{n}', String(body.sections.length))}
               </Text>
             ) : null}
           </View>
@@ -607,6 +625,7 @@ function TabLayout({
  * />
  */
 export function ComparisonView({ guidelines, bodies }: ComparisonViewProps) {
+  const lang = useSettingsStore((s) => s.lang);
   const { isWide } = useResponsive();
   const [activeTab, setActiveTab] = useState(0);
 
@@ -637,10 +656,10 @@ export function ComparisonView({ guidelines, bodies }: ComparisonViewProps) {
       >
         <GitCompareArrows size={14} color="#0F7575" strokeWidth={2.4} />
         <Text style={{ color: '#0F7575', fontSize: 12, fontWeight: '800', marginLeft: 6, flex: 1 }}>
-          가이드라인 비교 ({guidelines.length}개)
+          {t(lang, 'comparison.header').replace('{n}', String(guidelines.length))}
         </Text>
         <Text style={{ color: '#9CA3AF', fontSize: 9, fontWeight: '600' }}>
-          교육·참고용
+          {t(lang, 'comparison.eduTag')}
         </Text>
       </View>
 
@@ -649,10 +668,11 @@ export function ComparisonView({ guidelines, bodies }: ComparisonViewProps) {
         guidelines={guidelines}
         counts={counts}
         common={common}
+        lang={lang}
       />
 
       {/* Diff legend */}
-      <DiffLegend />
+      <DiffLegend lang={lang} />
 
       {/* Main content: wide vs. mobile */}
       {isWide ? (
@@ -661,6 +681,7 @@ export function ComparisonView({ guidelines, bodies }: ComparisonViewProps) {
           bodies={bodies}
           allRecs={allRecs}
           diffs={diffs}
+          lang={lang}
         />
       ) : (
         <TabLayout
@@ -670,6 +691,7 @@ export function ComparisonView({ guidelines, bodies }: ComparisonViewProps) {
           diffs={diffs}
           activeTab={activeTab}
           onTabChange={setActiveTab}
+          lang={lang}
         />
       )}
 
@@ -684,7 +706,7 @@ export function ComparisonView({ guidelines, bodies }: ComparisonViewProps) {
         }}
       >
         <Text style={{ color: '#9CA3AF', fontSize: 9, textAlign: 'center', lineHeight: 14 }}>
-          교육·참고용 · 수치 차이는 임상 맥락에 따라 다를 수 있습니다 · 진료 판단은 의료진의 책임입니다
+          {t(lang, 'comparison.footer')}
         </Text>
       </View>
     </View>
