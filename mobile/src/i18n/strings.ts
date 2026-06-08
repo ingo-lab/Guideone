@@ -1426,6 +1426,168 @@ const STRINGS: Dict = {
   'algoflow.zoom': { ko: '확대 · 축소', en: 'Zoom' },
   'algoflow.zoomOut': { ko: '축소', en: 'Zoom out' },
   'algoflow.zoomIn': { ko: '확대', en: 'Zoom in' },
+
+  // ---------------------------------------------------------------
+  // StreakDetailModal (EN01) — 연속 학습 기록 상세 모달 CHROME only.
+  // Streak counts / dates are DATA (from srCards store) — only the
+  // surrounding labels, milestone copy, and date FORMAT are localized.
+  // F250: 학습 활동 verbiage only — no clinical action verbs.
+  // ---------------------------------------------------------------
+  'streakmodal.title': { ko: '오늘의 학습 streak', en: "Today's learning streak" },
+  'streakmodal.dayUnit': { ko: '일', en: 'd' },
+  // Date format around DATA numbers ({m}/{d} are streak dates)
+  'streakmodal.dateLabel': { ko: '{m}월 {d}일', en: '{m}/{d}' },
+  // Motivational milestones — {remaining}/{current} are DATA numbers
+  'streakmodal.motivate.start': {
+    ko: '오늘 첫 카드 1개부터 시작해요',
+    en: 'Start today with your first card',
+  },
+  'streakmodal.motivate.toWeek': {
+    ko: '꾸준히 쌓는 중! 7일까지 {remaining}일',
+    en: 'Keep it going! {remaining} days to 7',
+  },
+  'streakmodal.motivate.toMonth': {
+    ko: '학습 streak 일주일 넘었어요! 한 달 도전 {remaining}일',
+    en: 'Over a week! {remaining} days to a full month',
+  },
+  'streakmodal.motivate.over': {
+    ko: '{current}일 — 진짜 대단해요',
+    en: '{current} days — amazing work',
+  },
+  // Freeze token label ({n} is DATA count)
+  'streakmodal.freeze.none': { ko: '없음', en: 'None' },
+  'streakmodal.freeze.one': { ko: '❄️ 1개', en: '❄️ 1' },
+  'streakmodal.freeze.two': { ko: '❄️❄️ 2개', en: '❄️❄️ 2' },
+  // Stats row labels
+  'streakmodal.stat.longest': { ko: '최장 학습 streak', en: 'Longest learning streak' },
+  'streakmodal.stat.freezeHeld': { ko: '보유 freeze', en: 'Freeze held' },
+  'streakmodal.stat.longestValue': { ko: '{n}일', en: '{n}d' },
+  // Freeze usage section
+  'streakmodal.freezeSection.title': { ko: 'Freeze 사용', en: 'Use freeze' },
+  'streakmodal.freezeSection.desc': {
+    ko: '최근 3일 중 하루를 선택해 freeze 토큰을 사용하면 학습 streak 이 유지됩니다.',
+    en: 'Pick a day from the last 3 to spend a freeze token and keep your learning streak.',
+  },
+  'streakmodal.freezeSection.rowLabel': {
+    ko: '{date} freeze 사용',
+    en: 'Use freeze for {date}',
+  },
+  'streakmodal.freezeSection.tokenOne': { ko: '토큰 1개', en: '1 token' },
+  // Empty freeze state
+  'streakmodal.freezeEmpty': {
+    ko: 'freeze 토큰이 없어요. 매주 일요일 자동으로 +1 지급됩니다 (최대 2개).',
+    en: 'No freeze tokens. You get +1 automatically every Sunday (up to 2).',
+  },
+  // Info note
+  'streakmodal.infoNote': {
+    ko: '매일 SR 카드를 1개 이상 review 하면 학습 streak 이 쌓입니다. freeze 토큰은 매주 일요일 +1 지급 (최대 2개).',
+    en: 'Review at least one SR card each day to build your learning streak. Freeze tokens are granted +1 every Sunday (up to 2).',
+  },
+  // Alerts
+  'streakmodal.alert.usedTitle': { ko: 'Freeze 사용', en: 'Freeze used' },
+  'streakmodal.alert.usedBody': {
+    ko: '{date} freeze 토큰 사용 완료.\n학습 streak 이 유지됩니다.',
+    en: 'Freeze token used for {date}.\nYour learning streak is preserved.',
+  },
+  'streakmodal.alert.failTitle': { ko: 'Freeze 사용 불가', en: 'Freeze unavailable' },
+  'streakmodal.alert.failBody': {
+    ko: '해당 날짜에는 freeze 를 사용할 수 없습니다.',
+    en: 'Freeze cannot be used for that day.',
+  },
+  'streakmodal.alert.confirm': { ko: '확인', en: 'OK' },
+  // Close + a11y
+  'streakmodal.close': { ko: '닫기', en: 'Close' },
+  'streakmodal.a11yClose': { ko: '닫기', en: 'Close' },
+  'streakmodal.a11yBackdropClose': { ko: '모달 닫기', en: 'Close modal' },
+
+  // ---------------------------------------------------------------
+  // ComparisonView (Pattern B) — guideline side-by-side CHROME only.
+  // Compared guideline bodies, recommendation text, society names,
+  // versions, and section headings come from props (DATA) and are
+  // NOT translated here. {n} placeholders are DATA counts.
+  // F250: informational nouns only — 권고 = recommendation (noun).
+  // ---------------------------------------------------------------
+  'comparison.header': { ko: '가이드라인 비교 ({n}개)', en: 'Guideline comparison ({n})' },
+  'comparison.eduTag': { ko: '교육·참고용', en: 'Educational reference' },
+  // Diff legend
+  'comparison.legend.same': { ko: '동일 권고', en: 'Same recommendation' },
+  'comparison.legend.differ': { ko: '수치 차이', en: 'Value difference' },
+  'comparison.legend.new': { ko: '신규 추가', en: 'New addition' },
+  // Summary strip
+  'comparison.summary.recCount': { ko: '권고 수', en: 'Recommendation count' },
+  'comparison.summary.common': { ko: '공통 권고 {n}개', en: '{n} shared recommendations' },
+  'comparison.summary.note': {
+    ko: '교육·참고용 · 진료 판단은 의료진의 책임입니다',
+    en: 'Educational reference · clinical judgment remains with the clinician',
+  },
+  // Column / section labels
+  'comparison.col.recommendations': { ko: '권고 사항', en: 'Recommendations' },
+  'comparison.col.moreRecs': { ko: '+{n}개 더 (원문 참조)', en: '+{n} more (see source)' },
+  'comparison.col.moreParas': { ko: '+{n}개 문단', en: '+{n} paragraphs' },
+  'comparison.col.allSections': {
+    ko: '전체 {n}개 섹션 — 원문에서 확인',
+    en: 'All {n} sections — view in source',
+  },
+  // Empty-column stubs
+  'comparison.empty.short': { ko: '본문 대기 중', en: 'Body pending' },
+  'comparison.empty.long': {
+    ko: '본문이 아직 준비되지 않았습니다. 학회 원문을 직접 확인하세요.',
+    en: 'The body is not ready yet. Check the society source directly.',
+  },
+  // Diff-cell a11y
+  'comparison.a11y.recNew': { ko: '권고 (신규): {text}', en: 'Recommendation (new): {text}' },
+  'comparison.a11y.recDiffer': { ko: '권고 (차이): {text}', en: 'Recommendation (difference): {text}' },
+  'comparison.a11y.rec': { ko: '권고: {text}', en: 'Recommendation: {text}' },
+  // Tab a11y
+  'comparison.a11y.tab': { ko: '{name} {version} 탭', en: '{name} {version} tab' },
+  // Footer disclaimer
+  'comparison.footer': {
+    ko: '교육·참고용 · 수치 차이는 임상 맥락에 따라 다를 수 있습니다 · 진료 판단은 의료진의 책임입니다',
+    en: 'Educational reference · value differences vary by clinical context · clinical judgment remains with the clinician',
+  },
+
+  // ---------------------------------------------------------------
+  // SymptomSearchSheet — symptom → guideline section search CHROME.
+  // Search RESULTS (heading / snippet / guideline titles), extracted
+  // chips, and region DATA come from sectionMatch + props and are NOT
+  // translated here. Region display labels ARE chrome (symptomsheet.region.*).
+  // F250: informational nouns only — "참고" reference, never prescribe.
+  // ---------------------------------------------------------------
+  'symptomsheet.title': { ko: '증상으로 가이드라인 찾기', en: 'Find guidelines by symptom' },
+  'symptomsheet.a11yClose': { ko: '닫기', en: 'Close' },
+  'symptomsheet.a11yBackdropClose': { ko: '시트 닫기', en: 'Close sheet' },
+  // Extracted-token chips section
+  'symptomsheet.chips.header': { ko: '메모에서 추출된 토큰', en: 'Tokens extracted from memo' },
+  // Extra query input
+  'symptomsheet.input.placeholder': { ko: '추가 증상/수치 입력 (선택)', en: 'Add symptoms/values (optional)' },
+  'symptomsheet.input.a11y': { ko: '추가 증상/수치 입력', en: 'Add symptoms or values' },
+  // Search button
+  'symptomsheet.search.loading': { ko: '로딩 중...', en: 'Loading…' },
+  'symptomsheet.search.cta': { ko: '관련 섹션 찾기', en: 'Find related sections' },
+  'symptomsheet.search.a11y': { ko: '관련 섹션 검색', en: 'Search related sections' },
+  // Disclaimer
+  'symptomsheet.disclaimer': {
+    ko: '참고용 — 실제 진단·처방은 의료진의 판단에 따라야 합니다.',
+    en: 'Reference only — actual clinical decisions rest with the clinician.',
+  },
+  // Loading
+  'symptomsheet.bodiesLoading': { ko: '가이드라인 로딩 중...', en: 'Loading guidelines…' },
+  // Results
+  'symptomsheet.results.header': { ko: '관련 섹션 {n}건', en: '{n} related sections' },
+  'symptomsheet.results.attach': { ko: '메모에 첨부', en: 'Attach to memo' },
+  'symptomsheet.results.attachA11y': { ko: '{heading} 메모에 첨부', en: 'Attach {heading} to memo' },
+  // Empty state
+  'symptomsheet.empty.title': { ko: '관련 섹션 없음', en: 'No related sections' },
+  'symptomsheet.empty.body': {
+    ko: '더 구체적인 증상이나 수치를 추가해보세요.',
+    en: 'Try adding more specific symptoms or values.',
+  },
+  // Region display labels (search result region is DATA; these are chrome)
+  'symptomsheet.region.kr': { ko: '한국', en: 'Korea' },
+  'symptomsheet.region.us': { ko: '미국', en: 'USA' },
+  'symptomsheet.region.eu': { ko: '유럽', en: 'Europe' },
+  'symptomsheet.region.jp': { ko: '일본', en: 'Japan' },
+  'symptomsheet.region.global': { ko: '국제', en: 'International' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {
