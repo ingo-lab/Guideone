@@ -15,6 +15,7 @@
 import { useCallback } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
+import { t } from '@/i18n/strings';
 import {
   DOC_TYPE_FILTERS,
   SOCIETY_LIST,
@@ -22,16 +23,15 @@ import {
   type DocTypeFilter,
   type YearRange,
 } from '@/stores/searchFilters';
+import type { Lang } from '@/stores/settings';
+import { useSettingsStore } from '@/stores/settings';
 
 // ---------------------------------------------------------------------------
-// Year-range chip data
+// Year-range chip data — store value is the source of truth; display label
+// is resolved by lang via searchfilter.year.*.
 // ---------------------------------------------------------------------------
 
-const YEAR_RANGES: { value: YearRange; label: string }[] = [
-  { value: 'all', label: '전체' },
-  { value: 'last5', label: '최근 5년' },
-  { value: 'last2', label: '최근 2년' },
-];
+const YEAR_RANGE_VALUES: YearRange[] = ['all', 'last5', 'last2'];
 
 // ---------------------------------------------------------------------------
 // Generic chip (small selectable pill, no animation overhead for filter rows)
@@ -91,7 +91,18 @@ export interface SearchFilterChipBarProps {
   onFilterChange?: () => void;
 }
 
+/** Doc-type display label (chrome) by lang. The store value stays Korean. */
+function docTypeLabel(lang: Lang, type: DocTypeFilter): string {
+  return t(lang, `searchfilter.doctype.${type}`);
+}
+
+/** Year-range display label (chrome) by lang. */
+function yearRangeLabel(lang: Lang, value: YearRange): string {
+  return t(lang, `searchfilter.year.${value}`);
+}
+
 export function SearchFilterChipBar({ onFilterChange }: SearchFilterChipBarProps) {
+  const lang = useSettingsStore((s) => s.lang);
   const selectedSocieties = useSearchFiltersStore((s) => s.selectedSocieties);
   const yearRange = useSearchFiltersStore((s) => s.yearRange);
   const selectedDocTypes = useSearchFiltersStore((s) => s.selectedDocTypes);
@@ -149,22 +160,22 @@ export function SearchFilterChipBar({ onFilterChange }: SearchFilterChipBarProps
     <View
       className="bg-bg-primary pb-2 border-b border-bg-tertiary"
       accessibilityRole="toolbar"
-      accessibilityLabel="검색 필터"
+      accessibilityLabel={t(lang, 'searchfilter.a11yBar')}
     >
       {/* Active filter count + 전체 해제 row */}
       {isActive ? (
         <View className="flex-row items-center justify-between px-5 pt-2 pb-1">
           <Text className="text-brand-700 text-xs font-extrabold">
-            필터 {filterCount}개 적용
+            {t(lang, 'searchfilter.applied').replace('{count}', String(filterCount))}
           </Text>
           <Pressable
             onPress={handleClear}
             className="active:opacity-60"
             accessibilityRole="button"
-            accessibilityLabel="전체 필터 해제"
+            accessibilityLabel={t(lang, 'searchfilter.a11yClearAll')}
           >
             <Text className="text-fg-tertiary text-xs font-bold underline">
-              전체 해제
+              {t(lang, 'searchfilter.clearAll')}
             </Text>
           </Pressable>
         </View>
@@ -173,12 +184,12 @@ export function SearchFilterChipBar({ onFilterChange }: SearchFilterChipBarProps
       )}
 
       {/* Row 1: 학회 */}
-      <RowLabel>학회</RowLabel>
+      <RowLabel>{t(lang, 'searchfilter.rowSociety')}</RowLabel>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 8 }}
-        accessibilityLabel="학회 필터"
+        accessibilityLabel={t(lang, 'searchfilter.a11ySocietyRow')}
       >
         {SOCIETY_LIST.map((society) => (
           <FilterChip
@@ -186,47 +197,53 @@ export function SearchFilterChipBar({ onFilterChange }: SearchFilterChipBarProps
             label={society.nameKo}
             selected={selectedSocieties.includes(society.code)}
             onPress={() => handleSociety(society.code)}
-            accessibilityLabel={`${society.nameKo} 학회 필터`}
+            accessibilityLabel={t(lang, 'searchfilter.a11ySocietyChip').replace('{name}', society.nameKo)}
           />
         ))}
       </ScrollView>
 
       {/* Row 2: 연도 범위 */}
-      <RowLabel>연도</RowLabel>
+      <RowLabel>{t(lang, 'searchfilter.rowYear')}</RowLabel>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 8 }}
-        accessibilityLabel="연도 범위 필터"
+        accessibilityLabel={t(lang, 'searchfilter.a11yYearRow')}
       >
-        {YEAR_RANGES.map((yr) => (
-          <FilterChip
-            key={yr.value}
-            label={yr.label}
-            selected={yearRange === yr.value}
-            onPress={() => handleYearRange(yr.value)}
-            accessibilityLabel={`연도 ${yr.label} 필터`}
-          />
-        ))}
+        {YEAR_RANGE_VALUES.map((value) => {
+          const label = yearRangeLabel(lang, value);
+          return (
+            <FilterChip
+              key={value}
+              label={label}
+              selected={yearRange === value}
+              onPress={() => handleYearRange(value)}
+              accessibilityLabel={t(lang, 'searchfilter.a11yYearChip').replace('{label}', label)}
+            />
+          );
+        })}
       </ScrollView>
 
       {/* Row 3: 문서 유형 */}
-      <RowLabel>유형</RowLabel>
+      <RowLabel>{t(lang, 'searchfilter.rowType')}</RowLabel>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 4 }}
-        accessibilityLabel="문서 유형 필터"
+        accessibilityLabel={t(lang, 'searchfilter.a11yTypeRow')}
       >
-        {DOC_TYPE_FILTERS.map((type) => (
-          <FilterChip
-            key={type}
-            label={type}
-            selected={isDocTypeSelected(type)}
-            onPress={() => handleDocType(type)}
-            accessibilityLabel={`${type} 유형 필터`}
-          />
-        ))}
+        {DOC_TYPE_FILTERS.map((type) => {
+          const label = docTypeLabel(lang, type);
+          return (
+            <FilterChip
+              key={type}
+              label={label}
+              selected={isDocTypeSelected(type)}
+              onPress={() => handleDocType(type)}
+              accessibilityLabel={t(lang, 'searchfilter.a11yTypeChip').replace('{label}', label)}
+            />
+          );
+        })}
       </ScrollView>
     </View>
   );
