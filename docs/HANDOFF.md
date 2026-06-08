@@ -33,7 +33,8 @@
 - **R234** 의학 약어 사전(idea-collider #7) — `src/data/medicalAbbreviations.ts`(192개 표준 약어, self-written·F250/PHI 스윕) + `src/features/abbrev/searchAbbrev.ts`(순수) + `app/abbreviations.tsx` + cards 진입점. 차트/노트 약어 즉시 오프라인 조회(인턴·실습생 under-served). 글로서리=SaMD 비접촉, PHI 0, 저작권 안전(표준 약어 factual).
 - **R235** 내 체크리스트 빌더(idea-collider #8) — `src/stores/customChecklists.ts`(persist, PHI 가드, cap 50/100) + `src/features/customChecklists/model.ts`(순수) + `app/checklist/builder.tsx` + 집중 리더 `source=custom` 어댑터(`toReaderStepsFromCustom`) + checklist 허브 진입점. 사용자 정의 체크리스트 생성→R227 집중 리더로 실행(시너지). SaMD 비접촉(본인 체크리스트·AI 생성 X), PHI 가드(looksLikePhi).
 - **검증 기준선**: tsc strict 0 · **jest 206 suites / 11,680 tests** 전부 통과. backend 순수모듈 42 tests(py3.9).
-- **⚠️ 가드 2/2 도달(신기능 #7 약어사전·#8 체크리스트빌더 미검증) → 다음 회차(R236)는 반드시 통합 라운드: AB01(약어사전)·CC01(체크리스트빌더) Rule B 페르소나 검증 + features.json 엔트리.**
+- **R236** 통합 라운드(완료) — AB01(약어사전)·CC01(체크리스트빌더) Rule B 페르소나 검증(각 5명, 실제 코드 10명) + features.json 엔트리(AB01 reference·CC01 checklist, _persona_verified 등). 가드 해제. 후속 갭: AB01 동음이의(과별 'CR' 등)·인라인 조회 / CC01 콜드스타트·팀 공유·미검증 안전구역 경고. **가드 재무장: 다음 신기능 2개 후 통합.**
+- **idea-collider 누적 8종 전부 Rule B 검증 완료**: LB02·CD01·DR11·CL02(R229) / RQ01·UC01(R233) / AB01·CC01(R236). features.json 86 엔트리.
 - 의존성 점검 결론: mobile=R214 완료. backend=핀 최신·보안패치 상태(python-jose 3.5.0 post-CVE), 로컬 py3.12 부재로 블라인드 bump 보류(Cloud Run CI가 검증자).
 
 ### 2. 다음 라운드 즉시 시작 가능 (Next) — idea-collider /loop 백로그
