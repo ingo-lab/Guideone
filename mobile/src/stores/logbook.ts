@@ -21,6 +21,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import type { LogbookEntry } from '@/features/logbook/aggregate';
+import { looksLikePhi } from '@/stores/caseNotes';
 
 /** 로그북 상한. 초과 시 가장 오래된(앞쪽) 항목 폐기. */
 export const MAX_LOGBOOK_ENTRIES = 2000;
@@ -47,7 +48,10 @@ export const useLogbookStore = create<LogbookState>()(
           const code = toolCode.trim();
           if (!code) return s;
           const cat = category.trim() || '기타';
-          const tag = dxTag?.trim();
+          const rawTag = dxTag?.trim();
+          // R254 보안 하드닝(defense-in-depth): dxTag 는 비-PHI 진단 라벨만 허용.
+          // PHI 유사 입력이면 태그만 폐기(도구 열림 기록 자체는 유지). callLog.ward 와 동일 패턴.
+          const tag = rawTag && !looksLikePhi(rawTag) ? rawTag : undefined;
           const entry: LogbookEntry = {
             toolCode: code,
             category: cat,
