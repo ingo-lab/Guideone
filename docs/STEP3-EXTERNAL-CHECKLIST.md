@@ -15,6 +15,16 @@
 
 ## Deploy-readiness at a glance
 
+> **내부 빌드 상태 (2026-06-08, R254 기준): ✅ LAUNCH-READY.**
+> 코드·문서 측 작업은 완료·검증 상태입니다 — 남은 건 아래 **👤 USER** 외부 액션뿐:
+> - **검증**: TypeScript strict **0 errors** · jest **218 suites / 12,012 tests** 통과 · backend 순수모듈 테스트 통과.
+> - **보안·PHI 감사(R254)**: 신규 기능 7개 카테고리 **CRITICAL 0 · HIGH 0 (CLEAN)** — console.log 0·하드코딩 시크릿 0·인젝션 0·user-text 전부 PHI 가드.
+> - **컴플라이언스**: F250(액션동사 ESLint enforce)·SaMD 비접촉·가이드라인 본문 0-byte·DisclaimerFooter(F120)·PHI-zero 설계 유지.
+> - **스토어 제출 자료**: `docs/STORE_METADATA.md`(KR/EN listing + 데이터-안전 양식 + 12 신기능 인벤토리) 준비됨.
+> - **기능**: 임상 레퍼런스·점수/계산기·회진(alias-only)·커뮤니티 + 유틸리티 12종(로그북·캐디·콜로그·집중리더·복습큐·단위변환·약어사전·체크리스트빌더·EBM통계·니모닉·역할도구위젯·D-day) 전부 Rule B 페르소나 검증 완료.
+>
+> 즉, **Step 3는 순수 외부 연동/제출 작업**만 남았습니다 (코드 추가 불필요).
+
 | System | Code ready? | What's missing (all 👤 USER) |
 |---|---|---|
 | **Cloud Run backend** | ✅ Yes — Dockerfile + CI workflow + graceful Phase-0 fallback | GCP project, billing, WIF setup, 2 secrets + 4 variables |
