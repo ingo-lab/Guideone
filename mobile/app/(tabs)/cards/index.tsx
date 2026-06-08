@@ -215,6 +215,15 @@ const FEATURE_SECTIONS: NavSection[] = [
         a11yLabel: '의학 약어 사전 — 차트 약어 빠른 검색, 오프라인 192개',
       },
       {
+        route: '/mnemonics',
+        Icon: Brain,
+        iconColor: ICON_COLORS.accent,
+        iconBgClass: 'bg-accent-50',
+        titleKo: '의학 니모닉',
+        subtitleKo: '암기법 모음 · MUDPILES·SOCRATES·SITS · 오프라인 48개',
+        a11yLabel: '의학 니모닉 — 암기법 모음, 교육용 암기 보조, 오프라인 48개',
+      },
+      {
         route: '/(tabs)/cards/journal-club',
         Icon: BookOpen,
         iconColor: ICON_COLORS.recLevelA,

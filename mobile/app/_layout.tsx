@@ -319,6 +319,11 @@ export default function RootLayout() {
             name="abbreviations"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
+          {/* MN01 — 의학 니모닉(암기법) 모음 (교육용 암기 보조 OFFLINE) */}
+          <Stack.Screen
+            name="mnemonics"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
           <Stack.Screen
             name="data-export"
             options={{ headerShown: false, animation: 'slide_from_right' }}
