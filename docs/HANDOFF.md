@@ -35,6 +35,7 @@
 - **검증 기준선**: tsc strict 0 · **jest 206 suites / 11,680 tests** 전부 통과. backend 순수모듈 42 tests(py3.9).
 - **R236** 통합 라운드(완료) — AB01(약어사전)·CC01(체크리스트빌더) Rule B 페르소나 검증(각 5명, 실제 코드 10명) + features.json 엔트리(AB01 reference·CC01 checklist, _persona_verified 등). 가드 해제. 후속 갭: AB01 동음이의(과별 'CR' 등)·인라인 조회 / CC01 콜드스타트·팀 공유·미검증 안전구역 경고. **가드 재무장: 다음 신기능 2개 후 통합.**
 - **idea-collider 누적 8종 전부 Rule B 검증 완료**: LB02·CD01·DR11·CL02(R229) / RQ01·UC01(R233) / AB01·CC01(R236). features.json 86 엔트리.
+- **R237** 체크리스트 시작 템플릿 — R236 검증이 지목한 CC01 #1 갭(콜드스타트) 수정. `src/data/checklistTemplates.ts`(6개 로지스틱/행정 스캐폴드: 인수인계·퇴원행정·발표준비·술기준비·회진준비·입원행정, 임상 권고 X) + builder 빈상태 '템플릿으로 시작' → PHI-가드 create/addStep로 복제. SaMD 비접촉(행정 스캐폴드·"예시 직접 검토"), PHI 0. 신기능 아닌 검증된 갭 수정이라 가드 카운트 미증가. **검증 기준선: jest 207 suites / 11,698 tests.**
 - 의존성 점검 결론: mobile=R214 완료. backend=핀 최신·보안패치 상태(python-jose 3.5.0 post-CVE), 로컬 py3.12 부재로 블라인드 bump 보류(Cloud Run CI가 검증자).
 
 ### 2. 다음 라운드 즉시 시작 가능 (Next) — idea-collider /loop 백로그
