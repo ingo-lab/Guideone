@@ -31,6 +31,7 @@ import {
 import { buildMnemonicCard } from '@/features/mnemonics/mnemonicCard';
 import { listMnemonicCategories, searchMnemonics } from '@/features/mnemonics/searchMnemonics';
 import { useSafeBack } from '@/lib/useSafeBack';
+import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { useMnemonicPrefsStore } from '@/stores/mnemonicPrefs';
 import { useSettingsStore } from '@/stores/settings';
 import { useSrCardsStore } from '@/stores/srCards';
@@ -64,6 +65,7 @@ const FilterChip = memo(function FilterChip({ label, isActive, onPress }: ChipPr
   return (
     <Pressable
       onPress={onPress}
+      hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
       accessibilityRole="tab"
       accessibilityState={{ selected: isActive }}
       accessibilityLabel={`${label} 카테고리 필터`}
@@ -95,6 +97,7 @@ const QuickMnemonicChip = memo(function QuickMnemonicChip({
   return (
     <Pressable
       onPress={() => onPress(mnemonic)}
+      hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
       accessibilityRole="button"
       accessibilityLabel={`${mnemonic} 니모닉 보기`}
       className="px-3 py-2 rounded-xl mr-2 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary active:opacity-70"
@@ -211,6 +214,7 @@ const MnemonicCard = memo(function MnemonicCard({
         ) : (
           <Pressable
             onPress={handleAdd}
+            hitSlop={{ top: 6, bottom: 6, left: 0, right: 0 }}
             accessibilityRole="button"
             accessibilityLabel={`${item.mnemonic} 복습 카드 추가`}
             className="flex-row items-center justify-center py-2 rounded-xl bg-accent-500 active:opacity-80"
@@ -368,6 +372,7 @@ export default function MnemonicsScreen() {
         <View className="flex-row items-center px-2 pt-1 pb-2">
           <Pressable
             onPress={onBack}
+            hitSlop={ICON_HIT_SLOP}
             className="p-3 active:opacity-60"
             accessibilityRole="button"
             accessibilityLabel="뒤로"

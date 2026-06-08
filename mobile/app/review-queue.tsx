@@ -36,6 +36,7 @@ import {
   selectReviewCandidates,
 } from '@/features/reviewQueue/selectCandidates';
 import { useSafeBack } from '@/lib/useSafeBack';
+import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { useAuthStore } from '@/stores/auth';
 import { useLogbookStore } from '@/stores/logbook';
 import { useSrCardsStore } from '@/stores/srCards';
@@ -131,7 +132,11 @@ export default function ReviewQueueScreen() {
                   i !== seeds.length - 1 ? 'border-b border-bg-tertiary' : ''
                 }`}
               >
-                <View className="flex-1 mr-3">
+                <View
+                  className="flex-1 mr-3"
+                  accessible
+                  accessibilityLabel={`${name}, ${category}, 추천 시작`}
+                >
                   <Text className="text-fg-primary text-sm font-bold" numberOfLines={1}>
                     {name}
                   </Text>
@@ -150,6 +155,7 @@ export default function ReviewQueueScreen() {
                 ) : (
                   <Pressable
                     onPress={() => onAdd(s.toolCode)}
+                    hitSlop={{ top: 6, bottom: 6, left: 0, right: 0 }}
                     className="flex-row items-center bg-brand-500 rounded-xl px-3 py-2 active:opacity-80"
                     accessibilityRole="button"
                     accessibilityLabel={`${name} 복습 카드 추가`}
@@ -174,6 +180,7 @@ export default function ReviewQueueScreen() {
         <View className="flex-row items-center px-2 pt-1 pb-2">
           <Pressable
             onPress={onBack}
+            hitSlop={ICON_HIT_SLOP}
             className="p-3 active:opacity-60"
             accessibilityRole="button"
             accessibilityLabel="뒤로"
@@ -184,6 +191,7 @@ export default function ReviewQueueScreen() {
           <View className="flex-1" />
           <Pressable
             onPress={() => router.push('/learn/sr' as never)}
+            hitSlop={ICON_HIT_SLOP}
             className="px-3 py-2 active:opacity-60 flex-row items-center"
             accessibilityRole="button"
             accessibilityLabel="복습하기"
@@ -271,7 +279,11 @@ export default function ReviewQueueScreen() {
                           i !== candidates.length - 1 ? 'border-b border-bg-tertiary' : ''
                         }`}
                       >
-                        <View className="flex-1 mr-3">
+                        <View
+                          className="flex-1 mr-3"
+                          accessible
+                          accessibilityLabel={`${name}, ${category}, ${c.daysSinceLastOpen}일 전, ${c.openCount}회`}
+                        >
                           <Text
                             className="text-fg-primary text-sm font-bold"
                             numberOfLines={1}
@@ -295,6 +307,7 @@ export default function ReviewQueueScreen() {
                         ) : (
                           <Pressable
                             onPress={() => onAdd(c.toolCode)}
+                            hitSlop={{ top: 6, bottom: 6, left: 0, right: 0 }}
                             className="flex-row items-center bg-brand-500 rounded-xl px-3 py-2 active:opacity-80"
                             accessibilityRole="button"
                             accessibilityLabel={`${name} 복습 카드 추가`}
