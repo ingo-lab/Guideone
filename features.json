@@ -2899,6 +2899,76 @@
       ],
       "_persona_log": "docs/persona-verification.md#round-242--consolidation-batch--2-shipped-idea-collider-features-es01--mn01",
       "_round_verified": 242
+    },
+    {
+      "id": "RT01",
+      "category": "reference",
+      "phase": "S0",
+      "priority": "P1",
+      "description": "역할 맞춤 도구 위젯 (Role-relevant Tools home widget) — 사용자 segment(역할)에 맞춰 idea-collider 유틸 도구 3–4개를 홈 '역할 추천 도구' 레일에 자동 노출 (mobile/src/ui/molecules/MyToolsWidget.tsx + mobile/src/data/roleToolsMap.ts + HomeWidgetType 'my_tools'). APP 의 자동 추천(R208 수동 핀과 구별), store read 0 으로 루프 안전. SaMD 비접촉(라벨 명사형), PHI 0",
+      "steps": [
+        "홈 → 'my_tools' 위젯('역할 추천 도구' eyebrow) 렌더 (MyToolsWidget)",
+        "segment 별 정적 도구 맵 조회 (toolsForSegment, ROLE_TOOLS — student/intern/r1-r4/fellow/attending/researcher/private)",
+        "각 도구 타일 탭 → 해당 라우트로 push (router.push, 기존 등록 route 만)",
+        "도구 0개 segment → null 렌더 (아무것도 안 보임)"
+      ],
+      "acceptance": [
+        "segment 별 3–4개 도구가 정적 맵으로 노출 (ROLE_TOOLS, 전 역할 커버)",
+        "모든 href 가 기존 등록 route (STATIC_SHORTCUTS 와 cross-check)",
+        "store read 0 — 셀렉터 없이 정적 맵만 읽어 루프 안전 (재렌더 새 참조 없음)",
+        "R208 수동 핀('내 도구')과 구별되는 자동 추천 — eyebrow '역할 추천 도구'",
+        "라벨 명사형(니모닉/약어 사전/로그북/EBM 통계 등) — F250 위반 없음, 액션 동사 없음",
+        "PHI 0 — 상태 읽기 없음, 라우팅만이 유일 부수효과",
+        "다크 모드 + 디자인 토큰만 (raw hex 없음), TS strict"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "실습생",
+        "인턴",
+        "R2",
+        "연구자",
+        "R3"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-250--consolidation-batch--2-shipped-idea-collider-features-rt01--dd01",
+      "_round_verified": 250
+    },
+    {
+      "id": "DD01",
+      "category": "reference",
+      "phase": "S0",
+      "priority": "P1",
+      "description": "수련 D-day 카운터 (Training Countdown) — 전문의시험·학회 초록 마감·로테이션 종료·당직·휴가 등 본인 수련 일정까지 남은 일수를 KST 기준 whole-day 로 계산·임박순 정렬·D-day 표시하는 개인 카운터 (mobile/app/dday.tsx + mobile/src/stores/ddayEvents.ts + mobile/src/features/dday/ddayCalc.ts). 디바이스 로컬(go.dday.v1), SaMD 비접촉(달력/카운터), PHI 0(looksLikePhi 가드)",
+      "steps": [
+        "도구 → '수련 D-day 카운터' 진입 (mobile/app/dday.tsx)",
+        "일정 추가: label + 날짜(YYYY-MM-DD) + 카테고리 입력 (add, MAX 100)",
+        "남은 일수 KST whole-day 계산 + D-day 라벨 표시 (daysUntil/formatDday: D-N/D-DAY/D+N)",
+        "임박순 정렬 표시 — 미래/오늘 먼저(오름차순), 과거 뒤로 (sortEventsByUpcoming)",
+        "일정 수정/삭제 (edit/remove) — 디바이스 로컬 persist"
+      ],
+      "acceptance": [
+        "남은 일수가 KST(UTC+9) 자정 기준 whole-day 로 결정적 계산 (daysUntil, now 주입)",
+        "D-day 라벨 포맷 정확 (0→D-DAY, +N→D-N, -N→D+N)",
+        "임박순 정렬 (미래/오늘 오름차순 → 과거 내림차순 → 잘못된 날짜 끝, 안정 정렬)",
+        "PHI 0 — label 은 looksLikePhi 가드 통과분만 저장, PHI 감지 시 거부(no-op)",
+        "잘못된 날짜 거부 (isValidYmd) + 일정 cap MAX_DDAY_EVENTS=100 초과 시 no-op",
+        "디바이스 로컬만 (go.dday.v1 AsyncStorage persist) — 네트워크 전송 없음",
+        "라벨 명사형(일정/남은 일수/D-day) — F250 위반 없음, 임상 권고 아님 (SaMD 비접촉)",
+        "면책(본인 입력 개인 일정, 공식 수련 기록·임상 권고 아님)"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "R1",
+        "R2",
+        "R4",
+        "교수님"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-250--consolidation-batch--2-shipped-idea-collider-features-rt01--dd01",
+      "_round_verified": 250
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",
