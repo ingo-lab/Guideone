@@ -15,17 +15,20 @@ import { Linking, Pressable, Text, View } from 'react-native';
 
 import type { DepartmentCode } from '@/data/departmentPresets';
 import { DEPARTMENT_PRESETS } from '@/data/departmentPresets';
+import { t } from '@/i18n/strings';
+import type { Lang } from '@/stores/settings';
+import { useSettingsStore } from '@/stores/settings';
 import type { OncallEntry, Shift } from '@/stores/oncall';
-import { todayStr, useOncallStore } from '@/stores/oncall';
+import { useOncallStore } from '@/stores/oncall';
 
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
 
-const SHIFT_LABEL: Record<Shift, string> = {
-  day: '주간',
-  night: '야간',
-  overnight: '24시간',
+const SHIFT_I18N_KEY: Record<Shift, string> = {
+  day: 'oncall.shift.day',
+  night: 'oncall.shift.night',
+  overnight: 'oncall.shift.overnight',
 };
 
 const SHIFT_BADGE_CLASS: Record<Shift, { bg: string; text: string }> = {
@@ -40,13 +43,15 @@ function dateOffsetFromToday(offsetDays: number): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-function formatDisplayDate(dateStr: string, offsetDays: number): string {
-  if (offsetDays === 0) return '오늘';
-  if (offsetDays === 1) return '내일';
-  if (offsetDays === -1) return '어제';
-  // Format as M월 D일
+function formatDisplayDate(dateStr: string, offsetDays: number, lang: Lang): string {
+  if (offsetDays === 0) return t(lang, 'oncall.date.today');
+  if (offsetDays === 1) return t(lang, 'oncall.date.tomorrow');
+  if (offsetDays === -1) return t(lang, 'oncall.date.yesterday');
+  // Format as M월 D일 (ko) / M/D (en)
   const [, m, d] = dateStr.split('-');
-  return `${parseInt(m, 10)}월 ${parseInt(d, 10)}일`;
+  return t(lang, 'oncall.date.monthDay')
+    .replace('{m}', String(parseInt(m, 10)))
+    .replace('{d}', String(parseInt(d, 10)));
 }
 
 // ---------------------------------------------------------------------------
@@ -55,9 +60,10 @@ function formatDisplayDate(dateStr: string, offsetDays: number): string {
 
 interface EntryRowProps {
   entry: OncallEntry;
+  lang: Lang;
 }
 
-function EntryRow({ entry }: EntryRowProps) {
+function EntryRow({ entry, lang }: EntryRowProps) {
   const router = useRouter();
   const badge = SHIFT_BADGE_CLASS[entry.shift];
 
@@ -79,7 +85,7 @@ function EntryRow({ entry }: EntryRowProps) {
       {/* Shift badge */}
       <View className={`${badge.bg} px-2 py-0.5 rounded mr-3`}>
         <Text className={`${badge.text} text-2xs font-bold`}>
-          {SHIFT_LABEL[entry.shift]}
+          {t(lang, SHIFT_I18N_KEY[entry.shift])}
         </Text>
       </View>
 
@@ -87,7 +93,7 @@ function EntryRow({ entry }: EntryRowProps) {
       <View className="flex-1 mr-2">
         <Text
           className="text-fg-primary dark:text-fg-d-primary text-sm font-semibold"
-          accessibilityLabel={`당직 의사: ${entry.doctorName}`}
+          accessibilityLabel={t(lang, 'oncall.a11yDoctor').replace('{name}', entry.doctorName)}
         >
           {entry.doctorName}
         </Text>
@@ -105,13 +111,13 @@ function EntryRow({ entry }: EntryRowProps) {
             onPress={handlePhonePress}
             className="bg-green-100 dark:bg-green-900 px-3 py-1.5 rounded-lg active:opacity-70"
             accessibilityRole="button"
-            accessibilityLabel={`${entry.doctorName}에게 전화`}
+            accessibilityLabel={t(lang, 'oncall.a11yPhone').replace('{name}', entry.doctorName)}
             hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
           >
             <View className="flex-row items-center gap-1">
               <Phone size={12} color="#16A34A" />
               <Text className="text-green-700 dark:text-green-300 text-2xs font-bold">
-                전화
+                {t(lang, 'oncall.phone')}
               </Text>
             </View>
           </Pressable>
@@ -122,11 +128,11 @@ function EntryRow({ entry }: EntryRowProps) {
             onPress={handlePagePress}
             className="bg-brand-100 dark:bg-brand-900 px-3 py-1.5 rounded-lg active:opacity-70"
             accessibilityRole="button"
-            accessibilityLabel={`${entry.doctorName}에게 페이지`}
+            accessibilityLabel={t(lang, 'oncall.a11yPage').replace('{name}', entry.doctorName)}
             hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
           >
             <Text className="text-brand-700 dark:text-brand-300 text-2xs font-bold">
-              페이지
+              {t(lang, 'oncall.page')}
             </Text>
           </Pressable>
         ) : null}
@@ -147,11 +153,10 @@ interface OncallWidgetProps {
 
 export function OncallWidget({ department, compact = false }: OncallWidgetProps) {
   const router = useRouter();
+  const lang = useSettingsStore((s) => s.lang);
   const forDate = useOncallStore((s) => s.forDate);
 
   const [offsetDays, setOffsetDays] = useState(0);
-  const displayDate = dateOffsetFromToday(offsetDays);
-  const dateStr = offsetDays === 0 ? todayStr() : displayDate.includes('월') ? dateOffsetFromToday(offsetDays) : dateOffsetFromToday(offsetDays);
 
   // Compute target date string directly
   const targetDate = dateOffsetFromToday(offsetDays);
@@ -160,7 +165,7 @@ export function OncallWidget({ department, compact = false }: OncallWidgetProps)
   const preset = DEPARTMENT_PRESETS[department];
   const deptName = preset?.name_ko ?? department;
 
-  const dateLabel = formatDisplayDate(targetDate, offsetDays);
+  const dateLabel = formatDisplayDate(targetDate, offsetDays, lang);
 
   function handleSchedulePress() {
     router.push('/oncall' as never);
@@ -169,13 +174,13 @@ export function OncallWidget({ department, compact = false }: OncallWidgetProps)
   return (
     <View
       className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm"
-      accessibilityLabel={`${deptName} 당직표`}
+      accessibilityLabel={t(lang, 'oncall.a11yWidget').replace('{dept}', deptName)}
     >
       {/* Header */}
       <View className="flex-row items-center px-4 pt-4 pb-3 border-b border-bg-tertiary dark:border-bg-d-tertiary">
         <View className="flex-1">
           <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase">
-            오늘 당직
+            {t(lang, 'oncall.eyebrow')}
           </Text>
           <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold mt-0.5">
             {deptName}
@@ -188,7 +193,7 @@ export function OncallWidget({ department, compact = false }: OncallWidgetProps)
             onPress={() => setOffsetDays((d) => d - 1)}
             className="p-1.5 rounded-lg bg-bg-secondary dark:bg-bg-d-elevated active:opacity-70"
             accessibilityRole="button"
-            accessibilityLabel="이전 날"
+            accessibilityLabel={t(lang, 'oncall.a11yPrevDay')}
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           >
             <ChevronLeft size={14} color="#6B7280" />
@@ -202,7 +207,7 @@ export function OncallWidget({ department, compact = false }: OncallWidgetProps)
             onPress={() => setOffsetDays((d) => d + 1)}
             className="p-1.5 rounded-lg bg-bg-secondary dark:bg-bg-d-elevated active:opacity-70"
             accessibilityRole="button"
-            accessibilityLabel="다음 날"
+            accessibilityLabel={t(lang, 'oncall.a11yNextDay')}
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           >
             <ChevronRight size={14} color="#6B7280" />
@@ -216,25 +221,25 @@ export function OncallWidget({ department, compact = false }: OncallWidgetProps)
           <View className="py-4 items-center">
             <Text
               className="text-fg-tertiary dark:text-fg-d-tertiary text-sm text-center"
-              accessibilityLabel="당직 일정 없음"
+              accessibilityLabel={t(lang, 'oncall.a11yEmpty')}
             >
-              {dateLabel} 당직 일정이 없습니다
+              {t(lang, 'oncall.empty').replace('{date}', dateLabel)}
             </Text>
             {!compact ? (
               <Pressable
                 onPress={handleSchedulePress}
                 className="mt-2 active:opacity-70"
                 accessibilityRole="button"
-                accessibilityLabel="당직표 추가"
+                accessibilityLabel={t(lang, 'oncall.a11yAddSchedule')}
               >
                 <Text className="text-accent-600 text-xs font-semibold">
-                  당직표 추가 →
+                  {t(lang, 'oncall.addSchedule')}
                 </Text>
               </Pressable>
             ) : null}
           </View>
         ) : (
-          entries.map((entry) => <EntryRow key={entry.id} entry={entry} />)
+          entries.map((entry) => <EntryRow key={entry.id} entry={entry} lang={lang} />)
         )}
       </View>
 
@@ -244,10 +249,10 @@ export function OncallWidget({ department, compact = false }: OncallWidgetProps)
           onPress={handleSchedulePress}
           className="flex-row items-center justify-center px-4 pb-3 pt-1 active:opacity-70"
           accessibilityRole="button"
-          accessibilityLabel="전체 당직표 보기"
+          accessibilityLabel={t(lang, 'oncall.a11yViewAll')}
         >
           <Text className="text-accent-600 text-xs font-semibold">
-            전체 당직표 보기
+            {t(lang, 'oncall.viewAll')}
           </Text>
           <ChevronRight size={12} color="#059669" strokeWidth={2.6} />
         </Pressable>
