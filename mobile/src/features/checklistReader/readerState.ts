@@ -15,6 +15,7 @@
  *   - 방어적(빈/음수/범위 밖 입력 → 안전한 clamp / 빈 배열)
  */
 
+import type { CustomChecklistStep } from '@/features/customChecklists/model';
 import type { HandoffTemplate, HandoffSection } from '@/data/handoffChecklists';
 import type { CheckListItem } from '@/features/rounds/types';
 
@@ -130,6 +131,24 @@ export function toReaderStepsFromCheckList(
   for (const item of items) {
     const step = toStep(item?.labelKo);
     if (step) out.push(step);
+  }
+  return out;
+}
+
+/**
+ * "내 체크리스트"(사용자 제작) steps → ReaderStep[].
+ * CustomChecklistStep[] (또는 labelKo 만 가진 유사 배열) → ReaderStep[].
+ * 단계 라벨은 사용자가 직접 입력한 자기 콘텐츠(detail 없음) → labelKo 만 매핑.
+ * null/undefined/빈 배열 → 빈 배열. 빈 라벨은 제외(방어적).
+ */
+export function toReaderStepsFromCustom(
+  steps: ReadonlyArray<Pick<CustomChecklistStep, 'labelKo'>> | null | undefined,
+): ReaderStep[] {
+  if (!Array.isArray(steps)) return [];
+  const out: ReaderStep[] = [];
+  for (const step of steps) {
+    const reader = toStep(step?.labelKo);
+    if (reader) out.push(reader);
   }
   return out;
 }
