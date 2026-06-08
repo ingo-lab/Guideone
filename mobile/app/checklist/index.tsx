@@ -7,7 +7,7 @@
 
 import * as Linking from 'expo-linking';
 import { useRouter } from 'expo-router';
-import { ChevronLeft, ChevronRight, ClipboardList } from 'lucide-react-native';
+import { ChevronLeft, ChevronRight, ClipboardList, ListChecks } from 'lucide-react-native';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -130,6 +130,31 @@ export default function ChecklistIndexScreen() {
             <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm leading-5">
               만성질환 재진 시 의사 확인 항목 (PHI 입력 없음 · 교육·참고용)
             </Text>
+          </View>
+
+          {/* 내 체크리스트 — 사용자 제작 체크리스트 빌더 진입점 */}
+          <View className="px-5 mb-5">
+            <Pressable
+              onPress={() => router.push('/checklist/builder')}
+              className="bg-brand-500 rounded-2xl p-4 active:opacity-90 shadow-sm"
+              accessibilityRole="button"
+              accessibilityLabel="내 체크리스트 만들기"
+            >
+              <View className="flex-row items-center">
+                <View className="w-9 h-9 rounded-xl bg-white/20 items-center justify-center mr-3">
+                  <ListChecks size={18} color="#FFFFFF" strokeWidth={2.2} />
+                </View>
+                <View className="flex-1 mr-2">
+                  <Text className="text-white text-base font-extrabold tracking-tight">
+                    내 체크리스트
+                  </Text>
+                  <Text className="text-brand-100 text-2xs mt-0.5 leading-4">
+                    시술 준비·인수인계·병동 루틴을 직접 단계로 만들고 집중 리더로 실행
+                  </Text>
+                </View>
+                <ChevronRight size={18} color="#FFFFFF" strokeWidth={2.4} />
+              </View>
+            </Pressable>
           </View>
 
           {/* Disease cards */}

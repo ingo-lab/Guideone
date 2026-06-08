@@ -20,6 +20,7 @@ import {
   prevIndex,
   progress,
   toReaderStepsFromCheckList,
+  toReaderStepsFromCustom,
   toReaderStepsFromHandoff,
 } from '@/features/checklistReader/readerState';
 
@@ -311,5 +312,50 @@ describe('toReaderStepsFromCheckList', () => {
     const snapshot = JSON.stringify(input);
     toReaderStepsFromCheckList(input);
     expect(JSON.stringify(input)).toBe(snapshot);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// toReaderStepsFromCustom — "내 체크리스트"(사용자 제작) → ReaderStep[]
+// ---------------------------------------------------------------------------
+
+describe('toReaderStepsFromCustom', () => {
+  const customSteps = [
+    { id: 's1', labelKo: '동의서 확인' },
+    { id: 's2', labelKo: '멸균 장갑 준비' },
+    { id: 's3', labelKo: '위치 확인' },
+  ];
+
+  test('maps step labelKo in order (detail 없음)', () => {
+    const steps = toReaderStepsFromCustom(customSteps);
+    expect(steps).toEqual([
+      { labelKo: '동의서 확인' },
+      { labelKo: '멸균 장갑 준비' },
+      { labelKo: '위치 확인' },
+    ]);
+  });
+
+  test('drops empty labels and trims whitespace', () => {
+    const input = [
+      { id: 'a', labelKo: '' },
+      { id: 'b', labelKo: '  유효  ' },
+      { id: 'c', labelKo: '   ' },
+    ];
+    expect(toReaderStepsFromCustom(input)).toEqual([{ labelKo: '유효' }]);
+  });
+
+  test('null/undefined → empty', () => {
+    expect(toReaderStepsFromCustom(null)).toEqual([]);
+    expect(toReaderStepsFromCustom(undefined)).toEqual([]);
+  });
+
+  test('empty array → empty', () => {
+    expect(toReaderStepsFromCustom([])).toEqual([]);
+  });
+
+  test('does not mutate input array', () => {
+    const snapshot = JSON.stringify(customSteps);
+    toReaderStepsFromCustom(customSteps);
+    expect(JSON.stringify(customSteps)).toBe(snapshot);
   });
 });

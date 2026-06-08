@@ -6,8 +6,9 @@
  * 장갑 낀 손·젖은 손으로 시술/인수인계 중 시선이 환자↔폰 오갈 때 자리를 잃지 않게.
  *
  * 라우트 파라미터:
- *   - source=handoff & id=<HandoffTemplate.id>  → handoffChecklists 평탄화
- *   - source=rounds  & id=<RoundsPatient.id>    → 회진 환자 checklist
+ *   - source=handoff & id=<HandoffTemplate.id>     → handoffChecklists 평탄화
+ *   - source=rounds  & id=<RoundsPatient.id>       → 회진 환자 checklist
+ *   - source=custom  & id=<CustomChecklist.id>     → 사용자 제작 "내 체크리스트"
  *   - title (선택): 헤더에 표시할 체크리스트 이름
  *
  * SaMD 비접촉 경계:
@@ -42,11 +43,13 @@ import {
   prevIndex,
   progress,
   toReaderStepsFromCheckList,
+  toReaderStepsFromCustom,
   toReaderStepsFromHandoff,
   type ReaderStep,
 } from '@/features/checklistReader/readerState';
 import { useRoundsStore } from '@/features/rounds/store';
 import { useSafeBack } from '@/lib/useSafeBack';
+import { useCustomChecklistsStore } from '@/stores/customChecklists';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 // ---------------------------------------------------------------------------
@@ -132,6 +135,9 @@ function useResolvedSteps(): { steps: ReaderStep[]; titleKo: string } {
 
   // 회진 환자 checklist 는 store 구독이 필요 → 항상 hook 호출(조건부 X).
   const getPatient = useRoundsStore((s) => s.getPatient);
+  // "내 체크리스트" 도 store 구독 필요 → 항상 hook 호출(조건부 X).
+  // checklists 배열 참조를 구독해 변경 시 리더가 최신 단계를 반영(루프 안전).
+  const customChecklists = useCustomChecklistsStore((s) => s.checklists);
 
   return useMemo(() => {
     if (source === 'handoff' && id) {
@@ -148,8 +154,15 @@ function useResolvedSteps(): { steps: ReaderStep[]; titleKo: string } {
         titleKo: titleParam || '회진 체크리스트',
       };
     }
+    if (source === 'custom' && id) {
+      const checklist = customChecklists.find((cl) => cl.id === id);
+      return {
+        steps: toReaderStepsFromCustom(checklist?.steps),
+        titleKo: titleParam || checklist?.titleKo || '내 체크리스트',
+      };
+    }
     return { steps: [], titleKo: titleParam || '집중 리더' };
-  }, [source, id, titleParam, getPatient]);
+  }, [source, id, titleParam, getPatient, customChecklists]);
 }
 
 // ---------------------------------------------------------------------------
