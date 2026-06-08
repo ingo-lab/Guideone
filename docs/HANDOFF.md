@@ -49,7 +49,8 @@
 - **R247** dead config 정리 (품질 라운드) — R218 분석이 지목한 `specialtyModes.homeWidgets`(homeLayout과 평행한 미사용 위젯-순서 설정) 제거: WidgetConfig 인터페이스 + defaultWidgets 헬퍼 + 24개 specialty 객체의 homeWidgets 필드 = **58줄 감소**. 소비처 0(grep)·테스트참조 0·tsc 0(live 참조 없음 입증)으로 안전 확인. 동작 무변경(jest 215/11,937 불변). specialtyMode 자체(pinnedScores 등)는 유지.
 - **R248** 단위 변환기 bulk 모드 (UC01 갭 픽스) — R242가 지목한 "여러 값/컬럼 일괄 변환" 해소. `src/features/unitConvert/bulk.ts`(parseValueList/convertList/formatBulkOutput, 순수·1:1 위치보존) + unit-convert 화면 단일/여러값 toggle + multiline 입력 + 결과 리스트 + 복사(Share). 논문 표 값 일괄 환산(연구자 under-served). SaMD 비접촉, PHI 0. 갭 픽스라 가드 유지 1/2.
 - **R249** 수련 D-day 카운터(idea-collider #12) — `src/features/dday/ddayCalc.ts`(순수: daysUntil[결정적 KST day-index, now 주입]/formatDday/isValidYmd/sort) + `src/stores/ddayEvents.ts`(persist, PHI 가드[looksLikePhi], cap100) + `app/dday.tsx`(D-day 배지·근접색·연/월/일 숫자입력[의존성0]·카테고리칩) + profile 진입. 전공의 라이프스타일(시험·학회·로테이션·당직·휴가). SaMD 비접촉(달력), PHI 0. **검증 기준선: jest 218 suites / 12,002 tests.**
-- **⚠️ 가드 2/2 도달(신기능 #11 역할도구위젯[R243]·#12 D-day[R249] 미검증) → 다음 회차(R250)는 반드시 통합 라운드: MT01(역할도구위젯)·DD01(D-day) Rule B 페르소나 검증 + features.json 엔트리.**
+- **R250** 통합 라운드(완료) — RT01(역할도구위젯, MT01은 기존 MyTubes라 충돌 회피)·DD01(D-day) Rule B 페르소나 검증(각 5명, 실제 코드 9명) + features.json 엔트리(90 features, 중복 0). 가드 해제. 후속 갭: RT01 사용기반 개인화·핀 구분 / DD01 콜드스타트·의국 캘린더 연동·알림. **가드 재무장: 다음 신기능 2개 후 통합.**
+- **🎯 idea-collider 누적 신기능 전부 Rule B 검증 완료**: LB02·CD01·DR11·CL02(R229)/RQ01·UC01(R233)/AB01·CC01(R236)/ES01·MN01(R242)/RT01·DD01(R250). features.json 90 엔트리.
 - 의존성 점검 결론: mobile=R214 완료. backend=핀 최신·보안패치 상태(python-jose 3.5.0 post-CVE), 로컬 py3.12 부재로 블라인드 bump 보류(Cloud Run CI가 검증자).
 
 ### 2. 다음 라운드 즉시 시작 가능 (Next) — idea-collider /loop 백로그
