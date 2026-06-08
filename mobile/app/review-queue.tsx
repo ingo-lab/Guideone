@@ -22,15 +22,21 @@ import {
   Layers,
   Plus,
   RefreshCw,
+  Sparkles,
 } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { getSpecialtyMode } from '@/data/specialtyModes';
 import { categoryForCode, displayNameForCode } from '@/features/logbook/categoryForCode';
 import { buildReviewCard } from '@/features/reviewQueue/cardContent';
-import { selectReviewCandidates } from '@/features/reviewQueue/selectCandidates';
+import {
+  seedReviewCandidates,
+  selectReviewCandidates,
+} from '@/features/reviewQueue/selectCandidates';
 import { useSafeBack } from '@/lib/useSafeBack';
+import { useAuthStore } from '@/stores/auth';
 import { useLogbookStore } from '@/stores/logbook';
 import { useSrCardsStore } from '@/stores/srCards';
 import { useToast } from '@/ui/atoms/Toast';
@@ -38,6 +44,9 @@ import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 /** 한 화면에 노출할 복습 후보 상한. */
 const MAX_CANDIDATES = 30;
+
+/** COLD-START 추천 시작 점수 상한. */
+const MAX_SEEDS = 4;
 
 export default function ReviewQueueScreen() {
   const onBack = useSafeBack();
@@ -47,6 +56,9 @@ export default function ReviewQueueScreen() {
   // 루프 안전: primitive 배열 참조만 셀렉트.
   const entries = useLogbookStore((s) => s.entries);
 
+  // 분과 추천 점수(home 화면과 동일 소스: auth user.specialty → specialtyMode).
+  const specialty = useAuthStore((s) => s.user?.specialty);
+
   // 이번 세션에 추가한 code 집합(추가됨 상태 표시용). addCard 는 멱등.
   const [addedCodes, setAddedCodes] = useState<Set<string>>(() => new Set());
 
@@ -54,6 +66,22 @@ export default function ReviewQueueScreen() {
     () => selectReviewCandidates(entries, Date.now(), { limit: MAX_CANDIDATES }),
     [entries],
   );
+
+  // COLD-START 시드: 분과 관련 점수 중 한 번도 안 연 것 → "추천 시작 점수".
+  const seeds = useMemo(() => {
+    const pinnedScoreCodes = specialty
+      ? (getSpecialtyMode(specialty)?.pinnedScores ?? [])
+      : [];
+    const loggedToolCodes = entries.map((e) => e.toolCode);
+    return seedReviewCandidates({
+      pinnedScoreCodes,
+      loggedToolCodes,
+      limit: MAX_SEEDS,
+    });
+  }, [specialty, entries]);
+
+  // 히스토리 후보가 비었을 때(신규/로테이션 사용자) 시드를 위로 끌어올림.
+  const seedFirst = candidates.length === 0 && seeds.length > 0;
 
   function onAdd(code: string) {
     const payload = buildReviewCard(code);
@@ -69,6 +97,73 @@ export default function ReviewQueueScreen() {
       return next;
     });
     toast.show(`${displayNameForCode(code)} 복습 카드 추가됨`);
+  }
+
+  /**
+   * COLD-START "추천 시작 점수" 섹션.
+   * @param prominent true 면 신규/로테이션 사용자용으로 강조 카피 노출.
+   */
+  function renderSeedSection(prominent: boolean) {
+    if (seeds.length === 0) return null;
+    return (
+      <View className={`px-5 ${prominent ? 'mt-3' : 'mt-7'}`}>
+        <View className="flex-row items-center mb-3">
+          <Sparkles size={13} color="#0F7575" strokeWidth={2.2} />
+          <View className="ml-1.5">
+            <Eyebrow color="#0F7575">추천 시작 점수</Eyebrow>
+          </View>
+        </View>
+        {prominent ? (
+          <Text className="text-fg-secondary text-sm mb-3 leading-5">
+            아직 열어 본 적 없는 내 분과 점수입니다. 한 번의 탭으로 복습 카드에 담아
+            처음부터 익혀 보세요.
+          </Text>
+        ) : null}
+        <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
+          {seeds.map((s, i) => {
+            const added = addedCodes.has(s.toolCode);
+            const name = displayNameForCode(s.toolCode);
+            const category = categoryForCode(s.toolCode);
+            return (
+              <View
+                key={s.toolCode}
+                className={`px-4 py-3.5 flex-row items-center ${
+                  i !== seeds.length - 1 ? 'border-b border-bg-tertiary' : ''
+                }`}
+              >
+                <View className="flex-1 mr-3">
+                  <Text className="text-fg-primary text-sm font-bold" numberOfLines={1}>
+                    {name}
+                  </Text>
+                  <Text className="text-fg-tertiary text-2xs mt-0.5" numberOfLines={1}>
+                    {category} · 추천 시작
+                  </Text>
+                </View>
+                {added ? (
+                  <View
+                    className="flex-row items-center rounded-xl px-3 py-2"
+                    style={{ backgroundColor: '#E6F4F4' }}
+                  >
+                    <Check size={14} color="#0F7575" strokeWidth={2.6} />
+                    <Text className="text-brand-700 text-2xs font-extrabold ml-1">추가됨</Text>
+                  </View>
+                ) : (
+                  <Pressable
+                    onPress={() => onAdd(s.toolCode)}
+                    className="flex-row items-center bg-brand-500 rounded-xl px-3 py-2 active:opacity-80"
+                    accessibilityRole="button"
+                    accessibilityLabel={`${name} 복습 카드 추가`}
+                  >
+                    <Plus size={14} color="#FFFFFF" strokeWidth={2.6} />
+                    <Text className="text-white text-2xs font-extrabold ml-1">복습 카드 추가</Text>
+                  </Pressable>
+                )}
+              </View>
+            );
+          })}
+        </View>
+      </View>
+    );
   }
 
   return (
@@ -117,25 +212,32 @@ export default function ReviewQueueScreen() {
           </View>
 
           {candidates.length === 0 ? (
-            /* Empty state — coaching */
-            <View className="mx-5 mt-8 bg-bg-secondary rounded-2xl p-8 items-center">
-              <RefreshCw size={28} color="#8B95A1" strokeWidth={1.8} />
-              <Text className="text-fg-secondary text-sm font-bold mt-3">
-                복습 후보가 아직 없습니다
-              </Text>
-              <Text className="text-fg-tertiary text-2xs mt-2 text-center leading-5">
-                점수·계산기·용량 참고 도구를 사용하면 복습 후보가 쌓입니다. 한 번
-                열어 본 도구가 며칠 지나 기억에서 흐려질 때쯤 이 목록에 나타납니다.
-              </Text>
-              <Pressable
-                onPress={() => router.push('/learn/sr' as never)}
-                className="mt-5 bg-brand-500 rounded-xl px-5 py-3 active:opacity-80"
-                accessibilityRole="button"
-                accessibilityLabel="복습하기"
-              >
-                <Text className="text-white text-sm font-extrabold">복습 카드 보기</Text>
-              </Pressable>
-            </View>
+            <>
+              {/* COLD-START — 히스토리 후보가 없으면 추천 시작 점수를 강조 노출 */}
+              {seedFirst ? renderSeedSection(true) : null}
+
+              {/* Empty state — 히스토리·시드 모두 없을 때만 코칭 노출 */}
+              {seeds.length === 0 ? (
+                <View className="mx-5 mt-8 bg-bg-secondary rounded-2xl p-8 items-center">
+                  <RefreshCw size={28} color="#8B95A1" strokeWidth={1.8} />
+                  <Text className="text-fg-secondary text-sm font-bold mt-3">
+                    복습 후보가 아직 없습니다
+                  </Text>
+                  <Text className="text-fg-tertiary text-2xs mt-2 text-center leading-5">
+                    점수·계산기·용량 참고 도구를 사용하면 복습 후보가 쌓입니다. 한 번
+                    열어 본 도구가 며칠 지나 기억에서 흐려질 때쯤 이 목록에 나타납니다.
+                  </Text>
+                  <Pressable
+                    onPress={() => router.push('/learn/sr' as never)}
+                    className="mt-5 bg-brand-500 rounded-xl px-5 py-3 active:opacity-80"
+                    accessibilityRole="button"
+                    accessibilityLabel="복습하기"
+                  >
+                    <Text className="text-white text-sm font-extrabold">복습 카드 보기</Text>
+                  </Pressable>
+                </View>
+              ) : null}
+            </>
           ) : (
             <>
               {/* Count summary */}
@@ -208,6 +310,9 @@ export default function ReviewQueueScreen() {
                   })}
                 </View>
               </View>
+
+              {/* 추천 시작 점수 — 히스토리 아래에 보조 노출 */}
+              {renderSeedSection(false)}
 
               {/* Disclaimer */}
               <View className="mt-6 mx-5 bg-bg-secondary rounded-2xl p-4">

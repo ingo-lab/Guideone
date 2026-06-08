@@ -148,3 +148,72 @@ export function selectReviewCandidates(
   }
   return candidates;
 }
+
+/**
+ * COLD-START 시드 후보 1개 — 한 번도 열어본 적 없는 추천 점수.
+ *
+ * {@link selectReviewCandidates} 는 이미 로그북에 쌓인 도구만 랭킹하므로,
+ * 새 사용자(빈 로그북)나 한 번도 안 써본 분과 점수는 영원히 노출되지 않음.
+ * 이 시드는 그 공백을 메움 — 분과 관련 점수 중 아직 안 열어본 것을 추천.
+ */
+export interface SeedReviewCandidate {
+  /** 추천 점수 code (예: 'chads2_vasc', 'timi_stemi'). buildReviewCard 호환. */
+  toolCode: string;
+}
+
+/** {@link seedReviewCandidates} 옵션. */
+export interface SeedReviewOptions {
+  /** 분과 관련 점수 code 목록(우선순위 = 배열 순서). */
+  pinnedScoreCodes: readonly string[];
+  /** 사용자가 이미 연 적 있는 도구 code 목록(로그북 기준). */
+  loggedToolCodes: readonly string[];
+  /** 반환 상한. 기본 {@link SEED_DEFAULT_LIMIT}. */
+  limit?: number;
+}
+
+/** 시드 후보 기본 상한. */
+export const SEED_DEFAULT_LIMIT = 4;
+
+/** 문자열 배열 방어 — 배열 아니면 빈 배열. */
+function safeStrings(value: readonly string[] | undefined): readonly string[] {
+  return Array.isArray(value) ? value : [];
+}
+
+/**
+ * 분과 관련 점수 중 "아직 한 번도 안 연" 것을 추천 시드로 선정.
+ *
+ * pinnedScoreCodes 순서를 보존(안정) · 중복 제거 · 로그북에 있는 code 제외.
+ * 순수 · 불변 · 방어적(빈/undefined → []).
+ *
+ * @param opts pinnedScoreCodes / loggedToolCodes / (선택) limit.
+ * @returns 안 열어본 추천 점수 후보(우선순위 순), 상한 적용.
+ */
+export function seedReviewCandidates(opts: SeedReviewOptions): SeedReviewCandidate[] {
+  const pinned = safeStrings(opts?.pinnedScoreCodes);
+  const logged = safeStrings(opts?.loggedToolCodes);
+
+  // 이미 연 도구 집합(공백 trim 후, 비어있지 않은 것만).
+  const loggedSet = new Set<string>();
+  for (const raw of logged) {
+    const code = raw?.trim();
+    if (code) loggedSet.add(code);
+  }
+
+  const limit =
+    Number.isFinite(opts?.limit) && (opts.limit as number) >= 0
+      ? (opts.limit as number)
+      : SEED_DEFAULT_LIMIT;
+
+  const seen = new Set<string>();
+  const seeds: SeedReviewCandidate[] = [];
+  for (const raw of pinned) {
+    if (seeds.length >= limit) break;
+    const code = raw?.trim();
+    if (!code) continue; // 빈/공백 제외
+    if (seen.has(code)) continue; // 중복 제거
+    if (loggedSet.has(code)) continue; // 이미 연 것 제외
+    seen.add(code);
+    seeds.push({ toolCode: code });
+  }
+  return seeds;
+}
