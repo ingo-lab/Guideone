@@ -2835,6 +2835,70 @@
       ],
       "_persona_log": "docs/persona-verification.md#round-236--consolidation-batch--2-shipped-idea-collider-features-ab01--cc01",
       "_round_verified": 236
+    },
+    {
+      "id": "ES01",
+      "category": "reference",
+      "phase": "S0",
+      "priority": "P1",
+      "description": "EBM 연구 통계 계산기 (Study Appraisal Stats) — 2×2 진단검사(민감도/특이도/PPV/NPV/LR±) + 치료효과(ARR/RRR/RR/NNT) 산출 (app/calc/ebm-stats.tsx + src/features/ebmStats/calculators.ts). 순수 역학 수학(임상 해석 X = SaMD 비접촉), PHI 0",
+      "steps": [
+        "도구/계산기 → 'EBM 연구 통계 계산기' 진입 (app/calc/ebm-stats.tsx)",
+        "2×2 진단검사: TP/FP/FN/TN 셀 카운트 입력 → 민감도·특이도·PPV·NPV·LR±·정확도 산출 (diagnostic2x2)",
+        "치료효과: CER/EER 입력 → ARR·RRR·RR·NNT 산출 (treatmentEffect)",
+        "분모 0 항목은 개별 null 로 안전 표시 — 임상 해석 없이 산출값만"
+      ],
+      "acceptance": [
+        "2×2 진단검사 지표(민감도/특이도/PPV/NPV/LR±/정확도)가 표준 공식 산출 (diagnostic2x2)",
+        "치료효과 지표(ARR/RRR/RR/NNT)가 표준 공식 산출 (treatmentEffect, NNT=ceil(1/ARR))",
+        "정상/이상·우수/불충분 등 임상 해석 없음 (SaMD 비접촉)",
+        "분모 0 인 항목은 개별 null — 그레이스풀 (예: TP+FP=0 → ppv 만 null)",
+        "PHI 0 — 연구 집계 숫자(셀 카운트·발생률)만, 환자 식별자 없음",
+        "라벨 명사형(민감도/특이도/PPV/NPV/우도비/NNT) — F250 위반 없음, 임상 권고 아님"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "연구자",
+        "R3",
+        "R2",
+        "인턴"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-242--consolidation-batch--2-shipped-idea-collider-features-es01--mn01",
+      "_round_verified": 242
+    },
+    {
+      "id": "MN01",
+      "category": "learn",
+      "phase": "S0",
+      "priority": "P1",
+      "description": "의학 니모닉 모음 (Medical Mnemonics) — 고전 의학 암기법 48개(감별 16·해부 12·병력 10·병태생리 10) 오프라인 조회 (app/mnemonics.tsx + src/data/medicalMnemonics.ts + src/features/mnemonics/searchMnemonics.ts). 교육용 암기 보조 = SaMD 비접촉, PHI 0",
+      "steps": [
+        "도구/학습 → '의학 니모닉 모음' 진입 (app/mnemonics.tsx)",
+        "검색어로 니모닉/주제 조회 (mnemonic/topicKo 부분 일치, searchMnemonics)",
+        "카테고리 필터로 좁히기 (감별진단·원인 / 해부 / 병력청취·진찰 / 병태생리)",
+        "글자별 명사형 확장 항목 조회 — 임상 조언·지시 없이 암기 보조만"
+      ],
+      "acceptance": [
+        "고전 암기법 48개 · 4 카테고리 수록 (src/data/medicalMnemonics.ts, 감별 16/해부 12/병력 10/병태생리 10)",
+        "니모닉/주제 부분 일치 검색 + 카테고리 필터 (searchMnemonics)",
+        "교육용 암기 보조 표시만 — 임상 판단·지시 없음 (SaMD 비접촉)",
+        "치료/약물/용량 암기법 + 정식 진단기준(MONA/Jones/Duke 등) 의도적 제외 (test enforce)",
+        "F250 — meaningKo/topicKo 명사형만, 액션 동사 금지 (test enforce)",
+        "PHI 0 — 정적 참조 데이터, 환자 정보 없음. 오프라인 동작 (번들, 네트워크 불필요)",
+        "중복 id/mnemonic 없음 (test enforce)"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "실습생",
+        "인턴",
+        "R1"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-242--consolidation-batch--2-shipped-idea-collider-features-es01--mn01",
+      "_round_verified": 242
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",
