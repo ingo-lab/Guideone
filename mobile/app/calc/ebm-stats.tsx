@@ -34,9 +34,11 @@ import {
   type TreatmentEffectResult,
 } from '@/features/ebmStats/calculators';
 import { categoryForCode } from '@/features/logbook/categoryForCode';
+import { t } from '@/i18n/strings';
 import { useSafeBack } from '@/lib/useSafeBack';
 import { useLogbookStore } from '@/stores/logbook';
 import { useRecentCalcsStore } from '@/stores/recentCalcs';
+import { useSettingsStore, type Lang } from '@/stores/settings';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
@@ -74,28 +76,33 @@ function intOrDash(value: number | null): string {
 
 /**
  * 비율(0–1) 신뢰구간 → "95% 신뢰구간 82.4–95.1%" 문자열. null 이면 빈 문자열.
- * F250 명사형: "신뢰구간" 라벨만, 명령형 동사 없음.
+ * F250 명사형: "신뢰구간" 라벨만, 명령형 동사 없음. 라벨은 언어별, 숫자는 무관.
  */
-function ciPct(ci: ConfidenceInterval, digits = 1): string {
+function ciPct(lang: Lang, ci: ConfidenceInterval, digits = 1): string {
   if (ci === null) return '';
   const [lo, hi] = ci;
   if (!Number.isFinite(lo) || !Number.isFinite(hi)) return '';
-  return `95% 신뢰구간 ${(lo * 100).toFixed(digits)}–${(hi * 100).toFixed(digits)}%`;
+  return t(lang, 'ebm.ci')
+    .replace('{lo}', (lo * 100).toFixed(digits))
+    .replace('{hi}', `${(hi * 100).toFixed(digits)}%`);
 }
 
 /**
  * 무차원 비율(우도비·RR) 신뢰구간 → "95% 신뢰구간 5.32–15.21" 문자열.
  * null 이면 빈 문자열.
  */
-function ciRatio(ci: ConfidenceInterval, digits = 2): string {
+function ciRatio(lang: Lang, ci: ConfidenceInterval, digits = 2): string {
   if (ci === null) return '';
   const [lo, hi] = ci;
   if (!Number.isFinite(lo) || !Number.isFinite(hi)) return '';
-  return `95% 신뢰구간 ${lo.toFixed(digits)}–${hi.toFixed(digits)}`;
+  return t(lang, 'ebm.ci')
+    .replace('{lo}', lo.toFixed(digits))
+    .replace('{hi}', hi.toFixed(digits));
 }
 
 export default function EbmStatsScreen() {
   const onBack = useSafeBack();
+  const lang = useSettingsStore((s) => s.lang);
 
   const recordRecent = useRecentCalcsStore((s) => s.record);
   const recordLog = useLogbookStore((s) => s.record);
@@ -188,13 +195,13 @@ export default function EbmStatsScreen() {
             onPress={onBack}
             hitSlop={ICON_HIT_SLOP}
             accessibilityRole="button"
-            accessibilityLabel="뒤로"
+            accessibilityLabel={t(lang, 'common.back')}
             className="p-3 active:opacity-60"
           >
             <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
           </Pressable>
           <Text className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold ml-1">
-            EBM 통계
+            {t(lang, 'ebm.headerTitle')}
           </Text>
         </View>
 
@@ -208,15 +215,14 @@ export default function EbmStatsScreen() {
             <View className="flex-row items-center mb-2">
               <Sigma size={12} color="#0F7575" strokeWidth={2.4} />
               <Text className="text-brand-700 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                연구·저널클럽 통계
+                {t(lang, 'ebm.eyebrow')}
               </Text>
             </View>
             <Text className="text-fg-primary dark:text-fg-d-primary text-2xl font-extrabold tracking-tight leading-8">
-              EBM 연구 통계 계산기
+              {t(lang, 'ebm.title')}
             </Text>
             <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-1.5 leading-5">
-              논문의 2×2 표나 사건 발생률을 입력하면 진단검사 특성(민감도·특이도·우도비)과
-              치료효과 지표(ARR·NNT)를 즉시 계산합니다.
+              {t(lang, 'ebm.subtitle')}
             </Text>
           </View>
 
@@ -225,8 +231,8 @@ export default function EbmStatsScreen() {
             <View className="flex-row bg-bg-secondary dark:bg-bg-d-secondary rounded-full p-1">
               {(
                 [
-                  { key: 'diagnostic' as const, labelKo: '진단검사 (2×2)' },
-                  { key: 'treatment' as const, labelKo: '치료효과' },
+                  { key: 'diagnostic' as const, label: t(lang, 'ebm.modeDiagnostic') },
+                  { key: 'treatment' as const, label: t(lang, 'ebm.modeTreatment') },
                 ]
               ).map((opt) => {
                 const active = mode === opt.key;
@@ -236,7 +242,7 @@ export default function EbmStatsScreen() {
                     onPress={() => switchMode(opt.key)}
                     accessibilityRole="tab"
                     accessibilityState={{ selected: active }}
-                    accessibilityLabel={opt.labelKo}
+                    accessibilityLabel={opt.label}
                     className={`flex-1 py-2.5 rounded-full items-center ${
                       active ? 'bg-white dark:bg-bg-d-tertiary shadow-sm' : 'active:opacity-70'
                     }`}
@@ -248,7 +254,7 @@ export default function EbmStatsScreen() {
                           : 'text-fg-tertiary dark:text-fg-d-tertiary'
                       }`}
                     >
-                      {opt.labelKo}
+                      {opt.label}
                     </Text>
                   </Pressable>
                 );
@@ -258,6 +264,7 @@ export default function EbmStatsScreen() {
 
           {mode === 'diagnostic' ? (
             <DiagnosticPanel
+              lang={lang}
               tp={tp}
               fp={fp}
               fn={fn}
@@ -270,6 +277,7 @@ export default function EbmStatsScreen() {
             />
           ) : (
             <TreatmentPanel
+              lang={lang}
               cerPct={cerPct}
               eerPct={eerPct}
               nControl={nControl}
@@ -285,15 +293,14 @@ export default function EbmStatsScreen() {
           {/* Boundary note — 연구·교육용 통계 · 환자별 판정 아님 */}
           <View className="mt-6 mx-5 bg-bg-secondary dark:bg-bg-d-secondary rounded-2xl p-4">
             <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs leading-5">
-              연구·교육용 통계 · 환자별 판정 아님. 입력한 연구 집계 숫자에 대한 역학·통계
-              계산 결과만 표시하며, 특정 환자의 진단·치료를 판단하지 않습니다.
+              {t(lang, 'ebm.disclaimer')}
             </Text>
           </View>
         </ScrollView>
       </SafeAreaView>
 
       {/* F120: sticky disclaimer footer */}
-      <DisclaimerFooter lang="ko" />
+      <DisclaimerFooter lang={lang} />
     </View>
   );
 }
@@ -303,6 +310,7 @@ export default function EbmStatsScreen() {
 // ---------------------------------------------------------------------------
 
 function DiagnosticPanel({
+  lang,
   tp,
   fp,
   fn,
@@ -313,6 +321,7 @@ function DiagnosticPanel({
   onTn,
   result,
 }: {
+  lang: Lang;
   tp: string;
   fp: string;
   fn: string;
@@ -328,33 +337,37 @@ function DiagnosticPanel({
       {/* 2×2 input grid */}
       <View className="mt-6 px-5">
         <View className="mb-3">
-          <Eyebrow color="#0F7575">2×2 분할표 (빈도)</Eyebrow>
+          <Eyebrow color="#0F7575">{t(lang, 'ebm.section.grid')}</Eyebrow>
         </View>
         <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-3xl px-4 py-4 shadow-sm">
           <View className="flex-row gap-3">
             <CellField
-              label="참양성 (TP)"
-              hint="검사 양성 · 질병 있음"
+              lang={lang}
+              label={t(lang, 'ebm.cell.tpLabel')}
+              hint={t(lang, 'ebm.cell.tpHint')}
               value={tp}
               onChange={onTp}
             />
             <CellField
-              label="위양성 (FP)"
-              hint="검사 양성 · 질병 없음"
+              lang={lang}
+              label={t(lang, 'ebm.cell.fpLabel')}
+              hint={t(lang, 'ebm.cell.fpHint')}
               value={fp}
               onChange={onFp}
             />
           </View>
           <View className="flex-row gap-3 mt-3">
             <CellField
-              label="위음성 (FN)"
-              hint="검사 음성 · 질병 있음"
+              lang={lang}
+              label={t(lang, 'ebm.cell.fnLabel')}
+              hint={t(lang, 'ebm.cell.fnHint')}
               value={fn}
               onChange={onFn}
             />
             <CellField
-              label="참음성 (TN)"
-              hint="검사 음성 · 질병 없음"
+              lang={lang}
+              label={t(lang, 'ebm.cell.tnLabel')}
+              hint={t(lang, 'ebm.cell.tnHint')}
               value={tn}
               onChange={onTn}
             />
@@ -365,50 +378,57 @@ function DiagnosticPanel({
       {/* Results */}
       <View className="mt-6 px-5">
         <View className="mb-3">
-          <Eyebrow color="#0F7575">검사 특성</Eyebrow>
+          <Eyebrow color="#0F7575">{t(lang, 'ebm.section.testChar')}</Eyebrow>
         </View>
         <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-3xl overflow-hidden shadow-sm">
           <ResultRow
-            labelKo="민감도"
+            lang={lang}
+            labelKo={t(lang, 'ebm.row.sensitivity')}
             abbr="Sensitivity"
             value={pct(result?.sensitivity ?? null)}
-            ci={ciPct(result?.sensitivityCi ?? null)}
+            ci={ciPct(lang, result?.sensitivityCi ?? null)}
           />
           <ResultRow
-            labelKo="특이도"
+            lang={lang}
+            labelKo={t(lang, 'ebm.row.specificity')}
             abbr="Specificity"
             value={pct(result?.specificity ?? null)}
-            ci={ciPct(result?.specificityCi ?? null)}
+            ci={ciPct(lang, result?.specificityCi ?? null)}
           />
           <ResultRow
-            labelKo="양성예측도"
+            lang={lang}
+            labelKo={t(lang, 'ebm.row.ppv')}
             abbr="PPV"
             value={pct(result?.ppv ?? null)}
-            ci={ciPct(result?.ppvCi ?? null)}
+            ci={ciPct(lang, result?.ppvCi ?? null)}
           />
           <ResultRow
-            labelKo="음성예측도"
+            lang={lang}
+            labelKo={t(lang, 'ebm.row.npv')}
             abbr="NPV"
             value={pct(result?.npv ?? null)}
-            ci={ciPct(result?.npvCi ?? null)}
+            ci={ciPct(lang, result?.npvCi ?? null)}
           />
           <ResultRow
-            labelKo="양성우도비"
+            lang={lang}
+            labelKo={t(lang, 'ebm.row.lrPos')}
             abbr="LR+"
             value={ratio(result?.lrPos ?? null)}
-            ci={ciRatio(result?.lrPosCi ?? null)}
+            ci={ciRatio(lang, result?.lrPosCi ?? null)}
           />
           <ResultRow
-            labelKo="음성우도비"
+            lang={lang}
+            labelKo={t(lang, 'ebm.row.lrNeg')}
             abbr="LR−"
             value={ratio(result?.lrNeg ?? null)}
-            ci={ciRatio(result?.lrNegCi ?? null)}
+            ci={ciRatio(lang, result?.lrNegCi ?? null)}
           />
           <ResultRow
-            labelKo="정확도"
+            lang={lang}
+            labelKo={t(lang, 'ebm.row.accuracy')}
             abbr="Accuracy"
             value={pct(result?.accuracy ?? null)}
-            ci={ciPct(result?.accuracyCi ?? null)}
+            ci={ciPct(lang, result?.accuracyCi ?? null)}
             isLast
           />
         </View>
@@ -422,6 +442,7 @@ function DiagnosticPanel({
 // ---------------------------------------------------------------------------
 
 function TreatmentPanel({
+  lang,
   cerPct,
   eerPct,
   nControl,
@@ -432,6 +453,7 @@ function TreatmentPanel({
   onNExperimental,
   result,
 }: {
+  lang: Lang;
   cerPct: string;
   eerPct: string;
   nControl: string;
@@ -447,82 +469,87 @@ function TreatmentPanel({
       {/* Event-rate inputs */}
       <View className="mt-6 px-5">
         <View className="mb-3">
-          <Eyebrow color="#0F7575">사건 발생률 (%)</Eyebrow>
+          <Eyebrow color="#0F7575">{t(lang, 'ebm.section.eventRate')}</Eyebrow>
         </View>
         <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-3xl px-5 py-5 shadow-sm">
           <RateField
-            label="대조군 발생률 (CER)"
-            hint="Control Event Rate"
+            lang={lang}
+            label={t(lang, 'ebm.field.cerLabel')}
+            hint={t(lang, 'ebm.field.cerHint')}
             value={cerPct}
             onChange={onCer}
           />
           <View className="h-px bg-bg-tertiary dark:bg-bg-d-tertiary my-4" />
           <RateField
-            label="실험군 발생률 (EER)"
-            hint="Experimental Event Rate"
+            lang={lang}
+            label={t(lang, 'ebm.field.eerLabel')}
+            hint={t(lang, 'ebm.field.eerHint')}
             value={eerPct}
             onChange={onEer}
           />
         </View>
         <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 ml-1">
-          백분율(%)로 입력합니다. 예: 20% → 20
+          {t(lang, 'ebm.eventRateHint')}
         </Text>
       </View>
 
       {/* Optional group sizes → 95% 신뢰구간 */}
       <View className="mt-6 px-5">
         <View className="mb-3">
-          <Eyebrow color="#0F7575">집단 크기 (선택)</Eyebrow>
+          <Eyebrow color="#0F7575">{t(lang, 'ebm.section.groupSize')}</Eyebrow>
         </View>
         <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-3xl px-4 py-4 shadow-sm">
           <View className="flex-row gap-3">
             <CellField
-              label="대조군 n"
-              hint="Control group size"
+              lang={lang}
+              label={t(lang, 'ebm.field.nControlLabel')}
+              hint={t(lang, 'ebm.field.nControlHint')}
               value={nControl}
               onChange={onNControl}
             />
             <CellField
-              label="실험군 n"
-              hint="Experimental group size"
+              lang={lang}
+              label={t(lang, 'ebm.field.nExperimentalLabel')}
+              hint={t(lang, 'ebm.field.nExperimentalHint')}
               value={nExperimental}
               onChange={onNExperimental}
             />
           </View>
         </View>
         <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 ml-1 leading-4">
-          선택 입력. 두 집단 크기를 모두 입력하면 RR·ARR 의 95% 신뢰구간을 함께
-          계산합니다. 비워 두면 점추정치만 표시합니다.
+          {t(lang, 'ebm.groupSizeHint')}
         </Text>
       </View>
 
       {/* Results */}
       <View className="mt-6 px-5">
         <View className="mb-3">
-          <Eyebrow color="#0F7575">치료효과 지표</Eyebrow>
+          <Eyebrow color="#0F7575">{t(lang, 'ebm.section.treatmentMeasure')}</Eyebrow>
         </View>
         <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-3xl overflow-hidden shadow-sm">
           <ResultRow
-            labelKo="절대위험감소"
+            lang={lang}
+            labelKo={t(lang, 'ebm.row.arr')}
             abbr="ARR"
             value={pct(result?.arr ?? null)}
-            ci={ciPct(result?.arrCi ?? null)}
+            ci={ciPct(lang, result?.arrCi ?? null)}
           />
-          <ResultRow labelKo="상대위험감소" abbr="RRR" value={pct(result?.rrr ?? null)} />
+          <ResultRow lang={lang} labelKo={t(lang, 'ebm.row.rrr')} abbr="RRR" value={pct(result?.rrr ?? null)} />
           <ResultRow
-            labelKo="상대위험"
+            lang={lang}
+            labelKo={t(lang, 'ebm.row.rr')}
             abbr="RR"
             value={ratio(result?.rr ?? null)}
-            ci={ciRatio(result?.rrCi ?? null)}
+            ci={ciRatio(lang, result?.rrCi ?? null)}
           />
-          <ResultRow labelKo="치료필요수" abbr="NNT" value={intOrDash(result?.nnt ?? null)} isLast />
+          <ResultRow lang={lang} labelKo={t(lang, 'ebm.row.nnt')} abbr="NNT" value={intOrDash(result?.nnt ?? null)} isLast />
         </View>
         {result && result.nnt === null ? (
           <Text
             className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 ml-1"
             accessibilityLiveRegion="polite"
           >
-            ARR 이 0 이하이면 NNT 는 정의되지 않습니다 (실험군 발생률이 대조군 이상).
+            {t(lang, 'ebm.nntUndefined')}
           </Text>
         ) : null}
       </View>
@@ -536,11 +563,13 @@ function TreatmentPanel({
 
 /** 2×2 분할표 한 칸 입력 필드(절반 너비). */
 function CellField({
+  lang,
   label,
   hint,
   value,
   onChange,
 }: {
+  lang: Lang;
   label: string;
   hint: string;
   value: string;
@@ -562,7 +591,7 @@ function CellField({
         keyboardType="number-pad"
         inputMode="numeric"
         className="bg-bg-secondary dark:bg-bg-d-tertiary text-fg-primary dark:text-fg-d-primary text-2xl font-extrabold tabular-nums rounded-2xl px-3 py-2.5"
-        accessibilityLabel={`${label} 값 입력`}
+        accessibilityLabel={t(lang, 'ebm.fieldInputA11y').replace('{label}', label)}
         accessibilityHint={hint}
       />
     </View>
@@ -571,11 +600,13 @@ function CellField({
 
 /** 발생률(%) 입력 필드. */
 function RateField({
+  lang,
   label,
   hint,
   value,
   onChange,
 }: {
+  lang: Lang;
   label: string;
   hint: string;
   value: string;
@@ -596,7 +627,7 @@ function RateField({
           keyboardType="numbers-and-punctuation"
           inputMode="decimal"
           className="flex-1 text-fg-primary dark:text-fg-d-primary text-3xl font-extrabold tabular-nums py-1"
-          accessibilityLabel={`${label} 값 입력 (퍼센트)`}
+          accessibilityLabel={t(lang, 'ebm.rateInputA11y').replace('{label}', label)}
           accessibilityHint={hint}
         />
         <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-base ml-2">%</Text>
@@ -606,16 +637,22 @@ function RateField({
 }
 
 /**
- * 결과 행: 한글 라벨 + 약어 + 값. 신뢰구간(ci)이 있으면 값 아래 보조 라인으로
+ * 결과 행: (언어별) 라벨 + 약어 + 값. 신뢰구간(ci)이 있으면 값 아래 보조 라인으로
  * "95% 신뢰구간 …" 표시. ci 가 빈 문자열이면 보조 라인 생략.
+ *
+ * labelKo 는 호출부에서 이미 언어별로 선택된 행 라벨(KO 한글 / EN 영문). abbr 는
+ * 언어 무관 약어(Sensitivity / PPV / NNT …). EN 라벨이 약어와 동일하면(예:
+ * Sensitivity) 보조 약어를 숨겨 중복 표시를 막는다(레이아웃 동일 유지).
  */
 function ResultRow({
+  lang,
   labelKo,
   abbr,
   value,
   ci,
   isLast,
 }: {
+  lang: Lang;
   labelKo: string;
   abbr: string;
   value: string;
@@ -623,18 +660,25 @@ function ResultRow({
   isLast?: boolean;
 }) {
   const hasCi = !!ci && ci !== '';
+  const showAbbr = labelKo.toLowerCase() !== abbr.toLowerCase();
   return (
     <View
       accessible
       accessibilityLiveRegion="polite"
-      accessibilityLabel={`${labelKo} ${abbr} ${value}${hasCi ? `, ${ci}` : ''}`}
+      accessibilityLabel={t(lang, 'ebm.rowA11y')
+        .replace('{label}', labelKo)
+        .replace('{abbr}', showAbbr ? abbr : '')
+        .replace(/\s+/g, ' ')
+        .trim() + (hasCi ? `, ${ci}` : '')}
       className={`flex-row items-start justify-between px-5 py-3.5 ${
         isLast ? '' : 'border-b border-bg-tertiary dark:border-bg-d-tertiary'
       }`}
     >
       <View className="flex-row items-baseline pt-0.5">
         <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold">{labelKo}</Text>
-        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs ml-2">{abbr}</Text>
+        {showAbbr ? (
+          <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs ml-2">{abbr}</Text>
+        ) : null}
       </View>
       <View className="items-end">
         <Text className="text-fg-primary dark:text-fg-d-primary text-lg font-extrabold tabular-nums">

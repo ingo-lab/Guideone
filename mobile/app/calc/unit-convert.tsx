@@ -39,9 +39,11 @@ import {
   type ConvertDirection,
   type VitalConversion,
 } from '@/features/unitConvert/converters';
+import { t } from '@/i18n/strings';
 import { useSafeBack } from '@/lib/useSafeBack';
 import { useLogbookStore } from '@/stores/logbook';
 import { useRecentCalcsStore } from '@/stores/recentCalcs';
+import { useSettingsStore, type Lang } from '@/stores/settings';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
@@ -86,6 +88,7 @@ type Mode = 'lab' | 'vital';
 
 export default function UnitConvertScreen() {
   const onBack = useSafeBack();
+  const lang = useSettingsStore((s) => s.lang);
 
   const recordRecent = useRecentCalcsStore((s) => s.record);
   const recordLog = useLogbookStore((s) => s.record);
@@ -246,12 +249,14 @@ export default function UnitConvertScreen() {
     return lab?.refRange.text ?? null;
   }, [mode, selectedAnalyte]);
 
+  // 칩 라벨: 분석물/생체 이름을 언어별로 선택(nameEn / nameKo). 새 STRINGS 키 없음.
   const chips =
     mode === 'lab'
-      ? analytes.map((a) => ({ key: a.key, nameKo: a.nameKo }))
-      : vitals.map((v) => ({ key: v.key, nameKo: v.nameKo }));
+      ? analytes.map((a) => ({ key: a.key, name: lang === 'en' ? a.nameEn : a.nameKo }))
+      : vitals.map((v) => ({ key: v.key, name: lang === 'en' ? v.nameEn : v.nameKo }));
   const activeKey = mode === 'lab' ? analyteKey : vitalKey;
   const onSelectChip = mode === 'lab' ? selectAnalyte : selectVital;
+  // 활성 항목 부제 — 영문/약어 표시명(언어 무관, 항상 nameEn 사용).
   const titleNameEn =
     mode === 'lab' ? selectedAnalyte?.nameEn ?? '' : selectedVital?.nameEn ?? '';
 
@@ -265,13 +270,13 @@ export default function UnitConvertScreen() {
             onPress={onBack}
             hitSlop={ICON_HIT_SLOP}
             accessibilityRole="button"
-            accessibilityLabel="뒤로"
+            accessibilityLabel={t(lang, 'common.back')}
             className="p-3 active:opacity-60"
           >
             <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
           </Pressable>
           <Text className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold ml-1">
-            단위 변환
+            {t(lang, 'unitconv.headerTitle')}
           </Text>
         </View>
 
@@ -285,15 +290,14 @@ export default function UnitConvertScreen() {
             <View className="flex-row items-center mb-2">
               <FlaskConical size={12} color="#0F7575" strokeWidth={2.4} />
               <Text className="text-brand-700 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                검사 수치 단위 변환
+                {t(lang, 'unitconv.eyebrow')}
               </Text>
             </View>
             <Text className="text-fg-primary dark:text-fg-d-primary text-2xl font-extrabold tracking-tight leading-8">
-              임상 단위 변환기
+              {t(lang, 'unitconv.title')}
             </Text>
             <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-1.5 leading-5">
-              관용 단위(mg/dL)와 SI 단위(mmol/L)를 즉시 양방향 환산합니다. 한쪽 칸에
-              값을 입력하면 반대 칸이 자동으로 갱신됩니다.
+              {t(lang, 'unitconv.subtitle')}
             </Text>
           </View>
 
@@ -302,8 +306,8 @@ export default function UnitConvertScreen() {
             <View className="flex-row bg-bg-secondary dark:bg-bg-d-secondary rounded-full p-1">
               {(
                 [
-                  { key: 'lab' as const, labelKo: '검사 수치' },
-                  { key: 'vital' as const, labelKo: '생체 단위' },
+                  { key: 'lab' as const, label: t(lang, 'unitconv.modeLab') },
+                  { key: 'vital' as const, label: t(lang, 'unitconv.modeVital') },
                 ]
               ).map((opt) => {
                 const active = mode === opt.key;
@@ -313,7 +317,7 @@ export default function UnitConvertScreen() {
                     onPress={() => switchMode(opt.key)}
                     accessibilityRole="tab"
                     accessibilityState={{ selected: active }}
-                    accessibilityLabel={opt.labelKo}
+                    accessibilityLabel={opt.label}
                     className={`flex-1 py-2.5 rounded-full items-center ${
                       active ? 'bg-white dark:bg-bg-d-tertiary shadow-sm' : 'active:opacity-70'
                     }`}
@@ -325,7 +329,7 @@ export default function UnitConvertScreen() {
                           : 'text-fg-tertiary dark:text-fg-d-tertiary'
                       }`}
                     >
-                      {opt.labelKo}
+                      {opt.label}
                     </Text>
                   </Pressable>
                 );
@@ -336,7 +340,7 @@ export default function UnitConvertScreen() {
           {/* Analyte / Vital picker */}
           <View className="mt-5 px-5">
             <View className="mb-3">
-              <Eyebrow color="#0F7575">항목</Eyebrow>
+              <Eyebrow color="#0F7575">{t(lang, 'unitconv.section.analyte')}</Eyebrow>
             </View>
             <View className="flex-row flex-wrap gap-2">
               {chips.map((chip) => {
@@ -348,7 +352,7 @@ export default function UnitConvertScreen() {
                     hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
                     accessibilityRole="radio"
                     accessibilityState={{ selected: active }}
-                    accessibilityLabel={chip.nameKo}
+                    accessibilityLabel={chip.name}
                     className={`px-3.5 py-2 rounded-full border ${
                       active
                         ? 'bg-fg-primary border-fg-primary dark:bg-fg-d-primary dark:border-fg-d-primary'
@@ -362,7 +366,7 @@ export default function UnitConvertScreen() {
                           : 'text-fg-secondary dark:text-fg-d-secondary'
                       }`}
                     >
-                      {chip.nameKo}
+                      {chip.name}
                     </Text>
                   </Pressable>
                 );
@@ -376,8 +380,8 @@ export default function UnitConvertScreen() {
               <View className="flex-row bg-bg-secondary dark:bg-bg-d-secondary rounded-full p-1">
                 {(
                   [
-                    { key: 'single' as const, labelKo: '단일' },
-                    { key: 'bulk' as const, labelKo: '여러 값' },
+                    { key: 'single' as const, label: t(lang, 'unitconv.inputSingle') },
+                    { key: 'bulk' as const, label: t(lang, 'unitconv.inputBulk') },
                   ]
                 ).map((opt) => {
                   const active = inputMode === opt.key;
@@ -387,7 +391,7 @@ export default function UnitConvertScreen() {
                       onPress={() => switchInputMode(opt.key)}
                       accessibilityRole="tab"
                       accessibilityState={{ selected: active }}
-                      accessibilityLabel={opt.labelKo}
+                      accessibilityLabel={opt.label}
                       className={`flex-1 py-2.5 rounded-full items-center ${
                         active ? 'bg-white dark:bg-bg-d-tertiary shadow-sm' : 'active:opacity-70'
                       }`}
@@ -399,7 +403,7 @@ export default function UnitConvertScreen() {
                             : 'text-fg-tertiary dark:text-fg-d-tertiary'
                         }`}
                       >
-                        {opt.labelKo}
+                        {opt.label}
                       </Text>
                     </Pressable>
                   );
@@ -412,7 +416,7 @@ export default function UnitConvertScreen() {
           {mode === 'vital' || inputMode === 'single' ? (
           <View className="mt-6 px-5">
             <View className="mb-3">
-              <Eyebrow color="#0F7575">변환</Eyebrow>
+              <Eyebrow color="#0F7575">{t(lang, 'unitconv.section.convert')}</Eyebrow>
             </View>
             <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-3xl px-5 py-5 shadow-sm">
               {/* Left (관용 / A) */}
@@ -420,7 +424,7 @@ export default function UnitConvertScreen() {
                 labelUnit={leftUnit}
                 value={leftValue}
                 onChange={onChangeLeft}
-                accessibilityLabel={`${leftUnit} 값 입력`}
+                accessibilityLabel={t(lang, 'unitconv.fieldInputA11y').replace('{unit}', leftUnit)}
               />
 
               {/* Swap indicator */}
@@ -437,7 +441,7 @@ export default function UnitConvertScreen() {
                 labelUnit={rightUnit}
                 value={rightValue}
                 onChange={onChangeRight}
-                accessibilityLabel={`${rightUnit} 값 입력`}
+                accessibilityLabel={t(lang, 'unitconv.fieldInputA11y').replace('{unit}', rightUnit)}
               />
             </View>
 
@@ -445,7 +449,7 @@ export default function UnitConvertScreen() {
             {refRangeText ? (
               <View className="mt-3 bg-bg-secondary dark:bg-bg-d-secondary rounded-2xl px-4 py-3">
                 <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold mb-0.5">
-                  참고 범위 (관용 단위)
+                  {t(lang, 'unitconv.refRangeLabel')}
                 </Text>
                 <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs leading-5">
                   {refRangeText}
@@ -466,18 +470,19 @@ export default function UnitConvertScreen() {
           {mode === 'lab' && inputMode === 'bulk' ? (
             <View className="mt-6 px-5">
               <View className="mb-3 flex-row items-center justify-between">
-                <Eyebrow color="#0F7575">여러 값</Eyebrow>
+                <Eyebrow color="#0F7575">{t(lang, 'unitconv.section.bulk')}</Eyebrow>
                 {/* 방향 토글 (관용 → SI / SI → 관용) */}
                 <View className="flex-row bg-bg-secondary dark:bg-bg-d-secondary rounded-full p-0.5">
                   {(
                     [
                       {
+                        // 방향 라벨은 단위 기호만(언어 무관).
                         key: 'toSi' as const,
-                        labelKo: `${selectedAnalyte?.conventionalUnit ?? ''} → ${selectedAnalyte?.siUnit ?? ''}`,
+                        label: `${selectedAnalyte?.conventionalUnit ?? ''} → ${selectedAnalyte?.siUnit ?? ''}`,
                       },
                       {
                         key: 'toConventional' as const,
-                        labelKo: `${selectedAnalyte?.siUnit ?? ''} → ${selectedAnalyte?.conventionalUnit ?? ''}`,
+                        label: `${selectedAnalyte?.siUnit ?? ''} → ${selectedAnalyte?.conventionalUnit ?? ''}`,
                       },
                     ]
                   ).map((opt) => {
@@ -489,7 +494,7 @@ export default function UnitConvertScreen() {
                         hitSlop={{ top: 9, bottom: 9, left: 0, right: 0 }}
                         accessibilityRole="tab"
                         accessibilityState={{ selected: active }}
-                        accessibilityLabel={opt.labelKo}
+                        accessibilityLabel={opt.label}
                         className={`px-3 py-1.5 rounded-full ${
                           active ? 'bg-white dark:bg-bg-d-tertiary shadow-sm' : 'active:opacity-70'
                         }`}
@@ -501,7 +506,7 @@ export default function UnitConvertScreen() {
                               : 'text-fg-tertiary dark:text-fg-d-tertiary'
                           }`}
                         >
-                          {opt.labelKo}
+                          {opt.label}
                         </Text>
                       </Pressable>
                     );
@@ -512,18 +517,18 @@ export default function UnitConvertScreen() {
               {/* 여러 값 입력 (multiline) */}
               <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-3xl px-5 py-4 shadow-sm">
                 <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold mb-2">
-                  입력값 ({bulkInUnit})
+                  {t(lang, 'unitconv.bulkInputLabel').replace('{unit}', bulkInUnit)}
                 </Text>
                 <TextInput
                   value={bulkText}
                   onChangeText={onChangeBulk}
-                  placeholder="값을 줄 또는 쉼표로 구분해 입력"
+                  placeholder={t(lang, 'unitconv.bulkPlaceholder')}
                   placeholderTextColor="#8B95A1"
                   multiline
                   textAlignVertical="top"
                   keyboardType="numbers-and-punctuation"
                   className="text-fg-primary dark:text-fg-d-primary text-base font-semibold tabular-nums min-h-[88px] leading-6"
-                  accessibilityLabel="여러 값 입력"
+                  accessibilityLabel={t(lang, 'unitconv.bulkInputA11y')}
                 />
               </View>
 
@@ -534,19 +539,23 @@ export default function UnitConvertScreen() {
                     <Text
                       className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold"
                       accessibilityLiveRegion="polite"
-                      accessibilityLabel={`결과 ${bulkValidCount}개 변환, 전체 ${bulkRows.length}개`}
+                      accessibilityLabel={t(lang, 'unitconv.bulkResultA11y')
+                        .replace('{valid}', String(bulkValidCount))
+                        .replace('{total}', String(bulkRows.length))}
                     >
-                      결과 ({bulkValidCount} / {bulkRows.length})
+                      {t(lang, 'unitconv.bulkResultLabel')
+                        .replace('{valid}', String(bulkValidCount))
+                        .replace('{total}', String(bulkRows.length))}
                     </Text>
                     <Pressable
                       onPress={onCopyBulk}
                       hitSlop={ICON_HIT_SLOP}
                       accessibilityRole="button"
-                      accessibilityLabel="결과 복사"
+                      accessibilityLabel={t(lang, 'unitconv.copyA11y')}
                       className="flex-row items-center px-2.5 py-1 rounded-full bg-brand-50 dark:bg-bg-d-tertiary active:opacity-70"
                     >
                       <Copy size={12} color="#0F7575" strokeWidth={2.4} />
-                      <Text className="text-brand-700 text-2xs font-bold ml-1">복사</Text>
+                      <Text className="text-brand-700 text-2xs font-bold ml-1">{t(lang, 'unitconv.copy')}</Text>
                     </Pressable>
                   </View>
                   {bulkRows.map((row, idx) => (
@@ -555,6 +564,7 @@ export default function UnitConvertScreen() {
                       row={row}
                       inUnit={bulkInUnit}
                       outUnit={bulkOutUnit}
+                      lang={lang}
                     />
                   ))}
                 </View>
@@ -572,15 +582,14 @@ export default function UnitConvertScreen() {
           {/* Disclaimer / boundary note */}
           <View className="mt-6 mx-5 bg-bg-secondary dark:bg-bg-d-secondary rounded-2xl p-4">
             <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs leading-5">
-              단순 단위 환산 결과만 표시합니다. 정상·이상 판정이나 임상 해석은 제공하지
-              않으며, 검사실·측정법에 따라 기준 단위가 다를 수 있습니다.
+              {t(lang, 'unitconv.disclaimer')}
             </Text>
           </View>
         </ScrollView>
       </SafeAreaView>
 
       {/* F120: sticky disclaimer footer */}
-      <DisclaimerFooter lang="ko" />
+      <DisclaimerFooter lang={lang} />
     </View>
   );
 }
@@ -626,21 +635,26 @@ function BulkResultRow({
   row,
   inUnit,
   outUnit,
+  lang,
 }: {
   row: BulkConvertRow;
   inUnit: string;
   outUnit: string;
+  lang: Lang;
 }) {
   const invalid = row.input === null || row.output === null;
   const inLabel = row.input === null ? row.raw : `${row.input} ${inUnit}`;
+  const a11yLabel = invalid
+    ? t(lang, 'unitconv.rowCheckNeededA11y').replace('{raw}', row.raw)
+    : t(lang, 'unitconv.rowResultA11y')
+        .replace('{input}', String(row.input))
+        .replace('{inUnit}', inUnit)
+        .replace('{output}', String(row.output))
+        .replace('{outUnit}', outUnit);
   return (
     <View
       className="flex-row items-center justify-between py-1.5 border-t border-bg-tertiary dark:border-bg-d-tertiary"
-      accessibilityLabel={
-        invalid
-          ? `${row.raw} 확인 필요`
-          : `입력값 ${row.input} ${inUnit}, 결과 ${row.output} ${outUnit}`
-      }
+      accessibilityLabel={a11yLabel}
     >
       <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm font-semibold tabular-nums">
         {inLabel}
@@ -648,7 +662,7 @@ function BulkResultRow({
       <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mx-2">→</Text>
       {invalid ? (
         <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-sm font-semibold">
-          — 확인 필요
+          {t(lang, 'unitconv.rowCheckNeeded')}
         </Text>
       ) : (
         <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-extrabold tabular-nums">
