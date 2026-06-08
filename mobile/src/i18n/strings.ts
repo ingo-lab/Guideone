@@ -728,6 +728,109 @@ const STRINGS: Dict = {
   },
 
   // ---------------------------------------------------------------
+  // Unit converter — 임상 단위 변환기 (UC01) — UI chrome only.
+  // Analyte / vital NAMES come from converters.ts { nameKo, nameEn }
+  // (rendered by lang). Units (mg/dL, mmol/L) are language-neutral.
+  // ---------------------------------------------------------------
+  'unitconv.headerTitle': { ko: '단위 변환', en: 'Unit Convert' },
+  'unitconv.eyebrow': { ko: '검사 수치 단위 변환', en: 'Lab value unit conversion' },
+  'unitconv.title': { ko: '임상 단위 변환기', en: 'Clinical Unit Converter' },
+  'unitconv.subtitle': {
+    ko: '관용 단위(mg/dL)와 SI 단위(mmol/L)를 즉시 양방향 환산합니다. 한쪽 칸에 값을 입력하면 반대 칸이 자동으로 갱신됩니다.',
+    en: 'Convert between conventional (mg/dL) and SI (mmol/L) units both ways instantly. Type a value in one field and the other updates automatically.',
+  },
+  'unitconv.modeLab': { ko: '검사 수치', en: 'Lab values' },
+  'unitconv.modeVital': { ko: '생체 단위', en: 'Vital units' },
+  'unitconv.section.analyte': { ko: '항목', en: 'Analyte' },
+  'unitconv.inputSingle': { ko: '단일', en: 'Single' },
+  'unitconv.inputBulk': { ko: '여러 값', en: 'Multiple' },
+  'unitconv.section.convert': { ko: '변환', en: 'Convert' },
+  'unitconv.section.bulk': { ko: '여러 값', en: 'Multiple values' },
+  'unitconv.fieldInputA11y': { ko: '{unit} 값 입력', en: 'Enter {unit} value' },
+  'unitconv.refRangeLabel': { ko: '참고 범위 (관용 단위)', en: 'Reference range (conventional units)' },
+  'unitconv.bulkInputLabel': { ko: '입력값 ({unit})', en: 'Input values ({unit})' },
+  'unitconv.bulkPlaceholder': { ko: '값을 줄 또는 쉼표로 구분해 입력', en: 'Enter values separated by lines or commas' },
+  'unitconv.bulkInputA11y': { ko: '여러 값 입력', en: 'Enter multiple values' },
+  'unitconv.bulkResultLabel': { ko: '결과 ({valid} / {total})', en: 'Results ({valid} / {total})' },
+  'unitconv.bulkResultA11y': { ko: '결과 {valid}개 변환, 전체 {total}개', en: '{valid} of {total} values converted' },
+  'unitconv.copy': { ko: '복사', en: 'Copy' },
+  'unitconv.copyA11y': { ko: '결과 복사', en: 'Copy results' },
+  'unitconv.rowCheckNeeded': { ko: '— 확인 필요', en: '— Check input' },
+  'unitconv.rowCheckNeededA11y': { ko: '{raw} 확인 필요', en: '{raw} needs checking' },
+  'unitconv.rowResultA11y': {
+    ko: '입력값 {input} {inUnit}, 결과 {output} {outUnit}',
+    en: 'Input {input} {inUnit}, result {output} {outUnit}',
+  },
+  'unitconv.disclaimer': {
+    ko: '단순 단위 환산 결과만 표시합니다. 정상·이상 판정이나 임상 해석은 제공하지 않으며, 검사실·측정법에 따라 기준 단위가 다를 수 있습니다.',
+    en: 'Shows unit conversion results only. It offers no normal/abnormal judgment or clinical interpretation, and reference units may vary by lab and method.',
+  },
+
+  // ---------------------------------------------------------------
+  // EBM statistics — EBM 연구 통계 계산기 (UC/EBM) — UI chrome only.
+  // Result row labels: KO uses labelKo from the screen, EN reuses the
+  // already-English `abbr` (Sensitivity, NNT…) — no duplicate STRINGS.
+  // ---------------------------------------------------------------
+  'ebm.headerTitle': { ko: 'EBM 통계', en: 'EBM Stats' },
+  'ebm.eyebrow': { ko: '연구·저널클럽 통계', en: 'Research · journal-club statistics' },
+  'ebm.title': { ko: 'EBM 연구 통계 계산기', en: 'EBM Study Statistics Calculator' },
+  'ebm.subtitle': {
+    ko: '논문의 2×2 표나 사건 발생률을 입력하면 진단검사 특성(민감도·특이도·우도비)과 치료효과 지표(ARR·NNT)를 즉시 계산합니다.',
+    en: 'Enter a study’s 2×2 table or event rates to instantly compute diagnostic test characteristics (sensitivity, specificity, likelihood ratios) and treatment effect measures (ARR, NNT).',
+  },
+  'ebm.modeDiagnostic': { ko: '진단검사 (2×2)', en: 'Diagnostic (2×2)' },
+  'ebm.modeTreatment': { ko: '치료효과', en: 'Treatment effect' },
+  'ebm.section.grid': { ko: '2×2 분할표 (빈도)', en: '2×2 contingency table (counts)' },
+  'ebm.cell.tpLabel': { ko: '참양성 (TP)', en: 'True positive (TP)' },
+  'ebm.cell.tpHint': { ko: '검사 양성 · 질병 있음', en: 'Test positive · disease present' },
+  'ebm.cell.fpLabel': { ko: '위양성 (FP)', en: 'False positive (FP)' },
+  'ebm.cell.fpHint': { ko: '검사 양성 · 질병 없음', en: 'Test positive · disease absent' },
+  'ebm.cell.fnLabel': { ko: '위음성 (FN)', en: 'False negative (FN)' },
+  'ebm.cell.fnHint': { ko: '검사 음성 · 질병 있음', en: 'Test negative · disease present' },
+  'ebm.cell.tnLabel': { ko: '참음성 (TN)', en: 'True negative (TN)' },
+  'ebm.cell.tnHint': { ko: '검사 음성 · 질병 없음', en: 'Test negative · disease absent' },
+  'ebm.section.testChar': { ko: '검사 특성', en: 'Test characteristics' },
+  'ebm.row.sensitivity': { ko: '민감도', en: 'Sensitivity' },
+  'ebm.row.specificity': { ko: '특이도', en: 'Specificity' },
+  'ebm.row.ppv': { ko: '양성예측도', en: 'Positive predictive value' },
+  'ebm.row.npv': { ko: '음성예측도', en: 'Negative predictive value' },
+  'ebm.row.lrPos': { ko: '양성우도비', en: 'Positive likelihood ratio' },
+  'ebm.row.lrNeg': { ko: '음성우도비', en: 'Negative likelihood ratio' },
+  'ebm.row.accuracy': { ko: '정확도', en: 'Accuracy' },
+  'ebm.section.eventRate': { ko: '사건 발생률 (%)', en: 'Event rates (%)' },
+  'ebm.field.cerLabel': { ko: '대조군 발생률 (CER)', en: 'Control event rate (CER)' },
+  'ebm.field.cerHint': { ko: 'Control Event Rate', en: 'Control Event Rate' },
+  'ebm.field.eerLabel': { ko: '실험군 발생률 (EER)', en: 'Experimental event rate (EER)' },
+  'ebm.field.eerHint': { ko: 'Experimental Event Rate', en: 'Experimental Event Rate' },
+  'ebm.eventRateHint': { ko: '백분율(%)로 입력합니다. 예: 20% → 20', en: 'Enter as a percentage (%). e.g. 20% → 20' },
+  'ebm.section.groupSize': { ko: '집단 크기 (선택)', en: 'Group sizes (optional)' },
+  'ebm.field.nControlLabel': { ko: '대조군 n', en: 'Control n' },
+  'ebm.field.nControlHint': { ko: 'Control group size', en: 'Control group size' },
+  'ebm.field.nExperimentalLabel': { ko: '실험군 n', en: 'Experimental n' },
+  'ebm.field.nExperimentalHint': { ko: 'Experimental group size', en: 'Experimental group size' },
+  'ebm.groupSizeHint': {
+    ko: '선택 입력. 두 집단 크기를 모두 입력하면 RR·ARR 의 95% 신뢰구간을 함께 계산합니다. 비워 두면 점추정치만 표시합니다.',
+    en: 'Optional. Enter both group sizes to also compute the 95% confidence intervals for RR and ARR. Leave blank to show point estimates only.',
+  },
+  'ebm.section.treatmentMeasure': { ko: '치료효과 지표', en: 'Treatment effect measures' },
+  'ebm.row.arr': { ko: '절대위험감소', en: 'Absolute risk reduction' },
+  'ebm.row.rrr': { ko: '상대위험감소', en: 'Relative risk reduction' },
+  'ebm.row.rr': { ko: '상대위험', en: 'Relative risk' },
+  'ebm.row.nnt': { ko: '치료필요수', en: 'Number needed to treat' },
+  'ebm.nntUndefined': {
+    ko: 'ARR 이 0 이하이면 NNT 는 정의되지 않습니다 (실험군 발생률이 대조군 이상).',
+    en: 'NNT is undefined when ARR is 0 or below (experimental event rate at or above control).',
+  },
+  'ebm.fieldInputA11y': { ko: '{label} 값 입력', en: 'Enter {label} value' },
+  'ebm.rateInputA11y': { ko: '{label} 값 입력 (퍼센트)', en: 'Enter {label} value (percent)' },
+  'ebm.ci': { ko: '95% 신뢰구간 {lo}–{hi}', en: '95% CI {lo}–{hi}' },
+  'ebm.rowA11y': { ko: '{label} {abbr} {value}', en: '{label} {abbr} {value}' },
+  'ebm.disclaimer': {
+    ko: '연구·교육용 통계 · 환자별 판정 아님. 입력한 연구 집계 숫자에 대한 역학·통계 계산 결과만 표시하며, 특정 환자의 진단·치료를 판단하지 않습니다.',
+    en: 'Research and educational statistics · not a per-patient determination. It shows epidemiologic/statistical results for the aggregate study counts you enter, and makes no determination about any individual patient.',
+  },
+
+  // ---------------------------------------------------------------
   // Disclaimer
   // ---------------------------------------------------------------
   'disclaimer.short': {
