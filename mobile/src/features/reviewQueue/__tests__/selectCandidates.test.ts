@@ -9,6 +9,8 @@
 import {
   COOLDOWN_DAYS,
   EXCLUDE_RECENT_DAYS,
+  SEED_DEFAULT_LIMIT,
+  seedReviewCandidates,
   selectReviewCandidates,
   type ReviewCandidate,
 } from '@/features/reviewQueue/selectCandidates';
@@ -172,5 +174,141 @@ describe('selectReviewCandidates', () => {
     expect(Object.keys(c).sort()).toEqual(
       ['daysSinceLastOpen', 'lastOpenedAt', 'openCount', 'toolCode'].sort(),
     );
+  });
+});
+
+describe('seedReviewCandidates (COLD-START)', () => {
+  it('빈 pinnedScoreCodes → 빈 배열', () => {
+    expect(
+      seedReviewCandidates({ pinnedScoreCodes: [], loggedToolCodes: [] }),
+    ).toEqual([]);
+  });
+
+  it('pinnedScoreCodes / loggedToolCodes 가 배열 아님 → 빈 배열 (방어)', () => {
+    expect(
+      // @ts-expect-error 의도적 잘못된 입력
+      seedReviewCandidates({ pinnedScoreCodes: undefined, loggedToolCodes: undefined }),
+    ).toEqual([]);
+    expect(
+      // @ts-expect-error 의도적 잘못된 입력
+      seedReviewCandidates({ pinnedScoreCodes: null, loggedToolCodes: null }),
+    ).toEqual([]);
+  });
+
+  it('opts 자체가 undefined → 빈 배열 (방어)', () => {
+    // @ts-expect-error 의도적 잘못된 입력
+    expect(seedReviewCandidates(undefined)).toEqual([]);
+  });
+
+  it('빈 로그북(신규 사용자) → 모든 추천 점수 노출(상한 내)', () => {
+    const result = seedReviewCandidates({
+      pinnedScoreCodes: ['chads2_vasc', 'timi_stemi'],
+      loggedToolCodes: [],
+    });
+    expect(result.map((s) => s.toolCode)).toEqual(['chads2_vasc', 'timi_stemi']);
+  });
+
+  it('이미 연 도구는 제외(never-opened 만 시드)', () => {
+    const result = seedReviewCandidates({
+      pinnedScoreCodes: ['chads2_vasc', 'timi_stemi', 'has_bled'],
+      loggedToolCodes: ['timi_stemi'],
+    });
+    expect(result.map((s) => s.toolCode)).toEqual(['chads2_vasc', 'has_bled']);
+  });
+
+  it('pinnedScoreCodes 순서를 보존(안정 정렬)', () => {
+    const result = seedReviewCandidates({
+      pinnedScoreCodes: ['grace', 'chads2_vasc', 'heart_score'],
+      loggedToolCodes: [],
+    });
+    expect(result.map((s) => s.toolCode)).toEqual([
+      'grace',
+      'chads2_vasc',
+      'heart_score',
+    ]);
+  });
+
+  it('중복 code 는 1번만(dedup)', () => {
+    const result = seedReviewCandidates({
+      pinnedScoreCodes: ['chads2_vasc', 'chads2_vasc', 'timi_stemi'],
+      loggedToolCodes: [],
+    });
+    expect(result.map((s) => s.toolCode)).toEqual(['chads2_vasc', 'timi_stemi']);
+  });
+
+  it('기본 상한(SEED_DEFAULT_LIMIT) 적용', () => {
+    const result = seedReviewCandidates({
+      pinnedScoreCodes: ['a', 'b', 'c', 'd', 'e', 'f'],
+      loggedToolCodes: [],
+    });
+    expect(result).toHaveLength(SEED_DEFAULT_LIMIT);
+    expect(result.map((s) => s.toolCode)).toEqual(['a', 'b', 'c', 'd']);
+  });
+
+  it('limit override 로 상한 조정 가능', () => {
+    const result = seedReviewCandidates({
+      pinnedScoreCodes: ['a', 'b', 'c', 'd', 'e'],
+      loggedToolCodes: [],
+      limit: 2,
+    });
+    expect(result.map((s) => s.toolCode)).toEqual(['a', 'b']);
+  });
+
+  it('limit=0 → 빈 배열', () => {
+    expect(
+      seedReviewCandidates({
+        pinnedScoreCodes: ['a', 'b'],
+        loggedToolCodes: [],
+        limit: 0,
+      }),
+    ).toEqual([]);
+  });
+
+  it('빈/공백 code 는 제외', () => {
+    const result = seedReviewCandidates({
+      pinnedScoreCodes: ['', '   ', 'chads2_vasc'],
+      loggedToolCodes: [],
+    });
+    expect(result.map((s) => s.toolCode)).toEqual(['chads2_vasc']);
+  });
+
+  it('로그북 code 의 공백은 trim 후 비교(이미 연 것으로 제외)', () => {
+    const result = seedReviewCandidates({
+      pinnedScoreCodes: ['chads2_vasc', 'timi_stemi'],
+      loggedToolCodes: ['  chads2_vasc  '],
+    });
+    expect(result.map((s) => s.toolCode)).toEqual(['timi_stemi']);
+  });
+
+  it('모든 추천 점수를 이미 연 경우 → 빈 배열', () => {
+    expect(
+      seedReviewCandidates({
+        pinnedScoreCodes: ['chads2_vasc', 'timi_stemi'],
+        loggedToolCodes: ['chads2_vasc', 'timi_stemi'],
+      }),
+    ).toEqual([]);
+  });
+
+  it('입력 배열을 변형하지 않음 (불변)', () => {
+    const pinned = ['chads2_vasc', 'timi_stemi'];
+    const logged = ['timi_stemi'];
+    const pinnedSnap = [...pinned];
+    const loggedSnap = [...logged];
+    seedReviewCandidates({ pinnedScoreCodes: pinned, loggedToolCodes: logged });
+    expect(pinned).toEqual(pinnedSnap);
+    expect(logged).toEqual(loggedSnap);
+  });
+
+  it('반환 객체 shape: { toolCode } 만', () => {
+    const [s] = seedReviewCandidates({
+      pinnedScoreCodes: ['chads2_vasc'],
+      loggedToolCodes: [],
+    });
+    expect(Object.keys(s)).toEqual(['toolCode']);
+  });
+
+  it('SEED_DEFAULT_LIMIT 상수가 export 됨', () => {
+    expect(typeof SEED_DEFAULT_LIMIT).toBe('number');
+    expect(SEED_DEFAULT_LIMIT).toBeGreaterThan(0);
   });
 });
