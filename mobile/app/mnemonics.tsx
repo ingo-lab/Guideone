@@ -30,10 +30,11 @@ import {
 } from '@/data/medicalMnemonics';
 import { buildMnemonicCard } from '@/features/mnemonics/mnemonicCard';
 import { listMnemonicCategories, searchMnemonics } from '@/features/mnemonics/searchMnemonics';
+import { t } from '@/i18n/strings';
 import { useSafeBack } from '@/lib/useSafeBack';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { useMnemonicPrefsStore } from '@/stores/mnemonicPrefs';
-import { useSettingsStore } from '@/stores/settings';
+import { useSettingsStore, type Lang } from '@/stores/settings';
 import { useSrCardsStore } from '@/stores/srCards';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { useToast } from '@/ui/atoms/Toast';
@@ -43,13 +44,10 @@ import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 const ALL = 'all' as const;
 type CategoryFilter = typeof ALL | string;
 
-// 화면 전용 보조 안내(교육용 암기 보조임을 명시) — F120 공통 footer 위에 함께 노출.
-const FEATURE_NOTE = '교육용 암기 보조 · 임상 판단 아님';
-
-// 카테고리 코드 → 한국어 라벨 (메타에 없으면 코드 그대로).
-function categoryLabel(code: string): string {
-  const meta = (MNEMONIC_CATEGORY_META as Record<string, { ko: string }>)[code];
-  return meta ? meta.ko : code;
+// 카테고리 코드 → 현재 언어 라벨 (메타의 ko/en 재사용; 메타에 없으면 코드 그대로).
+function categoryLabel(lang: Lang, code: string): string {
+  const meta = (MNEMONIC_CATEGORY_META as Record<string, { ko: string; en: string }>)[code];
+  return meta ? meta[lang] : code;
 }
 
 // 데이터에 실제 존재하는 카테고리 (정의 순서).
@@ -59,16 +57,17 @@ interface ChipProps {
   label: string;
   isActive: boolean;
   onPress: () => void;
+  filterA11y: string;
 }
 
-const FilterChip = memo(function FilterChip({ label, isActive, onPress }: ChipProps) {
+const FilterChip = memo(function FilterChip({ label, isActive, onPress, filterA11y }: ChipProps) {
   return (
     <Pressable
       onPress={onPress}
       hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
       accessibilityRole="tab"
       accessibilityState={{ selected: isActive }}
-      accessibilityLabel={`${label} 카테고리 필터`}
+      accessibilityLabel={filterA11y.replace('{label}', label)}
       className={`px-3.5 py-2 rounded-full mr-2 border active:opacity-70 ${
         isActive
           ? 'bg-accent-500 border-accent-500'
@@ -90,16 +89,18 @@ const FilterChip = memo(function FilterChip({ label, isActive, onPress }: ChipPr
 const QuickMnemonicChip = memo(function QuickMnemonicChip({
   mnemonic,
   onPress,
+  viewA11y,
 }: {
   mnemonic: string;
   onPress: (mnemonic: string) => void;
+  viewA11y: string;
 }) {
   return (
     <Pressable
       onPress={() => onPress(mnemonic)}
       hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
       accessibilityRole="button"
-      accessibilityLabel={`${mnemonic} 니모닉 보기`}
+      accessibilityLabel={viewA11y.replace('{mnemonic}', mnemonic)}
       className="px-3 py-2 rounded-xl mr-2 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary active:opacity-70"
     >
       <Text
@@ -115,11 +116,13 @@ const QuickMnemonicChip = memo(function QuickMnemonicChip({
 const MnemonicCard = memo(function MnemonicCard({
   item,
   isFavorite,
+  lang,
   onToggleFavorite,
   onAddToReview,
 }: {
   item: MedicalMnemonic;
   isFavorite: boolean;
+  lang: Lang;
   onToggleFavorite: (id: string) => void;
   onAddToReview: (item: MedicalMnemonic) => void;
 }) {
@@ -136,6 +139,7 @@ const MnemonicCard = memo(function MnemonicCard({
     <View
       accessible
       accessibilityLabel={`${item.mnemonic}, ${item.topicKo}, ${categoryLabel(
+        lang,
         item.category,
       )}. ${a11yItems}`}
       className="mx-5 mb-3 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 shadow-sm"
@@ -156,7 +160,7 @@ const MnemonicCard = memo(function MnemonicCard({
         <View className="flex-row items-start">
           <View className="bg-bg-secondary dark:bg-bg-d-tertiary px-2 py-0.5 rounded-md self-start mr-1">
             <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold">
-              {categoryLabel(item.category)}
+              {categoryLabel(lang, item.category)}
             </Text>
           </View>
           {/* ⭐ 즐겨찾기 토글 — 카드 헤더 안의 형제(sibling) Pressable.
@@ -165,7 +169,7 @@ const MnemonicCard = memo(function MnemonicCard({
             onPress={() => onToggleFavorite(item.id)}
             accessibilityRole="button"
             accessibilityState={{ selected: isFavorite }}
-            accessibilityLabel={isFavorite ? '즐겨찾기 해제' : '즐겨찾기 추가'}
+            accessibilityLabel={t(lang, isFavorite ? 'mnemonic.favoriteRemove' : 'mnemonic.favoriteAdd')}
             hitSlop={8}
             className="-mt-1 -mr-1 p-1 active:opacity-50"
           >
@@ -203,12 +207,12 @@ const MnemonicCard = memo(function MnemonicCard({
         {added ? (
           <View
             accessibilityRole="text"
-            accessibilityLabel="복습 카드에 추가됨"
+            accessibilityLabel={t(lang, 'mnemonic.reviewAdded')}
             className="flex-row items-center justify-center py-2 rounded-xl bg-bg-secondary dark:bg-bg-d-tertiary"
           >
             <Check size={15} color="#0F7575" strokeWidth={2.6} />
             <Text className="text-brand-700 dark:text-accent-300 text-xs font-extrabold ml-1.5">
-              복습 카드에 추가됨
+              {t(lang, 'mnemonic.reviewAdded')}
             </Text>
           </View>
         ) : (
@@ -216,11 +220,11 @@ const MnemonicCard = memo(function MnemonicCard({
             onPress={handleAdd}
             hitSlop={{ top: 6, bottom: 6, left: 0, right: 0 }}
             accessibilityRole="button"
-            accessibilityLabel={`${item.mnemonic} 복습 카드 추가`}
+            accessibilityLabel={t(lang, 'mnemonic.reviewAddA11y').replace('{mnemonic}', item.mnemonic)}
             className="flex-row items-center justify-center py-2 rounded-xl bg-accent-500 active:opacity-80"
           >
             <Plus size={15} color="#FFFFFF" strokeWidth={2.6} />
-            <Text className="text-white text-xs font-extrabold ml-1.5">복습 카드 추가</Text>
+            <Text className="text-white text-xs font-extrabold ml-1.5">{t(lang, 'mnemonic.reviewAdd')}</Text>
           </Pressable>
         )}
       </View>
@@ -262,9 +266,9 @@ export default function MnemonicsScreen() {
   const handleAddToReview = useCallback(
     (m: MedicalMnemonic) => {
       useSrCardsStore.getState().addCard(buildMnemonicCard(m));
-      toast.show(`${m.mnemonic} 복습 카드 추가됨`);
+      toast.show(t(lang, 'mnemonic.reviewAddedToast').replace('{mnemonic}', m.mnemonic));
     },
-    [toast],
+    [toast, lang],
   );
 
   // 검색 + 필터 (순수 함수). query/category 변경 시에만 재계산.
@@ -295,14 +299,14 @@ export default function MnemonicsScreen() {
         <View className="flex-row items-center mb-2">
           <Brain size={12} color="#0F7575" strokeWidth={2.4} />
           <View className="ml-1.5">
-            <Eyebrow color="#0F7575">의학 니모닉</Eyebrow>
+            <Eyebrow color="#0F7575">{t(lang, 'mnemonic.eyebrow')}</Eyebrow>
           </View>
         </View>
         <Text className="text-fg-primary dark:text-fg-d-primary text-2xl font-extrabold tracking-tight leading-8">
-          외우기 쉬운{'\n'}고전 암기법 모음.
+          {t(lang, 'mnemonic.heroTitle')}
         </Text>
         <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-1.5 leading-5">
-          MUDPILES · SOCRATES · SITS … 니모닉 또는 주제로 검색. 완전 오프라인.
+          {t(lang, 'mnemonic.heroSubtitle')}
         </Text>
       </View>
 
@@ -311,8 +315,8 @@ export default function MnemonicsScreen() {
         <InlineSearchBar
           value={query}
           onChange={setQuery}
-          placeholder="니모닉 / 주제 / 항목 (mudpiles, 통증, 뇌신경…)"
-          accessibilityLabel="의학 니모닉 검색"
+          placeholder={t(lang, 'mnemonic.searchPlaceholder')}
+          accessibilityLabel={t(lang, 'mnemonic.searchA11y')}
         />
       </View>
 
@@ -326,9 +330,10 @@ export default function MnemonicsScreen() {
         {chips.map((c) => (
           <FilterChip
             key={c}
-            label={c === ALL ? '전체' : categoryLabel(c)}
+            label={c === ALL ? t(lang, 'mnemonic.chipAll') : categoryLabel(lang, c)}
             isActive={category === c}
             onPress={() => setCategory(c)}
+            filterA11y={t(lang, 'mnemonic.chipFilterA11y')}
           />
         ))}
       </ScrollView>
@@ -339,7 +344,7 @@ export default function MnemonicsScreen() {
           <View className="flex-row items-center px-5 mb-2">
             <Star size={13} color="#F2A93B" fill="#F2A93B" strokeWidth={2.2} />
             <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs font-extrabold ml-1.5">
-              즐겨찾기
+              {t(lang, 'mnemonic.favorites')}
             </Text>
           </View>
           <ScrollView
@@ -349,7 +354,12 @@ export default function MnemonicsScreen() {
             keyboardShouldPersistTaps="handled"
           >
             {favoriteMnemonics.map((m) => (
-              <QuickMnemonicChip key={`fav-${m.id}`} mnemonic={m.mnemonic} onPress={setQuery} />
+              <QuickMnemonicChip
+                key={`fav-${m.id}`}
+                mnemonic={m.mnemonic}
+                onPress={setQuery}
+                viewA11y={t(lang, 'mnemonic.viewA11y')}
+              />
             ))}
           </ScrollView>
         </View>
@@ -358,7 +368,7 @@ export default function MnemonicsScreen() {
       {/* Count */}
       <View className="px-5 pb-2">
         <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold">
-          {results.length}개 암기법
+          {t(lang, 'mnemonic.count').replace('{count}', String(results.length))}
         </Text>
       </View>
     </View>
@@ -375,12 +385,12 @@ export default function MnemonicsScreen() {
             hitSlop={ICON_HIT_SLOP}
             className="p-3 active:opacity-60"
             accessibilityRole="button"
-            accessibilityLabel="뒤로"
+            accessibilityLabel={t(lang, 'common.back')}
           >
             <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
           </Pressable>
           <Text className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold ml-1">
-            의학 니모닉
+            {t(lang, 'mnemonic.headerTitle')}
           </Text>
         </View>
 
@@ -391,6 +401,7 @@ export default function MnemonicsScreen() {
             <MnemonicCard
               item={item}
               isFavorite={favoriteSet.has(item.id)}
+              lang={lang}
               onToggleFavorite={handleToggleFavorite}
               onAddToReview={handleAddToReview}
             />
@@ -403,17 +414,17 @@ export default function MnemonicsScreen() {
           ListEmptyComponent={
             <View className="mx-5 mt-8 bg-bg-secondary dark:bg-bg-d-secondary rounded-2xl p-8 items-center">
               <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm font-bold">
-                검색 결과 없음
+                {t(lang, 'mnemonic.emptyTitle')}
               </Text>
               <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 text-center leading-5">
-                다른 니모닉이나 주제로 시도해보세요. 항목 의미(메탄올, 뇌신경)로도 매칭됩니다.
+                {t(lang, 'mnemonic.emptyBody')}
               </Text>
             </View>
           }
           ListFooterComponent={
             <View className="px-5 pt-1">
               <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs text-center leading-4">
-                {FEATURE_NOTE}
+                {t(lang, 'mnemonic.featureNote')}
               </Text>
             </View>
           }

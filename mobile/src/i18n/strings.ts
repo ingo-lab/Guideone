@@ -658,6 +658,76 @@ const STRINGS: Dict = {
   'dday.cat.other': { ko: '기타', en: 'Other' },
 
   // ---------------------------------------------------------------
+  // Abbreviations — 의학 약어 사전 (AB01) — UI chrome only.
+  // Dictionary ENTRIES (abbr / expansionEn / meaningKo) are bilingual
+  // reference DATA and are NOT translated here. Category labels reuse
+  // ABBREV_CATEGORY_META { ko, en } (no dup keys).
+  // ---------------------------------------------------------------
+  'abbrev.headerTitle': { ko: '의학 약어 사전', en: 'Medical Abbreviations' },
+  'abbrev.eyebrow': { ko: '차트 약어 사전', en: 'Chart abbreviations' },
+  'abbrev.heroTitle': { ko: '차트 약어를\n바로 풀어보기.', en: 'Decode chart\nabbreviations fast.' },
+  'abbrev.heroSubtitle': {
+    ko: 's/p · NPO · BID · q6h · r/o · POD … 약어 또는 의미로 검색. 완전 오프라인.',
+    en: 's/p · NPO · BID · q6h · r/o · POD … search by abbreviation or meaning. Fully offline.',
+  },
+  'abbrev.searchPlaceholder': {
+    ko: '약어 / 의미 / 원어 (s/p, 금식, status…)',
+    en: 'Abbreviation / meaning / expansion (s/p, NPO, status…)',
+  },
+  'abbrev.searchA11y': { ko: '의학 약어 검색', en: 'Search medical abbreviations' },
+  'abbrev.chipAll': { ko: '전체', en: 'All' },
+  'abbrev.chipFilterA11y': { ko: '{label} 카테고리 필터', en: 'Filter by {label}' },
+  'abbrev.favorites': { ko: '즐겨찾기', en: 'Favorites' },
+  'abbrev.recent': { ko: '최근 본', en: 'Recently viewed' },
+  'abbrev.alsoMeans': { ko: '다른 뜻', en: 'Also means' },
+  'abbrev.alsoMeansA11y': { ko: '다른 뜻: {alts}', en: 'Also means: {alts}' },
+  'abbrev.count': { ko: '{count}개 약어', en: '{count} abbreviations' },
+  'abbrev.viewA11y': { ko: '{abbr} 약어 보기', en: 'View abbreviation {abbr}' },
+  'abbrev.favoriteAdd': { ko: '즐겨찾기 추가', en: 'Add to favorites' },
+  'abbrev.favoriteRemove': { ko: '즐겨찾기 해제', en: 'Remove from favorites' },
+  'abbrev.emptyTitle': { ko: '검색 결과 없음', en: 'No results' },
+  'abbrev.emptyBody': {
+    ko: '다른 약어나 의미로 시도해보세요. 영문 원어(status, nothing by mouth)도 매칭됩니다.',
+    en: 'Try a different abbreviation or meaning. English expansions (status, nothing by mouth) also match.',
+  },
+
+  // ---------------------------------------------------------------
+  // Mnemonics — 의학 니모닉 (MN01) — UI chrome only.
+  // Mnemonic ENTRIES (mnemonic / topicKo / items) are bilingual
+  // reference DATA and are NOT translated here. Category labels reuse
+  // MNEMONIC_CATEGORY_META { ko, en } (no dup keys).
+  // ---------------------------------------------------------------
+  'mnemonic.headerTitle': { ko: '의학 니모닉', en: 'Medical Mnemonics' },
+  'mnemonic.eyebrow': { ko: '의학 니모닉', en: 'Medical mnemonics' },
+  'mnemonic.heroTitle': { ko: '외우기 쉬운\n고전 암기법 모음.', en: 'Classic memory aids,\neasy to recall.' },
+  'mnemonic.heroSubtitle': {
+    ko: 'MUDPILES · SOCRATES · SITS … 니모닉 또는 주제로 검색. 완전 오프라인.',
+    en: 'MUDPILES · SOCRATES · SITS … search by mnemonic or topic. Fully offline.',
+  },
+  'mnemonic.searchPlaceholder': {
+    ko: '니모닉 / 주제 / 항목 (mudpiles, 통증, 뇌신경…)',
+    en: 'Mnemonic / topic / item (mudpiles, pain, cranial nerves…)',
+  },
+  'mnemonic.searchA11y': { ko: '의학 니모닉 검색', en: 'Search medical mnemonics' },
+  'mnemonic.chipAll': { ko: '전체', en: 'All' },
+  'mnemonic.chipFilterA11y': { ko: '{label} 카테고리 필터', en: 'Filter by {label}' },
+  'mnemonic.favorites': { ko: '즐겨찾기', en: 'Favorites' },
+  'mnemonic.count': { ko: '{count}개 암기법', en: '{count} mnemonics' },
+  'mnemonic.viewA11y': { ko: '{mnemonic} 니모닉 보기', en: 'View mnemonic {mnemonic}' },
+  'mnemonic.favoriteAdd': { ko: '즐겨찾기 추가', en: 'Add to favorites' },
+  'mnemonic.favoriteRemove': { ko: '즐겨찾기 해제', en: 'Remove from favorites' },
+  'mnemonic.reviewAdd': { ko: '복습 카드 추가', en: 'Add review card' },
+  'mnemonic.reviewAdded': { ko: '복습 카드에 추가됨', en: 'Added to review cards' },
+  'mnemonic.reviewAddA11y': { ko: '{mnemonic} 복습 카드 추가', en: 'Add review card for {mnemonic}' },
+  'mnemonic.reviewAddedToast': { ko: '{mnemonic} 복습 카드 추가됨', en: '{mnemonic} added to review cards' },
+  'mnemonic.featureNote': { ko: '교육용 암기 보조 · 임상 판단 아님', en: 'Educational memory aid · not clinical judgment' },
+  'mnemonic.emptyTitle': { ko: '검색 결과 없음', en: 'No results' },
+  'mnemonic.emptyBody': {
+    ko: '다른 니모닉이나 주제로 시도해보세요. 항목 의미(메탄올, 뇌신경)로도 매칭됩니다.',
+    en: 'Try a different mnemonic or topic. Item meanings (methanol, cranial nerves) also match.',
+  },
+
+  // ---------------------------------------------------------------
   // Disclaimer
   // ---------------------------------------------------------------
   'disclaimer.short': {
