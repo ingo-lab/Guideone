@@ -18,19 +18,25 @@
  */
 
 import { Stack } from 'expo-router';
-import { ArrowLeftRight, ChevronLeft, FlaskConical } from 'lucide-react-native';
+import { ArrowLeftRight, ChevronLeft, Copy, FlaskConical } from 'lucide-react-native';
 import { useCallback, useMemo, useState } from 'react';
-import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, Share, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { LAB_VALUES } from '@/data/labValues';
 import { categoryForCode } from '@/features/logbook/categoryForCode';
+import {
+  convertList,
+  formatBulkOutput,
+  type BulkConvertRow,
+} from '@/features/unitConvert/bulk';
 import {
   convert,
   convertVital,
   listAnalytes,
   listVitals,
   type AnalyteConversion,
+  type ConvertDirection,
   type VitalConversion,
 } from '@/features/unitConvert/converters';
 import { useSafeBack } from '@/lib/useSafeBack';
@@ -96,6 +102,11 @@ export default function UnitConvertScreen() {
   const [rightText, setRightText] = useState('');
   const [edited, setEdited] = useState<'left' | 'right' | null>(null);
 
+  // 여러 값(bulk) 모드: 검사 모드에서만. 단일 / 여러 값 전환 + 입력 텍스트 + 방향.
+  const [inputMode, setInputMode] = useState<'single' | 'bulk'>('single');
+  const [bulkText, setBulkText] = useState('');
+  const [bulkDirection, setBulkDirection] = useState<ConvertDirection>('toSi');
+
   const selectedAnalyte: AnalyteConversion | null = useMemo(
     () => analytes.find((a) => a.key === analyteKey) ?? null,
     [analytes, analyteKey],
@@ -110,6 +121,25 @@ export default function UnitConvertScreen() {
     recordRecent(TOOL_CODE);
     recordLog(TOOL_CODE, categoryForCode(TOOL_CODE));
   }, [recordRecent, recordLog]);
+
+  // 여러 값(bulk) 파생 결과 — 순수 convertList. 쓰기 루프 없는 useMemo 파생.
+  const bulkRows: BulkConvertRow[] = useMemo(
+    () => convertList(analyteKey, bulkText, bulkDirection),
+    [analyteKey, bulkText, bulkDirection],
+  );
+  // 단위 라벨(입력=출발, 출력=도착) — bulk 방향 기준.
+  const bulkInUnit =
+    bulkDirection === 'toSi'
+      ? selectedAnalyte?.conventionalUnit ?? ''
+      : selectedAnalyte?.siUnit ?? '';
+  const bulkOutUnit =
+    bulkDirection === 'toSi'
+      ? selectedAnalyte?.siUnit ?? ''
+      : selectedAnalyte?.conventionalUnit ?? '';
+  const bulkValidCount = useMemo(
+    () => bulkRows.filter((r) => r.output !== null).length,
+    [bulkRows],
+  );
 
   // 라벨(좌 = 관용/A, 우 = SI/B).
   const leftUnit =
@@ -158,12 +188,34 @@ export default function UnitConvertScreen() {
     [recordOpenOnce],
   );
 
+  // 여러 값 입력 변경 — sanitize 없이 원문 유지(구분자·잘못된 토큰 표시 위해).
+  // 파싱·환산은 useMemo 파생(쓰기 루프 없음). 첫 유효 토큰 시 1회 기록.
+  const onChangeBulk = useCallback(
+    (t: string) => {
+      setBulkText(t);
+      if (t.trim() !== '') recordOpenOnce();
+    },
+    [recordOpenOnce],
+  );
+
+  // 결과 복사/공유 — 포맷된 텍스트만(숫자 환산). PHI·본문 없음.
+  const onCopyBulk = useCallback(async () => {
+    const text = formatBulkOutput(analyteKey, bulkRows, bulkDirection);
+    if (text.trim() === '') return;
+    try {
+      await Share.share({ message: text });
+    } catch {
+      // 사용자 취소 / 미지원 — 조용히 무시(파괴적 동작 아님).
+    }
+  }, [analyteKey, bulkRows, bulkDirection]);
+
   // 항목/모드 전환 시 입력 초기화(이전 값이 다른 단위로 남지 않도록).
   const selectAnalyte = useCallback((key: string) => {
     setAnalyteKey(key);
     setLeftText('');
     setRightText('');
     setEdited(null);
+    setBulkText('');
   }, []);
   const selectVital = useCallback((key: string) => {
     setVitalKey(key);
@@ -176,6 +228,13 @@ export default function UnitConvertScreen() {
     setLeftText('');
     setRightText('');
     setEdited(null);
+    setBulkText('');
+    // 생체 모드에는 bulk 미지원 → 단일로 복귀.
+    if (next === 'vital') setInputMode('single');
+  }, []);
+  const switchInputMode = useCallback((next: 'single' | 'bulk') => {
+    setInputMode(next);
+    setBulkText('');
   }, []);
 
   // 참고 범위(선택, 수동적 정보) — labValues 재사용. lab 모드 + 매핑 존재 시만.
@@ -310,7 +369,46 @@ export default function UnitConvertScreen() {
             </View>
           </View>
 
-          {/* Bidirectional converter */}
+          {/* 단일 / 여러 값 toggle — 검사 모드에서만 (생체는 단일만) */}
+          {mode === 'lab' ? (
+            <View className="px-5 mt-5">
+              <View className="flex-row bg-bg-secondary dark:bg-bg-d-secondary rounded-full p-1">
+                {(
+                  [
+                    { key: 'single' as const, labelKo: '단일' },
+                    { key: 'bulk' as const, labelKo: '여러 값' },
+                  ]
+                ).map((opt) => {
+                  const active = inputMode === opt.key;
+                  return (
+                    <Pressable
+                      key={opt.key}
+                      onPress={() => switchInputMode(opt.key)}
+                      accessibilityRole="tab"
+                      accessibilityState={{ selected: active }}
+                      accessibilityLabel={opt.labelKo}
+                      className={`flex-1 py-2.5 rounded-full items-center ${
+                        active ? 'bg-white dark:bg-bg-d-tertiary shadow-sm' : 'active:opacity-70'
+                      }`}
+                    >
+                      <Text
+                        className={`text-sm font-bold ${
+                          active
+                            ? 'text-fg-primary dark:text-fg-d-primary'
+                            : 'text-fg-tertiary dark:text-fg-d-tertiary'
+                        }`}
+                      >
+                        {opt.labelKo}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </View>
+          ) : null}
+
+          {/* Bidirectional converter — 단일 (생체 모드는 항상 이쪽) */}
+          {mode === 'vital' || inputMode === 'single' ? (
           <View className="mt-6 px-5">
             <View className="mb-3">
               <Eyebrow color="#0F7575">변환</Eyebrow>
@@ -361,6 +459,109 @@ export default function UnitConvertScreen() {
               </Text>
             ) : null}
           </View>
+          ) : null}
+
+          {/* Bulk converter — 검사 모드 + 여러 값 */}
+          {mode === 'lab' && inputMode === 'bulk' ? (
+            <View className="mt-6 px-5">
+              <View className="mb-3 flex-row items-center justify-between">
+                <Eyebrow color="#0F7575">여러 값</Eyebrow>
+                {/* 방향 토글 (관용 → SI / SI → 관용) */}
+                <View className="flex-row bg-bg-secondary dark:bg-bg-d-secondary rounded-full p-0.5">
+                  {(
+                    [
+                      {
+                        key: 'toSi' as const,
+                        labelKo: `${selectedAnalyte?.conventionalUnit ?? ''} → ${selectedAnalyte?.siUnit ?? ''}`,
+                      },
+                      {
+                        key: 'toConventional' as const,
+                        labelKo: `${selectedAnalyte?.siUnit ?? ''} → ${selectedAnalyte?.conventionalUnit ?? ''}`,
+                      },
+                    ]
+                  ).map((opt) => {
+                    const active = bulkDirection === opt.key;
+                    return (
+                      <Pressable
+                        key={opt.key}
+                        onPress={() => setBulkDirection(opt.key)}
+                        accessibilityRole="tab"
+                        accessibilityState={{ selected: active }}
+                        accessibilityLabel={opt.labelKo}
+                        className={`px-3 py-1.5 rounded-full ${
+                          active ? 'bg-white dark:bg-bg-d-tertiary shadow-sm' : 'active:opacity-70'
+                        }`}
+                      >
+                        <Text
+                          className={`text-2xs font-bold tabular-nums ${
+                            active
+                              ? 'text-fg-primary dark:text-fg-d-primary'
+                              : 'text-fg-tertiary dark:text-fg-d-tertiary'
+                          }`}
+                        >
+                          {opt.labelKo}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              </View>
+
+              {/* 여러 값 입력 (multiline) */}
+              <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-3xl px-5 py-4 shadow-sm">
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold mb-2">
+                  입력값 ({bulkInUnit})
+                </Text>
+                <TextInput
+                  value={bulkText}
+                  onChangeText={onChangeBulk}
+                  placeholder="값을 줄 또는 쉼표로 구분해 입력"
+                  placeholderTextColor="#8B95A1"
+                  multiline
+                  textAlignVertical="top"
+                  keyboardType="numbers-and-punctuation"
+                  className="text-fg-primary dark:text-fg-d-primary text-base font-semibold tabular-nums min-h-[88px] leading-6"
+                  accessibilityLabel="여러 값 입력"
+                />
+              </View>
+
+              {/* 결과 목록 */}
+              {bulkRows.length > 0 ? (
+                <View className="mt-3 bg-bg-secondary dark:bg-bg-d-secondary rounded-2xl px-4 py-3">
+                  <View className="flex-row items-center justify-between mb-2">
+                    <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold">
+                      결과 ({bulkValidCount} / {bulkRows.length})
+                    </Text>
+                    <Pressable
+                      onPress={onCopyBulk}
+                      hitSlop={ICON_HIT_SLOP}
+                      accessibilityRole="button"
+                      accessibilityLabel="결과 복사"
+                      className="flex-row items-center px-2.5 py-1 rounded-full bg-brand-50 dark:bg-bg-d-tertiary active:opacity-70"
+                    >
+                      <Copy size={12} color="#0F7575" strokeWidth={2.4} />
+                      <Text className="text-brand-700 text-2xs font-bold ml-1">복사</Text>
+                    </Pressable>
+                  </View>
+                  {bulkRows.map((row, idx) => (
+                    <BulkResultRow
+                      key={`${idx}-${row.raw}`}
+                      row={row}
+                      inUnit={bulkInUnit}
+                      outUnit={bulkOutUnit}
+                    />
+                  ))}
+                </View>
+              ) : null}
+
+              {/* Active item subtitle */}
+              {titleNameEn ? (
+                <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-3 text-center">
+                  {titleNameEn} · {bulkInUnit} → {bulkOutUnit}
+                </Text>
+              ) : null}
+            </View>
+          ) : null}
 
           {/* Disclaimer / boundary note */}
           <View className="mt-6 mx-5 bg-bg-secondary dark:bg-bg-d-secondary rounded-2xl p-4">
@@ -410,6 +611,44 @@ function ConvertField({
           {labelUnit}
         </Text>
       </View>
+    </View>
+  );
+}
+
+/** 여러 값 결과 1행 — "입력값 [단위] → 출력값 [단위]". 잘못된 행은 "확인 필요". */
+function BulkResultRow({
+  row,
+  inUnit,
+  outUnit,
+}: {
+  row: BulkConvertRow;
+  inUnit: string;
+  outUnit: string;
+}) {
+  const invalid = row.input === null || row.output === null;
+  const inLabel = row.input === null ? row.raw : `${row.input} ${inUnit}`;
+  return (
+    <View
+      className="flex-row items-center justify-between py-1.5 border-t border-bg-tertiary dark:border-bg-d-tertiary"
+      accessibilityLabel={
+        invalid
+          ? `${row.raw} 확인 필요`
+          : `입력값 ${row.input} ${inUnit}, 결과 ${row.output} ${outUnit}`
+      }
+    >
+      <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm font-semibold tabular-nums">
+        {inLabel}
+      </Text>
+      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mx-2">→</Text>
+      {invalid ? (
+        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-sm font-semibold">
+          — 확인 필요
+        </Text>
+      ) : (
+        <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-extrabold tabular-nums">
+          {row.output} {outUnit}
+        </Text>
+      )}
     </View>
   );
 }
