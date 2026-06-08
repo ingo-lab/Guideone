@@ -23,9 +23,11 @@ import {
 } from '@/features/logbook/aggregate';
 import { displayNameForCode } from '@/features/logbook/categoryForCode';
 import { buildLogbookText } from '@/features/logbook/exportText';
+import { t } from '@/i18n/strings';
 import { useSafeBack } from '@/lib/useSafeBack';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { useLogbookStore } from '@/stores/logbook';
+import { useSettingsStore } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 const TREND_DAYS = 7;
@@ -33,6 +35,7 @@ const TOP_TOOLS = 8;
 
 export default function LogbookScreen() {
   const onBack = useSafeBack();
+  const lang = useSettingsStore((s) => s.lang);
   // 루프 안전: primitive 배열 참조 / 안정 메서드.
   const entries = useLogbookStore((s) => s.entries);
   const clear = useLogbookStore((s) => s.clear);
@@ -48,15 +51,15 @@ export default function LogbookScreen() {
 
   function onExport() {
     const text = buildLogbookText(entries, Date.now());
-    Share.share({ message: text, title: '내 활동' }).catch(() => {
-      Alert.alert('내보내기 실패', '이 기기에서는 공유를 지원하지 않습니다.');
+    Share.share({ message: text, title: t(lang, 'logbook.title') }).catch(() => {
+      Alert.alert(t(lang, 'logbook.exportFailTitle'), t(lang, 'logbook.shareUnsupported'));
     });
   }
 
   function onClear() {
-    Alert.alert('내 활동 비우기', '기록된 활동 집계를 모두 삭제합니다. 되돌릴 수 없습니다.', [
-      { text: '취소', style: 'cancel' },
-      { text: '비우기', style: 'destructive', onPress: clear },
+    Alert.alert(t(lang, 'logbook.clearTitle'), t(lang, 'logbook.clearBody'), [
+      { text: t(lang, 'common.cancel'), style: 'cancel' },
+      { text: t(lang, 'logbook.clear'), style: 'destructive', onPress: clear },
     ]);
   }
 
@@ -71,11 +74,11 @@ export default function LogbookScreen() {
             hitSlop={ICON_HIT_SLOP}
             className="p-3 active:opacity-60"
             accessibilityRole="button"
-            accessibilityLabel="뒤로"
+            accessibilityLabel={t(lang, 'a11y.back')}
           >
             <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
           </Pressable>
-          <Text className="text-fg-primary text-base font-extrabold ml-1">내 활동</Text>
+          <Text className="text-fg-primary text-base font-extrabold ml-1">{t(lang, 'logbook.title')}</Text>
           <View className="flex-1" />
           {total > 0 ? (
             <>
@@ -84,7 +87,7 @@ export default function LogbookScreen() {
                 hitSlop={ICON_HIT_SLOP}
                 className="p-3 active:opacity-60"
                 accessibilityRole="button"
-                accessibilityLabel="내보내기"
+                accessibilityLabel={t(lang, 'logbook.export')}
               >
                 <Share2 size={20} color="#4E5968" strokeWidth={2.2} />
               </Pressable>
@@ -93,7 +96,7 @@ export default function LogbookScreen() {
                 hitSlop={ICON_HIT_SLOP}
                 className="p-3 active:opacity-60"
                 accessibilityRole="button"
-                accessibilityLabel="비우기"
+                accessibilityLabel={t(lang, 'logbook.clear')}
               >
                 <Trash2 size={20} color="#8B95A1" strokeWidth={2.2} />
               </Pressable>
@@ -107,27 +110,26 @@ export default function LogbookScreen() {
             <View className="flex-row items-center mb-2">
               <Activity size={12} color="#0F7575" strokeWidth={2.4} />
               <Text className="text-brand-700 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                자동 수련 로그북
+                {t(lang, 'logbook.eyebrow')}
               </Text>
             </View>
             <Text className="text-fg-primary text-2xl font-extrabold tracking-tight leading-8">
-              내 활동
+              {t(lang, 'logbook.title')}
             </Text>
             <Text className="text-fg-secondary text-sm mt-1.5 leading-5">
-              도구를 열 때마다 자동으로 분과·도구별 집계가 쌓입니다. 수동 입력 없음.
+              {t(lang, 'logbook.subtitle')}
             </Text>
           </View>
 
           {total === 0 ? (
             <View className="mx-5 mt-8 bg-bg-secondary rounded-2xl p-8 items-center">
               <BarChart3 size={28} color="#8B95A1" strokeWidth={1.8} />
-              <Text className="text-fg-secondary text-sm font-bold mt-3">아직 활동 기록이 없습니다</Text>
+              <Text className="text-fg-secondary text-sm font-bold mt-3">{t(lang, 'logbook.emptyTitle')}</Text>
               <Text className="text-fg-tertiary text-2xs mt-2 text-center leading-5">
-                분과·도구별 활동량 자동 집계입니다. 수동 입력 없이 점수·계산기·용량 참고
-                도구 사용만으로 채워집니다.
+                {t(lang, 'logbook.emptyBody1')}
               </Text>
               <Text className="text-fg-tertiary text-2xs mt-1.5 text-center leading-5">
-                로테이션 평가·포트폴리오 정리 때 한눈에 활동 근거 자료가 됩니다.
+                {t(lang, 'logbook.emptyBody2')}
               </Text>
             </View>
           ) : (
@@ -135,11 +137,11 @@ export default function LogbookScreen() {
               {/* Total stat card */}
               <View className="mx-5 mt-3 bg-brand-500 rounded-2xl px-5 py-4">
                 <Text className="text-brand-100 text-2xs font-bold tracking-wide uppercase">
-                  총 활동
+                  {t(lang, 'logbook.totalLabel')}
                 </Text>
                 <Text className="text-white text-4xl font-extrabold tabular-nums mt-1">
                   {total}
-                  <Text className="text-brand-100 text-base font-bold"> 건</Text>
+                  <Text className="text-brand-100 text-base font-bold"> {t(lang, 'logbook.unitCount')}</Text>
                 </Text>
               </View>
 
@@ -148,7 +150,7 @@ export default function LogbookScreen() {
                 <View className="flex-row items-center mb-3">
                   <BarChart3 size={13} color="#10B981" strokeWidth={2.2} />
                   <View className="ml-1.5">
-                    <Eyebrow color="#0F7575">최근 7일</Eyebrow>
+                    <Eyebrow color="#0F7575">{t(lang, 'logbook.trend7d')}</Eyebrow>
                   </View>
                 </View>
                 <View className="bg-white border border-bg-tertiary rounded-2xl px-4 py-4 shadow-sm">
@@ -185,7 +187,7 @@ export default function LogbookScreen() {
                 <View className="flex-row items-center mb-3">
                   <Layers size={13} color="#0F7575" strokeWidth={2.2} />
                   <View className="ml-1.5">
-                    <Eyebrow color="#0F7575">분과별 집계</Eyebrow>
+                    <Eyebrow color="#0F7575">{t(lang, 'logbook.byCategory')}</Eyebrow>
                   </View>
                 </View>
                 <View className="bg-white border border-bg-tertiary rounded-2xl px-4 py-2 shadow-sm">
@@ -225,7 +227,7 @@ export default function LogbookScreen() {
                 <View className="flex-row items-center mb-3">
                   <Activity size={13} color="#0F7575" strokeWidth={2.2} />
                   <View className="ml-1.5">
-                    <Eyebrow color="#0F7575">도구별 집계</Eyebrow>
+                    <Eyebrow color="#0F7575">{t(lang, 'logbook.byTool')}</Eyebrow>
                   </View>
                 </View>
                 <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
@@ -269,19 +271,18 @@ export default function LogbookScreen() {
                 <Pressable
                   onPress={onExport}
                   accessibilityRole="button"
-                  accessibilityLabel="내보내기"
+                  accessibilityLabel={t(lang, 'logbook.export')}
                   className="bg-brand-500 rounded-2xl py-4 flex-row items-center justify-center active:opacity-80"
                 >
                   <Share2 size={16} color="#FFFFFF" strokeWidth={2.4} />
-                  <Text className="text-white text-base font-extrabold ml-2">내보내기</Text>
+                  <Text className="text-white text-base font-extrabold ml-2">{t(lang, 'logbook.export')}</Text>
                 </Pressable>
               </View>
 
               {/* Disclaimer */}
               <View className="mt-6 mx-5 bg-bg-secondary rounded-2xl p-4">
                 <Text className="text-fg-tertiary text-2xs leading-5">
-                  본 집계는 앱 도구 사용 횟수의 참고용 요약입니다. 환자 정보·진단·계산 결과는
-                  저장되지 않으며, 공식 수련 기록을 대체하지 않습니다.
+                  {t(lang, 'logbook.disclaimer')}
                 </Text>
               </View>
             </>

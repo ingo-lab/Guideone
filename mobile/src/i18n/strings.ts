@@ -512,6 +512,152 @@ const STRINGS: Dict = {
   'nightShift.tabLabel': { ko: '당직 키트', en: 'On-Call Kit' },
 
   // ---------------------------------------------------------------
+  // Logbook — "내 활동" 자동 수련 로그북 (Round 215)
+  // ---------------------------------------------------------------
+  'logbook.title': { ko: '내 활동', en: 'My Activity' },
+  'logbook.eyebrow': { ko: '자동 수련 로그북', en: 'Auto training logbook' },
+  'logbook.subtitle': {
+    ko: '도구를 열 때마다 자동으로 분과·도구별 집계가 쌓입니다. 수동 입력 없음.',
+    en: 'Each time you open a tool, activity is tallied by specialty and tool — no manual entry.',
+  },
+  'logbook.export': { ko: '내보내기', en: 'Export' },
+  'logbook.clear': { ko: '비우기', en: 'Clear' },
+  'logbook.exportFailTitle': { ko: '내보내기 실패', en: 'Export failed' },
+  'logbook.shareUnsupported': { ko: '이 기기에서는 공유를 지원하지 않습니다.', en: 'Sharing is not supported on this device.' },
+  'logbook.clearTitle': { ko: '내 활동 비우기', en: 'Clear My Activity' },
+  'logbook.clearBody': { ko: '기록된 활동 집계를 모두 삭제합니다. 되돌릴 수 없습니다.', en: 'This deletes all recorded activity tallies and cannot be undone.' },
+  'logbook.emptyTitle': { ko: '아직 활동 기록이 없습니다', en: 'No activity yet' },
+  'logbook.emptyBody1': {
+    ko: '분과·도구별 활동량 자동 집계입니다. 수동 입력 없이 점수·계산기·용량 참고 도구 사용만으로 채워집니다.',
+    en: 'Activity is tallied by specialty and tool automatically. It fills in as you use scores, calculators, and dosing references — no manual entry.',
+  },
+  'logbook.emptyBody2': {
+    ko: '로테이션 평가·포트폴리오 정리 때 한눈에 활동 근거 자료가 됩니다.',
+    en: 'A quick reference for rotation reviews and portfolio summaries.',
+  },
+  'logbook.totalLabel': { ko: '총 활동', en: 'Total activity' },
+  'logbook.unitCount': { ko: '건', en: 'entries' },
+  'logbook.trend7d': { ko: '최근 7일', en: 'Last 7 days' },
+  'logbook.byCategory': { ko: '분과별 집계', en: 'By specialty' },
+  'logbook.byTool': { ko: '도구별 집계', en: 'By tool' },
+  'logbook.disclaimer': {
+    ko: '본 집계는 앱 도구 사용 횟수의 참고용 요약입니다. 환자 정보·진단·계산 결과는 저장되지 않으며, 공식 수련 기록을 대체하지 않습니다.',
+    en: 'This tally is a reference summary of in-app tool usage. No patient data, findings, or calculation results are stored, and it does not replace official training records.',
+  },
+
+  // ---------------------------------------------------------------
+  // Call log — "당직 콜 기록" / 당직 콜 지진계 (idea-collider #3)
+  // ---------------------------------------------------------------
+  'calllog.title': { ko: '당직 콜 기록', en: 'On-call Log' },
+  'calllog.eyebrow': { ko: '당직 콜 지진계', en: 'On-call seismograph' },
+  'calllog.subtitle': {
+    ko: '콜을 받을 때마다 사유 칩을 한 번 누르면 현재 시각으로 기록됩니다. 보이지 않던 업무량을 패턴·근거자료로.',
+    en: 'Tap a reason chip whenever a call comes in to log it at the current time — turning hidden workload into patterns and evidence.',
+  },
+  'calllog.export': { ko: '내보내기', en: 'Export' },
+  'calllog.clear': { ko: '비우기', en: 'Clear' },
+  'calllog.exportFailTitle': { ko: '내보내기 실패', en: 'Export failed' },
+  'calllog.shareUnsupported': { ko: '이 기기에서는 공유를 지원하지 않습니다.', en: 'Sharing is not supported on this device.' },
+  'calllog.clearTitle': { ko: '콜 기록 비우기', en: 'Clear call log' },
+  'calllog.clearBody': { ko: '기록된 콜 집계를 모두 삭제합니다. 되돌릴 수 없습니다.', en: 'This deletes all recorded call tallies and cannot be undone.' },
+  'calllog.emptyTitle': { ko: '아직 콜 기록이 없습니다', en: 'No calls logged yet' },
+  'calllog.emptyBody1': {
+    ko: '당직 콜 업무량 기록입니다. 위 빠른 기록의 사유 칩 한 번 탭이면 현재 시각으로 자동 기록됩니다.',
+    en: 'A record of on-call workload. Tap a reason chip in Quick log above to log it at the current time.',
+  },
+  'calllog.emptyBody2': {
+    ko: '시간대·사유별 패턴이 쌓여 인수인계·당직 부담 근거 자료가 됩니다.',
+    en: 'Patterns by hour and reason build up as evidence for handoffs and on-call workload.',
+  },
+  'calllog.statToday': { ko: '오늘', en: 'Today' },
+  'calllog.statTotal': { ko: '누적', en: 'Total' },
+  'calllog.unitCall': { ko: '콜', en: 'calls' },
+  'calllog.a11yTodayCount': { ko: '오늘 {count}콜', en: '{count} calls today' },
+  'calllog.hourly': { ko: '24시간 분포', en: '24-hour distribution' },
+  'calllog.hourTick': { ko: '{h}시', en: '{h}h' },
+  'calllog.peakHour': { ko: '{h}시', en: '{h}h' },
+  'calllog.peakCount': { ko: '{count}콜', en: '{count} calls' },
+  'calllog.trend7d': { ko: '최근 7일', en: 'Last 7 days' },
+  'calllog.byCategory': { ko: '사유별', en: 'By reason' },
+  'calllog.byWard': { ko: '병동별', en: 'By ward' },
+  'calllog.disclaimer': {
+    ko: '본 집계는 본인이 받은 콜 횟수의 참고용 요약입니다. 환자 정보·진단·임상 판단은 저장되지 않으며, 공식 근무 기록을 대체하지 않습니다.',
+    en: 'This tally is a reference summary of calls you received. No patient data, findings, or clinical judgments are stored, and it does not replace official work records.',
+  },
+  // Quick logger
+  'calllog.quickLog': { ko: '빠른 기록', en: 'Quick log' },
+  'calllog.quickLogCollapse': { ko: '접기', en: 'Collapse' },
+  'calllog.quickLogHint': { ko: '사유 한 번 탭', en: 'Tap a reason' },
+  'calllog.quickLogExpand': { ko: '빠른 기록 펼치기', en: 'Expand quick log' },
+  'calllog.quickLogCollapseA11y': { ko: '빠른 기록 접기', en: 'Collapse quick log' },
+  'calllog.reasonLabel': { ko: '사유 (탭하면 기록)', en: 'Reason (tap to log)' },
+  'calllog.reasonChipA11y': { ko: '{cat} 콜 기록', en: 'Log {cat} call' },
+  'calllog.wardLabel': { ko: '병동 (선택)', en: 'Ward (optional)' },
+  'calllog.wardChipA11y': { ko: '병동 {ward}', en: 'Ward {ward}' },
+  'calllog.severityLabel': { ko: '심각도 (선택)', en: 'Severity (optional)' },
+  'calllog.severityChipA11y': { ko: '심각도 {label}', en: 'Severity {label}' },
+  'calllog.severityLow': { ko: '낮음', en: 'Low' },
+  'calllog.severityMed': { ko: '보통', en: 'Medium' },
+  'calllog.severityHigh': { ko: '높음', en: 'High' },
+  'calllog.quickLogFootnote': {
+    ko: '병동·심각도는 한 번 선택하면 다음 기록까지 유지됩니다. 환자 정보는 저장되지 않습니다.',
+    en: 'Ward and severity stay selected until the next entry. No patient data is stored.',
+  },
+
+  // ---------------------------------------------------------------
+  // D-day — "수련 D-day" 카운터 (idea-collider #12)
+  // ---------------------------------------------------------------
+  'dday.title': { ko: '수련 D-day', en: 'Training D-day' },
+  'dday.eyebrow': { ko: '수련 일정 카운터', en: 'Training schedule counter' },
+  'dday.subtitle': {
+    ko: '전문의 시험·학회 초록 마감·로테이션 종료·당직·휴가까지 남은 일수를 한눈에. 가장 임박한 일정이 위로 정렬됩니다.',
+    en: 'Days remaining until board exams, abstract deadlines, rotation ends, on-call, and leave — at a glance. The nearest date sorts to the top.',
+  },
+  'dday.formAdd': { ko: '일정 추가', en: 'Add a date' },
+  'dday.formEdit': { ko: '일정 수정', en: 'Edit date' },
+  'dday.cancelEdit': { ko: '수정 취소', en: 'Cancel edit' },
+  'dday.labelField': { ko: '일정 이름', en: 'Title' },
+  'dday.labelPlaceholder': { ko: '예: 전문의 시험, 학회 초록 마감', en: 'e.g. board exam, abstract deadline' },
+  'dday.labelA11y': { ko: '일정 이름 입력', en: 'Enter title' },
+  'dday.dateField': { ko: '날짜', en: 'Date' },
+  'dday.yearPlaceholder': { ko: '연 (YYYY)', en: 'Year (YYYY)' },
+  'dday.monthPlaceholder': { ko: '월', en: 'MM' },
+  'dday.dayPlaceholder': { ko: '일', en: 'DD' },
+  'dday.yearA11y': { ko: '연도 입력', en: 'Enter year' },
+  'dday.monthA11y': { ko: '월 입력', en: 'Enter month' },
+  'dday.dayA11y': { ko: '일 입력', en: 'Enter day' },
+  'dday.dateInvalid': { ko: '날짜 형식이 올바르지 않습니다 (예: 2026 / 9 / 1).', en: 'Invalid date format (e.g. 2026 / 9 / 1).' },
+  'dday.categoryField': { ko: '분류', en: 'Category' },
+  'dday.categoryChipA11y': { ko: '분류 {cat}', en: 'Category {cat}' },
+  'dday.phiBlocked': {
+    ko: '환자 식별정보로 보이는 텍스트는 저장되지 않습니다. 일정 이름에서 환자 성명·번호 등을 빼고 다시 입력해 주세요.',
+    en: 'Text that looks like patient identifiers is not stored. Remove patient names or numbers from the title and try again.',
+  },
+  'dday.phiNotice': {
+    ko: '환자 식별정보 입력 금지 — 본인 일정 이름만. 환자 성명·번호 등은 저장되지 않습니다.',
+    en: 'No patient identifiers — your own schedule titles only. Patient names and numbers are not stored.',
+  },
+  'dday.submitAdd': { ko: '추가', en: 'Add' },
+  'dday.submitSave': { ko: '저장', en: 'Save' },
+  'dday.submitAddA11y': { ko: '일정 추가', en: 'Add date' },
+  'dday.submitSaveA11y': { ko: '일정 수정 저장', en: 'Save edited date' },
+  'dday.emptyTitle': { ko: '아직 등록된 일정이 없습니다', en: 'No dates yet' },
+  'dday.emptyBody': {
+    ko: '전문의 시험·학회 마감·로테이션 종료·당직·휴가 등 본인 일정을 추가하면 남은 일수가 D-day 로 정렬됩니다.',
+    en: 'Add your own dates — board exams, conference deadlines, rotation ends, on-call, leave — and days remaining sort by D-day.',
+  },
+  'dday.listHeader': { ko: '임박순 일정', en: 'Upcoming dates' },
+  'dday.dateUnset': { ko: '날짜 미정', en: 'No date' },
+  'dday.editA11y': { ko: '{label} 수정', en: 'Edit {label}' },
+  'dday.deleteA11y': { ko: '{label} 삭제', en: 'Delete {label}' },
+  'dday.cat.exam': { ko: '시험', en: 'Exam' },
+  'dday.cat.conference': { ko: '학회', en: 'Conference' },
+  'dday.cat.rotation': { ko: '로테이션', en: 'Rotation' },
+  'dday.cat.oncall': { ko: '당직', en: 'On-call' },
+  'dday.cat.leave': { ko: '휴가', en: 'Leave' },
+  'dday.cat.other': { ko: '기타', en: 'Other' },
+
+  // ---------------------------------------------------------------
   // Disclaimer
   // ---------------------------------------------------------------
   'disclaimer.short': {

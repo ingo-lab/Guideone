@@ -38,8 +38,10 @@ import {
   isValidYmd,
   sortEventsByUpcoming,
 } from '@/features/dday/ddayCalc';
+import { t } from '@/i18n/strings';
 import { useSafeBack } from '@/lib/useSafeBack';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
+import type { Lang } from '@/stores/settings';
 import { useSettingsStore } from '@/stores/settings';
 import { useDdayEventsStore, type DdayEvent } from '@/stores/ddayEvents';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
@@ -47,8 +49,27 @@ import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 const BRAND = '#0F7575';
 
-/** 일정 분류 칩(명사형). */
+/**
+ * 일정 분류 칩(명사형). 값은 store 에 저장되는 canonical 한국어 — 표시만 i18n.
+ * 저장 값을 바꾸면 기존 기록과 desync 되므로 한국어 canonical 유지.
+ */
 const DDAY_CATEGORIES = ['시험', '학회', '로테이션', '당직', '휴가', '기타'] as const;
+
+/** canonical 분류 값 → i18n 표시 키. 표시 전용(저장 값 불변). */
+const DDAY_CATEGORY_LABEL_KEYS: Record<string, string> = {
+  시험: 'dday.cat.exam',
+  학회: 'dday.cat.conference',
+  로테이션: 'dday.cat.rotation',
+  당직: 'dday.cat.oncall',
+  휴가: 'dday.cat.leave',
+  기타: 'dday.cat.other',
+};
+
+/** 분류 canonical 값의 현지화 라벨. 미매핑 시 원본 값 반환. */
+function categoryLabel(lang: Lang, category: string): string {
+  const key = DDAY_CATEGORY_LABEL_KEYS[category];
+  return key ? t(lang, key) : category;
+}
 
 /**
  * D-day 배지 근접도별 색(디자인 토큰 hex).
@@ -150,12 +171,12 @@ export default function DdayScreen() {
             hitSlop={ICON_HIT_SLOP}
             className="p-3 active:opacity-60"
             accessibilityRole="button"
-            accessibilityLabel="뒤로"
+            accessibilityLabel={t(lang, 'a11y.back')}
           >
             <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
           </Pressable>
           <Text className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold ml-1">
-            수련 D-day
+            {t(lang, 'dday.title')}
           </Text>
         </View>
 
@@ -169,15 +190,14 @@ export default function DdayScreen() {
             <View className="flex-row items-center mb-2">
               <CalendarClock size={12} color={BRAND} strokeWidth={2.4} />
               <Text className="text-brand-700 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                수련 일정 카운터
+                {t(lang, 'dday.eyebrow')}
               </Text>
             </View>
             <Text className="text-fg-primary dark:text-fg-d-primary text-2xl font-extrabold tracking-tight leading-8">
-              수련 D-day
+              {t(lang, 'dday.title')}
             </Text>
             <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-1.5 leading-5">
-              전문의 시험·학회 초록 마감·로테이션 종료·당직·휴가까지 남은 일수를 한눈에.
-              가장 임박한 일정이 위로 정렬됩니다.
+              {t(lang, 'dday.subtitle')}
             </Text>
           </View>
 
@@ -188,14 +208,14 @@ export default function DdayScreen() {
                 <Plus size={16} color={BRAND} strokeWidth={2.6} />
               </View>
               <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-extrabold flex-1">
-                {editingId ? '일정 수정' : '일정 추가'}
+                {editingId ? t(lang, 'dday.formEdit') : t(lang, 'dday.formAdd')}
               </Text>
               {editingId ? (
                 <Pressable
                   onPress={resetForm}
                   hitSlop={ICON_HIT_SLOP}
                   accessibilityRole="button"
-                  accessibilityLabel="수정 취소"
+                  accessibilityLabel={t(lang, 'dday.cancelEdit')}
                   className="p-1 active:opacity-60"
                 >
                   <X size={18} color="#8B95A1" strokeWidth={2.4} />
@@ -205,7 +225,7 @@ export default function DdayScreen() {
 
             {/* 일정 이름 */}
             <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold mb-1.5">
-              일정 이름
+              {t(lang, 'dday.labelField')}
             </Text>
             <TextInput
               value={label}
@@ -213,27 +233,27 @@ export default function DdayScreen() {
                 setLabel(v);
                 if (phiBlocked) setPhiBlocked(false);
               }}
-              placeholder="예: 전문의 시험, 학회 초록 마감"
+              placeholder={t(lang, 'dday.labelPlaceholder')}
               placeholderTextColor="#8B95A1"
               className="bg-bg-secondary dark:bg-bg-d-tertiary rounded-xl px-3.5 py-3 text-fg-primary dark:text-fg-d-primary text-sm"
-              accessibilityLabel="일정 이름 입력"
+              accessibilityLabel={t(lang, 'dday.labelA11y')}
               maxLength={60}
             />
 
             {/* 날짜 (연/월/일 숫자 3-field, 신규 dep 없음) */}
             <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold mt-4 mb-1.5">
-              날짜
+              {t(lang, 'dday.dateField')}
             </Text>
             <View className="flex-row items-center gap-2">
               <View className="flex-[1.4]">
                 <TextInput
                   value={year}
                   onChangeText={(v) => setYear(v.replace(/[^0-9]/g, '').slice(0, 4))}
-                  placeholder="연 (YYYY)"
+                  placeholder={t(lang, 'dday.yearPlaceholder')}
                   placeholderTextColor="#8B95A1"
                   keyboardType="number-pad"
                   className="bg-bg-secondary dark:bg-bg-d-tertiary rounded-xl px-3.5 py-3 text-fg-primary dark:text-fg-d-primary text-sm tabular-nums"
-                  accessibilityLabel="연도 입력"
+                  accessibilityLabel={t(lang, 'dday.yearA11y')}
                   maxLength={4}
                 />
               </View>
@@ -241,11 +261,11 @@ export default function DdayScreen() {
                 <TextInput
                   value={month}
                   onChangeText={(v) => setMonth(v.replace(/[^0-9]/g, '').slice(0, 2))}
-                  placeholder="월"
+                  placeholder={t(lang, 'dday.monthPlaceholder')}
                   placeholderTextColor="#8B95A1"
                   keyboardType="number-pad"
                   className="bg-bg-secondary dark:bg-bg-d-tertiary rounded-xl px-3.5 py-3 text-fg-primary dark:text-fg-d-primary text-sm tabular-nums"
-                  accessibilityLabel="월 입력"
+                  accessibilityLabel={t(lang, 'dday.monthA11y')}
                   maxLength={2}
                 />
               </View>
@@ -253,11 +273,11 @@ export default function DdayScreen() {
                 <TextInput
                   value={day}
                   onChangeText={(v) => setDay(v.replace(/[^0-9]/g, '').slice(0, 2))}
-                  placeholder="일"
+                  placeholder={t(lang, 'dday.dayPlaceholder')}
                   placeholderTextColor="#8B95A1"
                   keyboardType="number-pad"
                   className="bg-bg-secondary dark:bg-bg-d-tertiary rounded-xl px-3.5 py-3 text-fg-primary dark:text-fg-d-primary text-sm tabular-nums"
-                  accessibilityLabel="일 입력"
+                  accessibilityLabel={t(lang, 'dday.dayA11y')}
                   maxLength={2}
                 />
               </View>
@@ -267,17 +287,18 @@ export default function DdayScreen() {
                 className="text-danger-600 text-2xs mt-1.5"
                 accessibilityLiveRegion="polite"
               >
-                날짜 형식이 올바르지 않습니다 (예: 2026 / 9 / 1).
+                {t(lang, 'dday.dateInvalid')}
               </Text>
             ) : null}
 
             {/* 분류 칩 */}
             <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold mt-4 mb-2">
-              분류
+              {t(lang, 'dday.categoryField')}
             </Text>
             <View className="flex-row flex-wrap gap-2">
               {DDAY_CATEGORIES.map((cat) => {
                 const active = category === cat;
+                const catLabel = categoryLabel(lang, cat);
                 return (
                   <Pressable
                     key={cat}
@@ -285,7 +306,7 @@ export default function DdayScreen() {
                     hitSlop={{ top: 11, bottom: 11, left: 4, right: 4 }}
                     accessibilityRole="button"
                     accessibilityState={{ selected: active }}
-                    accessibilityLabel={`분류 ${cat}`}
+                    accessibilityLabel={t(lang, 'dday.categoryChipA11y').replace('{cat}', catLabel)}
                     className={`rounded-full px-3.5 py-1.5 border ${
                       active
                         ? 'bg-brand-50 border-brand-300'
@@ -297,7 +318,7 @@ export default function DdayScreen() {
                         active ? 'text-brand-700' : 'text-fg-secondary dark:text-fg-d-secondary'
                       }`}
                     >
-                      {cat}
+                      {catLabel}
                     </Text>
                   </Pressable>
                 );
@@ -311,15 +332,14 @@ export default function DdayScreen() {
                 accessibilityLiveRegion="polite"
               >
                 <Text className="text-danger-700 text-2xs font-bold leading-4">
-                  환자 식별정보로 보이는 텍스트는 저장되지 않습니다. 일정 이름에서 환자
-                  성명·번호 등을 빼고 다시 입력해 주세요.
+                  {t(lang, 'dday.phiBlocked')}
                 </Text>
               </View>
             ) : null}
 
             {/* PHI 정적 안내(항상 노출) */}
             <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-3 leading-4">
-              환자 식별정보 입력 금지 — 본인 일정 이름만. 환자 성명·번호 등은 저장되지 않습니다.
+              {t(lang, 'dday.phiNotice')}
             </Text>
 
             {/* 제출 */}
@@ -327,7 +347,7 @@ export default function DdayScreen() {
               onPress={onSubmit}
               disabled={!canSubmit}
               accessibilityRole="button"
-              accessibilityLabel={editingId ? '일정 수정 저장' : '일정 추가'}
+              accessibilityLabel={editingId ? t(lang, 'dday.submitSaveA11y') : t(lang, 'dday.submitAddA11y')}
               accessibilityState={{ disabled: !canSubmit }}
               className={`mt-4 rounded-xl py-3.5 flex-row items-center justify-center ${
                 canSubmit ? 'bg-brand-500 active:opacity-80' : 'bg-bg-tertiary dark:bg-bg-d-tertiary'
@@ -338,7 +358,7 @@ export default function DdayScreen() {
                   canSubmit ? 'text-white' : 'text-fg-tertiary dark:text-fg-d-tertiary'
                 }`}
               >
-                {editingId ? '저장' : '추가'}
+                {editingId ? t(lang, 'dday.submitSave') : t(lang, 'dday.submitAdd')}
               </Text>
             </Pressable>
           </View>
@@ -348,11 +368,10 @@ export default function DdayScreen() {
             <View className="mx-5 mt-6 bg-bg-secondary dark:bg-bg-d-secondary rounded-2xl p-8 items-center">
               <CalendarDays size={28} color="#8B95A1" strokeWidth={1.8} />
               <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm font-bold mt-3">
-                아직 등록된 일정이 없습니다
+                {t(lang, 'dday.emptyTitle')}
               </Text>
               <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 text-center leading-5">
-                전문의 시험·학회 마감·로테이션 종료·당직·휴가 등 본인 일정을 추가하면 남은
-                일수가 D-day 로 정렬됩니다.
+                {t(lang, 'dday.emptyBody')}
               </Text>
             </View>
           ) : (
@@ -360,7 +379,7 @@ export default function DdayScreen() {
               <View className="flex-row items-center mb-3">
                 <CalendarClock size={13} color={BRAND} strokeWidth={2.2} />
                 <View className="ml-1.5">
-                  <Eyebrow color={BRAND}>임박순 일정</Eyebrow>
+                  <Eyebrow color={BRAND}>{t(lang, 'dday.listHeader')}</Eyebrow>
                 </View>
               </View>
               <View className="gap-3">
@@ -395,8 +414,8 @@ export default function DdayScreen() {
                       <View
                         className="flex-1 ml-3.5"
                         accessible
-                        accessibilityLabel={`${event.label}, ${event.category}, ${event.dateYmd}, ${
-                          days === null ? '날짜 미정' : formatDday(days)
+                        accessibilityLabel={`${event.label}, ${categoryLabel(lang, event.category)}, ${event.dateYmd}, ${
+                          days === null ? t(lang, 'dday.dateUnset') : formatDday(days)
                         }`}
                       >
                         <Text
@@ -407,7 +426,7 @@ export default function DdayScreen() {
                         </Text>
                         <View className="flex-row items-center mt-1">
                           <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold mr-2">
-                            {event.category}
+                            {categoryLabel(lang, event.category)}
                           </Text>
                           <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs tabular-nums">
                             {event.dateYmd}
@@ -420,7 +439,7 @@ export default function DdayScreen() {
                         onPress={() => onStartEdit(event)}
                         hitSlop={ICON_HIT_SLOP}
                         accessibilityRole="button"
-                        accessibilityLabel={`${event.label} 수정`}
+                        accessibilityLabel={t(lang, 'dday.editA11y').replace('{label}', event.label)}
                         className="p-2 active:opacity-60"
                       >
                         <Pencil size={16} color="#8B95A1" strokeWidth={2.2} />
@@ -433,7 +452,7 @@ export default function DdayScreen() {
                         }}
                         hitSlop={ICON_HIT_SLOP}
                         accessibilityRole="button"
-                        accessibilityLabel={`${event.label} 삭제`}
+                        accessibilityLabel={t(lang, 'dday.deleteA11y').replace('{label}', event.label)}
                         className="p-2 active:opacity-60"
                       >
                         <Trash2 size={16} color="#8B95A1" strokeWidth={2.2} />
