@@ -23,6 +23,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronUp,
+  LayoutTemplate,
   ListChecks,
   Pencil,
   Play,
@@ -33,6 +34,11 @@ import { useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import {
+  CHECKLIST_TEMPLATES,
+  cloneTemplateToSteps,
+  type ChecklistTemplate,
+} from '@/data/checklistTemplates';
 import { looksLikePhi } from '@/stores/caseNotes';
 import {
   MAX_CHECKLISTS,
@@ -47,6 +53,7 @@ import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 const PHI_HINT = '환자 식별정보 입력 금지 · 이름·주민번호·병록번호 X';
 const PHI_REJECT_MSG = '환자 정보로 보이는 텍스트는 저장되지 않습니다. 이름·주민번호는 입력하지 마세요.';
 const EMPTY_REJECT_MSG = '내용을 입력하세요.';
+const TEMPLATE_NOTE = '예시 템플릿 · 직접 검토·수정하세요';
 
 // ---------------------------------------------------------------------------
 // Header
@@ -85,6 +92,65 @@ function PhiHint() {
 }
 
 // ---------------------------------------------------------------------------
+// Template starter (cold-start) — 예시 템플릿으로 시작
+// ---------------------------------------------------------------------------
+
+interface TemplateStarterProps {
+  /** 탭 시 해당 템플릿을 새 체크리스트로 복제. */
+  onUse: (template: ChecklistTemplate) => void;
+  /**
+   * 가로 여백 클래스. 부모가 이미 padding 을 가진 경우(목록 컨테이너)
+   * 중복 inset 을 피하려고 전달. 기본은 자체 mx-5.
+   */
+  marginClassName?: string;
+}
+
+/**
+ * "템플릿으로 시작" 섹션 — 빈 페이지 cold-start 보완.
+ *
+ * 행정/물류 예시 템플릿(제목 + 분류 + 단계 수)을 카드로 나열한다.
+ * 탭하면 onUse → PHI 가드를 거치는 store 복제 흐름으로 새 편집 가능한
+ * 체크리스트가 만들어진다. 모든 항목은 "예시 · 직접 검토·수정" 으로 명시.
+ */
+function TemplateStarter({ onUse, marginClassName = 'mx-5' }: TemplateStarterProps) {
+  return (
+    <View
+      className={`${marginClassName} mt-4 bg-white border border-bg-tertiary rounded-2xl p-4 shadow-sm`}
+    >
+      <View className="flex-row items-center">
+        <LayoutTemplate size={14} color="#0F7575" strokeWidth={2.4} />
+        <Text className="text-brand-700 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+          템플릿으로 시작
+        </Text>
+      </View>
+      <Text className="text-fg-tertiary text-2xs mt-1.5 leading-4">{TEMPLATE_NOTE}</Text>
+
+      <View className="mt-3 gap-2">
+        {CHECKLIST_TEMPLATES.map((tpl) => (
+          <Pressable
+            key={tpl.id}
+            onPress={() => onUse(tpl)}
+            accessibilityRole="button"
+            accessibilityLabel={`${tpl.titleKo} 예시, ${tpl.category}, 단계 ${tpl.steps.length}개, 눌러서 복제`}
+            className="flex-row items-center bg-bg-secondary rounded-xl px-3.5 py-3 active:opacity-70"
+          >
+            <View className="flex-1 mr-2">
+              <Text className="text-fg-primary text-sm font-extrabold tracking-tight" numberOfLines={1}>
+                {tpl.titleKo}
+              </Text>
+              <Text className="text-fg-tertiary text-2xs mt-0.5">
+                {tpl.category} · {tpl.steps.length}개 단계
+              </Text>
+            </View>
+            <Plus size={16} color="#0F7575" strokeWidth={2.6} />
+          </Pressable>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // List view (내 체크리스트 목록)
 // ---------------------------------------------------------------------------
 
@@ -96,6 +162,7 @@ function ListView({ onSelect }: ListViewProps) {
   const onBack = useSafeBack();
   const checklists = useCustomChecklistsStore((s) => s.checklists);
   const create = useCustomChecklistsStore((s) => s.create);
+  const addStep = useCustomChecklistsStore((s) => s.addStep);
   const removeChecklist = useCustomChecklistsStore((s) => s.removeChecklist);
   const { show } = useToast();
 
@@ -130,6 +197,30 @@ function ListView({ onSelect }: ListViewProps) {
       { text: '취소', style: 'cancel' },
       { text: '삭제', style: 'destructive', onPress: () => removeChecklist(id) },
     ]);
+  }
+
+  /**
+   * 템플릿을 새 "내 체크리스트" 로 복제 → 에디터로 진입.
+   *
+   * PHI 가드를 우회하지 않는다: 제목·단계 모두 store.create / store.addStep 을
+   * 통해 추가되어 looksLikePhi 검사를 거친다(템플릿은 PHI 0 이므로 정상 통과).
+   * cap 초과 등으로 create 가 실패하면 toast 안내 후 no-op.
+   */
+  function onUseTemplate(template: ChecklistTemplate) {
+    if (atCap) {
+      show(`체크리스트는 최대 ${MAX_CHECKLISTS}개까지 만들 수 있습니다.`);
+      return;
+    }
+    const id = create(template.titleKo);
+    if (id === null) {
+      show('템플릿을 복제하지 못했습니다. 잠시 후 다시 시도하세요.');
+      return;
+    }
+    for (const label of cloneTemplateToSteps(template)) {
+      addStep(id, label);
+    }
+    show(`"${template.titleKo}" 예시를 복제했습니다. 직접 검토·수정하세요.`);
+    onSelect(id);
   }
 
   return (
@@ -187,16 +278,20 @@ function ListView({ onSelect }: ListViewProps) {
 
           {/* List or empty */}
           {checklists.length === 0 ? (
-            <View className="mx-5 mt-8 bg-bg-secondary rounded-2xl p-8 items-center">
-              <ListChecks size={28} color="#8B95A1" strokeWidth={1.8} />
-              <Text className="text-fg-secondary text-sm font-bold mt-3">
-                아직 만든 체크리스트가 없습니다
-              </Text>
-              <Text className="text-fg-tertiary text-2xs mt-2 text-center leading-5">
-                위에서 제목을 입력해 첫 체크리스트를 만들어 보세요. 단계는 자유롭게 추가·수정·순서이동이
-                가능하고, 집중 리더로 한 단계씩 크게 볼 수 있습니다.
-              </Text>
-            </View>
+            <>
+              {/* Cold-start: 템플릿을 가장 눈에 띄게 먼저 제공 */}
+              <TemplateStarter onUse={onUseTemplate} />
+              <View className="mx-5 mt-4 bg-bg-secondary rounded-2xl p-6 items-center">
+                <ListChecks size={26} color="#8B95A1" strokeWidth={1.8} />
+                <Text className="text-fg-secondary text-sm font-bold mt-3">
+                  빈 페이지로 시작하기
+                </Text>
+                <Text className="text-fg-tertiary text-2xs mt-2 text-center leading-5">
+                  위 예시 템플릿을 복제하거나, 직접 제목을 입력해 첫 체크리스트를 만들 수 있습니다. 단계는
+                  자유롭게 추가·수정·순서이동이 가능하고, 집중 리더로 한 단계씩 크게 볼 수 있습니다.
+                </Text>
+              </View>
+            </>
           ) : (
             <View className="px-5 mt-6 gap-3">
               <Eyebrow color="#0F7575">목록</Eyebrow>
@@ -236,6 +331,9 @@ function ListView({ onSelect }: ListViewProps) {
                   </View>
                 </Pressable>
               ))}
+
+              {/* 이미 체크리스트가 있어도 예시 템플릿으로 더 추가 가능 */}
+              <TemplateStarter onUse={onUseTemplate} marginClassName="mx-0" />
             </View>
           )}
         </ScrollView>
