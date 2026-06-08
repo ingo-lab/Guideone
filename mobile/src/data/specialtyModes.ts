@@ -3,7 +3,7 @@
  *
  * Goes beyond departmentPresets (which only control quickActions).
  * Each SpecialtyMode controls calculator priority, drug relevance,
- * education topics, guideline tags, textbook refs, home widgets,
+ * education topics, guideline tags, textbook refs,
  * and note templates for a given medical specialty.
  *
  * Specialty keys match the SPECIALTIES array in app/profile/specialty.tsx (24 entries).
@@ -19,12 +19,6 @@ export interface TextbookRef {
   titleEn: string;
   edition: string;
   isbn?: string;
-}
-
-export interface WidgetConfig {
-  type: 'followup' | 'daily_learning' | 'oncall' | 'rounds' | 'trending' | 'recent_calc';
-  visible: boolean;
-  order: number;
 }
 
 export interface SpecialtyMode {
@@ -44,8 +38,6 @@ export interface SpecialtyMode {
   guidelineTags: string[];
   /** Textbook references for this specialty */
   primaryTextbooks: TextbookRef[];
-  /** Home screen widgets (ordered) */
-  homeWidgets: WidgetConfig[];
   /** Note template IDs relevant to this specialty */
   noteTemplateIds: string[];
 }
@@ -159,31 +151,6 @@ const TB_KAPLAN_SADOCK: TextbookRef = {
 };
 
 // ---------------------------------------------------------------------------
-// Default home widgets helper
-// ---------------------------------------------------------------------------
-
-function defaultWidgets(
-  overrides?: Partial<Record<WidgetConfig['type'], { visible: boolean; order: number }>>,
-): WidgetConfig[] {
-  const base: Record<WidgetConfig['type'], { visible: boolean; order: number }> = {
-    followup: { visible: true, order: 1 },
-    daily_learning: { visible: true, order: 2 },
-    oncall: { visible: true, order: 3 },
-    rounds: { visible: true, order: 4 },
-    trending: { visible: true, order: 5 },
-    recent_calc: { visible: true, order: 6 },
-  };
-  if (overrides) {
-    for (const [k, v] of Object.entries(overrides)) {
-      base[k as WidgetConfig['type']] = v;
-    }
-  }
-  return Object.entries(base)
-    .map(([type, cfg]) => ({ type: type as WidgetConfig['type'], ...cfg }))
-    .sort((a, b) => a.order - b.order);
-}
-
-// ---------------------------------------------------------------------------
 // 24 Specialty Mode Definitions
 // ---------------------------------------------------------------------------
 
@@ -197,7 +164,6 @@ const CARDIOLOGY: SpecialtyMode = {
   priorityTopics: ['acute_coronary_syndrome', 'heart_failure', 'atrial_fibrillation', 'valvular_disease', 'hypertension', 'cardiomyopathy'],
   guidelineTags: ['acs', 'hf', 'af', 'vhd', 'htn', 'anticoagulation', 'pci', 'cabg'],
   primaryTextbooks: [TB_HARRISON, { id: 'harrison22', titleKo: '브라운왈드 심장학', titleEn: "Braunwald's Heart Disease", edition: '12th' }],
-  homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, oncall: { visible: true, order: 2 }, recent_calc: { visible: true, order: 3 } }),
   noteTemplateIds: ['cath_report', 'echo_note', 'ep_study', 'chest_pain_admission', 'hf_discharge'],
 };
 
@@ -211,7 +177,6 @@ const PULMONOLOGY: SpecialtyMode = {
   priorityTopics: ['pneumonia', 'copd_exacerbation', 'asthma', 'pulmonary_embolism', 'ild', 'pleural_effusion', 'lung_cancer'],
   guidelineTags: ['cap', 'copd', 'asthma', 'pe', 'ild', 'tb', 'ards'],
   primaryTextbooks: [TB_HARRISON, { id: 'harrison22', titleKo: '피쉬만 호흡기학', titleEn: "Fishman's Pulmonary Diseases", edition: '5th' }],
-  homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, oncall: { visible: true, order: 2 } }),
   noteTemplateIds: ['pft_interpretation', 'bronchoscopy_report', 'chest_ct_note', 'copd_action_plan', 'pneumonia_admission'],
 };
 
@@ -225,7 +190,6 @@ const GASTROENTEROLOGY: SpecialtyMode = {
   priorityTopics: ['gi_bleeding', 'liver_cirrhosis', 'hbv', 'hcv', 'ibd', 'pancreatic_disease', 'gerd'],
   guidelineTags: ['ugib', 'lgib', 'cirrhosis', 'hbv', 'hcv', 'ibd', 'pancreatitis', 'gerd'],
   primaryTextbooks: [TB_HARRISON, { id: 'harrison22', titleKo: '슬라이젠거 소화기학', titleEn: 'Sleisenger and Fordtran\'s GI and Liver Disease', edition: '11th' }],
-  homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, rounds: { visible: true, order: 2 } }),
   noteTemplateIds: ['egd_report', 'colonoscopy_report', 'ercp_report', 'gi_bleed_admission', 'cirrhosis_discharge'],
 };
 
@@ -239,7 +203,6 @@ const NEPHROLOGY: SpecialtyMode = {
   priorityTopics: ['aki', 'ckd', 'dialysis', 'glomerulonephritis', 'electrolyte_disorders', 'renal_transplant', 'hypertension'],
   guidelineTags: ['aki', 'ckd', 'kdigo', 'dialysis', 'gn', 'rrt', 'electrolyte'],
   primaryTextbooks: [TB_HARRISON, { id: 'harrison22', titleKo: '브레너 신장학', titleEn: 'Brenner and Rector\'s The Kidney', edition: '11th' }],
-  homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, rounds: { visible: true, order: 2 }, recent_calc: { visible: true, order: 3 } }),
   noteTemplateIds: ['dialysis_order', 'kidney_biopsy_note', 'transplant_followup', 'aki_admission', 'electrolyte_correction'],
 };
 
@@ -253,7 +216,6 @@ const ENDOCRINOLOGY: SpecialtyMode = {
   priorityTopics: ['dm_type2', 'dm_type1', 'dka', 'thyroid_disorder', 'adrenal_insufficiency', 'osteoporosis', 'pituitary_disease'],
   guidelineTags: ['dm', 'dka', 'thyroid', 'adrenal', 'osteoporosis', 'pituitary', 'lipid'],
   primaryTextbooks: [TB_HARRISON, { id: 'harrison22', titleKo: '윌리엄스 내분비학', titleEn: 'Williams Textbook of Endocrinology', edition: '14th' }],
-  homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, daily_learning: { visible: true, order: 2 } }),
   noteTemplateIds: ['insulin_titration', 'thyroid_workup', 'dm_annual_review', 'dka_protocol', 'adrenal_crisis'],
 };
 
@@ -267,7 +229,6 @@ const INFECTIOUS_DISEASE: SpecialtyMode = {
   priorityTopics: ['sepsis', 'pneumonia', 'uti', 'endocarditis', 'meningitis', 'hiv', 'tb', 'mrsa'],
   guidelineTags: ['sepsis', 'abx', 'cap', 'hap', 'uti', 'endocarditis', 'meningitis', 'hiv', 'tb'],
   primaryTextbooks: [TB_HARRISON, { id: 'harrison22', titleKo: '만델 감염병학', titleEn: 'Mandell, Douglas, and Bennett\'s Infectious Diseases', edition: '9th' }],
-  homeWidgets: defaultWidgets({ oncall: { visible: true, order: 1 }, followup: { visible: true, order: 2 } }),
   noteTemplateIds: ['abx_stewardship', 'blood_culture_followup', 'hiv_initiation', 'tb_treatment', 'sepsis_bundle'],
 };
 
@@ -281,7 +242,6 @@ const HEMATOLOGY_ONCOLOGY: SpecialtyMode = {
   priorityTopics: ['anemia', 'thrombocytopenia', 'dvt_pe', 'dic', 'lymphoma', 'leukemia', 'chemotherapy_se', 'febrile_neutropenia'],
   guidelineTags: ['anemia', 'dvt', 'pe', 'dic', 'lymphoma', 'leukemia', 'fn', 'chemo', 'transfusion'],
   primaryTextbooks: [TB_HARRISON, { id: 'harrison22', titleKo: '드비타 종양학', titleEn: 'DeVita, Hellman, and Rosenberg\'s Cancer', edition: '12th' }],
-  homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, rounds: { visible: true, order: 2 } }),
   noteTemplateIds: ['chemo_day_note', 'transfusion_order', 'bone_marrow_biopsy', 'fn_admission', 'staging_workup'],
 };
 
@@ -295,7 +255,6 @@ const RHEUMATOLOGY: SpecialtyMode = {
   priorityTopics: ['ra', 'sle', 'gout', 'vasculitis', 'spondyloarthropathy', 'sjogren', 'myositis', 'scleroderma'],
   guidelineTags: ['ra', 'sle', 'gout', 'vasculitis', 'as', 'psa', 'dmard'],
   primaryTextbooks: [TB_HARRISON, { id: 'harrison22', titleKo: '켈리 류마티스학', titleEn: 'Kelley and Firestein\'s Textbook of Rheumatology', edition: '11th' }],
-  homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, daily_learning: { visible: true, order: 2 } }),
   noteTemplateIds: ['ra_assessment', 'sle_activity', 'joint_injection', 'dmard_monitoring', 'gout_flare'],
 };
 
@@ -309,7 +268,6 @@ const NEUROLOGY_MODE: SpecialtyMode = {
   priorityTopics: ['acute_stroke', 'epilepsy', 'headache', 'dementia', 'parkinsons', 'meningitis', 'guillain_barre', 'ms'],
   guidelineTags: ['stroke', 'epilepsy', 'headache', 'dementia', 'pd', 'ms', 'neuropathy', 'meningitis'],
   primaryTextbooks: [TB_HARRISON, TB_ADAMS],
-  homeWidgets: defaultWidgets({ oncall: { visible: true, order: 1 }, followup: { visible: true, order: 2 }, recent_calc: { visible: true, order: 3 } }),
   noteTemplateIds: ['stroke_assessment', 'seizure_note', 'lumbar_puncture', 'neuro_exam', 'tpa_checklist'],
 };
 
@@ -323,7 +281,6 @@ const PSYCHIATRY_MODE: SpecialtyMode = {
   priorityTopics: ['major_depression', 'bipolar', 'schizophrenia', 'anxiety', 'ptsd', 'substance_use', 'delirium', 'suicide_risk'],
   guidelineTags: ['mdd', 'bipolar', 'schizophrenia', 'anxiety', 'ptsd', 'sud', 'delirium'],
   primaryTextbooks: [TB_STAHL, TB_KAPLAN_SADOCK],
-  homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, daily_learning: { visible: true, order: 2 }, oncall: { visible: true, order: 3 } }),
   noteTemplateIds: ['psych_admission', 'mse_template', 'safety_assessment', 'med_reconciliation', 'discharge_safety_plan'],
 };
 
@@ -337,7 +294,6 @@ const DERMATOLOGY: SpecialtyMode = {
   priorityTopics: ['psoriasis', 'eczema', 'skin_cancer', 'drug_eruption', 'sjs_ten', 'autoimmune_blistering', 'acne', 'fungal_infection'],
   guidelineTags: ['psoriasis', 'ad', 'melanoma', 'sjs', 'acne', 'urticaria'],
   primaryTextbooks: [TB_FITZPATRICK],
-  homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, daily_learning: { visible: true, order: 2 } }),
   noteTemplateIds: ['derm_consult', 'biopsy_note', 'patch_test', 'phototherapy_record', 'biologics_monitoring'],
 };
 
@@ -351,7 +307,6 @@ const OPHTHALMOLOGY: SpecialtyMode = {
   priorityTopics: ['glaucoma', 'diabetic_retinopathy', 'amd', 'cataract', 'retinal_detachment', 'uveitis', 'optic_neuritis', 'corneal_ulcer'],
   guidelineTags: ['glaucoma', 'dr', 'amd', 'cataract', 'uveitis', 'rvo', 'rd'],
   primaryTextbooks: [{ id: 'harrison22', titleKo: '칸스키 안과학', titleEn: "Kanski's Clinical Ophthalmology", edition: '9th' }],
-  homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, daily_learning: { visible: true, order: 2 }, rounds: { visible: true, order: 3 } }),
   noteTemplateIds: ['eye_exam', 'iop_chart', 'oct_note', 'post_op_eye', 'injection_note'],
 };
 
@@ -365,7 +320,6 @@ const ENT: SpecialtyMode = {
   priorityTopics: ['sinusitis', 'tonsillitis', 'otitis_media', 'hearing_loss', 'head_neck_cancer', 'epistaxis', 'vertigo', 'osa'],
   guidelineTags: ['sinusitis', 'om', 'hnc', 'osa', 'epistaxis', 'vertigo', 'hearing'],
   primaryTextbooks: [{ id: 'sabiston21', titleKo: '커밍스 이비인후과학', titleEn: "Cummings Otolaryngology", edition: '7th' }],
-  homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, rounds: { visible: true, order: 2 } }),
   noteTemplateIds: ['ent_consult', 'audiology_note', 'endoscopy_note', 'tracheostomy_note', 'post_op_ent'],
 };
 
@@ -379,7 +333,6 @@ const UROLOGY: SpecialtyMode = {
   priorityTopics: ['bph', 'prostate_cancer', 'urolithiasis', 'uti', 'bladder_cancer', 'renal_mass', 'erectile_dysfunction', 'incontinence'],
   guidelineTags: ['bph', 'prostate_ca', 'stone', 'uti', 'bladder_ca', 'rcc', 'ed'],
   primaryTextbooks: [TB_CAMPBELL],
-  homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, rounds: { visible: true, order: 2 } }),
   noteTemplateIds: ['uro_consult', 'cystoscopy_note', 'stone_protocol', 'post_op_uro', 'bph_assessment'],
 };
 
@@ -393,7 +346,6 @@ const OBSTETRICS_GYNECOLOGY: SpecialtyMode = {
   priorityTopics: ['preeclampsia', 'pph', 'preterm_labor', 'gestational_dm', 'ectopic_pregnancy', 'cervical_cancer', 'endometriosis', 'ovarian_mass'],
   guidelineTags: ['preeclampsia', 'pph', 'ptl', 'gdm', 'ectopic', 'cervical_ca', 'ovarian_ca'],
   primaryTextbooks: [TB_WILLIAMS, { id: 'williams26', titleKo: '베레크 부인과학', titleEn: "Berek and Novak's Gynecology", edition: '16th' }],
-  homeWidgets: defaultWidgets({ oncall: { visible: true, order: 1 }, followup: { visible: true, order: 2 }, rounds: { visible: true, order: 3 } }),
   noteTemplateIds: ['prenatal_visit', 'labor_note', 'csection_note', 'postpartum', 'gyn_consult'],
 };
 
@@ -407,7 +359,6 @@ const PEDIATRICS_MODE: SpecialtyMode = {
   priorityTopics: ['febrile_child', 'bronchiolitis', 'croup', 'kawasaki', 'neonatal_jaundice', 'dehydration', 'vaccination', 'growth_delay'],
   guidelineTags: ['peds_fever', 'bronchiolitis', 'croup', 'kawasaki', 'jaundice', 'dehydration', 'immunization'],
   primaryTextbooks: [TB_NELSON],
-  homeWidgets: defaultWidgets({ oncall: { visible: true, order: 1 }, followup: { visible: true, order: 2 }, daily_learning: { visible: true, order: 3 } }),
   noteTemplateIds: ['peds_admission', 'well_child_check', 'nicu_daily', 'vaccination_record', 'growth_assessment'],
 };
 
@@ -421,7 +372,6 @@ const GENERAL_SURGERY: SpecialtyMode = {
   priorityTopics: ['acute_abdomen', 'appendicitis', 'cholecystitis', 'bowel_obstruction', 'hernia', 'breast_cancer', 'colorectal_cancer', 'perioperative_care'],
   guidelineTags: ['appendicitis', 'cholecystitis', 'sbo', 'hernia', 'breast_ca', 'crc', 'periop', 'ssi'],
   primaryTextbooks: [TB_SABISTON, TB_SCHWARTZ],
-  homeWidgets: defaultWidgets({ rounds: { visible: true, order: 1 }, oncall: { visible: true, order: 2 }, followup: { visible: true, order: 3 } }),
   noteTemplateIds: ['pre_op', 'op_note', 'post_op_check', 'wound_assessment', 'discharge_surgical'],
 };
 
@@ -435,7 +385,6 @@ const ORTHOPEDICS_MODE: SpecialtyMode = {
   priorityTopics: ['fracture_management', 'joint_replacement', 'spinal_disorder', 'sports_injury', 'hand_surgery', 'pediatric_ortho', 'dvt_prophylaxis', 'compartment_syndrome'],
   guidelineTags: ['fracture', 'tka', 'tha', 'spine', 'acl', 'dvt_ppx', 'compartment'],
   primaryTextbooks: [TB_ROCKWOOD, { id: 'sabiston21', titleKo: '호펜펠드 정형외과 이학적검사', titleEn: 'Physical Examination of the Spine and Extremities', edition: '5th' }],
-  homeWidgets: defaultWidgets({ rounds: { visible: true, order: 1 }, oncall: { visible: true, order: 2 } }),
   noteTemplateIds: ['fracture_note', 'op_note_ortho', 'post_op_ortho', 'rehab_plan', 'cast_splint'],
 };
 
@@ -449,7 +398,6 @@ const CARDIAC_SURGERY: SpecialtyMode = {
   priorityTopics: ['cabg', 'valve_surgery', 'aortic_dissection', 'lung_resection', 'mediastinal_mass', 'chest_trauma', 'ecmo', 'post_cardiac_surgery'],
   guidelineTags: ['cabg', 'avr', 'mvr', 'aortic_dissection', 'lobectomy', 'ecmo', 'iabp'],
   primaryTextbooks: [{ id: 'sabiston21', titleKo: '콘 흉부외과학', titleEn: 'Cardiac Surgery in the Adult', edition: '5th' }, TB_SABISTON],
-  homeWidgets: defaultWidgets({ rounds: { visible: true, order: 1 }, oncall: { visible: true, order: 2 }, followup: { visible: true, order: 3 } }),
   noteTemplateIds: ['cardiac_op_note', 'icu_post_op', 'chest_tube_note', 'ecmo_daily', 'perfusion_record'],
 };
 
@@ -463,7 +411,6 @@ const NEUROSURGERY_MODE: SpecialtyMode = {
   priorityTopics: ['sah', 'sdh', 'edh', 'brain_tumor', 'spinal_cord_injury', 'hydrocephalus', 'tbi', 'icp_management'],
   guidelineTags: ['sah', 'sdh', 'tbi', 'brain_tumor', 'sci', 'hydrocephalus', 'icp'],
   primaryTextbooks: [{ id: 'sabiston21', titleKo: '유먼스 신경외과학', titleEn: 'Youmans and Winn Neurological Surgery', edition: '8th' }, TB_ADAMS],
-  homeWidgets: defaultWidgets({ oncall: { visible: true, order: 1 }, rounds: { visible: true, order: 2 } }),
   noteTemplateIds: ['neuro_op_note', 'icp_monitoring', 'evd_note', 'spine_op_note', 'post_craniotomy'],
 };
 
@@ -477,7 +424,6 @@ const CRITICAL_CARE: SpecialtyMode = {
   priorityTopics: ['septic_shock', 'ards', 'ventilator_management', 'vasopressor', 'aki_in_icu', 'nutrition_icu', 'sedation', 'dic'],
   guidelineTags: ['sepsis', 'ards', 'ventilator', 'shock', 'rrt', 'nutrition', 'sedation', 'transfusion'],
   primaryTextbooks: [TB_HARRISON, { id: 'harrison22', titleKo: '마리노 중환자의학', titleEn: "Marino's The ICU Book", edition: '5th' }],
-  homeWidgets: defaultWidgets({ oncall: { visible: true, order: 1 }, rounds: { visible: true, order: 2 }, recent_calc: { visible: true, order: 3 } }),
   noteTemplateIds: ['icu_admission', 'icu_daily', 'ventilator_note', 'line_procedure', 'family_meeting'],
 };
 
@@ -491,7 +437,6 @@ const EMERGENCY_MODE: SpecialtyMode = {
   priorityTopics: ['cardiac_arrest', 'acute_stroke', 'acs', 'trauma_primary', 'anaphylaxis', 'status_epilepticus', 'rsi', 'toxicology'],
   guidelineTags: ['acls', 'atls', 'stroke', 'acs', 'pe', 'anaphylaxis', 'rsi', 'toxicology'],
   primaryTextbooks: [TB_TINTINALLI, TB_HARRISON],
-  homeWidgets: defaultWidgets({ oncall: { visible: true, order: 1 }, recent_calc: { visible: true, order: 2 }, trending: { visible: true, order: 3 } }),
   noteTemplateIds: ['er_triage', 'trauma_primary', 'chest_pain_workup', 'laceration_repair', 'rsi_checklist'],
 };
 
@@ -505,7 +450,6 @@ const FAMILY_MEDICINE: SpecialtyMode = {
   priorityTopics: ['hypertension', 'dm_type2', 'dyslipidemia', 'health_screening', 'vaccination_adult', 'obesity', 'smoking_cessation', 'mental_health_primary'],
   guidelineTags: ['htn', 'dm', 'lipid', 'screening', 'vaccination', 'obesity', 'smoking', 'depression'],
   primaryTextbooks: [TB_HARRISON, { id: 'harrison22', titleKo: '라켈 가정의학', titleEn: "Rakel's Textbook of Family Medicine", edition: '10th' }],
-  homeWidgets: defaultWidgets({ followup: { visible: true, order: 1 }, daily_learning: { visible: true, order: 2 }, trending: { visible: true, order: 3 } }),
   noteTemplateIds: ['outpatient_visit', 'health_screening', 'chronic_disease_review', 'vaccination_record', 'counseling_note'],
 };
 
@@ -519,7 +463,6 @@ const PREVENTIVE_MEDICINE: SpecialtyMode = {
   priorityTopics: ['cancer_screening', 'vaccination_schedule', 'occupational_health', 'epidemiology', 'health_policy', 'travel_medicine', 'environmental_health'],
   guidelineTags: ['screening', 'vaccination', 'occupational', 'travel', 'environmental', 'epidemiology'],
   primaryTextbooks: [{ id: 'harrison22', titleKo: '예방의학과 공중보건학', titleEn: 'Maxcy-Rosenau-Last Public Health and Preventive Medicine', edition: '16th' }],
-  homeWidgets: defaultWidgets({ daily_learning: { visible: true, order: 1 }, trending: { visible: true, order: 2 } }),
   noteTemplateIds: ['screening_protocol', 'vaccination_campaign', 'outbreak_report', 'occupational_assessment', 'travel_consult'],
 };
 
