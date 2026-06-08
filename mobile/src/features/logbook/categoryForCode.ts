@@ -23,6 +23,7 @@ export const FALLBACK_CATEGORY = '기타';
  */
 const SCREEN_TOOLS: Readonly<Record<string, { category: string; name: string }>> = {
   unit_convert: { category: '도구', name: '임상 단위 변환기' },
+  ebm_stats: { category: '도구', name: 'EBM 연구 통계 계산기' },
 };
 
 /** calc code → 그룹 labelKo (1회 빌드). 동일 code 가 여러 그룹이면 첫 그룹. */

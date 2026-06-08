@@ -297,6 +297,11 @@ export default function RootLayout() {
             name="calc/unit-convert"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
+          {/* EBM 연구 통계 계산기 — 진단검사 2×2 / 치료효과 (NNT·민감도 등) */}
+          <Stack.Screen
+            name="calc/ebm-stats"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
           <Stack.Screen
             name="scores/index"
             options={{ headerShown: false, animation: 'slide_from_right' }}
