@@ -35,10 +35,12 @@ import {
   seedReviewCandidates,
   selectReviewCandidates,
 } from '@/features/reviewQueue/selectCandidates';
+import { t } from '@/i18n/strings';
 import { useSafeBack } from '@/lib/useSafeBack';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { useAuthStore } from '@/stores/auth';
 import { useLogbookStore } from '@/stores/logbook';
+import { useSettingsStore } from '@/stores/settings';
 import { useSrCardsStore } from '@/stores/srCards';
 import { useToast } from '@/ui/atoms/Toast';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
@@ -53,6 +55,7 @@ export default function ReviewQueueScreen() {
   const onBack = useSafeBack();
   const router = useRouter();
   const toast = useToast();
+  const lang = useSettingsStore((s) => s.lang);
 
   // 루프 안전: primitive 배열 참조만 셀렉트.
   const entries = useLogbookStore((s) => s.entries);
@@ -88,7 +91,7 @@ export default function ReviewQueueScreen() {
     const payload = buildReviewCard(code);
     if (!payload) {
       // 레지스트리에 없는 도구 — 카드를 만들 수 없음(드물게 deprecated code).
-      toast.show('이 도구는 복습 카드로 추가할 수 없습니다');
+      toast.show(t(lang, 'review.cannotAddToast'));
       return;
     }
     useSrCardsStore.getState().addCard(payload);
@@ -97,7 +100,7 @@ export default function ReviewQueueScreen() {
       next.add(code);
       return next;
     });
-    toast.show(`${displayNameForCode(code)} 복습 카드 추가됨`);
+    toast.show(t(lang, 'review.addedToast').replace('{name}', displayNameForCode(code)));
   }
 
   /**
@@ -111,13 +114,12 @@ export default function ReviewQueueScreen() {
         <View className="flex-row items-center mb-3">
           <Sparkles size={13} color="#0F7575" strokeWidth={2.2} />
           <View className="ml-1.5">
-            <Eyebrow color="#0F7575">추천 시작 점수</Eyebrow>
+            <Eyebrow color="#0F7575">{t(lang, 'review.seedSection')}</Eyebrow>
           </View>
         </View>
         {prominent ? (
           <Text className="text-fg-secondary text-sm mb-3 leading-5">
-            아직 열어 본 적 없는 내 분과 점수입니다. 한 번의 탭으로 복습 카드에 담아
-            처음부터 익혀 보세요.
+            {t(lang, 'review.seedProminent')}
           </Text>
         ) : null}
         <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
@@ -135,13 +137,15 @@ export default function ReviewQueueScreen() {
                 <View
                   className="flex-1 mr-3"
                   accessible
-                  accessibilityLabel={`${name}, ${category}, 추천 시작`}
+                  accessibilityLabel={t(lang, 'review.seedRowA11y')
+                    .replace('{name}', name)
+                    .replace('{category}', category)}
                 >
                   <Text className="text-fg-primary text-sm font-bold" numberOfLines={1}>
                     {name}
                   </Text>
                   <Text className="text-fg-tertiary text-2xs mt-0.5" numberOfLines={1}>
-                    {category} · 추천 시작
+                    {category} · {t(lang, 'review.seedSublabel')}
                   </Text>
                 </View>
                 {added ? (
@@ -150,7 +154,9 @@ export default function ReviewQueueScreen() {
                     style={{ backgroundColor: '#E6F4F4' }}
                   >
                     <Check size={14} color="#0F7575" strokeWidth={2.6} />
-                    <Text className="text-brand-700 text-2xs font-extrabold ml-1">추가됨</Text>
+                    <Text className="text-brand-700 text-2xs font-extrabold ml-1">
+                      {t(lang, 'review.added')}
+                    </Text>
                   </View>
                 ) : (
                   <Pressable
@@ -158,10 +164,12 @@ export default function ReviewQueueScreen() {
                     hitSlop={{ top: 6, bottom: 6, left: 0, right: 0 }}
                     className="flex-row items-center bg-brand-500 rounded-xl px-3 py-2 active:opacity-80"
                     accessibilityRole="button"
-                    accessibilityLabel={`${name} 복습 카드 추가`}
+                    accessibilityLabel={t(lang, 'review.addCardA11y').replace('{name}', name)}
                   >
                     <Plus size={14} color="#FFFFFF" strokeWidth={2.6} />
-                    <Text className="text-white text-2xs font-extrabold ml-1">복습 카드 추가</Text>
+                    <Text className="text-white text-2xs font-extrabold ml-1">
+                      {t(lang, 'review.addCard')}
+                    </Text>
                   </Pressable>
                 )}
               </View>
@@ -183,20 +191,24 @@ export default function ReviewQueueScreen() {
             hitSlop={ICON_HIT_SLOP}
             className="p-3 active:opacity-60"
             accessibilityRole="button"
-            accessibilityLabel="뒤로"
+            accessibilityLabel={t(lang, 'a11y.back')}
           >
             <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
           </Pressable>
-          <Text className="text-fg-primary text-base font-extrabold ml-1">복습 큐</Text>
+          <Text className="text-fg-primary text-base font-extrabold ml-1">
+            {t(lang, 'review.title')}
+          </Text>
           <View className="flex-1" />
           <Pressable
             onPress={() => router.push('/learn/sr' as never)}
             hitSlop={ICON_HIT_SLOP}
             className="px-3 py-2 active:opacity-60 flex-row items-center"
             accessibilityRole="button"
-            accessibilityLabel="복습하기"
+            accessibilityLabel={t(lang, 'review.openReviewA11y')}
           >
-            <Text className="text-brand-700 text-sm font-extrabold mr-0.5">복습하기</Text>
+            <Text className="text-brand-700 text-sm font-extrabold mr-0.5">
+              {t(lang, 'review.openReview')}
+            </Text>
             <ChevronRight size={16} color="#0F7575" strokeWidth={2.4} />
           </Pressable>
         </View>
@@ -207,15 +219,14 @@ export default function ReviewQueueScreen() {
             <View className="flex-row items-center mb-2">
               <BrainCircuit size={12} color="#0F7575" strokeWidth={2.4} />
               <Text className="text-brand-700 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                간격 반복 학습
+                {t(lang, 'review.eyebrow')}
               </Text>
             </View>
             <Text className="text-fg-primary text-2xl font-extrabold tracking-tight leading-8">
-              복습 큐
+              {t(lang, 'review.title')}
             </Text>
             <Text className="text-fg-secondary text-sm mt-1.5 leading-5">
-              예전에 찾아봤지만 최근엔 안 본 도구를 모았습니다. 한 번의 탭으로 복습 카드에
-              담아 간격 반복으로 다시 익혀 보세요.
+              {t(lang, 'review.subtitle')}
             </Text>
           </View>
 
@@ -229,19 +240,20 @@ export default function ReviewQueueScreen() {
                 <View className="mx-5 mt-8 bg-bg-secondary rounded-2xl p-8 items-center">
                   <RefreshCw size={28} color="#8B95A1" strokeWidth={1.8} />
                   <Text className="text-fg-secondary text-sm font-bold mt-3">
-                    복습 후보가 아직 없습니다
+                    {t(lang, 'review.emptyTitle')}
                   </Text>
                   <Text className="text-fg-tertiary text-2xs mt-2 text-center leading-5">
-                    점수·계산기·용량 참고 도구를 사용하면 복습 후보가 쌓입니다. 한 번
-                    열어 본 도구가 며칠 지나 기억에서 흐려질 때쯤 이 목록에 나타납니다.
+                    {t(lang, 'review.emptyBody')}
                   </Text>
                   <Pressable
                     onPress={() => router.push('/learn/sr' as never)}
                     className="mt-5 bg-brand-500 rounded-xl px-5 py-3 active:opacity-80"
                     accessibilityRole="button"
-                    accessibilityLabel="복습하기"
+                    accessibilityLabel={t(lang, 'review.openReviewA11y')}
                   >
-                    <Text className="text-white text-sm font-extrabold">복습 카드 보기</Text>
+                    <Text className="text-white text-sm font-extrabold">
+                      {t(lang, 'review.viewCards')}
+                    </Text>
                   </Pressable>
                 </View>
               ) : null}
@@ -251,11 +263,14 @@ export default function ReviewQueueScreen() {
               {/* Count summary */}
               <View className="mx-5 mt-3 bg-brand-500 rounded-2xl px-5 py-4">
                 <Text className="text-brand-100 text-2xs font-bold tracking-wide uppercase">
-                  복습 후보
+                  {t(lang, 'review.countLabel')}
                 </Text>
                 <Text className="text-white text-4xl font-extrabold tabular-nums mt-1">
                   {candidates.length}
-                  <Text className="text-brand-100 text-base font-bold"> 개</Text>
+                  <Text className="text-brand-100 text-base font-bold">
+                    {' '}
+                    {t(lang, 'review.countUnit')}
+                  </Text>
                 </Text>
               </View>
 
@@ -264,7 +279,7 @@ export default function ReviewQueueScreen() {
                 <View className="flex-row items-center mb-3">
                   <Layers size={13} color="#0F7575" strokeWidth={2.2} />
                   <View className="ml-1.5">
-                    <Eyebrow color="#0F7575">복습 후보 목록</Eyebrow>
+                    <Eyebrow color="#0F7575">{t(lang, 'review.listHeader')}</Eyebrow>
                   </View>
                 </View>
                 <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
@@ -282,7 +297,11 @@ export default function ReviewQueueScreen() {
                         <View
                           className="flex-1 mr-3"
                           accessible
-                          accessibilityLabel={`${name}, ${category}, ${c.daysSinceLastOpen}일 전, ${c.openCount}회`}
+                          accessibilityLabel={t(lang, 'review.candidateRowA11y')
+                            .replace('{name}', name)
+                            .replace('{category}', category)
+                            .replace('{days}', String(c.daysSinceLastOpen))
+                            .replace('{count}', String(c.openCount))}
                         >
                           <Text
                             className="text-fg-primary text-sm font-bold"
@@ -291,7 +310,10 @@ export default function ReviewQueueScreen() {
                             {name}
                           </Text>
                           <Text className="text-fg-tertiary text-2xs mt-0.5" numberOfLines={1}>
-                            {category} · {c.daysSinceLastOpen}일 전 · {c.openCount}회
+                            {t(lang, 'review.candidateSublabel')
+                              .replace('{category}', category)
+                              .replace('{days}', String(c.daysSinceLastOpen))
+                              .replace('{count}', String(c.openCount))}
                           </Text>
                         </View>
                         {added ? (
@@ -301,7 +323,7 @@ export default function ReviewQueueScreen() {
                           >
                             <Check size={14} color="#0F7575" strokeWidth={2.6} />
                             <Text className="text-brand-700 text-2xs font-extrabold ml-1">
-                              추가됨
+                              {t(lang, 'review.added')}
                             </Text>
                           </View>
                         ) : (
@@ -310,11 +332,11 @@ export default function ReviewQueueScreen() {
                             hitSlop={{ top: 6, bottom: 6, left: 0, right: 0 }}
                             className="flex-row items-center bg-brand-500 rounded-xl px-3 py-2 active:opacity-80"
                             accessibilityRole="button"
-                            accessibilityLabel={`${name} 복습 카드 추가`}
+                            accessibilityLabel={t(lang, 'review.addCardA11y').replace('{name}', name)}
                           >
                             <Plus size={14} color="#FFFFFF" strokeWidth={2.6} />
                             <Text className="text-white text-2xs font-extrabold ml-1">
-                              복습 카드 추가
+                              {t(lang, 'review.addCard')}
                             </Text>
                           </Pressable>
                         )}
@@ -330,9 +352,7 @@ export default function ReviewQueueScreen() {
               {/* Disclaimer */}
               <View className="mt-6 mx-5 bg-bg-secondary rounded-2xl p-4">
                 <Text className="text-fg-tertiary text-2xs leading-5">
-                  본 목록은 앱 도구 사용 기록 기반의 학습 참고용 요약입니다. 환자 정보·진단·
-                  계산 결과는 포함되지 않으며, 복습 카드 본문은 앱이 보유한 도구 메타데이터만
-                  사용합니다.
+                  {t(lang, 'review.disclaimer')}
                 </Text>
               </View>
             </>

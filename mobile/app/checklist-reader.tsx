@@ -48,9 +48,11 @@ import {
   type ReaderStep,
 } from '@/features/checklistReader/readerState';
 import { useRoundsStore } from '@/features/rounds/store';
+import { t } from '@/i18n/strings';
 import { useSafeBack } from '@/lib/useSafeBack';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { useCustomChecklistsStore } from '@/stores/customChecklists';
+import { useSettingsStore, type Lang } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 // ---------------------------------------------------------------------------
@@ -58,11 +60,12 @@ import { Eyebrow } from '@/ui/atoms/Eyebrow';
 // ---------------------------------------------------------------------------
 
 interface ReaderHeaderProps {
-  titleKo: string;
+  title: string;
   onBack: () => void;
+  lang: Lang;
 }
 
-function ReaderHeader({ titleKo, onBack }: ReaderHeaderProps) {
+function ReaderHeader({ title, onBack, lang }: ReaderHeaderProps) {
   return (
     <View className="flex-row items-center px-2 pt-1 pb-2">
       <Pressable
@@ -70,12 +73,12 @@ function ReaderHeader({ titleKo, onBack }: ReaderHeaderProps) {
         hitSlop={ICON_HIT_SLOP}
         className="p-3 active:opacity-60"
         accessibilityRole="button"
-        accessibilityLabel="뒤로"
+        accessibilityLabel={t(lang, 'a11y.back')}
       >
         <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
       </Pressable>
       <Text className="text-fg-primary text-base font-extrabold ml-1 flex-1" numberOfLines={1}>
-        {titleKo}
+        {title}
       </Text>
     </View>
   );
@@ -85,29 +88,29 @@ function ReaderHeader({ titleKo, onBack }: ReaderHeaderProps) {
 // Empty / invalid state
 // ---------------------------------------------------------------------------
 
-function ReaderEmpty({ onBack }: { onBack: () => void }) {
+function ReaderEmpty({ onBack, lang }: { onBack: () => void; lang: Lang }) {
   return (
     <View className="flex-1 bg-bg-primary">
       <Stack.Screen options={{ headerShown: false, animation: 'slide_from_right' }} />
       <SafeAreaView edges={['top']} className="flex-1 bg-bg-primary">
-        <ReaderHeader titleKo="집중 리더" onBack={onBack} />
+        <ReaderHeader title={t(lang, 'reader.headerTitle')} onBack={onBack} lang={lang} />
         <View className="flex-1 items-center justify-center px-8">
           <View className="w-14 h-14 rounded-2xl bg-bg-secondary items-center justify-center mb-4">
             <Hand size={26} color="#8B95A1" strokeWidth={1.8} />
           </View>
           <Text className="text-fg-secondary text-base font-extrabold text-center">
-            표시할 체크리스트가 없습니다
+            {t(lang, 'reader.emptyTitle')}
           </Text>
           <Text className="text-fg-tertiary text-sm mt-2 text-center leading-5">
-            인수인계 또는 회진 화면에서 체크리스트를 선택한 뒤 다시 열어주세요.
+            {t(lang, 'reader.emptyBody')}
           </Text>
           <Pressable
             onPress={onBack}
             accessibilityRole="button"
-            accessibilityLabel="뒤로"
+            accessibilityLabel={t(lang, 'a11y.back')}
             className="mt-7 bg-brand-500 rounded-2xl px-8 py-4 active:opacity-80"
           >
-            <Text className="text-white text-base font-extrabold">뒤로</Text>
+            <Text className="text-white text-base font-extrabold">{t(lang, 'common.back')}</Text>
           </Pressable>
         </View>
       </SafeAreaView>
@@ -124,8 +127,13 @@ function firstParam(value: string | string[] | undefined): string {
   return value ?? '';
 }
 
-/** 라우트 파라미터 → ReaderStep[] + 기본 제목 해석. */
-function useResolvedSteps(): { steps: ReaderStep[]; titleKo: string } {
+/**
+ * 라우트 파라미터 → ReaderStep[] + 기본 제목 해석.
+ *
+ * 제목 우선순위: 라우트 title 파라미터 → 체크리스트 DATA 이름(nameKo/titleKo,
+ * 번역 안 함) → 로컬라이즈된 기본 라벨. 기본 라벨만 lang 에 따라 t() 로 해석.
+ */
+function useResolvedSteps(lang: Lang): { steps: ReaderStep[]; title: string } {
   const params = useLocalSearchParams<{
     source?: string;
     id?: string;
@@ -146,25 +154,25 @@ function useResolvedSteps(): { steps: ReaderStep[]; titleKo: string } {
       const template = getTemplateById(id);
       return {
         steps: toReaderStepsFromHandoff(template),
-        titleKo: titleParam || template?.nameKo || '집중 리더',
+        title: titleParam || template?.nameKo || t(lang, 'reader.headerTitle'),
       };
     }
     if (source === 'rounds' && id) {
       const patient = getPatient(id);
       return {
         steps: toReaderStepsFromCheckList(patient?.checklist),
-        titleKo: titleParam || '회진 체크리스트',
+        title: titleParam || t(lang, 'reader.roundsTitle'),
       };
     }
     if (source === 'custom' && id) {
       const checklist = customChecklists.find((cl) => cl.id === id);
       return {
         steps: toReaderStepsFromCustom(checklist?.steps),
-        titleKo: titleParam || checklist?.titleKo || '내 체크리스트',
+        title: titleParam || checklist?.titleKo || t(lang, 'reader.customTitle'),
       };
     }
-    return { steps: [], titleKo: titleParam || '집중 리더' };
-  }, [source, id, titleParam, getPatient, customChecklists]);
+    return { steps: [], title: titleParam || t(lang, 'reader.headerTitle') };
+  }, [source, id, titleParam, getPatient, customChecklists, lang]);
 }
 
 // ---------------------------------------------------------------------------
@@ -173,7 +181,8 @@ function useResolvedSteps(): { steps: ReaderStep[]; titleKo: string } {
 
 export default function ChecklistReaderScreen() {
   const onBack = useSafeBack();
-  const { steps, titleKo } = useResolvedSteps();
+  const lang = useSettingsStore((s) => s.lang);
+  const { steps, title } = useResolvedSteps(lang);
   const total = steps.length;
 
   const [index, setIndex] = useState(0);
@@ -205,7 +214,7 @@ export default function ChecklistReaderScreen() {
   const safeIndex = clampIndex(index, total);
 
   if (total === 0) {
-    return <ReaderEmpty onBack={onBack} />;
+    return <ReaderEmpty onBack={onBack} lang={lang} />;
   }
 
   const current = steps[safeIndex];
@@ -257,36 +266,42 @@ export default function ChecklistReaderScreen() {
       <View className="flex-1 bg-bg-primary">
         <Stack.Screen options={{ headerShown: false, animation: 'slide_from_right' }} />
         <SafeAreaView edges={['top']} className="flex-1 bg-bg-primary">
-          <ReaderHeader titleKo={titleKo} onBack={onBack} />
+          <ReaderHeader title={title} onBack={onBack} lang={lang} />
           <View className="flex-1 items-center justify-center px-8">
             <View className="w-20 h-20 rounded-3xl bg-accent-50 items-center justify-center mb-5">
               <CheckCircle2 size={40} color="#059669" strokeWidth={2} />
             </View>
-            <Text className="text-fg-primary text-3xl font-extrabold tracking-tight">완료</Text>
+            <Text className="text-fg-primary text-3xl font-extrabold tracking-tight">
+              {t(lang, 'reader.doneTitle')}
+            </Text>
             <Text className="text-fg-secondary text-base mt-2 text-center leading-6">
-              {total}단계 모두 확인했습니다.
+              {t(lang, 'reader.doneBody').replace('{total}', String(total))}
             </Text>
             <View className="flex-row gap-3 mt-9">
               <Pressable
                 onPress={goPrev}
                 accessibilityRole="button"
-                accessibilityLabel="이전 단계"
-                accessibilityHint="마지막 단계로 돌아갑니다"
+                accessibilityLabel={t(lang, 'reader.prevA11y')}
+                accessibilityHint={t(lang, 'reader.prevHintToLast')}
                 style={{ minHeight: 56 }}
                 className="flex-row items-center bg-bg-secondary rounded-2xl px-6 active:opacity-70"
               >
-                <Text className="text-fg-primary text-base font-extrabold">이전</Text>
+                <Text className="text-fg-primary text-base font-extrabold">
+                  {t(lang, 'reader.prev')}
+                </Text>
               </Pressable>
               <Pressable
                 onPress={restart}
                 accessibilityRole="button"
-                accessibilityLabel="처음부터 다시"
-                accessibilityHint="첫 단계로 돌아갑니다"
+                accessibilityLabel={t(lang, 'reader.restartA11y')}
+                accessibilityHint={t(lang, 'reader.restartHint')}
                 style={{ minHeight: 56 }}
                 className="flex-row items-center bg-brand-500 rounded-2xl px-6 active:opacity-80"
               >
                 <RotateCcw size={18} color="#FFFFFF" strokeWidth={2.4} />
-                <Text className="text-white text-base font-extrabold ml-2">처음</Text>
+                <Text className="text-white text-base font-extrabold ml-2">
+                  {t(lang, 'reader.restart')}
+                </Text>
               </Pressable>
             </View>
           </View>
@@ -302,18 +317,22 @@ export default function ChecklistReaderScreen() {
     <View className="flex-1 bg-bg-primary">
       <Stack.Screen options={{ headerShown: false, animation: 'slide_from_right' }} />
       <SafeAreaView edges={['top']} className="flex-1 bg-bg-primary">
-        <ReaderHeader titleKo={titleKo} onBack={onBack} />
+        <ReaderHeader title={title} onBack={onBack} lang={lang} />
 
         {/* Progress bar + N / M */}
         <View className="px-5 pt-1 pb-3">
           <View className="flex-row items-center justify-between mb-2">
-            <Eyebrow color="#0F7575">진행</Eyebrow>
+            <Eyebrow color="#0F7575">{t(lang, 'reader.progress')}</Eyebrow>
             <Text
               className="text-brand-700 text-base font-extrabold"
               style={{ fontFamily: Fonts.monoBold }}
-              accessibilityLabel={`${total}단계 중 ${safeIndex + 1}단계`}
+              accessibilityLabel={t(lang, 'reader.stepCounterA11y')
+                .replace('{total}', String(total))
+                .replace('{current}', String(safeIndex + 1))}
             >
-              {safeIndex + 1} / {total}
+              {t(lang, 'reader.stepCounter')
+                .replace('{current}', String(safeIndex + 1))
+                .replace('{total}', String(total))}
             </Text>
           </View>
           <View
@@ -336,8 +355,10 @@ export default function ChecklistReaderScreen() {
         <Pressable
           onPress={goNext}
           accessibilityRole="button"
-          accessibilityLabel={`${current.labelKo}. ${safeIndex + 1}번째 단계`}
-          accessibilityHint="화면을 누르면 다음 단계로 이동합니다"
+          accessibilityLabel={t(lang, 'reader.tapStageA11y')
+            .replace('{label}', current.labelKo)
+            .replace('{n}', String(safeIndex + 1))}
+          accessibilityHint={t(lang, 'reader.tapStageHint')}
           className="flex-1 active:opacity-95"
         >
           <ScrollView
@@ -396,7 +417,7 @@ export default function ChecklistReaderScreen() {
             {/* Tap hint */}
             <View className="flex-row items-center justify-center mt-10 opacity-50">
               <ChevronUp size={14} color="#8B95A1" strokeWidth={2.4} />
-              <Text className="text-fg-tertiary text-xs ml-1">화면 아무 곳이나 눌러 다음</Text>
+              <Text className="text-fg-tertiary text-xs ml-1">{t(lang, 'reader.tapHint')}</Text>
             </View>
           </ScrollView>
         </Pressable>
@@ -409,16 +430,20 @@ export default function ChecklistReaderScreen() {
             <Pressable
               onPress={undoAdvance}
               accessibilityRole="button"
-              accessibilityLabel="되돌리기 · 한 단계 이전"
-              accessibilityHint="방금 넘어간 단계를 한 단계 뒤로 되돌립니다"
+              accessibilityLabel={t(lang, 'reader.undoA11y')}
+              accessibilityHint={t(lang, 'reader.undoHint')}
               accessibilityLiveRegion="polite"
               style={{ minHeight: 48 }}
               className="flex-row items-center justify-between rounded-2xl px-4 bg-warning-50 border border-warning-200 active:opacity-70"
             >
-              <Text className="text-warning-900 text-sm font-extrabold">방금 이동</Text>
+              <Text className="text-warning-900 text-sm font-extrabold">
+                {t(lang, 'reader.undoJustMoved')}
+              </Text>
               <View className="flex-row items-center">
                 <Undo2 size={16} color="#92400E" strokeWidth={2.4} />
-                <Text className="text-warning-900 text-sm font-extrabold ml-1.5">되돌리기</Text>
+                <Text className="text-warning-900 text-sm font-extrabold ml-1.5">
+                  {t(lang, 'reader.undo')}
+                </Text>
               </View>
             </Pressable>
           </View>
@@ -430,12 +455,14 @@ export default function ChecklistReaderScreen() {
           <Pressable
             onPress={goNext}
             accessibilityRole="button"
-            accessibilityLabel={onLast ? '완료' : '다음 단계'}
-            accessibilityHint="다음 단계로 이동합니다"
+            accessibilityLabel={onLast ? t(lang, 'reader.doneA11y') : t(lang, 'reader.nextA11y')}
+            accessibilityHint={t(lang, 'reader.nextHint')}
             style={{ minHeight: 64 }}
             className="bg-brand-500 rounded-2xl items-center justify-center active:opacity-80"
           >
-            <Text className="text-white text-xl font-extrabold">{onLast ? '완료' : '다음'}</Text>
+            <Text className="text-white text-xl font-extrabold">
+              {onLast ? t(lang, 'reader.done') : t(lang, 'reader.next')}
+            </Text>
           </Pressable>
 
           {/* Secondary controls: 이전 / 처음 */}
@@ -444,20 +471,22 @@ export default function ChecklistReaderScreen() {
               onPress={goPrev}
               disabled={safeIndex === 0}
               accessibilityRole="button"
-              accessibilityLabel="이전 단계"
+              accessibilityLabel={t(lang, 'reader.prevA11y')}
               accessibilityState={{ disabled: safeIndex === 0 }}
               style={{ minHeight: 52 }}
               className={`flex-1 rounded-2xl items-center justify-center active:opacity-70 bg-bg-secondary ${
                 safeIndex === 0 ? 'opacity-40' : ''
               }`}
             >
-              <Text className="text-fg-primary text-base font-extrabold">이전</Text>
+              <Text className="text-fg-primary text-base font-extrabold">
+                {t(lang, 'reader.prev')}
+              </Text>
             </Pressable>
             <Pressable
               onPress={restart}
               disabled={safeIndex === 0}
               accessibilityRole="button"
-              accessibilityLabel="처음부터 다시"
+              accessibilityLabel={t(lang, 'reader.restartA11y')}
               accessibilityState={{ disabled: safeIndex === 0 }}
               style={{ minHeight: 52 }}
               className={`flex-1 flex-row rounded-2xl items-center justify-center active:opacity-70 bg-bg-secondary ${
@@ -465,13 +494,15 @@ export default function ChecklistReaderScreen() {
               }`}
             >
               <RotateCcw size={15} color="#4E5968" strokeWidth={2.4} />
-              <Text className="text-fg-primary text-base font-extrabold ml-1.5">처음</Text>
+              <Text className="text-fg-primary text-base font-extrabold ml-1.5">
+                {t(lang, 'reader.restart')}
+              </Text>
             </Pressable>
           </View>
 
           {/* Reading-aid disclaimer */}
           <Text className="text-fg-tertiary text-2xs text-center mt-3 leading-4">
-            참고용 단계 표시 · 자동 진행 없음 (수동 탭) · 실제 확인은 직접 수행
+            {t(lang, 'reader.boundaryNote')}
           </Text>
         </View>
       </SafeAreaView>
