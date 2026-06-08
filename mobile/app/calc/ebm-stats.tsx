@@ -29,6 +29,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   diagnostic2x2,
   treatmentEffect,
+  type ConfidenceInterval,
   type Diagnostic2x2Result,
   type TreatmentEffectResult,
 } from '@/features/ebmStats/calculators';
@@ -71,6 +72,28 @@ function intOrDash(value: number | null): string {
   return String(value);
 }
 
+/**
+ * 비율(0–1) 신뢰구간 → "95% 신뢰구간 82.4–95.1%" 문자열. null 이면 빈 문자열.
+ * F250 명사형: "신뢰구간" 라벨만, 명령형 동사 없음.
+ */
+function ciPct(ci: ConfidenceInterval, digits = 1): string {
+  if (ci === null) return '';
+  const [lo, hi] = ci;
+  if (!Number.isFinite(lo) || !Number.isFinite(hi)) return '';
+  return `95% 신뢰구간 ${(lo * 100).toFixed(digits)}–${(hi * 100).toFixed(digits)}%`;
+}
+
+/**
+ * 무차원 비율(우도비·RR) 신뢰구간 → "95% 신뢰구간 5.32–15.21" 문자열.
+ * null 이면 빈 문자열.
+ */
+function ciRatio(ci: ConfidenceInterval, digits = 2): string {
+  if (ci === null) return '';
+  const [lo, hi] = ci;
+  if (!Number.isFinite(lo) || !Number.isFinite(hi)) return '';
+  return `95% 신뢰구간 ${lo.toFixed(digits)}–${hi.toFixed(digits)}`;
+}
+
 export default function EbmStatsScreen() {
   const onBack = useSafeBack();
 
@@ -88,6 +111,10 @@ export default function EbmStatsScreen() {
   // 치료효과 입력(퍼센트 문자열).
   const [cerPct, setCerPct] = useState('');
   const [eerPct, setEerPct] = useState('');
+
+  // 치료효과 — 선택 입력: 집단 크기(둘 다 채우면 RR/ARR 95% 신뢰구간 계산).
+  const [nControl, setNControl] = useState('');
+  const [nExperimental, setNExperimental] = useState('');
 
   // 도구를 실제로 "사용" — 첫 유효 입력 시 1회 기록(passive, PHI 없음).
   const recordOpenOnce = useCallback(() => {
@@ -134,9 +161,18 @@ export default function EbmStatsScreen() {
     const c = parseNum(cerPct);
     const e = parseNum(eerPct);
     if (c === null || e === null) return null;
+    // 집단 크기는 선택. 둘 다 유효할 때만 전달 → 순수 모듈이 CI 계산.
+    // 하나라도 비면 undefined → 점추정치만(기존 동작 그대로, 무회귀).
+    const nc = parseNum(nControl);
+    const ne = parseNum(nExperimental);
+    const hasBoth = nc !== null && ne !== null;
     // 퍼센트 → 비율(0–1). 범위 검증은 순수 모듈이 담당.
-    return treatmentEffect({ cer: c / 100, eer: e / 100 });
-  }, [cerPct, eerPct]);
+    return treatmentEffect({
+      cer: c / 100,
+      eer: e / 100,
+      ...(hasBoth ? { nControl: nc, nExperimental: ne } : {}),
+    });
+  }, [cerPct, eerPct, nControl, nExperimental]);
 
   const switchMode = useCallback((next: Mode) => {
     setMode(next);
@@ -236,8 +272,12 @@ export default function EbmStatsScreen() {
             <TreatmentPanel
               cerPct={cerPct}
               eerPct={eerPct}
+              nControl={nControl}
+              nExperimental={nExperimental}
               onCer={onChangeRate(setCerPct)}
               onEer={onChangeRate(setEerPct)}
+              onNControl={onChangeCell(setNControl)}
+              onNExperimental={onChangeCell(setNExperimental)}
               result={treatResult}
             />
           )}
@@ -328,13 +368,49 @@ function DiagnosticPanel({
           <Eyebrow color="#0F7575">검사 특성</Eyebrow>
         </View>
         <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-3xl overflow-hidden shadow-sm">
-          <ResultRow labelKo="민감도" abbr="Sensitivity" value={pct(result?.sensitivity ?? null)} />
-          <ResultRow labelKo="특이도" abbr="Specificity" value={pct(result?.specificity ?? null)} />
-          <ResultRow labelKo="양성예측도" abbr="PPV" value={pct(result?.ppv ?? null)} />
-          <ResultRow labelKo="음성예측도" abbr="NPV" value={pct(result?.npv ?? null)} />
-          <ResultRow labelKo="양성우도비" abbr="LR+" value={ratio(result?.lrPos ?? null)} />
-          <ResultRow labelKo="음성우도비" abbr="LR−" value={ratio(result?.lrNeg ?? null)} />
-          <ResultRow labelKo="정확도" abbr="Accuracy" value={pct(result?.accuracy ?? null)} isLast />
+          <ResultRow
+            labelKo="민감도"
+            abbr="Sensitivity"
+            value={pct(result?.sensitivity ?? null)}
+            ci={ciPct(result?.sensitivityCi ?? null)}
+          />
+          <ResultRow
+            labelKo="특이도"
+            abbr="Specificity"
+            value={pct(result?.specificity ?? null)}
+            ci={ciPct(result?.specificityCi ?? null)}
+          />
+          <ResultRow
+            labelKo="양성예측도"
+            abbr="PPV"
+            value={pct(result?.ppv ?? null)}
+            ci={ciPct(result?.ppvCi ?? null)}
+          />
+          <ResultRow
+            labelKo="음성예측도"
+            abbr="NPV"
+            value={pct(result?.npv ?? null)}
+            ci={ciPct(result?.npvCi ?? null)}
+          />
+          <ResultRow
+            labelKo="양성우도비"
+            abbr="LR+"
+            value={ratio(result?.lrPos ?? null)}
+            ci={ciRatio(result?.lrPosCi ?? null)}
+          />
+          <ResultRow
+            labelKo="음성우도비"
+            abbr="LR−"
+            value={ratio(result?.lrNeg ?? null)}
+            ci={ciRatio(result?.lrNegCi ?? null)}
+          />
+          <ResultRow
+            labelKo="정확도"
+            abbr="Accuracy"
+            value={pct(result?.accuracy ?? null)}
+            ci={ciPct(result?.accuracyCi ?? null)}
+            isLast
+          />
         </View>
       </View>
     </>
@@ -348,14 +424,22 @@ function DiagnosticPanel({
 function TreatmentPanel({
   cerPct,
   eerPct,
+  nControl,
+  nExperimental,
   onCer,
   onEer,
+  onNControl,
+  onNExperimental,
   result,
 }: {
   cerPct: string;
   eerPct: string;
+  nControl: string;
+  nExperimental: string;
   onCer: (t: string) => void;
   onEer: (t: string) => void;
+  onNControl: (t: string) => void;
+  onNExperimental: (t: string) => void;
   result: TreatmentEffectResult | null;
 }) {
   return (
@@ -385,15 +469,52 @@ function TreatmentPanel({
         </Text>
       </View>
 
+      {/* Optional group sizes → 95% 신뢰구간 */}
+      <View className="mt-6 px-5">
+        <View className="mb-3">
+          <Eyebrow color="#0F7575">집단 크기 (선택)</Eyebrow>
+        </View>
+        <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-3xl px-4 py-4 shadow-sm">
+          <View className="flex-row gap-3">
+            <CellField
+              label="대조군 n"
+              hint="Control group size"
+              value={nControl}
+              onChange={onNControl}
+            />
+            <CellField
+              label="실험군 n"
+              hint="Experimental group size"
+              value={nExperimental}
+              onChange={onNExperimental}
+            />
+          </View>
+        </View>
+        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 ml-1 leading-4">
+          선택 입력. 두 집단 크기를 모두 입력하면 RR·ARR 의 95% 신뢰구간을 함께
+          계산합니다. 비워 두면 점추정치만 표시합니다.
+        </Text>
+      </View>
+
       {/* Results */}
       <View className="mt-6 px-5">
         <View className="mb-3">
           <Eyebrow color="#0F7575">치료효과 지표</Eyebrow>
         </View>
         <View className="bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-3xl overflow-hidden shadow-sm">
-          <ResultRow labelKo="절대위험감소" abbr="ARR" value={pct(result?.arr ?? null)} />
+          <ResultRow
+            labelKo="절대위험감소"
+            abbr="ARR"
+            value={pct(result?.arr ?? null)}
+            ci={ciPct(result?.arrCi ?? null)}
+          />
           <ResultRow labelKo="상대위험감소" abbr="RRR" value={pct(result?.rrr ?? null)} />
-          <ResultRow labelKo="상대위험" abbr="RR" value={ratio(result?.rr ?? null)} />
+          <ResultRow
+            labelKo="상대위험"
+            abbr="RR"
+            value={ratio(result?.rr ?? null)}
+            ci={ciRatio(result?.rrCi ?? null)}
+          />
           <ResultRow labelKo="치료필요수" abbr="NNT" value={intOrDash(result?.nnt ?? null)} isLast />
         </View>
         {result && result.nnt === null ? (
@@ -479,31 +600,44 @@ function RateField({
   );
 }
 
-/** 결과 행: 한글 라벨 + 약어 + 값. */
+/**
+ * 결과 행: 한글 라벨 + 약어 + 값. 신뢰구간(ci)이 있으면 값 아래 보조 라인으로
+ * "95% 신뢰구간 …" 표시. ci 가 빈 문자열이면 보조 라인 생략.
+ */
 function ResultRow({
   labelKo,
   abbr,
   value,
+  ci,
   isLast,
 }: {
   labelKo: string;
   abbr: string;
   value: string;
+  ci?: string;
   isLast?: boolean;
 }) {
+  const hasCi = !!ci && ci !== '';
   return (
     <View
-      className={`flex-row items-center justify-between px-5 py-3.5 ${
+      className={`flex-row items-start justify-between px-5 py-3.5 ${
         isLast ? '' : 'border-b border-bg-tertiary dark:border-bg-d-tertiary'
       }`}
     >
-      <View className="flex-row items-baseline">
+      <View className="flex-row items-baseline pt-0.5">
         <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-bold">{labelKo}</Text>
         <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs ml-2">{abbr}</Text>
       </View>
-      <Text className="text-fg-primary dark:text-fg-d-primary text-lg font-extrabold tabular-nums">
-        {value}
-      </Text>
+      <View className="items-end">
+        <Text className="text-fg-primary dark:text-fg-d-primary text-lg font-extrabold tabular-nums">
+          {value}
+        </Text>
+        {hasCi ? (
+          <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs tabular-nums mt-0.5">
+            {ci}
+          </Text>
+        ) : null}
+      </View>
     </View>
   );
 }

@@ -122,11 +122,19 @@ describe('diagnostic2x2 — 방어적 처리', () => {
     expect(input).toEqual(snapshot);
   });
 
-  test('모든 결과 필드는 number 또는 null (해석 텍스트 없음) — SaMD 비접촉', () => {
+  test('모든 결과 필드는 number / null / number-쌍(CI) (해석 텍스트 없음) — SaMD 비접촉', () => {
     const r = diagnostic2x2({ tp: 90, fp: 10, fn: 10, tn: 90 });
     expect(r).not.toBeNull();
     for (const v of Object.values(r!)) {
-      expect(v === null || typeof v === 'number').toBe(true);
+      // 점추정치는 number|null, 신뢰구간(*Ci)은 [number, number]|null.
+      const ok =
+        v === null ||
+        typeof v === 'number' ||
+        (Array.isArray(v) &&
+          v.length === 2 &&
+          typeof v[0] === 'number' &&
+          typeof v[1] === 'number');
+      expect(ok).toBe(true);
     }
   });
 });
@@ -216,11 +224,19 @@ describe('treatmentEffect — 방어적 처리', () => {
     expect(input).toEqual(snapshot);
   });
 
-  test('결과 필드는 number 또는 null — SaMD 비접촉', () => {
-    const r = treatmentEffect({ cer: 0.2, eer: 0.1 });
+  test('결과 필드는 number / null / number-쌍(CI) — SaMD 비접촉', () => {
+    // 집단 크기 제공 → CI 배열 필드도 채워진 상태로 형 검증.
+    const r = treatmentEffect({ cer: 0.2, eer: 0.1, nControl: 100, nExperimental: 100 });
     expect(r).not.toBeNull();
     for (const v of Object.values(r!)) {
-      expect(v === null || typeof v === 'number').toBe(true);
+      const ok =
+        v === null ||
+        typeof v === 'number' ||
+        (Array.isArray(v) &&
+          v.length === 2 &&
+          typeof v[0] === 'number' &&
+          typeof v[1] === 'number');
+      expect(ok).toBe(true);
     }
   });
 });
@@ -258,5 +274,239 @@ describe('postTestProbability — 교육용(odds 형식)', () => {
     expect(postTestProbability(0.5, -2)).toBeNull();
     expect(postTestProbability(NaN, 5)).toBeNull();
     expect(postTestProbability(0.5, Infinity)).toBeNull();
+  });
+});
+
+// ===========================================================================
+// 95% 신뢰구간 (ES01/R242 갭 픽스) — Wilson score · LR log method · RR/ARR
+// ===========================================================================
+
+describe('diagnostic2x2 — 95% 신뢰구간(Wilson score)', () => {
+  test('민감도 90/100 → Wilson CI ≈ [0.8256, 0.9448]', () => {
+    // sens = 90/100; n = TP+FN = 100. 알려진 Wilson 값.
+    const r = diagnostic2x2({ tp: 90, fp: 10, fn: 10, tn: 90 });
+    expect(r).not.toBeNull();
+    expect(r!.sensitivityCi).not.toBeNull();
+    const [lo, hi] = r!.sensitivityCi!;
+    expect(lo).toBeCloseTo(0.8256, 3);
+    expect(hi).toBeCloseTo(0.9448, 3);
+    // 점추정치는 구간 안에 위치.
+    expect(r!.sensitivity!).toBeGreaterThan(lo);
+    expect(r!.sensitivity!).toBeLessThan(hi);
+  });
+
+  test('비대칭 표 — 모든 비율 항목 CI 가 [0,1] 경계 내 + 점추정치 포함', () => {
+    const r = diagnostic2x2({ tp: 80, fp: 5, fn: 20, tn: 95 });
+    expect(r).not.toBeNull();
+    // sens 80/100 → Wilson [0.7112, 0.8666]
+    expect(r!.sensitivityCi![0]).toBeCloseTo(0.7112, 3);
+    expect(r!.sensitivityCi![1]).toBeCloseTo(0.8666, 3);
+    // spec 95/100 → Wilson [0.8882, 0.9785]
+    expect(r!.specificityCi![0]).toBeCloseTo(0.8882, 3);
+    expect(r!.specificityCi![1]).toBeCloseTo(0.9785, 3);
+    for (const ci of [
+      r!.sensitivityCi,
+      r!.specificityCi,
+      r!.ppvCi,
+      r!.npvCi,
+      r!.accuracyCi,
+    ]) {
+      expect(ci).not.toBeNull();
+      expect(ci![0]).toBeGreaterThanOrEqual(0);
+      expect(ci![1]).toBeLessThanOrEqual(1);
+      expect(ci![0]).toBeLessThanOrEqual(ci![1]);
+    }
+  });
+
+  test('우도비 LR+ CI(log method) — 알려진 2×2(80/5/20/95) ≈ [6.771, 37.809]', () => {
+    const r = diagnostic2x2({ tp: 80, fp: 5, fn: 20, tn: 95 });
+    expect(r).not.toBeNull();
+    expect(r!.lrPosCi).not.toBeNull();
+    expect(r!.lrPosCi![0]).toBeCloseTo(6.771, 2);
+    expect(r!.lrPosCi![1]).toBeCloseTo(37.809, 1);
+    // 점추정 LR+ = 16 은 구간 안.
+    expect(r!.lrPos!).toBeGreaterThan(r!.lrPosCi![0]);
+    expect(r!.lrPos!).toBeLessThan(r!.lrPosCi![1]);
+  });
+
+  test('우도비 LR− CI(log method) — 알려진 2×2(80/5/20/95) ≈ [0.142, 0.312]', () => {
+    const r = diagnostic2x2({ tp: 80, fp: 5, fn: 20, tn: 95 });
+    expect(r).not.toBeNull();
+    expect(r!.lrNegCi).not.toBeNull();
+    expect(r!.lrNegCi![0]).toBeCloseTo(0.142, 2);
+    expect(r!.lrNegCi![1]).toBeCloseTo(0.312, 2);
+  });
+
+  test('CI null 가드: spec=1(FP=0) → lrPosCi null', () => {
+    const r = diagnostic2x2({ tp: 50, fp: 0, fn: 10, tn: 40 });
+    expect(r).not.toBeNull();
+    // spec=1 → (1−spec)=0 분모 → LR+ 및 CI 모두 null.
+    expect(r!.lrPos).toBeNull();
+    expect(r!.lrPosCi).toBeNull();
+  });
+
+  test('sens=0(TP=0) → sensitivityCi 는 [0, 상한] 으로 정의됨(Wilson)', () => {
+    // x=0,n=10 → Wilson CI 하한 0. sens=0, spec=1 → LR−=(1−0)/1=1 (정의됨).
+    const r = diagnostic2x2({ tp: 0, fp: 0, fn: 10, tn: 10 });
+    expect(r).not.toBeNull();
+    expect(r!.sensitivityCi).not.toBeNull();
+    expect(r!.sensitivityCi![0]).toBe(0);
+    expect(r!.sensitivityCi![1]).toBeGreaterThan(0);
+  });
+
+  test('CI null 가드: sens=1(FN=0) → LR−=0(log 불가) → lrNegCi null', () => {
+    // sens=1 → (1−sens)=0 → LR−=0. log(0) 불가 + 분산 분모 0 → null.
+    const r = diagnostic2x2({ tp: 50, fp: 10, fn: 0, tn: 40 });
+    expect(r).not.toBeNull();
+    expect(r!.sensitivity).toBe(1);
+    expect(r!.lrNeg).toBe(0);
+    expect(r!.lrNegCi).toBeNull();
+  });
+
+  test('CI null 가드: 분모 표본 0(TN+FP=0) → specificityCi·lrPosCi·lrNegCi null', () => {
+    const r = diagnostic2x2({ tp: 10, fp: 0, fn: 5, tn: 0 });
+    expect(r).not.toBeNull();
+    expect(r!.specificityCi).toBeNull();
+    expect(r!.lrPosCi).toBeNull();
+    expect(r!.lrNegCi).toBeNull();
+  });
+
+  test('CI 필드도 number-쌍 또는 null 만 — SaMD 비접촉', () => {
+    const r = diagnostic2x2({ tp: 90, fp: 10, fn: 10, tn: 90 });
+    expect(r).not.toBeNull();
+    for (const ci of [
+      r!.sensitivityCi,
+      r!.specificityCi,
+      r!.ppvCi,
+      r!.npvCi,
+      r!.accuracyCi,
+      r!.lrPosCi,
+      r!.lrNegCi,
+    ]) {
+      const ok =
+        ci === null ||
+        (Array.isArray(ci) &&
+          ci.length === 2 &&
+          typeof ci[0] === 'number' &&
+          typeof ci[1] === 'number');
+      expect(ok).toBe(true);
+    }
+  });
+});
+
+describe('diagnostic2x2 — 점추정치 무회귀(CI 추가 전과 동일)', () => {
+  test('CI 추가 후에도 점추정 필드는 정확히 이전 값', () => {
+    const r = diagnostic2x2({ tp: 90, fp: 10, fn: 10, tn: 90 });
+    expect(r).not.toBeNull();
+    expect(r!.sensitivity).toBe(0.9);
+    expect(r!.specificity).toBe(0.9);
+    expect(r!.ppv).toBe(0.9);
+    expect(r!.npv).toBe(0.9);
+    expect(r!.accuracy).toBe(0.9);
+    expect(r!.lrPos).toBe(9);
+    expect(r!.lrNeg).toBeCloseTo(0.111, 3);
+  });
+});
+
+describe('treatmentEffect — RR/ARR 95% 신뢰구간(집단 크기 제공 시)', () => {
+  test('CER=0.2,EER=0.1,n=100/100 → RR CI ≈ [0.247, 1.014], ARR CI ≈ [0.002, 0.198]', () => {
+    const r = treatmentEffect({
+      cer: 0.2,
+      eer: 0.1,
+      nControl: 100,
+      nExperimental: 100,
+    });
+    expect(r).not.toBeNull();
+    // 점추정치는 그대로.
+    expect(r!.rr).toBe(0.5);
+    expect(r!.arr).toBe(0.1);
+    // RR CI(log method).
+    expect(r!.rrCi).not.toBeNull();
+    expect(r!.rrCi![0]).toBeCloseTo(0.247, 2);
+    expect(r!.rrCi![1]).toBeCloseTo(1.014, 2);
+    // ARR CI(Wald, 두 비율 차).
+    expect(r!.arrCi).not.toBeNull();
+    expect(r!.arrCi![0]).toBeCloseTo(0.002, 3);
+    expect(r!.arrCi![1]).toBeCloseTo(0.198, 3);
+    // RR 점추정은 CI 안.
+    expect(r!.rr!).toBeGreaterThan(r!.rrCi![0]);
+    expect(r!.rr!).toBeLessThan(r!.rrCi![1]);
+  });
+
+  test('집단 크기 미제공 → rrCi/arrCi null (기존 동작, 점추정치 무회귀)', () => {
+    const withN = treatmentEffect({
+      cer: 0.2,
+      eer: 0.1,
+      nControl: 100,
+      nExperimental: 100,
+    });
+    const withoutN = treatmentEffect({ cer: 0.2, eer: 0.1 });
+    expect(withoutN).not.toBeNull();
+    // CI 는 null.
+    expect(withoutN!.rrCi).toBeNull();
+    expect(withoutN!.arrCi).toBeNull();
+    // 점추정치는 n 유무와 무관하게 byte-identical.
+    expect(withoutN!.arr).toBe(withN!.arr);
+    expect(withoutN!.rr).toBe(withN!.rr);
+    expect(withoutN!.rrr).toBe(withN!.rrr);
+    expect(withoutN!.nnt).toBe(withN!.nnt);
+    // 기존 알려진 값 유지.
+    expect(withoutN!.arr).toBe(0.1);
+    expect(withoutN!.rr).toBe(0.5);
+    expect(withoutN!.rrr).toBe(0.5);
+    expect(withoutN!.nnt).toBe(10);
+  });
+
+  test('한쪽 집단 크기만 제공 → CI null(둘 다 필요)', () => {
+    const onlyControl = treatmentEffect({ cer: 0.2, eer: 0.1, nControl: 100 });
+    const onlyExp = treatmentEffect({ cer: 0.2, eer: 0.1, nExperimental: 100 });
+    expect(onlyControl!.rrCi).toBeNull();
+    expect(onlyControl!.arrCi).toBeNull();
+    expect(onlyExp!.rrCi).toBeNull();
+    expect(onlyExp!.arrCi).toBeNull();
+  });
+
+  test('CI null 가드: CER=0(div-by-zero) → rrCi null, arrCi 는 계산', () => {
+    // EER=0.1,CER=0 → RR 분모 0 → rrCi null. ARR CI 는 두 비율 차라 계산됨.
+    const r = treatmentEffect({
+      cer: 0,
+      eer: 0.1,
+      nControl: 100,
+      nExperimental: 100,
+    });
+    expect(r).not.toBeNull();
+    expect(r!.rrCi).toBeNull();
+    expect(r!.arrCi).not.toBeNull();
+  });
+
+  test('CI null 가드: 집단 크기 0 → rrCi/arrCi null', () => {
+    const r = treatmentEffect({
+      cer: 0.2,
+      eer: 0.1,
+      nControl: 0,
+      nExperimental: 100,
+    });
+    expect(r).not.toBeNull();
+    expect(r!.rrCi).toBeNull();
+    expect(r!.arrCi).toBeNull();
+  });
+
+  test('CI 필드도 number-쌍 또는 null 만 — SaMD 비접촉', () => {
+    const r = treatmentEffect({
+      cer: 0.2,
+      eer: 0.1,
+      nControl: 100,
+      nExperimental: 100,
+    });
+    expect(r).not.toBeNull();
+    for (const ci of [r!.rrCi, r!.arrCi]) {
+      const ok =
+        ci === null ||
+        (Array.isArray(ci) &&
+          ci.length === 2 &&
+          typeof ci[0] === 'number' &&
+          typeof ci[1] === 'number');
+      expect(ok).toBe(true);
+    }
   });
 });
