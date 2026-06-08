@@ -25,6 +25,9 @@ import {
   View,
 } from 'react-native';
 
+import { t } from '@/i18n/strings';
+import { useSettingsStore } from '@/stores/settings';
+import type { Lang } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 // ---------------------------------------------------------------------------
@@ -105,14 +108,15 @@ interface PaletteChipProps {
   chip: Omit<QueryChip, 'id'>;
   onAdd: (chip: Omit<QueryChip, 'id'>) => void;
   isSelected: boolean;
+  lang: Lang;
 }
 
-function PaletteChip({ chip, onAdd, isSelected }: PaletteChipProps) {
+function PaletteChip({ chip, onAdd, isSelected, lang }: PaletteChipProps) {
   return (
     <Pressable
       onPress={() => onAdd(chip)}
       accessibilityRole="button"
-      accessibilityLabel={`${chip.labelKo} 추가`}
+      accessibilityLabel={t(lang, 'pubmedqb.chip.addA11y').replace('{label}', chip.labelKo)}
       className={`flex-row items-center gap-1 px-3 py-1.5 rounded-full border ${
         isSelected
           ? 'bg-bg-secondary dark:bg-bg-d-secondary border-bg-tertiary dark:border-bg-d-tertiary opacity-50'
@@ -147,6 +151,7 @@ interface SelectedChipProps {
   onWebDragStart?: (e: unknown, index: number) => void;
   onWebDragOver?: (e: unknown) => void;
   onWebDrop?: (e: unknown, index: number) => void;
+  lang: Lang;
 }
 
 function SelectedChip({
@@ -159,6 +164,7 @@ function SelectedChip({
   onWebDragStart,
   onWebDragOver,
   onWebDrop,
+  lang,
 }: SelectedChipProps) {
   const isWeb = Platform.OS === 'web';
   const isFirst = index === 0;
@@ -178,7 +184,9 @@ function SelectedChip({
     <View
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       {...(webDragProps as any)}
-      accessibilityLabel={`${chip.labelKo} — 순서 ${index + 1}`}
+      accessibilityLabel={t(lang, 'pubmedqb.selected.orderA11y')
+        .replace('{label}', chip.labelKo)
+        .replace('{index}', String(index + 1))}
       className={`flex-row items-center gap-2 px-3 py-2 rounded-2xl border ${CHIP_KIND_COLOR[chip.kind]}`}
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       style={isWeb ? ({ cursor: 'grab' } as any) : undefined}
@@ -198,7 +206,7 @@ function SelectedChip({
         onPress={() => onMoveUp(index)}
         disabled={isFirst}
         accessibilityRole="button"
-        accessibilityLabel={`${chip.labelKo} 위로 이동`}
+        accessibilityLabel={t(lang, 'pubmedqb.selected.moveUpA11y').replace('{label}', chip.labelKo)}
         className={isFirst ? 'opacity-30' : 'active:opacity-60'}
         hitSlop={6}
       >
@@ -210,7 +218,7 @@ function SelectedChip({
         onPress={() => onMoveDown(index)}
         disabled={isLast}
         accessibilityRole="button"
-        accessibilityLabel={`${chip.labelKo} 아래로 이동`}
+        accessibilityLabel={t(lang, 'pubmedqb.selected.moveDownA11y').replace('{label}', chip.labelKo)}
         className={isLast ? 'opacity-30' : 'active:opacity-60'}
         hitSlop={6}
       >
@@ -221,7 +229,7 @@ function SelectedChip({
       <Pressable
         onPress={() => onRemove(chip.id)}
         accessibilityRole="button"
-        accessibilityLabel={`${chip.labelKo} 제거`}
+        accessibilityLabel={t(lang, 'pubmedqb.selected.removeA11y').replace('{label}', chip.labelKo)}
         className="active:opacity-60 ml-1"
         hitSlop={6}
       >
@@ -236,6 +244,7 @@ function SelectedChip({
 // ---------------------------------------------------------------------------
 
 export function PubMedQueryBuilder() {
+  const lang = useSettingsStore((s) => s.lang);
   const [selected, setSelected] = useState<QueryChip[]>([]);
   const [keywordInput, setKeywordInput] = useState('');
   const dragFromIndex = React.useRef<number | null>(null);
@@ -316,7 +325,7 @@ export function PubMedQueryBuilder() {
     <View>
       {/* === Palette === */}
       <View className="mb-4">
-        <Eyebrow>분과</Eyebrow>
+        <Eyebrow>{t(lang, 'pubmedqb.section.specialty')}</Eyebrow>
         <View className="flex-row flex-wrap gap-2 mt-2">
           {SPECIALTY_CHIPS.map((c) => (
             <PaletteChip
@@ -324,13 +333,14 @@ export function PubMedQueryBuilder() {
               chip={c}
               onAdd={addChip}
               isSelected={selectedTerms.has(c.pubmedTerm)}
+              lang={lang}
             />
           ))}
         </View>
       </View>
 
       <View className="mb-4">
-        <Eyebrow>Study type</Eyebrow>
+        <Eyebrow>{t(lang, 'pubmedqb.section.studyType')}</Eyebrow>
         <View className="flex-row flex-wrap gap-2 mt-2">
           {STUDY_TYPE_CHIPS.map((c) => (
             <PaletteChip
@@ -338,13 +348,14 @@ export function PubMedQueryBuilder() {
               chip={c}
               onAdd={addChip}
               isSelected={selectedTerms.has(c.pubmedTerm)}
+              lang={lang}
             />
           ))}
         </View>
       </View>
 
       <View className="mb-4">
-        <Eyebrow>연도</Eyebrow>
+        <Eyebrow>{t(lang, 'pubmedqb.section.year')}</Eyebrow>
         <View className="flex-row flex-wrap gap-2 mt-2">
           {YEAR_CHIPS.map((c) => (
             <PaletteChip
@@ -352,6 +363,7 @@ export function PubMedQueryBuilder() {
               chip={c}
               onAdd={addChip}
               isSelected={selectedTerms.has(c.pubmedTerm)}
+              lang={lang}
             />
           ))}
         </View>
@@ -359,24 +371,24 @@ export function PubMedQueryBuilder() {
 
       {/* === Keyword free-text === */}
       <View className="mb-6">
-        <Eyebrow>검색어 직접 입력</Eyebrow>
+        <Eyebrow>{t(lang, 'pubmedqb.section.keyword')}</Eyebrow>
         <View className="flex-row items-center gap-2 mt-2">
           <TextInput
             value={keywordInput}
             onChangeText={setKeywordInput}
             onSubmitEditing={addKeyword}
-            placeholder="예: heart failure, sepsis, KDIGO"
+            placeholder={t(lang, 'pubmedqb.keyword.placeholder')}
             placeholderTextColor="#8B95A1"
-            accessibilityLabel="PubMed 검색어 입력"
+            accessibilityLabel={t(lang, 'pubmedqb.keyword.inputA11y')}
             className="flex-1 bg-bg-secondary dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-xl px-3 py-2 text-sm text-fg-primary dark:text-fg-d-primary"
           />
           <Pressable
             onPress={addKeyword}
             accessibilityRole="button"
-            accessibilityLabel="검색어 추가"
+            accessibilityLabel={t(lang, 'pubmedqb.keyword.addA11y')}
             className="bg-accent-500 px-4 py-2 rounded-xl active:opacity-80"
           >
-            <Text className="text-white text-xs font-bold">추가</Text>
+            <Text className="text-white text-xs font-bold">{t(lang, 'pubmedqb.keyword.add')}</Text>
           </Pressable>
         </View>
       </View>
@@ -384,17 +396,19 @@ export function PubMedQueryBuilder() {
       {/* === Selected query (ordered, reorderable) === */}
       <View className="mb-4">
         <View className="flex-row items-center justify-between mb-2">
-          <Eyebrow>선택된 query · {selected.length}개</Eyebrow>
+          <Eyebrow>
+            {t(lang, 'pubmedqb.selected.title').replace('{count}', String(selected.length))}
+          </Eyebrow>
           {selected.length > 0 ? (
             <Pressable
               onPress={handleClear}
               accessibilityRole="button"
-              accessibilityLabel="모두 제거"
+              accessibilityLabel={t(lang, 'pubmedqb.selected.clearA11y')}
               className="active:opacity-60"
               hitSlop={6}
             >
               <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs font-semibold">
-                모두 제거
+                {t(lang, 'pubmedqb.selected.clear')}
               </Text>
             </Pressable>
           ) : null}
@@ -403,15 +417,15 @@ export function PubMedQueryBuilder() {
         {selected.length === 0 ? (
           <View className="bg-bg-secondary dark:bg-bg-d-secondary rounded-2xl p-6 items-center">
             <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-sm text-center">
-              위 chip 을 눌러서 query 를 조립하세요
+              {t(lang, 'pubmedqb.empty.title')}
             </Text>
             {Platform.OS === 'web' ? (
               <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs text-center mt-1">
-                선택 후 drag-and-drop 또는 ▲▼ 버튼으로 순서 조정
+                {t(lang, 'pubmedqb.empty.hintWeb')}
               </Text>
             ) : (
               <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs text-center mt-1">
-                ▲▼ 버튼으로 순서 조정
+                {t(lang, 'pubmedqb.empty.hintNative')}
               </Text>
             )}
           </View>
@@ -429,6 +443,7 @@ export function PubMedQueryBuilder() {
                 onWebDragStart={handleWebDragStart}
                 onWebDragOver={handleWebDragOver}
                 onWebDrop={handleWebDrop}
+                lang={lang}
               />
             ))}
           </View>
@@ -439,12 +454,14 @@ export function PubMedQueryBuilder() {
       <Pressable
         onPress={handleSearch}
         accessibilityRole="button"
-        accessibilityLabel="PubMed 검색"
+        accessibilityLabel={t(lang, 'pubmedqb.search.a11y')}
         className="bg-accent-500 rounded-2xl py-4 flex-row items-center justify-center gap-2 active:opacity-80"
       >
         <Search size={18} color="#FFFFFF" strokeWidth={2.5} />
         <Text className="text-white text-base font-bold">
-          {selected.length > 0 ? `PubMed 검색 (${selected.length} terms)` : 'PubMed 열기'}
+          {selected.length > 0
+            ? t(lang, 'pubmedqb.search.withTerms').replace('{count}', String(selected.length))
+            : t(lang, 'pubmedqb.search.open')}
         </Text>
       </Pressable>
 
@@ -453,7 +470,7 @@ export function PubMedQueryBuilder() {
         <Text
           className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-3 px-2"
           numberOfLines={2}
-          accessibilityLabel="조립된 PubMed URL"
+          accessibilityLabel={t(lang, 'pubmedqb.urlA11y')}
         >
           {selected.map((c) => c.pubmedTerm).join(' AND ')}
         </Text>
