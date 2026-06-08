@@ -21,6 +21,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ALL_CALC_DEFS, CALC_GROUPS } from '@/features/calc/registry';
 import type { CalcDef } from '@/features/calc/types';
+import { t } from '@/i18n/strings';
+import type { Lang } from '@/stores/settings';
+import { useSettingsStore } from '@/stores/settings';
 
 import { CalcCompactRunner, type CalcInsertPayload } from './CalcCompactRunner';
 
@@ -32,6 +35,7 @@ interface Props {
 
 export function CalcPickerSheet({ visible, onClose, onInsert }: Props) {
   const insets = useSafeAreaInsets();
+  const lang = useSettingsStore((s) => s.lang);
   const [query, setQuery] = useState('');
   const [selectedCode, setSelectedCode] = useState<string | null>(null);
 
@@ -82,11 +86,11 @@ export function CalcPickerSheet({ visible, onClose, onInsert }: Props) {
               onPress={() => setSelectedCode(null)}
               className="p-2 -ml-2 active:opacity-60"
               accessibilityRole="button"
-              accessibilityLabel="목록으로 돌아가기"
+              accessibilityLabel={t(lang, 'calcpicker.a11yBackToList')}
             >
               <ChevronLeft size={22} color="#191F28" strokeWidth={2.4} />
             </Pressable>
-            <Text className="text-fg-primary text-base font-extrabold ml-1">계산기 실행</Text>
+            <Text className="text-fg-primary text-base font-extrabold ml-1">{t(lang, 'calcpicker.runnerTitle')}</Text>
           </View>
           <CalcCompactRunner
             calcCode={selectedCode}
@@ -101,13 +105,13 @@ export function CalcPickerSheet({ visible, onClose, onInsert }: Props) {
           <View className="flex-row items-center justify-between px-4 pt-2 pb-3">
             <View className="flex-row items-center">
               <Calculator size={18} color="#191F28" strokeWidth={2.4} />
-              <Text className="text-fg-primary text-base font-extrabold ml-2">계산기 선택</Text>
+              <Text className="text-fg-primary text-base font-extrabold ml-2">{t(lang, 'calcpicker.pickerTitle')}</Text>
             </View>
             <Pressable
               onPress={handleClose}
               className="p-2 active:opacity-60"
               accessibilityRole="button"
-              accessibilityLabel="닫기"
+              accessibilityLabel={t(lang, 'calcpicker.a11yClose')}
             >
               <X size={20} color="#8B95A1" strokeWidth={2.2} />
             </Pressable>
@@ -119,11 +123,11 @@ export function CalcPickerSheet({ visible, onClose, onInsert }: Props) {
             <TextInput
               value={query}
               onChangeText={setQuery}
-              placeholder="계산기 검색 (BSA, GCS, NIHSS…)"
+              placeholder={t(lang, 'calcpicker.searchPlaceholder')}
               placeholderTextColor="#B0B8C1"
               autoFocus={false}
               returnKeyType="search"
-              accessibilityLabel="계산기 검색"
+              accessibilityLabel={t(lang, 'calcpicker.a11ySearch')}
               className="flex-1 text-fg-primary text-sm ml-2"
             />
             {query.length > 0 ? (
@@ -143,7 +147,7 @@ export function CalcPickerSheet({ visible, onClose, onInsert }: Props) {
               <View className="px-4">
                 {filtered.length === 0 ? (
                   <View className="items-center py-10">
-                    <Text className="text-fg-tertiary text-sm">검색 결과 없음</Text>
+                    <Text className="text-fg-tertiary text-sm">{t(lang, 'calcpicker.empty')}</Text>
                   </View>
                 ) : (
                   <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm">
@@ -151,6 +155,7 @@ export function CalcPickerSheet({ visible, onClose, onInsert }: Props) {
                       <CalcRow
                         key={d.code}
                         def={d}
+                        lang={lang}
                         isLast={i === filtered.length - 1}
                         onPress={() => setSelectedCode(d.code)}
                       />
@@ -175,6 +180,7 @@ export function CalcPickerSheet({ visible, onClose, onInsert }: Props) {
                         <CalcRow
                           key={d.code}
                           def={d}
+                          lang={lang}
                           isLast={i === defs.length - 1}
                           onPress={() => setSelectedCode(d.code)}
                         />
@@ -207,7 +213,7 @@ export function CalcPickerSheet({ visible, onClose, onInsert }: Props) {
           style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
           onPress={handleClose}
           accessibilityRole="button"
-          accessibilityLabel="시트 닫기"
+          accessibilityLabel={t(lang, 'calcpicker.a11ySheetClose')}
         />
         {content}
       </View>
@@ -218,17 +224,18 @@ export function CalcPickerSheet({ visible, onClose, onInsert }: Props) {
 /* ---- Row subcomponent ---- */
 interface RowProps {
   def: CalcDef;
+  lang: Lang;
   isLast: boolean;
   onPress: () => void;
 }
 
 /** memoized — picker is a long list, parent search re-renders should skip rows. */
-const CalcRow = memo(function CalcRow({ def, isLast, onPress }: RowProps) {
+const CalcRow = memo(function CalcRow({ def, lang, isLast, onPress }: RowProps) {
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${def.nameKo} 계산기 선택`}
+      accessibilityLabel={t(lang, 'calcpicker.a11yRow').replace('{name}', def.nameKo)}
       className={`px-4 py-3 active:bg-bg-secondary ${!isLast ? 'border-b border-bg-tertiary' : ''}`}
     >
       <Text className="text-fg-primary text-sm font-bold">{def.nameKo}</Text>

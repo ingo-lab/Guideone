@@ -25,6 +25,8 @@ import { Alert, Platform, Pressable, Text, View } from 'react-native';
 import { Fonts } from '@/constants/theme';
 import { elapsedLabel } from '@/features/rounds/lifecycle';
 import type { RoundsSession } from '@/features/rounds/types';
+import { t } from '@/i18n/strings';
+import { useSettingsStore } from '@/stores/settings';
 
 // ---------------------------------------------------------------------------
 // Design tokens
@@ -61,6 +63,7 @@ export function RoundsSessionHeader({
   onEndSession,
   onBack,
 }: RoundsSessionHeaderProps) {
+  const lang = useSettingsStore((s) => s.lang);
   const [now, setNow] = useState(Date.now());
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -80,12 +83,12 @@ export function RoundsSessionHeader({
   const pct   = total > 0 ? Math.round((done / total) * 100) : 0;
   const progressFraction = total > 0 ? done / total : 0;
 
-  // Ward label from departmentCode, fallback to generic label
+  // Ward label from departmentCode (DATA), fallback to generic chrome label
   const ward = session.departmentCode
-    ? `${session.departmentCode.toUpperCase()} 병동`
-    : '병동 회진';
+    ? t(lang, 'roundsheader.wardSuffix').replace('{dept}', session.departmentCode.toUpperCase())
+    : t(lang, 'roundsheader.wardGeneric');
 
-  const titleLabel = `오전 회진 · ${ward}`;
+  const titleLabel = t(lang, 'roundsheader.title').replace('{ward}', ward);
 
   /**
    * Round 155 — 종료 버튼 web fallback.
@@ -98,17 +101,17 @@ export function RoundsSessionHeader({
   function confirmEnd() {
     if (Platform.OS === 'web') {
       // eslint-disable-next-line no-alert
-      const ok = typeof window !== 'undefined' && window.confirm('지금 회진을 종료하시겠습니까?');
+      const ok = typeof window !== 'undefined' && window.confirm(t(lang, 'roundsheader.confirmBody'));
       if (ok) onEndSession();
       return;
     }
     Alert.alert(
-      '회진 종료',
-      '지금 회진을 종료하시겠습니까?',
+      t(lang, 'roundsheader.confirmTitle'),
+      t(lang, 'roundsheader.confirmBody'),
       [
-        { text: '계속 회진', style: 'cancel' },
+        { text: t(lang, 'roundsheader.confirmCancel'), style: 'cancel' },
         {
-          text: '종료',
+          text: t(lang, 'roundsheader.confirmEnd'),
           style: 'destructive',
           onPress: async () => {
             try {
@@ -124,7 +127,11 @@ export function RoundsSessionHeader({
   return (
     <View
       style={{ backgroundColor: BRAND_700, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 18 }}
-      accessibilityLabel={`회진 중 — ${ward} · ${elapsed} · ${done}/${total} 완료`}
+      accessibilityLabel={t(lang, 'roundsheader.a11yHeader')
+        .replace('{ward}', ward)
+        .replace('{elapsed}', elapsed)
+        .replace('{done}', String(done))
+        .replace('{total}', String(total))}
       accessibilityRole="header"
     >
       {/* Top row: back | eyebrow | spacer | 종료 */}
@@ -133,7 +140,7 @@ export function RoundsSessionHeader({
         <Pressable
           onPress={onBack}
           accessibilityRole="button"
-          accessibilityLabel="뒤로"
+          accessibilityLabel={t(lang, 'roundsheader.a11yBack')}
           style={{
             width: 36,
             height: 36,
@@ -157,7 +164,7 @@ export function RoundsSessionHeader({
           }}
           accessibilityElementsHidden
         >
-          회진 모드
+          {t(lang, 'roundsheader.eyebrow')}
         </Text>
 
         {/* Spacer */}
@@ -167,7 +174,7 @@ export function RoundsSessionHeader({
         <Pressable
           onPress={confirmEnd}
           accessibilityRole="button"
-          accessibilityLabel="회진 종료"
+          accessibilityLabel={t(lang, 'roundsheader.a11yEnd')}
           style={{
             paddingHorizontal: 12,
             height: 36,
@@ -184,7 +191,7 @@ export function RoundsSessionHeader({
               color: '#fff',
             }}
           >
-            종료
+            {t(lang, 'roundsheader.endShort')}
           </Text>
         </Pressable>
       </View>
@@ -214,7 +221,7 @@ export function RoundsSessionHeader({
         }}
         accessibilityElementsHidden
       >
-        식별정보 비공개 · 호실·임상 정보만 표시
+        {t(lang, 'roundsheader.privacySubtitle')}
       </Text>
 
       {/* Progress bar row */}
@@ -225,7 +232,10 @@ export function RoundsSessionHeader({
           gap: 10,
           marginTop: 14,
         }}
-        accessibilityLabel={`진행률 ${done}/${total} · ${pct}%`}
+        accessibilityLabel={t(lang, 'roundsheader.a11yProgress')
+          .replace('{done}', String(done))
+          .replace('{total}', String(total))
+          .replace('{pct}', String(pct))}
       >
         {/* Track */}
         <View
