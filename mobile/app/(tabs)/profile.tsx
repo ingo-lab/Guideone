@@ -10,6 +10,7 @@ import {
   BookOpen,
   BrainCircuit,
   Building2,
+  CalendarClock,
   ChevronRight,
   ClipboardList,
   Download,
@@ -49,10 +50,12 @@ import { canAccessProtocols } from '@/lib/queries/useHospitalProtocols';
 import { useResponsive } from '@/lib/useResponsive';
 import { isSupabaseConfigured } from '@/lib/supabase';
 import { getRoleFeatureGate } from '@/data/roleFeatureGates';
+import { daysUntil } from '@/features/dday/ddayCalc';
 import { selectReviewCandidates } from '@/features/reviewQueue/selectCandidates';
 import { useAuthStore } from '@/stores/auth';
 import { useBookmarksStore } from '@/stores/bookmarks';
 import { useCallLogStore } from '@/stores/callLog';
+import { useDdayEventsStore } from '@/stores/ddayEvents';
 import { useGuidelineChangesReadStore } from '@/stores/guidelineChangesRead';
 import { useHospitalConfigStore } from '@/stores/hospitalConfig';
 import { useHospitalProtocolsStore } from '@/stores/hospitalProtocols';
@@ -236,6 +239,15 @@ export default function ProfileScreen() {
     [logbookEntries],
   );
   const callLogCount = useCallLogStore((s) => s.events.length);
+  // 수련 D-day — 임박(미래/오늘, 남은 일수 ≥ 0) 일정 개수. 루프 안전: 배열 참조 셀렉트.
+  const ddayEvents = useDdayEventsStore((s) => s.events);
+  const ddayUpcomingCount = useMemo(() => {
+    const today = Date.now();
+    return ddayEvents.filter((e) => {
+      const d = daysUntil(e.dateYmd, today);
+      return d !== null && d >= 0;
+    }).length;
+  }, [ddayEvents]);
   const notifCount = useNotificationsStore((s) => Object.keys(s.subscriptions).length);
   const unreadUpdates = useNotificationsStore((s) => s.unreadCount(GUIDELINE_UPDATES));
   const guidelineChangesUnread = useGuidelineChangesReadStore((s) =>
@@ -535,7 +547,7 @@ export default function ProfileScreen() {
               <View className={isTwoCol ? '' : 'mt-6 px-5'}>
                 <SettingsGroup
                   title={t(lang, 'profile.section.content')}
-                  count={9}
+                  count={10}
                   testID="profile-group-content"
                 >
                   <SettingRow
@@ -588,6 +600,13 @@ export default function ProfileScreen() {
                     value={callLogCount > 0 ? t(lang, 'profile.bookmarksCount').replace('{count}', String(callLogCount)) : t(lang, 'common.none')}
                     iconVariant="amber"
                     onPress={() => router.push('/call-log' as never)}
+                  />
+                  <SettingRow
+                    icon={CalendarClock}
+                    label="수련 일정 D-day"
+                    value={ddayUpcomingCount > 0 ? `${ddayUpcomingCount}개 예정` : t(lang, 'common.none')}
+                    iconVariant="rose"
+                    onPress={() => router.push('/dday' as never)}
                   />
                   <SettingRow icon={Download} label={t(lang, 'profile.dataExport')} isLast onPress={() => router.push('/data-export')} />
                 </SettingsGroup>

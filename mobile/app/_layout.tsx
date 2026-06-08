@@ -347,6 +347,11 @@ export default function RootLayout() {
             name="call-log"
             options={{ headerShown: false, animation: 'slide_from_right' }}
           />
+          {/* 수련 D-day 카운터 — 시험·학회·로테이션·당직·휴가 개인 일정 카운트다운 */}
+          <Stack.Screen
+            name="dday"
+            options={{ headerShown: false, animation: 'slide_from_right' }}
+          />
           <Stack.Screen
             name="updates"
             options={{ headerShown: false, animation: 'slide_from_right' }}
