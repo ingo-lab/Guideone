@@ -518,7 +518,10 @@ function TreatmentPanel({
           <ResultRow labelKo="치료필요수" abbr="NNT" value={intOrDash(result?.nnt ?? null)} isLast />
         </View>
         {result && result.nnt === null ? (
-          <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 ml-1">
+          <Text
+            className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs mt-2 ml-1"
+            accessibilityLiveRegion="polite"
+          >
             ARR 이 0 이하이면 NNT 는 정의되지 않습니다 (실험군 발생률이 대조군 이상).
           </Text>
         ) : null}
@@ -560,6 +563,7 @@ function CellField({
         inputMode="numeric"
         className="bg-bg-secondary dark:bg-bg-d-tertiary text-fg-primary dark:text-fg-d-primary text-2xl font-extrabold tabular-nums rounded-2xl px-3 py-2.5"
         accessibilityLabel={`${label} 값 입력`}
+        accessibilityHint={hint}
       />
     </View>
   );
@@ -593,6 +597,7 @@ function RateField({
           inputMode="decimal"
           className="flex-1 text-fg-primary dark:text-fg-d-primary text-3xl font-extrabold tabular-nums py-1"
           accessibilityLabel={`${label} 값 입력 (퍼센트)`}
+          accessibilityHint={hint}
         />
         <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-base ml-2">%</Text>
       </View>
@@ -620,6 +625,9 @@ function ResultRow({
   const hasCi = !!ci && ci !== '';
   return (
     <View
+      accessible
+      accessibilityLiveRegion="polite"
+      accessibilityLabel={`${labelKo} ${abbr} ${value}${hasCi ? `, ${ci}` : ''}`}
       className={`flex-row items-start justify-between px-5 py-3.5 ${
         isLast ? '' : 'border-b border-bg-tertiary dark:border-bg-d-tertiary'
       }`}

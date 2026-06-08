@@ -39,6 +39,7 @@ import {
   sortEventsByUpcoming,
 } from '@/features/dday/ddayCalc';
 import { useSafeBack } from '@/lib/useSafeBack';
+import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { useSettingsStore } from '@/stores/settings';
 import { useDdayEventsStore, type DdayEvent } from '@/stores/ddayEvents';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
@@ -146,6 +147,7 @@ export default function DdayScreen() {
         <View className="flex-row items-center px-2 pt-1 pb-2">
           <Pressable
             onPress={onBack}
+            hitSlop={ICON_HIT_SLOP}
             className="p-3 active:opacity-60"
             accessibilityRole="button"
             accessibilityLabel="뒤로"
@@ -191,6 +193,7 @@ export default function DdayScreen() {
               {editingId ? (
                 <Pressable
                   onPress={resetForm}
+                  hitSlop={ICON_HIT_SLOP}
                   accessibilityRole="button"
                   accessibilityLabel="수정 취소"
                   className="p-1 active:opacity-60"
@@ -260,7 +263,10 @@ export default function DdayScreen() {
               </View>
             </View>
             {dateReady && !dateValid ? (
-              <Text className="text-danger-600 text-2xs mt-1.5">
+              <Text
+                className="text-danger-600 text-2xs mt-1.5"
+                accessibilityLiveRegion="polite"
+              >
                 날짜 형식이 올바르지 않습니다 (예: 2026 / 9 / 1).
               </Text>
             ) : null}
@@ -276,6 +282,7 @@ export default function DdayScreen() {
                   <Pressable
                     key={cat}
                     onPress={() => setCategory(cat)}
+                    hitSlop={{ top: 11, bottom: 11, left: 4, right: 4 }}
                     accessibilityRole="button"
                     accessibilityState={{ selected: active }}
                     accessibilityLabel={`분류 ${cat}`}
@@ -299,7 +306,10 @@ export default function DdayScreen() {
 
             {/* PHI 차단 안내 */}
             {phiBlocked ? (
-              <View className="mt-3 bg-danger-50 border border-danger-100 rounded-xl px-3 py-2.5">
+              <View
+                className="mt-3 bg-danger-50 border border-danger-100 rounded-xl px-3 py-2.5"
+                accessibilityLiveRegion="polite"
+              >
                 <Text className="text-danger-700 text-2xs font-bold leading-4">
                   환자 식별정보로 보이는 텍스트는 저장되지 않습니다. 일정 이름에서 환자
                   성명·번호 등을 빼고 다시 입력해 주세요.
@@ -367,10 +377,11 @@ export default function DdayScreen() {
                           : 'border-bg-tertiary dark:border-bg-d-tertiary'
                       }`}
                     >
-                      {/* D-day 배지 */}
+                      {/* D-day 배지 — 값은 아래 묶음 라벨에 포함(중복 낭독 방지) */}
                       <View
                         style={{ backgroundColor: ddayBgColor(days) }}
                         className="rounded-xl px-3 py-2 items-center justify-center min-w-[64px]"
+                        importantForAccessibility="no-hide-descendants"
                       >
                         <Text
                           style={{ color }}
@@ -380,8 +391,14 @@ export default function DdayScreen() {
                         </Text>
                       </View>
 
-                      {/* 내용 */}
-                      <View className="flex-1 ml-3.5">
+                      {/* 내용 — 배지·이름·분류·날짜를 한 묶음으로 낭독 */}
+                      <View
+                        className="flex-1 ml-3.5"
+                        accessible
+                        accessibilityLabel={`${event.label}, ${event.category}, ${event.dateYmd}, ${
+                          days === null ? '날짜 미정' : formatDday(days)
+                        }`}
+                      >
                         <Text
                           className="text-fg-primary dark:text-fg-d-primary text-sm font-bold"
                           numberOfLines={1}
@@ -401,6 +418,7 @@ export default function DdayScreen() {
                       {/* 수정 */}
                       <Pressable
                         onPress={() => onStartEdit(event)}
+                        hitSlop={ICON_HIT_SLOP}
                         accessibilityRole="button"
                         accessibilityLabel={`${event.label} 수정`}
                         className="p-2 active:opacity-60"
@@ -413,6 +431,7 @@ export default function DdayScreen() {
                           remove(event.id);
                           if (editingId === event.id) resetForm();
                         }}
+                        hitSlop={ICON_HIT_SLOP}
                         accessibilityRole="button"
                         accessibilityLabel={`${event.label} 삭제`}
                         className="p-2 active:opacity-60"

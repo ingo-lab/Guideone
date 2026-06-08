@@ -46,6 +46,7 @@ import {
   useCustomChecklistsStore,
 } from '@/stores/customChecklists';
 import { useSafeBack } from '@/lib/useSafeBack';
+import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { useToast } from '@/ui/atoms/Toast';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
@@ -69,6 +70,7 @@ function BuilderHeader({ titleKo, onBack }: HeaderProps) {
     <View className="flex-row items-center px-2 pt-1 pb-2">
       <Pressable
         onPress={onBack}
+        hitSlop={ICON_HIT_SLOP}
         className="p-3 active:opacity-60"
         accessibilityRole="button"
         accessibilityLabel="뒤로"
@@ -528,7 +530,7 @@ function EditorView({ checklistId, onBack }: EditorViewProps) {
                           <Pressable
                             onPress={() => moveStep(checklistId, st.id, 'up')}
                             disabled={i === 0}
-                            hitSlop={6}
+                            hitSlop={{ top: 4, bottom: 4, left: 10, right: 10 }}
                             accessibilityRole="button"
                             accessibilityLabel={`${i + 1}번째 단계 위로`}
                             accessibilityState={{ disabled: i === 0 }}
@@ -539,7 +541,7 @@ function EditorView({ checklistId, onBack }: EditorViewProps) {
                           <Pressable
                             onPress={() => moveStep(checklistId, st.id, 'down')}
                             disabled={i === steps.length - 1}
-                            hitSlop={6}
+                            hitSlop={{ top: 4, bottom: 4, left: 10, right: 10 }}
                             accessibilityRole="button"
                             accessibilityLabel={`${i + 1}번째 단계 아래로`}
                             accessibilityState={{ disabled: i === steps.length - 1 }}
@@ -588,7 +590,7 @@ function EditorView({ checklistId, onBack }: EditorViewProps) {
                         {!isEditing ? (
                           <Pressable
                             onPress={() => beginEdit(st.id, st.labelKo)}
-                            hitSlop={6}
+                            hitSlop={{ top: 9, bottom: 9, left: 6, right: 6 }}
                             accessibilityRole="button"
                             accessibilityLabel={`${i + 1}번째 단계 수정`}
                             className="p-1.5 ml-1 active:opacity-60"
@@ -604,7 +606,7 @@ function EditorView({ checklistId, onBack }: EditorViewProps) {
                             }
                             removeStep(checklistId, st.id);
                           }}
-                          hitSlop={6}
+                          hitSlop={{ top: 9, bottom: 9, left: 6, right: 6 }}
                           accessibilityRole="button"
                           accessibilityLabel={`${i + 1}번째 단계 삭제`}
                           className="p-1.5 ml-0.5 active:opacity-60"

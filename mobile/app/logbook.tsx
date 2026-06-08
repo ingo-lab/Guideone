@@ -24,6 +24,7 @@ import {
 import { displayNameForCode } from '@/features/logbook/categoryForCode';
 import { buildLogbookText } from '@/features/logbook/exportText';
 import { useSafeBack } from '@/lib/useSafeBack';
+import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { useLogbookStore } from '@/stores/logbook';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
@@ -67,6 +68,7 @@ export default function LogbookScreen() {
         <View className="flex-row items-center px-2 pt-1 pb-2">
           <Pressable
             onPress={onBack}
+            hitSlop={ICON_HIT_SLOP}
             className="p-3 active:opacity-60"
             accessibilityRole="button"
             accessibilityLabel="뒤로"
@@ -79,6 +81,7 @@ export default function LogbookScreen() {
             <>
               <Pressable
                 onPress={onExport}
+                hitSlop={ICON_HIT_SLOP}
                 className="p-3 active:opacity-60"
                 accessibilityRole="button"
                 accessibilityLabel="내보내기"
@@ -87,6 +90,7 @@ export default function LogbookScreen() {
               </Pressable>
               <Pressable
                 onPress={onClear}
+                hitSlop={ICON_HIT_SLOP}
                 className="p-3 active:opacity-60"
                 accessibilityRole="button"
                 accessibilityLabel="비우기"

@@ -28,6 +28,7 @@ import {
 } from '@/data/medicalAbbreviations';
 import { listCategories, searchAbbreviations } from '@/features/abbrev/searchAbbrev';
 import { useSafeBack } from '@/lib/useSafeBack';
+import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { useAbbrevPrefsStore } from '@/stores/abbrevPrefs';
 import { useSettingsStore } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
@@ -56,6 +57,7 @@ const FilterChip = memo(function FilterChip({ label, isActive, onPress }: ChipPr
   return (
     <Pressable
       onPress={onPress}
+      hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
       accessibilityRole="tab"
       accessibilityState={{ selected: isActive }}
       accessibilityLabel={`${label} 카테고리 필터`}
@@ -87,6 +89,7 @@ const QuickAbbrevChip = memo(function QuickAbbrevChip({
   return (
     <Pressable
       onPress={() => onPress(abbr)}
+      hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
       accessibilityRole="button"
       accessibilityLabel={`${abbr} 약어 보기`}
       className="px-3 py-2 rounded-xl mr-2 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary active:opacity-70"
@@ -361,6 +364,7 @@ export default function AbbreviationsScreen() {
         <View className="flex-row items-center px-2 pt-1 pb-2">
           <Pressable
             onPress={onBack}
+            hitSlop={ICON_HIT_SLOP}
             className="p-3 active:opacity-60"
             accessibilityRole="button"
             accessibilityLabel="뒤로"

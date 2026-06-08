@@ -23,6 +23,7 @@ import { Pressable, Text, View } from 'react-native';
 
 import type { Segment } from '@/stores/auth';
 import { toolsForSegment } from '@/data/roleToolsMap';
+import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 // ---------------------------------------------------------------------------
@@ -54,12 +55,16 @@ export function MyToolsWidget({ segment, testID = 'home-my-tools' }: MyToolsWidg
           <Pressable
             key={tool.href}
             onPress={() => router.push(tool.href as never)}
+            hitSlop={ICON_HIT_SLOP}
             accessibilityRole="button"
             accessibilityLabel={`${tool.labelKo} 열기`}
             className="grow basis-[30%] bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-3 py-3.5 active:bg-bg-secondary dark:active:bg-bg-d-elevated shadow-sm"
           >
             {tool.icon ? (
-              <Text className="text-xl mb-1.5">{tool.icon}</Text>
+              // 장식용 이모지 — 타일 라벨이 이미 읽히므로 별도 낭독 방지.
+              <Text className="text-xl mb-1.5" importantForAccessibility="no">
+                {tool.icon}
+              </Text>
             ) : null}
             <Text
               className="text-fg-primary dark:text-fg-d-primary text-xs font-extrabold tracking-tight"

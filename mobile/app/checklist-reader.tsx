@@ -49,6 +49,7 @@ import {
 } from '@/features/checklistReader/readerState';
 import { useRoundsStore } from '@/features/rounds/store';
 import { useSafeBack } from '@/lib/useSafeBack';
+import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { useCustomChecklistsStore } from '@/stores/customChecklists';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
@@ -66,6 +67,7 @@ function ReaderHeader({ titleKo, onBack }: ReaderHeaderProps) {
     <View className="flex-row items-center px-2 pt-1 pb-2">
       <Pressable
         onPress={onBack}
+        hitSlop={ICON_HIT_SLOP}
         className="p-3 active:opacity-60"
         accessibilityRole="button"
         accessibilityLabel="뒤로"
@@ -360,11 +362,12 @@ export default function ChecklistReaderScreen() {
               <View className="mb-6" style={{ height: 28 }} />
             )}
 
-            {/* Dominant current step */}
+            {/* Dominant current step — announce on step change for hands-free use */}
             <Text
               className="text-fg-primary text-center"
               style={{ fontFamily: Fonts.korean, fontSize: 34, fontWeight: '800', lineHeight: 44 }}
               accessibilityRole="header"
+              accessibilityLiveRegion="polite"
             >
               {current.labelKo}
             </Text>

@@ -45,6 +45,7 @@ import {
 } from '@/features/callLog/aggregate';
 import { buildCallLogText } from '@/features/callLog/exportText';
 import { useSafeBack } from '@/lib/useSafeBack';
+import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { useCallLogStore } from '@/stores/callLog';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
@@ -116,6 +117,7 @@ export default function CallLogScreen() {
         <View className="flex-row items-center px-2 pt-1 pb-2">
           <Pressable
             onPress={onBack}
+            hitSlop={ICON_HIT_SLOP}
             className="p-3 active:opacity-60"
             accessibilityRole="button"
             accessibilityLabel="뒤로"
@@ -128,6 +130,7 @@ export default function CallLogScreen() {
             <>
               <Pressable
                 onPress={onExport}
+                hitSlop={ICON_HIT_SLOP}
                 className="p-3 active:opacity-60"
                 accessibilityRole="button"
                 accessibilityLabel="내보내기"
@@ -136,6 +139,7 @@ export default function CallLogScreen() {
               </Pressable>
               <Pressable
                 onPress={onClear}
+                hitSlop={ICON_HIT_SLOP}
                 className="p-3 active:opacity-60"
                 accessibilityRole="button"
                 accessibilityLabel="비우기"
@@ -191,7 +195,12 @@ export default function CallLogScreen() {
             <>
               {/* Total stat cards (오늘 / 누적) */}
               <View className="mx-5 mt-4 flex-row gap-3">
-                <View className="flex-1 bg-brand-500 rounded-2xl px-5 py-4">
+                <View
+                  className="flex-1 bg-brand-500 rounded-2xl px-5 py-4"
+                  accessible
+                  accessibilityLiveRegion="polite"
+                  accessibilityLabel={`오늘 ${todayCount}콜`}
+                >
                   <Text className="text-brand-100 text-2xs font-bold tracking-wide uppercase">오늘</Text>
                   <Text className="text-white text-4xl font-extrabold tabular-nums mt-1">
                     {todayCount}
@@ -473,6 +482,7 @@ function QuickLogger({
               <Pressable
                 key={cat}
                 onPress={() => onLog(cat)}
+                hitSlop={ICON_HIT_SLOP}
                 accessibilityRole="button"
                 accessibilityLabel={`${cat} 콜 기록`}
                 className="bg-brand-500 rounded-full px-3.5 py-2 active:opacity-75"
@@ -491,6 +501,7 @@ function QuickLogger({
                 <Pressable
                   key={w}
                   onPress={() => onSelectWard(w)}
+                  hitSlop={{ top: 11, bottom: 11, left: 6, right: 6 }}
                   accessibilityRole="button"
                   accessibilityState={{ selected: active }}
                   accessibilityLabel={`병동 ${w}`}
@@ -517,6 +528,7 @@ function QuickLogger({
                 <Pressable
                   key={s.value}
                   onPress={() => onSelectSeverity(s.value)}
+                  hitSlop={{ top: 8, bottom: 8, left: 0, right: 0 }}
                   accessibilityRole="button"
                   accessibilityState={{ selected: active }}
                   accessibilityLabel={`심각도 ${s.label}`}

@@ -345,6 +345,7 @@ export default function UnitConvertScreen() {
                   <Pressable
                     key={chip.key}
                     onPress={() => onSelectChip(chip.key)}
+                    hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
                     accessibilityRole="radio"
                     accessibilityState={{ selected: active }}
                     accessibilityLabel={chip.nameKo}
@@ -485,6 +486,7 @@ export default function UnitConvertScreen() {
                       <Pressable
                         key={opt.key}
                         onPress={() => setBulkDirection(opt.key)}
+                        hitSlop={{ top: 9, bottom: 9, left: 0, right: 0 }}
                         accessibilityRole="tab"
                         accessibilityState={{ selected: active }}
                         accessibilityLabel={opt.labelKo}
@@ -529,7 +531,11 @@ export default function UnitConvertScreen() {
               {bulkRows.length > 0 ? (
                 <View className="mt-3 bg-bg-secondary dark:bg-bg-d-secondary rounded-2xl px-4 py-3">
                   <View className="flex-row items-center justify-between mb-2">
-                    <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold">
+                    <Text
+                      className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold"
+                      accessibilityLiveRegion="polite"
+                      accessibilityLabel={`결과 ${bulkValidCount}개 변환, 전체 ${bulkRows.length}개`}
+                    >
                       결과 ({bulkValidCount} / {bulkRows.length})
                     </Text>
                     <Pressable
@@ -592,7 +598,7 @@ function ConvertField({
   accessibilityLabel: string;
 }) {
   return (
-    <View>
+    <View accessibilityLiveRegion="polite">
       <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold mb-1.5">
         {labelUnit}
       </Text>
