@@ -1126,6 +1126,133 @@ const STRINGS: Dict = {
     ko: '교육·참고용. 진료 판단은 의료진 책임.',
     en: 'Educational reference only — clinical judgment remains with the clinician.',
   },
+
+  // ---------------------------------------------------------------
+  // ScorePanel (임상 점수 참고 패널) — R262
+  // Chrome only. Score names / criteria / interpretations are DATA
+  // (rendered from the score registry, not localized here).
+  // F250: informational nouns only.
+  // ---------------------------------------------------------------
+  'scorepanel.title': { ko: '점수 참고 정보', en: 'Score reference' },
+  'scorepanel.whenToUse': { ko: '참고 시기', en: 'When to reference' },
+  'scorepanel.sourceLink': { ko: '학회 자료', en: 'Society reference' },
+  'scorepanel.calcAvailable': { ko: '점수 참고', en: 'Score reference' },
+  'scorepanel.calcPending': { ko: '추후 추가', en: 'Coming soon' },
+  'scorepanel.close': { ko: '닫기', en: 'Close' },
+  'scorepanel.empty': {
+    ko: '이 분류에 매핑된 참고 점수가 없습니다',
+    en: 'No reference scores are mapped to this category',
+  },
+  'scorepanel.disclaimer': {
+    ko: '본 정보는 참고용 학습 자료입니다. 임상 판단은 담당 의료진 소관입니다.',
+    en: 'This is reference study material. Clinical judgment remains with the responsible clinician.',
+  },
+  'scorepanel.a11yClose': { ko: '점수 panel 닫기', en: 'Close score panel' },
+  'scorepanel.a11ySourceOpen': {
+    ko: '{name} 학회 참고 자료 열기',
+    en: 'Open {name} society reference',
+  },
+  'scorepanel.a11yCalc': { ko: '{name} 점수 계산기', en: '{name} score calculator' },
+  'scorepanel.a11yCalcPending': {
+    ko: '{name} 계산기 — 추후 추가 예정',
+    en: '{name} calculator — coming soon',
+  },
+
+  // ---------------------------------------------------------------
+  // DosePanel (약물 용량 참고 패널) — R262
+  // Chrome only. Drug names / doses / units / routes / renal text are DATA
+  // (rendered from the dosing registry, not localized here).
+  // F250: informational reference nouns only — never administer/prescribe.
+  // ---------------------------------------------------------------
+  'dosepanel.title': { ko: '약물 dose 참고', en: 'Dose reference' },
+  'dosepanel.dept.all': { ko: '전체', en: 'All' },
+  'dosepanel.dept.im': { ko: '내과', en: 'Internal med' },
+  'dosepanel.dept.sx': { ko: '외과', en: 'Surgery' },
+  'dosepanel.dept.er': { ko: '응급', en: 'Emergency' },
+  'dosepanel.dept.peds': { ko: '소아', en: 'Pediatrics' },
+  'dosepanel.dept.psych': { ko: '정신', en: 'Psychiatry' },
+  'dosepanel.safety.reference': { ko: '참고', en: 'Reference' },
+  'dosepanel.safety.caution': { ko: '주의', en: 'Caution' },
+  'dosepanel.safety.contraindicated': { ko: '금기 가능', en: 'Possibly contraindicated' },
+  'dosepanel.estimateNote': {
+    ko: '참고용 추정치 — 임상 확인 필요',
+    en: 'Reference estimate — clinical confirmation required',
+  },
+  'dosepanel.maxLabel': { ko: '최대', en: 'Max' },
+  'dosepanel.weightEgfrPrompt': {
+    ko: '체중·eGFR 입력 시 맞춤 추정치 출력 가능',
+    en: 'Enter weight and eGFR for a tailored estimate',
+  },
+  'dosepanel.enterArrow': { ko: '입력 →', en: 'Enter →' },
+  'dosepanel.refFallback': { ko: 'KFDA 허가 정보', en: 'KFDA approval information' },
+  'dosepanel.disclaimer': {
+    ko: '임상 판단은 의료진의 책임. dose 는 참고용 출력 — 직접 확인 필요.',
+    en: 'Clinical judgment remains with the clinician. Doses are reference output — verify directly.',
+  },
+  'dosepanel.searchPlaceholder': {
+    ko: '약물 이름 또는 분류 검색…',
+    en: 'Search drug name or class…',
+  },
+  'dosepanel.weightChip': { ko: '체중 {n} kg', en: 'Weight {n} kg' },
+  'dosepanel.egfrChip': { ko: 'eGFR {n}', en: 'eGFR {n}' },
+  'dosepanel.countLabel': {
+    ko: '{n}개 약물 참고 정보',
+    en: '{n} drug reference entries',
+  },
+  'dosepanel.noResults': { ko: '검색 결과 없음', en: 'No results' },
+  'dosepanel.emptyHint': {
+    ko: '다른 약물 이름 또는 분류어로 검색하세요.',
+    en: 'Try a different drug name or class.',
+  },
+  'dosepanel.missingParams': {
+    ko: '체중·eGFR 미입력 — 가이드라인 기준 범위만 출력됩니다.',
+    en: 'Weight and eGFR missing — only guideline reference ranges are shown.',
+  },
+  'dosepanel.enter': { ko: '입력', en: 'Enter' },
+  'dosepanel.a11yClose': { ko: '약물 dose 패널 닫기', en: 'Close dose panel' },
+  'dosepanel.a11ySafety': { ko: '안전 분류: {label}', en: 'Safety class: {label}' },
+  'dosepanel.a11yCard': {
+    ko: '{name} 약물 dose 참고 정보',
+    en: '{name} dose reference',
+  },
+  'dosepanel.a11yEditWeightEgfr': {
+    ko: '체중·eGFR 입력하기',
+    en: 'Enter weight and eGFR',
+  },
+  'dosepanel.a11yRefLink': {
+    ko: '{name} 참고 자료 외부 링크',
+    en: '{name} reference external link',
+  },
+  'dosepanel.a11ySearch': { ko: '약물 검색 입력', en: 'Drug search input' },
+  'dosepanel.a11yDeptFilter': { ko: '{label} 분과 필터', en: '{label} department filter' },
+  'dosepanel.a11yEditPatient': { ko: '환자 정보 입력하기', en: 'Enter patient details' },
+
+  // ---------------------------------------------------------------
+  // OncallWidget (당직 위젯) — R262
+  // Chrome only. Doctor names / notes / phone the user entered are DATA.
+  // ---------------------------------------------------------------
+  'oncall.shift.day': { ko: '주간', en: 'Day' },
+  'oncall.shift.night': { ko: '야간', en: 'Night' },
+  'oncall.shift.overnight': { ko: '24시간', en: '24h' },
+  'oncall.date.today': { ko: '오늘', en: 'Today' },
+  'oncall.date.tomorrow': { ko: '내일', en: 'Tomorrow' },
+  'oncall.date.yesterday': { ko: '어제', en: 'Yesterday' },
+  'oncall.date.monthDay': { ko: '{m}월 {d}일', en: '{m}/{d}' },
+  'oncall.eyebrow': { ko: '오늘 당직', en: 'On call today' },
+  'oncall.phone': { ko: '전화', en: 'Call' },
+  'oncall.page': { ko: '페이지', en: 'Page' },
+  'oncall.empty': { ko: '{date} 당직 일정이 없습니다', en: 'No on-call schedule for {date}' },
+  'oncall.addSchedule': { ko: '당직표 추가 →', en: 'Add schedule →' },
+  'oncall.viewAll': { ko: '전체 당직표 보기', en: 'View full schedule' },
+  'oncall.a11yWidget': { ko: '{dept} 당직표', en: '{dept} on-call schedule' },
+  'oncall.a11yDoctor': { ko: '당직 의사: {name}', en: 'On-call doctor: {name}' },
+  'oncall.a11yPhone': { ko: '{name}에게 전화', en: 'Call {name}' },
+  'oncall.a11yPage': { ko: '{name}에게 페이지', en: 'Page {name}' },
+  'oncall.a11yPrevDay': { ko: '이전 날', en: 'Previous day' },
+  'oncall.a11yNextDay': { ko: '다음 날', en: 'Next day' },
+  'oncall.a11yEmpty': { ko: '당직 일정 없음', en: 'No on-call schedule' },
+  'oncall.a11yAddSchedule': { ko: '당직표 추가', en: 'Add schedule' },
+  'oncall.a11yViewAll': { ko: '전체 당직표 보기', en: 'View full schedule' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {

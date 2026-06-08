@@ -33,6 +33,9 @@ import { DRUG_DOSE_DEFS } from '@/features/calc/drugDose';
 import { DOSING_REGISTRY } from '@/features/dosing/registry';
 import type { DrugEntry } from '@/features/dosing/registry';
 import type { CalcResult } from '@/features/calc/types';
+import { t } from '@/i18n/strings';
+import type { Lang } from '@/stores/settings';
+import { useSettingsStore } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 // ---------------------------------------------------------------------------
@@ -55,13 +58,13 @@ const TEXT_TERTIARY  = '#9CA3AF';
 // Department chip filter labels
 // ---------------------------------------------------------------------------
 
-const DEPT_CHIPS: { key: string; label: string }[] = [
-  { key: 'all',   label: '전체' },
-  { key: 'im',    label: '내과' },
-  { key: 'sx',    label: '외과' },
-  { key: 'er',    label: '응급' },
-  { key: 'peds',  label: '소아' },
-  { key: 'psych', label: '정신' },
+const DEPT_CHIPS: { key: string; i18nKey: string }[] = [
+  { key: 'all',   i18nKey: 'dosepanel.dept.all' },
+  { key: 'im',    i18nKey: 'dosepanel.dept.im' },
+  { key: 'sx',    i18nKey: 'dosepanel.dept.sx' },
+  { key: 'er',    i18nKey: 'dosepanel.dept.er' },
+  { key: 'peds',  i18nKey: 'dosepanel.dept.peds' },
+  { key: 'psych', i18nKey: 'dosepanel.dept.psych' },
 ];
 
 // Mapping: department key → drugClass keywords (partial match).
@@ -98,10 +101,10 @@ function getSafetyLevel(drug: DrugEntry, eGFR?: number): SafetyLevel {
   return 'reference';
 }
 
-const SAFETY_CONFIG: Record<SafetyLevel, { label: string; bg: string; text: string }> = {
-  reference:       { label: '참고',      bg: `${BRAND_700}18`, text: BRAND_700 },
-  caution:         { label: '주의',      bg: CAUTION_50,       text: CAUTION_700 },
-  contraindicated: { label: '금기 가능', bg: DANGER_50,        text: DANGER_700 },
+const SAFETY_CONFIG: Record<SafetyLevel, { i18nKey: string; bg: string; text: string }> = {
+  reference:       { i18nKey: 'dosepanel.safety.reference',       bg: `${BRAND_700}18`, text: BRAND_700 },
+  caution:         { i18nKey: 'dosepanel.safety.caution',         bg: CAUTION_50,       text: CAUTION_700 },
+  contraindicated: { i18nKey: 'dosepanel.safety.contraindicated', bg: DANGER_50,        text: DANGER_700 },
 };
 
 // ---------------------------------------------------------------------------
@@ -141,12 +144,13 @@ function getQuickCalcResult(
 // SafetyPill
 // ---------------------------------------------------------------------------
 
-function SafetyPill({ level }: { level: SafetyLevel }) {
+function SafetyPill({ level, lang }: { level: SafetyLevel; lang: Lang }) {
   const cfg = SAFETY_CONFIG[level];
+  const label = t(lang, cfg.i18nKey);
   return (
     <View
       accessibilityRole="text"
-      accessibilityLabel={`안전 분류: ${cfg.label}`}
+      accessibilityLabel={t(lang, 'dosepanel.a11ySafety').replace('{label}', label)}
       style={{
         backgroundColor: cfg.bg,
         borderRadius: 9999,
@@ -161,7 +165,7 @@ function SafetyPill({ level }: { level: SafetyLevel }) {
           color: cfg.text,
         }}
       >
-        {cfg.label}
+        {label}
       </Text>
     </View>
   );
@@ -179,6 +183,7 @@ interface DoseCardProps {
   eGFR?: number;
   onRequestPatientEdit?: () => void;
   onPanelClose: () => void;
+  lang: Lang;
 }
 
 function DoseCard({
@@ -189,6 +194,7 @@ function DoseCard({
   eGFR,
   onRequestPatientEdit,
   onPanelClose,
+  lang,
 }: DoseCardProps) {
   function handleRefPress() {
     const kfdaUrl = `https://www.health.kr/searchInfoDetail.asp?TYPE=0&search_word=${encodeURIComponent(drug.nameKo)}`;
@@ -200,7 +206,7 @@ function DoseCard({
   return (
     <View
       accessibilityRole="text"
-      accessibilityLabel={`${drug.nameKo} 약물 dose 참고 정보`}
+      accessibilityLabel={t(lang, 'dosepanel.a11yCard').replace('{name}', drug.nameKo)}
       style={{
         backgroundColor: CARD_BG,
         borderRadius: 16,
@@ -233,7 +239,7 @@ function DoseCard({
             {drug.nameEn} · {drug.drugClass}
           </Text>
         </View>
-        <SafetyPill level={safetyLevel} />
+        <SafetyPill level={safetyLevel} lang={lang} />
       </View>
 
       {/* Quick calc result */}
@@ -306,7 +312,7 @@ function DoseCard({
               marginTop: 2,
             }}
           >
-            참고용 추정치 — 임상 확인 필요
+            {t(lang, 'dosepanel.estimateNote')}
           </Text>
         </View>
       ) : null}
@@ -352,7 +358,7 @@ function DoseCard({
                 color: TEXT_SECONDARY,
               }}
             >
-              최대: {dose.maxDose}
+              {t(lang, 'dosepanel.maxLabel')}: {dose.maxDose}
             </Text>
           ) : null}
         </View>
@@ -398,7 +404,7 @@ function DoseCard({
             onRequestPatientEdit();
           }}
           accessibilityRole="button"
-          accessibilityLabel="체중·eGFR 입력하기"
+          accessibilityLabel={t(lang, 'dosepanel.a11yEditWeightEgfr')}
           style={{
             flexDirection: 'row',
             alignItems: 'center',
@@ -417,7 +423,7 @@ function DoseCard({
               flex: 1,
             }}
           >
-            체중·eGFR 입력 시 맞춤 추정치 출력 가능
+            {t(lang, 'dosepanel.weightEgfrPrompt')}
           </Text>
           <Text
             style={{
@@ -426,7 +432,7 @@ function DoseCard({
               color: '#4338CA',
             }}
           >
-            입력 →
+            {t(lang, 'dosepanel.enterArrow')}
           </Text>
         </Pressable>
       ) : null}
@@ -435,7 +441,7 @@ function DoseCard({
       <Pressable
         onPress={handleRefPress}
         accessibilityRole="link"
-        accessibilityLabel={`${drug.nameKo} 참고 자료 외부 링크`}
+        accessibilityLabel={t(lang, 'dosepanel.a11yRefLink').replace('{name}', drug.nameKo)}
         style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}
       >
         <ExternalLink size={11} color={TEXT_TERTIARY} strokeWidth={1.8} />
@@ -448,7 +454,7 @@ function DoseCard({
           }}
           numberOfLines={1}
         >
-          {drug.references[0] ?? 'KFDA 허가 정보'}
+          {drug.references[0] ?? t(lang, 'dosepanel.refFallback')}
         </Text>
       </Pressable>
     </View>
@@ -483,6 +489,7 @@ export function DosePanel({
   onClose,
   onRequestPatientEdit,
 }: DosePanelProps) {
+  const lang = useSettingsStore((s) => s.lang);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeDept, setActiveDept] = useState<string>(departmentFilter ?? 'all');
 
@@ -521,7 +528,7 @@ export function DosePanel({
           style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
           onPress={handleClose}
           accessibilityRole="button"
-          accessibilityLabel="약물 dose 패널 닫기"
+          accessibilityLabel={t(lang, 'dosepanel.a11yClose')}
         />
 
         <View
@@ -556,7 +563,7 @@ export function DosePanel({
                   color: TEXT_PRIMARY,
                 }}
               >
-                약물 dose 참고
+                {t(lang, 'dosepanel.title')}
               </Text>
               {weightKg != null || eGFR != null ? (
                 <Text
@@ -568,16 +575,20 @@ export function DosePanel({
                     fontVariant: ['tabular-nums'],
                   }}
                 >
-                  {weightKg != null ? `체중 ${weightKg} kg` : ''}
+                  {weightKg != null
+                    ? t(lang, 'dosepanel.weightChip').replace('{n}', String(weightKg))
+                    : ''}
                   {weightKg != null && eGFR != null ? ' · ' : ''}
-                  {eGFR != null ? `eGFR ${eGFR}` : ''}
+                  {eGFR != null
+                    ? t(lang, 'dosepanel.egfrChip').replace('{n}', String(eGFR))
+                    : ''}
                 </Text>
               ) : null}
             </View>
             <Pressable
               onPress={handleClose}
               accessibilityRole="button"
-              accessibilityLabel="약물 dose 패널 닫기"
+              accessibilityLabel={t(lang, 'dosepanel.a11yClose')}
               style={{
                 width: 34,
                 height: 34,
@@ -610,7 +621,7 @@ export function DosePanel({
                 textAlign: 'center',
               }}
             >
-              임상 판단은 의료진의 책임. dose 는 참고용 출력 — 직접 확인 필요.
+              {t(lang, 'dosepanel.disclaimer')}
             </Text>
           </View>
 
@@ -619,9 +630,9 @@ export function DosePanel({
             <TextInput
               value={searchQuery}
               onChangeText={setSearchQuery}
-              placeholder="약물 이름 또는 분류 검색…"
+              placeholder={t(lang, 'dosepanel.searchPlaceholder')}
               placeholderTextColor={TEXT_TERTIARY}
-              accessibilityLabel="약물 검색 입력"
+              accessibilityLabel={t(lang, 'dosepanel.a11ySearch')}
               style={{
                 backgroundColor: '#F3F4F6',
                 borderRadius: 12,
@@ -649,12 +660,13 @@ export function DosePanel({
           >
             {DEPT_CHIPS.map((chip) => {
               const active = chip.key === activeDept;
+              const chipLabel = t(lang, chip.i18nKey);
               return (
                 <Pressable
                   key={chip.key}
                   onPress={() => setActiveDept(chip.key)}
                   accessibilityRole="button"
-                  accessibilityLabel={`${chip.label} 분과 필터`}
+                  accessibilityLabel={t(lang, 'dosepanel.a11yDeptFilter').replace('{label}', chipLabel)}
                   accessibilityState={{ selected: active }}
                   style={{
                     paddingHorizontal: 14,
@@ -672,7 +684,7 @@ export function DosePanel({
                       color: active ? '#FFFFFF' : TEXT_SECONDARY,
                     }}
                   >
-                    {chip.label}
+                    {chipLabel}
                   </Text>
                 </Pressable>
               );
@@ -703,7 +715,7 @@ export function DosePanel({
                   lineHeight: 17,
                 }}
               >
-                체중·eGFR 미입력 — 가이드라인 기준 범위만 출력됩니다.
+                {t(lang, 'dosepanel.missingParams')}
               </Text>
               {onRequestPatientEdit ? (
                 <Pressable
@@ -712,7 +724,7 @@ export function DosePanel({
                     onRequestPatientEdit();
                   }}
                   accessibilityRole="button"
-                  accessibilityLabel="환자 정보 입력하기"
+                  accessibilityLabel={t(lang, 'dosepanel.a11yEditPatient')}
                   style={{
                     backgroundColor: '#4338CA',
                     borderRadius: 8,
@@ -727,7 +739,7 @@ export function DosePanel({
                       color: '#FFFFFF',
                     }}
                   >
-                    입력
+                    {t(lang, 'dosepanel.enter')}
                   </Text>
                 </Pressable>
               ) : null}
@@ -745,8 +757,8 @@ export function DosePanel({
           >
             <Eyebrow>
               {filteredDrugs.length > 0
-                ? `${filteredDrugs.length}개 약물 참고 정보`
-                : '검색 결과 없음'}
+                ? t(lang, 'dosepanel.countLabel').replace('{n}', String(filteredDrugs.length))
+                : t(lang, 'dosepanel.noResults')}
             </Eyebrow>
 
             {filteredDrugs.length === 0 ? (
@@ -766,7 +778,7 @@ export function DosePanel({
                     lineHeight: 19,
                   }}
                 >
-                  다른 약물 이름 또는 분류어로 검색하세요.
+                  {t(lang, 'dosepanel.emptyHint')}
                 </Text>
               </View>
             ) : (
@@ -783,6 +795,7 @@ export function DosePanel({
                     eGFR={eGFR}
                     onRequestPatientEdit={onRequestPatientEdit}
                     onPanelClose={handleClose}
+                    lang={lang}
                   />
                 );
               })

@@ -20,6 +20,9 @@ import { Linking, Modal, Pressable, ScrollView, Text, View } from 'react-native'
 import { Fonts } from '@/constants/theme';
 import { getClinicalScores } from '@/data/clinicalScores';
 import { getPreset, type DisplayStatusPresetId } from '@/data/displayStatusPresets';
+import { t } from '@/i18n/strings';
+import type { Lang } from '@/stores/settings';
+import { useSettingsStore } from '@/stores/settings';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -55,6 +58,7 @@ interface ScoreCardProps {
   sourceUrl: string;
   whenToUse: string;
   calcRoute: string | null;
+  lang: Lang;
 }
 
 function ScoreCard({
@@ -65,6 +69,7 @@ function ScoreCard({
   sourceUrl,
   whenToUse,
   calcRoute,
+  lang,
 }: ScoreCardProps) {
   function handleSourcePress() {
     void Linking.openURL(sourceUrl);
@@ -153,7 +158,7 @@ function ScoreCard({
             marginBottom: 2,
           }}
         >
-          참고 시기
+          {t(lang, 'scorepanel.whenToUse')}
         </Text>
         <Text
           style={{
@@ -172,7 +177,7 @@ function ScoreCard({
         <Pressable
           onPress={handleSourcePress}
           accessibilityRole="button"
-          accessibilityLabel={`${nameKo} 학회 참고 자료 열기`}
+          accessibilityLabel={t(lang, 'scorepanel.a11ySourceOpen').replace('{name}', nameKo)}
           style={({ pressed }) => ({
             flex: 1,
             flexDirection: 'row',
@@ -194,7 +199,7 @@ function ScoreCard({
               color: '#6B7280',
             }}
           >
-            학회 자료
+            {t(lang, 'scorepanel.sourceLink')}
           </Text>
         </Pressable>
 
@@ -202,7 +207,9 @@ function ScoreCard({
           disabled={calcRoute === null}
           accessibilityRole="button"
           accessibilityLabel={
-            calcRoute ? `${nameKo} 점수 계산기` : `${nameKo} 계산기 — 추후 추가 예정`
+            calcRoute
+              ? t(lang, 'scorepanel.a11yCalc').replace('{name}', nameKo)
+              : t(lang, 'scorepanel.a11yCalcPending').replace('{name}', nameKo)
           }
           accessibilityState={{ disabled: calcRoute === null }}
           style={{
@@ -223,7 +230,7 @@ function ScoreCard({
               color: calcRoute ? '#FFFFFF' : '#9CA3AF',
             }}
           >
-            {calcRoute ? '점수 참고' : '추후 추가'}
+            {calcRoute ? t(lang, 'scorepanel.calcAvailable') : t(lang, 'scorepanel.calcPending')}
           </Text>
         </Pressable>
       </View>
@@ -236,6 +243,7 @@ function ScoreCard({
 // ---------------------------------------------------------------------------
 
 export function ScorePanel({ visible, presetOption, presetId, onClose }: ScorePanelProps) {
+  const lang = useSettingsStore((s) => s.lang);
   const preset = getPreset(presetId);
   const scoreRefs = preset.scoresByOption?.[presetOption] ?? [];
   const scores = getClinicalScores(scoreRefs.map((r) => r.id));
@@ -255,7 +263,7 @@ export function ScorePanel({ visible, presetOption, presetId, onClose }: ScorePa
           backgroundColor: 'rgba(0,0,0,0.40)',
         }}
         onPress={onClose}
-        accessibilityLabel="점수 panel 닫기"
+        accessibilityLabel={t(lang, 'scorepanel.a11yClose')}
       >
         {/* Inner sheet — stops tap-through */}
         <Pressable
@@ -300,7 +308,7 @@ export function ScorePanel({ visible, presetOption, presetId, onClose }: ScorePa
                   color: '#191F28',
                 }}
               >
-                점수 참고 정보
+                {t(lang, 'scorepanel.title')}
               </Text>
               <Text
                 style={{
@@ -316,7 +324,7 @@ export function ScorePanel({ visible, presetOption, presetId, onClose }: ScorePa
             <Pressable
               onPress={onClose}
               accessibilityRole="button"
-              accessibilityLabel="점수 panel 닫기"
+              accessibilityLabel={t(lang, 'scorepanel.a11yClose')}
               hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
               style={({ pressed }) => ({
                 paddingHorizontal: 12,
@@ -332,7 +340,7 @@ export function ScorePanel({ visible, presetOption, presetId, onClose }: ScorePa
                   color: '#6B7280',
                 }}
               >
-                닫기
+                {t(lang, 'scorepanel.close')}
               </Text>
             </Pressable>
           </View>
@@ -355,7 +363,7 @@ export function ScorePanel({ visible, presetOption, presetId, onClose }: ScorePa
                   textAlign: 'center',
                 }}
               >
-                이 분류에 매핑된 참고 점수가 없습니다
+                {t(lang, 'scorepanel.empty')}
               </Text>
             </View>
           ) : (
@@ -378,6 +386,7 @@ export function ScorePanel({ visible, presetOption, presetId, onClose }: ScorePa
                   sourceUrl={score.sourceUrl}
                   whenToUse={score.whenToUse}
                   calcRoute={score.calcRoute}
+                  lang={lang}
                 />
               ))}
 
@@ -391,7 +400,7 @@ export function ScorePanel({ visible, presetOption, presetId, onClose }: ScorePa
                   lineHeight: 16,
                 }}
               >
-                본 정보는 참고용 학습 자료입니다. 임상 판단은 담당 의료진 소관입니다.
+                {t(lang, 'scorepanel.disclaimer')}
               </Text>
             </ScrollView>
           )}
