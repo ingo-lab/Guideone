@@ -54,21 +54,18 @@ import {
   type UniversalResult,
   type UniversalResultType,
 } from '@/features/search/universalSearch';
+import { t } from '@/i18n/strings';
+import type { Lang } from '@/stores/settings';
+import { useSettingsStore } from '@/stores/settings';
 
 // ---------------------------------------------------------------------------
 // Type group metadata
 // ---------------------------------------------------------------------------
 
-const TYPE_LABELS: Record<UniversalResultType, string> = {
-  guideline: '가이드라인',
-  card: '카드',
-  score: '점수',
-  calc: '계산기',
-  bookmark: '북마크',
-  note: 'SR 카드',
-  page: '페이지',
-  shortcut: '단축키',
-};
+/** Result-type category label (chrome) by current language. */
+function typeLabel(lang: Lang, type: UniversalResultType): string {
+  return t(lang, `cmdpalette.type.${type}`);
+}
 
 const TYPE_COLORS: Record<UniversalResultType, string> = {
   guideline: '#0F7575',
@@ -96,6 +93,7 @@ export interface CommandPaletteProps {
 
 export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const router = useRouter();
+  const lang = useSettingsStore((s) => s.lang);
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -174,13 +172,13 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
     for (const result of results) {
       if (!seen.has(result.type)) {
         seen.add(result.type);
-        groups.push({ type: result.type, label: TYPE_LABELS[result.type], items: [] });
+        groups.push({ type: result.type, label: typeLabel(lang, result.type), items: [] });
       }
       groups[groups.length - 1].items.push(result);
     }
 
     return groups;
-  }, [results]);
+  }, [results, lang]);
 
   // Track flat index for keyboard selection highlight
   const flatResults = results;
@@ -199,14 +197,14 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             setQuery(text);
             setSelectedIndex(0);
           }}
-          placeholder="검색어를 입력해주세요"
+          placeholder={t(lang, 'cmdpalette.placeholder')}
           placeholderTextColor="#9CA3AF"
           style={styles.input}
           autoCorrect={false}
           autoCapitalize="none"
           returnKeyType="search"
-          accessibilityLabel="명령 팔레트 검색"
-          accessibilityHint="가이드라인, 계산기, 점수 등을 검색하세요"
+          accessibilityLabel={t(lang, 'cmdpalette.a11ySearch')}
+          accessibilityHint={t(lang, 'cmdpalette.a11yHint')}
           onSubmitEditing={() => {
             const result = flatResults[selectedIndex];
             if (result) handleSelect(result);
@@ -216,7 +214,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
           <Pressable
             onPress={() => setQuery('')}
             style={styles.clearBtn}
-            accessibilityLabel="검색어 지우기"
+            accessibilityLabel={t(lang, 'cmdpalette.a11yClear')}
             accessibilityRole="button"
           >
             <Text style={styles.clearBtnText}>✕</Text>
@@ -241,19 +239,21 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
           <View style={styles.emptyState}>
             <Text style={styles.emptyIcon}>🔍</Text>
             <Text style={styles.emptyTitle}>
-              {query.trim() ? '결과 없음' : '검색해 보세요'}
+              {query.trim()
+                ? t(lang, 'cmdpalette.emptyNoResults')
+                : t(lang, 'cmdpalette.emptyPrompt')}
             </Text>
             <Text style={styles.emptySubtitle}>
               {query.trim()
-                ? '다른 키워드를 시도해보세요'
-                : '가이드라인, 점수, 계산기, 즐겨찾기를 한 번에 검색'}
+                ? t(lang, 'cmdpalette.emptyTryOther')
+                : t(lang, 'cmdpalette.emptyHint')}
             </Text>
             {isWeb && !query.trim() ? (
               <View style={styles.kbdTip}>
                 <Text style={styles.kbdTipText}>Cmd+K</Text>
-                <Text style={styles.kbdTipLabel}> 로 열기 · </Text>
+                <Text style={styles.kbdTipLabel}>{t(lang, 'cmdpalette.kbdOpen')}</Text>
                 <Text style={styles.kbdTipText}>Esc</Text>
-                <Text style={styles.kbdTipLabel}> 로 닫기</Text>
+                <Text style={styles.kbdTipLabel}>{t(lang, 'cmdpalette.kbdClose')}</Text>
               </View>
             ) : null}
           </View>
@@ -280,7 +280,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                       pressed && styles.resultRowPressed,
                     ]}
                     accessibilityRole="button"
-                    accessibilityLabel={`${result.title}${result.subtitle ? ', ' + result.subtitle : ''}, ${TYPE_LABELS[result.type]}`}
+                    accessibilityLabel={`${result.title}${result.subtitle ? ', ' + result.subtitle : ''}, ${typeLabel(lang, result.type)}`}
                     accessibilityState={{ selected: isSelected }}
                   >
                     {/* Icon */}
@@ -317,7 +317,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                           { color: TYPE_COLORS[result.type] },
                         ]}
                       >
-                        {TYPE_LABELS[result.type]}
+                        {typeLabel(lang, result.type)}
                       </Text>
                     </View>
                   </Pressable>
@@ -335,7 +335,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       {isWeb && results.length > 0 ? (
         <View style={styles.footer}>
           <Text style={styles.footerText}>
-            ↑↓ 이동 · Enter 선택 · Esc 닫기
+            {t(lang, 'cmdpalette.footerHints')}
           </Text>
         </View>
       ) : null}
@@ -355,7 +355,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         <Pressable
           style={styles.nativeBackdrop}
           onPress={onClose}
-          accessibilityLabel="명령 팔레트 닫기"
+          accessibilityLabel={t(lang, 'cmdpalette.a11yClose')}
           accessibilityRole="button"
         >
           <Pressable
@@ -385,13 +385,13 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       <Pressable
         style={styles.webBackdrop}
         onPress={onClose}
-        accessibilityLabel="명령 팔레트 닫기"
+        accessibilityLabel={t(lang, 'cmdpalette.a11yClose')}
         accessibilityRole="button"
       >
         <Pressable
           style={styles.webCenter}
           onPress={(e) => e.stopPropagation()}
-          accessibilityLabel="명령 팔레트"
+          accessibilityLabel={t(lang, 'cmdpalette.a11yTitle')}
           accessibilityViewIsModal
         >
           {content}

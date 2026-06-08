@@ -1253,6 +1253,107 @@ const STRINGS: Dict = {
   'oncall.a11yEmpty': { ko: '당직 일정 없음', en: 'No on-call schedule' },
   'oncall.a11yAddSchedule': { ko: '당직표 추가', en: 'Add schedule' },
   'oncall.a11yViewAll': { ko: '전체 당직표 보기', en: 'View full schedule' },
+
+  // ---------------------------------------------------------------
+  // CommandPalette (UX02) — palette CHROME only.
+  // Search RESULT items (title/subtitle) come from universalSearch
+  // STATIC_SHORTCUTS + live data and stay Korean DATA — not translated here.
+  // Result-type category labels (가이드라인/점수/계산기 …) ARE chrome and
+  // render by lang via cmdpalette.type.*.
+  // ---------------------------------------------------------------
+  'cmdpalette.placeholder': { ko: '검색어를 입력해주세요', en: 'Type to search…' },
+  'cmdpalette.a11ySearch': { ko: '명령 팔레트 검색', en: 'Command palette search' },
+  'cmdpalette.a11yHint': { ko: '가이드라인, 계산기, 점수 등을 검색하세요', en: 'Search guidelines, calculators, scores, and more' },
+  'cmdpalette.a11yClear': { ko: '검색어 지우기', en: 'Clear search' },
+  'cmdpalette.a11yClose': { ko: '명령 팔레트 닫기', en: 'Close command palette' },
+  'cmdpalette.a11yTitle': { ko: '명령 팔레트', en: 'Command palette' },
+  'cmdpalette.emptyNoResults': { ko: '결과 없음', en: 'No results' },
+  'cmdpalette.emptyPrompt': { ko: '검색해 보세요', en: 'Start searching' },
+  'cmdpalette.emptyTryOther': { ko: '다른 키워드를 시도해보세요', en: 'Try a different keyword' },
+  'cmdpalette.emptyHint': {
+    ko: '가이드라인, 점수, 계산기, 즐겨찾기를 한 번에 검색',
+    en: 'Search guidelines, scores, calculators, and bookmarks at once',
+  },
+  'cmdpalette.kbdOpen': { ko: ' 로 열기 · ', en: ' to open · ' },
+  'cmdpalette.kbdClose': { ko: ' 로 닫기', en: ' to close' },
+  'cmdpalette.footerHints': {
+    ko: '↑↓ 이동 · Enter 선택 · Esc 닫기',
+    en: '↑↓ navigate · Enter select · Esc close',
+  },
+  // Result-type category labels (section headers + type badges + a11y)
+  'cmdpalette.type.guideline': { ko: '가이드라인', en: 'Guidelines' },
+  'cmdpalette.type.card': { ko: '카드', en: 'Cards' },
+  'cmdpalette.type.score': { ko: '점수', en: 'Scores' },
+  'cmdpalette.type.calc': { ko: '계산기', en: 'Calculators' },
+  'cmdpalette.type.bookmark': { ko: '북마크', en: 'Bookmarks' },
+  'cmdpalette.type.note': { ko: 'SR 카드', en: 'SR cards' },
+  'cmdpalette.type.page': { ko: '페이지', en: 'Pages' },
+  'cmdpalette.type.shortcut': { ko: '단축키', en: 'Shortcuts' },
+
+  // ---------------------------------------------------------------
+  // GuidelineReader — reading-mode CHROME only.
+  // Guideline body/section content is DATA (props) and never translated.
+  // ---------------------------------------------------------------
+  'guidelinereader.embedNotice': {
+    ko: '본문 임베드 모드 — 검색은 학회 페이지에서 직접 이용하세요.',
+    en: 'Embedded view — search directly on the society page.',
+  },
+  'guidelinereader.tier3Note': {
+    ko: '외부 학회 페이지에서 본문을 열람하세요.',
+    en: 'View the full text on the external society page.',
+  },
+  'guidelinereader.garbledTitle': {
+    ko: '본문 추출 품질이 낮아 PDF 모드를 권장합니다',
+    en: 'Extraction quality is low — PDF mode is recommended',
+  },
+  'guidelinereader.garbledBody': {
+    ko: '학회 PDF 의 폰트 매핑 정보가 누락되어 본문이 깨져 보일 수 있어, 학회 공식 페이지를 자동으로 보여드리고 있습니다.',
+    en: 'The society PDF is missing font-mapping data, so the text may appear garbled — the official society page is shown instead.',
+  },
+  'guidelinereader.ocrBadge': { ko: 'OCR 추출', en: 'OCR' },
+  'guidelinereader.modeText': { ko: '텍스트', en: 'Text' },
+  'guidelinereader.modePdf': { ko: 'PDF', en: 'PDF' },
+  'guidelinereader.modeSplit': { ko: '분할', en: 'Split' },
+  'guidelinereader.matchCount': { ko: '{count}개 일치', en: '{count} matches' },
+  'guidelinereader.searchEmptyTitle': { ko: '검색 결과 없음', en: 'No results' },
+  'guidelinereader.searchEmptyBody': {
+    ko: '다른 키워드로 시도해보세요.',
+    en: 'Try a different keyword.',
+  },
+  'guidelinereader.referencesLabel': { ko: '참고', en: 'References' },
+  'guidelinereader.a11yCollapse': { ko: '접기', en: 'Collapse' },
+  'guidelinereader.a11yExpand': { ko: '펼치기', en: 'Expand' },
+
+  // ---------------------------------------------------------------
+  // SearchFilterChipBar (F012) — filter-bar CHROME.
+  // Society names (SOCIETY_LIST.nameKo) are Korean DATA and not translated.
+  // DocTypeFilter values stay Korean (store keys); display labels render by
+  // lang via searchfilter.doctype.*.
+  // ---------------------------------------------------------------
+  'searchfilter.a11yBar': { ko: '검색 필터', en: 'Search filters' },
+  'searchfilter.applied': { ko: '필터 {count}개 적용', en: '{count} filters applied' },
+  'searchfilter.clearAll': { ko: '전체 해제', en: 'Clear all' },
+  'searchfilter.a11yClearAll': { ko: '전체 필터 해제', en: 'Clear all filters' },
+  'searchfilter.rowSociety': { ko: '학회', en: 'Society' },
+  'searchfilter.rowYear': { ko: '연도', en: 'Year' },
+  'searchfilter.rowType': { ko: '유형', en: 'Type' },
+  'searchfilter.a11ySocietyRow': { ko: '학회 필터', en: 'Society filter' },
+  'searchfilter.a11yYearRow': { ko: '연도 범위 필터', en: 'Year range filter' },
+  'searchfilter.a11yTypeRow': { ko: '문서 유형 필터', en: 'Document type filter' },
+  'searchfilter.a11ySocietyChip': { ko: '{name} 학회 필터', en: '{name} society filter' },
+  'searchfilter.a11yYearChip': { ko: '연도 {label} 필터', en: 'Year {label} filter' },
+  'searchfilter.a11yTypeChip': { ko: '{label} 유형 필터', en: '{label} type filter' },
+  // Year-range labels
+  'searchfilter.year.all': { ko: '전체', en: 'All' },
+  'searchfilter.year.last5': { ko: '최근 5년', en: 'Last 5 years' },
+  'searchfilter.year.last2': { ko: '최근 2년', en: 'Last 2 years' },
+  // Doc-type display labels (store value stays Korean)
+  'searchfilter.doctype.전체': { ko: '전체', en: 'All' },
+  'searchfilter.doctype.가이드라인': { ko: '가이드라인', en: 'Guidelines' },
+  'searchfilter.doctype.카드': { ko: '카드', en: 'Cards' },
+  'searchfilter.doctype.점수': { ko: '점수', en: 'Scores' },
+  'searchfilter.doctype.보험': { ko: '보험', en: 'Insurance' },
+  'searchfilter.doctype.약물': { ko: '약물', en: 'Drugs' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {

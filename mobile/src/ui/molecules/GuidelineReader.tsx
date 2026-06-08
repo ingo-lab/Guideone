@@ -19,8 +19,9 @@ import {
   fetchGuidelinePdfUrl,
   type GuidelineAssetItem,
 } from '@/lib/api';
+import { t } from '@/i18n/strings';
 import { useResponsive } from '@/lib/useResponsive';
-import { useSettingsStore, type BodyViewMode } from '@/stores/settings';
+import { useSettingsStore, type BodyViewMode, type Lang } from '@/stores/settings';
 import { PdfViewer, PdfLicenseBlocked } from './PdfViewer';
 
 import { AiSummaryCard } from './AiSummaryCard';
@@ -89,6 +90,7 @@ interface Props {
  * dependency would balloon the bundle on web). Tap → Linking.openURL.
  */
 export function GuidelineReader({ guidelineId, fallbackUrl, copy, readingFontScale = 1.0, globalFontScale = 1.0, quickRefNav }: Props) {
+  const lang = useSettingsStore((s) => s.lang);
   const bodyQ = useQuery({
     queryKey: ['guideline-body', guidelineId],
     queryFn: ({ signal }) => fetchGuidelineBody(guidelineId, signal),
@@ -157,7 +159,7 @@ export function GuidelineReader({ guidelineId, fallbackUrl, copy, readingFontSca
             copy={copy}
             setIframeFailed={setIframeFailed}
             iframeFailed
-            note="외부 학회 페이지에서 본문을 열람하세요."
+            note={t(lang, 'guidelinereader.tier3Note')}
           />
         </>
       );
@@ -190,10 +192,11 @@ export function GuidelineReader({ guidelineId, fallbackUrl, copy, readingFontSca
 
 /** Small one-line notice rendered above iframe/Tier-2/3 blocks in lieu of the search bar. */
 function IframeSearchNotice() {
+  const lang = useSettingsStore((s) => s.lang);
   return (
     <View className="mb-3 bg-bg-secondary border border-bg-tertiary rounded-xl px-3 py-2 flex-row items-center">
       <Text className="text-fg-tertiary text-2xs leading-4 flex-1">
-        본문 임베드 모드 — 검색은 학회 페이지에서 직접 이용하세요.
+        {t(lang, 'guidelinereader.embedNotice')}
       </Text>
     </View>
   );
@@ -205,16 +208,16 @@ function IframeSearchNotice() {
  * Shown above the iframe so users understand why the inline reader is gone.
  */
 function GarbledDowngradeNotice() {
+  const lang = useSettingsStore((s) => s.lang);
   return (
     <View className="mb-3 bg-warning/5 border border-warning/30 rounded-xl px-3 py-2.5 flex-row items-start">
       <AlertTriangle size={13} color="#F59E0B" strokeWidth={2.4} />
       <View className="flex-1 ml-2">
         <Text className="text-warning text-2xs font-extrabold leading-4">
-          본문 추출 품질이 낮아 PDF 모드를 권장합니다
+          {t(lang, 'guidelinereader.garbledTitle')}
         </Text>
         <Text className="text-fg-secondary text-2xs mt-0.5 leading-4">
-          학회 PDF 의 폰트 매핑 정보가 누락되어 본문이 깨져 보일 수 있어, 학회
-          공식 페이지를 자동으로 보여드리고 있습니다.
+          {t(lang, 'guidelinereader.garbledBody')}
         </Text>
       </View>
     </View>
@@ -239,6 +242,7 @@ function BodyHeader({
    */
   extractionMethod?: GuidelineBodyDoc['_extraction_method'];
 }) {
+  const lang = useSettingsStore((s) => s.lang);
   const ocrBadge = extractionMethod && extractionMethod.startsWith('ocr-');
   return (
     <View className="bg-accent-50 border border-accent-100 rounded-2xl p-3 mb-3 flex-row items-start">
@@ -252,7 +256,7 @@ function BodyHeader({
       </View>
       {ocrBadge ? (
         <View className="bg-accent-100 px-2 py-0.5 rounded-md ml-1.5">
-          <Text className="text-accent-700 text-2xs font-extrabold">OCR 추출</Text>
+          <Text className="text-accent-700 text-2xs font-extrabold">{t(lang, 'guidelinereader.ocrBadge')}</Text>
         </View>
       ) : null}
       {status === 'poc-stub' ? (
@@ -349,6 +353,7 @@ function BodyShell({
   globalFontScale?: number;
   quickRefNav?: Props['quickRefNav'];
 }) {
+  const lang = useSettingsStore((s) => s.lang);
   const { isWide } = useResponsive();
   const persistedMode = useSettingsStore((s) => s.bodyViewMode);
   const setPersistedMode = useSettingsStore((s) => s.setBodyViewMode);
@@ -485,19 +490,19 @@ function BodyShell({
         <View className="flex-row items-center mb-3">
           <View className="flex-row bg-bg-secondary rounded-full p-0.5">
             <ModeTab
-              label="텍스트"
+              label={t(lang, 'guidelinereader.modeText')}
               active={effectiveMode === 'text'}
               onPress={() => setMode('text')}
             />
             <ModeTab
-              label="PDF"
+              label={t(lang, 'guidelinereader.modePdf')}
               active={effectiveMode === 'pdf'}
               onPress={() => setMode('pdf')}
             />
             {/* 분할 모드는 wide 스크린에서만 노출 */}
             {isWide ? (
               <ModeTab
-                label="분할"
+                label={t(lang, 'guidelinereader.modeSplit')}
                 active={effectiveMode === 'split'}
                 onPress={() => setMode('split')}
               />
@@ -675,6 +680,7 @@ function BodySections({
   readingFontScale?: number;
   globalFontScale?: number;
 }) {
+  const lang = useSettingsStore((s) => s.lang);
   const q = query.trim();
 
   // When query active: show only sections that have matches.
@@ -753,9 +759,9 @@ function BodySections({
       {/* Search empty state */}
       {q && visibleSections.length === 0 ? (
         <View className="bg-bg-secondary rounded-2xl p-6 items-center">
-          <Text className="text-fg-tertiary text-sm">검색 결과 없음</Text>
+          <Text className="text-fg-tertiary text-sm">{t(lang, 'guidelinereader.searchEmptyTitle')}</Text>
           <Text className="text-fg-tertiary text-2xs mt-1.5">
-            다른 키워드로 시도해보세요.
+            {t(lang, 'guidelinereader.searchEmptyBody')}
           </Text>
         </View>
       ) : null}
@@ -776,7 +782,7 @@ function BodySections({
                 className="px-4 py-3 flex-row items-start active:bg-bg-secondary"
                 accessibilityRole="button"
                 accessibilityState={{ expanded: open }}
-                accessibilityLabel={`${s.heading} ${open ? '접기' : '펼치기'}`}
+                accessibilityLabel={`${s.heading} ${open ? t(lang, 'guidelinereader.a11yCollapse') : t(lang, 'guidelinereader.a11yExpand')}`}
               >
                 <Text className="text-accent-600 text-2xs font-extrabold w-7 mt-0.5 tabular-nums">
                   {String(originalIdx + 1).padStart(2, '0')}
@@ -789,7 +795,7 @@ function BodySections({
                   />
                   {q && hitCount ? (
                     <Text className="text-accent-600 text-2xs mt-0.5">
-                      {hitCount}개 일치
+                      {t(lang, 'guidelinereader.matchCount').replace('{count}', String(hitCount))}
                     </Text>
                   ) : null}
                 </View>
@@ -829,7 +835,7 @@ function BodySections({
       {body.references_external && body.references_external.length > 0 ? (
         <View className="mt-4 px-4">
           <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2">
-            참고
+            {t(lang, 'guidelinereader.referencesLabel')}
           </Text>
           {body.references_external.map((r, i) => (
             <Text key={i} className="text-fg-tertiary text-2xs leading-5" numberOfLines={1}>
