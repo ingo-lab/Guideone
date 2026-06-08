@@ -198,7 +198,7 @@ export default function CalcIndexScreen() {
                   onPress={() => router.push('/calc/unit-convert')}
                   accessibilityRole="button"
                   accessibilityLabel="단위 변환, 검사 수치 단위 변환"
-                  className="px-4 py-3.5 flex-row items-center active:bg-bg-secondary"
+                  className="px-4 py-3.5 flex-row items-center active:bg-bg-secondary border-b border-bg-tertiary"
                 >
                   <View
                     style={{
@@ -220,6 +220,36 @@ export default function CalcIndexScreen() {
                     </Text>
                     <Text className="text-fg-tertiary text-2xs" numberOfLines={1}>
                       검사 수치 단위 변환 (mg/dL ↔ mmol/L)
+                    </Text>
+                  </View>
+                  <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
+                </Pressable>
+                <Pressable
+                  onPress={() => router.push('/calc/ebm-stats')}
+                  accessibilityRole="button"
+                  accessibilityLabel="EBM 통계, 연구·저널클럽 통계"
+                  className="px-4 py-3.5 flex-row items-center active:bg-bg-secondary"
+                >
+                  <View
+                    style={{
+                      width: 32,
+                      height: 32,
+                      borderRadius: 8,
+                      backgroundColor: '#E6F4F4',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      marginRight: 12,
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Sigma size={15} color="#0F7575" strokeWidth={2.2} />
+                  </View>
+                  <View className="flex-1 mr-2">
+                    <Text className="text-fg-primary text-base font-bold mb-0.5" numberOfLines={1}>
+                      EBM 통계
+                    </Text>
+                    <Text className="text-fg-tertiary text-2xs" numberOfLines={1}>
+                      연구·저널클럽 통계 (NNT·민감도 등)
                     </Text>
                   </View>
                   <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
