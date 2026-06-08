@@ -44,27 +44,34 @@ import {
   type CallSeverity,
 } from '@/features/callLog/aggregate';
 import { buildCallLogText } from '@/features/callLog/exportText';
+import { t } from '@/i18n/strings';
 import { useSafeBack } from '@/lib/useSafeBack';
 import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { useCallLogStore } from '@/stores/callLog';
+import type { Lang } from '@/stores/settings';
+import { useSettingsStore } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 const TREND_DAYS = 7;
 const TOP_HOURS = 5;
 const BRAND = '#0F7575';
 
-/** 빠른 기록의 비-PHI 병동 칩 후보(짧은 라벨). */
+/** 빠른 기록의 비-PHI 병동 칩 후보(짧은 라벨). 저장 키 = 표시 라벨(데이터 값). */
 const WARD_PRESETS = ['ER', 'ICU', '병동', '외래', '수술실'] as const;
 
-/** 심각도 칩 정의(명사형). */
-const SEVERITY_OPTIONS: { value: CallSeverity; label: string; color: string }[] = [
-  { value: 'low', label: '낮음', color: '#8B95A1' },
-  { value: 'med', label: '보통', color: '#D97706' },
-  { value: 'high', label: '높음', color: '#DC2626' },
+/**
+ * 심각도 칩 정의. value 는 store 에 저장되는 enum, labelKey 는 i18n 표시 키.
+ * 색은 디자인 토큰 hex.
+ */
+const SEVERITY_OPTIONS: { value: CallSeverity; labelKey: string; color: string }[] = [
+  { value: 'low', labelKey: 'calllog.severityLow', color: '#8B95A1' },
+  { value: 'med', labelKey: 'calllog.severityMed', color: '#D97706' },
+  { value: 'high', labelKey: 'calllog.severityHigh', color: '#DC2626' },
 ];
 
 export default function CallLogScreen() {
   const onBack = useSafeBack();
+  const lang = useSettingsStore((s) => s.lang);
   // 루프 안전: primitive 배열 참조 / 안정 메서드.
   const events = useCallLogStore((s) => s.events);
   const log = useCallLogStore((s) => s.log);
@@ -97,15 +104,15 @@ export default function CallLogScreen() {
 
   function onExport() {
     const text = buildCallLogText(events, Date.now());
-    Share.share({ message: text, title: '당직 콜 기록' }).catch(() => {
-      Alert.alert('내보내기 실패', '이 기기에서는 공유를 지원하지 않습니다.');
+    Share.share({ message: text, title: t(lang, 'calllog.title') }).catch(() => {
+      Alert.alert(t(lang, 'calllog.exportFailTitle'), t(lang, 'calllog.shareUnsupported'));
     });
   }
 
   function onClear() {
-    Alert.alert('콜 기록 비우기', '기록된 콜 집계를 모두 삭제합니다. 되돌릴 수 없습니다.', [
-      { text: '취소', style: 'cancel' },
-      { text: '비우기', style: 'destructive', onPress: clear },
+    Alert.alert(t(lang, 'calllog.clearTitle'), t(lang, 'calllog.clearBody'), [
+      { text: t(lang, 'common.cancel'), style: 'cancel' },
+      { text: t(lang, 'calllog.clear'), style: 'destructive', onPress: clear },
     ]);
   }
 
@@ -120,11 +127,11 @@ export default function CallLogScreen() {
             hitSlop={ICON_HIT_SLOP}
             className="p-3 active:opacity-60"
             accessibilityRole="button"
-            accessibilityLabel="뒤로"
+            accessibilityLabel={t(lang, 'a11y.back')}
           >
             <ChevronLeft size={24} color="#191F28" strokeWidth={2.4} />
           </Pressable>
-          <Text className="text-fg-primary text-base font-extrabold ml-1">당직 콜 기록</Text>
+          <Text className="text-fg-primary text-base font-extrabold ml-1">{t(lang, 'calllog.title')}</Text>
           <View className="flex-1" />
           {total > 0 ? (
             <>
@@ -133,7 +140,7 @@ export default function CallLogScreen() {
                 hitSlop={ICON_HIT_SLOP}
                 className="p-3 active:opacity-60"
                 accessibilityRole="button"
-                accessibilityLabel="내보내기"
+                accessibilityLabel={t(lang, 'calllog.export')}
               >
                 <Share2 size={20} color="#4E5968" strokeWidth={2.2} />
               </Pressable>
@@ -142,7 +149,7 @@ export default function CallLogScreen() {
                 hitSlop={ICON_HIT_SLOP}
                 className="p-3 active:opacity-60"
                 accessibilityRole="button"
-                accessibilityLabel="비우기"
+                accessibilityLabel={t(lang, 'calllog.clear')}
               >
                 <Trash2 size={20} color="#8B95A1" strokeWidth={2.2} />
               </Pressable>
@@ -156,20 +163,20 @@ export default function CallLogScreen() {
             <View className="flex-row items-center mb-2">
               <Activity size={12} color={BRAND} strokeWidth={2.4} />
               <Text className="text-brand-700 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-                당직 콜 지진계
+                {t(lang, 'calllog.eyebrow')}
               </Text>
             </View>
             <Text className="text-fg-primary text-2xl font-extrabold tracking-tight leading-8">
-              당직 콜 기록
+              {t(lang, 'calllog.title')}
             </Text>
             <Text className="text-fg-secondary text-sm mt-1.5 leading-5">
-              콜을 받을 때마다 사유 칩을 한 번 누르면 현재 시각으로 기록됩니다. 보이지 않던
-              업무량을 패턴·근거자료로.
+              {t(lang, 'calllog.subtitle')}
             </Text>
           </View>
 
           {/* Quick-logger (always available) */}
           <QuickLogger
+            lang={lang}
             open={loggerOpen}
             onToggle={() => setLoggerOpen((v) => !v)}
             ward={ward}
@@ -182,13 +189,12 @@ export default function CallLogScreen() {
           {total === 0 ? (
             <View className="mx-5 mt-6 bg-bg-secondary rounded-2xl p-8 items-center">
               <BarChart3 size={28} color="#8B95A1" strokeWidth={1.8} />
-              <Text className="text-fg-secondary text-sm font-bold mt-3">아직 콜 기록이 없습니다</Text>
+              <Text className="text-fg-secondary text-sm font-bold mt-3">{t(lang, 'calllog.emptyTitle')}</Text>
               <Text className="text-fg-tertiary text-2xs mt-2 text-center leading-5">
-                당직 콜 업무량 기록입니다. 위 빠른 기록의 사유 칩 한 번 탭이면 현재 시각으로
-                자동 기록됩니다.
+                {t(lang, 'calllog.emptyBody1')}
               </Text>
               <Text className="text-fg-tertiary text-2xs mt-1.5 text-center leading-5">
-                시간대·사유별 패턴이 쌓여 인수인계·당직 부담 근거 자료가 됩니다.
+                {t(lang, 'calllog.emptyBody2')}
               </Text>
             </View>
           ) : (
@@ -199,19 +205,19 @@ export default function CallLogScreen() {
                   className="flex-1 bg-brand-500 rounded-2xl px-5 py-4"
                   accessible
                   accessibilityLiveRegion="polite"
-                  accessibilityLabel={`오늘 ${todayCount}콜`}
+                  accessibilityLabel={t(lang, 'calllog.a11yTodayCount').replace('{count}', String(todayCount))}
                 >
-                  <Text className="text-brand-100 text-2xs font-bold tracking-wide uppercase">오늘</Text>
+                  <Text className="text-brand-100 text-2xs font-bold tracking-wide uppercase">{t(lang, 'calllog.statToday')}</Text>
                   <Text className="text-white text-4xl font-extrabold tabular-nums mt-1">
                     {todayCount}
-                    <Text className="text-brand-100 text-base font-bold"> 콜</Text>
+                    <Text className="text-brand-100 text-base font-bold"> {t(lang, 'calllog.unitCall')}</Text>
                   </Text>
                 </View>
                 <View className="flex-1 bg-bg-secondary rounded-2xl px-5 py-4">
-                  <Text className="text-fg-tertiary text-2xs font-bold tracking-wide uppercase">누적</Text>
+                  <Text className="text-fg-tertiary text-2xs font-bold tracking-wide uppercase">{t(lang, 'calllog.statTotal')}</Text>
                   <Text className="text-fg-primary text-4xl font-extrabold tabular-nums mt-1">
                     {total}
-                    <Text className="text-fg-tertiary text-base font-bold"> 콜</Text>
+                    <Text className="text-fg-tertiary text-base font-bold"> {t(lang, 'calllog.unitCall')}</Text>
                   </Text>
                 </View>
               </View>
@@ -221,7 +227,7 @@ export default function CallLogScreen() {
                 <View className="flex-row items-center mb-3">
                   <Clock size={13} color={BRAND} strokeWidth={2.2} />
                   <View className="ml-1.5">
-                    <Eyebrow color={BRAND}>24시간 분포</Eyebrow>
+                    <Eyebrow color={BRAND}>{t(lang, 'calllog.hourly')}</Eyebrow>
                   </View>
                 </View>
                 <View className="bg-white border border-bg-tertiary rounded-2xl px-3 py-4 shadow-sm">
@@ -247,7 +253,7 @@ export default function CallLogScreen() {
                   <View className="flex-row justify-between mt-1.5">
                     {['0', '6', '12', '18', '23'].map((h) => (
                       <Text key={h} className="text-fg-tertiary text-2xs tabular-nums">
-                        {h}시
+                        {t(lang, 'calllog.hourTick').replace('{h}', h)}
                       </Text>
                     ))}
                   </View>
@@ -260,10 +266,10 @@ export default function CallLogScreen() {
                         className="bg-brand-50 border border-brand-100 rounded-full px-3 py-1.5 flex-row items-center"
                       >
                         <Text className="text-brand-700 text-2xs font-extrabold tabular-nums">
-                          {String(p.hour).padStart(2, '0')}시
+                          {t(lang, 'calllog.peakHour').replace('{h}', String(p.hour).padStart(2, '0'))}
                         </Text>
                         <Text className="text-brand-700 text-2xs font-bold ml-1.5 tabular-nums">
-                          {p.count}콜
+                          {t(lang, 'calllog.peakCount').replace('{count}', String(p.count))}
                         </Text>
                       </View>
                     ))}
@@ -276,7 +282,7 @@ export default function CallLogScreen() {
                 <View className="flex-row items-center mb-3">
                   <BarChart3 size={13} color="#10B981" strokeWidth={2.2} />
                   <View className="ml-1.5">
-                    <Eyebrow color={BRAND}>최근 7일</Eyebrow>
+                    <Eyebrow color={BRAND}>{t(lang, 'calllog.trend7d')}</Eyebrow>
                   </View>
                 </View>
                 <View className="bg-white border border-bg-tertiary rounded-2xl px-4 py-4 shadow-sm">
@@ -313,7 +319,7 @@ export default function CallLogScreen() {
                 <View className="flex-row items-center mb-3">
                   <Layers size={13} color={BRAND} strokeWidth={2.2} />
                   <View className="ml-1.5">
-                    <Eyebrow color={BRAND}>사유별</Eyebrow>
+                    <Eyebrow color={BRAND}>{t(lang, 'calllog.byCategory')}</Eyebrow>
                   </View>
                 </View>
                 <View className="bg-white border border-bg-tertiary rounded-2xl px-4 py-2 shadow-sm">
@@ -354,7 +360,7 @@ export default function CallLogScreen() {
                   <View className="flex-row items-center mb-3">
                     <Building2 size={13} color={BRAND} strokeWidth={2.2} />
                     <View className="ml-1.5">
-                      <Eyebrow color={BRAND}>병동별</Eyebrow>
+                      <Eyebrow color={BRAND}>{t(lang, 'calllog.byWard')}</Eyebrow>
                     </View>
                   </View>
                   <View className="bg-white border border-bg-tertiary rounded-2xl px-4 py-2 shadow-sm">
@@ -395,19 +401,18 @@ export default function CallLogScreen() {
                 <Pressable
                   onPress={onExport}
                   accessibilityRole="button"
-                  accessibilityLabel="내보내기"
+                  accessibilityLabel={t(lang, 'calllog.export')}
                   className="bg-brand-500 rounded-2xl py-4 flex-row items-center justify-center active:opacity-80"
                 >
                   <Share2 size={16} color="#FFFFFF" strokeWidth={2.4} />
-                  <Text className="text-white text-base font-extrabold ml-2">내보내기</Text>
+                  <Text className="text-white text-base font-extrabold ml-2">{t(lang, 'calllog.export')}</Text>
                 </Pressable>
               </View>
 
               {/* Disclaimer */}
               <View className="mt-6 mx-5 bg-bg-secondary rounded-2xl p-4">
                 <Text className="text-fg-tertiary text-2xs leading-5">
-                  본 집계는 본인이 받은 콜 횟수의 참고용 요약입니다. 환자 정보·진단·임상 판단은
-                  저장되지 않으며, 공식 근무 기록을 대체하지 않습니다.
+                  {t(lang, 'calllog.disclaimer')}
                 </Text>
               </View>
             </>
@@ -418,7 +423,7 @@ export default function CallLogScreen() {
         <Pressable
           onPress={() => setLoggerOpen((v) => !v)}
           accessibilityRole="button"
-          accessibilityLabel={loggerOpen ? '빠른 기록 접기' : '빠른 기록 펼치기'}
+          accessibilityLabel={loggerOpen ? t(lang, 'calllog.quickLogCollapseA11y') : t(lang, 'calllog.quickLogExpand')}
           className="absolute right-5 bottom-6 w-14 h-14 rounded-full bg-brand-500 items-center justify-center shadow-lg active:opacity-80"
           style={{ elevation: 4 }}
         >
@@ -436,6 +441,7 @@ export default function CallLogScreen() {
 /* ──────────────────────────────────────────────────────────────────────── */
 
 interface QuickLoggerProps {
+  lang: Lang;
   open: boolean;
   onToggle: () => void;
   ward?: string;
@@ -450,6 +456,7 @@ interface QuickLoggerProps {
  * 선택 병동/심각도는 비차단 보조 행. 펼침 헤더로 접기/펼치기.
  */
 function QuickLogger({
+  lang,
   open,
   onToggle,
   ward,
@@ -463,20 +470,20 @@ function QuickLogger({
       <Pressable
         onPress={onToggle}
         accessibilityRole="button"
-        accessibilityLabel={open ? '빠른 기록 접기' : '빠른 기록 펼치기'}
+        accessibilityLabel={open ? t(lang, 'calllog.quickLogCollapseA11y') : t(lang, 'calllog.quickLogExpand')}
         className="px-4 py-3 flex-row items-center active:opacity-70"
       >
         <View className="w-7 h-7 rounded-lg bg-brand-50 items-center justify-center mr-2.5">
           <Plus size={16} color={BRAND} strokeWidth={2.6} />
         </View>
-        <Text className="text-fg-primary text-sm font-extrabold flex-1">빠른 기록</Text>
-        <Text className="text-fg-tertiary text-2xs">{open ? '접기' : '사유 한 번 탭'}</Text>
+        <Text className="text-fg-primary text-sm font-extrabold flex-1">{t(lang, 'calllog.quickLog')}</Text>
+        <Text className="text-fg-tertiary text-2xs">{open ? t(lang, 'calllog.quickLogCollapse') : t(lang, 'calllog.quickLogHint')}</Text>
       </Pressable>
 
       {open ? (
         <View className="px-4 pb-4 pt-1 border-t border-bg-tertiary">
           {/* 사유 카테고리 칩 — 1-tap = 즉시 기록 */}
-          <Text className="text-fg-tertiary text-2xs font-bold mt-3 mb-2">사유 (탭하면 기록)</Text>
+          <Text className="text-fg-tertiary text-2xs font-bold mt-3 mb-2">{t(lang, 'calllog.reasonLabel')}</Text>
           <View className="flex-row flex-wrap gap-2">
             {CALL_CATEGORIES.map((cat) => (
               <Pressable
@@ -484,7 +491,7 @@ function QuickLogger({
                 onPress={() => onLog(cat)}
                 hitSlop={ICON_HIT_SLOP}
                 accessibilityRole="button"
-                accessibilityLabel={`${cat} 콜 기록`}
+                accessibilityLabel={t(lang, 'calllog.reasonChipA11y').replace('{cat}', cat)}
                 className="bg-brand-500 rounded-full px-3.5 py-2 active:opacity-75"
               >
                 <Text className="text-white text-sm font-bold">{cat}</Text>
@@ -493,7 +500,7 @@ function QuickLogger({
           </View>
 
           {/* 보조: 병동 (선택, 비-PHI 라벨) */}
-          <Text className="text-fg-tertiary text-2xs font-bold mt-4 mb-2">병동 (선택)</Text>
+          <Text className="text-fg-tertiary text-2xs font-bold mt-4 mb-2">{t(lang, 'calllog.wardLabel')}</Text>
           <View className="flex-row flex-wrap gap-2">
             {WARD_PRESETS.map((w) => {
               const active = ward === w;
@@ -504,7 +511,7 @@ function QuickLogger({
                   hitSlop={{ top: 11, bottom: 11, left: 6, right: 6 }}
                   accessibilityRole="button"
                   accessibilityState={{ selected: active }}
-                  accessibilityLabel={`병동 ${w}`}
+                  accessibilityLabel={t(lang, 'calllog.wardChipA11y').replace('{ward}', w)}
                   className={`rounded-full px-3 py-1.5 border ${
                     active ? 'bg-brand-50 border-brand-300' : 'bg-bg-secondary border-bg-tertiary'
                   } active:opacity-70`}
@@ -520,10 +527,11 @@ function QuickLogger({
           </View>
 
           {/* 보조: 심각도 (선택) */}
-          <Text className="text-fg-tertiary text-2xs font-bold mt-4 mb-2">심각도 (선택)</Text>
+          <Text className="text-fg-tertiary text-2xs font-bold mt-4 mb-2">{t(lang, 'calllog.severityLabel')}</Text>
           <View className="flex-row gap-2">
             {SEVERITY_OPTIONS.map((s) => {
               const active = severity === s.value;
+              const severityLabel = t(lang, s.labelKey);
               return (
                 <Pressable
                   key={s.value}
@@ -531,7 +539,7 @@ function QuickLogger({
                   hitSlop={{ top: 8, bottom: 8, left: 0, right: 0 }}
                   accessibilityRole="button"
                   accessibilityState={{ selected: active }}
-                  accessibilityLabel={`심각도 ${s.label}`}
+                  accessibilityLabel={t(lang, 'calllog.severityChipA11y').replace('{label}', severityLabel)}
                   className="flex-1 rounded-xl py-2 items-center border active:opacity-70"
                   style={{
                     backgroundColor: active ? `${s.color}1A` : '#F2F4F6',
@@ -546,7 +554,7 @@ function QuickLogger({
                       className="text-2xs font-bold ml-1"
                       style={{ color: active ? s.color : '#4E5968' }}
                     >
-                      {s.label}
+                      {severityLabel}
                     </Text>
                   </View>
                 </Pressable>
@@ -555,7 +563,7 @@ function QuickLogger({
           </View>
 
           <Text className="text-fg-tertiary text-2xs mt-3 leading-4">
-            병동·심각도는 한 번 선택하면 다음 기록까지 유지됩니다. 환자 정보는 저장되지 않습니다.
+            {t(lang, 'calllog.quickLogFootnote')}
           </Text>
         </View>
       ) : null}
