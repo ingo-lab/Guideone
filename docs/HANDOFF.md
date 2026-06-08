@@ -59,7 +59,8 @@
 - **R256** 신규 화면 i18n(EN) 1차 — logbook·call-log·dday 3화면 완전 i18n(94키, STRINGS 430). i18n-coverage 통과. jest 12,388.
 - **R257** 신규 화면 i18n(EN) 2차 — abbreviations·mnemonics UI 크롬(38키, STRINGS 468). 카테고리는 META `{ko,en}` 재사용. 사전 콘텐츠 미번역. jest 12,540.
 - **R258** 신규 화면 i18n(EN) 3차 — unit-convert·ebm-stats(70키, STRINGS 538). analyte는 `nameKo/nameEn`, ebm 행은 `labelKo`/`abbr` 분기. DisclaimerFooter lang 하드코딩 수정. jest 12,820.
-- **R259** 신규 화면 i18n(EN) 4차 — review-queue·checklist-reader(52키, STRINGS 590). 도구명(displayNameForCode)·체크리스트 단계 텍스트(labelKo)는 데이터로 유지(레지스트리에 영문명 부재). 빈 EN countUnit→'items' 수정(coverage 가드). i18n-coverage 통과. **검증: jest 218 suites / 13,028 tests.** **잔여 i18n(9/11 완료): checklist/builder·rounds/scan (다음 1회차면 신규 화면 EN 완료).**
+- **R259** 신규 화면 i18n(EN) 4차 — review-queue·checklist-reader(52키, STRINGS 590). 도구명·단계 텍스트는 데이터로 유지. jest 13,028.
+- **R260** 신규 화면 i18n(EN) 마지막 — checklist/builder·rounds/scan(86키, STRINGS 676) + `checklistTemplates`에 `titleEn/categoryEn/stepsEn` 추가(앱 제공 6 템플릿, lang 분기·clone seed). builder의 `const t=` 섀도잉 버그 발견·수정. 사용자 데이터(커스텀 체크리스트·alias/진단)는 미번역. i18n-coverage + checklistTemplates 테스트 통과. **검증: jest 218 suites / 13,380 tests.** **🎯 신규 화면 11/11 i18n 완료 — 내부 작업 완결(기능 12종·검증·안전·접근성·보안·출시문서·i18n). 남은 건 사용자 외부 액션(STEP3).** (잔여 메모: scan의 `PhiWarningBanner` organism은 공유 컴포넌트라 별도 광역 i18n 과제.)
 - 의존성 점검 결론: mobile=R214 완료. backend=핀 최신·보안패치 상태(python-jose 3.5.0 post-CVE), 로컬 py3.12 부재로 블라인드 bump 보류(Cloud Run CI가 검증자).
 
 ### 2. 다음 라운드 즉시 시작 가능 (Next) — idea-collider /loop 백로그
