@@ -831,6 +831,108 @@ const STRINGS: Dict = {
   },
 
   // ---------------------------------------------------------------
+  // Review queue — 복습 큐 (Spaced Review Queue) — UI chrome only.
+  // Tool NAMES come from displayNameForCode(code) and category labels from
+  // categoryForCode(code) — both registry reference DATA (Korean only) and
+  // are NOT translated here. F250: noun-form labels only ("Review card",
+  // "Review candidates"), no action verbs.
+  // ---------------------------------------------------------------
+  'review.title': { ko: '복습 큐', en: 'Review Queue' },
+  'review.eyebrow': { ko: '간격 반복 학습', en: 'Spaced repetition' },
+  'review.subtitle': {
+    ko: '예전에 찾아봤지만 최근엔 안 본 도구를 모았습니다. 한 번의 탭으로 복습 카드에 담아 간격 반복으로 다시 익혀 보세요.',
+    en: 'Tools you looked up before but haven’t opened recently, gathered here. Tap once to add them to your review cards for spaced repetition.',
+  },
+  'review.openReview': { ko: '복습하기', en: 'Review' },
+  'review.openReviewA11y': { ko: '복습하기', en: 'Open review' },
+  'review.seedSection': { ko: '추천 시작 점수', en: 'Suggested starters' },
+  'review.seedProminent': {
+    ko: '아직 열어 본 적 없는 내 분과 점수입니다. 한 번의 탭으로 복습 카드에 담아 처음부터 익혀 보세요.',
+    en: 'Scores in your specialty you haven’t opened yet. Tap once to add them to your review cards and learn from the start.',
+  },
+  'review.seedSublabel': { ko: '추천 시작', en: 'Suggested start' },
+  'review.addCard': { ko: '복습 카드 추가', en: 'Add review card' },
+  'review.added': { ko: '추가됨', en: 'Added' },
+  'review.addCardA11y': { ko: '{name} 복습 카드 추가', en: 'Add review card for {name}' },
+  'review.addedToast': { ko: '{name} 복습 카드 추가됨', en: '{name} added to review cards' },
+  'review.cannotAddToast': {
+    ko: '이 도구는 복습 카드로 추가할 수 없습니다',
+    en: 'This tool cannot be added as a review card',
+  },
+  'review.seedRowA11y': { ko: '{name}, {category}, 추천 시작', en: '{name}, {category}, suggested start' },
+  'review.candidateRowA11y': {
+    ko: '{name}, {category}, {days}일 전, {count}회',
+    en: '{name}, {category}, {days} days ago, {count} times',
+  },
+  'review.candidateSublabel': {
+    ko: '{category} · {days}일 전 · {count}회',
+    en: '{category} · {days}d ago · {count}×',
+  },
+  'review.countLabel': { ko: '복습 후보', en: 'Review candidates' },
+  'review.countUnit': { ko: '개', en: 'items' },
+  'review.listHeader': { ko: '복습 후보 목록', en: 'Review candidates' },
+  'review.emptyTitle': { ko: '복습 후보가 아직 없습니다', en: 'No review candidates yet' },
+  'review.emptyBody': {
+    ko: '점수·계산기·용량 참고 도구를 사용하면 복습 후보가 쌓입니다. 한 번 열어 본 도구가 며칠 지나 기억에서 흐려질 때쯤 이 목록에 나타납니다.',
+    en: 'Candidates build up as you use scores, calculators, and dosing references. A tool you opened once shows up here after a few days, as it fades from memory.',
+  },
+  'review.viewCards': { ko: '복습 카드 보기', en: 'View review cards' },
+  'review.disclaimer': {
+    ko: '본 목록은 앱 도구 사용 기록 기반의 학습 참고용 요약입니다. 환자 정보·진단·계산 결과는 포함되지 않으며, 복습 카드 본문은 앱이 보유한 도구 메타데이터만 사용합니다.',
+    en: 'This list is a study reference summary based on your in-app tool usage. No patient data, findings, or calculation results are included, and review card bodies use only the app’s own tool metadata.',
+  },
+
+  // ---------------------------------------------------------------
+  // Checklist reader — 집중 리더 (Hands-free Checklist Reader) — UI chrome.
+  // STEP content (labelKo / detailKo) comes from the selected checklist
+  // (handoff / rounds / custom DATA) and is NOT translated here. The
+  // hands-free accessibility labels/hints are localized so screen-reader
+  // users get both languages. F250: noun-form controls only (Next / Prev /
+  // Restart / Done / Progress).
+  // ---------------------------------------------------------------
+  'reader.headerTitle': { ko: '집중 리더', en: 'Focus Reader' },
+  'reader.roundsTitle': { ko: '회진 체크리스트', en: 'Rounds checklist' },
+  'reader.customTitle': { ko: '내 체크리스트', en: 'My checklist' },
+  'reader.progress': { ko: '진행', en: 'Progress' },
+  'reader.stepCounter': { ko: '{current} / {total}', en: '{current} / {total}' },
+  'reader.stepCounterA11y': { ko: '{total}단계 중 {current}단계', en: 'Step {current} of {total}' },
+  'reader.next': { ko: '다음', en: 'Next' },
+  'reader.prev': { ko: '이전', en: 'Previous' },
+  'reader.restart': { ko: '처음', en: 'Restart' },
+  'reader.done': { ko: '완료', en: 'Done' },
+  'reader.doneTitle': { ko: '완료', en: 'Done' },
+  'reader.doneBody': { ko: '{total}단계 모두 확인했습니다.', en: 'All {total} steps reviewed.' },
+  'reader.tapHint': { ko: '화면 아무 곳이나 눌러 다음', en: 'Tap anywhere for next' },
+  'reader.tapStageA11y': { ko: '{label}. {n}번째 단계', en: '{label}. Step {n}' },
+  'reader.tapStageHint': {
+    ko: '화면을 누르면 다음 단계로 이동합니다',
+    en: 'Tap the screen to move to the next step',
+  },
+  'reader.nextA11y': { ko: '다음 단계', en: 'Next step' },
+  'reader.nextHint': { ko: '다음 단계로 이동합니다', en: 'Moves to the next step' },
+  'reader.prevA11y': { ko: '이전 단계', en: 'Previous step' },
+  'reader.prevHintToLast': { ko: '마지막 단계로 돌아갑니다', en: 'Returns to the last step' },
+  'reader.restartA11y': { ko: '처음부터 다시', en: 'Restart from the beginning' },
+  'reader.restartHint': { ko: '첫 단계로 돌아갑니다', en: 'Returns to the first step' },
+  'reader.doneA11y': { ko: '완료', en: 'Done' },
+  'reader.undoJustMoved': { ko: '방금 이동', en: 'Just moved' },
+  'reader.undo': { ko: '되돌리기', en: 'Undo' },
+  'reader.undoA11y': { ko: '되돌리기 · 한 단계 이전', en: 'Undo · one step back' },
+  'reader.undoHint': {
+    ko: '방금 넘어간 단계를 한 단계 뒤로 되돌립니다',
+    en: 'Steps back from the step you just advanced past',
+  },
+  'reader.boundaryNote': {
+    ko: '참고용 단계 표시 · 자동 진행 없음 (수동 탭) · 실제 확인은 직접 수행',
+    en: 'Reference step display · no auto-advance (manual tap) · confirm each step yourself',
+  },
+  'reader.emptyTitle': { ko: '표시할 체크리스트가 없습니다', en: 'No checklist to show' },
+  'reader.emptyBody': {
+    ko: '인수인계 또는 회진 화면에서 체크리스트를 선택한 뒤 다시 열어주세요.',
+    en: 'Select a checklist from the handoff or rounds screen, then open this again.',
+  },
+
+  // ---------------------------------------------------------------
   // Disclaimer
   // ---------------------------------------------------------------
   'disclaimer.short': {
