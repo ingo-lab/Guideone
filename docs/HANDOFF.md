@@ -40,7 +40,8 @@
 - **R239** 도구 발견성 통합 — 신규 도구 7종(로그북·콜로그·복습큐·약어사전·단위변환·EBM통계·체크리스트빌더)을 `universalSearch` STATIC_SHORTCUTS에 등록 → 검색·CommandPalette에서 즉시 발견. 페르소나가 반복 지목한 cross-cutting 발견성 갭 해소. dead-link 0(href 실재 검증 테스트). 신기능 아닌 통합이라 가드 카운트 유지 1/2.
 - **R240** 약어 즐겨찾기+최근 (AB01 갭 픽스) — R236 검증이 AB01 #1 약점으로 지목한 즐겨찾기 부재 해소. `src/stores/abbrevPrefs.ts`(persist, favorites+recent cap15, recentCalcs 미러) + abbreviations.tsx 행 ⭐토글(sibling Pressable로 row-press 비충돌) + 헤더 즐겨찾기/최근 섹션. SaMD 비접촉, PHI 0(abbr 키만). 갭 픽스라 가드 유지 1/2.
 - **R241** 의학 니모닉 모음(idea-collider #10) — `src/data/medicalMnemonics.ts`(48개: 감별/해부/병력/병태생리 only) + `src/features/mnemonics/searchMnemonics.ts`(순수) + `app/mnemonics.tsx` + cards/learn 진입 + universalSearch 단축어. 학생·인턴 암기 보조. **SaMD 엄격 경계: 치료/약물/용량·공식 진단기준(MONA/Jones/Duke) deny-sweep 테스트 + 메인 grep 스팟체크 통과**, self-written(저작권 안전), PHI 0. **검증 기준선: jest 212 suites / 11,879 tests.**
-- **⚠️ 가드 2/2 도달(신기능 #9 EBM·#10 니모닉 미검증) → 다음 회차(R242)는 반드시 통합 라운드: ES01(EBM통계)·MN01(니모닉) Rule B 페르소나 검증 + features.json 엔트리.** (참고: R237 CC01템플릿·R239 발견성·R240 AB01즐겨찾기는 갭픽스/통합이라 신규 검증 불필요.)
+- **R242** 통합 라운드(완료) — ES01(EBM통계)·MN01(니모닉) Rule B 페르소나 검증(각 5명, 실제 코드 10명) + features.json 엔트리(ES01 reference·MN01 learn, _round_verified:242, 88 features). 가드 해제. 후속 갭: ES01 CI/p-value·2×2 입력라벨 가이드 / MN01 역검색(증상→니모닉)·즐겨찾기·SR 연계. **가드 재무장: 다음 신기능 2개 후 통합.**
+- **🎯 idea-collider 누적 10종 전부 Rule B 검증 완료**: LB02·CD01·DR11·CL02(R229) / RQ01·UC01(R233) / AB01·CC01(R236) / ES01·MN01(R242). features.json 88 엔트리.
 - 의존성 점검 결론: mobile=R214 완료. backend=핀 최신·보안패치 상태(python-jose 3.5.0 post-CVE), 로컬 py3.12 부재로 블라인드 bump 보류(Cloud Run CI가 검증자).
 
 ### 2. 다음 라운드 즉시 시작 가능 (Next) — idea-collider /loop 백로그
