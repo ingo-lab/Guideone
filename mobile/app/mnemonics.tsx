@@ -18,19 +18,24 @@
  */
 
 import { Stack } from 'expo-router';
-import { Brain, ChevronLeft } from 'lucide-react-native';
-import { memo, useMemo, useState } from 'react';
+import { Brain, Check, ChevronLeft, Plus, Star } from 'lucide-react-native';
+import { memo, useCallback, useMemo, useState } from 'react';
 import { FlatList, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
+  MEDICAL_MNEMONICS,
   MNEMONIC_CATEGORY_META,
   type MedicalMnemonic,
 } from '@/data/medicalMnemonics';
+import { buildMnemonicCard } from '@/features/mnemonics/mnemonicCard';
 import { listMnemonicCategories, searchMnemonics } from '@/features/mnemonics/searchMnemonics';
 import { useSafeBack } from '@/lib/useSafeBack';
+import { useMnemonicPrefsStore } from '@/stores/mnemonicPrefs';
 import { useSettingsStore } from '@/stores/settings';
+import { useSrCardsStore } from '@/stores/srCards';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
+import { useToast } from '@/ui/atoms/Toast';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { InlineSearchBar } from '@/ui/molecules/InlineSearchBar';
 
@@ -79,8 +84,51 @@ const FilterChip = memo(function FilterChip({ label, isActive, onPress }: ChipPr
   );
 });
 
-const MnemonicCard = memo(function MnemonicCard({ item }: { item: MedicalMnemonic }) {
+// 즐겨찾기 섹션의 컴팩트 칩. 탭하면 검색어를 해당 니모닉 표기로 설정.
+const QuickMnemonicChip = memo(function QuickMnemonicChip({
+  mnemonic,
+  onPress,
+}: {
+  mnemonic: string;
+  onPress: (mnemonic: string) => void;
+}) {
+  return (
+    <Pressable
+      onPress={() => onPress(mnemonic)}
+      accessibilityRole="button"
+      accessibilityLabel={`${mnemonic} 니모닉 보기`}
+      className="px-3 py-2 rounded-xl mr-2 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary active:opacity-70"
+    >
+      <Text
+        className="text-fg-primary dark:text-fg-d-primary text-xs font-extrabold"
+        numberOfLines={1}
+      >
+        {mnemonic}
+      </Text>
+    </Pressable>
+  );
+});
+
+const MnemonicCard = memo(function MnemonicCard({
+  item,
+  isFavorite,
+  onToggleFavorite,
+  onAddToReview,
+}: {
+  item: MedicalMnemonic;
+  isFavorite: boolean;
+  onToggleFavorite: (id: string) => void;
+  onAddToReview: (item: MedicalMnemonic) => void;
+}) {
+  // 이 카드가 이번 세션에 복습 카드로 담겼는지(추가됨 상태 표시용). addCard 는 멱등.
+  const [added, setAdded] = useState(false);
   const a11yItems = item.items.map((it) => `${it.key}: ${it.meaningKo}`).join(', ');
+
+  const handleAdd = useCallback(() => {
+    onAddToReview(item);
+    setAdded(true);
+  }, [onAddToReview, item]);
+
   return (
     <View
       accessible
@@ -89,7 +137,7 @@ const MnemonicCard = memo(function MnemonicCard({ item }: { item: MedicalMnemoni
       )}. ${a11yItems}`}
       className="mx-5 mb-3 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl px-4 py-4 shadow-sm"
     >
-      {/* 헤더: 니모닉(큰 표기) + 카테고리 태그 */}
+      {/* 헤더: 니모닉(큰 표기) + 즐겨찾기 별 + 카테고리 태그 */}
       <View className="flex-row items-start justify-between">
         <View className="flex-1 mr-2">
           <Text
@@ -102,10 +150,29 @@ const MnemonicCard = memo(function MnemonicCard({ item }: { item: MedicalMnemoni
             {item.topicKo}
           </Text>
         </View>
-        <View className="bg-bg-secondary dark:bg-bg-d-tertiary px-2 py-0.5 rounded-md self-start">
-          <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold">
-            {categoryLabel(item.category)}
-          </Text>
+        <View className="flex-row items-start">
+          <View className="bg-bg-secondary dark:bg-bg-d-tertiary px-2 py-0.5 rounded-md self-start mr-1">
+            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold">
+              {categoryLabel(item.category)}
+            </Text>
+          </View>
+          {/* ⭐ 즐겨찾기 토글 — 카드 헤더 안의 형제(sibling) Pressable.
+              카드 본문은 누름 동작이 없으므로 별 탭만 단독으로 동작(이벤트 분리). */}
+          <Pressable
+            onPress={() => onToggleFavorite(item.id)}
+            accessibilityRole="button"
+            accessibilityState={{ selected: isFavorite }}
+            accessibilityLabel={isFavorite ? '즐겨찾기 해제' : '즐겨찾기 추가'}
+            hitSlop={8}
+            className="-mt-1 -mr-1 p-1 active:opacity-50"
+          >
+            <Star
+              size={20}
+              color={isFavorite ? '#F2A93B' : '#B0B8C1'}
+              fill={isFavorite ? '#F2A93B' : 'transparent'}
+              strokeWidth={2.2}
+            />
+          </Pressable>
         </View>
       </View>
 
@@ -126,16 +193,75 @@ const MnemonicCard = memo(function MnemonicCard({ item }: { item: MedicalMnemoni
           </View>
         ))}
       </View>
+
+      {/* 복습 카드 추가 — 기존 SR 엔진에 담아 간격 반복 복습으로 다시 떠오르게 함.
+          멱등(같은 니모닉은 한 번만 추가). F250: 명사형 라벨. */}
+      <View className="mt-3 border-t border-bg-tertiary dark:border-bg-d-tertiary pt-3">
+        {added ? (
+          <View
+            accessibilityRole="text"
+            accessibilityLabel="복습 카드에 추가됨"
+            className="flex-row items-center justify-center py-2 rounded-xl bg-bg-secondary dark:bg-bg-d-tertiary"
+          >
+            <Check size={15} color="#0F7575" strokeWidth={2.6} />
+            <Text className="text-brand-700 dark:text-accent-300 text-xs font-extrabold ml-1.5">
+              복습 카드에 추가됨
+            </Text>
+          </View>
+        ) : (
+          <Pressable
+            onPress={handleAdd}
+            accessibilityRole="button"
+            accessibilityLabel={`${item.mnemonic} 복습 카드 추가`}
+            className="flex-row items-center justify-center py-2 rounded-xl bg-accent-500 active:opacity-80"
+          >
+            <Plus size={15} color="#FFFFFF" strokeWidth={2.6} />
+            <Text className="text-white text-xs font-extrabold ml-1.5">복습 카드 추가</Text>
+          </Pressable>
+        )}
+      </View>
     </View>
   );
 });
 
+// mnemonic id → 표기(mnemonic) 조회 (즐겨찾기 칩 라벨용). 모듈 1회 계산.
+const MNEMONIC_BY_ID: Record<string, MedicalMnemonic> = MEDICAL_MNEMONICS.reduce(
+  (acc, m) => {
+    acc[m.id] = m;
+    return acc;
+  },
+  {} as Record<string, MedicalMnemonic>,
+);
+
 export default function MnemonicsScreen() {
   const onBack = useSafeBack();
   const lang = useSettingsStore((s) => s.lang);
+  const toast = useToast();
 
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryFilter>(ALL);
+
+  // 루프 안전 셀렉터: favorites 는 쓰기 시점에만 새 배열 → 참조 안정.
+  // 셀렉터 내부에서 새 배열을 만들지 않는다.
+  const favorites = useMnemonicPrefsStore((s) => s.favorites);
+  const toggleFavorite = useMnemonicPrefsStore((s) => s.toggleFavorite);
+
+  // 빠른 멤버십 조회용 Set (favorites 참조 변경 시에만 재생성).
+  const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
+
+  const handleToggleFavorite = useCallback(
+    (id: string) => toggleFavorite(id),
+    [toggleFavorite],
+  );
+
+  // 복습 카드 추가 — 기존 SR 엔진(useSrCardsStore)에 담음. addCard 는 멱등.
+  const handleAddToReview = useCallback(
+    (m: MedicalMnemonic) => {
+      useSrCardsStore.getState().addCard(buildMnemonicCard(m));
+      toast.show(`${m.mnemonic} 복습 카드 추가됨`);
+    },
+    [toast],
+  );
 
   // 검색 + 필터 (순수 함수). query/category 변경 시에만 재계산.
   const results = useMemo<MedicalMnemonic[]>(
@@ -147,6 +273,15 @@ export default function MnemonicsScreen() {
   );
 
   const chips: CategoryFilter[] = useMemo(() => [ALL, ...PRESENT_CATEGORIES], []);
+
+  // 즐겨찾기 섹션은 검색어가 없고 카테고리가 전체일 때만 노출.
+  const showFavorites = query.trim() === '' && category === ALL;
+
+  // 즐겨찾기 칩 데이터: 존재하는 id 만(데이터 변경 후 stale id 방어).
+  const favoriteMnemonics = useMemo(
+    () => favorites.map((id) => MNEMONIC_BY_ID[id]).filter((m): m is MedicalMnemonic => !!m),
+    [favorites],
+  );
 
   // 헤더(hero + 검색 + 칩 + count)는 리스트 위에 한 번만 렌더.
   const header = (
@@ -194,6 +329,28 @@ export default function MnemonicsScreen() {
         ))}
       </ScrollView>
 
+      {/* ⭐ 즐겨찾기 — 검색 전, 전체 카테고리일 때만. 비어 있으면 숨김. */}
+      {showFavorites && favoriteMnemonics.length > 0 && (
+        <View className="mb-1">
+          <View className="flex-row items-center px-5 mb-2">
+            <Star size={13} color="#F2A93B" fill="#F2A93B" strokeWidth={2.2} />
+            <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs font-extrabold ml-1.5">
+              즐겨찾기
+            </Text>
+          </View>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 12 }}
+            keyboardShouldPersistTaps="handled"
+          >
+            {favoriteMnemonics.map((m) => (
+              <QuickMnemonicChip key={`fav-${m.id}`} mnemonic={m.mnemonic} onPress={setQuery} />
+            ))}
+          </ScrollView>
+        </View>
+      )}
+
       {/* Count */}
       <View className="px-5 pb-2">
         <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold">
@@ -225,7 +382,14 @@ export default function MnemonicsScreen() {
         <FlatList
           data={results}
           keyExtractor={(item) => item.id}
-          renderItem={({ item }) => <MnemonicCard item={item} />}
+          renderItem={({ item }) => (
+            <MnemonicCard
+              item={item}
+              isFavorite={favoriteSet.has(item.id)}
+              onToggleFavorite={handleToggleFavorite}
+              onAddToReview={handleAddToReview}
+            />
+          )}
           ListHeaderComponent={header}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
