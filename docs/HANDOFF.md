@@ -51,6 +51,7 @@
 - **R249** 수련 D-day 카운터(idea-collider #12) — `src/features/dday/ddayCalc.ts`(순수: daysUntil[결정적 KST day-index, now 주입]/formatDday/isValidYmd/sort) + `src/stores/ddayEvents.ts`(persist, PHI 가드[looksLikePhi], cap100) + `app/dday.tsx`(D-day 배지·근접색·연/월/일 숫자입력[의존성0]·카테고리칩) + profile 진입. 전공의 라이프스타일(시험·학회·로테이션·당직·휴가). SaMD 비접촉(달력), PHI 0. **검증 기준선: jest 218 suites / 12,002 tests.**
 - **R250** 통합 라운드(완료) — RT01(역할도구위젯, MT01은 기존 MyTubes라 충돌 회피)·DD01(D-day) Rule B 페르소나 검증(각 5명, 실제 코드 9명) + features.json 엔트리(90 features, 중복 0). 가드 해제. 후속 갭: RT01 사용기반 개인화·핀 구분 / DD01 콜드스타트·의국 캘린더 연동·알림. **가드 재무장: 다음 신기능 2개 후 통합.**
 - **🎯 idea-collider 누적 신기능 전부 Rule B 검증 완료**: LB02·CD01·DR11·CL02(R229)/RQ01·UC01(R233)/AB01·CC01(R236)/ES01·MN01(R242)/RT01·DD01(R250). features.json 90 엔트리.
+- **R251** 출시 준비 — `docs/STORE_METADATA.md` 신규(부재였음, 베타 제출 차단요소). KR/EN 스토어 listing + **정확한 데이터-안전 양식**(로컬 다수 58 store vs 전송=검색쿼리/MCQ/튜터 프롬프트[PHI 0]·Supabase 인증 이메일·PubMed 공개쿼리, HTTPS, 무판매·무광고) + 12 신기능 인벤토리 + SaMD/면책/저작권/PHI-0 컴플라이언스 + STEP3 체크리스트 링크. 코드 무변경(docs). **제출 전 사용자 확인 caveat: (1) Sentry 의존성 있으나 미연결→crash log 수집여부 양식 일치 (2) 검색/AI 프롬프트 서버 보존정책 (3) privacy-policy의 '향후 도입' processor는 라이브분만 양식 반영.**
 - 의존성 점검 결론: mobile=R214 완료. backend=핀 최신·보안패치 상태(python-jose 3.5.0 post-CVE), 로컬 py3.12 부재로 블라인드 bump 보류(Cloud Run CI가 검증자).
 
 ### 2. 다음 라운드 즉시 시작 가능 (Next) — idea-collider /loop 백로그
