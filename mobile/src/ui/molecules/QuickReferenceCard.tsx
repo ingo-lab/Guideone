@@ -46,7 +46,9 @@
 import { Check, CreditCard, BookOpen, Calculator, Shield, Minus, X } from 'lucide-react-native';
 import { Platform, Pressable, Text, View } from 'react-native';
 
+import { t } from '@/i18n/strings';
 import type { BodyRecommendation } from '@/lib/guidelineBody';
+import { useSettingsStore } from '@/stores/settings';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -357,6 +359,7 @@ export function QuickReferenceCard({
   onNavigateToInsurance,
   onScrollToBody,
 }: QuickReferenceCardProps) {
+  const lang = useSettingsStore((s) => s.lang);
   // Determine if there is anything to show
   const hasTopRecs = (quickRef?.top_recs?.length ?? 0) > 0;
   const hasDrugs = (quickRef?.drugs?.length ?? 0) > 0;
@@ -377,7 +380,7 @@ export function QuickReferenceCard({
 
   return (
     <View
-      accessibilityLabel="빠른 참조 카드"
+      accessibilityLabel={t(lang, 'quickref.cardA11y')}
       style={{
         marginBottom: 16,
         borderRadius: 16,
@@ -418,7 +421,7 @@ export function QuickReferenceCard({
             flex: 1,
           }}
         >
-          빠른 참조
+          {t(lang, 'quickref.header')}
         </Text>
         <Text
           style={{
@@ -427,7 +430,7 @@ export function QuickReferenceCard({
             fontWeight: '600',
           }}
         >
-          교육·참고용
+          {t(lang, 'quickref.headerTag')}
         </Text>
       </View>
 
@@ -444,10 +447,10 @@ export function QuickReferenceCard({
           ) : null}
 
           {/* Drug chips */}
-          <ChipRow label="주요 약제" items={drugs} />
+          <ChipRow label={t(lang, 'quickref.drugs')} items={drugs} />
 
           {/* Score chips */}
-          <ChipRow label="관련 점수·도구" items={scores} />
+          <ChipRow label={t(lang, 'quickref.scores')} items={scores} />
         </View>
       ) : null}
 
@@ -463,28 +466,32 @@ export function QuickReferenceCard({
       >
         <ShortcutButton
           icon={<CreditCard size={18} color="#0F7575" strokeWidth={2.2} />}
-          label="카드"
+          label={t(lang, 'quickref.shortcut.cards')}
           badge={relatedCardCount > 0 ? relatedCardCount : undefined}
           onPress={onNavigateToCards}
-          accessibilityLabel={`카드 탭으로 이동${relatedCardCount > 0 ? ` (${relatedCardCount}개)` : ''}`}
+          accessibilityLabel={
+            relatedCardCount > 0
+              ? t(lang, 'quickref.shortcut.cardsA11yCount').replace('{count}', String(relatedCardCount))
+              : t(lang, 'quickref.shortcut.cardsA11y')
+          }
         />
         <ShortcutButton
           icon={<Calculator size={18} color="#7C3AED" strokeWidth={2.2} />}
-          label="계산기"
+          label={t(lang, 'quickref.shortcut.calc')}
           onPress={onNavigateToCalc}
-          accessibilityLabel="관련 점수 계산기로 이동"
+          accessibilityLabel={t(lang, 'quickref.shortcut.calcA11y')}
         />
         <ShortcutButton
           icon={<Shield size={18} color="#2563EB" strokeWidth={2.2} />}
-          label="보험"
+          label={t(lang, 'quickref.shortcut.insurance')}
           onPress={onNavigateToInsurance}
-          accessibilityLabel="건강보험 EDI 조회로 이동"
+          accessibilityLabel={t(lang, 'quickref.shortcut.insuranceA11y')}
         />
         <ShortcutButton
           icon={<BookOpen size={18} color="#374151" strokeWidth={2.2} />}
-          label="본문"
+          label={t(lang, 'quickref.shortcut.body')}
           onPress={onScrollToBody}
-          accessibilityLabel="본문으로 스크롤"
+          accessibilityLabel={t(lang, 'quickref.shortcut.bodyA11y')}
         />
       </View>
     </View>

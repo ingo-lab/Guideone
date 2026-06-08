@@ -34,7 +34,10 @@ import { useCallback, useMemo, useState } from 'react';
 import { Modal, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import Svg, { Defs, Marker, Path } from 'react-native-svg';
 
+import { t } from '@/i18n/strings';
 import { useResponsive } from '@/lib/useResponsive';
+import { useSettingsStore } from '@/stores/settings';
+import type { Lang } from '@/stores/settings';
 import type {
   AlgorithmFlow,
   AlgorithmStep,
@@ -106,6 +109,7 @@ function topologicalLayers(flow: AlgorithmFlow): string[][] {
 }
 
 export function AlgorithmFlowView({ flow, onCitationClick, sectionHeadings }: Props) {
+  const lang = useSettingsStore((s) => s.lang);
   const { isMobile } = useResponsive();
   const [activeStep, setActiveStep] = useState<AlgorithmStep | null>(null);
 
@@ -125,11 +129,13 @@ export function AlgorithmFlowView({ flow, onCitationClick, sectionHeadings }: Pr
       <View className="flex-row items-center mb-3 pb-3 border-b border-bg-tertiary">
         <Sparkles size={14} color="#0B7285" strokeWidth={2.4} />
         <Text className="text-accent-700 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
-          알고리듬 (베타)
+          {t(lang, 'algoflow.eyebrow')}
         </Text>
         <View className="flex-1" />
         <Text className="text-fg-tertiary text-2xs tabular-nums">
-          {flow.steps.length} 단계 · 인용 {flow.citationsCount} 개
+          {t(lang, 'algoflow.stats')
+            .replace('{steps}', String(flow.steps.length))
+            .replace('{citations}', String(flow.citationsCount))}
         </Text>
       </View>
 
@@ -140,6 +146,7 @@ export function AlgorithmFlowView({ flow, onCitationClick, sectionHeadings }: Pr
           layers={layers}
           idToStep={idToStep}
           onStepPress={onStepPress}
+          lang={lang}
         />
       ) : (
         <DagGraph
@@ -147,6 +154,7 @@ export function AlgorithmFlowView({ flow, onCitationClick, sectionHeadings }: Pr
           layers={layers}
           idToStep={idToStep}
           onStepPress={onStepPress}
+          lang={lang}
         />
       )}
 
@@ -167,7 +175,7 @@ export function AlgorithmFlowView({ flow, onCitationClick, sectionHeadings }: Pr
               <Pressable
                 onPress={() => setActiveStep(null)}
                 accessibilityRole="button"
-                accessibilityLabel="닫기"
+                accessibilityLabel={t(lang, 'algoflow.close')}
                 className="p-1 active:opacity-70"
               >
                 <X size={16} color="#4E5968" strokeWidth={2.4} />
@@ -189,7 +197,9 @@ export function AlgorithmFlowView({ flow, onCitationClick, sectionHeadings }: Pr
               {/* Critical pill */}
               {activeStep?.critical ? (
                 <View className="self-start mb-3 px-2 py-1 rounded-full bg-warning/10 border border-warning/30">
-                  <Text className="text-warning text-2xs font-extrabold">중대 분기</Text>
+                  <Text className="text-warning text-2xs font-extrabold">
+                    {t(lang, 'algoflow.criticalBranch')}
+                  </Text>
                 </View>
               ) : null}
 
@@ -197,7 +207,7 @@ export function AlgorithmFlowView({ flow, onCitationClick, sectionHeadings }: Pr
               {activeStep?.condition ? (
                 <View className="mb-3">
                   <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-1">
-                    분기 기준
+                    {t(lang, 'algoflow.conditionLabel')}
                   </Text>
                   <Text className="text-fg-primary text-sm leading-5">{activeStep.condition}</Text>
                 </View>
@@ -207,7 +217,7 @@ export function AlgorithmFlowView({ flow, onCitationClick, sectionHeadings }: Pr
               {activeStep?.actions && activeStep.actions.length > 0 ? (
                 <View className="mb-3">
                   <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-1">
-                    참고 단계
+                    {t(lang, 'algoflow.actionsLabel')}
                   </Text>
                   {activeStep.actions.map((a, i) => (
                     <View key={`act-${i}`} className="flex-row items-start mb-1">
@@ -222,7 +232,7 @@ export function AlgorithmFlowView({ flow, onCitationClick, sectionHeadings }: Pr
               {activeStep?.branches && activeStep.branches.length > 0 ? (
                 <View className="mb-3">
                   <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-1.5">
-                    이어지는 단계
+                    {t(lang, 'algoflow.branchesLabel')}
                   </Text>
                   {activeStep.branches.map((b, i) => {
                     const next = idToStep.get(b.nextStepId);
@@ -231,7 +241,9 @@ export function AlgorithmFlowView({ flow, onCitationClick, sectionHeadings }: Pr
                         key={`br-${i}`}
                         onPress={() => next && setActiveStep(next)}
                         accessibilityRole="button"
-                        accessibilityLabel={`${b.conditionLabel}: ${next?.label ?? ''}`}
+                        accessibilityLabel={t(lang, 'algoflow.branchA11y')
+                          .replace('{label}', b.conditionLabel)
+                          .replace('{target}', next?.label ?? '')}
                         className="mb-1.5 px-3 py-2 rounded-xl bg-bg-secondary border border-bg-tertiary flex-row items-center active:opacity-70"
                       >
                         <View className="px-2 py-0.5 rounded-full bg-white border border-bg-tertiary mr-2">
@@ -253,7 +265,7 @@ export function AlgorithmFlowView({ flow, onCitationClick, sectionHeadings }: Pr
               {activeStep?.citation ? (
                 <View className="mt-1 p-3 rounded-xl bg-accent-50 border border-accent-100">
                   <Text className="text-accent-700 text-2xs font-extrabold tracking-widest uppercase mb-1">
-                    인용
+                    {t(lang, 'algoflow.citationLabel')}
                   </Text>
                   <Text className="text-fg-primary text-xs italic leading-5 mb-2">
                     “{activeStep.citation.quote}”
@@ -265,15 +277,18 @@ export function AlgorithmFlowView({ flow, onCitationClick, sectionHeadings }: Pr
                       onCitationClick(idx);
                     }}
                     accessibilityRole="link"
-                    accessibilityLabel="본문 섹션 보기"
+                    accessibilityLabel={t(lang, 'algoflow.citationSectionA11y')}
                     className="self-start px-3 py-1.5 rounded-full bg-white border border-accent-100 active:opacity-70 flex-row items-center"
                   >
                     <Text className="text-accent-700 text-2xs font-extrabold mr-1">
-                      §{activeStep.citation.sectionIdx + 1}
-                      {sectionHeadings && sectionHeadings[activeStep.citation.sectionIdx]
-                        ? ` ${sectionHeadings[activeStep.citation.sectionIdx].slice(0, 18)}`
-                        : ''}
-                      {' '}섹션 보기
+                      {t(lang, 'algoflow.citationSection')
+                        .replace('{section}', String(activeStep.citation.sectionIdx + 1))
+                        .replace(
+                          '{heading}',
+                          sectionHeadings && sectionHeadings[activeStep.citation.sectionIdx]
+                            ? ` ${sectionHeadings[activeStep.citation.sectionIdx].slice(0, 18)}`
+                            : '',
+                        )}
                     </Text>
                     <ChevronRight size={11} color="#0B7285" strokeWidth={2.4} />
                   </Pressable>
@@ -296,6 +311,7 @@ interface LayoutProps {
   layers: string[][];
   idToStep: Map<string, AlgorithmStep>;
   onStepPress: (s: AlgorithmStep) => void;
+  lang: Lang;
 }
 
 function StepCard({
@@ -348,7 +364,7 @@ function StepCard({
   );
 }
 
-function LinearList({ layers, idToStep, onStepPress }: LayoutProps) {
+function LinearList({ layers, idToStep, onStepPress, lang }: LayoutProps) {
   // Render layers vertically; for each step, list its branches as small chips
   // before the next layer connects.
   return (
@@ -375,7 +391,9 @@ function LinearList({ layers, idToStep, onStepPress }: LayoutProps) {
                           key={`br-${id}-${i}`}
                           onPress={() => nxt && onStepPress(nxt)}
                           accessibilityRole="button"
-                          accessibilityLabel={`${b.conditionLabel}: ${nxt?.label ?? ''}`}
+                          accessibilityLabel={t(lang, 'algoflow.branchA11y')
+                            .replace('{label}', b.conditionLabel)
+                            .replace('{target}', nxt?.label ?? '')}
                           className="mr-1.5 mb-1.5 px-2 py-1 rounded-full bg-bg-secondary border border-bg-tertiary flex-row items-center active:opacity-70"
                         >
                           <Text className="text-fg-tertiary text-2xs font-extrabold mr-1">
@@ -447,7 +465,7 @@ function computePositions(layers: string[][], idToStep: Map<string, AlgorithmSte
   return { positions, totalWidth, totalHeight };
 }
 
-function DagGraph({ flow, layers, idToStep, onStepPress }: LayoutProps) {
+function DagGraph({ flow, layers, idToStep, onStepPress, lang }: LayoutProps) {
   const [scale, setScale] = useState(1);
   const { positions, totalWidth, totalHeight } = useMemo(
     () => computePositions(layers, idToStep),
@@ -496,13 +514,13 @@ function DagGraph({ flow, layers, idToStep, onStepPress }: LayoutProps) {
       {/* Zoom controls */}
       <View className="flex-row items-center mb-2">
         <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase">
-          확대 · 축소
+          {t(lang, 'algoflow.zoom')}
         </Text>
         <View className="flex-1" />
         <Pressable
           onPress={() => setScale((s) => Math.max(0.6, +(s - 0.1).toFixed(2)))}
           accessibilityRole="button"
-          accessibilityLabel="축소"
+          accessibilityLabel={t(lang, 'algoflow.zoomOut')}
           className="px-2.5 py-1 rounded-full bg-bg-secondary border border-bg-tertiary active:opacity-70 mr-1.5"
         >
           <Text className="text-fg-secondary text-2xs font-extrabold">−</Text>
@@ -515,7 +533,7 @@ function DagGraph({ flow, layers, idToStep, onStepPress }: LayoutProps) {
         <Pressable
           onPress={() => setScale((s) => Math.min(1.6, +(s + 0.1).toFixed(2)))}
           accessibilityRole="button"
-          accessibilityLabel="확대"
+          accessibilityLabel={t(lang, 'algoflow.zoomIn')}
           className="px-2.5 py-1 rounded-full bg-bg-secondary border border-bg-tertiary active:opacity-70"
         >
           <Text className="text-fg-secondary text-2xs font-extrabold">+</Text>

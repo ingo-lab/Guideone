@@ -1354,6 +1354,78 @@ const STRINGS: Dict = {
   'searchfilter.doctype.점수': { ko: '점수', en: 'Scores' },
   'searchfilter.doctype.보험': { ko: '보험', en: 'Insurance' },
   'searchfilter.doctype.약물': { ko: '약물', en: 'Drugs' },
+
+  // ---------------------------------------------------------------
+  // PubMedQueryBuilder (R173b) — chip-button query builder CHROME only.
+  // Palette CHIP labels (심장학 / RCT / 최근 5년 …) and PubMed search TERMS
+  // are reference DATA tied to pubmedTerm and are NOT translated here.
+  // PubMed operators (AND/OR/NOT) are language-neutral.
+  // ---------------------------------------------------------------
+  'pubmedqb.section.specialty': { ko: '분과', en: 'Specialty' },
+  'pubmedqb.section.studyType': { ko: 'Study type', en: 'Study type' },
+  'pubmedqb.section.year': { ko: '연도', en: 'Year' },
+  'pubmedqb.section.keyword': { ko: '검색어 직접 입력', en: 'Custom search term' },
+  'pubmedqb.keyword.placeholder': { ko: '예: heart failure, sepsis, KDIGO', en: 'e.g. heart failure, sepsis, KDIGO' },
+  'pubmedqb.keyword.inputA11y': { ko: 'PubMed 검색어 입력', en: 'PubMed search term input' },
+  'pubmedqb.keyword.add': { ko: '추가', en: 'Add' },
+  'pubmedqb.keyword.addA11y': { ko: '검색어 추가', en: 'Add search term' },
+  'pubmedqb.chip.addA11y': { ko: '{label} 추가', en: 'Add {label}' },
+  'pubmedqb.selected.title': { ko: '선택된 query · {count}개', en: 'Selected query · {count}' },
+  'pubmedqb.selected.clear': { ko: '모두 제거', en: 'Clear all' },
+  'pubmedqb.selected.clearA11y': { ko: '모두 제거', en: 'Clear all' },
+  'pubmedqb.selected.orderA11y': { ko: '{label} — 순서 {index}', en: '{label} — position {index}' },
+  'pubmedqb.selected.moveUpA11y': { ko: '{label} 위로 이동', en: 'Move {label} up' },
+  'pubmedqb.selected.moveDownA11y': { ko: '{label} 아래로 이동', en: 'Move {label} down' },
+  'pubmedqb.selected.removeA11y': { ko: '{label} 제거', en: 'Remove {label}' },
+  'pubmedqb.empty.title': { ko: '위 chip 을 눌러서 query 를 조립하세요', en: 'Tap a chip above to assemble a query' },
+  'pubmedqb.empty.hintWeb': { ko: '선택 후 drag-and-drop 또는 ▲▼ 버튼으로 순서 조정', en: 'Reorder by drag-and-drop or the ▲▼ buttons' },
+  'pubmedqb.empty.hintNative': { ko: '▲▼ 버튼으로 순서 조정', en: 'Reorder with the ▲▼ buttons' },
+  'pubmedqb.search.withTerms': { ko: 'PubMed 검색 ({count} terms)', en: 'PubMed search ({count} terms)' },
+  'pubmedqb.search.open': { ko: 'PubMed 열기', en: 'Open PubMed' },
+  'pubmedqb.search.a11y': { ko: 'PubMed 검색', en: 'PubMed search' },
+  'pubmedqb.urlA11y': { ko: '조립된 PubMed URL', en: 'Assembled PubMed URL' },
+
+  // ---------------------------------------------------------------
+  // QuickReferenceCard (Pattern G) — "5-second reference card" CHROME only.
+  // Recommendation text, drug names, and score names come from props
+  // (quick_ref DATA) and are NOT translated here.
+  // ---------------------------------------------------------------
+  'quickref.cardA11y': { ko: '빠른 참조 카드', en: 'Quick reference card' },
+  'quickref.header': { ko: '빠른 참조', en: 'Quick reference' },
+  'quickref.headerTag': { ko: '교육·참고용', en: 'Educational reference' },
+  'quickref.drugs': { ko: '주요 약제', en: 'Key drugs' },
+  'quickref.scores': { ko: '관련 점수·도구', en: 'Related scores · tools' },
+  'quickref.shortcut.cards': { ko: '카드', en: 'Cards' },
+  'quickref.shortcut.calc': { ko: '계산기', en: 'Calculator' },
+  'quickref.shortcut.insurance': { ko: '보험', en: 'Insurance' },
+  'quickref.shortcut.body': { ko: '본문', en: 'Full text' },
+  'quickref.shortcut.cardsA11yCount': { ko: '카드 탭으로 이동 ({count}개)', en: 'Go to Cards tab ({count})' },
+  'quickref.shortcut.cardsA11y': { ko: '카드 탭으로 이동', en: 'Go to Cards tab' },
+  'quickref.shortcut.calcA11y': { ko: '관련 점수 계산기로 이동', en: 'Go to related score calculator' },
+  'quickref.shortcut.insuranceA11y': { ko: '건강보험 EDI 조회로 이동', en: 'Go to health-insurance EDI lookup' },
+  'quickref.shortcut.bodyA11y': { ko: '본문으로 스크롤', en: 'Scroll to full text' },
+
+  // ---------------------------------------------------------------
+  // AlgorithmFlowView (Pattern F) — flow renderer CHROME only.
+  // Step labels / conditions / actions / branch conditionLabels /
+  // citation quotes / section headings come from props (algorithm DATA)
+  // and are NOT translated here. Class labels (Class I/IIa…) are
+  // language-neutral and live in CLASS_COLOR.
+  // ---------------------------------------------------------------
+  'algoflow.eyebrow': { ko: '알고리듬 (베타)', en: 'Algorithm (beta)' },
+  'algoflow.stats': { ko: '{steps} 단계 · 인용 {citations} 개', en: '{steps} steps · {citations} citations' },
+  'algoflow.close': { ko: '닫기', en: 'Close' },
+  'algoflow.criticalBranch': { ko: '중대 분기', en: 'Critical branch' },
+  'algoflow.conditionLabel': { ko: '분기 기준', en: 'Branch criteria' },
+  'algoflow.actionsLabel': { ko: '참고 단계', en: 'Reference steps' },
+  'algoflow.branchesLabel': { ko: '이어지는 단계', en: 'Next steps' },
+  'algoflow.branchA11y': { ko: '{label}: {target}', en: '{label}: {target}' },
+  'algoflow.citationLabel': { ko: '인용', en: 'Citation' },
+  'algoflow.citationSection': { ko: '§{section}{heading} 섹션 보기', en: '§{section}{heading} section' },
+  'algoflow.citationSectionA11y': { ko: '본문 섹션 보기', en: 'View source section' },
+  'algoflow.zoom': { ko: '확대 · 축소', en: 'Zoom' },
+  'algoflow.zoomOut': { ko: '축소', en: 'Zoom out' },
+  'algoflow.zoomIn': { ko: '확대', en: 'Zoom in' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {
