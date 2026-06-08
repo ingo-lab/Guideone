@@ -171,6 +171,63 @@ const STATIC_SHORTCUTS: StaticShortcut[] = [
     icon: '👤',
     keywords: ['프로필', 'profile', '내 정보', '설정', 'setting', '구독'],
   },
+  // R239 — idea-collider 도구 발견성 통합 (검색·CommandPalette 등록)
+  {
+    id: 'sh-logbook',
+    title: '내 활동 (수련 로그북)',
+    subtitle: '도구 사용 자동 집계 · 분과별 활동',
+    href: '/logbook',
+    icon: '📈',
+    keywords: ['내 활동', '로그북', 'logbook', '수련', '포트폴리오', '활동', '집계'],
+  },
+  {
+    id: 'sh-call-log',
+    title: '당직 콜 기록',
+    subtitle: '콜 1탭 기록 · 시간대·사유별 부담',
+    href: '/call-log',
+    icon: '☎️',
+    keywords: ['당직', '콜', 'call', '콜로그', '당직 부담', 'oncall', '지진계'],
+  },
+  {
+    id: 'sh-review-queue',
+    title: '복습 큐',
+    subtitle: '오래 안 본 도구 간격 반복 복습',
+    href: '/review-queue',
+    icon: '🔁',
+    keywords: ['복습', 'review', '복습 큐', '간격 반복', 'spaced', 'sr'],
+  },
+  {
+    id: 'sh-abbreviations',
+    title: '의학 약어 사전',
+    subtitle: '차트 약어 즉시 조회 (s/p · NPO · q6h)',
+    href: '/abbreviations',
+    icon: '🔤',
+    keywords: ['약어', 'abbreviation', '약어 사전', '용어', 'acronym', 'npo', 'dnr', '차트'],
+  },
+  {
+    id: 'sh-unit-convert',
+    title: '임상 단위 변환기',
+    subtitle: 'mg/dL ↔ mmol/L 등 검사 수치 환산',
+    href: '/calc/unit-convert',
+    icon: '🔀',
+    keywords: ['단위', 'unit', '변환', 'convert', 'mmol', 'mg/dl', 'si', '환산'],
+  },
+  {
+    id: 'sh-ebm-stats',
+    title: 'EBM 연구 통계',
+    subtitle: 'NNT · 민감도 · LR · 저널클럽 통계',
+    href: '/calc/ebm-stats',
+    icon: '📐',
+    keywords: ['ebm', '통계', 'nnt', '민감도', '특이도', 'sensitivity', 'specificity', '저널클럽', 'stats'],
+  },
+  {
+    id: 'sh-checklist-builder',
+    title: '내 체크리스트',
+    subtitle: '나만의 체크리스트 만들기 · 집중 리더 실행',
+    href: '/checklist/builder',
+    icon: '✅',
+    keywords: ['체크리스트', 'checklist', '내 체크리스트', '빌더', '집중 리더', '템플릿'],
+  },
 ];
 
 // ---------------------------------------------------------------------------
