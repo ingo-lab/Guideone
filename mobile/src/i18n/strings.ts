@@ -1088,6 +1088,30 @@ const STRINGS: Dict = {
   'scan.retryA11y': { ko: '다시 선택', en: 'Pick again' },
 
   // ---------------------------------------------------------------
+  // PhiWarningBanner (R261 — 공유 organism)
+  // ---------------------------------------------------------------
+  'phibanner.staticA11y': {
+    ko: 'PHI 입력 안내: 환자 이름 대신 침대 번호와 별칭을 사용하세요',
+    en: 'PHI notice: use a bed number and alias instead of the patient name',
+  },
+  'phibanner.staticTitle': { ko: 'PHI 입력 주의', en: 'PHI input caution' },
+  'phibanner.staticBody': {
+    ko: '환자 이름 대신 침대 번호·별칭을 사용하세요.\n본 앱은 PHI를 저장하지 않습니다.\n메모는 30일 후 자동 삭제됩니다.',
+    en: 'Use a bed number or alias instead of the patient name.\nThis app does not store PHI.\nNotes are auto-deleted after 30 days.',
+  },
+  'phibanner.warningA11y': { ko: 'PHI 경고: {reason}', en: 'PHI warning: {reason}' },
+  'phibanner.defaultReason': {
+    ko: '개인정보가 포함된 것 같습니다',
+    en: 'This may contain personal information',
+  },
+  'phibanner.warningTitle': { ko: '개인정보 입력 감지', en: 'Personal info input detected' },
+  'phibanner.warningBody2': {
+    ko: '환자 이름·주민번호·전화번호는 입력하지 마세요.',
+    en: 'Do not enter the patient name, ID number, or phone number.',
+  },
+  'phibanner.dismiss': { ko: '경고 닫기', en: 'Dismiss warning' },
+
+  // ---------------------------------------------------------------
   // Disclaimer
   // ---------------------------------------------------------------
   'disclaimer.short': {

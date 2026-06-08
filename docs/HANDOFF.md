@@ -60,7 +60,8 @@
 - **R257** 신규 화면 i18n(EN) 2차 — abbreviations·mnemonics UI 크롬(38키, STRINGS 468). 카테고리는 META `{ko,en}` 재사용. 사전 콘텐츠 미번역. jest 12,540.
 - **R258** 신규 화면 i18n(EN) 3차 — unit-convert·ebm-stats(70키, STRINGS 538). analyte는 `nameKo/nameEn`, ebm 행은 `labelKo`/`abbr` 분기. DisclaimerFooter lang 하드코딩 수정. jest 12,820.
 - **R259** 신규 화면 i18n(EN) 4차 — review-queue·checklist-reader(52키, STRINGS 590). 도구명·단계 텍스트는 데이터로 유지. jest 13,028.
-- **R260** 신규 화면 i18n(EN) 마지막 — checklist/builder·rounds/scan(86키, STRINGS 676) + `checklistTemplates`에 `titleEn/categoryEn/stepsEn` 추가(앱 제공 6 템플릿, lang 분기·clone seed). builder의 `const t=` 섀도잉 버그 발견·수정. 사용자 데이터(커스텀 체크리스트·alias/진단)는 미번역. i18n-coverage + checklistTemplates 테스트 통과. **검증: jest 218 suites / 13,380 tests.** **🎯 신규 화면 11/11 i18n 완료 — 내부 작업 완결(기능 12종·검증·안전·접근성·보안·출시문서·i18n). 남은 건 사용자 외부 액션(STEP3).** (잔여 메모: scan의 `PhiWarningBanner` organism은 공유 컴포넌트라 별도 광역 i18n 과제.)
+- **R260** 신규 화면 i18n(EN) 마지막 — checklist/builder·rounds/scan(86키, STRINGS 676) + `checklistTemplates`에 `titleEn/categoryEn/stepsEn` 추가(앱 제공 6 템플릿, lang 분기·clone seed). builder의 `const t=` 섀도잉 버그 발견·수정. 사용자 데이터(커스텀 체크리스트·alias/진단)는 미번역. i18n-coverage + checklistTemplates 테스트 통과. **검증: jest 218 suites / 13,380 tests.** **🎯 신규 화면 11/11 i18n 완료 — 내부 작업 완결(기능 12종·검증·안전·접근성·보안·출시문서·i18n). 남은 건 사용자 외부 액션(STEP3).** (잔여 메모: scan의 `PhiWarningBanner` organism은 공유 컴포넌트라 별도 광역 i18n 과제 → R261에서 해소.)
+- **R261** PhiWarningBanner 공유 organism i18n — rounds 4화면(index·scan·patient·start)에서 쓰이는 PHI 경고 배너가 KR-only였음. 컴포넌트가 내부에서 `useSettingsStore((s)=>s.lang)` 구독(호출처 4곳 무변경) + 8키(`phibanner.*`, STRINGS 684) t(lang). `reason` prop(호출자 동적 텍스트)은 통과 유지. i18n-coverage 통과. **검증: jest 218 suites / 13,412 tests.** **🎯 신규 작업 i18n 전부 종료(11화면 + 공유 PHI 배너). 내부 작업 완결.**
 - 의존성 점검 결론: mobile=R214 완료. backend=핀 최신·보안패치 상태(python-jose 3.5.0 post-CVE), 로컬 py3.12 부재로 블라인드 bump 보류(Cloud Run CI가 검증자).
 
 ### 2. 다음 라운드 즉시 시작 가능 (Next) — idea-collider /loop 백로그
