@@ -47,6 +47,7 @@
 - **R245** 니모닉 즐겨찾기+SR 연계 (MN01 갭 픽스) — R242가 지목한 MN01 갭(즐겨찾기·SR 연계) 해소. `src/stores/mnemonicPrefs.ts`(favorites, abbrevPrefs 미러) + `src/features/mnemonics/mnemonicCard.ts`(buildMnemonicCard, cardType 'note' 기존값) + mnemonics 화면 ⭐토글·"복습 카드 추가"(srCards)·즐겨찾기 헤더. passive→active 학습 완성(약어 R240·복습큐 R231 패턴). SaMD 비접촉, PHI 0(id만). 갭 픽스라 가드 유지 1/2.
 - **R246** EBM 통계 95% 신뢰구간 (ES01 갭 픽스) — R242가 지목한 "CI/p-value 부재→R/SAS 회귀" 해소. `ebmStats/calculators.ts`: Wilson CI(민감도/특이도/PPV/NPV/정확도) + LR± log CI(2×2 counts) + 선택 group-size 입력 시 RR/ARR CI. ebm-stats.tsx CI 표시 + 대조군/실험군 n 선택 입력. **점추정·무-n 동작 바이트 동일(회귀 0)**, 데이터 없으면 CI 미생성(정직성). SaMD 비접촉, PHI 0. 갭 픽스라 가드 유지 1/2.
 - **R247** dead config 정리 (품질 라운드) — R218 분석이 지목한 `specialtyModes.homeWidgets`(homeLayout과 평행한 미사용 위젯-순서 설정) 제거: WidgetConfig 인터페이스 + defaultWidgets 헬퍼 + 24개 specialty 객체의 homeWidgets 필드 = **58줄 감소**. 소비처 0(grep)·테스트참조 0·tsc 0(live 참조 없음 입증)으로 안전 확인. 동작 무변경(jest 215/11,937 불변). specialtyMode 자체(pinnedScores 등)는 유지.
+- **R248** 단위 변환기 bulk 모드 (UC01 갭 픽스) — R242가 지목한 "여러 값/컬럼 일괄 변환" 해소. `src/features/unitConvert/bulk.ts`(parseValueList/convertList/formatBulkOutput, 순수·1:1 위치보존) + unit-convert 화면 단일/여러값 toggle + multiline 입력 + 결과 리스트 + 복사(Share). 논문 표 값 일괄 환산(연구자 under-served). SaMD 비접촉, PHI 0. 갭 픽스라 가드 유지 1/2. **검증 기준선: jest 216 suites / 11,964 tests.**
 - 의존성 점검 결론: mobile=R214 완료. backend=핀 최신·보안패치 상태(python-jose 3.5.0 post-CVE), 로컬 py3.12 부재로 블라인드 bump 보류(Cloud Run CI가 검증자).
 
 ### 2. 다음 라운드 즉시 시작 가능 (Next) — idea-collider /loop 백로그
