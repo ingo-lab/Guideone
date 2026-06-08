@@ -17,8 +17,8 @@
  */
 
 import { Stack } from 'expo-router';
-import { BookText, ChevronLeft } from 'lucide-react-native';
-import { memo, useMemo, useState } from 'react';
+import { BookText, ChevronLeft, Clock, Star } from 'lucide-react-native';
+import { memo, useCallback, useMemo, useState } from 'react';
 import { FlatList, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -28,6 +28,7 @@ import {
 } from '@/data/medicalAbbreviations';
 import { listCategories, searchAbbreviations } from '@/features/abbrev/searchAbbrev';
 import { useSafeBack } from '@/lib/useSafeBack';
+import { useAbbrevPrefsStore } from '@/stores/abbrevPrefs';
 import { useSettingsStore } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
@@ -75,47 +76,102 @@ const FilterChip = memo(function FilterChip({ label, isActive, onPress }: ChipPr
   );
 });
 
+// 즐겨찾기 / 최근 본 섹션의 컴팩트 칩. 탭하면 검색어를 해당 약어로 설정.
+const QuickAbbrevChip = memo(function QuickAbbrevChip({
+  abbr,
+  onPress,
+}: {
+  abbr: string;
+  onPress: (abbr: string) => void;
+}) {
+  return (
+    <Pressable
+      onPress={() => onPress(abbr)}
+      accessibilityRole="button"
+      accessibilityLabel={`${abbr} 약어 보기`}
+      className="px-3 py-2 rounded-xl mr-2 bg-white dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary active:opacity-70"
+    >
+      <Text
+        className="text-fg-primary dark:text-fg-d-primary text-xs font-extrabold"
+        numberOfLines={1}
+      >
+        {abbr}
+      </Text>
+    </Pressable>
+  );
+});
+
 const AbbrevRow = memo(function AbbrevRow({
   item,
   isLast,
+  isFavorite,
+  onPress,
+  onToggleFavorite,
 }: {
   item: MedicalAbbreviation;
   isLast: boolean;
+  isFavorite: boolean;
+  onPress: (abbr: string) => void;
+  onToggleFavorite: (abbr: string) => void;
 }) {
   return (
     <View
-      accessibilityRole="text"
-      accessibilityLabel={`${item.abbr}, ${item.expansionEn}, ${item.meaningKo}, ${categoryLabel(
-        item.category,
-      )}`}
-      className={`px-4 py-3.5 flex-row items-start ${
+      className={`flex-row items-center ${
         !isLast ? 'border-b border-bg-tertiary dark:border-bg-d-tertiary' : ''
       }`}
     >
-      {/* 약어 (큰 표기) */}
-      <View className="mr-3 min-w-[68px]">
-        <Text
-          className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold"
-          numberOfLines={1}
-        >
-          {item.abbr}
-        </Text>
-      </View>
-      {/* 원어 + 의미 */}
-      <View className="flex-1 mr-2">
-        <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs" numberOfLines={1}>
-          {item.expansionEn}
-        </Text>
-        <Text className="text-fg-primary dark:text-fg-d-primary text-sm mt-0.5" numberOfLines={2}>
-          {item.meaningKo}
-        </Text>
-      </View>
-      {/* 카테고리 태그 */}
-      <View className="bg-bg-secondary dark:bg-bg-d-tertiary px-2 py-0.5 rounded-md self-start mt-0.5">
-        <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold">
-          {categoryLabel(item.category)}
-        </Text>
-      </View>
+      {/* 행 본문 — 탭하면 "최근 본"에 기록. */}
+      <Pressable
+        onPress={() => onPress(item.abbr)}
+        accessibilityRole="button"
+        accessibilityLabel={`${item.abbr}, ${item.expansionEn}, ${item.meaningKo}, ${categoryLabel(
+          item.category,
+        )}`}
+        className="flex-1 pl-4 py-3.5 flex-row items-start active:opacity-60"
+      >
+        {/* 약어 (큰 표기) */}
+        <View className="mr-3 min-w-[68px]">
+          <Text
+            className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold"
+            numberOfLines={1}
+          >
+            {item.abbr}
+          </Text>
+        </View>
+        {/* 원어 + 의미 */}
+        <View className="flex-1 mr-2">
+          <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs" numberOfLines={1}>
+            {item.expansionEn}
+          </Text>
+          <Text className="text-fg-primary dark:text-fg-d-primary text-sm mt-0.5" numberOfLines={2}>
+            {item.meaningKo}
+          </Text>
+        </View>
+        {/* 카테고리 태그 */}
+        <View className="bg-bg-secondary dark:bg-bg-d-tertiary px-2 py-0.5 rounded-md self-start mt-0.5">
+          <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold">
+            {categoryLabel(item.category)}
+          </Text>
+        </View>
+      </Pressable>
+
+      {/* ⭐ 즐겨찾기 토글 — 행 본문과 형제(sibling) Pressable 이므로
+          탭해도 행 onPress 가 발생하지 않는다(이벤트 분리). */}
+      <Pressable
+        onPress={() => onToggleFavorite(item.abbr)}
+        accessibilityRole="button"
+        accessibilityState={{ selected: isFavorite }}
+        accessibilityLabel={isFavorite ? '즐겨찾기 해제' : '즐겨찾기 추가'}
+        hitSlop={8}
+        className="pl-2 pr-4 py-3.5 self-stretch items-center justify-center active:opacity-50"
+      >
+        <Star
+          size={20}
+          color={isFavorite ? '#F2A93B' : '#B0B8C1'}
+          fill={isFavorite ? '#F2A93B' : 'transparent'}
+          strokeWidth={2.2}
+        />
+      </Pressable>
     </View>
   );
 });
@@ -127,6 +183,23 @@ export default function AbbreviationsScreen() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryFilter>(ALL);
 
+  // 루프 안전 셀렉터: favorites/recent 는 쓰기 시점에만 새 배열 → 참조 안정.
+  // 셀렉터 내부에서 새 배열을 만들지 않는다.
+  const favorites = useAbbrevPrefsStore((s) => s.favorites);
+  const recent = useAbbrevPrefsStore((s) => s.recent);
+  const toggleFavorite = useAbbrevPrefsStore((s) => s.toggleFavorite);
+  const recordView = useAbbrevPrefsStore((s) => s.recordView);
+
+  // 빠른 멤버십 조회용 Set (favorites 참조 변경 시에만 재생성).
+  const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
+
+  // 행 탭 → "최근 본" 기록. 별 탭 → 즐겨찾기 토글.
+  const handleRowPress = useCallback((abbr: string) => recordView(abbr), [recordView]);
+  const handleToggleFavorite = useCallback(
+    (abbr: string) => toggleFavorite(abbr),
+    [toggleFavorite],
+  );
+
   // 검색 + 필터 (순수 함수). query/category 변경 시에만 재계산.
   const results = useMemo<MedicalAbbreviation[]>(
     () =>
@@ -137,6 +210,9 @@ export default function AbbreviationsScreen() {
   );
 
   const chips: CategoryFilter[] = useMemo(() => [ALL, ...PRESENT_CATEGORIES], []);
+
+  // 즐겨찾기 / 최근 본 섹션은 검색어가 없고 카테고리가 전체일 때만 노출.
+  const showQuickSections = query.trim() === '' && category === ALL;
 
   // 헤더(hero + 검색 + 칩 + count)는 리스트 위에 한 번만 렌더.
   const header = (
@@ -184,6 +260,49 @@ export default function AbbreviationsScreen() {
         ))}
       </ScrollView>
 
+      {/* 즐겨찾기 / 최근 본 — 검색 전, 전체 카테고리일 때만. 비어 있으면 숨김. */}
+      {showQuickSections && favorites.length > 0 && (
+        <View className="mb-1">
+          <View className="flex-row items-center px-5 mb-2">
+            <Star size={13} color="#F2A93B" fill="#F2A93B" strokeWidth={2.2} />
+            <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs font-extrabold ml-1.5">
+              즐겨찾기
+            </Text>
+          </View>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 12 }}
+            keyboardShouldPersistTaps="handled"
+          >
+            {favorites.map((abbr) => (
+              <QuickAbbrevChip key={`fav-${abbr}`} abbr={abbr} onPress={setQuery} />
+            ))}
+          </ScrollView>
+        </View>
+      )}
+
+      {showQuickSections && recent.length > 0 && (
+        <View className="mb-1">
+          <View className="flex-row items-center px-5 mb-2">
+            <Clock size={13} color="#0F7575" strokeWidth={2.4} />
+            <Text className="text-fg-secondary dark:text-fg-d-secondary text-xs font-extrabold ml-1.5">
+              최근 본
+            </Text>
+          </View>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 12 }}
+            keyboardShouldPersistTaps="handled"
+          >
+            {recent.map((abbr) => (
+              <QuickAbbrevChip key={`recent-${abbr}`} abbr={abbr} onPress={setQuery} />
+            ))}
+          </ScrollView>
+        </View>
+      )}
+
       {/* Count */}
       <View className="px-5 pb-2">
         <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-bold">
@@ -216,7 +335,13 @@ export default function AbbreviationsScreen() {
           data={results}
           keyExtractor={(item) => item.abbr}
           renderItem={({ item, index }) => (
-            <AbbrevRow item={item} isLast={index === results.length - 1} />
+            <AbbrevRow
+              item={item}
+              isLast={index === results.length - 1}
+              isFavorite={favoriteSet.has(item.abbr)}
+              onPress={handleRowPress}
+              onToggleFavorite={handleToggleFavorite}
+            />
           )}
           ListHeaderComponent={header}
           keyboardShouldPersistTaps="handled"
