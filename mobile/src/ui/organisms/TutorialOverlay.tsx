@@ -28,17 +28,22 @@ import {
   View,
 } from 'react-native';
 
+import { t } from '@/i18n/strings';
+import { useSettingsStore } from '@/stores/settings';
 import { useTutorialStore, TUTORIAL_STEP_COUNT } from '@/stores/tutorial';
 
 // ---------------------------------------------------------------------------
 // Step content
+//
+// Step copy (title/body) is onboarding chrome → lives in STRINGS and is
+// resolved via t(lang, …) at render time. Each step references a STRINGS
+// key BASE (e.g. 'tutorial.step1') and the structural arrow/navigation
+// metadata stays here.
 // ---------------------------------------------------------------------------
 
 interface StepContent {
-  /** Short headline inside the speech bubble */
-  title: string;
-  /** 1–2 sentence description */
-  body: string;
+  /** STRINGS key base — `${key}.title` / `${key}.body`. */
+  key: string;
   /**
    * Where the bubble's visual "arrow" points:
    *   'top'    = arrow points upward (bubble is below the element)
@@ -53,42 +58,12 @@ interface StepContent {
 }
 
 const STEPS: StepContent[] = [
-  {
-    title: '통합 검색',
-    body: '여기서 가이드라인, 점수, 약물, 학습 내용을 한 번에 검색할 수 있어요.',
-    arrowPosition: 'top',
-    navigateTo: '/(tabs)',
-  },
-  {
-    title: '회진 모드',
-    body: '환자별 카드, 점수 계산기, 메모를 한 곳에 정리할 수 있어요.',
-    arrowPosition: 'top',
-    navigateTo: null,
-  },
-  {
-    title: '가이드라인 탭',
-    body: '24개 분과 + 5가지 type 필터로 필요한 가이드라인을 빠르게 찾아요.',
-    arrowPosition: 'bottom',
-    navigateTo: '/(tabs)/guidelines',
-  },
-  {
-    title: '메모 · 팔로업',
-    body: '이름 없이 익명으로만 기록해요. 모든 메모는 30일 후 자동 삭제됩니다.',
-    arrowPosition: 'bottom',
-    navigateTo: '/(tabs)/notes',
-  },
-  {
-    title: '내 정보',
-    body: '분과·병원을 설정하면 내 역할에 맞는 가이드라인이 먼저 나와요.',
-    arrowPosition: 'bottom',
-    navigateTo: '/(tabs)/profile',
-  },
-  {
-    title: '의국 프로토콜',
-    body: '대학병원 인증 후 의국 자체 프로토콜을 업로드할 수 있어요. 같은 병원 구성원만 열람 — RLS 로 다른 병원과 완전 격리됩니다.',
-    arrowPosition: 'bottom',
-    navigateTo: '/(tabs)/profile',
-  },
+  { key: 'tutorial.step1', arrowPosition: 'top', navigateTo: '/(tabs)' },
+  { key: 'tutorial.step2', arrowPosition: 'top', navigateTo: null },
+  { key: 'tutorial.step3', arrowPosition: 'bottom', navigateTo: '/(tabs)/guidelines' },
+  { key: 'tutorial.step4', arrowPosition: 'bottom', navigateTo: '/(tabs)/notes' },
+  { key: 'tutorial.step5', arrowPosition: 'bottom', navigateTo: '/(tabs)/profile' },
+  { key: 'tutorial.step6', arrowPosition: 'bottom', navigateTo: '/(tabs)/profile' },
 ];
 
 // ---------------------------------------------------------------------------
@@ -135,6 +110,7 @@ function Arrow({ direction }: ArrowProps) {
 
 export function TutorialOverlay() {
   const router = useRouter();
+  const lang = useSettingsStore((s) => s.lang);
   const currentStep = useTutorialStore((s) => s.currentStep);
   const nextStep = useTutorialStore((s) => s.nextStep);
   const skipTutorial = useTutorialStore((s) => s.skipTutorial);
@@ -143,14 +119,20 @@ export function TutorialOverlay() {
   const stepData = currentStep !== null ? STEPS[currentStep] : null;
   const humanStep = (currentStep ?? 0) + 1;
 
+  const stepTitle = stepData ? t(lang, `${stepData.key}.title`) : '';
+  const stepBody = stepData ? t(lang, `${stepData.key}.body`) : '';
+
   // Announce step change to screen readers
   useEffect(() => {
     if (isVisible && stepData) {
       AccessibilityInfo.announceForAccessibility(
-        `튜토리얼 ${humanStep}단계 / ${TUTORIAL_STEP_COUNT}단계: ${stepData.title}`,
+        t(lang, 'tutorial.a11yAnnounce')
+          .replace('{step}', String(humanStep))
+          .replace('{total}', String(TUTORIAL_STEP_COUNT))
+          .replace('{title}', stepTitle),
       );
     }
-  }, [currentStep, isVisible, stepData, humanStep]);
+  }, [currentStep, isVisible, stepData, humanStep, lang, stepTitle]);
 
   // Navigate to the correct tab when the step changes
   useEffect(() => {
@@ -190,7 +172,7 @@ export function TutorialOverlay() {
       <Pressable
         style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.65)' }}
         onPress={() => { /* intentionally no-op */ }}
-        accessibilityLabel="튜토리얼 오버레이 배경"
+        accessibilityLabel={t(lang, 'tutorial.a11yBackdrop')}
         accessibilityElementsHidden
       >
         {/* Centre the bubble vertically */}
@@ -205,7 +187,10 @@ export function TutorialOverlay() {
           {/* Stop propagation so tapping bubble doesn't close modal */}
           <Pressable
             onPress={(e) => e.stopPropagation()}
-            accessibilityLabel={`튜토리얼 ${humanStep}단계 / ${TUTORIAL_STEP_COUNT}단계: ${stepData.title}`}
+            accessibilityLabel={t(lang, 'tutorial.a11yBubble')
+              .replace('{step}', String(humanStep))
+              .replace('{total}', String(TUTORIAL_STEP_COUNT))
+              .replace('{title}', stepTitle)}
             accessibilityRole="none"
             style={{ width: '100%', maxWidth: 380 }}
           >
@@ -240,7 +225,7 @@ export function TutorialOverlay() {
                   justifyContent: 'center',
                 }}
                 accessibilityRole="button"
-                accessibilityLabel="튜토리얼 건너뛰기"
+                accessibilityLabel={t(lang, 'tutorial.a11ySkip')}
                 hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
               >
                 <X size={16} color="#6B7280" strokeWidth={2.5} />
@@ -291,7 +276,7 @@ export function TutorialOverlay() {
                 }}
                 accessibilityRole="header"
               >
-                {stepData.title}
+                {stepTitle}
               </Text>
 
               {/* Body */}
@@ -303,7 +288,7 @@ export function TutorialOverlay() {
                   marginBottom: 20,
                 }}
               >
-                {stepData.body}
+                {stepBody}
               </Text>
 
               {/* CTA row */}
@@ -320,7 +305,7 @@ export function TutorialOverlay() {
                     alignItems: 'center',
                   }}
                   accessibilityRole="button"
-                  accessibilityLabel="튜토리얼 건너뛰기"
+                  accessibilityLabel={t(lang, 'tutorial.a11ySkip')}
                 >
                   <Text
                     style={{
@@ -329,7 +314,7 @@ export function TutorialOverlay() {
                       color: '#6B7280',
                     }}
                   >
-                    건너뛰기
+                    {t(lang, 'tutorial.skip')}
                   </Text>
                 </Pressable>
 
@@ -351,8 +336,11 @@ export function TutorialOverlay() {
                   accessibilityRole="button"
                   accessibilityLabel={
                     humanStep < TUTORIAL_STEP_COUNT
-                      ? `다음 — ${humanStep + 1}단계로`
-                      : '튜토리얼 완료'
+                      ? t(lang, 'tutorial.a11yNext').replace(
+                          '{step}',
+                          String(humanStep + 1),
+                        )
+                      : t(lang, 'tutorial.a11yDone')
                   }
                 >
                   <Text
@@ -363,8 +351,10 @@ export function TutorialOverlay() {
                     }}
                   >
                     {humanStep < TUTORIAL_STEP_COUNT
-                      ? `다음 (${humanStep}/${TUTORIAL_STEP_COUNT})`
-                      : '완료'}
+                      ? t(lang, 'tutorial.next')
+                          .replace('{step}', String(humanStep))
+                          .replace('{total}', String(TUTORIAL_STEP_COUNT))
+                      : t(lang, 'tutorial.done')}
                   </Text>
                 </Pressable>
               </View>

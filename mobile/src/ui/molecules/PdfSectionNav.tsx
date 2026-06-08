@@ -16,6 +16,10 @@ import { BookOpen, ChevronDown, ChevronRight } from 'lucide-react-native';
 import { createElement, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, Text, View } from 'react-native';
 
+import { t } from '@/i18n/strings';
+import type { Lang } from '@/stores/settings';
+import { useSettingsStore } from '@/stores/settings';
+
 import type { SectionAnchor } from './PdfViewer';
 
 export interface PdfSectionNavProps {
@@ -25,6 +29,11 @@ export interface PdfSectionNavProps {
   currentPage: number;
   /** Called when user taps a section — viewer should jump to this page */
   onJump: (page: number) => void;
+}
+
+/** Internal — public props plus the resolved language for chrome strings. */
+interface SectionNavInnerProps extends PdfSectionNavProps {
+  lang: Lang;
 }
 
 /**
@@ -65,7 +74,7 @@ function isVerified(s: SectionAnchor): boolean {
 
 // ─── Web 사이드바 ────────────────────────────────────────────────────
 
-function WebSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps) {
+function WebSectionNav({ sections, currentPage, onJump, lang }: SectionNavInnerProps) {
   const [open, setOpen] = useState(false);
   const currentIdx = useCurrentSectionIdx(sections, currentPage);
   const toggleBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -123,11 +132,11 @@ function WebSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps) {
         flexShrink: 0,
         borderRadius: '8px 0 0 8px',
       },
-      'aria-label': open ? '목차 접기' : '목차 펼치기',
+      'aria-label': open ? t(lang, 'pdfnav.a11yCollapse') : t(lang, 'pdfnav.a11yExpand'),
       'aria-expanded': String(open),
       'aria-controls': 'pdf-toc-sidebar',
-      title: open ? '목차 접기 (Esc)' : '목차 펼치기',
-    }, open ? '‹ 목차' : '목차 ›'),
+      title: open ? t(lang, 'pdfnav.titleCollapse') : t(lang, 'pdfnav.titleExpand'),
+    }, open ? t(lang, 'pdfnav.tocCollapse') : t(lang, 'pdfnav.tocExpand')),
 
     // Backdrop
     open
@@ -149,7 +158,7 @@ function WebSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps) {
       {
         id: 'pdf-toc-sidebar',
         role: 'navigation',
-        'aria-label': 'PDF 목차',
+        'aria-label': t(lang, 'pdfnav.a11ySidebar'),
         style: {
           position: 'absolute',
           top: 0,
@@ -195,7 +204,7 @@ function WebSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps) {
             textTransform: 'uppercase',
             letterSpacing: 1,
           },
-        }, `목차 · ${sections.length}섹션`),
+        }, t(lang, 'pdfnav.headerCount').replace('{count}', String(sections.length))),
         createElement('button', {
           onClick: close,
           style: {
@@ -207,8 +216,8 @@ function WebSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps) {
             color: '#6B7280',
             fontSize: 14,
           },
-          'aria-label': '목차 닫기',
-          title: '닫기 (Esc)',
+          'aria-label': t(lang, 'pdfnav.a11yClose'),
+          title: t(lang, 'pdfnav.titleClose'),
         }, '✕'),
       ),
       // Section list
@@ -239,7 +248,9 @@ function WebSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps) {
               transition: 'background 0.15s',
             },
             'aria-current': isActive ? 'true' : undefined,
-            'aria-label': `${s.heading} (${s.page}페이지)로 이동`,
+            'aria-label': t(lang, 'pdfnav.a11yJump')
+              .replace('{heading}', s.heading)
+              .replace('{page}', String(s.page)),
           },
           createElement('span', {
             style: {
@@ -281,9 +292,9 @@ function WebSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps) {
                       whiteSpace: 'nowrap',
                       verticalAlign: 'middle',
                     },
-                    title: '추정 위치 — 휴리스틱 매칭 신뢰도 낮음',
+                    title: t(lang, 'pdfnav.titleEstimated'),
                   },
-                  '추정',
+                  t(lang, 'pdfnav.badgeEstimated'),
                 )
               : null,
             // Round 51b — 큐레이터 수동 검수 anchor 에 "검수됨" 배지
@@ -303,9 +314,9 @@ function WebSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps) {
                       whiteSpace: 'nowrap',
                       verticalAlign: 'middle',
                     },
-                    title: '검수됨 — 큐레이터가 수동으로 확인한 위치',
+                    title: t(lang, 'pdfnav.titleVerified'),
                   },
-                  '검수됨',
+                  t(lang, 'pdfnav.badgeVerified'),
                 )
               : null,
           ),
@@ -318,7 +329,7 @@ function WebSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps) {
 
 // ─── Native 하단 compact 리스트 ─────────────────────────────────────
 
-function NativeSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps) {
+function NativeSectionNav({ sections, currentPage, onJump, lang }: SectionNavInnerProps) {
   const [expanded, setExpanded] = useState(false);
   const currentIdx = useCurrentSectionIdx(sections, currentPage);
 
@@ -340,17 +351,17 @@ function NativeSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps)
         className="flex-row items-center px-4 py-3 active:bg-bg-secondary"
         accessibilityRole="button"
         accessibilityState={{ expanded }}
-        accessibilityLabel="섹션 목차 펼치기/접기"
+        accessibilityLabel={t(lang, 'pdfnav.a11yToggle')}
       >
         <BookOpen size={13} color="#0F7575" strokeWidth={2.4} />
         <Text
           className="flex-1 text-accent-700 text-xs font-extrabold ml-2"
           numberOfLines={1}
         >
-          {currentSection ? `§ ${currentSection.heading}` : '목차'}
+          {currentSection ? `§ ${currentSection.heading}` : t(lang, 'pdfnav.toc')}
         </Text>
         <Text className="text-fg-tertiary text-2xs mr-2 tabular-nums">
-          {sections.length}개 섹션
+          {t(lang, 'pdfnav.sectionCount').replace('{count}', String(sections.length))}
         </Text>
         {expanded ? (
           <ChevronDown size={13} color="#8B95A1" strokeWidth={2.4} />
@@ -378,13 +389,14 @@ function NativeSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps)
                   isActive ? 'bg-accent-50' : ''
                 } ${i < sections.length - 1 ? 'border-b border-bg-tertiary' : ''}`}
                 accessibilityRole="button"
-                accessibilityLabel={
-                  lowConfidence
-                    ? `${s.heading} ${s.page}페이지로 이동 (추정)`
-                    : verified
-                      ? `${s.heading} ${s.page}페이지로 이동 (검수됨)`
-                      : `${s.heading} ${s.page}페이지로 이동`
-                }
+                accessibilityLabel={(lowConfidence
+                  ? t(lang, 'pdfnav.a11yJumpEstimated')
+                  : verified
+                    ? t(lang, 'pdfnav.a11yJumpVerified')
+                    : t(lang, 'pdfnav.a11yJumpNative')
+                )
+                  .replace('{heading}', s.heading)
+                  .replace('{page}', String(s.page))}
               >
                 <Text className="text-fg-tertiary text-2xs font-extrabold w-8 tabular-nums mt-0.5">
                   {s.page}p
@@ -401,7 +413,7 @@ function NativeSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps)
                 {lowConfidence ? (
                   <View className="ml-2 px-1.5 py-0.5 bg-bg-secondary border border-bg-tertiary rounded">
                     <Text className="text-fg-tertiary text-[9px] font-extrabold">
-                      추정
+                      {t(lang, 'pdfnav.badgeEstimated')}
                     </Text>
                   </View>
                 ) : null}
@@ -409,7 +421,7 @@ function NativeSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps)
                 {verified ? (
                   <View className="ml-2 px-1.5 py-0.5 bg-accent-50 border border-accent-200 rounded">
                     <Text className="text-accent-700 text-[9px] font-extrabold">
-                      검수됨
+                      {t(lang, 'pdfnav.badgeVerified')}
                     </Text>
                   </View>
                 ) : null}
@@ -445,6 +457,9 @@ function NativeSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps)
  * ```
  */
 export function PdfSectionNav({ sections, currentPage, onJump }: PdfSectionNavProps) {
+  // Subscribe to language internally; call sites stay unchanged (no lang prop).
+  const lang = useSettingsStore((s) => s.lang);
+
   if (sections.length === 0) return null;
 
   if (Platform.OS === 'web') {
@@ -453,6 +468,7 @@ export function PdfSectionNav({ sections, currentPage, onJump }: PdfSectionNavPr
         sections={sections}
         currentPage={currentPage}
         onJump={onJump}
+        lang={lang}
       />
     );
   }
@@ -462,6 +478,7 @@ export function PdfSectionNav({ sections, currentPage, onJump }: PdfSectionNavPr
       sections={sections}
       currentPage={currentPage}
       onJump={onJump}
+      lang={lang}
     />
   );
 }
