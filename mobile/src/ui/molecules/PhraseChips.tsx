@@ -12,6 +12,9 @@
 import * as Haptics from 'expo-haptics';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
+import { t } from '@/i18n/strings';
+import { useSettingsStore } from '@/stores/settings';
+
 // ---------------------------------------------------------------------------
 // Safe phrase library
 // F250 guard: every phrase is noun/adjective. No 권고/시행/처방/투여/진단.
@@ -57,6 +60,8 @@ export function PhraseChips({
   onPhraseSelect,
   phrases = SAFE_PHRASES,
 }: PhraseChipsProps) {
+  const lang = useSettingsStore((s) => s.lang);
+
   async function handleChipPress(phrase: string) {
     try { await Haptics.selectionAsync(); } catch {}
     onPhraseSelect(phrase);
@@ -65,20 +70,20 @@ export function PhraseChips({
   return (
     <View>
       <Text className="text-xs text-fg-tertiary dark:text-fg-d-tertiary px-4 mb-1.5 font-medium">
-        빠른 입력
+        {t(lang, 'phrasechips.header')}
       </Text>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerClassName="px-4 gap-x-2"
-        accessibilityLabel="빠른 입력 문구 목록"
+        accessibilityLabel={t(lang, 'phrasechips.a11yList')}
       >
         {phrases.map((phrase) => (
           <Pressable
             key={phrase}
             onPress={() => handleChipPress(phrase)}
             accessibilityRole="button"
-            accessibilityLabel={`"${phrase}" 입력`}
+            accessibilityLabel={t(lang, 'phrasechips.a11yInsert').replace('{phrase}', phrase)}
             className="bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 px-3 py-1.5 rounded-full active:bg-emerald-100 dark:active:bg-emerald-900/40"
           >
             <Text className="text-emerald-700 dark:text-emerald-300 text-sm font-medium">

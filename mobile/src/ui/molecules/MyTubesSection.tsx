@@ -18,6 +18,7 @@ import { Route, Sparkles } from 'lucide-react-native';
 import { useEffect, useMemo, useRef } from 'react';
 import { Animated, Easing, Pressable, Text, View } from 'react-native';
 
+import { t } from '@/i18n/strings';
 import {
   deriveThickness,
   detectSuggestion,
@@ -27,6 +28,8 @@ import {
   type TubeTier,
 } from '@/lib/myTubes';
 import { useMyTubesStore } from '@/stores/myTubes';
+import type { Lang } from '@/stores/settings';
+import { useSettingsStore } from '@/stores/settings';
 import { ICON_COLORS } from '@/theme/iconColors';
 import { tokens } from '@/theme/tokens';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
@@ -56,10 +59,12 @@ function TubeRow({
   row,
   index,
   onOpen,
+  lang,
 }: {
   row: Row;
   index: number;
   onOpen: (tube: Tube) => void;
+  lang: Lang;
 }) {
   const enter = useRef(new Animated.Value(0)).current;
   const scale = useRef(new Animated.Value(1)).current;
@@ -86,7 +91,7 @@ function TubeRow({
     >
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${row.tube.name} 열기`}
+        accessibilityLabel={t(lang, 'mytubes.a11yOpen').replace('{name}', row.tube.name)}
         onPressIn={() =>
           Animated.spring(scale, { toValue: 0.97, useNativeDriver: true, speed: 60, bounciness: 0 }).start()
         }
@@ -109,6 +114,7 @@ function TubeRow({
 
 export function MyTubesSection() {
   const router = useRouter();
+  const lang = useSettingsStore((s) => s.lang);
   const tubes = useMyTubesStore((st) => st.tubes);
   const recentSequences = useMyTubesStore((st) => st.recentSequences);
   const createTube = useMyTubesStore((st) => st.createTube);
@@ -185,17 +191,19 @@ export function MyTubesSection() {
   return (
     <Animated.View style={containerStyle} testID={isEmpty ? 'mytubes-empty' : 'mytubes-section'}>
       <View className="px-5 pt-3">
-        <Eyebrow color={tokens.accent[600]}>{isEmpty ? '자주 가는 길' : '자주 가는 길 · 내가 빚은 길'}</Eyebrow>
+        <Eyebrow color={tokens.accent[600]}>
+          {isEmpty ? t(lang, 'mytubes.titleEmpty') : t(lang, 'mytubes.title')}
+        </Eyebrow>
 
         {__DEV__ ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="데모 길 채우기"
+            accessibilityLabel={t(lang, 'mytubes.a11yDemoSeed')}
             testID="mytubes-demo-seed"
             onPress={seedDemo}
             className="mb-2 self-start rounded-full border border-dashed border-brand-300 px-3 py-1.5 active:opacity-70"
           >
-            <Text className="text-brand-600 text-2xs font-bold">🧪 데모 길 채우기</Text>
+            <Text className="text-brand-600 text-2xs font-bold">{t(lang, 'mytubes.demoSeed')}</Text>
           </Pressable>
         ) : null}
 
@@ -205,7 +213,7 @@ export function MyTubesSection() {
               <Route size={18} color={ICON_COLORS.accent} strokeWidth={2} />
             </View>
             <Text className="flex-1 text-fg-secondary text-xs leading-5 dark:text-fg-d-secondary">
-              자주 지나는 화면이 모이면 여기 ‘길’로 남아요 — 쓸수록 굵어집니다.
+              {t(lang, 'mytubes.empty')}
             </Text>
           </View>
         ) : (
@@ -218,9 +226,11 @@ export function MyTubesSection() {
                 <View className="flex-row items-center gap-2">
                   <Sparkles size={14} color={ICON_COLORS.brand} strokeWidth={2.4} />
                   <Text className="text-brand-700 text-2xs font-extrabold tabular-nums">
-                    {suggestion.count}회
+                    {t(lang, 'mytubes.suggestionCount').replace('{count}', String(suggestion.count))}
                   </Text>
-                  <Text className="text-brand-700 text-xs font-bold">최근 이 동선을 지났어요</Text>
+                  <Text className="text-brand-700 text-xs font-bold">
+                    {t(lang, 'mytubes.suggestionHeader')}
+                  </Text>
                 </View>
                 <View className="mt-2 flex-row flex-wrap items-center">
                   {suggestion.steps.map((step, i) => (
@@ -236,18 +246,18 @@ export function MyTubesSection() {
                 </View>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="이 동선을 길로 저장"
+                  accessibilityLabel={t(lang, 'mytubes.a11ySave')}
                   onPress={makeTube}
                   className="mt-3 self-start rounded-full bg-brand-600 px-4 py-2 active:opacity-90"
                 >
-                  <Text className="text-white text-xs font-bold">길로 저장</Text>
+                  <Text className="text-white text-xs font-bold">{t(lang, 'mytubes.saveCta')}</Text>
                 </Pressable>
               </View>
             ) : null}
 
             <View className="gap-2.5">
               {rows.map((row, i) => (
-                <TubeRow key={row.tube.id} row={row} index={i} onOpen={openTube} />
+                <TubeRow key={row.tube.id} row={row} index={i} onOpen={openTube} lang={lang} />
               ))}
             </View>
           </>

@@ -26,7 +26,10 @@ import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Check, ChevronDown, ChevronUp, X } from 'lucide-react-native';
 
+import { t } from '@/i18n/strings';
 import type { BodyRecommendation } from '@/lib/guidelineBody';
+import type { Lang } from '@/stores/settings';
+import { useSettingsStore } from '@/stores/settings';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -38,6 +41,7 @@ interface BucketMeta {
   labelKo: string;
   labelEn: string;
   tooltipKo: string;
+  tooltipEn: string;
   bg: string;         // NativeWind className for card background
   border: string;     // NativeWind className for card border
   textColor: string;  // NativeWind className for label text
@@ -46,12 +50,15 @@ interface BucketMeta {
   icon: 'check' | 'x' | 'minus';
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+// Class labels (Class I/IIa/IIb/III) are language-neutral clinical
+// scaffolding kept here with both ko/en. tooltipKo/tooltipEn are noun-form
+// descriptions (F250: no action verbs in either language).
 const BUCKET_META: Record<ClassBucket, BucketMeta> = {
   I: {
     labelKo: 'Class I · 강 권고',
     labelEn: 'Class I · Strongly recommended',
-    tooltipKo: '이득이 위해보다 명백히 크다. 수행해야 한다.',
+    tooltipKo: '이득이 위해보다 명백히 큰 등급.',
+    tooltipEn: 'Benefit clearly outweighs risk.',
     bg: 'bg-green-50',
     border: 'border-green-200',
     textColor: 'text-green-700',
@@ -62,7 +69,8 @@ const BUCKET_META: Record<ClassBucket, BucketMeta> = {
   IIa: {
     labelKo: 'Class IIa · 권고',
     labelEn: 'Class IIa · Recommended',
-    tooltipKo: '이득이 위해보다 크다고 판단. 수행하는 것이 합리적.',
+    tooltipKo: '이득이 위해보다 크다고 판단되는 등급.',
+    tooltipEn: 'Benefit judged greater than risk.',
     bg: 'bg-lime-50',
     border: 'border-lime-200',
     textColor: 'text-lime-700',
@@ -73,7 +81,8 @@ const BUCKET_META: Record<ClassBucket, BucketMeta> = {
   IIb: {
     labelKo: 'Class IIb · 선택적',
     labelEn: 'Class IIb · May be considered',
-    tooltipKo: '이득이 위해보다 크거나 같을 수 있음. 상황에 따라 고려.',
+    tooltipKo: '이득이 위해보다 크거나 같을 수 있는 등급.',
+    tooltipEn: 'Benefit may be greater than or equal to risk.',
     bg: 'bg-amber-50',
     border: 'border-amber-200',
     textColor: 'text-amber-700',
@@ -84,7 +93,8 @@ const BUCKET_META: Record<ClassBucket, BucketMeta> = {
   III: {
     labelKo: 'Class III · 반대',
     labelEn: 'Class III · Not recommended',
-    tooltipKo: '이득 없음 또는 위해 발생. 수행하지 않아야 한다.',
+    tooltipKo: '이득 없음 또는 위해 발생 등급.',
+    tooltipEn: 'No benefit or potential harm.',
     bg: 'bg-rose-50',
     border: 'border-rose-200',
     textColor: 'text-rose-700',
@@ -124,12 +134,16 @@ function toBucket(cls: BodyRecommendation['class']): ClassBucket | null {
 function ClassCard({
   bucket,
   items,
+  lang,
 }: {
   bucket: ClassBucket;
   items: BodyRecommendation[];
+  lang: Lang;
 }) {
   const [expanded, setExpanded] = useState(false);
   const meta = BUCKET_META[bucket];
+  const label = lang === 'en' ? meta.labelEn : meta.labelKo;
+  const tooltip = lang === 'en' ? meta.tooltipEn : meta.tooltipKo;
   const preview = items.slice(0, 2);
   const rest = items.slice(2);
 
@@ -158,7 +172,7 @@ function ClassCard({
           )}
         </View>
         <Text className={`${meta.textColor} text-2xs font-extrabold flex-1`} numberOfLines={1}>
-          {meta.labelKo}
+          {label}
         </Text>
         <View
           className={`px-1.5 py-0.5 rounded-full`}
@@ -174,7 +188,7 @@ function ClassCard({
 
       {/* Tooltip */}
       <Text className={`${meta.textColor} text-2xs opacity-70 mb-2 leading-4`}>
-        {meta.tooltipKo}
+        {tooltip}
       </Text>
 
       {/* Preview items */}
@@ -206,7 +220,11 @@ function ClassCard({
           onPress={() => setExpanded((v) => !v)}
           className="flex-row items-center mt-1.5 self-start active:opacity-60"
           accessibilityRole="button"
-          accessibilityLabel={expanded ? '접기' : `${rest.length}개 더 보기`}
+          accessibilityLabel={
+            expanded
+              ? t(lang, 'recsummary.a11yCollapse')
+              : t(lang, 'recsummary.a11yExpandMore').replace('{count}', String(rest.length))
+          }
           accessibilityState={{ expanded }}
         >
           {expanded ? (
@@ -215,7 +233,9 @@ function ClassCard({
             <ChevronDown size={11} color={meta.iconColor} strokeWidth={2.4} />
           )}
           <Text className={`${meta.textColor} text-2xs font-bold ml-0.5`}>
-            {expanded ? '접기' : `+${rest.length}개 더 보기`}
+            {expanded
+              ? t(lang, 'recsummary.collapse')
+              : t(lang, 'recsummary.expandMore').replace('{count}', String(rest.length))}
           </Text>
         </Pressable>
       ) : null}
@@ -241,6 +261,8 @@ interface Props {
  * <RecommendationsSummary recommendations={body.recommendations ?? []} />
  */
 export function RecommendationsSummary({ recommendations }: Props) {
+  const lang = useSettingsStore((s) => s.lang);
+
   if (!recommendations || recommendations.length === 0) return null;
 
   // Group by bucket — preserve order I → IIa → IIb → III
@@ -260,26 +282,29 @@ export function RecommendationsSummary({ recommendations }: Props) {
     <View
       className="mb-4"
       accessibilityRole="summary"
-      accessibilityLabel="권고 등급 요약"
+      accessibilityLabel={t(lang, 'recsummary.a11ySummary')}
     >
       {/* Section label */}
       <View className="flex-row items-center mb-2">
         <View className="w-1 h-3 rounded-full bg-rec-classI mr-1.5" />
         <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase">
-          권고 등급 요약
+          {t(lang, 'recsummary.title')}
         </Text>
         <Text className="text-fg-tertiary text-2xs ml-1.5 tabular-nums">
-          · {recommendations.filter((r) => toBucket(r.class) !== null).length}개
+          {t(lang, 'recsummary.count').replace(
+            '{count}',
+            String(recommendations.filter((r) => toBucket(r.class) !== null).length),
+          )}
         </Text>
       </View>
 
       {activeBuckets.map((b) => (
-        <ClassCard key={b} bucket={b} items={grouped[b]!} />
+        <ClassCard key={b} bucket={b} items={grouped[b]!} lang={lang} />
       ))}
 
       {/* Disclaimer */}
       <Text className="text-fg-tertiary text-2xs mt-1 leading-4">
-        본문 텍스트에서 자동 추출. 임상 판단은 의료진의 책임입니다.
+        {t(lang, 'recsummary.disclaimer')}
       </Text>
     </View>
   );

@@ -1588,6 +1588,52 @@ const STRINGS: Dict = {
   'symptomsheet.region.eu': { ko: '유럽', en: 'Europe' },
   'symptomsheet.region.jp': { ko: '일본', en: 'Japan' },
   'symptomsheet.region.global': { ko: '국제', en: 'International' },
+
+  // ---------------------------------------------------------------
+  // MyTubesSection — "자주 가는 길 / 내가 빚은 길" 홈 섹션 (UI chrome only).
+  // Tube names + step labels are DATA from the myTubes store and are
+  // NOT translated here. Only the section scaffolding is localized.
+  // ---------------------------------------------------------------
+  'mytubes.titleEmpty': { ko: '자주 가는 길', en: 'Frequent paths' },
+  'mytubes.title': { ko: '자주 가는 길 · 내가 빚은 길', en: 'Frequent paths · your own paths' },
+  'mytubes.demoSeed': { ko: '🧪 데모 길 채우기', en: '🧪 Seed demo paths' },
+  'mytubes.a11yDemoSeed': { ko: '데모 길 채우기', en: 'Seed demo paths' },
+  'mytubes.empty': {
+    ko: '자주 지나는 화면이 모이면 여기 ‘길’로 남아요 — 쓸수록 굵어집니다.',
+    en: 'Screens you pass often gather here as a “path” — the more you use it, the thicker it grows.',
+  },
+  'mytubes.suggestionHeader': { ko: '최근 이 동선을 지났어요', en: 'You took this route recently' },
+  'mytubes.suggestionCount': { ko: '{count}회', en: '{count}×' },
+  'mytubes.saveCta': { ko: '길로 저장', en: 'Save as path' },
+  'mytubes.a11ySave': { ko: '이 동선을 길로 저장', en: 'Save this route as a path' },
+  'mytubes.a11yOpen': { ko: '{name} 열기', en: 'Open {name}' },
+
+  // ---------------------------------------------------------------
+  // RecommendationsSummary — 권고 등급 요약 박스 (UI chrome only).
+  // Recommendation text (rec.text) is DATA from props and is NOT
+  // translated. Class labels (Class I/IIa/IIb/III) are clinical
+  // scaffolding kept in BUCKET_META { labelKo/labelEn, tooltipKo/En }.
+  // ---------------------------------------------------------------
+  'recsummary.title': { ko: '권고 등급 요약', en: 'Recommendation classes' },
+  'recsummary.a11ySummary': { ko: '권고 등급 요약', en: 'Recommendation class summary' },
+  'recsummary.count': { ko: '· {count}개', en: '· {count}' },
+  'recsummary.collapse': { ko: '접기', en: 'Collapse' },
+  'recsummary.expandMore': { ko: '+{count}개 더 보기', en: '+{count} more' },
+  'recsummary.a11yCollapse': { ko: '접기', en: 'Collapse' },
+  'recsummary.a11yExpandMore': { ko: '{count}개 더 보기', en: '{count} more' },
+  'recsummary.disclaimer': {
+    ko: '본문 텍스트에서 자동 추출. 임상 판단은 의료진의 책임입니다.',
+    en: 'Auto-extracted from the body text. Clinical judgment rests with the clinician.',
+  },
+
+  // ---------------------------------------------------------------
+  // PhraseChips — 메모 빠른 입력 문구 칩 (UI chrome only).
+  // The SAFE_PHRASES chips themselves are clinical shorthand DATA the
+  // user inserts into notes and are NOT translated here.
+  // ---------------------------------------------------------------
+  'phrasechips.header': { ko: '빠른 입력', en: 'Quick insert' },
+  'phrasechips.a11yList': { ko: '빠른 입력 문구 목록', en: 'Quick insert phrase list' },
+  'phrasechips.a11yInsert': { ko: '"{phrase}" 입력', en: 'Insert “{phrase}”' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {
