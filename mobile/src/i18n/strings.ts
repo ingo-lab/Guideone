@@ -1976,6 +1976,84 @@ const STRINGS: Dict = {
     ko: '환자 {alias}, {diagnosis}, 상태: {status}',
     en: 'Patient {alias}, {diagnosis}, status: {status}',
   },
+
+  // ---------------------------------------------------------------
+  // BookmarkMemoEditor (F050) — 북마크 메모 편집 모달.
+  //   The user's memo TEXT (draft / entry.memo) = user DATA — NOT translated.
+  //   entry.titleSnapshot (bookmarked item title) = DATA — NOT translated.
+  //   Only editor chrome (title, placeholder, save/cancel, a11y) localized.
+  //   F250: "메모 / 저장 / 취소" are storage ops, not clinical actions.
+  // ---------------------------------------------------------------
+  'bookmarkmemo.title': { ko: '메모', en: 'Memo' },
+  'bookmarkmemo.placeholder': { ko: '메모를 입력하세요…', en: 'Enter a memo…' },
+  'bookmarkmemo.save': { ko: '저장', en: 'Save' },
+  'bookmarkmemo.cancel': { ko: '취소', en: 'Cancel' },
+  'bookmarkmemo.a11yBackdrop': { ko: '메모 편집 닫기', en: 'Close memo editor' },
+  'bookmarkmemo.a11yInput': { ko: '즐겨찾기 메모 입력', en: 'Bookmark memo input' },
+  'bookmarkmemo.a11yInputHint': { ko: '최대 {max}자', en: 'Up to {max} characters' },
+  'bookmarkmemo.a11yCancel': { ko: '메모 편집 취소', en: 'Cancel memo editing' },
+  'bookmarkmemo.a11ySave': { ko: '메모 저장', en: 'Save memo' },
+
+  // ---------------------------------------------------------------
+  // BookmarkGridCard (F340) — 북마크 그리드 카드(외래 5분 quick-card).
+  //   Bookmarked item title / category / memo TEXT = DATA — NOT translated.
+  //   Type-badge labels + memo-dot a11y + open a11y localized here.
+  //   F250: badge labels are noun-form classifiers, no action verbs.
+  // ---------------------------------------------------------------
+  'bookmarkcard.badge.card': { ko: '카드', en: 'Card' },
+  'bookmarkcard.badge.score': { ko: '점수', en: 'Score' },
+  'bookmarkcard.badge.calc': { ko: '계산기', en: 'Calculator' },
+  'bookmarkcard.badge.insurance': { ko: '보험', en: 'Insurance' },
+  'bookmarkcard.badge.guideline': { ko: '가이드라인', en: 'Guideline' },
+  'bookmarkcard.badge.note': { ko: '노트', en: 'Note' },
+  'bookmarkcard.badge.checklist': { ko: '체크', en: 'Checklist' },
+  'bookmarkcard.a11yOpen': { ko: '즐겨찾기 열기: {title}', en: 'Open bookmark: {title}' },
+  'bookmarkcard.a11yHintEdit': { ko: '길게 누르면 메모 편집', en: 'Long-press to edit memo' },
+  'bookmarkcard.a11yHintAdd': { ko: '길게 누르면 메모 추가', en: 'Long-press to add a memo' },
+  'bookmarkcard.a11yHasMemo': { ko: '메모 있음', en: 'Has memo' },
+
+  // ---------------------------------------------------------------
+  // NextStepRail — "다음 한 걸음" Wayfinder rail.
+  //   NextStep.label / hint (from nextStepMatrix) = navigation DATA —
+  //   NOT translated here. Only the rail chrome localized: the
+  //   "지금 ·" context prefix, the 5 context labels, "다음 한 걸음"
+  //   eyebrow, and the context a11y. F250: all noun-form.
+  // ---------------------------------------------------------------
+  'nextstep.eyebrow': { ko: '다음 한 걸음', en: 'Next step' },
+  'nextstep.nowPrefix': { ko: '📍 지금 · {context}', en: '📍 Now · {context}' },
+  'nextstep.a11yContext': { ko: '지금 맥락 {context}', en: 'Current context: {context}' },
+  'nextstep.context.oncall': { ko: '당직', en: 'On-call' },
+  'nextstep.context.rounds': { ko: '회진', en: 'Rounds' },
+  'nextstep.context.opd': { ko: '외래', en: 'OPD' },
+  'nextstep.context.study': { ko: '공부', en: 'Study' },
+  'nextstep.context.research': { ko: '연구', en: 'Research' },
+
+  // ---------------------------------------------------------------
+  // DailyCurationCard (EN02) — 오늘의 5분 가이드라인 카드.
+  //   Curated guideline title / society / chapter / oneLineRecommendation
+  //   = DATA — NOT translated. Only card chrome localized:
+  //   pill, read-estimate, ack / view-full labels, a11y, mini-disclaimer.
+  //   F250: "오늘 봤어요 / 전체 보기" are read activities, no action verbs.
+  // ---------------------------------------------------------------
+  'dailycuration.pill': { ko: '오늘의 5분', en: 'Today’s 5 min' },
+  'dailycuration.readMin': { ko: '{min}분', en: '{min} min' },
+  'dailycuration.ack': { ko: '✓ 오늘 봤어요', en: '✓ Marked as read' },
+  'dailycuration.acked': { ko: '✓ 오늘 이미 봤어요', en: '✓ Already read today' },
+  'dailycuration.viewFull': { ko: '전체 보기 →', en: 'View full →' },
+  'dailycuration.disclaimer': {
+    ko: '교육·참고용 · 진료 판단은 의료진의 책임입니다',
+    en: 'Educational reference · clinical judgment rests with the clinician',
+  },
+  'dailycuration.a11yCard': {
+    ko: '오늘의 5분 가이드라인: {title}',
+    en: 'Today’s 5-min guideline: {title}',
+  },
+  'dailycuration.a11yAck': { ko: '오늘 봤어요 표시', en: 'Mark as read today' },
+  'dailycuration.a11yAcked': { ko: '오늘 이미 봤어요', en: 'Already read today' },
+  'dailycuration.a11yViewFull': {
+    ko: '{title} 전체 가이드라인 보기',
+    en: 'View full guideline: {title}',
+  },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {

@@ -17,7 +17,9 @@
 import { Linking, Pressable, Text, View } from 'react-native';
 
 import { getTodaysCuration } from '@/features/curation/dailyGuideline';
+import { t } from '@/i18n/strings';
 import { useDailyCurationStore } from '@/stores/dailyCuration';
+import { useSettingsStore } from '@/stores/settings';
 import { useSrCardsStore } from '@/stores/srCards';
 
 // ---------------------------------------------------------------------------
@@ -61,6 +63,7 @@ export function DailyCurationCard({ onAck }: DailyCurationCardProps) {
   const ack = useDailyCurationStore((s) => s.ack);
   const hasAcked = useDailyCurationStore((s) => s.hasAcked);
   const addCard = useSrCardsStore((s) => s.addCard);
+  const lang = useSettingsStore((s) => s.lang);
 
   const selection = getTodaysCuration();
   const alreadyAcked = hasAcked(selection.date);
@@ -91,7 +94,10 @@ export function DailyCurationCard({ onAck }: DailyCurationCardProps) {
     <View
       className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden shadow-sm mb-4"
       accessibilityRole="none"
-      accessibilityLabel={`오늘의 5분 가이드라인: ${selection.guidelineTitle}`}
+      accessibilityLabel={t(lang, 'dailycuration.a11yCard').replace(
+        '{title}',
+        selection.guidelineTitle,
+      )}
     >
       {/* Top row: society + pill + time emoji */}
       <View className="flex-row items-center px-4 pt-4 pb-2">
@@ -99,7 +105,9 @@ export function DailyCurationCard({ onAck }: DailyCurationCardProps) {
           {selection.societyName}
         </Text>
         <View className="bg-accent-50 border border-accent-100 rounded-full px-2.5 py-1 flex-row items-center mx-2">
-          <Text className="text-accent-700 text-2xs font-extrabold">오늘의 5분</Text>
+          <Text className="text-accent-700 text-2xs font-extrabold">
+            {t(lang, 'dailycuration.pill')}
+          </Text>
         </View>
         <Text className="text-base">{emoji}</Text>
       </View>
@@ -134,7 +142,11 @@ export function DailyCurationCard({ onAck }: DailyCurationCardProps) {
       {/* Read estimate */}
       <View className="px-4 pb-2 flex-row items-center">
         <Text className="text-fg-tertiary text-2xs">
-          {'⏱'} {selection.estimatedReadMin}분
+          {'⏱'}{' '}
+          {t(lang, 'dailycuration.readMin').replace(
+            '{min}',
+            String(selection.estimatedReadMin),
+          )}
         </Text>
       </View>
 
@@ -147,7 +159,11 @@ export function DailyCurationCard({ onAck }: DailyCurationCardProps) {
             alreadyAcked ? 'opacity-40' : ''
           }`}
           accessibilityRole="button"
-          accessibilityLabel={alreadyAcked ? '오늘 이미 봤어요' : '오늘 봤어요 표시'}
+          accessibilityLabel={
+            alreadyAcked
+              ? t(lang, 'dailycuration.a11yAcked')
+              : t(lang, 'dailycuration.a11yAck')
+          }
           accessibilityState={{ disabled: alreadyAcked }}
         >
           <Text
@@ -155,7 +171,7 @@ export function DailyCurationCard({ onAck }: DailyCurationCardProps) {
               alreadyAcked ? 'text-fg-tertiary' : 'text-accent-600'
             }`}
           >
-            {alreadyAcked ? '✓ 오늘 봤어요' : '✓ 오늘 봤어요'}
+            {t(lang, 'dailycuration.ack')}
           </Text>
         </Pressable>
 
@@ -165,10 +181,13 @@ export function DailyCurationCard({ onAck }: DailyCurationCardProps) {
           onPress={handleViewFull}
           className="flex-1 py-3 items-center justify-center active:bg-bg-secondary"
           accessibilityRole="link"
-          accessibilityLabel={`${selection.guidelineTitle} 전체 가이드라인 보기`}
+          accessibilityLabel={t(lang, 'dailycuration.a11yViewFull').replace(
+            '{title}',
+            selection.guidelineTitle,
+          )}
         >
           <Text className="text-fg-primary text-sm font-bold">
-            전체 보기 {'→'}
+            {t(lang, 'dailycuration.viewFull')}
           </Text>
         </Pressable>
       </View>
@@ -176,7 +195,7 @@ export function DailyCurationCard({ onAck }: DailyCurationCardProps) {
       {/* F120 mini inline disclaimer */}
       <View className="bg-bg-secondary px-4 py-1.5">
         <Text className="text-fg-tertiary text-2xs text-center leading-4">
-          교육·참고용 · 진료 판단은 의료진의 책임입니다
+          {t(lang, 'dailycuration.disclaimer')}
         </Text>
       </View>
     </View>

@@ -10,15 +10,17 @@ import type { Segment } from '@/stores/auth';
 import { resolveContext, type ContextMode } from '@/lib/clinicalContext';
 import { nextStepsFor } from '@/lib/nextSteps';
 import type { NextStep } from '@/data/nextStepMatrix';
+import { t } from '@/i18n/strings';
+import { useSettingsStore } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
-/** 맥락 → You-are-here 라벨 (명사형, F250 safe). */
-const CONTEXT_LABELS: Record<ContextMode, string> = {
-  oncall: '당직',
-  rounds: '회진',
-  opd: '외래',
-  study: '공부',
-  research: '연구',
+/** 맥락 → You-are-here STRINGS key (명사형, F250 safe). Localized at render via t(). */
+const CONTEXT_KEY: Record<ContextMode, string> = {
+  oncall: 'nextstep.context.oncall',
+  rounds: 'nextstep.context.rounds',
+  opd: 'nextstep.context.opd',
+  study: 'nextstep.context.study',
+  research: 'nextstep.context.research',
 };
 
 export interface NextStepRailProps {
@@ -30,6 +32,7 @@ export interface NextStepRailProps {
 
 export function NextStepRail({ segment, now, manual, testID }: NextStepRailProps) {
   const router = useRouter();
+  const lang = useSettingsStore((s) => s.lang);
   const { mode, steps } = useMemo<{ mode: ContextMode | null; steps: NextStep[] }>(() => {
     if (!segment) return { mode: null, steps: [] };
     const ctx = resolveContext({ segment, now, manual });
@@ -38,15 +41,17 @@ export function NextStepRail({ segment, now, manual, testID }: NextStepRailProps
 
   if (!segment || !mode || steps.length === 0) return null;
 
+  const contextLabel = t(lang, CONTEXT_KEY[mode]);
+
   return (
     <View testID={testID}>
       <Text
         className="text-fg-secondary dark:text-fg-d-secondary text-xs font-bold mb-1.5"
-        accessibilityLabel={`지금 맥락 ${CONTEXT_LABELS[mode]}`}
+        accessibilityLabel={t(lang, 'nextstep.a11yContext').replace('{context}', contextLabel)}
       >
-        📍 지금 · {CONTEXT_LABELS[mode]}
+        {t(lang, 'nextstep.nowPrefix').replace('{context}', contextLabel)}
       </Text>
-      <Eyebrow>다음 한 걸음</Eyebrow>
+      <Eyebrow>{t(lang, 'nextstep.eyebrow')}</Eyebrow>
       <View className="gap-2">
         {steps.map((s) => (
           <Pressable
