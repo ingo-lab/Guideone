@@ -23,20 +23,24 @@
 
 import { Pressable, Text, View } from 'react-native';
 
+import { t } from '@/i18n/strings';
 import type { BookmarkTargetType, BookmarkV2Entry } from '@/stores/bookmarks';
+import { useSettingsStore } from '@/stores/settings';
 
 // ---------------------------------------------------------------------------
 // Type badge meta (mirrors bookmarks.tsx TYPE_META — kept local to avoid coupling)
+// Label is localized at render time via t(lang, `bookmarkcard.badge.${type}`);
+// only the design-token colors live here.
 // ---------------------------------------------------------------------------
 
-const TYPE_BADGE: Record<BookmarkTargetType, { label: string; bg: string; text: string }> = {
-  card:       { label: '카드',      bg: 'bg-brand-50',       text: 'text-brand-700' },
-  score:      { label: '점수',      bg: 'bg-accent-50',      text: 'text-accent-700' },
-  calc:       { label: '계산기',    bg: 'bg-info/10',        text: 'text-info' },
-  insurance:  { label: '보험',      bg: 'bg-ins-covered/10', text: 'text-ins-covered' },
-  guideline:  { label: '가이드라인', bg: 'bg-bg-secondary',  text: 'text-fg-secondary' },
-  note:       { label: '노트',      bg: 'bg-warning/10',     text: 'text-warning' },
-  checklist:  { label: '체크',      bg: 'bg-violet-50',      text: 'text-violet-700' },
+const TYPE_BADGE: Record<BookmarkTargetType, { bg: string; text: string }> = {
+  card:       { bg: 'bg-brand-50',       text: 'text-brand-700' },
+  score:      { bg: 'bg-accent-50',      text: 'text-accent-700' },
+  calc:       { bg: 'bg-info/10',        text: 'text-info' },
+  insurance:  { bg: 'bg-ins-covered/10', text: 'text-ins-covered' },
+  guideline:  { bg: 'bg-bg-secondary',   text: 'text-fg-secondary' },
+  note:       { bg: 'bg-warning/10',     text: 'text-warning' },
+  checklist:  { bg: 'bg-violet-50',      text: 'text-violet-700' },
 };
 
 // ---------------------------------------------------------------------------
@@ -54,7 +58,9 @@ export function BookmarkGridCard({
   onPress,
   onLongPress,
 }: BookmarkGridCardProps) {
+  const lang = useSettingsStore((s) => s.lang);
   const badge = TYPE_BADGE[entry.targetType];
+  const badgeLabel = t(lang, `bookmarkcard.badge.${entry.targetType}`);
   const title = entry.titleSnapshot ?? entry.targetId;
   const hasMemo = Boolean(entry.memo);
 
@@ -64,20 +70,24 @@ export function BookmarkGridCard({
       onLongPress={onLongPress}
       delayLongPress={300}
       accessibilityRole="button"
-      accessibilityLabel={`즐겨찾기 열기: ${title}`}
-      accessibilityHint={hasMemo ? '길게 누르면 메모 편집' : '길게 누르면 메모 추가'}
+      accessibilityLabel={t(lang, 'bookmarkcard.a11yOpen').replace('{title}', title)}
+      accessibilityHint={
+        hasMemo
+          ? t(lang, 'bookmarkcard.a11yHintEdit')
+          : t(lang, 'bookmarkcard.a11yHintAdd')
+      }
       className="flex-1 m-1 bg-token-surface-elevated border border-token-border rounded-2xl p-2.5 shadow-sm active:opacity-70"
       style={{ minHeight: 100 }}
     >
       {/* Top row: type badge + memo dot */}
       <View className="flex-row items-center justify-between mb-1.5">
         <View className={`px-1.5 py-0.5 rounded-md ${badge.bg}`}>
-          <Text className={`text-2xs font-extrabold ${badge.text}`}>{badge.label}</Text>
+          <Text className={`text-2xs font-extrabold ${badge.text}`}>{badgeLabel}</Text>
         </View>
         {hasMemo ? (
           <View
             className="w-2 h-2 rounded-full bg-accent-500"
-            accessibilityLabel="메모 있음"
+            accessibilityLabel={t(lang, 'bookmarkcard.a11yHasMemo')}
           />
         ) : null}
       </View>

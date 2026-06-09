@@ -33,6 +33,8 @@ import {
 } from 'react-native';
 
 import { useBookmarksStore } from '@/stores/bookmarks';
+import { t } from '@/i18n/strings';
+import { useSettingsStore } from '@/stores/settings';
 
 const MAX_CHARS = 500;
 
@@ -49,6 +51,7 @@ export function BookmarkMemoEditor({
 }: BookmarkMemoEditorProps) {
   const entry = useBookmarksStore((s) => s.entriesById[bookmarkId]);
   const setMemo = useBookmarksStore((s) => s.setMemo);
+  const lang = useSettingsStore((s) => s.lang);
 
   const [draft, setDraft] = useState('');
 
@@ -89,7 +92,7 @@ export function BookmarkMemoEditor({
           className="absolute inset-0 bg-black/40"
           onPress={handleCancel}
           accessibilityRole="button"
-          accessibilityLabel="메모 편집 닫기"
+          accessibilityLabel={t(lang, 'bookmarkmemo.a11yBackdrop')}
         />
 
         {/* Sheet */}
@@ -102,7 +105,7 @@ export function BookmarkMemoEditor({
             className="text-fg-primary text-base font-extrabold mb-1"
             style={{ letterSpacing: -0.2 }}
           >
-            메모
+            {t(lang, 'bookmarkmemo.title')}
           </Text>
           {entry?.titleSnapshot ? (
             <Text className="text-fg-tertiary text-xs mb-4" numberOfLines={1}>
@@ -121,15 +124,18 @@ export function BookmarkMemoEditor({
             <TextInput
               value={draft}
               onChangeText={setDraft}
-              placeholder="메모를 입력하세요…"
+              placeholder={t(lang, 'bookmarkmemo.placeholder')}
               placeholderTextColor="#8B95A1"
               multiline
               numberOfLines={5}
               textAlignVertical="top"
               maxLength={MAX_CHARS + 1}
               returnKeyType="default"
-              accessibilityLabel="즐겨찾기 메모 입력"
-              accessibilityHint={`최대 ${MAX_CHARS}자`}
+              accessibilityLabel={t(lang, 'bookmarkmemo.a11yInput')}
+              accessibilityHint={t(lang, 'bookmarkmemo.a11yInputHint').replace(
+                '{max}',
+                String(MAX_CHARS),
+              )}
               className="text-fg-primary text-sm leading-5 min-h-[100px]"
             />
           </View>
@@ -148,23 +154,27 @@ export function BookmarkMemoEditor({
             <Pressable
               onPress={handleCancel}
               accessibilityRole="button"
-              accessibilityLabel="메모 편집 취소"
+              accessibilityLabel={t(lang, 'bookmarkmemo.a11yCancel')}
               className="flex-1 py-3.5 rounded-2xl bg-bg-secondary border border-token-border items-center active:opacity-70"
             >
-              <Text className="text-fg-secondary text-sm font-semibold">취소</Text>
+              <Text className="text-fg-secondary text-sm font-semibold">
+                {t(lang, 'bookmarkmemo.cancel')}
+              </Text>
             </Pressable>
 
             <Pressable
               onPress={handleSave}
               disabled={isOverLimit}
               accessibilityRole="button"
-              accessibilityLabel="메모 저장"
+              accessibilityLabel={t(lang, 'bookmarkmemo.a11ySave')}
               accessibilityState={{ disabled: isOverLimit }}
               className={`flex-1 py-3.5 rounded-2xl items-center active:opacity-70 ${
                 isOverLimit ? 'bg-fg-disabled' : 'bg-fg-primary'
               }`}
             >
-              <Text className="text-white text-sm font-semibold">저장</Text>
+              <Text className="text-white text-sm font-semibold">
+                {t(lang, 'bookmarkmemo.save')}
+              </Text>
             </Pressable>
           </View>
         </View>
