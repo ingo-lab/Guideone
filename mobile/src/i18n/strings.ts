@@ -1860,6 +1860,122 @@ const STRINGS: Dict = {
   },
   'siblingsheet.a11yRowSelected': { ko: '선택됨', en: 'selected' },
   'siblingsheet.a11yRowUnselected': { ko: '선택', en: 'select' },
+
+  // ---------------------------------------------------------------
+  // CriticalLabsAlert (R183) — 위험/주의 검사치 알림 molecule.
+  //   Lab names / values / ref ranges = DATA (untranslated, supplied by
+  //   patient.criticalLabs). Only the alert chrome + severity step labels
+  //   + a11y are localized here. F250: informational nouns only
+  //   ("critical value", "patient", "reference") — NOT action verbs.
+  // ---------------------------------------------------------------
+  'criticallabs.header': { ko: '주의 lab', en: 'Critical values' },
+  'criticallabs.headerCount': { ko: '주의 lab · {count}건', en: 'Critical values · {count}' },
+  'criticallabs.subtitle': {
+    ko: '환자 {count}명 · 정보 제공 (의료진 판단)',
+    en: '{count} patients · reference only (clinician judgment)',
+  },
+  'criticallabs.refRange': { ko: '기준 {range}', en: 'Reference {range}' },
+  // Severity step labels — fixed informational scale (chrome, not data).
+  'criticallabs.sev.high': { ko: '주의', en: 'High' },
+  'criticallabs.sev.medium': { ko: '관찰', en: 'Watch' },
+  'criticallabs.sev.low': { ko: '참고', en: 'Note' },
+  'criticallabs.a11ySummary': {
+    ko: '주의 lab 결과 {count}건 (환자 {patients}명)',
+    en: '{count} critical values ({patients} patients)',
+  },
+  'criticallabs.a11yExpand': { ko: '주의 lab 목록 펼치기', en: 'Expand critical values list' },
+  'criticallabs.a11yCollapse': { ko: '주의 lab 목록 접기', en: 'Collapse critical values list' },
+  'criticallabs.a11yRow': {
+    ko: '{alias} {lab} {value}, {sev} 단계',
+    en: '{alias} {lab} {value}, {sev} level',
+  },
+
+  // ---------------------------------------------------------------
+  // UrgencySelector (PG01) — 4-tier paging urgency scale.
+  //   Tier labels (STAT/긴급/콜부탁/FYI) are a FIXED UI scale = chrome;
+  //   labelKo/labelEn live in TIERS and are picked by lang at render.
+  //   Tooltips + a11y group label localized here. F250: informational
+  //   nouns only (no escalation/call action verbs in EN).
+  // ---------------------------------------------------------------
+  'urgency.groupLabel': { ko: '긴급도 선택', en: 'Urgency level' },
+  'urgency.tooltip.stat': {
+    ko: 'STAT = 즉시 처치 필요 (5분 escalation)',
+    en: 'STAT = highest priority (5-min escalation)',
+  },
+  'urgency.tooltip.urgent': {
+    ko: '긴급 = 30분 내 확인 필요',
+    en: 'Urgent = review within 30 min',
+  },
+  'urgency.tooltip.callback': {
+    ko: '콜부탁 = 시간 여유 있을 때 연락',
+    en: 'Callback = contact when time allows',
+  },
+  'urgency.tooltip.fyi': {
+    ko: 'FYI = 참고용 정보 (긴급하지 않음)',
+    en: 'FYI = informational (not urgent)',
+  },
+  'urgency.hint.stat': {
+    ko: 'STAT: 즉시 처치 필요. 5분 후 자동 escalation',
+    en: 'STAT: highest priority. Auto-escalation after 5 min',
+  },
+  'urgency.hint.urgent': { ko: '긴급: 30분 내 확인 필요', en: 'Urgent: review within 30 min' },
+  'urgency.hint.callback': { ko: '콜부탁: 시간 여유 있을 때 연락', en: 'Callback: contact when time allows' },
+  'urgency.hint.fyi': { ko: 'FYI: 참고용 정보, 긴급하지 않음', en: 'FYI: informational, not urgent' },
+  'urgency.a11yPill': { ko: '{ko} ({en})', en: '{en}' },
+
+  // ---------------------------------------------------------------
+  // QuickGuidelineLookup (R114) — 진단 기반 관련 가이드라인 조회.
+  //   Guideline titles / society / year = DATA (GuidelineMeta).
+  //   Lookup chrome (header, prompt, empty state, dialogs, a11y) here.
+  // ---------------------------------------------------------------
+  'quicklookup.prompt': {
+    ko: '진단을 입력하면 관련 가이드라인이 표시됩니다',
+    en: 'Enter a diagnosis to see related guidelines',
+  },
+  'quicklookup.header': { ko: '관련 가이드라인', en: 'Related guidelines' },
+  'quicklookup.expandToggle': { ko: '참조 ▼', en: 'View ▼' },
+  'quicklookup.collapseToggle': { ko: '접기 ▲', en: 'Collapse ▲' },
+  'quicklookup.directSearch': { ko: '직접 검색', en: 'Search directly' },
+  'quicklookup.directSearchArrow': { ko: '직접 검색 →', en: 'Search directly →' },
+  'quicklookup.empty': {
+    ko: '관련 가이드라인을 찾지 못했습니다',
+    en: 'No related guidelines found',
+  },
+  'quicklookup.scoreCalcTitle': { ko: '점수 계산기', en: 'Score calculator' },
+  'quicklookup.scoreCalcBody': {
+    ko: '{name}\n\n점수 계산기는 [계산기] 탭에서 사용할 수 있습니다.',
+    en: '{name}\n\nThe score calculator is available in the Calculators tab.',
+  },
+  'quicklookup.errorTitle': { ko: '오류', en: 'Error' },
+  'quicklookup.errorOpenSite': {
+    ko: '학회 사이트를 열 수 없습니다. 나중에 다시 시도해 주세요.',
+    en: 'Unable to open the society site. Please try again later.',
+  },
+  'quicklookup.a11yCard': {
+    ko: '{name} {year}년, {society}. 학회 사이트 참조',
+    en: '{name} {year}, {society}. Society site reference',
+  },
+  'quicklookup.a11yExpand': { ko: '관련 가이드라인 펼치기', en: 'Expand related guidelines' },
+  'quicklookup.a11yCollapse': { ko: '가이드라인 목록 접기', en: 'Collapse guidelines list' },
+  'quicklookup.a11yDirectSearch': { ko: '가이드라인 직접 검색', en: 'Search guidelines directly' },
+
+  // ---------------------------------------------------------------
+  // PatientCard (R114) — 회진 환자 카드 (list / detail variant).
+  //   Patient alias / diagnosis / room = DATA (PHI-safe alias).
+  //   Status labels + checklist chrome + a11y localized here.
+  // ---------------------------------------------------------------
+  'patientcard.status.pending': { ko: '대기 중', en: 'Pending' },
+  'patientcard.status.active': { ko: '진행 중', en: 'In progress' },
+  'patientcard.status.done': { ko: '완료', en: 'Done' },
+  'patientcard.checkRatio': { ko: '체크 {ratio}', en: 'Checked {ratio}' },
+  'patientcard.a11yList': {
+    ko: '환자 {alias}, {diagnosis}, {status}, 체크 {ratio}',
+    en: 'Patient {alias}, {diagnosis}, {status}, checked {ratio}',
+  },
+  'patientcard.a11yDetail': {
+    ko: '환자 {alias}, {diagnosis}, 상태: {status}',
+    en: 'Patient {alias}, {diagnosis}, status: {status}',
+  },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {

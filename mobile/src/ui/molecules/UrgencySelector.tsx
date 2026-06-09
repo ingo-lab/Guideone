@@ -26,8 +26,10 @@
 
 import { Text, View } from 'react-native';
 
+import { t } from '@/i18n/strings';
 import { Pill } from '@/ui/atoms';
 import type { Urgency } from '@/stores/paging';
+import { useSettingsStore } from '@/stores/settings';
 
 // ---------------------------------------------------------------------------
 // Config
@@ -134,6 +136,26 @@ const TIERS: UrgencyTierConfig[] = [
 ];
 
 // ---------------------------------------------------------------------------
+// i18n key maps — tier → STRINGS keys (tooltip / a11y hint).
+// TIERS keeps labelKo/labelEn/tooltipKo for the standalone helpers + tests;
+// the rendered component routes chrome through t(lang, …) instead.
+// ---------------------------------------------------------------------------
+
+const TOOLTIP_KEY: Record<Urgency, string> = {
+  stat: 'urgency.tooltip.stat',
+  urgent: 'urgency.tooltip.urgent',
+  callback: 'urgency.tooltip.callback',
+  fyi: 'urgency.tooltip.fyi',
+};
+
+const HINT_KEY: Record<Urgency, string> = {
+  stat: 'urgency.hint.stat',
+  urgent: 'urgency.hint.urgent',
+  callback: 'urgency.hint.callback',
+  fyi: 'urgency.hint.fyi',
+};
+
+// ---------------------------------------------------------------------------
 // Component
 // ---------------------------------------------------------------------------
 
@@ -144,24 +166,28 @@ export interface UrgencySelectorProps {
 }
 
 export function UrgencySelector({ value, onChange, showTooltip = true }: UrgencySelectorProps) {
-  const selectedTier = TIERS.find((t) => t.value === value);
+  const lang = useSettingsStore((s) => s.lang);
+  const selectedTier = TIERS.find((tier) => tier.value === value);
 
   return (
-    <View accessibilityRole="radiogroup" accessibilityLabel="긴급도 선택">
+    <View accessibilityRole="radiogroup" accessibilityLabel={t(lang, 'urgency.groupLabel')}>
       {/* DS02: raw Pressable → <Pill selected variant> atom */}
       <View className="flex-row gap-2">
         {TIERS.map((tier) => {
           const isSelected = tier.value === value;
+          const label = lang === 'en' ? tier.labelEn : tier.labelKo;
           return (
             <View key={tier.value} className="flex-1">
               <Pill
                 selected={isSelected}
                 onPress={() => onChange(tier.value)}
                 variant={tier.pillVariant}
-                accessibilityLabel={`${tier.labelKo} (${tier.labelEn})`}
-                accessibilityHint={tier.accessibilityHint}
+                accessibilityLabel={t(lang, 'urgency.a11yPill')
+                  .replace('{ko}', tier.labelKo)
+                  .replace('{en}', tier.labelEn)}
+                accessibilityHint={t(lang, HINT_KEY[tier.value])}
               >
-                {tier.emoji} {tier.labelKo}
+                {tier.emoji} {label}
               </Pill>
             </View>
           );
@@ -171,9 +197,9 @@ export function UrgencySelector({ value, onChange, showTooltip = true }: Urgency
       {showTooltip && selectedTier && (
         <Text
           className="text-token-text-secondary text-2xs mt-1.5 text-center"
-          accessibilityLabel={selectedTier.tooltipKo}
+          accessibilityLabel={t(lang, TOOLTIP_KEY[selectedTier.value])}
         >
-          {selectedTier.tooltipKo}
+          {t(lang, TOOLTIP_KEY[selectedTier.value])}
         </Text>
       )}
     </View>
