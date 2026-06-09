@@ -20,8 +20,11 @@ import { useCallback, useState } from 'react';
 import { Modal, Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/i18n/strings';
 import { copyToClipboard, shareViaOS } from '@/lib/sharing';
 import type { SharePayload } from '@/lib/sharing';
+import { useSettingsStore } from '@/stores/settings';
+import type { Lang } from '@/stores/settings';
 import { useShareHistoryStore } from '@/stores/shareHistory';
 import { useToast } from '@/ui/atoms/Toast';
 import { QRCodeModal } from './QRCodeModal';
@@ -40,33 +43,38 @@ interface ShareSheetProps {
 // Option row config
 // ---------------------------------------------------------------------------
 
+type OptionId = 'os' | 'clipboard' | 'qr';
+
 interface OptionConfig {
-  id: 'os' | 'clipboard' | 'qr';
+  id: OptionId;
   label: string;
   sublabel: string;
   accessibilityLabel: string;
 }
 
-const OPTIONS: OptionConfig[] = [
-  {
-    id: 'os',
-    label: '공유하기',
-    sublabel: '카카오·메시지·AirDrop 등',
-    accessibilityLabel: '앱으로 공유하기',
-  },
-  {
-    id: 'clipboard',
-    label: '링크 복사',
-    sublabel: '클립보드에 딥링크 복사',
-    accessibilityLabel: '링크 클립보드에 복사',
-  },
-  {
-    id: 'qr',
-    label: 'QR 코드',
-    sublabel: '옆 사람에게 바로 보여주기',
-    accessibilityLabel: 'QR 코드 보기',
-  },
-];
+/** Build localized option rows. Order is stable; labels follow `lang`. */
+function buildOptions(lang: Lang): OptionConfig[] {
+  return [
+    {
+      id: 'os',
+      label: t(lang, 'sharesheet.option.os.label'),
+      sublabel: t(lang, 'sharesheet.option.os.sub'),
+      accessibilityLabel: t(lang, 'sharesheet.option.os.a11y'),
+    },
+    {
+      id: 'clipboard',
+      label: t(lang, 'sharesheet.option.clipboard.label'),
+      sublabel: t(lang, 'sharesheet.option.clipboard.sub'),
+      accessibilityLabel: t(lang, 'sharesheet.option.clipboard.a11y'),
+    },
+    {
+      id: 'qr',
+      label: t(lang, 'sharesheet.option.qr.label'),
+      sublabel: t(lang, 'sharesheet.option.qr.sub'),
+      accessibilityLabel: t(lang, 'sharesheet.option.qr.a11y'),
+    },
+  ];
+}
 
 const OPTION_ICON_COLOR = '#0F7575';
 const OPTION_ICON_BG = '#E8F5F5';
@@ -75,7 +83,7 @@ const OPTION_ICON_BG = '#E8F5F5';
 // Inline icon renderer (avoids inline JSX in hot-path option map)
 // ---------------------------------------------------------------------------
 
-function OptionIcon({ id }: { id: OptionConfig['id'] }) {
+function OptionIcon({ id }: { id: OptionId }) {
   if (id === 'os') return <Share2 size={22} color={OPTION_ICON_COLOR} strokeWidth={2} />;
   if (id === 'clipboard') return <Copy size={22} color={OPTION_ICON_COLOR} strokeWidth={2} />;
   return <QrCode size={22} color={OPTION_ICON_COLOR} strokeWidth={2} />;
@@ -86,10 +94,13 @@ function OptionIcon({ id }: { id: OptionConfig['id'] }) {
 // ---------------------------------------------------------------------------
 
 export function ShareSheet({ payload, visible, onClose }: ShareSheetProps) {
+  const lang = useSettingsStore((s) => s.lang);
   const insets = useSafeAreaInsets();
   const { show: showToast } = useToast();
   const addEntry = useShareHistoryStore((s) => s.addEntry);
   const [qrVisible, setQrVisible] = useState(false);
+
+  const options = buildOptions(lang);
 
   const handleOS = useCallback(async () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
@@ -105,12 +116,12 @@ export function ShareSheet({ payload, visible, onClose }: ShareSheetProps) {
     const outcome = await copyToClipboard(payload);
     if (outcome.success) {
       addEntry(payload, 'clipboard');
-      showToast('링크 복사됨');
+      showToast(t(lang, 'sharesheet.toast.copied'));
       onClose();
     } else {
-      showToast('복사 실패 — 다시 시도해주세요');
+      showToast(t(lang, 'sharesheet.toast.copyFailed'));
     }
-  }, [payload, addEntry, onClose, showToast]);
+  }, [payload, addEntry, onClose, showToast, lang]);
 
   const handleQR = useCallback(() => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
@@ -123,7 +134,7 @@ export function ShareSheet({ payload, visible, onClose }: ShareSheetProps) {
   }, []);
 
   const handleOptionPress = useCallback(
-    (id: OptionConfig['id']) => {
+    (id: OptionId) => {
       if (id === 'os') return handleOS();
       if (id === 'clipboard') return handleClipboard();
       return handleQR();
@@ -144,7 +155,7 @@ export function ShareSheet({ payload, visible, onClose }: ShareSheetProps) {
         <Pressable
           onPress={onClose}
           accessibilityRole="button"
-          accessibilityLabel="공유 시트 닫기"
+          accessibilityLabel={t(lang, 'sharesheet.a11y.closeSheet')}
           style={{
             flex: 1,
             backgroundColor: 'rgba(0,0,0,0.45)',
@@ -184,7 +195,7 @@ export function ShareSheet({ payload, visible, onClose }: ShareSheetProps) {
             <Pressable
               onPress={onClose}
               accessibilityRole="button"
-              accessibilityLabel="닫기"
+              accessibilityLabel={t(lang, 'sharesheet.a11y.close')}
               hitSlop={12}
               style={({ pressed }) => ({
                 position: 'absolute',
@@ -209,7 +220,10 @@ export function ShareSheet({ payload, visible, onClose }: ShareSheetProps) {
                 borderColor: '#E5E7EB',
               }}
               accessibilityRole="none"
-              accessibilityLabel={`공유할 자료: ${payload.titleKo}`}
+              accessibilityLabel={t(lang, 'sharesheet.a11y.preview').replace(
+                '{title}',
+                payload.titleKo,
+              )}
             >
               <Text
                 style={{
@@ -237,7 +251,7 @@ export function ShareSheet({ payload, visible, onClose }: ShareSheetProps) {
 
             {/* Option rows */}
             <View style={{ paddingHorizontal: 16 }}>
-              {OPTIONS.map((opt, idx) => (
+              {options.map((opt, idx) => (
                 <Pressable
                   key={opt.id}
                   onPress={() => handleOptionPress(opt.id)}
@@ -250,7 +264,7 @@ export function ShareSheet({ payload, visible, onClose }: ShareSheetProps) {
                     paddingVertical: 14,
                     borderRadius: 12,
                     backgroundColor: pressed ? '#F3F4F6' : 'transparent',
-                    marginBottom: idx < OPTIONS.length - 1 ? 2 : 0,
+                    marginBottom: idx < options.length - 1 ? 2 : 0,
                   })}
                 >
                   {/* Icon bubble */}

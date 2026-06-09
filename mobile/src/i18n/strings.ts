@@ -2054,6 +2054,76 @@ const STRINGS: Dict = {
     ko: '{title} 전체 가이드라인 보기',
     en: 'View full guideline: {title}',
   },
+
+  // ---------------------------------------------------------------
+  // ShareSheet (RS01) — bottom-sheet chrome.
+  //   Option labels (앱 공유 / 링크 복사 / QR 코드), toasts, a11y.
+  //   Shared CONTENT (titleKo, summary, deep-link URL) stays DATA.
+  //   F250: noun-form labels only, no action verbs in either locale.
+  // ---------------------------------------------------------------
+  'sharesheet.option.os.label': { ko: '공유하기', en: 'Share' },
+  'sharesheet.option.os.sub': { ko: '카카오·메시지·AirDrop 등', en: 'KakaoTalk · Messages · AirDrop' },
+  'sharesheet.option.os.a11y': { ko: '앱으로 공유하기', en: 'Share via app' },
+  'sharesheet.option.clipboard.label': { ko: '링크 복사', en: 'Copy link' },
+  'sharesheet.option.clipboard.sub': { ko: '클립보드에 딥링크 복사', en: 'Deep link to clipboard' },
+  'sharesheet.option.clipboard.a11y': { ko: '링크 클립보드에 복사', en: 'Copy link to clipboard' },
+  'sharesheet.option.qr.label': { ko: 'QR 코드', en: 'QR code' },
+  'sharesheet.option.qr.sub': { ko: '옆 사람에게 바로 보여주기', en: 'Show to someone nearby' },
+  'sharesheet.option.qr.a11y': { ko: 'QR 코드 보기', en: 'View QR code' },
+  'sharesheet.toast.copied': { ko: '링크 복사됨', en: 'Link copied' },
+  'sharesheet.toast.copyFailed': { ko: '복사 실패 — 다시 시도해주세요', en: 'Copy failed — please try again' },
+  'sharesheet.a11y.closeSheet': { ko: '공유 시트 닫기', en: 'Close share sheet' },
+  'sharesheet.a11y.close': { ko: '닫기', en: 'Close' },
+  'sharesheet.a11y.preview': { ko: '공유할 자료: {title}', en: 'Content to share: {title}' },
+
+  // ---------------------------------------------------------------
+  // ShareButton (KR02) — inline/icon share trigger chrome.
+  //   Shared CONTENT (shareOpts.title) stays DATA.
+  //   F250: noun-form only ("공유" / "Share").
+  // ---------------------------------------------------------------
+  'sharebutton.label': { ko: '공유', en: 'Share' },
+  'sharebutton.labelDone': { ko: '공유됨', en: 'Shared' },
+  'sharebutton.a11y.label': { ko: '{title} 공유', en: '{title} share' },
+  'sharebutton.a11y.hint': { ko: '카카오톡 등 앱으로 공유', en: 'Share via KakaoTalk and other apps' },
+
+  // ---------------------------------------------------------------
+  // FollowupWidget (FU01) — home follow-up reminder chrome.
+  //   Follow-up item content (patientLabel, type label) stays DATA.
+  //   F250: "확인할 것 / 예정 / 경과" are informational, no action verbs.
+  // ---------------------------------------------------------------
+  'followup.header': { ko: '오늘 확인할 것', en: 'To check today' },
+  'followup.viewAll': { ko: '전체 보기', en: 'View all' },
+  'followup.empty': { ko: '오늘은 확인할 것이 없어요', en: 'Nothing to check today' },
+  'followup.dueToday': { ko: '오늘 예정', en: 'Due today' },
+  'followup.overdueDays': { ko: '{days}일 경과', en: '{days} days overdue' },
+  'followup.a11y.row': {
+    ko: '{patient} {type} 확인 — {status}',
+    en: '{patient} {type} check — {status}',
+  },
+  'followup.a11y.viewAll': { ko: '팔로업 전체 보기', en: 'View all follow-ups' },
+  'followup.more': { ko: '{count}건 더 보기 →', en: '{count} more →' },
+  'followup.a11y.more': { ko: '{count}건 더 보기', en: '{count} more' },
+
+  // ---------------------------------------------------------------
+  // StudyProgressWidget — home SR study slot chrome.
+  //   Progress numbers (dueCount, streak) stay DATA.
+  //   F250: 학습 활동만, 명사형 only.
+  // ---------------------------------------------------------------
+  'studyprogress.header': { ko: '학습 진행', en: 'Study progress' },
+  'studyprogress.empty.title': { ko: '아직 학습 카드가 없어요', en: 'No study cards yet' },
+  'studyprogress.empty.sub': {
+    ko: '오늘의 5분 카드를 담으면 여기에서 진행 상황을 볼 수 있어요',
+    en: 'Add today’s 5-min cards to see your progress here',
+  },
+  'studyprogress.stat.due': { ko: '오늘의 카드', en: 'Cards today' },
+  'studyprogress.stat.streak': { ko: '연속 학습', en: 'Study streak' },
+  'studyprogress.unit.cards': { ko: '{count}장', en: '{count} cards' },
+  'studyprogress.unit.days': { ko: '{count}일', en: '{count} days' },
+  'studyprogress.a11y.empty': { ko: '학습 카드 — 학습 화면 열기', en: 'Study cards — open study screen' },
+  'studyprogress.a11y.summary': {
+    ko: '학습 진행 — 오늘의 카드 {due}장, 연속 학습 {streak}일. 학습 화면 열기',
+    en: 'Study progress — {due} cards today, {streak}-day streak. Open study screen',
+  },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {

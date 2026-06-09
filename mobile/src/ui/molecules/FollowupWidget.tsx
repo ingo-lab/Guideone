@@ -17,11 +17,14 @@ import { useRouter } from 'expo-router';
 import { Bell, Check, ChevronRight } from 'lucide-react-native';
 import { Pressable, Text, View } from 'react-native';
 
+import { t } from '@/i18n/strings';
 import {
   FOLLOWUP_TYPE_LABELS,
   useFollowupStore,
   type FollowupNote,
 } from '@/stores/followup';
+import { useSettingsStore } from '@/stores/settings';
+import type { Lang } from '@/stores/settings';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -44,21 +47,31 @@ function daysDiff(isoDate: string): number {
 function FollowupRow({
   item,
   onPress,
+  lang,
 }: {
   item: FollowupNote;
   onPress: () => void;
+  lang: Lang;
 }) {
   const today = todayIso();
   const isOverdue = item.followupDueAt < today;
   const diff = daysDiff(item.followupDueAt);
   const typeLabel = FOLLOWUP_TYPE_LABELS[item.followupType];
 
+  const statusLabel = isOverdue
+    ? t(lang, 'followup.overdueDays').replace('{days}', String(diff))
+    : t(lang, 'followup.dueToday');
+  const a11yLabel = t(lang, 'followup.a11y.row')
+    .replace('{patient}', item.patientLabel)
+    .replace('{type}', typeLabel)
+    .replace('{status}', statusLabel);
+
   return (
     <Pressable
       onPress={onPress}
       className="flex-row items-center px-4 py-3 active:bg-bg-secondary border-b border-bg-tertiary last:border-0"
       accessibilityRole="button"
-      accessibilityLabel={`${item.patientLabel} ${typeLabel} 확인 — ${isOverdue ? `${diff}일 경과` : '오늘 예정'}`}
+      accessibilityLabel={a11yLabel}
     >
       {/* Dot indicator */}
       <View
@@ -72,7 +85,7 @@ function FollowupRow({
           {item.patientLabel}
         </Text>
         <Text className="text-fg-tertiary text-xs mt-0.5">
-          {typeLabel} · {isOverdue ? `D+${diff}` : '오늘 예정'}
+          {typeLabel} · {isOverdue ? `D+${diff}` : t(lang, 'followup.dueToday')}
         </Text>
       </View>
 
@@ -86,6 +99,7 @@ function FollowupRow({
 // ---------------------------------------------------------------------------
 
 export function FollowupWidget() {
+  const lang = useSettingsStore((s) => s.lang);
   const router = useRouter();
   const getPendingToday = useFollowupStore((s) => s.getPendingToday);
   const getOverdue = useFollowupStore((s) => s.getOverdue);
@@ -100,7 +114,7 @@ export function FollowupWidget() {
       <View className="flex-row items-center mb-3">
         <Bell size={14} color="#059669" strokeWidth={2.4} />
         <Text className="text-fg-primary text-sm font-extrabold ml-2">
-          오늘 확인할 것
+          {t(lang, 'followup.header')}
           {count > 0 ? (
             <Text className="text-accent-600"> ({count})</Text>
           ) : null}
@@ -111,9 +125,9 @@ export function FollowupWidget() {
             onPress={() => router.push('/notes/followups' as never)}
             className="active:opacity-60"
             accessibilityRole="button"
-            accessibilityLabel="팔로업 전체 보기"
+            accessibilityLabel={t(lang, 'followup.a11y.viewAll')}
           >
-            <Text className="text-accent-600 text-xs font-bold">전체 보기</Text>
+            <Text className="text-accent-600 text-xs font-bold">{t(lang, 'followup.viewAll')}</Text>
           </Pressable>
         ) : null}
       </View>
@@ -123,7 +137,7 @@ export function FollowupWidget() {
           <View className="flex-row items-center px-4 py-4">
             <Check size={16} color="#059669" strokeWidth={2.4} />
             <Text className="text-fg-secondary text-sm ml-2">
-              오늘은 확인할 것이 없어요
+              {t(lang, 'followup.empty')}
             </Text>
           </View>
         ) : (
@@ -131,6 +145,7 @@ export function FollowupWidget() {
             <FollowupRow
               key={item.noteId}
               item={item}
+              lang={lang}
               onPress={() => router.push(`/notes/${item.noteId}` as never)}
             />
           ))
@@ -140,10 +155,13 @@ export function FollowupWidget() {
             onPress={() => router.push('/notes/followups' as never)}
             className="px-4 py-3 items-center border-t border-bg-tertiary active:bg-bg-secondary"
             accessibilityRole="button"
-            accessibilityLabel={`${count - 3}건 더 보기`}
+            accessibilityLabel={t(lang, 'followup.a11y.more').replace(
+              '{count}',
+              String(count - 3),
+            )}
           >
             <Text className="text-accent-600 text-xs font-bold">
-              {count - 3}건 더 보기 →
+              {t(lang, 'followup.more').replace('{count}', String(count - 3))}
             </Text>
           </Pressable>
         ) : null}
