@@ -31,8 +31,10 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { t } from '@/i18n/strings';
 import { shareCard } from '@/lib/share';
 import type { ShareCardOptions } from '@/lib/share';
+import { useSettingsStore } from '@/stores/settings';
 
 // ---------------------------------------------------------------------------
 // Props
@@ -71,9 +73,16 @@ export function ShareButton({
   variant = 'icon',
   disabled = false,
 }: ShareButtonProps) {
+  const lang = useSettingsStore((s) => s.lang);
   const px = SIZE_PX[size];
   const [flash, setFlash] = useState(false);
   const scale = useSharedValue(1);
+
+  const a11yLabel = t(lang, 'sharebutton.a11y.label').replace(
+    '{title}',
+    shareOpts.title,
+  );
+  const a11yHint = t(lang, 'sharebutton.a11y.hint');
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
@@ -107,8 +116,8 @@ export function ShareButton({
         disabled={disabled}
         hitSlop={HIT_SLOP}
         accessibilityRole="button"
-        accessibilityLabel={`${shareOpts.title} 공유`}
-        accessibilityHint="카카오톡 등 앱으로 공유"
+        accessibilityLabel={a11yLabel}
+        accessibilityHint={a11yHint}
         className={`flex-row items-center px-3 py-2 rounded-full ${
           disabled ? 'opacity-40' : 'active:opacity-70'
         }`}
@@ -121,7 +130,7 @@ export function ShareButton({
             flash ? 'text-brand-700' : 'text-fg-secondary'
           }`}
         >
-          {flash ? '공유됨' : '공유'}
+          {flash ? t(lang, 'sharebutton.labelDone') : t(lang, 'sharebutton.label')}
         </Text>
       </Pressable>
     );
@@ -134,8 +143,8 @@ export function ShareButton({
       disabled={disabled}
       hitSlop={HIT_SLOP}
       accessibilityRole="button"
-      accessibilityLabel={`${shareOpts.title} 공유`}
-      accessibilityHint="카카오톡 등 앱으로 공유"
+      accessibilityLabel={a11yLabel}
+      accessibilityHint={a11yHint}
       className={`p-2.5 ${disabled ? 'opacity-40' : 'active:opacity-70'}`}
     >
       <Animated.View style={animatedStyle}>

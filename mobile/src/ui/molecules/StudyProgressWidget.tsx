@@ -22,6 +22,8 @@ import { useRouter } from 'expo-router';
 import { CalendarCheck, ChevronRight, Flame } from 'lucide-react-native';
 import { Pressable, Text, View } from 'react-native';
 
+import { t } from '@/i18n/strings';
+import { useSettingsStore } from '@/stores/settings';
 import { useSrCardsStore } from '@/stores/srCards';
 
 const SR_ROUTE = '/learn/sr';
@@ -31,6 +33,7 @@ export interface StudyProgressWidgetProps {
 }
 
 export function StudyProgressWidget({ testID }: StudyProgressWidgetProps) {
+  const lang = useSettingsStore((s) => s.lang);
   const router = useRouter();
 
   // Primitive selectors — derive from the raw maps so each returns a stable
@@ -59,8 +62,10 @@ export function StudyProgressWidget({ testID }: StudyProgressWidgetProps) {
       accessibilityRole="button"
       accessibilityLabel={
         isEmpty
-          ? '학습 카드 — 학습 화면 열기'
-          : `학습 진행 — 오늘의 카드 ${dueCount}장, 연속 학습 ${streak}일. 학습 화면 열기`
+          ? t(lang, 'studyprogress.a11y.empty')
+          : t(lang, 'studyprogress.a11y.summary')
+              .replace('{due}', String(dueCount))
+              .replace('{streak}', String(streak))
       }
       className="mx-5 mb-5 bg-bg-primary dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-2xl overflow-hidden shadow-sm active:opacity-90"
     >
@@ -68,7 +73,7 @@ export function StudyProgressWidget({ testID }: StudyProgressWidgetProps) {
       <View className="flex-row items-center px-4 pt-4 pb-2">
         <CalendarCheck size={15} color="#3B82F6" strokeWidth={2.4} />
         <Text className="text-fg-primary dark:text-fg-d-primary text-sm font-extrabold ml-2">
-          학습 진행
+          {t(lang, 'studyprogress.header')}
         </Text>
         <View className="flex-1" />
         <ChevronRight size={16} color="#8B95A1" strokeWidth={2.2} />
@@ -77,10 +82,10 @@ export function StudyProgressWidget({ testID }: StudyProgressWidgetProps) {
       {isEmpty ? (
         <View className="px-4 pb-4 pt-1">
           <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm">
-            아직 학습 카드가 없어요
+            {t(lang, 'studyprogress.empty.title')}
           </Text>
           <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs mt-1">
-            오늘의 5분 카드를 담으면 여기에서 진행 상황을 볼 수 있어요
+            {t(lang, 'studyprogress.empty.sub')}
           </Text>
         </View>
       ) : (
@@ -90,10 +95,10 @@ export function StudyProgressWidget({ testID }: StudyProgressWidgetProps) {
             <CalendarCheck size={16} color="#3B82F6" strokeWidth={2.2} />
             <View className="ml-2">
               <Text className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold">
-                {dueCount}장
+                {t(lang, 'studyprogress.unit.cards').replace('{count}', String(dueCount))}
               </Text>
               <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-semibold">
-                오늘의 카드
+                {t(lang, 'studyprogress.stat.due')}
               </Text>
             </View>
           </View>
@@ -105,10 +110,10 @@ export function StudyProgressWidget({ testID }: StudyProgressWidgetProps) {
             <Flame size={16} color="#F59E0B" strokeWidth={2.2} />
             <View className="ml-2">
               <Text className="text-fg-primary dark:text-fg-d-primary text-base font-extrabold">
-                {streak}일
+                {t(lang, 'studyprogress.unit.days').replace('{count}', String(streak))}
               </Text>
               <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-semibold">
-                연속 학습
+                {t(lang, 'studyprogress.stat.streak')}
               </Text>
             </View>
           </View>
