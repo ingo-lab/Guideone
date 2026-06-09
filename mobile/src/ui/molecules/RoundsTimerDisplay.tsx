@@ -21,11 +21,13 @@ import { useEffect, useRef, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { Fonts } from '@/../constants/theme';
+import { t } from '@/i18n/strings';
 import {
   formatElapsedMs,
   type PaceStatus,
   useRoundsTimerStore,
 } from '@/stores/roundsTimer';
+import { useSettingsStore } from '@/stores/settings';
 
 // ---------------------------------------------------------------------------
 // Pace color map
@@ -54,6 +56,7 @@ export interface RoundsTimerDisplayProps {
 // ---------------------------------------------------------------------------
 
 export function RoundsTimerDisplay({ patientsCompleted, totalPatients }: RoundsTimerDisplayProps) {
+  const lang = useSettingsStore((s) => s.lang);
   const getElapsedMs = useRoundsTimerStore((s) => s.getElapsedMs);
   const getPaceStatus = useRoundsTimerStore((s) => s.getPaceStatus);
   const isPaused = useRoundsTimerStore((s) => s.isPaused);
@@ -125,7 +128,9 @@ export function RoundsTimerDisplay({ patientsCompleted, totalPatients }: RoundsT
       <Pressable
         onPress={handleToggleExpand}
         accessibilityRole="button"
-        accessibilityLabel={`회진 타이머 ${elapsed}${isPaused ? ' 일시정지 중' : ''} — 탭하면 상세 표시`}
+        accessibilityLabel={t(lang, 'roundstimer.a11y.pill')
+          .replace('{elapsed}', elapsed)
+          .replace('{paused}', isPaused ? t(lang, 'roundstimer.a11y.pausedSuffix') : '')}
         style={{
           flexDirection: 'row',
           alignItems: 'center',
@@ -169,7 +174,7 @@ export function RoundsTimerDisplay({ patientsCompleted, totalPatients }: RoundsT
               color: '#9CA3AF',
             }}
           >
-            정지
+            {t(lang, 'roundstimer.label.paused')}
           </Text>
         ) : null}
       </Pressable>
@@ -198,7 +203,9 @@ export function RoundsTimerDisplay({ patientsCompleted, totalPatients }: RoundsT
               marginBottom: 8,
             }}
           >
-            목표 {targetMinPerPatient}분/환자 · 전체 {totalPatients}명
+            {t(lang, 'roundstimer.target')
+              .replace('{min}', String(targetMinPerPatient))
+              .replace('{total}', String(totalPatients))}
           </Text>
 
           {/* Pace progress bar */}
@@ -225,7 +232,7 @@ export function RoundsTimerDisplay({ patientsCompleted, totalPatients }: RoundsT
           <Pressable
             onPress={handlePauseResume}
             accessibilityRole="button"
-            accessibilityLabel={isPaused ? '타이머 재시작' : '타이머 일시정지'}
+            accessibilityLabel={t(lang, isPaused ? 'roundstimer.a11y.resume' : 'roundstimer.a11y.pause')}
             style={{
               paddingVertical: 8,
               borderRadius: 8,
@@ -240,7 +247,7 @@ export function RoundsTimerDisplay({ patientsCompleted, totalPatients }: RoundsT
                 color: '#374151',
               }}
             >
-              {isPaused ? '재시작' : '일시정지'}
+              {t(lang, isPaused ? 'roundstimer.btn.resume' : 'roundstimer.btn.pause')}
             </Text>
           </Pressable>
         </View>

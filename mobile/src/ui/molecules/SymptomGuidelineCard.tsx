@@ -28,6 +28,8 @@ import {
   SPECIALTY_COLOR,
   type SymptomEntry,
 } from '@/data/symptomGuidelineMap';
+import { t } from '@/i18n/strings';
+import { useSettingsStore } from '@/stores/settings';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -109,6 +111,7 @@ export function SymptomGuidelineCard({
   onScorePress,
   onGuidelinePress,
 }: SymptomGuidelineCardProps) {
+  const lang = useSettingsStore((s) => s.lang);
   const [guidelinesExpanded, setGuidelinesExpanded] = useState(false);
   const [checkedItems, setCheckedItems] = useState<ReadonlySet<string>>(new Set());
 
@@ -131,7 +134,7 @@ export function SymptomGuidelineCard({
 
   return (
     <View
-      accessibilityLabel={`${symptom.symptomKo} 가이드라인 참고 카드`}
+      accessibilityLabel={t(lang, 'symptomcard.a11y.card').replace('{symptom}', symptom.symptomKo)}
       style={{
         backgroundColor: '#FFFFFF',
         borderRadius: 16,
@@ -212,7 +215,7 @@ export function SymptomGuidelineCard({
                     key={scoreId}
                     onPress={() => onScorePress?.(scoreId)}
                     accessibilityRole="button"
-                    accessibilityLabel={`${score.nameKo} 점수 참고 정보`}
+                    accessibilityLabel={t(lang, 'symptomcard.score.a11y').replace('{name}', score.nameKo)}
                     style={{
                       backgroundColor: '#EEF2FF',
                       borderRadius: 12,
@@ -244,8 +247,11 @@ export function SymptomGuidelineCard({
           accessibilityRole="button"
           accessibilityLabel={
             guidelinesExpanded
-              ? '관련 가이드라인 목록 닫기'
-              : `관련 가이드라인 ${symptom.guidelineIds.length}건 보기`
+              ? t(lang, 'symptomcard.guidelines.a11y.close')
+              : t(lang, 'symptomcard.guidelines.a11y.open').replace(
+                  '{count}',
+                  String(symptom.guidelineIds.length),
+                )
           }
           accessibilityState={{ expanded: guidelinesExpanded }}
           style={{
@@ -268,7 +274,10 @@ export function SymptomGuidelineCard({
                 color: '#374151',
               }}
             >
-              관련 가이드라인 {symptom.guidelineIds.length}건
+              {t(lang, 'symptomcard.guidelines.header').replace(
+                '{count}',
+                String(symptom.guidelineIds.length),
+              )}
             </Text>
           </View>
           {guidelinesExpanded ? (
@@ -294,7 +303,7 @@ export function SymptomGuidelineCard({
                 key={gid}
                 onPress={() => onGuidelinePress?.(gid)}
                 accessibilityRole="button"
-                accessibilityLabel={`가이드라인 ${gid} 참고`}
+                accessibilityLabel={t(lang, 'symptomcard.guideline.a11y.row').replace('{id}', gid)}
                 style={{
                   flexDirection: 'row',
                   alignItems: 'center',
@@ -329,7 +338,7 @@ export function SymptomGuidelineCard({
                     color: '#0891B2',
                   }}
                 >
-                  참고 →
+                  {t(lang, 'symptomcard.guideline.cta')}
                 </Text>
               </Pressable>
             ))}
@@ -342,7 +351,7 @@ export function SymptomGuidelineCard({
                 marginTop: 4,
               }}
             >
-              메타데이터 + 학회 링크만 제공 — 본문 저장 없음
+              {t(lang, 'symptomcard.guidelines.notice')}
             </Text>
           </View>
         ) : null}
@@ -372,7 +381,9 @@ export function SymptomGuidelineCard({
               }}
               accessibilityRole="text"
             >
-              확인 항목 (놓치기 쉬운) — {checkedCount}/{totalItems}
+              {t(lang, 'symptomcard.missed.header')
+                .replace('{checked}', String(checkedCount))
+                .replace('{total}', String(totalItems))}
             </Text>
             {checkedCount === totalItems && totalItems > 0 ? (
               <Text
@@ -382,7 +393,7 @@ export function SymptomGuidelineCard({
                   color: '#059669',
                 }}
               >
-                모두 확인됨
+                {t(lang, 'symptomcard.missed.allDone')}
               </Text>
             ) : null}
           </View>
@@ -409,7 +420,7 @@ export function SymptomGuidelineCard({
               lineHeight: 14,
             }}
           >
-            참고용 정보 — 임상 판단은 의료진이 직접 수행
+            {t(lang, 'symptomcard.disclaimer')}
           </Text>
         </View>
       </View>

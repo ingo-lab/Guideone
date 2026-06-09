@@ -16,11 +16,13 @@
 import { Alert } from 'react-native';
 import { Pressable, Text, View } from 'react-native';
 
+import { t } from '@/i18n/strings';
 import {
   REACTION_META,
   useCommunityReactionsStore,
   type ReactionType,
 } from '@/stores/communityReactions';
+import { useSettingsStore } from '@/stores/settings';
 
 interface Props {
   targetId: string;
@@ -29,6 +31,14 @@ interface Props {
 
 const DISPLAY_ORDER: ReactionType[] = ['heart', 'helpful', 'hmm', 'report'];
 const COMPACT_ORDER: ReactionType[] = ['heart', 'helpful'];
+
+/** STRINGS key per reaction type — fixed UI chrome labels (not data). */
+const LABEL_KEY: Record<ReactionType, string> = {
+  heart: 'reactionbar.label.heart',
+  helpful: 'reactionbar.label.helpful',
+  hmm: 'reactionbar.label.hmm',
+  report: 'reactionbar.label.report',
+};
 
 /**
  * Round 149 — reactivity bug fix.
@@ -44,6 +54,7 @@ const COMPACT_ORDER: ReactionType[] = ['heart', 'helpful'];
 const EMPTY_COUNTS = { heart: 0, helpful: 0, hmm: 0, report: 0 } as const;
 
 export function ReactionBar({ targetId, compact = false }: Props) {
+  const lang = useSettingsStore((s) => s.lang);
   const toggleReaction = useCommunityReactionsStore((s) => s.toggleReaction);
   const counts =
     useCommunityReactionsStore((s) => s.counts[targetId]) ?? EMPTY_COUNTS;
@@ -63,12 +74,12 @@ export function ReactionBar({ targetId, compact = false }: Props) {
         return;
       }
       Alert.alert(
-        '게시물 신고',
-        '이 게시물을 신고하면 숨김 처리되고 검토 대기열에 올라갑니다.',
+        t(lang, 'reactionbar.alert.report.title'),
+        t(lang, 'reactionbar.alert.report.body'),
         [
-          { text: '취소', style: 'cancel' },
+          { text: t(lang, 'reactionbar.alert.cancel'), style: 'cancel' },
           {
-            text: '신고',
+            text: t(lang, 'reactionbar.alert.confirm'),
             style: 'destructive',
             onPress: () => toggleReaction(targetId, 'report'),
           },
@@ -85,6 +96,7 @@ export function ReactionBar({ targetId, compact = false }: Props) {
         const meta = REACTION_META[type];
         const active = hasReacted(type);
         const count = counts[type];
+        const label = t(lang, LABEL_KEY[type]);
 
         return (
           <Pressable
@@ -98,7 +110,7 @@ export function ReactionBar({ targetId, compact = false }: Props) {
                 : 'bg-white border border-bg-tertiary'
             }`}
             accessibilityRole="button"
-            accessibilityLabel={`${meta.labelKo}${active ? ' (선택됨)' : ''}`}
+            accessibilityLabel={`${label}${active ? t(lang, 'reactionbar.a11y.selectedSuffix') : ''}`}
           >
             <Text
               className={`text-sm ${active ? meta.color : 'text-fg-tertiary'}`}

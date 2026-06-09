@@ -9,6 +9,8 @@
  */
 import { Pressable, ScrollView, Text } from 'react-native';
 import type { ContextMode } from '@/lib/clinicalContext';
+import { t } from '@/i18n/strings';
+import { useSettingsStore } from '@/stores/settings';
 
 export interface ContextChipsProps {
   value: ContextMode | null;
@@ -19,19 +21,21 @@ export interface ContextChipsProps {
 interface ChipDef {
   /** null = 자동(추론) */
   mode: ContextMode | null;
-  label: string;
+  /** STRINGS key for the fixed UI label (localized chrome, not data) */
+  labelKey: string;
 }
 
 const CHIPS: readonly ChipDef[] = [
-  { mode: null, label: '자동' },
-  { mode: 'oncall', label: '당직' },
-  { mode: 'rounds', label: '회진' },
-  { mode: 'opd', label: '외래' },
-  { mode: 'study', label: '공부' },
-  { mode: 'research', label: '연구' },
+  { mode: null, labelKey: 'contextchips.auto' },
+  { mode: 'oncall', labelKey: 'contextchips.oncall' },
+  { mode: 'rounds', labelKey: 'contextchips.rounds' },
+  { mode: 'opd', labelKey: 'contextchips.opd' },
+  { mode: 'study', labelKey: 'contextchips.study' },
+  { mode: 'research', labelKey: 'contextchips.research' },
 ];
 
 export function ContextChips({ value, onChange, testID }: ContextChipsProps) {
+  const lang = useSettingsStore((s) => s.lang);
   return (
     <ScrollView
       horizontal
@@ -41,12 +45,13 @@ export function ContextChips({ value, onChange, testID }: ContextChipsProps) {
     >
       {CHIPS.map((chip) => {
         const active = value === chip.mode;
+        const label = t(lang, chip.labelKey);
         return (
           <Pressable
-            key={chip.label}
+            key={chip.labelKey}
             onPress={() => onChange(chip.mode)}
             accessibilityRole="button"
-            accessibilityLabel={`${chip.label} 맥락`}
+            accessibilityLabel={t(lang, 'contextchips.a11y.chip').replace('{label}', label)}
             accessibilityState={{ selected: active }}
             className={`px-3.5 py-1.5 rounded-full border ${
               active
@@ -59,7 +64,7 @@ export function ContextChips({ value, onChange, testID }: ContextChipsProps) {
                 active ? 'text-white' : 'text-fg-secondary dark:text-fg-d-secondary'
               }`}
             >
-              {chip.label}
+              {label}
             </Text>
           </Pressable>
         );
