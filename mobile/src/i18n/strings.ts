@@ -2124,6 +2124,117 @@ const STRINGS: Dict = {
     ko: '학습 진행 — 오늘의 카드 {due}장, 연속 학습 {streak}일. 학습 화면 열기',
     en: 'Study progress — {due} cards today, {streak}-day streak. Open study screen',
   },
+
+  // ---------------------------------------------------------------
+  // RoundsCheckList — 회진 체크리스트 chrome.
+  //   Checklist item content (labelKo) stays DATA (props).
+  //   F250: 명사형 only (확인/완료/미완료).
+  // ---------------------------------------------------------------
+  'roundscheck.header': { ko: '체크리스트', en: 'Checklist' },
+  'roundscheck.a11y.item': {
+    ko: '{label} {state}, 탭하여 {action} 표시',
+    en: '{label} {state}, tap to mark {action}',
+  },
+  'roundscheck.state.done': { ko: '완료', en: 'done' },
+  'roundscheck.state.todo': { ko: '미완료', en: 'not done' },
+  'roundscheck.action.done': { ko: '완료', en: 'done' },
+  'roundscheck.action.undo': { ko: '취소', en: 'not done' },
+
+  // ---------------------------------------------------------------
+  // RoundsTimerDisplay — 회진 타이머 chrome.
+  //   Timer values (elapsed, target, counts) stay DATA.
+  //   F250: 정보형 only.
+  // ---------------------------------------------------------------
+  'roundstimer.label.paused': { ko: '정지', en: 'Paused' },
+  'roundstimer.target': {
+    ko: '목표 {min}분/환자 · 전체 {total}명',
+    en: 'Target {min} min/patient · {total} total',
+  },
+  'roundstimer.btn.resume': { ko: '재시작', en: 'Resume' },
+  'roundstimer.btn.pause': { ko: '일시정지', en: 'Pause' },
+  'roundstimer.a11y.pill': {
+    ko: '회진 타이머 {elapsed}{paused} — 탭하면 상세 표시',
+    en: 'Rounds timer {elapsed}{paused} — tap for details',
+  },
+  'roundstimer.a11y.pausedSuffix': { ko: ' 일시정지 중', en: ' paused' },
+  'roundstimer.a11y.resume': { ko: '타이머 재시작', en: 'Resume timer' },
+  'roundstimer.a11y.pause': { ko: '타이머 일시정지', en: 'Pause timer' },
+
+  // ---------------------------------------------------------------
+  // ReactionBar — 반응 바 chrome.
+  //   Reaction counts stay DATA; emoji language-neutral.
+  //   F250: 명사형 only.
+  // ---------------------------------------------------------------
+  'reactionbar.label.heart': { ko: '좋아요', en: 'Like' },
+  'reactionbar.label.helpful': { ko: '도움됨', en: 'Helpful' },
+  'reactionbar.label.hmm': { ko: '글쎄요', en: 'Not sure' },
+  'reactionbar.label.report': { ko: '신고', en: 'Report' },
+  'reactionbar.a11y.selectedSuffix': { ko: ' (선택됨)', en: ' (selected)' },
+  'reactionbar.alert.report.title': { ko: '게시물 신고', en: 'Report post' },
+  'reactionbar.alert.report.body': {
+    ko: '이 게시물을 신고하면 숨김 처리되고 검토 대기열에 올라갑니다.',
+    en: 'Reporting this post hides it and adds it to the review queue.',
+  },
+  'reactionbar.alert.cancel': { ko: '취소', en: 'Cancel' },
+  'reactionbar.alert.confirm': { ko: '신고', en: 'Report' },
+
+  // ---------------------------------------------------------------
+  // ContextChips — 맥락 칩 selector chrome.
+  //   Fixed UI set of clinical-context labels (자동/당직/회진/외래/
+  //   공부/연구) — localized as chrome, not data-driven.
+  //   F250: 명사형 only.
+  // ---------------------------------------------------------------
+  'contextchips.auto': { ko: '자동', en: 'Auto' },
+  'contextchips.oncall': { ko: '당직', en: 'On call' },
+  'contextchips.rounds': { ko: '회진', en: 'Rounds' },
+  'contextchips.opd': { ko: '외래', en: 'OPD' },
+  'contextchips.study': { ko: '공부', en: 'Study' },
+  'contextchips.research': { ko: '연구', en: 'Research' },
+  'contextchips.a11y.chip': { ko: '{label} 맥락', en: '{label} context' },
+
+  // ---------------------------------------------------------------
+  // SymptomGuidelineCard — 증상 가이드라인 카드 chrome.
+  //   Symptom/guideline content (symptomKo, specialty, gid, item
+  //   labels) stays DATA (props). F250: 명사형 only.
+  // ---------------------------------------------------------------
+  'symptomcard.a11y.card': {
+    ko: '{symptom} 가이드라인 참고 카드',
+    en: '{symptom} guideline reference card',
+  },
+  'symptomcard.score.a11y': {
+    ko: '{name} 점수 참고 정보',
+    en: '{name} score reference info',
+  },
+  'symptomcard.guidelines.a11y.close': {
+    ko: '관련 가이드라인 목록 닫기',
+    en: 'Close related guidelines list',
+  },
+  'symptomcard.guidelines.a11y.open': {
+    ko: '관련 가이드라인 {count}건 보기',
+    en: 'View {count} related guidelines',
+  },
+  'symptomcard.guidelines.header': {
+    ko: '관련 가이드라인 {count}건',
+    en: 'Related guidelines: {count}',
+  },
+  'symptomcard.guideline.a11y.row': {
+    ko: '가이드라인 {id} 참고',
+    en: 'Guideline {id} reference',
+  },
+  'symptomcard.guideline.cta': { ko: '참고 →', en: 'Reference →' },
+  'symptomcard.guidelines.notice': {
+    ko: '메타데이터 + 학회 링크만 제공 — 본문 저장 없음',
+    en: 'Metadata + society links only — no full text stored',
+  },
+  'symptomcard.missed.header': {
+    ko: '확인 항목 (놓치기 쉬운) — {checked}/{total}',
+    en: 'Check items (easily missed) — {checked}/{total}',
+  },
+  'symptomcard.missed.allDone': { ko: '모두 확인됨', en: 'All checked' },
+  'symptomcard.disclaimer': {
+    ko: '참고용 정보 — 임상 판단은 의료진이 직접 수행',
+    en: 'Reference info — clinical judgment rests with the clinician',
+  },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {

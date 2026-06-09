@@ -23,6 +23,9 @@ import {
 import { Pressable, Text, View } from 'react-native';
 
 import type { CheckListCategory, CheckListItem } from '@/features/rounds/types';
+import { t } from '@/i18n/strings';
+import type { Lang } from '@/stores/settings';
+import { useSettingsStore } from '@/stores/settings';
 
 // ---------------------------------------------------------------------------
 // Props
@@ -66,9 +69,10 @@ interface CheckItemRowProps {
   item: CheckListItem;
   onToggle: (itemId: string, checked: boolean) => void;
   compact?: boolean;
+  lang: Lang;
 }
 
-function CheckItemRow({ item, onToggle, compact = false }: CheckItemRowProps) {
+function CheckItemRow({ item, onToggle, compact = false, lang }: CheckItemRowProps) {
   const Icon = CATEGORY_ICON[item.category];
   const iconColor = CATEGORY_COLOR[item.category];
 
@@ -77,12 +81,17 @@ function CheckItemRow({ item, onToggle, compact = false }: CheckItemRowProps) {
     onToggle(item.id, !item.checked);
   }
 
+  const a11yLabel = t(lang, 'roundscheck.a11y.item')
+    .replace('{label}', item.labelKo)
+    .replace('{state}', t(lang, item.checked ? 'roundscheck.state.done' : 'roundscheck.state.todo'))
+    .replace('{action}', t(lang, item.checked ? 'roundscheck.action.undo' : 'roundscheck.action.done'));
+
   return (
     <Pressable
       onPress={handleToggle}
       accessibilityRole="checkbox"
       accessibilityState={{ checked: item.checked }}
-      accessibilityLabel={`${item.labelKo} ${item.checked ? '완료' : '미완료'}, 탭하여 ${item.checked ? '취소' : '완료'} 표시`}
+      accessibilityLabel={a11yLabel}
       className={`flex-row items-center ${compact ? 'py-2 px-3' : 'py-3 px-4'} active:bg-bg-secondary dark:active:bg-bg-d-secondary rounded-xl`}
     >
       {/* Checkbox icon */}
@@ -124,6 +133,7 @@ export function RoundsCheckList({
   onToggle,
   layout = 'list',
 }: RoundsCheckListProps) {
+  const lang = useSettingsStore((s) => s.lang);
   const doneCount = items.filter((i) => i.checked).length;
 
   if (layout === 'grid') {
@@ -138,7 +148,7 @@ export function RoundsCheckList({
         {/* Progress summary */}
         <View className="flex-row items-center justify-between px-4 py-2">
           <Text className="text-sm font-semibold text-fg-secondary dark:text-fg-d-secondary">
-            체크리스트
+            {t(lang, 'roundscheck.header')}
           </Text>
           <Text className="text-sm font-bold text-emerald-600 dark:text-emerald-400">
             {doneCount}/{items.length}
@@ -149,7 +159,7 @@ export function RoundsCheckList({
           <View key={pairIdx} className="flex-row">
             {pair.map((item) => (
               <View key={item.id} className="flex-1">
-                <CheckItemRow item={item} onToggle={onToggle} compact />
+                <CheckItemRow item={item} onToggle={onToggle} compact lang={lang} />
               </View>
             ))}
           </View>
@@ -164,7 +174,7 @@ export function RoundsCheckList({
       {/* Progress summary */}
       <View className="flex-row items-center justify-between px-4 pt-3 pb-1">
         <Text className="text-sm font-semibold text-fg-secondary dark:text-fg-d-secondary">
-          체크리스트
+          {t(lang, 'roundscheck.header')}
         </Text>
         <Text className="text-sm font-bold text-emerald-600 dark:text-emerald-400">
           {doneCount}/{items.length}
@@ -180,7 +190,7 @@ export function RoundsCheckList({
       </View>
 
       {items.map((item) => (
-        <CheckItemRow key={item.id} item={item} onToggle={onToggle} />
+        <CheckItemRow key={item.id} item={item} onToggle={onToggle} lang={lang} />
       ))}
     </View>
   );
