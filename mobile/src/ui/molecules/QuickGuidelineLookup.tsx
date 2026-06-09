@@ -22,6 +22,9 @@ import {
   type GuidelineMeta,
 } from '@/features/rounds/diagnosisGuidelineMap';
 import { useRoundsStore } from '@/features/rounds/store';
+import { t } from '@/i18n/strings';
+import type { Lang } from '@/stores/settings';
+import { useSettingsStore } from '@/stores/settings';
 
 // ---------------------------------------------------------------------------
 // Props
@@ -41,9 +44,10 @@ export interface QuickGuidelineLookupProps {
 interface GuidelineCardProps {
   meta: GuidelineMeta;
   onPress: (meta: GuidelineMeta) => void;
+  lang: Lang;
 }
 
-function GuidelineCard({ meta, onPress }: GuidelineCardProps) {
+function GuidelineCard({ meta, onPress, lang }: GuidelineCardProps) {
   async function handlePress() {
     try { await Haptics.selectionAsync(); } catch {}
     onPress(meta);
@@ -53,7 +57,10 @@ function GuidelineCard({ meta, onPress }: GuidelineCardProps) {
     <Pressable
       onPress={handlePress}
       accessibilityRole="button"
-      accessibilityLabel={`${meta.nameKo} ${meta.year}년, ${meta.society}. 학회 사이트 참조`}
+      accessibilityLabel={t(lang, 'quicklookup.a11yCard')
+        .replace('{name}', meta.nameKo)
+        .replace('{year}', String(meta.year))
+        .replace('{society}', meta.society)}
       className="flex-row items-start px-4 py-3 bg-token-surface-elevated dark:bg-bg-d-secondary rounded-xl mb-2 active:bg-bg-secondary dark:active:bg-bg-d-tertiary border border-token-border dark:border-bg-d-tertiary"
     >
       {/* Score calc indicator */}
@@ -108,6 +115,7 @@ export function QuickGuidelineLookup({
   maxResults = 3,
 }: QuickGuidelineLookupProps) {
   const [expanded, setExpanded] = useState(false);
+  const lang = useSettingsStore((s) => s.lang);
   const recordLookup = useRoundsStore((s) => s.recordLookup);
 
   const guidelines = getGuidelinesForDiagnosis(diagnosis, maxResults);
@@ -131,9 +139,9 @@ export function QuickGuidelineLookup({
       if (meta.isScoreCalc && meta.calcRoute) {
         // Internal route — handled by router in parent screen
         Alert.alert(
-          '점수 계산기',
-          `${meta.nameKo}\n\n점수 계산기는 [계산기] 탭에서 사용할 수 있습니다.`,
-          [{ text: '확인' }],
+          t(lang, 'quicklookup.scoreCalcTitle'),
+          t(lang, 'quicklookup.scoreCalcBody').replace('{name}', meta.nameKo),
+          [{ text: t(lang, 'common.ok') }],
         );
         return;
       }
@@ -144,17 +152,21 @@ export function QuickGuidelineLookup({
           presentationStyle: WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET,
         });
       } catch {
-        Alert.alert('오류', '학회 사이트를 열 수 없습니다. 나중에 다시 시도해 주세요.', [{ text: '확인' }]);
+        Alert.alert(
+          t(lang, 'quicklookup.errorTitle'),
+          t(lang, 'quicklookup.errorOpenSite'),
+          [{ text: t(lang, 'common.ok') }],
+        );
       }
     },
-    [diagnosis, patientId, recordLookup],
+    [diagnosis, lang, patientId, recordLookup],
   );
 
   if (!hasDiagnosis) {
     return (
       <View className="px-4 py-3">
         <Text className="text-sm text-fg-tertiary dark:text-fg-d-tertiary text-center">
-          진단을 입력하면 관련 가이드라인이 표시됩니다
+          {t(lang, 'quicklookup.prompt')}
         </Text>
       </View>
     );
@@ -166,15 +178,19 @@ export function QuickGuidelineLookup({
       <Pressable
         onPress={() => setExpanded((p) => !p)}
         accessibilityRole="button"
-        accessibilityLabel={expanded ? '가이드라인 목록 접기' : '관련 가이드라인 펼치기'}
+        accessibilityLabel={
+          expanded
+            ? t(lang, 'quicklookup.a11yCollapse')
+            : t(lang, 'quicklookup.a11yExpand')
+        }
         className="flex-row items-center justify-between px-4 py-3 active:bg-bg-secondary dark:active:bg-bg-d-secondary"
       >
         <Text className="text-sm font-semibold text-fg-primary dark:text-fg-d-primary">
-          관련 가이드라인
+          {t(lang, 'quicklookup.header')}
           {hasGuidelines ? ` (${guidelines.length})` : ''}
         </Text>
         <Text className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">
-          {expanded ? '접기 ▲' : '참조 ▼'}
+          {expanded ? t(lang, 'quicklookup.collapseToggle') : t(lang, 'quicklookup.expandToggle')}
         </Text>
       </Pressable>
 
@@ -187,6 +203,7 @@ export function QuickGuidelineLookup({
                   key={meta.id}
                   meta={meta}
                   onPress={handleGuidelinePress}
+                  lang={lang}
                 />
               ))}
               {/* Direct search fallback */}
@@ -194,12 +211,12 @@ export function QuickGuidelineLookup({
                 <Pressable
                   onPress={onSearchPress}
                   accessibilityRole="button"
-                  accessibilityLabel="가이드라인 직접 검색"
+                  accessibilityLabel={t(lang, 'quicklookup.a11yDirectSearch')}
                   className="flex-row items-center justify-center py-2 active:opacity-60"
                 >
                   <Search size={14} color="#6B7280" strokeWidth={2} />
                   <Text className="ml-1.5 text-xs text-fg-secondary dark:text-fg-d-secondary">
-                    직접 검색
+                    {t(lang, 'quicklookup.directSearch')}
                   </Text>
                 </Pressable>
               ) : null}
@@ -207,17 +224,17 @@ export function QuickGuidelineLookup({
           ) : (
             <View className="py-4 items-center">
               <Text className="text-sm text-fg-secondary dark:text-fg-d-secondary text-center">
-                관련 가이드라인을 찾지 못했습니다
+                {t(lang, 'quicklookup.empty')}
               </Text>
               {onSearchPress ? (
                 <Pressable
                   onPress={onSearchPress}
                   accessibilityRole="button"
-                  accessibilityLabel="가이드라인 직접 검색"
+                  accessibilityLabel={t(lang, 'quicklookup.a11yDirectSearch')}
                   className="mt-2 active:opacity-60"
                 >
                   <Text className="text-sm text-emerald-600 dark:text-emerald-400 font-medium">
-                    직접 검색 →
+                    {t(lang, 'quicklookup.directSearchArrow')}
                   </Text>
                 </Pressable>
               ) : null}

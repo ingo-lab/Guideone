@@ -16,6 +16,9 @@ import * as Haptics from 'expo-haptics';
 import { useRef } from 'react';
 import { Animated, Pressable, Text, View } from 'react-native';
 
+import { t } from '@/i18n/strings';
+import type { Lang } from '@/stores/settings';
+import { useSettingsStore } from '@/stores/settings';
 import { PatientAlias } from '@/ui/atoms/PatientAlias';
 import type { RoundsPatient } from '@/features/rounds/types';
 
@@ -41,11 +44,17 @@ const STATUS_DOT_CLASS: Record<string, string> = {
   done:    'bg-emerald-500',
 };
 
-const STATUS_LABEL: Record<string, string> = {
-  pending: '대기 중',
-  active:  '진행 중',
-  done:    '완료',
+/** STRINGS key per patient status — resolved at render via t(lang, …). */
+const STATUS_LABEL_KEY: Record<string, string> = {
+  pending: 'patientcard.status.pending',
+  active:  'patientcard.status.active',
+  done:    'patientcard.status.done',
 };
+
+function statusLabel(lang: Lang, status: string): string {
+  const key = STATUS_LABEL_KEY[status];
+  return key ? t(lang, key) : status;
+}
 
 // ---------------------------------------------------------------------------
 // Checklist completion ratio
@@ -61,7 +70,7 @@ function checklistRatio(patient: RoundsPatient): string {
 // List variant
 // ---------------------------------------------------------------------------
 
-function PatientCardList({ patient, onPress, onSwipeComplete, onSwipeDelete }: Omit<PatientCardProps, 'variant'>) {
+function PatientCardList({ patient, onPress, onSwipeComplete, onSwipeDelete, lang }: Omit<PatientCardProps, 'variant'> & { lang: Lang }) {
   const scale = useRef(new Animated.Value(1)).current;
 
   function handlePressIn() {
@@ -78,7 +87,11 @@ function PatientCardList({ patient, onPress, onSwipeComplete, onSwipeDelete }: O
 
   const isDone = patient.status === 'done';
   const ratio = checklistRatio(patient);
-  const a11yLabel = `환자 ${patient.alias}, ${patient.diagnosis}, ${STATUS_LABEL[patient.status]}, 체크 ${ratio}`;
+  const a11yLabel = t(lang, 'patientcard.a11yList')
+    .replace('{alias}', patient.alias)
+    .replace('{diagnosis}', patient.diagnosis)
+    .replace('{status}', statusLabel(lang, patient.status))
+    .replace('{ratio}', ratio);
 
   return (
     <Animated.View style={{ transform: [{ scale }] }}>
@@ -121,7 +134,7 @@ function PatientCardList({ patient, onPress, onSwipeComplete, onSwipeDelete }: O
 // Detail variant — header section only (screens build the full layout)
 // ---------------------------------------------------------------------------
 
-function PatientCardDetail({ patient }: Omit<PatientCardProps, 'variant'>) {
+function PatientCardDetail({ patient, lang }: Omit<PatientCardProps, 'variant'> & { lang: Lang }) {
   const isDone = patient.status === 'done';
   const ratio = checklistRatio(patient);
   const checkedCount = patient.checklist.filter((i) => i.checked).length;
@@ -131,7 +144,10 @@ function PatientCardDetail({ patient }: Omit<PatientCardProps, 'variant'>) {
   return (
     <View
       className={`px-5 py-4 ${isDone ? 'bg-emerald-50 dark:bg-emerald-900/20' : 'bg-token-surface-elevated dark:bg-bg-d-secondary'}`}
-      accessibilityLabel={`환자 ${patient.alias}, ${patient.diagnosis}, 상태: ${STATUS_LABEL[patient.status]}`}
+      accessibilityLabel={t(lang, 'patientcard.a11yDetail')
+        .replace('{alias}', patient.alias)
+        .replace('{diagnosis}', patient.diagnosis)
+        .replace('{status}', statusLabel(lang, patient.status))}
       accessibilityRole="text"
     >
       {/* Alias + diagnosis */}
@@ -150,11 +166,13 @@ function PatientCardDetail({ patient }: Omit<PatientCardProps, 'variant'>) {
           />
         </View>
         <Text className="ml-3 text-sm font-semibold text-fg-secondary dark:text-fg-d-secondary">
-          체크 {ratio}
+          {t(lang, 'patientcard.checkRatio').replace('{ratio}', ratio)}
         </Text>
         {isDone ? (
           <View className="ml-2 px-2 py-0.5 bg-emerald-100 dark:bg-emerald-900/40 rounded-full">
-            <Text className="text-emerald-700 dark:text-emerald-300 text-xs font-bold">완료</Text>
+            <Text className="text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+              {t(lang, 'patientcard.status.done')}
+            </Text>
           </View>
         ) : null}
       </View>
@@ -167,6 +185,7 @@ function PatientCardDetail({ patient }: Omit<PatientCardProps, 'variant'>) {
 // ---------------------------------------------------------------------------
 
 export function PatientCard({ variant, ...props }: PatientCardProps) {
-  if (variant === 'list') return <PatientCardList {...props} />;
-  return <PatientCardDetail {...props} />;
+  const lang = useSettingsStore((s) => s.lang);
+  if (variant === 'list') return <PatientCardList {...props} lang={lang} />;
+  return <PatientCardDetail {...props} lang={lang} />;
 }

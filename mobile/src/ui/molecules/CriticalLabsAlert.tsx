@@ -25,6 +25,9 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
 import { Fonts } from '@/../constants/theme';
+import { t } from '@/i18n/strings';
+import type { Lang } from '@/stores/settings';
+import { useSettingsStore } from '@/stores/settings';
 import type { RoundsPatient } from '@/features/rounds/types';
 
 // ---------------------------------------------------------------------------
@@ -74,11 +77,16 @@ const SEVERITY_RANK: Record<FlatRow['severity'], number> = {
   low: 2,
 };
 
-const SEVERITY_LABEL: Record<FlatRow['severity'], string> = {
-  high: '주의',
-  medium: '관찰',
-  low: '참고',
+/** STRINGS key per severity step — resolved at render via t(lang, …). */
+const SEVERITY_LABEL_KEY: Record<FlatRow['severity'], string> = {
+  high: 'criticallabs.sev.high',
+  medium: 'criticallabs.sev.medium',
+  low: 'criticallabs.sev.low',
 };
+
+function severityLabel(lang: Lang, severity: FlatRow['severity']): string {
+  return t(lang, SEVERITY_LABEL_KEY[severity]);
+}
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -118,6 +126,7 @@ export function CriticalLabsAlert({
   onSelectPatient,
   initialExpanded,
 }: CriticalLabsAlertProps): React.ReactElement | null {
+  const lang = useSettingsStore((s) => s.lang);
   const rows = useMemo(() => flattenCriticalLabs(patients), [patients]);
 
   const distinctPatients = useMemo(() => {
@@ -137,13 +146,19 @@ export function CriticalLabsAlert({
   return (
     <View
       className="mx-4 mt-3 rounded-2xl border border-rose-200 bg-rose-50"
-      accessibilityLabel={`주의 lab 결과 ${rows.length}건 (환자 ${distinctPatients}명)`}
+      accessibilityLabel={t(lang, 'criticallabs.a11ySummary')
+        .replace('{count}', String(rows.length))
+        .replace('{patients}', String(distinctPatients))}
     >
       <Pressable
         onPress={() => setExpanded((prev) => !prev)}
         accessibilityRole="button"
         accessibilityState={{ expanded }}
-        accessibilityLabel={expanded ? '주의 lab 목록 접기' : '주의 lab 목록 펼치기'}
+        accessibilityLabel={
+          expanded
+            ? t(lang, 'criticallabs.a11yCollapse')
+            : t(lang, 'criticallabs.a11yExpand')
+        }
         className="flex-row items-center px-4 py-3"
       >
         <AlertTriangle size={18} color="#DC2626" strokeWidth={2.4} />
@@ -152,13 +167,13 @@ export function CriticalLabsAlert({
             className="text-rose-700"
             style={{ fontFamily: Fonts.sansSemiBold, fontSize: 14 }}
           >
-            주의 lab · {rows.length}건
+            {t(lang, 'criticallabs.headerCount').replace('{count}', String(rows.length))}
           </Text>
           <Text
             className="text-rose-600"
             style={{ fontFamily: Fonts.sansRegular, fontSize: 11, marginTop: 1 }}
           >
-            환자 {distinctPatients}명 · 정보 제공 (의료진 판단)
+            {t(lang, 'criticallabs.subtitle').replace('{count}', String(distinctPatients))}
           </Text>
         </View>
         {expanded ? (
@@ -179,7 +194,11 @@ export function CriticalLabsAlert({
               key={`${r.patientId}-${r.labName}-${idx}`}
               onPress={() => onSelectPatient?.(r.patientId)}
               accessibilityRole="button"
-              accessibilityLabel={`${r.alias} ${r.labName} ${r.value}, ${SEVERITY_LABEL[r.severity]} 단계`}
+              accessibilityLabel={t(lang, 'criticallabs.a11yRow')
+                .replace('{alias}', r.alias)
+                .replace('{lab}', r.labName)
+                .replace('{value}', r.value)
+                .replace('{sev}', severityLabel(lang, r.severity))}
               className="mt-1.5 mx-2 flex-row items-center rounded-xl bg-white px-3 py-2.5 border border-rose-100"
             >
               {/* Severity badge */}
@@ -194,7 +213,7 @@ export function CriticalLabsAlert({
                     color: SEVERITY_FG[r.severity],
                   }}
                 >
-                  {SEVERITY_LABEL[r.severity]}
+                  {severityLabel(lang, r.severity)}
                 </Text>
               </View>
 
@@ -219,7 +238,7 @@ export function CriticalLabsAlert({
                     marginTop: 1,
                   }}
                 >
-                  기준 {r.refRange}
+                  {t(lang, 'criticallabs.refRange').replace('{range}', r.refRange)}
                 </Text>
               </View>
 
