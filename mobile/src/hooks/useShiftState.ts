@@ -1,10 +1,11 @@
 /**
  * useShiftState — SS01 글랜스 상태 훅. 당직 모드 + 수동 교정 + 시간 → ShiftGlance.
+ * 추가: 본인 ddayEvents 에서 다음 당직까지 D-count(forward-looking glance).
  *
  * resolveShiftState(순수)에 스토어 값을 주입. 회귀 0: 'time' source 면 contextOverride=null.
  * 당직표 roster 자동감지("나")는 미래 phase — 현재 입력은 nightShiftMode + manual + time.
  *
- * (spec: docs/superpowers/specs/2026-06-11-shift-spine-wedge.md §5)
+ * (spec: docs/superpowers/specs/2026-06-11-shift-spine-wedge.md §5–6)
  */
 import { useMemo } from 'react';
 
@@ -13,7 +14,9 @@ import {
   type ShiftGlance,
   type ShiftState,
 } from '@/features/shiftState/resolveShiftState';
+import { selectNextDuty, type NextDuty } from '@/features/shiftState/nextDuty';
 import { useAuthStore } from '@/stores/auth';
+import { useDdayEventsStore } from '@/stores/ddayEvents';
 import { useNightShiftModeStore } from '@/stores/nightShiftMode';
 import { todayStr } from '@/stores/oncall';
 import { effectiveManualState, useShiftStateStore } from '@/stores/shiftState';
@@ -21,6 +24,8 @@ import { effectiveManualState, useShiftStateStore } from '@/stores/shiftState';
 export interface UseShiftStateResult {
   glance: ShiftGlance;
   setManual: (state: ShiftState | null) => void;
+  /** 가장 가까운 미래(오늘 포함) 당직까지 D-count. 없으면 null. */
+  nextDuty: NextDuty | null;
 }
 
 /**
@@ -32,6 +37,7 @@ export function useShiftState(now: Date = new Date()): UseShiftStateResult {
   const manualStateRaw = useShiftStateStore((s) => s.manualState);
   const manualDate = useShiftStateStore((s) => s.manualDate);
   const setManual = useShiftStateStore((s) => s.setManual);
+  const dutyEvents = useDdayEventsStore((s) => s.events);
 
   const glance = useMemo(
     () =>
@@ -44,5 +50,7 @@ export function useShiftState(now: Date = new Date()): UseShiftStateResult {
     [segment, now, nightShiftActive, manualStateRaw, manualDate],
   );
 
-  return { glance, setManual };
+  const nextDuty = useMemo(() => selectNextDuty(dutyEvents, now.getTime()), [dutyEvents, now]);
+
+  return { glance, setManual, nextDuty };
 }

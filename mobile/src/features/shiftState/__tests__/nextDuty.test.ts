@@ -1,0 +1,40 @@
+import { selectNextDuty } from '../nextDuty';
+import type { DdayEvent } from '@/stores/ddayEvents';
+
+// NOW = 2026-06-12 12:00 KST (03:00Z). daysUntil 은 KST day-index 기반.
+const NOW = new Date('2026-06-12T03:00:00Z').getTime();
+
+function ev(over: Partial<DdayEvent> = {}): DdayEvent {
+  return { id: 'x', label: '당직', dateYmd: '2026-06-15', category: '당직', ...over };
+}
+
+describe('selectNextDuty', () => {
+  it('당직 일정 여러 개 → 가장 가까운 미래의 D-count', () => {
+    const events = [ev({ id: 'a', dateYmd: '2026-06-20' }), ev({ id: 'b', dateYmd: '2026-06-15' })];
+    expect(selectNextDuty(events, NOW)).toEqual({ days: 3, label: '당직' });
+  });
+
+  it('label 에 당직 포함도 매칭(category 가 기타여도)', () => {
+    const events = [ev({ id: 'a', category: '기타', label: '야간 당직', dateYmd: '2026-06-14' })];
+    expect(selectNextDuty(events, NOW)?.days).toBe(2);
+  });
+
+  it('당직 일정 없음(학회 등) → null', () => {
+    const events = [ev({ id: 'a', category: '학회', label: '학회 초록', dateYmd: '2026-06-20' })];
+    expect(selectNextDuty(events, NOW)).toBeNull();
+  });
+
+  it('과거 당직 제외', () => {
+    const events = [ev({ id: 'a', dateYmd: '2026-06-10' })];
+    expect(selectNextDuty(events, NOW)).toBeNull();
+  });
+
+  it('오늘 당직(D-DAY) 포함(days=0)', () => {
+    const events = [ev({ id: 'a', dateYmd: '2026-06-12' })];
+    expect(selectNextDuty(events, NOW)?.days).toBe(0);
+  });
+
+  it('빈 배열 → null', () => {
+    expect(selectNextDuty([], NOW)).toBeNull();
+  });
+});

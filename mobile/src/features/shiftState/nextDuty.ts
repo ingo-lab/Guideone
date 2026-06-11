@@ -1,0 +1,43 @@
+/**
+ * nextDuty.ts — SS01 forward-looking glance: 다음 당직까지 D-count.
+ *
+ * 사용자 본인 ddayEvents 중 '당직' 일정(category 또는 label 에 '당직' 포함)에서
+ * 가장 가까운 미래(오늘 포함) 일정까지 남은 일수를 계산 → 글랜스에 "다음 당직 D-3".
+ * 오프 날에도 앱을 열 이유(habit loop)를 완성한다.
+ *
+ * 순수: now 는 ms 주입. ddayCalc.daysUntil 재사용(KST whole-day, 결정적).
+ * PHI 0: ddayEvents 는 입력 시 looksLikePhi 가드 통과분만 → label 안전.
+ * SaMD 비접촉: 본인 일정 카운트(권고·진단 아님).
+ */
+import { daysUntil } from '@/features/dday/ddayCalc';
+import type { DdayEvent } from '@/stores/ddayEvents';
+
+export interface NextDuty {
+  /** 남은 일수(0=오늘, 양수=미래). */
+  days: number;
+  /** 해당 일정 라벨(비-PHI). */
+  label: string;
+}
+
+const DUTY_KEYWORD = '당직';
+
+function isDutyEvent(e: DdayEvent): boolean {
+  return e.category.includes(DUTY_KEYWORD) || e.label.includes(DUTY_KEYWORD);
+}
+
+/**
+ * 가장 가까운 미래(오늘 포함) '당직' 일정까지의 D-count. 없으면 null.
+ */
+export function selectNextDuty(
+  events: readonly DdayEvent[],
+  nowMs: number,
+): NextDuty | null {
+  let best: NextDuty | null = null;
+  for (const e of events) {
+    if (!isDutyEvent(e)) continue;
+    const d = daysUntil(e.dateYmd, nowMs);
+    if (d === null || d < 0) continue; // 과거 제외 — 오늘·미래만
+    if (best === null || d < best.days) best = { days: d, label: e.label };
+  }
+  return best;
+}

@@ -289,7 +289,8 @@ export default function HomeScreen() {
   // Wayfinder 맥락 칩 — null = 자동(추론), 그 외는 NextStepRail 의 manual override.
   const [manualCtx, setManualCtx] = useState<ContextMode | null>(null);
   // SS01 근무 스파인 — 근무 상태 글랜스 + ContextResolver override (회귀 0: time source → null).
-  const { glance: shiftGlance, setManual: setShiftManual } = useShiftState(now);
+  const { glance: shiftGlance, setManual: setShiftManual, nextDuty: shiftNextDuty } =
+    useShiftState(now);
   // Round 208 — 한눈 메트릭은 로컬 스토어에서 파생한 REAL 카운트.
   // 모든 값은 디바이스 로컬·PHI 0 (배열 길이만 노출, 항목 내용은 노출 X).
   // 셀렉터는 React hooks 규칙대로 컴포넌트 최상위에서 무조건 호출.
@@ -434,6 +435,7 @@ export default function HomeScreen() {
             <ShiftStateGlance
               glance={shiftGlance}
               onCorrect={setShiftManual}
+              nextDuty={shiftNextDuty}
               testID="home-shift-glance"
             />
           </View>

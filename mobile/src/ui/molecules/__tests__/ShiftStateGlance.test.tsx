@@ -39,4 +39,20 @@ describe('ShiftStateGlance', () => {
     fireEvent.press(screen.getByLabelText('당직 중 로 설정'));
     expect(onCorrect).toHaveBeenCalledWith(null);
   });
+
+  it('nextDuty 있으면 다음 당직 D-count 표시', () => {
+    render(
+      <ShiftStateGlance
+        glance={glance({ state: 'off' })}
+        onCorrect={jest.fn()}
+        nextDuty={{ days: 3, label: '당직' }}
+      />,
+    );
+    expect(screen.getByText('다음 당직 D-3')).toBeTruthy();
+  });
+
+  it('nextDuty 없으면 D-count 미표시', () => {
+    render(<ShiftStateGlance glance={glance({ state: 'off' })} onCorrect={jest.fn()} />);
+    expect(screen.queryByText(/다음 당직/)).toBeNull();
+  });
 });

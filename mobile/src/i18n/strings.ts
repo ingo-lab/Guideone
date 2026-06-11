@@ -2207,6 +2207,7 @@ const STRINGS: Dict = {
     en: 'Today shift: {state}, {source}',
   },
   'shiftglance.a11y.chip': { ko: '{label} 로 설정', en: 'Set to {label}' },
+  'shiftglance.nextduty': { ko: '다음 당직 {dday}', en: 'Next call {dday}' },
 
   // ShiftToolsRail (SS01) — 근무 상태별 도구 레일. F250: 명사형.
   'shifttools.eyebrow': { ko: '근무 상태 도구', en: 'Shift toolkit' },

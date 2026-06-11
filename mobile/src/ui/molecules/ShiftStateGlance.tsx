@@ -13,10 +13,14 @@ import type { ShiftGlance, ShiftState } from '@/features/shiftState/resolveShift
 import { t } from '@/i18n/strings';
 import { useSettingsStore } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
+import { formatDday } from '@/features/dday/ddayCalc';
+import type { NextDuty } from '@/features/shiftState/nextDuty';
 
 export interface ShiftStateGlanceProps {
   glance: ShiftGlance;
   onCorrect: (state: ShiftState | null) => void;
+  /** 다음 당직 D-count(forward-looking). 없으면 표시 안 함. */
+  nextDuty?: NextDuty | null;
   testID?: string;
 }
 
@@ -47,7 +51,7 @@ const STATE_STYLE: Record<ShiftState, StateStyle> = {
 
 const CHIPS: readonly ShiftState[] = ['working', 'oncall', 'off'];
 
-export function ShiftStateGlance({ glance, onCorrect, testID }: ShiftStateGlanceProps) {
+export function ShiftStateGlance({ glance, onCorrect, nextDuty, testID }: ShiftStateGlanceProps) {
   const lang = useSettingsStore((s) => s.lang);
 
   // 학생·연구자 = 근무(당직) 개념 N/A → 글랜스 미표시.
@@ -59,9 +63,16 @@ export function ShiftStateGlance({ glance, onCorrect, testID }: ShiftStateGlance
     lang,
     glance.source === 'manual' ? 'shiftglance.source.manual' : 'shiftglance.source.auto',
   );
-  const a11yBanner = t(lang, 'shiftglance.a11y.banner')
-    .replace('{state}', stateLabel)
-    .replace('{source}', sourceLabel);
+  const nextDutyText =
+    nextDuty != null
+      ? t(lang, 'shiftglance.nextduty').replace('{dday}', formatDday(nextDuty.days))
+      : null;
+  const a11yBanner = [
+    t(lang, 'shiftglance.a11y.banner').replace('{state}', stateLabel).replace('{source}', sourceLabel),
+    nextDutyText,
+  ]
+    .filter(Boolean)
+    .join(', ');
 
   return (
     <View testID={testID}>
@@ -78,9 +89,16 @@ export function ShiftStateGlance({ glance, onCorrect, testID }: ShiftStateGlance
           importantForAccessibility="no-hide-descendants"
         />
         <Text className={`ml-2.5 text-lg font-extrabold ${style.label}`}>{stateLabel}</Text>
-        <Text className="ml-auto text-2xs font-semibold text-fg-tertiary dark:text-fg-d-tertiary">
-          {sourceLabel}
-        </Text>
+        <View className="ml-auto items-end">
+          <Text className="text-2xs font-semibold text-fg-tertiary dark:text-fg-d-tertiary">
+            {sourceLabel}
+          </Text>
+          {nextDutyText ? (
+            <Text className="mt-0.5 text-2xs font-bold text-warning-700 dark:text-warning-400">
+              {nextDutyText}
+            </Text>
+          ) : null}
+        </View>
       </View>
 
       <View className="flex-row mt-2" style={{ gap: 8 }}>
