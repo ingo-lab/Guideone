@@ -7,6 +7,30 @@
 
 ---
 
+## ★ 세션 2026-06-11 (R275–R277) — idea-collider wedge "내 근무가 곧 홈" (SS01)
+
+> /loop 자율 루프 미션: 스킬 생태계 × idea-collider × 의사 실사용 wedge. 진단: 앱이 기능 최대주의(14탭·60+스토어·유틸 12) = 토스 정반대. idea-collider 성좌 충돌(Mode B)로 wedge 도출: **"내 근무가 곧 홈" (Shift Spine, SS01)** — 토스 잔액 글랜스 ≅ 당직표 글랜스.
+
+### Done (전부 worktree 브랜치 `claude/dazzling-hamilton-ece5bc` 커밋, **미푸시** — 사용자 PR 결정 대기)
+- **R275** (`2036443`) SS01 brain — `mobile/src/features/shiftState/resolveShiftState.ts` 순수(우선순위 manual>roster>nightshift>time, 회귀 0: source==='time'→contextOverride null) + 13 tests. spec: `docs/superpowers/specs/2026-06-11-shift-spine-wedge.md`.
+- **R276** (`863d6a5`) SS01 가시화 — `stores/shiftState.ts`(per-day persist go.shift-state.v1 + effectiveManualState) + `hooks/useShiftState.ts` + `ui/molecules/ShiftStateGlance.tsx`(토큰 only 배너 oncall=warning/working=accent/off=중립 + 교정칩, 학생·연구자 null, a11y) + i18n `shiftglance.*` 9키 + 홈 배선(`NextStepRail manual={(manualCtx ?? shiftGlance.contextOverride) ?? undefined}`). 검증 green.
+- **R277** 통합 — `features.json` SS01 엔트리(category:duty, _persona_verified, _round_verified:277) + `persona-verification.md` R277 batch(5명/5cat: intern-001·r1-er-001·r2-sx-001·r4-anesth-001·fel-sx-thoracic-001, prime=인턴·전공의, 학생·연구자 null 제외) + 본 HANDOFF.
+
+### Next (R278+ 즉시 시작 가능)
+- **R278** 스파인 connectivity 심화: (a) **roster 자동감지** — 기존 `stores/oncall.ts`(당직표 CSV·todayStr·Shift)에서 "나"를 식별해 `resolveShiftState` 의 `rosterShiftToday` 자동 주입(1탭 교정조차 불필요). (b) **다음 당직 D-count** — ddayEvents 당직 카테고리 또는 oncall 미래 entry → 글랜스에 "다음 당직 D-3" 표시. (c) NextStepMatrix 가 `contextOverride` 를 소비해 상태별 12유틸 라우팅 강화.
+- **R279+** 당직표 붙여넣기 온보딩(oncall CSV 재사용) · 시프트 granularity 확장(EM 3교대·수술일/외래일).
+- 잔여 i18n(~38 컴포넌트, R262 식별)은 wedge 미션 후 백로그.
+
+### 검증 기준선 (R277 시점)
+tsc strict **0** · jest 신규 green(resolver 13 · store 6 · molecule 5) + 회귀 0(i18n-coverage ~5000 · F250-KO 128 · NextStepRail/ContextChips 8). 기존 218 suites/15,644 유지(touched 영역만 재실행, full suite 미실행 — node_modules 심링크 검증).
+
+### 막힌 지점 / 정직
+- roster 자동감지 부재 → 현재 wedge 는 nightShiftMode 토글 + 1탭 교정 + 시간 추정으로 동작(MVP). 진짜 당직표 연동이 근본 완화(R278).
+- senior(펠로우·교수)는 당직 빈도 낮아 daily-habit 약함 → prime user = 전공의·인턴(정직 반영).
+- worktree node_modules 부재 → 검증 시 main(`~/Documents/Guideone/mobile/node_modules`) 심링크 후 jest/tsc. 매 틱 재생성.
+
+---
+
 ## ★ 세션 2026-06-07 (R214–R221) — 의존성·보류기능·모드·idea-collider
 
 ### 1. 현재 진행 상태 (Done) — 전부 main 머지 완료
