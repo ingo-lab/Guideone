@@ -13,6 +13,8 @@ import { Modal, Pressable, Text, View } from 'react-native';
 
 import { Fonts } from '@/../constants/theme';
 import type { RoundsPatient } from '@/features/rounds/types';
+import { t } from '@/i18n/strings';
+import { useSettingsStore } from '@/stores/settings';
 import { FLAG_CONFIGS, type PatientFlagKey } from './PatientQuickFlags';
 
 // ---------------------------------------------------------------------------
@@ -36,6 +38,7 @@ export function PatientQuickFlagsSheet({
   onToggleFlag,
   onClose,
 }: PatientQuickFlagsSheetProps) {
+  const lang = useSettingsStore((s) => s.lang);
   if (!patient) return null;
 
   return (
@@ -48,7 +51,7 @@ export function PatientQuickFlagsSheet({
       <Pressable
         style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.4)' }}
         onPress={onClose}
-        accessibilityLabel="닫기"
+        accessibilityLabel={t(lang, 'patientflags.sheet.close')}
       >
         <Pressable
           onPress={(e) => e.stopPropagation()}
@@ -83,7 +86,7 @@ export function PatientQuickFlagsSheet({
             }}
             accessibilityRole="header"
           >
-            빠른 플래그
+            {t(lang, 'patientflags.sheet.title')}
           </Text>
           <Text
             style={{
@@ -97,14 +100,15 @@ export function PatientQuickFlagsSheet({
           </Text>
 
           {/* Flag rows */}
-          {FLAG_CONFIGS.map(({ key, labelKo, Icon, color, bg }) => {
+          {FLAG_CONFIGS.map(({ key, labelKey, Icon, color, bg }) => {
             const isActive = patient.flags?.[key] ?? false;
+            const label = t(lang, labelKey);
             return (
               <Pressable
                 key={key}
                 onPress={() => onToggleFlag(key)}
                 accessibilityRole="switch"
-                accessibilityLabel={`${labelKo} 플래그`}
+                accessibilityLabel={t(lang, 'patientflags.a11y.pill').replace('{label}', label)}
                 accessibilityState={{ checked: isActive }}
                 style={{
                   flexDirection: 'row',
@@ -138,7 +142,7 @@ export function PatientQuickFlagsSheet({
                     color: isActive ? '#191F28' : '#6B7280',
                   }}
                 >
-                  {labelKo}
+                  {label}
                 </Text>
 
                 {/* Toggle pill */}
@@ -175,7 +179,7 @@ export function PatientQuickFlagsSheet({
           <Pressable
             onPress={onClose}
             accessibilityRole="button"
-            accessibilityLabel="닫기"
+            accessibilityLabel={t(lang, 'patientflags.sheet.close')}
             style={{
               marginTop: 20,
               alignItems: 'center',
@@ -189,7 +193,7 @@ export function PatientQuickFlagsSheet({
                 color: '#6B7280',
               }}
             >
-              닫기
+              {t(lang, 'patientflags.sheet.close')}
             </Text>
           </Pressable>
         </Pressable>

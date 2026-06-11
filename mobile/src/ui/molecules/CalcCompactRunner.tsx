@@ -14,6 +14,8 @@ import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 
 import { getCalc } from '@/features/calc/registry';
 import type { CalcInputs, CalcResult, Severity } from '@/features/calc/types';
+import { t } from '@/i18n/strings';
+import { useSettingsStore } from '@/stores/settings';
 
 export interface CalcInsertPayload {
   code: string;
@@ -46,6 +48,7 @@ const SEVERITY_TEXT: Record<Severity, string> = {
 };
 
 export function CalcCompactRunner({ calcCode, onResult, onCancel }: Props) {
+  const lang = useSettingsStore((s) => s.lang);
   const def = getCalc(calcCode);
 
   const initialInputs = useMemo<CalcInputs>(() => {
@@ -75,9 +78,9 @@ export function CalcCompactRunner({ calcCode, onResult, onCancel }: Props) {
   if (!def) {
     return (
       <View className="px-4 py-6 items-center">
-        <Text className="text-fg-tertiary text-sm">계산기를 찾을 수 없어요.</Text>
+        <Text className="text-fg-tertiary text-sm">{t(lang, 'calccompact.notFound')}</Text>
         <Pressable onPress={onCancel} className="mt-3 px-4 py-2 bg-bg-secondary rounded-full">
-          <Text className="text-fg-secondary text-sm font-bold">닫기</Text>
+          <Text className="text-fg-secondary text-sm font-bold">{t(lang, 'calccompact.close')}</Text>
         </Pressable>
       </View>
     );
@@ -146,7 +149,7 @@ export function CalcCompactRunner({ calcCode, onResult, onCancel }: Props) {
                       placeholderTextColor="#8B95A1"
                       keyboardType="decimal-pad"
                       inputMode="decimal"
-                      accessibilityLabel={`${input.labelKo} 숫자 입력`}
+                      accessibilityLabel={t(lang, 'calccompact.a11y.numberInput').replace('{label}', input.labelKo)}
                       className="flex-1 text-fg-primary text-lg font-extrabold tabular-nums"
                     />
                     <Text className="text-fg-tertiary text-sm ml-2">{input.unit}</Text>
@@ -205,7 +208,7 @@ export function CalcCompactRunner({ calcCode, onResult, onCancel }: Props) {
                 </View>
               ) : (
                 <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-1">
-                  결과
+                  {t(lang, 'calccompact.result')}
                 </Text>
               )}
               <View className="flex-row items-baseline">
@@ -219,7 +222,7 @@ export function CalcCompactRunner({ calcCode, onResult, onCancel }: Props) {
               ) : null}
             </>
           ) : (
-            <Text className="text-fg-tertiary text-sm">값을 입력하면 즉시 계산돼요.</Text>
+            <Text className="text-fg-tertiary text-sm">{t(lang, 'calccompact.emptyHint')}</Text>
           )}
         </View>
       </ScrollView>
@@ -230,9 +233,9 @@ export function CalcCompactRunner({ calcCode, onResult, onCancel }: Props) {
           onPress={onCancel}
           className="flex-1 py-3 rounded-2xl bg-bg-secondary active:opacity-70 items-center"
           accessibilityRole="button"
-          accessibilityLabel="취소"
+          accessibilityLabel={t(lang, 'calccompact.cancel')}
         >
-          <Text className="text-fg-secondary text-sm font-extrabold">취소</Text>
+          <Text className="text-fg-secondary text-sm font-extrabold">{t(lang, 'calccompact.cancel')}</Text>
         </Pressable>
         <Pressable
           onPress={handleInsert}
@@ -241,13 +244,13 @@ export function CalcCompactRunner({ calcCode, onResult, onCancel }: Props) {
             result ? 'bg-accent-500 active:opacity-80' : 'bg-bg-tertiary'
           }`}
           accessibilityRole="button"
-          accessibilityLabel="메모에 삽입"
+          accessibilityLabel={t(lang, 'calccompact.insert')}
           accessibilityState={{ disabled: !result }}
         >
           <Text
             className={`text-sm font-extrabold ${result ? 'text-white' : 'text-fg-tertiary'}`}
           >
-            메모에 삽입
+            {t(lang, 'calccompact.insert')}
           </Text>
         </Pressable>
       </View>
