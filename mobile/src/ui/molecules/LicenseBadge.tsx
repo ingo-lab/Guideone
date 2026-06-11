@@ -1,6 +1,7 @@
 import { Lock, Shield, ShieldCheck } from 'lucide-react-native';
 import { Text, View } from 'react-native';
 
+import { t } from '@/i18n/strings';
 import type { LicenseType } from '@/lib/api';
 import { useSettingsStore } from '@/stores/settings';
 
@@ -22,8 +23,8 @@ interface LicenseTone {
   text: string;
   iconColor: string;
   Icon: React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>;
-  labelKo: string;
-  labelEn: string;
+  /** i18n key into STRINGS `licensebadge.*` — resolved via t(lang, …). */
+  labelKey: string;
 }
 
 const TONES: Record<LicenseType, LicenseTone> = {
@@ -32,64 +33,56 @@ const TONES: Record<LicenseType, LicenseTone> = {
     text: 'text-rec-classI',
     iconColor: '#16A34A',
     Icon: ShieldCheck,
-    labelKo: '공공누리',
-    labelEn: 'KOGL (gov public)',
+    labelKey: 'licensebadge.publicNuri',
   },
   PUBLIC_NURI_CANDIDATE: {
     bg: 'bg-accent-50',
     text: 'text-accent-700',
     iconColor: '#059669',
     Icon: Shield,
-    labelKo: '공공누리 (확인 대기)',
-    labelEn: 'KOGL · pending',
+    labelKey: 'licensebadge.publicNuriCandidate',
   },
   CC_BY: {
     bg: 'bg-rec-classI/10',
     text: 'text-rec-classI',
     iconColor: '#16A34A',
     Icon: ShieldCheck,
-    labelKo: 'CC BY',
-    labelEn: 'CC BY',
+    labelKey: 'licensebadge.ccBy',
   },
   CC_BY_ND: {
     bg: 'bg-info/10',
     text: 'text-info',
     iconColor: '#2563EB',
     Icon: Shield,
-    labelKo: 'CC BY-ND',
-    labelEn: 'CC BY-ND',
+    labelKey: 'licensebadge.ccByNd',
   },
   CC_BY_NC: {
     bg: 'bg-warning/10',
     text: 'text-warning',
     iconColor: '#F59E0B',
     Icon: Lock,
-    labelKo: 'CC BY-NC · 링크만',
-    labelEn: 'CC BY-NC · link only',
+    labelKey: 'licensebadge.ccByNc',
   },
   CC_BY_NC_ND: {
     bg: 'bg-warning/10',
     text: 'text-warning',
     iconColor: '#F59E0B',
     Icon: Lock,
-    labelKo: 'CC BY-NC-ND · 링크만',
-    labelEn: 'CC BY-NC-ND · link only',
+    labelKey: 'licensebadge.ccByNcNd',
   },
   PROPRIETARY: {
     bg: 'bg-bg-secondary',
     text: 'text-fg-secondary',
     iconColor: '#4E5968',
     Icon: Lock,
-    labelKo: '학회 저작권 · 링크만',
-    labelEn: 'Society © · link only',
+    labelKey: 'licensebadge.proprietary',
   },
   UNKNOWN: {
     bg: 'bg-bg-secondary',
     text: 'text-fg-tertiary',
     iconColor: '#8B95A1',
     Icon: Lock,
-    labelKo: '라이선스 미확인 · 링크만',
-    labelEn: 'License unverified · link only',
+    labelKey: 'licensebadge.unknown',
   },
 };
 
@@ -100,6 +93,7 @@ interface Props {
 }
 
 export function LicenseBadge({ license = 'UNKNOWN', compact = false }: Props) {
+  const lang = useSettingsStore((s) => s.lang);
   const tone = TONES[license] ?? TONES.UNKNOWN;
   const iconSize = compact ? 10 : 12;
   return (
@@ -110,7 +104,7 @@ export function LicenseBadge({ license = 'UNKNOWN', compact = false }: Props) {
     >
       <tone.Icon size={iconSize} color={tone.iconColor} strokeWidth={2.4} />
       <Text className={`${tone.text} ${compact ? 'text-2xs' : 'text-2xs'} font-extrabold tracking-wide ml-1`}>
-        {tone.labelKo}
+        {t(lang, tone.labelKey)}
       </Text>
     </View>
   );

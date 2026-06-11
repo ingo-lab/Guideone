@@ -2235,6 +2235,64 @@ const STRINGS: Dict = {
     ko: '참고용 정보 — 임상 판단은 의료진이 직접 수행',
     en: 'Reference info — clinical judgment rests with the clinician',
   },
+
+  // ---------------------------------------------------------------
+  // LicenseBadge molecule (라이선스 배지) — fixed UI label set (chrome)
+  // ---------------------------------------------------------------
+  'licensebadge.publicNuri': { ko: '공공누리', en: 'KOGL (gov public)' },
+  'licensebadge.publicNuriCandidate': { ko: '공공누리 (확인 대기)', en: 'KOGL · pending' },
+  'licensebadge.ccBy': { ko: 'CC BY', en: 'CC BY' },
+  'licensebadge.ccByNd': { ko: 'CC BY-ND', en: 'CC BY-ND' },
+  'licensebadge.ccByNc': { ko: 'CC BY-NC · 링크만', en: 'CC BY-NC · link only' },
+  'licensebadge.ccByNcNd': { ko: 'CC BY-NC-ND · 링크만', en: 'CC BY-NC-ND · link only' },
+  'licensebadge.proprietary': { ko: '학회 저작권 · 링크만', en: 'Society © · link only' },
+  'licensebadge.unknown': { ko: '라이선스 미확인 · 링크만', en: 'License unverified · link only' },
+
+  // ---------------------------------------------------------------
+  // PatientQuickFlags / PatientQuickFlagsSheet (환자 퀵 플래그) —
+  // fixed clinical UI noun set (F250-safe), shared across both molecules.
+  // ---------------------------------------------------------------
+  'patientflags.npo': { ko: '금식', en: 'NPO' },
+  'patientflags.contactPrecaution': { ko: '접촉주의', en: 'Contact precaution' },
+  'patientflags.dnar': { ko: 'DNR', en: 'DNR' },
+  'patientflags.allergy': { ko: '알러지', en: 'Allergy' },
+  'patientflags.isolation': { ko: '격리', en: 'Isolation' },
+  'patientflags.a11y.pill': { ko: '{label} 플래그', en: '{label} flag' },
+  'patientflags.sheet.title': { ko: '빠른 플래그', en: 'Quick flags' },
+  'patientflags.sheet.close': { ko: '닫기', en: 'Close' },
+
+  // ---------------------------------------------------------------
+  // InGuidelineSearch molecule (가이드라인 내 검색) — search chrome
+  // ---------------------------------------------------------------
+  'inguidelinesearch.placeholder': { ko: '이 가이드라인 내 검색', en: 'Search within this guideline' },
+  'inguidelinesearch.a11y.input': { ko: '가이드라인 본문 내 검색', en: 'Search within guideline body' },
+  'inguidelinesearch.a11y.clear': { ko: '검색어 지우기', en: 'Clear search' },
+  'inguidelinesearch.a11y.prev': { ko: '이전 일치 항목', en: 'Previous match' },
+  'inguidelinesearch.a11y.next': { ko: '다음 일치 항목', en: 'Next match' },
+  'inguidelinesearch.iframeNotice': {
+    ko: '본문 임베드 모드 — 검색은 학회 페이지에서 직접 이용하세요.',
+    en: 'Embedded body mode — search is available on the society page directly.',
+  },
+  'inguidelinesearch.empty': { ko: '검색 결과 없음', en: 'No matches' },
+  'inguidelinesearch.summary': {
+    ko: '{matches}개 일치 · {sections}개 섹션',
+    en: '{matches} matches · {sections} sections',
+  },
+  'inguidelinesearch.summaryCurrent': {
+    ko: '{matches}개 일치 · {sections}개 섹션 ({current}/{matches})',
+    en: '{matches} matches · {sections} sections ({current}/{matches})',
+  },
+
+  // ---------------------------------------------------------------
+  // CalcCompactRunner molecule (계산기 컴팩트 러너) — runner chrome
+  // ---------------------------------------------------------------
+  'calccompact.notFound': { ko: '계산기를 찾을 수 없어요.', en: 'Calculator not found.' },
+  'calccompact.close': { ko: '닫기', en: 'Close' },
+  'calccompact.result': { ko: '결과', en: 'Result' },
+  'calccompact.emptyHint': { ko: '값을 입력하면 즉시 계산돼요.', en: 'Enter values to compute instantly.' },
+  'calccompact.cancel': { ko: '취소', en: 'Cancel' },
+  'calccompact.insert': { ko: '메모에 삽입', en: 'Insert into note' },
+  'calccompact.a11y.numberInput': { ko: '{label} 숫자 입력', en: '{label} number input' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {

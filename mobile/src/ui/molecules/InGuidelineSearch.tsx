@@ -25,6 +25,9 @@ import { ChevronDown, ChevronUp, Search as SearchIcon, X } from 'lucide-react-na
 import { memo } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
 
+import { t } from '@/i18n/strings';
+import { useSettingsStore } from '@/stores/settings';
+
 export interface InGuidelineSearchProps {
   query: string;
   onQueryChange: (q: string) => void;
@@ -47,8 +50,21 @@ export const InGuidelineSearch = memo(function InGuidelineSearch({
   onNext,
   iframeMode = false,
 }: InGuidelineSearchProps) {
+  const lang = useSettingsStore((s) => s.lang);
   const hasQuery = query.trim().length > 0;
   const hasMatches = totalMatches > 0;
+
+  const summaryText = hasMatches
+    ? (currentMatch > 0
+        ? t(lang, 'inguidelinesearch.summaryCurrent')
+            .replace('{matches}', String(totalMatches))
+            .replace('{sections}', String(matchingSections))
+            .replace('{current}', String(currentMatch))
+            .replace('{matches}', String(totalMatches))
+        : t(lang, 'inguidelinesearch.summary')
+            .replace('{matches}', String(totalMatches))
+            .replace('{sections}', String(matchingSections)))
+    : t(lang, 'inguidelinesearch.empty');
 
   return (
     <View className="mb-3">
@@ -58,10 +74,10 @@ export const InGuidelineSearch = memo(function InGuidelineSearch({
         <TextInput
           value={query}
           onChangeText={onQueryChange}
-          placeholder="이 가이드라인 내 검색"
+          placeholder={t(lang, 'inguidelinesearch.placeholder')}
           placeholderTextColor="#B0B8C1"
           className="flex-1 text-fg-primary text-sm ml-2 py-0"
-          accessibilityLabel="가이드라인 본문 내 검색"
+          accessibilityLabel={t(lang, 'inguidelinesearch.a11y.input')}
           returnKeyType="search"
           clearButtonMode="never"
           autoCorrect={false}
@@ -72,7 +88,7 @@ export const InGuidelineSearch = memo(function InGuidelineSearch({
             onPress={() => onQueryChange('')}
             className="ml-1 p-1 active:opacity-60"
             accessibilityRole="button"
-            accessibilityLabel="검색어 지우기"
+            accessibilityLabel={t(lang, 'inguidelinesearch.a11y.clear')}
           >
             <X size={13} color="#8B95A1" strokeWidth={2.4} />
           </Pressable>
@@ -85,7 +101,7 @@ export const InGuidelineSearch = memo(function InGuidelineSearch({
           /* Iframe / Tier-2 notice */
           <View className="mt-1.5 px-1 flex-row items-center">
             <Text className="text-fg-tertiary text-2xs leading-4 flex-1">
-              본문 임베드 모드 — 검색은 학회 페이지에서 직접 이용하세요.
+              {t(lang, 'inguidelinesearch.iframeNotice')}
             </Text>
           </View>
         ) : (
@@ -97,9 +113,7 @@ export const InGuidelineSearch = memo(function InGuidelineSearch({
               }`}
               accessibilityLiveRegion="polite"
             >
-              {hasMatches
-                ? `${totalMatches}개 일치 · ${matchingSections}개 섹션${currentMatch > 0 ? ` (${currentMatch}/${totalMatches})` : ''}`
-                : '검색 결과 없음'}
+              {summaryText}
             </Text>
 
             {/* Up / Down navigation — only when there are matches */}
@@ -112,7 +126,7 @@ export const InGuidelineSearch = memo(function InGuidelineSearch({
                     totalMatches <= 1 ? 'opacity-30' : ''
                   }`}
                   accessibilityRole="button"
-                  accessibilityLabel="이전 일치 항목"
+                  accessibilityLabel={t(lang, 'inguidelinesearch.a11y.prev')}
                 >
                   <ChevronUp size={14} color="#4E5968" strokeWidth={2.4} />
                 </Pressable>
@@ -123,7 +137,7 @@ export const InGuidelineSearch = memo(function InGuidelineSearch({
                     totalMatches <= 1 ? 'opacity-30' : ''
                   }`}
                   accessibilityRole="button"
-                  accessibilityLabel="다음 일치 항목"
+                  accessibilityLabel={t(lang, 'inguidelinesearch.a11y.next')}
                 >
                   <ChevronDown size={14} color="#4E5968" strokeWidth={2.4} />
                 </Pressable>

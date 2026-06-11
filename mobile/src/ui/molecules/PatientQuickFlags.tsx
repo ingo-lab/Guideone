@@ -22,6 +22,8 @@ import { Pressable, Text, View } from 'react-native';
 
 import { Fonts } from '@/../constants/theme';
 import type { RoundsPatient } from '@/features/rounds/types';
+import { t } from '@/i18n/strings';
+import { useSettingsStore } from '@/stores/settings';
 
 // ---------------------------------------------------------------------------
 // Flag config
@@ -31,7 +33,8 @@ export type PatientFlagKey = keyof NonNullable<RoundsPatient['flags']>;
 
 interface FlagConfig {
   key: PatientFlagKey;
-  labelKo: string;
+  /** i18n key into STRINGS `patientflags.*` — resolved via t(lang, …). */
+  labelKey: string;
   Icon: React.ComponentType<{ size: number; color: string; strokeWidth: number }>;
   /** DS01 token-mapped semantic colors */
   color: string;
@@ -41,35 +44,35 @@ interface FlagConfig {
 const FLAG_CONFIGS: FlagConfig[] = [
   {
     key: 'npo',
-    labelKo: '금식',
+    labelKey: 'patientflags.npo',
     Icon: Ban,
     color: '#DC2626', // red-600
     bg: '#FEE2E2',   // red-100
   },
   {
     key: 'contactPrecaution',
-    labelKo: '접촉주의',
+    labelKey: 'patientflags.contactPrecaution',
     Icon: Shield,
     color: '#D97706', // amber-600
     bg: '#FEF3C7',   // amber-100
   },
   {
     key: 'dnar',
-    labelKo: 'DNR',
+    labelKey: 'patientflags.dnar',
     Icon: Heart,
     color: '#7C3AED', // violet-600
     bg: '#EDE9FE',   // violet-100
   },
   {
     key: 'allergy',
-    labelKo: '알러지',
+    labelKey: 'patientflags.allergy',
     Icon: AlertCircle,
     color: '#B45309', // amber-700
     bg: '#FEF9C3',   // yellow-100
   },
   {
     key: 'isolation',
-    labelKo: '격리',
+    labelKey: 'patientflags.isolation',
     Icon: Lock,
     color: '#0F7575', // brand-teal
     bg: '#CCFBF1',   // teal-100
@@ -95,6 +98,7 @@ export interface PatientQuickFlagsProps {
 // ---------------------------------------------------------------------------
 
 export function PatientQuickFlags({ flags, showAll, onToggleFlag }: PatientQuickFlagsProps) {
+  const lang = useSettingsStore((s) => s.lang);
   const activeConfigs = showAll
     ? FLAG_CONFIGS
     : FLAG_CONFIGS.filter((c) => flags?.[c.key]);
@@ -106,14 +110,15 @@ export function PatientQuickFlags({ flags, showAll, onToggleFlag }: PatientQuick
       style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 5, marginTop: 6 }}
       accessibilityRole="none"
     >
-      {activeConfigs.map(({ key, labelKo, Icon, color, bg }) => {
+      {activeConfigs.map(({ key, labelKey, Icon, color, bg }) => {
         const isActive = flags?.[key] ?? false;
+        const label = t(lang, labelKey);
         return (
           <Pressable
             key={key}
             onPress={() => onToggleFlag?.(key)}
             accessibilityRole="checkbox"
-            accessibilityLabel={`${labelKo} 플래그`}
+            accessibilityLabel={t(lang, 'patientflags.a11y.pill').replace('{label}', label)}
             accessibilityState={{ checked: isActive }}
             hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
             style={{
@@ -137,7 +142,7 @@ export function PatientQuickFlags({ flags, showAll, onToggleFlag }: PatientQuick
                 color: isActive ? color : '#9CA3AF',
               }}
             >
-              {labelKo}
+              {label}
             </Text>
           </Pressable>
         );
