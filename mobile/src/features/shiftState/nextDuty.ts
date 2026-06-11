@@ -41,3 +41,12 @@ export function selectNextDuty(
   }
   return best;
 }
+
+/**
+ * 오늘이 본인 '당직' 일정이면 'night'(roster) 반환 → resolveShiftState rosterShiftToday 로.
+ * 1탭 교정 없이 당직 일정만으로 자동 oncall 감지(우선순위 manual>roster>nightshift>time).
+ */
+export function dutyShiftToday(events: readonly DdayEvent[], nowMs: number): 'night' | null {
+  const nd = selectNextDuty(events, nowMs);
+  return nd != null && nd.days === 0 ? 'night' : null;
+}

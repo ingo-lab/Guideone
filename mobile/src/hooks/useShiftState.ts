@@ -1,9 +1,8 @@
 /**
  * useShiftState — SS01 글랜스 상태 훅. 당직 모드 + 수동 교정 + 시간 → ShiftGlance.
- * 추가: 본인 ddayEvents 에서 다음 당직까지 D-count(forward-looking glance).
+ * 추가: 본인 ddayEvents 에서 (1) 오늘 당직이면 roster 자동감지(1탭 불필요), (2) 다음 당직 D-count.
  *
  * resolveShiftState(순수)에 스토어 값을 주입. 회귀 0: 'time' source 면 contextOverride=null.
- * 당직표 roster 자동감지("나")는 미래 phase — 현재 입력은 nightShiftMode + manual + time.
  *
  * (spec: docs/superpowers/specs/2026-06-11-shift-spine-wedge.md §5–6)
  */
@@ -14,7 +13,7 @@ import {
   type ShiftGlance,
   type ShiftState,
 } from '@/features/shiftState/resolveShiftState';
-import { selectNextDuty, type NextDuty } from '@/features/shiftState/nextDuty';
+import { dutyShiftToday, selectNextDuty, type NextDuty } from '@/features/shiftState/nextDuty';
 import { useAuthStore } from '@/stores/auth';
 import { useDdayEventsStore } from '@/stores/ddayEvents';
 import { useNightShiftModeStore } from '@/stores/nightShiftMode';
@@ -39,15 +38,23 @@ export function useShiftState(now: Date = new Date()): UseShiftStateResult {
   const setManual = useShiftStateStore((s) => s.setManual);
   const dutyEvents = useDdayEventsStore((s) => s.events);
 
+  // 오늘이 본인 '당직' 일정이면 roster='night' → 1탭 없이 자동 oncall.
+  // 우선순위(resolveShiftState): manual > roster > nightshift > time.
+  const rosterShiftToday = useMemo(
+    () => dutyShiftToday(dutyEvents, now.getTime()),
+    [dutyEvents, now],
+  );
+
   const glance = useMemo(
     () =>
       resolveShiftState({
         segment,
         now,
         nightShiftActive,
+        rosterShiftToday,
         manualState: effectiveManualState(manualStateRaw, manualDate, todayStr()),
       }),
-    [segment, now, nightShiftActive, manualStateRaw, manualDate],
+    [segment, now, nightShiftActive, rosterShiftToday, manualStateRaw, manualDate],
   );
 
   const nextDuty = useMemo(() => selectNextDuty(dutyEvents, now.getTime()), [dutyEvents, now]);

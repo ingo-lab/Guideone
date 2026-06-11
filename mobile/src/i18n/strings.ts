@@ -2202,6 +2202,7 @@ const STRINGS: Dict = {
   'shiftglance.state.off': { ko: '오프', en: 'Off' },
   'shiftglance.source.manual': { ko: '내가 설정함', en: 'Set by you' },
   'shiftglance.source.auto': { ko: '자동 추정 · 1탭 교정', en: 'Auto · tap to fix' },
+  'shiftglance.source.roster': { ko: '당직 일정 기준', en: 'From your call schedule' },
   'shiftglance.a11y.banner': {
     ko: '오늘 근무 상태: {state}, {source}',
     en: 'Today shift: {state}, {source}',

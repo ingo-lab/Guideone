@@ -26,6 +26,11 @@ describe('ShiftStateGlance', () => {
     expect(screen.getByText(/자동 추정/)).toBeTruthy();
   });
 
+  it('source=roster(오늘 당직 일정) → 당직 일정 기준 표시', () => {
+    render(<ShiftStateGlance glance={glance({ state: 'oncall', source: 'roster' })} onCorrect={jest.fn()} />);
+    expect(screen.getByText('당직 일정 기준')).toBeTruthy();
+  });
+
   it('칩 탭 → onCorrect(해당 상태) 호출', () => {
     const onCorrect = jest.fn();
     render(<ShiftStateGlance glance={glance({ state: 'working', source: 'time' })} onCorrect={onCorrect} />);

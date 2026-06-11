@@ -1,4 +1,4 @@
-import { selectNextDuty } from '../nextDuty';
+import { dutyShiftToday, selectNextDuty } from '../nextDuty';
 import type { DdayEvent } from '@/stores/ddayEvents';
 
 // NOW = 2026-06-12 12:00 KST (03:00Z). daysUntil 은 KST day-index 기반.
@@ -36,5 +36,19 @@ describe('selectNextDuty', () => {
 
   it('빈 배열 → null', () => {
     expect(selectNextDuty([], NOW)).toBeNull();
+  });
+});
+
+describe('dutyShiftToday', () => {
+  it('오늘 당직 일정 → night', () => {
+    expect(dutyShiftToday([ev({ dateYmd: '2026-06-12' })], NOW)).toBe('night');
+  });
+
+  it('미래 당직만(오늘 아님) → null', () => {
+    expect(dutyShiftToday([ev({ dateYmd: '2026-06-15' })], NOW)).toBeNull();
+  });
+
+  it('당직 일정 없음 → null', () => {
+    expect(dutyShiftToday([], NOW)).toBeNull();
   });
 });

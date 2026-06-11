@@ -9,7 +9,11 @@
  */
 import { Pressable, Text, View } from 'react-native';
 
-import type { ShiftGlance, ShiftState } from '@/features/shiftState/resolveShiftState';
+import type {
+  ShiftGlance,
+  ShiftState,
+  ShiftStateSource,
+} from '@/features/shiftState/resolveShiftState';
 import { t } from '@/i18n/strings';
 import { useSettingsStore } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
@@ -51,6 +55,14 @@ const STATE_STYLE: Record<ShiftState, StateStyle> = {
 
 const CHIPS: readonly ShiftState[] = ['working', 'oncall', 'off'];
 
+// source → 라벨 키. roster(당직 일정)는 권위적이라 별도 표기, nightshift/time 은 '자동 추정'.
+const SOURCE_LABEL_KEY: Record<ShiftStateSource, string> = {
+  manual: 'shiftglance.source.manual',
+  roster: 'shiftglance.source.roster',
+  nightshift: 'shiftglance.source.auto',
+  time: 'shiftglance.source.auto',
+};
+
 export function ShiftStateGlance({ glance, onCorrect, nextDuty, testID }: ShiftStateGlanceProps) {
   const lang = useSettingsStore((s) => s.lang);
 
@@ -59,12 +71,10 @@ export function ShiftStateGlance({ glance, onCorrect, nextDuty, testID }: ShiftS
 
   const style = STATE_STYLE[glance.state];
   const stateLabel = t(lang, `shiftglance.state.${glance.state}`);
-  const sourceLabel = t(
-    lang,
-    glance.source === 'manual' ? 'shiftglance.source.manual' : 'shiftglance.source.auto',
-  );
+  const sourceLabel = t(lang, SOURCE_LABEL_KEY[glance.source]);
+  // 오늘 당직(D-DAY)이면 state 가 이미 '당직 중'을 표시 → 중복 'D-DAY' 숨김(미래만 표시).
   const nextDutyText =
-    nextDuty != null
+    nextDuty != null && nextDuty.days > 0
       ? t(lang, 'shiftglance.nextduty').replace('{dday}', formatDday(nextDuty.days))
       : null;
   const a11yBanner = [
