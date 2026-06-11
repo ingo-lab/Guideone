@@ -2222,6 +2222,13 @@ const STRINGS: Dict = {
   'shiftsetup.cta': { ko: '당직 일정 추가', en: 'Add call dates' },
   'shiftsetup.a11y.dismiss': { ko: '안내 닫기', en: 'Dismiss hint' },
 
+  // OffReviewNudge (R283 연결성) — 오프 날 가이드 변경 리뷰. F250 명사형.
+  'offreview.text': {
+    ko: '오프네요 · 마지막 방문 뒤 바뀐 가이드 {n}개',
+    en: 'Day off — {n} guideline updates since your last visit',
+  },
+  'offreview.a11y': { ko: '바뀐 가이드 {n}개 보기', en: 'View {n} guideline updates' },
+
   // ---------------------------------------------------------------
   // SymptomGuidelineCard — 증상 가이드라인 카드 chrome.
   //   Symptom/guideline content (symptomKo, specialty, gid, item

@@ -60,6 +60,9 @@ import { ShiftStateGlance } from '@/ui/molecules/ShiftStateGlance';
 import { ShiftToolsRail } from '@/ui/molecules/ShiftToolsRail';
 import { ShiftSetupHint } from '@/ui/molecules/ShiftSetupHint';
 import { useShiftStateStore } from '@/stores/shiftState';
+import { OffReviewNudge } from '@/ui/molecules/OffReviewNudge';
+import { GUIDELINE_CHANGES } from '@/data/guidelineChanges';
+import { useGuidelineChangesReadStore } from '@/stores/guidelineChangesRead';
 import { useShiftState } from '@/hooks/useShiftState';
 import { MyTubesSection } from '@/ui/molecules/MyTubesSection';
 import { useRoundsStore } from '@/features/rounds/store';
@@ -301,6 +304,14 @@ export default function HomeScreen() {
     shiftGlance.source === 'time' &&
     shiftNextDuty == null &&
     !setupHintDismissed;
+  // R283 연결성 — 오프 날 '마지막 방문 뒤 바뀐 가이드' 미열람 수(기존 change feed 재사용).
+  const changesReadMap = useGuidelineChangesReadStore((s) => s.readMap);
+  const getUnreadChangeCount = useGuidelineChangesReadStore((s) => s.getUnreadCount);
+  const unreadGuidelineChanges = useMemo(
+    () => getUnreadChangeCount(GUIDELINE_CHANGES, segment),
+    [changesReadMap, segment, getUnreadChangeCount],
+  );
+  const showOffReview = shiftGlance.state === 'off' && unreadGuidelineChanges > 0;
   // Round 208 — 한눈 메트릭은 로컬 스토어에서 파생한 REAL 카운트.
   // 모든 값은 디바이스 로컬·PHI 0 (배열 길이만 노출, 항목 내용은 노출 X).
   // 셀렉터는 React hooks 규칙대로 컴포넌트 최상위에서 무조건 호출.
@@ -464,6 +475,16 @@ export default function HomeScreen() {
           <View className="px-5 mt-3">
             <ShiftToolsRail state={shiftGlance.state} testID="home-shift-tools" />
           </View>
+          {showOffReview ? (
+            <View className="px-5 mt-3">
+              {/* R283 — 오프 날 가이드 변경 리뷰 넛지(연결성: 기존 change feed → SS01 오프) */}
+              <OffReviewNudge
+                count={unreadGuidelineChanges}
+                onOpen={() => router.push('/discover/changes')}
+                testID="home-off-review"
+              />
+            </View>
+          ) : null}
           {/* B×A×E 홈 상단 — 한눈 메트릭 + 다음 한 걸음 + 당신을 위한 동선 */}
           <View className="px-5 mt-4">
             <MetricStrip items={homeMetrics} testID="home-metrics" />
