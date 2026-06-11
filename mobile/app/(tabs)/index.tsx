@@ -57,6 +57,7 @@ import { NextStepRail } from '@/ui/molecules/NextStepRail';
 import { ContextChips } from '@/ui/molecules/ContextChips';
 import type { ContextMode } from '@/lib/clinicalContext';
 import { ShiftStateGlance } from '@/ui/molecules/ShiftStateGlance';
+import { ShiftToolsRail } from '@/ui/molecules/ShiftToolsRail';
 import { useShiftState } from '@/hooks/useShiftState';
 import { MyTubesSection } from '@/ui/molecules/MyTubesSection';
 import { useRoundsStore } from '@/features/rounds/store';
@@ -435,6 +436,10 @@ export default function HomeScreen() {
               onCorrect={setShiftManual}
               testID="home-shift-glance"
             />
+          </View>
+          {/* SS01 — 근무 상태별 도구 레일 (연결성: 당직→야간키트 / 오프→학습) */}
+          <View className="px-5 mt-3">
+            <ShiftToolsRail state={shiftGlance.state} testID="home-shift-tools" />
           </View>
           {/* B×A×E 홈 상단 — 한눈 메트릭 + 다음 한 걸음 + 당신을 위한 동선 */}
           <View className="px-5 mt-4">

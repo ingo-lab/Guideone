@@ -2208,6 +2208,10 @@ const STRINGS: Dict = {
   },
   'shiftglance.a11y.chip': { ko: '{label} 로 설정', en: 'Set to {label}' },
 
+  // ShiftToolsRail (SS01) — 근무 상태별 도구 레일. F250: 명사형.
+  'shifttools.eyebrow': { ko: '근무 상태 도구', en: 'Shift toolkit' },
+  'shifttools.a11y.tile': { ko: '{label} 열기', en: 'Open {label}' },
+
   // ---------------------------------------------------------------
   // SymptomGuidelineCard — 증상 가이드라인 카드 chrome.
   //   Symptom/guideline content (symptomKo, specialty, gid, item
