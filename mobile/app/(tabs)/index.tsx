@@ -56,6 +56,8 @@ import { MetricStrip, type Metric } from '@/ui/molecules/MetricStrip';
 import { NextStepRail } from '@/ui/molecules/NextStepRail';
 import { ContextChips } from '@/ui/molecules/ContextChips';
 import type { ContextMode } from '@/lib/clinicalContext';
+import { ShiftStateGlance } from '@/ui/molecules/ShiftStateGlance';
+import { useShiftState } from '@/hooks/useShiftState';
 import { MyTubesSection } from '@/ui/molecules/MyTubesSection';
 import { useRoundsStore } from '@/features/rounds/store';
 import { elapsedMinutes } from '@/features/rounds/lifecycle';
@@ -285,6 +287,8 @@ export default function HomeScreen() {
   const segmentForRail = segment ?? null;
   // Wayfinder 맥락 칩 — null = 자동(추론), 그 외는 NextStepRail 의 manual override.
   const [manualCtx, setManualCtx] = useState<ContextMode | null>(null);
+  // SS01 근무 스파인 — 근무 상태 글랜스 + ContextResolver override (회귀 0: time source → null).
+  const { glance: shiftGlance, setManual: setShiftManual } = useShiftState(now);
   // Round 208 — 한눈 메트릭은 로컬 스토어에서 파생한 REAL 카운트.
   // 모든 값은 디바이스 로컬·PHI 0 (배열 길이만 노출, 항목 내용은 노출 X).
   // 셀렉터는 React hooks 규칙대로 컴포넌트 최상위에서 무조건 호출.
@@ -424,6 +428,14 @@ export default function HomeScreen() {
             </View>
           </View>
 
+          {/* SS01 — "내 근무가 곧 홈" 근무 상태 글랜스 (passive + 1탭 교정) */}
+          <View className="px-5 mt-4">
+            <ShiftStateGlance
+              glance={shiftGlance}
+              onCorrect={setShiftManual}
+              testID="home-shift-glance"
+            />
+          </View>
           {/* B×A×E 홈 상단 — 한눈 메트릭 + 다음 한 걸음 + 당신을 위한 동선 */}
           <View className="px-5 mt-4">
             <MetricStrip items={homeMetrics} testID="home-metrics" />
@@ -438,7 +450,7 @@ export default function HomeScreen() {
               <NextStepRail
                 segment={segmentForRail}
                 now={now}
-                manual={manualCtx ?? undefined}
+                manual={(manualCtx ?? shiftGlance.contextOverride) ?? undefined}
                 testID="home-nextstep"
               />
             </View>

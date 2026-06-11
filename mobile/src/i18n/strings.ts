@@ -2193,6 +2193,22 @@ const STRINGS: Dict = {
   'contextchips.a11y.chip': { ko: '{label} 맥락', en: '{label} context' },
 
   // ---------------------------------------------------------------
+  // ShiftStateGlance (SS01) — "내 근무가 곧 홈" 근무 상태 글랜스.
+  //   근무 상태 = 본인 근무(PHI 0). F250: 명사형 only(상태·추정).
+  // ---------------------------------------------------------------
+  'shiftglance.eyebrow': { ko: '오늘 상태', en: 'Today' },
+  'shiftglance.state.oncall': { ko: '당직 중', en: 'On call' },
+  'shiftglance.state.working': { ko: '근무 중', en: 'On shift' },
+  'shiftglance.state.off': { ko: '오프', en: 'Off' },
+  'shiftglance.source.manual': { ko: '내가 설정함', en: 'Set by you' },
+  'shiftglance.source.auto': { ko: '자동 추정 · 1탭 교정', en: 'Auto · tap to fix' },
+  'shiftglance.a11y.banner': {
+    ko: '오늘 근무 상태: {state}, {source}',
+    en: 'Today shift: {state}, {source}',
+  },
+  'shiftglance.a11y.chip': { ko: '{label} 로 설정', en: 'Set to {label}' },
+
+  // ---------------------------------------------------------------
   // SymptomGuidelineCard — 증상 가이드라인 카드 chrome.
   //   Symptom/guideline content (symptomKo, specialty, gid, item
   //   labels) stays DATA (props). F250: 명사형 only.
