@@ -18,16 +18,18 @@
 - **R278** (`6429420`) connectivity — 근무 상태별 도구 레일(ShiftToolsRail): 당직→콜·약물·인계·집중리더 / 근무→회진·인계·체크·약물 / 오프→복습·니모닉·EBM·D-day. state→도구4 정적 map(dead-link 0 교차검증), 홈 글랜스 아래. wedge "12유틸→스파인" payoff.
 - **R279** (`1c8fe8f`) forward glance — "다음 당직 D-3"(본인 ddayEvents '당직' selectNextDuty 순수, 6 tests) → 오프 날에도 열 이유 = habit loop 완성.
 - **R280** (`ccc5625`) roster 자동감지 — 오늘 당직 ddayEvent → rosterShiftToday(R275 슬롯 재사용) → 1탭 없이 oncall, source="당직 일정 기준". 페르소나 #1 마찰 해소. **R278–280 은 R277 batch 가 지목한 needs(도구 자동노출·다음 당직·roster) 충족 → SS01 범위 내 enhancement, 별도 페르소나 불요.**
+- **R281** (`f81d65d`) 통합 — HANDOFF R278–280 인계 + features.json SS01 steps 5→8·acceptance 8→11.
+- **R282** (`d6a6a47`) 콜드스타트 코칭 — 첫 실행(근무 미설정 + 당직 일정 0) 글랜스 아래 "근무를 알려주면 자동으로 맞춰져요" + 당직 일정 추가 CTA + 닫기(persist). first-impression 완성. ShiftSetupHint 4 tests.
+- **R283** (`0de8f89`) 연결성 — 오프 날 가이드 변경 리뷰 넛지(기존 change feed → SS01 오프). idea-collider 재실행 verdict: 신규 feature-wedge 불요(기능 최대주의 회피) → 연결성으로 전환. OffReviewNudge 3 tests. **🎯 SS01 9라운드(R275–283) 완결 + 연결성 — ship 지점.**
 
-### Next (R282+ 즉시 시작 가능) — SS01 잔여 + 다음 wedge
-- **R282 후보** 시프트 granularity 확장 — EM day/evening/night 3교대·외과 수술일/외래일을 담는 상태 확장(현재 4-state 의도적 단순). resolveShiftState 입력 확장.
-- **R282 후보** 당직 주기 패턴 — "N일마다 당직" recurring 입력(매 날짜 ddayEvent 없이 roster 자동). dutyCycle 순수 + 스토어 + 입력 UI.
-- **R282 후보** 콜드스타트 코칭 — 당직 일정 0건일 때 글랜스에 "당직 일정 추가" nudge(과한 입력 마찰 없이).
-- **새 wedge** idea-collider 재실행 — 토스 "님이 보냈어요" 등가물(공유→비사용자 노출 viral) 또는 다른 충돌.
-- 잔여 i18n(~38 컴포넌트, R262 식별)은 wedge 미션 후 백로그.
+### Next (R284+) — SHIP 권고
+- **🚢 머지·출시 권고**: SS01 9라운드(R275–283) 완결. idea-collider 재실행 verdict = 신규 feature-wedge 불요(앱 feature-saturated, util #13 = 기능 최대주의 anti-pattern). 규율상 멈추고 ship 이 맞음. 9 클린 커밋(미푸시, 브랜치 `claude/dazzling-hamilton-ece5bc`) → PR.
+- **잔여 SS01(저우선, 실사용 피드백 후)**: 시프트 granularity(EM 3교대·수술일/외래일) · 당직 주기 패턴("N일마다", dutyCycle 순수+스토어+입력 UI).
+- 잔여 i18n(~38 컴포넌트, R262 식별)은 출시 후 백로그.
+- 외부 액션(Apple/Play/EAS/Supabase) = `docs/STEP3-EXTERNAL-CHECKLIST.md`.
 
-### 검증 기준선 (R280 시점)
-tsc strict **0** · jest SS01 신규 green(resolver 13 · shiftState store 6 · ShiftStateGlance molecule 8 · shiftStateTools data 10 · ShiftToolsRail 4 · nextDuty 9) + 회귀 0(i18n-coverage 1252키/0갭 · F250-KO 128 · NextStepRail/ContextChips 8). 기존 218 suites 유지(touched 영역만 재실행, full suite 미실행 — main node_modules 심링크 검증, 매 틱 재생성).
+### 검증 기준선 (R283 시점)
+tsc strict **0** · jest SS01 신규 green(resolver 13 · shiftState store 7 · ShiftStateGlance 8 · shiftStateTools 10 · ShiftToolsRail 4 · nextDuty 9 · ShiftSetupHint 4 · OffReviewNudge 3) + 회귀 0(i18n-coverage 1259키/0갭 · F250-KO 128 · NextStepRail/ContextChips 8). 기존 218 suites 유지(touched 영역만 재실행, full suite 미실행 — main node_modules 심링크 검증, 매 틱 재생성).
 
 ### 막힌 지점 / 정직
 - roster 자동감지 R280 해소(오늘 당직 ddayEvent → 자동 oncall). 잔여: 당직 일정 0건 콜드스타트 + 시프트 granularity(EM 3교대) — R282 후보.
