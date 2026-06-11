@@ -24,6 +24,10 @@ interface ShiftStateStoreState {
   manualDate: string | null;
   /** 1탭 교정. null 전달 시 자동 추정으로 복귀. */
   setManual: (state: ShiftState | null) => void;
+  /** 콜드스타트 코칭(첫 실행 안내)을 닫았는지. */
+  setupHintDismissed: boolean;
+  /** 코칭 닫기 — 영구. */
+  dismissSetupHint: () => void;
 }
 
 export const useShiftStateStore = create<ShiftStateStoreState>()(
@@ -31,17 +35,23 @@ export const useShiftStateStore = create<ShiftStateStoreState>()(
     (set) => ({
       manualState: null,
       manualDate: null,
+      setupHintDismissed: false,
       setManual: (state) =>
         set(
           state === null
             ? { manualState: null, manualDate: null }
             : { manualState: state, manualDate: todayStr() },
         ),
+      dismissSetupHint: () => set({ setupHintDismissed: true }),
     }),
     {
       name: 'go.shift-state.v1',
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: (s) => ({ manualState: s.manualState, manualDate: s.manualDate }),
+      partialize: (s) => ({
+        manualState: s.manualState,
+        manualDate: s.manualDate,
+        setupHintDismissed: s.setupHintDismissed,
+      }),
     },
   ),
 );

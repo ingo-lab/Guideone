@@ -2214,6 +2214,14 @@ const STRINGS: Dict = {
   'shifttools.eyebrow': { ko: '근무 상태 도구', en: 'Shift toolkit' },
   'shifttools.a11y.tile': { ko: '{label} 열기', en: 'Open {label}' },
 
+  // ShiftSetupHint (SS01) — 콜드스타트 코칭. F250: 명사형.
+  'shiftsetup.text': {
+    ko: '근무를 알려주면 글랜스·도구가 자동으로 맞춰져요',
+    en: 'Tell us your shift — the glance and tools adapt automatically',
+  },
+  'shiftsetup.cta': { ko: '당직 일정 추가', en: 'Add call dates' },
+  'shiftsetup.a11y.dismiss': { ko: '안내 닫기', en: 'Dismiss hint' },
+
   // ---------------------------------------------------------------
   // SymptomGuidelineCard — 증상 가이드라인 카드 chrome.
   //   Symptom/guideline content (symptomKo, specialty, gid, item

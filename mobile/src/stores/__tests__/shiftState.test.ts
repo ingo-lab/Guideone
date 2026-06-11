@@ -20,7 +20,7 @@ describe('effectiveManualState (순수)', () => {
 
 describe('useShiftStateStore', () => {
   beforeEach(() => {
-    useShiftStateStore.setState({ manualState: null, manualDate: null });
+    useShiftStateStore.setState({ manualState: null, manualDate: null, setupHintDismissed: false });
   });
 
   it('setManual(state) → manualState + 오늘 날짜 기록', () => {
@@ -36,5 +36,10 @@ describe('useShiftStateStore', () => {
     const s = useShiftStateStore.getState();
     expect(s.manualState).toBeNull();
     expect(s.manualDate).toBeNull();
+  });
+
+  it('dismissSetupHint → setupHintDismissed true(영구)', () => {
+    useShiftStateStore.getState().dismissSetupHint();
+    expect(useShiftStateStore.getState().setupHintDismissed).toBe(true);
   });
 });

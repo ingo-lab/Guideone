@@ -58,6 +58,8 @@ import { ContextChips } from '@/ui/molecules/ContextChips';
 import type { ContextMode } from '@/lib/clinicalContext';
 import { ShiftStateGlance } from '@/ui/molecules/ShiftStateGlance';
 import { ShiftToolsRail } from '@/ui/molecules/ShiftToolsRail';
+import { ShiftSetupHint } from '@/ui/molecules/ShiftSetupHint';
+import { useShiftStateStore } from '@/stores/shiftState';
 import { useShiftState } from '@/hooks/useShiftState';
 import { MyTubesSection } from '@/ui/molecules/MyTubesSection';
 import { useRoundsStore } from '@/features/rounds/store';
@@ -291,6 +293,14 @@ export default function HomeScreen() {
   // SS01 근무 스파인 — 근무 상태 글랜스 + ContextResolver override (회귀 0: time source → null).
   const { glance: shiftGlance, setManual: setShiftManual, nextDuty: shiftNextDuty } =
     useShiftState(now);
+  // SS01 콜드스타트 코칭 — 근무가 시간 추측뿐 + 당직 일정 0 + 미dismiss 일 때만.
+  const setupHintDismissed = useShiftStateStore((s) => s.setupHintDismissed);
+  const dismissSetupHint = useShiftStateStore((s) => s.dismissSetupHint);
+  const showShiftSetupHint =
+    shiftGlance.state !== null &&
+    shiftGlance.source === 'time' &&
+    shiftNextDuty == null &&
+    !setupHintDismissed;
   // Round 208 — 한눈 메트릭은 로컬 스토어에서 파생한 REAL 카운트.
   // 모든 값은 디바이스 로컬·PHI 0 (배열 길이만 노출, 항목 내용은 노출 X).
   // 셀렉터는 React hooks 규칙대로 컴포넌트 최상위에서 무조건 호출.
@@ -439,6 +449,17 @@ export default function HomeScreen() {
               testID="home-shift-glance"
             />
           </View>
+          {showShiftSetupHint ? (
+            <View className="px-5 mt-3">
+              {/* SS01 — 콜드스타트 코칭(첫 실행: 근무 미설정 + 당직 일정 0) */}
+              <ShiftSetupHint
+                visible
+                onAdd={() => router.push('/dday')}
+                onDismiss={dismissSetupHint}
+                testID="home-shift-setup-hint"
+              />
+            </View>
+          ) : null}
           {/* SS01 — 근무 상태별 도구 레일 (연결성: 당직→야간키트 / 오프→학습) */}
           <View className="px-5 mt-3">
             <ShiftToolsRail state={shiftGlance.state} testID="home-shift-tools" />
