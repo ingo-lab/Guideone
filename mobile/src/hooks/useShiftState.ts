@@ -47,7 +47,10 @@ export function useShiftState(now: Date = new Date()): UseShiftStateResult {
   const setManual = useShiftStateStore((s) => s.setManual);
   const dutyEvents = useDdayEventsStore((s) => s.events);
   const oncallEntries = useOncallStore((s) => s.entries);
-  const myName = useAuthStore((s) => s.user?.displayName) ?? '';
+  // R288 — 당직표 "내 이름" 식별이 있으면 우선, 없으면 displayName 매칭(회귀 안전).
+  const myRosterName = useOncallStore((s) => s.myRosterName);
+  const displayName = useAuthStore((s) => s.user?.displayName) ?? '';
+  const myName = myRosterName ?? displayName;
 
   // R287 연결성 — 수동 당직 ddayEvents + oncall 당직표(내 이름 매칭)를 스파인 단일 소스로.
   // 회귀 0: oncall 비거나 이름 매칭 0 → allDuties = dutyEvents.
