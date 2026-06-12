@@ -2193,6 +2193,56 @@ const STRINGS: Dict = {
   'contextchips.a11y.chip': { ko: '{label} 맥락', en: '{label} context' },
 
   // ---------------------------------------------------------------
+  // ShiftStateGlance (SS01) — "내 근무가 곧 홈" 근무 상태 글랜스.
+  //   근무 상태 = 본인 근무(PHI 0). F250: 명사형 only(상태·추정).
+  // ---------------------------------------------------------------
+  'shiftglance.eyebrow': { ko: '오늘 상태', en: 'Today' },
+  'shiftglance.state.oncall': { ko: '당직 중', en: 'On call' },
+  'shiftglance.state.working': { ko: '근무 중', en: 'On shift' },
+  'shiftglance.state.off': { ko: '오프', en: 'Off' },
+  'shiftglance.source.manual': { ko: '내가 설정함', en: 'Set by you' },
+  'shiftglance.source.auto': { ko: '자동 추정 · 1탭 교정', en: 'Auto · tap to fix' },
+  'shiftglance.source.roster': { ko: '당직 일정 기준', en: 'From your call schedule' },
+  'shiftglance.a11y.banner': {
+    ko: '오늘 근무 상태: {state}, {source}',
+    en: 'Today shift: {state}, {source}',
+  },
+  'shiftglance.a11y.chip': { ko: '{label} 로 설정', en: 'Set to {label}' },
+  'shiftglance.nextduty': { ko: '다음 당직 {dday}', en: 'Next call {dday}' },
+
+  // ShiftToolsRail (SS01) — 근무 상태별 도구 레일. F250: 명사형.
+  'shifttools.eyebrow': { ko: '근무 상태 도구', en: 'Shift toolkit' },
+  'shifttools.a11y.tile': { ko: '{label} 열기', en: 'Open {label}' },
+
+  // ShiftSetupHint (SS01) — 콜드스타트 코칭. F250: 명사형.
+  'shiftsetup.text': {
+    ko: '근무를 알려주면 글랜스·도구가 자동으로 맞춰져요',
+    en: 'Tell us your shift — the glance and tools adapt automatically',
+  },
+  'shiftsetup.cta': { ko: '당직 일정 추가', en: 'Add call dates' },
+  'shiftsetup.a11y.dismiss': { ko: '안내 닫기', en: 'Dismiss hint' },
+
+  // OffReviewNudge (R283 연결성) — 오프 날 가이드 변경 리뷰. F250 명사형.
+  'offreview.text': {
+    ko: '오프네요 · 마지막 방문 뒤 바뀐 가이드 {n}개',
+    en: 'Day off — {n} guideline updates since your last visit',
+  },
+  'offreview.a11y': { ko: '바뀐 가이드 {n}개 보기', en: 'View {n} guideline updates' },
+
+  // PreCallForecast (R285) — 당직 예보 선제 브리핑. F250 명사형.
+  'precall.eyebrow': { ko: '당직 예보', en: 'Next call' },
+  'precall.title': { ko: '내일 당직이에요', en: 'On call tomorrow' },
+  'precall.sub': { ko: '야간 키트 미리 보기', en: 'Night kit preview' },
+
+  // DutyWake (R286) — 당직 항적(post-call descent). F250 명사형.
+  'dutywake.eyebrow': { ko: '당직 항적', en: 'Post-call wake' },
+  'dutywake.title': { ko: '어제 당직 마무리', en: "Yesterday's duty wrap-up" },
+  'dutywake.sub': {
+    ko: '남은 기록·인계 정리, 그리고 휴식',
+    en: 'Loose call notes, handoff, and rest',
+  },
+
+  // ---------------------------------------------------------------
   // SymptomGuidelineCard — 증상 가이드라인 카드 chrome.
   //   Symptom/guideline content (symptomKo, specialty, gid, item
   //   labels) stays DATA (props). F250: 명사형 only.

@@ -1992,3 +1992,95 @@ R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Res
 - **Common risk**: (1) **자동 추천·개인 입력을 "확정/표준"으로 오인** — RT01 추천 레일을 "이 역할은 이 도구만"·본인 핀으로, DD01 개인 카운터를 "확정 일정"·팀 기준으로 읽을 소지 → F250 명사형 라벨 + "역할 추천 도구(자동 제안) / 본인 입력 개인 일정, 임상 권고·공식 기록 아님" 면책으로 완화. (2) **검증 부재·미갱신** — RT01 추천이 실제 분과 니즈와 어긋나면 도구 탐색이 좁아지고, DD01 은 잘못 넣거나 갱신 안 한 날짜가 그대로 D-day 로 남아(특히 바쁜 R1·R4) 잘못된 카운트를 신뢰할 위험(전 카테고리 공통).
 - **정직한 발견 (다음 라운드 후보)**: (a) **RT01 의 segment-only 추천 + 본인 핀·응급 도구 누락** — 역할만 보고 분과·학습 우선순위·context 를 안 봐서 마이너 핵심(stu-002)·STEMI 약물 dose(intern-001)·분과 통계 표준(res-stat-001)·심장 RCT(r3-im-001) 같은 실제 니즈를 못 맞춰 검색을 병행하고, 자동 추천을 본인 핀("내 도구")으로 오인할 소지가 있음(intern-001). 사용량 기반 개인화(R208 핀 신호 반영) + 분과/단계 가중 + 추천/핀 시각 구분 강화가 별도 라운드 후보. (b) **DD01 의 콜드 스타트 + 연동·알림·갱신 사각** — 본인이 일정을 손수 넣어야 가치가 생겨 가장 바쁜 인턴·R1 이 진입 못 하고(intern-003·r1-sx-001), 의국 당직표·학회 공지·팀 캘린더 연동이 없어 이중 입력·마감 착오가 나며(r2-im-001·fel-sx-thoracic-001), 알림이 없어 R4 가 직접 안 열면 임박 일정을 놓치고 미갱신 날짜가 옛 D-day 로 남음(r4-anesth-001). 시드 일정 템플릿(전문의 시험·학회 캘린더) + 알림/리마인더 + 안전한 import/공유(PHI 가드 유지)가 별도 라운드 후보. (c) **연구자·실습생은 DD01 의 prime user 아님** — DD01 은 수련 라이프사이클 카운터라 전공의·인턴·펠로우가 prime 이고 학생·연구자는 비prime 으로 의도적 제외(정직 반영); 단, RT01 이 같은 batch 에서 실습생·연구자를 prime 으로 직접 커버해 누적 8/8 유지.
 
+## Round 277 — SS01 Shift Spine wedge ("내 근무가 곧 홈")
+
+> idea-collider 성좌 충돌(Mode B) 산출 wedge. 토스 잔액 글랜스 ≅ 당직표 글랜스 — 매일 곁눈질하는 본인 근무 상태(근무·당직·오프)가 홈 표면을 재라우팅. Prime user = 시프트/당직이 일상인 인턴·전공의(R1–R4); 학생·연구자는 근무 개념 N/A → 글랜스 null 렌더(의도적 제외).
+
+#### `intern-001` — 응급실 rotation 인턴 1개월차 (최ㅇㅇ) · 카테고리: 인턴
+- **(a) When**: 새벽 콜·동의서 사이 앱을 열 때마다 홈 맨 위에서 "당직 중"이 자동으로 떠, 지금이 당직 밤임을 0.5초에 확인해요.
+- **(b) Replaces**: "지금 내가 당직이지/오프지"를 머릿속으로 매번 셈하던 것을 홈 글랜스 한 줄로. 당직이면 콜로그·critical labs·약물 dose 가 알아서 위로 와요.
+- **(c) Friction**: 1개월차라 당직 모드 토글·1탭 교정을 처음엔 모르고 지나칠 수 있어, 시간만 보는 자동 추정이 틀리면 직접 "당직"으로 고쳐야 함을 배워야 해요.
+- **(d) Risk**: 시간 기반 자동 추정이 야간을 "당직"으로 보는데 오프인 밤에도 당직으로 떠 surface 가 어긋날 소지 → source='자동 추정' 표기 + 1탭 교정으로 완화하나 교정 안 하면 오인 여지.
+
+#### `r1-er-001` — 응급의학과 R1 (고ㅇㅇ) · 카테고리: R1
+- **(a) When**: 시프트가 곧 삶인 EM R1 — 출근하며 앱 열면 "근무 중", 야간 시프트엔 "당직 중"이 떠 시프트 정체성과 앱 표면이 일치해요.
+- **(b) Replaces**: UpToDate·MDCalc 처럼 질문 있을 때만 여는 도구를, 시프트 상태가 곧 홈인 앱으로 — 시프트마다 다른 surface 를 0-스위칭으로.
+- **(c) Friction**: EM 은 day/evening/night 3교대라 4-state(근무·당직·오프)로는 evening 시프트의 미묘한 차이를 못 담아 본인이 의미를 매핑해야 해요.
+- **(d) Risk**: roster 자동감지가 아직 없어 시프트 전환마다 1탭 교정이 필요 — 안 하면 자동 추정(시간)이 실제 시프트와 어긋날 수 있음(미래 phase 당직표 연동 예정).
+
+#### `r2-sx-001` — 외과 R2 위장관 (노ㅇㅇ) · 카테고리: R2
+- **(a) When**: 술기 hours 도 모자란 R2 — 콜 사이 짬에 앱 열면 당직/오프가 글랜스로 떠, 오프엔 복습 큐·니모닉이 위로 와 자투리 학습을 유도해요.
+- **(b) Replaces**: 당직/오프에 따라 "지금 뭘 봐야 하나"를 매번 정하던 결정 부담을 상태 기반 자동 라우팅으로.
+- **(c) Friction**: 외과는 수술 스케줄이 당직과 별개로 도는데 글랜스가 수술일/외래일을 따로 구분 못 해 '근무 중' 한 묶음으로만 보여요.
+- **(d) Risk**: 효율을 중시하는 R2 가 자동 추정만 믿고 교정을 안 하면, 오프인데 '근무 중'으로 떠 복습 surface 가 안 올라올 소지.
+
+#### `r4-anesth-001` — 마취통증의학과 R4 보드+봉직 (옹ㅎㅈ) · 카테고리: R4
+- **(a) When**: 주 70 case + 보드 prep 가 겹치는 R4 — 오프 날 앱 열면 "오프"가 떠 보드 복습·EBM 통계가 위로 오고, 당직 날엔 당직 surface 로 자동 전환돼요.
+- **(b) Replaces**: "오늘 오프니까 공부 모드"를 본인이 매번 셋업하던 것을, 근무 상태가 자동으로 학습 surface 를 깔아주는 것으로.
+- **(c) Friction**: 가장 바쁜 R4 라 매일 1탭 교정조차 부담 — roster 자동감지가 없으면 결국 자동 추정에 의존하게 돼요.
+- **(d) Risk**: 미갱신 시 자동 추정이 실제와 어긋나 surface 가 잘못 깔릴 수 있음(DD01 미갱신 위험과 동형) → 당직표 연동(미래)이 근본 완화.
+
+#### `fel-sx-thoracic-001` — 흉부외과 펠로우 (조ㅎㄱ) · 카테고리: 교수님
+- **(a) When**: 흉부 수술·ECMO senior — 당직이 전공의보다 적지만 당직 senior 백업 날엔 글랜스가 "당직 중"으로 떠 콜 대비 surface 를 깔아줘요.
+- **(b) Replaces**: senior 는 당직 빈도가 낮아 "오늘 백업인가"를 잊기 쉬운데, 글랜스가 그 상태를 곁눈질로 상기시켜요.
+- **(c) Friction**: 펠로우/교수는 elective 중심이라 4-state 가 잘 안 맞아(대부분 '근무 중'), 글랜스의 daily-habit 가치가 전공의보다 약해요.
+- **(d) Risk**: senior 가 글랜스를 거의 '근무 중'으로만 보면 wedge 의 습관 루프가 약해져 prime user(전공의·인턴)와 가치 격차가 큼(정직한 한계).
+
+### Coverage summary (R277 batch)
+- **Distinct personas**: 5명 — `intern-001` · `r1-er-001` · `r2-sx-001` · `r4-anesth-001` · `fel-sx-thoracic-001`.
+- **카테고리 커버**: 5개 — 인턴 · R1 · R2 · R4 · 교수님. (≥3 요건 충족.)
+- **Prime user**: 시프트/당직이 일상인 인턴·전공의(R1–R4) — glance 가 매일 열 이유(daily habit hook). 학생·연구자는 근무 개념 N/A → 글랜스 null 렌더(의도적·정직 제외).
+- **Common friction**: (1) **roster 자동감지 부재** → 시프트 전환마다 1탭 교정 필요(가장 바쁜 R4·인턴이 부담). (2) **4-state granularity** — 근무·당직·오프 가 EM 3교대·외과 수술일/외래일·elective senior 의 미묘한 시프트를 다 못 담음(현재 의도적 단순).
+- **Common risk**: 시간 기반 자동 추정이 실제 시프트와 어긋날 때 surface 오라우팅 → source='자동 추정' 표기 + 1탭 교정 + **회귀 0(time→override null)** 으로 완화. 근본 해결 = 당직표(oncall CSV) 연동(R278+).
+- **정직한 발견 (다음 라운드 후보)**: (a) **roster 자동감지** — 기존 oncall CSV(당직표)에서 "나"를 식별해 자동 입력하면 1탭 교정조차 불필요(R278+). (b) **시프트 granularity 확장** — EM day/evening/night, 외과 수술일/외래일을 담는 상태 확장. (c) **senior 가치 격차** — 펠로우·교수는 당직 빈도 낮아 daily-habit 약함 → prime user 는 전공의·인턴(정직 반영, RT01·DD01 과 동일 패턴).
+- **누적 8/8 카테고리 유지** (실습생/인턴/R1/R2/R3/R4/교수님/연구자) — 본 batch 는 5 카테고리 직접 커버(인턴·R1·R2·R4·교수님), 학생·연구자는 SS01 비-prime(글랜스 null)로 의도적 제외(누적 로그 기준 8/8 보존).
+
+## Round 286 — Anticipatory shift-spine (persona check)
+
+> 검증 대상 = SS01 anticipatory 축 (R285 "당직 예보" pre-call + **R286 "당직 항적(DutyWake)" post-call descent**). 개발 팀 Track B(general-purpose) 병렬 산출. Prime = 야간 당직 빈번한 인턴·전공의.
+
+#### intern-001 — 응급실 rotation 1개월차 인턴 (콜 받으면 5초 안에 동의서+dose) · 카테고리: 인턴
+- **(a) 언제 여나**: 당직 전날 저녁, "당직 예보"로 야간 키트(STEMI 1-pager·vanco dose·paging phrase)를 미리 펼칠 때. 당직 다음 날엔 "당직 항적"으로 남은 콜·인계를 정리.
+- **(b) 대체하는 것**: "새벽 3시 STEMI 콜 받고 그제서야 검색+dose 찾기"(quote)를, 콜 오기 전 미리 stage + 끝난 뒤 잔여 정리로 대체.
+- **(c) 새 마찰**: 1개월차라 자기 당직표를 못 외워, 예보/항적이 떠도 진짜 그 날인지 한 번 더 확인하는 불안.
+- **(d) 리스크**: "앱이 챙겨주겠지"라며 phrase 암기를 게을리해, 오프라인·방전 시 pain point 노출.
+
+#### r1-im-001 — 내과 R1 (admission lead + drip rate 직접 결정) · 카테고리: R1
+- **(a) 언제 여나**: 당직 전날 변경 가이드+dose 묶음 prep, 당직 후엔 항적으로 미완 인계·복습 큐 정리.
+- **(b) 대체하는 것**: 당직 중 짬짬이 하던 catch-up을 당직 직전/직후 일괄로.
+- **(c) 새 마찰**: drip은 attending과 같이 결정해 "앱 값 vs 지시" 대조 손이 한 번 늘 수 있음.
+- **(d) 리스크**: stage된 항목만 신뢰해 예보 범위 밖 reference 공백을 늦게 인지.
+
+#### r3-sx-005 — 외과 R3 senior (lap lead + 후배 supervise + 외상 콜) · 카테고리: R3
+- **(a) 언제 여나**: 야간 외상 콜 전 prep, 후 항적으로 남은 노트·집중리더 마무리.
+- **(b) 대체하는 것**: 외상 콜 즉흥 대응을 패턴 기준 사전/사후 정리로.
+- **(c) 새 마찰**: senior 루틴이 굳어 prep이 자기 순서와 안 맞으면 닫고 다시 여는 이중 동작.
+- **(d) 리스크**: 외상 콜 중심 stage 시 lap lead 같은 비당직 핵심이 뒤로 밀림.
+
+#### r4-em-005 — 응급 R4 외상 lead (야간 lead 매일 + supervise + 보드) · 카테고리: R4
+- **(a) 언제 여나**: 매일 야간 lead라 상시. 보드+supervise 겹치는 날 prep 시간 절감.
+- **(c) 새 마찰**: 매일 당직이라 예보/D-3/항적이 거의 상시 → anticipatory 신호의 alert fatigue.
+- **(d) 리스크**: lead 본인 prep 최적화 시, supervise하는 R1-R2 prep 가시성은 사각.
+
+#### att-em-002 — 응급의학 교수 야간 attending (instructor + mentor + 학회) · 카테고리: 교수님
+- **(a) 언제 여나**: 야간 attending 전 F210·노트를 학회 일정과 대조해 그날 mentor 포인트 정리.
+- **(c) 새 마찰**: 당직·학회·외래 불규칙 → 사이클 가정 어긋나면 엉뚱한 날 prep, 한 번 무시 학습.
+- **(d) 리스크**: 핵심 pain "R1-R2 mentor 가시성 X"가 본인 prep만 stage하는 한 미해결.
+
+### Coverage summary (R286 batch)
+- **Distinct personas**: intern-001 · r1-im-001 · r3-sx-005 · r4-em-005 · att-em-002 (5명).
+- **Categories (≥3)**: 인턴 · R1 · R3 · R4 · 교수님 = 5개. 부서: 응급 3 · 내과 1 · 외과 1.
+- **Prime**: 야간 당직 빈번한 응급·내과 후배(intern-001·r1-im-001) — pre-stage/closure 가치 최대.
+- **Common friction**: ① 사이클 가정 오차(불규칙·미암기 시 날짜 재확인) ② 매일 당직자 alert fatigue.
+- **Common risk**: ① 의존 과다(stage 범위 밖 사각) ② supervisor 관점 누락(본인 prep만).
+- **정직한 발견 (R287 후보)**: anticipatory prep이 철저히 1인칭. r4·att 공통 "mentee 가시성 X"는 미해결 → **R287 "팀 당직 예보(supervisor view)"** — 오늘 supervise하는 R1-R2가 어떤 키트를 준비해야 하는지 PHI 0·noun-form·navigation으로 묶기.
+
+## Round 287 — Adoption audit (개발 팀 Track B) + roster bridge
+
+> SS01 전체(R275–286) 실채택 감사. 페르소나 5명(intern-001·r1-sx-001·r2-obgy-001·r3-er-001·att-im-001), 5 카테고리.
+
+- **채택 읽기**: 강한 yes 1(응급 chief) · partial 2(인턴·산과) · no 2(외과 R1·교수). 스파인은 "콜 사이클=하루 척추"인 응급/당직 헤비 세그먼트에만 빛남. 태스크 중심(외과 동의서)·레퍼런스 중심(교수)에겐 `working` override=null이라 no-op.
+- **#1 교차 약점 (치명)**: 차별화 레이어(예보·항적·D-count·자동 oncall)가 전부 **수동 당직 D-day 입력**에 의존. 게다가 PG02 CSV 당직표(oncall 스토어)가 홈 스파인과 **미연결** — `useShiftState.rosterShiftToday`가 `dutyEvents`(수동)에서만 읽음. 가장 바쁜 chief·인턴이 매 당직을 손등록할 리 없어 anticipatory 레이어가 실사용에선 거의 빈 채.
+- **R287 수정 (이번 라운드 적용)**: `rosterBridge.oncallDutyEvents` — oncall 당직표 야간/24시간 엔트리 중 **내 이름(displayName) 매칭**분을 당직 이벤트로 변환 → `useShiftState`에서 수동 ddayEvents와 **union** → selectNextDuty/selectPrevDuty/dutyShiftToday 자동 충전. 회귀 0(매칭 0이면 기존 동일). PHI 0(본인 이름·날짜).
+- **잔여 한계(정직)**: doctorName 익명화 시 이름 매칭 실패 → 무이득(무해). **R288 후보**: 로스터에서 "내 이름 선택" 1회 UI + `working` 세그먼트 분기(외과·교수 no-op 제거). **Track A 권고: 새 surface 그만 쌓고 PR #147 머지.**
+

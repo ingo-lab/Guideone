@@ -7,6 +7,63 @@
 
 ---
 
+## ★ 세션 2026-06-12 (R285–R289) — anticipatory 확장 + roster bridge + 머지 준비
+
+> /loop 자율 루프 계속. idea-collider로 SS01을 reactive→anticipatory로 확장 후, 채택 감사 발견에 따라 plumbing 연결. 개발 팀(병렬 에이전트) 매 라운드 가동. **PR #147 = 14 commits, merge-ready.**
+
+### Done (전부 worktree 커밋 + 푸시, PR #147)
+- **R285** (`1d5267b`) PreCallForecast(당직 예보) — 내일 당직(D-1)이면 야간 키트 pre-stage. idea-collider: 당직×점균 예측적 준비. reactive→anticipatory.
+- **R286** (`644402d`) DutyWake(당직 항적) — 어제 당직(D+1)이면 잔여 closure 노출. 당직×감압 부상. 사이클을 directional loop로 닫음. (팀 2-트랙)
+- **R287** (`b0f0b5e`) rosterBridge — oncall 당직표(내 이름 매칭) → 스파인 당직 소스 union. 채택 감사 #1 갭(예보·항적이 수동 입력에만 의존) 구조 수정. 회귀 0.
+- **R288** (`b6b02d2`) "내 이름" 1회 식별 — oncall 화면 distinct 이름 칩(`oncall.myRosterName`) → bridge 채움. 새 홈 surface 0.
+- **R289** (이번) pre-merge 리뷰(code-reviewer + security-auditor 병렬) → **APPROVE/SHIP**. 리뷰 MEDIUM #2 수정(rosterBridge `includes`→exact `===`, over-collection 방지) + 본 HANDOFF.
+
+### Next — 🚢 머지 권고
+- **PR #147 머지** → guideone.pages.dev 프로덕션 반영. 팀 3회 수렴 = "코드로 풀 건 다 풀림, 진짜 병목=PG02 import 도달률(코드 밖)".
+- fast-follow(머지 후, 비차단): ① `todayStr()` KST 정렬(비-KST 사용자/CI만 영향, code-review MEDIUM #1) ② rosterBridge 행(슬롯) 선택으로 동명이인 완전 해소(R288 한계) ③ working 세그먼트 override(외과·교수 no-op 제거) ④ i18n STRINGS F250 자동 테스트.
+- 새 영역(별도 PR): admission scaffold(당직 사이클과 직교).
+
+### 검증 기준선 (R289)
+tsc strict **0** · SS01 신규 ~60 tests green(resolver·nextDuty·rosterBridge 7·oncall 6·molecules) · 회귀 0 · security/SaMD/PHI/F250 audit CLEAN.
+
+### 막힌 지점 / 정직
+- anticipatory 레이어의 연료(당직 날짜)는 R287/288로 연결됐으나 익명화 로스터·import 도달률이 실채택 상한. 코드 밖 문제.
+- node_modules: worktree 부재 → main 심링크 후 jest/tsc(매 틱).
+
+---
+
+## ★ 세션 2026-06-11 (R275–R277) — idea-collider wedge "내 근무가 곧 홈" (SS01)
+
+> /loop 자율 루프 미션: 스킬 생태계 × idea-collider × 의사 실사용 wedge. 진단: 앱이 기능 최대주의(14탭·60+스토어·유틸 12) = 토스 정반대. idea-collider 성좌 충돌(Mode B)로 wedge 도출: **"내 근무가 곧 홈" (Shift Spine, SS01)** — 토스 잔액 글랜스 ≅ 당직표 글랜스.
+
+### Done (전부 worktree 브랜치 `claude/dazzling-hamilton-ece5bc` 커밋, **미푸시** — 사용자 PR 결정 대기)
+- **R275** (`2036443`) SS01 brain — `mobile/src/features/shiftState/resolveShiftState.ts` 순수(우선순위 manual>roster>nightshift>time, 회귀 0: source==='time'→contextOverride null) + 13 tests. spec: `docs/superpowers/specs/2026-06-11-shift-spine-wedge.md`.
+- **R276** (`863d6a5`) SS01 가시화 — `stores/shiftState.ts`(per-day persist go.shift-state.v1 + effectiveManualState) + `hooks/useShiftState.ts` + `ui/molecules/ShiftStateGlance.tsx`(토큰 only 배너 oncall=warning/working=accent/off=중립 + 교정칩, 학생·연구자 null, a11y) + i18n `shiftglance.*` 9키 + 홈 배선(`NextStepRail manual={(manualCtx ?? shiftGlance.contextOverride) ?? undefined}`). 검증 green.
+- **R277** 통합 — `features.json` SS01 엔트리(category:duty, _persona_verified, _round_verified:277) + `persona-verification.md` R277 batch(5명/5cat: intern-001·r1-er-001·r2-sx-001·r4-anesth-001·fel-sx-thoracic-001, prime=인턴·전공의, 학생·연구자 null 제외) + 본 HANDOFF.
+- **R278** (`6429420`) connectivity — 근무 상태별 도구 레일(ShiftToolsRail): 당직→콜·약물·인계·집중리더 / 근무→회진·인계·체크·약물 / 오프→복습·니모닉·EBM·D-day. state→도구4 정적 map(dead-link 0 교차검증), 홈 글랜스 아래. wedge "12유틸→스파인" payoff.
+- **R279** (`1c8fe8f`) forward glance — "다음 당직 D-3"(본인 ddayEvents '당직' selectNextDuty 순수, 6 tests) → 오프 날에도 열 이유 = habit loop 완성.
+- **R280** (`ccc5625`) roster 자동감지 — 오늘 당직 ddayEvent → rosterShiftToday(R275 슬롯 재사용) → 1탭 없이 oncall, source="당직 일정 기준". 페르소나 #1 마찰 해소. **R278–280 은 R277 batch 가 지목한 needs(도구 자동노출·다음 당직·roster) 충족 → SS01 범위 내 enhancement, 별도 페르소나 불요.**
+- **R281** (`f81d65d`) 통합 — HANDOFF R278–280 인계 + features.json SS01 steps 5→8·acceptance 8→11.
+- **R282** (`d6a6a47`) 콜드스타트 코칭 — 첫 실행(근무 미설정 + 당직 일정 0) 글랜스 아래 "근무를 알려주면 자동으로 맞춰져요" + 당직 일정 추가 CTA + 닫기(persist). first-impression 완성. ShiftSetupHint 4 tests.
+- **R283** (`0de8f89`) 연결성 — 오프 날 가이드 변경 리뷰 넛지(기존 change feed → SS01 오프). idea-collider 재실행 verdict: 신규 feature-wedge 불요(기능 최대주의 회피) → 연결성으로 전환. OffReviewNudge 3 tests. **🎯 SS01 9라운드(R275–283) 완결 + 연결성 — ship 지점.**
+
+### Next (R284+) — SHIP 권고
+- **🚢 머지·출시 권고**: SS01 9라운드(R275–283) 완결. idea-collider 재실행 verdict = 신규 feature-wedge 불요(앱 feature-saturated, util #13 = 기능 최대주의 anti-pattern). 규율상 멈추고 ship 이 맞음. 9 클린 커밋(미푸시, 브랜치 `claude/dazzling-hamilton-ece5bc`) → PR.
+- **잔여 SS01(저우선, 실사용 피드백 후)**: 시프트 granularity(EM 3교대·수술일/외래일) · 당직 주기 패턴("N일마다", dutyCycle 순수+스토어+입력 UI).
+- 잔여 i18n(~38 컴포넌트, R262 식별)은 출시 후 백로그.
+- 외부 액션(Apple/Play/EAS/Supabase) = `docs/STEP3-EXTERNAL-CHECKLIST.md`.
+
+### 검증 기준선 (R283 시점)
+tsc strict **0** · jest SS01 신규 green(resolver 13 · shiftState store 7 · ShiftStateGlance 8 · shiftStateTools 10 · ShiftToolsRail 4 · nextDuty 9 · ShiftSetupHint 4 · OffReviewNudge 3) + 회귀 0(i18n-coverage 1259키/0갭 · F250-KO 128 · NextStepRail/ContextChips 8). 기존 218 suites 유지(touched 영역만 재실행, full suite 미실행 — main node_modules 심링크 검증, 매 틱 재생성).
+
+### 막힌 지점 / 정직
+- roster 자동감지 R280 해소(오늘 당직 ddayEvent → 자동 oncall). 잔여: 당직 일정 0건 콜드스타트 + 시프트 granularity(EM 3교대) — R282 후보.
+- senior(펠로우·교수)는 당직 빈도 낮아 daily-habit 약함 → prime user = 전공의·인턴(정직 반영).
+- oncall 로스터(당직표 CSV)에 "나" 식별자 부재 → 그쪽 자동감지 대신 본인 ddayEvents '당직' 일정 재사용(R280). 당직표 "내 근무 마킹" UX 는 별도 과제.
+- worktree node_modules 부재 → 검증 시 main(`~/Documents/Guideone/mobile/node_modules`) 심링크 후 jest/tsc. 매 틱 재생성.
+
+---
+
 ## ★ 세션 2026-06-07 (R214–R221) — 의존성·보류기능·모드·idea-collider
 
 ### 1. 현재 진행 상태 (Done) — 전부 main 머지 완료

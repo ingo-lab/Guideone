@@ -253,6 +253,25 @@ interface OncallState {
    * If shift is specified, filters to that shift; otherwise resolves from clock.
    */
   current: (department: DepartmentCode, shift?: Shift) => OncallEntry[];
+
+  /** 당직표에서 본인을 식별하는 이름(익명 표기 포함). null=미설정 → displayName 매칭. */
+  myRosterName: string | null;
+  /** 본인 roster 이름 설정. 공백/null → 해제. */
+  setMyRosterName: (name: string | null) => void;
+}
+
+/** 당직표 엔트리에서 중복 제거된 의사명 목록(입력 순서 보존). "내 이름" 피커용. */
+export function distinctDoctorNames(entries: readonly OncallEntry[]): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const e of entries) {
+    const n = e.doctorName.trim();
+    if (n && !seen.has(n)) {
+      seen.add(n);
+      out.push(n);
+    }
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------------------
@@ -263,6 +282,7 @@ export const useOncallStore = create<OncallState>()(
   persist(
     (set, get) => ({
       entries: [],
+      myRosterName: null,
 
       importFromCSV: (csvText, hospitalCode = 'default') => {
         const result = parseCSV(csvText, hospitalCode);
@@ -288,6 +308,9 @@ export const useOncallStore = create<OncallState>()(
           entries: s.entries.map((e) => (e.id === id ? { ...e, ...patch } : e)),
         }));
       },
+
+      setMyRosterName: (name) =>
+        set({ myRosterName: name && name.trim() ? name.trim() : null }),
 
       today: (department) => {
         const date = todayStr();

@@ -17,7 +17,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { DepartmentCode } from '@/data/departmentPresets';
 import { ALL_DEPARTMENT_CODES, DEPARTMENT_PRESETS } from '@/data/departmentPresets';
 import type { OncallEntry, Shift } from '@/stores/oncall';
-import { todayStr, useOncallStore } from '@/stores/oncall';
+import { distinctDoctorNames, todayStr, useOncallStore } from '@/stores/oncall';
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 
 // ---------------------------------------------------------------------------
@@ -308,6 +308,57 @@ function DeptPicker({ value, onChange }: DeptPickerProps) {
 }
 
 // ---------------------------------------------------------------------------
+// MyNameSection (R288) — 당직표 "내 이름" 1회 식별 → roster bridge 자동 충전.
+// 이름 매칭(rosterBridge)으로 본인 야간/24시간 당직이 스파인에 자동 연결.
+// 동명이인은 한계(행 선택은 R289 후보). PHI 0(본인 이름). F250 명사형.
+// ---------------------------------------------------------------------------
+
+function MyNameSection() {
+  const entries = useOncallStore((s) => s.entries);
+  const myRosterName = useOncallStore((s) => s.myRosterName);
+  const setMyRosterName = useOncallStore((s) => s.setMyRosterName);
+  const names = distinctDoctorNames(entries);
+  if (names.length === 0) return null;
+
+  return (
+    <View className="pt-4">
+      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-2xs font-extrabold tracking-widest uppercase px-5 mb-3">
+        내 이름
+      </Text>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} className="px-5" contentContainerStyle={{ gap: 8 }}>
+        {names.map((name) => {
+          const selected = name === myRosterName;
+          return (
+            <Pressable
+              key={name}
+              onPress={() => setMyRosterName(selected ? null : name)}
+              className={[
+                'px-3 py-2 rounded-xl border active:opacity-70',
+                selected
+                  ? 'bg-accent-500 border-accent-500'
+                  : 'bg-white dark:bg-bg-d-secondary border-bg-tertiary dark:border-bg-d-tertiary',
+              ].join(' ')}
+              accessibilityRole="button"
+              accessibilityLabel={name}
+              accessibilityState={{ selected }}
+            >
+              <Text
+                className={`text-xs font-semibold ${selected ? 'text-white' : 'text-fg-secondary dark:text-fg-d-secondary'}`}
+              >
+                {name}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </ScrollView>
+      <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-xs leading-5 px-5 mt-2">
+        당직표에서 본인 이름을 선택하면 내 당직 일정이 예보·다음 당직에 자동으로 연결됩니다.
+      </Text>
+    </View>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Main screen
 // ---------------------------------------------------------------------------
 
@@ -386,6 +437,9 @@ export default function OncallIndexScreen() {
 
         {/* Week grid */}
         <WeekGrid department={department} />
+
+        {/* R288 — 당직표 "내 이름" 식별 (roster bridge fill) */}
+        <MyNameSection />
 
         {/* Instructions */}
         <View className="px-5 mt-6">

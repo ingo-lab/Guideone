@@ -2969,6 +2969,48 @@
       ],
       "_persona_log": "docs/persona-verification.md#round-250--consolidation-batch--2-shipped-idea-collider-features-rt01--dd01",
       "_round_verified": 250
+    },
+    {
+      "id": "SS01",
+      "category": "duty",
+      "phase": "S0",
+      "priority": "P0",
+      "description": "근무 스파인 (Shift Spine) — '내 근무가 곧 홈' wedge. idea-collider 성좌 충돌(Mode B) 산출. 근무 상태(근무·당직·오프)를 ContextResolver 권위 override 로 승격해 홈 표면을 콜 사이클에 맞춰 무설정 재라우팅 (mobile/src/features/shiftState/resolveShiftState.ts + mobile/src/stores/shiftState.ts + mobile/src/hooks/useShiftState.ts + mobile/src/ui/molecules/ShiftStateGlance.tsx + 홈 배선). 토스 잔액 글랜스 ≅ 당직표 글랜스: 매일 곁눈질하는 본인 근무 상태 = daily habit hook. 디바이스 로컬(go.shift-state.v1), SaMD 비접촉(네비 컨텍스트), PHI 0(본인 근무일정만)",
+      "steps": [
+        "홈 상단 근무 상태 글랜스 표시 — 시간+직전값으로 default 추정 (passive 곁눈질)",
+        "1탭 교정 칩(근무·당직·오프)으로 오늘 상태 설정 (manual, per-day persist go.shift-state.v1)",
+        "근무 상태 우선순위 결정 (resolveShiftState: manual > roster > nightshift > time) → ShiftGlance",
+        "contextOverride 가 NextStepRail manual 로 흘러 홈 동선 재라우팅 (oncall/study)",
+        "학생·연구자 = 근무 개념 N/A → 글랜스 null 렌더 (의도적 제외)",
+        "근무 상태별 도구 레일(ShiftToolsRail) — 당직→콜·약물·인계·집중리더 / 근무→회진·인계·체크·약물 / 오프→복습·니모닉·EBM·D-day (R278)",
+        "다음 당직 D-count — 본인 ddayEvents '당직' 일정에서 가장 가까운 미래 표시, 오프 날에도 열 이유 (R279)",
+        "오늘 당직 일정이면 roster 자동감지 → 1탭 없이 oncall, source='당직 일정 기준' (R280)"
+      ],
+      "acceptance": [
+        "근무 상태 우선순위 결정적 (manual>roster>nightshift>time), resolveShiftState 순수 (now 주입, KST)",
+        "회귀 0 — source==='time' 이면 contextOverride=null → 기존 resolveContext 시간로직 바이트 동일",
+        "수동 교정 per-day 유효 — 어제 설정값은 stale 무효(effectiveManualState), 자동 추정 복귀",
+        "PHI 0 — 저장값은 'oncall'|'working'|'off' enum + 날짜뿐, 환자 데이터 없음",
+        "SaMD 비접촉 — 근무 상태는 본인 입력·네비게이션 컨텍스트, 임상 권고·진단 아님",
+        "F250 — 글랜스 라벨 명사형(당직 중·근무 중·오프·자동 추정), 액션 동사 0, i18n ko+en",
+        "디바이스 로컬만 (go.shift-state.v1 AsyncStorage persist) — 네트워크 전송 없음",
+        "글랜스 디자인 토큰 only(hex 0) + a11y(summary 라벨·hitSlop·장식 dot 숨김)",
+        "ShiftToolsRail: state→도구4 정적 map, 모든 href 실재 라우트(dead-link 0 교차검증), 학생·연구자 null (R278)",
+        "다음 당직 D-count: selectNextDuty 순수(ddayCalc 재사용; 오늘 D-DAY는 state 중복이라 미래만 표시) (R279)",
+        "roster 자동감지: dutyShiftToday 순수, 우선순위 manual>roster>nightshift>time, 당직 일정 없으면 회귀 0 (R280)"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "인턴",
+        "R1",
+        "R2",
+        "R4",
+        "교수님"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-277--ss01-shift-spine-wedge",
+      "_round_verified": 277
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",

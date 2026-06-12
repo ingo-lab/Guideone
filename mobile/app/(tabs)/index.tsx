@@ -56,6 +56,17 @@ import { MetricStrip, type Metric } from '@/ui/molecules/MetricStrip';
 import { NextStepRail } from '@/ui/molecules/NextStepRail';
 import { ContextChips } from '@/ui/molecules/ContextChips';
 import type { ContextMode } from '@/lib/clinicalContext';
+import { ShiftStateGlance } from '@/ui/molecules/ShiftStateGlance';
+import { ShiftToolsRail } from '@/ui/molecules/ShiftToolsRail';
+import { PreCallForecast } from '@/ui/molecules/PreCallForecast';
+import { postCallDescent, preCallForecast } from '@/features/shiftState/nextDuty';
+import { DutyWake } from '@/ui/molecules/DutyWake';
+import { ShiftSetupHint } from '@/ui/molecules/ShiftSetupHint';
+import { useShiftStateStore } from '@/stores/shiftState';
+import { OffReviewNudge } from '@/ui/molecules/OffReviewNudge';
+import { GUIDELINE_CHANGES } from '@/data/guidelineChanges';
+import { useGuidelineChangesReadStore } from '@/stores/guidelineChangesRead';
+import { useShiftState } from '@/hooks/useShiftState';
 import { MyTubesSection } from '@/ui/molecules/MyTubesSection';
 import { useRoundsStore } from '@/features/rounds/store';
 import { elapsedMinutes } from '@/features/rounds/lifecycle';
@@ -285,6 +296,35 @@ export default function HomeScreen() {
   const segmentForRail = segment ?? null;
   // Wayfinder 맥락 칩 — null = 자동(추론), 그 외는 NextStepRail 의 manual override.
   const [manualCtx, setManualCtx] = useState<ContextMode | null>(null);
+  // SS01 근무 스파인 — 근무 상태 글랜스 + ContextResolver override (회귀 0: time source → null).
+  const {
+    glance: shiftGlance,
+    setManual: setShiftManual,
+    nextDuty: shiftNextDuty,
+    prevDuty: shiftPrevDuty,
+  } = useShiftState(now);
+  // SS01 콜드스타트 코칭 — 근무가 시간 추측뿐 + 당직 일정 0 + 미dismiss 일 때만.
+  const setupHintDismissed = useShiftStateStore((s) => s.setupHintDismissed);
+  const dismissSetupHint = useShiftStateStore((s) => s.dismissSetupHint);
+  const showShiftSetupHint =
+    shiftGlance.state !== null &&
+    shiftGlance.source === 'time' &&
+    shiftNextDuty == null &&
+    !setupHintDismissed;
+  // R285 선제 — 다음 당직이 내일(D-1)이면 당직 예보(야간 키트 pre-stage). 점균 예측적 준비.
+  const preCall = preCallForecast(shiftNextDuty);
+  const showPreCall = preCall.show && shiftGlance.state !== 'oncall';
+  // R286 하강 — 어제 당직이었으면 당직 항적(잔여 closure). 감압 부상 모티프.
+  const postCall = postCallDescent(shiftPrevDuty);
+  const showDutyWake = shiftGlance.state === 'off' && postCall.show;
+  // R283 연결성 — 오프 날 '마지막 방문 뒤 바뀐 가이드' 미열람 수(기존 change feed 재사용).
+  const changesReadMap = useGuidelineChangesReadStore((s) => s.readMap);
+  const getUnreadChangeCount = useGuidelineChangesReadStore((s) => s.getUnreadCount);
+  const unreadGuidelineChanges = useMemo(
+    () => getUnreadChangeCount(GUIDELINE_CHANGES, segment),
+    [changesReadMap, segment, getUnreadChangeCount],
+  );
+  const showOffReview = shiftGlance.state === 'off' && unreadGuidelineChanges > 0;
   // Round 208 — 한눈 메트릭은 로컬 스토어에서 파생한 REAL 카운트.
   // 모든 값은 디바이스 로컬·PHI 0 (배열 길이만 노출, 항목 내용은 노출 X).
   // 셀렉터는 React hooks 규칙대로 컴포넌트 최상위에서 무조건 호출.
@@ -424,6 +464,52 @@ export default function HomeScreen() {
             </View>
           </View>
 
+          {/* SS01 — "내 근무가 곧 홈" 근무 상태 글랜스 (passive + 1탭 교정) */}
+          <View className="px-5 mt-4">
+            <ShiftStateGlance
+              glance={shiftGlance}
+              onCorrect={setShiftManual}
+              nextDuty={shiftNextDuty}
+              testID="home-shift-glance"
+            />
+          </View>
+          {showShiftSetupHint ? (
+            <View className="px-5 mt-3">
+              {/* SS01 — 콜드스타트 코칭(첫 실행: 근무 미설정 + 당직 일정 0) */}
+              <ShiftSetupHint
+                visible
+                onAdd={() => router.push('/dday')}
+                onDismiss={dismissSetupHint}
+                testID="home-shift-setup-hint"
+              />
+            </View>
+          ) : null}
+          {/* SS01 — 근무 상태별 도구 레일 (연결성: 당직→야간키트 / 오프→학습) */}
+          <View className="px-5 mt-3">
+            <ShiftToolsRail state={shiftGlance.state} testID="home-shift-tools" />
+          </View>
+          {showPreCall ? (
+            <View className="px-5 mt-3">
+              {/* R285 — 당직 예보(선제): 내일 당직이면 야간 키트 pre-stage (점균 예측적 준비) */}
+              <PreCallForecast visible testID="home-precall" />
+            </View>
+          ) : null}
+          {showOffReview ? (
+            <View className="px-5 mt-3">
+              {/* R283 — 오프 날 가이드 변경 리뷰 넛지(연결성: 기존 change feed → SS01 오프) */}
+              <OffReviewNudge
+                count={unreadGuidelineChanges}
+                onOpen={() => router.push('/discover/changes')}
+                testID="home-off-review"
+              />
+            </View>
+          ) : null}
+          {showDutyWake ? (
+            <View className="px-5 mt-3">
+              {/* R286 — 당직 항적(하강): 어제 당직이었으면 잔여 closure pre-stage */}
+              <DutyWake visible testID="home-dutywake" />
+            </View>
+          ) : null}
           {/* B×A×E 홈 상단 — 한눈 메트릭 + 다음 한 걸음 + 당신을 위한 동선 */}
           <View className="px-5 mt-4">
             <MetricStrip items={homeMetrics} testID="home-metrics" />
@@ -438,7 +524,7 @@ export default function HomeScreen() {
               <NextStepRail
                 segment={segmentForRail}
                 now={now}
-                manual={manualCtx ?? undefined}
+                manual={(manualCtx ?? shiftGlance.contextOverride) ?? undefined}
                 testID="home-nextstep"
               />
             </View>
