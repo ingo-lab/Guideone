@@ -1,5 +1,6 @@
 /**
  * Round 116 — i18n EN coverage compliance test.
+ * Round 290 — added F250 KO banned-verb scan for STRINGS ko values.
  *
  * The app declares CFBundleLocalizations: ['ko', 'en'] (app.json) and many
  * UI strings have ko/en pairs. This test guards the central STRINGS dict
@@ -10,6 +11,7 @@
  *   - Neither value may be a TODO sentinel ('__TODO__', 'TODO', 'TBD').
  *   - F250 — banned action verbs absent from EN values
  *     (mirror of __tests__/compliance/no-action-verbs.test.tsx for KO).
+ *   - F250 — banned action verbs absent from KO values (Round 290 gap close).
  *   - Coverage report — fails LOUDLY (not silently) if EN coverage drops.
  *
  * NOT IN SCOPE (separate gap doc lives in docs/BUGS.md § "i18n EN gaps"):
@@ -121,7 +123,113 @@ describe('Round 116 — F250: no banned action verbs in EN i18n values', () => {
 });
 
 // ---------------------------------------------------------------------------
-// 3. t() helper contract
+// 3. F250 — no banned action verbs in KO values (Round 290)
+//
+// WHY: The EN side was already scanned (section 2). The KO side was an
+// unscanned gap — new KO strings added to strings.ts could silently introduce
+// banned clinical action verbs that would appear to Korean-locale users.
+//
+// BANNED LIST: exact mirror of BANNED_VERBS_KO in no-action-verbs.test.tsx
+// (source of truth = mobile/eslint-rules/no-medical-action-verbs.js ACTION_VERBS).
+// Sync this array whenever that ESLint rule is updated.
+//
+// ALLOWLIST RATIONALE (KO_NEGATION_PATTERNS):
+// Several current STRINGS ko values contain banned verb substrings in safe
+// noun-form or clinician-deferral contexts. Each allowlist entry is documented
+// with the specific key(s) it covers and why it is safe under F250:
+//
+//   • 권고 as a NOUN label (동일 권고, 권고 수, 핵심 권고, 권고 등급 요약, etc.)
+//     These are category labels, column headers, and metadata counts — the word
+//     describes a clinical recommendation as an object, it does not direct the
+//     user to act. Covered by: /권고\s*[\({（（]|권고\s*[수등]/
+//     and the broader noun-pairing pattern below.
+//
+//   • 처방 inside "진단·처방은 의료진의 판단에 따라야 합니다"
+//     (symptomsheet.disclaimer) — the sentence explicitly defers prescription
+//     decisions to the clinician. This is an F250-compliant disclaimer, not an
+//     app action directive.
+//     Covered by: /처방은 의료진/
+//
+//   • 처치 inside urgency tooltip definitions ("STAT = 즉시 처치 필요")
+//     These are descriptive definitions of the STAT urgency tier label, not
+//     instructions issued by the app. The app is telling the user what STAT
+//     *means*, not telling the user to perform treatment.
+//     Covered by: /처치 필요/
+// ---------------------------------------------------------------------------
+
+// Canonical KO banned verbs — mirror of no-action-verbs.test.tsx BANNED_VERBS_KO.
+const BANNED_VERBS_KO: readonly string[] = [
+  '처방',
+  '권고',
+  '시행',
+  '투여',
+  '처치',
+];
+
+/**
+ * Safe KO patterns where a banned verb substring is acceptable under F250.
+ * Each regex must be as narrow as possible to avoid masking real violations.
+ */
+const KO_SAFE_PATTERNS: readonly RegExp[] = [
+  // '권고' as a pure NOUN label (not an action directive):
+  //   "동일 권고", "권고 수", "공통 권고 {n}개", "권고 사항", "권고 (신규): …",
+  //   "권고 등급 요약", "핵심 권고 ({count})", "카드 / 권고 / 약 / 점수 검색"
+  //   "본문에서 핵심 권고 5-7개와 …"
+  // Heuristic: '권고' followed/preceded by a noun-marker character or end-of-value.
+  // This covers "…권고" (as trailing noun), "권고 수/등/사항/…" (as leading noun),
+  // and "권고 (…)" (parenthetical qualifier). NOT matched: bare imperative "권고하다".
+  /권고\s*[수등급사항(（{]/,
+  /권고\s*\{/,                // "권고 {n}개" — placeholder follows
+  /공통\s*권고/,              // "공통 권고 {n}개"
+  /동일\s*권고/,              // "동일 권고"
+  /핵심\s*권고/,              // "핵심 권고 …"
+  /카드\s*\/\s*권고/,         // "카드 / 권고 / 약 / 점수 검색" — search category
+  /권고\s*\(/,               // "권고 (신규)", "권고 (차이)"
+  /권고:\s*/,                 // "권고: {text}" — a11y label: just the noun + colon
+  /권고\s*5/,                 // "핵심 권고 5-7개" — count following
+
+  // '처방' in a clinician-deferral disclaimer context:
+  //   "실제 진단·처방은 의료진의 판단에 따라야 합니다"
+  // Safe because the sentence explicitly places prescription authority with
+  // the clinician, not with the app.
+  /처방은 의료진/,
+
+  // '처치' in urgency tier DEFINITION copy:
+  //   "STAT = 즉시 처치 필요 (5분 escalation)"
+  //   "STAT: 즉시 처치 필요. 5분 후 자동 escalation"
+  // Safe because these are definitional descriptions of the STAT tier label —
+  // the app is explaining what the tier means, not instructing the user to
+  // perform treatment. The EN equivalent ("highest priority") does not use
+  // a banned verb.
+  /즉시 처치 필요/,
+];
+
+function isKoSafeContext(value: string): boolean {
+  return KO_SAFE_PATTERNS.some((rx) => rx.test(value));
+}
+
+describe('Round 290 — F250: no banned action verbs in KO i18n values', () => {
+  const allKeys = Object.keys(STRINGS);
+
+  it.each(allKeys)('key "%s": KO value has no banned action verbs', (key) => {
+    const ko = STRINGS[key].ko;
+    for (const verb of BANNED_VERBS_KO) {
+      if (!ko.includes(verb)) continue;
+      // The substring matched — check if the full value is in an allowlisted safe context.
+      if (isKoSafeContext(ko)) continue;
+      // Genuine violation: the verb appears in an action-directive framing.
+      throw new Error(
+        `F250 KO violation: key "${key}" ko value "${ko.slice(0, 120)}" ` +
+          `contains banned verb "${verb}". ` +
+          `If this is a noun or negation context, add a narrow KO_SAFE_PATTERNS entry ` +
+          `with an inline comment explaining why it is safe.`,
+      );
+    }
+  });
+});
+
+// ---------------------------------------------------------------------------
+// 4. t() helper contract
 // ---------------------------------------------------------------------------
 
 describe('Round 116 — t() helper contract', () => {
