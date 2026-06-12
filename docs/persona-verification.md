@@ -2075,3 +2075,12 @@ R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Res
 - **Common risk**: ① 의존 과다(stage 범위 밖 사각) ② supervisor 관점 누락(본인 prep만).
 - **정직한 발견 (R287 후보)**: anticipatory prep이 철저히 1인칭. r4·att 공통 "mentee 가시성 X"는 미해결 → **R287 "팀 당직 예보(supervisor view)"** — 오늘 supervise하는 R1-R2가 어떤 키트를 준비해야 하는지 PHI 0·noun-form·navigation으로 묶기.
 
+## Round 287 — Adoption audit (개발 팀 Track B) + roster bridge
+
+> SS01 전체(R275–286) 실채택 감사. 페르소나 5명(intern-001·r1-sx-001·r2-obgy-001·r3-er-001·att-im-001), 5 카테고리.
+
+- **채택 읽기**: 강한 yes 1(응급 chief) · partial 2(인턴·산과) · no 2(외과 R1·교수). 스파인은 "콜 사이클=하루 척추"인 응급/당직 헤비 세그먼트에만 빛남. 태스크 중심(외과 동의서)·레퍼런스 중심(교수)에겐 `working` override=null이라 no-op.
+- **#1 교차 약점 (치명)**: 차별화 레이어(예보·항적·D-count·자동 oncall)가 전부 **수동 당직 D-day 입력**에 의존. 게다가 PG02 CSV 당직표(oncall 스토어)가 홈 스파인과 **미연결** — `useShiftState.rosterShiftToday`가 `dutyEvents`(수동)에서만 읽음. 가장 바쁜 chief·인턴이 매 당직을 손등록할 리 없어 anticipatory 레이어가 실사용에선 거의 빈 채.
+- **R287 수정 (이번 라운드 적용)**: `rosterBridge.oncallDutyEvents` — oncall 당직표 야간/24시간 엔트리 중 **내 이름(displayName) 매칭**분을 당직 이벤트로 변환 → `useShiftState`에서 수동 ddayEvents와 **union** → selectNextDuty/selectPrevDuty/dutyShiftToday 자동 충전. 회귀 0(매칭 0이면 기존 동일). PHI 0(본인 이름·날짜).
+- **잔여 한계(정직)**: doctorName 익명화 시 이름 매칭 실패 → 무이득(무해). **R288 후보**: 로스터에서 "내 이름 선택" 1회 UI + `working` 세그먼트 분기(외과·교수 no-op 제거). **Track A 권고: 새 surface 그만 쌓고 PR #147 머지.**
+

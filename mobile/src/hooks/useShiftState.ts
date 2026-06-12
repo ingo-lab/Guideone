@@ -20,10 +20,11 @@ import {
   type NextDuty,
   type PrevDuty,
 } from '@/features/shiftState/nextDuty';
+import { oncallDutyEvents } from '@/features/shiftState/rosterBridge';
 import { useAuthStore } from '@/stores/auth';
 import { useDdayEventsStore } from '@/stores/ddayEvents';
 import { useNightShiftModeStore } from '@/stores/nightShiftMode';
-import { todayStr } from '@/stores/oncall';
+import { todayStr, useOncallStore } from '@/stores/oncall';
 import { effectiveManualState, useShiftStateStore } from '@/stores/shiftState';
 
 export interface UseShiftStateResult {
@@ -45,12 +46,21 @@ export function useShiftState(now: Date = new Date()): UseShiftStateResult {
   const manualDate = useShiftStateStore((s) => s.manualDate);
   const setManual = useShiftStateStore((s) => s.setManual);
   const dutyEvents = useDdayEventsStore((s) => s.events);
+  const oncallEntries = useOncallStore((s) => s.entries);
+  const myName = useAuthStore((s) => s.user?.displayName) ?? '';
+
+  // R287 연결성 — 수동 당직 ddayEvents + oncall 당직표(내 이름 매칭)를 스파인 단일 소스로.
+  // 회귀 0: oncall 비거나 이름 매칭 0 → allDuties = dutyEvents.
+  const allDuties = useMemo(
+    () => [...dutyEvents, ...oncallDutyEvents(oncallEntries, myName)],
+    [dutyEvents, oncallEntries, myName],
+  );
 
   // 오늘이 본인 '당직' 일정이면 roster='night' → 1탭 없이 자동 oncall.
   // 우선순위(resolveShiftState): manual > roster > nightshift > time.
   const rosterShiftToday = useMemo(
-    () => dutyShiftToday(dutyEvents, now.getTime()),
-    [dutyEvents, now],
+    () => dutyShiftToday(allDuties, now.getTime()),
+    [allDuties, now],
   );
 
   const glance = useMemo(
@@ -65,8 +75,8 @@ export function useShiftState(now: Date = new Date()): UseShiftStateResult {
     [segment, now, nightShiftActive, rosterShiftToday, manualStateRaw, manualDate],
   );
 
-  const nextDuty = useMemo(() => selectNextDuty(dutyEvents, now.getTime()), [dutyEvents, now]);
-  const prevDuty = useMemo(() => selectPrevDuty(dutyEvents, now.getTime()), [dutyEvents, now]);
+  const nextDuty = useMemo(() => selectNextDuty(allDuties, now.getTime()), [allDuties, now]);
+  const prevDuty = useMemo(() => selectPrevDuty(allDuties, now.getTime()), [allDuties, now]);
 
   return { glance, setManual, nextDuty, prevDuty };
 }
