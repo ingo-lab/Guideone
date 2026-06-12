@@ -1,4 +1,4 @@
-import { dutyShiftToday, selectNextDuty } from '../nextDuty';
+import { dutyShiftToday, preCallForecast, selectNextDuty } from '../nextDuty';
 import type { DdayEvent } from '@/stores/ddayEvents';
 
 // NOW = 2026-06-12 12:00 KST (03:00Z). daysUntil 은 KST day-index 기반.
@@ -50,5 +50,20 @@ describe('dutyShiftToday', () => {
 
   it('당직 일정 없음 → null', () => {
     expect(dutyShiftToday([], NOW)).toBeNull();
+  });
+});
+
+describe('preCallForecast', () => {
+  it('내일 당직(D-1) → show true', () => {
+    expect(preCallForecast({ days: 1, label: '당직' })).toEqual({ show: true, days: 1 });
+  });
+  it('오늘 당직(D-0) → show false (roster 가 oncall 처리)', () => {
+    expect(preCallForecast({ days: 0, label: '당직' })).toEqual({ show: false, days: 0 });
+  });
+  it('모레 이상(D-2) → show false', () => {
+    expect(preCallForecast({ days: 2, label: '당직' }).show).toBe(false);
+  });
+  it('당직 없음(null) → show false', () => {
+    expect(preCallForecast(null)).toEqual({ show: false, days: -1 });
   });
 });

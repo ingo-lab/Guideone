@@ -58,6 +58,8 @@ import { ContextChips } from '@/ui/molecules/ContextChips';
 import type { ContextMode } from '@/lib/clinicalContext';
 import { ShiftStateGlance } from '@/ui/molecules/ShiftStateGlance';
 import { ShiftToolsRail } from '@/ui/molecules/ShiftToolsRail';
+import { PreCallForecast } from '@/ui/molecules/PreCallForecast';
+import { preCallForecast } from '@/features/shiftState/nextDuty';
 import { ShiftSetupHint } from '@/ui/molecules/ShiftSetupHint';
 import { useShiftStateStore } from '@/stores/shiftState';
 import { OffReviewNudge } from '@/ui/molecules/OffReviewNudge';
@@ -304,6 +306,9 @@ export default function HomeScreen() {
     shiftGlance.source === 'time' &&
     shiftNextDuty == null &&
     !setupHintDismissed;
+  // R285 선제 — 다음 당직이 내일(D-1)이면 당직 예보(야간 키트 pre-stage). 점균 예측적 준비.
+  const preCall = preCallForecast(shiftNextDuty);
+  const showPreCall = preCall.show && shiftGlance.state !== 'oncall';
   // R283 연결성 — 오프 날 '마지막 방문 뒤 바뀐 가이드' 미열람 수(기존 change feed 재사용).
   const changesReadMap = useGuidelineChangesReadStore((s) => s.readMap);
   const getUnreadChangeCount = useGuidelineChangesReadStore((s) => s.getUnreadCount);
@@ -475,6 +480,12 @@ export default function HomeScreen() {
           <View className="px-5 mt-3">
             <ShiftToolsRail state={shiftGlance.state} testID="home-shift-tools" />
           </View>
+          {showPreCall ? (
+            <View className="px-5 mt-3">
+              {/* R285 — 당직 예보(선제): 내일 당직이면 야간 키트 pre-stage (점균 예측적 준비) */}
+              <PreCallForecast visible testID="home-precall" />
+            </View>
+          ) : null}
           {showOffReview ? (
             <View className="px-5 mt-3">
               {/* R283 — 오프 날 가이드 변경 리뷰 넛지(연결성: 기존 change feed → SS01 오프) */}

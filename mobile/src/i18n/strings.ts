@@ -2229,6 +2229,11 @@ const STRINGS: Dict = {
   },
   'offreview.a11y': { ko: '바뀐 가이드 {n}개 보기', en: 'View {n} guideline updates' },
 
+  // PreCallForecast (R285) — 당직 예보 선제 브리핑. F250 명사형.
+  'precall.eyebrow': { ko: '당직 예보', en: 'Next call' },
+  'precall.title': { ko: '내일 당직이에요', en: 'On call tomorrow' },
+  'precall.sub': { ko: '야간 키트 미리 보기', en: 'Night kit preview' },
+
   // ---------------------------------------------------------------
   // SymptomGuidelineCard — 증상 가이드라인 카드 chrome.
   //   Symptom/guideline content (symptomKo, specialty, gid, item

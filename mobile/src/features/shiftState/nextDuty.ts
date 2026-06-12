@@ -50,3 +50,19 @@ export function dutyShiftToday(events: readonly DdayEvent[], nowMs: number): 'ni
   const nd = selectNextDuty(events, nowMs);
   return nd != null && nd.days === 0 ? 'night' : null;
 }
+
+export interface PreCallForecast {
+  /** 선제 브리핑 노출 여부. */
+  show: boolean;
+  /** 다음 당직까지 일수(없으면 -1). */
+  days: number;
+}
+
+/**
+ * 다음 당직이 "내일(D-1)"이면 선제 브리핑 노출 — 당직 도착 전 야간 키트 pre-stage.
+ * (오늘 D-0은 R280 roster 가 oncall 로 처리하므로 여기선 제외.) 점균 예측적 준비 모티프.
+ */
+export function preCallForecast(nextDuty: NextDuty | null): PreCallForecast {
+  const days = nextDuty?.days ?? -1;
+  return { show: days === 1, days };
+}

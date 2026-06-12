@@ -21,10 +21,16 @@ import { Eyebrow } from '@/ui/atoms/Eyebrow';
 export interface ShiftToolsRailProps {
   /** 현재 근무 상태. null = 근무 개념 N/A(학생·연구자) → 미표시. */
   state: ShiftState | null;
+  /** 섹션 eyebrow 노출. 다른 카드(당직 예보) 안에 임베드 시 false. */
+  showEyebrow?: boolean;
   testID?: string;
 }
 
-export function ShiftToolsRail({ state, testID = 'home-shift-tools' }: ShiftToolsRailProps) {
+export function ShiftToolsRail({
+  state,
+  showEyebrow = true,
+  testID = 'home-shift-tools',
+}: ShiftToolsRailProps) {
   const lang = useSettingsStore((s) => s.lang);
   const router = useRouter();
 
@@ -34,7 +40,7 @@ export function ShiftToolsRail({ state, testID = 'home-shift-tools' }: ShiftTool
 
   return (
     <View testID={testID}>
-      <Eyebrow>{t(lang, 'shifttools.eyebrow')}</Eyebrow>
+      {showEyebrow ? <Eyebrow>{t(lang, 'shifttools.eyebrow')}</Eyebrow> : null}
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
