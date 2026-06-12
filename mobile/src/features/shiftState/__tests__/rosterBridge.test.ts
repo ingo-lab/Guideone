@@ -44,7 +44,9 @@ describe('oncallDutyEvents', () => {
     expect(out).toHaveLength(1);
   });
 
-  it('부분 매칭(doctorName 에 직책 포함)', () => {
-    expect(oncallDutyEvents([entry({ doctorName: '김민수 교수' })], '김민수')).toHaveLength(1);
+  it('정확 일치만 — 부분 이름은 매칭 0(동명이인 over-collection 방지)', () => {
+    // 칩 피커가 full 이름("김민수 교수")을 넘기므로 exact 매칭이 옳다.
+    expect(oncallDutyEvents([entry({ doctorName: '김민수 교수' })], '김민수')).toHaveLength(0);
+    expect(oncallDutyEvents([entry({ doctorName: '김민수 교수' })], '김민수 교수')).toHaveLength(1);
   });
 });

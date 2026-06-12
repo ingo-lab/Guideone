@@ -7,6 +7,31 @@
 
 ---
 
+## ★ 세션 2026-06-12 (R285–R289) — anticipatory 확장 + roster bridge + 머지 준비
+
+> /loop 자율 루프 계속. idea-collider로 SS01을 reactive→anticipatory로 확장 후, 채택 감사 발견에 따라 plumbing 연결. 개발 팀(병렬 에이전트) 매 라운드 가동. **PR #147 = 14 commits, merge-ready.**
+
+### Done (전부 worktree 커밋 + 푸시, PR #147)
+- **R285** (`1d5267b`) PreCallForecast(당직 예보) — 내일 당직(D-1)이면 야간 키트 pre-stage. idea-collider: 당직×점균 예측적 준비. reactive→anticipatory.
+- **R286** (`644402d`) DutyWake(당직 항적) — 어제 당직(D+1)이면 잔여 closure 노출. 당직×감압 부상. 사이클을 directional loop로 닫음. (팀 2-트랙)
+- **R287** (`b0f0b5e`) rosterBridge — oncall 당직표(내 이름 매칭) → 스파인 당직 소스 union. 채택 감사 #1 갭(예보·항적이 수동 입력에만 의존) 구조 수정. 회귀 0.
+- **R288** (`b6b02d2`) "내 이름" 1회 식별 — oncall 화면 distinct 이름 칩(`oncall.myRosterName`) → bridge 채움. 새 홈 surface 0.
+- **R289** (이번) pre-merge 리뷰(code-reviewer + security-auditor 병렬) → **APPROVE/SHIP**. 리뷰 MEDIUM #2 수정(rosterBridge `includes`→exact `===`, over-collection 방지) + 본 HANDOFF.
+
+### Next — 🚢 머지 권고
+- **PR #147 머지** → guideone.pages.dev 프로덕션 반영. 팀 3회 수렴 = "코드로 풀 건 다 풀림, 진짜 병목=PG02 import 도달률(코드 밖)".
+- fast-follow(머지 후, 비차단): ① `todayStr()` KST 정렬(비-KST 사용자/CI만 영향, code-review MEDIUM #1) ② rosterBridge 행(슬롯) 선택으로 동명이인 완전 해소(R288 한계) ③ working 세그먼트 override(외과·교수 no-op 제거) ④ i18n STRINGS F250 자동 테스트.
+- 새 영역(별도 PR): admission scaffold(당직 사이클과 직교).
+
+### 검증 기준선 (R289)
+tsc strict **0** · SS01 신규 ~60 tests green(resolver·nextDuty·rosterBridge 7·oncall 6·molecules) · 회귀 0 · security/SaMD/PHI/F250 audit CLEAN.
+
+### 막힌 지점 / 정직
+- anticipatory 레이어의 연료(당직 날짜)는 R287/288로 연결됐으나 익명화 로스터·import 도달률이 실채택 상한. 코드 밖 문제.
+- node_modules: worktree 부재 → main 심링크 후 jest/tsc(매 틱).
+
+---
+
 ## ★ 세션 2026-06-11 (R275–R277) — idea-collider wedge "내 근무가 곧 홈" (SS01)
 
 > /loop 자율 루프 미션: 스킬 생태계 × idea-collider × 의사 실사용 wedge. 진단: 앱이 기능 최대주의(14탭·60+스토어·유틸 12) = 토스 정반대. idea-collider 성좌 충돌(Mode B)로 wedge 도출: **"내 근무가 곧 홈" (Shift Spine, SS01)** — 토스 잔액 글랜스 ≅ 당직표 글랜스.
