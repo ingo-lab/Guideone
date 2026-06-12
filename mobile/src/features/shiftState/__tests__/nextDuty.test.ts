@@ -1,4 +1,10 @@
-import { dutyShiftToday, preCallForecast, selectNextDuty } from '../nextDuty';
+import {
+  dutyShiftToday,
+  postCallDescent,
+  preCallForecast,
+  selectNextDuty,
+  selectPrevDuty,
+} from '../nextDuty';
 import type { DdayEvent } from '@/stores/ddayEvents';
 
 // NOW = 2026-06-12 12:00 KST (03:00Z). daysUntil 은 KST day-index 기반.
@@ -65,5 +71,35 @@ describe('preCallForecast', () => {
   });
   it('당직 없음(null) → show false', () => {
     expect(preCallForecast(null)).toEqual({ show: false, days: -1 });
+  });
+});
+
+describe('selectPrevDuty', () => {
+  it('어제 당직(D+1) → daysSince 1', () => {
+    const events = [ev({ id: 'a', dateYmd: '2026-06-11' })];
+    expect(selectPrevDuty(events, NOW)).toEqual({ daysSince: 1, label: '당직' });
+  });
+  it('과거 여러 개 → 가장 가까운 것', () => {
+    const events = [ev({ id: 'a', dateYmd: '2026-06-05' }), ev({ id: 'b', dateYmd: '2026-06-10' })];
+    expect(selectPrevDuty(events, NOW)?.daysSince).toBe(2);
+  });
+  it('미래·오늘 당직만 → null', () => {
+    const events = [ev({ id: 'a', dateYmd: '2026-06-15' }), ev({ id: 'b', dateYmd: '2026-06-12' })];
+    expect(selectPrevDuty(events, NOW)).toBeNull();
+  });
+  it('빈 배열 → null', () => {
+    expect(selectPrevDuty([], NOW)).toBeNull();
+  });
+});
+
+describe('postCallDescent', () => {
+  it('어제 당직(daysSince 1) → show true', () => {
+    expect(postCallDescent({ daysSince: 1, label: '당직' })).toEqual({ show: true, daysSince: 1 });
+  });
+  it('이틀 전 이상(daysSince 2) → show false', () => {
+    expect(postCallDescent({ daysSince: 2, label: '당직' }).show).toBe(false);
+  });
+  it('과거 당직 없음(null) → show false', () => {
+    expect(postCallDescent(null)).toEqual({ show: false, daysSince: -1 });
   });
 });

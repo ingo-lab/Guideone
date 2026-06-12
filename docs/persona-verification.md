@@ -2035,3 +2035,43 @@ R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Res
 - **정직한 발견 (다음 라운드 후보)**: (a) **roster 자동감지** — 기존 oncall CSV(당직표)에서 "나"를 식별해 자동 입력하면 1탭 교정조차 불필요(R278+). (b) **시프트 granularity 확장** — EM day/evening/night, 외과 수술일/외래일을 담는 상태 확장. (c) **senior 가치 격차** — 펠로우·교수는 당직 빈도 낮아 daily-habit 약함 → prime user 는 전공의·인턴(정직 반영, RT01·DD01 과 동일 패턴).
 - **누적 8/8 카테고리 유지** (실습생/인턴/R1/R2/R3/R4/교수님/연구자) — 본 batch 는 5 카테고리 직접 커버(인턴·R1·R2·R4·교수님), 학생·연구자는 SS01 비-prime(글랜스 null)로 의도적 제외(누적 로그 기준 8/8 보존).
 
+## Round 286 — Anticipatory shift-spine (persona check)
+
+> 검증 대상 = SS01 anticipatory 축 (R285 "당직 예보" pre-call + **R286 "당직 항적(DutyWake)" post-call descent**). 개발 팀 Track B(general-purpose) 병렬 산출. Prime = 야간 당직 빈번한 인턴·전공의.
+
+#### intern-001 — 응급실 rotation 1개월차 인턴 (콜 받으면 5초 안에 동의서+dose) · 카테고리: 인턴
+- **(a) 언제 여나**: 당직 전날 저녁, "당직 예보"로 야간 키트(STEMI 1-pager·vanco dose·paging phrase)를 미리 펼칠 때. 당직 다음 날엔 "당직 항적"으로 남은 콜·인계를 정리.
+- **(b) 대체하는 것**: "새벽 3시 STEMI 콜 받고 그제서야 검색+dose 찾기"(quote)를, 콜 오기 전 미리 stage + 끝난 뒤 잔여 정리로 대체.
+- **(c) 새 마찰**: 1개월차라 자기 당직표를 못 외워, 예보/항적이 떠도 진짜 그 날인지 한 번 더 확인하는 불안.
+- **(d) 리스크**: "앱이 챙겨주겠지"라며 phrase 암기를 게을리해, 오프라인·방전 시 pain point 노출.
+
+#### r1-im-001 — 내과 R1 (admission lead + drip rate 직접 결정) · 카테고리: R1
+- **(a) 언제 여나**: 당직 전날 변경 가이드+dose 묶음 prep, 당직 후엔 항적으로 미완 인계·복습 큐 정리.
+- **(b) 대체하는 것**: 당직 중 짬짬이 하던 catch-up을 당직 직전/직후 일괄로.
+- **(c) 새 마찰**: drip은 attending과 같이 결정해 "앱 값 vs 지시" 대조 손이 한 번 늘 수 있음.
+- **(d) 리스크**: stage된 항목만 신뢰해 예보 범위 밖 reference 공백을 늦게 인지.
+
+#### r3-sx-005 — 외과 R3 senior (lap lead + 후배 supervise + 외상 콜) · 카테고리: R3
+- **(a) 언제 여나**: 야간 외상 콜 전 prep, 후 항적으로 남은 노트·집중리더 마무리.
+- **(b) 대체하는 것**: 외상 콜 즉흥 대응을 패턴 기준 사전/사후 정리로.
+- **(c) 새 마찰**: senior 루틴이 굳어 prep이 자기 순서와 안 맞으면 닫고 다시 여는 이중 동작.
+- **(d) 리스크**: 외상 콜 중심 stage 시 lap lead 같은 비당직 핵심이 뒤로 밀림.
+
+#### r4-em-005 — 응급 R4 외상 lead (야간 lead 매일 + supervise + 보드) · 카테고리: R4
+- **(a) 언제 여나**: 매일 야간 lead라 상시. 보드+supervise 겹치는 날 prep 시간 절감.
+- **(c) 새 마찰**: 매일 당직이라 예보/D-3/항적이 거의 상시 → anticipatory 신호의 alert fatigue.
+- **(d) 리스크**: lead 본인 prep 최적화 시, supervise하는 R1-R2 prep 가시성은 사각.
+
+#### att-em-002 — 응급의학 교수 야간 attending (instructor + mentor + 학회) · 카테고리: 교수님
+- **(a) 언제 여나**: 야간 attending 전 F210·노트를 학회 일정과 대조해 그날 mentor 포인트 정리.
+- **(c) 새 마찰**: 당직·학회·외래 불규칙 → 사이클 가정 어긋나면 엉뚱한 날 prep, 한 번 무시 학습.
+- **(d) 리스크**: 핵심 pain "R1-R2 mentor 가시성 X"가 본인 prep만 stage하는 한 미해결.
+
+### Coverage summary (R286 batch)
+- **Distinct personas**: intern-001 · r1-im-001 · r3-sx-005 · r4-em-005 · att-em-002 (5명).
+- **Categories (≥3)**: 인턴 · R1 · R3 · R4 · 교수님 = 5개. 부서: 응급 3 · 내과 1 · 외과 1.
+- **Prime**: 야간 당직 빈번한 응급·내과 후배(intern-001·r1-im-001) — pre-stage/closure 가치 최대.
+- **Common friction**: ① 사이클 가정 오차(불규칙·미암기 시 날짜 재확인) ② 매일 당직자 alert fatigue.
+- **Common risk**: ① 의존 과다(stage 범위 밖 사각) ② supervisor 관점 누락(본인 prep만).
+- **정직한 발견 (R287 후보)**: anticipatory prep이 철저히 1인칭. r4·att 공통 "mentee 가시성 X"는 미해결 → **R287 "팀 당직 예보(supervisor view)"** — 오늘 supervise하는 R1-R2가 어떤 키트를 준비해야 하는지 PHI 0·noun-form·navigation으로 묶기.
+

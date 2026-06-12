@@ -88,4 +88,10 @@ describe('toolsForShiftState', () => {
     const unknown = 'nope' as unknown as ShiftState;
     expect(toolsForShiftState(unknown)).toEqual([]);
   });
+
+  it("'postcall' → 잔여 closure(콜·인계·복습·D-day), 모두 실재 라우트", () => {
+    const tools = toolsForShiftState('postcall');
+    expect(tools.map((t) => t.href)).toEqual(['/call-log', '/handoff', '/review-queue', '/dday']);
+    for (const t of tools) expect(VALID_HREFS.has(t.href)).toBe(true);
+  });
 });

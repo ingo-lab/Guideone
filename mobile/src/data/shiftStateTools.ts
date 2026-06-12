@@ -49,7 +49,11 @@ export const SHIFT_STATE_TOOLS: Record<ShiftState, readonly ShiftTool[]> = {
   off: [T_REVIEW_QUEUE, T_MNEMONICS, T_EBM, T_DDAY],
 } as const;
 
-/** 근무 상태의 도구 목록. 방어적: 미지 상태 → 빈 배열. */
-export function toolsForShiftState(state: ShiftState): readonly ShiftTool[] {
+/** post-call descent(당직 항적) 도구 — 잔여 closure: 콜·인계·복습·D-day. (R286) */
+const POSTCALL_TOOLS: readonly ShiftTool[] = [T_CALL_LOG, T_HANDOFF, T_REVIEW_QUEUE, T_DDAY];
+
+/** 근무 상태(또는 'postcall')의 도구 목록. 방어적: 미지 상태 → 빈 배열. */
+export function toolsForShiftState(state: ShiftState | 'postcall'): readonly ShiftTool[] {
+  if (state === 'postcall') return POSTCALL_TOOLS;
   return SHIFT_STATE_TOOLS[state] ?? [];
 }

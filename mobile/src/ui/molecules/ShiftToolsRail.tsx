@@ -20,7 +20,7 @@ import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 export interface ShiftToolsRailProps {
   /** 현재 근무 상태. null = 근무 개념 N/A(학생·연구자) → 미표시. */
-  state: ShiftState | null;
+  state: ShiftState | 'postcall' | null;
   /** 섹션 eyebrow 노출. 다른 카드(당직 예보) 안에 임베드 시 false. */
   showEyebrow?: boolean;
   testID?: string;

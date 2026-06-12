@@ -59,7 +59,8 @@ import type { ContextMode } from '@/lib/clinicalContext';
 import { ShiftStateGlance } from '@/ui/molecules/ShiftStateGlance';
 import { ShiftToolsRail } from '@/ui/molecules/ShiftToolsRail';
 import { PreCallForecast } from '@/ui/molecules/PreCallForecast';
-import { preCallForecast } from '@/features/shiftState/nextDuty';
+import { postCallDescent, preCallForecast } from '@/features/shiftState/nextDuty';
+import { DutyWake } from '@/ui/molecules/DutyWake';
 import { ShiftSetupHint } from '@/ui/molecules/ShiftSetupHint';
 import { useShiftStateStore } from '@/stores/shiftState';
 import { OffReviewNudge } from '@/ui/molecules/OffReviewNudge';
@@ -296,8 +297,12 @@ export default function HomeScreen() {
   // Wayfinder 맥락 칩 — null = 자동(추론), 그 외는 NextStepRail 의 manual override.
   const [manualCtx, setManualCtx] = useState<ContextMode | null>(null);
   // SS01 근무 스파인 — 근무 상태 글랜스 + ContextResolver override (회귀 0: time source → null).
-  const { glance: shiftGlance, setManual: setShiftManual, nextDuty: shiftNextDuty } =
-    useShiftState(now);
+  const {
+    glance: shiftGlance,
+    setManual: setShiftManual,
+    nextDuty: shiftNextDuty,
+    prevDuty: shiftPrevDuty,
+  } = useShiftState(now);
   // SS01 콜드스타트 코칭 — 근무가 시간 추측뿐 + 당직 일정 0 + 미dismiss 일 때만.
   const setupHintDismissed = useShiftStateStore((s) => s.setupHintDismissed);
   const dismissSetupHint = useShiftStateStore((s) => s.dismissSetupHint);
@@ -309,6 +314,9 @@ export default function HomeScreen() {
   // R285 선제 — 다음 당직이 내일(D-1)이면 당직 예보(야간 키트 pre-stage). 점균 예측적 준비.
   const preCall = preCallForecast(shiftNextDuty);
   const showPreCall = preCall.show && shiftGlance.state !== 'oncall';
+  // R286 하강 — 어제 당직이었으면 당직 항적(잔여 closure). 감압 부상 모티프.
+  const postCall = postCallDescent(shiftPrevDuty);
+  const showDutyWake = shiftGlance.state === 'off' && postCall.show;
   // R283 연결성 — 오프 날 '마지막 방문 뒤 바뀐 가이드' 미열람 수(기존 change feed 재사용).
   const changesReadMap = useGuidelineChangesReadStore((s) => s.readMap);
   const getUnreadChangeCount = useGuidelineChangesReadStore((s) => s.getUnreadCount);
@@ -494,6 +502,12 @@ export default function HomeScreen() {
                 onOpen={() => router.push('/discover/changes')}
                 testID="home-off-review"
               />
+            </View>
+          ) : null}
+          {showDutyWake ? (
+            <View className="px-5 mt-3">
+              {/* R286 — 당직 항적(하강): 어제 당직이었으면 잔여 closure pre-stage */}
+              <DutyWake visible testID="home-dutywake" />
             </View>
           ) : null}
           {/* B×A×E 홈 상단 — 한눈 메트릭 + 다음 한 걸음 + 당신을 위한 동선 */}

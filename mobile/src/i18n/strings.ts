@@ -2234,6 +2234,14 @@ const STRINGS: Dict = {
   'precall.title': { ko: '내일 당직이에요', en: 'On call tomorrow' },
   'precall.sub': { ko: '야간 키트 미리 보기', en: 'Night kit preview' },
 
+  // DutyWake (R286) — 당직 항적(post-call descent). F250 명사형.
+  'dutywake.eyebrow': { ko: '당직 항적', en: 'Post-call wake' },
+  'dutywake.title': { ko: '어제 당직 마무리', en: "Yesterday's duty wrap-up" },
+  'dutywake.sub': {
+    ko: '남은 기록·인계 정리, 그리고 휴식',
+    en: 'Loose call notes, handoff, and rest',
+  },
+
   // ---------------------------------------------------------------
   // SymptomGuidelineCard — 증상 가이드라인 카드 chrome.
   //   Symptom/guideline content (symptomKo, specialty, gid, item

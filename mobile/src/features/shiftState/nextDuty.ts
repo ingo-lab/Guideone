@@ -66,3 +66,40 @@ export function preCallForecast(nextDuty: NextDuty | null): PreCallForecast {
   const days = nextDuty?.days ?? -1;
   return { show: days === 1, days };
 }
+
+export interface PrevDuty {
+  /** 마지막 당직 이후 경과일(≥1). */
+  daysSince: number;
+  /** 해당 일정 라벨(비-PHI). */
+  label: string;
+}
+
+/**
+ * 가장 가까운 과거(어제 이전) '당직' 일정까지의 경과일. 없으면 null.
+ * (오늘 D-0은 selectNextDuty/roster 가 처리하므로 제외.)
+ */
+export function selectPrevDuty(events: readonly DdayEvent[], nowMs: number): PrevDuty | null {
+  let best: PrevDuty | null = null;
+  for (const e of events) {
+    if (!isDutyEvent(e)) continue;
+    const d = daysUntil(e.dateYmd, nowMs);
+    if (d === null || d >= 0) continue; // 과거만(d<0)
+    const daysSince = -d;
+    if (best === null || daysSince < best.daysSince) best = { daysSince, label: e.label };
+  }
+  return best;
+}
+
+export interface PostCallDescent {
+  show: boolean;
+  daysSince: number;
+}
+
+/**
+ * 어제(D+1) 당직이었으면 post-call descent 브리핑 노출 — 감압 부상 모티프.
+ * 잔여 closure(콜·인계·복습·D-day)만 포인터로, 새 작업 0.
+ */
+export function postCallDescent(prev: PrevDuty | null): PostCallDescent {
+  const daysSince = prev?.daysSince ?? -1;
+  return { show: daysSince === 1, daysSince };
+}

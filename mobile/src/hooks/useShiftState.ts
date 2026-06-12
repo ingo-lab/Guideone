@@ -13,7 +13,13 @@ import {
   type ShiftGlance,
   type ShiftState,
 } from '@/features/shiftState/resolveShiftState';
-import { dutyShiftToday, selectNextDuty, type NextDuty } from '@/features/shiftState/nextDuty';
+import {
+  dutyShiftToday,
+  selectNextDuty,
+  selectPrevDuty,
+  type NextDuty,
+  type PrevDuty,
+} from '@/features/shiftState/nextDuty';
 import { useAuthStore } from '@/stores/auth';
 import { useDdayEventsStore } from '@/stores/ddayEvents';
 import { useNightShiftModeStore } from '@/stores/nightShiftMode';
@@ -25,6 +31,8 @@ export interface UseShiftStateResult {
   setManual: (state: ShiftState | null) => void;
   /** 가장 가까운 미래(오늘 포함) 당직까지 D-count. 없으면 null. */
   nextDuty: NextDuty | null;
+  /** 가장 가까운 과거 당직까지 경과일(D+N). 없으면 null. */
+  prevDuty: PrevDuty | null;
 }
 
 /**
@@ -58,6 +66,7 @@ export function useShiftState(now: Date = new Date()): UseShiftStateResult {
   );
 
   const nextDuty = useMemo(() => selectNextDuty(dutyEvents, now.getTime()), [dutyEvents, now]);
+  const prevDuty = useMemo(() => selectPrevDuty(dutyEvents, now.getTime()), [dutyEvents, now]);
 
-  return { glance, setManual, nextDuty };
+  return { glance, setManual, nextDuty, prevDuty };
 }
