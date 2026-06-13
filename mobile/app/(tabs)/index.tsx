@@ -63,6 +63,7 @@ import { postCallDescent, preCallForecast } from '@/features/shiftState/nextDuty
 import { DutyWake } from '@/ui/molecules/DutyWake';
 import { ShiftSetupHint } from '@/ui/molecules/ShiftSetupHint';
 import { RosterPasteSheet } from '@/ui/molecules/RosterPasteSheet';
+import { useToast } from '@/ui/atoms/Toast';
 import type { ParsedDuty } from '@/features/shiftState/parseRosterPaste';
 import { useDdayEventsStore } from '@/stores/ddayEvents';
 import { useOncallStore } from '@/stores/oncall';
@@ -320,6 +321,7 @@ export default function HomeScreen() {
   const [pasteOpen, setPasteOpen] = useState(false);
   const addDdayEvent = useDdayEventsStore((s) => s.add);
   const myRosterName = useOncallStore((s) => s.myRosterName);
+  const { show: showToast } = useToast();
   // R285 선제 — 다음 당직이 내일(D-1)이면 당직 예보(야간 키트 pre-stage). 점균 예측적 준비.
   const preCall = preCallForecast(shiftNextDuty);
   const showPreCall = preCall.show && shiftGlance.state !== 'oncall';
@@ -499,9 +501,17 @@ export default function HomeScreen() {
             visible={pasteOpen}
             myName={myRosterName ?? undefined}
             onConfirm={(duties: readonly ParsedDuty[]) => {
-              duties.forEach((d) => addDdayEvent(d.label, d.dateYmd, '당직'));
+              // add() 는 PHI/잘못된 날짜/cap 초과 시 false → 실제 추가된 건수만 집계(정확한 피드백).
+              let added = 0;
+              for (const d of duties) {
+                if (addDdayEvent(d.label, d.dateYmd, '당직')) added += 1;
+              }
               setPasteOpen(false);
               dismissSetupHint();
+              // 액션 루프 닫기(연결성): N개가 실제 반영됐고 홈 글랜스가 갱신됐음을 가시화.
+              if (added > 0) {
+                showToast(t(lang, 'rosterpaste.added').replace('{count}', String(added)));
+              }
             }}
             onClose={() => setPasteOpen(false)}
             testID="home-roster-paste-sheet"

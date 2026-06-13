@@ -13,13 +13,16 @@
 
 ### Done (worktree, `claude/round-291-roster-paste` → PR #148)
 - **R291** (`d2f589c`) `parseRosterPaste`(순수, 8 tests) + `RosterPasteSheet`(모달, 6 tests) + `ShiftSetupHint` onPaste 1차 CTA + 홈 배선 + i18n 9키. 붙여넣은 당직표 자유 텍스트 → 본인 당직 날짜만 추출 → `ddayEvents.add('당직')` 충전 → rosterBridge/스파인 자동 활성. **raw 텍스트 미저장**(transient).
-- **R292** (이번) 칩 de-select 마찰 완화(R291 3트랙 공통 #1 리스크) — `weekdayLabelKo`(요일 라벨 '6/15(월)', 4 tests) + 칩 시간순 정렬 + 일괄 선택/해제 토글 + i18n 2키. 파서 휴리스틱 대신 UX(실 날짜 '6.15' drop 위험 회피). code-review nit(isAllSelected stale) fix 적용.
+- **R292** 칩 de-select 마찰 완화(R291 3트랙 공통 #1 리스크) — `weekdayLabelKo`(요일 라벨 '6/15(월)', 4 tests) + 칩 시간순 정렬 + 일괄 선택/해제 토글 + i18n 2키. 파서 휴리스틱 대신 UX(실 날짜 '6.15' drop 위험 회피). code-review nit(isAllSelected stale) fix 적용.
+- **R293** (코드 0) idea-collider research — 3후보 전부 reality-test 탈락(PHI/서버·인프라·중복). 연구 제안 M1 파서 fix는 **기존 test 2 회귀**(bare "6.22" 정당 날짜를 노이즈 "12.3"과 구별 불가→동반 drop) 확인 → 채택 거부. 정직한 판정: SS01 빌드 천장, 병목=코드 밖(머지+채택).
+- **R294** (이번) paste-confirm 성공 피드백 — 기존 `useToast` 재사용(인프라 0). onConfirm 이 실제 추가 성공 건수 집계(add boolean) + 토스트 "당직 N개 추가됐어요 · 글랜스 업데이트됨"(연결성: 액션→가시적 결과). i18n 1키. code-review SHIP, 토스트 주장 Zustand 재렌더로 TRUE 검증.
 
-### 검증 기준선 (R291–R292)
-tsc strict **0** · 영향 4 suite green(parseRosterPaste **10** + RosterPasteSheet **10** + ShiftSetupHint 6 + i18n-coverage 1,276키 F250 KO 포함) · code-review **APPROVE/SHIP**(R291 0 must-fix + R292 0 must-fix) · security **CLEAN**(R292 데이터 경로 불변 — 요일은 dateYmd 파생) · 페르소나 5명/5카테고리(R291).
+### 검증 기준선 (R291–R294)
+tsc strict **0** · 영향 suite green(parseRosterPaste 10 + RosterPasteSheet 10 + ShiftSetupHint 6 + i18n-coverage 1,277키 F250 KO 포함) · code-review **SHIP**(R291/R292/R294 0 must-fix) · security **CLEAN** · 페르소나 5명/5카테고리(R291).
 
-### Next — PR #148 머지 리뷰
-- PR #148(R291+R292) 누적. Rule E — 머지된 #147 재사용 X(신규 브랜치 사용 중).
+### Next — PR #148 머지 + fast-follow
+- PR #148(R291+R292+R294) 누적. Rule D #5 단일 PR 다라운드. **진짜 병목 = 머지 + 실사용 채택(코드 밖)**.
+- fast-follow(비차단): ① `ddayEvents.add` 멱등성 — 같은 표 재붙여넣기 시 기존 '당직' 날짜와 중복 방지(onConfirm 에서 기존 events 대조 후 신규만 add → 토스트도 "신규 N개"). ② M1 파서 정밀도(불가 — UX로 완화 완료). ③ todayStr KST·rosterBridge 행 선택·working override.
 - **fast-follow(비차단)**: ① code-review **M1** = no-name(show-all) 모드에서 "1.2"·"12.3" 소수/버전 미래 날짜 오추출(칩 de-select로 게이트; '.'는 한국 날짜 정당 구분자라 구조 차단 불가 → 줄 단위 날짜 밀도 가중으로 정밀도↑) ② 페르소나: 학생/교수 비표준 당직자 모드 카피 + back-up call 유형 구분 + 칩에 요일 라벨 ③ (이전) todayStr KST·rosterBridge 행 선택·working override.
 - 새 영역(별도 PR): admission scaffold(당직 사이클과 직교).
 
