@@ -2235,6 +2235,8 @@ const STRINGS: Dict = {
   'rosterpaste.confirm': { ko: '{count}개 추가', en: 'Add {count}' },
   'rosterpaste.cancel': { ko: '취소', en: 'Cancel' },
   'rosterpaste.empty': { ko: '날짜를 찾지 못했어요', en: 'No dates found' },
+  'rosterpaste.selectall': { ko: '전체 선택', en: 'Select all' },
+  'rosterpaste.deselectall': { ko: '전체 해제', en: 'Clear all' },
 
   // OffReviewNudge (R283 연결성) — 오프 날 가이드 변경 리뷰. F250 명사형.
   'offreview.text': {

@@ -20,6 +20,7 @@ import { Modal, Pressable, Text, TextInput, View } from 'react-native';
 
 import {
   parseRosterPaste,
+  weekdayLabelKo,
   type ParsedDuty,
 } from '@/features/shiftState/parseRosterPaste';
 import { t } from '@/i18n/strings';
@@ -41,6 +42,16 @@ function toChipLabel(dateYmd: string): string {
   return dateYmd.slice(5).replace('-', '/');
 }
 
+/**
+ * dateYmd → 칩 전체 라벨 'MM/DD(요일)'(예: '6/15(월)'). 요일이 빈 문자열이면
+ * 'MM/DD' 만 — 야간조 오인·오탐을 사용자가 빠르게 식별하도록 돕는다(R292). PHI 0.
+ */
+function toChipFullLabel(dateYmd: string): string {
+  const weekday = weekdayLabelKo(dateYmd);
+  const base = toChipLabel(dateYmd);
+  return weekday ? `${base}(${weekday})` : base;
+}
+
 export function RosterPasteSheet({
   visible,
   onConfirm,
@@ -55,12 +66,20 @@ export function RosterPasteSheet({
   if (!visible) return null;
 
   const parsed = parseRosterPaste({ text, myName });
-  const selected = parsed.filter((p) => !excluded.has(p.dateYmd));
+  // 표시용 정렬 사본 — ISO 문자열 lexical = 시간순. parsed 원본은 불변 유지.
+  const sorted = [...parsed].sort((a, b) => a.dateYmd.localeCompare(b.dateYmd));
+  const selected = sorted.filter((p) => !excluded.has(p.dateYmd));
 
   const trimmedName = myName?.trim() ?? '';
   const hasText = text.trim().length > 0;
   const isEmpty = hasText && parsed.length === 0;
   const canConfirm = selected.length > 0;
+  // 칩 1개뿐이면 전체 토글은 무의미 → 2개 이상에서만 노출.
+  const showBulkToggle = parsed.length > 1;
+  // 현재 렌더된 칩이 전부 선택됨 → "전체 해제" 제공, 아니면 "전체 선택".
+  // live 집합(selected===sorted) 기준 — excluded 에 남은 stale dateYmd(파싱에서 사라진 날짜)
+  // 가 라벨을 오도하지 않음(R292 code-review nice-to-have). sorted.length===0 은 토글 미렌더.
+  const isAllSelected = selected.length === sorted.length;
 
   function toggleExcluded(dateYmd: string): void {
     setExcluded((prev) => {
@@ -72,6 +91,13 @@ export function RosterPasteSheet({
       }
       return next;
     });
+  }
+
+  function toggleBulk(): void {
+    // 전부 선택 상태 → 전체 제외(전체 해제). 아니면 → 제외 비움(전체 선택). 불변.
+    setExcluded(
+      isAllSelected ? new Set(parsed.map((p) => p.dateYmd)) : new Set(),
+    );
   }
 
   function handleConfirm(): void {
@@ -133,7 +159,7 @@ export function RosterPasteSheet({
             className="min-h-[96px] rounded-2xl border border-bg-tertiary bg-white px-3.5 py-3 text-base text-fg-primary dark:border-bg-d-tertiary dark:bg-bg-d-tertiary dark:text-fg-d-primary"
           />
 
-          {/* 미리보기 카운트 + 이름 기준 캡션 */}
+          {/* 미리보기 카운트 + 이름 기준 캡션 + 전체 선택/해제 토글 */}
           <View className="mt-3 flex-row items-center">
             <Text className="text-sm font-bold text-fg-primary dark:text-fg-d-primary">
               {foundText}
@@ -145,6 +171,26 @@ export function RosterPasteSheet({
               >
                 {t(lang, 'rosterpaste.byname')}
               </Text>
+            ) : null}
+            {showBulkToggle ? (
+              <Pressable
+                testID={`${testID}-bulk-toggle`}
+                onPress={toggleBulk}
+                hitSlop={6}
+                accessibilityRole="button"
+                accessibilityLabel={
+                  isAllSelected
+                    ? t(lang, 'rosterpaste.deselectall')
+                    : t(lang, 'rosterpaste.selectall')
+                }
+                className="ml-auto rounded-full px-2 py-1"
+              >
+                <Text className="text-2xs font-bold text-accent-700 dark:text-accent-300">
+                  {isAllSelected
+                    ? t(lang, 'rosterpaste.deselectall')
+                    : t(lang, 'rosterpaste.selectall')}
+                </Text>
+              </Pressable>
             ) : null}
           </View>
 
@@ -158,10 +204,10 @@ export function RosterPasteSheet({
             </Text>
           ) : null}
 
-          {/* 날짜 칩 — 탭하면 제외/재포함 토글 */}
-          {parsed.length > 0 ? (
+          {/* 날짜 칩 — 시간순 정렬, 탭하면 제외/재포함 토글 */}
+          {sorted.length > 0 ? (
             <View className="mt-3 flex-row flex-wrap">
-              {parsed.map((duty) => {
+              {sorted.map((duty) => {
                 const isExcluded = excluded.has(duty.dateYmd);
                 return (
                   <Pressable
@@ -186,7 +232,7 @@ export function RosterPasteSheet({
                           : 'text-accent-800 dark:text-accent-300',
                       ].join(' ')}
                     >
-                      {toChipLabel(duty.dateYmd)}
+                      {toChipFullLabel(duty.dateYmd)}
                     </Text>
                   </Pressable>
                 );

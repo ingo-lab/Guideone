@@ -2,7 +2,7 @@
  * R291 — parseRosterPaste: 붙여넣은 당직표 자유 텍스트 → 본인 당직 날짜 추출.
  * 순수·결정적(now 주입). PHI 0(날짜 + '당직' 라벨만). KST 일관.
  */
-import { parseRosterPaste } from '../parseRosterPaste';
+import { parseRosterPaste, weekdayLabelKo } from '../parseRosterPaste';
 
 // KST 2026-06-10 12:00 기준(= UTC 03:00). 모든 케이스 공통.
 const NOW = new Date('2026-06-10T03:00:00Z');
@@ -79,5 +79,19 @@ describe('parseRosterPaste', () => {
   it('8) 모든 반환 label 은 명사형 "당직"(F250)', () => {
     const out = parseRosterPaste({ text: '6/15\n6/22\n6/29', now: NOW });
     expect(out.every((d) => d.label === '당직')).toBe(true);
+  });
+});
+
+describe('weekdayLabelKo (R292)', () => {
+  it('알려진 날짜 → 정확한 한국어 요일', () => {
+    expect(weekdayLabelKo('2026-06-15')).toBe('월'); // Monday
+    expect(weekdayLabelKo('2026-06-20')).toBe('토'); // Saturday
+    expect(weekdayLabelKo('2026-01-01')).toBe('목'); // Thursday
+  });
+
+  it('잘못된 날짜 → 빈 문자열', () => {
+    expect(weekdayLabelKo('nope')).toBe('');
+    expect(weekdayLabelKo('2026-13-01')).toBe(''); // 월 범위 밖
+    expect(weekdayLabelKo('')).toBe('');
   });
 });

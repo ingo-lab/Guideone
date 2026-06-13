@@ -2999,7 +2999,8 @@
         "ShiftToolsRail: state→도구4 정적 map, 모든 href 실재 라우트(dead-link 0 교차검증), 학생·연구자 null (R278)",
         "다음 당직 D-count: selectNextDuty 순수(ddayCalc 재사용; 오늘 D-DAY는 state 중복이라 미래만 표시) (R279)",
         "roster 자동감지: dutyShiftToday 순수, 우선순위 manual>roster>nightshift>time, 당직 일정 없으면 회귀 0 (R280)",
-        "근무표 붙여넣기: parseRosterPaste 순수(ISO/M-D/D일, KST 연도보정, 이름 경계매칭 over-collection 0, 과거제외·dedupe·31cap), PHI 0(반환=날짜+'당직'만, raw 텍스트 transient state·미저장 — code-review APPROVE+security CLEAN 검증), 칩 미리보기 후 확정, ddayEvents 2중 PHI 가드 (R291)"
+        "근무표 붙여넣기: parseRosterPaste 순수(ISO/M-D/D일, KST 연도보정, 이름 경계매칭 over-collection 0, 과거제외·dedupe·31cap), PHI 0(반환=날짜+'당직'만, raw 텍스트 transient state·미저장 — code-review APPROVE+security CLEAN 검증), 칩 미리보기 후 확정, ddayEvents 2중 PHI 가드 (R291)",
+        "칩 가독성·de-select 마찰 완화(R292): weekdayLabelKo 순수(요일 라벨 '6/15(월)'), 시간순 정렬, 일괄 선택/해제 토글 — 잡음 많은 표에서 칩 20+ de-select 비용 > 직접입력 리스크(페르소나 외과R3·code-review M1) 완화. 파서 휴리스틱 대신 UX(실 날짜 '6.15' drop 위험 회피)"
       ],
       "passing": true,
       "_persona_verified": true,

@@ -187,3 +187,19 @@ export function parseRosterPaste(input: ParseRosterInput): readonly ParsedDuty[]
 
   return out;
 }
+
+/** 한국어 요일 라벨(일~토). */
+const WEEKDAY_KO = ['일', '월', '화', '수', '목', '금', '토'] as const;
+
+/**
+ * 'YYYY-MM-DD' → 한국어 요일('월'·'화'…). 칩 가독성용(야간조 오인·오탐 빠른 식별 — R292).
+ * UTC 자정의 getUTCDay 로 whole-date 요일을 구한다(날짜만 보므로 KST offset 불필요). 순수.
+ * isValidYmd 통과 못하면 ''.
+ */
+export function weekdayLabelKo(dateYmd: string): string {
+  if (!isValidYmd(dateYmd)) return '';
+  const year = Number(dateYmd.slice(0, 4));
+  const month = Number(dateYmd.slice(5, 7));
+  const day = Number(dateYmd.slice(8, 10));
+  return WEEKDAY_KO[new Date(Date.UTC(year, month - 1, day)).getUTCDay()];
+}
