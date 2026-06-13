@@ -7,7 +7,7 @@
 
 ---
 
-## ★ 세션 2026-06-13 (R291–R299) — paste wedge + 폴리시 + 피드백 + QA + 멱등 + a11y + 대비 + 시트일관성
+## ★ 세션 2026-06-13 (R291–R300) — paste wedge + 폴리시 + 피드백 + QA + 멱등 + a11y + 대비 + 시트일관성 + test위생
 
 > /loop 계속. PR #147(SS01) 머지·배포 완료(`3062d26`, guideone.pages.dev LIVE) 확인 후, 개발 팀(research) 정직한 다음 방향 권고 = "새 surface 그만, 진짜 병목=import 도달률을 코드로 공략". 새 홈 surface 0. 빌드·리뷰·페르소나 팀 병렬 가동. **PR #148에 R291+R292 누적**(Rule D #5).
 
@@ -24,13 +24,15 @@
 
 - **R299** (이번) 바텀시트 a11y 일관성 — R297 감사가 짚은 sibling `CardLongPressPreview`(R129, 가이드라인 long-press)에 reduce-motion 미러. `useReduceMotion`(R297 신규 훅) 재사용 → `animationType={reduceMotion?'fade':'slide'}`(WCAG 2.3.3). **H3(backdrop 라벨)는 전이 안 함** — 이 컴포넌트의 backdrop 은 유일 close 어포던스(별도 가시 close 버튼 없음 — RosterPasteSheet 과 다름)라 라벨 유지가 옳음. C2만 적용.
 
-### 검증 기준선 (R291–R299)
+- **R300** (이번) test 위생 — R297 도입 `useReduceMotion` 비동기 setState 가 8건 act 경고 노이즈(RosterPasteSheet 등 4 컴포넌트 suite). `jest.setup` 에 `useReduceMotion → ()=>false` 전역 목(행위 보존 — 기존에도 false 관측) + 실제 훅은 `useReduceMotion.test.ts`(requireActual, 3 tests)로 커버. **전체 233 suite / 17,187 tests green · act 경고 8→0**. 저위험(전역 목이 기존 동작과 동일).
+
+### 검증 기준선 (R291–R300)
 tsc strict **0** · 영향 suite green(parseRosterPaste 15 + RosterPasteSheet 10 + ShiftStateGlance + ShiftSetupHint 6 + Toast + i18n-coverage 1,279키 F250 KO — 9 suite 6,493 tests) · a11y-architect 감사(이미 잘된 8항목 보존: accessibilityViewIsModal·칩 selected state·장식 글리프 숨김·summary 배너) · security **CLEAN** · 페르소나 5명/5카테고리(R291).
 
 ### Next — PR #148 머지 + fast-follow
 - PR #148(R291+R292+R294+R295+R296) 누적. Rule D #5 단일 PR 다라운드. **진짜 병목 = 머지 + 실사용 채택(코드 밖)**.
 - ~~① ddayEvents.add 멱등성~~ ✅ **R296 완료**. ② M1 파서 정밀도(불가 — UX로 완화 완료). ③ todayStr KST·rosterBridge 행 선택·working override. ④ (R296 boundary, 비차단) oncall-bridge 파생 날짜는 paste 멱등 대조 밖 — 하위 dedup 으로 가시 중복 0이라 무해.
-- **a11y fast-follow(R297 감사 MEDIUM, 비차단)**: ~~ⓐ 대비 측정~~ ✅ **R298 완료**(fg-tertiary small content → fg-secondary). ⓑ 큰 폰트(200%) truncation — ShiftSetupHint numberOfLines={2}·ShiftToolsRail 타일 라벨 clamp 검토. ~~ⓒ CardLongPressPreview C2/H3 미러~~ ✅ **R299**: C2(reduce-motion) 적용. H3는 N/A(backdrop=유일 close). ⓓ useReduceMotion 테스트 시 `act` 경고 — jest.setup 에 AccessibilityInfo mock 추가 고려.
+- **a11y fast-follow(R297 감사 MEDIUM, 비차단)**: ~~ⓐ 대비 측정~~ ✅ **R298 완료**(fg-tertiary small content → fg-secondary). ⓑ 큰 폰트(200%) truncation — ShiftSetupHint numberOfLines={2}·ShiftToolsRail 타일 라벨 clamp 검토. ~~ⓒ CardLongPressPreview C2/H3 미러~~ ✅ **R299**: C2(reduce-motion) 적용. H3는 N/A(backdrop=유일 close). ~~ⓓ useReduceMotion act 경고~~ ✅ **R300**: jest.setup 전역 목 + 훅 테스트. act 경고 8→0.
 - **fast-follow(비차단)**: ① code-review **M1** = no-name(show-all) 모드에서 "1.2"·"12.3" 소수/버전 미래 날짜 오추출(칩 de-select로 게이트; '.'는 한국 날짜 정당 구분자라 구조 차단 불가 → 줄 단위 날짜 밀도 가중으로 정밀도↑) ② 페르소나: 학생/교수 비표준 당직자 모드 카피 + back-up call 유형 구분 + 칩에 요일 라벨 ③ (이전) todayStr KST·rosterBridge 행 선택·working override.
 - 새 영역(별도 PR): admission scaffold(당직 사이클과 직교).
 
