@@ -2984,7 +2984,8 @@
         "학생·연구자 = 근무 개념 N/A → 글랜스 null 렌더 (의도적 제외)",
         "근무 상태별 도구 레일(ShiftToolsRail) — 당직→콜·약물·인계·집중리더 / 근무→회진·인계·체크·약물 / 오프→복습·니모닉·EBM·D-day (R278)",
         "다음 당직 D-count — 본인 ddayEvents '당직' 일정에서 가장 가까운 미래 표시, 오프 날에도 열 이유 (R279)",
-        "오늘 당직 일정이면 roster 자동감지 → 1탭 없이 oncall, source='당직 일정 기준' (R280)"
+        "오늘 당직 일정이면 roster 자동감지 → 1탭 없이 oncall, source='당직 일정 기준' (R280)",
+        "근무표 붙여넣기 — 콜드스타트 코치 1차 CTA: 자유 텍스트 당직표 paste → 본인 당직 날짜만 추출 → ddayEvents 충전(스파인 자동 활성), 칩 de-select 큐레이션, raw 텍스트 미저장 (R291)"
       ],
       "acceptance": [
         "근무 상태 우선순위 결정적 (manual>roster>nightshift>time), resolveShiftState 순수 (now 주입, KST)",
@@ -2997,20 +2998,21 @@
         "글랜스 디자인 토큰 only(hex 0) + a11y(summary 라벨·hitSlop·장식 dot 숨김)",
         "ShiftToolsRail: state→도구4 정적 map, 모든 href 실재 라우트(dead-link 0 교차검증), 학생·연구자 null (R278)",
         "다음 당직 D-count: selectNextDuty 순수(ddayCalc 재사용; 오늘 D-DAY는 state 중복이라 미래만 표시) (R279)",
-        "roster 자동감지: dutyShiftToday 순수, 우선순위 manual>roster>nightshift>time, 당직 일정 없으면 회귀 0 (R280)"
+        "roster 자동감지: dutyShiftToday 순수, 우선순위 manual>roster>nightshift>time, 당직 일정 없으면 회귀 0 (R280)",
+        "근무표 붙여넣기: parseRosterPaste 순수(ISO/M-D/D일, KST 연도보정, 이름 경계매칭 over-collection 0, 과거제외·dedupe·31cap), PHI 0(반환=날짜+'당직'만, raw 텍스트 transient state·미저장 — code-review APPROVE+security CLEAN 검증), 칩 미리보기 후 확정, ddayEvents 2중 PHI 가드 (R291)"
       ],
       "passing": true,
       "_persona_verified": true,
       "_persona_count": 5,
       "_persona_categories": [
+        "실습생",
         "인턴",
-        "R1",
         "R2",
-        "R4",
+        "R3",
         "교수님"
       ],
-      "_persona_log": "docs/persona-verification.md#round-277--ss01-shift-spine-wedge",
-      "_round_verified": 277
+      "_persona_log": "docs/persona-verification.md#round-291--근무표-붙여넣기-paste-to-roster",
+      "_round_verified": 291
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",

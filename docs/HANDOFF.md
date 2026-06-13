@@ -7,6 +7,27 @@
 
 ---
 
+## ★ 세션 2026-06-13 (R291) — 근무표 붙여넣기(paste-to-roster): PG02 도달률 wedge
+
+> /loop 계속. PR #147(SS01) 머지·배포 완료(`3062d26`, guideone.pages.dev LIVE) 확인 후, 개발 팀(research) 정직한 다음 방향 권고 = "새 surface 그만, 진짜 병목=import 도달률을 코드로 공략". 새 홈 surface 0(콜드스타트 코치 1차 CTA + 모달). 빌드·리뷰·페르소나 팀 병렬 가동.
+
+### Done (worktree, 새 브랜치 — PR 예정)
+- **R291** `parseRosterPaste`(순수 파서, 8 tests) + `RosterPasteSheet`(모달, 빌드 에이전트, 6 tests) + `ShiftSetupHint` onPaste 1차 CTA(backward-compat) + 홈 배선(`app/(tabs)/index.tsx`) + i18n 9키. 붙여넣은 당직표 자유 텍스트 → 본인 당직 날짜만 추출(ISO/M-D/D일, KST 연도보정, 이름 경계매칭, 과거제외·dedupe·31cap) → `ddayEvents.add('당직')` 충전 → rosterBridge/스파인 자동 활성. **raw 텍스트 미저장**(transient state).
+
+### 검증 기준선 (R291)
+tsc strict **0** · 영향 4 suite green(parseRosterPaste 8 + RosterPasteSheet 6 + ShiftSetupHint 6 + i18n-coverage 1,274키 F250 KO 포함) · code-review **APPROVE/SHIP**(0 must-fix) · security **CLEAN**(PHI 0·F250·privacy truthful) · 페르소나 5명/5카테고리(실습생·인턴·R2·R3·교수).
+
+### Next — PR 생성 + 머지 리뷰
+- 새 branch + 새 PR(Rule E — 머지된 #147 재사용 X).
+- **fast-follow(비차단)**: ① code-review **M1** = no-name(show-all) 모드에서 "1.2"·"12.3" 소수/버전 미래 날짜 오추출(칩 de-select로 게이트; '.'는 한국 날짜 정당 구분자라 구조 차단 불가 → 줄 단위 날짜 밀도 가중으로 정밀도↑) ② 페르소나: 학생/교수 비표준 당직자 모드 카피 + back-up call 유형 구분 + 칩에 요일 라벨 ③ (이전) todayStr KST·rosterBridge 행 선택·working override.
+- 새 영역(별도 PR): admission scaffold(당직 사이클과 직교).
+
+### 막힌 지점 / 정직
+- M1은 칩 미리보기가 설계된 안전망(자동 커밋 0). 페르소나·리뷰·보안 3팀이 같은 결론으로 수렴(오탐 칩 = M1, PIPA = CLEAN).
+- 실채택 상한은 여전히 "사용자가 붙여넣기를 실제로 누르는가"(일부 코드 밖) — 단 이번 라운드가 그 마찰을 최소화하는 코드 레버.
+
+---
+
 ## ★ 세션 2026-06-12 (R285–R289) — anticipatory 확장 + roster bridge + 머지 준비
 
 > /loop 자율 루프 계속. idea-collider로 SS01을 reactive→anticipatory로 확장 후, 채택 감사 발견에 따라 plumbing 연결. 개발 팀(병렬 에이전트) 매 라운드 가동. **PR #147 = 14 commits, merge-ready.**

@@ -2220,7 +2220,21 @@ const STRINGS: Dict = {
     en: 'Tell us your shift — the glance and tools adapt automatically',
   },
   'shiftsetup.cta': { ko: '당직 일정 추가', en: 'Add call dates' },
+  'shiftsetup.paste': { ko: '근무표 붙여넣기', en: 'Paste roster' },
   'shiftsetup.a11y.dismiss': { ko: '안내 닫기', en: 'Dismiss hint' },
+
+  // RosterPasteSheet (R291) — 근무표 붙여넣기 마찰 제거(PG02 도달률). F250 명사형.
+  'rosterpaste.eyebrow': { ko: '근무표 붙여넣기', en: 'Paste roster' },
+  'rosterpaste.placeholder': { ko: '당직표를 붙여넣어 주세요', en: 'Paste your duty roster' },
+  'rosterpaste.found': { ko: '찾은 당직 {count}개', en: '{count} duty dates found' },
+  'rosterpaste.byname': { ko: '내 이름 기준', en: 'Matched to your name' },
+  'rosterpaste.privacy': {
+    ko: '붙여넣은 표는 저장하지 않아요 · 날짜만 기록',
+    en: "The pasted text isn't stored — only dates",
+  },
+  'rosterpaste.confirm': { ko: '{count}개 추가', en: 'Add {count}' },
+  'rosterpaste.cancel': { ko: '취소', en: 'Cancel' },
+  'rosterpaste.empty': { ko: '날짜를 찾지 못했어요', en: 'No dates found' },
 
   // OffReviewNudge (R283 연결성) — 오프 날 가이드 변경 리뷰. F250 명사형.
   'offreview.text': {

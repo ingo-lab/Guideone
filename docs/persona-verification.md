@@ -2084,3 +2084,21 @@ R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Res
 - **R287 수정 (이번 라운드 적용)**: `rosterBridge.oncallDutyEvents` — oncall 당직표 야간/24시간 엔트리 중 **내 이름(displayName) 매칭**분을 당직 이벤트로 변환 → `useShiftState`에서 수동 ddayEvents와 **union** → selectNextDuty/selectPrevDuty/dutyShiftToday 자동 충전. 회귀 0(매칭 0이면 기존 동일). PHI 0(본인 이름·날짜).
 - **잔여 한계(정직)**: doctorName 익명화 시 이름 매칭 실패 → 무이득(무해). **R288 후보**: 로스터에서 "내 이름 선택" 1회 UI + `working` 세그먼트 분기(외과·교수 no-op 제거). **Track A 권고: 새 surface 그만 쌓고 PR #147 머지.**
 
+## Round 291 — 근무표 붙여넣기 (paste-to-roster)
+
+> 검증 5명 / 5개 카테고리 커버 (실습생 · 인턴 · R2 · R3 · 교수님). 코드: stu-002, intern-001, r2-im-003, r3-sx-002, att-er-001. 새 surface 0(콜드스타트 코치 1차 CTA + 모달) — PG02 도달률 마찰 제거로 기존 SS01 6표면 ROI 곱셈.
+
+- **stu-002 — 본과 4학년**: (a) 마이너 분과 rotation 배정표·실습 당직 안내 단톡 직후. (b) 실습 일정 종이/캘린더 수기 이관 대체. (c) 학생은 강의·실습 혼재라 진짜 당직만 골라내려다 빈 결과 가능 + 이름 미설정 시 칩 과다. (d) 위험: 학생에게 과한 임상 가정 → 학생 모드 카피 분리 필요.
+- **intern-001 — 응급실 rotation 인턴**: (a) 매달 바뀌는 ER shift표 받은 첫날 밤. (b) 당직 날짜 하루씩 손입력 → 1회 붙여넣기(인턴 최대 시간절감). (c) 약어·이니셜만 든 표면 이름 스코프 빗나가면 동기 당직 혼입. (d) 위험: 야간조 오인 추출 시 pre-call 타이밍 어긋남 → 칩에 날짜+요일 표시 필수.
+- **r2-im-003 — 내과 R2 신장분과**: (a) 분과+투석 이중 당직 달 초, 두 표 차례 붙여넣기. (b) 따로 등록하던 중복 작업 대체. (c) 두 번째 표 병합 시 중복 제거 명확성. (d) 위험: 인계표 통째 복사 → 날짜만 추출·본문 즉시 폐기 코드 보장 필요(=security CLEAN으로 충족).
+- **r3-sx-002 — 외과 R3 간담췌**: (a) 수술방+응급당직+보드 겹친 주말 밤 off 탐색. (b) 빽빽한 수술표에서 당직만 골라 입력 대체 + post-call 키트. (c) 환자명·술식·방번호 잡음 → 오탐 칩↑. (d) 위험: 칩 20+ 쏟아지면 de-select 비용 > 직접입력 → 상한·"내 당직만" 필터 중요(= M1).
+- **att-er-001 — 응급의학과 교수**: (a) 월간 attending shift 확정 공지 직후. (b) 행정실 PDF/엑셀 캘린더 이관(비서적 작업) 본인 대체. (c) duty/back-up/on-call 영문·혼합 표기 일부 누락. (d) 위험: back-up call 정규 당직 오추출 → 예보/항적 알림 피로 → 유형 구분 follow-up.
+
+### Coverage summary (R291 batch)
+- **Distinct personas**: stu-002 · intern-001 · r2-im-003 · r3-sx-002 · att-er-001 (5명).
+- **Categories (≥3)**: 실습생 · 인턴 · R2 · R3 · 교수님 = 5개. 부서: 응급 2 · 내과 1 · 외과 1 · (학생 N/A).
+- **일관 검증**: "하루씩 입력 → 붙여넣기 한 번" 시간절감 가치 5/5 강함 — 특히 ER 인턴.
+- **반복 리스크 ①(오탐 칩 과다)** = code-review **M1**과 정확히 일치(수술표·인계표 잡음). 완화: 칩 de-select 미리보기 + 향후 name-scope/요일 라벨.
+- **반복 리스크 ②(PIPA)** = security-auditor **CLEAN**으로 충족(raw 텍스트 transient state·미저장, 반환=날짜+'당직'만).
+- **follow-up 후보**: 학생/교수 비표준 당직자용 모드별 카피 + back-up call 유형 구분 + 줄 단위 날짜 밀도 가중(M1 정밀도).
+

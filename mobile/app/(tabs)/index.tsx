@@ -62,6 +62,10 @@ import { PreCallForecast } from '@/ui/molecules/PreCallForecast';
 import { postCallDescent, preCallForecast } from '@/features/shiftState/nextDuty';
 import { DutyWake } from '@/ui/molecules/DutyWake';
 import { ShiftSetupHint } from '@/ui/molecules/ShiftSetupHint';
+import { RosterPasteSheet } from '@/ui/molecules/RosterPasteSheet';
+import type { ParsedDuty } from '@/features/shiftState/parseRosterPaste';
+import { useDdayEventsStore } from '@/stores/ddayEvents';
+import { useOncallStore } from '@/stores/oncall';
 import { useShiftStateStore } from '@/stores/shiftState';
 import { OffReviewNudge } from '@/ui/molecules/OffReviewNudge';
 import { GUIDELINE_CHANGES } from '@/data/guidelineChanges';
@@ -311,6 +315,11 @@ export default function HomeScreen() {
     shiftGlance.source === 'time' &&
     shiftNextDuty == null &&
     !setupHintDismissed;
+  // R291 — 근무표 붙여넣기 시트(PG02 마찰 제거): 붙여넣은 당직 날짜를 ddayEvents 로 충전
+  // → rosterBridge/스파인이 자동 활성. myName 은 명시 설정 시만 스코프(미설정 시 전체 표시).
+  const [pasteOpen, setPasteOpen] = useState(false);
+  const addDdayEvent = useDdayEventsStore((s) => s.add);
+  const myRosterName = useOncallStore((s) => s.myRosterName);
   // R285 선제 — 다음 당직이 내일(D-1)이면 당직 예보(야간 키트 pre-stage). 점균 예측적 준비.
   const preCall = preCallForecast(shiftNextDuty);
   const showPreCall = preCall.show && shiftGlance.state !== 'oncall';
@@ -478,12 +487,25 @@ export default function HomeScreen() {
               {/* SS01 — 콜드스타트 코칭(첫 실행: 근무 미설정 + 당직 일정 0) */}
               <ShiftSetupHint
                 visible
+                onPaste={() => setPasteOpen(true)}
                 onAdd={() => router.push('/dday')}
                 onDismiss={dismissSetupHint}
                 testID="home-shift-setup-hint"
               />
             </View>
           ) : null}
+          {/* R291 — 근무표 붙여넣기 시트(모달; pasteOpen 제어). 확정 → ddayEvents 충전 → 스파인 자동 활성. */}
+          <RosterPasteSheet
+            visible={pasteOpen}
+            myName={myRosterName ?? undefined}
+            onConfirm={(duties: readonly ParsedDuty[]) => {
+              duties.forEach((d) => addDdayEvent(d.label, d.dateYmd, '당직'));
+              setPasteOpen(false);
+              dismissSetupHint();
+            }}
+            onClose={() => setPasteOpen(false)}
+            testID="home-roster-paste-sheet"
+          />
           {/* SS01 — 근무 상태별 도구 레일 (연결성: 당직→야간키트 / 오프→학습) */}
           <View className="px-5 mt-3">
             <ShiftToolsRail state={shiftGlance.state} testID="home-shift-tools" />
