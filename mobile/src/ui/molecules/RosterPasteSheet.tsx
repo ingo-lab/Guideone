@@ -223,7 +223,7 @@ export function RosterPasteSheet({
             <Text
               testID={`${testID}-empty`}
               accessibilityLiveRegion="polite"
-              className="mt-1.5 text-2xs font-semibold text-fg-tertiary dark:text-fg-d-tertiary"
+              className="mt-1.5 text-2xs font-semibold text-fg-secondary dark:text-fg-d-secondary"
             >
               {t(lang, 'rosterpaste.empty')}
             </Text>
@@ -268,7 +268,7 @@ export function RosterPasteSheet({
           {/* 프라이버시 안심 1줄 — 항상 노출(채택 레버) */}
           <Text
             testID={`${testID}-privacy`}
-            className="mt-3 text-2xs font-medium text-fg-tertiary dark:text-fg-d-tertiary"
+            className="mt-3 text-2xs font-medium text-fg-secondary dark:text-fg-d-secondary"
           >
             {t(lang, 'rosterpaste.privacy')}
           </Text>

@@ -7,7 +7,7 @@
 
 ---
 
-## ★ 세션 2026-06-13 (R291–R297) — 근무표 붙여넣기 + 폴리시 + 피드백 + QA + 멱등 + a11y
+## ★ 세션 2026-06-13 (R291–R298) — 근무표 붙여넣기 + 폴리시 + 피드백 + QA + 멱등 + a11y + 대비
 
 > /loop 계속. PR #147(SS01) 머지·배포 완료(`3062d26`, guideone.pages.dev LIVE) 확인 후, 개발 팀(research) 정직한 다음 방향 권고 = "새 surface 그만, 진짜 병목=import 도달률을 코드로 공략". 새 홈 surface 0. 빌드·리뷰·페르소나 팀 병렬 가동. **PR #148에 R291+R292 누적**(Rule D #5).
 
@@ -20,13 +20,15 @@
 - **R296** 멱등 붙여넣기 버그픽스 — R294 리뷰어 플래그(재붙여넣기 시 중복 '당직' + 토스트 거짓 카운트). `selectNewDuties`(순수, 5 tests) — 기존 '당직' 날짜 + 입력 내 중복 제외. onConfirm 이 `getState().events` 대조 후 신규만 add, **정직한 토스트 3분기**(신규 N개 / 가득참 / 이미 추가됨). i18n 2키. code-review **APPROVE/SHIP**(LOW nit·boundary 둘 다 반영).
 - **R297** (이번) SS01 접근성 감사·수정(WCAG 2.2 AA) — `a11y-architect` 감사(2 CRITICAL + 3 HIGH 발견) → 빌드 에이전트 구현. **C1** 라이브 미리보기 카운트 SR 무음 → `accessibilityLiveRegion="polite"` + iOS `announceForAccessibility`(4.1.3). **C2+H1** reduce-motion 위반(Modal 슬라이드·Toast) → 신규 `useReduceMotion` 훅으로 게이트(2.3.3). **H2** 모달 헤더 role. **H3** 백드롭 "취소 버튼" 오라벨 제거(SR 혼란↓). **M1** hitSlop 6→8. 4 파일(`useReduceMotion.ts` 신규 + RosterPasteSheet·Toast·ShiftStateGlance).
 
-### 검증 기준선 (R291–R297)
+- **R298** (이번) 대비 실측·수정(WCAG 1.4.3 AA) — R297 감사 MEDIUM 완결. 토큰 hex로 WCAG 비율 **실측**: `fg-tertiary` small content text가 light 모드에서 **AA 실패**(white 3.04:1 / bg-secondary 2.76:1 / accent-50 2.88:1, 4.5:1 필요). 3개 content 캡션(RosterPasteSheet empty·privacy, ShiftStateGlance source) → `fg-secondary`(light 7.11:1 / dark 9.41:1, 둘 다 PASS). 다크는 원래 통과(4.57:1)라 light 전용 실패. 제외 칩(line-through 의도적 dim)·장식 ✕(1.4.11 UI 3:1 통과)은 유지. 토큰 전역 미변경(블래스트 통제).
+
+### 검증 기준선 (R291–R298)
 tsc strict **0** · 영향 suite green(parseRosterPaste 15 + RosterPasteSheet 10 + ShiftStateGlance + ShiftSetupHint 6 + Toast + i18n-coverage 1,279키 F250 KO — 9 suite 6,493 tests) · a11y-architect 감사(이미 잘된 8항목 보존: accessibilityViewIsModal·칩 selected state·장식 글리프 숨김·summary 배너) · security **CLEAN** · 페르소나 5명/5카테고리(R291).
 
 ### Next — PR #148 머지 + fast-follow
 - PR #148(R291+R292+R294+R295+R296) 누적. Rule D #5 단일 PR 다라운드. **진짜 병목 = 머지 + 실사용 채택(코드 밖)**.
 - ~~① ddayEvents.add 멱등성~~ ✅ **R296 완료**. ② M1 파서 정밀도(불가 — UX로 완화 완료). ③ todayStr KST·rosterBridge 행 선택·working override. ④ (R296 boundary, 비차단) oncall-bridge 파생 날짜는 paste 멱등 대조 밖 — 하위 dedup 으로 가시 중복 0이라 무해.
-- **a11y fast-follow(R297 감사 MEDIUM, 비차단)**: ⓐ 대비 측정 — `fg-tertiary` small text(privacy/empty 캡션, 2xs) AA 4.5:1 실측 필요. ⓑ 큰 폰트(200%) truncation — ShiftSetupHint numberOfLines={2}·ShiftToolsRail 타일 라벨 clamp 검토. ⓒ CardLongPressPreview 가 C2/H3 동일 결함 미러(별도 적용). ⓓ useReduceMotion 테스트 시 `act` 경고 — jest.setup 에 AccessibilityInfo mock 추가 고려.
+- **a11y fast-follow(R297 감사 MEDIUM, 비차단)**: ~~ⓐ 대비 측정~~ ✅ **R298 완료**(fg-tertiary small content → fg-secondary). ⓑ 큰 폰트(200%) truncation — ShiftSetupHint numberOfLines={2}·ShiftToolsRail 타일 라벨 clamp 검토. ⓒ CardLongPressPreview 가 C2/H3 동일 결함 미러(별도 적용). ⓓ useReduceMotion 테스트 시 `act` 경고 — jest.setup 에 AccessibilityInfo mock 추가 고려.
 - **fast-follow(비차단)**: ① code-review **M1** = no-name(show-all) 모드에서 "1.2"·"12.3" 소수/버전 미래 날짜 오추출(칩 de-select로 게이트; '.'는 한국 날짜 정당 구분자라 구조 차단 불가 → 줄 단위 날짜 밀도 가중으로 정밀도↑) ② 페르소나: 학생/교수 비표준 당직자 모드 카피 + back-up call 유형 구분 + 칩에 요일 라벨 ③ (이전) todayStr KST·rosterBridge 행 선택·working override.
 - 새 영역(별도 PR): admission scaffold(당직 사이클과 직교).
 

@@ -100,7 +100,7 @@ export function ShiftStateGlance({ glance, onCorrect, nextDuty, testID }: ShiftS
         />
         <Text className={`ml-2.5 text-lg font-extrabold ${style.label}`}>{stateLabel}</Text>
         <View className="ml-auto items-end">
-          <Text className="text-2xs font-semibold text-fg-tertiary dark:text-fg-d-tertiary">
+          <Text className="text-2xs font-semibold text-fg-secondary dark:text-fg-d-secondary">
             {sourceLabel}
           </Text>
           {nextDutyText ? (
