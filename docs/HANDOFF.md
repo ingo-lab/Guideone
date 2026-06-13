@@ -7,7 +7,7 @@
 
 ---
 
-## ★ 세션 2026-06-13 (R291–R292) — 근무표 붙여넣기(paste-to-roster) + 칩 가독성 폴리시
+## ★ 세션 2026-06-13 (R291–R295) — 근무표 붙여넣기 + 폴리시 + 성공 피드백 + QA
 
 > /loop 계속. PR #147(SS01) 머지·배포 완료(`3062d26`, guideone.pages.dev LIVE) 확인 후, 개발 팀(research) 정직한 다음 방향 권고 = "새 surface 그만, 진짜 병목=import 도달률을 코드로 공략". 새 홈 surface 0. 빌드·리뷰·페르소나 팀 병렬 가동. **PR #148에 R291+R292 누적**(Rule D #5).
 
@@ -15,7 +15,8 @@
 - **R291** (`d2f589c`) `parseRosterPaste`(순수, 8 tests) + `RosterPasteSheet`(모달, 6 tests) + `ShiftSetupHint` onPaste 1차 CTA + 홈 배선 + i18n 9키. 붙여넣은 당직표 자유 텍스트 → 본인 당직 날짜만 추출 → `ddayEvents.add('당직')` 충전 → rosterBridge/스파인 자동 활성. **raw 텍스트 미저장**(transient).
 - **R292** 칩 de-select 마찰 완화(R291 3트랙 공통 #1 리스크) — `weekdayLabelKo`(요일 라벨 '6/15(월)', 4 tests) + 칩 시간순 정렬 + 일괄 선택/해제 토글 + i18n 2키. 파서 휴리스틱 대신 UX(실 날짜 '6.15' drop 위험 회피). code-review nit(isAllSelected stale) fix 적용.
 - **R293** (코드 0) idea-collider research — 3후보 전부 reality-test 탈락(PHI/서버·인프라·중복). 연구 제안 M1 파서 fix는 **기존 test 2 회귀**(bare "6.22" 정당 날짜를 노이즈 "12.3"과 구별 불가→동반 drop) 확인 → 채택 거부. 정직한 판정: SS01 빌드 천장, 병목=코드 밖(머지+채택).
-- **R294** (이번) paste-confirm 성공 피드백 — 기존 `useToast` 재사용(인프라 0). onConfirm 이 실제 추가 성공 건수 집계(add boolean) + 토스트 "당직 N개 추가됐어요 · 글랜스 업데이트됨"(연결성: 액션→가시적 결과). i18n 1키. code-review SHIP, 토스트 주장 Zustand 재렌더로 TRUE 검증.
+- **R294** paste-confirm 성공 피드백 — 기존 `useToast` 재사용(인프라 0). onConfirm 이 실제 추가 성공 건수 집계(add boolean) + 토스트 "당직 N개 추가됐어요 · 글랜스 업데이트됨"(연결성: 액션→가시적 결과). i18n 1키. code-review SHIP, 토스트 주장 Zustand 재렌더로 TRUE 검증.
+- **R295** (코드 0) web preview 경험적 QA 시도 — 정적 pre-render가 R291-294 UI 정확 렌더 확인(2버튼 ShiftSetupHint=R291 onPaste · 글랜스 · 도구레일 · 런타임 에러 0). **프로덕션 버그 0**. 단 worktree 인터랙티브 QA는 불가(아래 ⚠️).
 
 ### 검증 기준선 (R291–R294)
 tsc strict **0** · 영향 suite green(parseRosterPaste 10 + RosterPasteSheet 10 + ShiftSetupHint 6 + i18n-coverage 1,277키 F250 KO 포함) · code-review **SHIP**(R291/R292/R294 0 must-fix) · security **CLEAN** · 페르소나 5명/5카테고리(R291).
@@ -29,6 +30,8 @@ tsc strict **0** · 영향 suite green(parseRosterPaste 10 + RosterPasteSheet 10
 ### 막힌 지점 / 정직
 - M1은 칩 미리보기가 설계된 안전망(자동 커밋 0). 페르소나·리뷰·보안 3팀이 같은 결론으로 수렴(오탐 칩 = M1, PIPA = CLEAN).
 - 실채택 상한은 여전히 "사용자가 붙여넣기를 실제로 누르는가"(일부 코드 밖) — 단 이번 라운드가 그 마찰을 최소화하는 코드 레버.
+- ⚠️ **R295 QA 도구 한계(미래 세션 주의)**: worktree에서 `preview_start`(guideone-web, Expo web dev) → Metro `UnableToResolveError: ./mobile/node_modules/expo-router/entry from mobile/.` → 엔트리 번들 **404 → 하이드레이션 0**. 원인: `mobile/node_modules` 가 **심링크**(→ 메인 repo)라 Metro 가 entry 경로를 이중화. 증상: "확인 중"(BackendHealthPill 'unknown') 고착 · Pressable 합성 클릭 무반응 · 모달/토스트 미동작. **이건 앱 버그 아님(실배포는 real node_modules로 정상 하이드레이션)**. → worktree에선 **인터랙티브 preview QA 불가**; SS01 인터랙션은 jest(parseRosterPaste 10·RosterPasteSheet 10·ShiftSetupHint 6)로 검증. 정적 렌더/snapshot 으로 "렌더·props·런타임에러" 까지만 확인 가능.
+- **빌드 곡선 정직**: R291(wedge)→R292(폴리시)→R293(코드0)→R294(토스트)→R295(QA·코드0). 가치 체감 명확 — 빌드 천장. 진짜 다음 액션 = PR #148 머지 + 실사용 채택(코드 밖).
 
 ---
 
