@@ -7,7 +7,7 @@
 
 ---
 
-## ★ 세션 2026-06-13 (R291–R296) — 근무표 붙여넣기 + 폴리시 + 성공 피드백 + QA + 멱등
+## ★ 세션 2026-06-13 (R291–R297) — 근무표 붙여넣기 + 폴리시 + 피드백 + QA + 멱등 + a11y
 
 > /loop 계속. PR #147(SS01) 머지·배포 완료(`3062d26`, guideone.pages.dev LIVE) 확인 후, 개발 팀(research) 정직한 다음 방향 권고 = "새 surface 그만, 진짜 병목=import 도달률을 코드로 공략". 새 홈 surface 0. 빌드·리뷰·페르소나 팀 병렬 가동. **PR #148에 R291+R292 누적**(Rule D #5).
 
@@ -17,14 +17,16 @@
 - **R293** (코드 0) idea-collider research — 3후보 전부 reality-test 탈락(PHI/서버·인프라·중복). 연구 제안 M1 파서 fix는 **기존 test 2 회귀**(bare "6.22" 정당 날짜를 노이즈 "12.3"과 구별 불가→동반 drop) 확인 → 채택 거부. 정직한 판정: SS01 빌드 천장, 병목=코드 밖(머지+채택).
 - **R294** paste-confirm 성공 피드백 — 기존 `useToast` 재사용(인프라 0). onConfirm 이 실제 추가 성공 건수 집계(add boolean) + 토스트 "당직 N개 추가됐어요 · 글랜스 업데이트됨"(연결성: 액션→가시적 결과). i18n 1키. code-review SHIP, 토스트 주장 Zustand 재렌더로 TRUE 검증.
 - **R295** (코드 0) web preview 경험적 QA 시도 — 정적 pre-render가 R291-294 UI 정확 렌더 확인(2버튼 ShiftSetupHint=R291 onPaste · 글랜스 · 도구레일 · 런타임 에러 0). **프로덕션 버그 0**. 단 worktree 인터랙티브 QA는 불가(아래 ⚠️).
-- **R296** (이번) 멱등 붙여넣기 버그픽스 — R294 리뷰어 플래그(재붙여넣기 시 중복 '당직' + 토스트 거짓 카운트). `selectNewDuties`(순수, 5 tests) — 기존 '당직' 날짜 + 입력 내 중복 제외. onConfirm 이 `getState().events` 대조 후 신규만 add, **정직한 토스트 3분기**(신규 N개 / 가득참 / 이미 추가됨). i18n 2키. code-review **APPROVE/SHIP**(LOW nit·boundary 둘 다 반영).
+- **R296** 멱등 붙여넣기 버그픽스 — R294 리뷰어 플래그(재붙여넣기 시 중복 '당직' + 토스트 거짓 카운트). `selectNewDuties`(순수, 5 tests) — 기존 '당직' 날짜 + 입력 내 중복 제외. onConfirm 이 `getState().events` 대조 후 신규만 add, **정직한 토스트 3분기**(신규 N개 / 가득참 / 이미 추가됨). i18n 2키. code-review **APPROVE/SHIP**(LOW nit·boundary 둘 다 반영).
+- **R297** (이번) SS01 접근성 감사·수정(WCAG 2.2 AA) — `a11y-architect` 감사(2 CRITICAL + 3 HIGH 발견) → 빌드 에이전트 구현. **C1** 라이브 미리보기 카운트 SR 무음 → `accessibilityLiveRegion="polite"` + iOS `announceForAccessibility`(4.1.3). **C2+H1** reduce-motion 위반(Modal 슬라이드·Toast) → 신규 `useReduceMotion` 훅으로 게이트(2.3.3). **H2** 모달 헤더 role. **H3** 백드롭 "취소 버튼" 오라벨 제거(SR 혼란↓). **M1** hitSlop 6→8. 4 파일(`useReduceMotion.ts` 신규 + RosterPasteSheet·Toast·ShiftStateGlance).
 
-### 검증 기준선 (R291–R296)
-tsc strict **0** · 영향 suite green(parseRosterPaste **15** + RosterPasteSheet 10 + ShiftSetupHint 6 + i18n-coverage **1,279키** F250 KO 포함) · code-review **SHIP**(R291/R292/R294/R296 0 must-fix) · security **CLEAN** · 페르소나 5명/5카테고리(R291).
+### 검증 기준선 (R291–R297)
+tsc strict **0** · 영향 suite green(parseRosterPaste 15 + RosterPasteSheet 10 + ShiftStateGlance + ShiftSetupHint 6 + Toast + i18n-coverage 1,279키 F250 KO — 9 suite 6,493 tests) · a11y-architect 감사(이미 잘된 8항목 보존: accessibilityViewIsModal·칩 selected state·장식 글리프 숨김·summary 배너) · security **CLEAN** · 페르소나 5명/5카테고리(R291).
 
 ### Next — PR #148 머지 + fast-follow
 - PR #148(R291+R292+R294+R295+R296) 누적. Rule D #5 단일 PR 다라운드. **진짜 병목 = 머지 + 실사용 채택(코드 밖)**.
 - ~~① ddayEvents.add 멱등성~~ ✅ **R296 완료**. ② M1 파서 정밀도(불가 — UX로 완화 완료). ③ todayStr KST·rosterBridge 행 선택·working override. ④ (R296 boundary, 비차단) oncall-bridge 파생 날짜는 paste 멱등 대조 밖 — 하위 dedup 으로 가시 중복 0이라 무해.
+- **a11y fast-follow(R297 감사 MEDIUM, 비차단)**: ⓐ 대비 측정 — `fg-tertiary` small text(privacy/empty 캡션, 2xs) AA 4.5:1 실측 필요. ⓑ 큰 폰트(200%) truncation — ShiftSetupHint numberOfLines={2}·ShiftToolsRail 타일 라벨 clamp 검토. ⓒ CardLongPressPreview 가 C2/H3 동일 결함 미러(별도 적용). ⓓ useReduceMotion 테스트 시 `act` 경고 — jest.setup 에 AccessibilityInfo mock 추가 고려.
 - **fast-follow(비차단)**: ① code-review **M1** = no-name(show-all) 모드에서 "1.2"·"12.3" 소수/버전 미래 날짜 오추출(칩 de-select로 게이트; '.'는 한국 날짜 정당 구분자라 구조 차단 불가 → 줄 단위 날짜 밀도 가중으로 정밀도↑) ② 페르소나: 학생/교수 비표준 당직자 모드 카피 + back-up call 유형 구분 + 칩에 요일 라벨 ③ (이전) todayStr KST·rosterBridge 행 선택·working override.
 - 새 영역(별도 PR): admission scaffold(당직 사이클과 직교).
 
@@ -32,7 +34,7 @@ tsc strict **0** · 영향 suite green(parseRosterPaste **15** + RosterPasteShee
 - M1은 칩 미리보기가 설계된 안전망(자동 커밋 0). 페르소나·리뷰·보안 3팀이 같은 결론으로 수렴(오탐 칩 = M1, PIPA = CLEAN).
 - 실채택 상한은 여전히 "사용자가 붙여넣기를 실제로 누르는가"(일부 코드 밖) — 단 이번 라운드가 그 마찰을 최소화하는 코드 레버.
 - ⚠️ **R295 QA 도구 한계(미래 세션 주의)**: worktree에서 `preview_start`(guideone-web, Expo web dev) → Metro `UnableToResolveError: ./mobile/node_modules/expo-router/entry from mobile/.` → 엔트리 번들 **404 → 하이드레이션 0**. 원인: `mobile/node_modules` 가 **심링크**(→ 메인 repo)라 Metro 가 entry 경로를 이중화. 증상: "확인 중"(BackendHealthPill 'unknown') 고착 · Pressable 합성 클릭 무반응 · 모달/토스트 미동작. **이건 앱 버그 아님(실배포는 real node_modules로 정상 하이드레이션)**. → worktree에선 **인터랙티브 preview QA 불가**; SS01 인터랙션은 jest(parseRosterPaste 10·RosterPasteSheet 10·ShiftSetupHint 6)로 검증. 정적 렌더/snapshot 으로 "렌더·props·런타임에러" 까지만 확인 가능.
-- **빌드 곡선 정직**: R291(wedge)→R292(폴리시)→R293(코드0)→R294(토스트)→R295(QA·코드0)→R296(멱등 버그픽스). 가치 체감 명확 — 빌드 천장 근접(R296은 R294가 가시화한 실결함 마감). 진짜 다음 액션 = PR #148 머지 + 실사용 채택(코드 밖).
+- **빌드 곡선 정직**: R291(wedge)→R292(폴리시)→R293(코드0)→R294(토스트)→R295(QA·코드0)→R296(멱등 버그픽스)→R297(a11y 감사·수정). R297은 새 렌즈(WCAG)로 실가치 발견(2C+3H). 단 SS01 표면은 이제 a11y 까지 포함해 거의 완비 — 진짜 다음 액션 = PR #148 머지 + 실사용 채택(코드 밖).
 
 ---
 

@@ -32,6 +32,8 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useReduceMotion } from '@/hooks/useReduceMotion';
+
 // ---------------------------------------------------------------------------
 // Context
 // ---------------------------------------------------------------------------
@@ -59,6 +61,7 @@ export function ToastProvider({ children }: ToastProviderProps) {
   const translateY = useSharedValue(20);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const insets = useSafeAreaInsets();
+  const reduceMotion = useReduceMotion();
 
   const show = useCallback(
     (msg: string, durationMs = 2000) => {
@@ -68,16 +71,29 @@ export function ToastProvider({ children }: ToastProviderProps) {
       setMessage(msg);
       setVisible(true);
 
-      opacity.value = withTiming(1, { duration: 180 });
-      translateY.value = withTiming(0, { duration: 200 });
+      if (reduceMotion) {
+        // WCAG 2.3.3: 모션 최소화 — 입장 애니메이션 생략, 최종값으로 즉시 표시.
+        opacity.value = 1;
+        translateY.value = 0;
+      } else {
+        opacity.value = withTiming(1, { duration: 180 });
+        translateY.value = withTiming(0, { duration: 200 });
+      }
 
       timerRef.current = setTimeout(() => {
-        opacity.value = withTiming(0, { duration: 250 });
-        translateY.value = withTiming(16, { duration: 250 });
-        setTimeout(() => setVisible(false), 260);
+        if (reduceMotion) {
+          // 퇴장도 즉시(최종값) — 자동 해제 타이밍은 유지.
+          opacity.value = 0;
+          translateY.value = 16;
+          setVisible(false);
+        } else {
+          opacity.value = withTiming(0, { duration: 250 });
+          translateY.value = withTiming(16, { duration: 250 });
+          setTimeout(() => setVisible(false), 260);
+        }
       }, durationMs);
     },
-    [opacity, translateY],
+    [opacity, translateY, reduceMotion],
   );
 
   const animatedStyle = useAnimatedStyle(() => ({

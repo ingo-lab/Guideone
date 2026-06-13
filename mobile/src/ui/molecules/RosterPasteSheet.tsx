@@ -15,14 +15,22 @@
  * - 디자인 토큰 only(raw hex 0) + 모든 표면 다크모드 페어.
  * - 불변 상태(new Set/spread). 부수효과는 onConfirm/onClose 로만.
  */
-import { useState } from 'react';
-import { Modal, Pressable, Text, TextInput, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import {
+  AccessibilityInfo,
+  Modal,
+  Pressable,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 
 import {
   parseRosterPaste,
   weekdayLabelKo,
   type ParsedDuty,
 } from '@/features/shiftState/parseRosterPaste';
+import { useReduceMotion } from '@/hooks/useReduceMotion';
 import { t } from '@/i18n/strings';
 import { useSettingsStore } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
@@ -60,12 +68,24 @@ export function RosterPasteSheet({
   testID = 'home-roster-paste-sheet',
 }: RosterPasteSheetProps) {
   const lang = useSettingsStore((s) => s.lang);
+  const reduceMotion = useReduceMotion();
   const [text, setText] = useState('');
   const [excluded, setExcluded] = useState<ReadonlySet<string>>(new Set());
 
+  const parsed = parseRosterPaste({ text, myName });
+
+  // iOS 패리티: 찾은 당직 개수가 바뀔 때 스크린리더로 한 번 알림(live region 보강).
+  useEffect(() => {
+    if (!visible) return;
+    if (parsed.length > 0) {
+      AccessibilityInfo.announceForAccessibility(
+        t(lang, 'rosterpaste.found').replace('{count}', String(parsed.length)),
+      );
+    }
+  }, [parsed.length, visible, lang]);
+
   if (!visible) return null;
 
-  const parsed = parseRosterPaste({ text, myName });
   // 표시용 정렬 사본 — ISO 문자열 lexical = 시간순. parsed 원본은 불변 유지.
   const sorted = [...parsed].sort((a, b) => a.dateYmd.localeCompare(b.dateYmd));
   const selected = sorted.filter((p) => !excluded.has(p.dateYmd));
@@ -118,18 +138,16 @@ export function RosterPasteSheet({
     <Modal
       visible={visible}
       transparent
-      animationType="slide"
+      animationType={reduceMotion ? 'fade' : 'slide'}
       onRequestClose={onClose}
       accessible
       accessibilityViewIsModal
     >
-      {/* Backdrop — 탭하면 닫힘 */}
+      {/* Backdrop — 탭하면 닫힘. 스크린리더에는 침묵(가시 '취소' 버튼이 닫기 어포던스). */}
       <Pressable
         testID={`${testID}-backdrop`}
         className="flex-1 justify-end bg-black/40"
         onPress={onClose}
-        accessibilityRole="button"
-        accessibilityLabel={t(lang, 'rosterpaste.cancel')}
       >
         {/* Sheet — 전파 차단(backdrop 만 닫기) */}
         <Pressable
@@ -145,7 +163,10 @@ export function RosterPasteSheet({
             accessibilityElementsHidden
           />
 
-          <Eyebrow color="#0B5C5C">{t(lang, 'rosterpaste.eyebrow')}</Eyebrow>
+          {/* H2: 시트 제목에 header 시맨틱 — Eyebrow 시각 스타일 유지 + 헤더 role 부여 */}
+          <View accessibilityRole="header">
+            <Eyebrow color="#0B5C5C">{t(lang, 'rosterpaste.eyebrow')}</Eyebrow>
+          </View>
 
           <TextInput
             testID={`${testID}-input`}
@@ -160,7 +181,10 @@ export function RosterPasteSheet({
           />
 
           {/* 미리보기 카운트 + 이름 기준 캡션 + 전체 선택/해제 토글 */}
-          <View className="mt-3 flex-row items-center">
+          <View
+            className="mt-3 flex-row items-center"
+            accessibilityLiveRegion="polite"
+          >
             <Text className="text-sm font-bold text-fg-primary dark:text-fg-d-primary">
               {foundText}
             </Text>
@@ -176,7 +200,7 @@ export function RosterPasteSheet({
               <Pressable
                 testID={`${testID}-bulk-toggle`}
                 onPress={toggleBulk}
-                hitSlop={6}
+                hitSlop={8}
                 accessibilityRole="button"
                 accessibilityLabel={
                   isAllSelected
@@ -198,6 +222,7 @@ export function RosterPasteSheet({
           {isEmpty ? (
             <Text
               testID={`${testID}-empty`}
+              accessibilityLiveRegion="polite"
               className="mt-1.5 text-2xs font-semibold text-fg-tertiary dark:text-fg-d-tertiary"
             >
               {t(lang, 'rosterpaste.empty')}
@@ -214,7 +239,7 @@ export function RosterPasteSheet({
                     key={duty.dateYmd}
                     testID={`${testID}-chip-${duty.dateYmd}`}
                     onPress={() => toggleExcluded(duty.dateYmd)}
-                    hitSlop={6}
+                    hitSlop={8}
                     accessibilityRole="button"
                     accessibilityState={{ selected: !isExcluded }}
                     className={[

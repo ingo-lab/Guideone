@@ -119,7 +119,7 @@ export function ShiftStateGlance({ glance, onCorrect, nextDuty, testID }: ShiftS
             <Pressable
               key={chip}
               onPress={() => onCorrect(active ? null : chip)}
-              hitSlop={6}
+              hitSlop={8}
               accessibilityRole="button"
               accessibilityState={{ selected: active }}
               accessibilityLabel={t(lang, 'shiftglance.a11y.chip').replace('{label}', label)}
