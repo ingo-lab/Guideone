@@ -64,7 +64,7 @@ import { DutyWake } from '@/ui/molecules/DutyWake';
 import { ShiftSetupHint } from '@/ui/molecules/ShiftSetupHint';
 import { RosterPasteSheet } from '@/ui/molecules/RosterPasteSheet';
 import { useToast } from '@/ui/atoms/Toast';
-import type { ParsedDuty } from '@/features/shiftState/parseRosterPaste';
+import { selectNewDuties, type ParsedDuty } from '@/features/shiftState/parseRosterPaste';
 import { useDdayEventsStore } from '@/stores/ddayEvents';
 import { useOncallStore } from '@/stores/oncall';
 import { useShiftStateStore } from '@/stores/shiftState';
@@ -501,16 +501,33 @@ export default function HomeScreen() {
             visible={pasteOpen}
             myName={myRosterName ?? undefined}
             onConfirm={(duties: readonly ParsedDuty[]) => {
-              // add() 는 PHI/잘못된 날짜/cap 초과 시 false → 실제 추가된 건수만 집계(정확한 피드백).
+              // 멱등(R296): 이미 보유한 '당직' 날짜 + 입력 내 중복 제외 → 신규만 add.
+              // 같은 표를 두 번 붙여넣어도 중복이 쌓이지 않고, 토스트가 실제 신규 건수를 정직 보고.
+              // 경계: oncall 로스터 브리지(oncallDutyEvents, read-time merge)는 ddayEvents 스토어에
+              // 없으므로 여기 대조 대상 아님 — 하위 selectNextDuty/dutyShiftToday 가 날짜로 dedup 해
+              // 사용자 가시 중복(D-카운트)은 없음. paste 멱등은 영속 스토어 기준으로만 reconcile.
+              const existingDuty = new Set(
+                useDdayEventsStore
+                  .getState()
+                  .events.filter((e) => e.category === '당직')
+                  .map((e) => e.dateYmd),
+              );
+              const fresh = selectNewDuties(duties, existingDuty);
+              // add() 는 PHI/잘못된 날짜/cap 초과 시 false → 실제 추가된 건수만 집계.
               let added = 0;
-              for (const d of duties) {
+              for (const d of fresh) {
                 if (addDdayEvent(d.label, d.dateYmd, '당직')) added += 1;
               }
               setPasteOpen(false);
               dismissSetupHint();
-              // 액션 루프 닫기(연결성): N개가 실제 반영됐고 홈 글랜스가 갱신됐음을 가시화.
+              // 액션 루프 닫기(연결성) — 정직한 토스트 3분기:
+              //   신규 추가됨 → 건수 / 신규 있었으나 전부 실패(100건 cap) → 가득참 / 전부 기존 → 이미 추가됨.
               if (added > 0) {
                 showToast(t(lang, 'rosterpaste.added').replace('{count}', String(added)));
+              } else if (fresh.length > 0) {
+                showToast(t(lang, 'rosterpaste.addfailed'));
+              } else if (duties.length > 0) {
+                showToast(t(lang, 'rosterpaste.alreadyadded'));
               }
             }}
             onClose={() => setPasteOpen(false)}

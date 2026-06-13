@@ -203,3 +203,26 @@ export function weekdayLabelKo(dateYmd: string): string {
   const day = Number(dateYmd.slice(8, 10));
   return WEEKDAY_KO[new Date(Date.UTC(year, month - 1, day)).getUTCDay()];
 }
+
+/**
+ * 멱등 충전(R296): 이미 보유한 당직 날짜(existingDates)와 입력 내 중복을 제외하고
+ * "새로 추가할 당직"만 반환. 같은 표를 두 번 붙여넣어도 중복 이벤트가 쌓이지 않게 하고,
+ * 성공 토스트가 실제 신규 건수를 정직하게 보고하도록 한다. 순수.
+ *
+ * @param duties        파서가 추출한 당직 후보(이미 dateYmd dedup 됨)
+ * @param existingDates 이미 보유한 '당직' 날짜 집합(YYYY-MM-DD)
+ * @returns existingDates 에 없고 서로 중복도 없는 신규 당직만(입력 순서 유지)
+ */
+export function selectNewDuties(
+  duties: readonly ParsedDuty[],
+  existingDates: ReadonlySet<string>,
+): ParsedDuty[] {
+  const seen = new Set(existingDates);
+  const out: ParsedDuty[] = [];
+  for (const d of duties) {
+    if (seen.has(d.dateYmd)) continue;
+    seen.add(d.dateYmd);
+    out.push(d);
+  }
+  return out;
+}

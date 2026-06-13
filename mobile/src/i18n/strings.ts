@@ -2241,6 +2241,14 @@ const STRINGS: Dict = {
     ko: '당직 {count}개가 추가됐어요 · 글랜스가 업데이트됐어요',
     en: 'Added {count} call dates · glance updated',
   },
+  'rosterpaste.alreadyadded': {
+    ko: '이미 추가된 당직이에요',
+    en: 'These call dates are already added',
+  },
+  'rosterpaste.addfailed': {
+    ko: '일정이 가득 차 추가하지 못했어요',
+    en: "Schedule is full — couldn't add",
+  },
 
   // OffReviewNudge (R283 연결성) — 오프 날 가이드 변경 리뷰. F250 명사형.
   'offreview.text': {

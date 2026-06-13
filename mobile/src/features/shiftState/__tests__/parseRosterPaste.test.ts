@@ -2,7 +2,7 @@
  * R291 — parseRosterPaste: 붙여넣은 당직표 자유 텍스트 → 본인 당직 날짜 추출.
  * 순수·결정적(now 주입). PHI 0(날짜 + '당직' 라벨만). KST 일관.
  */
-import { parseRosterPaste, weekdayLabelKo } from '../parseRosterPaste';
+import { parseRosterPaste, weekdayLabelKo, selectNewDuties } from '../parseRosterPaste';
 
 // KST 2026-06-10 12:00 기준(= UTC 03:00). 모든 케이스 공통.
 const NOW = new Date('2026-06-10T03:00:00Z');
@@ -93,5 +93,39 @@ describe('weekdayLabelKo (R292)', () => {
     expect(weekdayLabelKo('nope')).toBe('');
     expect(weekdayLabelKo('2026-13-01')).toBe(''); // 월 범위 밖
     expect(weekdayLabelKo('')).toBe('');
+  });
+});
+
+describe('selectNewDuties (R296 멱등)', () => {
+  const duty = (dateYmd: string) => ({ dateYmd, label: '당직' });
+
+  it('existingDates 에 있는 날짜 제외 → 신규만', () => {
+    const out = selectNewDuties(
+      [duty('2026-06-15'), duty('2026-06-22')],
+      new Set(['2026-06-15']),
+    );
+    expect(out).toEqual([{ dateYmd: '2026-06-22', label: '당직' }]);
+  });
+
+  it('전부 기존 → [] (재붙여넣기 멱등)', () => {
+    const out = selectNewDuties(
+      [duty('2026-06-15'), duty('2026-06-22')],
+      new Set(['2026-06-15', '2026-06-22']),
+    );
+    expect(out).toEqual([]);
+  });
+
+  it('입력 내 중복도 1건으로 (existing 비어도)', () => {
+    const out = selectNewDuties([duty('2026-06-15'), duty('2026-06-15')], new Set());
+    expect(out).toEqual([{ dateYmd: '2026-06-15', label: '당직' }]);
+  });
+
+  it('existing 비고 중복 없으면 전부 통과 + 순서 유지', () => {
+    const out = selectNewDuties([duty('2026-06-22'), duty('2026-06-15')], new Set());
+    expect(out.map((d) => d.dateYmd)).toEqual(['2026-06-22', '2026-06-15']);
+  });
+
+  it('빈 입력 → []', () => {
+    expect(selectNewDuties([], new Set(['2026-06-15']))).toEqual([]);
   });
 });
