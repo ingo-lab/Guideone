@@ -398,6 +398,9 @@ export default function HomeScreen() {
             </Pressable>
           </View>
 
+          {/* 근무 정체성 hero-zone — 톤 배경(depth 레이어링): 위 "누구/어디" 정체성 영역은
+              tinted, 아래(메트릭·도구·카드)는 흰 카드로 떠오르게. 토스식 header→content 전환. */}
+          <View className="bg-bg-secondary dark:bg-bg-d-primary pb-3">
           {/* Greeting */}
           <View className="px-5 pt-6 pb-2">
             {/*
@@ -414,7 +417,7 @@ export default function HomeScreen() {
             <Text className="text-fg-secondary dark:text-fg-d-secondary text-base mt-1.5">
               {hello}
             </Text>
-            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-sm mt-0.5">{sub}</Text>
+            <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-0.5">{sub}</Text>
           </View>
 
           {/*
@@ -559,8 +562,10 @@ export default function HomeScreen() {
               <DutyWake visible testID="home-dutywake" />
             </View>
           ) : null}
+          </View>
+          {/* /근무 정체성 hero-zone — 아래부터 흰 배경(유틸 카드 영역) */}
           {/* B×A×E 홈 상단 — 한눈 메트릭 + 다음 한 걸음 + 당신을 위한 동선 */}
-          <View className="px-5 mt-4">
+          <View className="px-5 mt-4 pt-2">
             <MetricStrip items={homeMetrics} testID="home-metrics" />
           </View>
           <View className="px-5 mt-5">

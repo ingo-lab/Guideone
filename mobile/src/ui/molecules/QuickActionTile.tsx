@@ -23,6 +23,8 @@ import type { LucideIcon } from 'lucide-react-native';
 import { useRef } from 'react';
 import { Animated, Pressable, Text, View } from 'react-native';
 
+import { bg, fg } from '@/theme/tokens';
+
 export type QuickActionVariant = 'brand' | 'sky' | 'amber' | 'violet' | 'emerald' | 'rose';
 
 const VARIANT_COLORS: Record<QuickActionVariant, { bg: string; fg: string }> = {
@@ -76,21 +78,22 @@ export function QuickActionTile({
         accessibilityRole="button"
         accessibilityLabel={sub ? `${label}, ${sub}` : label}
         testID={testID}
-        style={{
-          backgroundColor: '#FFFFFF',
-          borderColor: '#E5E8EB',
+        style={({ pressed }) => ({
+          // 눌림 시 배경을 secondary 로 wash — scale 스프링 + 햅틱과 함께 layered press 응답.
+          backgroundColor: pressed ? bg.secondary : bg.primary,
+          borderColor: bg.tertiary,
           borderWidth: 1,
           borderRadius: 16,
           paddingVertical: 14,
           paddingHorizontal: 12,
           alignItems: 'center',
-          // shadow-sm equivalent
-          shadowColor: '#0F1928',
+          // shadow-sm equivalent (토큰 색)
+          shadowColor: fg.primary,
           shadowOpacity: 0.04,
           shadowRadius: 2,
           shadowOffset: { width: 0, height: 1 },
           elevation: 1,
-        }}
+        })}
       >
         <View
           style={{
@@ -109,7 +112,7 @@ export function QuickActionTile({
           style={{
             fontSize: 13,
             fontWeight: '800',
-            color: '#191F28',
+            color: fg.primary,
             letterSpacing: -0.1,
           }}
           numberOfLines={1}
@@ -121,7 +124,7 @@ export function QuickActionTile({
             style={{
               fontSize: 11,
               fontWeight: '500',
-              color: '#8B95A1',
+              color: fg.tertiary,
               marginTop: 2,
             }}
             numberOfLines={1}
