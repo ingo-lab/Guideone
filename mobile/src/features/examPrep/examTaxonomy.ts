@@ -102,3 +102,26 @@ export function examSubjects(id: string): readonly string[] {
 export function progressKey(examId: ExamTypeId, subject: string): string {
   return `${examId}:${subject}`;
 }
+
+/** 목표시험 → ddayEvents.add 입력(label·category·날짜). */
+export interface ExamTargetEvent {
+  /** 일정 라벨(= 시험 정식 명칭, 명사). */
+  label: string;
+  /** D-day 카테고리(= 시험 약칭) — 허브 selectExamDateYmd 가 인식. */
+  category: string;
+  /** 'YYYY-MM-DD'. */
+  dateYmd: string;
+}
+
+/**
+ * 시험종류 + 날짜 → 목표시험 D-day 일정 입력. 미존재 examId 면 null.
+ * category=shortKo 라 허브가 *어느 시험*인지 인지(범용 '시험' 보다 정밀). 순수.
+ */
+export function examTargetEventInput(
+  examId: ExamTypeId,
+  dateYmd: string,
+): ExamTargetEvent | null {
+  const exam = getExamType(examId);
+  if (!exam) return null;
+  return { label: exam.labelKo, category: exam.shortKo, dateYmd };
+}

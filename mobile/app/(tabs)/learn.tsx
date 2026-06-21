@@ -332,7 +332,7 @@ export default function LearnScreen() {
           {/* 시험 정조준 허브 — 목표시험 D-day + 준비도 + 오늘의 정조준 한 장 */}
           <View className="mt-5">
             <ExamPrepHubCard
-              onSetExam={() => router.push('/dday')}
+              onSetExam={() => router.push('/exam-target' as never)}
               onReview={() => router.push('/review-queue')}
               testID="learn-examprep-hub"
             />

@@ -6,6 +6,7 @@ import {
   getExamType,
   examSubjects,
   progressKey,
+  examTargetEventInput,
 } from '../examTaxonomy';
 
 const BANNED_VERBS = ['처방', '권고', '시행', '투여', '처치'];
@@ -44,6 +45,19 @@ describe('examTaxonomy', () => {
 
   it('progressKey: examType:subject', () => {
     expect(progressKey('kmle', '내과')).toBe('kmle:내과');
+  });
+
+  it('examTargetEventInput: examId+날짜 → label(정식명)·category(약칭)·dateYmd', () => {
+    expect(examTargetEventInput('kmle', '2026-12-01')).toEqual({
+      label: '의사 국가고시',
+      category: '국시',
+      dateYmd: '2026-12-01',
+    });
+    expect(examTargetEventInput('gijongpyeong', '2026-07-10')?.category).toBe('기종평');
+  });
+
+  it('examTargetEventInput: 미존재 examId → null', () => {
+    expect(examTargetEventInput('nope' as never, '2026-01-01')).toBeNull();
   });
 
   it('F250 — 과목/시험명에 액션 동사 없음(명사형)', () => {
