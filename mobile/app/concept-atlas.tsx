@@ -76,23 +76,45 @@ export default function ConceptAtlasScreen() {
           {/* 과목 리스트 → 가이드라인 검색 deep-link */}
           <View className="mt-1 rounded-2xl border border-bg-tertiary bg-bg-primary dark:border-bg-d-tertiary dark:bg-bg-d-secondary">
             {atlas.map((entry, idx) => (
-              <Pressable
+              <View
                 key={entry.subject}
-                onPress={() =>
-                  router.push({ pathname: '/search', params: { q: entry.query } })
-                }
-                accessibilityRole="button"
-                accessibilityLabel={`${entry.subject} 가이드라인 검색`}
-                className={`flex-row items-center px-4 py-3.5 ${
+                className={`flex-row items-center px-4 py-2.5 ${
                   idx > 0 ? 'border-t border-bg-tertiary dark:border-bg-d-tertiary' : ''
                 }`}
               >
-                <Search size={16} color={fg.tertiary} strokeWidth={2} />
-                <Text className="ml-3 flex-1 text-sm font-semibold text-fg-primary dark:text-fg-d-primary">
-                  {entry.subject}
-                </Text>
+                {/* 과목 → 가이드라인 검색 */}
+                <Pressable
+                  onPress={() =>
+                    router.push({ pathname: '/search', params: { q: entry.query } })
+                  }
+                  accessibilityRole="button"
+                  accessibilityLabel={`${entry.subject} 가이드라인 검색`}
+                  className="flex-1 flex-row items-center py-1"
+                >
+                  <Search size={16} color={fg.tertiary} strokeWidth={2} />
+                  <Text className="ml-3 flex-1 text-sm font-semibold text-fg-primary dark:text-fg-d-primary">
+                    {entry.subject}
+                  </Text>
+                </Pressable>
+                {/* AI 개념 해설 → 기존 튜터(토픽 prefill) */}
+                <Pressable
+                  onPress={() =>
+                    router.push({
+                      pathname: '/learn/tutor',
+                      params: { prefill: entry.subject },
+                    } as never)
+                  }
+                  hitSlop={8}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${entry.subject} 개념 해설`}
+                  className="ml-2 rounded-full bg-accent-50 px-3 py-1.5 dark:bg-bg-d-secondary"
+                >
+                  <Text className="text-2xs font-bold text-accent-700 dark:text-accent-300">
+                    AI 해설
+                  </Text>
+                </Pressable>
                 <ChevronRight size={18} color={fg.tertiary} strokeWidth={2} />
-              </Pressable>
+              </View>
             ))}
           </View>
         </ScrollView>
