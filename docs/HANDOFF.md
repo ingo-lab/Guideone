@@ -7,6 +7,36 @@
 
 ---
 
+## ★ 세션 2026-06-22 (R301–R312) — 홈 디자인 위계 + 본과 시험 학습 OS (educere 재탄생, EX01)
+
+> /loop 자율 개발. 두 갈래: ① 홈 디자인 위계 업그레이드(hero glance + tonal zone) ② **본과 시험 학습 OS** — educere(medicine.educere.ltd) 9개 사일로 기능을 단일 연결 루프로 재탄생. idea-collider 로 forge: "본과 시험 × JIT/FEFO 재고" = **마감-피크 SRS**. **하드 제약: 콘텐츠 0**(기출/복원/정답 본문 앱·repo·클라우드 미저장 — 저작권 우위) · SaMD 비접촉 · F250 · PHI 0. PR #148 누적.
+
+### Done (worktree, `claude/round-291-roster-paste` → PR #148, R301–R312)
+
+- **R301** 홈 디자인 위계: ShiftStateGlance hero 승격(좌측 accent bar·label 2xl·lift shadow) + tonal hero zone(`bg-bg-secondary`) + QuickActionTile 토큰화·pressed state + greeting 대비 AA 수정(`5f5eae8` 이전).
+- **R302–R303** examPeakSchedule(마감-피크 스케줄러: retrievability·review-by·examReadiness·examPeakQueue, JIT/FEFO) + examTaxonomy(기종평11·임종평/국시21, 공개 구조).
+- **R304–R305** EXAMPREP_OS.md 로드맵(SoT) + examPrepSummary(허브 brain: 준비도·위험·오늘 큐).
+- **R306** useExamPrepSummary + **ExamPrepHubCard**(시험 정조준 hero, 학습 화면 배선).
+- **R307** **오답노트 → FSRS 카드 브리지**(wrongNoteToCardPayload, idempotent) — *핵심 신규 연결*.
+- **R308–R309** examProgress(전체회독=minPasses) + examPasses store + **ReviewPassesCard** + `/exam-passes`.
+- **R310–R311** conceptAtlas + `/concept-atlas`(개념 도감, 과목→가이드라인) + **AI 개념 해설**(→기존 튜터, 토픽 prefill, `5f5eae8`).
+- **R312** **준비도 분석**(buildExamAnalysis: 시간축 준비도 × 과목축 병목) + ExamAnalysisCard + DRY 헬퍼(examPrepInputs) → 회독 화면 배선(`4012c9f`).
+
+### 검증 기준선 (R312)
+- 전체 회귀 **245 suites / 17,370 tests green** · examPrep 10 suites / 65 tests · **tsc strict 0** · raw hex 0.
+- features.json **EX01** 추가(passing: true, persona 5). EXAMPREP_OS 로드맵 R302–R312 ✅ 완료 표기. persona-verification R312 batch(5명).
+
+### Next — PR #148 머지 + examPrep 백로그(비차단)
+- **머지 결정**: PR #148(R291–R312 누적) 머지 시점 = 사용자. clean branch.
+- **백로그**: 목표시험 선택 전용 UI(현재 ddayEvents '시험' 카테고리 자동탐지) · 교과서 navigator 택소노미 연결 · 오답노트 store↔wrongNoteBridge **UI 활성화**(브리지 코드는 준비됨, 호출 배선만 남음) · 스터디 보드.
+
+### 막힌 지점 / 정직
+- worktree Metro preview 막힘(R295) → 시각 검증은 테스트 + visualize mockup 으로 대체(브라우저 관찰 불가).
+- 목표시험은 별도 선택 UI 없이 ddayEvents 의 시험 카테고리 일정에서 자동 탐지 — 전용 setter 화면은 백로그.
+- examPrep 과목 택소노미는 본과 기준(전공의 세부분과 입도와 차이) — 페르소나 r1-im-001 지적, 분과별 도감 follow-up 후보.
+
+---
+
 ## ★ 세션 2026-06-13 (R291–R300) — paste wedge + 폴리시 + 피드백 + QA + 멱등 + a11y + 대비 + 시트일관성 + test위생
 
 > /loop 계속. PR #147(SS01) 머지·배포 완료(`3062d26`, guideone.pages.dev LIVE) 확인 후, 개발 팀(research) 정직한 다음 방향 권고 = "새 surface 그만, 진짜 병목=import 도달률을 코드로 공략". 새 홈 surface 0. 빌드·리뷰·페르소나 팀 병렬 가동. **PR #148에 R291+R292 누적**(Rule D #5).

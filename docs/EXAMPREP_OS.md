@@ -33,16 +33,22 @@ educere는 각 단계가 별도 화면(사일로). GuideOne 은 한 단계의 �
 | 게시판 | **스터디 보드**(후순위, 사회적) | community |
 | 분석 | **준비도 분석** — 과목별 readiness·약점 | examPeakSchedule 집계 |
 
-## 3. 라운드 시퀀스 (loop)
-- **R302** ✅ examPeakSchedule(마감-피크 스케줄러)
-- **R303** ✅ examTaxonomy(공개 과목 구조)
-- **R304** 시험 정조준 **허브 카드**(molecule) — 목표시험 D-day + 준비도% + 회독 + 오늘 큐, 학습 화면 hero 배선
-- **R305** **오답노트 → FSRS 카드 브리지**(핵심 신규 연결) — 오답노트 작성 시 자동 복습 카드 seed
-- **R306** **회독 progress store** + 과목별 진도 UI
-- **R307** **개념 도감** — 과목→가이드라인 deep-link + 요약노트 지도
-- **R308** **AI 개념 해설** 튜터 배선(useTutorAsk, 토픽 단위)
-- **R309** **준비도 분석** — 과목별 약점 readiness
-- **R310+** 목표시험 선택 UI·교과서 navigator·스터디 보드
+## 3. 라운드 시퀀스 (loop) — ✅ 1차 OS 완료 (R302–R312)
+- **R302** ✅ examPeakSchedule(마감-피크 스케줄러, JIT/FEFO)
+- **R303** ✅ examTaxonomy(공개 과목 구조: 기종평 11 · 임종평/국시 21)
+- **R304** ✅ EXAMPREP_OS 로드맵(이 문서, SoT)
+- **R305** ✅ examPrepSummary(허브 brain — 준비도·위험·오늘 큐 순수 집계)
+- **R306** ✅ useExamPrepSummary + **ExamPrepHubCard**(시험 정조준 hero 카드, 학습 화면 배선)
+- **R307** ✅ **오답노트 → FSRS 카드 브리지**(wrongNoteToCardPayload — 오답노트가 곧 복습 단위, 핵심 신규)
+- **R308** ✅ examProgress + examPasses store(회독 pass-count, 전체회독=minPasses)
+- **R309** ✅ **ReviewPassesCard** + `/exam-passes`(과목별 회독 진도 UI)
+- **R310** ✅ conceptAtlas + `/concept-atlas`(**개념 도감** — 과목→가이드라인 deep-link)
+- **R311** ✅ **AI 개념 해설**(개념 도감 → 기존 튜터, 토픽 prefill — 문항 아님)
+- **R312** ✅ **준비도 분석**(buildExamAnalysis — 시간축 준비도 × 과목축 병목, ExamAnalysisCard)
+- **다음(백로그)**: 목표시험 선택 전용 UI · 교과서 navigator · 스터디 보드 · 오답노트 store↔브리지 UI 활성화
+
+> **상태**: educere 9개 기능 → GuideOne 단일 루프로 재탄생 완료. 콘텐츠 0(저작권 우위) 유지.
+> examPrep 10 test suites / 65 tests green. tsc strict 0. PR #148 누적.
 
 ## 4. 매 라운드 규율
 idea-collider 로 그 라운드 컴포넌트의 차별화 각도 1개 → agent team(ui-ux-designer 설계 · mobile build · code-review · 필요시 a11y/security) → tsc strict 0 · jest green · 페르소나(신규 user-facing 시 5명) → round-NNN 커밋(PR #148 누적). 시각 검증은 worktree preview 막힘(R295) → 토큰 안전 + 테스트 + 필요시 visualize mockup / Claude in Chrome educere 재참고.
