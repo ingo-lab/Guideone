@@ -7,6 +7,30 @@
 
 ---
 
+## ★ 세션 2026-06-22 (R314–R316) — 시험 학습 OS 연결 강화 (백로그 묶음)
+
+> EXAMPREP_OS 1차(R302–R312) 완료 후 *연결 강화* 묶음. 단일 루프의 빈 고리를 사용자 액션까지 메움. 저작권 0·SaMD/F250·PHI 0 유지. PR #148 누적.
+
+### Done (worktree, `claude/round-291-roster-paste` → PR #148)
+
+- **R314** **오답노트 브리지 UI 활성화**(`4a7f234`) — 진단: quizReview 는 틀린 문항 id만(작성 화면 부재) → R307 브리지 미연결. 해결: `/wrong-notes` 작성 화면(front/back) → `wrongNoteToCardPayload`+`srCards.addCard` → FSRS 복습 카드 승격. 별도 store 없이 srCards 재사용, 목록=`selectWrongNoteCards`. *루프 키스톤 end-to-end.* learn 링크.
+- **R315** **목표시험 선택 전용 UI**(`cd2d22f`) — `onSetExam` 을 범용 `/dday` → 전용 `/exam-target`(시험종류 칩+연·월·일 → `examTargetEventInput` → `ddayEvents.add`, category=약칭이라 허브가 *어느 시험* 인지).
+- **R316** **교과서 navigator 택소노미 연결**(`bb94f10`) — `subjectTextbooks(과목)` 매핑(내과→해리슨 등 8종) → 개념 도감 '교과서' pill → `/learn/textbook?textbook=<id>` 사전필터. textbook 화면 param 수용.
+
+### 검증 기준선 (R316)
+- examPrep **10 suites / 61 tests** green(브리지 통합·매핑 포함) · tsc strict 0 · 신규 파일 raw hex 0.
+- DRY: examPrepInputs 공유 헬퍼(R312) 유지. 신규 store 0(srCards/ddayEvents/textbookIndex 재사용).
+
+### Next — 백로그 잔여 + 머지
+- **분과별 개념 도감**(페르소나 r1-im-001: 전공의 세부분과 입도 — 내과→심장/신장/소화기) = 다음 묶음 1순위.
+- PR #148 머지 시점 = 사용자. clean branch.
+
+### 막힌 지점 / 정직
+- worktree Metro preview 막힘(R295) → 시각 검증은 테스트 + visualize mockup.
+- `textbook.tsx:334` placeholderTextColor `#8B95A1` = **기존** raw hex(R316 범위 외, 미수정) — 구 화면들의 placeholder 토큰화는 별도 cleanup 후보.
+
+---
+
 ## ★ 세션 2026-06-22 (R301–R312) — 홈 디자인 위계 + 본과 시험 학습 OS (educere 재탄생, EX01)
 
 > /loop 자율 개발. 두 갈래: ① 홈 디자인 위계 업그레이드(hero glance + tonal zone) ② **본과 시험 학습 OS** — educere(medicine.educere.ltd) 9개 사일로 기능을 단일 연결 루프로 재탄생. idea-collider 로 forge: "본과 시험 × JIT/FEFO 재고" = **마감-피크 SRS**. **하드 제약: 콘텐츠 0**(기출/복원/정답 본문 앱·repo·클라우드 미저장 — 저작권 우위) · SaMD 비접촉 · F250 · PHI 0. PR #148 누적.
