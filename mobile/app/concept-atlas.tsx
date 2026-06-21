@@ -1,0 +1,102 @@
+/**
+ * /concept-atlas — 개념 도감 화면 (본과 시험 학습 OS).
+ *
+ * 시험 종류 선택 → 과목 리스트 → 과목 탭 시 임상 가이드라인 검색(/search?q=과목)으로 deep-link.
+ * 시험 공부 ↔ 임상 레퍼런스를 한 앱에서 잇는 GuideOne 만의 다리.
+ * 저작권 0: 과목명(공개) + 검색 deep-link뿐(기출/해설 본문 0). PHI 0 · SaMD 비접촉 · F250.
+ */
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
+import { Pressable, ScrollView, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { ChevronLeft, ChevronRight, Search } from 'lucide-react-native';
+
+import { buildSubjectAtlas } from '@/features/examPrep/conceptAtlas';
+import { EXAM_TYPES, type ExamTypeId } from '@/features/examPrep/examTaxonomy';
+import { fg } from '@/theme/tokens';
+import { Eyebrow } from '@/ui/atoms/Eyebrow';
+
+export default function ConceptAtlasScreen() {
+  const router = useRouter();
+  const [examId, setExamId] = useState<ExamTypeId>(EXAM_TYPES[0]!.id);
+  const atlas = buildSubjectAtlas(examId);
+
+  return (
+    <View className="flex-1 bg-bg-primary dark:bg-bg-d-primary">
+      <SafeAreaView edges={['top']} className="flex-1">
+        {/* Header */}
+        <View className="flex-row items-center px-2 pt-1 pb-3">
+          <Pressable
+            onPress={() => router.back()}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel="뒤로"
+            className="p-2"
+          >
+            <ChevronLeft size={24} color={fg.secondary} strokeWidth={2} />
+          </Pressable>
+          <Text className="text-lg font-extrabold text-fg-primary dark:text-fg-d-primary">
+            개념 도감
+          </Text>
+        </View>
+
+        <ScrollView contentContainerClassName="px-5 pb-32" showsVerticalScrollIndicator={false}>
+          {/* 시험 종류 선택 칩 */}
+          <View className="mb-3 flex-row" style={{ gap: 8 }}>
+            {EXAM_TYPES.map((e) => {
+              const active = e.id === examId;
+              return (
+                <Pressable
+                  key={e.id}
+                  onPress={() => setExamId(e.id)}
+                  hitSlop={8}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: active }}
+                  accessibilityLabel={e.labelKo}
+                  className={`rounded-full border px-3.5 py-1.5 ${
+                    active
+                      ? 'border-accent-500 bg-accent-500'
+                      : 'border-bg-tertiary bg-white dark:border-bg-d-tertiary dark:bg-bg-d-secondary'
+                  }`}
+                >
+                  <Text
+                    className={`text-2xs font-bold ${
+                      active ? 'text-white' : 'text-fg-secondary dark:text-fg-d-secondary'
+                    }`}
+                  >
+                    {e.shortKo}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+
+          <Eyebrow>과목 → 임상 가이드라인</Eyebrow>
+
+          {/* 과목 리스트 → 가이드라인 검색 deep-link */}
+          <View className="mt-1 rounded-2xl border border-bg-tertiary bg-bg-primary dark:border-bg-d-tertiary dark:bg-bg-d-secondary">
+            {atlas.map((entry, idx) => (
+              <Pressable
+                key={entry.subject}
+                onPress={() =>
+                  router.push({ pathname: '/search', params: { q: entry.query } })
+                }
+                accessibilityRole="button"
+                accessibilityLabel={`${entry.subject} 가이드라인 검색`}
+                className={`flex-row items-center px-4 py-3.5 ${
+                  idx > 0 ? 'border-t border-bg-tertiary dark:border-bg-d-tertiary' : ''
+                }`}
+              >
+                <Search size={16} color={fg.tertiary} strokeWidth={2} />
+                <Text className="ml-3 flex-1 text-sm font-semibold text-fg-primary dark:text-fg-d-primary">
+                  {entry.subject}
+                </Text>
+                <ChevronRight size={18} color={fg.tertiary} strokeWidth={2} />
+              </Pressable>
+            ))}
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    </View>
+  );
+}
