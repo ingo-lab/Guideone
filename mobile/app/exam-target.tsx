@@ -20,7 +20,9 @@ import {
   examTargetEventInput,
   type ExamTypeId,
 } from '@/features/examPrep/examTaxonomy';
+import { t } from '@/i18n/strings';
 import { useDdayEventsStore } from '@/stores/ddayEvents';
+import { useSettingsStore } from '@/stores/settings';
 import { fg } from '@/theme/tokens';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
@@ -30,6 +32,7 @@ function pad2(s: string): string {
 
 export default function ExamTargetScreen() {
   const router = useRouter();
+  const lang = useSettingsStore((s) => s.lang);
   const add = useDdayEventsStore((s) => s.add);
 
   const [examId, setExamId] = useState<ExamTypeId>(EXAM_TYPES[0]!.id);
@@ -76,13 +79,13 @@ export default function ExamTargetScreen() {
             onPress={() => router.back()}
             hitSlop={8}
             accessibilityRole="button"
-            accessibilityLabel="뒤로"
+            accessibilityLabel={t(lang, 'common.back')}
             className="p-2"
           >
             <ChevronLeft size={24} color={fg.secondary} strokeWidth={2} />
           </Pressable>
           <Text className="text-lg font-extrabold text-fg-primary dark:text-fg-d-primary">
-            목표시험 설정
+            {t(lang, 'examtarget.title')}
           </Text>
         </View>
 
@@ -92,11 +95,11 @@ export default function ExamTargetScreen() {
           keyboardShouldPersistTaps="handled"
         >
           <View className="rounded-2xl border border-bg-tertiary bg-bg-primary px-5 py-5 dark:border-bg-d-tertiary dark:bg-bg-d-secondary">
-            <Eyebrow>시험 정조준 기준점</Eyebrow>
+            <Eyebrow>{t(lang, 'examtarget.eyebrow')}</Eyebrow>
 
             {/* 시험종류 칩 */}
             <Text className="mt-1 mb-2 text-sm font-bold text-fg-primary dark:text-fg-d-primary">
-              시험종류
+              {t(lang, 'examtarget.typeLabel')}
             </Text>
             <View className="flex-row" style={{ gap: 8 }}>
               {EXAM_TYPES.map((e) => {
@@ -129,12 +132,12 @@ export default function ExamTargetScreen() {
 
             {/* 날짜 */}
             <Text className="mt-4 mb-2 text-sm font-bold text-fg-primary dark:text-fg-d-primary">
-              시험 날짜
+              {t(lang, 'examtarget.dateLabel')}
             </Text>
             <View className="flex-row items-center" style={{ gap: 8 }}>
-              {dateField(year, setYear, '2026', 4, '연도')}
-              {dateField(month, setMonth, '12', 2, '월')}
-              {dateField(day, setDay, '01', 2, '일')}
+              {dateField(year, setYear, '2026', 4, t(lang, 'examtarget.yearA11y'))}
+              {dateField(month, setMonth, '12', 2, t(lang, 'examtarget.monthA11y'))}
+              {dateField(day, setDay, '01', 2, t(lang, 'examtarget.dayA11y'))}
             </View>
 
             <Pressable
@@ -142,7 +145,7 @@ export default function ExamTargetScreen() {
               disabled={!dateValid}
               accessibilityRole="button"
               accessibilityState={{ disabled: !dateValid }}
-              accessibilityLabel="목표시험 설정"
+              accessibilityLabel={t(lang, 'examtarget.title')}
               className={`mt-5 items-center rounded-xl px-4 py-3 ${
                 dateValid ? 'bg-brand-500' : 'bg-bg-tertiary dark:bg-bg-d-tertiary'
               }`}
@@ -154,12 +157,12 @@ export default function ExamTargetScreen() {
                     : 'text-fg-tertiary dark:text-fg-d-tertiary'
                 }`}
               >
-                목표시험 설정
+                {t(lang, 'examtarget.title')}
               </Text>
             </Pressable>
 
             <Text className="mt-2 text-2xs font-medium text-fg-tertiary dark:text-fg-d-tertiary">
-              설정하면 학습 화면 시험 정조준 카드에 D-day·준비도가 잡힙니다.
+              {t(lang, 'examtarget.hint')}
             </Text>
           </View>
         </ScrollView>

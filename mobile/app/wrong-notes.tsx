@@ -19,12 +19,15 @@ import {
   selectWrongNoteCards,
   wrongNoteToCardPayload,
 } from '@/features/examPrep/wrongNoteBridge';
+import { t } from '@/i18n/strings';
+import { useSettingsStore } from '@/stores/settings';
 import { useSrCardsStore } from '@/stores/srCards';
 import { fg } from '@/theme/tokens';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 export default function WrongNotesScreen() {
   const router = useRouter();
+  const lang = useSettingsStore((s) => s.lang);
   const addCard = useSrCardsStore((s) => s.addCard);
   const cards = useSrCardsStore((s) => s.cards);
 
@@ -55,13 +58,13 @@ export default function WrongNotesScreen() {
             onPress={() => router.back()}
             hitSlop={8}
             accessibilityRole="button"
-            accessibilityLabel="뒤로"
+            accessibilityLabel={t(lang, 'common.back')}
             className="p-2"
           >
             <ChevronLeft size={24} color={fg.secondary} strokeWidth={2} />
           </Pressable>
           <Text className="text-lg font-extrabold text-fg-primary dark:text-fg-d-primary">
-            오답노트
+            {t(lang, 'wrongnote.title')}
           </Text>
         </View>
 
@@ -72,31 +75,31 @@ export default function WrongNotesScreen() {
         >
           {/* Composer */}
           <View className="rounded-2xl border border-bg-tertiary bg-bg-primary px-5 py-5 dark:border-bg-d-tertiary dark:bg-bg-d-secondary">
-            <Eyebrow>오답노트 → 복습 카드</Eyebrow>
+            <Eyebrow>{t(lang, 'wrongnote.eyebrow')}</Eyebrow>
 
             <Text className="mt-1 mb-1.5 text-sm font-bold text-fg-primary dark:text-fg-d-primary">
-              틀린 개념·질문
+              {t(lang, 'wrongnote.frontLabel')}
             </Text>
             <TextInput
               value={front}
               onChangeText={setFront}
-              placeholder="무엇을 틀렸나요? (본인 작성)"
+              placeholder={t(lang, 'wrongnote.frontPlaceholder')}
               placeholderTextColor={fg.tertiary}
               multiline
-              accessibilityLabel="틀린 개념 입력"
+              accessibilityLabel={t(lang, 'wrongnote.frontA11y')}
               className="min-h-[44px] rounded-xl border border-bg-tertiary bg-bg-secondary px-3 py-2.5 text-sm text-fg-primary dark:border-bg-d-tertiary dark:bg-bg-d-tertiary dark:text-fg-d-primary"
             />
 
             <Text className="mt-3 mb-1.5 text-sm font-bold text-fg-primary dark:text-fg-d-primary">
-              정답·핵심 정리
+              {t(lang, 'wrongnote.backLabel')}
             </Text>
             <TextInput
               value={back}
               onChangeText={setBack}
-              placeholder="핵심을 한 줄로 (본인 작성)"
+              placeholder={t(lang, 'wrongnote.backPlaceholder')}
               placeholderTextColor={fg.tertiary}
               multiline
-              accessibilityLabel="정답 핵심 정리 입력"
+              accessibilityLabel={t(lang, 'wrongnote.backA11y')}
               className="min-h-[44px] rounded-xl border border-bg-tertiary bg-bg-secondary px-3 py-2.5 text-sm text-fg-primary dark:border-bg-d-tertiary dark:bg-bg-d-tertiary dark:text-fg-d-primary"
             />
 
@@ -105,7 +108,7 @@ export default function WrongNotesScreen() {
               disabled={!canSave}
               accessibilityRole="button"
               accessibilityState={{ disabled: !canSave }}
-              accessibilityLabel="복습 카드로 저장"
+              accessibilityLabel={t(lang, 'wrongnote.save')}
               className={`mt-4 items-center rounded-xl px-4 py-3 ${
                 canSave ? 'bg-brand-500' : 'bg-bg-tertiary dark:bg-bg-d-tertiary'
               }`}
@@ -117,23 +120,23 @@ export default function WrongNotesScreen() {
                     : 'text-fg-tertiary dark:text-fg-d-tertiary'
                 }`}
               >
-                복습 카드로 저장
+                {t(lang, 'wrongnote.save')}
               </Text>
             </Pressable>
 
             <Text className="mt-2 text-2xs font-medium text-fg-tertiary dark:text-fg-d-tertiary">
-              저장하면 시험 정조준 복습에 자동 등록 — 보관함이 아니라 복습 단위.
+              {t(lang, 'wrongnote.savedHint')}
             </Text>
           </View>
 
           {/* 내 오답노트 카드 목록 */}
           <Text className="mb-2 mt-6 text-xs font-bold uppercase tracking-wide text-fg-tertiary dark:text-fg-d-tertiary">
-            내 오답노트 카드
+            {t(lang, 'wrongnote.listHeading')}
           </Text>
 
           {noteCards.length === 0 ? (
             <Text className="text-sm font-medium text-fg-secondary dark:text-fg-d-secondary">
-              아직 오답노트가 없어요. 첫 노트를 적어 보세요.
+              {t(lang, 'wrongnote.empty')}
             </Text>
           ) : (
             <View className="rounded-2xl border border-bg-tertiary bg-bg-primary dark:border-bg-d-tertiary dark:bg-bg-d-secondary">
@@ -155,7 +158,7 @@ export default function WrongNotesScreen() {
                     </Text>
                     <View className="ml-2 rounded-full bg-accent-50 px-2 py-0.5 dark:bg-bg-d-tertiary">
                       <Text className="text-2xs font-bold text-accent-700 dark:text-accent-300">
-                        복습 등록됨
+                        {t(lang, 'wrongnote.badge')}
                       </Text>
                     </View>
                   </View>

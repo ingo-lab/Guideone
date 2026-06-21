@@ -2418,6 +2418,49 @@ const STRINGS: Dict = {
   'examanalysis.weakHeading': { ko: '먼저 볼 약점 과목', en: 'Weak subjects to review first' },
   'examanalysis.weakEmpty': { ko: '회독이 고르게 진행 중', en: 'Passes are progressing evenly' },
   'examanalysis.weakA11y': { ko: '{subject} 개념 도감 열기', en: 'Open {subject} concept atlas' },
+
+  // ---------------------------------------------------------------
+  // examPrep 스크린 i18n (wrong-notes·exam-target·concept-atlas) — Round 321
+  // 화면 chrome(헤더·라벨·버튼·placeholder·안내) ko/en. 과목/분과 라벨은 데이터(택소노미)라 미포함.
+  // 저작권 0: 본인 노트·공개 시험/과목명. PHI 0. SaMD 비접촉. F250: 명사형.
+  // ---------------------------------------------------------------
+  'wrongnote.title': { ko: '오답노트', en: 'Wrong notes' },
+  'wrongnote.eyebrow': { ko: '오답노트 → 복습 카드', en: 'Wrong note → review card' },
+  'wrongnote.frontLabel': { ko: '틀린 개념·질문', en: 'Missed concept·question' },
+  'wrongnote.frontPlaceholder': { ko: '무엇을 틀렸나요? (본인 작성)', en: 'What did you miss? (your own note)' },
+  'wrongnote.frontA11y': { ko: '틀린 개념 입력', en: 'Enter missed concept' },
+  'wrongnote.backLabel': { ko: '정답·핵심 정리', en: 'Answer·key point' },
+  'wrongnote.backPlaceholder': { ko: '핵심을 한 줄로 (본인 작성)', en: 'Key point in one line (your own note)' },
+  'wrongnote.backA11y': { ko: '정답 핵심 정리 입력', en: 'Enter answer key point' },
+  'wrongnote.save': { ko: '복습 카드로 저장', en: 'Save as review card' },
+  'wrongnote.savedHint': {
+    ko: '저장하면 시험 정조준 복습에 자동 등록 — 보관함이 아니라 복습 단위.',
+    en: 'Saved notes auto-enter exam-targeted review — a review unit, not an archive.',
+  },
+  'wrongnote.listHeading': { ko: '내 오답노트 카드', en: 'My wrong-note cards' },
+  'wrongnote.empty': { ko: '아직 오답노트가 없어요. 첫 노트를 적어 보세요.', en: 'No wrong notes yet. Write your first.' },
+  'wrongnote.badge': { ko: '복습 등록됨', en: 'In review' },
+
+  'examtarget.title': { ko: '목표시험 설정', en: 'Set target exam' },
+  'examtarget.eyebrow': { ko: '시험 정조준 기준점', en: 'Exam targeting anchor' },
+  'examtarget.typeLabel': { ko: '시험종류', en: 'Exam type' },
+  'examtarget.dateLabel': { ko: '시험 날짜', en: 'Exam date' },
+  'examtarget.yearA11y': { ko: '연도', en: 'Year' },
+  'examtarget.monthA11y': { ko: '월', en: 'Month' },
+  'examtarget.dayA11y': { ko: '일', en: 'Day' },
+  'examtarget.hint': {
+    ko: '설정하면 학습 화면 시험 정조준 카드에 D-day·준비도가 잡힙니다.',
+    en: "Once set, the learn screen's targeting card shows D-day and readiness.",
+  },
+
+  'conceptatlas.title': { ko: '개념 도감', en: 'Concept atlas' },
+  'conceptatlas.eyebrow': { ko: '과목 → 임상 가이드라인', en: 'Subject → clinical guideline' },
+  'conceptatlas.aiExplain': { ko: 'AI 해설', en: 'AI explainer' },
+  'conceptatlas.textbook': { ko: '교과서', en: 'Textbook' },
+  'conceptatlas.searchA11y': { ko: '{subject} 가이드라인 검색', en: 'Search {subject} guidelines' },
+  'conceptatlas.explainA11y': { ko: '{subject} 개념 해설', en: '{subject} concept explainer' },
+  'conceptatlas.textbookA11y': { ko: '{subject} 교과서', en: '{subject} textbook' },
+  'conceptatlas.subSearchA11y': { ko: '{q} 검색', en: 'Search {q}' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {

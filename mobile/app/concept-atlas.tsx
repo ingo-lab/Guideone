@@ -15,11 +15,14 @@ import { buildSubjectAtlas } from '@/features/examPrep/conceptAtlas';
 import { EXAM_TYPES, type ExamTypeId } from '@/features/examPrep/examTaxonomy';
 import { subjectTextbooks } from '@/features/examPrep/subjectTextbooks';
 import { subjectSubspecialties } from '@/features/examPrep/subjectSubspecialties';
+import { t } from '@/i18n/strings';
+import { useSettingsStore } from '@/stores/settings';
 import { fg } from '@/theme/tokens';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 export default function ConceptAtlasScreen() {
   const router = useRouter();
+  const lang = useSettingsStore((s) => s.lang);
   const [examId, setExamId] = useState<ExamTypeId>(EXAM_TYPES[0]!.id);
   const atlas = buildSubjectAtlas(examId);
 
@@ -32,13 +35,13 @@ export default function ConceptAtlasScreen() {
             onPress={() => router.back()}
             hitSlop={8}
             accessibilityRole="button"
-            accessibilityLabel="뒤로"
+            accessibilityLabel={t(lang, 'common.back')}
             className="p-2"
           >
             <ChevronLeft size={24} color={fg.secondary} strokeWidth={2} />
           </Pressable>
           <Text className="text-lg font-extrabold text-fg-primary dark:text-fg-d-primary">
-            개념 도감
+            {t(lang, 'conceptatlas.title')}
           </Text>
         </View>
 
@@ -73,7 +76,7 @@ export default function ConceptAtlasScreen() {
             })}
           </View>
 
-          <Eyebrow>과목 → 임상 가이드라인</Eyebrow>
+          <Eyebrow>{t(lang, 'conceptatlas.eyebrow')}</Eyebrow>
 
           {/* 과목 리스트 → 가이드라인 검색 deep-link */}
           <View className="mt-1 rounded-2xl border border-bg-tertiary bg-bg-primary dark:border-bg-d-tertiary dark:bg-bg-d-secondary">
@@ -94,7 +97,10 @@ export default function ConceptAtlasScreen() {
                     router.push({ pathname: '/search', params: { q: entry.query } })
                   }
                   accessibilityRole="button"
-                  accessibilityLabel={`${entry.subject} 가이드라인 검색`}
+                  accessibilityLabel={t(lang, 'conceptatlas.searchA11y').replace(
+                    '{subject}',
+                    entry.subject,
+                  )}
                   className="flex-1 flex-row items-center py-1"
                 >
                   <Search size={16} color={fg.tertiary} strokeWidth={2} />
@@ -112,11 +118,14 @@ export default function ConceptAtlasScreen() {
                   }
                   hitSlop={8}
                   accessibilityRole="button"
-                  accessibilityLabel={`${entry.subject} 개념 해설`}
+                  accessibilityLabel={t(lang, 'conceptatlas.explainA11y').replace(
+                    '{subject}',
+                    entry.subject,
+                  )}
                   className="ml-2 rounded-full bg-accent-50 px-3 py-1.5 dark:bg-bg-d-secondary"
                 >
                   <Text className="text-2xs font-bold text-accent-700 dark:text-accent-300">
-                    AI 해설
+                    {t(lang, 'conceptatlas.aiExplain')}
                   </Text>
                 </Pressable>
                 {/* 과목 → 정전 교과서 챕터(택소노미 연결) */}
@@ -130,11 +139,14 @@ export default function ConceptAtlasScreen() {
                     }
                     hitSlop={8}
                     accessibilityRole="button"
-                    accessibilityLabel={`${entry.subject} 교과서`}
+                    accessibilityLabel={t(lang, 'conceptatlas.textbookA11y').replace(
+                      '{subject}',
+                      entry.subject,
+                    )}
                     className="ml-2 rounded-full bg-bg-secondary px-3 py-1.5 dark:bg-bg-d-tertiary"
                   >
                     <Text className="text-2xs font-bold text-fg-secondary dark:text-fg-d-secondary">
-                      교과서
+                      {t(lang, 'conceptatlas.textbook')}
                     </Text>
                   </Pressable>
                 ) : null}
@@ -154,7 +166,10 @@ export default function ConceptAtlasScreen() {
                       }
                       hitSlop={6}
                       accessibilityRole="button"
-                      accessibilityLabel={`${s.query} 검색`}
+                      accessibilityLabel={t(lang, 'conceptatlas.subSearchA11y').replace(
+                        '{q}',
+                        s.query,
+                      )}
                       className="rounded-full bg-bg-secondary px-2.5 py-1 dark:bg-bg-d-tertiary"
                     >
                       <Text className="text-2xs font-semibold text-fg-secondary dark:text-fg-d-secondary">

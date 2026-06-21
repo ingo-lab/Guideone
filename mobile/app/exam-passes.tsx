@@ -11,12 +11,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ChevronLeft } from 'lucide-react-native';
 
 import { EXAM_TYPES, type ExamTypeId } from '@/features/examPrep/examTaxonomy';
+import { t } from '@/i18n/strings';
+import { useSettingsStore } from '@/stores/settings';
 import { fg } from '@/theme/tokens';
 import { ExamAnalysisCard } from '@/ui/molecules/ExamAnalysisCard';
 import { ReviewPassesCard } from '@/ui/molecules/ReviewPassesCard';
 
 export default function ExamPassesScreen() {
   const router = useRouter();
+  const lang = useSettingsStore((s) => s.lang);
   const [examId, setExamId] = useState<ExamTypeId>(EXAM_TYPES[0]!.id);
 
   return (
@@ -28,13 +31,13 @@ export default function ExamPassesScreen() {
             onPress={() => router.back()}
             hitSlop={8}
             accessibilityRole="button"
-            accessibilityLabel="뒤로"
+            accessibilityLabel={t(lang, 'common.back')}
             className="p-2"
           >
             <ChevronLeft size={24} color={fg.secondary} strokeWidth={2} />
           </Pressable>
           <Text className="text-lg font-extrabold text-fg-primary dark:text-fg-d-primary">
-            회독 진도
+            {t(lang, 'reviewpass.eyebrow')}
           </Text>
         </View>
 
