@@ -3,6 +3,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { ExternalLink, KeyRound, ShieldCheck, Trash2 } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -150,7 +151,7 @@ export default function AnthropicKeyScreen() {
               value={draft}
               onChangeText={setDraft}
               placeholder="sk-ant-…"
-              placeholderTextColor="#8B95A1"
+              placeholderTextColor={fg.tertiary}
               autoCapitalize="none"
               autoCorrect={false}
               secureTextEntry

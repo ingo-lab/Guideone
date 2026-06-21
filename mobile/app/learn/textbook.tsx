@@ -25,6 +25,7 @@ import {
 } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -331,7 +332,7 @@ export default function TextbookScreen() {
                 value={query}
                 onChangeText={setQuery}
                 placeholder="토픽, 교과서, 분과 검색..."
-                placeholderTextColor="#8B95A1"
+                placeholderTextColor={fg.tertiary}
                 className="flex-1 text-fg-primary text-sm ml-2"
                 returnKeyType="search"
                 accessibilityLabel="교과서 토픽 검색"

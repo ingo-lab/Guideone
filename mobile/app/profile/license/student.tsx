@@ -22,6 +22,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
@@ -146,7 +147,7 @@ export default function StudentVerificationScreen() {
                     value={email}
                     onChangeText={(v) => { setEmail(v); setEmailError(null); }}
                     placeholder="user@snu.ac.kr"
-                    placeholderTextColor="#8b95a1"
+                    placeholderTextColor={fg.tertiary}
                     keyboardType="email-address"
                     autoCapitalize="none"
                     autoComplete="email"
@@ -173,7 +174,7 @@ export default function StudentVerificationScreen() {
                     value={schoolName}
                     onChangeText={setSchoolName}
                     placeholder="서울대학교"
-                    placeholderTextColor="#8b95a1"
+                    placeholderTextColor={fg.tertiary}
                     autoCorrect={false}
                     className="bg-white border border-bg-tertiary rounded-xl px-4 py-3.5 text-fg-primary text-sm"
                     accessibilityLabel="학교명 입력"
@@ -190,7 +191,7 @@ export default function StudentVerificationScreen() {
                     value={studentNumber}
                     onChangeText={(v) => { setStudentNumber(v); setNumberError(null); }}
                     placeholder="2021-12345"
-                    placeholderTextColor="#8b95a1"
+                    placeholderTextColor={fg.tertiary}
                     keyboardType="numbers-and-punctuation"
                     autoCorrect={false}
                     className={`bg-white border rounded-xl px-4 py-3.5 text-fg-primary text-sm ${

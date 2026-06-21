@@ -36,6 +36,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { BookmarkTargetType, BookmarkV2Entry } from '@/stores/bookmarks';
@@ -385,7 +386,7 @@ export default function BookmarksScreen() {
             value={query}
             onChangeText={setQuery}
             placeholder="즐겨찾기 검색…"
-            placeholderTextColor="#8B95A1"
+            placeholderTextColor={fg.tertiary}
             returnKeyType="search"
             clearButtonMode="never"
             accessibilityLabel="즐겨찾기 검색"

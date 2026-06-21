@@ -27,6 +27,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { t } from '@/i18n/strings';
@@ -222,7 +223,7 @@ export default function DeleteAccountScreen() {
                 value={confirmText}
                 onChangeText={setConfirmText}
                 placeholder={t(lang, 'deleteAccount.typeHint')}
-                placeholderTextColor="#B0B9C5"
+                placeholderTextColor={fg.tertiary}
                 autoCorrect={false}
                 autoCapitalize="none"
                 accessibilityLabel={t(lang, 'deleteAccount.typeHint')}

@@ -22,6 +22,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { ChevronLeft, ChevronUp, MessageCircle, Send, Users } from 'lucide-react-native';
 import { useState, useRef } from 'react';
 
@@ -269,7 +270,7 @@ export default function NoteDetailScreen() {
           <TextInput
             className="flex-1 bg-bg-secondary rounded-xl px-3 py-2.5 text-fg-primary text-sm leading-5 min-h-[40px] max-h-[120px]"
             placeholder="댓글을 입력하세요..."
-            placeholderTextColor="#8B95A1"
+            placeholderTextColor={fg.tertiary}
             value={draft}
             onChangeText={setDraft}
             multiline

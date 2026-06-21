@@ -28,6 +28,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { DepartmentCode } from '@/data/departmentPresets';
@@ -270,7 +271,7 @@ export default function PagingComposeScreen() {
             multiline
             numberOfLines={Platform.OS === 'ios' ? undefined : 5}
             placeholder="증상, 검사 결과, 확인 요청 사항 등 (환자 이름·주민번호 입력 주의)"
-            placeholderTextColor="#9CA3AF"
+            placeholderTextColor={fg.tertiary}
             value={body}
             onChangeText={setBody}
             accessibilityLabel="페이지 내용 입력"

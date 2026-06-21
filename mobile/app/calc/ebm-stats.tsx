@@ -24,6 +24,7 @@ import { Stack } from 'expo-router';
 import { ChevronLeft, Sigma } from 'lucide-react-native';
 import { useCallback, useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -587,7 +588,7 @@ function CellField({
         value={value}
         onChangeText={onChange}
         placeholder="0"
-        placeholderTextColor="#8B95A1"
+        placeholderTextColor={fg.tertiary}
         keyboardType="number-pad"
         inputMode="numeric"
         className="bg-bg-secondary dark:bg-bg-d-tertiary text-fg-primary dark:text-fg-d-primary text-2xl font-extrabold tabular-nums rounded-2xl px-3 py-2.5"
@@ -623,7 +624,7 @@ function RateField({
           value={value}
           onChangeText={onChange}
           placeholder="0"
-          placeholderTextColor="#8B95A1"
+          placeholderTextColor={fg.tertiary}
           keyboardType="numbers-and-punctuation"
           inputMode="decimal"
           className="flex-1 text-fg-primary dark:text-fg-d-primary text-3xl font-extrabold tabular-nums py-1"

@@ -32,6 +32,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
@@ -473,7 +474,7 @@ export default function GuidelineChangesScreen() {
               value={query}
               onChangeText={setQuery}
               placeholder="가이드라인·학회 검색..."
-              placeholderTextColor="#8B95A1"
+              placeholderTextColor={fg.tertiary}
               className="flex-1 text-sm text-fg-primary dark:text-fg-d-primary py-0"
               accessibilityLabel="가이드라인 또는 학회 검색"
               returnKeyType="search"

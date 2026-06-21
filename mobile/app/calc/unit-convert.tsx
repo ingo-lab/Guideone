@@ -21,6 +21,7 @@ import { Stack } from 'expo-router';
 import { ArrowLeftRight, ChevronLeft, Copy, FlaskConical } from 'lucide-react-native';
 import { useCallback, useMemo, useState } from 'react';
 import { Pressable, ScrollView, Share, Text, TextInput, View } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { LAB_VALUES } from '@/data/labValues';
@@ -523,7 +524,7 @@ export default function UnitConvertScreen() {
                   value={bulkText}
                   onChangeText={onChangeBulk}
                   placeholder={t(lang, 'unitconv.bulkPlaceholder')}
-                  placeholderTextColor="#8B95A1"
+                  placeholderTextColor={fg.tertiary}
                   multiline
                   textAlignVertical="top"
                   keyboardType="numbers-and-punctuation"
@@ -616,7 +617,7 @@ function ConvertField({
           value={value}
           onChangeText={onChange}
           placeholder="0"
-          placeholderTextColor="#8B95A1"
+          placeholderTextColor={fg.tertiary}
           keyboardType="numbers-and-punctuation"
           inputMode="decimal"
           className="flex-1 text-fg-primary dark:text-fg-d-primary text-3xl font-extrabold tabular-nums py-1"

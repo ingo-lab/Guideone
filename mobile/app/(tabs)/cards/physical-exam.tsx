@@ -31,6 +31,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
@@ -470,7 +471,7 @@ export default function PhysicalExamScreen() {
                 value={query}
                 onChangeText={setQuery}
                 placeholder="진찰 계통 또는 단계 검색..."
-                placeholderTextColor="#8B95A1"
+                placeholderTextColor={fg.tertiary}
                 className="flex-1 text-sm text-fg-primary dark:text-fg-d-primary ml-2"
                 style={{ paddingVertical: 0 }}
                 accessibilityLabel="진찰 가이드 검색"

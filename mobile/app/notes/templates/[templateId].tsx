@@ -33,6 +33,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -117,7 +118,7 @@ function FieldRenderer({
           value={value}
           onChangeText={onChange}
           placeholder={field.hint}
-          placeholderTextColor="#9CA3AF"
+          placeholderTextColor={fg.tertiary}
           className="bg-bg-secondary dark:bg-bg-d-tertiary text-fg-primary dark:text-fg-d-primary text-sm rounded-lg px-3 py-2.5"
           accessibilityLabel={field.labelKo}
         />
@@ -128,7 +129,7 @@ function FieldRenderer({
           value={value}
           onChangeText={onChange}
           placeholder={field.hint}
-          placeholderTextColor="#9CA3AF"
+          placeholderTextColor={fg.tertiary}
           multiline
           numberOfLines={3}
           textAlignVertical="top"
@@ -142,7 +143,7 @@ function FieldRenderer({
           value={value}
           onChangeText={onChange}
           placeholder={field.hint ?? 'YYYY-MM-DD'}
-          placeholderTextColor="#9CA3AF"
+          placeholderTextColor={fg.tertiary}
           className="bg-bg-secondary dark:bg-bg-d-tertiary text-fg-primary dark:text-fg-d-primary text-sm rounded-lg px-3 py-2.5"
           accessibilityLabel={field.labelKo}
         />
@@ -154,7 +155,7 @@ function FieldRenderer({
             value={value}
             onChangeText={onChange}
             placeholder={field.hint}
-            placeholderTextColor="#9CA3AF"
+            placeholderTextColor={fg.tertiary}
             keyboardType="numeric"
             className="bg-bg-secondary dark:bg-bg-d-tertiary text-fg-primary dark:text-fg-d-primary text-sm rounded-lg px-3 py-2.5 flex-1"
             accessibilityLabel={field.labelKo}

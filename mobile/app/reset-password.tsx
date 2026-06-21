@@ -31,6 +31,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { t } from '@/i18n/strings';
@@ -255,7 +256,7 @@ export default function ResetPasswordScreen() {
                     value={password}
                     onChangeText={(v) => { setPassword(v); setError(''); }}
                     placeholder={t(lang, 'auth.passwordPlaceholder')}
-                    placeholderTextColor="#B0B9C5"
+                    placeholderTextColor={fg.tertiary}
                     secureTextEntry
                     autoComplete="new-password"
                     autoCapitalize="none"
@@ -286,7 +287,7 @@ export default function ResetPasswordScreen() {
                     value={confirm}
                     onChangeText={(v) => { setConfirm(v); setError(''); }}
                     placeholder={t(lang, 'auth.passwordConfirmPlaceholder')}
-                    placeholderTextColor="#B0B9C5"
+                    placeholderTextColor={fg.tertiary}
                     secureTextEntry
                     autoComplete="new-password"
                     autoCapitalize="none"

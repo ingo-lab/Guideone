@@ -29,6 +29,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
@@ -88,7 +89,7 @@ function SectionRow({ sectionId, text, collapsed, onToggle, onChangeText }: Sect
           <TextInput
             className="min-h-[80px] mt-2.5 text-fg-primary text-sm leading-5 bg-bg-secondary rounded-lg px-3 py-2.5"
             placeholder={tmpl.placeholder}
-            placeholderTextColor="#8B95A1"
+            placeholderTextColor={fg.tertiary}
             value={text}
             onChangeText={onChangeText}
             multiline
@@ -283,7 +284,7 @@ export default function DischargeSummaryScreen() {
                   aliasError ? 'border-2 border-token-danger' : 'border border-bg-tertiary',
                 ].join(' ')}
                 placeholder="예: 침대7 ㄱ #폐렴"
-                placeholderTextColor="#8B95A1"
+                placeholderTextColor={fg.tertiary}
                 value={draft.patientAlias}
                 onChangeText={handleAliasChange}
                 accessibilityLabel="환자 별칭 입력"
@@ -305,7 +306,7 @@ export default function DischargeSummaryScreen() {
                 <TextInput
                   className="bg-bg-secondary rounded-lg px-3 py-2.5 text-fg-primary text-sm border border-bg-tertiary"
                   placeholder="YYYY-MM-DD"
-                  placeholderTextColor="#8B95A1"
+                  placeholderTextColor={fg.tertiary}
                   value={draft.admissionDate}
                   onChangeText={(v) => handleFieldChange('admissionDate', v)}
                   accessibilityLabel="입원일"
@@ -320,7 +321,7 @@ export default function DischargeSummaryScreen() {
                 <TextInput
                   className="bg-bg-secondary rounded-lg px-3 py-2.5 text-fg-primary text-sm border border-bg-tertiary"
                   placeholder="YYYY-MM-DD"
-                  placeholderTextColor="#8B95A1"
+                  placeholderTextColor={fg.tertiary}
                   value={draft.dischargeDate}
                   onChangeText={(v) => handleFieldChange('dischargeDate', v)}
                   accessibilityLabel="퇴원일"
@@ -338,7 +339,7 @@ export default function DischargeSummaryScreen() {
               <TextInput
                 className="bg-bg-secondary rounded-lg px-3 py-2.5 text-fg-primary text-sm border border-bg-tertiary"
                 placeholder="예: 내과병동 3W"
-                placeholderTextColor="#8B95A1"
+                placeholderTextColor={fg.tertiary}
                 value={draft.ward}
                 onChangeText={(v) => handleFieldChange('ward', v)}
                 accessibilityLabel="병동 입력"

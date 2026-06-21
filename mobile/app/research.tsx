@@ -11,6 +11,7 @@ import {
 } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -194,7 +195,7 @@ export default function ResearchScreen() {
                   }
                 }}
                 placeholder="자유 검색 (영문/MeSH term)"
-                placeholderTextColor="#B0B8C1"
+                placeholderTextColor={fg.tertiary}
                 className="flex-1 text-fg-primary text-sm ml-2 py-0"
                 returnKeyType="search"
               />

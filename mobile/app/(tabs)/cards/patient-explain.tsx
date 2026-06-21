@@ -24,6 +24,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
@@ -374,7 +375,7 @@ export default function PatientExplainScreen() {
                 value={query}
                 onChangeText={setQuery}
                 placeholder="질환명, 약물명, 증상 등 검색…"
-                placeholderTextColor="#B0B8C1"
+                placeholderTextColor={fg.tertiary}
                 className="flex-1 text-fg-primary text-sm ml-2 py-0"
                 returnKeyType="search"
                 accessibilityLabel="환자 설명 카드 검색"

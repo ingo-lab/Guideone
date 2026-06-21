@@ -23,6 +23,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { t } from '@/i18n/strings';
@@ -575,7 +576,7 @@ export default function AuthScreen() {
                       value={siEmail}
                       onChangeText={(v) => { setSiEmail(v); setSiEmailError(''); }}
                       placeholder={t(lang, 'auth.emailPlaceholder')}
-                      placeholderTextColor="#B0B9C5"
+                      placeholderTextColor={fg.tertiary}
                       keyboardType="email-address"
                       autoCapitalize="none"
                       autoCorrect={false}
@@ -602,7 +603,7 @@ export default function AuthScreen() {
                         value={siPassword}
                         onChangeText={(v) => { setSiPassword(v); setSiPasswordError(''); }}
                         placeholder={t(lang, 'auth.passwordPlaceholder')}
-                        placeholderTextColor="#B0B9C5"
+                        placeholderTextColor={fg.tertiary}
                         secureTextEntry
                         autoCapitalize="none"
                         autoCorrect={false}
@@ -661,7 +662,7 @@ export default function AuthScreen() {
                       value={suEmail}
                       onChangeText={(v) => { setSuEmail(v); setSuEmailError(''); }}
                       placeholder={t(lang, 'auth.emailPlaceholder')}
-                      placeholderTextColor="#B0B9C5"
+                      placeholderTextColor={fg.tertiary}
                       keyboardType="email-address"
                       autoCapitalize="none"
                       autoCorrect={false}
@@ -687,7 +688,7 @@ export default function AuthScreen() {
                       value={suName}
                       onChangeText={(v) => { setSuName(v); setSuNameError(''); }}
                       placeholder={t(lang, 'auth.displayNamePlaceholder')}
-                      placeholderTextColor="#B0B9C5"
+                      placeholderTextColor={fg.tertiary}
                       maxLength={20}
                       returnKeyType={isSupabaseConfigured ? 'next' : 'done'}
                       onSubmitEditing={() => {
@@ -713,7 +714,7 @@ export default function AuthScreen() {
                           value={suPassword}
                           onChangeText={(v) => { setSuPassword(v); setSuPasswordError(''); }}
                           placeholder={t(lang, 'auth.passwordPlaceholder')}
-                          placeholderTextColor="#B0B9C5"
+                          placeholderTextColor={fg.tertiary}
                           secureTextEntry
                           autoCapitalize="none"
                           autoCorrect={false}
@@ -735,7 +736,7 @@ export default function AuthScreen() {
                           value={suPasswordConfirm}
                           onChangeText={(v) => { setSuPasswordConfirm(v); setSuPasswordConfirmError(''); }}
                           placeholder={t(lang, 'auth.passwordConfirmPlaceholder')}
-                          placeholderTextColor="#B0B9C5"
+                          placeholderTextColor={fg.tertiary}
                           secureTextEntry
                           autoCapitalize="none"
                           autoCorrect={false}

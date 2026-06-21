@@ -25,6 +25,7 @@ import {
 } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -350,7 +351,7 @@ export default function DosingScreen() {
                 value={query}
                 onChangeText={setQuery}
                 placeholder="약물명 또는 적응증 검색 (예: 메트포르민, 폐렴)"
-                placeholderTextColor="#8B95A1"
+                placeholderTextColor={fg.tertiary}
                 className="flex-1 text-fg-primary text-sm ml-2"
                 returnKeyType="search"
                 accessibilityLabel="약물 검색"

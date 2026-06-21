@@ -30,6 +30,7 @@ import {
 } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -234,7 +235,7 @@ export default function DdayScreen() {
                 if (phiBlocked) setPhiBlocked(false);
               }}
               placeholder={t(lang, 'dday.labelPlaceholder')}
-              placeholderTextColor="#8B95A1"
+              placeholderTextColor={fg.tertiary}
               className="bg-bg-secondary dark:bg-bg-d-tertiary rounded-xl px-3.5 py-3 text-fg-primary dark:text-fg-d-primary text-sm"
               accessibilityLabel={t(lang, 'dday.labelA11y')}
               maxLength={60}
@@ -250,7 +251,7 @@ export default function DdayScreen() {
                   value={year}
                   onChangeText={(v) => setYear(v.replace(/[^0-9]/g, '').slice(0, 4))}
                   placeholder={t(lang, 'dday.yearPlaceholder')}
-                  placeholderTextColor="#8B95A1"
+                  placeholderTextColor={fg.tertiary}
                   keyboardType="number-pad"
                   className="bg-bg-secondary dark:bg-bg-d-tertiary rounded-xl px-3.5 py-3 text-fg-primary dark:text-fg-d-primary text-sm tabular-nums"
                   accessibilityLabel={t(lang, 'dday.yearA11y')}
@@ -262,7 +263,7 @@ export default function DdayScreen() {
                   value={month}
                   onChangeText={(v) => setMonth(v.replace(/[^0-9]/g, '').slice(0, 2))}
                   placeholder={t(lang, 'dday.monthPlaceholder')}
-                  placeholderTextColor="#8B95A1"
+                  placeholderTextColor={fg.tertiary}
                   keyboardType="number-pad"
                   className="bg-bg-secondary dark:bg-bg-d-tertiary rounded-xl px-3.5 py-3 text-fg-primary dark:text-fg-d-primary text-sm tabular-nums"
                   accessibilityLabel={t(lang, 'dday.monthA11y')}
@@ -274,7 +275,7 @@ export default function DdayScreen() {
                   value={day}
                   onChangeText={(v) => setDay(v.replace(/[^0-9]/g, '').slice(0, 2))}
                   placeholder={t(lang, 'dday.dayPlaceholder')}
-                  placeholderTextColor="#8B95A1"
+                  placeholderTextColor={fg.tertiary}
                   keyboardType="number-pad"
                   className="bg-bg-secondary dark:bg-bg-d-tertiary rounded-xl px-3.5 py-3 text-fg-primary dark:text-fg-d-primary text-sm tabular-nums"
                   accessibilityLabel={t(lang, 'dday.dayA11y')}

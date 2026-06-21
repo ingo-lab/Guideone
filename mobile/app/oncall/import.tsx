@@ -11,6 +11,7 @@ import { useRouter } from 'expo-router';
 import { ChevronLeft } from 'lucide-react-native';
 import { useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { DepartmentCode } from '@/data/departmentPresets';
@@ -191,7 +192,7 @@ export default function OncallImportScreen() {
             className="bg-bg-secondary dark:bg-bg-d-secondary border border-bg-tertiary dark:border-bg-d-tertiary rounded-xl px-4 py-3 text-fg-primary dark:text-fg-d-primary text-sm min-h-40"
             multiline
             placeholder={`날짜,분과,Shift,당직,연락처\n2026-05-09,응급의학과,day,김OO 교수,010-XXXX-XXXX`}
-            placeholderTextColor="#9CA3AF"
+            placeholderTextColor={fg.tertiary}
             value={csvText}
             onChangeText={(text) => {
               setCsvText(text);

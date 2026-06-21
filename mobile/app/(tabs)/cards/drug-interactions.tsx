@@ -21,6 +21,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
@@ -295,7 +296,7 @@ export default function DrugInteractionsScreen() {
               <TextInput
                 className="flex-1 text-fg-primary dark:text-fg-d-primary text-sm ml-2.5"
                 placeholder="약물 검색 (예: 와파린, Warfarin)"
-                placeholderTextColor="#8B95A1"
+                placeholderTextColor={fg.tertiary}
                 value={searchQuery}
                 onChangeText={(text) => {
                   setSearchQuery(text);

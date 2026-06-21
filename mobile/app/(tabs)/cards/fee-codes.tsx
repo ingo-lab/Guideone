@@ -32,6 +32,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
@@ -369,7 +370,7 @@ export default function FeeCodesScreen() {
               onChangeText={handleSearch}
               onSubmitEditing={handleSearchSubmit}
               placeholder="코드, 한국어, 영문명, 별칭 검색..."
-              placeholderTextColor="#8B95A1"
+              placeholderTextColor={fg.tertiary}
               returnKeyType="search"
               accessibilityLabel="수가 코드 검색"
               className="flex-1 text-fg-primary dark:text-fg-d-primary text-sm ml-2 py-0"

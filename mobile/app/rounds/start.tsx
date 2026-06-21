@@ -35,6 +35,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { isPhiSafeAlias, phiRejectionReason } from '@/features/rounds/aliasGuard';
@@ -343,7 +344,7 @@ export default function RoundsStartScreen() {
                 value={aliasInput}
                 onChangeText={handleAliasChange}
                 placeholder="예: 침대7 ㅎ"
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={fg.tertiary}
                 returnKeyType="next"
                 onSubmitEditing={() => diagRef.current?.focus()}
                 accessibilityLabel="환자 별칭 입력 — 침대번호와 초성만 입력하세요"
@@ -361,7 +362,7 @@ export default function RoundsStartScreen() {
                 value={diagnosisInput}
                 onChangeText={setDiagnosisInput}
                 placeholder="예: 폐렴, 심부전"
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={fg.tertiary}
                 returnKeyType="next"
                 accessibilityLabel="진단 입력"
                 className="bg-bg-primary dark:bg-bg-d-primary border border-token-border dark:border-bg-d-tertiary rounded-xl px-4 py-3 text-base text-fg-primary dark:text-fg-d-primary"
@@ -379,7 +380,7 @@ export default function RoundsStartScreen() {
                   onChangeText={(v) => setRoomInput(v.replace(/[^0-9]/g, ''))}
                   keyboardType="number-pad"
                   placeholder="예: 712"
-                  placeholderTextColor="#9CA3AF"
+                  placeholderTextColor={fg.tertiary}
                   maxLength={4}
                   returnKeyType="done"
                   onSubmitEditing={addPending}

@@ -25,6 +25,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { t } from '@/i18n/strings';
@@ -631,7 +632,7 @@ export default function NightShiftScreen() {
                 value={query}
                 onChangeText={setQuery}
                 placeholder="프로토콜 검색 (예: 흉통, 발열, 출혈)"
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={fg.tertiary}
                 style={{ flex: 1, fontSize: 14, color: '#111827' }}
                 accessibilityLabel="프로토콜 검색"
                 returnKeyType="search"

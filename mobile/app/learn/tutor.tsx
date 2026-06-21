@@ -33,6 +33,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useTutorAsk } from '@/lib/queries/useTutorAsk';
@@ -270,7 +271,7 @@ export default function TutorScreen() {
               value={inputText}
               onChangeText={setInputText}
               placeholder="임상 개념 질문을 입력하세요..."
-              placeholderTextColor="#8B95A1"
+              placeholderTextColor={fg.tertiary}
               multiline
               maxLength={400}
               className="flex-1 bg-white border border-bg-tertiary rounded-2xl px-4 py-3 text-fg-primary text-sm leading-5 mr-2 max-h-[120px]"
