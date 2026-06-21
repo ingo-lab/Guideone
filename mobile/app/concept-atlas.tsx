@@ -13,6 +13,7 @@ import { ChevronLeft, ChevronRight, Search } from 'lucide-react-native';
 
 import { buildSubjectAtlas } from '@/features/examPrep/conceptAtlas';
 import { EXAM_TYPES, type ExamTypeId } from '@/features/examPrep/examTaxonomy';
+import { subjectTextbooks } from '@/features/examPrep/subjectTextbooks';
 import { fg } from '@/theme/tokens';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
@@ -75,7 +76,9 @@ export default function ConceptAtlasScreen() {
 
           {/* 과목 리스트 → 가이드라인 검색 deep-link */}
           <View className="mt-1 rounded-2xl border border-bg-tertiary bg-bg-primary dark:border-bg-d-tertiary dark:bg-bg-d-secondary">
-            {atlas.map((entry, idx) => (
+            {atlas.map((entry, idx) => {
+              const tbs = subjectTextbooks(entry.subject);
+              return (
               <View
                 key={entry.subject}
                 className={`flex-row items-center px-4 py-2.5 ${
@@ -113,9 +116,29 @@ export default function ConceptAtlasScreen() {
                     AI 해설
                   </Text>
                 </Pressable>
+                {/* 과목 → 정전 교과서 챕터(택소노미 연결) */}
+                {tbs[0] ? (
+                  <Pressable
+                    onPress={() =>
+                      router.push({
+                        pathname: '/learn/textbook',
+                        params: { textbook: tbs[0]!.id },
+                      } as never)
+                    }
+                    hitSlop={8}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${entry.subject} 교과서`}
+                    className="ml-2 rounded-full bg-bg-secondary px-3 py-1.5 dark:bg-bg-d-tertiary"
+                  >
+                    <Text className="text-2xs font-bold text-fg-secondary dark:text-fg-d-secondary">
+                      교과서
+                    </Text>
+                  </Pressable>
+                ) : null}
                 <ChevronRight size={18} color={fg.tertiary} strokeWidth={2} />
               </View>
-            ))}
+              );
+            })}
           </View>
         </ScrollView>
       </SafeAreaView>

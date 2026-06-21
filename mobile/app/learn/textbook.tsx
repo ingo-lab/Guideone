@@ -12,7 +12,7 @@
  * Area 1 — EDU06.
  */
 
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
   Book,
   BookOpen,
@@ -212,8 +212,15 @@ export default function TextbookScreen() {
   const specialty = useAuthStore((s) => s.user?.specialty);
   const specialtyMode = specialty ? getSpecialtyMode(specialty) : undefined;
 
+  // 개념 도감(과목→교과서) deep-link: ?textbook=<id> 면 그 교과서로 사전 필터.
+  const params = useLocalSearchParams<{ textbook?: string }>();
+  const initialFilter: FilterMode =
+    typeof params.textbook === 'string' && TEXTBOOK_MAP[params.textbook]
+      ? params.textbook
+      : 'all';
+
   const [query, setQuery] = useState('');
-  const [filterMode, setFilterMode] = useState<FilterMode>('all');
+  const [filterMode, setFilterMode] = useState<FilterMode>(initialFilter);
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
 
   // Build the set of textbook IDs for user's specialty
