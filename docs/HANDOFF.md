@@ -7,6 +7,24 @@
 
 ---
 
+## ★ 세션 2026-06-22 (R320–R321) — 품질 패스 (컨벤션 정합 cleanup)
+
+> 명시 백로그 소진 후 코드베이스 컨벤션 정합. 새 기능 0 · 동작·레이아웃 불변. PR #148 누적.
+
+### Done (worktree, `claude/round-291-roster-paste` → PR #148)
+
+- **R320** **placeholder 색상 토큰 정규화**(`ebf2cd3`) — app/ 전 화면 `placeholderTextColor` raw hex 95건(54파일; #8B95A1·#9CA3AF·#B0B8C1·#B0B9C5 4종) → 정전 토큰 `fg.tertiary` + 각 파일 `fg` import. R116 anti-pattern 정합. (함정: 이 환경 `grep`=ugrep, `-Z`=fuzzy라 null-delimited 실패 → `while IFS= read -r`로 특수문자 경로 안전 처리.)
+- **R321** **examPrep 스크린 i18n**(`fc51856`) — wrong-notes·exam-target·exam-passes·concept-atlas chrome(헤더·라벨·버튼·placeholder·안내·a11y) 하드코딩 한국어 → ko/en 키(`wrongnote/examtarget/conceptatlas` 네임스페이스). `common.back`·`reviewpass.eyebrow` 재사용. 과목/분과 데이터 라벨은 유지.
+
+### 검증 기준선 (R321)
+- tsc strict 0 · eslint 0 errors · 전체 회귀 **248 suites / 17,536 tests** green(i18n 키 ko/en 완전성 테스트 포함).
+
+### Next — 백로그 소진, 사용자 방향 확인 대기
+- 후보: 스터디 보드(community, 사회적) · 아이콘 `color="#..."` raw hex cleanup(placeholder 외 잔여 hex) · examPrep 외 화면 i18n.
+- PR #148 머지 시점 = 사용자.
+
+---
+
 ## ★ 세션 2026-06-22 (R314–R318) — 시험 학습 OS 연결 강화 (백로그 묶음)
 
 > EXAMPREP_OS 1차(R302–R312) 완료 후 *연결 강화* 묶음. 단일 루프의 빈 고리를 사용자 액션까지 메움. 저작권 0·SaMD/F250·PHI 0 유지. PR #148 누적.
