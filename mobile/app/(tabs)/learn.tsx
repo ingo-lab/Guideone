@@ -23,6 +23,7 @@ import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { ExpandableSection } from '@/ui/molecules/ExpandableSection';
 import { QuickActionTile } from '@/ui/molecules/QuickActionTile';
 import { StreakWidget } from '@/ui/molecules/StreakWidget';
+import { ExamPrepHubCard } from '@/ui/molecules/ExamPrepHubCard';
 import { DailyCurationCard } from '@/ui/molecules/DailyCurationCard';
 import { useSrCardsStore } from '@/stores/srCards';
 import { useDailyCurationStore } from '@/stores/dailyCuration';
@@ -326,6 +327,15 @@ export default function LearnScreen() {
           {/* EN01 — Streak widget (above FSRS entry) */}
           <View className="-mx-5">
             <StreakWidget />
+          </View>
+
+          {/* 시험 정조준 허브 — 목표시험 D-day + 준비도 + 오늘의 정조준 한 장 */}
+          <View className="mt-5">
+            <ExamPrepHubCard
+              onSetExam={() => router.push('/dday')}
+              onReview={() => router.push('/review-queue')}
+              testID="learn-examprep-hub"
+            />
           </View>
 
           {/* Learning modes 2×2 grid */}

@@ -2371,6 +2371,25 @@ const STRINGS: Dict = {
   'calccompact.cancel': { ko: '취소', en: 'Cancel' },
   'calccompact.insert': { ko: '메모에 삽입', en: 'Insert into note' },
   'calccompact.a11y.numberInput': { ko: '{label} 숫자 입력', en: '{label} number input' },
+
+  // ---------------------------------------------------------------
+  // 시험 정조준 (ExamPrepHubCard) — Round 302
+  // 저작권 0: 사용자 본인 학습 메타데이터만(준비도·카드수·D-day).
+  // PHI 0. SaMD 비접촉. F250: 명사형, 액션 동사 없음.
+  // 플레이스홀더({pct}/{n}/{dday})는 호출자가 .replace() 로 치환
+  // (t() 는 자동 보간 없음 — 기존 패턴 동일).
+  // ---------------------------------------------------------------
+  'examprep.eyebrow': { ko: '시험 정조준', en: 'Exam targeting' },
+  'examprep.setExam': { ko: '목표시험을 설정해 주세요', en: 'Set your target exam' },
+  'examprep.setExamCta': { ko: '목표시험 설정', en: 'Set target exam' },
+  'examprep.readiness': { ko: '준비도 {pct}%', en: 'Readiness {pct}%' },
+  'examprep.atRisk': { ko: '시험 전 위험 {n}장', en: '{n} at risk before exam' },
+  'examprep.todayOne': { ko: '오늘의 정조준 한 장', en: "Today's targeted card" },
+  'examprep.todayDone': { ko: '오늘 정조준 복습 완료', en: "Today's review done" },
+  'examprep.a11y': {
+    ko: '시험 정조준: {dday}, 준비도 {pct}%, 오늘 {n}장',
+    en: 'Exam targeting: {dday}, readiness {pct}%, {n} today',
+  },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {
