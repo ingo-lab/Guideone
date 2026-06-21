@@ -14,6 +14,7 @@ import { ChevronLeft, ChevronRight, Search } from 'lucide-react-native';
 import { buildSubjectAtlas } from '@/features/examPrep/conceptAtlas';
 import { EXAM_TYPES, type ExamTypeId } from '@/features/examPrep/examTaxonomy';
 import { subjectTextbooks } from '@/features/examPrep/subjectTextbooks';
+import { subjectSubspecialties } from '@/features/examPrep/subjectSubspecialties';
 import { fg } from '@/theme/tokens';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
@@ -78,13 +79,15 @@ export default function ConceptAtlasScreen() {
           <View className="mt-1 rounded-2xl border border-bg-tertiary bg-bg-primary dark:border-bg-d-tertiary dark:bg-bg-d-secondary">
             {atlas.map((entry, idx) => {
               const tbs = subjectTextbooks(entry.subject);
+              const subs = subjectSubspecialties(entry.subject);
               return (
               <View
                 key={entry.subject}
-                className={`flex-row items-center px-4 py-2.5 ${
+                className={
                   idx > 0 ? 'border-t border-bg-tertiary dark:border-bg-d-tertiary' : ''
-                }`}
+                }
               >
+              <View className="flex-row items-center px-4 py-2.5">
                 {/* 과목 → 가이드라인 검색 */}
                 <Pressable
                   onPress={() =>
@@ -136,6 +139,31 @@ export default function ConceptAtlasScreen() {
                   </Pressable>
                 ) : null}
                 <ChevronRight size={18} color={fg.tertiary} strokeWidth={2} />
+              </View>
+              {/* 세부분과 드릴다운(전공의 입도) → 과목+분과 검색 */}
+              {subs.length > 0 ? (
+                <View
+                  className="flex-row flex-wrap px-4 pb-2.5 pl-12"
+                  style={{ gap: 6 }}
+                >
+                  {subs.map((s) => (
+                    <Pressable
+                      key={s.labelKo}
+                      onPress={() =>
+                        router.push({ pathname: '/search', params: { q: s.query } })
+                      }
+                      hitSlop={6}
+                      accessibilityRole="button"
+                      accessibilityLabel={`${s.query} 검색`}
+                      className="rounded-full bg-bg-secondary px-2.5 py-1 dark:bg-bg-d-tertiary"
+                    >
+                      <Text className="text-2xs font-semibold text-fg-secondary dark:text-fg-d-secondary">
+                        {s.labelKo}
+                      </Text>
+                    </Pressable>
+                  ))}
+                </View>
+              ) : null}
               </View>
               );
             })}
