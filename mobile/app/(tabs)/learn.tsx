@@ -336,6 +336,17 @@ export default function LearnScreen() {
               onReview={() => router.push('/review-queue')}
               testID="learn-examprep-hub"
             />
+            <Pressable
+              onPress={() => router.push('/exam-passes' as never)}
+              hitSlop={8}
+              accessibilityRole="button"
+              accessibilityLabel="회독 진도"
+              className="mt-2 self-end px-2 py-1"
+            >
+              <Text className="text-2xs font-bold text-accent-700 dark:text-accent-300">
+                회독 진도 ›
+              </Text>
+            </Pressable>
           </View>
 
           {/* Learning modes 2×2 grid */}

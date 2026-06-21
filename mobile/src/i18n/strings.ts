@@ -2390,6 +2390,21 @@ const STRINGS: Dict = {
     ko: '시험 정조준: {dday}, 준비도 {pct}%, 오늘 {n}장',
     en: 'Exam targeting: {dday}, readiness {pct}%, {n} today',
   },
+
+  // ---------------------------------------------------------------
+  // 회독 진도 (ReviewPassesCard) — Round 302
+  // 저작권 0: 과목명(공개 구조) + 사용자 본인 회독 횟수만. 시험/문항 본문 0. PHI 0.
+  // SaMD 비접촉. F250: 명사형, 액션 동사 없음.
+  // 플레이스홀더({n}/{done}/{total}/{pct}/{subject})는 호출자가 .replace() 로 치환.
+  // ---------------------------------------------------------------
+  'reviewpass.eyebrow': { ko: '회독 진도', en: 'Review passes' },
+  'reviewpass.total': { ko: '전체 {n}회독', en: '{n} full passes' },
+  'reviewpass.started': {
+    ko: '{done}/{total} 과목 시작 ({pct}%)',
+    en: '{done}/{total} subjects started ({pct}%)',
+  },
+  'reviewpass.incA11y': { ko: '{subject} 회독 늘리기', en: 'Increase {subject} passes' },
+  'reviewpass.decA11y': { ko: '{subject} 회독 줄이기', en: 'Decrease {subject} passes' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {
