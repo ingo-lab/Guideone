@@ -62,3 +62,38 @@ export function wrongNoteToCardPayload(note: WrongNoteInput): CardPayload | null
     back,
   };
 }
+
+/** 오답노트 카드의 안정적 노트 id — 멱등 refId 의 소스. */
+export function makeWrongNoteId(seed: number): string {
+  return `${seed.toString(36)}`;
+}
+
+/** srCards 카드의 최소 필드(셀렉터 입력). */
+export interface SrCardLike {
+  id: string;
+  refId: string;
+  front: string;
+  back: string;
+  createdAt: number;
+}
+
+/** 오답노트 목록 표시용 뷰. */
+export interface WrongNoteCardView {
+  id: string;
+  front: string;
+  back: string;
+  createdAt: number;
+}
+
+/**
+ * srCards 레코드 → 오답노트 카드 목록(최신순). 순수.
+ * isWrongNoteCard(refId) 인 카드만 — 일반 학습 카드와 섞이지 않는다.
+ */
+export function selectWrongNoteCards(
+  cards: Readonly<Record<string, SrCardLike>>,
+): WrongNoteCardView[] {
+  return Object.values(cards)
+    .filter((c) => isWrongNoteCard(c.refId))
+    .sort((a, b) => b.createdAt - a.createdAt)
+    .map(({ id, front, back, createdAt }) => ({ id, front, back, createdAt }));
+}

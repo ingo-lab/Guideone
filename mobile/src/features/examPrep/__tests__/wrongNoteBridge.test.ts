@@ -5,6 +5,9 @@ import {
   wrongNoteToCardPayload,
   wrongNoteRefId,
   isWrongNoteCard,
+  makeWrongNoteId,
+  selectWrongNoteCards,
+  type SrCardLike,
   type WrongNoteInput,
 } from '../wrongNoteBridge';
 
@@ -45,5 +48,45 @@ describe('wrongNoteBridge', () => {
     const a = wrongNoteToCardPayload(note({ noteId: 'same' }));
     const b = wrongNoteToCardPayload(note({ noteId: 'same', back: '다른 정리' }));
     expect(a?.refId).toBe(b?.refId);
+  });
+
+  it('makeWrongNoteId — seed → 안정적 문자열 id', () => {
+    expect(makeWrongNoteId(0)).toBe('0');
+    expect(makeWrongNoteId(123)).toBe(makeWrongNoteId(123));
+    expect(makeWrongNoteId(1)).not.toBe(makeWrongNoteId(2));
+  });
+});
+
+describe('selectWrongNoteCards', () => {
+  const card = (over: Partial<SrCardLike> = {}): SrCardLike => ({
+    id: 'c1',
+    refId: 'wrong:n1',
+    front: '개념',
+    back: '정리',
+    createdAt: 1000,
+    ...over,
+  });
+
+  it('오답노트 카드만(isWrongNoteCard) 선별', () => {
+    const cards = {
+      a: card({ id: 'a', refId: 'wrong:1' }),
+      b: card({ id: 'b', refId: 'guideline:stemi' }),
+      c: card({ id: 'c', refId: 'wrong:2' }),
+    };
+    const out = selectWrongNoteCards(cards);
+    expect(out.map((c) => c.id).sort()).toEqual(['a', 'c']);
+  });
+
+  it('최신순(createdAt desc) 정렬', () => {
+    const cards = {
+      a: card({ id: 'a', refId: 'wrong:1', createdAt: 100 }),
+      b: card({ id: 'b', refId: 'wrong:2', createdAt: 300 }),
+      c: card({ id: 'c', refId: 'wrong:3', createdAt: 200 }),
+    };
+    expect(selectWrongNoteCards(cards).map((c) => c.id)).toEqual(['b', 'c', 'a']);
+  });
+
+  it('오답노트 카드 없으면 빈 배열', () => {
+    expect(selectWrongNoteCards({ a: card({ refId: 'note:x' }) })).toEqual([]);
   });
 });

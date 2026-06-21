@@ -359,6 +359,17 @@ export default function LearnScreen() {
                   회독 진도 ›
                 </Text>
               </Pressable>
+              <Pressable
+                onPress={() => router.push('/wrong-notes' as never)}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel="오답노트"
+                className="px-2 py-1"
+              >
+                <Text className="text-2xs font-bold text-accent-700 dark:text-accent-300">
+                  오답노트 ›
+                </Text>
+              </Pressable>
             </View>
           </View>
 
