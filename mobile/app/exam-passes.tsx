@@ -12,6 +12,7 @@ import { ChevronLeft } from 'lucide-react-native';
 
 import { EXAM_TYPES, type ExamTypeId } from '@/features/examPrep/examTaxonomy';
 import { fg } from '@/theme/tokens';
+import { ExamAnalysisCard } from '@/ui/molecules/ExamAnalysisCard';
 import { ReviewPassesCard } from '@/ui/molecules/ReviewPassesCard';
 
 export default function ExamPassesScreen() {
@@ -66,6 +67,17 @@ export default function ExamPassesScreen() {
                 </Pressable>
               );
             })}
+          </View>
+
+          {/* 준비도 분석 — 병목 과목 칩 → 과목 개념(검색/도감) */}
+          <View className="mb-4">
+            <ExamAnalysisCard
+              examId={examId}
+              onWeakSubject={(subject) =>
+                router.push({ pathname: '/search', params: { q: subject } })
+              }
+              testID="exam-analysis-card"
+            />
           </View>
 
           <ReviewPassesCard examId={examId} testID="exam-passes-card" />

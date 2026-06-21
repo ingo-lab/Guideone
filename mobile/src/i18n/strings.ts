@@ -2405,6 +2405,19 @@ const STRINGS: Dict = {
   },
   'reviewpass.incA11y': { ko: '{subject} 회독 늘리기', en: 'Increase {subject} passes' },
   'reviewpass.decA11y': { ko: '{subject} 회독 줄이기', en: 'Decrease {subject} passes' },
+
+  // ---------------------------------------------------------------
+  // 준비도 분석 (ExamAnalysisCard) — Round 312
+  // 시간축(준비도/위험) + 과목축(전체회독/병목)을 묶어 *행동 우선순위* 제시.
+  // 저작권 0: 회독 횟수 + 스케줄 메타만. PHI 0. SaMD 비접촉(재배열 신호, 진단 X). F250: 명사형.
+  // ---------------------------------------------------------------
+  'examanalysis.eyebrow': { ko: '준비도 분석', en: 'Readiness analysis' },
+  'examanalysis.readiness': { ko: '준비도 {pct}%', en: 'Readiness {pct}%' },
+  'examanalysis.fullPasses': { ko: '전체 {n}회독', en: '{n} full passes' },
+  'examanalysis.atRisk': { ko: '시험 전 위험 {n}장', en: '{n} at risk before exam' },
+  'examanalysis.weakHeading': { ko: '먼저 볼 약점 과목', en: 'Weak subjects to review first' },
+  'examanalysis.weakEmpty': { ko: '회독이 고르게 진행 중', en: 'Passes are progressing evenly' },
+  'examanalysis.weakA11y': { ko: '{subject} 개념 도감 열기', en: 'Open {subject} concept atlas' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {
