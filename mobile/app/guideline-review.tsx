@@ -16,6 +16,7 @@ import { t } from '@/i18n/strings';
 import { useSettingsStore } from '@/stores/settings';
 import { fg } from '@/theme/tokens';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
+import { GuidelineAccessCard } from '@/ui/molecules/GuidelineAccessCard';
 
 export default function GuidelineReviewScreen() {
   const router = useRouter();
@@ -68,6 +69,11 @@ export default function GuidelineReviewScreen() {
                 </Text>
               </Pressable>
             ) : null}
+          </View>
+
+          {/* 가이드라인 회독 진도 — 자동 열람 신호 */}
+          <View className="mt-4">
+            <GuidelineAccessCard testID="guideline-access-card" />
           </View>
 
           {/* 메모 단 가이드라인 */}

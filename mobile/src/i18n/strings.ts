@@ -2485,6 +2485,21 @@ const STRINGS: Dict = {
     en: 'A bookmark memo becomes a review unit — so you never lose what you found.',
   },
   'glreview.entry': { ko: '가이드라인 복습', en: 'Guideline review' },
+
+  // ---------------------------------------------------------------
+  // 가이드라인 회독 진도 (GuidelineAccessCard) — Round 325
+  // 자동 신호: 북마크 열람 횟수(accessCount)+신선도 → 자주 봤는데 오래 안 본 = 복습 우선(stale).
+  // 저작권 0: 제목(메타)+열람 횟수/시각만. PHI 0. SaMD 비접촉. F250.
+  // ---------------------------------------------------------------
+  'glaccess.eyebrow': { ko: '가이드라인 회독', en: 'Guideline reviews' },
+  'glaccess.summary': { ko: '{n}개 · 총 {total}회 열람', en: '{n} guidelines · {total} views' },
+  'glaccess.stale': { ko: '복습 우선 {n}', en: '{n} to refresh' },
+  'glaccess.staleBadge': { ko: '오래됨', en: 'Stale' },
+  'glaccess.rowMeta': { ko: '{c}회 · {d}일 전', en: '{c}× · {d}d ago' },
+  'glaccess.empty': {
+    ko: '가이드라인을 북마크하고 열어보면 회독 진도가 잡혀요.',
+    en: 'Bookmark and open guidelines to track review progress.',
+  },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {
