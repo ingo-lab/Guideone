@@ -7,6 +7,26 @@
 
 ---
 
+## ★ 세션 2026-06-23 (R323–R325) — 가이드라인 학습 루프 (examPrep 패턴 포팅, GL01)
+
+> 사용자 방향: "examPrep 기능을 가이드라인에도(UI 참고)". examPrep 학습 루프(오답노트→복습·회독)를 가이드라인 도메인에 포팅. 신규 store 0(srCards·bookmarks 재사용). 저작권 0 유지. PR #148 누적.
+
+### Done (worktree, `claude/round-291-roster-paste` → PR #148)
+
+- **R323** **북마크 메모 → FSRS 복습 카드 브리지**(`2310597`) — `guidelineReviewBridge`(bookmarkToReviewPayload·bookmarksToReviewPayloads·selectGuidelineReviewCards, refId=`glreview:<bookmarkId>` 멱등). bookmarks store 의 기존 memo 필드(본인 작성)=오답노트 대응물.
+- **R324** **복습 UI**(`f93d05e`) — `useGuidelineReview` 훅 + `/guideline-review` 화면(메모 단 가이드라인 → '복습 카드로'/전부 + 등록 카드 목록, /wrong-notes UI 미러) + 북마크 헤더 '복습' pill 진입. i18n `glreview.*`.
+- **R325** **회독 진도**(`006b1bd`) — `aggregateGuidelineAccess`(순수): 북마크 열람 횟수(accessCount, recordAccess bump)+신선도 → '자주 봤는데 오래 안 본'=stale(복습 우선). `useGuidelineAccess` + `GuidelineAccessCard` → /guideline-review 섹션. i18n `glaccess.*`. *자동 신호(입력 0).*
+
+### 검증 기준선 (R325)
+- guidelineReview 4 suites / 16 tests green · tsc strict 0 · eslint 0 · 전체 회귀 **252 suites / 17,642 tests** green.
+- 신규 store 0(srCards·bookmarks·settings 재사용). 저작권 0: 제목(서지 메타)+본인 메모/열람 횟수만, 가이드라인 본문 0 byte.
+
+### Next — 포팅 잔여(선택) + 머지
+- (선택) 가이드라인 도감/분석 역방향(내가 약한 영역) — 단, stale 이 이미 그 신호를 일부 제공.
+- PR #148 머지 시점 = 사용자.
+
+---
+
 ## ★ 세션 2026-06-22 (R320–R321) — 품질 패스 (컨벤션 정합 cleanup)
 
 > 명시 백로그 소진 후 코드베이스 컨벤션 정합. 새 기능 0 · 동작·레이아웃 불변. PR #148 누적.

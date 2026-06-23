@@ -3052,6 +3052,40 @@
       ],
       "_persona_log": "docs/persona-verification.md#round-312--본과-시험-학습-os-exam-prep-os",
       "_round_verified": 312
+    },
+    {
+      "id": "GL01",
+      "category": "learning",
+      "phase": "S0",
+      "priority": "P1",
+      "description": "가이드라인 학습 루프 (Guideline Learning Loop) — 사용자 방향 'examPrep 기능을 가이드라인에도(UI 참고)'. 본과 시험 학습 OS(EX01)의 핵심 루프를 임상 가이드라인 도메인에 포팅. 신규 store 0 — srCards(FSRS)·bookmarks(memo·accessCount)·settings 재사용. ① 북마크 메모(본인 작성, ≤500자) → FSRS 복습 카드(guidelineReviewBridge, refId=glreview:<bookmarkId> 멱등) ② /guideline-review 화면(메모 단 가이드라인 → '복습 카드로'/전부 + 등록 카드 목록, /wrong-notes UI 미러) + 북마크 헤더 '복습' pill 진입 ③ 회독 진도(aggregateGuidelineAccess — 열람 횟수 accessCount+신선도 → '자주 봤는데 오래 안 본'=stale 복습 우선, 자동 신호). 파일: mobile/src/features/guidelineReview/{guidelineReviewBridge,guidelineAccessProgress}.ts + mobile/src/hooks/{useGuidelineReview,useGuidelineAccess}.ts + mobile/src/ui/molecules/GuidelineAccessCard.tsx + mobile/app/guideline-review.tsx + mobile/app/bookmarks.tsx(진입). Rounds R323–R325 (PR #148).",
+      "steps": [
+        "북마크 메모 → FSRS 복습 카드 브리지 — 가이드라인 북마크의 본인 메모를 srCards 복습 카드로 승격(멱등) (R323)",
+        "가이드라인 복습 화면 /guideline-review — 메모 단 가이드라인 목록 → '복습 카드로'/'전부' 전환 + 등록된 복습 카드 목록 (R324)",
+        "북마크 화면 헤더 '복습' pill 진입 (R324)",
+        "회독 진도 — 북마크 열람 횟수(자동 bump)+신선도 → '자주 봤는데 오래 안 본'(stale) 복습 우선순위, GuidelineAccessCard (R325)"
+      ],
+      "acceptance": [
+        "저작권 0 — front=가이드라인 제목(서지 메타)·back=사용자 본인 메모/열람 횟수만, 가이드라인 본문 0 byte. 북마크·복습 카드 device-local.",
+        "신규 store 0 — srCards(FSRS)·bookmarks(memo·accessCount·recordAccess)·settings 재사용. 브리지·집계는 순수 함수.",
+        "멱등 — refId=glreview:<bookmarkId>, 같은 북마크 두 번 등록해도 복습 카드 1장(addCard 멱등). 오답노트(wrong:)·일반 카드와 네임스페이스 분리.",
+        "회독 = 자동 신호(열람 시 accessCount bump) — 수동 입력 0. stale = accessCount>=2 && daysSinceAccess>=30(자주 봤는데 오래 안 봄), 순수·now 주입.",
+        "SaMD 비접촉 — 복습·열람 통계일 뿐 진단·처방 아님. F250 명사형. PHI 0(제목·메모·열람 메타만).",
+        "i18n ko/en(glreview.*·glaccess.*), 디자인 토큰 only(hex 0), a11y(summary 라벨·hitSlop·pill role).",
+        "guidelineReview 4 test suites / 16 tests green(브리지·집계·통합·카드) · tsc strict 0 · eslint 0 · 전체 회귀 252 suites / 17,642 tests green"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "실습생",
+        "인턴",
+        "레지던트 R2",
+        "레지던트 R3",
+        "교수님/펠로우"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-325--가이드라인-학습-루프-guideline-learning-loop",
+      "_round_verified": 325
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",
