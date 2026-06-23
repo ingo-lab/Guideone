@@ -2461,6 +2461,30 @@ const STRINGS: Dict = {
   'conceptatlas.explainA11y': { ko: '{subject} 개념 해설', en: '{subject} concept explainer' },
   'conceptatlas.textbookA11y': { ko: '{subject} 교과서', en: '{subject} textbook' },
   'conceptatlas.subSearchA11y': { ko: '{q} 검색', en: 'Search {q}' },
+
+  // ---------------------------------------------------------------
+  // 가이드라인 복습 (guideline-review) — Round 324
+  // examPrep 오답노트 패턴을 가이드라인에 포팅: 북마크 메모 → FSRS 복습 카드.
+  // 저작권 0: 제목(메타)+본인 메모만, 가이드라인 본문 0. PHI 0. SaMD 비접촉. F250.
+  // ---------------------------------------------------------------
+  'glreview.title': { ko: '가이드라인 복습', en: 'Guideline review' },
+  'glreview.eyebrow': { ko: '북마크 메모 → 복습 카드', en: 'Bookmark memo → review card' },
+  'glreview.candidatesHeading': { ko: '메모 단 가이드라인', en: 'Guidelines with memos' },
+  'glreview.empty': {
+    ko: '가이드라인에 메모를 남기면 여기서 복습 카드로 만들 수 있어요.',
+    en: 'Add a memo to a guideline bookmark to turn it into a review card.',
+  },
+  'glreview.push': { ko: '복습 카드로', en: 'To review' },
+  'glreview.pushAll': { ko: '메모 전부 복습 카드로', en: 'All memos to review' },
+  'glreview.pushA11y': { ko: '{title} 복습 카드로', en: 'Add {title} to review' },
+  'glreview.inReview': { ko: '복습 등록됨', en: 'In review' },
+  'glreview.reviewHeading': { ko: '등록된 복습 카드', en: 'Registered review cards' },
+  'glreview.reviewEmpty': { ko: '아직 복습 카드가 없어요.', en: 'No review cards yet.' },
+  'glreview.hint': {
+    ko: '북마크 메모가 곧 복습 단위 — 찾은 가이드라인을 잊지 않게.',
+    en: 'A bookmark memo becomes a review unit — so you never lose what you found.',
+  },
+  'glreview.entry': { ko: '가이드라인 복습', en: 'Guideline review' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {
