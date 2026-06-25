@@ -21,7 +21,11 @@
 - 신규 store 0. 저작권 0(메타 카운트만).
 
 ### Next — 포팅 잔여(선택)
-- 가이드라인 분석 역방향(약한 영역) · examPrep↔가이드라인 교차(과목→가이드라인 concept-atlas 존재). PR #148 머지 = 사용자.
+- examPrep↔가이드라인 교차(과목→가이드라인 concept-atlas 존재, 역방향 후보). PR #148 머지 = 사용자.
+
+### R330 (`471e75e`) — 가이드라인 약점 분석 (retention 축)
+- `guidelineWeakAreas`(순수): 가이드라인 복습 카드의 FSRS 예측 회상률 낮은 것 = '외웠다 잊음'. examPeakSchedule.retrievability 재사용. `useGuidelineWeakAreas` + /guideline-review '잘 안 외워지는 가이드라인' 섹션. i18n glweak.*.
+- 약점 두 축 완성: R325 회독(안 열어봄, stale access) vs R330 회상(외웠다 잊음, low retention). guidelineReview 4 suites/18 green · 전체 256 suites/17,724 green.
 
 ---
 
