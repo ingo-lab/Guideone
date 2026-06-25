@@ -2518,6 +2518,14 @@ const STRINGS: Dict = {
   'srcshort.calc': { ko: '계산기', en: 'Calculator' },
   'srcshort.score-case': { ko: '케이스', en: 'Case' },
   'srcshort.note': { ko: '노트', en: 'Note' },
+
+  // ---------------------------------------------------------------
+  // 가이드라인 약점 분석 (guideline-review) — Round 330
+  // 복습했지만 예측 회상률 낮은 가이드라인 = 외웠다 잊음(R325 회독=안 열어봄과 별개 축).
+  // 저작권 0(제목 메타+FSRS 상태). PHI 0. SaMD 비접촉(학습 신호). F250.
+  // ---------------------------------------------------------------
+  'glweak.heading': { ko: '잘 안 외워지는 가이드라인', en: "Guidelines you're forgetting" },
+  'glweak.recall': { ko: '회상률 {pct}%', en: '{pct}% recall' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {

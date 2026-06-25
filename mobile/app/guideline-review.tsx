@@ -12,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ChevronLeft } from 'lucide-react-native';
 
 import { useGuidelineReview } from '@/hooks/useGuidelineReview';
+import { useGuidelineWeakAreas } from '@/hooks/useGuidelineWeakAreas';
 import { t } from '@/i18n/strings';
 import { useSettingsStore } from '@/stores/settings';
 import { fg } from '@/theme/tokens';
@@ -23,6 +24,7 @@ export default function GuidelineReviewScreen() {
   const lang = useSettingsStore((s) => s.lang);
   const { memoBookmarks, reviewCards, pushToReview, pushAllToReview } =
     useGuidelineReview();
+  const weakAreas = useGuidelineWeakAreas();
 
   const pendingCount = memoBookmarks.filter((m) => !m.inReview).length;
 
@@ -75,6 +77,39 @@ export default function GuidelineReviewScreen() {
           <View className="mt-4">
             <GuidelineAccessCard testID="guideline-access-card" />
           </View>
+
+          {/* 약점 분석 — 복습했지만 회상률 낮은(외웠다 잊음) */}
+          {weakAreas.length > 0 ? (
+            <View
+              className="mt-4 rounded-2xl border border-warning-200 bg-warning-50 px-5 py-4 dark:border-bg-d-tertiary dark:bg-bg-d-secondary"
+              testID="guideline-weak-areas"
+            >
+              <Text className="text-xs font-bold uppercase tracking-wide text-warning-700 dark:text-warning-400">
+                {t(lang, 'glweak.heading')}
+              </Text>
+              <View className="mt-2">
+                {weakAreas.map((w) => (
+                  <View
+                    key={w.id}
+                    className="flex-row items-center justify-between py-1.5"
+                  >
+                    <Text
+                      numberOfLines={1}
+                      className="flex-1 text-sm font-semibold text-fg-primary dark:text-fg-d-primary"
+                    >
+                      {w.title}
+                    </Text>
+                    <Text className="ml-2 text-2xs font-bold tabular-nums text-warning-700 dark:text-warning-400">
+                      {t(lang, 'glweak.recall').replace(
+                        '{pct}',
+                        String(Math.round(w.recall * 100)),
+                      )}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+            </View>
+          ) : null}
 
           {/* 메모 단 가이드라인 */}
           <Text className="mb-2 mt-6 text-xs font-bold uppercase tracking-wide text-fg-tertiary dark:text-fg-d-tertiary">
