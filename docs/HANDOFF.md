@@ -7,6 +7,24 @@
 
 ---
 
+## ★ 세션 2026-06-23 (R327–R328) — 통합 복습 (학습 루프들을 한 흐름으로)
+
+> examPrep(EX01)·가이드라인(GL01) 학습 루프가 모두 srCards 라, 한 복습 큐에서 출처를 보이게. 신규 feature 아님 — EX01·GL01 연결 강화. PR #148 누적.
+
+### Done (worktree, `claude/round-291-roster-paste` → PR #148)
+
+- **R327** **통합 복습 출처 배지**(`4aeab76`) — 점검: sr.tsx(FSRS 복습)는 `dueToday` 로 모든 srCards 를 이미 한 큐에 모음(통합 작동). 갭: 시험 오답(wrong:)·가이드라인 복습(glreview:)이 다 cardType='note' 라 라벨이 '노트'로 뭉침 → `cardSourceKey`/`cardSourceLabelKo`(순수, refId 프리픽스)로 출처 분리. DRY: isWrongNoteCard·isGuidelineReviewCard 재사용. (참고: `/review-queue` 는 별개 — logbook 기반 임상도구 추천.)
+- **R328** **통합 복습 글랜스**(`9306663`) — `reviewSourceBreakdown`(순수): due 카드를 출처별 집계. `useReviewBreakdown` + `ReviewBreakdownGlance`(오늘 복습 N장 + 출처 칩 '시험 오답 5·가이드라인 복습 3·임상점수 1' + '복습 시작'→/learn/sr) → 학습 홈 배선. i18n `reviewbreakdown.*`·`srcshort.*`.
+
+### 검증 기준선 (R328)
+- sr 3 suites / 13 tests green(cardSource·reviewBreakdown·glance) · tsc strict 0 · eslint 0 · 전체 회귀 **255 suites / 17,710 tests** green.
+- 신규 store 0. 저작권 0(메타 카운트만).
+
+### Next — 포팅 잔여(선택)
+- 가이드라인 분석 역방향(약한 영역) · examPrep↔가이드라인 교차(과목→가이드라인 concept-atlas 존재). PR #148 머지 = 사용자.
+
+---
+
 ## ★ 세션 2026-06-23 (R323–R325) — 가이드라인 학습 루프 (examPrep 패턴 포팅, GL01)
 
 > 사용자 방향: "examPrep 기능을 가이드라인에도(UI 참고)". examPrep 학습 루프(오답노트→복습·회독)를 가이드라인 도메인에 포팅. 신규 store 0(srCards·bookmarks 재사용). 저작권 0 유지. PR #148 누적.
