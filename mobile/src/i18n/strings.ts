@@ -2500,6 +2500,24 @@ const STRINGS: Dict = {
     ko: '가이드라인을 북마크하고 열어보면 회독 진도가 잡혀요.',
     en: 'Bookmark and open guidelines to track review progress.',
   },
+
+  // ---------------------------------------------------------------
+  // 통합 복습 글랜스 (ReviewBreakdownGlance) — Round 328
+  // 오늘 due 카드를 출처별로 분해 — 시험 정조준·오답·가이드라인·임상점수가 한 큐에.
+  // 저작권 0(메타 카운트). PHI 0. SaMD 비접촉. F250.
+  // ---------------------------------------------------------------
+  'reviewbreakdown.eyebrow': { ko: '오늘 복습', en: "Today's review" },
+  'reviewbreakdown.total': { ko: '복습 {n}장', en: '{n} cards' },
+  'reviewbreakdown.empty': { ko: '오늘 복습할 카드가 없어요', en: 'No cards due today' },
+  'reviewbreakdown.cta': { ko: '복습 시작', en: 'Start review' },
+  // 출처 짧은 라벨(글랜스 칩)
+  'srcshort.examWrong': { ko: '시험 오답', en: 'Exam wrong' },
+  'srcshort.guidelineReview': { ko: '가이드라인 복습', en: 'Guideline review' },
+  'srcshort.guideline': { ko: '진료지침', en: 'Guideline' },
+  'srcshort.score': { ko: '임상점수', en: 'Score' },
+  'srcshort.calc': { ko: '계산기', en: 'Calculator' },
+  'srcshort.score-case': { ko: '케이스', en: 'Case' },
+  'srcshort.note': { ko: '노트', en: 'Note' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {
