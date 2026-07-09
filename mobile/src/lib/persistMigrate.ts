@@ -14,8 +14,6 @@
  *   다음 앱 버전이 다시 시도할 수 있게 한다(실패해도 유실 X).
  */
 
-import { useSecurityLogStore } from '@/stores/securityLog';
-
 /** 한 버전 → 다음 버전으로 상태를 변형하는 순수 함수. 입력 불명확 시 그대로 반환. */
 export type MigrationStep = (state: unknown) => unknown;
 
@@ -90,27 +88,26 @@ function summarize(error: unknown): string {
   return String(error).slice(0, 100);
 }
 
+// 주의: 이 경로는 hydration(웹 SSR/프리렌더 포함) 중에 실행된다.
+// 여기서 persist 스토어(securityLog)에 쓰면 AsyncStorage.setItem 이 Node 컨텍스트에서
+// unhandled rejection 을 던져 웹 정적 export 를 크래시시킨다(2026-07 발견).
+// → 하드닝 로깅은 절대 다른 persist 스토어를 건드리지 않는다. __DEV__ 콘솔만.
+function devWarn(message: string): void {
+  if (typeof __DEV__ !== 'undefined' && __DEV__) {
+    // eslint-disable-next-line no-console
+    console.warn(`[persistMigrate] ${message}`);
+  }
+}
+
 function logMigrationIssue(
   label: string,
   from: number,
   to: number,
   error: unknown,
 ): void {
-  try {
-    useSecurityLogStore
-      .getState()
-      .addEntry('app_error', `migrate ${label} v${from}->v${to}: ${summarize(error)}`);
-  } catch {
-    // 로깅 실패는 무시(마이그레이션 경로가 로깅 때문에 막히면 안 됨).
-  }
+  devWarn(`migrate ${label} v${from}->v${to}: ${summarize(error)}`);
 }
 
 function logRehydrateIssue(label: string, error: unknown): void {
-  try {
-    useSecurityLogStore
-      .getState()
-      .addEntry('app_error', `rehydrate ${label}: ${summarize(error)}`);
-  } catch {
-    // 무시.
-  }
+  devWarn(`rehydrate ${label}: ${summarize(error)}`);
 }
