@@ -207,6 +207,7 @@ cd mobile && npx expo start
 
 | 주제 | 링크 |
 |---|---|
+| **🔴 견고성·방향성 마스터 플랜** (감사 기반 Sonnet 5 실행 스펙) | [`docs/MASTER_HARDENING_PLAN.md`](./docs/MASTER_HARDENING_PLAN.md) |
 | **개발 → 배포 워크플로우** (Claude Code ↔ GitHub ↔ Cloudflare) | [`docs/WORKFLOW.md`](./docs/WORKFLOW.md) |
 | **Phase 1 진입 절차** (백엔드 연결) | [`docs/PHASE_1_LAUNCH.md`](./docs/PHASE_1_LAUNCH.md) |
 | 배포 아키텍처 (모바일/웹 분리) | [`docs/ARCHITECTURE_DEPLOYMENT.md`](./docs/ARCHITECTURE_DEPLOYMENT.md) |
