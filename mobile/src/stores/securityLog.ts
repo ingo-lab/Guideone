@@ -29,7 +29,9 @@ export type SecurityEventKind =
   | 'settings_changed'
   | 'recovery_created'
   | 'recovery_used'
-  | 'export_initiated';
+  | 'export_initiated'
+  // MASTER_HARDENING_PLAN E2a — AppErrorBoundary 가 잡은 렌더 오류(PHI 0, name/message 요약만)
+  | 'app_error';
 
 export interface SecurityLogEntry {
   id: string;
