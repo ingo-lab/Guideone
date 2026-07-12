@@ -13,6 +13,7 @@
 import { Stack, useRouter } from 'expo-router';
 import {
   AlertTriangle,
+  Brain,
   ChevronLeft,
   ChevronRight,
   KeyRound,
@@ -33,6 +34,10 @@ export default function AiFeaturesScreen() {
 
   const aiSummaryEnabled = useSettingsStore((s) => s.aiSummaryEnabled);
   const setAiSummaryEnabled = useSettingsStore((s) => s.setAiSummaryEnabled);
+
+  // RG01 — "추론 먼저" 학습 모드 (never-skilling 방어의 카운터파트).
+  const reasoningLearningMode = useSettingsStore((s) => s.reasoningLearningMode);
+  const setReasoningLearningMode = useSettingsStore((s) => s.setReasoningLearningMode);
 
   const cacheCount = useAiSummaryStore((s) => Object.keys(s.byGuidelineId).length);
   const clearAll = useAiSummaryStore((s) => s.clearAll);
@@ -130,6 +135,36 @@ export default function AiFeaturesScreen() {
                 />
               </View>
             </View>
+          </View>
+
+          {/* RG01 — 추론 먼저 학습 모드 */}
+          <View className="px-5 mt-6">
+            <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase mb-2.5 px-1">
+              학습 모드
+            </Text>
+            <View className="bg-white border border-bg-tertiary rounded-2xl overflow-hidden">
+              <View className="px-4 py-3.5 flex-row items-center">
+                <View className="w-9 h-9 rounded-full bg-accent-50 items-center justify-center mr-3">
+                  <Brain size={16} color="#0B7285" strokeWidth={2} />
+                </View>
+                <View className="flex-1">
+                  <Text className="text-fg-primary text-base font-semibold">추론 먼저</Text>
+                  <Text className="text-fg-tertiary text-2xs mt-0.5">
+                    오프·학습 중엔 도구 결과 전에 예측을 먼저. 당직·근무 중엔 자동 해제.
+                  </Text>
+                </View>
+                <Switch
+                  value={reasoningLearningMode}
+                  onValueChange={setReasoningLearningMode}
+                  trackColor={{ false: '#E5E8EB', true: '#3DBEAA' }}
+                  thumbColor="#FFFFFF"
+                />
+              </View>
+            </View>
+            <Text className="text-fg-tertiary text-2xs mt-2 px-1 leading-4">
+              AI가 임상 추론 역량을 대체하지 않도록(never-skilling 방어, Nat Med
+              2026) 도구 사용을 인출 연습으로 바꿉니다.
+            </Text>
           </View>
 
           {/* API key */}
