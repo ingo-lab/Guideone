@@ -44,6 +44,7 @@ import { useSettingsStore } from '@/stores/settings';
 import { useSrCardsStore } from '@/stores/srCards';
 import { useToast } from '@/ui/atoms/Toast';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
+import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 
 /** 한 화면에 노출할 복습 후보 상한. */
 const MAX_CANDIDATES = 30;
@@ -357,6 +358,7 @@ export default function ReviewQueueScreen() {
               </View>
             </>
           )}
+          <DisclaimerFooter lang={lang} />
         </ScrollView>
       </SafeAreaView>
     </View>

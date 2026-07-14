@@ -51,6 +51,7 @@ import { useCallLogStore } from '@/stores/callLog';
 import type { Lang } from '@/stores/settings';
 import { useSettingsStore } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
+import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 
 const TREND_DAYS = 7;
 const TOP_HOURS = 5;
@@ -417,6 +418,7 @@ export default function CallLogScreen() {
               </View>
             </>
           )}
+          <DisclaimerFooter lang={lang} />
         </ScrollView>
 
         {/* FAB — 빠른 기록 펼침/접기 (≤1 tap 도달) */}
