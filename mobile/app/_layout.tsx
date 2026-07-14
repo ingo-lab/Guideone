@@ -23,6 +23,7 @@ import { CommandPalette } from '@/ui/molecules/CommandPalette';
 import { NetworkBanner } from '@/ui/molecules/NetworkBanner';
 import { ShortcutToast } from '@/ui/molecules/ShortcutToast';
 import { ShortcutsModal } from '@/ui/molecules/ShortcutsModal';
+import { AppErrorBoundary } from '@/ui/organisms/AppErrorBoundary';
 import { TutorialOverlay } from '@/ui/organisms/TutorialOverlay';
 import { ToastProvider } from '@/ui/atoms/Toast';
 
@@ -212,6 +213,9 @@ export default function RootLayout() {
   }
 
   return (
+    // MASTER_HARDENING_PLAN E2a — 최상위 오류 경계. provider 밖에 두어
+    // ThemeProvider/QueryClient 초기화 실패까지 잡는다(fallback 은 plain RN).
+    <AppErrorBoundary label="root">
     <QueryClientProvider client={queryClient}>
       <ThemeProvider value={isDark ? DarkTheme : DefaultTheme}>
         {/*
@@ -515,5 +519,6 @@ export default function RootLayout() {
         </ToastProvider>
       </ThemeProvider>
     </QueryClientProvider>
+    </AppErrorBoundary>
   );
 }

@@ -21,6 +21,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import type { LogbookEntry } from '@/features/logbook/aggregate';
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 import { looksLikePhi } from '@/stores/caseNotes';
 
 /** 로그북 상한. 초과 시 가장 오래된(앞쪽) 항목 폐기. */
@@ -71,6 +72,12 @@ export const useLogbookStore = create<LogbookState>()(
     {
       name: 'go.logbook.v1',
       storage: createJSONStorage(() => AsyncStorage),
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      // 기존 무버전 데이터(version 0)는 passthrough 로 보존(유실 0). 이후 스키마
+      // 변경 시 migrations 맵에 스텝을 추가하면 순차 적용된다.
+      version: 1,
+      migrate: createMigrator<LogbookState>(1, {}, 'go.logbook.v1'),
+      onRehydrateStorage: createSafeRehydrate<LogbookState>('go.logbook.v1'),
       // 메서드는 직렬화에서 자동 제외되고 rehydrate 시 초기 정의로 병합됨.
       partialize: (s) => ({ entries: s.entries }) as LogbookState,
     },

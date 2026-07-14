@@ -3011,6 +3011,32 @@
       ],
       "_persona_log": "docs/persona-verification.md#round-277--ss01-shift-spine-wedge",
       "_round_verified": 277
+    },
+    {
+      "id": "RG01",
+      "category": "education",
+      "phase": "S0",
+      "priority": "P2",
+      "description": "ReasoningGate — '정답을 미루는 도구'. 두 Nature 2026 논문(never-skilling · autonomous MIRA agents) 대응 방향성: 자율 에이전트 시대에 GuideOne 의 방어적 정체성 = 인간 임상 추론 역량 빌더. 도구 결과를 열기 전 트레이니가 예측을 먼저 커밋 → 도구 열람을 인출 연습으로 전환. mobile/src/features/reasoning/reasoningGate.ts(순수) + mobile/src/ui/molecules/ReasoningGate.tsx + CalcCompactRunner 결과 스트립 래핑 + settings.reasoningLearningMode opt-in(v10→v11) + profile/ai-features 토글. 안전: 당직·근무 중 자동 우회(응급 조회 보호), 학습 모드 기본 off(마찰 0). SaMD 비접촉(교육), PHI 0. spec: docs/superpowers/specs/2026-07-09-reasoning-gate-rg01.md",
+      "steps": [
+        "reasoningGate 순수 로직(decideGate: oncall·working 우회 / off·학생 활성, isCommitValid, calibrationOutcome)",
+        "ReasoningGate 몰큘 — 게이트 활성 시 예측 커밋 → 결과 공개, 비활성 시 pass-through",
+        "settings.reasoningLearningMode opt-in(default false, v10→v11 migrate)",
+        "profile/ai-features '추론 먼저' 토글(never-skilling 카운터파트)",
+        "CalcCompactRunner 결과 스트립 래핑 — 학습 모드 + 오프면 예측 먼저"
+      ],
+      "acceptance": [
+        "decideGate: 당직/근무 중 또는 학습 모드 off → active:false (pass-through, 회귀 0)",
+        "오프·학생/연구자 + 학습 모드 on → active:true, 커밋 전 결과 숨김",
+        "예측 커밋 후 결과 공개 + onCommit 호출",
+        "tsc strict 0, 테스트 13(pure 9 + molecule 4)"
+      ],
+      "passing": false,
+      "_persona_verified": false,
+      "_persona_count": 0,
+      "_persona_categories": [],
+      "_persona_log": "pending — 다음 통합 라운드 Rule B 5페르소나 검증(전공의·인턴 prime, 학생 상시 활성) + i18n",
+      "_round_verified": 296
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",

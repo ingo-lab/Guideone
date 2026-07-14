@@ -14,8 +14,10 @@ import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 
 import { getCalc } from '@/features/calc/registry';
 import type { CalcInputs, CalcResult, Severity } from '@/features/calc/types';
+import { useShiftState } from '@/hooks/useShiftState';
 import { t } from '@/i18n/strings';
 import { useSettingsStore } from '@/stores/settings';
+import { ReasoningGate } from '@/ui/molecules/ReasoningGate';
 
 export interface CalcInsertPayload {
   code: string;
@@ -49,6 +51,9 @@ const SEVERITY_TEXT: Record<Severity, string> = {
 
 export function CalcCompactRunner({ calcCode, onResult, onCancel }: Props) {
   const lang = useSettingsStore((s) => s.lang);
+  // RG01 — "추론 먼저" 게이트: 학습 모드 opt-in + 근무 상태(당직/근무 중 자동 우회).
+  const reasoningLearningMode = useSettingsStore((s) => s.reasoningLearningMode);
+  const shiftState = useShiftState().glance.state;
   const def = getCalc(calcCode);
 
   const initialInputs = useMemo<CalcInputs>(() => {
@@ -195,8 +200,15 @@ export function CalcCompactRunner({ calcCode, onResult, onCancel }: Props) {
           })}
         </View>
 
-        {/* Live result strip */}
-        <View className="mx-4 mt-3 mb-1 bg-bg-secondary rounded-2xl px-4 py-3">
+        {/* Live result strip — RG01: 학습 모드 + 오프/학습 문맥이면 예측 먼저 커밋 후 공개.
+            당직/근무 중 또는 학습 모드 off → 즉시 공개(pass-through, 회귀 0). */}
+        <View className="mx-4 mt-3 mb-1">
+        <ReasoningGate
+          glanceState={shiftState}
+          learningMode={reasoningLearningMode}
+          prompt="결과 전에, 예상 점수·위험도를 먼저 떠올려 보세요"
+        >
+        <View className="bg-bg-secondary rounded-2xl px-4 py-3">
           {result ? (
             <>
               {result.tierLabelKo ? (
@@ -224,6 +236,8 @@ export function CalcCompactRunner({ calcCode, onResult, onCancel }: Props) {
           ) : (
             <Text className="text-fg-tertiary text-sm">{t(lang, 'calccompact.emptyHint')}</Text>
           )}
+        </View>
+        </ReasoningGate>
         </View>
       </ScrollView>
 

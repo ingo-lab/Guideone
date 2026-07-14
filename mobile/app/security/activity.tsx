@@ -33,6 +33,7 @@ function eventLabel(kind: SecurityEventKind): string {
     recovery_created: '복구 코드 생성',
     recovery_used: '복구 코드 사용',
     export_initiated: '데이터 내보내기',
+    app_error: '앱 오류',
   };
   return map[kind] ?? kind;
 }

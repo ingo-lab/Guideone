@@ -114,8 +114,22 @@
 | **T5** | Research + design + build (full Rule A) | research + architecture + build 병렬 + (선택) marketing + test | 4-5 트랙 동시 | "새 feature 설계", "부터 끝까지", "탐색" |
 | **T6** | Cleanup / debt | code-simplifier + code-reviewer + test-engineer | 3 트랙 동시 (low-risk) | "리팩터", "정리", "cleanup", "refactor" |
 | **T7** | Persona verification (HR 단독) | general-purpose (페르소나 5명 daily-life impact) | 단일 트랙 | "페르소나 검증", "사용자 검증" — 또는 T1/T5 의 사전 단계로 자동 |
+| **T8** | 전정 (Pruning / 음의 라운드) | A: 오펀 라우트·dead config 감사(refactor-cleaner) · B: store 통합 1클러스터(database-engineer, migrate 병합 필수) · C: code-reviewer | A‖C 병렬, B 순차 | **신기능 4개마다 자동 1회** · "축소", "통합", "정리", "너무 비대함" |
 
 > 트리거가 애매할 때는 사용자에게 1줄 확인. 그래도 모르면 T1 default.
+> **전정(T8) 강제 규칙**: Rule D는 단조 증가 편향이 있다(feature maximalism). 신기능 4개 ship마다 T8을 자동 1회 끼워 로드맵을 자정한다. 산출 = dead-route 리포트 + store 통합 후보 + 삭제 PR. `scripts/audit-orphan-routes.sh` 실행이 출발점. 상세 = [`docs/MASTER_HARDENING_PLAN.md`](./docs/MASTER_HARDENING_PLAN.md) Epic E5.
+
+#### 매 라운드 정량 게이트 (commit 전 필수)
+
+Operations Lead는 commit 직전 다음을 순서대로 통과시킨다. 하나라도 빨간불이면 커밋 금지.
+
+1. **tsc strict 0** — `npx tsc --noEmit`
+2. **touched-suite jest** — 건드린 영역 테스트만 재실행(full suite는 CI)
+3. **PHI/F250/SaMD grep** — 액션 동사·환자 텍스트·본문 저장 스윕
+4. **dead-link** — 가이드라인 변경 시 official_url HEAD 체크
+5. **골든 계산기 회귀** (도입 후) — MedCalc-Bench 방식 `calc-golden.test.ts`로 의료 정확성 리그레션 차단. 현 ~3,600 테스트는 대부분 UI/유닛이라 수식 정확성은 무방비 → 이 게이트가 공백을 메운다. 상세 = MASTER_HARDENING_PLAN Epic E6b·부록 A.
+
+> **Round 번호 SoT**: `git log --oneline | grep -oE 'round-[0-9]+' | head -1` + 1. 브랜치가 분기되면 브랜치별로 단조 증가(HANDOFF의 R-번호와 git log가 어긋나면 git log가 SoT).
 
 #### Doctor Persona (HR) 팀 — 구체적 사용법
 
