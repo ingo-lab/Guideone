@@ -2,6 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+
 /**
  * 환자 케이스 메모/필기 — Round 25.
  *
@@ -128,6 +130,11 @@ export const useCaseNotesStore = create<CaseNotesState>()(
     {
       name: 'guideone-case-notes',
       storage: createJSONStorage(() => AsyncStorage),
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      // 기존 무버전 데이터(version 0)는 passthrough 로 보존(유실 0).
+      version: 1,
+      migrate: createMigrator<CaseNotesState>(1, {}, 'guideone-case-notes'),
+      onRehydrateStorage: createSafeRehydrate<CaseNotesState>('guideone-case-notes'),
     },
   ),
 );

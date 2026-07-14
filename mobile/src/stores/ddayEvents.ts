@@ -26,6 +26,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { isValidYmd } from '@/features/dday/ddayCalc';
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 import { looksLikePhi } from '@/stores/caseNotes';
 
 /** 일정 상한. 초과 시 add() 는 no-op(false). */
@@ -136,6 +137,11 @@ export const useDdayEventsStore = create<DdayEventsState>()(
       storage: createJSONStorage(() => AsyncStorage),
       // 메서드는 직렬화에서 자동 제외되고 rehydrate 시 초기 정의로 병합됨.
       partialize: (s) => ({ events: s.events }) as DdayEventsState,
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      // 기존 무버전 데이터(version 0)는 passthrough 로 보존(유실 0).
+      version: 1,
+      migrate: createMigrator<DdayEventsState>(1, {}, 'go.dday.v1'),
+      onRehydrateStorage: createSafeRehydrate<DdayEventsState>('go.dday.v1'),
     },
   ),
 );

@@ -95,3 +95,66 @@ describe('createSafeRehydrate', () => {
     expect(() => handler(undefined, new Error('corrupt'))).not.toThrow();
   });
 });
+
+// ---------------------------------------------------------------------------
+// R301 (E2b-1) — 사용자 콘텐츠 store 5개: 레거시(무버전) 페이로드 rehydrate 시
+// 모든 항목이 보존되는지(유실 0) 각 store 의 실제 persist 형태로 회귀 검증.
+// ---------------------------------------------------------------------------
+describe('E2b-1 — 사용자 콘텐츠 store 5개 유실 0 회귀', () => {
+  it('caseNotes (guideone-case-notes): 무버전 byId 맵 보존', () => {
+    const migrate = createMigrator(1, {}, 'guideone-case-notes');
+    const legacy = {
+      byId: {
+        n1: { id: 'n1', title: '케이스1', body: '내용', links: [] },
+        n2: { id: 'n2', title: '케이스2', body: '내용2', links: [] },
+      },
+    };
+    const result = migrate(legacy, 0) as typeof legacy;
+    expect(result).toEqual(legacy);
+    expect(Object.keys(result.byId)).toHaveLength(2);
+  });
+
+  it('customChecklists (go.custom-checklists.v1): 무버전 checklists 배열 보존', () => {
+    const migrate = createMigrator(1, {}, 'go.custom-checklists.v1');
+    const legacy = {
+      checklists: [
+        { id: 'c1', titleKo: '인수인계', steps: [{ id: 's1', labelKo: '활력징후' }] },
+      ],
+    };
+    const result = migrate(legacy, 0) as typeof legacy;
+    expect(result).toEqual(legacy);
+    expect(result.checklists).toHaveLength(1);
+  });
+
+  it('myTubes (go.my-tubes.v1): 무버전 tubes/recentSequences 보존', () => {
+    const migrate = createMigrator(1, {}, 'go.my-tubes.v1');
+    const legacy = {
+      tubes: [{ id: 't1', name: '아침 회진', steps: [], traversals: ['2026-07-01T00:00:00.000Z'], createdAt: '2026-07-01T00:00:00.000Z' }],
+      recentSequences: [[{ code: 'x' }]],
+    };
+    const result = migrate(legacy, 0) as typeof legacy;
+    expect(result).toEqual(legacy);
+    expect(result.tubes).toHaveLength(1);
+  });
+
+  it('ddayEvents (go.dday.v1): 무버전 events 배열 보존', () => {
+    const migrate = createMigrator(1, {}, 'go.dday.v1');
+    const legacy = {
+      events: [{ id: 'd1', label: '전문의 시험', dateYmd: '2027-01-15', category: '시험' }],
+    };
+    const result = migrate(legacy, 0) as typeof legacy;
+    expect(result).toEqual(legacy);
+    expect(result.events).toHaveLength(1);
+  });
+
+  it('rotationProgress (rotation-progress-v1): 무버전 completedDepartments 보존', () => {
+    const migrate = createMigrator(1, {}, 'rotation-progress-v1');
+    const legacy = {
+      completedDepartments: ['im', 'sx'],
+      lastViewedDepartment: 'im',
+    };
+    const result = migrate(legacy, 0) as typeof legacy;
+    expect(result).toEqual(legacy);
+    expect(result.completedDepartments).toHaveLength(2);
+  });
+});
