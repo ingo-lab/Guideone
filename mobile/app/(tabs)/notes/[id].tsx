@@ -31,6 +31,7 @@ import {
 } from '@/stores/followup';
 import type { CalcInsertPayload } from '@/ui/molecules/CalcCompactRunner';
 import { CalcPickerSheet } from '@/ui/molecules/CalcPickerSheet';
+import { RestorabilityBadge } from '@/ui/molecules/RestorabilityBadge';
 import { SymptomSearchSheet, type AttachPayload } from '@/ui/molecules/SymptomSearchSheet';
 
 const SPECIALTY_OPTS = [
@@ -110,6 +111,10 @@ export default function NoteDetailScreen() {
       caseAlias: caseAlias.trim() || undefined,
       specialty: specialty.trim() || undefined,
       links: note?.links ?? [],
+      // R305 버그 수정 — 이전엔 caseType 이 upsert payload 에서 누락돼
+      // (store 의 upsert 가 병합이 아니라 교체이므로) 템플릿 생성 노트(R304)를
+      // 열어 저장하면 caseType 이 사라졌다. 기존 값을 보존.
+      caseType: note?.caseType,
     });
     setDirty(false);
   }
@@ -472,6 +477,7 @@ Plan: ...
               textAlignVertical="top"
               className="bg-white border border-bg-tertiary rounded-2xl px-4 py-3 text-fg-primary text-sm leading-6 min-h-[260px]"
             />
+            <RestorabilityBadge body={body} caseType={note.caseType} />
           </View>
 
           {/* Follow-up section */}
