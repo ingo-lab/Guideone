@@ -13,6 +13,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { findNoteById, type NoteComment } from '@/data/communityNotes';
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 
 // ─── PHI heuristic ───────────────────────────────────────────────────────────
 // Reuses same patterns as caseNotes.ts looksLikePhi plus phone/email.
@@ -122,6 +123,10 @@ export const useNoteCommentsStore = create<NoteCommentsState>()(
     {
       name: 'guideone-note-comments',
       storage: createJSONStorage(() => AsyncStorage),
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      version: 1,
+      migrate: createMigrator<NoteCommentsState>(1, {}, 'guideone-note-comments'),
+      onRehydrateStorage: createSafeRehydrate<NoteCommentsState>('guideone-note-comments'),
     },
   ),
 );

@@ -2,6 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+
 /**
  * 가이드라인 개정 알림 store.
  *
@@ -96,6 +98,10 @@ export const useNotificationsStore = create<NotificationsState>()(
     {
       name: 'guideone-notifications',
       storage: createJSONStorage(() => AsyncStorage),
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      version: 1,
+      migrate: createMigrator<NotificationsState>(1, {}, 'guideone-notifications'),
+      onRehydrateStorage: createSafeRehydrate<NotificationsState>('guideone-notifications'),
     },
   ),
 );

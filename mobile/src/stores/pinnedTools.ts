@@ -15,6 +15,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+
 /** 고정 가능한 도구 상한. 초과 시 가장 오래된 항목 폐기. */
 export const MAX_PINNED_TOOLS = 12;
 
@@ -59,6 +61,10 @@ export const usePinnedToolsStore = create<PinnedToolsState>()(
       storage: createJSONStorage(() => AsyncStorage),
       // 메서드는 직렬화에서 자동 제외되고 rehydrate 시 초기 정의로 병합됨.
       partialize: (s) => ({ pinned: s.pinned }) as PinnedToolsState,
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      version: 1,
+      migrate: createMigrator<PinnedToolsState>(1, {}, 'go.pinned-tools.v1'),
+      onRehydrateStorage: createSafeRehydrate<PinnedToolsState>('go.pinned-tools.v1'),
     },
   ),
 );

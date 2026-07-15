@@ -17,6 +17,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { type OsceStation } from '@/data/osceStations';
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -146,6 +147,10 @@ export const useOsceProgressStore = create<OsceProgressState>()(
       partialize: (state): PersistedShape => ({
         favoriteStations: state.favoriteStations,
       }),
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      version: 1,
+      migrate: createMigrator<OsceProgressState>(1, {}, 'go.osce.v1'),
+      onRehydrateStorage: createSafeRehydrate<OsceProgressState>('go.osce.v1'),
     },
   ),
 );

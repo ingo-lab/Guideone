@@ -16,6 +16,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 import { secureStorage } from '@/lib/secureStorage';
 import type { ContentType } from '@/ui/molecules/TypeFilterBar';
 
@@ -39,6 +40,10 @@ export const useGuidelinesFilterStore = create<GuidelinesFilterState>()(
     {
       name: 'guidelines-filter-v1',
       storage: createJSONStorage(() => secureStorage),
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      version: 1,
+      migrate: createMigrator<GuidelinesFilterState>(1, {}, 'guidelines-filter-v1'),
+      onRehydrateStorage: createSafeRehydrate<GuidelinesFilterState>('guidelines-filter-v1'),
     },
   ),
 );

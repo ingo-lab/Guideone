@@ -25,6 +25,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+
 /** 최근 본 목록 상한. 초과 시 가장 오래된 항목 폐기. */
 export const MAX_RECENT_ABBREV = 15;
 
@@ -81,6 +83,10 @@ export const useAbbrevPrefsStore = create<AbbrevPrefsState>()(
       storage: createJSONStorage(() => AsyncStorage),
       // 메서드는 직렬화에서 자동 제외되고 rehydrate 시 초기 정의로 병합됨.
       partialize: (s) => ({ favorites: s.favorites, recent: s.recent }) as AbbrevPrefsState,
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      version: 1,
+      migrate: createMigrator<AbbrevPrefsState>(1, {}, 'go.abbrev-prefs.v1'),
+      onRehydrateStorage: createSafeRehydrate<AbbrevPrefsState>('go.abbrev-prefs.v1'),
     },
   ),
 );

@@ -17,6 +17,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+
 // ---------------------------------------------------------------------------
 // Pace color thresholds
 // ---------------------------------------------------------------------------
@@ -193,6 +195,10 @@ export const useRoundsTimerStore = create<RoundsTimerStore>()(
         pausedAt: state.pausedAt,
         targetMinPerPatient: state.targetMinPerPatient,
       }),
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      version: 1,
+      migrate: createMigrator<RoundsTimerStore>(1, {}, 'rounds-timer-v1'),
+      onRehydrateStorage: createSafeRehydrate<RoundsTimerStore>('rounds-timer-v1'),
     },
   ),
 );

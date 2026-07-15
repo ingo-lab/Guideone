@@ -16,6 +16,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+
 export interface QuizReviewState {
   /** 틀린 적 있는 문항 id (고유, persisted). */
   wrongIds: string[];
@@ -84,6 +86,10 @@ export const useQuizReviewStore = create<QuizReviewState>()(
       storage: createJSONStorage(() => AsyncStorage),
       // 메서드는 직렬화에서 제외되고 rehydrate 시 초기 정의로 병합됨.
       partialize: (s) => ({ wrongIds: s.wrongIds }) as QuizReviewState,
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      version: 1,
+      migrate: createMigrator<QuizReviewState>(1, {}, 'go.quiz-review.v1'),
+      onRehydrateStorage: createSafeRehydrate<QuizReviewState>('go.quiz-review.v1'),
     },
   ),
 );

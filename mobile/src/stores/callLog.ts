@@ -25,6 +25,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import type { CallEvent, CallSeverity } from '@/features/callLog/aggregate';
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 import { looksLikePhi } from '@/stores/caseNotes';
 
 /** 콜 기록 상한. 초과 시 가장 오래된(앞쪽) 항목 폐기. */
@@ -93,6 +94,10 @@ export const useCallLogStore = create<CallLogState>()(
       storage: createJSONStorage(() => AsyncStorage),
       // 메서드는 직렬화에서 자동 제외되고 rehydrate 시 초기 정의로 병합됨.
       partialize: (s) => ({ events: s.events }) as CallLogState,
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      version: 1,
+      migrate: createMigrator<CallLogState>(1, {}, 'go.call-log.v1'),
+      onRehydrateStorage: createSafeRehydrate<CallLogState>('go.call-log.v1'),
     },
   ),
 );

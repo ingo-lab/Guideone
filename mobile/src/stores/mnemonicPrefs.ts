@@ -25,6 +25,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+
 export interface MnemonicPrefsState {
   /** 즐겨찾기한 mnemonic id 목록(중복 제거, newest-first). */
   favorites: string[];
@@ -52,6 +54,10 @@ export const useMnemonicPrefsStore = create<MnemonicPrefsState>()(
       storage: createJSONStorage(() => AsyncStorage),
       // 메서드는 직렬화에서 자동 제외되고 rehydrate 시 초기 정의로 병합됨.
       partialize: (s) => ({ favorites: s.favorites }) as MnemonicPrefsState,
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      version: 1,
+      migrate: createMigrator<MnemonicPrefsState>(1, {}, 'go.mnemonic-prefs.v1'),
+      onRehydrateStorage: createSafeRehydrate<MnemonicPrefsState>('go.mnemonic-prefs.v1'),
     },
   ),
 );

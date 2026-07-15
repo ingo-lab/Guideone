@@ -15,6 +15,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import type { ShiftState } from '@/features/shiftState/resolveShiftState';
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 import { todayStr } from '@/stores/oncall';
 
 interface ShiftStateStoreState {
@@ -52,6 +53,11 @@ export const useShiftStateStore = create<ShiftStateStoreState>()(
         manualDate: s.manualDate,
         setupHintDismissed: s.setupHintDismissed,
       }),
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      // SS01 스파인: state 필드명 절대 변경 금지 — no-op passthrough only.
+      version: 1,
+      migrate: createMigrator<ShiftStateStoreState>(1, {}, 'go.shift-state.v1'),
+      onRehydrateStorage: createSafeRehydrate<ShiftStateStoreState>('go.shift-state.v1'),
     },
   ),
 );
