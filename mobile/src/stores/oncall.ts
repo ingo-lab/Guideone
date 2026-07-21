@@ -18,6 +18,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import type { DepartmentCode } from '@/data/departmentPresets';
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -364,6 +365,8 @@ export const useOncallStore = create<OncallState>()(
       name: 'go.oncall.v1',
       storage: createJSONStorage(() => AsyncStorage),
       version: 1,
+      migrate: createMigrator<OncallState>(1, {}, 'go.oncall.v1'),
+      onRehydrateStorage: createSafeRehydrate<OncallState>('go.oncall.v1'),
     },
   ),
 );

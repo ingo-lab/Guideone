@@ -12,6 +12,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
@@ -50,6 +52,8 @@ export const useDailyCurationStore = create<DailyCurationState>()(
       name: 'go.dailyCuration',
       storage: createJSONStorage(() => AsyncStorage),
       version: 1,
+      migrate: createMigrator<DailyCurationState>(1, {}, 'go.dailyCuration'),
+      onRehydrateStorage: createSafeRehydrate<DailyCurationState>('go.dailyCuration'),
     },
   ),
 );

@@ -12,6 +12,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import type { GuidelineChange } from '@/data/guidelineChanges';
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 import type { Segment } from '@/stores/auth';
 
 // ---------------------------------------------------------------------------
@@ -118,6 +119,10 @@ export const useGuidelineChangesReadStore = create<GuidelineChangesReadState>()(
       name: 'go.guidelines.read',
       storage: createJSONStorage(() => AsyncStorage),
       version: 1,
+      migrate: createMigrator<GuidelineChangesReadState>(1, {}, 'go.guidelines.read'),
+      onRehydrateStorage: createSafeRehydrate<GuidelineChangesReadState>(
+        'go.guidelines.read',
+      ),
     },
   ),
 );

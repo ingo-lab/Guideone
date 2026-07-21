@@ -17,6 +17,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
@@ -94,6 +96,10 @@ export const useGuidelineChangesStore = create<GuidelineChangesState>()(
         viewedDiffs: s.viewedDiffs,
         favoriteDiffs: s.favoriteDiffs,
       }),
+      migrate: createMigrator<GuidelineChangesState>(1, {}, 'go.guidelineChanges.v1'),
+      onRehydrateStorage: createSafeRehydrate<GuidelineChangesState>(
+        'go.guidelineChanges.v1',
+      ),
     },
   ),
 );

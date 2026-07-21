@@ -18,6 +18,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+
 export type ReactionType = 'heart' | 'helpful' | 'hmm' | 'report';
 
 export interface ReactionMeta {
@@ -142,9 +144,14 @@ export const useCommunityReactionsStore = create<ReactionsState>()(
         myReactions: Array.from(state.myReactions),
         hiddenPostIds: Array.from(state.hiddenPostIds),
       }),
+      migrate: createMigrator<ReactionsState>(1, {}, 'go.community.reactions'),
+      onRehydrateStorage: createSafeRehydrate<ReactionsState>('go.community.reactions'),
       // Rehydrate arrays back into Sets
       merge: (persisted, current) => {
-        const p = persisted as {
+        // R306 버그 수정 — persisted 가 undefined 일 때(예: 첫 설치·손상된 저장소)
+        // p.counts 접근이 TypeError 를 던졌다(이전엔 무음 실패, 이제 rehydrate
+        // safe-hook 이 잡아 dev 콘솔에 노출 — 발견 계기). 널 가드 추가.
+        const p = (persisted ?? {}) as {
           counts?: Record<string, ReactionCounts>;
           myReactions?: string[];
           hiddenPostIds?: string[];

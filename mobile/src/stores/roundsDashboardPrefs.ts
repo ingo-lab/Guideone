@@ -29,6 +29,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import type { DepartmentCode } from '@/data/departmentPresets';
 import type { BlockId, EnabledMap, RoundsDashboardPrefs } from '@/data/roundsDashboardTypes';
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 import type { Segment } from '@/stores/auth';
 
 // ---------------------------------------------------------------------------
@@ -139,6 +140,10 @@ export const useRoundsDashboardPrefs = create<RoundsDashboardPrefsStore>()(
       name: 'go.rounds.dashboardPrefs.v1',
       storage: createJSONStorage(() => AsyncStorage),
       version: 1,
+      migrate: createMigrator<RoundsDashboardPrefsStore>(1, {}, 'go.rounds.dashboardPrefs.v1'),
+      onRehydrateStorage: createSafeRehydrate<RoundsDashboardPrefsStore>(
+        'go.rounds.dashboardPrefs.v1',
+      ),
     },
   ),
 );

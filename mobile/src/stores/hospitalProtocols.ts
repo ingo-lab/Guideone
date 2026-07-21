@@ -17,6 +17,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 import { secureStorage } from '@/lib/secureStorage';
 
 // ---------------------------------------------------------------------------
@@ -181,6 +182,10 @@ export const useHospitalProtocolsStore = create<HospitalProtocolsState>()(
       name: 'go.hospitalProtocols.v1',
       storage: createJSONStorage(() => secureStorage),
       version: 1,
+      migrate: createMigrator<HospitalProtocolsState>(1, {}, 'go.hospitalProtocols.v1'),
+      onRehydrateStorage: createSafeRehydrate<HospitalProtocolsState>(
+        'go.hospitalProtocols.v1',
+      ),
     },
   ),
 );

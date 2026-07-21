@@ -12,6 +12,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
@@ -92,6 +94,8 @@ export const useFeeCodesStore = create<FeeCodesState>()(
       name: 'go.feeCodes.v1',
       storage: createJSONStorage(() => AsyncStorage),
       version: 1,
+      migrate: createMigrator<FeeCodesState>(1, {}, 'go.feeCodes.v1'),
+      onRehydrateStorage: createSafeRehydrate<FeeCodesState>('go.feeCodes.v1'),
     },
   ),
 );

@@ -21,6 +21,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 import { secureStorage } from '@/lib/secureStorage';
 import {
   applyReview,
@@ -394,6 +395,8 @@ export const useStudyCardsStore = create<StudyCardsState>()(
       name: 'go.study.cards',
       storage: createJSONStorage(() => secureStorage),
       version: 1,
+      migrate: createMigrator<StudyCardsState>(1, {}, 'go.study.cards'),
+      onRehydrateStorage: createSafeRehydrate<StudyCardsState>('go.study.cards'),
     },
   ),
 );

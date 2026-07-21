@@ -11,8 +11,9 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
-import { secureStorage } from '@/lib/secureStorage';
 import { isPhiSafeAlias } from '@/features/rounds/aliasGuard';
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+import { secureStorage } from '@/lib/secureStorage';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -166,6 +167,8 @@ export const useFollowupStore = create<FollowupState>()(
       name: 'go.followups',
       storage: createJSONStorage(() => secureStorage),
       version: 1,
+      migrate: createMigrator<FollowupState>(1, {}, 'go.followups'),
+      onRehydrateStorage: createSafeRehydrate<FollowupState>('go.followups'),
     },
   ),
 );

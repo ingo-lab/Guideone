@@ -1,8 +1,9 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
-import { secureStorage } from '@/lib/secureStorage';
 import type { CommunityNote } from '@/data/communityNotes';
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+import { secureStorage } from '@/lib/secureStorage';
 
 /**
  * 사용자 작성 의국 노하우 + 댓글/대댓글 store — Round 27.
@@ -98,6 +99,8 @@ export const useUserPostsStore = create<UserPostsState>()(
       // Use secure storage for community content (encrypted at rest on iOS Keychain / Android Keystore)
       storage: createJSONStorage(() => secureStorage),
       version: 1,
+      migrate: createMigrator<UserPostsState>(1, {}, 'go.userposts'),
+      onRehydrateStorage: createSafeRehydrate<UserPostsState>('go.userposts'),
     },
   ),
 );

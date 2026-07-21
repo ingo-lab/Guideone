@@ -2,6 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+
 const MAX = 20;
 
 interface RecentSearchesState {
@@ -29,6 +31,8 @@ export const useRecentSearchesStore = create<RecentSearchesState>()(
       name: 'go.recent_searches',
       storage: createJSONStorage(() => AsyncStorage),
       version: 1,
+      migrate: createMigrator<RecentSearchesState>(1, {}, 'go.recent_searches'),
+      onRehydrateStorage: createSafeRehydrate<RecentSearchesState>('go.recent_searches'),
     },
   ),
 );

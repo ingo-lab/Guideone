@@ -2,6 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+
 export interface ScoreCalcRecord {
   id: string;
   scoreCode: string;
@@ -62,6 +64,8 @@ export const useScoreHistoryStore = create<ScoreHistoryState>()(
       name: 'go.scoreHistory',
       storage: createJSONStorage(() => AsyncStorage),
       version: 1,
+      migrate: createMigrator<ScoreHistoryState>(1, {}, 'go.scoreHistory'),
+      onRehydrateStorage: createSafeRehydrate<ScoreHistoryState>('go.scoreHistory'),
     },
   ),
 );

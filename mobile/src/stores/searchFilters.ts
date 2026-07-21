@@ -11,6 +11,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
@@ -133,6 +135,8 @@ export const useSearchFiltersStore = create<SearchFiltersState>()(
       name: 'go.searchFilters',
       storage: createJSONStorage(() => AsyncStorage),
       version: 1,
+      migrate: createMigrator<SearchFiltersState>(1, {}, 'go.searchFilters'),
+      onRehydrateStorage: createSafeRehydrate<SearchFiltersState>('go.searchFilters'),
     },
   ),
 );

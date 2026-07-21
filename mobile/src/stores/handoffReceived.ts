@@ -24,6 +24,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { matchToGuidelines } from '@/features/handoff/receive/symptomMatcher';
 import type { PacketStatus, ReceivedPacket } from '@/features/handoff/receive/types';
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 
 // ---------------------------------------------------------------------------
 // Stale / expired thresholds (PIPA + clinical practice)
@@ -227,6 +228,10 @@ export const useHandoffReceivedStore = create<HandoffReceivedState>()(
       name: 'go.handoffReceived.v1',
       storage: createJSONStorage(() => AsyncStorage),
       version: 1,
+      migrate: createMigrator<HandoffReceivedState>(1, {}, 'go.handoffReceived.v1'),
+      onRehydrateStorage: createSafeRehydrate<HandoffReceivedState>(
+        'go.handoffReceived.v1',
+      ),
     },
   ),
 );
