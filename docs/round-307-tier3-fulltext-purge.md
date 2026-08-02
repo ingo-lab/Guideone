@@ -47,10 +47,9 @@ side effect.
 
 - The GitHub repo is **private**.
 - The app-side gate `canDisplayFullText()` in
-  `mobile/src/ui/molecules/LicenseBadge.tsx` passes only `PUBLIC_NURI` / `CC_BY`
-  / `PUBLIC_DOMAIN_US_GOV` (the last added in `592bd92`, the sibling commit on
-  this branch). None of the affected entries carried those tokens, so **this
-  text was never served to users**.
+  `mobile/src/ui/molecules/LicenseBadge.tsx` passes only `PUBLIC_NURI` /
+  `CC_BY` on this branch. None of the affected entries carried either token, so
+  **this text was never served to users**.
 - The exposure was therefore *at-rest in a private repo*, not published.
 
 That is a real risk worth closing, and it is not a breach.
@@ -80,6 +79,16 @@ PUBLIC_NURI · CC_BY · CC_BY_ND · PUBLIC_DOMAIN_US_GOV
 ```
 
 Closed by default — a missing, empty, or unrecognised token is **denied**.
+
+> `PUBLIC_DOMAIN_US_GOV` is on the allowlist because policy §Tier 1 names
+> "미국 연방 정부 저작물", and `audit-licenses.py` already recommends the token
+> for 9 CDC/USPSTF entries. It is **not** yet in the app's `LicenseType` union
+> on this branch — a sibling round-307 branch
+> (`feat/round-307-license-token-us-gov`, commit `592bd92`) adds it. This has
+> no practical effect today either way: **zero** catalog entries currently carry
+> the token, so it cannot unlock anything until legal-counsel signs off on the
+> flip. The two branches should land together.
+
 Deliberately excluded: `PUBLIC_NURI_CANDIDATE` (policy requires promotion after
 review; "candidate" is not consent), `CC_BY_NC` / `CC_BY_NC_ND` (Tier 2),
 `PROPRIETARY` / `UNKNOWN` (Tier 3 / unassessed).
