@@ -40,6 +40,11 @@ ASSETS_DIR = ROOT / "content" / "assets"
 OCR_CACHE_DIR = BODIES_DIR / "_ocr_cache"
 CATALOG = ROOT / "content" / "samples" / "guidelines-index.json"
 
+# Round 307 — license gate. Vision OCR recovers copyrighted prose too.
+# See docs/GUIDELINE_LICENSE_TIERS.md.
+sys.path.insert(0, str(ROOT / "scripts"))
+from lib.license_gate import is_fulltext_allowed_for_id  # noqa: E402
+
 DEFAULT_MODEL = os.environ.get("OCR_CLAUDE_MODEL", "claude-haiku-4-5")
 DEFAULT_DPI = 200  # lower DPI for Claude — vision API tolerates less detail
 DEFAULT_MAX_PAGES = 150
@@ -156,6 +161,12 @@ def process(
     body_path = BODIES_DIR / f"{gid}.json"
     if not body_path.exists():
         return "skip-no-body", {}
+
+    # Round 307 license gate — refuse before spending vision-API tokens on
+    # prose we are not allowed to store.
+    if not is_fulltext_allowed_for_id(gid, CATALOG):
+        return "skip-license", {"reason": "license_type not Tier 1 (link-only)"}
+
     doc = json.loads(body_path.read_text(encoding="utf-8"))
     if doc.get("_ocr_attempted") and not force:
         return "skip-already-attempted", {"_ocr_quality": doc.get("_ocr_quality")}

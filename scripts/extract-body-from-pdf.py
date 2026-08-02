@@ -42,6 +42,12 @@ ASSETS_DIR = ROOT / "content" / "assets"
 BODIES_DIR = ROOT / "content" / "bodies"
 OVERRIDES_PATH = ROOT / "content" / "samples" / "source-pdf-overrides.json"
 
+# Round 307 — license gate. This script writes extracted full text, so every
+# write path must first confirm the entry is licence Tier 1.
+# See docs/GUIDELINE_LICENSE_TIERS.md.
+sys.path.insert(0, str(ROOT / "scripts"))
+from lib.license_gate import is_fulltext_allowed  # noqa: E402
+
 
 def _load_source_overrides() -> dict[str, str]:
     """Round 51 — load manual `_source_pdf` overrides.
@@ -674,6 +680,13 @@ def build_body(entry: dict, pdf_path: Path, sections: list[dict[str, Any]]) -> d
 def process_entry(entry: dict, force: bool = False) -> str:
     gid = entry["id"]
     body_path = BODIES_DIR / f"{gid}.json"
+
+    # Round 307 license gate — refuse before doing any parsing work. This is the
+    # only path in the repo that writes extracted prose to content/bodies/, so
+    # a non-Tier-1 licence must stop here regardless of --force.
+    # Metadata-only stubs are produced elsewhere and stay legal for every entry.
+    if not is_fulltext_allowed(entry.get("license_type")):
+        return "blocked-license"
 
     # Round 49: preserve curator-managed fields across re-extraction. Includes
     # `tier`, `is_embed`, `pdf_url`, `section_anchors` — those should NOT be

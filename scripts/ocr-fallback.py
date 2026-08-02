@@ -73,6 +73,11 @@ ASSETS_DIR = ROOT / "content" / "assets"
 OCR_CACHE_DIR = BODIES_DIR / "_ocr_cache"
 CATALOG = ROOT / "content" / "samples" / "guidelines-index.json"
 
+# Round 307 — license gate. OCR writes recovered full text into body files, so
+# it is part of the ingest path and must honour docs/GUIDELINE_LICENSE_TIERS.md.
+sys.path.insert(0, str(ROOT / "scripts"))
+from lib.license_gate import is_fulltext_allowed_for_id  # noqa: E402
+
 # Quality gate — OCR Korean ratio must beat the existing pypdf baseline by
 # at least this absolute margin (5 percentage points). Conservative: a
 # small gain isn't worth the disruption / different sectioning.
@@ -432,6 +437,12 @@ def process(
     body_path = BODIES_DIR / f"{gid}.json"
     if not body_path.exists():
         return "skip-no-body", {"reason": "body file not found"}
+
+    # Round 307 license gate — OCR recovers copyrighted prose just as surely as
+    # pypdf does. Refuse before spending any OCR time or tokens on it.
+    if not is_fulltext_allowed_for_id(gid, CATALOG):
+        return "skip-license", {"reason": "license_type not Tier 1 (link-only)"}
+
     try:
         doc = json.loads(body_path.read_text(encoding="utf-8"))
     except Exception as e:

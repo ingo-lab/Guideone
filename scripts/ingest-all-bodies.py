@@ -2,7 +2,17 @@
 """Round 32 — body ingest orchestrator for ALL 665 catalog entries.
 
 Goal: every guideline in `content/samples/guidelines-index.json` ends up with a
-`content/bodies/<id>.json` file. Tier ladder:
+`content/bodies/<id>.json` file.
+
+⚠️  NAMING COLLISION — read before touching this file. The "Tier 1/2/3" ladder
+below is about **how we can access the content** (parse a PDF / iframe it /
+link out). It is NOT the "Tier 1/2/3" in `docs/GUIDELINE_LICENSE_TIERS.md`,
+which is about **what we are legally allowed to display**. The two axes are
+independent: an ACC/AHA guideline is access-Tier-1 (we have the PDF) and
+license-Tier-3 (link-only forever). Round 307 added `lib.license_gate` so this
+script consults the licensing axis before writing any extracted full text.
+
+Access-tier ladder:
 
     Tier 1 — extracted from PDF (best). Reuses `extract-body-from-pdf.py`
              logic via importable helpers (pick_main_pdf, extract_text_per_page,
@@ -45,6 +55,15 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "content" / "samples" / "guidelines-index.json"
 ASSETS_DIR = ROOT / "content" / "assets"
 BODIES_DIR = ROOT / "content" / "bodies"
+
+# Round 307 — license gate. `scripts/lib` is a package, but this file may be run
+# from any cwd, so put `scripts/` on the path explicitly rather than relying on
+# sys.path[0].
+sys.path.insert(0, str(ROOT / "scripts"))
+from lib.license_gate import (  # noqa: E402
+    body_holds_fulltext,
+    is_fulltext_allowed,
+)
 
 # --- Lazy import sibling extractor (filename has hyphens → use spec loader) ---
 _EXTRACT_MOD = None
@@ -219,9 +238,23 @@ MIN_TIER1_TEXT_CHARS = 100
 
 
 def try_tier1(entry: dict) -> dict[str, Any] | None:
-    """Attempt Tier 1 PDF extraction. Returns body dict or None on fail."""
+    """Attempt Tier 1 PDF extraction. Returns body dict or None on fail.
+
+    NOTE: "Tier 1" here means *content access method* (we have a PDF we can
+    parse) — NOT the licensing tier in docs/GUIDELINE_LICENSE_TIERS.md. An
+    ACC/AHA guideline is access-Tier-1 and license-Tier-3 at the same time.
+    Round 307 added the licence precondition below; before that, this function
+    happily extracted full text from Tier 3 publishers.
+    """
     ext = _load_extractor()
     gid = entry["id"]
+
+    # Round 307 license gate — refuse full-text extraction unless the licence
+    # is on the Tier 1 allowlist. Returning None makes the caller fall through
+    # to a metadata-only Tier 2/3 stub, which is legal for every entry.
+    if not is_fulltext_allowed(entry.get("license_type")):
+        return None
+
     pdf = ext.pick_main_pdf(gid)
     if pdf is None:
         return None
@@ -290,6 +323,22 @@ def process_entry(
 
     # Existing ingested-pdf — backfill tier=1
     if existing and existing.get("_status") == "ingested-pdf":
+        # Round 307 license gate — do NOT rewrite full text that should never
+        # have been stored. Refusing to write leaves the file untouched and
+        # surfaces the violation in the run summary instead of laundering it
+        # through another write. Purging is a deliberate, reviewed act
+        # (see docs/round-307-tier3-fulltext-purge.md), not a side effect of
+        # a routine ingest run.
+        if body_holds_fulltext(existing) and not is_fulltext_allowed(
+            entry.get("license_type")
+        ):
+            print(
+                f"  [license-gate] {gid}: existing full text but "
+                f"license_type={entry.get('license_type') or 'UNKNOWN'!r} "
+                f"is not Tier 1 — refusing to write.",
+                file=sys.stderr,
+            )
+            return "blocked-license"
         existing.setdefault("tier", 1)
         existing.setdefault("is_embed", False)
         if not dry_run:
