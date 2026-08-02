@@ -217,6 +217,7 @@ cd mobile && npx expo start
 | 디자인 V2 "Clinical Editorial" (+ [목업](./docs/design/mockup-v2.html)) | [`docs/DESIGN_V2.md`](./docs/DESIGN_V2.md) |
 | **전체 기능 총람** (92 features 도메인별 요약) | [`docs/FEATURES_OVERVIEW.md`](./docs/FEATURES_OVERVIEW.md) |
 | **병동 가이드라인 노출 로드맵** (zero-input 회진 UX) | [`docs/ROADMAP_GUIDELINE_SURFACING.md`](./docs/ROADMAP_GUIDELINE_SURFACING.md) |
+| **🛠 운영 가이드** (내가 관리할 서버·DB, 주간/월간 루틴, 장애 대응) | [`docs/OPERATIONS_GUIDE.md`](./docs/OPERATIONS_GUIDE.md) |
 | **🔴 견고성·방향성 마스터 플랜** (감사 기반 Sonnet 5 실행 스펙) | [`docs/MASTER_HARDENING_PLAN.md`](./docs/MASTER_HARDENING_PLAN.md) |
 | **개발 → 배포 워크플로우** (Claude Code ↔ GitHub ↔ Cloudflare) | [`docs/WORKFLOW.md`](./docs/WORKFLOW.md) |
 | **Phase 1 진입 절차** (백엔드 연결) | [`docs/PHASE_1_LAUNCH.md`](./docs/PHASE_1_LAUNCH.md) |
