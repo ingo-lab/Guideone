@@ -2291,6 +2291,7 @@ const STRINGS: Dict = {
   // ---------------------------------------------------------------
   'licensebadge.publicNuri': { ko: '공공누리', en: 'KOGL (gov public)' },
   'licensebadge.publicNuriCandidate': { ko: '공공누리 (확인 대기)', en: 'KOGL · pending' },
+  'licensebadge.publicDomainUsGov': { ko: '미국 연방 공개저작물', en: 'US Gov · public domain' },
   'licensebadge.ccBy': { ko: 'CC BY', en: 'CC BY' },
   'licensebadge.ccByNd': { ko: 'CC BY-ND', en: 'CC BY-ND' },
   'licensebadge.ccByNc': { ko: 'CC BY-NC · 링크만', en: 'CC BY-NC · link only' },

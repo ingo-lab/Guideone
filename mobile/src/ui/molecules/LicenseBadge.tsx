@@ -12,6 +12,7 @@ import { useSettingsStore } from '@/stores/settings';
  *
  * Per ingo_clinical spec §1.3:
  *   - PUBLIC_NURI / CC_BY              → fulltext-display OK
+ *   - PUBLIC_DOMAIN_US_GOV             → fulltext-display OK (17 USC §105)
  *   - PUBLIC_NURI_CANDIDATE            → likely OK, pending verification
  *   - CC_BY_ND                         → display OK, no modification
  *   - CC_BY_NC / CC_BY_NC_ND           → non-commercial only — link-only here
@@ -41,6 +42,13 @@ const TONES: Record<LicenseType, LicenseTone> = {
     iconColor: '#059669',
     Icon: Shield,
     labelKey: 'licensebadge.publicNuriCandidate',
+  },
+  PUBLIC_DOMAIN_US_GOV: {
+    bg: 'bg-rec-classI/10',
+    text: 'text-rec-classI',
+    iconColor: '#16A34A',
+    Icon: ShieldCheck,
+    labelKey: 'licensebadge.publicDomainUsGov',
   },
   CC_BY: {
     bg: 'bg-rec-classI/10',
@@ -110,7 +118,26 @@ export function LicenseBadge({ license = 'UNKNOWN', compact = false }: Props) {
   );
 }
 
+/**
+ * Licenses that permit in-app body display, per docs/LEGAL.md §1.3.
+ *
+ * Anything absent from this set falls back to link-only mode — the default is
+ * deliberately restrictive, so an unrecognised or future token stays link-only
+ * rather than accidentally unlocking fulltext.
+ *
+ * `CC_BY_ND` is intentionally NOT here: docs/GUIDELINE_LICENSE_TIERS.md lists it
+ * under Tier 1, but LEGAL.md §1.3 (the runtime guard of record) does not.
+ * Reconciling that is a legal-counsel decision, not a code change.
+ */
+const FULLTEXT_ALLOWED: ReadonlySet<LicenseType> = new Set<LicenseType>([
+  'PUBLIC_NURI',
+  'CC_BY',
+  // US federal works carry no copyright at all (17 USC §105) — Tier 1 per
+  // docs/GUIDELINE_LICENSE_TIERS.md ("미국 연방 정부 저작물").
+  'PUBLIC_DOMAIN_US_GOV',
+]);
+
 /** Returns true if the license permits in-app body display. */
 export function canDisplayFullText(license?: LicenseType): boolean {
-  return license === 'PUBLIC_NURI' || license === 'CC_BY';
+  return license !== undefined && FULLTEXT_ALLOWED.has(license);
 }
