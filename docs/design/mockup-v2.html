@@ -3,236 +3,358 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GuideOne — Clinical Editorial (Design V2 목업)</title>
+<title>GuideOne — Design V2.1 목업</title>
 <style>
   :root {
-    --page: #FBFAF8; --raised: #FFFFFF; --sunken: #F2F0EC; --line: #E4E1DB;
-    --ink1: #14181F; --ink2: #4A515C; --ink3: #8A9099;
-    --accent: #2B3A67; --accent-600: #222E52; --accent-50: #EEF1F8; --accent-300: #7A8CC0;
-    --classI: #16A34A; --classIIa: #84CC16; --classIIb: #F59E0B; --classIII: #DC2626;
-    --levelA: #2563EB; --covered: #22C55E; --selective: #F59E0B; --danger: #DC2626;
-    --tight: 8px; --unit: 16px; --section: 32px;
-    --r-chip: 8px; --r-card: 16px;
-    --lift: 0 8px 24px rgba(20,24,31,.10);
-    --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    /* 지면 — 기존 쿨 그레이 계열 유지(국내 앱 관습·익숙함). 이전 warm paper 안은 폐기 */
+    --page:#F7F8FA; --raised:#FFFFFF; --sunken:#EDEFF3; --line:#E3E6EC; --line-soft:#F0F2F5;
+    --ink1:#17191F; --ink2:#545C6B; --ink3:#8A919E;
+    /* UI 강조 — 잉크 네이비(임상색과 최대 이격) */
+    --accent:#2B3A67; --accent-600:#222E52; --accent-50:#EFF2F9; --accent-300:#8496C6;
+    /* 정체성 보조 — 기존 brand teal 승계 */
+    --brand:#0F7575; --brand-50:#E8F3F3;
+    /* 분류(카테고리) 틴트 — 초록·빨강·앰버는 임상 전용이라 여기서 절대 안 씀 */
+    --c-duty:#3B4E8C;   --c-duty-bg:#EEF1F9;
+    --c-ref:#0F7575;    --c-ref-bg:#E7F2F2;
+    --c-calc:#5B4B9E;   --c-calc-bg:#F0EDF9;
+    --c-learn:#1D6FA8;  --c-learn-bg:#E9F2F9;
+    --c-ward:#5A6472;   --c-ward-bg:#EFF1F4;
+    /* 임상 신호 — 기존 값 승계. 화면에서 유일한 초록/빨강/앰버 */
+    --classI:#16A34A; --classIIa:#84CC16; --classIIb:#F59E0B; --classIII:#DC2626;
+    --levelA:#2563EB; --covered:#22C55E; --selective:#F59E0B;
+    --tight:8px; --unit:16px; --section:28px;
+    --r-chip:12px; --r-card:20px; --r-pill:999px;
+    --lift:0 4px 16px rgba(23,25,31,.06); --lift-hi:0 12px 32px rgba(23,25,31,.12);
+    --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,monospace;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --page: #0E1117; --raised: #171B23; --sunken: #0A0D12; --line: #252B36;
-      --ink1: #EDEFF3; --ink2: #AFB6C0; --ink3: #767D88;
-      --accent: #7A8CC0; --accent-600: #8FA0CE; --accent-50: #1B2233;
-      --lift: 0 8px 24px rgba(0,0,0,.45);
+  @media (prefers-color-scheme:dark){
+    :root{
+      --page:#101319; --raised:#1A1E27; --sunken:#0B0E13; --line:#282E3A; --line-soft:#20252F;
+      --ink1:#EEF0F4; --ink2:#AFB6C2; --ink3:#79808C;
+      --accent:#8496C6; --accent-600:#9AAAD6; --accent-50:#1C2434; --accent-300:#A9B6DC;
+      --brand:#4FB3B3; --brand-50:#14262A;
+      --c-duty:#8496C6; --c-duty-bg:#1B2233; --c-ref:#4FB3B3; --c-ref-bg:#12262A;
+      --c-calc:#A392E0; --c-calc-bg:#221D33; --c-learn:#5FA8DA; --c-learn-bg:#132430;
+      --c-ward:#9AA3B2; --c-ward-bg:#1C2029;
+      --lift:0 4px 16px rgba(0,0,0,.4); --lift-hi:0 12px 32px rgba(0,0,0,.55);
     }
   }
-  * { box-sizing: border-box; }
-  body { margin:0; background: var(--page); color: var(--ink1); font-family: var(--sans);
-         -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 40px 20px 80px; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--ink1);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1240px;margin:0 auto;padding:40px 20px 80px}
+  .doc-eyebrow{font-size:11px;letter-spacing:.08em;color:var(--ink3);margin:0 0 6px}
+  .doc-title{font-size:34px;font-weight:700;letter-spacing:-.025em;margin:0 0 10px;line-height:1.15}
+  .doc-sub{font-size:15px;color:var(--ink2);margin:0 0 var(--section);max-width:54em;line-height:1.65}
+  .rule{height:1px;background:var(--line);border:0;margin:var(--section) 0}
+  h2.sec{font-size:19px;font-weight:700;letter-spacing:-.015em;margin:0 0 4px}
+  p.sec-sub{font-size:14px;color:var(--ink2);margin:0 0 var(--unit);line-height:1.6}
+  .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:start}
 
-  /* ── page header ─────────────────────────────── */
-  .doc-eyebrow { font-size:11px; letter-spacing:.08em; color:var(--ink3); margin:0 0 6px; }
-  .doc-title { font-size:32px; font-weight:700; letter-spacing:-.02em; margin:0 0 8px; line-height:1.2; }
-  .doc-sub { font-size:15px; color:var(--ink2); margin:0 0 var(--section); max-width:52em; line-height:1.6; }
-  .rule { height:1px; background:var(--line); border:0; margin:var(--section) 0; }
+  /* phone */
+  .phone{background:var(--raised);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:var(--lift-hi)}
+  .phone-label{font-size:11px;letter-spacing:.06em;color:var(--ink3);margin:0 0 10px}
+  .screen{padding:14px 14px 0;background:var(--page);min-height:560px;display:flex;flex-direction:column;gap:var(--section)}
+  .statusbar{display:flex;justify-content:space-between;font-size:11px;color:var(--ink3);font-family:var(--mono);padding:12px 18px 2px;background:var(--page)}
 
-  .grid { display:grid; gap:24px; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); align-items:start; }
+  /* primitives */
+  .eyebrow{font-size:11px;letter-spacing:.06em;color:var(--ink3);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between}
+  .eyebrow .count{font-family:var(--mono);font-size:11px;color:var(--ink3)}
+  .card{background:var(--raised);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--unit)}
+  .card+.card{margin-top:10px}
+  .card-tap{transition:transform .16s cubic-bezier(.16,1,.3,1),box-shadow .16s}
+  .card-tap:hover{transform:translateY(-2px);box-shadow:var(--lift)}
+  .h-hero{font-size:26px;font-weight:700;letter-spacing:-.025em;margin:0;line-height:1.2}
+  .h-card{font-size:16px;font-weight:600;letter-spacing:-.012em;margin:0 0 3px}
+  .meta{font-size:12px;color:var(--ink3);margin:0;line-height:1.5}
+  .body-read{font-size:17px;line-height:1.72;color:var(--ink1);margin:0;max-width:38em}
+  .body-sm{font-size:14px;line-height:1.55;color:var(--ink2);margin:0}
 
-  /* ── phone frame ─────────────────────────────── */
-  .phone { background:var(--raised); border:1px solid var(--line); border-radius:24px;
-           padding:0; overflow:hidden; box-shadow:var(--lift); }
-  .phone-label { font-size:11px; letter-spacing:.08em; color:var(--ink3); margin:0 0 10px; }
-  .screen { padding:20px 16px 16px; background:var(--page); min-height:520px; display:flex;
-            flex-direction:column; gap:var(--section); }
-  .statusbar { display:flex; justify-content:space-between; font-size:11px; color:var(--ink3);
-               font-family:var(--mono); padding:10px 16px 0; background:var(--page); }
+  /* hero glance — 유일하게 그라데이션 허용 */
+  .hero{border-radius:var(--r-card);padding:18px var(--unit);color:#fff;
+        background:linear-gradient(135deg,#2B3A67 0%,#3C4F86 55%,#0F7575 140%)}
+  .hero .eyebrow{color:rgba(255,255,255,.72);margin-bottom:8px}
+  .hero-oncall{background:linear-gradient(135deg,#3A2E55 0%,#5A4470 50%,#8A5A3C 130%)}
+  .hero-sub{font-size:13px;color:rgba(255,255,255,.82);margin:6px 0 0}
+  .hero-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .hero-chip{font-size:12px;padding:7px 11px;border-radius:var(--r-pill);
+             background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(4px)}
 
-  /* ── primitives ──────────────────────────────── */
-  .eyebrow { font-size:11px; letter-spacing:.08em; color:var(--ink3); margin:0 0 var(--tight); }
-  .card { background:var(--raised); border:1px solid var(--line); border-radius:var(--r-card);
-          padding:var(--unit); }
-  .card + .card { margin-top:12px; }
-  .h-glance { font-size:24px; font-weight:700; letter-spacing:-.02em; margin:0; line-height:1.25; }
-  .h-card { font-size:16px; font-weight:600; letter-spacing:-.01em; margin:0 0 4px; }
-  .meta { font-size:12px; color:var(--ink3); margin:0; }
-  .body-read { font-size:17px; line-height:1.7; color:var(--ink1); margin:0; max-width:38em; }
-  .body-sm { font-size:14px; line-height:1.55; color:var(--ink2); margin:0; }
+  /* segmented control */
+  .seg{display:inline-flex;background:var(--sunken);border-radius:var(--r-pill);padding:3px;gap:2px}
+  .seg span{font-size:13px;font-weight:500;padding:7px 14px;border-radius:var(--r-pill);color:var(--ink2)}
+  .seg span.on{background:var(--raised);color:var(--ink1);font-weight:600;box-shadow:var(--lift)}
 
-  .badge { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:600;
-           padding:4px 8px; border-radius:var(--r-chip); line-height:1; }
-  .b-classI  { background:color-mix(in srgb,var(--classI) 12%,transparent); color:var(--classI); }
-  .b-classIIa{ background:color-mix(in srgb,var(--classIIa) 16%,transparent); color:#5B7B0C; }
-  .b-classIII{ background:color-mix(in srgb,var(--classIII) 12%,transparent); color:var(--classIII); }
-  .b-levelA  { background:color-mix(in srgb,var(--levelA) 12%,transparent); color:var(--levelA); }
-  .b-covered { background:color-mix(in srgb,var(--covered) 14%,transparent); color:#15803D; }
-  .b-select  { background:color-mix(in srgb,var(--selective) 16%,transparent); color:#B45309; }
-  .b-neutral { border:1px solid var(--line); color:var(--ink3); background:transparent; }
+  /* category */
+  .cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .cat{border:1px solid var(--line);border-radius:var(--r-chip);padding:13px;background:var(--raised);
+       display:flex;flex-direction:column;gap:7px;transition:border-color .16s,transform .16s}
+  .cat:hover{transform:translateY(-2px)}
+  .cat-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:15px}
+  .cat-name{font-size:14px;font-weight:600;letter-spacing:-.01em}
+  .cat-meta{font-size:11px;color:var(--ink3);font-family:var(--mono)}
+  .d .cat-ico{background:var(--c-duty-bg);color:var(--c-duty)} .d:hover{border-color:var(--c-duty)}
+  .r .cat-ico{background:var(--c-ref-bg);color:var(--c-ref)}   .r:hover{border-color:var(--c-ref)}
+  .c .cat-ico{background:var(--c-calc-bg);color:var(--c-calc)} .c:hover{border-color:var(--c-calc)}
+  .l .cat-ico{background:var(--c-learn-bg);color:var(--c-learn)} .l:hover{border-color:var(--c-learn)}
+  .w .cat-ico{background:var(--c-ward-bg);color:var(--c-ward)} .w:hover{border-color:var(--c-ward)}
 
-  .chip { display:inline-flex; align-items:center; gap:6px; font-size:13px; padding:8px 12px;
-          border-radius:var(--r-chip); border:1px solid var(--line); background:var(--raised);
-          color:var(--ink1); cursor:default; transition:border-color .15s, transform .15s; }
-  .chip:hover { border-color:var(--accent-300); transform:translateY(-1px); }
-  .chips { display:flex; flex-wrap:wrap; gap:var(--tight); }
+  /* category rail — 카드 좌측 3px 분류 스트라이프 */
+  .striped{position:relative;padding-left:calc(var(--unit) + 6px)}
+  .striped::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px}
+  .striped.s-duty::before{background:var(--c-duty)}
+  .striped.s-ref::before{background:var(--c-ref)}
+  .striped.s-calc::before{background:var(--c-calc)}
 
-  .btn { display:inline-flex; align-items:center; justify-content:center; height:48px; padding:0 20px;
-         border-radius:var(--r-chip); background:var(--accent); color:#fff; font-size:15px;
-         font-weight:600; border:0; width:100%; cursor:default; }
-  .btn-ghost { background:transparent; color:var(--accent); border:1px solid var(--line); }
+  .badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:5px 9px;border-radius:var(--r-pill);line-height:1}
+  .b-classI{background:color-mix(in srgb,var(--classI) 13%,transparent);color:var(--classI)}
+  .b-classIIa{background:color-mix(in srgb,var(--classIIa) 18%,transparent);color:#5B7B0C}
+  .b-classIII{background:color-mix(in srgb,var(--classIII) 13%,transparent);color:var(--classIII)}
+  .b-levelA{background:color-mix(in srgb,var(--levelA) 13%,transparent);color:var(--levelA)}
+  .b-covered{background:color-mix(in srgb,var(--covered) 15%,transparent);color:#15803D}
+  .b-select{background:color-mix(in srgb,var(--selective) 18%,transparent);color:#B45309}
+  .b-cat{background:var(--c-ref-bg);color:var(--c-ref)}
+  .b-neutral{border:1px solid var(--line);color:var(--ink3)}
 
-  .glance { background:var(--raised); border:1px solid var(--line); border-radius:var(--r-card);
-            padding:20px var(--unit); border-left:3px solid var(--accent); }
-  .glance-oncall { border-left-color:var(--classIIb); }
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:9px 13px;border-radius:var(--r-chip);
+        border:1px solid var(--line);background:var(--raised);color:var(--ink1);transition:border-color .16s,transform .16s}
+  .chip:hover{border-color:var(--accent-300);transform:translateY(-1px)}
+  .chip-solid{background:var(--accent);border-color:var(--accent);color:#fff}
+  /* 다크에선 accent 가 밝은 네이비로 승격되므로, 그 위 텍스트는 흰색이 아니라 지면색이어야 대비가 산다 */
+  @media (prefers-color-scheme:dark){ .chip-solid,.btn{color:#101319} }
+  .chips{display:flex;flex-wrap:wrap;gap:var(--tight)}
 
-  .row { display:flex; align-items:center; justify-content:space-between; gap:12px;
-         padding:12px 0; border-bottom:1px solid var(--line); }
-  .row:last-child { border-bottom:0; padding-bottom:0; }
-  .row:first-of-type { padding-top:0; }
-  .num { font-family:var(--mono); font-size:13px; color:var(--ink2); }
+  .btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 20px;border-radius:var(--r-chip);
+       background:var(--accent);color:#fff;font-size:15px;font-weight:600;border:0;width:100%}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line-soft)}
+  .row:last-child{border-bottom:0;padding-bottom:0}
+  .row:first-of-type{padding-top:0}
+  .num{font-family:var(--mono);font-size:13px;color:var(--ink2)}
+  .score{font-family:var(--mono);font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1}
+  .disc{font-size:12px;color:var(--ink3);border-top:1px solid var(--line-soft);padding-top:11px;margin:0;line-height:1.55}
+  .src{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);border:1px solid var(--line);border-radius:var(--r-pill);padding:6px 11px}
+  .src-dot{width:6px;height:6px;border-radius:50%;background:var(--brand)}
 
-  .score { font-family:var(--mono); font-size:40px; font-weight:600; letter-spacing:-.03em;
-           color:var(--ink1); line-height:1; }
-  .disc { font-size:12px; color:var(--ink3); border-top:1px solid var(--line);
-          padding-top:10px; margin:0; line-height:1.5; }
+  /* bottom nav */
+  .nav{display:flex;justify-content:space-around;padding:10px 6px 16px;background:var(--raised);border-top:1px solid var(--line);margin:0 -14px}
+  .nav div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:var(--ink3)}
+  .nav div.on{color:var(--accent);font-weight:600}
+  .nav .ico{font-size:17px}
 
-  .src { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--ink2);
-         border:1px solid var(--line); border-radius:var(--r-chip); padding:5px 9px; }
-  .src-dot { width:6px; height:6px; border-radius:50%; background:var(--accent-300); }
-
-  /* ── swatches ────────────────────────────────── */
-  .sw-grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
-  .sw { border:1px solid var(--line); border-radius:var(--r-chip); overflow:hidden; background:var(--raised); }
-  .sw-chip { height:56px; }
-  .sw-meta { padding:8px 10px; }
-  .sw-name { font-size:12px; font-weight:600; margin:0; }
-  .sw-hex { font-family:var(--mono); font-size:11px; color:var(--ink3); margin:2px 0 0; }
-
-  .type-row { display:flex; align-items:baseline; gap:16px; padding:12px 0; border-bottom:1px solid var(--line); }
-  .type-tag { font-family:var(--mono); font-size:11px; color:var(--ink3); min-width:96px; }
-
-  .note { background:var(--sunken); border-radius:var(--r-card); padding:var(--unit);
-          font-size:14px; line-height:1.6; color:var(--ink2); }
-  .note strong { color:var(--ink1); }
-  h2.sec { font-size:19px; font-weight:600; letter-spacing:-.01em; margin:0 0 4px; }
-  p.sec-sub { font-size:14px; color:var(--ink2); margin:0 0 var(--unit); }
+  /* swatches */
+  .sw-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .sw{border:1px solid var(--line);border-radius:var(--r-chip);overflow:hidden;background:var(--raised)}
+  .sw-chip{height:52px}
+  .sw-meta{padding:8px 10px}
+  .sw-name{font-size:12px;font-weight:600;margin:0}
+  .sw-hex{font-family:var(--mono);font-size:10px;color:var(--ink3);margin:2px 0 0}
+  .note{background:var(--sunken);border-radius:var(--r-card);padding:var(--unit);font-size:14px;line-height:1.65;color:var(--ink2)}
+  .note strong{color:var(--ink1)}
+  .note+.note{margin-top:10px}
+  .ia{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+  .ia-col{border:1px solid var(--line);border-radius:var(--r-chip);background:var(--raised);padding:13px}
+  .ia-h{font-size:13px;font-weight:700;margin:0 0 8px;display:flex;align-items:center;gap:7px}
+  .ia-dot{width:9px;height:9px;border-radius:3px}
+  .ia-col ul{margin:0;padding-left:16px}
+  .ia-col li{font-size:12px;color:var(--ink2);line-height:1.85}
+  .type-row{display:flex;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px solid var(--line-soft)}
+  .type-tag{font-family:var(--mono);font-size:11px;color:var(--ink3);min-width:92px}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <p class="doc-eyebrow">GuideOne · Design V2</p>
-  <h1 class="doc-title">Clinical Editorial</h1>
+  <p class="doc-eyebrow">GuideOne · Design V2.1</p>
+  <h1 class="doc-title">차분한 지면, 또렷한 분류</h1>
   <p class="doc-sub">
-    의학 저널의 조판 규율 + 임상 도구의 즉답성. 종이처럼 차분한 지면 위에서, 색은 오직 임상적 의미가 있을 때만 켜집니다.
-    아래 화면은 합성 예시 데이터이며 실제 환자 정보가 아닙니다. 시스템 다크 모드에서 자동 전환됩니다.
+    V1 안(warm paper + 엄격한 에디토리얼)에서 두 가지를 고쳤습니다. ① 기존 쿨 그레이 지면을 되살려 익숙함을 유지하고,
+    ② <strong>분류 체계</strong>를 디자인의 1급 시민으로 올렸습니다. 92개 기능을 가진 앱의 진짜 문제는 조판이 아니라 찾기였습니다.
+    아래는 전부 합성 예시이며 시스템 다크 모드에서 자동 전환됩니다.
   </p>
 
   <hr class="rule">
 
-  <h2 class="sec">1. 화면 — 세 가지 대표 맥락</h2>
-  <p class="sec-sub">회진 글랜스(훑기) · 가이드라인 리더(읽기) · 계산기(즉답). 각각 다른 타이포 스케일을 씁니다.</p>
+  <h2 class="sec">1. 정보 구조 — 14탭을 5묶음으로</h2>
+  <p class="sec-sub">분류가 잘된다는 건 색이 예쁜 게 아니라, 무엇이 어디 있는지 안 배워도 아는 것입니다. 상위 5묶음 + 분류색 고정 배정.</p>
+  <div class="ia">
+    <div class="ia-col"><p class="ia-h"><span class="ia-dot" style="background:var(--c-duty)"></span>당직·근무</p>
+      <ul><li>근무 스파인(홈)</li><li>당직 모드·키트</li><li>콜 기록·당직표</li><li>인계·D-day</li></ul></div>
+    <div class="ia-col"><p class="ia-h"><span class="ia-dot" style="background:var(--c-ward)"></span>병동</p>
+      <ul><li>회진·환자(별칭)</li><li>체크리스트·집중리더</li><li>의뢰서·퇴원요약</li><li>외래</li></ul></div>
+    <div class="ia-col"><p class="ia-h"><span class="ia-dot" style="background:var(--c-ref)"></span>레퍼런스</p>
+      <ul><li>가이드라인·Topic</li><li>보험·수가</li><li>검사수치·약어</li><li>외부 자료</li></ul></div>
+    <div class="ia-col"><p class="ia-h"><span class="ia-dot" style="background:var(--c-calc)"></span>계산</p>
+      <ul><li>점수 계산기</li><li>약물 용량</li><li>단위 변환</li><li>EBM 통계</li></ul></div>
+    <div class="ia-col"><p class="ia-h"><span class="ia-dot" style="background:var(--c-learn)"></span>학습</p>
+      <ul><li>복습 큐·SR</li><li>니모닉·술기</li><li>논문·발표</li><li>커뮤니티</li></ul></div>
+  </div>
+  <div class="note" style="margin-top:var(--unit)">
+    <strong>분류색 규칙 (비타협).</strong> 분류 틴트에는 <strong>초록·빨강·앰버를 쓰지 않습니다.</strong>
+    그 세 색은 임상 신호(Class I·급여·위험) 전용 예약이기 때문입니다. 분류는 네이비·틸·바이올렛·블루·슬레이트에서만 뽑고,
+    항상 12% 이하 틴트 배경 + 좌측 3px 스트라이프로만 씁니다 — 분류를 색으로 말하면서도 임상 신호와 절대 겹치지 않습니다.
+  </div>
+
+  <hr class="rule">
+
+  <h2 class="sec">2. 화면 — 훑기 / 찾기 / 읽기 / 즉답</h2>
+  <p class="sec-sub">맥락마다 다른 타이포 스케일과 밀도를 씁니다. 하단 탭은 위 5묶음 그대로입니다.</p>
 
   <div class="grid">
 
-    <!-- ① 회진 글랜스 -->
+    <!-- ① 홈 -->
     <div>
-      <p class="phone-label">① 홈 — 회진 시간대 글랜스</p>
+      <p class="phone-label">① 홈 — 근무 상태가 곧 첫 화면</p>
       <div class="phone">
         <div class="statusbar"><span>09:41</span><span>내과 · R2</span></div>
         <div class="screen">
           <div>
-            <div class="glance">
+            <div class="hero">
               <p class="eyebrow">지금 근무 중 · 회진 시간대</p>
-              <p class="h-glance">회진, 09:00–10:30</p>
-              <p class="meta" style="margin-top:6px">내과 병동 · 다음 당직 D-3</p>
+              <p class="h-hero">회진 09:00–10:30</p>
+              <p class="hero-sub">내과 병동 · 다음 당직 D-3</p>
+              <div class="hero-row">
+                <span class="hero-chip">회진 모드 열기</span>
+                <span class="hero-chip">근무 아님</span>
+              </div>
             </div>
           </div>
 
           <div>
-            <p class="eyebrow">내 과에서 자주 열람</p>
-            <div class="card">
+            <p class="eyebrow"><span>내 과에서 자주 열람</span><span class="count">3</span></p>
+            <div class="card card-tap striped s-ref">
               <p class="h-card">지역사회획득 폐렴</p>
               <p class="meta">대한결핵및호흡기학회 · 2023</p>
-              <div class="chips" style="margin-top:12px">
-                <span class="chip">§ 중증도 평가</span>
-                <span class="chip">§ 경험적 항생제</span>
-                <span class="chip">§ 입원 기준</span>
+              <div class="chips" style="margin-top:11px">
+                <span class="chip">§ 중증도 평가</span><span class="chip">§ 경험적 항생제</span>
               </div>
             </div>
-            <div class="card">
+            <div class="card card-tap striped s-ref">
               <p class="h-card">심방세동</p>
               <p class="meta">대한부정맥학회 · 2024</p>
-              <div class="chips" style="margin-top:12px">
-                <span class="chip">§ 항응고 적응</span>
-                <span class="chip">§ 심박수 조절</span>
+              <div class="chips" style="margin-top:11px">
+                <span class="chip">§ 항응고 적응</span><span class="chip">§ 심박수 조절</span>
               </div>
             </div>
           </div>
 
           <div>
-            <p class="eyebrow">회진 도구</p>
+            <p class="eyebrow"><span>회진 도구</span></p>
             <div class="chips">
-              <span class="chip">회진 체크</span>
-              <span class="chip">인계 SBAR</span>
-              <span class="chip">약물 용량</span>
-              <span class="chip">환자 설명</span>
+              <span class="chip">회진 체크</span><span class="chip">인계 SBAR</span>
+              <span class="chip">약물 용량</span><span class="chip">환자 설명</span>
+            </div>
+          </div>
+
+          <div style="margin-top:auto">
+            <div class="nav">
+              <div class="on"><span class="ico">◐</span>홈</div>
+              <div><span class="ico">▤</span>병동</div>
+              <div><span class="ico">◫</span>레퍼런스</div>
+              <div><span class="ico">▣</span>계산</div>
+              <div><span class="ico">◈</span>학습</div>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ② 가이드라인 리더 -->
+    <!-- ② 탐색 -->
     <div>
-      <p class="phone-label">② Topic 카드 — 읽기 스케일 17px / 1.7</p>
+      <p class="phone-label">② 탐색 — 분류가 보이는 화면</p>
+      <div class="phone">
+        <div class="statusbar"><span>13:05</span><span>탐색</span></div>
+        <div class="screen">
+          <div>
+            <p class="eyebrow">무엇을 찾으세요?</p>
+            <div class="card" style="padding:14px;display:flex;align-items:center;gap:10px">
+              <span style="color:var(--ink3)">⌕</span>
+              <span class="body-sm">가이드라인 · 계산기 · 급여 검색</span>
+              <span style="margin-left:auto;color:var(--ink3)">🎙</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="seg" style="margin-bottom:12px">
+              <span class="on">분류</span><span>최근</span><span>즐겨찾기</span>
+            </div>
+            <div class="cat-grid">
+              <div class="cat d"><div class="cat-ico">◐</div><p class="cat-name">당직·근무</p><p class="cat-meta">13 도구</p></div>
+              <div class="cat w"><div class="cat-ico">▤</div><p class="cat-name">병동</p><p class="cat-meta">11 도구</p></div>
+              <div class="cat r"><div class="cat-ico">◫</div><p class="cat-name">레퍼런스</p><p class="cat-meta">665 지침</p></div>
+              <div class="cat c"><div class="cat-ico">▣</div><p class="cat-name">계산</p><p class="cat-meta">34 계산기</p></div>
+              <div class="cat l"><div class="cat-ico">◈</div><p class="cat-name">학습</p><p class="cat-meta">12 도구</p></div>
+              <div class="cat r"><div class="cat-ico">⌘</div><p class="cat-name">외부 자료</p><p class="cat-meta">4 소스</p></div>
+            </div>
+          </div>
+
+          <div>
+            <p class="eyebrow"><span>이어서 보기</span></p>
+            <div class="card card-tap striped s-calc">
+              <p class="h-card">CURB-65</p>
+              <p class="meta">어제 · 계산</p>
+            </div>
+          </div>
+
+          <div style="margin-top:auto">
+            <div class="nav">
+              <div><span class="ico">◐</span>홈</div><div><span class="ico">▤</span>병동</div>
+              <div class="on"><span class="ico">◫</span>레퍼런스</div>
+              <div><span class="ico">▣</span>계산</div><div><span class="ico">◈</span>학습</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ③ Topic 카드 -->
+    <div>
+      <p class="phone-label">③ Topic 카드 — 읽기 17px / 1.72</p>
       <div class="phone">
         <div class="statusbar"><span>14:20</span><span>읽는 중</span></div>
         <div class="screen">
           <div>
-            <p class="eyebrow">국내 지침 요약 · Topic 카드</p>
-            <h2 class="h-glance" style="margin-bottom:10px">폐렴 중증도 평가</h2>
-            <p class="meta" style="margin-bottom:14px">
-              검토: 홍길동 교수 (○○대 호흡기내과) · 최종 검토 2026-05-12
-            </p>
-            <div class="chips" style="margin-bottom:16px">
-              <span class="badge b-classI">Class I</span>
-              <span class="badge b-levelA">Level A</span>
+            <div class="chips" style="margin-bottom:12px">
+              <span class="badge b-cat">레퍼런스</span>
               <span class="badge b-neutral">국내 지침</span>
+            </div>
+            <h2 class="h-hero" style="margin-bottom:10px">폐렴 중증도 평가</h2>
+            <p class="meta" style="margin-bottom:13px">검토: 홍길동 교수 (○○대 호흡기내과) · 최종 검토 2026-05-12</p>
+            <div class="chips" style="margin-bottom:16px">
+              <span class="badge b-classI">Class I</span><span class="badge b-levelA">Level A</span>
             </div>
             <p class="body-read">
               국내 지침은 입원 여부 판단에 CURB-65 또는 PSI 사용을 기술합니다.
               두 도구 모두 사망 위험 계층화를 목적으로 하며, 개별 환자의 임상 판단을 대체하지 않습니다.
             </p>
             <div class="chips" style="margin-top:16px">
-              <span class="chip">원문 § 4.2 열기</span>
-              <span class="chip">CURB-65 계산</span>
+              <span class="chip chip-solid">원문 § 4.2 열기</span><span class="chip">CURB-65 계산</span>
             </div>
           </div>
 
           <div>
-            <p class="eyebrow">참고자료</p>
+            <p class="eyebrow"><span>참고자료</span><span class="count">2</span></p>
             <div class="chips">
-              <span class="src"><span class="src-dot"></span>Radiopaedia · 폐 침윤 영상</span>
+              <span class="src"><span class="src-dot"></span>Radiopaedia · 폐 침윤</span>
               <span class="src"><span class="src-dot"></span>PubMed · 2025 리뷰</span>
             </div>
           </div>
 
-          <p class="disc">
-            본 내용은 진료 지침의 정보 제공 요약이며, 개별 환자에 대한 의학적 판단을 대신하지 않습니다.
-          </p>
+          <p class="disc">본 내용은 진료 지침의 정보 제공 요약이며, 개별 환자에 대한 의학적 판단을 대신하지 않습니다.</p>
         </div>
       </div>
     </div>
 
-    <!-- ③ 계산기 -->
+    <!-- ④ 계산기 -->
     <div>
-      <p class="phone-label">③ 계산기 — 점수만, 권고 없음 (F250)</p>
+      <p class="phone-label">④ 계산기 — 점수만, 권고 없음 (F250)</p>
       <div class="phone">
         <div class="statusbar"><span>03:12</span><span>당직 중</span></div>
         <div class="screen">
           <div>
-            <div class="glance glance-oncall">
+            <div class="hero hero-oncall">
               <p class="eyebrow">당직 중 · 야간</p>
-              <p class="h-glance">CURB-65</p>
+              <p class="h-hero">CURB-65</p>
+              <p class="hero-sub">폐렴 중증도 · 계산</p>
             </div>
           </div>
 
@@ -244,17 +366,15 @@
             <div class="row"><span class="body-sm">연령 ≥ 65</span><span class="num">0</span></div>
           </div>
 
-          <div class="card" style="text-align:center; padding:24px var(--unit)">
-            <p class="eyebrow" style="margin-bottom:10px">점수</p>
+          <div class="card" style="text-align:center;padding:22px var(--unit)">
+            <p class="eyebrow" style="justify-content:center;margin-bottom:10px">점수</p>
             <p class="score">3</p>
             <p class="meta" style="margin-top:10px">분류: 중증도 구간 3점</p>
           </div>
 
           <div>
             <button class="btn">복습 카드로 저장</button>
-            <p class="disc" style="margin-top:14px">
-              점수는 참고 정보이며 치료 방침을 지시하지 않습니다.
-            </p>
+            <p class="disc" style="margin-top:13px">점수는 참고 정보이며 치료 방침을 지시하지 않습니다.</p>
           </div>
         </div>
       </div>
@@ -263,79 +383,57 @@
 
   <hr class="rule">
 
-  <h2 class="sec">2. 색 — 3 레이어 분리</h2>
-  <p class="sec-sub">지면은 무채색, UI 강조는 잉크 남색 하나, 임상 신호만 유채색. 초록은 이제 "급여됨 / Class I"만 뜻합니다.</p>
-
+  <h2 class="sec">3. 색 — 3 레이어 + 분류 레인</h2>
+  <p class="sec-sub">지면은 무채색, UI 강조는 네이비 하나, 분류는 금지색을 뺀 틴트, 임상 신호만 초록·빨강·앰버.</p>
   <div class="sw-grid">
-    <div class="sw"><div class="sw-chip" style="background:#FBFAF8;border-bottom:1px solid var(--line)"></div>
-      <div class="sw-meta"><p class="sw-name">surface.page</p><p class="sw-hex">#FBFAF8</p></div></div>
-    <div class="sw"><div class="sw-chip" style="background:#F2F0EC"></div>
-      <div class="sw-meta"><p class="sw-name">surface.sunken</p><p class="sw-hex">#F2F0EC</p></div></div>
-    <div class="sw"><div class="sw-chip" style="background:#14181F"></div>
-      <div class="sw-meta"><p class="sw-name">ink.1 · 본문</p><p class="sw-hex">#14181F · 15.8:1</p></div></div>
-    <div class="sw"><div class="sw-chip" style="background:#4A515C"></div>
-      <div class="sw-meta"><p class="sw-name">ink.2 · 부가</p><p class="sw-hex">#4A515C · 8.1:1</p></div></div>
-    <div class="sw"><div class="sw-chip" style="background:#2B3A67"></div>
-      <div class="sw-meta"><p class="sw-name">accent.500</p><p class="sw-hex">#2B3A67 · 10.4:1</p></div></div>
-    <div class="sw"><div class="sw-chip" style="background:#16A34A"></div>
-      <div class="sw-meta"><p class="sw-name">rec.classI</p><p class="sw-hex">#16A34A · 임상</p></div></div>
-    <div class="sw"><div class="sw-chip" style="background:#F59E0B"></div>
-      <div class="sw-meta"><p class="sw-name">rec.classIIb</p><p class="sw-hex">#F59E0B · 임상</p></div></div>
-    <div class="sw"><div class="sw-chip" style="background:#DC2626"></div>
-      <div class="sw-meta"><p class="sw-name">rec.classIII</p><p class="sw-hex">#DC2626 · 임상</p></div></div>
+    <div class="sw"><div class="sw-chip" style="background:#F7F8FA;border-bottom:1px solid var(--line)"></div><div class="sw-meta"><p class="sw-name">page</p><p class="sw-hex">#F7F8FA · 기존 계열</p></div></div>
+    <div class="sw"><div class="sw-chip" style="background:#17191F"></div><div class="sw-meta"><p class="sw-name">ink.1</p><p class="sw-hex">#17191F · 15.3:1</p></div></div>
+    <div class="sw"><div class="sw-chip" style="background:#2B3A67"></div><div class="sw-meta"><p class="sw-name">accent</p><p class="sw-hex">#2B3A67 · 10.4:1</p></div></div>
+    <div class="sw"><div class="sw-chip" style="background:#0F7575"></div><div class="sw-meta"><p class="sw-name">brand(승계)</p><p class="sw-hex">#0F7575 · 정체성</p></div></div>
+    <div class="sw"><div class="sw-chip" style="background:#3B4E8C"></div><div class="sw-meta"><p class="sw-name">분류 · 당직</p><p class="sw-hex">#3B4E8C</p></div></div>
+    <div class="sw"><div class="sw-chip" style="background:#5B4B9E"></div><div class="sw-meta"><p class="sw-name">분류 · 계산</p><p class="sw-hex">#5B4B9E</p></div></div>
+    <div class="sw"><div class="sw-chip" style="background:#16A34A"></div><div class="sw-meta"><p class="sw-name">임상 · Class I</p><p class="sw-hex">#16A34A · 예약</p></div></div>
+    <div class="sw"><div class="sw-chip" style="background:#DC2626"></div><div class="sw-meta"><p class="sw-name">임상 · Class III</p><p class="sw-hex">#DC2626 · 예약</p></div></div>
   </div>
 
   <div class="note" style="margin-top:var(--unit)">
-    <strong>왜 에메랄드를 버리는가.</strong> 기존 accent <span style="font-family:var(--mono)">#10B981</span> 은
-    Class I <span style="font-family:var(--mono)">#16A34A</span>, 급여됨 <span style="font-family:var(--mono)">#22C55E</span> 와
-    색상환에서 20° 이내입니다. 버튼의 초록과 "급여됨"의 초록이 같아 보이면 색이 데이터로 기능하지 못합니다.
-    또한 흰 배경 위 대비 2.9:1 로 텍스트에 쓸 수 없었습니다.
+    <strong>기존 디자인에서 무엇을 지켰나.</strong> ① 쿨 그레이 지면 계열(#F2F4F6 → #F7F8FA) — 국내 사용자에게 익숙한 밝기·온도.
+    ② brand teal <span style="font-family:var(--mono)">#0F7575</span> 를 정체성 색으로 승계(폐기하지 않음).
+    ③ 임상 신호색(rec·ins) 전량 유지 — 이미 학습된 자산.
+    바꾼 것은 <strong>강조색 하나</strong>입니다: 에메랄드 <span style="font-family:var(--mono)">#10B981</span> 는 Class I·급여와 20° 이내였고 흰 배경 대비 2.9:1 이라 텍스트에 못 썼습니다.
   </div>
-
-  <hr class="rule">
-
-  <h2 class="sec">3. 타이포 — 훑기와 읽기의 분리</h2>
-  <p class="sec-sub">글랜스는 크고 조밀하게, 본문은 17px · 1.7 · 38em 로 장문 국문 가독성 기준을 맞춥니다.</p>
-
-  <div class="card">
-    <div class="type-row"><span class="type-tag">display/32</span>
-      <span style="font-size:32px;font-weight:700;letter-spacing:-.02em">회진, 09:00</span></div>
-    <div class="type-row"><span class="type-tag">display/24</span>
-      <span style="font-size:24px;font-weight:700;letter-spacing:-.02em">폐렴 중증도 평가</span></div>
-    <div class="type-row"><span class="type-tag">display/16</span>
-      <span style="font-size:16px;font-weight:600">지역사회획득 폐렴</span></div>
-    <div class="type-row"><span class="type-tag">read/17·1.7</span>
-      <span style="font-size:17px;line-height:1.7">국내 지침은 입원 여부 판단에 중증도 평가 도구 사용을 기술합니다.</span></div>
-    <div class="type-row"><span class="type-tag">meta/12</span>
-      <span style="font-size:12px;color:var(--ink3)">대한결핵및호흡기학회 · 2023 · 최종 검토 2026-05-12</span></div>
-    <div class="type-row" style="border-bottom:0"><span class="type-tag">mono/14</span>
-      <span style="font-family:var(--mono);font-size:14px">CURB-65 = 3 · eGFR 62</span></div>
-  </div>
-
-  <hr class="rule">
-
-  <h2 class="sec">4. 임상 배지 — 색 + 라벨 병기</h2>
-  <p class="sec-sub">색맹 사용자를 위해 색만으로 의미를 전달하지 않습니다. 항상 텍스트 라벨이 함께 갑니다.</p>
-
-  <div class="chips">
-    <span class="badge b-classI">Class I</span>
-    <span class="badge b-classIIa">Class IIa</span>
-    <span class="badge b-classIII">Class III</span>
-    <span class="badge b-levelA">Level A</span>
-    <span class="badge b-covered">급여</span>
-    <span class="badge b-select">선별급여</span>
-    <span class="badge b-neutral">국내 지침</span>
-    <span class="badge b-neutral">2024 개정</span>
-  </div>
-
-  <hr class="rule">
-
   <div class="note">
-    <strong>이 목업의 범위.</strong> 방향(색 체계·타이포 스케일·계층 문법) 확인용입니다.
-    화면별 상세 레이아웃은 DESIGN.md / DESIGN_READER.md 를 V2 토큰으로 갱신하며 D3–D5 라운드에서 확정합니다.
-    표시된 환자 데이터·리뷰어 이름은 전부 합성 예시입니다.
+    <strong>V1에서 바뀐 것.</strong> warm paper 폐기 → 쿨 그레이 복귀 · radius 16 → 20(카드)/12(칩) · 분류 스트라이프와 카테고리 그리드 신설 ·
+    히어로 글랜스에 한해 그라데이션 허용(화면당 1개) · 하단 탭 5묶음 확정 · 터치 타깃 48 → 52px.
   </div>
 
+  <hr class="rule">
+
+  <h2 class="sec">4. 타이포 — 훑기와 읽기</h2>
+  <div class="card">
+    <div class="type-row"><span class="type-tag">hero/26</span><span style="font-size:26px;font-weight:700;letter-spacing:-.025em">회진 09:00–10:30</span></div>
+    <div class="type-row"><span class="type-tag">card/16</span><span style="font-size:16px;font-weight:600">지역사회획득 폐렴</span></div>
+    <div class="type-row"><span class="type-tag">read/17·1.72</span><span style="font-size:17px;line-height:1.72">국내 지침은 입원 여부 판단에 중증도 평가 도구 사용을 기술합니다.</span></div>
+    <div class="type-row"><span class="type-tag">meta/12</span><span style="font-size:12px;color:var(--ink3)">대한결핵및호흡기학회 · 2023</span></div>
+    <div class="type-row" style="border-bottom:0"><span class="type-tag">mono/14</span><span style="font-family:var(--mono);font-size:14px">CURB-65 = 3 · eGFR 62</span></div>
+  </div>
+
+  <hr class="rule">
+
+  <h2 class="sec">5. 배지 — 색 + 라벨 병기</h2>
+  <p class="sec-sub">색맹 사용자를 위해 색만으로 의미를 전달하지 않습니다. 분류 배지와 임상 배지는 모양(둥근 정도)이 아니라 색군으로 구분됩니다.</p>
+  <div class="chips">
+    <span class="badge b-classI">Class I</span><span class="badge b-classIIa">Class IIa</span>
+    <span class="badge b-classIII">Class III</span><span class="badge b-levelA">Level A</span>
+    <span class="badge b-covered">급여</span><span class="badge b-select">선별급여</span>
+    <span class="badge b-cat">레퍼런스</span><span class="badge b-neutral">2024 개정</span>
+  </div>
+
+  <hr class="rule">
+  <div class="note">
+    <strong>범위.</strong> 방향(분류 체계·색 규칙·타이포·계층 문법) 확인용입니다. 화면별 상세 레이아웃은 D3–D5 라운드에서 확정합니다.
+    표시된 환자 데이터·리뷰어 이름·수치는 전부 합성 예시입니다.
+  </div>
 </div>
 </body>
 </html>

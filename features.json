@@ -3037,6 +3037,31 @@
       "_persona_categories": [],
       "_persona_log": "pending — 다음 통합 라운드 Rule B 5페르소나 검증(전공의·인턴 prime, 학생 상시 활성) + i18n",
       "_round_verified": 296
+    },
+    {
+      "id": "GS01",
+      "category": "reference",
+      "phase": "S1",
+      "priority": "P0",
+      "description": "회진 컨텍스트 가이드라인 노출 (Guideline Surfacing) — 병동 회진 중 환자 정보 입력이 비현실적이라는 진단에서 출발. 근무 상태(SS01) 하위에 '회진 시간대'를 판정해(mobile/src/features/shiftState/roundsWindow.ts, 순수·KST 결정적) 과별 top 가이드라인 §-anchor 를 zero-input 으로 사전 노출. 설계 = docs/ROADMAP_GUIDELINE_SURFACING.md. SaMD 비접촉(배열·내비게이션만, 권고 0), PHI 0(본인 근무 상태·시간만), 저작권(§-anchor 메타 + deep link, 본문 0 byte)",
+      "steps": [
+        "회진 시간대 판정 — working 상태 + 병원 회진 시각 config(기본 09:00–10:30) → in-rounds / pre-rounds / none (A1, 완료)",
+        "과별 가이드라인 사전 랭킹 — HM03 과 프리셋 × LB02 열람 통계 → top-N 정적 맵 (A2, 예정)",
+        "회진 글랜스 카드 — top 가이드라인이 §-anchor 딥링크 칩 3–5개로 펼쳐진 카드, 탭 1회 = 학회 원문 해당 § (A3, 예정)",
+        "진단 칩 1탭 — rounds/patient 에서 텍스트 입력 대신 과별 빈출 진단 칩 그리드, alias 환자에 1탭 연결 (B1, 예정)"
+      ],
+      "acceptance": [
+        "resolveRoundsWindow 순수 — now 주입, KST(UTC+9) 결정적, 러너 TZ 무관",
+        "회진 구간 half-open [시작, 종료) · pre-rounds [시작-리드타임, 시작) — 경계 겹침 0",
+        "shiftState !== 'working' (당직·오프·학생·연구자) 이면 항상 'none'",
+        "SS01 회귀 0 — resolveShiftState.ts 미수정, 기존 40 tests 통과 유지",
+        "글랜스 랭킹 카피에 액션 동사 0 — '자주 열람' 등 사용 통계 서술만 (F250)",
+        "가이드라인 본문 저장 0 byte — §-anchor 메타 + official_url deep link 만",
+        "질문→해당 § 도달 ≤2탭 (A3 이후 계측)"
+      ],
+      "passing": false,
+      "_round_verified": 302,
+      "_progress": "A1 완료 (roundsWindow.ts + 15 tests). A2·A3·B1 대기 — 사용자 노출 표면 미완이라 passing:false"
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",
