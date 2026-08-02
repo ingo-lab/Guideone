@@ -1,18 +1,18 @@
 # License Audit Report — Round 49
 
-> Auto-generated 2026-05-03 by `scripts/audit-licenses.py`. Audit only — does NOT flip licenses without legal-counsel sign-off.
+> Auto-generated 2026-08-02 by `scripts/audit-licenses.py`. Audit only — does NOT flip licenses without legal-counsel sign-off.
 
 ## Summary
 
-- Tier 1 entries audited: **30** (top 30 of 100 total)
+- Tier 1 entries audited: **30** (top 30 of 92 total)
 - Confidence: HIGH=13, MEDIUM=0, LOW=17
 
 ### Recommended transitions (current → recommended)
 
 | transition | count |
 |---|---:|
-| UNKNOWN → PUBLIC_DOMAIN_US_GOV | 12 |
-| UNKNOWN → PROPRIETARY | 1 |
+| UNKNOWN → PUBLIC_DOMAIN_US_GOV | 9 |
+| UNKNOWN → PROPRIETARY | 4 |
 
 ## Per-entry recommendation
 
@@ -32,14 +32,11 @@
 | `C061` | kr | 대한천식알레르기학회 | `UNKNOWN` | `UNKNOWN` | LOW | Korean medical society — license depends on individual society policy; needs par |
 | `C071` | us | 미국 예방서비스 태스크포스 | `UNKNOWN` | `PUBLIC_DOMAIN_US_GOV` | HIGH | USPSTF is a federal advisory body — recommendations are US gov works (public dom |
 | `C072` | us | 미국 예방서비스 태스크포스 | `UNKNOWN` | `PUBLIC_DOMAIN_US_GOV` | HIGH | USPSTF is a federal advisory body — recommendations are US gov works (public dom |
-| `C073` | us | 미국 예방서비스 태스크포스 | `UNKNOWN` | `PUBLIC_DOMAIN_US_GOV` | HIGH | USPSTF is a federal advisory body — recommendations are US gov works (public dom |
 | `C074` | us | 미국 예방서비스 태스크포스 | `UNKNOWN` | `PUBLIC_DOMAIN_US_GOV` | HIGH | USPSTF is a federal advisory body — recommendations are US gov works (public dom |
 | `C075` | us | 미국 예방서비스 태스크포스 | `UNKNOWN` | `PUBLIC_DOMAIN_US_GOV` | HIGH | USPSTF is a federal advisory body — recommendations are US gov works (public dom |
 | `C076` | us | 미국 예방서비스 태스크포스 | `UNKNOWN` | `PUBLIC_DOMAIN_US_GOV` | HIGH | USPSTF is a federal advisory body — recommendations are US gov works (public dom |
 | `C077` | us | 미국 예방서비스 태스크포스 | `UNKNOWN` | `PUBLIC_DOMAIN_US_GOV` | HIGH | USPSTF is a federal advisory body — recommendations are US gov works (public dom |
 | `C078` | us | 미국 예방서비스 태스크포스 | `UNKNOWN` | `PUBLIC_DOMAIN_US_GOV` | HIGH | USPSTF is a federal advisory body — recommendations are US gov works (public dom |
-| `C086` | us | 미국 예방접종자문위원회 | `UNKNOWN` | `PUBLIC_DOMAIN_US_GOV` | HIGH | US CDC publications are US federal government works (17 USC §105) — public domai |
-| `C087` | us | 미국 예방접종자문위원회 | `UNKNOWN` | `PUBLIC_DOMAIN_US_GOV` | HIGH | US CDC publications are US federal government works (17 USC §105) — public domai |
 | `C088` | us | 미국 질병통제예방센터 | `UNKNOWN` | `PUBLIC_DOMAIN_US_GOV` | HIGH | US CDC publications are US federal government works (17 USC §105) — public domai |
 | `C092` | us | 미국 질병통제예방센터 | `UNKNOWN` | `PUBLIC_DOMAIN_US_GOV` | HIGH | US CDC publications are US federal government works (17 USC §105) — public domai |
 | `E01` | kr | 대한당뇨병학회 | `UNKNOWN` | `UNKNOWN` | LOW | Korean medical society — license depends on individual society policy; needs par |
@@ -48,6 +45,9 @@
 | `I04` | kr | 대한요로생식기감염학회 | `UNKNOWN` | `UNKNOWN` | LOW | Korean medical society — license depends on individual society policy; needs par |
 | `I08` | kr | Korean Sepsis Alliance | `UNKNOWN` | `UNKNOWN` | LOW | no rule matched — keep UNKNOWN per conservative policy |
 | `INT_ACC01` | us | ACC / AHA | `UNKNOWN` | `PROPRIETARY` | HIGH | ACC/AHA guidelines copyrighted; published via JACC/Circulation — reuse requires  |
+| `INT_ACC02` | us | ACC / AHA | `UNKNOWN` | `PROPRIETARY` | HIGH | ACC/AHA guidelines copyrighted; published via JACC/Circulation — reuse requires  |
+| `INT_ACC03` | us | ACC / AHA | `UNKNOWN` | `PROPRIETARY` | HIGH | ACC/AHA guidelines copyrighted; published via JACC/Circulation — reuse requires  |
+| `INT_ACC04` | us | ACC / AHA | `UNKNOWN` | `PROPRIETARY` | HIGH | ACC/AHA guidelines copyrighted; published via JACC/Circulation — reuse requires  |
 
 ## Confidence rubric
 
