@@ -41,7 +41,9 @@ Layer 1  링크·메타 인덱스         ← 현재 자산 (가이드라인 665
 ```
 
 ### Layer 1 — 인덱스 확장 (현재 → +외부 소스)
-지금의 저작권 안전 전략(본문 0 byte, 메타+deep link) 그대로 **소스만 확장**: Radiopaedia·PubMed·KoreaMed·KDCA 등. 상세 = [SPEC_EXTERNAL_SOURCES.md](./SPEC_EXTERNAL_SOURCES.md).
+지금의 **라이선스 티어 정책**(Tier 1 오픈 라이선스만 본문 저장·표시, 나머지는 메타+deep link — [GUIDELINE_LICENSE_TIERS.md](./GUIDELINE_LICENSE_TIERS.md)) 그대로 **소스만 확장**: Radiopaedia·PubMed·KoreaMed·KDCA 등. 상세 = [SPEC_EXTERNAL_SOURCES.md](./SPEC_EXTERNAL_SOURCES.md) · [SPEC_PUBMED_PIPELINE.md](./SPEC_PUBMED_PIPELINE.md).
+
+> **Tier 2 → Tier 1 승격이 곧 콘텐츠 전략이다.** 국내 학회 ~135곳이 Tier 2(협상 대상)에 묶여 있고, 여기가 풀리면 인앱 본문 표시가 가능해진다. 실행 = [OUTREACH_PLAN.md](./OUTREACH_PLAN.md) (학회 라이선스 요청 메일).
 
 ### Layer 2 — 원저작 Topic 카드 (신규, K-UpToDate의 심장)
 - **무엇**: 질환/상황별 1,000자 내외 한국어 요약 카드. 구조: 정의 → 국내 지침 근거(§ 딥링크) → 근거 등급 → 국내 급여 맥락 → 관련 도구(계산기/보험). **본문은 우리가 쓴 원저작물** — 인용은 F350 린터 한도 내.

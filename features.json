@@ -3062,6 +3062,57 @@
       "passing": false,
       "_round_verified": 302,
       "_progress": "A1 완료 (roundsWindow.ts + 15 tests). A2·A3·B1 대기 — 사용자 노출 표면 미완이라 passing:false"
+    },
+    {
+      "id": "PB01",
+      "category": "papers",
+      "phase": "S2",
+      "priority": "P1",
+      "description": "PubMed 논문 파이프라인 + 요약본 (docs/SPEC_PUBMED_PIPELINE.md). 분과별 최신 논문 자동 수집 → 라이선스 3티어 판정(P1 오픈/P2 메타/P3 제한) → 지침 상세·검색·레퍼런스 탭에 노출. 요약은 P1 만 원문 초록, P2 는 우리 원저작 요약(AI 초안 → 전문의 사인오프 후에만 published)",
+      "steps": [
+        "E-utilities 클라이언트 + rate limit(3 req/s, API key 시 10) + 캐시 (X2a)",
+        "라이선스 판정기 — PMC OA / CopyrightInformation CC 표기 / 차단목록 → P1·P2·P3, 불확실하면 P2 (X2b)",
+        "수집 잡 + content/papers/<pmid>.json + abstract 쓰기 가드 validator (X2c)",
+        "MeSH·키워드 → 지침 주제 매핑 (X2d)",
+        "앱 노출 4지점 — 통합검색·지침 상세 하단·레퍼런스 탭·논문 상세 (X2e)",
+        "요약 초안 생성 + 리뷰어 큐 — 리뷰어 네트워크 확보 후 (X2f)"
+      ],
+      "acceptance": [
+        "license_tier !== 'P1' 인 논문에 abstract 가 저장되면 파이프라인이 실패한다 (스키마 가드)",
+        "판정 근거가 license_source 에 항상 기록된다 (감사 추적)",
+        "summary.status !== 'published' 이면 요약 블록이 렌더되지 않는다 (빈 상태 표시도 없음)",
+        "'GuideOne 요약' 과 '원문 초록' 이 항상 별도 블록으로 시각 분리된다",
+        "AI 산출물이 리뷰어 사인오프 없이 사용자에게 도달하는 경로가 존재하지 않는다",
+        "요약 본문에 액션 동사 0 (F250)",
+        "P1 항목은 90일마다 라이선스 재검증"
+      ],
+      "passing": false,
+      "_round_verified": 304,
+      "_progress": "스펙 확정(docs/SPEC_PUBMED_PIPELINE.md). 구현 X2a–X2f 대기. X2f 는 리뷰어 네트워크 의존"
+    },
+    {
+      "id": "OR01",
+      "category": "compliance",
+      "phase": "S2",
+      "priority": "P0",
+      "description": "학회 라이선스 아웃리치 (docs/OUTREACH_PLAN.md + content/outreach/). Tier 2 국내 학회 ~135곳에 인앱 본문 표시 라이선스를 요청하는 공식 메일 세트. Tier 2 → Tier 1 승격이 곧 콘텐츠 전략 (docs/GUIDELINE_LICENSE_TIERS.md)",
+      "steps": [
+        "메일 템플릿 5종 — 라이선스 요청 / 리마인더 / 메타데이터 사용 고지 / 정정 요청 회신 / 영문판",
+        "우선순위 학회 8곳 웨이브 1 발송",
+        "회신 유형별 분기 → license_type 반영 (승인/조건부/거절/무응답)",
+        "학회 일정 정보 제공도 같은 메일에 함께 요청 (홍보 성격이라 승낙률 높음)"
+      ],
+      "acceptance": [
+        "메일에 사용자 수·제휴 실적 등 미확인 수치를 지어내지 않는다 (플레이스홀더 유지)",
+        "상업 앱임을 숨기지 않는다",
+        "요청 범위가 정확히 명시된다 — 어떤 저작물을, 어떤 형태로, 어디에",
+        "거절·철회 시 즉시 삭제 약속이 포함된다",
+        "발송 전 변호사 검토 필요가 문서에 명시된다",
+        "회신 결과가 license_type 토큰으로 정확히 매핑된다"
+      ],
+      "passing": false,
+      "_round_verified": 304,
+      "_progress": "템플릿·계획 문서 작성 완료. 실제 발송은 변호사 검토 후 — 사용자 액션"
     }
   ],
   "_DS01_note": "DS01 is the design system token layer — Sprint 3A foundational unlock.",

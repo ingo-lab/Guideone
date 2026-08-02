@@ -211,6 +211,8 @@ cd mobile && npx expo start
 | **🧭 IA & 앱 전체 플로우 V3** (5탭 결정 · 코어 플로우 5종 · 테마) | [`docs/IA_AND_FLOW_V3.md`](./docs/IA_AND_FLOW_V3.md) |
 | **실행 로드맵 V2** (5트랙 · Phase 1–3 · 코딩 규율) | [`docs/ROADMAP_V2.md`](./docs/ROADMAP_V2.md) |
 | 공개 API + MCP 서버 스펙 (LLM 연동) | [`docs/SPEC_MCP_API.md`](./docs/SPEC_MCP_API.md) |
+| PubMed 파이프라인 + 요약본 라이선스 정책 | [`docs/SPEC_PUBMED_PIPELINE.md`](./docs/SPEC_PUBMED_PIPELINE.md) |
+| 학회 라이선스 요청 (메일 템플릿 · 발송 계획) | [`docs/OUTREACH_PLAN.md`](./docs/OUTREACH_PLAN.md) · [`content/outreach/`](./content/outreach/) |
 | 외부 지식 소스 통합 (Radiopaedia·PubMed 외) | [`docs/SPEC_EXTERNAL_SOURCES.md`](./docs/SPEC_EXTERNAL_SOURCES.md) |
 | 디자인 V2 "Clinical Editorial" (+ [목업](./docs/design/mockup-v2.html)) | [`docs/DESIGN_V2.md`](./docs/DESIGN_V2.md) |
 | **전체 기능 총람** (92 features 도메인별 요약) | [`docs/FEATURES_OVERVIEW.md`](./docs/FEATURES_OVERVIEW.md) |

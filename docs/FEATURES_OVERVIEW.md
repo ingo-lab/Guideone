@@ -15,7 +15,7 @@
 | 테스트 | ~3,600 (mobile ~3,465 + backend 139) |
 | TypeScript strict | 0 errors |
 | i18n | 1,259 keys (KO/EN), 커버리지 갭 0 |
-| 저장 원칙 | 가이드라인 본문 0 byte — 메타데이터 + 학회 deep link 만 |
+| 저장 원칙 | **라이선스 3티어** — Tier 1(공공누리·CC)만 본문 저장·표시, Tier 2/3은 메타 + deep link ([정책](./GUIDELINE_LICENSE_TIERS.md)) |
 
 **fail 10개의 성격**: 대부분 Phase 1 외부 의존 (SSO F001–F003, 카카오 봇 F070/F071, 푸시 F080, nightly sync F061) + 실험 단계 (MT01 내 관, CT02 팁 UGC, RG01 ReasoningGate). 코드 결함이 아니라 인프라/계정 대기.
 
@@ -145,7 +145,7 @@ segment 는 앱 전역의 개인화 축: 홈 위젯 구성(R217 모드 기반), 
 
 | 축 | 메커니즘 |
 |---|---|
-| 저작권 | 본문 0 byte 저장 — 메타 + deep link. F350 인용 린터. 3-level fallback 도 메타만 |
+| 저작권 | **라이선스 3티어 정책** — Tier 1(공공누리/CC/미국 연방저작물)만 본문 저장·인앱 표시, Tier 2(협상 대상)·Tier 3(링크 전용)은 메타 + deep link. 앱 게이트 = `canDisplayFullText()` (PUBLIC_NURI·CC_BY 만 통과). F350 인용 린터 |
 | SaMD (의료기기) | F250 `recommendationKo: never` 컴파일 거부 · 액션 동사 ban-word 141 tests · 계산기 = 점수만 · 캐디/도구 레일 = 내비게이션만 |
 | PHI/PIPA | 환자 alias-only (aliasGuard) · 커뮤니티 댓글 PHI 가드 · 차트 스캔도 alias 강제 · 로그북/콜 기록 PHI 0 |
 

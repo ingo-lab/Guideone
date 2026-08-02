@@ -1,7 +1,8 @@
 # SPEC: 외부 지식 소스 통합 (Radiopaedia 외)
 
 > v1 · 2026-08-02 · 상위 문서: [PRD_K_UPTODATE.md](./PRD_K_UPTODATE.md) §3 Layer 1
-> 원칙: 가이드라인과 동일 — **본문 0 byte, 메타데이터 + deep link 만.** 소스가 늘어도 저작권 전략은 불변.
+> 원칙: 가이드라인과 동일한 **라이선스 티어 정책**을 적용한다 — 오픈 라이선스로 확인된 소스만 본문 저장·표시, 나머지는 메타데이터 + deep link. 소스가 늘어도 이 판정 구조는 불변.
+> (가이드라인 티어 = [GUIDELINE_LICENSE_TIERS.md](./GUIDELINE_LICENSE_TIERS.md), 논문 티어 = [SPEC_PUBMED_PIPELINE.md](./SPEC_PUBMED_PIPELINE.md) §3)
 
 ---
 
