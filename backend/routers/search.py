@@ -13,11 +13,14 @@ codes, and exception translation.
 REGULATORY NOTES:
   - All responses include disclaimer (F120) via DisclaimerMixin.
   - Differential: NEVER "diagnosis" key — only "to_consider".
-  - Input is length-capped by the request Pydantic schemas.
+  - Input is length-capped by the request Pydantic schemas, and the whole
+    request body is capped at lib/body_size_limit.MAX_SEARCH_BODY_BYTES by
+    BodySizeLimitMiddleware (413) — registered in main.py, not here, so the
+    oversized body never reaches Pydantic or Claude (Round 332).
 """
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException
 
 from models.clinref import (
     ClinicalSearchRequest,
@@ -31,10 +34,7 @@ router = APIRouter(tags=["search"])
 
 
 @router.post("/clinical", response_model=ClinicalSearchResponse)
-async def clinical_search(
-    body: ClinicalSearchRequest,
-    request: Request,
-) -> ClinicalSearchResponse:
+async def clinical_search(body: ClinicalSearchRequest) -> ClinicalSearchResponse:
     """
     Natural language clinical scenario search.
 

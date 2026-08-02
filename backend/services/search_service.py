@@ -70,9 +70,10 @@ _ANTHROPIC_MODEL: str = os.environ.get("ANTHROPIC_MODEL", "claude-haiku-4-5")
 _PUBMED_BASE: str = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 _PUBMED_EMAIL: str = os.environ.get("PUBMED_EMAIL", "admin@guideone.kr")
 
-# Body size guard — FastAPI does not natively limit body; kept for parity
-# with the pre-extraction router (currently unused, same as before).
-_MAX_BODY_BYTES: int = 8192
+# Body size guard lives at the HTTP boundary, not here — see
+# lib/body_size_limit.MAX_SEARCH_BODY_BYTES (Round 332). Keeping a
+# transport limit in this module would drag a FastAPI concern into the
+# pure service layer (docs/SPEC_MCP_API.md §1).
 
 
 # ---------------------------------------------------------------------------
