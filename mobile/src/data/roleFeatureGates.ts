@@ -99,13 +99,41 @@ export interface TabSpec {
   readonly titleKey?: string;
 }
 
+/**
+ * 홈 슬롯 예산 — "홈은 서가다" (idea-collider 2026-08-02: 앱 홈 × 유한한 서가).
+ *
+ * 도서관은 "새 책이 들어오면 뭔가는 나간다"가 물리적으로 강제된다. 홈이 그냥
+ * 배열이면 무한히 늘어나고, 기능 최대주의가 홈에 그대로 쌓인다. 그래서 길이를
+ * **타입으로** 묶는다 — 7번째 위젯을 넣으면 tsc 가 거부하고, 그 자리에서
+ * "무엇을 뺄까"를 강제로 묻게 된다.
+ *
+ * 린트가 아니라 타입인 이유: 린트는 끄면 그만이지만 타입은 빌드를 세운다.
+ * F250(권고 문구를 컴파일 단계에서 거부)과 같은 계열의 장치다.
+ *
+ * 예산을 바꾸려면 이 타입을 고쳐야 하고, 그 diff 는 리뷰에서 반드시 눈에 띈다.
+ * 현재 프리셋 실측 길이: 4~6 (student 4 · private 4 · researcher 5 · 나머지 6).
+ */
+export type HomeLayoutSlots<T = HomeWidgetType> =
+  | readonly [T]
+  | readonly [T, T]
+  | readonly [T, T, T]
+  | readonly [T, T, T, T]
+  | readonly [T, T, T, T, T]
+  | readonly [T, T, T, T, T, T];
+
+/** 홈 자유 슬롯 상한. 위 튜플 유니온의 최대 항수와 반드시 일치시킬 것. */
+export const HOME_SLOT_BUDGET = 6;
+
 export interface RoleFeatureGate {
   segment: Segment;
   features: FeatureFlags;
   /** Default landing tab on app open */
   defaultTab: string;
-  /** Home screen layout priority — widget types in order */
-  homeLayout: HomeWidgetType[];
+  /**
+   * Home screen layout priority — widget types in order.
+   * 최대 6칸(HOME_SLOT_BUDGET). 초과하면 컴파일 실패한다 — 의도된 마찰이다.
+   */
+  homeLayout: HomeLayoutSlots;
   /**
    * R171 — Rounds 탭 dashboard 의 widget 순서.
    * undefined = 이 segment 는 회진 탭 hidden (개원의·연구자·학생).
