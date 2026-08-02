@@ -121,6 +121,8 @@ export type CardSection =
 export type LicenseType =
   | 'PUBLIC_NURI'
   | 'PUBLIC_NURI_CANDIDATE'
+  /** US federal government works — no copyright attaches (17 USC §105). CDC / USPSTF. */
+  | 'PUBLIC_DOMAIN_US_GOV'
   | 'CC_BY'
   | 'CC_BY_ND'
   | 'CC_BY_NC'
