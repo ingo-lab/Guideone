@@ -207,6 +207,8 @@ cd mobile && npx expo start
 
 | 주제 | 링크 |
 |---|---|
+| **전체 기능 총람** (92 features 도메인별 요약) | [`docs/FEATURES_OVERVIEW.md`](./docs/FEATURES_OVERVIEW.md) |
+| **병동 가이드라인 노출 로드맵** (zero-input 회진 UX) | [`docs/ROADMAP_GUIDELINE_SURFACING.md`](./docs/ROADMAP_GUIDELINE_SURFACING.md) |
 | **🔴 견고성·방향성 마스터 플랜** (감사 기반 Sonnet 5 실행 스펙) | [`docs/MASTER_HARDENING_PLAN.md`](./docs/MASTER_HARDENING_PLAN.md) |
 | **개발 → 배포 워크플로우** (Claude Code ↔ GitHub ↔ Cloudflare) | [`docs/WORKFLOW.md`](./docs/WORKFLOW.md) |
 | **Phase 1 진입 절차** (백엔드 연결) | [`docs/PHASE_1_LAUNCH.md`](./docs/PHASE_1_LAUNCH.md) |
