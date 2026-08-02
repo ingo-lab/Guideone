@@ -207,6 +207,11 @@ cd mobile && npx expo start
 
 | 주제 | 링크 |
 |---|---|
+| **🎯 K-UpToDate 마스터 기획서** (한국형 UpToDate 전환 전략) | [`docs/PRD_K_UPTODATE.md`](./docs/PRD_K_UPTODATE.md) |
+| **실행 로드맵 V2** (5트랙 · Phase 1–3 · 코딩 규율) | [`docs/ROADMAP_V2.md`](./docs/ROADMAP_V2.md) |
+| 공개 API + MCP 서버 스펙 (LLM 연동) | [`docs/SPEC_MCP_API.md`](./docs/SPEC_MCP_API.md) |
+| 외부 지식 소스 통합 (Radiopaedia·PubMed 외) | [`docs/SPEC_EXTERNAL_SOURCES.md`](./docs/SPEC_EXTERNAL_SOURCES.md) |
+| 디자인 V2 "Clinical Editorial" (+ [목업](./docs/design/mockup-v2.html)) | [`docs/DESIGN_V2.md`](./docs/DESIGN_V2.md) |
 | **전체 기능 총람** (92 features 도메인별 요약) | [`docs/FEATURES_OVERVIEW.md`](./docs/FEATURES_OVERVIEW.md) |
 | **병동 가이드라인 노출 로드맵** (zero-input 회진 UX) | [`docs/ROADMAP_GUIDELINE_SURFACING.md`](./docs/ROADMAP_GUIDELINE_SURFACING.md) |
 | **🔴 견고성·방향성 마스터 플랜** (감사 기반 Sonnet 5 실행 스펙) | [`docs/MASTER_HARDENING_PLAN.md`](./docs/MASTER_HARDENING_PLAN.md) |
