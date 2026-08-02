@@ -208,6 +208,7 @@ cd mobile && npx expo start
 | 주제 | 링크 |
 |---|---|
 | **🎯 K-UpToDate 마스터 기획서** (한국형 UpToDate 전환 전략) | [`docs/PRD_K_UPTODATE.md`](./docs/PRD_K_UPTODATE.md) |
+| **🧭 IA & 앱 전체 플로우 V3** (5탭 결정 · 코어 플로우 5종 · 테마) | [`docs/IA_AND_FLOW_V3.md`](./docs/IA_AND_FLOW_V3.md) |
 | **실행 로드맵 V2** (5트랙 · Phase 1–3 · 코딩 규율) | [`docs/ROADMAP_V2.md`](./docs/ROADMAP_V2.md) |
 | 공개 API + MCP 서버 스펙 (LLM 연동) | [`docs/SPEC_MCP_API.md`](./docs/SPEC_MCP_API.md) |
 | 외부 지식 소스 통합 (Radiopaedia·PubMed 외) | [`docs/SPEC_EXTERNAL_SOURCES.md`](./docs/SPEC_EXTERNAL_SOURCES.md) |
