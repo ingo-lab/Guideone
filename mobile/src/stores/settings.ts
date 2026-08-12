@@ -107,6 +107,12 @@ export interface SettingsState {
    * 유효 범위: 1–30분. Default 5분/환자.
    */
   roundsTimerTargetMinPerPatient: number;
+  /**
+   * RG01 (2026-07) — "추론 먼저" 학습 모드.
+   * 켜면 오프/학습 문맥에서 도구 결과를 열기 전 예측을 먼저 커밋(ReasoningGate).
+   * never-skilling 방어(Nat Med 2026). 당직/근무 중엔 자동 우회. Default off — 마찰 0.
+   */
+  reasoningLearningMode: boolean;
   setLang: (lang: Lang) => void;
   setTheme: (theme: Theme) => void;
   setFontScale: (fontScale: number) => void;
@@ -122,6 +128,7 @@ export interface SettingsState {
   setRoundsPreset: (id: DisplayStatusPresetId) => void;
   setBookmarksViewMode: (mode: 'list' | 'grid') => void;
   setRoundsTimerTargetMinPerPatient: (v: number) => void;
+  setReasoningLearningMode: (v: boolean) => void;
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -144,6 +151,7 @@ export const useSettingsStore = create<SettingsState>()(
       roundsPreset: DEFAULT_PRESET,
       bookmarksViewMode: 'list',
       roundsTimerTargetMinPerPatient: 5,
+      reasoningLearningMode: false,
       setLang: (lang) => set({ lang }),
       setTheme: (theme) => set({ theme }),
       setFontScale: (fontScale) => set({ fontScale }),
@@ -168,11 +176,13 @@ export const useSettingsStore = create<SettingsState>()(
         const clamped = Math.max(1, Math.min(30, Math.round(v)));
         set({ roundsTimerTargetMinPerPatient: clamped });
       },
+      setReasoningLearningMode: (reasoningLearningMode) =>
+        set({ reasoningLearningMode }),
     }),
     {
       name: 'go.settings',
       storage: createJSONStorage(() => AsyncStorage),
-      version: 10,
+      version: 11,
       migrate: (persistedState, _version) => {
         const s = (persistedState ?? {}) as Partial<SettingsState>;
         // v1 → v2: emrVisionEnabled 추가.
@@ -184,6 +194,7 @@ export const useSettingsStore = create<SettingsState>()(
         // v7 → v8: roundsPreset 추가 (R160, default 'general').
         // v8 → v9: bookmarksViewMode 추가 (R178, default 'list').
         // v9 → v10: roundsTimerTargetMinPerPatient 추가 (R183, default 5).
+        // v10 → v11: reasoningLearningMode 추가 (RG01, default false — opt-in).
         return {
           ...s,
           emrVisionEnabled: s.emrVisionEnabled ?? false,
@@ -198,6 +209,7 @@ export const useSettingsStore = create<SettingsState>()(
           roundsPreset: s.roundsPreset ?? DEFAULT_PRESET,
           bookmarksViewMode: s.bookmarksViewMode ?? 'list',
           roundsTimerTargetMinPerPatient: s.roundsTimerTargetMinPerPatient ?? 5,
+          reasoningLearningMode: s.reasoningLearningMode ?? false,
         } as SettingsState;
       },
     },

@@ -17,9 +17,21 @@ INPUT="$(cat)"
 TOOL=$(echo "$INPUT" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('tool_name',''))" 2>/dev/null || echo "")
 FILE=$(echo "$INPUT" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('tool_input',{}).get('file_path',''))" 2>/dev/null || echo "")
 
-# 적용 범위: 카드 / 보험 / 점수 detail screen, 가이드라인 본문 카드
+# 적용 범위: 카드 / 보험 / 점수 detail screen + 임상 인접 루트 화면.
+# R2026-07 수정: 루트 임상 화면(logbook/call-log/checklist-reader/review-queue 등)이
+# app/cards|insurance|scores|legal/ 밖에 있어 이전 case 가 못 잡던 버그 수정
+# (컴플라이언스 감사 P0: 4개 화면 면책 누락). 비임상 화면은 아래 allowlist 로 제외.
 case "$FILE" in
-  *"app/cards/"*".tsx" | *"app/insurance/"*".tsx" | *"app/scores/"*".tsx" | *"app/legal/"*".tsx")
+  # 명백한 비임상 루트 화면 — 면책 불요, 조기 통과 (오탐 방지)
+  *"app/faq.tsx" | *"app/settings"*".tsx" | *"app/profile"*".tsx" | *"app/index.tsx" \
+  | *"app/data-export.tsx" | *"app/onboarding"*".tsx" | *"app/(tabs)/_layout.tsx")
+    exit 0
+    ;;
+  # 가드 대상: 카드/보험/점수/약관 디렉토리 + 임상 인접 루트·하위 화면
+  *"app/cards/"*".tsx" | *"app/insurance/"*".tsx" | *"app/scores/"*".tsx" | *"app/legal/"*".tsx" \
+  | *"app/calc/"*".tsx" | *"app/checklist/"*".tsx" | *"app/rounds/"*".tsx" \
+  | *"app/logbook.tsx" | *"app/call-log.tsx" | *"app/checklist-reader.tsx" \
+  | *"app/review-queue.tsx" | *"app/dday.tsx" | *"app/mnemonics.tsx" | *"app/abbreviations.tsx")
     ;;
   *)
     exit 0  # not a screen we guard
