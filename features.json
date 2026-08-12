@@ -1,7 +1,7 @@
 {
-  "_comment": "GuideOne v1.0 features. 2026-05-08 8 리서치 리포트 (5 Sprint-0 + 3 Sprint-2: handoff/hospital_modes/paging) 종합 후 Sprint 0-2 features 추가. 2026-05-10 QA-verifier Round 116-121 audit: F210 flipped true, new CR01-04/GL01/OPS01-02 features added.",
+  "_comment": "GuideOne v1.1 features. R333 임상 협업 계획(COL01-05: anchor 토론, 비식별 케이스, 지정 공유, 로컬 overlay, moderation) 추가.",
   "_version": "v3",
-  "_last_updated": "2026-06-08",
+  "_last_updated": "2026-08-12",
   "_sprint_0_focus": "F210, F230, F250, F340, F350, EDU01 — 시험 직후 (2026-05-09 ~ 2026-06-08) 6주 sprint.",
   "_sprint_2_focus": "HM01-03 + PG01 + HO01 — 2026-06-15 ~ 2026-07-15 (4주 sprint 2A). docs/research/SPRINT_2_PLAN.md 기반.",
   "features": [
@@ -3813,6 +3813,224 @@
         "NOTE bullet 5: F250 action verb lint on backend response summaries not formally run; search index is metadata-only so risk is low but not CI-enforced"
       ],
       "_qa_note": "Backend API complete (6/6 acceptance bullets met at API level). E2E navigation bullet deferred to Round 124 Track B mobile wiring. Do not flip until BE04 mobile integration ships."
+    }
+  ],
+  "round_333_features": [
+    {
+      "id": "COL01",
+      "category": "community",
+      "phase": "Clinical-Collaboration-1",
+      "priority": "P0",
+      "description": "가이드라인 버전·페이지/섹션 anchor 기반 적용 한계·로컬 차이·근거 토론",
+      "_research_origin": "2026-08-12 사용자 요청 + docs/plans/2026-08-12-clinical-collaboration-plan.md",
+      "steps": [
+        "공식 guideline ID/version/source URL/page/section locator에 토론 연결",
+        "적용 한계·로컬 차이·근거 질문·업데이트 제보·운영 장벽 유형",
+        "원문 복사 없이 작성자 paraphrase + 공식 URL/DOI",
+        "private/hospital/verified-network scope와 version stale 상태",
+        "댓글·답글·근거 유형·신고·감사 이력"
+      ],
+      "acceptance": [
+        "가이드라인 본문·표·그림·excerpt가 DB, 로그, 검색 index에 0 byte 저장된다",
+        "다른 scope 사용자는 thread 존재 여부도 확인할 수 없다",
+        "가이드라인 개정 시 이전 version 토론에 stale 표시와 새 version 연결이 제공된다",
+        "공식 출처와 동료 의견이 별도 라벨·영역으로 표시된다",
+        "작성·댓글·수정·삭제·신고·export가 client/server PHI와 F250 가드를 통과한다",
+        "모든 detail/compose 화면에 DisclaimerFooter가 표시된다"
+      ],
+      "passing": false,
+      "completed": [
+        "Phase 0 로컬 CommunityNotes, userPosts, noteComments, ReactionBar UI 존재"
+      ],
+      "pending": [
+        "서버 discussion schema/API/RLS",
+        "versioned anchor composer",
+        "실제 인증 계정 기반 sync와 moderation"
+      ],
+      "_persona_verified": true,
+      "_persona_count": 6,
+      "_persona_categories": [
+        "실습생",
+        "인턴",
+        "R1",
+        "R4",
+        "교수님",
+        "연구자"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-333--clinical-collaboration-plan-col01-col05"
+    },
+    {
+      "id": "COL02",
+      "category": "community",
+      "phase": "Clinical-Collaboration-2",
+      "priority": "P0",
+      "description": "비식별 구조화 케이스 컨퍼런스와 집중해서 볼 포인트 공유",
+      "_research_origin": "2026-08-12 사용자 요청 + docs/plans/2026-08-12-clinical-collaboration-plan.md",
+      "steps": [
+        "연령대·진료 환경·분과·상대 시간만 사용하는 구조화 작성기",
+        "적용이 애매한 조건·집중 포인트 최대 3개·교육 토론 질문 필수",
+        "관련 가이드라인 메타데이터와 공식 URL/DOI 연결",
+        "direct/group/hospital/verified-network 공개 범위와 90일 기본 보존",
+        "MVP 텍스트 only — 환자 사진·EMR/DICOM/PDF 첨부 금지"
+      ],
+      "acceptance": [
+        "이름·이니셜·병록번호·연락처·주소·정확 날짜가 client/server 양쪽에서 차단된다",
+        "희귀 사건·정확 나이·작은 조직 등 재식별 조합 위험은 moderation queue로 격리된다",
+        "환자별 진단·처방·투여·시행 요청이 게시되지 않는다",
+        "수신자 아닌 계정은 검색·알림·deep link로 접근할 수 없다",
+        "작성자가 grant 회수·보존 기간 단축·삭제·export를 수행할 수 있다",
+        "OS push/analytics/log에 케이스 본문 또는 PHI가 포함되지 않는다"
+      ],
+      "passing": false,
+      "completed": [
+        "Phase 0 커뮤니티 case category와 텍스트 PHI heuristic 존재"
+      ],
+      "pending": [
+        "구조화 case schema/API",
+        "재식별 조합 탐지와 retention purge",
+        "첨부 차단·moderation·수신자 ACL"
+      ],
+      "_persona_verified": true,
+      "_persona_count": 6,
+      "_persona_categories": [
+        "실습생",
+        "인턴",
+        "R1",
+        "R4",
+        "교수님",
+        "연구자"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-333--clinical-collaboration-plan-col01-col05"
+    },
+    {
+      "id": "COL03",
+      "category": "sharing",
+      "phase": "Clinical-Collaboration-1",
+      "priority": "P0",
+      "description": "지정 사용자·그룹·분과·병원별 resource grant와 최소 권한 공유",
+      "_research_origin": "2026-08-12 사용자 요청 + docs/plans/2026-08-12-clinical-collaboration-plan.md",
+      "steps": [
+        "private/direct/group/department/hospital/verified-network scope",
+        "view/comment/edit/review/publish permission",
+        "만료·회수 가능한 grant와 로그인 필수 1회성 capability token",
+        "본문을 복제하지 않는 access audit event",
+        "같은 조직 또는 명시적 연결 계정만 recipient 검색"
+      ],
+      "acceptance": [
+        "permission matrix 전 조합이 기본 거부 정책을 만족한다",
+        "만료·회수 후 list/search/notification/deep-link/cache 모든 경로가 차단된다",
+        "raw resource ID·token 원문이 공유 URL·로그·analytics에 노출되지 않는다",
+        "권한 없는 계정에는 404-equivalent 응답으로 존재 여부를 숨긴다",
+        "작성자가 grant·접근 이력·만료를 한 화면에서 관리할 수 있다",
+        "private/direct/group 콘텐츠는 외부 embedding/search provider로 전송되지 않는다"
+      ],
+      "passing": false,
+      "completed": [
+        "Phase 0 ShareSheet/recipient picker UI와 hospital visibility 개념 존재"
+      ],
+      "pending": [
+        "resource_grants/share_tokens/audit_events schema",
+        "서버 permission evaluator와 RLS",
+        "recipient/group 관리·회수 UX"
+      ],
+      "_persona_verified": true,
+      "_persona_count": 6,
+      "_persona_categories": [
+        "실습생",
+        "인턴",
+        "R1",
+        "R4",
+        "교수님",
+        "연구자"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-333--clinical-collaboration-plan-col01-col05"
+    },
+    {
+      "id": "COL04",
+      "category": "hospital",
+      "phase": "Clinical-Collaboration-3",
+      "priority": "P0",
+      "description": "공식 지침과 분리된 병원·분과 로컬 프로토콜 overlay 승인·버전 workflow",
+      "_research_origin": "기존 HM02/004_hospital_protocols 확장 + 2026-08-12 사용자 요청",
+      "steps": [
+        "공식 guideline locator와 자체 작성 local delta 분리",
+        "draft/in_review/approved/effective/retired 상태",
+        "author/reviewer/publisher 역할과 revision diff·approval·rollback",
+        "시행일·검토 예정일·stale·retired 상태",
+        "direct/group/department/hospital scope와 병원 소유권"
+      ],
+      "acceptance": [
+        "로컬 작성자가 official guideline 레코드나 공식 원문을 수정·복제할 수 없다",
+        "reviewer/publisher 역할만 approved/effective 전환을 수행한다",
+        "다른 병원은 protocol 행 존재 여부·revision·approval을 확인할 수 없다",
+        "모든 revision은 immutable hash와 작성·검토·승인 감사를 보존한다",
+        "검토 기한 경과 overlay는 stale 표시되고 retired 버전은 기본 숨김 처리된다",
+        "병원 멤버가 떠나도 protocol 소유권과 승인 이력은 병원에 유지된다"
+      ],
+      "passing": false,
+      "completed": [
+        "기존 hospital protocol CRUD, revision, author edit, hospital/department/draft visibility 구현",
+        "migration 004의 hospital membership RLS 초안과 mobile local-first cache 존재"
+      ],
+      "pending": [
+        "JWT auth.uid 기반 권한으로 user_id/hospital header 신뢰 제거",
+        "official locator/local delta 분리 schema migration",
+        "reviewer/publisher 승인·diff·stale·rollback UX"
+      ],
+      "_persona_verified": true,
+      "_persona_count": 6,
+      "_persona_categories": [
+        "실습생",
+        "인턴",
+        "R1",
+        "R4",
+        "교수님",
+        "연구자"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-333--clinical-collaboration-plan-col01-col05"
+    },
+    {
+      "id": "COL05",
+      "category": "compliance",
+      "phase": "Clinical-Collaboration-1",
+      "priority": "P0",
+      "description": "검증 의료인 커뮤니티 moderation·신뢰·보존·appeal 운영 체계",
+      "_research_origin": "2026-08-12 사용자 요청 + docs/LEGAL.md",
+      "steps": [
+        "학생·의사부터 시작하는 자격 및 조직 membership 만료 검증",
+        "named/pseudonymous 표시와 검증 계정 감사 연결",
+        "PHI·환자별 지시·저작권·사칭·괴롭힘·광고 신고",
+        "자동 격리·임상 reviewer escalation·제재·appeal",
+        "케이스 retention purge·계정 export/delete·audit pseudonymization"
+      ],
+      "acceptance": [
+        "미인증 계정은 의료인 커뮤니티 작성 권한을 얻지 못한다",
+        "pseudonymous 게시물도 운영상 검증 계정과 추적 가능한 감사 이력을 가진다",
+        "PHI 신고 콘텐츠는 일반 피드에서 즉시 격리된다",
+        "moderator는 임상적 옳고 그름을 단독 확정하지 않고 임상 reviewer에게 escalation한다",
+        "운영 결정에 이유·담당자·시간·appeal 상태가 기록된다",
+        "간호사·약사 등 미지원 직역을 인증 완료로 잘못 표시하지 않는다"
+      ],
+      "passing": false,
+      "completed": [
+        "Phase 0 reaction/report hide와 student/physician license tier가 로컬로 존재"
+      ],
+      "pending": [
+        "실제 credential·membership SoT",
+        "moderation queue/admin console/appeal",
+        "retention·export·delete server jobs"
+      ],
+      "_persona_verified": true,
+      "_persona_count": 6,
+      "_persona_categories": [
+        "실습생",
+        "인턴",
+        "R1",
+        "R4",
+        "교수님",
+        "연구자"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-333--clinical-collaboration-plan-col01-col05"
     }
   ],
   "_rounds_116_122_additions": {

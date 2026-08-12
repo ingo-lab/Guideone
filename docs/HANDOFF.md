@@ -7,6 +7,61 @@
 
 ---
 
+## ★ 세션 2026-08-12 (R333) — 임상 협업·병원 오버레이 계획
+
+### 1. 현재 진행 상태 (Done)
+- 사용자 요청(가이드라인 포인트 토론·비식별 케이스 발표·병원별 조정·지정 공유)을 하나의 검증 의료인 협업 이니셔티브로 정의.
+- 상세 spec: `docs/plans/2026-08-12-clinical-collaboration-plan.md`.
+- PRD v1.1: US-100–113, F-100–115, 보안·비범위·성공지표 반영.
+- `features.json`: COL01–COL05 추가, 전부 `passing:false`, 구현/미구현 경계와 acceptance 명시.
+- Rule B: `docs/persona-verification.md` R333에 실제 persona code 6명/6개 카테고리 기록.
+- 기존 자산 감사: 로컬 community/comments/reactions + hospital protocol CRUD/revision/RLS 초안 재사용 가능. 서버 discussion, version anchor, recipient ACL, approval workflow는 미구현.
+- 컴플라이언스 결정: 공식 본문 0 byte, 공식 지침과 local overlay 분리, 실제 비식별 케이스 사전 privacy review, MVP 파일/이미지 업로드 금지, 인터넷 공개·검색엔진 색인 금지.
+
+### 2. 다음 라운드 즉시 시작 가능 (Next)
+
+**Track A — 권한 기반 (backend-dev + database-engineer, large)**
+- `organizations`, `organization_memberships`, `groups`, `group_members`, `resource_grants`, `share_tokens`, `audit_events` schema + RLS.
+- JWT `auth.uid()`를 유일한 actor SoT로 사용. request body/query/header의 `user_id`, `hospital_code`로 권한 판정 금지.
+- permission matrix와 cross-tenant SQL/API 테스트 선행.
+
+**Track B — 가이드라인 anchor 토론 (mobile-dev + backend-dev, medium)**
+- `discussion_threads/comments/evidence_links` API와 가이드라인 상세 “현장 토론” UI.
+- target = guideline ID/version/official URL/page/section locator. 본문·excerpt 저장 금지.
+- 기존 `CommunityNotes`, `ReactionBar`, 신고 UI 재사용. F120·PHI·F250·version stale 테스트.
+
+**Track C — 비식별 케이스 (mobile-dev + security-auditor, medium)**
+- structured text-only composer: synthetic/real_deidentified, age band, care setting, relative timeline, focus points, question, evidence links.
+- 실제 케이스는 자동 가드 통과 후에도 privacy moderation 전 게시 금지.
+- direct/group/hospital ACL + 90일 기본 retention. 첨부파일 없음.
+
+**Track D — 로컬 overlay migration (database-engineer + mobile-dev, large)**
+- 기존 `hospital_protocols.body_md` 중심 모델을 official locator + self-authored local delta로 분리.
+- draft/in_review/approved/effective/retired, author/reviewer/publisher, approvals, immutable revisions, stale/retired UX.
+
+### 3. 블록 / 사용자 액션 대기 (Blocked)
+- 첫 베타 병원/분과와 reviewer·publisher 담당자 지정.
+- verified-network에 의대생 읽기를 포함할지 제품 결정.
+- 병원 프로토콜 최소 승인자 수·검토 주기 결정.
+- 실제 케이스 기본 보존 90일과 privacy/clinical moderator 운영 책임자 확정.
+- 추가 직역(간호사·약사 등) 인증 데이터 소스·절차 확정 전 “전체 의료종사자 인증” 표기 불가.
+- Supabase Auth/Seoul DB 활성화 전 실제 멤버십·RLS E2E 불가.
+
+### 4. 오류 history (Errors)
+- 기존 `protocols.py`는 API 입력의 `uploaded_by_user_id`/`changed_by_user_id`와 일부 `requesting_user_id`를 actor로 사용. 실공유 전 JWT actor로 교체하지 않으면 IDOR 위험.
+- 기존 migration 004의 draft author SELECT는 membership 없이도 허용되고, author-only update가 병원 소유·reviewer workflow와 맞지 않음.
+- 기존 community는 device-local demo이며 hospital/public 2단계뿐. 실사용자에게 이미 서버 공유되는 것으로 오해시키면 안 됨.
+- 기존 community compose는 이미지 첨부를 제공하지만 신규 임상 케이스 MVP에서는 비식별 자동화·사람 검수 전 이미지 경로를 사용하면 안 됨.
+
+### 5. Open follow-ups (Backlog)
+- P0: COL03 권한 기반 → COL01 토론 → COL02 케이스 → COL04 overlay 순서.
+- P0: COL05 moderation queue·appeal·retention/export/delete jobs.
+- P1: 병원 SSO/SCIM, 재직 만료 자동 회수, 조직별 보존 정책.
+- P2: 안전한 이미지 redaction은 별도 법률·기관 계약·사람 검수 제품으로 재검토.
+- 명시적 비범위 유지: AI 환자별 답변, 인터넷 공개, 원본 EMR/DICOM/PDF, 가이드라인 본문 저장.
+
+---
+
 ## ★ 세션 2026-06-12 (R285–R289) — anticipatory 확장 + roster bridge + 머지 준비
 
 > /loop 자율 루프 계속. idea-collider로 SS01을 reactive→anticipatory로 확장 후, 채택 감사 발견에 따라 plumbing 연결. 개발 팀(병렬 에이전트) 매 라운드 가동. **PR #147 = 14 commits, merge-ready.**
