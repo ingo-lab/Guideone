@@ -2343,6 +2343,36 @@ const STRINGS: Dict = {
   'calccompact.cancel': { ko: '취소', en: 'Cancel' },
   'calccompact.insert': { ko: '메모에 삽입', en: 'Insert into note' },
   'calccompact.a11y.numberInput': { ko: '{label} 숫자 입력', en: '{label} number input' },
+
+  // ---------------------------------------------------------------
+  // Round 334 — CM01 Point discussion pill (cm.point.*)
+  // ---------------------------------------------------------------
+  'cm.point.pill.label': { ko: '이 항목 동료 토론 ({count})', en: 'Peer discussion ({count})' },
+  'cm.point.pill.a11y': { ko: '동료 토론 {count}건 — 열기', en: 'Open peer discussion, {count} entries' },
+  'cm.point.cta.start': { ko: '동료 토론 시작', en: 'Start discussion' },
+  'cm.point.guidelineLevel': { ko: '가이드라인 수준의 토론 항목입니다. 세부 항목이 설정되지 않았습니다.', en: 'Discussion is at the guideline level. No specific point is set.' },
+
+  // ---------------------------------------------------------------
+  // Round 334 — HP05 adaptation panel (hp.adapt.*)
+  // ---------------------------------------------------------------
+  'hp.adapt.eyebrow': { ko: '원내 적용 메모', en: 'Hospital Adaptation Note' },
+  'hp.adapt.cta.write': { ko: '원내 적용 메모 작성', en: 'Write adaptation note' },
+  'hp.adapt.badge.aligned': { ko: '병원 적용 메모', en: 'Hospital Adaptation' },
+  'hp.adapt.badge.narrower': { ko: '적용 범위 차이', en: 'Scope Difference' },
+  'hp.adapt.badge.broader': { ko: '적용 범위 차이', en: 'Scope Difference' },
+  'hp.adapt.badge.differs': { ko: '학회 지침과 다름', en: 'Differs from Society Guideline' },
+  'hp.adapt.badge.unspecified': { ko: '병원 적용 메모', en: 'Hospital Adaptation' },
+  'hp.adapt.banner.aligned': { ko: '학회 지침과 같은 방향의 원내 적용 메모입니다.', en: 'This hospital note is consistent with the society guideline.' },
+  'hp.adapt.banner.narrower': { ko: '학회 지침과 적용 범위가 다른 원내 메모입니다. 학회 원문이 공식 기준입니다.', en: 'This hospital note has a different scope than the society guideline. The society source is the official reference.' },
+  'hp.adapt.banner.broader': { ko: '학회 지침과 적용 범위가 다른 원내 메모입니다. 학회 원문이 공식 기준입니다.', en: 'This hospital note has a different scope than the society guideline. The society source is the official reference.' },
+  'hp.adapt.banner.differs': { ko: '이 메모는 학회 지침과 내용이 다릅니다. 학회 원문이 공식 기준이며, 본 메모는 원내 운영 참고용입니다.', en: 'This note differs from the society guideline. The society source is the official reference; this note is for internal reference only.' },
+  'hp.adapt.banner.unspecified': { ko: '작성자가 학회 지침과의 관계를 표시하지 않았습니다. 학회 원문 링크가 함께 표시됩니다.', en: 'The author has not indicated the relationship to the society guideline. The society source link is shown alongside.' },
+  'hp.adapt.badge.stale90': { ko: '검수 90일 경과', en: 'Review overdue 90d' },
+  'hp.adapt.banner.stale90': { ko: '90일 이상 검수 기록이 없는 메모입니다.', en: 'No review record for over 90 days.' },
+  'hp.adapt.badge.stale180': { ko: '검수 180일 경과', en: 'Review overdue 180d' },
+  'hp.adapt.banner.stale180': { ko: '180일 이상 검수 기록이 없는 메모입니다.', en: 'No review record for over 180 days.' },
+  'hp.adapt.openOfficial': { ko: '학회 원문 열기', en: 'Open society source' },
+  'hp.adapt.version': { ko: 'v{version}', en: 'v{version}' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {
