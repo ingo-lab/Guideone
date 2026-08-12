@@ -7,24 +7,26 @@
 
 ---
 
-## ★ Round 277 (2026-08-12) — GuideOne-mini v1.0 complete plan restored
+## ★ Round 278 (2026-08-12) — mini v1.0 detailed plan + community + hospital-local guidelines
 
 ### Done
-- Restored the user's full required scope in `docs/GUIDEONE_SMALLCAP_PLAN.md`: multi-profile, private/shared PDF libraries with S3 and Korean OCR, manual conference curation, PubMed bibliometrics/saves/notes, calculator requests, email auth, Expo multi-platform delivery, separate admin web plus app mode, notifications, Mixpanel/Sentry, legal review, i18n, and feedback screenshots.
-- The plan keeps Figma and the PDF technical POC as implementation gates. No product code is started before user approval.
+- `docs/GUIDEONE_SMALLCAP_PLAN.md` expanded to a per-feature specification (purpose, behavior, data, permissions, error states, acceptance criteria) covering auth, multi-profile, personal/shared PDF libraries, conferences, PubMed, calculators, notifications, feedback, and admin operations.
+- Added two requested domains: a community layer (guideline-point critique anchored to a guideline section, case sharing, questions, free discussion, reporting/moderation) and hospital-local guideline adaptations (overlay documents with immutable revisions, curator approval, and five sharing scopes including expiring read-only links).
+- Documented a clinician-verification gate, PHI structured-input rules for case posts, and the distinction between app-generated output (F250 enforced) and user-authored documents (labeled and review-gated).
+- Recorded the three P0 multi-tenant authorization defects found in the existing backend as prerequisites, because hospital sharing and community scoping depend on them.
 
 ### Next
-- Obtain user review of the complete plan, then build Figma flows and the PDF POC.
-- Only after those results are accepted, create the Phase 1 implementation task breakdown.
+- User decisions needed on the six open items in the plan, including verification method, default community scope, case images, external protocol links, bibliometric source, and storage cost limits.
+- Then P0 authorization/RLS fixes, Figma flows, and the PDF POC before any feature implementation.
 
 ### Blocked
-- Legal document amendments require a qualified lawyer's review before release, especially for PDF copyright, authentication, analytics/error telemetry, feedback data, and international data transfers.
+- Legal review still required for privacy policy, terms, medical disclaimer, community operating policy, and PDF upload/copyright terms.
 
 ### Errors
 - None in this planning round.
 
 ### Open follow-ups
-- No coding until the user approves the complete plan and reviews the Figma/POC gate.
+- No product coding until the plan is approved and the P0 authorization fixes land.
 
 ---
 
