@@ -7,24 +7,24 @@
 
 ---
 
-## ★ Round 275 (2026-08-12) — GuideOne-SmallCap planning baseline
+## ★ Round 276 (2026-08-12) — GuideOne-mini v1.0 scope correction
 
 ### Done
-- `docs/GUIDEONE_SMALLCAP_PLAN.md` added as the pre-implementation plan for a clinician-focused SmallCap extension: multi-profile, private/licensed-shared PDF libraries, manual conference curation, PubMed saves/notes, existing 27 calculators, email/password auth, Expo multi-platform delivery, and separate admin web.
-- Plan records non-negotiable gates: Figma-first, Korean PDF POC (`pdfplumber` then `Tesseract kor+eng`), link-first/licensed PDF policy, no patient data, calculator SaMD guard, Supabase RLS + private S3 signed URLs, and i18n/observability constraints.
+- Replaced the over-scoped SmallCap plan with `GuideOne-mini v1.0`: email/password, multi-profile, existing 27 calculators, guideline metadata/official links, manually curated conference dates, PubMed saves/notes, local notifications, feedback, and KR/EN UI.
+- Explicitly deferred separate admin web, PDF/S3/OCR library, automated crawling, bibliometrics, Mixpanel, and calculator-request management. PDF POC remains a technical gate only, not a v1 feature.
 
 ### Next
-- Start only after product review: Figma core-flow mockups and the PDF POC are Phase 0 gates.
-- Resolve the five documented choices before database/API work: personal extraction-text retention, bibliometric provider, domestic society catalog owner/SLA, shared-PDF license approver, and fair-use/cost policy.
+- Start Figma core flows and the narrowly scoped PDF technical POC before coding.
+- After approval, implement Step 1 authentication/profile foundation, then reuse the existing GuideOne reference surfaces.
 
 ### Blocked
-- Legal document amendments require a qualified lawyer's review before the SmallCap PDF upload and public-library policy can be released.
+- Legal document amendments still require a qualified lawyer's review before release, especially for authentication, analytics/error telemetry, and feedback data.
 
 ### Errors
 - None in this planning round.
 
 ### Open follow-ups
-- Convert Phase 0 and Phase 1 into implementation tasks only after the POC result and Figma approval are available.
+- Convert the mini v1 steps into implementation tasks only after Figma and POC review.
 
 ---
 
