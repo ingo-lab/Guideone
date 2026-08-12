@@ -10,7 +10,7 @@
 ## ★ 세션 2026-08-12 (R275) — 검증된 의료인 커뮤니티·기관 프로토콜 설계
 
 ### Done
-- 신규 실행 명세: `docs/superpowers/specs/2026-08-12-verified-clinician-community.md`.
+- 신규 실행 명세: `docs/superpowers/specs/2026-08-12-verified-clinician-community.md` (`4876c70`).
 - 사용자 요청(가이드라인 포인트 토론·케이스 발표·기관별 수정/선별 공유)을 하나의 공개 게시판이 아닌 세 공간으로 분리: 검증 의료인 토론, 구조화된 교육용 케이스, 기관 소유 로컬 프로토콜 오버레이.
 - 기존 `hospital_protocols`/revision/membership 기반은 재사용 가능하지만, tenant 조직·세분화 권한·다중 승인·개별 공유·감사 로그에는 부족함을 명시.
 - 안전 결정: PHI/첨부/가이드라인 본문/환자별 조언/익명 공개를 initial release에서 제외; 원문은 metadata+official URL만 허용, local overlay는 원문 수정이 아닌 별도 소유·버전 문서.
