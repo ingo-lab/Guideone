@@ -21,6 +21,8 @@ GuideOne-SmallCap은 의대생, 전공의, 전문의, 교수가 병원·역할�
 
 제품의 첫 훅은 “모든 의료 콘텐츠를 모은 앱”이 아니라 **현재 병원·역할에 필요한 문서, 일정, 논문, 계산기만 바로 보이는 개인 워크스페이스**다.
 
+SmallCap은 별도 무관 제품이 아니라 **기존 GuideOne의 검증된 기반을 선별해 재구성하는 후속 제품 트랙**이다. 기존 계정·콘텐츠의 자동 이관은 전제하지 않으며, 계산기·디자인 시스템·아키텍처 패턴만 감사 후 재사용한다.
+
 개발 착수 전 필수 산출물은 다음 두 가지다.
 
 - 핵심 화면 Figma 목업과 5개 페르소나 사용성 검토
@@ -46,6 +48,7 @@ GuideOne-SmallCap은 의대생, 전공의, 전문의, 교수가 병원·역할�
 - 개인 PDF는 소유자만 접근하며 SmallCap 단계에서는 공유 링크를 제공하지 않는다.
 - 공용 PDF는 관리자 등록만으로 공개되지 않는다. 라이선스와 배포 권리가 확인되고 검수된 문서만 공개할 수 있다.
 - “무제한”은 저장 비용과 남용을 무제한 보장하는 문구로 사용하지 않는다. 제품 정책은 **공정 사용 정책이 적용되는 넉넉한 개인 문서 보관**으로 표현한다.
+- 이는 Q16의 “용량 제한 없음” 결정을 운영 안전상 수정하는 제안이며 Product Owner의 명시적 재승인이 필요하다.
 - 내부적으로 파일별 안전 상한, 사용자별 soft quota, rate limit, 휴지통 보존기간, 유료 증설 정책을 둔다. 초기 상한은 PDF POC와 비용 모델 검증 후 확정한다.
 - 즐겨찾기 PDF는 명시적 동의를 받아 오프라인 저장한다. 공용 문서는 라이선스가 허용한 범위에서만 캐시한다.
 
@@ -65,8 +68,11 @@ GuideOne-SmallCap은 의대생, 전공의, 전문의, 교수가 병원·역할�
 - 보완 지표가 필요하면 OpenAlex 또는 Crossref를 출처별로 구분해 표시하며 서로 합산하지 않는다.
 - PubMed는 공식 Impact Factor를 제공하지 않는다.
 - Clarivate와 재배포 라이선스를 체결하기 전에는 공식 JIF를 제공하지 않는다. 대신 OpenAlex의 공개 저널 지표를 정확한 명칭과 산식으로 표시한다.
+- 정렬은 관련도, 최신순, 인기순을 제공한다. 인기순은 현재 검색 결과 페이지에 iCite/OpenAlex 값을 보강한 뒤 수행하는 **페이지 내 정렬**이며 전체 PubMed 결과의 전역 인기도 순위를 의미하지 않는다.
 - 기존 `mobile/src/lib/journal-if.ts`의 근사 IF 스냅샷은 출처·재배포 권한이 불충분하므로 프로덕션 데이터로 승계하지 않는다.
 - 초록과 원문은 각각의 저작권을 따른다. 원문은 PMC Open Access 또는 출판사·DOI deep link를 우선한다.
+- 초록은 기본적으로 요청 시 조회하고 장기 본문 인덱스에 넣지 않는다. 캐시가 필요하면 출처·보존기간·이용조건을 법무 검토한 뒤 별도 활성화한다.
+- NCBI E-utilities는 `tool`, 담당 `email`, API key를 설정하고 key 없이 초당 3회, key 사용 시 초당 10회 제한을 준수한다.
 
 ### 1.5 계산기
 
@@ -76,7 +82,10 @@ GuideOne-SmallCap은 의대생, 전공의, 전문의, 교수가 병원·역할�
 - 사용자는 새 계산기를 요청할 수 있고, 관리자는 라이선스·임상식·참고문헌·테스트 케이스·검수자를 확인한 뒤 코드 릴리스로 추가한다.
 - 관리자가 웹에서 임의 수식을 작성해 즉시 배포하는 범용 formula builder는 SmallCap 범위에서 제외한다. 잘못된 수식이 전체 사용자에게 배포되는 위험이 크기 때문이다.
 - 기존 “27개”는 제품의 초기 선택 세트로 해석한다. 현재 저장소에는 별도 score registry 30개와 formula calculator registry 71개가 있어 숫자가 일치하지 않는다.
-- 출시 목록은 라이선스 감사를 통과한 항목만 확정한다. 특히 `APACHE II`는 `docs/LEGAL.md`에서 Phase 1 금지 항목인데 현재 registry에 포함되어 있으므로 출시 전 제거·비노출 또는 정식 라이선스 확인이 필수다.
+- 출시 목록은 라이선스 감사를 통과한 항목만 확정한다. `docs/LEGAL.md` §1.1 #4의 금지 목록 전체를 registry, 역할별 pin, mock case, textbook index 등 모든 노출 표면에서 검사한다.
+- 특히 `APACHE II`는 현재 score와 formula registry에 중복 포함되어 있으므로 출시 전 제거·비노출 또는 정식 라이선스 확인이 필수다.
+- 동일 계산기가 score와 formula registry에 중복 구현된 경우 하나의 canonical definition과 하나의 golden test set만 유지한다.
+- 기존 약물 용량 계산기 8종은 환자별 입력에 따라 “감량”, “사용 보류” 등 행동 의미를 출력할 수 있으므로 SmallCap 기본 이관 대상에서 제외한다. SaMD·의약품 정보·라이선스 검토 후 수치형 참고 도구로 재설계할지 별도 승인한다.
 - 결과는 점수·수치·단위·출처만 표시한다. 처방, 투여, 시행, 입원 등의 후속 행동을 권고하지 않는다.
 
 ### 1.6 관리자·알림·분석·피드백
@@ -107,6 +116,7 @@ SmallCap 첫 릴리스에서 다음은 하지 않는다.
 - 완전 자동 학회 크롤링 또는 “국내 전체 일정 누락 없음” 보장
 - 사용자가 작성한 임의 계산식을 즉시 전체 사용자에게 배포
 - 소셜 로그인
+- 14세 미만 가입 또는 연령 확인 없는 우회 가입
 - 커뮤니티 게시판
 - 실시간 DB 복제
 
@@ -145,24 +155,25 @@ SmallCap 첫 릴리스에서 다음은 하지 않는다.
 
 ## 4. 권리·저작권 모델
 
-기존 “가이드라인 본문 0 byte 저장” 원칙은 계속 적용한다. SmallCap 개인 라이브러리와 충돌하지 않도록 자료의 권리 출처와 공개 범위를 분리한다.
+기존 “가이드라인 본문 0 byte 저장” 원칙은 계속 적용한다. SmallCap 개인 라이브러리와 충돌하지 않도록 자료의 권리 출처와 공개 범위를 분리한다. 기계 검사는 `rights_source`와 `visibility`를 함께 검사해, 권리 없는 공용·병원 문서 본문은 금지하고 owner-only 개인 문서는 허용하도록 바꾼다.
 
 | 자료 유형 | 본문 저장 | 접근 범위 | 검색 범위 | 공개 조건 |
 |---|---:|---|---|---|
 | 일반 학회 가이드라인 | 금지 | 전체 | 메타데이터만 | 공식 URL 표시 |
-| 공공누리·CC BY 등 검증 문서 | 허용 가능 | 전체 | 라이선스 범위 내 | 법무·임상 검수 |
+| 공공누리·CC 등 검증 문서 | 조건부 허용 | 전체 | 라이선스 범위 내 | 유형·상업이용·개작권·표시조건 검수 |
 | 개인 업로드 PDF | 허용 | 소유자만 | 소유자 전용 | 공유 기능 없음 |
 | 병원 자체 문서 | 허용 가능 | 승인된 병원·분과 | 동일 테넌트 | 기관 배포 권리 확인 |
 | GuideOne 자체 제작물 | 허용 | 정책에 따름 | 정책에 따름 | 내부 검수 |
 
 필수 가드:
 
-1. `rights_source`, `license_type`, `visibility`, `owner_user_id`를 독립 필드로 저장한다.
+1. `rights_source`, `license_type`, `visibility`, `owner_user_id`를 독립 필드로 저장한다. 공공누리 유형, 상업 이용 허용, 개작 허용, 출처 표시 의무도 별도 필드로 관리한다.
 2. 원본, 추출 텍스트, OCR 이미지, 검색 chunk, 메모는 같은 접근 제어를 상속한다.
 3. 개인 PDF는 전역 검색 인덱스에 절대 합류시키지 않는다.
 4. 업로드 전에 적법 보유 문서 확인과 환자 식별정보 업로드 금지 동의를 받는다.
 5. 저작권·PHI 신고, 즉시 숨김, 삭제, 감사 로그 절차를 둔다.
-6. `docs/LEGAL.md`와 `docs/GUIDELINE_LICENSE_TIERS.md`의 현재 표현 차이는 변호사 검토를 받아 단일 정책으로 정리한다.
+6. `CC BY-ND`와 개작 금지 공공누리 문서의 OCR·chunk·재조판이 허용되는지 별도 판단한다.
+7. `docs/LEGAL.md`와 `docs/GUIDELINE_LICENSE_TIERS.md`의 본문 저장·24시간 캐시 표현 차이는 변호사 검토를 받아 단일 정책으로 정리한다.
 
 ---
 
@@ -180,7 +191,8 @@ SmallCap 첫 릴리스에서 다음은 하지 않는다.
 | Web 로컬 저장 | IndexedDB 어댑터 |
 | 인증·DB | Supabase Auth + Postgres + RLS |
 | PDF 원본 | AWS S3 private bucket, Seoul region |
-| API | FastAPI |
+| API | FastAPI on AWS ECS Fargate, Seoul region |
+| 비동기 작업 | SQS + 별도 ECS Fargate OCR worker |
 | PDF 추출 | pdfplumber 우선, Tesseract OCR `kor+eng` fallback |
 | Web 배포 | Cloudflare Pages |
 | Mobile 배포 | EAS Build / EAS Submit |
@@ -208,6 +220,8 @@ Cloudflare Pages
 ```
 
 Cloudflare Pages는 PDF 저장소로 사용하지 않는다. PDF 바이너리는 S3에만 둔다.
+
+S3는 대용량 multipart upload, IAM, lifecycle, 격리·검사 workflow 때문에 선택한다. API와 OCR worker도 같은 AWS Seoul region에 배치해 S3↔처리 서버 간 egress와 지연을 줄인다. Cloudflare Pages와 Supabase 외에 서버 compute가 필수라는 점을 인프라 범위에 포함한다.
 
 ### 5.3 SQLite와 Supabase의 관계
 
@@ -257,6 +271,7 @@ SQLite는 Postgres RLS, JSONB, trigger, extension을 검증할 수 없다. 따�
 - `document_chunks`
 - `document_notes`
 - `offline_downloads`
+- `copyright_claims`
 
 `documents`에는 권리 출처, 라이선스, 공개 범위, 소유자, 병원, S3 key, hash, 크기, 페이지 수, 처리 상태, PHI flag, 검수 상태를 저장한다.
 
@@ -290,7 +305,7 @@ SQLite는 Postgres RLS, JSONB, trigger, extension을 검증할 수 없다. 따�
 - `saved_queries`
 - `paper_metric_snapshots`
 
-PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 저널 지표는 공급원, 값, 조회일을 함께 스냅샷으로 보관한다.
+PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 저널 지표는 공급원, 값, 조회일, iCite snapshot release를 함께 스냅샷으로 보관한다.
 
 ### 6.5 계산기
 
@@ -355,7 +370,10 @@ PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 �
 - 페이지 순서와 원문 위치 이동이 일치
 - 실패 원인과 재처리 상태를 관리자 화면에서 확인 가능
 - 원본 삭제 시 파생 텍스트·OCR 캐시·메모도 정책에 맞게 삭제
-- 처리 성능·비용 측정값을 바탕으로 파일·사용자 상한 결정
+- 기준 정답이 있는 한국어 표본에서 OCR 문자 정확도 95% 이상
+- 지원 표본 처리 성공률 95% 이상
+- 페이지당 처리시간 p50·p95, 문서당 CPU·메모리, GB당 저장·처리·전송 비용을 실측
+- Product Owner가 승인한 월 사용자당 비용 상한 안에서 파일·사용자 상한 결정
 
 ---
 
@@ -364,6 +382,7 @@ PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 �
 ### 8.1 필수 목업
 
 1. 이메일 가입·로그인·비밀번호 재설정
+   - 생년 확인과 14세 미만 가입 차단 포함
 2. 첫 프로필 생성
 3. 홈 상단 프로필 전환
 4. 설정의 프로필 관리
@@ -407,6 +426,8 @@ PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 �
 - PDF 비용·쿼터 정책 확정
 - 권리 분류와 법적 문서 개정 초안
 - 기존 계산기 라이선스·정확성 감사
+- `features.json`에 SmallCap acceptance ID와 POC 통과 상태 등록
+- `docs/persona-verification.md`에 실제 5명 검증 기록
 
 종료 게이트: Figma, PDF POC, 법무 차단 항목, 계산기 출시 목록이 모두 승인됨.
 
@@ -417,6 +438,7 @@ PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 �
 - i18n 기반
 - Expo iOS·Android·Web shell
 - Supabase schema·RLS
+- 병원·학교 membership 승인과 tenant 분리
 - SQLite·IndexedDB cache adapter
 - 관리자 권한과 audit log
 - Mixpanel·Sentry privacy-safe 연동
@@ -427,6 +449,7 @@ PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 �
 
 - 개인 업로드·추출·검색·메모
 - 공용 문서 발행 workflow
+- 병원 자체 문서의 권리 확인·멤버십 배포 workflow
 - 오프라인 저장
 - 삭제·export·보존정책
 - 관리자 PDF queue
@@ -436,6 +459,7 @@ PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 �
 ### Phase 3 — 학회 일정·알림
 
 - 학회 source registry
+- 기존 가이드라인 카탈로그의 metadata+official link 이관과 신규 등록
 - 수동 등록·검수·변경 이력
 - 관심 학회 맞춤
 - D-7·D-1, 변경·취소 알림
@@ -485,7 +509,7 @@ PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 �
 - TypeScript strict 기반
 - 디자인 토큰과 다수 atom
 - `DisclaimerFooter`
-- F250·면책·인용·인용 길이 ESLint 가드
+- F250 `recommendationKo: never` 컴파일 가드와 F350의 action verb·면책·인용 출처·인용 길이 ESLint 4개 규칙
 - PubMed E-utilities client와 query builder
 - 역할·분과 taxonomy
 - i18n 함수·언어 설정
@@ -511,11 +535,14 @@ PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 �
 - iCite·OpenAlex metric adapter
 - Expo Push 등록·발송
 - 인앱 스크린샷 피드백
+- 기존 가이드라인 카탈로그의 metadata+official link 이관과 신규 등록 workflow
 
 ### 10.4 재사용 전 차단 감사
 
 - 현재 score registry와 formula registry의 중복·숫자 불일치 정리
-- APACHE II 등 라이선스 제한 계산기 제거·비노출
+- `docs/LEGAL.md` §1.1 #4 전 항목을 registry·pin·mock·textbook index에서 제거·비노출
+- 약물 용량 계산기 8종의 SaMD·출력 문구·근거 전수 감사
+- 중복 score/formula 정의를 하나의 canonical registry로 통합
 - 공식 JIF로 오인될 수 있는 근사값 제거
 - 기존 가이드라인 본문 fixture와 라이선스 tier 상태 재검토
 - Web SPA fallback, secure storage, SQLite web adapter 검증
@@ -538,6 +565,7 @@ PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 �
 
 - “국내 전체” 커버리지는 학회 수, 최신 확인률, 누락 신고 처리율로 측정한다.
 - 크롤러는 관리자 보조 도구로만 사용하고 자동 발행하지 않는다.
+- 크롤러 실행 전 공식 API·RSS 우선, `robots.txt`, 사이트 이용약관, 수집 빈도, 데이터베이스 권리를 검토한다.
 
 ### 11.3 계산기 요청 workflow
 
@@ -545,6 +573,15 @@ PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 �
 
 - 수식은 관리자 DB 입력이 아니라 review 가능한 코드 변경으로 배포한다.
 - 기존 계산기는 사용자가 프로필별로 켜고 끌 수 있다.
+
+### 11.4 저작권 신고·중단 workflow
+
+`권리자 신고 → 접수 확인 → 대상 비공개·전송 중단 → 업로더 통지 → 이의 신청 → 법무 검토 → 삭제 또는 재게시`
+
+- 저작권 신고 수신자와 접수 채널을 서비스에 공지한다.
+- 반복 침해 계정 정책과 증거 보존기간을 약관에 둔다.
+- 신고자·업로더·관리자 조치와 시각을 audit log에 남긴다.
+- Phase 2 종료 전에 신고 접수부터 중단·이의·재게시까지 통합 테스트한다.
 
 ---
 
@@ -557,12 +594,16 @@ PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 �
 - 로그인·재설정 rate limit과 bot 방어
 - native token은 secure storage 사용
 - 관리자 작업 전 재인증
+- 관리자 계정은 이메일·비밀번호에 더해 TOTP 또는 WebAuthn MFA를 필수로 사용
 - 관리자 Web 세션 단축, 위험 작업 추가 확인
 - 소셜 로그인 없음
+- 생년 확인과 14세 미만 가입 차단
 
 ### 12.2 PDF 보안
 
 - S3 public access 전면 차단
+- `quarantine`, `clean`, `backup` 버킷을 분리하고 검사 전 객체는 다운로드·추출 불가
+- GuardDuty Malware Protection 또는 동등 스캐너 통과 후 서버만 `clean` 영역으로 승격
 - 짧은 만료 presigned URL
 - 실제 파일 크기·hash·magic byte 서버 재검증
 - 파일명 신뢰 금지
@@ -578,7 +619,9 @@ PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 �
 - 분석 이벤트에는 무작위 내부 ID만 사용한다.
 - 계정 export와 삭제를 제공한다.
 - 계정 삭제 시 PDF 원본, 버전, 추출물, 메모, 캐시를 정책에 맞게 삭제한다.
+- 오프라인 PDF는 앱 sandbox에 암호화하고 계정 로그아웃·삭제·관리자 접근 철회 시 로컬 키와 사본을 폐기한다. 원격 폐기는 다음 앱 접속 시 강제한다.
 - 백업에 남은 데이터는 명시된 보존주기 후 자동 소멸시킨다.
+- 열람·정정·삭제·파기의 법정 처리기한은 변호사가 확정하고 정책·운영 SLA에 반영한다.
 
 ### 12.4 백업
 
@@ -687,7 +730,7 @@ PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 �
 
 - 권리·PHI 신고 건수와 처리 상태
 - 오래된 일정·broken link 비율
-- 계산기 회귀 0건
+- calculator golden test 적용률과 실패 탐지 건수
 - 철회·정정 논문 갱신 지연
 - 데이터 접근·RLS 보안 사고 0건
 
@@ -728,6 +771,9 @@ PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 �
 - 저작권 정책: 공용, 개인, 병원 문서의 권리와 공개 범위
 - 피드백 정책: 스크린샷의 민감정보 확인과 삭제
 - 알림 동의: 운영 알림과 마케팅 알림 분리
+- 14세 미만 가입 차단, 연령정보 최소수집·보존 기준
+- 저작권 신고 수신자, 전송 중단, 이의·재게시, 반복 침해 계정 정책
+- 정보주체 요청과 파기의 법정 처리기한
 
 법무 승인 전 공용 PDF 본문 발행과 개인 PDF 공유는 활성화하지 않는다.
 
@@ -740,7 +786,7 @@ PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 �
 | 13 | 커뮤니티 요청 + 기존 계산기 + 사용자별 선택 | 요청 workflow, profile별 즐겨찾기·선택 |
 | 14 | Supabase 자동 백업 | 기본 채택, 복구 훈련 추가 |
 | 15 | 국내 포괄 + 국제 주요 + 사용자 맞춤 | source registry + 관심 학회 |
-| 16 | 용량 제한 없음 | 외부 문구는 공정 사용, 내부 안전 상한은 POC 후 확정 |
+| 16 | 용량 제한 없음 | **결정 변경 제안:** 공정 사용 + POC 기반 내부 안전 상한 |
 | 17 | 즐겨찾기 자동 다운로드 | 명시적 opt-in 자동 오프라인 저장 |
 | 18 | 메타 정보 포함 | iCite·OpenAlex, JIF 라이선스 가드 |
 | 19 | 이메일 + 인앱 피드백 | 둘 다 포함, 스크린샷은 선택 |
@@ -774,8 +820,12 @@ PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 �
 6. 기존 27개라는 표현을 초기 선택 세트로 두고 실제 registry를 전수 감사하는가?
 7. Expo Web 오프라인은 native와 동일 보장이 아니라 별도 adapter 범위로 정의하는가?
 8. 관리자 계정에 이메일·비밀번호 외 step-up 보호를 허용하는가?
+9. 기존 약물 용량 계산기 8종을 기본 제외하고 SaMD 검토 후 별도 결정하는가?
+10. S3와 같은 AWS Seoul region의 ECS Fargate·SQS를 API/OCR compute로 사용하는가?
 
 승인 후 다음 산출물은 **Figma 화면 명세**와 **PDF 기술 POC 명세·실험 결과서**다. 본 문서 승인 전에는 프로젝트 구조 변경이나 기능 구현을 시작하지 않는다.
+
+외부 팀에 공유할 때는 저장소 내부 경로, 미해결 라이선스 항목, 보안 통제의 구체 식별자를 별도 배포본에서 제거하고 결정·acceptance만 유지한다.
 
 ---
 
