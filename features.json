@@ -3043,22 +3043,34 @@
       "category": "community",
       "phase": "Sprint-3A",
       "priority": "P0",
-      "description": "지침 포인트 토론 — guideline_id+point_key 앵커 동료 스레드 (본문 0)",
-      "_research_origin": "2026-08-12 community-hospital plan CM01",
+      "description": "지침 포인트 토론 — guidelineId+pointKey 앵커 동료 스레드 (학회 본문 저장 0 byte, 원문 deep link 병기)",
       "steps": [
-        "GuidelinePointRef substrate (guideline_id, point_key, point_kind, label_ko)",
-        "지침 상세 섹션 행에 '이 항목 동료 토론 (N)' 진입",
-        "스레드 생성 시 학회 본문 문자열 저장 0 (grep 테스트)",
-        "F120 footer + F250 noun-form"
+        "GuidelinePointRef substrate (guidelineId, pointKey, label ≤15 words, deepLink, licenseType)",
+        "지침 상세 섹션 행 → '이 항목 동료 토론 (N)' 진입",
+        "포인트 스레드: 헤더에 지침 메타 + '학회 원문 열기' + 층위 배지",
+        "compose(앵커 프리셋) — 붙여넣기 가드 · F250 · PHI 통과 후 게시",
+        "포인트 맵 없는 지침은 문서 단위로 degrade"
       ],
       "acceptance": [
-        "point_key 스레드 게시물 수 N이 UI와 일치",
-        "저장된 레코드에 학회 본문 문자열 없음",
-        "visitor는 읽기·작성 CTA는 인증 유도(CM02)",
-        "F120 표시 + F250 위반 0"
+        "point_key 스레드 수 N 이 UI 카운트와 일치하고 0 일 때 pill 이 노출되지 않는다",
+        "저장 레코드에 학회 본문 문자열이 0 byte (스토어/DB 스냅샷 grep 테스트)",
+        "15어절 초과 인용 시 저장 버튼이 비활성화되고 원문 링크 대체 안내가 노출된다",
+        "앵커된 compose 에서 15어절 초과 붙여넣기 제출이 차단된다",
+        "스레드 헤더의 '학회 원문 열기' 가 official_url 로 외부 이동한다",
+        "F250 위반 본문을 서버가 400 f250_action_verb 로 거부한다",
+        "visitor 는 게이트 화면만 보고 본문에 접근하지 못한다 (읽기 게이트 student)",
+        "포인트 맵이 없는 지침은 문서 단위 스레드로 degrade 되고 헤더에 표기된다",
+        "version_status=superseded 이면 '원문 개정됨' 배너가 노출된다",
+        "F120 sticky footer 가 모든 스레드 화면에 존재한다",
+        "오프라인에서 캐시 읽기가 동작하고 '오프라인 · 저장된 내용만 표시' 가 노출된다",
+        "온라인 시 동일 계정의 다른 기기에서 같은 스레드가 보인다",
+        "낙관적 게시 실패 시 failed 로 표시되고 조용히 사라지지 않는다",
+        "앵커 미해석 스레드가 삭제되지 않고 문서 단위로 승격된다"
       ],
       "passing": false,
       "_persona_verified": true,
+      "_research_origin": "docs/research/2026-08-12-community-hospital-gap.md (P0 CM01) + docs/ARCHITECTURE_COMMUNITY_HOSPITAL.md §1-2 + docs/plans/2026-08-12-community-hospital-guideline-plan.md",
+      "_plan": "docs/plans/2026-08-12-community-hospital-guideline-plan.md",
       "_persona_count": 5,
       "_persona_categories": [
         "실습생",
@@ -3067,28 +3079,37 @@
         "R3",
         "교수님"
       ],
-      "_persona_log": "docs/persona-verification.md#feature-community--hospital-adapt-pack-cm01cm03--hp05--hp07--plan-batch-2026-08-12",
-      "_plan": "docs/plans/2026-08-12-community-hospital-guideline-plan.md"
+      "_persona_log": "docs/persona-verification.md#feature-community--hospital-adapt-pack-cm01cm03--hp05--hp07--plan-batch-2026-08-12"
     },
     {
       "id": "CM02",
       "category": "community",
       "phase": "Sprint-3A",
       "priority": "P0",
-      "description": "인증 작성 게이트 + 신원 배지 (HM01 Tier 매트릭스)",
-      "_research_origin": "2026-08-12 plan CM02 + HM01/F-AU-16",
+      "description": "인증 작성 게이트 + 신원 배지 — HM01 티어 매트릭스(kind 별) + PII 없는 검증 가능 핸들 3단계",
       "steps": [
-        "표면별 read/write 티어 매트릭스",
-        "검증 가능 익명 핸들 (segment+specialty 표시)",
-        "visitor write CTA → 인증 유도"
+        "표면·kind 별 read/write 티어 매트릭스 정의",
+        "서버 require_tier 의존성으로 쓰기 라우트 강제",
+        "compose 상단 신원 공개 선택 (핸들 공개 / 분과만 / 완전 익명)",
+        "AuthorBadge 렌더 (인증 · 분과 · 연차)",
+        "visitor 는 게이트 화면 + /profile/license 유도"
       ],
       "acceptance": [
-        "visitor clinical write 불가",
-        "physician+만 case/caveat/adaptation write",
-        "게이트 우회 경로 0"
+        "미인증 사용자가 쓰기 API 를 직접 호출하면 서버가 403 을 반환한다 (게이트 우회 경로 0건)",
+        "caveat / case / adaptation 쓰기는 physician 티어에서만 성공한다",
+        "authorUserId 가 어떤 응답에도 직렬화되지 않는다",
+        "응답에 실명·면허번호·이메일 원문이 포함되지 않는다",
+        "public_verified 스레드 응답에 hospitalCode 가 포함되지 않는다",
+        "신원 공개 3단계를 게시물 단위로 선택할 수 있다",
+        "인증 만료 시 기존 게시물 배지가 '인증 만료' 로 전환되고 신규 작성이 차단되며 과거 게시물은 삭제되지 않는다",
+        "visitor 에게 작성 버튼이 숨겨지지 않고 인증 안내로 연결된다",
+        "심사 대기(pending) 상태가 배지에서 구분 표시된다",
+        "visitor 는 임상 쓰기 표면에서 어떤 경로로도 게시할 수 없다"
       ],
       "passing": false,
       "_persona_verified": true,
+      "_research_origin": "docs/research/2026-08-12-community-hospital-gap.md (P0 CM02, F-AU-16/HM01) + docs/ARCHITECTURE_COMMUNITY_HOSPITAL.md §3.3 + docs/plans/2026-08-12-community-hospital-guideline-plan.md",
+      "_plan": "docs/plans/2026-08-12-community-hospital-guideline-plan.md",
       "_persona_count": 5,
       "_persona_categories": [
         "실습생",
@@ -3096,28 +3117,37 @@
         "R2",
         "R3",
         "교수님"
-      ],
-      "_plan": "docs/plans/2026-08-12-community-hospital-guideline-plan.md"
+      ]
     },
     {
       "id": "CM03",
       "category": "community",
       "phase": "Sprint-3A",
       "priority": "P0",
-      "description": "환자 맥락 단서 — 구조화 caveat 카드 (이런 환자에서는)",
-      "_research_origin": "2026-08-12 plan CM03 (structured patient-context caveat)",
+      "description": "환자 맥락 단서 ('이런 환자에서는') — caveat 스레드 구조화: 맥락 축 chips + 관찰 ≤300자 + 확신도 3단계 + 근거 링크, 축 기반 필터",
       "steps": [
-        "구조화 축: 연령대/신기능/동반질환/세팅",
-        "PHI-free 관찰 필드 + 근거 딥링크",
-        "포인트 스레드에 caveat 카드로 렌더"
+        "맥락 축 chips 선택 (고령/저체중/CKD·투석/임신/소아/항응고 병용/1차의료/야간 — 1개 이상 필수)",
+        "관찰 자유 서술 ≤300자 (F250 인라인 린트)",
+        "확신도 선택 (개인 경험 / 우리 과 관행 / 문헌 근거 있음)",
+        "근거 외부 링크 0-3개",
+        "포인트 화면에서 맥락 축 필터로 조회"
       ],
       "acceptance": [
-        "자유 서술만으로는 submit 불가(필수 축 ≥1)",
-        "PHI 패턴 거부",
-        "학회 권고로 오인되지 않는 배지 카피"
+        "맥락 축을 1개도 선택하지 않으면 게시 버튼이 비활성화된다",
+        "physician 티어에서만 작성할 수 있다 (CM02 caveat 행)",
+        "관찰란 F250 위반 어절이 인라인 하이라이트되고 통과 전 제출되지 않는다",
+        "확신도 '개인 경험' 카드에 회색 '개인 경험' 배지가 항상 렌더된다",
+        "맥락 축 chip 필터가 동작하고 결과 수가 표시된다",
+        "단서 카드가 학회 카드와 시각적으로 구분되고 하드코딩 hex 가 0건이다",
+        "근거가 외부 링크로만 저장되고 본문 캐시를 만들지 않는다",
+        "PHI 패턴 감지 시 게시가 차단되고 서버 판단이 최종이다",
+        "연령 버킷만 선택 가능하고 정확한 나이 입력 필드가 없다",
+        "모순되는 단서 2건이 병기되고 앱이 우열을 표시하지 않는다"
       ],
       "passing": false,
       "_persona_verified": true,
+      "_research_origin": "2026-08-12 user request (patient-context caveats) + ThreadKind 'caveat' in docs/ARCHITECTURE_COMMUNITY_HOSPITAL.md §2.4 + docs/plans/2026-08-12-community-hospital-guideline-plan.md",
+      "_plan": "docs/plans/2026-08-12-community-hospital-guideline-plan.md",
       "_persona_count": 5,
       "_persona_categories": [
         "실습생",
@@ -3126,29 +3156,40 @@
         "R3",
         "교수님"
       ],
-      "_persona_log": "docs/persona-verification.md#feature-community--hospital-adapt-pack-cm01cm03--hp05--hp07--plan-batch-2026-08-12",
-      "_plan": "docs/plans/2026-08-12-community-hospital-guideline-plan.md"
+      "_persona_log": "docs/persona-verification.md#feature-community--hospital-adapt-pack-cm01cm03--hp05--hp07--plan-batch-2026-08-12"
     },
     {
       "id": "CM04",
       "category": "community",
-      "phase": "Sprint-3B",
-      "priority": "P1",
-      "description": "케이스 컨퍼런스 포스트 — alias-only + 정리 요약",
-      "_research_origin": "2026-08-12 plan CM04 + user case conference request",
+      "phase": "Sprint-3A",
+      "priority": "P0",
+      "description": "증례회의 케이스 발표 — CP01 템플릿 재사용 + alias-only + EXIF strip + 논점별 앵커 + 마감 후 정리 요약",
       "steps": [
-        "CP01 템플릿 재사용 + PHI/alias 가드",
-        "이미지 EXIF strip + 익명화 확인",
-        "토론 마감 후 정리 요약 산출"
+        "compose → 카테고리 '사례 공유' → 템플릿 '케이스 컨퍼런스' (CP01 구조 재사용)",
+        "alias + 연령 버킷만 입력 (환자 식별 필드 없음)",
+        "이미지 첨부: EXIF strip + 익명화 확인 체크",
+        "논점마다 지침 포인트 앵커 0-3개 연결",
+        "가시성 선택 (기본 hospital / public_verified 는 익명 강제) → 게시 → 마감 → 정리 요약"
       ],
       "acceptance": [
-        "PHI 포함 submit 거부",
-        "익명화 미확인 시 이미지 첨부 불가",
-        "CM02 gate 필수",
-        "F120 sticky"
+        "환자 식별자 입력 필드가 폼에 존재하지 않고 aliasGuard 규칙만 사용된다",
+        "PHI 패턴 포함 본문을 서버가 400 phi_detected 로 거부한다",
+        "phiScrubbed 는 서버만 설정하고 클라이언트 제공 값은 폐기된다",
+        "이미지 EXIF/위치 메타데이터가 제거된다",
+        "익명화 확인 체크 없이는 이미지 첨부가 완료되지 않는다",
+        "정확한 나이·생년월일 입력 필드가 없고 연령 버킷만 존재한다",
+        "기본 가시성이 hospital 이고 public_verified 선택 시 익명이 자동 강제되어 해제할 수 없다",
+        "논점 앵커에서 역방향으로 해당 케이스를 찾을 수 있다",
+        "마감 시 신규 댓글이 잠기고 정리 요약(≤500자) 탭이 노출된다",
+        "정리 요약도 F250 린트를 통과해야 저장된다",
+        "F120 sticky + '교육·토론용' 카피가 유지된다",
+        "신고 reason=phi 1건으로 즉시 숨김 처리된다",
+        "CM02 physician 게이트를 통과하지 않으면 작성할 수 없다"
       ],
       "passing": false,
       "_persona_verified": true,
+      "_research_origin": "docs/research/2026-08-12-community-hospital-gap.md (case tier-2 gate + PHI scrub) + CP01 + docs/plans/2026-08-12-community-hospital-guideline-plan.md",
+      "_plan": "docs/plans/2026-08-12-community-hospital-guideline-plan.md",
       "_persona_count": 5,
       "_persona_categories": [
         "실습생",
@@ -3157,28 +3198,39 @@
         "R3",
         "교수님"
       ],
-      "_persona_log": "docs/persona-verification.md#feature-community--hospital-adapt-pack-cm01cm03--hp05--hp07--plan-batch-2026-08-12",
-      "_plan": "docs/plans/2026-08-12-community-hospital-guideline-plan.md"
+      "_persona_log": "docs/persona-verification.md#feature-community--hospital-adapt-pack-cm01cm03--hp05--hp07--plan-batch-2026-08-12"
     },
     {
       "id": "CM05",
       "category": "community",
       "phase": "Sprint-3A",
       "priority": "P0",
-      "description": "신고·자동 숨김·임상 이의 처리 (UGC 안전망)",
-      "_research_origin": "2026-08-12 plan CM05 — ship with network write",
+      "description": "신고 · 숨김 · 임상 이의 처리 — UGC 안전망 (네트워크 쓰기와 동시 출시 필수)",
       "steps": [
         "신고 reason enum (phi/copyright/clinical_error/spam/abuse/other)",
-        "임계 자동 숨김 → 사람 검토",
-        "원내 메모 신고는 champion 우선 라우팅"
+        "phi·copyright 는 1건 즉시 숨김, 그 외는 관리자 액션",
+        "관리자 큐: hide / dismiss / remove + append-only 감사 로그",
+        "작성자 통지 + 이의 1회",
+        "원내 메모 신고는 의국 champion 우선 라우팅"
       ],
       "acceptance": [
-        "신고 후 임계 도달 시 작성자 외 숨김",
-        "모더레이션 audit log",
-        "CM01/CM03/HP05와 동시 출시 가능(로컬 신고 큐라도)"
+        "신고 사유가 phi/copyright/clinical_error/spam/abuse/other 열거형이다",
+        "phi·copyright 신고 1건으로 게시물이 즉시 숨김된다",
+        "그 외 사유는 관리자 액션으로만 숨겨지고 카운트 임계 자동 숨김 경로가 없다",
+        "숨김 게시물은 작성자에게 모더레이션 chip 과 함께 보이고 타인에게는 404 다",
+        "숨김은 삭제가 아니며 검토 큐에 보존된다",
+        "모든 모더레이션 결정이 append-only 감사 로그(주체·시각·대상·before/after 해시)에 남고 삭제할 수 없다",
+        "감사 로그에 본문이 복사되지 않고 해시만 저장된다",
+        "신고자 신원이 작성자에게 노출되지 않는다",
+        "비-관리자가 모더레이션 큐에 접근하면 큐의 존재가 노출되지 않는다",
+        "신고 rate limit (사용자당 20/h) 이 적용된다",
+        "작성자가 결정에 1회 이의를 제기할 수 있다",
+        "adaptation 대상 신고는 champion 우선 라우팅 후 전체 모더레이션으로 에스컬레이션된다",
+        "CM01/CM03/CM04/HP05 와 동시 출시 가능하다 (Phase 0 로컬 신고 큐 포함)"
       ],
       "passing": false,
       "_persona_verified": false,
+      "_research_origin": "docs/research/2026-08-12-community-hospital-gap.md (moderation risk) + docs/ARCHITECTURE_COMMUNITY_HOSPITAL.md §4.4/§7.7 + docs/plans/2026-08-12-community-hospital-guideline-plan.md",
       "_plan": "docs/plans/2026-08-12-community-hospital-guideline-plan.md"
     },
     {
@@ -3186,21 +3238,33 @@
       "category": "hospital",
       "phase": "Sprint-3A",
       "priority": "P0",
-      "description": "원내 메모 — 지침 지점 연결 주석 (학회 카드 비파괴)",
-      "_research_origin": "2026-08-12 plan HP05 + HOSPITAL_MODES tip layer",
+      "description": "원내 적용 메모 — 지침 지점에 연결된 원내 주석 (학회 카드 비파괴, divergence 표기, hospitalProtocols compat)",
       "steps": [
-        "HospitalAdaptation (baseGuidelineId+point_key)",
-        "원내 메모 배지 · 학회 카드 분리 렌더",
-        "hospitalProtocols compat migrate"
+        "HospitalAdaptation 생성 (baseGuidelineId + pointKey, 기본 private/draft)",
+        "divergence 선택 (aligned / narrower / broader / differs / unspecified)",
+        "자작 prose 본문 작성 — 붙여넣기 가드 · PHI · F250 통과",
+        "게시 → 학회 카드 아래 별도 컨테이너 렌더 + '원내 적용 메모 · 학회 지침 아님' 배지",
+        "레거시 hospitalProtocols 행은 compat 어댑터로 '지침 연결 없음' 렌더"
       ],
       "acceptance": [
-        "학회 가이드라인 렌더 불변",
-        "신규 HP05는 앵커 필수",
-        "F250/PHI reject",
-        "version++ on edit"
+        "원내 메모 존재 여부와 무관하게 학회 카드 렌더가 불변이다 (스냅샷 테스트)",
+        "adaptation 이 society 콘텐츠를 대체·접기·취소선 처리하는 경로가 0건이다",
+        "메모 컨테이너에 '원내 적용 메모 · 학회 지침 아님' 배지 + 병원/의국 + 버전 + 최종 검수일이 항상 표시된다",
+        "신규 HP05 레코드는 baseGuidelineId 없이 생성되지 않는다 (서버 400)",
+        "레거시 행은 baseGuidelineId=null 로 '지침 연결 없음' + '연결하기' 액션과 함께 정상 렌더된다",
+        "15어절 초과 붙여넣기 또는 인앱 지침 뷰어 출처 붙여넣기 시 저장이 차단된다",
+        "PHI·F250 위반을 서버가 400 으로 거부한다",
+        "편집 시 version 이 증가하고 immutable revision 행이 기록된다",
+        "비-소속 병원 사용자의 조회가 0행을 반환한다 (RLS, 존재 비노출)",
+        "신규 레코드 기본값이 visibility=private, status=draft 이고 draft 는 작성자에게만 보인다",
+        "오프라인 작성분은 복구 시 draft 로 업로드되고 자동 게시되지 않는다",
+        "작성자가 병원을 떠나도 메모가 병원 소유로 유지된다",
+        "기존 hospitalProtocols 관련 테스트가 수정 없이 통과한다"
       ],
       "passing": false,
       "_persona_verified": true,
+      "_research_origin": "docs/research/2026-08-12-community-hospital-gap.md (P0 HP05) + HOSPITAL_MODES tip layer + docs/ARCHITECTURE_COMMUNITY_HOSPITAL.md §2.2/§8.1 + docs/plans/2026-08-12-community-hospital-guideline-plan.md",
+      "_plan": "docs/plans/2026-08-12-community-hospital-guideline-plan.md",
       "_persona_count": 5,
       "_persona_categories": [
         "실습생",
@@ -3209,30 +3273,41 @@
         "R3",
         "교수님"
       ],
-      "_persona_log": "docs/persona-verification.md#feature-community--hospital-adapt-pack-cm01cm03--hp05--hp07--plan-batch-2026-08-12",
-      "_plan": "docs/plans/2026-08-12-community-hospital-guideline-plan.md"
+      "_persona_log": "docs/persona-verification.md#feature-community--hospital-adapt-pack-cm01cm03--hp05--hp07--plan-batch-2026-08-12"
     },
     {
       "id": "HP06",
       "category": "hospital",
       "phase": "Sprint-3A",
       "priority": "P0",
-      "description": "지정 공유 — user/circle/dept ACL + 만료·취소·감사",
-      "_research_origin": "2026-08-12 plan HP06 + user selective-share request",
+      "description": "선택 공유 — 원내 메모를 user/circle/department grant + 역할 + 만료 + 취소 + 열람 감사로 지정 공유",
       "steps": [
-        "AdaptationShare grant table",
-        "Circle invite_only",
-        "ShareSheet 수신자 확인",
-        "expiry + revoke + audit"
+        "메모 상세 → '받는 사람 지정'",
+        "대상 선택 (개인 / 서클(invite_only) / 분과) + 역할 (viewer/editor/admin)",
+        "만료 설정 (링크 공유는 만료 필수, 최대 30일, 단일 사용)",
+        "공유 → 수신자 인박스 알림",
+        "작성자 '공유 현황' 에서 열람 로그 확인 및 취소"
       ],
       "acceptance": [
-        "기본 private/draft",
-        "named grant 없으면 타 사용자 읽기 불가",
-        "만료 후 거부",
-        "re-share escalation 불가"
+        "새 메모의 기본값이 private 이고 조치 없이 타인에게 보이는 경로가 없다",
+        "named user / circle / department grant 로만 타 사용자 읽기가 가능하다",
+        "역할 3종이 강제되고 작성자는 암묵적 admin 이며 강등될 수 없다",
+        "viewer·editor 는 재공유할 수 없고 admin 재공유도 원 레코드 가시성 상한을 넘지 못한다",
+        "만료 후 읽기가 거부되고 수신자에게 tombstone 이 보이지 않는다",
+        "취소는 즉시 반영되고 감사를 위해 행 자체는 보존된다",
+        "공유 링크 토큰이 단일 사용·만료 필수·동일 병원 인증 멤버만 상환 가능하며 상환이 감사 로그에 남는다",
+        "크로스-테넌트 grant 발행이 불가능하다",
+        "수신자 검색 결과에 실명·이메일 전체가 노출되지 않는다",
+        "병원 전체 공개는 명시적 확인 단계를 거치며 수신자 확인 UI 없는 일괄 공유 경로가 없다",
+        "시스템 공유 시트에 딥링크만 올라가고 본문이 포함되지 않는다",
+        "공유 뷰에 수신자 핸들 + 시각 워터마크가 표시된다",
+        "작성자가 열람 감사 로그를 볼 수 있고 수신자는 로깅 사실을 사전 고지받는다",
+        "50명 이상 지정 시 확인 모달과 rate limit 이 적용된다"
       ],
       "passing": false,
       "_persona_verified": true,
+      "_research_origin": "2026-08-12 user request (share to specific people) + docs/ARCHITECTURE_COMMUNITY_HOSPITAL.md §2.3/§7.1 + docs/plans/2026-08-12-community-hospital-guideline-plan.md",
+      "_plan": "docs/plans/2026-08-12-community-hospital-guideline-plan.md",
       "_persona_count": 5,
       "_persona_categories": [
         "실습생",
@@ -3241,28 +3316,36 @@
         "R3",
         "교수님"
       ],
-      "_persona_log": "docs/persona-verification.md#feature-community--hospital-adapt-pack-cm01cm03--hp05--hp07--plan-batch-2026-08-12",
-      "_plan": "docs/plans/2026-08-12-community-hospital-guideline-plan.md"
+      "_persona_log": "docs/persona-verification.md#feature-community--hospital-adapt-pack-cm01cm03--hp05--hp07--plan-batch-2026-08-12"
     },
     {
       "id": "HP07",
       "category": "hospital",
       "phase": "Sprint-3B",
       "priority": "P1",
-      "description": "원내 메모 챔피언 승인 + 버전 + 신선도 배지",
-      "_research_origin": "2026-08-12 plan HP07",
+      "description": "의국 champion 검수 + 신선도 — 검수 서명 + revision diff + 90일 amber / 180일 red 배지",
       "steps": [
-        "reviewedBy/At",
-        "version diff",
-        "90/180 stale badges",
-        "미검수 chip"
+        "champion 롤 지정 (physician + 소속 검증)",
+        "검수 목록에서 메모 확인 → reviewedBy/reviewedAt 서명",
+        "본문 수정 시 미검수로 자동 회귀",
+        "lastVerifiedAt 경과에 따른 신선도 배지 자동 부여",
+        "revision diff 열람"
       ],
       "acceptance": [
-        "미검수 chip",
-        "90일 amber / 180일 red"
+        "champion 롤이 physician 티어 + 소속 검증을 통과해야 부여된다",
+        "검수 전 published 메모에 '미검수' chip 이 노출된다",
+        "검수 완료 시 검수자·검수일 배지가 표시된다",
+        "검수 후 본문 수정 시 상태가 자동으로 미검수로 회귀한다",
+        "90일 경과 amber / 180일 경과 red 배지가 자동 부여된다",
+        "신선도 경과 메모가 champion 목록 상단에 재검수 대상으로 노출된다",
+        "revision 히스토리에서 이전 버전과의 텍스트 diff 를 볼 수 있다",
+        "검수 이력(주체·시각·버전)이 삭제 불가능하게 보존된다",
+        "champion 이 없는 분과에서도 작성·열람이 차단되지 않고 배지로만 구분된다",
+        "champion 자가 검수는 허용되되 감사 로그에 '자가 검수' 로 표기된다"
       ],
       "passing": false,
       "_persona_verified": false,
+      "_research_origin": "docs/research/2026-08-12-community-hospital-gap.md (P1 HP07) + insurance freshness pattern + docs/plans/2026-08-12-community-hospital-guideline-plan.md",
       "_plan": "docs/plans/2026-08-12-community-hospital-guideline-plan.md"
     },
     {
@@ -3270,41 +3353,60 @@
       "category": "hospital",
       "phase": "Sprint-3B",
       "priority": "P0",
-      "description": "층위 충돌 표시 — 학회 우선 배너",
-      "_research_origin": "2026-08-12 plan HP08 + Architecture §6",
+      "description": "층위 충돌 표시 — divergence 별 학회 우선 배너 + 정보 위계 고정 + 개정 감지 재검수 플래그",
       "steps": [
-        "society-first banner",
-        "deep-link CTA",
-        "never replace Layer 0"
+        "divergence 값 → 배너 문구 매핑 (ARCHITECTURE §6.2 표와 1:1)",
+        "학회 → 원내 → 개인 의견 렌더 순서 고정",
+        "deep-link CTA '학회 원문 열기'",
+        "지침 version/version_status 변경 감지 → '원문 개정됨' + 재검수 플래그",
+        "앵커 미해석 시 '연결 확인 필요' + 배너 억제"
       ],
       "acceptance": [
-        "adaptation이 society 텍스트 대체 경로 0",
-        "F250-clean 배너",
-        "deep-link CTA 동작"
+        "렌더 순서가 학회 → 원내 → 개인 의견으로 고정된다 (스냅샷 테스트로 순서 잠금)",
+        "adaptation 이 society 텍스트를 대체하는 코드 경로가 0건이다",
+        "divergence 값별 배너가 설계 문서 표와 1:1 대응하고 문자열이 단일 i18n 키로 관리된다",
+        "differs 인 경우 '학회 원문이 공식 기준' 취지 배너와 원문 열기 CTA 가 함께 노출된다",
+        "모든 배너 문구가 F250 금지어를 포함하지 않는다",
+        "지침 version 또는 version_status 변경 시 연결 메모가 '원문 개정됨' + 재검수 플래그로 전환된다",
+        "지침이 superseded 되어도 원내 메모가 자동 삭제되지 않는다",
+        "앵커 미해석 시 '연결 확인 필요' 를 표시하고 divergence 배너를 추측 없이 억제한다",
+        "검색 결과·북마크·공유 프리뷰에서도 원내 메모 배지가 누락 없이 유지된다",
+        "divergence 가 섞인 다수 메모에서 differs > narrower/broader > aligned 순으로 배너가 승격된다",
+        "official_url 이 dead link 이면 '학회 링크 확인 필요' 가 표기된다",
+        "사용자 테스트(n≥8, 학생 3 포함)에서 '이 화면의 학회 공식 문구는 무엇인가' 정답률이 100% 이다"
       ],
       "passing": false,
       "_persona_verified": false,
+      "_research_origin": "docs/research/2026-08-12-community-hospital-gap.md (P1 HP08 society-first) + LEGAL.md §2 + docs/ARCHITECTURE_COMMUNITY_HOSPITAL.md §6 + docs/plans/2026-08-12-community-hospital-guideline-plan.md",
       "_plan": "docs/plans/2026-08-12-community-hospital-guideline-plan.md"
     },
     {
       "id": "CM06",
       "category": "community",
-      "phase": "Sprint-3C",
+      "phase": "Sprint-3B",
       "priority": "P1",
-      "description": "임상 반응 시그널 롤업 (도움됨/우리는 다름/근거 요청/최신화 필요)",
-      "_research_origin": "2026-08-12 plan CM06 + KR_APP_PATTERNS §3",
+      "description": "임상 리액션 시그널 롤업 — 도움됨/의문/최신화 필요 3종 고정 집계 + 분과 다이제스트 (좋아요 없음, 앱 해석 문구 생성 없음)",
       "steps": [
-        "반응 enum",
-        "포인트 단위 집계",
-        "분과 다이제스트 (편집 X)"
+        "ClinicalReaction enum 3종 정의 (helpful/question/needs_update)",
+        "사용자당 대상당 1개, 멱등 부여·취소",
+        "포인트 헤더 집계 배지 (중립 카운트)",
+        "표본 임계 미만 집계 비노출",
+        "분과 다이제스트 목록 (편집 X)"
       ],
       "acceptance": [
-        "like 없음",
-        "집계만 노출",
-        "작성자 PII 0"
+        "리액션이 helpful/question/needs_update 3종으로 고정되고 좋아요·임의 이모지가 없다",
+        "사용자당 대상당 1개이며 멱등하게 취소·재부여된다",
+        "리액션한 사용자의 PII 노출이 0 이고 집계 수치만 반환된다",
+        "포인트 배지가 중립 카운트만 표시하고 앱이 생성한 판정 문구가 없다",
+        "표본 5 미만이면 집계가 비노출되고 '집계 표시 기준 미달' 이 표시된다",
+        "분과 다이제스트가 목록만 제공하고 순위 근거를 임상 서술로 편집하지 않는다",
+        "리액션이 검색·추천의 임상적 가중치로 사용되지 않는다",
+        "지침 개정 전후 리액션이 버전별로 구분 표기된다",
+        "레거시 upvotes 가 helpful 로 매핑되고 기존 테스트가 수정 없이 통과한다"
       ],
       "passing": false,
       "_persona_verified": false,
+      "_research_origin": "KR_APP_PATTERNS §3 + docs/ARCHITECTURE_COMMUNITY_HOSPITAL.md §6.3 + docs/plans/2026-08-12-community-hospital-guideline-plan.md",
       "_plan": "docs/plans/2026-08-12-community-hospital-guideline-plan.md"
     }
   ],
@@ -4114,5 +4216,5 @@
     "면책 (F120, F121) 은 어떤 build 에서도 깨지면 안 됨 — 자동 monitor."
   ],
   "_sprint_3_focus": "VS01 + CT01 + PP01 + CP01 + NS01 — R192 deep research 기반.",
-  "_comment_community_hospital_plan": "2026-08-12 plan SoT: docs/plans/2026-08-12-community-hospital-guideline-plan.md — CM01–CM06 + HP05–HP08. Architecture ID map must match plan (not earlier research draft)."
+  "_comment_community_hospital_plan": "2026-08-12 Product SoT: docs/plans/2026-08-12-community-hospital-guideline-plan.md — CM01–CM06 + HP05–HP08. Acceptance supersets from plan draft (never weakened). P0 ship-together: CM01–CM05 + HP05–HP06. CM06 reactions = helpful|question|needs_update only."
 }
