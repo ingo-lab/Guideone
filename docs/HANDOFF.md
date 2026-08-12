@@ -7,24 +7,24 @@
 
 ---
 
-## ★ Round 276 (2026-08-12) — GuideOne-mini v1.0 scope correction
+## ★ Round 277 (2026-08-12) — GuideOne-mini v1.0 complete plan restored
 
 ### Done
-- Replaced the over-scoped SmallCap plan with `GuideOne-mini v1.0`: email/password, multi-profile, existing 27 calculators, guideline metadata/official links, manually curated conference dates, PubMed saves/notes, local notifications, feedback, and KR/EN UI.
-- Explicitly deferred separate admin web, PDF/S3/OCR library, automated crawling, bibliometrics, Mixpanel, and calculator-request management. PDF POC remains a technical gate only, not a v1 feature.
+- Restored the user's full required scope in `docs/GUIDEONE_SMALLCAP_PLAN.md`: multi-profile, private/shared PDF libraries with S3 and Korean OCR, manual conference curation, PubMed bibliometrics/saves/notes, calculator requests, email auth, Expo multi-platform delivery, separate admin web plus app mode, notifications, Mixpanel/Sentry, legal review, i18n, and feedback screenshots.
+- The plan keeps Figma and the PDF technical POC as implementation gates. No product code is started before user approval.
 
 ### Next
-- Start Figma core flows and the narrowly scoped PDF technical POC before coding.
-- After approval, implement Step 1 authentication/profile foundation, then reuse the existing GuideOne reference surfaces.
+- Obtain user review of the complete plan, then build Figma flows and the PDF POC.
+- Only after those results are accepted, create the Phase 1 implementation task breakdown.
 
 ### Blocked
-- Legal document amendments still require a qualified lawyer's review before release, especially for authentication, analytics/error telemetry, and feedback data.
+- Legal document amendments require a qualified lawyer's review before release, especially for PDF copyright, authentication, analytics/error telemetry, feedback data, and international data transfers.
 
 ### Errors
 - None in this planning round.
 
 ### Open follow-ups
-- Convert the mini v1 steps into implementation tasks only after Figma and POC review.
+- No coding until the user approves the complete plan and reviews the Figma/POC gate.
 
 ---
 
