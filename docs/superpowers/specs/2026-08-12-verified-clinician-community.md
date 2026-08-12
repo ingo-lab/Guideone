@@ -29,6 +29,19 @@ GuideOne should add a **verified healthcare-professional community**, not an unr
 - No ability to edit a source guideline. A local overlay is a separately owned document with a source link.
 - No “anonymous to operators” mode: a display pseudonym may protect peers, but authorised safety staff must be able to identify an account for incidents and PIPA requests.
 
+## 2.1 Mandatory security foundation
+
+The existing community feed, case-presentation checklist, protocol CRUD, secure local stores, PHI/F250 guards, and disclaimer components are valuable reusable foundations. They are **not safe to expose as a verified cloud community yet**. Phase A must close these implementation gaps before any new community write path:
+
+- The current protocol endpoints accept actor and requester IDs from request payloads/queries. They must derive identity from a validated Supabase JWT, reject client-supplied authority fields, and protect individual-resource reads as well as list reads.
+- Existing membership is based on a caller-provided hospital code and a limited code list. Replace it with active organisation membership with expiry/revocation and server-owned tenant selection.
+- Current RLS patterns need paired `USING`/`WITH CHECK` rules and a request-scoped DB session; a context variable set on one committed/closed connection does not secure subsequent queries.
+- Existing protocol revisions must become append-only and survive parent withdrawal; access, membership changes, approvals, reports, and moderation decisions need redacted audit events.
+- The local report reaction is insufficient for PHI/copyright incidents. A server-side report queue, immediate quarantine for high-risk reports, and a staffed escalation path are release prerequisites.
+- The API CORS policy must be restricted to approved clients before credentialed community APIs are enabled.
+
+Phase A remains a hard release gate even if the first UI is limited to an organisation-only pilot.
+
 ## 3. Audiences and access policy
 
 | Audience | Read | Create/comment | Create local overlay | Moderate |
