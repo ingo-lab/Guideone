@@ -195,7 +195,8 @@ export interface CommunityThread {
   specialty?: string | null;     // specialtyTaxonomy 9-key code
   category?: string | null;      // bridges CATEGORY_META in communityCategories.ts
   visibility: ThreadVisibility;
-  authorHandle: string;          // stable pseudonym — makeAnonymousHandle() today
+  identityMode: 'handle' | 'segment_only' | 'anonymous'; // per-post, CM02
+  authorHandle: string;          // per-post salted pseudonym; never a real name
   authorSegment?: string | null; // 'r2' | 'fellow' | ... for trust display; no PII
   authorUserId: string;          // server-side only, never serialised to peers
   title?: string | null;
@@ -208,12 +209,19 @@ export interface CommunityThread {
   moderation?: { reportCount: number; hiddenAt?: string | null; reviewedBy?: string | null };
   createdAt: string; updatedAt: string;
   expiresAt?: string | null;     // 24h story-style expiry (existing userPosts feature)
+  /** kind === 'caveat' only (CM03). Structured axes, not free prose. */
+  caveat?: {
+    contextAxes: string[];       // '고령75+' | 'CKD' | '임신' | '1차의료' | ... (>=1 required)
+    confidence: 'personal' | 'department_practice' | 'literature_backed';
+    evidenceLinks: string[];     // external URLs only, 0-3; no in-app body cache
+  };
 }
 
 export interface CommunityReply {
   id: string; threadId: string;
   parentReplyId?: string | null; // 1 nesting level rendered; deeper is stored flat
   depth: number;                 // 0 = top-level
+  isQuestion: boolean;           // server-enforced true for student authors (CM02)
   authorHandle: string; authorSegment?: string | null; authorUserId: string;
   bodyMd: string; phiScrubbed: boolean;
   status: 'published' | 'hidden' | 'removed';
@@ -246,7 +254,6 @@ comparing the JWT subject to the stored column.
 
 Reader dimensions: license tier (HM01), hospital membership, department, circle
 membership, explicit grant.
-
 | `visibility` | Author | Same dept member | Same hospital member | Circle member | Explicit `user` grant | Other verified user | Visitor tier |
 |---|---|---|---|---|---|---|---|
 | `private` / `draft` | R/W | — | — | — | R per role | — | — |
@@ -258,8 +265,10 @@ Rules:
 
 - **No adaptation is ever public** — `AdaptationVisibility` has no `public` value.
   Cross-hospital sharing is HP09 (P2) via an explicit copy-out flow, not a flag.
-- Write requires `student`+ tier *and* verified hospital membership
-  (`hospital_memberships.verified_at IS NOT NULL`); visitors write nothing at any layer.
+- **Write requires `physician` tier *and* verified hospital membership**
+  (`hospital_memberships.verified_at IS NOT NULL`), per the CM02 tier matrix in the product
+  SoT. `student` members read; `visitor` neither reads nor writes. HP06 grant recipients
+  must also be `student`+.
 - `status = 'archived'` is readable by author + `admin` grantees only. An expired or
   revoked grant is invisible to its reader, with no tombstone.
 
@@ -277,29 +286,33 @@ Rules:
 - **Read gate = HM01 `student`** — visitor tier sees a gate screen, never content
   (`useLicenseGate('student')` `[exists]`,
   [`mobile/src/lib/useLicenseGate.ts`](../mobile/src/lib/useLicenseGate.ts)).
-- **Write gate for `kind: 'case' | 'caveat'` = `physician`** (CM02); `discussion | focus`
-  = `student`. Per the research risk matrix, an unverified "이 권고는 틀렸습니다" claim is
-  the highest trust-damage vector in the pack.
+- **Write gate = `physician` for every surface that asserts clinical experience** —
+  thread bodies of all four kinds, plus adaptations (CM02 SoT: 읽기는 넓게, 쓰기는 좁게).
+  A `student` may only post replies carrying `isQuestion: true`, which the server enforces
+  rather than the compose UI. `kind: 'case'` read is `student`+, but a student sees only
+  their own hospital's cases.
 - Replies inherit the parent thread's visibility; there is no per-reply ACL.
 - `status: 'hidden'` → author sees own row with a moderation chip; everyone else 404s.
 
 ### 3.3 Tier summary
 
-`visitor` reads and writes nothing in this pack — every surface is gated.
-`student` reads `public_verified` threads, posts `discussion`/`focus`, and (as a verified
-member) reads and authors hospital adaptations, circles, and share grants.
-`physician` adds `case`/`caveat` posting and HP07 champion sign-off.
+`visitor` reads and writes nothing here — every surface is gated.
+`student` reads `public_verified` threads, reads own-hospital cases and adaptations, posts
+question-tagged replies, and may receive share grants and join circles.
+`physician` adds all thread authoring, adaptation authoring (as a hospital member), share
+granting, and HP07 champion sign-off.
+The server rejects a write from an under-tier caller with 403 even when the client gate is
+bypassed — the acceptance criterion is stated in CM02, not left to the UI.
 
 ---
 
 ## 4. API sketch
 
-All routes are `[proposed]` unless marked. Mount under `/api/v1`, following the existing
-`main.py` `[exists]` pattern (`app.include_router(..., prefix="/api/v1/<name>")`).
+All routes are `[proposed]`. Mount under `/api/v1` following the existing `main.py`
+`[exists]` pattern (`app.include_router(..., prefix="/api/v1/<name>")`).
 
-**Common contract**
-
-- `Authorization: Bearer <supabase-jwt>` — required on every route below. No anonymous reads.
+**Common contract** — `Authorization: Bearer <supabase-jwt>` on every route; no anonymous
+reads.
 - `X-Hospital-Code: <code>` — validated by `get_hospital_id()` in
   [`backend/lib/deps.py`](../backend/lib/deps.py) `[exists]`, feeding
   `set_config('app.hospital_id', ...)` per `MULTI_TENANT.md`.
@@ -352,12 +365,12 @@ All routes are `[proposed]` unless marked. Mount under `/api/v1`, following the 
 | Method | Path | Notes |
 |---|---|---|
 | GET | `/threads` | Feed. Filters: `guideline_id`, `point_key`, `kind`, `specialty`, `category`, `visibility`, `cursor`. |
-| POST | `/threads` | Create. Tier gate by `kind` (§3.2). PHI + F250 guards. |
+| POST | `/threads` | Create. `require_tier('physician')`. PHI + F250 guards. |
 | GET | `/threads/{id}` | Detail + first page of replies. |
 | PATCH | `/threads/{id}` | Author edit within edit window; re-runs guards. |
 | DELETE | `/threads/{id}` | Author soft delete → `status='removed'`. |
 | GET | `/threads/{id}/replies` | Paged, `parent_reply_id` grouped. |
-| POST | `/threads/{id}/replies` | Create reply. Inherits thread visibility. |
+| POST | `/threads/{id}/replies` | Create reply. `student` authors are forced to `isQuestion=true`. |
 | DELETE | `/replies/{id}` | Author soft delete. |
 | POST | `/threads/{id}/reactions` | `{reaction: 'helpful'\|'question'\|'needs_update'}`, idempotent per user. |
 | DELETE | `/threads/{id}/reactions/{reaction}` | Un-react. |
@@ -567,15 +580,10 @@ CREATE POLICY reply_select ON public.community_replies
   USING (EXISTS (SELECT 1 FROM public.community_threads t WHERE t.id = thread_id));
 ```
 
-Notes:
-
-- `public_verified` still requires an authenticated Supabase session; the license-tier
-  check (`student`+) is enforced in the router because tier lives in app state, not in
-  `auth.uid()`. **RLS is the tenant boundary; the tier gate is the product boundary.**
-- Add `community_threads`, `community_replies`, `hospital_adaptations`,
-  `adaptation_shares`, `circles`, `circle_members`, `thread_grants`, `content_reports`
-  to `TENANT_TABLES` in the `scripts/ci-rls-check.py` allowlist described in
-  `MULTI_TENANT.md` (that script is itself `[proposed]`/deferred there).
+`public_verified` still requires an authenticated session; the tier check runs in the
+router because tier lives in app state, not in `auth.uid()`. **RLS is the tenant boundary;
+the tier gate is the product boundary.** All eight new tables join `TENANT_TABLES` in the
+`scripts/ci-rls-check.py` allowlist described in `MULTI_TENANT.md` (itself deferred there).
 
 ### 7.2 Indexes
 
@@ -615,19 +623,18 @@ API (server, authoritative)
   8. redact_phi() as a defence-in-depth pass on legacy rows written before step 3
 ```
 
-Client-supplied `phiScrubbed` is always discarded. Rejections are 400 with a Korean
-reason string, matching the shipped protocol router behaviour `[exists]`.
+Client-supplied `phiScrubbed` is discarded. Rejections are 400 with a Korean reason
+string, matching the shipped protocol router `[exists]`.
 
 ### 7.4 Copyright guard at compose time `[proposed]`
 
 `mobile/src/features/community/pasteGuard.ts` `[proposed]`:
 
-- Block submit when a single pasted run exceeds ~15 words **and** the compose surface is
-  anchored to a guideline point (LEGAL §1.1 #3).
-- Block when the pasted run's source is the in-app guideline webview.
+- Block submit when a pasted run exceeds ~15 words and the surface is anchored to a
+  guideline point (LEGAL §1.1 #3), or when the paste came from the in-app guideline webview.
 - Copy: *"학회 지침 본문은 저장되지 않습니다. 요약 대신 원문 링크가 함께 표시됩니다."*
-- Server-side mirror: reject `bodyMd` containing a run of >15 words that matches a cached
-  society snippet hash, when such a cache exists (opportunistic; see §10 OQ-C3).
+- Server mirror: reject a >15-word run matching a cached society snippet hash where such a
+  cache exists (opportunistic; §10 OQ-C3).
 
 ### 7.5 Audit log
 
@@ -650,7 +657,8 @@ proves *that* a change occurred without duplicating clinical content or PHI.
 ### 7.6 License gate HM01 wiring
 
 - Client: `useLicenseGate('student' | 'physician')` `[exists]` on every community and
-  adaptation screen; failure routes to `/profile/license` `[exists]`.
+  adaptation screen; failure shows the upgrade path to `/profile/license` `[exists]`
+  rather than hiding the button (discoverability requirement in CM02).
 - Server: a `require_tier(min_tier)` dependency `[proposed]` in `backend/lib/deps.py`,
   reading the verified tier from the JWT claim / `license_queue`
   ([`backend/routers/license.py`](../backend/routers/license.py) `[exists]`).
@@ -664,7 +672,7 @@ proves *that* a change occurred without duplicating clinical content or PHI.
 | Cross-hospital read via forged `X-Hospital-Code` | Header only *selects* a tenant; RLS re-checks membership against `auth.uid()`. A forged header yields an empty set. |
 | Share-link forwarding outside the hospital | Link tokens are single-use, expiring, and redeemable only by a verified member of the same `hospitalCode`; redemption is audit-logged. |
 | Grantee escalation (`viewer` re-shares) | Only `admin` may grant; `share_no_escalation` blocks widening beyond the row's ceiling. |
-| De-anonymisation via handle + segment + hospital | `public_verified` threads never expose `hospitalCode`; `authorUserId` is never serialised. |
+| De-anonymisation via handle + segment + hospital | Per-post salted handles (CM02), `public_verified` threads never expose `hospitalCode`, `authorUserId` never serialised. |
 | Copyright leakage through UGC | §7.4 paste guard + review checklist + no field capable of holding society text. |
 | Moderation abuse (mass reports) | Report rate limit; hiding requires an admin action, not a count threshold. |
 
@@ -672,13 +680,13 @@ proves *that* a change occurred without duplicating clinical content or PHI.
 
 ## 8. Migration path
 
-Additive. **No rewrite of `hospitalProtocols.ts` or `userPosts.ts`.** Both keep their
-persisted store keys and their existing consumers keep compiling.
+Additive. **No rewrite of `hospitalProtocols.ts` or `userPosts.ts`** — both keep their
+persisted store keys and existing consumers keep compiling.
 
 ### 8.1 `HospitalProtocol` → `HospitalAdaptation`
 
-The shipped type has no guideline anchor and a 3-value visibility enum. Adaptation is a
-**superset**, reached by an adapter rather than a schema edit:
+The shipped type has no guideline anchor and a 3-value visibility enum; adaptation is a
+**superset** reached by an adapter, not a schema edit:
 
 | Shipped field | Adaptation field | Rule |
 |---|---|---|
