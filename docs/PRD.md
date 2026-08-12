@@ -214,10 +214,10 @@ JTBD-6. 사용자가 가이드라인 개정 알림을 받는다 (Phase 2, M4-6 �
 - 자연어 케이스 입력 (5.3 원안) → v2.0 SaMD 자문 후
 - 사진·ECG 업로드 (Vision) → v2.0
 - 자동 가이드라인 크롤링·diff (5.2 원안) → v1.5+
-- 임상 노하우 댓글·평판 (5.5) → Phase 3 (M7-9)
+- 임상 노하우 댓글·평판 (5.5) → Phase 3 — **계획 승격 2026-08-12**: 포인트 토론·케이스·원내 적응·선택 공유 = `CM01–CM05` / `HP05–HP08` ([`docs/plans/2026-08-12-community-hospital-guideline-plan.md`](./plans/2026-08-12-community-hospital-guideline-plan.md)). v1.0 코어 밖, Sprint-3A local-first부터.
 - 영상·논문 라이브러리 (5.6) → Phase 2 (M4-6)
 - 연구 갭 엔진 (5.7) → v2.0
-- 의국 비공개 채널 (5.8) → Phase 4 (M10-12)
+- 의국 비공개 채널 (5.8) → Phase 4 — **부분 흡수**: HP06 Circles/ACL이 “특정 사람에게만 공유” job을 대체. 실시간 채팅 채널은 여전히 out of scope.
 - 의사면허 자동 검증 → Phase 3 (M7-9)
 - 실손보험 청구 자동화 → v2.5+
 - 환자 segment (병원 외부 환자 대상) → v3.0+

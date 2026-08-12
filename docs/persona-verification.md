@@ -2096,6 +2096,8 @@ R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Res
 > - **HP05** Hospital guideline adaptations — 원내 가이드라인 포인트 로컬 노트 (학회 본문 ≠ 원내 적응)
 > - **HP07** Selective share of adaptations — 적응 노트를 특정 사람/서클에만 공유
 >
+> **ID 정합 (plan SoT)**: 본 batch의 “CM02 caveat” = plan **CM01 `kind=caveat`** + write gate **CM02**. 본 batch의 “HP07 share” = plan **HP06**. 챔피언 검수는 plan **HP07**. 상세 = [`docs/plans/2026-08-12-community-hospital-guideline-plan.md`](./plans/2026-08-12-community-hospital-guideline-plan.md).
+>
 > 평가: 팩 전체 daily-life impact · (a) when / (b) replaces / (c) friction / (d) risk · 60–100 words · 해요체 · F250 명사형 · PHI 0 전제.
 
 ### Checklist (PR description)

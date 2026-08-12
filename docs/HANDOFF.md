@@ -7,6 +7,34 @@
 
 ---
 
+## ★ 세션 2026-08-12 — Community + Hospital Adapt **계획** (구현 전)
+
+### 1. Done
+- 사용자 요청: 커뮤니티(가이드라인 포인트 토론·환자 맥락 caveat·케이스 발표) + 병원별 가이드라인 적응 + 특정인 공유.
+- Research: `docs/research/2026-08-12-community-hospital-gap.md`
+- Product plan: `docs/plans/2026-08-12-community-hospital-guideline-plan.md` (CM01–CM05 · HP05–HP08)
+- Architecture: `docs/ARCHITECTURE_COMMUNITY_HOSPITAL.md` (Layer 0 society link → Layer 1 adaptation → Layer 2 thread → Share ACL)
+- Rule B: persona-verification plan batch (5 personas / 5 categories)
+- `features.json` +9 entries (passing:false) · PRD §7 Out of Scope 주석 갱신
+
+### 2. Next (구현 라운드 즉시 가능)
+- **Track A mobile-dev**: local-first CM01/CM02/CM03/HP05/HP06 stores + guideline detail panels (plan “Next round prompts”)
+- **Track B database-engineer**: draft `006_community_hospital.sql` from Architecture §7.1 (deploy X)
+- **Track C content-curator**: top-20 `pointKey` maps (≤15어 라벨, 학회 인용 X)
+- Darren OQ 8개 (plan §Open questions) — 특히 point map 소유·학생 write·케이스 OCR
+
+### 3. Blocked
+- Supabase/라이선스 실검증(F-AU-16 scale) 없으면 CM04 network write 보류 → P0는 device-local
+- OQ-C3 서버 paste hash LEGAL 확인
+
+### 4. Errors
+- product-manager subagent 지연 → Ops Lead가 plan 문서 직접 작성 (research·arch·persona는 에이전트 산출 사용)
+
+### 5. Backlog
+- P1: CM04/CM05/HP07/HP08 · P2: cross-hospital gallery · 채팅 대체는 비목표
+
+---
+
 ## ★ 세션 2026-06-12 (R285–R289) — anticipatory 확장 + roster bridge + 머지 준비
 
 > /loop 자율 루프 계속. idea-collider로 SS01을 reactive→anticipatory로 확장 후, 채택 감사 발견에 따라 plumbing 연결. 개발 팀(병렬 에이전트) 매 라운드 가동. **PR #147 = 14 commits, merge-ready.**
