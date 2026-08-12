@@ -766,15 +766,15 @@ Mechanics:
 | CM01 | Point-anchored thread | 2 |
 | CM02 | Verified-writer gate + identity badge | 2 |
 | CM03 | Structured patient-context caveat | 2 |
-| CM04 | Case conference (alias-only + 정리 요약) | 2 |
-| CM05 | Report / auto-hide / clinical dispute | 2 |
-| CM06 | Clinical reaction rollup (집계 only) | 2 |
-| HP05 | Guideline-anchored hospital adaptation | 1 |
-| HP06 | Selective share ACL + Circles + expiry | ⊥ |
-| HP07 | Champion review + staleness | 1 |
-| HP08 | Divergence banner set (§6.2) | 0↔1 |
+| CM04 | Case conference (alias-only + 정리 요약) — **P0 ship-together** | 2 |
+| CM05 | Report / hide / clinical dispute (PHI·copyright = 1-report hide; else admin) | 2 |
+| CM06 | Clinical reaction rollup — `helpful`/`question`/`needs_update` only (P1) | 2 |
+| HP05 | Guideline-anchored hospital adaptation — **P0** | 1 |
+| HP06 | Selective share ACL + Circles + expiry — **P0** | ⊥ |
+| HP07 | Champion review + staleness (P1) | 1 |
+| HP08 | Divergence banner set (§6.2) (P1) | 0↔1 |
 
-Network sync is infrastructure for CM01–CM05 Phase 1, not a separate feature ID.
+**P0 ship-together**: CM01·CM02·CM03·CM04·CM05·HP05·HP06. Network sync is infra (no feature ID), not CM04.
 
 ---
 

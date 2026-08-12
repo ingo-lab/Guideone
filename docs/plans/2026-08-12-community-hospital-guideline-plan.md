@@ -74,7 +74,7 @@
 
 > **ID 매핑 결정 (최종 · 본 문서가 SoT)**
 > 리서치 문서와 ARCHITECTURE §9 는 CM03=케이스 · CM04=네트워크 동기화 · CM05=리액션 으로 잠정 표기했다. 제품 관점에서 **모든 ID 는 사용자에게 보이는 능력이어야 하고, 모더레이션은 자체 ID 를 가져야 하며, 환자 맥락 단서는 사용자가 요청한 3대 기둥 중 하나**이므로 아래 매핑을 최종으로 확정한다. `features.json` 의 현재 CM01–CM06 / HP05–HP08 배치와 일치한다.
-> **후속 조치 1건**: ARCHITECTURE §9 의 Feature ID map 을 아래 표로 갱신할 것 (§1–§8 의 데이터 모델·RLS·API 내용은 변경 없음, ID 라벨만 재배치).
+> **후속 조치**: ARCHITECTURE §9 ID map + `features.json` acceptance superset 반영 완료 (round-276 follow-up). §1–§8 데이터 모델·RLS·API 내용은 변경 없음.
 
 | ID | 이름 (user-facing 라벨) | phase | priority | depends_on | 한 줄 |
 |---|---|---|---|---|---|

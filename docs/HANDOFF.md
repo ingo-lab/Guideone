@@ -18,7 +18,7 @@
 - `features.json` +10 entries (passing:false) · PRD §7 Out of Scope 주석 갱신
 
 ### 2. Next (구현 라운드 즉시 가능)
-- **Track A mobile-dev**: local-first P0 bundle CM01·CM02·CM03·CM05·HP05·HP06 (+ guideline detail panels)
+- **Track A mobile-dev**: local-first P0 bundle CM01·CM02·CM03·CM04·CM05·HP05·HP06 (+ guideline detail panels)
 - **Track B database-engineer**: draft `006_community_hospital.sql` from Architecture §7.1 (deploy X)
 - **Track C content-curator**: top-20 `pointKey` maps (≤15어 라벨, 학회 인용 X)
 - Darren OQ (plan §Open questions) — point map 소유·학생 write·케이스 OCR·수익화
