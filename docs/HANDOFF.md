@@ -7,6 +7,33 @@
 
 ---
 
+## ★ 세션 2026-08-12 — GuideOne-SmallCap 계획서 (검토 대기)
+
+### Done
+- **R333** GuideOne-SmallCap 계획서 최종판 v2.0 작성.
+  - 본문: [`docs/plans/2026-08-12-guideone-smallcap-plan.md`](./plans/2026-08-12-guideone-smallcap-plan.md)
+  - 인덱스: [`docs/GUIDEONE_SMALLCAP_PLAN.md`](./GUIDEONE_SMALLCAP_PLAN.md)
+- Kiro Q&A 결정(13–34) 전부 반영. **34=b → 계획서만**, scaffolding/코딩 미착수.
+
+### Next (사용자 승인 후)
+1. Figma 목업 (홈·프로필 전환·PDF·학회·PubMed·계산기·관리자)
+2. PDF POC (S3 + pdfplumber + Tesseract kor)
+3. Legal policies patch (PDF 저작권 조항) + 변호사 리뷰 요청
+4. 그다음 repo scaffold / schema
+
+### Blocked
+- Darren 계획서 리뷰·§13 열린 결정 6항 확정
+
+### Errors
+- 없음 (docs only)
+
+### Backlog
+- SmallCap vs GuideOne 본선 코드 배치(monorepo `smallcap/` vs 별도 repo)
+- 초기 노출 계산기 세트(전체 레지스트리 vs 큐레이션)
+- IF 데이터 벤더 선정
+
+---
+
 ## ★ 세션 2026-06-12 (R285–R289) — anticipatory 확장 + roster bridge + 머지 준비
 
 > /loop 자율 루프 계속. idea-collider로 SS01을 reactive→anticipatory로 확장 후, 채택 감사 발견에 따라 plumbing 연결. 개발 팀(병렬 에이전트) 매 라운드 가동. **PR #147 = 14 commits, merge-ready.**
