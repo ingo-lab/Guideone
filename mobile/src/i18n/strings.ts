@@ -2345,6 +2345,18 @@ const STRINGS: Dict = {
   'calccompact.a11y.numberInput': { ko: '{label} 숫자 입력', en: '{label} number input' },
 
   // ---------------------------------------------------------------
+  // Round 335 — CM02 AuthorBadge (cm.badge.*) + license gate (cm.gate.*)
+  // ---------------------------------------------------------------
+  'cm.badge.verifiedPrefix': { ko: '인증 의사', en: 'Verified physician' },
+  'cm.badge.anonymous': { ko: '인증됨 · 익명', en: 'Verified · Anonymous' },
+  'cm.badge.pending': { ko: '심사 대기', en: 'Pending review' },
+  'cm.badge.unverified': { ko: '미인증', en: 'Unverified' },
+  'cm.gate.title': { ko: '인증 필요', en: 'Verification required' },
+  'cm.gate.studentRequired': { ko: '인증 후 참여할 수 있습니다', en: 'Verification required to participate' },
+  'cm.gate.physicianRequired': { ko: '의사 인증 후 작성할 수 있습니다', en: 'Physician verification required to write' },
+  'cm.gate.action': { ko: '인증하기', en: 'Get verified' },
+
+  // ---------------------------------------------------------------
   // Round 334 — CM01 Point discussion pill (cm.point.*)
   // ---------------------------------------------------------------
   'cm.point.pill.label': { ko: '이 항목 동료 토론 ({count})', en: 'Peer discussion ({count})' },
@@ -2373,6 +2385,49 @@ const STRINGS: Dict = {
   'hp.adapt.banner.stale180': { ko: '180일 이상 검수 기록이 없는 메모입니다.', en: 'No review record for over 180 days.' },
   'hp.adapt.openOfficial': { ko: '학회 원문 열기', en: 'Open society source' },
   'hp.adapt.version': { ko: 'v{version}', en: 'v{version}' },
+
+  // ---------------------------------------------------------------
+  // Round 335 — cm.compose.* (Thread compose mode)
+  // ---------------------------------------------------------------
+  'cm.compose.header': { ko: '동료 토론 작성', en: 'New Thread' },
+  'cm.compose.kind.label': { ko: '토론 유형', en: 'Thread type' },
+  'cm.compose.kind.discussion': { ko: '토론', en: 'Discussion' },
+  'cm.compose.kind.caveat': { ko: '적용 주의', en: 'Caveat' },
+  'cm.compose.kind.case': { ko: '케이스 공유', en: 'Case' },
+  'cm.compose.kind.focus': { ko: '집중 논의', en: 'Focus' },
+  'cm.compose.body.label': { ko: '내용', en: 'Body' },
+  'cm.compose.body.placeholder': { ko: '임상 참고 정보를 공유해 주세요. 환자 식별 정보는 입력하지 마세요.', en: 'Share a clinical reference note. Do not include patient identifiers.' },
+  'cm.compose.caveat.axes.label': { ko: '환자 맥락 (1개 이상 선택)', en: 'Patient context (select ≥1)' },
+  'cm.compose.caveat.confidence.label': { ko: '근거 수준', en: 'Confidence level' },
+  'cm.compose.caveat.confidence.personal': { ko: '개인 경험', en: 'Personal experience' },
+  'cm.compose.caveat.confidence.department': { ko: '과 관행', en: 'Department practice' },
+  'cm.compose.caveat.confidence.literature': { ko: '문헌 근거', en: 'Literature backed' },
+  'cm.compose.caveat.links.label': { ko: '근거 링크 (0–3개)', en: 'Evidence links (0–3)' },
+  'cm.compose.caveat.links.placeholder': { ko: 'https://...', en: 'https://...' },
+  'cm.compose.submit': { ko: '게시', en: 'Post' },
+  'cm.compose.gate.physician': { ko: '이 기능은 의사 인증 후 이용 가능합니다', en: 'Available after physician verification' },
+  'cm.compose.gate.student': { ko: '이 기능은 로그인 후 이용 가능합니다', en: 'Sign in required for this feature' },
+  'cm.compose.disclaimer': { ko: '교육·참고용 · 진료 판단은 의료진의 책임입니다', en: 'Educational reference only · Clinical decisions are the responsibility of the treating physician.' },
+  'cm.compose.anchor.label': { ko: '지침 항목 연결됨', en: 'Anchored to guideline point' },
+  'cm.compose.error.guard': { ko: '입력 내용을 확인해 주세요.', en: 'Please review your input.' },
+  'cm.compose.cta.caveat': { ko: '맥락 단서', en: 'Context caveat' },
+
+  // ---------------------------------------------------------------
+  // Round 335 — hp.compose.* (Adaptation compose mode)
+  // ---------------------------------------------------------------
+  'hp.compose.header': { ko: '원내 적용 메모 작성', en: 'Write Adaptation Note' },
+  'hp.compose.title.label': { ko: '제목', en: 'Title' },
+  'hp.compose.title.placeholder': { ko: '메모 제목을 입력하세요', en: 'Enter a title' },
+  'hp.compose.body.label': { ko: '내용', en: 'Body' },
+  'hp.compose.body.placeholder': { ko: '원내 운영 참고 내용을 작성해 주세요. 환자 식별 정보는 입력하지 마세요.', en: 'Write internal reference notes. Do not include patient identifiers.' },
+  'hp.compose.divergence.label': { ko: '학회 지침과의 관계', en: 'Relationship to society guideline' },
+  'hp.compose.publish.draft': { ko: '임시 저장', en: 'Save as draft' },
+  'hp.compose.publish.publish': { ko: '게시', en: 'Publish' },
+  'hp.compose.submit': { ko: '저장', en: 'Save' },
+  'hp.compose.gate.physician': { ko: '원내 적용 메모는 의사 인증 후 작성 가능합니다', en: 'Adaptation notes are available after physician verification' },
+  'hp.compose.disclaimer': { ko: '교육·참고용 · 진료 판단은 의료진의 책임입니다', en: 'Educational reference only · Clinical decisions are the responsibility of the treating physician.' },
+  'hp.compose.anchor.label': { ko: '지침 항목 연결됨', en: 'Anchored to guideline point' },
+  'hp.compose.phase0': { ko: '현재 디바이스에만 저장됩니다 (데모 모드)', en: 'Saved to this device only (demo mode)' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {
