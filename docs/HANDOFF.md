@@ -7,6 +7,27 @@
 
 ---
 
+## ★ Round 275 (2026-08-12) — GuideOne-SmallCap planning baseline
+
+### Done
+- `docs/GUIDEONE_SMALLCAP_PLAN.md` added as the pre-implementation plan for a clinician-focused SmallCap extension: multi-profile, private/licensed-shared PDF libraries, manual conference curation, PubMed saves/notes, existing 27 calculators, email/password auth, Expo multi-platform delivery, and separate admin web.
+- Plan records non-negotiable gates: Figma-first, Korean PDF POC (`pdfplumber` then `Tesseract kor+eng`), link-first/licensed PDF policy, no patient data, calculator SaMD guard, Supabase RLS + private S3 signed URLs, and i18n/observability constraints.
+
+### Next
+- Start only after product review: Figma core-flow mockups and the PDF POC are Phase 0 gates.
+- Resolve the five documented choices before database/API work: personal extraction-text retention, bibliometric provider, domestic society catalog owner/SLA, shared-PDF license approver, and fair-use/cost policy.
+
+### Blocked
+- Legal document amendments require a qualified lawyer's review before the SmallCap PDF upload and public-library policy can be released.
+
+### Errors
+- None in this planning round.
+
+### Open follow-ups
+- Convert Phase 0 and Phase 1 into implementation tasks only after the POC result and Figma approval are available.
+
+---
+
 ## ★ 세션 2026-06-12 (R285–R289) — anticipatory 확장 + roster bridge + 머지 준비
 
 > /loop 자율 루프 계속. idea-collider로 SS01을 reactive→anticipatory로 확장 후, 채택 감사 발견에 따라 plumbing 연결. 개발 팀(병렬 에이전트) 매 라운드 가동. **PR #147 = 14 commits, merge-ready.**
