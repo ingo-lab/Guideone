@@ -14,6 +14,7 @@
 - 병렬 검토: 시장·API, 시스템 아키텍처, 기존 코드 재사용, 실제 페르소나 5명.
 - 핵심 보정: 무제한 PDF→공정사용 정책, 무허가 JIF→iCite/OpenAlex, 개인 PDF owner-only, 공용 문서 권리 검수, 계산기 registry 전수 라이선스 감사.
 - 문서 리뷰 차단 6건 반영: 약물 용량 계산기 기본 제외, 금지 계산기 전 표면 감사, 공공누리 유형 분리, 저작권 신고·중단 workflow, PubMed 정렬 범위, 14세 미만 차단.
+- 검증: code-reviewer APPROVE, TypeScript strict 0, Prettier 통과, Q13–Q34·필수 게이트·페르소나 문서 assertions 통과, 외부 참고 링크 9건 직접 200 확인(iCite는 bot 요청 401이나 공식 검색 결과로 문서 확인).
 
 ### Next
 - Product Owner가 계획서 §20의 승인 항목 8개를 검토.

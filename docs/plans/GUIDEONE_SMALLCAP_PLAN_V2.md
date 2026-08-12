@@ -126,14 +126,14 @@ SmallCap 첫 릴리스에서 다음은 하지 않는다.
 
 ### 3.1 앱 내비게이션
 
-| 영역 | 핵심 화면 |
-|---|---|
-| 홈 | 활성 프로필, 오늘·다가오는 학회, 최근 PDF, 저장 논문, 즐겨찾기 계산기, 새 가이드라인 |
-| 라이브러리 | 공용 / 개인 탭, 검색, 필터, 오프라인 저장, PDF 상세·메모 |
-| 일정 | 월·목록 보기, 국내 / 국제, 분과·학회 필터, 관심 학회 |
-| 논문 | PubMed 검색, 상세, 공개 지표, 저장, 컬렉션, 메모 |
-| 도구 | 분과별 계산기, 검색, 즐겨찾기, 최근 사용 |
-| 내 정보 | 프로필 관리, 언어, 알림, 저장공간, 피드백, 법적 문서, 관리자 모드 |
+| 영역       | 핵심 화면                                                                            |
+| ---------- | ------------------------------------------------------------------------------------ |
+| 홈         | 활성 프로필, 오늘·다가오는 학회, 최근 PDF, 저장 논문, 즐겨찾기 계산기, 새 가이드라인 |
+| 라이브러리 | 공용 / 개인 탭, 검색, 필터, 오프라인 저장, PDF 상세·메모                             |
+| 일정       | 월·목록 보기, 국내 / 국제, 분과·학회 필터, 관심 학회                                 |
+| 논문       | PubMed 검색, 상세, 공개 지표, 저장, 컬렉션, 메모                                     |
+| 도구       | 분과별 계산기, 검색, 즐겨찾기, 최근 사용                                             |
+| 내 정보    | 프로필 관리, 언어, 알림, 저장공간, 피드백, 법적 문서, 관리자 모드                    |
 
 ### 3.2 멀티 프로필 UX
 
@@ -155,15 +155,15 @@ SmallCap 첫 릴리스에서 다음은 하지 않는다.
 
 ## 4. 권리·저작권 모델
 
-기존 “가이드라인 본문 0 byte 저장” 원칙은 계속 적용한다. SmallCap 개인 라이브러리와 충돌하지 않도록 자료의 권리 출처와 공개 범위를 분리한다. 기계 검사는 `rights_source`와 `visibility`를 함께 검사해, 권리 없는 공용·병원 문서 본문은 금지하고 owner-only 개인 문서는 허용하도록 바꾼다.
+기존 “가이드라인 본문 0 byte 저장” 원칙은 라이선스 tier 문서와 정합화한 뒤 적용한다. SmallCap 개인 라이브러리와 충돌하지 않도록 자료의 권리 출처와 공개 범위를 분리한다. 기계 검사는 `rights_source`와 `visibility`를 함께 검사해, 권리 없는 공용·병원 문서 본문은 금지하고 owner-only 개인 문서는 허용하도록 바꾼다.
 
-| 자료 유형 | 본문 저장 | 접근 범위 | 검색 범위 | 공개 조건 |
-|---|---:|---|---|---|
-| 일반 학회 가이드라인 | 금지 | 전체 | 메타데이터만 | 공식 URL 표시 |
-| 공공누리·CC 등 검증 문서 | 조건부 허용 | 전체 | 라이선스 범위 내 | 유형·상업이용·개작권·표시조건 검수 |
-| 개인 업로드 PDF | 허용 | 소유자만 | 소유자 전용 | 공유 기능 없음 |
-| 병원 자체 문서 | 허용 가능 | 승인된 병원·분과 | 동일 테넌트 | 기관 배포 권리 확인 |
-| GuideOne 자체 제작물 | 허용 | 정책에 따름 | 정책에 따름 | 내부 검수 |
+| 자료 유형                |   본문 저장 | 접근 범위        | 검색 범위        | 공개 조건                          |
+| ------------------------ | ----------: | ---------------- | ---------------- | ---------------------------------- |
+| 일반 학회 가이드라인     |        금지 | 전체             | 메타데이터만     | 공식 URL 표시                      |
+| 공공누리·CC 등 검증 문서 | 조건부 허용 | 전체             | 라이선스 범위 내 | 유형·상업이용·개작권·표시조건 검수 |
+| 개인 업로드 PDF          |        허용 | 소유자만         | 소유자 전용      | 공유 기능 없음                     |
+| 병원 자체 문서           |   허용 가능 | 승인된 병원·분과 | 동일 테넌트      | 기관 배포 권리 확인                |
+| GuideOne 자체 제작물     |        허용 | 정책에 따름      | 정책에 따름      | 내부 검수                          |
 
 필수 가드:
 
@@ -181,22 +181,22 @@ SmallCap 첫 릴리스에서 다음은 하지 않는다.
 
 ### 5.1 확정 스택
 
-| 영역 | 선택 |
-|---|---|
-| 앱 | Expo + React Native + TypeScript strict + expo-router |
-| 플랫폼 | iOS / Android / Web 동시 |
-| UI | NativeWind + 기존 GuideOne 디자인 토큰·컴포넌트 |
-| 상태·서버 캐시 | Zustand + TanStack Query |
-| 네이티브 로컬 DB | expo-sqlite + Drizzle |
-| Web 로컬 저장 | IndexedDB 어댑터 |
-| 인증·DB | Supabase Auth + Postgres + RLS |
-| PDF 원본 | AWS S3 private bucket, Seoul region |
-| API | FastAPI on AWS ECS Fargate, Seoul region |
-| 비동기 작업 | SQS + 별도 ECS Fargate OCR worker |
-| PDF 추출 | pdfplumber 우선, Tesseract OCR `kor+eng` fallback |
-| Web 배포 | Cloudflare Pages |
-| Mobile 배포 | EAS Build / EAS Submit |
-| 분석·오류 | Mixpanel + Sentry |
+| 영역             | 선택                                                  |
+| ---------------- | ----------------------------------------------------- |
+| 앱               | Expo + React Native + TypeScript strict + expo-router |
+| 플랫폼           | iOS / Android / Web 동시                              |
+| UI               | NativeWind + 기존 GuideOne 디자인 토큰·컴포넌트       |
+| 상태·서버 캐시   | Zustand + TanStack Query                              |
+| 네이티브 로컬 DB | expo-sqlite + Drizzle                                 |
+| Web 로컬 저장    | IndexedDB 어댑터                                      |
+| 인증·DB          | Supabase Auth + Postgres + RLS                        |
+| PDF 원본         | AWS S3 private bucket, Seoul region                   |
+| API              | FastAPI on AWS ECS Fargate, Seoul region              |
+| 비동기 작업      | SQS + 별도 ECS Fargate OCR worker                     |
+| PDF 추출         | pdfplumber 우선, Tesseract OCR `kor+eng` fallback     |
+| Web 배포         | Cloudflare Pages                                      |
+| Mobile 배포      | EAS Build / EAS Submit                                |
+| 분석·오류        | Mixpanel + Sentry                                     |
 
 ### 5.2 시스템 경계
 
@@ -236,11 +236,11 @@ SQLite는 Postgres RLS, JSONB, trigger, extension을 검증할 수 없다. 따�
 
 ### 5.4 환경
 
-| 환경 | 데이터 | PDF | 분석 |
-|---|---|---|---|
-| local | SQLite + 필요 시 local Supabase | MinIO 또는 test bucket | 비활성 |
-| staging | 별도 Supabase 프로젝트 | 별도 S3 bucket | test project |
-| production | Supabase Seoul | S3 Seoul | production project |
+| 환경       | 데이터                          | PDF                    | 분석               |
+| ---------- | ------------------------------- | ---------------------- | ------------------ |
+| local      | SQLite + 필요 시 local Supabase | MinIO 또는 test bucket | 비활성             |
+| staging    | 별도 Supabase 프로젝트          | 별도 S3 bucket         | test project       |
+| production | Supabase Seoul                  | S3 Seoul               | production project |
 
 개발과 프로덕션 자격증명·버킷·분석 프로젝트를 섞지 않는다. 환경 변수는 저장소에 커밋하지 않는다.
 
@@ -370,7 +370,8 @@ PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 �
 - 페이지 순서와 원문 위치 이동이 일치
 - 실패 원인과 재처리 상태를 관리자 화면에서 확인 가능
 - 원본 삭제 시 파생 텍스트·OCR 캐시·메모도 정책에 맞게 삭제
-- 기준 정답이 있는 한국어 표본에서 OCR 문자 정확도 95% 이상
+- 기준 정답이 있는 born-digital·양질 스캔 한국어 표본에서 OCR 문자 정확도 95% 이상
+- 열화·기울어진 스캔은 정확도와 실패 원인을 별도 보고하고 최소 지원선은 POC 결과로 결정
 - 지원 표본 처리 성공률 95% 이상
 - 페이지당 처리시간 p50·p95, 문서당 CPU·메모리, GB당 저장·처리·전송 비용을 실측
 - Product Owner가 승인한 월 사용자당 비용 상한 안에서 파일·사용자 상한 결정
@@ -509,7 +510,7 @@ PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 �
 - TypeScript strict 기반
 - 디자인 토큰과 다수 atom
 - `DisclaimerFooter`
-- F250 `recommendationKo: never` 컴파일 가드와 F350의 action verb·면책·인용 출처·인용 길이 ESLint 4개 규칙
+- F250 `recommendationKo: never` 컴파일 가드
 - PubMed E-utilities client와 query builder
 - 역할·분과 taxonomy
 - i18n 함수·언어 설정
@@ -524,6 +525,7 @@ PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 �
 - expo-sqlite 의존 기능의 IndexedDB 경로
 - 알림 local store를 서버 진실원천 구조로 변경
 - 홈을 멀티 프로필 컨텍스트 기반으로 재구성
+- F350 ESLint 4개 규칙 중 action verb 목록을 `입원`, `감량`, `보류` 등 SmallCap 금지 의미까지 확장
 
 ### 10.3 새로 구축
 
@@ -744,20 +746,20 @@ PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 �
 
 ## 17. 주요 리스크와 대응
 
-| 리스크 | 영향 | 대응 |
-|---|---|---|
-| “무제한” 저장 남용 | 비용 폭증·불법 배포 | 공정 사용, soft quota, rate limit, owner-only |
-| 권리 없는 공용 PDF | 저작권 침해 | link-only 기본, 권리·임상 이중 검수 |
-| PDF 내 PHI | 개인정보 유출 | 업로드 금지 고지, 탐지, 격리, 즉시 삭제 |
-| OCR 오인식 | 검색 신뢰도 저하 | 페이지 품질 점수, 원문 위치, 재처리, 사용자 신고 |
-| 공식 JIF 무단 사용 | 라이선스 위반 | 계약 전 미제공, 공개 지표로 대체 |
-| 인용 수 불일치 | 사용자 오해 | 공급원과 조회일 명시, 합산 금지 |
-| 국내 “전체” 일정 누락 | 신뢰 하락 | source registry, 확인률 지표, 수동 검수 |
-| 이메일 계정 탈취 | 개인 PDF 노출 | 이메일 검증, 유출 비밀번호 차단, rate limit, 관리자 재인증 |
-| SQLite 테스트 착시 | 운영 RLS 장애 | local Supabase·CI Postgres 통합 테스트 |
-| Expo Web 기능 차이 | 플랫폼 불일치 | IndexedDB·Web dialog·SPA fallback 별도 검증 |
-| 분석 SDK 정보 유출 | PIPA 위반 | 이벤트 allowlist, 가명 ID, PII scrub |
-| 계산기 라이선스·공식 오류 | 의료·저작권 위험 | 출시 전 전수 감사, golden test, 임상 검수 |
+| 리스크                    | 영향                | 대응                                                       |
+| ------------------------- | ------------------- | ---------------------------------------------------------- |
+| “무제한” 저장 남용        | 비용 폭증·불법 배포 | 공정 사용, soft quota, rate limit, owner-only              |
+| 권리 없는 공용 PDF        | 저작권 침해         | link-only 기본, 권리·임상 이중 검수                        |
+| PDF 내 PHI                | 개인정보 유출       | 업로드 금지 고지, 탐지, 격리, 즉시 삭제                    |
+| OCR 오인식                | 검색 신뢰도 저하    | 페이지 품질 점수, 원문 위치, 재처리, 사용자 신고           |
+| 공식 JIF 무단 사용        | 라이선스 위반       | 계약 전 미제공, 공개 지표로 대체                           |
+| 인용 수 불일치            | 사용자 오해         | 공급원과 조회일 명시, 합산 금지                            |
+| 국내 “전체” 일정 누락     | 신뢰 하락           | source registry, 확인률 지표, 수동 검수                    |
+| 이메일 계정 탈취          | 개인 PDF 노출       | 이메일 검증, 유출 비밀번호 차단, rate limit, 관리자 재인증 |
+| SQLite 테스트 착시        | 운영 RLS 장애       | local Supabase·CI Postgres 통합 테스트                     |
+| Expo Web 기능 차이        | 플랫폼 불일치       | IndexedDB·Web dialog·SPA fallback 별도 검증                |
+| 분석 SDK 정보 유출        | PIPA 위반           | 이벤트 allowlist, 가명 ID, PII scrub                       |
+| 계산기 라이선스·공식 오류 | 의료·저작권 위험    | 출시 전 전수 감사, golden test, 임상 검수                  |
 
 ---
 
@@ -781,30 +783,32 @@ PubMed 메타데이터 캐시는 갱신 시점을 저장한다. 인용 수와 �
 
 ## 19. 사용자 결정 반영표
 
-| 질문 | 결정 | 계획 반영 |
-|---|---|---|
-| 13 | 커뮤니티 요청 + 기존 계산기 + 사용자별 선택 | 요청 workflow, profile별 즐겨찾기·선택 |
-| 14 | Supabase 자동 백업 | 기본 채택, 복구 훈련 추가 |
-| 15 | 국내 포괄 + 국제 주요 + 사용자 맞춤 | source registry + 관심 학회 |
-| 16 | 용량 제한 없음 | **결정 변경 제안:** 공정 사용 + POC 기반 내부 안전 상한 |
-| 17 | 즐겨찾기 자동 다운로드 | 명시적 opt-in 자동 오프라인 저장 |
-| 18 | 메타 정보 포함 | iCite·OpenAlex, JIF 라이선스 가드 |
-| 19 | 이메일 + 인앱 피드백 | 둘 다 포함, 스크린샷은 선택 |
-| 20 | 한국어 + 영어 동시 | i18n 기본 구조 |
-| 21 | Mixpanel + Sentry | PII 최소화 조건으로 포함 |
-| 22 | 기존 문서 수정 + 새 검토 | 기존 문서 개정 후 변호사 검토 |
-| 23 | pdfplumber + OCR | 페이지 품질 기반 fallback |
-| 24 | 수동 크롤링 | 관리자 큐레이션 우선 |
-| 25 | 분과별 그룹 | 도구 IA 기본 |
-| 26 | 홈 + 설정 | 빠른 전환 + 관리 |
-| 27 | 별도 Web + 앱 내 관리자 | 위험 권한은 Web 전용 |
-| 28 | 사용자 정렬 선택 | 관련도·최신순·인기순 |
-| 29 | 학회 + 새 가이드라인 알림 | push + in-app, 선호 설정 |
-| 30 | 로컬 SQLite + production Supabase | 역할 차이와 CI Postgres 게이트 명시 |
-| 31 | 컴포넌트 + 계산기 + 패턴 재사용 | 3단계 재사용 감사 반영 |
-| 32 | Figma + PDF POC 우선 | Phase 0 필수 게이트 |
-| 33 | 문서·실행·외부 공유 | 단독 전달 가능한 완전판 구조 |
-| 34 | 계획서만 먼저 | 코드·scaffold 미착수 |
+이 표는 이번 요청에서 제공된 Q13–Q34만 다룬다. Q1–Q12는 원 대화 원문이 없어 본 문서의 결정 근거 범위 밖이다.
+
+| 질문 | 결정                                        | 계획 반영                                               |
+| ---- | ------------------------------------------- | ------------------------------------------------------- |
+| 13   | 커뮤니티 요청 + 기존 계산기 + 사용자별 선택 | 요청 workflow, profile별 즐겨찾기·선택                  |
+| 14   | Supabase 자동 백업                          | 기본 채택, 복구 훈련 추가                               |
+| 15   | 국내 포괄 + 국제 주요 + 사용자 맞춤         | source registry + 관심 학회                             |
+| 16   | 용량 제한 없음                              | **결정 변경 제안:** 공정 사용 + POC 기반 내부 안전 상한 |
+| 17   | 즐겨찾기 자동 다운로드                      | 명시적 opt-in 자동 오프라인 저장                        |
+| 18   | 메타 정보 포함                              | iCite·OpenAlex, JIF 라이선스 가드                       |
+| 19   | 이메일 + 인앱 피드백                        | 둘 다 포함, 스크린샷은 선택                             |
+| 20   | 한국어 + 영어 동시                          | i18n 기본 구조                                          |
+| 21   | Mixpanel + Sentry                           | PII 최소화 조건으로 포함                                |
+| 22   | 기존 문서 수정 + 새 검토                    | 기존 문서 개정 후 변호사 검토                           |
+| 23   | pdfplumber + OCR                            | 페이지 품질 기반 fallback                               |
+| 24   | 수동 크롤링                                 | 관리자 큐레이션 우선                                    |
+| 25   | 분과별 그룹                                 | 도구 IA 기본                                            |
+| 26   | 홈 + 설정                                   | 빠른 전환 + 관리                                        |
+| 27   | 별도 Web + 앱 내 관리자                     | 위험 권한은 Web 전용                                    |
+| 28   | 사용자 정렬 선택                            | 관련도·최신순·페이지 내 인기순                          |
+| 29   | 학회 + 새 가이드라인 알림                   | push + in-app, 선호 설정                                |
+| 30   | 로컬 SQLite + production Supabase           | 역할 차이와 CI Postgres 게이트 명시                     |
+| 31   | 컴포넌트 + 계산기 + 패턴 재사용             | 3단계 재사용 감사 반영                                  |
+| 32   | Figma + PDF POC 우선                        | Phase 0 필수 게이트                                     |
+| 33   | 문서·실행·외부 공유                         | 단독 전달 가능한 완전판 구조                            |
+| 34   | 계획서만 먼저                               | 코드·scaffold 미착수                                    |
 
 ---
 
