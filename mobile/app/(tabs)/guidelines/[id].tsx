@@ -755,8 +755,14 @@ export default function GuidelineDetailScreen() {
             <CommunityNotes guidelineId={guideline.id} />
           </View>
 
-          {/* Section 2.4b: CM01 동료 토론 + HP05 원내 적용 메모 (Round 334) */}
-          <View className={isWide ? 'mb-5' : 'mx-5 mb-5'}>
+          {/* Section 2.4b: CM01 동료 토론 + HP05 원내 적용 메모 (Round 334/335) */}
+          <View className={isWide ? 'mb-5' : 'mx-5 mb-5'} testID="guideline-community-section">
+            <View className="flex-row items-center mb-2">
+              <Users size={14} color="#8B95A1" strokeWidth={2.4} />
+              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                동료 토론 · 원내 메모
+              </Text>
+            </View>
             <GuidelineCommunitySection
               guidelineId={guideline.id}
               pointKey={null}

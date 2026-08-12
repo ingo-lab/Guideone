@@ -19,6 +19,7 @@
  * Design tokens only — no raw hex, no direct utility colours.
  */
 
+import { useMemo } from 'react';
 import { MessageCircle, FilePen } from 'lucide-react-native';
 import { ICON_COLORS } from '@/theme/iconColors';
 import { Alert, Pressable, Text, View } from 'react-native';
@@ -51,12 +52,28 @@ export function GuidelineCommunitySection({
   const lang = useSettingsStore((s) => s.lang);
   const user = useAuthStore((s) => s.user);
 
-  const threadCount = useCommunityThreadsStore((s) =>
-    s.countForPoint(guidelineId, pointKey ?? null),
-  );
-  const adaptations = useAdaptationsStore((s) =>
-    s.listForPoint(guidelineId, pointKey ?? null),
-  );
+  // Select stable store slices — NEVER select freshly-allocated arrays from
+  // helper methods (listForPoint returns a new [] each call → infinite re-render).
+  const threadsMap = useCommunityThreadsStore((s) => s.threads);
+  const adaptationsMap = useAdaptationsStore((s) => s.adaptations);
+
+  const threadCount = useMemo(() => {
+    return Object.values(threadsMap).filter((th) => {
+      if (th.status !== 'published') return false;
+      if (th.guidelineId !== guidelineId) return false;
+      if (pointKey == null) return th.pointKey == null || th.pointKey === '';
+      return th.pointKey === pointKey;
+    }).length;
+  }, [threadsMap, guidelineId, pointKey]);
+
+  const adaptations = useMemo(() => {
+    return Object.values(adaptationsMap).filter((a) => {
+      if (a.status !== 'published') return false;
+      if (a.baseGuidelineId !== guidelineId) return false;
+      if (pointKey == null) return !a.pointKey;
+      return a.pointKey === pointKey;
+    });
+  }, [adaptationsMap, guidelineId, pointKey]);
 
   // CM02 — license gates
   const { hasAccess: canDiscuss, upgradeUrl } = useLicenseGate('student');

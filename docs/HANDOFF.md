@@ -7,6 +7,26 @@
 
 ---
 
+## ★ 세션 2026-08-12 (R335) — compose 배선 + CM02 게이트 + 앱 미리보기
+
+> R334 이어 계속. 사용자: "계속해줘 그리고 앱을 볼 수 있도록".
+
+### Done
+- **compose 3-mode**: legacy board / thread(discussion·caveat·case·focus) / adaptation — `composeParams.ts` + compose.tsx
+- **CM02**: `AuthorBadge` + `useLicenseGate` on GuidelineCommunitySection CTAs (visitor/student/physician)
+- **Bugfix**: Zustand `listForPoint` selector returned new [] → Maximum update depth → guideline detail white-screen. Fixed with stable map select + useMemo.
+- **Preview**: Expo web `http://localhost:8081` + marketing `http://localhost:3000` (+ backend :8000)
+
+### 검증
+tsc 0 · section runtime regression test green · compose/AuthorBadge suites green
+
+### Next
+- pointKey 맵 큐레이션(콘텐츠)
+- compose 시각 QA (physician 데모 티어 전환 UX)
+- 006 migration 배포는 Supabase 대기
+
+---
+
 ## ★ 세션 2026-08-12 (R334) — 커뮤니티·원내 지침 Phase 0 (local-first)
 
 > 사용자: "코딩 계획대로 코딩을 진행해볼까?" → `docs/plans/2026-08-12-community-hospital-guideline-plan.md` + `ARCHITECTURE_COMMUNITY_HOSPITAL.md` 승인 착수.
