@@ -1,9 +1,34 @@
-# GuideOne 세션 인계 기록 (Round 221 시점)
+# GuideOne 세션 인계 기록 (Round 291 시점)
 
 > Rule E (CLAUDE.md) per. 다음 세션 메인 Claude 가 시작 시 이 파일 먼저 읽음.
 >
 > 갱신 방법: 매 commit 직후 또는 토큰 한도 신호 감지 시 5 섹션 강제 갱신 → commit + push.
 > 자동 헬퍼: `bash scripts/handoff-update.sh` (read-only, stdout snippet 출력).
+
+---
+
+## ★ 세션 2026-08-12 (R291) — GuideOne-SmallCap v2.0 계획
+
+### Done
+- `docs/plans/GUIDEONE_SMALLCAP_PLAN_V2.md` 신규 작성. 사용자가 확정한 Q13–Q34를 제품, Figma, PDF POC, 아키텍처, 법무, 단계별 게이트로 통합.
+- 병렬 검토: 시장·API, 시스템 아키텍처, 기존 코드 재사용, 실제 페르소나 5명.
+- 핵심 보정: 무제한 PDF→공정사용 정책, 무허가 JIF→iCite/OpenAlex, 개인 PDF owner-only, 공용 문서 권리 검수, 계산기 registry 전수 라이선스 감사.
+
+### Next
+- Product Owner가 계획서 §20의 승인 항목 8개를 검토.
+- 승인 후 별도 라운드로 Figma 화면 명세와 PDF 기술 POC를 시작. 이번 라운드에는 구현·scaffold 없음.
+
+### Blocked
+- 공식 JIF 표시: Clarivate 재배포 라이선스 결정 대기.
+- PDF 보관 상한: POC 처리량·S3 비용 측정 후 확정.
+- 공용 PDF 본문: 변호사·권리자 검토 전 link-only.
+
+### Errors
+- 없음.
+
+### Open follow-ups
+- `docs/LEGAL.md`와 `docs/GUIDELINE_LICENSE_TIERS.md`의 본문 저장 표현을 법무 검토 후 단일 정책으로 정리.
+- 현재 calculator registry의 APACHE II 등 라이선스 제한 항목과 “27개” 제품 세트 불일치 전수 감사.
 
 ---
 
