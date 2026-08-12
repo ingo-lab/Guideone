@@ -2343,6 +2343,91 @@ const STRINGS: Dict = {
   'calccompact.cancel': { ko: '취소', en: 'Cancel' },
   'calccompact.insert': { ko: '메모에 삽입', en: 'Insert into note' },
   'calccompact.a11y.numberInput': { ko: '{label} 숫자 입력', en: '{label} number input' },
+
+  // ---------------------------------------------------------------
+  // Round 335 — CM02 AuthorBadge (cm.badge.*) + license gate (cm.gate.*)
+  // ---------------------------------------------------------------
+  'cm.badge.verifiedPrefix': { ko: '인증 의사', en: 'Verified physician' },
+  'cm.badge.anonymous': { ko: '인증됨 · 익명', en: 'Verified · Anonymous' },
+  'cm.badge.pending': { ko: '심사 대기', en: 'Pending review' },
+  'cm.badge.unverified': { ko: '미인증', en: 'Unverified' },
+  'cm.gate.title': { ko: '인증 필요', en: 'Verification required' },
+  'cm.gate.studentRequired': { ko: '인증 후 참여할 수 있습니다', en: 'Verification required to participate' },
+  'cm.gate.physicianRequired': { ko: '의사 인증 후 작성할 수 있습니다', en: 'Physician verification required to write' },
+  'cm.gate.action': { ko: '인증하기', en: 'Get verified' },
+
+  // ---------------------------------------------------------------
+  // Round 334 — CM01 Point discussion pill (cm.point.*)
+  // ---------------------------------------------------------------
+  'cm.point.pill.label': { ko: '이 항목 동료 토론 ({count})', en: 'Peer discussion ({count})' },
+  'cm.point.pill.a11y': { ko: '동료 토론 {count}건 — 열기', en: 'Open peer discussion, {count} entries' },
+  'cm.point.cta.start': { ko: '동료 토론 시작', en: 'Start discussion' },
+  'cm.point.guidelineLevel': { ko: '가이드라인 수준의 토론 항목입니다. 세부 항목이 설정되지 않았습니다.', en: 'Discussion is at the guideline level. No specific point is set.' },
+
+  // ---------------------------------------------------------------
+  // Round 334 — HP05 adaptation panel (hp.adapt.*)
+  // ---------------------------------------------------------------
+  'hp.adapt.eyebrow': { ko: '원내 적용 메모', en: 'Hospital Adaptation Note' },
+  'hp.adapt.cta.write': { ko: '원내 적용 메모 작성', en: 'Write adaptation note' },
+  'hp.adapt.badge.aligned': { ko: '병원 적용 메모', en: 'Hospital Adaptation' },
+  'hp.adapt.badge.narrower': { ko: '적용 범위 차이', en: 'Scope Difference' },
+  'hp.adapt.badge.broader': { ko: '적용 범위 차이', en: 'Scope Difference' },
+  'hp.adapt.badge.differs': { ko: '학회 지침과 다름', en: 'Differs from Society Guideline' },
+  'hp.adapt.badge.unspecified': { ko: '병원 적용 메모', en: 'Hospital Adaptation' },
+  'hp.adapt.banner.aligned': { ko: '학회 지침과 같은 방향의 원내 적용 메모입니다.', en: 'This hospital note is consistent with the society guideline.' },
+  'hp.adapt.banner.narrower': { ko: '학회 지침과 적용 범위가 다른 원내 메모입니다. 학회 원문이 공식 기준입니다.', en: 'This hospital note has a different scope than the society guideline. The society source is the official reference.' },
+  'hp.adapt.banner.broader': { ko: '학회 지침과 적용 범위가 다른 원내 메모입니다. 학회 원문이 공식 기준입니다.', en: 'This hospital note has a different scope than the society guideline. The society source is the official reference.' },
+  'hp.adapt.banner.differs': { ko: '이 메모는 학회 지침과 내용이 다릅니다. 학회 원문이 공식 기준이며, 본 메모는 원내 운영 참고용입니다.', en: 'This note differs from the society guideline. The society source is the official reference; this note is for internal reference only.' },
+  'hp.adapt.banner.unspecified': { ko: '작성자가 학회 지침과의 관계를 표시하지 않았습니다. 학회 원문 링크가 함께 표시됩니다.', en: 'The author has not indicated the relationship to the society guideline. The society source link is shown alongside.' },
+  'hp.adapt.badge.stale90': { ko: '검수 90일 경과', en: 'Review overdue 90d' },
+  'hp.adapt.banner.stale90': { ko: '90일 이상 검수 기록이 없는 메모입니다.', en: 'No review record for over 90 days.' },
+  'hp.adapt.badge.stale180': { ko: '검수 180일 경과', en: 'Review overdue 180d' },
+  'hp.adapt.banner.stale180': { ko: '180일 이상 검수 기록이 없는 메모입니다.', en: 'No review record for over 180 days.' },
+  'hp.adapt.openOfficial': { ko: '학회 원문 열기', en: 'Open society source' },
+  'hp.adapt.version': { ko: 'v{version}', en: 'v{version}' },
+
+  // ---------------------------------------------------------------
+  // Round 335 — cm.compose.* (Thread compose mode)
+  // ---------------------------------------------------------------
+  'cm.compose.header': { ko: '동료 토론 작성', en: 'New Thread' },
+  'cm.compose.kind.label': { ko: '토론 유형', en: 'Thread type' },
+  'cm.compose.kind.discussion': { ko: '토론', en: 'Discussion' },
+  'cm.compose.kind.caveat': { ko: '적용 주의', en: 'Caveat' },
+  'cm.compose.kind.case': { ko: '케이스 공유', en: 'Case' },
+  'cm.compose.kind.focus': { ko: '집중 논의', en: 'Focus' },
+  'cm.compose.body.label': { ko: '내용', en: 'Body' },
+  'cm.compose.body.placeholder': { ko: '임상 참고 정보를 공유해 주세요. 환자 식별 정보는 입력하지 마세요.', en: 'Share a clinical reference note. Do not include patient identifiers.' },
+  'cm.compose.caveat.axes.label': { ko: '환자 맥락 (1개 이상 선택)', en: 'Patient context (select ≥1)' },
+  'cm.compose.caveat.confidence.label': { ko: '근거 수준', en: 'Confidence level' },
+  'cm.compose.caveat.confidence.personal': { ko: '개인 경험', en: 'Personal experience' },
+  'cm.compose.caveat.confidence.department': { ko: '과 관행', en: 'Department practice' },
+  'cm.compose.caveat.confidence.literature': { ko: '문헌 근거', en: 'Literature backed' },
+  'cm.compose.caveat.links.label': { ko: '근거 링크 (0–3개)', en: 'Evidence links (0–3)' },
+  'cm.compose.caveat.links.placeholder': { ko: 'https://...', en: 'https://...' },
+  'cm.compose.submit': { ko: '게시', en: 'Post' },
+  'cm.compose.gate.physician': { ko: '이 기능은 의사 인증 후 이용 가능합니다', en: 'Available after physician verification' },
+  'cm.compose.gate.student': { ko: '이 기능은 로그인 후 이용 가능합니다', en: 'Sign in required for this feature' },
+  'cm.compose.disclaimer': { ko: '교육·참고용 · 진료 판단은 의료진의 책임입니다', en: 'Educational reference only · Clinical decisions are the responsibility of the treating physician.' },
+  'cm.compose.anchor.label': { ko: '지침 항목 연결됨', en: 'Anchored to guideline point' },
+  'cm.compose.error.guard': { ko: '입력 내용을 확인해 주세요.', en: 'Please review your input.' },
+  'cm.compose.cta.caveat': { ko: '맥락 단서', en: 'Context caveat' },
+
+  // ---------------------------------------------------------------
+  // Round 335 — hp.compose.* (Adaptation compose mode)
+  // ---------------------------------------------------------------
+  'hp.compose.header': { ko: '원내 적용 메모 작성', en: 'Write Adaptation Note' },
+  'hp.compose.title.label': { ko: '제목', en: 'Title' },
+  'hp.compose.title.placeholder': { ko: '메모 제목을 입력하세요', en: 'Enter a title' },
+  'hp.compose.body.label': { ko: '내용', en: 'Body' },
+  'hp.compose.body.placeholder': { ko: '원내 운영 참고 내용을 작성해 주세요. 환자 식별 정보는 입력하지 마세요.', en: 'Write internal reference notes. Do not include patient identifiers.' },
+  'hp.compose.divergence.label': { ko: '학회 지침과의 관계', en: 'Relationship to society guideline' },
+  'hp.compose.publish.draft': { ko: '임시 저장', en: 'Save as draft' },
+  'hp.compose.publish.publish': { ko: '게시', en: 'Publish' },
+  'hp.compose.submit': { ko: '저장', en: 'Save' },
+  'hp.compose.gate.physician': { ko: '원내 적용 메모는 의사 인증 후 작성 가능합니다', en: 'Adaptation notes are available after physician verification' },
+  'hp.compose.disclaimer': { ko: '교육·참고용 · 진료 판단은 의료진의 책임입니다', en: 'Educational reference only · Clinical decisions are the responsibility of the treating physician.' },
+  'hp.compose.anchor.label': { ko: '지침 항목 연결됨', en: 'Anchored to guideline point' },
+  'hp.compose.phase0': { ko: '현재 디바이스에만 저장됩니다 (데모 모드)', en: 'Saved to this device only (demo mode)' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {

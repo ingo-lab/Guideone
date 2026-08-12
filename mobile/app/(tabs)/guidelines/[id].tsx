@@ -49,6 +49,7 @@ import { useSettingsStore } from '@/stores/settings';
 import { ResponsiveContainer } from '@/ui/atoms/ResponsiveContainer';
 import { CaddieCard } from '@/ui/molecules/CaddieCard';
 import { CommunityNotes } from '@/ui/molecules/CommunityNotes';
+import { GuidelineCommunitySection } from '@/ui/molecules/GuidelineCommunitySection';
 import { GuidelineAssets } from '@/ui/molecules/GuidelineAssets';
 import { GuidelineReader } from '@/ui/molecules/GuidelineReader';
 import { PubMedList } from '@/ui/molecules/PubMedList';
@@ -752,6 +753,22 @@ export default function GuidelineDetailScreen() {
               </Text>
             </View>
             <CommunityNotes guidelineId={guideline.id} />
+          </View>
+
+          {/* Section 2.4b: CM01 동료 토론 + HP05 원내 적용 메모 (Round 334/335) */}
+          <View className={isWide ? 'mb-5' : 'mx-5 mb-5'} testID="guideline-community-section">
+            <View className="flex-row items-center mb-2">
+              <Users size={14} color="#8B95A1" strokeWidth={2.4} />
+              <Text className="text-fg-tertiary text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                동료 토론 · 원내 메모
+              </Text>
+            </View>
+            <GuidelineCommunitySection
+              guidelineId={guideline.id}
+              pointKey={null}
+              deepLink={guideline.official_url}
+              societyLabel={guideline.society.name_ko}
+            />
           </View>
 
           {/* Section 2.5: 관련 자료 (Round 23) — PDF / fact sheet / drive */}

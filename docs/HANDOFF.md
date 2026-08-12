@@ -1,9 +1,67 @@
-# GuideOne 세션 인계 기록 (Round 221 시점)
+# GuideOne 세션 인계 기록 (Round 334 시점)
 
 > Rule E (CLAUDE.md) per. 다음 세션 메인 Claude 가 시작 시 이 파일 먼저 읽음.
 >
 > 갱신 방법: 매 commit 직후 또는 토큰 한도 신호 감지 시 5 섹션 강제 갱신 → commit + push.
 > 자동 헬퍼: `bash scripts/handoff-update.sh` (read-only, stdout snippet 출력).
+
+---
+
+## ★ 세션 2026-08-12 (R335) — compose 배선 + CM02 게이트 + 앱 미리보기
+
+> R334 이어 계속. 사용자: "계속해줘 그리고 앱을 볼 수 있도록".
+
+### Done
+- **compose 3-mode**: legacy board / thread(discussion·caveat·case·focus) / adaptation — `composeParams.ts` + compose.tsx
+- **CM02**: `AuthorBadge` + `useLicenseGate` on GuidelineCommunitySection CTAs (visitor/student/physician)
+- **Bugfix**: Zustand `listForPoint` selector returned new [] → Maximum update depth → guideline detail white-screen. Fixed with stable map select + useMemo.
+- **Preview**: Expo web `http://localhost:8081` + marketing `http://localhost:3000` (+ backend :8000)
+
+### 검증
+tsc 0 · section runtime regression test green · compose/AuthorBadge suites green
+
+### Next
+- pointKey 맵 큐레이션(콘텐츠)
+- compose 시각 QA (physician 데모 티어 전환 UX)
+- 006 migration 배포는 Supabase 대기
+
+---
+
+## ★ 세션 2026-08-12 (R334) — 커뮤니티·원내 지침 Phase 0 (local-first)
+
+> 사용자: "코딩 계획대로 코딩을 진행해볼까?" → `docs/plans/2026-08-12-community-hospital-guideline-plan.md` + `ARCHITECTURE_COMMUNITY_HOSPITAL.md` 승인 착수.
+> 브랜치: `cursor/community-hospital-phase0-0320` (main 분기).
+
+### Done
+- **R334 Phase 0 foundation** — CM01/CM03/CM04/CM05 + HP05/HP06 local-first 골격.
+  - 공유: `mobile/src/features/communityHospital/{types,guards}.ts` (GuidelinePointRef · F250/PHI/quote/caveat/tier)
+  - 스토어: `communityThreads` · `contentReports` · `adaptations` · `shares` · `circles` (secureStorage + persistMigrate)
+  - compat: `features/community/compat.ts` · `features/adaptations/compat.ts` (레거시 userPosts/hospitalProtocols 공존, 무변경)
+  - UI: `PointDiscussionPill` · `AdaptationLayerCard` · `GuidelineCommunitySection` → guidelines/[id] 배선
+  - DB draft: `backend/migrations/006_community_hospital.sql` (미배포, RLS+has_adaptation_grant)
+  - features.json: CM01–CM06 · HP05–HP08 엔트리 추가 (passing:false, Phase 0 local)
+  - 계획 문서 3종 브랜치 반입
+
+### 검증 기준선 (R334)
+- tsc strict **0**
+- touched jest **167** green (guards·stores·compat·molecules)
+- PHI/F250/저작권(본문 필드 부재) 스윕 CLEAN · 아이콘 `ICON_COLORS.muted`
+
+### Next (R335+)
+- Track A: compose 화면 쿼리 파라미터 연동 (`kind`/`anchor`/`adaptation`) + caveat 축 chips UI
+- Track B: CM02 AuthorBadge + license gate 배선 (useLicenseGate)
+- Track C: 상위 20개 guideline pointKey 맵 큐레이션 (콘텐츠)
+- Track D: 006 migration → RUN_ALL 편입은 Supabase 준비 후
+- P1: HP07 champion · HP08 full · CM06 reactions (3종)
+
+### Blocked
+- pointKey 큐레이션 소유자 (OQ-C1)
+- Supabase 프로젝트/키 (네트워크 sync Phase 1)
+- SmallCap 계획서(`docs/plans/2026-08-12-guideone-smallcap-plan.md`)는 별도 제품선 — Figma+PDF POC 후 scaffolding (본 PR 범위 밖)
+
+### Errors
+- 병렬 UI 트랙이 types/guards를 재작성 → Ops Lead 재검증 후 167 tests green으로 수렴.
+- `npx tsc` 가 잘못된 npm 패키지(tsc@2.0.4)를 끌어올 수 있음 → `./node_modules/.bin/tsc` 사용.
 
 ---
 
