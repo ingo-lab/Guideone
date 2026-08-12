@@ -5,7 +5,7 @@
 > **상태**: v0 DRAFT · 2026-08-12 · product-manager 트랙
 > **선행 리서치**: [`docs/research/2026-08-12-community-hospital-gap.md`](../research/2026-08-12-community-hospital-gap.md)
 > **가드 문서 (필독)**: [`docs/LEGAL.md`](../LEGAL.md) §1 저작권 · §2 의료기기 · §3 면책 · §4 PIPA
-> **본 문서는 계획서다. `features.json` 은 이 문서로 수정하지 않는다** (말미 `features_json_draft` 는 초안 제안일 뿐, 반영은 별도 라운드에서 qa-verifier 검토 후).
+> **본 문서 = Product SoT.** `features.json` 에 CM01–CM06 · HP05–HP08 초안 엔트리 반영됨 (`passing: false`). 구현·qa-verifier 전 flip 금지. 말미 `features_json_draft` 는 이력용.
 
 ---
 

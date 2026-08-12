@@ -12,16 +12,16 @@
 ### 1. Done
 - 사용자 요청: 커뮤니티(가이드라인 포인트 토론·환자 맥락 caveat·케이스 발표) + 병원별 가이드라인 적응 + 특정인 공유.
 - Research: `docs/research/2026-08-12-community-hospital-gap.md`
-- Product plan: `docs/plans/2026-08-12-community-hospital-guideline-plan.md` (CM01–CM05 · HP05–HP08)
-- Architecture: `docs/ARCHITECTURE_COMMUNITY_HOSPITAL.md` (Layer 0 society link → Layer 1 adaptation → Layer 2 thread → Share ACL)
-- Rule B: persona-verification plan batch (5 personas / 5 categories)
-- `features.json` +9 entries (passing:false) · PRD §7 Out of Scope 주석 갱신
+- Product plan SoT: `docs/plans/2026-08-12-community-hospital-guideline-plan.md` (**CM01–CM06 · HP05–HP08**)
+- Architecture: `docs/ARCHITECTURE_COMMUNITY_HOSPITAL.md` (Layer 0 society link → Layer 1 adaptation → Layer 2 thread → Share ACL; ID map = plan)
+- Rule B: persona-verification plan batch (5 personas / 5 categories; ID 매핑 주석)
+- `features.json` +10 entries (passing:false) · PRD §7 Out of Scope 주석 갱신
 
 ### 2. Next (구현 라운드 즉시 가능)
-- **Track A mobile-dev**: local-first CM01/CM02/CM03/HP05/HP06 stores + guideline detail panels (plan “Next round prompts”)
+- **Track A mobile-dev**: local-first P0 bundle CM01·CM02·CM03·CM05·HP05·HP06 (+ guideline detail panels)
 - **Track B database-engineer**: draft `006_community_hospital.sql` from Architecture §7.1 (deploy X)
 - **Track C content-curator**: top-20 `pointKey` maps (≤15어 라벨, 학회 인용 X)
-- Darren OQ 8개 (plan §Open questions) — 특히 point map 소유·학생 write·케이스 OCR
+- Darren OQ (plan §Open questions) — point map 소유·학생 write·케이스 OCR·수익화
 
 ### 3. Blocked
 - Supabase/라이선스 실검증(F-AU-16 scale) 없으면 CM04 network write 보류 → P0는 device-local

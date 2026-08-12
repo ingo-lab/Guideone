@@ -55,10 +55,13 @@ Community categories `note|board|case|quiz|career|anonymous`; tip→community br
 
 ## Recommended phasing (P0/P1/P2 feature IDs as CM01… and HP05… suggestions — no calendar time)
 
-**P0** — **CM01** guideline-point thread (`guideline_id`+`point_key`, ≤15-word quote); **CM02** verified writer gate on note/case/point; **CM03** case anonymize + F250 lint + F120; **HP05** guideline-linked hospital adaptation (gray badge, society card untouched); **HP06** selective share ACL + link expiry.
+> **ID SoT 갱신**: 아래 초안 IDs는 product plan에서 재배치됨 — see [`docs/plans/2026-08-12-community-hospital-guideline-plan.md`](../plans/2026-08-12-community-hospital-guideline-plan.md).  
+> Plan P0 = CM01·CM02·CM03(caveat)·CM05(report)·HP05·HP06 · P1 = CM04(case)·HP07·HP08 · P2 = CM06(reactions) + HP09/HP10.
 
-**P1** — **CM04** network sync + specialty filter + report queue; **CM05** point reactions; **HP07** champion approve + version/stale badges; **HP08** conflict UI (society-first + dispute); finish **F-AU-16** at scale for CM02.
+**P0 (plan)** — **CM01** point thread; **CM02** writer gate; **CM03** structured caveat; **CM05** report/hide; **HP05** adaptation; **HP06** selective share.
 
-**P2** — **CM06** F-AU-17 verified-anonymous board; **CM07** collections + revision social; **HP09** opt-in cross-hospital adaptation gallery (no PHI); **HP10** intranet sync / message-free E2E content-share.
+**P1 (plan)** — **CM04** case conference; **HP07** champion/stale; **HP08** society-first conflict UI; F-AU-16 scale.
+
+**P2 (plan)** — **CM06** reaction rollup; **HP09** cross-hospital gallery; **HP10** intranet sync (chat X).
 
 **Deps**: no wide network write without CM02; HP05 must not outrank society guidelines in UI.

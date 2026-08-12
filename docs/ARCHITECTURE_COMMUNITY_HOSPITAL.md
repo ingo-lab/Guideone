@@ -1,8 +1,9 @@
 # ARCHITECTURE — Community Discussion · Hospital Adaptation · Selective Share
 
 > **Status**: design v0 · 2026-08-12 · solution-architect track
-> **Scope**: data model + API + visibility for feature pack **CM01–CM05 / HP05–HP08**
-> (IDs from [`docs/research/2026-08-12-community-hospital-gap.md`](./research/2026-08-12-community-hospital-gap.md)).
+> **Scope**: data model + API + visibility for feature pack **CM01–CM06 / HP05–HP08**
+> (Product SoT: [`docs/plans/2026-08-12-community-hospital-guideline-plan.md`](./plans/2026-08-12-community-hospital-guideline-plan.md);
+> research: [`docs/research/2026-08-12-community-hospital-gap.md`](./research/2026-08-12-community-hospital-gap.md)).
 > **Guards**: [`docs/LEGAL.md`](./LEGAL.md) §1.1 (no society body text), §2 (no action verbs),
 > [`backend/docs/MULTI_TENANT.md`](../backend/docs/MULTI_TENANT.md) (hospital_id + RLS).
 >
@@ -108,21 +109,17 @@ export interface HospitalAdaptation {
   pointKey?: string | null;
   baseRef?: GuidelinePointRef;          // render cache; regenerated, never authoritative
   title: string;
-  /**
-   * USER-AUTHORED LOCAL NOTE ONLY — "what our hospital does", never a transcription
-   * of the society recommendation. Server rejects on PHI + F250 action verbs (§7).
-   */
+  /** USER-AUTHORED LOCAL NOTE ONLY — "what our hospital does", never a transcription of
+   *  the society recommendation. Server rejects on PHI + F250 action verbs (§7). */
   bodyMd: string;
   divergence: 'aligned' | 'narrower' | 'broader' | 'differs' | 'unspecified';
   visibility: AdaptationVisibility;
   status: AdaptationStatus;
   version: number;                      // monotonic; every edit writes a revision row
   createdBy: string;                    // app_user id
-  reviewedBy?: string | null;           // 의국 champion sign-off (HP07)
-  reviewedAt?: string | null;
+  reviewedBy?: string | null; reviewedAt?: string | null;  // champion sign-off (HP07)
   lastVerifiedAt?: string | null;       // staleness badge input — 90d amber / 180d red
-  createdAt: string;
-  updatedAt: string;
+  createdAt: string; updatedAt: string;
   isLocalDraft?: boolean;               // local-only; never sent to the server
 }
 
@@ -143,9 +140,7 @@ export interface AdaptationShare {
   adaptationId: string;
   granteeType: GranteeType;
   granteeId: string;          // user→app_user.id · circle→Circle.id · dept/hospital→code
-  role: ShareRole;
-  grantedBy: string;
-  grantedAt: string;
+  role: ShareRole; grantedBy: string; grantedAt: string;
   expiresAt?: string | null;  // null = no expiry; expired grants filtered at read + swept
   revokedAt?: string | null;
 }
@@ -154,10 +149,8 @@ export interface Circle {
   id: string;
   hospitalCode: string;               // circles never span tenants in v1
   name: string;                       // e.g. '순환기 R2 스터디'
-  createdBy: string;
+  createdBy: string; createdAt: string; archivedAt?: string | null;
   joinPolicy: 'invite_only';          // no discovery, no directory listing
-  createdAt: string;
-  archivedAt?: string | null;
 }
 
 export interface CircleMember {
@@ -213,8 +206,7 @@ export interface CommunityThread {
   reactionCounts?: Partial<Record<ClinicalReaction, number>>;
   status: 'published' | 'hidden' | 'removed';
   moderation?: { reportCount: number; hiddenAt?: string | null; reviewedBy?: string | null };
-  createdAt: string;
-  updatedAt: string;
+  createdAt: string; updatedAt: string;
   expiresAt?: string | null;     // 24h story-style expiry (existing userPosts feature)
 }
 
@@ -291,17 +283,12 @@ Rules:
 - Replies inherit the parent thread's visibility; there is no per-reply ACL.
 - `status: 'hidden'` → author sees own row with a moderation chip; everyone else 404s.
 
-### 3.3 Capability summary by tier
+### 3.3 Tier summary
 
-| Capability | visitor | student | physician |
-|---|---|---|---|
-| Read `public_verified` threads | ❌ | ✅ | ✅ |
-| Post `discussion` / `focus` | ❌ | ✅ | ✅ |
-| Post `case` / `caveat` | ❌ | ❌ | ✅ |
-| Read hospital adaptations | ❌ | ✅ (member) | ✅ (member) |
-| Author adaptation | ❌ | ✅ (member) | ✅ (member) |
-| `reviewedBy` sign-off (HP07) | ❌ | ❌ | ✅ (+ champion role) |
-| Create Circle / grant shares | ❌ | ✅ (own content) | ✅ |
+`visitor` reads and writes nothing in this pack — every surface is gated.
+`student` reads `public_verified` threads, posts `discussion`/`focus`, and (as a verified
+member) reads and authors hospital adaptations, circles, and share grants.
+`physician` adds `case`/`caveat` posting and HP07 champion sign-off.
 
 ---
 
@@ -338,17 +325,17 @@ All routes are `[proposed]` unless marked. Mount under `/api/v1`, following the 
 | POST | `/{id}/verify` | Refresh `lastVerifiedAt` (staleness badge reset). |
 | GET | `/by-point` | `?guideline_id=&point_key=` → adaptations visible to caller for one anchor. Drives the divergence banner. |
 
-### 4.2 `backend/routers/shares.py` `[proposed]` — prefix `/api/v1/adaptations/{id}/shares`
+### 4.2 `backend/routers/shares.py` `[proposed]` — `/api/v1/adaptations/{id}/shares`
 
 | Method | Path | Notes |
 |---|---|---|
-| GET | `/` | List active grants. `admin` or author. |
+| GET | `/` | Active grants. Author or `admin`. |
 | POST | `/` | Grant `{granteeType, granteeId, role, expiresAt?}`. No-escalation check. |
 | PATCH | `/{shareId}` | Change role or `expiresAt`. |
-| DELETE | `/{shareId}` | Revoke (sets `revokedAt`; row retained for audit). |
-| POST | `/link` | Mint a single-use, expiring share token for an in-hospital user. `expiresAt` required, max 30 days. |
+| DELETE | `/{shareId}` | Revoke — sets `revokedAt`; row retained for audit. |
+| POST | `/link` | Mint a single-use expiring share token. `expiresAt` required, max 30 days. |
 
-### 4.3 `backend/routers/circles.py` `[proposed]` — prefix `/api/v1/circles`
+### 4.3 `backend/routers/circles.py` `[proposed]` — `/api/v1/circles`
 
 | Method | Path | Notes |
 |---|---|---|
@@ -440,21 +427,18 @@ Sync rules:
 
 ## 6. Conflict rules — adaptation vs society guideline
 
-**Hard rule C-1: the official layer is never replaced, reordered, collapsed, or
-visually outranked by a hospital adaptation.** The society point renders first, at full
-prominence, with its deep link intact. The adaptation renders below, in a visually
-subordinate container (gray/neutral surface per HOSPITAL_MODES tip-card treatment), with
-an explicit badge.
+**C-1: the official layer is never replaced, reordered, collapsed, or visually outranked
+by an adaptation.** The society point renders first at full prominence with its deep link
+intact; the adaptation renders below in a subordinate gray container (HOSPITAL_MODES
+tip-card treatment) with an explicit badge.
 
-**Hard rule C-2: divergence is disclosed, never resolved.** GuideOne states that a
-difference exists and shows both anchors. It does not say which is correct, does not
-compute a "recommended" merge, and does not rank them. Resolving would be a clinical
-recommendation → SaMD (LEGAL §2.1).
+**C-2: divergence is disclosed, never resolved.** GuideOne states that a difference exists
+and shows both anchors. It does not say which is correct, compute a merge, or rank them —
+resolving would be a clinical recommendation → SaMD (LEGAL §2.1).
 
-**Hard rule C-3: no adaptation is shown without its society anchor present.** If the
-anchor cannot be resolved (guideline superseded, point map changed), the adaptation
-renders with a stale-anchor notice and the divergence banner is suppressed rather than
-guessed.
+**C-3: no adaptation renders without its society anchor.** If the anchor cannot be resolved
+(guideline superseded, point map changed), the adaptation shows a stale-anchor notice and
+the divergence banner is suppressed rather than guessed.
 
 ### 6.1 Rendering order
 
@@ -506,53 +490,40 @@ Extends the pattern in `004_hospital_protocols.sql` `[exists]` and reuses its
 `public.is_hospital_member(uuid, text)` helper.
 
 ```sql
--- Helper: does the caller hold an active grant on this adaptation at >= role?
+-- Active grant at >= role? Used by every adaptation policy.
 CREATE OR REPLACE FUNCTION public.has_adaptation_grant(
   p_adaptation_id UUID, p_user_id UUID, p_min_role TEXT
-) RETURNS BOOLEAN
-LANGUAGE sql SECURITY INVOKER SET search_path = '' AS $$
+) RETURNS BOOLEAN LANGUAGE sql SECURITY INVOKER SET search_path = '' AS $$
   SELECT EXISTS (
-    SELECT 1
-    FROM public.adaptation_shares s
+    SELECT 1 FROM public.adaptation_shares s
     LEFT JOIN public.circle_members cm
       ON s.grantee_type = 'circle' AND cm.circle_id = s.grantee_id::uuid
     WHERE s.adaptation_id = p_adaptation_id
       AND s.revoked_at IS NULL
       AND (s.expires_at IS NULL OR s.expires_at > now())
-      AND CASE s.grantee_type
-            WHEN 'user'   THEN s.grantee_id::uuid = p_user_id
-            WHEN 'circle' THEN cm.user_id = p_user_id
-            ELSE FALSE
-          END
-      AND CASE p_min_role
-            WHEN 'viewer' THEN s.role IN ('viewer','editor','admin')
-            WHEN 'editor' THEN s.role IN ('editor','admin')
-            ELSE s.role = 'admin'
-          END
+      AND CASE s.grantee_type WHEN 'user'   THEN s.grantee_id::uuid = p_user_id
+                              WHEN 'circle' THEN cm.user_id = p_user_id
+                              ELSE FALSE END
+      AND CASE p_min_role WHEN 'viewer' THEN s.role IN ('viewer','editor','admin')
+                          WHEN 'editor' THEN s.role IN ('editor','admin')
+                          ELSE s.role = 'admin' END
   );
 $$;
 
 ALTER TABLE public.hospital_adaptations ENABLE ROW LEVEL SECURITY;
 
--- SELECT: author, or coarse-visibility member, or explicit grant
+-- SELECT: author, or explicit grant, or coarse-visibility hospital/department member
 CREATE POLICY adaptation_select ON public.hospital_adaptations
   FOR SELECT TO authenticated
   USING (
     created_by = auth.uid()
     OR public.has_adaptation_grant(id, auth.uid(), 'viewer')
-    OR (
-      status = 'published'
-      AND public.is_hospital_member(auth.uid(), hospital_code)
-      AND (
-        visibility = 'hospital'
-        OR (visibility = 'department' AND department_code IN (
-              SELECT m.department_code FROM public.hospital_memberships m
-              WHERE m.user_id = auth.uid() AND m.hospital_code = hospital_code
-            ))
-      )
-    )
+    OR (status = 'published' AND public.is_hospital_member(auth.uid(), hospital_code)
+        AND (visibility = 'hospital'
+             OR (visibility = 'department' AND department_code IN (
+                   SELECT m.department_code FROM public.hospital_memberships m
+                   WHERE m.user_id = auth.uid() AND m.hospital_code = hospital_code))))
   );
-
 -- INSERT: created_by = auth.uid() AND is_hospital_member(...) AND base_guideline_id NOT NULL
 -- UPDATE: created_by = auth.uid() OR has_adaptation_grant(id, auth.uid(), 'editor')
 
@@ -571,7 +542,6 @@ CREATE POLICY share_insert ON public.adaptation_shares
     )
   );
 
--- Threads: visibility-driven
 ALTER TABLE public.community_threads ENABLE ROW LEVEL SECURITY;
 CREATE POLICY thread_select ON public.community_threads
   FOR SELECT TO authenticated
@@ -588,8 +558,7 @@ CREATE POLICY thread_select ON public.community_threads
               AND g.grantee_id::uuid = auth.uid()
               AND (g.expires_at IS NULL OR g.expires_at > now())))
     )
-  ) ;
-
+  );
 -- Author sees own rows incl. hidden; replies inherit visibility via the parent thread
 CREATE POLICY thread_select_own ON public.community_threads
   FOR SELECT TO authenticated USING (author_user_id = auth.uid());
@@ -782,37 +751,44 @@ Mechanics:
 
 ## 9. Feature ID map
 
-**Layer 2** — CM01 point-anchored thread · CM02 verified-writer gate by `kind` ·
-CM03 case PHI scrub + F250 + F120 · CM04 network sync + specialty filter + report queue ·
-CM05 clinical reactions.
-**Layer 1** — HP05 guideline-anchored adaptation · HP07 champion review + staleness badges.
-**Layer ⊥** — HP06 selective share ACL + Circles + link expiry.
-**Layer 0↔1** — HP08 divergence banner set (§6.2).
+> **SoT = product plan.** Early research draft IDs (CM03=case, CM04=sync, CM05=reactions) are superseded.
+
+| ID | Deliverable (plan) | Layer |
+|---|---|---|
+| CM01 | Point-anchored thread | 2 |
+| CM02 | Verified-writer gate + identity badge | 2 |
+| CM03 | Structured patient-context caveat | 2 |
+| CM04 | Case conference (alias-only + 정리 요약) | 2 |
+| CM05 | Report / auto-hide / clinical dispute | 2 |
+| CM06 | Clinical reaction rollup (집계 only) | 2 |
+| HP05 | Guideline-anchored hospital adaptation | 1 |
+| HP06 | Selective share ACL + Circles + expiry | ⊥ |
+| HP07 | Champion review + staleness | 1 |
+| HP08 | Divergence banner set (§6.2) | 0↔1 |
+
+Network sync is infrastructure for CM01–CM05 Phase 1, not a separate feature ID.
 
 ---
 
 ## 10. Open questions
 
-- **OQ-C1 — point map authorship.** `pointKey` needs a curated per-guideline map. Who
-  authors it, and for how many of the 665 index entries before CM01 is useful? Proposal:
-  ship point maps for the top ~20 most-opened guidelines; everything else attaches at
-  guideline level. *Needs a curation-track owner.*
-- **OQ-C2 — point-map stability across revisions.** When a society publishes a new
-  version, do `pointKey`s carry forward? Proposal: keys are per-`guidelineId`
-  (which already encodes version), and a `[proposed]` `point_key_alias` table maps old →
-  new where a curator confirms equivalence; unmapped keys trigger the "원문 개정됨" banner
-  from §6.2. *Needs confirmation that `guidelineId` is version-scoped in the index.*
-- **OQ-C3 — server-side paste detection.** §7.4's server mirror requires a hash cache of
-  society snippets, which is itself a derived-content question under LEGAL §1.1. Proposal:
-  store only salted rolling hashes, never recoverable text — *needs a legal read before
-  building.*
+- **OQ-C1 — point map authorship.** Who curates `pointKey` maps, and for how many of the
+  665 index entries before CM01 is useful? Proposal: top ~20 most-opened guidelines,
+  everything else attaches at guideline level. *Needs a curation-track owner.*
+- **OQ-C2 — point-map stability across revisions.** Do keys carry forward when a society
+  republishes? Proposal: keys are per-`guidelineId` (which encodes version) plus a
+  `point_key_alias` table `[proposed]` for curator-confirmed equivalences; unmapped keys
+  fire the "원문 개정됨" banner. *Needs confirmation that `guidelineId` is version-scoped.*
+- **OQ-C3 — server-side paste detection.** §7.4's server mirror needs a hash cache of
+  society snippets — itself a derived-content question under LEGAL §1.1. Proposal: salted
+  rolling hashes only, never recoverable text. *Needs a legal read before building.*
 - **OQ-C4 — champion role source.** HP07 sign-off needs a "의국 champion" designation.
   Extend `hospital_memberships` with a `role` column, or a separate grant table?
   *Blocked on whether membership verification (`verified_method`) will carry role data.*
 - **OQ-C5 — case images.** `kind='case'` allows images per `CATEGORY_META` `[exists]`.
   v1 does EXIF-strip only; no burned-in-text OCR check. Is manual anonymisation +
   report-driven takedown acceptable for beta, or is OCR a launch blocker? *Product/legal
-  decision, affects CM03 scope.*
+  decision, affects CM04 scope.*
 - **OQ-C6 — visitor-tier regression.** §8.2 rule 3 removes visitor read access to legacy
   public posts. Confirm the in-app notice copy and whether existing visitor-tier users get
   a grace window.
