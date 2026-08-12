@@ -7,6 +7,34 @@
 
 ---
 
+## ★ 세션 2026-08-12 (R275) — 검증된 의료인 커뮤니티·기관 프로토콜 설계
+
+### Done
+- 신규 실행 명세: `docs/superpowers/specs/2026-08-12-verified-clinician-community.md`.
+- 사용자 요청(가이드라인 포인트 토론·케이스 발표·기관별 수정/선별 공유)을 하나의 공개 게시판이 아닌 세 공간으로 분리: 검증 의료인 토론, 구조화된 교육용 케이스, 기관 소유 로컬 프로토콜 오버레이.
+- 기존 `hospital_protocols`/revision/membership 기반은 재사용 가능하지만, tenant 조직·세분화 권한·다중 승인·개별 공유·감사 로그에는 부족함을 명시.
+- 안전 결정: PHI/첨부/가이드라인 본문/환자별 조언/익명 공개를 initial release에서 제외; 원문은 metadata+official URL만 허용, local overlay는 원문 수정이 아닌 별도 소유·버전 문서.
+
+### Next
+- Track A (`database-engineer`, medium): organisations, organisation_memberships, protocol_overlays, revisions, access_grants, reports, audit_events migration + deny-by-default RLS matrix를 설계/구현. 기존 protocol migration은 명시 매핑 없는 row를 비공개 유지.
+- Track B (`backend-dev`, medium): JWT-derived identity 기반 protocol API hardening(클라이언트 `user_id` authority 제거), protected single-item reads, expiry-aware membership, immutable approval workflow, audit events.
+- Track C (`mobile-dev`, medium): verified discussion source-anchor read-only UI와 안전 composer. case/attachment/DM은 후속 gate까지 제외.
+- Track D (`security-auditor` + legal): 보건의료인 verification 범위, PIPA 보존/삭제, 모더레이션 escalation, internal policy 업로드 권리 확인.
+
+### Blocked
+- Supabase Korea-region 프로젝트·Auth가 아직 외부 설정 대기라 실제 RLS/credential verification E2E를 실행할 수 없음.
+- eligible healthcare-profession 목록, 검증 증빙 방식, 기관 pilot owner/approver, 운영시간 외 모더레이션 담당자는 사용자/법무 운영 결정 필요.
+
+### Errors
+- 없음. 단, 현재 `get_protocol` endpoint는 설계상 RLS에만 의존하므로 Phase A에서 service-level permission check도 추가 필요.
+
+### Open follow-ups
+- 학생 접근은 “커뮤니티 전체”가 아닌 curated learning-only space로 별도 결정.
+- 이미지·PDF·ECG 업로드는 PHI/저작권 검토와 별도 위험 평가가 끝나기 전 계속 보류.
+- raw post volume 대신 report rate, moderation latency, protocol review-date compliance, revocation latency를 출시 guardrail KPI로 사용.
+
+---
+
 ## ★ 세션 2026-06-12 (R285–R289) — anticipatory 확장 + roster bridge + 머지 준비
 
 > /loop 자율 루프 계속. idea-collider로 SS01을 reactive→anticipatory로 확장 후, 채택 감사 발견에 따라 plumbing 연결. 개발 팀(병렬 에이전트) 매 라운드 가동. **PR #147 = 14 commits, merge-ready.**
