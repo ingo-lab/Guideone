@@ -2084,3 +2084,65 @@ R169d segment 정의 7개 (Student / Intern / R1–R4 / Fellow / Attending / Res
 - **R287 수정 (이번 라운드 적용)**: `rosterBridge.oncallDutyEvents` — oncall 당직표 야간/24시간 엔트리 중 **내 이름(displayName) 매칭**분을 당직 이벤트로 변환 → `useShiftState`에서 수동 ddayEvents와 **union** → selectNextDuty/selectPrevDuty/dutyShiftToday 자동 충전. 회귀 0(매칭 0이면 기존 동일). PHI 0(본인 이름·날짜).
 - **잔여 한계(정직)**: doctorName 익명화 시 이름 매칭 실패 → 무이득(무해). **R288 후보**: 로스터에서 "내 이름 선택" 1회 UI + `working` 세그먼트 분기(외과·교수 no-op 제거). **Track A 권고: 새 surface 그만 쌓고 PR #147 머지.**
 
+
+## Feature: Community + Hospital Adapt pack (CM01–CM03 · HP05 · HP07) — plan batch 2026-08-12
+
+> **Status**: planned (not yet shipped). Rule B pre-ship verification for PR description.
+>
+> **Pack scope** (단일 batch로 5 feature 묶음 검증):
+> - **CM01** Guideline-point discussion threads — 가이드라인 포인트에 달린 토론 스레드 (메타·딥링크 앵커, 본문 0 byte)
+> - **CM02** Patient-context caveat posts — 환자 맥락 caveat 포스트 (PHI-free, 일반화된 맥락만)
+> - **CM03** Case conference presentations (PHI-free) — 증례회의용 발표 골격 (실명·차트번호·식별자 차단)
+> - **HP05** Hospital guideline adaptations — 원내 가이드라인 포인트 로컬 노트 (학회 본문 ≠ 원내 적응)
+> - **HP07** Selective share of adaptations — 적응 노트를 특정 사람/서클에만 공유
+>
+> 평가: 팩 전체 daily-life impact · (a) when / (b) replaces / (c) friction / (d) risk · 60–100 words · 해요체 · F250 명사형 · PHI 0 전제.
+
+### Checklist (PR description)
+
+- [x] ≥5 personas · ≥3 categories (본 batch: 5명 / 5 categories)
+- [x] Real IDs from `content/personas/library.json`
+- [x] Pack covers CM01 · CM02 · CM03 · HP05 · HP07
+- [x] SaMD / PHI risks called out in summary
+
+#### `stu-002` — 본과 4학년 KMLE prep (이ㅁㅅ) · 카테고리: 실습생
+- **(a) When**: 마이너 rotation 중 "야마 vs 가이드라인"이 충돌할 때 CM01 스레드를 열어 선배 해석을 훑고, OSCE·증례 발표 숙제 전에 CM03 PHI-free 골격을 꺼내요.
+- **(b) Replaces**: 동기 단톡·야마 PDF 대조·교수 이메일 대기 대신, 포인트 단위 토론 + 발표 골격으로 학습 준비를 한 화면에서.
+- **(c) Friction**: HP05 원내 적응·HP07 서클 공유는 소속이 약한 본4에게 거의 안 보이고, CM02 caveat는 임상 경험이 없어 맥락을 오독하기 쉬워요.
+- **(d) Risk**: 스레드·야마를 KMLE 정답처럼 암기하면, 학회 원문과 다른 로컬 해석이 시험·OSCE에 고착될 수 있어요.
+
+#### `intern-001` — 응급실 rotation 인턴 1개월차 (최ㅇㅇ) · 카테고리: 인턴
+- **(a) When**: 새벽 STEMI·노티 전 CM01에서 해당 가이드 포인트 토론을 재확인하고, 인수인계 메모에 쓸 CM02 caveat(연령·신기능 등 일반화)와 원내 HP05 적응을 같이 열어요.
+- **(b) Replaces**: 선배 카톡 깨우기·의국 구두 프로토콜 되묻기·증례회의 슬라이드 급조를, 포인트 스레드 + PHI-free CM03 골격 + 원내 노트로.
+- **(c) Friction**: 5초 타깃 업무인데 스레드·서클(HP07) UI가 깊으면 손이  lagged 하고, CM02에 세부 맥락을 넣고 싶은 충동이 커요.
+- **(d) Risk**: caveat·적응을 "이 환자에도 그대로"로 읽거나, 실수 PHI 잔여가 CM02/CM03에 들어가면 의료법·PIPA 노출이에요.
+
+#### `r2-im-003` — 내과 R2 분과 신장 (윤ㅈㅎ) · 카테고리: R2
+- **(a) When**: KDIGO 변경 직후 HP05로 의국 투석·AKI 적응을 포인트에 붙이고, HP07로 R1·동년차 서클에만 공유하며, 주간 컨퍼런스 전 CM03으로 PHI-free 발표를 짜요.
+- **(b) Replaces**: 의국 프로토콜 PDF 재배포·카톡 공지·구두 catch-up을, 가이드 포인트 로컬 노트 + 선택 공유 + 토론 스레드(CM01)로 동기화.
+- **(c) Friction**: 학회 본문(딥링크)과 원내 적응(HP05)이 나란히 보여도 버전 불일치 시 어느 쪽이 최신인지 한 번 더 대조해야 해요.
+- **(d) Risk**: 로컬 적응을 학회 권고처럼 인용하거나 CM02 caveat가 특정 환자로 역추적되면 SaMD·PHI 경계가 무너져요.
+
+#### `r3-sx-001` — 외과 R3 대장항문 (이ㄴㅁ) · 카테고리: R3
+- **(a) When**: clinical lead로 증례회의 사회·후배 발표 코칭 때 CM03을 열고, KCA/KSCRS 포인트에 CM01 토론·원내 수술 전후 HP05를 붙인 뒤 HP07로 fellow 지망 서클에만 공유해요.
+- **(b) Replaces**: 보드·수술·지도가 겹칠 때 구두 원내 룰 전달·슬라이드 재작성·단체 카톡 공지를, 포인트 적응 노트 + 선택 공유 + PHI-free 발표 골격으로.
+- **(c) Friction**: 수술 결정 책임과 학습용 토론이 같은 화면에 있어, CM01 의견을 임상 지시로 오해할 여지가 있어요.
+- **(d) Risk**: HP05를 수술 적응증처럼 제시하거나 CM03에 식별 가능한 수술 일정이 남으면, 정보 도구가 결정·식별로 번져요.
+
+#### `fel-em-trauma-001` — 응급 외상 펠로우 (남ㅎㅎ) · 카테고리: 교수님
+- **(a) When**: 외상 lead·ATLS instructor로 팀 브리핑 전 HP05에 원내 외상 적응을 달고 HP07로 당직 팀 서클에 공유하며, 교육 세션에 CM03·CM01로 PHI-free 케이스·포인트 토론을 올려요.
+- **(b) Replaces**: ATLS 매뉴얼과 원내 프로토콜을 구두·메일로 맞추던 작업을, 가이드 포인트 로컬 노트 + 선택 공유 + 교육용 스레드/발표로.
+- **(c) Friction**: instructor·lead 시간이 없는데 스레드 모더레이션·서클 멤버십(HP07) 관리가 또 하나의 행정 부하예요.
+- **(d) Risk**: 교육용 CM02/CM03이 "원내 표준 처치"처럼 전파되거나, 공유 범위 실수로 식별 가능 맥락이 서클 밖으로 새면 PHI·책임 이슈예요.
+
+### Coverage summary (plan batch 2026-08-12)
+- **Distinct personas**: 5명 — `stu-002` · `intern-001` · `r2-im-003` · `r3-sx-001` · `fel-em-trauma-001`.
+- **카테고리 커버**: 5개 — 실습생 · 인턴 · R2 · R3 · 교수님 (≥3 요건 충족). 예시 스팬(본과4 / 인턴 / 내과 R2 / 외과 R3 / 응급 펠로우)과 정합.
+- **Prime users**: **원내 프로토콜 소유·전달자** — 분과 R2(`r2-im-003` KDIGO↔의국 동기화) · clinical lead R3(`r3-sx-001`) · 외상 펠로우/instructor(`fel-em-trauma-001`). HP05+HP07+CM01이 일상 동기화·교육 루프의 중심.
+- **Secondary / 학습 소비**: 인턴(`intern-001`) — 당직 전 빠른 재확인·CM03 골격. 실습생(`stu-002`) — CM01/CM03 학습 소비, HP05/HP07은 소속 약해 under-use.
+- **Under-served**: (1) **소속 약한 본과생·타병원 로테이터** — HP05/HP07 가치 낮음. (2) **개원의·1차** — 원내 서클·증례회의 전제와 거리. (3) **모더레이션 인력 없는 소규모 의국** — CM01 품질·CM02 PHI 가드 부담이 fel/R3에게 몰림.
+- **SaMD / PHI risks (페르소나 공통 호출)**:
+  - **PHI**: CM02 caveat·CM03 발표에 실명/차트/일정 등 식별자 잔여 → PIPA·의료법 위험 (`intern-001`·`r2-im-003`·`fel-em-trauma-001`). **완화**: aliasGuard·looksLikePhi 거부·원문 가이드 본문 0 byte 유지.
+  - **SaMD**: HP05 원내 적응·CM01 토론을 학회 권고·치료 지시처럼 인용 (`r2-im-003`·`r3-sx-001`) → F250 명사형("참고 노트"/"분류 토론") + F120 면책 + "원내 적응 ≠ 학회 본문" 분리 라벨.
+  - **Share blast**: HP07 서클 오공유로 교육 자료가 원내 표준처럼 확산 (`fel-em-trauma-001`) → 기본 private + 명시적 수신자 확인.
+- **정직한 발견 (설계 시 반영 후보)**: (a) 학회 딥링크 vs HP05 버전 배지 동기화 UX. (b) 인턴 5초 경로 — 스레드 전체 대신 "원내 적응 1줄 + caveat 칩". (c) 학생용 CM01/CM03 읽기 전용 모드 vs HP 쓰기 권한 분리. (d) 펠로우 모더레이션 부하를 줄일 신고/자동 PHI 스윕.
