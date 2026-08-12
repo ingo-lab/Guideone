@@ -1,7 +1,6 @@
 import { useRouter } from 'expo-router';
 import {
   ArrowRight,
-  BookOpen,
   Check,
   ChevronLeft,
   Eye,
