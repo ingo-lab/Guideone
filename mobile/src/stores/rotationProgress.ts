@@ -8,6 +8,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+
 // ---------------------------------------------------------------------------
 // State / Actions
 // ---------------------------------------------------------------------------
@@ -56,6 +58,13 @@ export const useRotationProgressStore = create<RotationProgressState>()(
     {
       name: 'rotation-progress-v1',
       storage: createJSONStorage(() => AsyncStorage),
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      // 기존 무버전 데이터(version 0)는 passthrough 로 보존(유실 0).
+      version: 1,
+      migrate: createMigrator<RotationProgressState>(1, {}, 'rotation-progress-v1'),
+      onRehydrateStorage: createSafeRehydrate<RotationProgressState>(
+        'rotation-progress-v1',
+      ),
     },
   ),
 );

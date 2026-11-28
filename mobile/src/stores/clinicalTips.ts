@@ -21,6 +21,7 @@ import {
   type TipCategory,
   type TipSpecialty,
 } from '@/data/clinicalTips';
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -153,6 +154,8 @@ export const useClinicalTipsStore = create<ClinicalTipsState>()(
       version: 1,
       // Only persist the votes — seed data and UI filters are transient
       partialize: (s) => ({ helpfulVotes: s.helpfulVotes }),
+      migrate: createMigrator<ClinicalTipsState>(1, {}, 'go.clinicalTips.v1'),
+      onRehydrateStorage: createSafeRehydrate<ClinicalTipsState>('go.clinicalTips.v1'),
     },
   ),
 );

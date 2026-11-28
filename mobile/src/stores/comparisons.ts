@@ -12,6 +12,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+
 export interface ComparisonEntry {
   /** Composite key: sorted IDs joined with '|'. Stable across re-orders. */
   key: string;
@@ -77,6 +79,8 @@ export const useComparisonsStore = create<ComparisonsState>()(
       name: 'go.comparisons',
       storage: createJSONStorage(() => AsyncStorage),
       version: 1,
+      migrate: createMigrator<ComparisonsState>(1, {}, 'go.comparisons'),
+      onRehydrateStorage: createSafeRehydrate<ComparisonsState>('go.comparisons'),
     },
   ),
 );

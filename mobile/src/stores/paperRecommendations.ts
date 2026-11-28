@@ -14,6 +14,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import type { RecommendedPaper } from '@/lib/paperRecommendations';
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -78,6 +79,10 @@ export const usePaperRecommendationsStore = create<PaperRecommendationsState>()(
       // cachedPapers and lastFetched are ephemeral (in-memory only).
       partialize: (state) => ({ savedPmids: state.savedPmids }),
       version: 1,
+      migrate: createMigrator<PaperRecommendationsState>(1, {}, 'go.paperRecommendations'),
+      onRehydrateStorage: createSafeRehydrate<PaperRecommendationsState>(
+        'go.paperRecommendations',
+      ),
     },
   ),
 );

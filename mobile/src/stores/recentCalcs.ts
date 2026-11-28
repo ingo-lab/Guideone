@@ -18,6 +18,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+
 /** 최근 목록 상한. 초과 시 가장 오래된 항목 폐기. */
 export const MAX_RECENT_CALCS = 8;
 
@@ -58,6 +60,10 @@ export const useRecentCalcsStore = create<RecentCalcsState>()(
       storage: createJSONStorage(() => AsyncStorage),
       // 메서드는 직렬화에서 자동 제외되고 rehydrate 시 초기 정의로 병합됨.
       partialize: (s) => ({ recent: s.recent }) as RecentCalcsState,
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      version: 1,
+      migrate: createMigrator<RecentCalcsState>(1, {}, 'go.recent-calcs.v1'),
+      onRehydrateStorage: createSafeRehydrate<RecentCalcsState>('go.recent-calcs.v1'),
     },
   ),
 );

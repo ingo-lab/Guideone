@@ -18,6 +18,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 import type { SharePayload } from '@/lib/sharing';
 
 // ---------------------------------------------------------------------------
@@ -78,6 +79,12 @@ export const useShareHistoryStore = create<ShareHistoryState & ShareHistoryActio
     {
       name: STORAGE_KEY,
       storage: createJSONStorage(() => AsyncStorage),
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      version: 1,
+      migrate: createMigrator<ShareHistoryState & ShareHistoryActions>(1, {}, STORAGE_KEY),
+      onRehydrateStorage: createSafeRehydrate<ShareHistoryState & ShareHistoryActions>(
+        STORAGE_KEY,
+      ),
     },
   ),
 );

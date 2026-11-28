@@ -22,6 +22,7 @@ import { Platform } from 'react-native';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 import { secureStorage } from '@/lib/secureStorage';
 
 // ---------------------------------------------------------------------------
@@ -240,6 +241,11 @@ export const usePinStore = create<PinState>()(
     {
       name: 'go.pin',
       storage: createJSONStorage(() => secureStorage),
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      // 보안 store: state 필드명(_stored) 절대 변경 금지 — no-op passthrough only.
+      version: 1,
+      migrate: createMigrator<PinState>(1, {}, 'go.pin'),
+      onRehydrateStorage: createSafeRehydrate<PinState>('go.pin'),
     },
   ),
 );

@@ -19,6 +19,7 @@ import {
   findInteractions,
   type DrugInteraction,
 } from '@/data/drugInteractions';
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -110,6 +111,10 @@ export const useDrugInteractionsStore = create<DrugInteractionsState>()(
       version: 1,
       // Only persist recent checks — selected drugs are transient per session
       partialize: (s) => ({ recentChecks: s.recentChecks }),
+      migrate: createMigrator<DrugInteractionsState>(1, {}, 'go.drugInteractions.v1'),
+      onRehydrateStorage: createSafeRehydrate<DrugInteractionsState>(
+        'go.drugInteractions.v1',
+      ),
     },
   ),
 );

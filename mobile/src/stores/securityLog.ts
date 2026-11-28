@@ -14,6 +14,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { maskPHI } from '@/features/emr-vision/phiMask';
+import { createMigrator } from '@/lib/persistMigrate';
 
 export type SecurityEventKind =
   | 'pin_set'
@@ -108,6 +109,12 @@ export const useSecurityLogStore = create<SecurityLogState>()(
     {
       name: 'go.security_log',
       storage: createJSONStorage(() => AsyncStorage),
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate 표준화.
+      // 보안 store: state 필드명 절대 변경 금지 — no-op passthrough only.
+      // onRehydrateStorage 는 기존 prune-on-hydration 로직 그대로 유지
+      // (createSafeRehydrate 로 교체하지 않음 — 30일 보존 정책 로직 보존).
+      version: 1,
+      migrate: createMigrator<SecurityLogState>(1, {}, 'go.security_log'),
       // Prune on hydration
       onRehydrateStorage: () => (state) => {
         if (state) {

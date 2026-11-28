@@ -14,6 +14,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import type { AiSummary } from '@/features/ai-summary/types';
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 
 interface AiSummaryState {
   /** Cached summaries keyed by guidelineId. */
@@ -60,6 +61,8 @@ export const useAiSummaryStore = create<AiSummaryState>()(
       name: 'go.ai_summary',
       storage: createJSONStorage(() => AsyncStorage),
       version: 1,
+      migrate: createMigrator<AiSummaryState>(1, {}, 'go.ai_summary'),
+      onRehydrateStorage: createSafeRehydrate<AiSummaryState>('go.ai_summary'),
     },
   ),
 );

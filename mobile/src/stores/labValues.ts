@@ -12,6 +12,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+
 const MAX_RECENT = 20;
 
 export interface LabValuesState {
@@ -57,6 +59,8 @@ export const useLabValuesStore = create<LabValuesState>()(
       name: 'go.labValues.v1',
       storage: createJSONStorage(() => AsyncStorage),
       version: 1,
+      migrate: createMigrator<LabValuesState>(1, {}, 'go.labValues.v1'),
+      onRehydrateStorage: createSafeRehydrate<LabValuesState>('go.labValues.v1'),
     },
   ),
 );

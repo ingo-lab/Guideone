@@ -24,6 +24,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 import {
   MAX_CHECKLISTS,
   MAX_STEPS_PER_CHECKLIST,
@@ -209,6 +210,13 @@ export const useCustomChecklistsStore = create<CustomChecklistsState>()(
       storage: createJSONStorage(() => AsyncStorage),
       // 메서드는 직렬화에서 자동 제외되고 rehydrate 시 초기 정의로 병합됨.
       partialize: (s) => ({ checklists: s.checklists }) as CustomChecklistsState,
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      // 기존 무버전 데이터(version 0)는 passthrough 로 보존(유실 0).
+      version: 1,
+      migrate: createMigrator<CustomChecklistsState>(1, {}, 'go.custom-checklists.v1'),
+      onRehydrateStorage: createSafeRehydrate<CustomChecklistsState>(
+        'go.custom-checklists.v1',
+      ),
     },
   ),
 );

@@ -118,7 +118,7 @@ GuideOne 은 식품의약품안전처 의료기기 인증 대상이 아닙니다
 【 개인정보·환자 정보 】
 환자 식별 정보(PHI)는 입력하지 않도록 설계되었습니다. 회진·메모 등 사용자
 데이터의 대부분은 사용자 기기에만 저장되며 서버로 전송되지 않습니다.
-검색어·학습 질문 텍스트와 로그인(이메일/비밀번호)만 전송되며, 환자 식별
+서버로는 검색어·학습 질문 텍스트만 전송되며(베타는 계정 없이 사용), 환자 식별
 정보는 전송되지 않습니다. 자세한 내용은 앱 내 개인정보처리방침을 참고하세요.
 
 【 출처·저작권 】
@@ -364,7 +364,7 @@ full descriptions (already done in §2).
 - [ ] Screenshots (iOS 6.5"/6.7"; Android phone + tablet) — score screen must
       show value-only output; capture a DisclaimerFooter in frame
 - [ ] Feature graphic (Play, 1024×500); app icon 1024×1024 (icon already in repo)
-- [ ] Apple reviewer demo account (sign-in path) provisioned
+- [x] Apple reviewer demo account — N/A (베타는 로그인 없음, E1e A안 2026-07-14)
 
 ### 6.4 Pre-submit verification (technical)
 - [ ] EAS production build green (`eas build --profile production`)

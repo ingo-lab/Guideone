@@ -2,6 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+
 /**
  * 분과별 준비 체크리스트 진행률 — Round 27.
  * 디바이스 로컬. 클라우드 sync X.
@@ -39,6 +41,10 @@ export const usePrepProgressStore = create<PrepState>()(
     {
       name: 'go.prep-progress',
       storage: createJSONStorage(() => AsyncStorage),
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      version: 1,
+      migrate: createMigrator<PrepState>(1, {}, 'go.prep-progress'),
+      onRehydrateStorage: createSafeRehydrate<PrepState>('go.prep-progress'),
     },
   ),
 );

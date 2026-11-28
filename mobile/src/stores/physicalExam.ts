@@ -17,6 +17,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { PHYSICAL_EXAM_GUIDES } from '@/data/physicalExam';
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -136,6 +137,10 @@ export const usePhysicalExamStore = create<PhysicalExamState>()(
       partialize: (state): PersistedShape => ({
         favoriteGuides: state.favoriteGuides,
       }),
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      version: 1,
+      migrate: createMigrator<PhysicalExamState>(1, {}, 'go.physicalExam.v1'),
+      onRehydrateStorage: createSafeRehydrate<PhysicalExamState>('go.physicalExam.v1'),
     },
   ),
 );

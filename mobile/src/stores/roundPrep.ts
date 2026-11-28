@@ -13,6 +13,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { ROUND_PREP_TEMPLATES } from '@/data/roundPrep';
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -128,6 +129,10 @@ export const useRoundPrepStore = create<RoundPrepState>()(
       partialize: (state): PersistedShape => ({
         favoriteTemplates: state.favoriteTemplates,
       }),
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      version: 1,
+      migrate: createMigrator<RoundPrepState>(1, {}, 'go.roundPrep.v1'),
+      onRehydrateStorage: createSafeRehydrate<RoundPrepState>('go.roundPrep.v1'),
     },
   ),
 );

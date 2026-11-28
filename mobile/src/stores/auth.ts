@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { Alert } from 'react-native';
 
+import { createMigrator } from '@/lib/persistMigrate';
 import { secureStorage } from '@/lib/secureStorage';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import type { DepartmentCode } from '@/data/departmentPresets';
@@ -639,6 +640,9 @@ export const useAuthStore = create<AuthState>()(
       name: 'go.auth',
       storage: createJSONStorage(() => secureStorage),
       version: 2,
+      // MASTER_HARDENING_PLAN E2b — migrate 표준화. 기존 onRehydrateStorage
+      // (_hasHydrated 세팅)는 그대로 보존 — 교체하지 않음.
+      migrate: createMigrator<AuthState>(2, {}, 'go.auth'),
       onRehydrateStorage: () => (state) => {
         state?.setHasHydrated(true);
       },

@@ -16,6 +16,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
@@ -91,6 +93,10 @@ export const useMedicalRecordsStore = create<MedicalRecordsState>()(
         favoriteTemplates: s.favoriteTemplates,
         favoriteAbbrevs: s.favoriteAbbrevs,
       }),
+      migrate: createMigrator<MedicalRecordsState>(1, {}, 'go.medicalRecords.v1'),
+      onRehydrateStorage: createSafeRehydrate<MedicalRecordsState>(
+        'go.medicalRecords.v1',
+      ),
     },
   ),
 );

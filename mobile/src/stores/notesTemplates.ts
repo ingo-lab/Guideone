@@ -21,6 +21,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import type { DraftNote } from '@/features/notes/templates/types';
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 
 const PURGE_AFTER_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
 
@@ -190,6 +191,10 @@ export const useNotesTemplatesStore = create<NotesTemplatesState>()(
       name: 'go.notesTemplates.v1',
       storage: createJSONStorage(() => AsyncStorage),
       version: 1,
+      migrate: createMigrator<NotesTemplatesState>(1, {}, 'go.notesTemplates.v1'),
+      onRehydrateStorage: createSafeRehydrate<NotesTemplatesState>(
+        'go.notesTemplates.v1',
+      ),
     },
   ),
 );

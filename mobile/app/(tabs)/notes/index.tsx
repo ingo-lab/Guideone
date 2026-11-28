@@ -6,6 +6,7 @@ import {
   ChevronRight,
   ClipboardList,
   FileText,
+  LayoutTemplate,
   Plus,
   Sparkles,
 } from 'lucide-react-native';
@@ -14,6 +15,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import {
+  CLINICAL_NOTE_TEMPLATES,
+  type ClinicalNoteTemplate,
+} from '@/data/clinicalNoteTemplates';
 import { getRoleFeatureGate } from '@/data/roleFeatureGates';
 import { useGuestGuard } from '@/lib/useGuestGuard';
 import { useResponsive } from '@/lib/useResponsive';
@@ -33,6 +38,15 @@ import { StudyCardRow } from '@/ui/molecules/StudyCardRow';
  * 디바이스 로컬 저장. 케이스 alias + 자유 텍스트 + 카드/가이드라인 link.
  * Phase 2 에서 손글씨 (canvas) 추가 예정.
  */
+
+// R300 — clinicalNoteTemplates → 노트 caseType 매핑. 템플릿 id 는 caseType
+// 4종과 1:1 대응(둘 다 encounter/rounds/differential/reading 도메인).
+const CASE_TYPE_BY_TEMPLATE_ID: Record<string, CaseNote['caseType']> = {
+  'case-encounter': 'encounter',
+  'rounds-summary': 'rounds',
+  'differential-thinking': 'differential',
+  'reading-log': 'reading',
+};
 
 function shortDate(iso: string): string {
   const d = new Date(iso);
@@ -143,6 +157,23 @@ export default function NotesIndexScreen() {
     router.push(`/notes/${id}`);
   }
 
+  // R300 — 템플릿으로 시작(clinicalNoteTemplates 연결). 진료 유형별 markdown
+  // 스켈레톤을 body 에 미리 채워 빈 화면 마찰을 줄인다. 템플릿은 앱 제공
+  // 예시 텍스트(F250/PHI 스윕 통과, __tests__/caseNotes.clinicalCopy.test.ts) —
+  // 사용자가 직접 채워 넣는 자기 메모일 뿐, 진단·권고 아님.
+  function createFromTemplate(tpl: ClinicalNoteTemplate) {
+    if (guardWrite('메모 저장')) return;
+    const id = newCaseNoteId();
+    upsert({
+      id,
+      title: tpl.titleKo,
+      body: tpl.template,
+      links: [],
+      caseType: CASE_TYPE_BY_TEMPLATE_ID[tpl.id],
+    });
+    router.push(`/notes/${id}`);
+  }
+
   return (
     <View className="flex-1 bg-bg-primary">
       <GuestBanner />
@@ -230,6 +261,43 @@ export default function NotesIndexScreen() {
               </View>
               <ChevronRight size={14} color="#C5CBD5" strokeWidth={2.2} />
             </Pressable>
+          </View>
+
+          {/* R300 — 진료 유형별 템플릿으로 시작 (clinicalNoteTemplates 연결) */}
+          <View className="mx-5 mt-4 bg-white border border-bg-tertiary rounded-2xl p-4 shadow-sm">
+            <View className="flex-row items-center">
+              <LayoutTemplate size={14} color="#0F7575" strokeWidth={2.4} />
+              <Text className="text-brand-700 text-2xs font-extrabold tracking-widest uppercase ml-1.5">
+                템플릿으로 시작
+              </Text>
+            </View>
+            <Text className="text-fg-tertiary text-2xs mt-1.5 leading-4">
+              빈 화면 대신 진료 유형별 스켈레톤에서 시작하세요. 예시 · 직접 채워 넣는 자기 메모입니다.
+            </Text>
+            <View className="mt-3 gap-2">
+              {CLINICAL_NOTE_TEMPLATES.map((tpl) => (
+                <Pressable
+                  key={tpl.id}
+                  onPress={() => createFromTemplate(tpl)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${tpl.titleKo} 템플릿으로 새 메모 — ${tpl.description}`}
+                  className="flex-row items-center bg-bg-secondary rounded-xl px-3.5 py-3 active:opacity-70"
+                >
+                  <View className="flex-1 mr-2">
+                    <Text
+                      className="text-fg-primary text-sm font-extrabold tracking-tight"
+                      numberOfLines={1}
+                    >
+                      {tpl.titleKo}
+                    </Text>
+                    <Text className="text-fg-tertiary text-2xs mt-0.5" numberOfLines={1}>
+                      {tpl.description}
+                    </Text>
+                  </View>
+                  <Plus size={16} color="#0F7575" strokeWidth={2.6} />
+                </Pressable>
+              ))}
+            </View>
           </View>
 
           {/* R159 — caseType 필터 chip (전체 / 일반 / 회진 기록) */}

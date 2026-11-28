@@ -20,6 +20,7 @@ import {
   GUIDELINE_CHANGES,
   type GuidelineChange,
 } from '@/data/guidelineChanges';
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -101,6 +102,10 @@ export const useGuidelineAlertsStore = create<GuidelineAlertsState>()(
       version: 1,
       // Only persist read state — UI filter resets on each session
       partialize: (s) => ({ readAlertIds: s.readAlertIds }),
+      migrate: createMigrator<GuidelineAlertsState>(1, {}, 'go.guidelineAlerts.v1'),
+      onRehydrateStorage: createSafeRehydrate<GuidelineAlertsState>(
+        'go.guidelineAlerts.v1',
+      ),
     },
   ),
 );

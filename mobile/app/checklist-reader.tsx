@@ -54,6 +54,7 @@ import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { useCustomChecklistsStore } from '@/stores/customChecklists';
 import { useSettingsStore, type Lang } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
+import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 
 // ---------------------------------------------------------------------------
 // Header
@@ -504,6 +505,7 @@ export default function ChecklistReaderScreen() {
           <Text className="text-fg-tertiary text-2xs text-center mt-3 leading-4">
             {t(lang, 'reader.boundaryNote')}
           </Text>
+          <DisclaimerFooter lang={lang} />
         </View>
       </SafeAreaView>
     </View>

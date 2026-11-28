@@ -12,6 +12,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+
 export interface ReadLaterEntry {
   cardId: string;
   titleKo: string;
@@ -59,6 +61,8 @@ export const useReadLaterStore = create<ReadLaterState>()(
       name: 'go.read-later',
       storage: createJSONStorage(() => AsyncStorage),
       version: 1,
+      migrate: createMigrator<ReadLaterState>(1, {}, 'go.read-later'),
+      onRehydrateStorage: createSafeRehydrate<ReadLaterState>('go.read-later'),
     },
   ),
 );

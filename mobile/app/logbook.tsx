@@ -29,6 +29,7 @@ import { ICON_HIT_SLOP } from '@/theme/spacing';
 import { useLogbookStore } from '@/stores/logbook';
 import { useSettingsStore } from '@/stores/settings';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
+import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 
 const TREND_DAYS = 7;
 const TOP_TOOLS = 8;
@@ -287,6 +288,7 @@ export default function LogbookScreen() {
               </View>
             </>
           )}
+          <DisclaimerFooter lang={lang} />
         </ScrollView>
       </SafeAreaView>
     </View>

@@ -14,6 +14,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import type { AlgorithmFlow } from '@/features/algorithm/types';
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
 
 interface AlgorithmState {
   /** Cached flows keyed by guidelineId. */
@@ -60,6 +61,8 @@ export const useAlgorithmStore = create<AlgorithmState>()(
       name: 'go.algorithm',
       storage: createJSONStorage(() => AsyncStorage),
       version: 1,
+      migrate: createMigrator<AlgorithmState>(1, {}, 'go.algorithm'),
+      onRehydrateStorage: createSafeRehydrate<AlgorithmState>('go.algorithm'),
     },
   ),
 );

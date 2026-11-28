@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -117,11 +117,22 @@ from routers.workspace import router as _workspace_router  # noqa: E402
 app.include_router(_workspace_router, prefix="/api/v1/workspace")
 
 # ─── Clinical Reference routers ────────────────────────────────────────────
+# R297 (E1a): search·education 은 Anthropic API 를 경유하는 유일한 라우터 —
+# 무인증 공개 배포 시 LLM 비용 폭주를 막기 위해 IP rate-limit dependency 부착.
+from lib.rate_limit import llm_rate_limit  # noqa: E402
 from routers.search import router as _search_router  # noqa: E402
-app.include_router(_search_router, prefix="/api/v1/search")
+app.include_router(
+    _search_router,
+    prefix="/api/v1/search",
+    dependencies=[Depends(llm_rate_limit)],
+)
 
 from routers.education import router as _education_router  # noqa: E402
-app.include_router(_education_router, prefix="/api/v1/education")
+app.include_router(
+    _education_router,
+    prefix="/api/v1/education",
+    dependencies=[Depends(llm_rate_limit)],
+)
 
 from routers.calculators import router as _calculators_router  # noqa: E402
 app.include_router(_calculators_router, prefix="/api/v1/calculators")
@@ -147,9 +158,21 @@ app.include_router(_protocols_router, prefix="/api/v1/protocols")
 from routers.auth import router as _auth_router  # noqa: E402
 app.include_router(_auth_router, prefix="/api/v1/auth", tags=["auth"])
 
+# R297 (E1a): CORS 화이트리스트. 이전 allow_origins=["*"] 는 감사 P0-1.
+# - 웹(guideone.pages.dev) + 로컬 dev 만 브라우저 교차출처 허용.
+# - 네이티브 앱(iOS/Android)은 Origin 헤더를 안 보내므로 CORS 무관 (차단 안 됨).
+# - 배포별 오버라이드: CORS_ALLOW_ORIGINS="https://a.com,https://b.com"
+_DEFAULT_CORS_ORIGINS = (
+    "https://guideone.pages.dev,http://localhost:8081,http://localhost:3000"
+)
+_cors_origins = [
+    o.strip()
+    for o in os.environ.get("CORS_ALLOW_ORIGINS", _DEFAULT_CORS_ORIGINS).split(",")
+    if o.strip()
+]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # tighten in prod
+    allow_origins=_cors_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )

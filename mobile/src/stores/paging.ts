@@ -19,6 +19,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { createMigrator, createSafeRehydrate } from '@/lib/persistMigrate';
+
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
@@ -292,6 +294,10 @@ export const usePagingStore = create<PagingState>()(
         messages: s.messages,
         _auditLog: s._auditLog,
       }),
+      // MASTER_HARDENING_PLAN E2b — version + 안전 migrate/rehydrate 표준화.
+      version: 1,
+      migrate: createMigrator<PagingState>(1, {}, 'go.paging'),
+      onRehydrateStorage: createSafeRehydrate<PagingState>('go.paging'),
     },
   ),
 );
