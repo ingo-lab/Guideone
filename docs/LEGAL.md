@@ -39,25 +39,42 @@
 
 ```ts
 export enum LicenseType {
-  PUBLIC_NURI    = 'public_nuri',      // 공공누리 — 상업적 OK
-  CC_BY          = 'cc_by',            // CC BY — 상업적 OK
-  CC_BY_ND       = 'cc_by_nd',         // 상업적 OK · 변경 금지
-  CC_BY_NC       = 'cc_by_nc',         // 비상업적만
-  CC_BY_NC_ND    = 'cc_by_nc_nd',      // 비상업적 · 변경 금지
-  PROPRIETARY    = 'proprietary',      // 학회 자체 저작권
-  UNKNOWN        = 'unknown',          // 확인 필요 (default — 본문 표시 X)
+  PUBLIC_NURI          = 'public_nuri',           // 공공누리 — 상업적 OK
+  PUBLIC_NURI_CANDIDATE = 'public_nuri_candidate', // 공공누리 추정 — 검수 대기 (본문 표시 X)
+  PUBLIC_DOMAIN_US_GOV = 'public_domain_us_gov',  // 미국 연방 저작물 — 저작권 자체가 미성립 (17 USC §105)
+  CC_BY                = 'cc_by',                 // CC BY — 상업적 OK
+  CC_BY_ND             = 'cc_by_nd',              // 상업적 OK · 변경 금지
+  CC_BY_NC             = 'cc_by_nc',              // 비상업적만
+  CC_BY_NC_ND          = 'cc_by_nc_nd',           // 비상업적 · 변경 금지
+  PROPRIETARY          = 'proprietary',           // 학회 자체 저작권
+  UNKNOWN              = 'unknown',               // 확인 필요 (default — 본문 표시 X)
 }
 ```
+
+> **SoT**: 실행되는 토큰 집합은 `mobile/src/lib/api.ts` 의 `LicenseType` union 이다.
+> 이 블록은 그 union 과 1:1 로 유지한다 (Round 307 에서 동기화).
 
 **런타임 가드**:
 
 ```ts
-const FULLTEXT_ALLOWED = new Set([LicenseType.PUBLIC_NURI, LicenseType.CC_BY]);
+const FULLTEXT_ALLOWED = new Set([
+  LicenseType.PUBLIC_NURI,
+  LicenseType.CC_BY,
+  LicenseType.PUBLIC_DOMAIN_US_GOV,
+]);
 
 export function canDisplayFullText(license: LicenseType): boolean {
   return FULLTEXT_ALLOWED.has(license);
 }
 ```
+
+`PUBLIC_DOMAIN_US_GOV` (US CDC · USPSTF 등 연방 저작물) 은 17 USC §105 상 저작권이
+성립하지 않으므로 본문 표시가 합법이다. `docs/GUIDELINE_LICENSE_TIERS.md` Tier 1 의
+"미국 연방 정부 저작물 (US gov public domain)" 항목과 일치.
+
+> **미해결**: Tier 1 문서는 `CC_BY_ND` 와 WHO/IGO 오픈 라이선스도 fulltext-OK 로 적지만
+> 본 §1.3 의 `FULLTEXT_ALLOWED` 에는 없다. 코드는 본 §1.3 을 따른다 (보수적).
+> 두 문서 정합은 legal-counsel 판단 사항 — 토큰 정렬(Round 307) 범위 밖.
 
 `UNKNOWN` / `PROPRIETARY` / `CC_BY_NC*` → **링크-only 모드**. 본문 영역 자체 숨김.
 

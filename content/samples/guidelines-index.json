@@ -7756,7 +7756,7 @@
     {
       "id": "INT_ACC01",
       "region": "us",
-      "license_type": "UNKNOWN",
+      "license_type": "PROPRIETARY",
       "title_ko": "고혈압 — 2017 ACC/AHA Hypertension Guideline",
       "title_en": "2017 ACC/AHA Hypertension Guideline",
       "society": {
@@ -7801,7 +7801,7 @@
     {
       "id": "INT_ACC02",
       "region": "us",
-      "license_type": "UNKNOWN",
+      "license_type": "PROPRIETARY",
       "title_ko": "이상지질혈증 — 2018 ACC/AHA Cholesterol Guideline",
       "title_en": "2018 ACC/AHA Cholesterol Guideline",
       "society": {
@@ -7848,7 +7848,7 @@
     {
       "id": "INT_ACC03",
       "region": "us",
-      "license_type": "UNKNOWN",
+      "license_type": "PROPRIETARY",
       "title_ko": "심부전 — 2022 AHA/ACC/HFSA Heart Failure",
       "title_en": "2022 AHA/ACC/HFSA Heart Failure",
       "society": {
@@ -7906,7 +7906,7 @@
     {
       "id": "INT_ACC04",
       "region": "us",
-      "license_type": "UNKNOWN",
+      "license_type": "PROPRIETARY",
       "title_ko": "만성 관상동맥질환 — 2023 AHA/ACC Stable Ischemic Heart Disease",
       "title_en": "2023 AHA/ACC Stable Ischemic Heart Disease",
       "society": {

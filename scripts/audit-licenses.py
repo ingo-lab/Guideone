@@ -341,13 +341,15 @@ def main() -> int:
         "2. **MEDIUM-confidence** updates require legal-counsel sign-off (per LEGAL.md §5).",
         "3. **LOW-confidence / UNKNOWN** stay UNKNOWN — do NOT auto-flip.",
         "",
-        "Any `PUBLIC_DOMAIN_US_GOV` / `KOGL_TYPE_1_CANDIDATE` token is NEW — schema in `mobile/src/types/license.ts` will need to be extended before applying. Until then, leave as recommended-only.",
+        "`PUBLIC_DOMAIN_US_GOV` is now in the app schema (`LicenseType` in `mobile/src/lib/api.ts`, Round 307) and is fulltext-display OK per LEGAL.md §1.3. The catalog transition is still gated on legal-counsel sign-off, so `--apply` continues to skip it.",
+        "",
+        "`KOGL_TYPE_1_CANDIDATE` is NOT in the app schema. Note that KOGL Type 1 is 공공누리 제1유형 — the existing `PUBLIC_NURI_CANDIDATE` token may already cover it, so prefer reusing that over extending the union.",
         "",
         "## Next steps",
         "",
         "1. **legal-counsel review** of HIGH-confidence ESC/ACC/AHA/IDSA/ASH/ATS/ADA/JAMA → PROPRIETARY transitions. Once signed off, run `audit-licenses.py --apply`.",
         "2. **partnership-coordinator outreach** to Korean societies in LOW group (대한*학회) for Tier 2 license negotiation.",
-        "3. **Schema extension** for `PUBLIC_DOMAIN_US_GOV` and `KOGL_TYPE_1_CANDIDATE` tokens.",
+        "3. **legal-counsel sign-off** on the 9 CDC/USPSTF entries recommended for `PUBLIC_DOMAIN_US_GOV`; the app schema is ready, only the catalog flip is outstanding. Separately, decide whether `KOGL_TYPE_1_CANDIDATE` collapses into `PUBLIC_NURI_CANDIDATE`.",
         "4. **Phase 1 strict mode** can flip ON only after all Tier 1 entries have a non-UNKNOWN license.",
         "",
     ]
@@ -372,8 +374,12 @@ def main() -> int:
                 continue
             if a["recommended"] in ("UNKNOWN",):
                 continue
-            # Skip newly-introduced tokens that aren't in the existing schema
-            # (legal-counsel must approve the schema extension first).
+            # Tokens held back from mechanical application.
+            #   PUBLIC_DOMAIN_US_GOV  — in the app schema since Round 307, but the
+            #     catalog flip for the 9 CDC/USPSTF entries still needs
+            #     legal-counsel sign-off (LEGAL.md §5).
+            #   KOGL_TYPE_1_CANDIDATE — not in the app schema at all; writing it
+            #     would produce a value LicenseType cannot represent.
             if a["recommended"] in ("PUBLIC_DOMAIN_US_GOV", "KOGL_TYPE_1_CANDIDATE"):
                 continue
             guidelines_idx[a["id"]]["license_type"] = a["recommended"]
