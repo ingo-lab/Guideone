@@ -124,3 +124,8 @@ content/bodies/_ocr_cache/
 
 # graft's local graph cache — regenerable, not committed (run `graft build`).
 /graft/
+
+# Logseq 개인 노트 — 공개 저장소에 올리지 않음
+/logseq/
+/pages/
+/whiteboards/
