@@ -38,6 +38,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { isPhiSafeAlias, phiRejectionReason } from '@/features/rounds/aliasGuard';
@@ -434,7 +435,7 @@ function QuickAddPanel({ sessionId, backendSessionId, onAdded, onCancel }: Quick
             value={alias}
             onChangeText={handleAliasChange}
             placeholder="예: 침대7 ㅎ (이름 입력 금지)"
-            placeholderTextColor="#9CA3AF"
+            placeholderTextColor={fg.tertiary}
             autoFocus
             returnKeyType="next"
             accessibilityLabel="환자 별칭 입력"
@@ -459,7 +460,7 @@ function QuickAddPanel({ sessionId, backendSessionId, onAdded, onCancel }: Quick
             value={diagnosis}
             onChangeText={setDiagnosis}
             placeholder="예: 폐렴"
-            placeholderTextColor="#9CA3AF"
+            placeholderTextColor={fg.tertiary}
             returnKeyType="done"
             onSubmitEditing={handleAdd}
             accessibilityLabel="진단 입력"

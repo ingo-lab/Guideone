@@ -13,6 +13,7 @@ import { Stack, useRouter } from 'expo-router';
 import { ChevronLeft, ChevronRight, Pill, Search, X } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DRUG_DOSE_CATALOG, type DrugDose } from '@/data/drugDoseCatalog';
@@ -187,7 +188,7 @@ export default function DrugDoseIndexScreen() {
                 value={query}
                 onChangeText={setQuery}
                 placeholder="약물명 또는 분과 검색 (예: 반코마이신, IM)"
-                placeholderTextColor="#8B95A1"
+                placeholderTextColor={fg.tertiary}
                 className="flex-1 text-fg-primary text-sm ml-2"
                 returnKeyType="search"
                 accessibilityLabel="약물 검색"

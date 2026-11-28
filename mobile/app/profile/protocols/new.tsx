@@ -32,6 +32,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DEPARTMENT_PRESETS } from '@/data/departmentPresets';
@@ -257,7 +258,7 @@ export default function NewProtocolScreen() {
                 value={title}
                 onChangeText={handleTitleChange}
                 placeholder="프로토콜 제목을 입력하세요"
-                placeholderTextColor="#8B95A1"
+                placeholderTextColor={fg.tertiary}
                 maxLength={100}
                 className={`bg-white dark:bg-bg-d-secondary border rounded-2xl px-4 py-3 text-fg-primary dark:text-fg-d-primary text-base font-semibold ${
                   titlePhiReason
@@ -343,7 +344,7 @@ export default function NewProtocolScreen() {
                 value={body}
                 onChangeText={handleBodyChange}
                 placeholder={'프로토콜 내용을 입력하세요.\n\n환자 이름·주민번호는 절대 입력하지 마세요.'}
-                placeholderTextColor="#8B95A1"
+                placeholderTextColor={fg.tertiary}
                 multiline
                 textAlignVertical="top"
                 maxLength={50_000}

@@ -24,6 +24,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { useSrCardsStore, type SrCard } from '@/stores/srCards';
+import { cardSourceLabelKo } from '@/features/sr/cardSource';
 import type { Rating } from '@/features/sr/fsrs';
 
 // ---------------------------------------------------------------------------
@@ -96,12 +97,8 @@ function RetentionBadge({ retention }: { retention: number }) {
 function CardFront({ card }: { card: SrCard }) {
   const isScoreCase = card.cardType === 'score-case';
 
-  const typeLabel =
-    card.cardType === 'guideline' ? '진료지침' :
-    card.cardType === 'score' ? '임상점수' :
-    card.cardType === 'calc' ? '계산기' :
-    card.cardType === 'score-case' ? '케이스' :
-    '노트';
+  // 통합 복습 큐: 출처(시험 오답·가이드라인 복습·임상점수 등)를 refId 로 구분.
+  const typeLabel = cardSourceLabelKo(card);
 
   const TypeIcon = isScoreCase ? Calculator : BookOpen;
 

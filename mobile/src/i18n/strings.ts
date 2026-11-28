@@ -2220,7 +2220,35 @@ const STRINGS: Dict = {
     en: 'Tell us your shift — the glance and tools adapt automatically',
   },
   'shiftsetup.cta': { ko: '당직 일정 추가', en: 'Add call dates' },
+  'shiftsetup.paste': { ko: '근무표 붙여넣기', en: 'Paste roster' },
   'shiftsetup.a11y.dismiss': { ko: '안내 닫기', en: 'Dismiss hint' },
+
+  // RosterPasteSheet (R291) — 근무표 붙여넣기 마찰 제거(PG02 도달률). F250 명사형.
+  'rosterpaste.eyebrow': { ko: '근무표 붙여넣기', en: 'Paste roster' },
+  'rosterpaste.placeholder': { ko: '당직표를 붙여넣어 주세요', en: 'Paste your duty roster' },
+  'rosterpaste.found': { ko: '찾은 당직 {count}개', en: '{count} duty dates found' },
+  'rosterpaste.byname': { ko: '내 이름 기준', en: 'Matched to your name' },
+  'rosterpaste.privacy': {
+    ko: '붙여넣은 표는 저장하지 않아요 · 날짜만 기록',
+    en: "The pasted text isn't stored — only dates",
+  },
+  'rosterpaste.confirm': { ko: '{count}개 추가', en: 'Add {count}' },
+  'rosterpaste.cancel': { ko: '취소', en: 'Cancel' },
+  'rosterpaste.empty': { ko: '날짜를 찾지 못했어요', en: 'No dates found' },
+  'rosterpaste.selectall': { ko: '전체 선택', en: 'Select all' },
+  'rosterpaste.deselectall': { ko: '전체 해제', en: 'Clear all' },
+  'rosterpaste.added': {
+    ko: '당직 {count}개가 추가됐어요 · 글랜스가 업데이트됐어요',
+    en: 'Added {count} call dates · glance updated',
+  },
+  'rosterpaste.alreadyadded': {
+    ko: '이미 추가된 당직이에요',
+    en: 'These call dates are already added',
+  },
+  'rosterpaste.addfailed': {
+    ko: '일정이 가득 차 추가하지 못했어요',
+    en: "Schedule is full — couldn't add",
+  },
 
   // OffReviewNudge (R283 연결성) — 오프 날 가이드 변경 리뷰. F250 명사형.
   'offreview.text': {
@@ -2343,6 +2371,161 @@ const STRINGS: Dict = {
   'calccompact.cancel': { ko: '취소', en: 'Cancel' },
   'calccompact.insert': { ko: '메모에 삽입', en: 'Insert into note' },
   'calccompact.a11y.numberInput': { ko: '{label} 숫자 입력', en: '{label} number input' },
+
+  // ---------------------------------------------------------------
+  // 시험 정조준 (ExamPrepHubCard) — Round 302
+  // 저작권 0: 사용자 본인 학습 메타데이터만(준비도·카드수·D-day).
+  // PHI 0. SaMD 비접촉. F250: 명사형, 액션 동사 없음.
+  // 플레이스홀더({pct}/{n}/{dday})는 호출자가 .replace() 로 치환
+  // (t() 는 자동 보간 없음 — 기존 패턴 동일).
+  // ---------------------------------------------------------------
+  'examprep.eyebrow': { ko: '시험 정조준', en: 'Exam targeting' },
+  'examprep.setExam': { ko: '목표시험을 설정해 주세요', en: 'Set your target exam' },
+  'examprep.setExamCta': { ko: '목표시험 설정', en: 'Set target exam' },
+  'examprep.readiness': { ko: '준비도 {pct}%', en: 'Readiness {pct}%' },
+  'examprep.atRisk': { ko: '시험 전 위험 {n}장', en: '{n} at risk before exam' },
+  'examprep.todayOne': { ko: '오늘의 정조준 한 장', en: "Today's targeted card" },
+  'examprep.todayDone': { ko: '오늘 정조준 복습 완료', en: "Today's review done" },
+  'examprep.a11y': {
+    ko: '시험 정조준: {dday}, 준비도 {pct}%, 오늘 {n}장',
+    en: 'Exam targeting: {dday}, readiness {pct}%, {n} today',
+  },
+
+  // ---------------------------------------------------------------
+  // 회독 진도 (ReviewPassesCard) — Round 302
+  // 저작권 0: 과목명(공개 구조) + 사용자 본인 회독 횟수만. 시험/문항 본문 0. PHI 0.
+  // SaMD 비접촉. F250: 명사형, 액션 동사 없음.
+  // 플레이스홀더({n}/{done}/{total}/{pct}/{subject})는 호출자가 .replace() 로 치환.
+  // ---------------------------------------------------------------
+  'reviewpass.eyebrow': { ko: '회독 진도', en: 'Review passes' },
+  'reviewpass.total': { ko: '전체 {n}회독', en: '{n} full passes' },
+  'reviewpass.started': {
+    ko: '{done}/{total} 과목 시작 ({pct}%)',
+    en: '{done}/{total} subjects started ({pct}%)',
+  },
+  'reviewpass.incA11y': { ko: '{subject} 회독 늘리기', en: 'Increase {subject} passes' },
+  'reviewpass.decA11y': { ko: '{subject} 회독 줄이기', en: 'Decrease {subject} passes' },
+
+  // ---------------------------------------------------------------
+  // 준비도 분석 (ExamAnalysisCard) — Round 312
+  // 시간축(준비도/위험) + 과목축(전체회독/병목)을 묶어 *행동 우선순위* 제시.
+  // 저작권 0: 회독 횟수 + 스케줄 메타만. PHI 0. SaMD 비접촉(재배열 신호, 진단 X). F250: 명사형.
+  // ---------------------------------------------------------------
+  'examanalysis.eyebrow': { ko: '준비도 분석', en: 'Readiness analysis' },
+  'examanalysis.readiness': { ko: '준비도 {pct}%', en: 'Readiness {pct}%' },
+  'examanalysis.fullPasses': { ko: '전체 {n}회독', en: '{n} full passes' },
+  'examanalysis.atRisk': { ko: '시험 전 위험 {n}장', en: '{n} at risk before exam' },
+  'examanalysis.weakHeading': { ko: '먼저 볼 약점 과목', en: 'Weak subjects to review first' },
+  'examanalysis.weakEmpty': { ko: '회독이 고르게 진행 중', en: 'Passes are progressing evenly' },
+  'examanalysis.weakA11y': { ko: '{subject} 개념 도감 열기', en: 'Open {subject} concept atlas' },
+
+  // ---------------------------------------------------------------
+  // examPrep 스크린 i18n (wrong-notes·exam-target·concept-atlas) — Round 321
+  // 화면 chrome(헤더·라벨·버튼·placeholder·안내) ko/en. 과목/분과 라벨은 데이터(택소노미)라 미포함.
+  // 저작권 0: 본인 노트·공개 시험/과목명. PHI 0. SaMD 비접촉. F250: 명사형.
+  // ---------------------------------------------------------------
+  'wrongnote.title': { ko: '오답노트', en: 'Wrong notes' },
+  'wrongnote.eyebrow': { ko: '오답노트 → 복습 카드', en: 'Wrong note → review card' },
+  'wrongnote.frontLabel': { ko: '틀린 개념·질문', en: 'Missed concept·question' },
+  'wrongnote.frontPlaceholder': { ko: '무엇을 틀렸나요? (본인 작성)', en: 'What did you miss? (your own note)' },
+  'wrongnote.frontA11y': { ko: '틀린 개념 입력', en: 'Enter missed concept' },
+  'wrongnote.backLabel': { ko: '정답·핵심 정리', en: 'Answer·key point' },
+  'wrongnote.backPlaceholder': { ko: '핵심을 한 줄로 (본인 작성)', en: 'Key point in one line (your own note)' },
+  'wrongnote.backA11y': { ko: '정답 핵심 정리 입력', en: 'Enter answer key point' },
+  'wrongnote.save': { ko: '복습 카드로 저장', en: 'Save as review card' },
+  'wrongnote.savedHint': {
+    ko: '저장하면 시험 정조준 복습에 자동 등록 — 보관함이 아니라 복습 단위.',
+    en: 'Saved notes auto-enter exam-targeted review — a review unit, not an archive.',
+  },
+  'wrongnote.listHeading': { ko: '내 오답노트 카드', en: 'My wrong-note cards' },
+  'wrongnote.empty': { ko: '아직 오답노트가 없어요. 첫 노트를 적어 보세요.', en: 'No wrong notes yet. Write your first.' },
+  'wrongnote.badge': { ko: '복습 등록됨', en: 'In review' },
+
+  'examtarget.title': { ko: '목표시험 설정', en: 'Set target exam' },
+  'examtarget.eyebrow': { ko: '시험 정조준 기준점', en: 'Exam targeting anchor' },
+  'examtarget.typeLabel': { ko: '시험종류', en: 'Exam type' },
+  'examtarget.dateLabel': { ko: '시험 날짜', en: 'Exam date' },
+  'examtarget.yearA11y': { ko: '연도', en: 'Year' },
+  'examtarget.monthA11y': { ko: '월', en: 'Month' },
+  'examtarget.dayA11y': { ko: '일', en: 'Day' },
+  'examtarget.hint': {
+    ko: '설정하면 학습 화면 시험 정조준 카드에 D-day·준비도가 잡힙니다.',
+    en: "Once set, the learn screen's targeting card shows D-day and readiness.",
+  },
+
+  'conceptatlas.title': { ko: '개념 도감', en: 'Concept atlas' },
+  'conceptatlas.eyebrow': { ko: '과목 → 임상 가이드라인', en: 'Subject → clinical guideline' },
+  'conceptatlas.aiExplain': { ko: 'AI 해설', en: 'AI explainer' },
+  'conceptatlas.textbook': { ko: '교과서', en: 'Textbook' },
+  'conceptatlas.searchA11y': { ko: '{subject} 가이드라인 검색', en: 'Search {subject} guidelines' },
+  'conceptatlas.explainA11y': { ko: '{subject} 개념 해설', en: '{subject} concept explainer' },
+  'conceptatlas.textbookA11y': { ko: '{subject} 교과서', en: '{subject} textbook' },
+  'conceptatlas.subSearchA11y': { ko: '{q} 검색', en: 'Search {q}' },
+
+  // ---------------------------------------------------------------
+  // 가이드라인 복습 (guideline-review) — Round 324
+  // examPrep 오답노트 패턴을 가이드라인에 포팅: 북마크 메모 → FSRS 복습 카드.
+  // 저작권 0: 제목(메타)+본인 메모만, 가이드라인 본문 0. PHI 0. SaMD 비접촉. F250.
+  // ---------------------------------------------------------------
+  'glreview.title': { ko: '가이드라인 복습', en: 'Guideline review' },
+  'glreview.eyebrow': { ko: '북마크 메모 → 복습 카드', en: 'Bookmark memo → review card' },
+  'glreview.candidatesHeading': { ko: '메모 단 가이드라인', en: 'Guidelines with memos' },
+  'glreview.empty': {
+    ko: '가이드라인에 메모를 남기면 여기서 복습 카드로 만들 수 있어요.',
+    en: 'Add a memo to a guideline bookmark to turn it into a review card.',
+  },
+  'glreview.push': { ko: '복습 카드로', en: 'To review' },
+  'glreview.pushAll': { ko: '메모 전부 복습 카드로', en: 'All memos to review' },
+  'glreview.pushA11y': { ko: '{title} 복습 카드로', en: 'Add {title} to review' },
+  'glreview.inReview': { ko: '복습 등록됨', en: 'In review' },
+  'glreview.reviewHeading': { ko: '등록된 복습 카드', en: 'Registered review cards' },
+  'glreview.reviewEmpty': { ko: '아직 복습 카드가 없어요.', en: 'No review cards yet.' },
+  'glreview.hint': {
+    ko: '북마크 메모가 곧 복습 단위 — 찾은 가이드라인을 잊지 않게.',
+    en: 'A bookmark memo becomes a review unit — so you never lose what you found.',
+  },
+  'glreview.entry': { ko: '가이드라인 복습', en: 'Guideline review' },
+
+  // ---------------------------------------------------------------
+  // 가이드라인 회독 진도 (GuidelineAccessCard) — Round 325
+  // 자동 신호: 북마크 열람 횟수(accessCount)+신선도 → 자주 봤는데 오래 안 본 = 복습 우선(stale).
+  // 저작권 0: 제목(메타)+열람 횟수/시각만. PHI 0. SaMD 비접촉. F250.
+  // ---------------------------------------------------------------
+  'glaccess.eyebrow': { ko: '가이드라인 회독', en: 'Guideline reviews' },
+  'glaccess.summary': { ko: '{n}개 · 총 {total}회 열람', en: '{n} guidelines · {total} views' },
+  'glaccess.stale': { ko: '복습 우선 {n}', en: '{n} to refresh' },
+  'glaccess.staleBadge': { ko: '오래됨', en: 'Stale' },
+  'glaccess.rowMeta': { ko: '{c}회 · {d}일 전', en: '{c}× · {d}d ago' },
+  'glaccess.empty': {
+    ko: '가이드라인을 북마크하고 열어보면 회독 진도가 잡혀요.',
+    en: 'Bookmark and open guidelines to track review progress.',
+  },
+
+  // ---------------------------------------------------------------
+  // 통합 복습 글랜스 (ReviewBreakdownGlance) — Round 328
+  // 오늘 due 카드를 출처별로 분해 — 시험 정조준·오답·가이드라인·임상점수가 한 큐에.
+  // 저작권 0(메타 카운트). PHI 0. SaMD 비접촉. F250.
+  // ---------------------------------------------------------------
+  'reviewbreakdown.eyebrow': { ko: '오늘 복습', en: "Today's review" },
+  'reviewbreakdown.total': { ko: '복습 {n}장', en: '{n} cards' },
+  'reviewbreakdown.empty': { ko: '오늘 복습할 카드가 없어요', en: 'No cards due today' },
+  'reviewbreakdown.cta': { ko: '복습 시작', en: 'Start review' },
+  // 출처 짧은 라벨(글랜스 칩)
+  'srcshort.examWrong': { ko: '시험 오답', en: 'Exam wrong' },
+  'srcshort.guidelineReview': { ko: '가이드라인 복습', en: 'Guideline review' },
+  'srcshort.guideline': { ko: '진료지침', en: 'Guideline' },
+  'srcshort.score': { ko: '임상점수', en: 'Score' },
+  'srcshort.calc': { ko: '계산기', en: 'Calculator' },
+  'srcshort.score-case': { ko: '케이스', en: 'Case' },
+  'srcshort.note': { ko: '노트', en: 'Note' },
+
+  // ---------------------------------------------------------------
+  // 가이드라인 약점 분석 (guideline-review) — Round 330
+  // 복습했지만 예측 회상률 낮은 가이드라인 = 외웠다 잊음(R325 회독=안 열어봄과 별개 축).
+  // 저작권 0(제목 메타+FSRS 상태). PHI 0. SaMD 비접촉(학습 신호). F250.
+  // ---------------------------------------------------------------
+  'glweak.heading': { ko: '잘 안 외워지는 가이드라인', en: "Guidelines you're forgetting" },
+  'glweak.recall': { ko: '회상률 {pct}%', en: '{pct}% recall' },
 };
 
 export function t(lang: Lang, key: keyof typeof STRINGS | string): string {

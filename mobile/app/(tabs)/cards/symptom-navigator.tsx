@@ -30,6 +30,7 @@ import {
 } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -107,7 +108,7 @@ export default function SymptomNavigatorScreen() {
               value={query}
               onChangeText={setQuery}
               placeholder="증상 검색 (예: 흉통, 호흡곤란, fever)"
-              placeholderTextColor="#8B95A1"
+              placeholderTextColor={fg.tertiary}
               className="flex-1 ml-2 text-fg-primary dark:text-fg-d-primary text-sm"
               accessibilityLabel="증상 검색"
             />

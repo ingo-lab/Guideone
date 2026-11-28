@@ -11,6 +11,7 @@ import {
   type NativeScrollEvent,
   type NativeSyntheticEvent,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { LEGAL_DOCS, type LegalKey } from '../../src/legal/content';
@@ -285,7 +286,7 @@ export default function LegalScreen() {
             value={query}
             onChangeText={setQuery}
             placeholder="문서 내 검색"
-            placeholderTextColor="#8B95A1"
+            placeholderTextColor={fg.tertiary}
             className="flex-1 ml-2 text-fg-primary dark:text-fg-d-primary text-sm"
             autoCapitalize="none"
             autoCorrect={false}

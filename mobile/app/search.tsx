@@ -23,6 +23,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -300,7 +301,7 @@ export default function SearchScreen() {
               value={q}
               onChangeText={setQ}
               placeholder={t(lang, 'search.placeholder')}
-              placeholderTextColor="#B0B8C1"
+              placeholderTextColor={fg.tertiary}
               autoFocus
               className="flex-1 text-fg-primary text-base ml-2 py-0"
               onSubmitEditing={() => {

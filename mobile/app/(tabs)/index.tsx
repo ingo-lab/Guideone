@@ -62,6 +62,11 @@ import { PreCallForecast } from '@/ui/molecules/PreCallForecast';
 import { postCallDescent, preCallForecast } from '@/features/shiftState/nextDuty';
 import { DutyWake } from '@/ui/molecules/DutyWake';
 import { ShiftSetupHint } from '@/ui/molecules/ShiftSetupHint';
+import { RosterPasteSheet } from '@/ui/molecules/RosterPasteSheet';
+import { useToast } from '@/ui/atoms/Toast';
+import { selectNewDuties, type ParsedDuty } from '@/features/shiftState/parseRosterPaste';
+import { useDdayEventsStore } from '@/stores/ddayEvents';
+import { useOncallStore } from '@/stores/oncall';
 import { useShiftStateStore } from '@/stores/shiftState';
 import { OffReviewNudge } from '@/ui/molecules/OffReviewNudge';
 import { GUIDELINE_CHANGES } from '@/data/guidelineChanges';
@@ -311,6 +316,12 @@ export default function HomeScreen() {
     shiftGlance.source === 'time' &&
     shiftNextDuty == null &&
     !setupHintDismissed;
+  // R291 — 근무표 붙여넣기 시트(PG02 마찰 제거): 붙여넣은 당직 날짜를 ddayEvents 로 충전
+  // → rosterBridge/스파인이 자동 활성. myName 은 명시 설정 시만 스코프(미설정 시 전체 표시).
+  const [pasteOpen, setPasteOpen] = useState(false);
+  const addDdayEvent = useDdayEventsStore((s) => s.add);
+  const myRosterName = useOncallStore((s) => s.myRosterName);
+  const { show: showToast } = useToast();
   // R285 선제 — 다음 당직이 내일(D-1)이면 당직 예보(야간 키트 pre-stage). 점균 예측적 준비.
   const preCall = preCallForecast(shiftNextDuty);
   const showPreCall = preCall.show && shiftGlance.state !== 'oncall';
@@ -387,6 +398,9 @@ export default function HomeScreen() {
             </Pressable>
           </View>
 
+          {/* 근무 정체성 hero-zone — 톤 배경(depth 레이어링): 위 "누구/어디" 정체성 영역은
+              tinted, 아래(메트릭·도구·카드)는 흰 카드로 떠오르게. 토스식 header→content 전환. */}
+          <View className="bg-bg-secondary dark:bg-bg-d-primary pb-3">
           {/* Greeting */}
           <View className="px-5 pt-6 pb-2">
             {/*
@@ -403,7 +417,7 @@ export default function HomeScreen() {
             <Text className="text-fg-secondary dark:text-fg-d-secondary text-base mt-1.5">
               {hello}
             </Text>
-            <Text className="text-fg-tertiary dark:text-fg-d-tertiary text-sm mt-0.5">{sub}</Text>
+            <Text className="text-fg-secondary dark:text-fg-d-secondary text-sm mt-0.5">{sub}</Text>
           </View>
 
           {/*
@@ -478,12 +492,50 @@ export default function HomeScreen() {
               {/* SS01 — 콜드스타트 코칭(첫 실행: 근무 미설정 + 당직 일정 0) */}
               <ShiftSetupHint
                 visible
+                onPaste={() => setPasteOpen(true)}
                 onAdd={() => router.push('/dday')}
                 onDismiss={dismissSetupHint}
                 testID="home-shift-setup-hint"
               />
             </View>
           ) : null}
+          {/* R291 — 근무표 붙여넣기 시트(모달; pasteOpen 제어). 확정 → ddayEvents 충전 → 스파인 자동 활성. */}
+          <RosterPasteSheet
+            visible={pasteOpen}
+            myName={myRosterName ?? undefined}
+            onConfirm={(duties: readonly ParsedDuty[]) => {
+              // 멱등(R296): 이미 보유한 '당직' 날짜 + 입력 내 중복 제외 → 신규만 add.
+              // 같은 표를 두 번 붙여넣어도 중복이 쌓이지 않고, 토스트가 실제 신규 건수를 정직 보고.
+              // 경계: oncall 로스터 브리지(oncallDutyEvents, read-time merge)는 ddayEvents 스토어에
+              // 없으므로 여기 대조 대상 아님 — 하위 selectNextDuty/dutyShiftToday 가 날짜로 dedup 해
+              // 사용자 가시 중복(D-카운트)은 없음. paste 멱등은 영속 스토어 기준으로만 reconcile.
+              const existingDuty = new Set(
+                useDdayEventsStore
+                  .getState()
+                  .events.filter((e) => e.category === '당직')
+                  .map((e) => e.dateYmd),
+              );
+              const fresh = selectNewDuties(duties, existingDuty);
+              // add() 는 PHI/잘못된 날짜/cap 초과 시 false → 실제 추가된 건수만 집계.
+              let added = 0;
+              for (const d of fresh) {
+                if (addDdayEvent(d.label, d.dateYmd, '당직')) added += 1;
+              }
+              setPasteOpen(false);
+              dismissSetupHint();
+              // 액션 루프 닫기(연결성) — 정직한 토스트 3분기:
+              //   신규 추가됨 → 건수 / 신규 있었으나 전부 실패(100건 cap) → 가득참 / 전부 기존 → 이미 추가됨.
+              if (added > 0) {
+                showToast(t(lang, 'rosterpaste.added').replace('{count}', String(added)));
+              } else if (fresh.length > 0) {
+                showToast(t(lang, 'rosterpaste.addfailed'));
+              } else if (duties.length > 0) {
+                showToast(t(lang, 'rosterpaste.alreadyadded'));
+              }
+            }}
+            onClose={() => setPasteOpen(false)}
+            testID="home-roster-paste-sheet"
+          />
           {/* SS01 — 근무 상태별 도구 레일 (연결성: 당직→야간키트 / 오프→학습) */}
           <View className="px-5 mt-3">
             <ShiftToolsRail state={shiftGlance.state} testID="home-shift-tools" />
@@ -510,8 +562,10 @@ export default function HomeScreen() {
               <DutyWake visible testID="home-dutywake" />
             </View>
           ) : null}
+          </View>
+          {/* /근무 정체성 hero-zone — 아래부터 흰 배경(유틸 카드 영역) */}
           {/* B×A×E 홈 상단 — 한눈 메트릭 + 다음 한 걸음 + 당신을 위한 동선 */}
-          <View className="px-5 mt-4">
+          <View className="px-5 mt-4 pt-2">
             <MetricStrip items={homeMetrics} testID="home-metrics" />
           </View>
           <View className="px-5 mt-5">

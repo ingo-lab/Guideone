@@ -23,6 +23,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { usePagingStore } from '@/stores/paging';
@@ -337,7 +338,7 @@ export default function PagingDetailScreen() {
               multiline
               numberOfLines={Platform.OS === 'ios' ? undefined : 3}
               placeholder="거절 사유 (선택사항)"
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor={fg.tertiary}
               value={declineReason}
               onChangeText={setDeclineReason}
               accessibilityLabel="거절 사유 입력"

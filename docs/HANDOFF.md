@@ -7,6 +7,159 @@
 
 ---
 
+## ★ 세션 2026-06-23 (R327–R328) — 통합 복습 (학습 루프들을 한 흐름으로)
+
+> examPrep(EX01)·가이드라인(GL01) 학습 루프가 모두 srCards 라, 한 복습 큐에서 출처를 보이게. 신규 feature 아님 — EX01·GL01 연결 강화. PR #148 누적.
+
+### Done (worktree, `claude/round-291-roster-paste` → PR #148)
+
+- **R327** **통합 복습 출처 배지**(`4aeab76`) — 점검: sr.tsx(FSRS 복습)는 `dueToday` 로 모든 srCards 를 이미 한 큐에 모음(통합 작동). 갭: 시험 오답(wrong:)·가이드라인 복습(glreview:)이 다 cardType='note' 라 라벨이 '노트'로 뭉침 → `cardSourceKey`/`cardSourceLabelKo`(순수, refId 프리픽스)로 출처 분리. DRY: isWrongNoteCard·isGuidelineReviewCard 재사용. (참고: `/review-queue` 는 별개 — logbook 기반 임상도구 추천.)
+- **R328** **통합 복습 글랜스**(`9306663`) — `reviewSourceBreakdown`(순수): due 카드를 출처별 집계. `useReviewBreakdown` + `ReviewBreakdownGlance`(오늘 복습 N장 + 출처 칩 '시험 오답 5·가이드라인 복습 3·임상점수 1' + '복습 시작'→/learn/sr) → 학습 홈 배선. i18n `reviewbreakdown.*`·`srcshort.*`.
+
+### 검증 기준선 (R328)
+- sr 3 suites / 13 tests green(cardSource·reviewBreakdown·glance) · tsc strict 0 · eslint 0 · 전체 회귀 **255 suites / 17,710 tests** green.
+- 신규 store 0. 저작권 0(메타 카운트만).
+
+### Next — 포팅 잔여(선택)
+- examPrep↔가이드라인 교차(과목→가이드라인 concept-atlas 존재, 역방향 후보). PR #148 머지 = 사용자.
+
+### R330 (`471e75e`) — 가이드라인 약점 분석 (retention 축)
+- `guidelineWeakAreas`(순수): 가이드라인 복습 카드의 FSRS 예측 회상률 낮은 것 = '외웠다 잊음'. examPeakSchedule.retrievability 재사용. `useGuidelineWeakAreas` + /guideline-review '잘 안 외워지는 가이드라인' 섹션. i18n glweak.*.
+- 약점 두 축 완성: R325 회독(안 열어봄, stale access) vs R330 회상(외웠다 잊음, low retention). guidelineReview 4 suites/18 green · 전체 256 suites/17,724 green.
+
+---
+
+## ★ 세션 2026-06-23 (R323–R325) — 가이드라인 학습 루프 (examPrep 패턴 포팅, GL01)
+
+> 사용자 방향: "examPrep 기능을 가이드라인에도(UI 참고)". examPrep 학습 루프(오답노트→복습·회독)를 가이드라인 도메인에 포팅. 신규 store 0(srCards·bookmarks 재사용). 저작권 0 유지. PR #148 누적.
+
+### Done (worktree, `claude/round-291-roster-paste` → PR #148)
+
+- **R323** **북마크 메모 → FSRS 복습 카드 브리지**(`2310597`) — `guidelineReviewBridge`(bookmarkToReviewPayload·bookmarksToReviewPayloads·selectGuidelineReviewCards, refId=`glreview:<bookmarkId>` 멱등). bookmarks store 의 기존 memo 필드(본인 작성)=오답노트 대응물.
+- **R324** **복습 UI**(`f93d05e`) — `useGuidelineReview` 훅 + `/guideline-review` 화면(메모 단 가이드라인 → '복습 카드로'/전부 + 등록 카드 목록, /wrong-notes UI 미러) + 북마크 헤더 '복습' pill 진입. i18n `glreview.*`.
+- **R325** **회독 진도**(`006b1bd`) — `aggregateGuidelineAccess`(순수): 북마크 열람 횟수(accessCount, recordAccess bump)+신선도 → '자주 봤는데 오래 안 본'=stale(복습 우선). `useGuidelineAccess` + `GuidelineAccessCard` → /guideline-review 섹션. i18n `glaccess.*`. *자동 신호(입력 0).*
+
+### 검증 기준선 (R325)
+- guidelineReview 4 suites / 16 tests green · tsc strict 0 · eslint 0 · 전체 회귀 **252 suites / 17,642 tests** green.
+- 신규 store 0(srCards·bookmarks·settings 재사용). 저작권 0: 제목(서지 메타)+본인 메모/열람 횟수만, 가이드라인 본문 0 byte.
+
+### Next — 포팅 잔여(선택) + 머지
+- (선택) 가이드라인 도감/분석 역방향(내가 약한 영역) — 단, stale 이 이미 그 신호를 일부 제공.
+- PR #148 머지 시점 = 사용자.
+
+---
+
+## ★ 세션 2026-06-22 (R320–R321) — 품질 패스 (컨벤션 정합 cleanup)
+
+> 명시 백로그 소진 후 코드베이스 컨벤션 정합. 새 기능 0 · 동작·레이아웃 불변. PR #148 누적.
+
+### Done (worktree, `claude/round-291-roster-paste` → PR #148)
+
+- **R320** **placeholder 색상 토큰 정규화**(`ebf2cd3`) — app/ 전 화면 `placeholderTextColor` raw hex 95건(54파일; #8B95A1·#9CA3AF·#B0B8C1·#B0B9C5 4종) → 정전 토큰 `fg.tertiary` + 각 파일 `fg` import. R116 anti-pattern 정합. (함정: 이 환경 `grep`=ugrep, `-Z`=fuzzy라 null-delimited 실패 → `while IFS= read -r`로 특수문자 경로 안전 처리.)
+- **R321** **examPrep 스크린 i18n**(`fc51856`) — wrong-notes·exam-target·exam-passes·concept-atlas chrome(헤더·라벨·버튼·placeholder·안내·a11y) 하드코딩 한국어 → ko/en 키(`wrongnote/examtarget/conceptatlas` 네임스페이스). `common.back`·`reviewpass.eyebrow` 재사용. 과목/분과 데이터 라벨은 유지.
+
+### 검증 기준선 (R321)
+- tsc strict 0 · eslint 0 errors · 전체 회귀 **248 suites / 17,536 tests** green(i18n 키 ko/en 완전성 테스트 포함).
+
+### Next — 백로그 소진, 사용자 방향 확인 대기
+- 후보: 스터디 보드(community, 사회적) · 아이콘 `color="#..."` raw hex cleanup(placeholder 외 잔여 hex) · examPrep 외 화면 i18n.
+- PR #148 머지 시점 = 사용자.
+
+---
+
+## ★ 세션 2026-06-22 (R314–R318) — 시험 학습 OS 연결 강화 (백로그 묶음)
+
+> EXAMPREP_OS 1차(R302–R312) 완료 후 *연결 강화* 묶음. 단일 루프의 빈 고리를 사용자 액션까지 메움. 저작권 0·SaMD/F250·PHI 0 유지. PR #148 누적.
+
+### Done (worktree, `claude/round-291-roster-paste` → PR #148)
+
+- **R314** **오답노트 브리지 UI 활성화**(`4a7f234`) — 진단: quizReview 는 틀린 문항 id만(작성 화면 부재) → R307 브리지 미연결. 해결: `/wrong-notes` 작성 화면(front/back) → `wrongNoteToCardPayload`+`srCards.addCard` → FSRS 복습 카드 승격. 별도 store 없이 srCards 재사용, 목록=`selectWrongNoteCards`. *루프 키스톤 end-to-end.* learn 링크.
+- **R315** **목표시험 선택 전용 UI**(`cd2d22f`) — `onSetExam` 을 범용 `/dday` → 전용 `/exam-target`(시험종류 칩+연·월·일 → `examTargetEventInput` → `ddayEvents.add`, category=약칭이라 허브가 *어느 시험* 인지).
+- **R316** **교과서 navigator 택소노미 연결**(`bb94f10`) — `subjectTextbooks(과목)` 매핑(내과→해리슨 등 8종) → 개념 도감 '교과서' pill → `/learn/textbook?textbook=<id>` 사전필터. textbook 화면 param 수용.
+- **R317** docs(`e415668`) — 묶음 1차 마무리(HANDOFF·features EX01·persona R314–316 batch).
+- **R318** **분과별 개념 도감**(`5a0c1a2`) — `subjectSubspecialties(과목)`: 내과→순환기/호흡기/소화기/신장/내분비/감염/혈액종양/류마티스(8) + 외과→위장관/대장항문/간담췌/혈관/유방내분비. 개념 도감 행 아래 세부분과 칩 → `/search?q=과목+분과`. specialtyTaxonomy(SPECIALTY_PARENT) 정합(테스트), 피부/안과 fallback 제외(정직). 페르소나 r2-sx-004·att-im-002 수렴.
+
+### 검증 기준선 (R318)
+- examPrep **11 suites / 67 tests** green · 전체 회귀 **247 suites / 17,385+ tests** green · tsc strict 0 · 신규 파일 raw hex 0.
+- DRY: examPrepInputs 공유 헬퍼(R312) 유지. 신규 store 0(srCards/ddayEvents/textbookIndex/specialtyTaxonomy 재사용).
+
+### Next — 백로그 소진, 다음 방향 후보
+- 명시 백로그 완료(오답노트·목표시험·교과서·분과별 도감). 남은 후보: **스터디 보드**(community, 사회적·후순위) · **품질 패스**(구 화면 placeholderTextColor raw hex 토큰화 — dday/textbook 등) · examPrep i18n(스크린 하드코딩 한국어 → ko/en).
+- PR #148 머지 시점 = 사용자. clean branch.
+
+### 막힌 지점 / 정직
+- worktree Metro preview 막힘(R295) → 시각 검증은 테스트 + visualize mockup.
+- `textbook.tsx:334` placeholderTextColor `#8B95A1` = **기존** raw hex(R316 범위 외, 미수정) — 구 화면들의 placeholder 토큰화는 별도 cleanup 후보.
+
+---
+
+## ★ 세션 2026-06-22 (R301–R312) — 홈 디자인 위계 + 본과 시험 학습 OS (educere 재탄생, EX01)
+
+> /loop 자율 개발. 두 갈래: ① 홈 디자인 위계 업그레이드(hero glance + tonal zone) ② **본과 시험 학습 OS** — educere(medicine.educere.ltd) 9개 사일로 기능을 단일 연결 루프로 재탄생. idea-collider 로 forge: "본과 시험 × JIT/FEFO 재고" = **마감-피크 SRS**. **하드 제약: 콘텐츠 0**(기출/복원/정답 본문 앱·repo·클라우드 미저장 — 저작권 우위) · SaMD 비접촉 · F250 · PHI 0. PR #148 누적.
+
+### Done (worktree, `claude/round-291-roster-paste` → PR #148, R301–R312)
+
+- **R301** 홈 디자인 위계: ShiftStateGlance hero 승격(좌측 accent bar·label 2xl·lift shadow) + tonal hero zone(`bg-bg-secondary`) + QuickActionTile 토큰화·pressed state + greeting 대비 AA 수정(`5f5eae8` 이전).
+- **R302–R303** examPeakSchedule(마감-피크 스케줄러: retrievability·review-by·examReadiness·examPeakQueue, JIT/FEFO) + examTaxonomy(기종평11·임종평/국시21, 공개 구조).
+- **R304–R305** EXAMPREP_OS.md 로드맵(SoT) + examPrepSummary(허브 brain: 준비도·위험·오늘 큐).
+- **R306** useExamPrepSummary + **ExamPrepHubCard**(시험 정조준 hero, 학습 화면 배선).
+- **R307** **오답노트 → FSRS 카드 브리지**(wrongNoteToCardPayload, idempotent) — *핵심 신규 연결*.
+- **R308–R309** examProgress(전체회독=minPasses) + examPasses store + **ReviewPassesCard** + `/exam-passes`.
+- **R310–R311** conceptAtlas + `/concept-atlas`(개념 도감, 과목→가이드라인) + **AI 개념 해설**(→기존 튜터, 토픽 prefill, `5f5eae8`).
+- **R312** **준비도 분석**(buildExamAnalysis: 시간축 준비도 × 과목축 병목) + ExamAnalysisCard + DRY 헬퍼(examPrepInputs) → 회독 화면 배선(`4012c9f`).
+
+### 검증 기준선 (R312)
+- 전체 회귀 **245 suites / 17,370 tests green** · examPrep 10 suites / 65 tests · **tsc strict 0** · raw hex 0.
+- features.json **EX01** 추가(passing: true, persona 5). EXAMPREP_OS 로드맵 R302–R312 ✅ 완료 표기. persona-verification R312 batch(5명).
+
+### Next — PR #148 머지 + examPrep 백로그(비차단)
+- **머지 결정**: PR #148(R291–R312 누적) 머지 시점 = 사용자. clean branch.
+- **백로그**: 목표시험 선택 전용 UI(현재 ddayEvents '시험' 카테고리 자동탐지) · 교과서 navigator 택소노미 연결 · 오답노트 store↔wrongNoteBridge **UI 활성화**(브리지 코드는 준비됨, 호출 배선만 남음) · 스터디 보드.
+
+### 막힌 지점 / 정직
+- worktree Metro preview 막힘(R295) → 시각 검증은 테스트 + visualize mockup 으로 대체(브라우저 관찰 불가).
+- 목표시험은 별도 선택 UI 없이 ddayEvents 의 시험 카테고리 일정에서 자동 탐지 — 전용 setter 화면은 백로그.
+- examPrep 과목 택소노미는 본과 기준(전공의 세부분과 입도와 차이) — 페르소나 r1-im-001 지적, 분과별 도감 follow-up 후보.
+
+---
+
+## ★ 세션 2026-06-13 (R291–R300) — paste wedge + 폴리시 + 피드백 + QA + 멱등 + a11y + 대비 + 시트일관성 + test위생
+
+> /loop 계속. PR #147(SS01) 머지·배포 완료(`3062d26`, guideone.pages.dev LIVE) 확인 후, 개발 팀(research) 정직한 다음 방향 권고 = "새 surface 그만, 진짜 병목=import 도달률을 코드로 공략". 새 홈 surface 0. 빌드·리뷰·페르소나 팀 병렬 가동. **PR #148에 R291+R292 누적**(Rule D #5).
+
+### Done (worktree, `claude/round-291-roster-paste` → PR #148)
+- **R291** (`d2f589c`) `parseRosterPaste`(순수, 8 tests) + `RosterPasteSheet`(모달, 6 tests) + `ShiftSetupHint` onPaste 1차 CTA + 홈 배선 + i18n 9키. 붙여넣은 당직표 자유 텍스트 → 본인 당직 날짜만 추출 → `ddayEvents.add('당직')` 충전 → rosterBridge/스파인 자동 활성. **raw 텍스트 미저장**(transient).
+- **R292** 칩 de-select 마찰 완화(R291 3트랙 공통 #1 리스크) — `weekdayLabelKo`(요일 라벨 '6/15(월)', 4 tests) + 칩 시간순 정렬 + 일괄 선택/해제 토글 + i18n 2키. 파서 휴리스틱 대신 UX(실 날짜 '6.15' drop 위험 회피). code-review nit(isAllSelected stale) fix 적용.
+- **R293** (코드 0) idea-collider research — 3후보 전부 reality-test 탈락(PHI/서버·인프라·중복). 연구 제안 M1 파서 fix는 **기존 test 2 회귀**(bare "6.22" 정당 날짜를 노이즈 "12.3"과 구별 불가→동반 drop) 확인 → 채택 거부. 정직한 판정: SS01 빌드 천장, 병목=코드 밖(머지+채택).
+- **R294** paste-confirm 성공 피드백 — 기존 `useToast` 재사용(인프라 0). onConfirm 이 실제 추가 성공 건수 집계(add boolean) + 토스트 "당직 N개 추가됐어요 · 글랜스 업데이트됨"(연결성: 액션→가시적 결과). i18n 1키. code-review SHIP, 토스트 주장 Zustand 재렌더로 TRUE 검증.
+- **R295** (코드 0) web preview 경험적 QA 시도 — 정적 pre-render가 R291-294 UI 정확 렌더 확인(2버튼 ShiftSetupHint=R291 onPaste · 글랜스 · 도구레일 · 런타임 에러 0). **프로덕션 버그 0**. 단 worktree 인터랙티브 QA는 불가(아래 ⚠️).
+- **R296** 멱등 붙여넣기 버그픽스 — R294 리뷰어 플래그(재붙여넣기 시 중복 '당직' + 토스트 거짓 카운트). `selectNewDuties`(순수, 5 tests) — 기존 '당직' 날짜 + 입력 내 중복 제외. onConfirm 이 `getState().events` 대조 후 신규만 add, **정직한 토스트 3분기**(신규 N개 / 가득참 / 이미 추가됨). i18n 2키. code-review **APPROVE/SHIP**(LOW nit·boundary 둘 다 반영).
+- **R297** (이번) SS01 접근성 감사·수정(WCAG 2.2 AA) — `a11y-architect` 감사(2 CRITICAL + 3 HIGH 발견) → 빌드 에이전트 구현. **C1** 라이브 미리보기 카운트 SR 무음 → `accessibilityLiveRegion="polite"` + iOS `announceForAccessibility`(4.1.3). **C2+H1** reduce-motion 위반(Modal 슬라이드·Toast) → 신규 `useReduceMotion` 훅으로 게이트(2.3.3). **H2** 모달 헤더 role. **H3** 백드롭 "취소 버튼" 오라벨 제거(SR 혼란↓). **M1** hitSlop 6→8. 4 파일(`useReduceMotion.ts` 신규 + RosterPasteSheet·Toast·ShiftStateGlance).
+
+- **R298** (이번) 대비 실측·수정(WCAG 1.4.3 AA) — R297 감사 MEDIUM 완결. 토큰 hex로 WCAG 비율 **실측**: `fg-tertiary` small content text가 light 모드에서 **AA 실패**(white 3.04:1 / bg-secondary 2.76:1 / accent-50 2.88:1, 4.5:1 필요). 3개 content 캡션(RosterPasteSheet empty·privacy, ShiftStateGlance source) → `fg-secondary`(light 7.11:1 / dark 9.41:1, 둘 다 PASS). 다크는 원래 통과(4.57:1)라 light 전용 실패. 제외 칩(line-through 의도적 dim)·장식 ✕(1.4.11 UI 3:1 통과)은 유지. 토큰 전역 미변경(블래스트 통제).
+
+- **R299** (이번) 바텀시트 a11y 일관성 — R297 감사가 짚은 sibling `CardLongPressPreview`(R129, 가이드라인 long-press)에 reduce-motion 미러. `useReduceMotion`(R297 신규 훅) 재사용 → `animationType={reduceMotion?'fade':'slide'}`(WCAG 2.3.3). **H3(backdrop 라벨)는 전이 안 함** — 이 컴포넌트의 backdrop 은 유일 close 어포던스(별도 가시 close 버튼 없음 — RosterPasteSheet 과 다름)라 라벨 유지가 옳음. C2만 적용.
+
+- **R300** (이번) test 위생 — R297 도입 `useReduceMotion` 비동기 setState 가 8건 act 경고 노이즈(RosterPasteSheet 등 4 컴포넌트 suite). `jest.setup` 에 `useReduceMotion → ()=>false` 전역 목(행위 보존 — 기존에도 false 관측) + 실제 훅은 `useReduceMotion.test.ts`(requireActual, 3 tests)로 커버. **전체 233 suite / 17,187 tests green · act 경고 8→0**. 저위험(전역 목이 기존 동작과 동일).
+
+### 검증 기준선 (R291–R300)
+tsc strict **0** · 영향 suite green(parseRosterPaste 15 + RosterPasteSheet 10 + ShiftStateGlance + ShiftSetupHint 6 + Toast + i18n-coverage 1,279키 F250 KO — 9 suite 6,493 tests) · a11y-architect 감사(이미 잘된 8항목 보존: accessibilityViewIsModal·칩 selected state·장식 글리프 숨김·summary 배너) · security **CLEAN** · 페르소나 5명/5카테고리(R291).
+
+### Next — PR #148 머지 + fast-follow
+- PR #148(R291+R292+R294+R295+R296) 누적. Rule D #5 단일 PR 다라운드. **진짜 병목 = 머지 + 실사용 채택(코드 밖)**.
+- ~~① ddayEvents.add 멱등성~~ ✅ **R296 완료**. ② M1 파서 정밀도(불가 — UX로 완화 완료). ③ todayStr KST·rosterBridge 행 선택·working override. ④ (R296 boundary, 비차단) oncall-bridge 파생 날짜는 paste 멱등 대조 밖 — 하위 dedup 으로 가시 중복 0이라 무해.
+- **a11y fast-follow(R297 감사 MEDIUM, 비차단)**: ~~ⓐ 대비 측정~~ ✅ **R298 완료**(fg-tertiary small content → fg-secondary). ⓑ 큰 폰트(200%) truncation — ShiftSetupHint numberOfLines={2}·ShiftToolsRail 타일 라벨 clamp 검토. ~~ⓒ CardLongPressPreview C2/H3 미러~~ ✅ **R299**: C2(reduce-motion) 적용. H3는 N/A(backdrop=유일 close). ~~ⓓ useReduceMotion act 경고~~ ✅ **R300**: jest.setup 전역 목 + 훅 테스트. act 경고 8→0.
+- **fast-follow(비차단)**: ① code-review **M1** = no-name(show-all) 모드에서 "1.2"·"12.3" 소수/버전 미래 날짜 오추출(칩 de-select로 게이트; '.'는 한국 날짜 정당 구분자라 구조 차단 불가 → 줄 단위 날짜 밀도 가중으로 정밀도↑) ② 페르소나: 학생/교수 비표준 당직자 모드 카피 + back-up call 유형 구분 + 칩에 요일 라벨 ③ (이전) todayStr KST·rosterBridge 행 선택·working override.
+- 새 영역(별도 PR): admission scaffold(당직 사이클과 직교).
+
+### 막힌 지점 / 정직
+- M1은 칩 미리보기가 설계된 안전망(자동 커밋 0). 페르소나·리뷰·보안 3팀이 같은 결론으로 수렴(오탐 칩 = M1, PIPA = CLEAN).
+- 실채택 상한은 여전히 "사용자가 붙여넣기를 실제로 누르는가"(일부 코드 밖) — 단 이번 라운드가 그 마찰을 최소화하는 코드 레버.
+- ⚠️ **R295 QA 도구 한계(미래 세션 주의)**: worktree에서 `preview_start`(guideone-web, Expo web dev) → Metro `UnableToResolveError: ./mobile/node_modules/expo-router/entry from mobile/.` → 엔트리 번들 **404 → 하이드레이션 0**. 원인: `mobile/node_modules` 가 **심링크**(→ 메인 repo)라 Metro 가 entry 경로를 이중화. 증상: "확인 중"(BackendHealthPill 'unknown') 고착 · Pressable 합성 클릭 무반응 · 모달/토스트 미동작. **이건 앱 버그 아님(실배포는 real node_modules로 정상 하이드레이션)**. → worktree에선 **인터랙티브 preview QA 불가**; SS01 인터랙션은 jest(parseRosterPaste 10·RosterPasteSheet 10·ShiftSetupHint 6)로 검증. 정적 렌더/snapshot 으로 "렌더·props·런타임에러" 까지만 확인 가능.
+- **빌드 곡선 정직**: R291(wedge)→R292(폴리시)→R293(코드0)→R294(토스트)→R295(QA·코드0)→R296(멱등 버그픽스)→R297(a11y 감사·수정). R297은 새 렌즈(WCAG)로 실가치 발견(2C+3H). 단 SS01 표면은 이제 a11y 까지 포함해 거의 완비 — 진짜 다음 액션 = PR #148 머지 + 실사용 채택(코드 밖).
+
+---
+
 ## ★ 세션 2026-06-12 (R285–R289) — anticipatory 확장 + roster bridge + 머지 준비
 
 > /loop 자율 루프 계속. idea-collider로 SS01을 reactive→anticipatory로 확장 후, 채택 감사 발견에 따라 plumbing 연결. 개발 팀(병렬 에이전트) 매 라운드 가동. **PR #147 = 14 commits, merge-ready.**

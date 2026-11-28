@@ -40,6 +40,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -584,7 +585,7 @@ export default function CaseScreen() {
                   value={considerations}
                   onChangeText={setConsiderations}
                   placeholder="고려해야 할 감별을 입력하세요..."
-                  placeholderTextColor="#8B95A1"
+                  placeholderTextColor={fg.tertiary}
                   multiline
                   numberOfLines={4}
                   className="bg-white border border-bg-tertiary rounded-2xl px-4 py-3 text-fg-primary text-sm leading-5 min-h-[96px]"
@@ -599,7 +600,7 @@ export default function CaseScreen() {
                   value={plan}
                   onChangeText={setPlan}
                   placeholder="검사, 모니터링 계획을 입력하세요..."
-                  placeholderTextColor="#8B95A1"
+                  placeholderTextColor={fg.tertiary}
                   multiline
                   numberOfLines={4}
                   className="bg-white border border-bg-tertiary rounded-2xl px-4 py-3 text-fg-primary text-sm leading-5 min-h-[96px]"

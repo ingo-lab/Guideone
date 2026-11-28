@@ -20,6 +20,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { getCalc } from '@/features/calc/registry';
@@ -224,7 +225,7 @@ function GenericCalcScreen({ def }: { def: CalcDef }) {
                           value={val}
                           onChangeText={(t) => setInput(input.key, t.replace(/[^0-9.]/g, ''))}
                           placeholder={input.example ?? '0'}
-                          placeholderTextColor="#8B95A1"
+                          placeholderTextColor={fg.tertiary}
                           keyboardType="decimal-pad"
                           inputMode="decimal"
                           className="flex-1 text-fg-primary text-xl font-extrabold tabular-nums py-1"

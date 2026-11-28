@@ -39,6 +39,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { anonymizeAndExtract, useEmrCapture } from '@/features/emr-vision';
@@ -293,7 +294,7 @@ export default function RoundsScanScreen() {
                   value={aliasInput}
                   onChangeText={handleAliasChange}
                   placeholder={t(lang, 'scan.aliasPlaceholder')}
-                  placeholderTextColor="#9CA3AF"
+                  placeholderTextColor={fg.tertiary}
                   accessibilityLabel={t(lang, 'scan.aliasA11y')}
                   className="bg-bg-primary dark:bg-bg-d-primary border border-token-border dark:border-bg-d-tertiary rounded-xl px-4 py-3 text-base text-fg-primary dark:text-fg-d-primary"
                 />
@@ -308,7 +309,7 @@ export default function RoundsScanScreen() {
                   value={diagnosisInput}
                   onChangeText={setDiagnosisInput}
                   placeholder={t(lang, 'scan.diagnosisPlaceholder')}
-                  placeholderTextColor="#9CA3AF"
+                  placeholderTextColor={fg.tertiary}
                   accessibilityLabel={t(lang, 'scan.diagnosisA11y')}
                   className="bg-bg-primary dark:bg-bg-d-primary border border-token-border dark:border-bg-d-tertiary rounded-xl px-4 py-3 text-base text-fg-primary dark:text-fg-d-primary"
                 />
@@ -325,7 +326,7 @@ export default function RoundsScanScreen() {
                     onChangeText={(v) => setRoomInput(v.replace(/[^0-9]/g, ''))}
                     keyboardType="number-pad"
                     placeholder={t(lang, 'scan.roomPlaceholder')}
-                    placeholderTextColor="#9CA3AF"
+                    placeholderTextColor={fg.tertiary}
                     maxLength={4}
                     accessibilityLabel={t(lang, 'scan.roomA11y')}
                     className="flex-1 text-base text-fg-primary dark:text-fg-d-primary"

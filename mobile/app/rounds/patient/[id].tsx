@@ -39,6 +39,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { getPreset } from '@/data/displayStatusPresets';
@@ -876,7 +877,7 @@ export default function PatientDetailScreen() {
                 value={memoText}
                 onChangeText={handleMemoChange}
                 placeholder="오늘 소견 입력… (이름·주민번호 입력 금지)"
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={fg.tertiary}
                 multiline
                 numberOfLines={3}
                 textAlignVertical="top"
@@ -964,7 +965,7 @@ export default function PatientDetailScreen() {
                   onChangeText={(v) => setEditRoom(v.replace(/[^0-9]/g, ''))}
                   keyboardType="number-pad"
                   placeholder="비워두면 자동 할당"
-                  placeholderTextColor="#9CA3AF"
+                  placeholderTextColor={fg.tertiary}
                   maxLength={4}
                   className="flex-1 text-sm text-fg-primary dark:text-fg-d-primary"
                   accessibilityLabel="환자 호실 번호"
@@ -982,7 +983,7 @@ export default function PatientDetailScreen() {
                   setEditPhiWarning(null);
                 }}
                 placeholder="예: M/61, 흉통"
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={fg.tertiary}
                 className="mt-1.5 bg-token-surface-elevated dark:bg-bg-d-secondary rounded-2xl border border-token-border dark:border-bg-d-tertiary px-4 py-3 text-sm text-fg-primary dark:text-fg-d-primary"
                 accessibilityLabel="환자 익명 라벨"
               />
@@ -997,7 +998,7 @@ export default function PatientDetailScreen() {
                   setEditPhiWarning(null);
                 }}
                 placeholder="예: 폐렴 / 심부전"
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={fg.tertiary}
                 className="mt-1.5 bg-token-surface-elevated dark:bg-bg-d-secondary rounded-2xl border border-token-border dark:border-bg-d-tertiary px-4 py-3 text-sm text-fg-primary dark:text-fg-d-primary"
                 accessibilityLabel="환자 진단"
               />
@@ -1082,7 +1083,7 @@ export default function PatientDetailScreen() {
                 }}
                 keyboardType="decimal-pad"
                 placeholder="예: 68.5 (0.1–300)"
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={fg.tertiary}
                 className="mt-1.5 bg-token-surface-elevated dark:bg-bg-d-secondary rounded-2xl border border-token-border dark:border-bg-d-tertiary px-4 py-3 text-sm text-fg-primary dark:text-fg-d-primary"
                 accessibilityLabel="환자 체중 (킬로그램)"
               />
@@ -1103,7 +1104,7 @@ export default function PatientDetailScreen() {
                 }}
                 keyboardType="decimal-pad"
                 placeholder="예: 45 (0–200)"
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={fg.tertiary}
                 className="mt-1.5 bg-token-surface-elevated dark:bg-bg-d-secondary rounded-2xl border border-token-border dark:border-bg-d-tertiary px-4 py-3 text-sm text-fg-primary dark:text-fg-d-primary"
                 accessibilityLabel="환자 사구체 여과율 (eGFR)"
               />

@@ -36,6 +36,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DEPARTMENT_PRESETS } from '@/data/departmentPresets';
@@ -353,7 +354,7 @@ export default function ProtocolDetailScreen() {
                   titlePhiReason ? 'border-red-300' : 'border-bg-tertiary dark:border-bg-d-tertiary'
                 }`}
                 placeholder="제목"
-                placeholderTextColor="#8B95A1"
+                placeholderTextColor={fg.tertiary}
                 maxLength={100}
                 accessibilityLabel="제목 수정"
               />
@@ -404,7 +405,7 @@ export default function ProtocolDetailScreen() {
                   bodyPhiReason ? 'border-red-300' : 'border-bg-tertiary dark:border-bg-d-tertiary'
                 }`}
                 placeholder="본문을 입력하세요"
-                placeholderTextColor="#8B95A1"
+                placeholderTextColor={fg.tertiary}
                 accessibilityLabel="본문 수정"
               />
 

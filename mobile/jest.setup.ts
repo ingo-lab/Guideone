@@ -73,6 +73,19 @@ jest.mock('expo-speech-recognition', () => ({
   useSpeechRecognitionEvent: jest.fn(),
 }));
 
+// useReduceMotion global mock (R300) — the real hook calls
+// AccessibilityInfo.isReduceMotionEnabled() (async) + subscribes; in tests that
+// resolves to `false` AFTER the synchronous render, triggering benign
+// "not wrapped in act(...)" warnings across every suite that renders a motion-aware
+// component (RosterPasteSheet / ShiftStateGlance / Toast / CardLongPressPreview).
+// Mocking the hook to a synchronous `() => false` is BEHAVIOR-PRESERVING (those
+// suites already observed reduceMotion=false) and removes the warning noise.
+// The real hook is covered directly in src/hooks/__tests__/useReduceMotion.test.ts
+// via jest.requireActual.
+jest.mock('@/hooks/useReduceMotion', () => ({
+  useReduceMotion: () => false,
+}));
+
 // expo-crypto global mock — used by pin.ts on native path.
 // Provides getRandomBytesAsync (CSPRNG) and digestStringAsync (SHA-256).
 jest.mock('expo-crypto', () => {

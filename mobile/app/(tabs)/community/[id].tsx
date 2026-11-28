@@ -11,6 +11,7 @@ import {
 } from 'lucide-react-native';
 import { useMemo, useRef, useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -320,7 +321,7 @@ export default function CommunityNoteDetailScreen() {
               value={draft}
               onChangeText={setDraft}
               placeholder={replyTo ? '답글…' : '댓글…'}
-              placeholderTextColor="#B0B8C1"
+              placeholderTextColor={fg.tertiary}
               multiline
               className="flex-1 text-fg-primary text-sm py-1 max-h-[80px]"
             />

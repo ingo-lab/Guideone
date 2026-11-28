@@ -2984,7 +2984,8 @@
         "학생·연구자 = 근무 개념 N/A → 글랜스 null 렌더 (의도적 제외)",
         "근무 상태별 도구 레일(ShiftToolsRail) — 당직→콜·약물·인계·집중리더 / 근무→회진·인계·체크·약물 / 오프→복습·니모닉·EBM·D-day (R278)",
         "다음 당직 D-count — 본인 ddayEvents '당직' 일정에서 가장 가까운 미래 표시, 오프 날에도 열 이유 (R279)",
-        "오늘 당직 일정이면 roster 자동감지 → 1탭 없이 oncall, source='당직 일정 기준' (R280)"
+        "오늘 당직 일정이면 roster 자동감지 → 1탭 없이 oncall, source='당직 일정 기준' (R280)",
+        "근무표 붙여넣기 — 콜드스타트 코치 1차 CTA: 자유 텍스트 당직표 paste → 본인 당직 날짜만 추출 → ddayEvents 충전(스파인 자동 활성), 칩 de-select 큐레이션, raw 텍스트 미저장 (R291)"
       ],
       "acceptance": [
         "근무 상태 우선순위 결정적 (manual>roster>nightshift>time), resolveShiftState 순수 (now 주입, KST)",
@@ -2997,20 +2998,94 @@
         "글랜스 디자인 토큰 only(hex 0) + a11y(summary 라벨·hitSlop·장식 dot 숨김)",
         "ShiftToolsRail: state→도구4 정적 map, 모든 href 실재 라우트(dead-link 0 교차검증), 학생·연구자 null (R278)",
         "다음 당직 D-count: selectNextDuty 순수(ddayCalc 재사용; 오늘 D-DAY는 state 중복이라 미래만 표시) (R279)",
-        "roster 자동감지: dutyShiftToday 순수, 우선순위 manual>roster>nightshift>time, 당직 일정 없으면 회귀 0 (R280)"
+        "roster 자동감지: dutyShiftToday 순수, 우선순위 manual>roster>nightshift>time, 당직 일정 없으면 회귀 0 (R280)",
+        "근무표 붙여넣기: parseRosterPaste 순수(ISO/M-D/D일, KST 연도보정, 이름 경계매칭 over-collection 0, 과거제외·dedupe·31cap), PHI 0(반환=날짜+'당직'만, raw 텍스트 transient state·미저장 — code-review APPROVE+security CLEAN 검증), 칩 미리보기 후 확정, ddayEvents 2중 PHI 가드 (R291)",
+        "칩 가독성·de-select 마찰 완화(R292): weekdayLabelKo 순수(요일 라벨 '6/15(월)'), 시간순 정렬, 일괄 선택/해제 토글 — 잡음 많은 표에서 칩 20+ de-select 비용 > 직접입력 리스크(페르소나 외과R3·code-review M1) 완화. 파서 휴리스틱 대신 UX(실 날짜 '6.15' drop 위험 회피)"
       ],
       "passing": true,
       "_persona_verified": true,
       "_persona_count": 5,
       "_persona_categories": [
+        "실습생",
+        "인턴",
+        "R2",
+        "R3",
+        "교수님"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-291--근무표-붙여넣기-paste-to-roster",
+      "_round_verified": 291
+    },
+    {
+      "id": "EX01",
+      "category": "learning",
+      "phase": "S0",
+      "priority": "P1",
+      "description": "본과 시험 학습 OS (Exam Prep OS) — educere(Medical Decision)의 9개 사일로 기능을 GuideOne 단일 루프로 재탄생. idea-collider(본과 시험 × JIT/FEFO 재고)로 forge 한 '마감-피크 SRS'. 목표시험(ddayEvents D-day) → 오답노트(본인) → FSRS 카드(srCards) → 시험 정조준 스케줄(examPeakSchedule) → 오늘 한 장 → 회독 진도(examPasses) → 개념 도감(과목→가이드라인 deep-link) → AI 개념 해설(useTutorAsk 토픽) → 준비도 분석(buildExamAnalysis). 핵심 차별점: ① 사일로 → 단일 루프(한 단계 산출=다음 입력) ② 콘텐츠 0(기출/복원/정답 본문 미저장 — 저작권 우위). 파일: mobile/src/features/examPrep/{examPeakSchedule,examTaxonomy,examPrepSummary,examProgress,wrongNoteBridge,conceptAtlas,examAnalysis,examPrepInputs}.ts + mobile/src/stores/examPasses.ts + mobile/src/hooks/{useExamPrepSummary,useExamAnalysis}.ts + mobile/src/ui/molecules/{ExamPrepHubCard,ReviewPassesCard,ExamAnalysisCard}.tsx + mobile/app/{exam-passes,concept-atlas}.tsx. Rounds R302–R312 1차 + R314–R316 연결 강화(R314 오답노트→FSRS 브리지 UI 활성화 /wrong-notes · R315 목표시험 전용 setter /exam-target · R316 과목→정전 교과서 deep-link). PR #148.",
+      "steps": [
+        "시험 정조준 허브 카드 — 목표시험 D-day + 준비도% + 시험 전 위험 카드수 + 오늘의 정조준 한 장 (학습 화면 hero, R306)",
+        "마감-피크 스케줄 — FSRS 무한지평 대신 시험일 피크: review-by ≤ now+1day(JIT) + 가장 먼저 잊힐 카드 우선(FEFO) (examPeakSchedule, R302)",
+        "오답노트 → FSRS 카드 브리지 — 본인 오답노트가 곧 복습 단위(wrongNoteToCardPayload, idempotent, R307)",
+        "회독 진도 — 과목별 pass-count 스테퍼, 전체 회독 = 가장 적게 본 과목(minPasses) 정직 표시 (ReviewPassesCard, /exam-passes, R308–R309)",
+        "개념 도감 — 과목 → 임상 가이드라인 검색 deep-link + AI 개념 해설(기존 튜터, 토픽 prefill) (concept-atlas, R310–R311)",
+        "준비도 분석 — 시간축(준비도·위험) × 과목축(병목 과목) 합성 → '먼저 볼 약점 과목' 칩 → 개념 도감 (ExamAnalysisCard, R312)"
+      ],
+      "acceptance": [
+        "저작권 0 — 기출/복원/정답지 본문은 앱·repo·클라우드 미저장. 택소노미(공개 과목·시험명)·진도·SRS 스케줄·본인 노트(device-local)만. 사용자 PDF는 본인 기기에.",
+        "마감-피크 스케줄 결정적·순수 — examPeakQueue(retrievability R=(1+t/(9·S))^-1, review-by, examReadiness) now·examMs 주입 테스트 가능",
+        "전체 회독 = minPasses(가장 적게 본 과목) — 약점 과목이 전체 회독을 끌어내려 정직하게 드러남 (aggregateExamProgress 순수)",
+        "준비도 분석 = examPrepSummary + examProgress 합성, 병목 과목 = minPasses 에 머문 과목 (buildExamAnalysis 순수)",
+        "SaMD 비접촉 — 스케줄·진도·재배열 신호일 뿐 진단·처방 아님. F250 명사형(준비도·회독·약점 과목), 액션 동사 0",
+        "PHI 0 — 저장값은 과목명(공개)·회독수·스케줄 메타·본인 노트뿐, 환자 데이터 없음",
+        "디자인 토큰 only(hex 0) + a11y(summary 라벨·hitSlop·칩 accessibilityRole) + i18n ko+en (examprep/reviewpass/examanalysis 키)",
+        "DRY — examPrepInputs 공유 헬퍼(selectExamDateYmd·toPeakCards·segmentDailyCapacity)로 hook·store 중복 제거",
+        "examPrep 10 test suites / 65 tests green · tsc strict 0 · 전체 회귀 245 suites / 17,370 tests green"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "실습생",
         "인턴",
         "R1",
         "R2",
-        "R4",
         "교수님"
       ],
-      "_persona_log": "docs/persona-verification.md#round-277--ss01-shift-spine-wedge",
-      "_round_verified": 277
+      "_persona_log": "docs/persona-verification.md#round-312--본과-시험-학습-os-exam-prep-os",
+      "_round_verified": 312
+    },
+    {
+      "id": "GL01",
+      "category": "learning",
+      "phase": "S0",
+      "priority": "P1",
+      "description": "가이드라인 학습 루프 (Guideline Learning Loop) — 사용자 방향 'examPrep 기능을 가이드라인에도(UI 참고)'. 본과 시험 학습 OS(EX01)의 핵심 루프를 임상 가이드라인 도메인에 포팅. 신규 store 0 — srCards(FSRS)·bookmarks(memo·accessCount)·settings 재사용. ① 북마크 메모(본인 작성, ≤500자) → FSRS 복습 카드(guidelineReviewBridge, refId=glreview:<bookmarkId> 멱등) ② /guideline-review 화면(메모 단 가이드라인 → '복습 카드로'/전부 + 등록 카드 목록, /wrong-notes UI 미러) + 북마크 헤더 '복습' pill 진입 ③ 회독 진도(aggregateGuidelineAccess — 열람 횟수 accessCount+신선도 → '자주 봤는데 오래 안 본'=stale 복습 우선, 자동 신호). 파일: mobile/src/features/guidelineReview/{guidelineReviewBridge,guidelineAccessProgress}.ts + mobile/src/hooks/{useGuidelineReview,useGuidelineAccess}.ts + mobile/src/ui/molecules/GuidelineAccessCard.tsx + mobile/app/guideline-review.tsx + mobile/app/bookmarks.tsx(진입). Rounds R323–R325 (PR #148).",
+      "steps": [
+        "북마크 메모 → FSRS 복습 카드 브리지 — 가이드라인 북마크의 본인 메모를 srCards 복습 카드로 승격(멱등) (R323)",
+        "가이드라인 복습 화면 /guideline-review — 메모 단 가이드라인 목록 → '복습 카드로'/'전부' 전환 + 등록된 복습 카드 목록 (R324)",
+        "북마크 화면 헤더 '복습' pill 진입 (R324)",
+        "회독 진도 — 북마크 열람 횟수(자동 bump)+신선도 → '자주 봤는데 오래 안 본'(stale) 복습 우선순위, GuidelineAccessCard (R325)"
+      ],
+      "acceptance": [
+        "저작권 0 — front=가이드라인 제목(서지 메타)·back=사용자 본인 메모/열람 횟수만, 가이드라인 본문 0 byte. 북마크·복습 카드 device-local.",
+        "신규 store 0 — srCards(FSRS)·bookmarks(memo·accessCount·recordAccess)·settings 재사용. 브리지·집계는 순수 함수.",
+        "멱등 — refId=glreview:<bookmarkId>, 같은 북마크 두 번 등록해도 복습 카드 1장(addCard 멱등). 오답노트(wrong:)·일반 카드와 네임스페이스 분리.",
+        "회독 = 자동 신호(열람 시 accessCount bump) — 수동 입력 0. stale = accessCount>=2 && daysSinceAccess>=30(자주 봤는데 오래 안 봄), 순수·now 주입.",
+        "SaMD 비접촉 — 복습·열람 통계일 뿐 진단·처방 아님. F250 명사형. PHI 0(제목·메모·열람 메타만).",
+        "i18n ko/en(glreview.*·glaccess.*), 디자인 토큰 only(hex 0), a11y(summary 라벨·hitSlop·pill role).",
+        "guidelineReview 4 test suites / 16 tests green(브리지·집계·통합·카드) · tsc strict 0 · eslint 0 · 전체 회귀 252 suites / 17,642 tests green"
+      ],
+      "passing": true,
+      "_persona_verified": true,
+      "_persona_count": 5,
+      "_persona_categories": [
+        "실습생",
+        "인턴",
+        "레지던트 R2",
+        "레지던트 R3",
+        "교수님/펠로우"
+      ],
+      "_persona_log": "docs/persona-verification.md#round-325--가이드라인-학습-루프-guideline-learning-loop",
+      "_round_verified": 325
     },
     {
       "id": "RG01",

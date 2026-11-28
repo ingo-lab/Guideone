@@ -12,7 +12,7 @@
  * Area 1 — EDU06.
  */
 
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
   Book,
   BookOpen,
@@ -25,6 +25,7 @@ import {
 } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -212,8 +213,15 @@ export default function TextbookScreen() {
   const specialty = useAuthStore((s) => s.user?.specialty);
   const specialtyMode = specialty ? getSpecialtyMode(specialty) : undefined;
 
+  // 개념 도감(과목→교과서) deep-link: ?textbook=<id> 면 그 교과서로 사전 필터.
+  const params = useLocalSearchParams<{ textbook?: string }>();
+  const initialFilter: FilterMode =
+    typeof params.textbook === 'string' && TEXTBOOK_MAP[params.textbook]
+      ? params.textbook
+      : 'all';
+
   const [query, setQuery] = useState('');
-  const [filterMode, setFilterMode] = useState<FilterMode>('all');
+  const [filterMode, setFilterMode] = useState<FilterMode>(initialFilter);
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
 
   // Build the set of textbook IDs for user's specialty
@@ -324,7 +332,7 @@ export default function TextbookScreen() {
                 value={query}
                 onChangeText={setQuery}
                 placeholder="토픽, 교과서, 분과 검색..."
-                placeholderTextColor="#8B95A1"
+                placeholderTextColor={fg.tertiary}
                 className="flex-1 text-fg-primary text-sm ml-2"
                 returnKeyType="search"
                 accessibilityLabel="교과서 토픽 검색"

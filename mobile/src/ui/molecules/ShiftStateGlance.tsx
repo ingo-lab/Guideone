@@ -16,9 +16,18 @@ import type {
 } from '@/features/shiftState/resolveShiftState';
 import { t } from '@/i18n/strings';
 import { useSettingsStore } from '@/stores/settings';
-import { Eyebrow } from '@/ui/atoms/Eyebrow';
 import { formatDday } from '@/features/dday/ddayCalc';
 import type { NextDuty } from '@/features/shiftState/nextDuty';
+import { fg } from '@/theme/tokens';
+
+/** 글랜스 hero 카드 lift — 유틸 카드보다 강한 그림자(토큰 색). */
+const GLANCE_SHADOW = {
+  shadowColor: fg.primary,
+  shadowOpacity: 0.07,
+  shadowRadius: 10,
+  shadowOffset: { width: 0, height: 3 },
+  elevation: 3,
+} as const;
 
 export interface ShiftStateGlanceProps {
   glance: ShiftGlance;
@@ -32,6 +41,8 @@ interface StateStyle {
   readonly card: string;
   readonly dot: string;
   readonly label: string;
+  /** 좌측 4px accent bar 색 — 상태를 한눈에 구분하는 컬러 엣지(토스 카드 타입 큐). */
+  readonly bar: string;
 }
 
 // oncall=warning(당직·주의 톤), working=accent(활동), off=중립. 디자인 토큰 only.
@@ -40,16 +51,20 @@ const STATE_STYLE: Record<ShiftState, StateStyle> = {
     card: 'bg-warning-50 border-warning-200 dark:bg-bg-d-secondary dark:border-warning-700',
     dot: 'bg-warning-500',
     label: 'text-warning-800 dark:text-warning-300',
+    bar: 'bg-warning-500',
   },
   working: {
     card: 'bg-accent-50 border-accent-200 dark:bg-bg-d-secondary dark:border-accent-700',
     dot: 'bg-accent-500',
     label: 'text-accent-800 dark:text-accent-300',
+    bar: 'bg-accent-500',
   },
   off: {
-    card: 'bg-bg-secondary border-bg-tertiary dark:bg-bg-d-secondary dark:border-bg-d-tertiary',
+    // 흰 카드 — 홈 hero-zone(톤 배경) 위에서 떠오르게(oncall/working 의 tint 와 동급 lift).
+    card: 'bg-bg-primary border-bg-tertiary dark:bg-bg-d-secondary dark:border-bg-d-tertiary',
     dot: 'bg-fg-tertiary',
     label: 'text-fg-primary dark:text-fg-d-primary',
+    bar: 'bg-fg-tertiary dark:bg-fg-d-tertiary',
   },
 };
 
@@ -86,32 +101,37 @@ export function ShiftStateGlance({ glance, onCorrect, nextDuty, testID }: ShiftS
 
   return (
     <View testID={testID}>
-      <Eyebrow>{t(lang, 'shiftglance.eyebrow')}</Eyebrow>
-
+      {/* Hero 카드 — 홈의 focal point(토스 잔액 ≅ 당직표). 좌측 accent bar + lift 그림자. */}
       <View
-        className={`mt-1 flex-row items-center rounded-2xl border px-4 py-3 ${style.card}`}
+        className={`relative overflow-hidden rounded-2xl border px-5 py-5 ${style.card}`}
+        style={GLANCE_SHADOW}
         accessibilityRole="summary"
         accessibilityLabel={a11yBanner}
       >
         <View
-          className={`w-2.5 h-2.5 rounded-full ${style.dot}`}
+          className={`absolute left-0 top-0 bottom-0 w-1 ${style.bar}`}
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
         />
-        <Text className={`ml-2.5 text-lg font-extrabold ${style.label}`}>{stateLabel}</Text>
-        <View className="ml-auto items-end">
-          <Text className="text-2xs font-semibold text-fg-tertiary dark:text-fg-d-tertiary">
+        <View className="flex-row items-center">
+          <View
+            className={`w-2.5 h-2.5 rounded-full ${style.dot}`}
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+          />
+          <Text className={`ml-2.5 text-2xl font-extrabold ${style.label}`}>{stateLabel}</Text>
+          <Text className="ml-auto text-2xs font-semibold text-fg-secondary dark:text-fg-d-secondary">
             {sourceLabel}
           </Text>
-          {nextDutyText ? (
-            <Text className="mt-0.5 text-2xs font-bold text-warning-700 dark:text-warning-400">
-              {nextDutyText}
-            </Text>
-          ) : null}
         </View>
+        {nextDutyText ? (
+          <Text className="mt-1.5 text-sm font-bold text-warning-700 dark:text-warning-400">
+            {nextDutyText}
+          </Text>
+        ) : null}
       </View>
 
-      <View className="flex-row mt-2" style={{ gap: 8 }}>
+      <View className="flex-row mt-2.5" style={{ gap: 8 }}>
         {CHIPS.map((chip) => {
           const active = glance.state === chip && glance.source === 'manual';
           const label = t(lang, `shiftglance.state.${chip}`);
@@ -119,7 +139,7 @@ export function ShiftStateGlance({ glance, onCorrect, nextDuty, testID }: ShiftS
             <Pressable
               key={chip}
               onPress={() => onCorrect(active ? null : chip)}
-              hitSlop={6}
+              hitSlop={8}
               accessibilityRole="button"
               accessibilityState={{ selected: active }}
               accessibilityLabel={t(lang, 'shiftglance.a11y.chip').replace('{label}', label)}

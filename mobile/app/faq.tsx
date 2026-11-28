@@ -20,6 +20,7 @@ import { Stack, useRouter } from 'expo-router';
 import { ChevronDown, ChevronLeft, ChevronUp, Search } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -130,7 +131,7 @@ export default function FaqScreen() {
                 value={query}
                 onChangeText={setQuery}
                 placeholder="질문 / 답변 검색"
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={fg.tertiary}
                 className="flex-1 ml-2 text-sm text-fg-primary dark:text-fg-d-primary"
                 accessibilityLabel="FAQ 검색"
                 returnKeyType="search"

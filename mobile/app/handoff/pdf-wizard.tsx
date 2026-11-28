@@ -38,6 +38,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { refineReferralReason } from '@/features/handoff/aiAssist';
@@ -103,7 +104,7 @@ function FormField({
         value={value}
         onChangeText={onChange}
         placeholder={placeholder}
-        placeholderTextColor="#8B95A1"
+        placeholderTextColor={fg.tertiary}
         multiline={multiline}
         numberOfLines={multiline ? 4 : 1}
         maxLength={maxLength}
@@ -531,7 +532,7 @@ export default function PdfWizardScreen() {
             value={form.referral_reason}
             onChangeText={(v) => setField('referral_reason', v)}
             placeholder="상기 환자는 ○○ 소견으로 전문적인 검사 및 처치를 위하여 귀원에 의뢰하오니 진료하여 주시면 감사하겠습니다."
-            placeholderTextColor="#8B95A1"
+            placeholderTextColor={fg.tertiary}
             multiline
             numberOfLines={5}
             maxLength={1000}

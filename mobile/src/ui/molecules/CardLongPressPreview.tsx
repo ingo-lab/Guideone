@@ -25,6 +25,7 @@ import * as Haptics from 'expo-haptics';
 import { useState } from 'react';
 import { Modal, Pressable, Text, View } from 'react-native';
 
+import { useReduceMotion } from '@/hooks/useReduceMotion';
 import { Eyebrow } from '@/ui/atoms/Eyebrow';
 
 export interface CardLongPressPreviewProps {
@@ -46,6 +47,7 @@ export function CardLongPressPreview({
   onTap,
 }: CardLongPressPreviewProps) {
   const [open, setOpen] = useState(false);
+  const reduceMotion = useReduceMotion();
 
   async function handleLongPress() {
     try {
@@ -75,7 +77,7 @@ export function CardLongPressPreview({
       <Modal
         visible={open}
         transparent
-        animationType="slide"
+        animationType={reduceMotion ? 'fade' : 'slide'}
         onRequestClose={() => setOpen(false)}
         accessible
         accessibilityViewIsModal

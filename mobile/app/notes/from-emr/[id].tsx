@@ -38,6 +38,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useCaseNotesStore } from '@/stores/caseNotes';
@@ -174,7 +175,7 @@ export default function FromEmrNoteScreen() {
               value={title}
               onChangeText={setTitle}
               placeholder="메모 제목 입력"
-              placeholderTextColor="#B0B8C1"
+              placeholderTextColor={fg.tertiary}
               className="bg-white border border-bg-tertiary rounded-xl px-4 py-3 text-fg-primary text-base font-bold"
             />
           </View>

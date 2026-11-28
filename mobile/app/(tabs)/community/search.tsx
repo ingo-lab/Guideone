@@ -23,6 +23,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { CATEGORY_META } from '@/data/communityCategories';
@@ -180,7 +181,7 @@ export default function CommunitySearchScreen() {
               value={query}
               onChangeText={setQuery}
               placeholder="키워드 / #해시태그 / 병원 검색"
-              placeholderTextColor="#B0B8C1"
+              placeholderTextColor={fg.tertiary}
               autoFocus
               returnKeyType="search"
               className="flex-1 text-fg-primary text-sm ml-2"

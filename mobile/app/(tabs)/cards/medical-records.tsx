@@ -21,6 +21,7 @@ import {
 } from 'lucide-react-native';
 import React, { useCallback, useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
@@ -448,7 +449,7 @@ export default function MedicalRecordsScreen() {
                   value={query}
                   onChangeText={setQuery}
                   placeholder="약어 또는 의미 검색..."
-                  placeholderTextColor="#8B95A1"
+                  placeholderTextColor={fg.tertiary}
                   className="flex-1 text-fg-primary dark:text-fg-d-primary text-sm py-0"
                   accessibilityLabel="약어 검색"
                   returnKeyType="search"

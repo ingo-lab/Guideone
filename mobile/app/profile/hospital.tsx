@@ -25,6 +25,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -231,7 +232,7 @@ export default function HospitalPickerScreen() {
           <TextInput
             className="flex-1 ml-2 text-sm text-fg-primary"
             placeholder="병원 이름으로 검색"
-            placeholderTextColor="#8B95A1"
+            placeholderTextColor={fg.tertiary}
             value={searchQuery}
             onChangeText={setSearchQuery}
             returnKeyType="search"

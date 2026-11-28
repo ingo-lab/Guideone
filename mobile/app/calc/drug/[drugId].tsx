@@ -33,6 +33,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -81,7 +82,7 @@ function InputRow({ label, unit, placeholder, value, onChangeText, isLast }: Inp
           value={value}
           onChangeText={(t) => onChangeText(t.replace(/[^0-9.]/g, ''))}
           placeholder={placeholder}
-          placeholderTextColor="#8B95A1"
+          placeholderTextColor={fg.tertiary}
           keyboardType="decimal-pad"
           inputMode="decimal"
           className="flex-1 text-fg-primary text-xl font-extrabold py-1"

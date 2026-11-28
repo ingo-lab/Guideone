@@ -32,6 +32,7 @@ import {
 } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -285,7 +286,7 @@ function ListView({ onSelect }: ListViewProps) {
                 value={draftTitle}
                 onChangeText={setDraftTitle}
                 placeholder={t(lang, 'builder.titlePlaceholder')}
-                placeholderTextColor="#8B95A1"
+                placeholderTextColor={fg.tertiary}
                 maxLength={200}
                 returnKeyType="done"
                 onSubmitEditing={onCreate}
@@ -519,7 +520,7 @@ function EditorView({ checklistId, onBack }: EditorViewProps) {
               onBlur={onRename}
               onSubmitEditing={onRename}
               placeholder={t(lang, 'builder.titleFieldPlaceholder')}
-              placeholderTextColor="#8B95A1"
+              placeholderTextColor={fg.tertiary}
               maxLength={200}
               returnKeyType="done"
               accessibilityLabel={t(lang, 'builder.titleFieldA11y')}
@@ -658,7 +659,7 @@ function EditorView({ checklistId, onBack }: EditorViewProps) {
                 value={stepDraft}
                 onChangeText={setStepDraft}
                 placeholder={t(lang, 'builder.stepPlaceholder')}
-                placeholderTextColor="#8B95A1"
+                placeholderTextColor={fg.tertiary}
                 maxLength={200}
                 returnKeyType="done"
                 onSubmitEditing={onAddStep}

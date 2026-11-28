@@ -25,6 +25,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { type SrCardType, type SrCardStateType } from '@/data/db/schema';
 import { newCard, schedule, type Rating, type SrCardState } from '@/features/sr/fsrs';
+import { segmentDailyCapacity } from '@/features/examPrep/examPrepInputs';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -202,9 +203,6 @@ function toFsrsState(card: SrCard): SrCardState {
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
-
-/** Segment strings that map to high-limit (50/day). */
-const HIGH_LIMIT_SEGMENTS = new Set(['student', 'intern']);
 
 // ---------------------------------------------------------------------------
 // EN01 — Streak helpers
@@ -536,7 +534,7 @@ export const useSrCardsStore = create<SrCardsState>()(
           // eslint-disable-next-line @typescript-eslint/no-require-imports
           const { useAuthStore } = require('@/stores/auth') as typeof import('@/stores/auth');
           const segment = useAuthStore.getState().user?.segment ?? 'student';
-          return HIGH_LIMIT_SEGMENTS.has(segment) ? 50 : 20;
+          return segmentDailyCapacity(segment);
         } catch {
           return 50;
         }

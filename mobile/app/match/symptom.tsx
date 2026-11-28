@@ -26,6 +26,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { fetchGuidelineBody, type GuidelineBodyDoc } from '@/lib/guidelineBody';
@@ -280,7 +281,7 @@ export default function SymptomSearchScreen() {
                   if (submitted) setSubmitted(false);
                 }}
                 placeholder={`증상·수치를 자유롭게 입력하세요.\n\n예) 55세 남자, 흉통 30분, ECG ST 상승, Troponin 상승\n예) BP 150/95 + 두통 + 시야장애\n예) 발열 39도 + WBC 14k + qSOFA 2점`}
-                placeholderTextColor="#B0B8C1"
+                placeholderTextColor={fg.tertiary}
                 multiline
                 textAlignVertical="top"
                 accessibilityLabel="증상 및 수치 입력"

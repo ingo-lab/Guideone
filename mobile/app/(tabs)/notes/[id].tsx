@@ -20,6 +20,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { isPhiSafeAlias } from '@/features/rounds/aliasGuard';
@@ -365,7 +366,7 @@ export default function NoteDetailScreen() {
               value={title}
               onChangeText={onChange(setTitle)}
               placeholder="예: 70대 AF + STEMI · D2B 결정 흐름"
-              placeholderTextColor="#B0B8C1"
+              placeholderTextColor={fg.tertiary}
               className="text-fg-primary text-2xl font-extrabold py-2"
             />
           </View>
@@ -379,7 +380,7 @@ export default function NoteDetailScreen() {
               value={caseAlias}
               onChangeText={onChange(setCaseAlias)}
               placeholder="익명 라벨 (예: 68F-cad, 침대7-ㅎ)"
-              placeholderTextColor="#B0B8C1"
+              placeholderTextColor={fg.tertiary}
               className="bg-white border border-bg-tertiary rounded-xl px-3 py-2.5 text-fg-primary text-sm"
             />
           </View>
@@ -467,7 +468,7 @@ Plan: ...
 - [ ]
 
 (이름/주민번호 등 PHI 입력 금지)`}
-              placeholderTextColor="#B0B8C1"
+              placeholderTextColor={fg.tertiary}
               multiline
               textAlignVertical="top"
               className="bg-white border border-bg-tertiary rounded-2xl px-4 py-3 text-fg-primary text-sm leading-6 min-h-[260px]"
@@ -644,7 +645,7 @@ Plan: ...
                         if (v.trim()) setFollowupDueAt('');
                       }}
                       placeholder="직접 입력 (YYYY-MM-DD)"
-                      placeholderTextColor="#B0B8C1"
+                      placeholderTextColor={fg.tertiary}
                       keyboardType="numbers-and-punctuation"
                       className="bg-bg-secondary border border-bg-tertiary rounded-xl px-3 py-2.5 text-fg-primary text-sm mb-3"
                     />

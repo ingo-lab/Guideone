@@ -23,6 +23,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
@@ -481,7 +482,7 @@ export default function AntibioticsScreen() {
               value={query}
               onChangeText={setQuery}
               placeholder="감염 부위 또는 약물명 검색..."
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor={fg.tertiary}
               style={{
                 flex: 1,
                 fontSize: 14,

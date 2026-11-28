@@ -1,7 +1,6 @@
 import { useRouter } from 'expo-router';
 import {
   ArrowRight,
-  BookOpen,
   Check,
   ChevronLeft,
   Eye,
@@ -23,6 +22,8 @@ import { DisclaimerFooter } from '@/ui/molecules/DisclaimerFooter';
 import { ExpandableSection } from '@/ui/molecules/ExpandableSection';
 import { QuickActionTile } from '@/ui/molecules/QuickActionTile';
 import { StreakWidget } from '@/ui/molecules/StreakWidget';
+import { ExamPrepHubCard } from '@/ui/molecules/ExamPrepHubCard';
+import { ReviewBreakdownGlance } from '@/ui/molecules/ReviewBreakdownGlance';
 import { DailyCurationCard } from '@/ui/molecules/DailyCurationCard';
 import { useSrCardsStore } from '@/stores/srCards';
 import { useDailyCurationStore } from '@/stores/dailyCuration';
@@ -326,6 +327,58 @@ export default function LearnScreen() {
           {/* EN01 — Streak widget (above FSRS entry) */}
           <View className="-mx-5">
             <StreakWidget />
+          </View>
+
+          {/* 통합 복습 글랜스 — 오늘 due 카드를 출처별로(시험·오답·가이드라인·점수) */}
+          <View className="mt-5">
+            <ReviewBreakdownGlance
+              onStart={() => router.push('/learn/sr' as never)}
+              testID="learn-review-breakdown"
+            />
+          </View>
+
+          {/* 시험 정조준 허브 — 목표시험 D-day + 준비도 + 오늘의 정조준 한 장 */}
+          <View className="mt-5">
+            <ExamPrepHubCard
+              onSetExam={() => router.push('/exam-target' as never)}
+              onReview={() => router.push('/review-queue')}
+              testID="learn-examprep-hub"
+            />
+            <View className="mt-2 flex-row justify-end" style={{ gap: 14 }}>
+              <Pressable
+                onPress={() => router.push('/concept-atlas' as never)}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel="개념 도감"
+                className="px-2 py-1"
+              >
+                <Text className="text-2xs font-bold text-accent-700 dark:text-accent-300">
+                  개념 도감 ›
+                </Text>
+              </Pressable>
+              <Pressable
+                onPress={() => router.push('/exam-passes' as never)}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel="회독 진도"
+                className="px-2 py-1"
+              >
+                <Text className="text-2xs font-bold text-accent-700 dark:text-accent-300">
+                  회독 진도 ›
+                </Text>
+              </Pressable>
+              <Pressable
+                onPress={() => router.push('/wrong-notes' as never)}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel="오답노트"
+                className="px-2 py-1"
+              >
+                <Text className="text-2xs font-bold text-accent-700 dark:text-accent-300">
+                  오답노트 ›
+                </Text>
+              </Pressable>
+            </View>
           </View>
 
           {/* Learning modes 2×2 grid */}

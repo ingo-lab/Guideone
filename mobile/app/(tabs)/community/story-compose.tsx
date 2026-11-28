@@ -33,6 +33,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { looksLikePhi } from '@/stores/caseNotes';
@@ -202,7 +203,7 @@ export default function StoryComposeScreen() {
               value={body}
               onChangeText={setBody}
               placeholder={'지금 의국 분위기는? 280자 이내로 짧게. #해시태그 가능.'}
-              placeholderTextColor="#B0B8C1"
+              placeholderTextColor={fg.tertiary}
               multiline
               textAlignVertical="top"
               maxLength={280}

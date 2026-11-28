@@ -32,6 +32,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -263,7 +264,7 @@ export default function ComposeScreen() {
                 value={title}
                 onChangeText={setTitle}
                 placeholder="제목을 입력하세요"
-                placeholderTextColor="#B0B8C1"
+                placeholderTextColor={fg.tertiary}
                 className="bg-white border border-bg-tertiary rounded-xl px-4 py-3 text-fg-primary text-sm"
                 accessibilityLabel="글 제목"
               />
@@ -402,7 +403,7 @@ export default function ComposeScreen() {
               value={body}
               onChangeText={setBody}
               placeholder={`내용을 입력하세요. #해시태그로 주제를 표시할 수 있어요.\n\n(환자 식별 정보 입력 X — 이름·주민번호·병록번호는 게시 차단됩니다)`}
-              placeholderTextColor="#B0B8C1"
+              placeholderTextColor={fg.tertiary}
               multiline
               textAlignVertical="top"
               className="bg-white border border-bg-tertiary rounded-2xl px-4 py-3 text-fg-primary text-sm leading-6 min-h-[200px]"

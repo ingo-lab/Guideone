@@ -36,6 +36,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fg } from '@/theme/tokens';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { BookmarkTargetType, BookmarkV2Entry } from '@/stores/bookmarks';
@@ -327,6 +328,16 @@ export default function BookmarksScreen() {
             </View>
           ) : null}
 
+          {/* 가이드라인 복습 진입 — 북마크 메모 → FSRS 복습 카드 */}
+          <Pressable
+            onPress={() => router.push('/guideline-review' as never)}
+            accessibilityRole="button"
+            accessibilityLabel="가이드라인 복습"
+            className="bg-brand-50 px-2.5 py-1 rounded-full active:opacity-60"
+          >
+            <Text className="text-brand-700 text-2xs font-bold">복습</Text>
+          </Pressable>
+
           {/* View mode toggle: list ↔ grid */}
           <Pressable
             onPress={() => setViewMode(viewMode === 'list' ? 'grid' : 'list')}
@@ -385,7 +396,7 @@ export default function BookmarksScreen() {
             value={query}
             onChangeText={setQuery}
             placeholder="즐겨찾기 검색…"
-            placeholderTextColor="#8B95A1"
+            placeholderTextColor={fg.tertiary}
             returnKeyType="search"
             clearButtonMode="never"
             accessibilityLabel="즐겨찾기 검색"
