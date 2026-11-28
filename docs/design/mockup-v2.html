@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="ko" data-theme="bright" data-role="resident">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GuideOne — Design V2.3 목업 (역할별 · 일정 · 논문 요약)</title>
+<style>
+  :root, [data-theme="bright"]{
+    --page:#FFFFFF; --raised:#FFFFFF; --sunken:#F4F6F9; --line:#DFE3EA; --line-soft:#EDF0F4;
+    --ink1:#14171D; --ink2:#4E5666; --ink3:#858D9B;
+    --accent:#2B3A67; --accent-600:#222E52; --accent-on:#FFFFFF; --accent-50:#EEF2FA; --accent-300:#8496C6;
+    --brand:#0F7575;
+    --c-duty:#3B4E8C; --c-duty-bg:#EDF1FA; --c-ref:#0F7575; --c-ref-bg:#E5F2F2;
+    --c-calc:#5B4B9E; --c-calc-bg:#F0EDFA; --c-ward:#4F5866; --c-ward-bg:#EEF0F4;
+    --c-learn:#1D6FA8; --c-learn-bg:#E7F1FA;
+  }
+  [data-theme="light"]{
+    --page:#F7F8FA; --raised:#FFFFFF; --sunken:#EDEFF3; --line:#E3E6EC; --line-soft:#F0F2F5;
+    --ink1:#17191F; --ink2:#545C6B; --ink3:#8A919E;
+    --accent:#2B3A67; --accent-600:#222E52; --accent-on:#FFFFFF; --accent-50:#EFF2F9; --accent-300:#8496C6;
+    --brand:#0F7575;
+    --c-duty:#3B4E8C; --c-duty-bg:#EEF1F9; --c-ref:#0F7575; --c-ref-bg:#E7F2F2;
+    --c-calc:#5B4B9E; --c-calc-bg:#F0EDF9; --c-ward:#5A6472; --c-ward-bg:#EFF1F4;
+    --c-learn:#1D6FA8; --c-learn-bg:#E9F2F9;
+  }
+  [data-theme="dark"]{
+    --page:#101319; --raised:#1A1E27; --sunken:#0B0E13; --line:#282E3A; --line-soft:#20252F;
+    --ink1:#EEF0F4; --ink2:#AFB6C2; --ink3:#79808C;
+    /* 야간에선 hover 가 더 밝아져야 한다 — 밝은 지면의 600(더 어둡게)과 방향이 반대 */
+    --accent:#8496C6; --accent-600:#9AAAD6; --accent-on:#101319; --accent-50:#1C2434; --accent-300:#A9B6DC;
+    --brand:#4FB3B3;
+    --c-duty:#8496C6; --c-duty-bg:#1B2233; --c-ref:#4FB3B3; --c-ref-bg:#12262A;
+    --c-calc:#A392E0; --c-calc-bg:#221D33; --c-ward:#9AA3B2; --c-ward-bg:#1C2029;
+    --c-learn:#5FA8DA; --c-learn-bg:#132430;
+  }
+  :root{
+    --classI:#16A34A; --classIII:#DC2626; --levelA:#2563EB; --covered:#22C55E; --selective:#F59E0B;
+    --hair:4px; --tight:8px; --gap:12px; --unit:16px; --section:28px;
+    --r-chip:12px; --r-card:20px; --r-pill:999px;
+    /* 그림자 2단 — 접지(ambient) + 방향(key). 한 겹은 납작해 보인다 */
+    --lift:0 1px 2px rgba(20,23,29,.04), 0 6px 16px -4px rgba(20,23,29,.08);
+    --lift-hi:0 2px 6px rgba(20,23,29,.05), 0 20px 44px -12px rgba(20,23,29,.16);
+    --ease:cubic-bezier(.22,1,.36,1);
+    --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,monospace;
+  }
+  [data-theme="dark"]{
+    --lift:0 1px 2px rgba(0,0,0,.5), 0 6px 16px -4px rgba(0,0,0,.45);
+    --lift-hi:0 2px 6px rgba(0,0,0,.55), 0 20px 44px -12px rgba(0,0,0,.6);
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--ink1);font-family:var(--sans);
+       -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+       /* 숫자 자릿수가 흔들리지 않게 + 한글에 불필요한 합자 해제 */
+       font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1,'liga' 0;
+       text-rendering:optimizeLegibility}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  .wrap{max-width:1280px;margin:0 auto;padding:36px 20px 80px}
+  .doc-eyebrow{font-size:11px;letter-spacing:.08em;color:var(--ink3);margin:0 0 6px}
+  .doc-title{font-size:34px;font-weight:700;letter-spacing:-.025em;margin:0 0 10px;line-height:1.15}
+  .doc-sub{font-size:15px;color:var(--ink2);margin:0 0 20px;max-width:56em;line-height:1.65}
+  .rule{height:1px;background:var(--line);border:0;margin:var(--section) 0}
+  h2.sec{font-size:19px;font-weight:700;letter-spacing:-.015em;margin:0 0 4px}
+  p.sec-sub{font-size:14px;color:var(--ink2);margin:0 0 var(--unit);line-height:1.6}
+  .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
+
+  .bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--sunken);
+       border-radius:var(--r-card);padding:12px 14px;margin-bottom:12px}
+  .bar .lbl{font-size:12px;color:var(--ink2);font-weight:600;min-width:34px}
+  .sw{display:inline-flex;background:var(--raised);border:1px solid var(--line);border-radius:var(--r-pill);padding:3px;gap:2px;flex-wrap:wrap}
+  .sw button{font-family:inherit;font-size:13px;font-weight:500;padding:8px 14px;border-radius:var(--r-pill);
+             border:0;background:transparent;color:var(--ink2);cursor:pointer}
+  .sw button[aria-pressed="true"]{background:var(--accent);color:var(--accent-on);font-weight:600}
+  .bar .hint{font-size:12px;color:var(--ink3)}
+
+  .phone{background:var(--raised);border:1px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:var(--lift-hi)}
+  .phone-label{font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--ink3);margin:0 0 10px}
+  .screen{padding:12px 14px 0;background:var(--page);min-height:600px;display:flex;flex-direction:column;gap:var(--section)}
+  .statusbar{display:flex;justify-content:space-between;font-size:11px;color:var(--ink3);
+             font-family:var(--mono);letter-spacing:-.01em;padding:12px 18px 2px;background:var(--page)}
+
+  /* 섹션 라벨 — 글자수가 적어 자간을 벌려야 라벨로 읽힌다 */
+  .eyebrow{font-size:11px;font-weight:500;letter-spacing:.07em;color:var(--ink3);margin:0 0 10px;
+           display:flex;justify-content:space-between;align-items:baseline}
+  .eyebrow .count{font-family:var(--mono);font-size:11px;letter-spacing:0}
+  .eyebrow .act{color:var(--accent);font-weight:600;letter-spacing:0}
+  .card{background:var(--raised);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--unit)}
+  .card+.card{margin-top:var(--tight)}
+  .card-tap{transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease);will-change:transform}
+  .card-tap:hover{transform:translateY(-2px);box-shadow:var(--lift);
+                  border-color:color-mix(in srgb,var(--accent) 22%,var(--line))}
+  .card-tap:active{transform:translateY(0);transition-duration:.08s}
+  /* 큰 글자일수록 자간을 더 조인다(광학 보정) — 작은 글자에 같은 값을 주면 뭉친다 */
+  .h-hero{font-size:25px;font-weight:700;letter-spacing:-.028em;margin:0;line-height:1.18}
+  .h-card{font-size:16px;font-weight:600;letter-spacing:-.011em;margin:0 0 2px}
+  .meta{font-size:12px;color:var(--ink3);margin:0;line-height:1.5;letter-spacing:-.002em}
+  .body-read{font-size:17px;line-height:1.72;margin:0;letter-spacing:-.006em;word-break:keep-all}
+  .body-sm{font-size:14px;line-height:1.58;color:var(--ink2);margin:0;letter-spacing:-.004em;word-break:keep-all}
+
+  .search{background:var(--raised);border:1px solid var(--line);border-radius:var(--r-chip);
+          padding:14px 15px;box-shadow:var(--lift);font-size:14px;color:var(--ink3)}
+  /* 화면당 1개만 허용되는 그라데이션. 정지점을 촘촘히 둬 밴딩을 줄이고,
+     안쪽 하이라이트 1px 로 표면에 두께를 준다 */
+  .glance{position:relative;border-radius:var(--r-card);padding:16px var(--unit);color:#fff;isolation:isolate;
+          background:linear-gradient(138deg,#243156 0%,#2E3E6E 34%,#3B5183 62%,#186E75 100%);
+          box-shadow:inset 0 1px 0 rgba(255,255,255,.14), var(--lift)}
+  /* 미세 노이즈 — 넓은 색면의 밴딩을 눈에 안 띄게 흐트러뜨린다 */
+  .glance::after{content:'';position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:.5;
+    background-image:radial-gradient(rgba(255,255,255,.05) .5px,transparent .5px);background-size:3px 3px}
+  .glance .eyebrow{color:rgba(255,255,255,.7);margin-bottom:6px}
+  .glance-sub{font-size:12px;color:rgba(255,255,255,.78);margin:5px 0 0;letter-spacing:-.002em}
+  .glance-row{display:flex;gap:var(--tight);margin-top:var(--gap);flex-wrap:wrap}
+  .glance-chip{font-size:12px;padding:7px 12px;border-radius:var(--r-pill);color:#fff;
+               background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.12);
+               transition:background .18s var(--ease)}
+  .glance-chip:hover{background:rgba(255,255,255,.24)}
+
+  .seg{display:inline-flex;background:var(--sunken);border-radius:var(--r-pill);padding:3px;gap:2px}
+  .seg span{font-size:13px;padding:7px 14px;border-radius:var(--r-pill);color:var(--ink2)}
+  .seg span.on{background:var(--raised);color:var(--ink1);font-weight:600;box-shadow:var(--lift)}
+
+  /* 분류 타일 — 아이콘 없이 색 레인과 텍스트만 */
+  .cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+  .cat{border:1px solid var(--line);border-radius:var(--r-chip);padding:14px;background:var(--raised);
+       display:flex;flex-direction:column;gap:var(--tight);
+       transition:border-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+  .cat:hover{transform:translateY(-2px);box-shadow:var(--lift)}
+  .cat-lane{height:3px;width:24px;border-radius:3px;transition:width .22s var(--ease)}
+  .cat:hover .cat-lane{width:34px}
+  .cat-name{font-size:14px;font-weight:600;letter-spacing:-.012em}
+  .cat-meta{font-size:11px;color:var(--ink3);font-family:var(--mono);letter-spacing:-.01em}
+  .d .cat-lane{background:var(--c-duty)} .d:hover{border-color:var(--c-duty)}
+  .r .cat-lane{background:var(--c-ref)}  .r:hover{border-color:var(--c-ref)}
+  .c .cat-lane{background:var(--c-calc)} .c:hover{border-color:var(--c-calc)}
+  .w .cat-lane{background:var(--c-ward)} .w:hover{border-color:var(--c-ward)}
+  .l .cat-lane{background:var(--c-learn)} .l:hover{border-color:var(--c-learn)}
+
+  .striped{position:relative;padding-left:calc(var(--unit) + 6px)}
+  .striped::before{content:'';position:absolute;left:0;top:13px;bottom:13px;width:3px;border-radius:3px}
+  .s-duty::before{background:var(--c-duty)} .s-ref::before{background:var(--c-ref)}
+  .s-calc::before{background:var(--c-calc)} .s-ward::before{background:var(--c-ward)}
+  .s-learn::before{background:var(--c-learn)}
+
+  .badge{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:5px 9px;border-radius:var(--r-pill);line-height:1}
+  .b-classI{background:color-mix(in srgb,var(--classI) 13%,transparent);color:var(--classI)}
+  .b-levelA{background:color-mix(in srgb,var(--levelA) 13%,transparent);color:var(--levelA)}
+  .b-covered{background:color-mix(in srgb,var(--covered) 15%,transparent);color:#15803D}
+  .b-select{background:color-mix(in srgb,var(--selective) 18%,transparent);color:#B45309}
+  .b-ref{background:var(--c-ref-bg);color:var(--c-ref)}
+  .b-learn{background:var(--c-learn-bg);color:var(--c-learn)}
+  .b-neutral{border:1px solid var(--line);color:var(--ink3)}
+
+  .chip{display:inline-flex;align-items:center;font-size:13px;padding:9px 13px;border-radius:var(--r-chip);
+        border:1px solid var(--line);background:var(--raised);color:var(--ink1);letter-spacing:-.004em;
+        transition:border-color .18s var(--ease),transform .18s var(--ease),background .18s var(--ease)}
+  .chip:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line));
+              background:color-mix(in srgb,var(--accent) 4%,var(--raised));transform:translateY(-1px)}
+  .chip:active{transform:translateY(0);transition-duration:.08s}
+  .chip-solid{background:var(--accent);border-color:var(--accent);color:var(--accent-on);
+              box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+  .chip-solid:hover{background:var(--accent-600);border-color:var(--accent-600)}
+  .chips{display:flex;flex-wrap:wrap;gap:var(--tight)}
+  .btn{display:flex;align-items:center;justify-content:center;height:52px;border-radius:var(--r-chip);
+       background:var(--accent);color:var(--accent-on);font-size:15px;font-weight:600;border:0;width:100%;
+       letter-spacing:-.008em;box-shadow:inset 0 1px 0 rgba(255,255,255,.12), var(--lift);
+       transition:transform .18s var(--ease),background .18s var(--ease);cursor:pointer}
+  .btn:hover{background:var(--accent-600)}
+  .btn:active{transform:scale(.985);transition-duration:.08s}
+  /* 키보드 포커스만 링을 그린다 — 마우스 클릭에는 안 나타남 */
+  .chip:focus-visible,.btn:focus-visible,.sw button:focus-visible{
+    outline:2px solid var(--accent);outline-offset:2px}
+
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-soft)}
+  .row:last-child{border-bottom:0;padding-bottom:0}
+  .row:first-of-type{padding-top:0}
+  .num{font-family:var(--mono);font-size:13px;color:var(--ink2)}
+  .disc{font-size:12px;color:var(--ink3);border-top:1px solid var(--line-soft);padding-top:11px;margin:0;line-height:1.55}
+
+  /* 출처 블록 — 요약과 초록을 시각적으로 분리 */
+  .block{border:1px solid var(--line);border-radius:var(--r-chip);padding:13px;background:var(--raised)}
+  .block+.block{margin-top:9px}
+  .block-h{font-size:11px;font-weight:700;letter-spacing:.04em;margin:0 0 8px;display:flex;justify-content:space-between}
+  .block-ours .block-h{color:var(--c-ref)}
+  .block-src{background:var(--sunken)}
+  .block-src .block-h{color:var(--ink3)}
+
+  /* 편집 모드 */
+  .edit .card{border-style:dashed;border-color:var(--accent-300)}
+  .edit .handle{font-size:11px;color:var(--accent);font-weight:600}
+  .editbar{display:flex;justify-content:space-between;align-items:center;background:var(--accent-50);
+           border:1px solid var(--accent-300);border-radius:var(--r-chip);padding:11px 13px}
+  .editbar p{margin:0;font-size:12px;color:var(--ink2)}
+  .editbar .mini{font-size:12px;font-weight:600;color:var(--accent)}
+
+  .steps{display:flex;gap:5px;margin-bottom:14px}
+  .steps i{height:3px;flex:1;border-radius:3px;background:var(--line)}
+  .steps i.on{background:var(--accent)}
+
+  .nav{display:flex;justify-content:space-around;padding:12px 4px 16px;background:var(--raised);border-top:1px solid var(--line);margin:0 -14px}
+  .nav div{font-size:11px;color:var(--ink3);padding:4px 2px}
+  .nav div.on{color:var(--accent);font-weight:700;border-top:2px solid var(--accent);margin-top:-14px;padding-top:12px}
+
+  .pal{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}
+  .pal-i{border:1px solid var(--line);border-radius:var(--r-chip);overflow:hidden;background:var(--raised)}
+  .pal-c{height:46px} .pal-m{padding:8px 10px}
+  .pal-n{font-size:12px;font-weight:600;margin:0}
+  .pal-x{font-family:var(--mono);font-size:10px;color:var(--ink3);margin:2px 0 0}
+  .note{background:var(--sunken);border-radius:var(--r-card);padding:var(--unit);font-size:14px;line-height:1.65;color:var(--ink2)}
+  .note strong{color:var(--ink1)}
+  .note+.note{margin-top:10px}
+  .flow{background:var(--sunken);border-radius:var(--r-card);padding:var(--unit);overflow-x:auto}
+  .flow pre{margin:0;font-family:var(--mono);font-size:12px;line-height:1.75;color:var(--ink2)}
+  .ia{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(178px,1fr))}
+  .ia-col{border:1px solid var(--line);border-radius:var(--r-chip);background:var(--raised);padding:12px}
+  .ia-h{font-size:13px;font-weight:700;margin:0 0 7px;display:flex;align-items:center;gap:7px}
+  .ia-dot{width:16px;height:4px;border-radius:4px}
+  .ia-col ul{margin:0;padding-left:15px}
+  .ia-col li{font-size:12px;color:var(--ink2);line-height:1.8}
+  /* 역할별 표시 — 숨기기만 한다(보이기 규칙 없음). 그래야 span/div 의 기본 display 가 보존된다 */
+  [data-role="student"]    :is(.only-researcher,.only-intern,.only-resident,.only-prof),
+  [data-role="researcher"] :is(.only-student,.only-intern,.only-resident,.only-prof),
+  [data-role="intern"]     :is(.only-student,.only-researcher,.only-resident,.only-prof),
+  [data-role="resident"]   :is(.only-student,.only-researcher,.only-intern,.only-prof),
+  [data-role="professor"]  :is(.only-student,.only-researcher,.only-intern,.only-resident){display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="doc-eyebrow">GuideOne · Design V2.3 · IA V3.1</p>
+  <h1 class="doc-title">근거를 찾고, 구조로 이해하고, 일정을 안다</h1>
+  <p class="doc-sub">
+    UpToDate(책임 있는 요약) + AMBOSS(구조화 라이브러리) + 국내 지침 + 학회·평점 일정을 한 앱에서 합칩니다.
+    아이콘 문양은 쓰지 않고 <strong>색 레인과 글자</strong>로만 분류를 표현합니다. 역할별 프리셋과 편집 기능을 함께 보세요.
+    모든 데이터는 합성 예시입니다.
+  </p>
+
+  <div class="bar">
+    <span class="lbl">테마</span>
+    <div class="sw" id="theme" role="group" aria-label="테마 선택">
+      <button data-t="bright" aria-pressed="true">밝게</button>
+      <button data-t="light" aria-pressed="false">기본</button>
+      <button data-t="dark" aria-pressed="false">야간</button>
+    </div>
+    <span class="hint">토큰 세트만 교체 — 컴포넌트에 테마 분기 없음</span>
+  </div>
+  <div class="bar">
+    <span class="lbl">버전</span>
+    <div class="sw" id="role" role="group" aria-label="역할 선택">
+      <button data-r="student" aria-pressed="false">학생</button>
+      <button data-r="researcher" aria-pressed="false">연구원</button>
+      <button data-r="intern" aria-pressed="false">인턴</button>
+      <button data-r="resident" aria-pressed="true">전공의</button>
+      <button data-r="professor" aria-pressed="false">교수</button>
+    </div>
+    <span class="hint">아래 ① 홈이 바뀝니다. 탭 5개와 상단 두 줄은 <strong>모든 버전 공통 고정</strong></span>
+  </div>
+
+  <hr class="rule">
+
+  <h2 class="sec">1. 탭 5개 + 일정의 위치</h2>
+  <p class="sec-sub">일정은 조회 빈도가 낮아 탭을 주지 않습니다. 대신 마감이 임박하면 홈이 먼저 알립니다 — 낮은 빈도 × 높은 중요도는 탭이 아니라 알림으로 풉니다.</p>
+  <div class="ia">
+    <div class="ia-col"><p class="ia-h"><span class="ia-dot" style="background:var(--accent)"></span>홈</p>
+      <ul><li>검색</li><li>근무 글랜스</li><li>역할별 블록</li><li>마감 알림</li></ul></div>
+    <div class="ia-col"><p class="ia-h"><span class="ia-dot" style="background:var(--c-ref)"></span>레퍼런스</p>
+      <ul><li>지침 · Topic</li><li>구조화 라이브러리</li><li>논문 · 외부 소스</li><li>보험 · 수가</li></ul></div>
+    <div class="ia-col"><p class="ia-h"><span class="ia-dot" style="background:var(--c-calc)"></span>계산</p>
+      <ul><li>점수 30+</li><li>약물 용량</li><li>단위 · EBM</li><li>상호작용</li></ul></div>
+    <div class="ia-col"><p class="ia-h"><span class="ia-dot" style="background:var(--c-ward)"></span>업무</p>
+      <ul><li>회진</li><li>인계(시간축)</li><li>전원·의뢰(공간축)</li><li>퇴원 · 외래</li></ul></div>
+    <div class="ia-col"><p class="ia-h"><span class="ia-dot" style="background:var(--c-duty)"></span>전체</p>
+      <ul><li>당직·근무 도구</li><li>학습</li><li><strong>일정(학회·KMA)</strong></li><li>설정 · 프로필</li></ul></div>
+  </div>
+
+  <hr class="rule">
+
+  <h2 class="sec">2. 화면</h2>
+  <p class="sec-sub">홈(역할별) · 편집 모드 · 일정 · 논문 상세. 위 버전 스위처로 ①을 바꿔 보세요.</p>
+
+  <div class="grid">
+
+    <!-- ① 홈 (역할별) -->
+    <div>
+      <p class="phone-label">① 홈 — 역할별 프리셋</p>
+      <div class="phone">
+        <div class="statusbar"><span>09:41</span>
+          <span class="only-student">본과 4학년</span><span class="only-researcher">임상연구</span>
+          <span class="only-intern">인턴 · ER</span><span class="only-resident">내과 · R2</span><span class="only-prof">호흡기내과 교수</span>
+        </div>
+        <div class="screen">
+          <div class="search">지침 · 논문 · 계산기 · 급여 검색</div>
+
+          <div class="glance">
+            <p class="eyebrow">지금 근무 중 · 회진 시간대</p>
+            <p class="h-hero">회진 09:00–10:30</p>
+            <p class="glance-sub">내과 병동 · 다음 당직 D-3</p>
+            <div class="glance-row"><span class="glance-chip">회진 열기</span><span class="glance-chip">근무 아님</span></div>
+          </div>
+
+          <!-- 학생 -->
+          <div class="only-student">
+            <p class="eyebrow"><span>오늘 학습</span><span class="count">12 / 30</span></p>
+            <div class="card striped s-learn"><p class="h-card">호흡기계 — 폐렴</p><p class="meta">구조화 라이브러리 · 계통별</p></div>
+            <div class="card striped s-learn"><p class="h-card">OSCE 스테이션 3</p><p class="meta">복부 진찰 체크리스트</p></div>
+          </div>
+          <!-- 연구원 -->
+          <div class="only-researcher">
+            <p class="eyebrow"><span>초록 마감 임박</span><span class="count">D-18</span></p>
+            <div class="card striped s-learn"><p class="h-card">대한심장학회 추계학술대회</p><p class="meta">초록 마감 2026-08-20 · 서울</p></div>
+            <p class="eyebrow" style="margin-top:14px"><span>내 분야 최신 논문</span><span class="count">7</span></p>
+            <div class="card striped s-ref"><p class="h-card" style="font-size:14px">Severity scores in CAP</p><p class="meta">Thorax · 2025</p></div>
+          </div>
+          <!-- 인턴 -->
+          <div class="only-intern">
+            <p class="eyebrow"><span>당직 키트</span></p>
+            <div class="card striped s-duty"><p class="h-card">첫 당직 프로토콜</p><p class="meta">ER · 콜 대응 · 에스컬레이션</p></div>
+            <div class="chips" style="margin-top:9px">
+              <span class="chip">약물 용량</span><span class="chip">인계 SBAR</span><span class="chip">항생제</span>
+            </div>
+          </div>
+          <!-- 전공의 -->
+          <div class="only-resident">
+            <p class="eyebrow"><span>내 과에서 자주 열람</span><span class="count">3</span></p>
+            <div class="card card-tap striped s-ref">
+              <p class="h-card">지역사회획득 폐렴</p><p class="meta">대한결핵및호흡기학회 · 2023</p>
+              <div class="chips" style="margin-top:10px"><span class="chip">§ 중증도</span><span class="chip">§ 항생제</span></div>
+            </div>
+            <div class="card card-tap striped s-ref"><p class="h-card">심방세동</p><p class="meta">대한부정맥학회 · 2024</p></div>
+          </div>
+          <!-- 교수 -->
+          <div class="only-prof">
+            <p class="eyebrow"><span>컨설트 · 티칭</span><span class="count">4</span></p>
+            <div class="card striped s-ward"><p class="h-card">컨설트 대기 2건</p><p class="meta">호흡기 · 순환기</p></div>
+            <div class="card striped s-learn"><p class="h-card">티칭 케이스 준비</p><p class="meta">금요일 집담회</p></div>
+            <div class="card striped s-ref"><p class="h-card">지침 개정 3건</p><p class="meta">검토 대기 · 리뷰어 큐</p></div>
+          </div>
+
+          <div style="margin-top:auto">
+            <div class="nav">
+              <div class="on">홈</div><div>레퍼런스</div><div>계산</div><div>업무</div><div>전체</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ② 편집 모드 -->
+    <div>
+      <p class="phone-label">② 홈 편집 — 프리셋은 출발점일 뿐</p>
+      <div class="phone">
+        <div class="statusbar"><span>21:10</span><span>편집 중</span></div>
+        <div class="screen edit">
+          <div class="editbar">
+            <p>블록을 끌어 순서를 바꾸거나 숨길 수 있어요</p>
+            <span class="mini">완료</span>
+          </div>
+
+          <div>
+            <p class="eyebrow"><span>홈 블록</span><span class="act">프리셋으로 되돌리기</span></p>
+            <div class="card"><div class="eyebrow"><span class="handle">≡ 끌어서 이동</span><span class="act">숨기기</span></div>
+              <p class="h-card">근무 글랜스</p><p class="meta">고정 — 모든 버전 공통</p></div>
+            <div class="card"><div class="eyebrow"><span class="handle">≡ 끌어서 이동</span><span class="act">숨기기</span></div>
+              <p class="h-card">내 과에서 자주 열람</p><p class="meta">표시 중</p></div>
+            <div class="card"><div class="eyebrow"><span class="handle">≡ 끌어서 이동</span><span class="act">표시하기</span></div>
+              <p class="h-card">논문 피드</p><p class="meta">숨김 — 연구원 프리셋 기본</p></div>
+          </div>
+
+          <div>
+            <p class="eyebrow"><span>빠른 도구 (최대 8)</span><span class="count">6</span></p>
+            <div class="chips">
+              <span class="chip">CURB-65</span><span class="chip">항생제</span><span class="chip">약물 용량</span>
+              <span class="chip">인계</span><span class="chip">수가 검색</span><span class="chip">단위 변환</span>
+              <span class="chip" style="border-style:dashed;color:var(--ink3)">＋ 추가</span>
+            </div>
+          </div>
+
+          <div class="note" style="font-size:13px">
+            편집한 내용은 버전을 바꿔도 <strong>사라지지 않습니다.</strong> 프리셋과 따로 저장되고,
+            되돌리려면 위의 “프리셋으로 되돌리기”를 직접 눌러야 합니다.
+          </div>
+
+          <div style="margin-top:auto"><div class="nav">
+            <div class="on">홈</div><div>레퍼런스</div><div>계산</div><div>업무</div><div>전체</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ③ 일정 -->
+    <div>
+      <p class="phone-label">③ 일정 — 학회 · 초록 마감 · 연수평점</p>
+      <div class="phone">
+        <div class="statusbar"><span>22:30</span><span>전체 · 일정</span></div>
+        <div class="screen">
+          <div>
+            <div class="seg" style="margin-bottom:12px"><span class="on">다가오는</span><span>내 분과</span><span>마감</span></div>
+            <p class="eyebrow"><span>2026년 하반기</span><span class="count">5</span></p>
+
+            <div class="card card-tap striped s-learn">
+              <div class="chips" style="margin-bottom:8px">
+                <span class="badge b-select">초록 마감 D-18</span>
+              </div>
+              <p class="h-card">대한심장학회 추계학술대회</p>
+              <p class="meta">2026-10-15 – 10-17 · 서울</p>
+              <div class="chips" style="margin-top:10px">
+                <span class="chip">D-day 추가</span><span class="chip">발표 템플릿</span>
+              </div>
+            </div>
+
+            <div class="card card-tap striped s-learn">
+              <div class="chips" style="margin-bottom:8px">
+                <span class="badge b-learn">연수평점 6점</span><span class="badge b-neutral">예정 · 미확인</span>
+              </div>
+              <p class="h-card">대한결핵및호흡기학회 학술대회</p>
+              <p class="meta">2026-11-05 – 11-06 · 부산</p>
+            </div>
+
+            <div class="card card-tap striped s-learn">
+              <p class="h-card">대한당뇨병학회 연수강좌</p>
+              <p class="meta">2026-09-12 · 온라인</p>
+            </div>
+          </div>
+
+          <p class="disc">
+            평점·일정은 학회 공식 공지를 기준으로 하며, 미확인 항목은 “예정”으로 표시합니다.
+            등록·결제와 평점 인증은 학회 공식 경로에서 진행하세요.
+          </p>
+
+          <div style="margin-top:auto"><div class="nav">
+            <div>홈</div><div>레퍼런스</div><div>계산</div><div>업무</div><div class="on">전체</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ④ 논문 상세 -->
+    <div>
+      <p class="phone-label">④ 논문 — 우리 요약과 원문 초록을 구분</p>
+      <div class="phone">
+        <div class="statusbar"><span>14:20</span><span>레퍼런스 · 논문</span></div>
+        <div class="screen">
+          <div>
+            <div class="chips" style="margin-bottom:11px">
+              <span class="badge b-ref">논문</span><span class="badge b-neutral">Review · 2025</span>
+            </div>
+            <h2 class="h-hero" style="font-size:21px;margin-bottom:8px">Severity scores in community-acquired pneumonia</h2>
+            <p class="meta">Kim S, Lee J 외 · Example Respiratory Journal · PMID 40123456</p>
+          </div>
+
+          <div>
+            <div class="block block-ours">
+              <p class="block-h"><span>GUIDEONE 요약</span><span>검토: 홍길동 교수</span></p>
+              <p class="body-sm" style="color:var(--ink1)">
+                이 리뷰는 지역사회획득 폐렴의 중증도 평가 도구들을 비교하고, 각 도구가 어떤 환자군에서
+                검증되었는지 정리한다. 국내 지침이 인용하는 항목과의 차이도 함께 다룬다.
+              </p>
+              <p class="meta" style="margin-top:9px">요약은 GuideOne 작성물이며 원저자 견해와 다를 수 있습니다.</p>
+            </div>
+
+            <div class="block block-src">
+              <p class="block-h"><span>원문 초록</span><span>비공개 · 라이선스 P2</span></p>
+              <p class="meta">
+                이 저널은 초록 재배포를 허용하지 않아 앱에서 표시하지 않습니다. 원문에서 확인하세요.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <div class="chips">
+              <span class="chip chip-solid">원문 보기</span>
+              <span class="chip">저널클럽 체크</span><span class="chip">EBM 계산</span>
+            </div>
+          </div>
+
+          <div>
+            <p class="eyebrow"><span>연결된 지침</span></p>
+            <div class="card card-tap striped s-ref"><p class="h-card">지역사회획득 폐렴</p><p class="meta">§ 중증도 평가</p></div>
+          </div>
+
+          <div style="margin-top:auto"><div class="nav">
+            <div>홈</div><div class="on">레퍼런스</div><div>계산</div><div>업무</div><div>전체</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <h2 class="sec">3. 전체 흐름</h2>
+  <div class="flow"><pre>[찾기]   검색 · 구조화 라이브러리(계통→질환→§) · 지침 목록 · 논문 피드
+   ↓
+[읽기]   Topic 카드(우리 원저작, 리뷰어 사인오프)  ·  지침 § 앵커  ·  논문 요약
+   ↓
+[확인]   국내 급여·수가  │  계산기  │  관련 논문  │  개정 이력
+   ↓
+[쓰기]   회진 · 인계(시간축) · 전원·의뢰(공간축) · 퇴원 요약
+   ↓
+[남기기] 복습 카드(SR) · 로그북 자동 집계 · 학회 일정 D-day
+
+          근무 상태(당직/근무/오프)와 회진 시간대가 위 전 과정의 기본값을 정한다</pre></div>
+
+  <div class="note" style="margin-top:12px">
+    <strong>논문 요약의 원칙.</strong> 오픈 라이선스(P1) 논문만 원문 초록을 싣고, 나머지는
+    <strong>우리가 새로 쓴 요약</strong>만 보여줍니다. 그 요약도 AI 초안이 곧바로 나가지 않고 전문의 검토·사인오프를 거칩니다.
+    화면에서 “GuideOne 요약”과 “원문 초록”은 항상 다른 블록으로 분리해, 무엇을 읽고 있는지 헷갈리지 않게 합니다.
+  </div>
+
+  <hr class="rule">
+
+  <h2 class="sec">4. 색</h2>
+  <div class="pal">
+    <div class="pal-i"><div class="pal-c" style="background:#FFFFFF;border-bottom:1px solid var(--line)"></div><div class="pal-m"><p class="pal-n">밝게 · page</p><p class="pal-x">#FFFFFF</p></div></div>
+    <div class="pal-i"><div class="pal-c" style="background:#F7F8FA;border-bottom:1px solid var(--line)"></div><div class="pal-m"><p class="pal-n">기본 · page</p><p class="pal-x">#F7F8FA</p></div></div>
+    <div class="pal-i"><div class="pal-c" style="background:#101319"></div><div class="pal-m"><p class="pal-n">야간 · page</p><p class="pal-x">#101319</p></div></div>
+    <div class="pal-i"><div class="pal-c" style="background:#2B3A67"></div><div class="pal-m"><p class="pal-n">accent</p><p class="pal-x">#2B3A67</p></div></div>
+    <div class="pal-i"><div class="pal-c" style="background:#0F7575"></div><div class="pal-m"><p class="pal-n">분류 · 레퍼런스</p><p class="pal-x">#0F7575</p></div></div>
+    <div class="pal-i"><div class="pal-c" style="background:#5B4B9E"></div><div class="pal-m"><p class="pal-n">분류 · 계산</p><p class="pal-x">#5B4B9E</p></div></div>
+    <div class="pal-i"><div class="pal-c" style="background:#16A34A"></div><div class="pal-m"><p class="pal-n">임상 · Class I</p><p class="pal-x">#16A34A · 예약</p></div></div>
+    <div class="pal-i"><div class="pal-c" style="background:#DC2626"></div><div class="pal-m"><p class="pal-n">임상 · Class III</p><p class="pal-x">#DC2626 · 예약</p></div></div>
+  </div>
+  <div class="note" style="margin-top:var(--unit)">
+    <strong>분류색 규칙(비타협).</strong> 분류에는 초록·빨강·앰버를 쓰지 않습니다 — 임상 신호 전용 예약이기 때문입니다.
+    아이콘 문양 없이 <strong>색 레인 + 글자</strong>만으로 분류를 표현하므로, 색 규칙이 곧 분류 체계입니다.
+  </div>
+
+  <hr class="rule">
+  <div class="note">
+    <strong>범위.</strong> 방향 확인용입니다. 표시된 환자·논문·학회·평점·리뷰어 정보는 전부 합성 예시이며 실제 데이터가 아닙니다.
+  </div>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const wire = (sel, attr, key) => {
+    document.querySelectorAll(sel + ' button').forEach(b => {
+      b.addEventListener('click', () => {
+        root.setAttribute(attr, b.dataset[key]);
+        document.querySelectorAll(sel + ' button').forEach(x =>
+          x.setAttribute('aria-pressed', String(x === b)));
+      });
+    });
+  };
+  wire('#theme', 'data-theme', 't');
+  wire('#role', 'data-role', 'r');
+</script>
+</body>
+</html>

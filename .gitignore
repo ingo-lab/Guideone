@@ -2,6 +2,10 @@
 node_modules/
 .pnpm-store/
 */node_modules/
+# 트레일링 슬래시 규칙은 심링크를 잡지 못한다. worktree 검증 시 main 의 node_modules 를
+# 심링크하는 워크플로(docs/HANDOFF.md)가 있으므로 슬래시 없는 규칙도 함께 둔다.
+node_modules
+*/node_modules
 
 # build
 dist/
