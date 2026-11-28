@@ -158,6 +158,22 @@ app.include_router(_protocols_router, prefix="/api/v1/protocols")
 from routers.auth import router as _auth_router  # noqa: E402
 app.include_router(_auth_router, prefix="/api/v1/auth", tags=["auth"])
 
+# ─── Round 332 — request body size guard on the AI search endpoints ────────
+# Paths are spelled out here because this is where the router prefix is
+# known. Scoped deliberately: /api/v1/search/unified (local, GET) and the
+# larger protocol/note bodies are not covered by this 8 KiB budget.
+#
+# Registered BEFORE CORSMiddleware on purpose: add_middleware() prepends, so
+# the last one added ends up outermost. CORS must wrap this guard, otherwise
+# the 413 leaves without Access-Control-Allow-Origin and a browser client
+# sees an opaque CORS failure instead of the error envelope.
+from lib.body_size_limit import BodySizeLimitMiddleware  # noqa: E402
+
+app.add_middleware(
+    BodySizeLimitMiddleware,
+    paths=("/api/v1/search/clinical", "/api/v1/search/differential"),
+)
+
 # R297 (E1a): CORS 화이트리스트. 이전 allow_origins=["*"] 는 감사 P0-1.
 # - 웹(guideone.pages.dev) + 로컬 dev 만 브라우저 교차출처 허용.
 # - 네이티브 앱(iOS/Android)은 Origin 헤더를 안 보내므로 CORS 무관 (차단 안 됨).
