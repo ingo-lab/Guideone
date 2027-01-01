@@ -1162,25 +1162,36 @@ describe('RTS — clinical scenarios', () => {
 describe('GAP — clinical scenarios', () => {
   const def = GAP_DEF;
 
-  it('score 22 (gcs_13_15=10 + age_20_39=5 + sbp_gt119=6 → 21... wait 10+5+6=21) → low tier', () => {
-    const result = calculate(def, selectKeys(['gcs_13_15', 'age_20_39', 'sbp_gt119']));
-    expect(result.score).toBe(21);
+  // 배점: Kondo 2011 Table 3 (GCS 3–15 그대로, 60세 미만 3, SBP > 120 6 / 60–120 4 / < 60 0)
+  it('최고점 24 (GCS 15 + 60세 미만 3 + SBP > 120 6) → 낮음', () => {
+    const result = calculate(def, selectKeys(['gcs_15', 'age_lt60', 'sbp_gt120']));
+    expect(result.score).toBe(24);
     expect(result.severity).toBe('low');
     expect(result.labelKo).toContain('낮음');
   });
 
-  it('score 10 (gcs_3=2 + age_ge75=1 + sbp_0=0 → 3) → high tier (≤10)', () => {
-    const result = calculate(def, selectKeys(['gcs_3', 'age_ge75', 'sbp_0']));
+  it('최저점 3 (GCS 3 + 60세 이상 0 + SBP < 60 0) → 높음', () => {
+    const result = calculate(def, selectKeys(['gcs_3', 'age_ge60', 'sbp_lt60']));
     expect(result.score).toBe(3);
     expect(result.severity).toBe('high');
     expect(result.labelKo).toContain('높음');
   });
 
-  it('score in medium (gcs_6_8=6 + age_60_74=3 + sbp_60_89=2 = 11) → 중간', () => {
-    const result = calculate(def, selectKeys(['gcs_6_8', 'age_60_74', 'sbp_60_89']));
-    expect(result.score).toBe(11);
-    expect(result.severity).toBe('medium');
-    expect(result.labelKo).toContain('중간');
+  it.each([
+    [['gcs_15', 'age_ge60', 'sbp_60_120'], 19, 'low'],
+    [['gcs_9', 'age_lt60', 'sbp_gt120'], 18, 'medium'],
+    [['gcs_11', 'age_ge60', 'sbp_lt60'], 11, 'medium'],
+    [['gcs_10', 'age_ge60', 'sbp_lt60'], 10, 'high'],
+  ] as [string[], number, string][])('구간 경계 %j → %i점 (%s)', (keys, score, severity) => {
+    const result = calculate(def, selectKeys(keys));
+    expect(result.score).toBe(score);
+    expect(result.severity).toBe(severity);
+  });
+
+  it('GCS 배점은 GCS 합계와 같다 (3–15)', () => {
+    for (let gcs = 3; gcs <= 15; gcs++) {
+      expect(def.items.find((i) => i.key === `gcs_${gcs}`)?.weight).toBe(gcs);
+    }
   });
 });
 
@@ -1462,16 +1473,41 @@ describe('EDACS — clinical scenarios', () => {
     expect(result.labelKo).toContain('저위험');
   });
 
-  it('male_ge70(30) + sternal_pain(6) = 36 → 고위험 (high, ≥ 16)', () => {
-    const result = calculate(def, selectKeys(['male_ge70', 'sternal_pain']));
-    expect(result.score).toBe(36);
+  // 배점: Than 2014. 표는 PMC7962144 Table 2, PMC4648698 Table 1 과 대조
+  it('연령 배점은 18–45세 2점부터 86세 이상 20점까지 2점씩 오른다', () => {
+    const ages = def.items.filter((i) => i.key.startsWith('age_')).map((i) => i.weight);
+    expect(ages).toEqual([2, 4, 6, 8, 10, 12, 14, 16, 18, 20]);
+  });
+
+  it('50세 여성, 다른 항목 없음 = 4 → 저위험', () => {
+    const result = calculate(def, selectKeys(['age_46_50']));
+    expect(result.score).toBe(4);
+    expect(result.severity).toBe('low');
+  });
+
+  it('age_71_75(14) + male(6) + diaphoresis(3) = 23 → 고위험 (high, ≥ 16)', () => {
+    const result = calculate(def, selectKeys(['age_71_75', 'male', 'diaphoresis']));
+    expect(result.score).toBe(23);
     expect(result.severity).toBe('high');
     expect(result.labelKo).toContain('고위험');
   });
 
-  it('diaphoresis_neg reduces score by 3', () => {
-    const item = def.items.find((i) => i.key === 'diaphoresis_neg');
-    expect(item!.weight).toBe(-3);
+  it('구간 경계: 15점은 저위험, 16점은 고위험', () => {
+    const at15 = calculate(def, selectKeys(['age_51_55', 'male', 'diaphoresis']));
+    expect(at15.score).toBe(15);
+    expect(at15.severity).toBe('low');
+    const at16 = calculate(def, selectKeys(['age_61_65', 'male']));
+    expect(at16.score).toBe(16);
+    expect(at16.severity).toBe('high');
+  });
+
+  it('들숨 통증은 4점, 압통은 6점을 뺀다', () => {
+    const result = calculate(
+      def,
+      selectKeys(['age_61_65', 'male', 'pain_inspiration', 'pain_palpation']),
+    );
+    expect(result.score).toBe(6);
+    expect(result.severity).toBe('low');
   });
 });
 
