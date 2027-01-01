@@ -433,8 +433,8 @@ export const GLASGOW_BLATCHFORD_DEF: CalcDef = {
     const sbp = num(i,'sbp');
     if (bun == null || hgb == null || sbp == null) return null;
     let s = 0;
-    // BUN
-    if (bun >= 25) s += 6; else if (bun >= 10) s += 4; else if (bun >= 8) s += 3; else if (bun >= 6.5) s += 2;
+    // BUN (mg/dL) — 원 표의 혈중 요소 6.5 / 8 / 10 / 25 mmol/L 에 해당하는 값
+    if (bun >= 70) s += 6; else if (bun >= 28) s += 4; else if (bun >= 22.4) s += 3; else if (bun >= 18.2) s += 2;
     // Hgb (sex-specific)
     const sex = String(i.sex || 'M');
     if (sex === 'M') {

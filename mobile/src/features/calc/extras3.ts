@@ -257,7 +257,8 @@ export const TIMI_NSTEMI_DEF: CalcDef = {
     const total = keys.reduce((s, k) => s + (Number(i[k]) || 0), 0);
     const tier = total >= 5 ? '고위험' : total >= 3 ? '중간' : '저위험';
     const sev: 'low' | 'medium' | 'high' = total >= 5 ? 'high' : total >= 3 ? 'medium' : 'low';
-    const risks = ['4.7%', '8.3%', '13.2%', '19.9%', '26.2%', '40.9%', '40.9%'];
+    // 인덱스 = 총점 0–7. 원 논문은 0/1점과 6/7점을 각각 한 구간으로 보고함
+    const risks = ['4.7%', '4.7%', '8.3%', '13.2%', '19.9%', '26.2%', '40.9%', '40.9%'];
     return {
       value: total,
       formatted: String(total),
@@ -441,7 +442,6 @@ export const MEWS_DEF: CalcDef = {
     else if (rr > 14) s += 1;
     if (temp < 35) s += 2;
     else if (temp >= 38.5) s += 2;
-    else if (temp >= 37.5) s += 1;
     s += Number(i.avpu) || 0;
     let tier = '안정';
     let sev: 'low' | 'medium' | 'high' = 'low';
